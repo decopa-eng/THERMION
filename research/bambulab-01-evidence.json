@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "scope": "Public Bambu Lab GitHub org search, 11 observed repositories, three nontruncated default-ref trees (13327 blobs total), eight metadata dispositions; not complete historical branch or binary audit. BambuStudio selected source files only.",
+  "catalog": [
+    {
+      "repo": "bambulab/BambuStudio",
+      "branch": "master",
+      "disposition": "source review; desktop slicer and telemetry",
+      "ref": "9d78c04efd9d0bb9354c1b7ee547a291c5d9f50e",
+      "blob_count": 12478
+    },
+    {
+      "repo": "bambulab/Bambu-Handy",
+      "branch": "master",
+      "disposition": "tree only; README and 2FA video, no mobile source in observed tree",
+      "ref": "6d2df8f84152643bf33774cd0face89557a0d744",
+      "blob_count": 2
+    },
+    {
+      "repo": "bambulab/wiki",
+      "branch": "main",
+      "disposition": "tree only; wiki platform infrastructure, not printer protocol manual",
+      "ref": "6f042e97cc2d3acda6b6ff611de8e0faacce91c1",
+      "blob_count": 847
+    },
+    {
+      "repo": "bambulab/gmp",
+      "branch": "master",
+      "disposition": "metadata only; multiprecision arithmetic, no immediate need",
+      "ref": null,
+      "blob_count": null
+    },
+    {
+      "repo": "bambulab/wxWidgets",
+      "branch": "master",
+      "disposition": "metadata only; desktop GUI",
+      "ref": null,
+      "blob_count": null
+    },
+    {
+      "repo": "bambulab/ffmpeg_prebuilts",
+      "branch": "master",
+      "disposition": "metadata only; desktop multimedia",
+      "ref": null,
+      "blob_count": null
+    },
+    {
+      "repo": "bambulab/OpenMeshCraft",
+      "branch": "main",
+      "disposition": "metadata only; mesh processing",
+      "ref": null,
+      "blob_count": null
+    },
+    {
+      "repo": "bambulab/boost",
+      "branch": "master",
+      "disposition": "metadata only; old general-purpose library snapshot",
+      "ref": null,
+      "blob_count": null
+    },
+    {
+      "repo": "bambulab/libnoise",
+      "branch": "master",
+      "disposition": "metadata only; noise generation",
+      "ref": null,
+      "blob_count": null
+    },
+    {
+      "repo": "bambulab/bambu_fix_mac_nonpersistent",
+      "branch": "master",
+      "disposition": "metadata only; BambuStudio macOS fork",
+      "ref": null,
+      "blob_count": null
+    },
+    {
+      "repo": "bambulab/bambu_fix_mac_user_data_path",
+      "branch": "master",
+      "disposition": "metadata only; BambuStudio macOS fork",
+      "ref": null,
+      "blob_count": null
+    }
+  ],
+  "source": {
+    "repo": "bambulab/BambuStudio",
+    "ref": "9d78c04efd9d0bb9354c1b7ee547a291c5d9f50e",
+    "files": [
+      {
+        "path": "README.md",
+        "blob": "e51054714f13d0aa5eb3187e4cdcddbe50e759fd",
+        "observation": "AGPL-3.0; optional non-free networking plugin"
+      },
+      {
+        "path": "src/slic3r/GUI/DeviceCore/DevChamber.cpp",
+        "blob": "393f086942e612cfd9872b2f1b8c82f3aaa5530f",
+        "observation": "lines 22-46: legacy chamber_temper/ctt; packed device.ctc.info.temp low/high 16 bits; V2 processed after V1"
+      },
+      {
+        "path": "src/slic3r/GUI/DeviceCore/DevChamber.h",
+        "blob": "29acacff9cd2d85a6d21f9256304ddcc4f248d6b",
+        "observation": "separate current and target getters; capability checks"
+      },
+      {
+        "path": "src/slic3r/GUI/DeviceCore/DevFan.cpp",
+        "blob": "94cfffc64263a3d2649c28486dce75169b42bb00",
+        "observation": "separate part, aux and chamber fan abstractions; old/new control paths, not imported"
+      },
+      {
+        "path": "src/slic3r/GUI/DeviceCore/DevPrintTaskInfo.cpp",
+        "blob": "5f171d48b3de436c44d39deb1aa6cbb186a318b8",
+        "observation": "print pause-point progress and remaining time metadata"
+      },
+      {
+        "path": "src/slic3r/GUI/DeviceCore/DevHMS.cpp",
+        "blob": "b7264c02fef99c305da33e74dd9a07e93748e514",
+        "observation": "HMS array decoding and severity classification"
+      },
+      {
+        "path": "src/slic3r/GUI/DeviceCore/DevUtil.cpp",
+        "blob": "b1f4f4dc2a0d42a8e10cda2b399466358bae2877",
+        "observation": "lines 106-126: unsigned bit extraction"
+      },
+      {
+        "path": "src/slic3r/GUI/DeviceCore/DevUtil.h",
+        "blob": "849bc8563e33dc1c1ff72b2b04f5df9238b3b3e6",
+        "observation": "parser helper declarations"
+      },
+      {
+        "path": "src/slic3r/GUI/DeviceCore/DevConfigUtil.cpp",
+        "blob": "8e7d057cf1e45e3e2689e0ce12cbbcae47f7d3fa",
+        "observation": "read, no selected relevant keyword evidence"
+      },
+      {
+        "path": "src/slic3r/GUI/DeviceManager.cpp",
+        "blob": "1bfb1df65c32d62b917d86f9dabd8608d0e66594",
+        "observation": "lines 2789-2825 full/diff; 3295-3324 percent/time/error; 3418 state; 3524 chamber; 3766 HMS"
+      },
+      {
+        "path": "src/slic3r/GUI/DeviceManager.hpp",
+        "blob": "89f7716009a28d0a22a946dea4e333bf5c408aa4",
+        "observation": "lines 37-41 desktop disconnect 30s, push info 15s, request minimum 3s; not safe thermal deadlines"
+      },
+      {
+        "path": "src/slic3r/Utils/json_diff.cpp",
+        "blob": "c1d2b7404b12c298271f466ae1cbe8e06d0eadb4",
+        "observation": "lines 140-260 recursive restoration, preserved missing fields, new fields, baseline required; 280-296 resync request predicate and reset"
+      },
+      {
+        "path": "src/slic3r/Utils/NetworkAgent.cpp",
+        "blob": "2d4b9403cd29b0af84bb0425ab133a81b0f4cf02",
+        "observation": "lines 241-269 and 649-651 dynamic loading and symbol resolution; network internals not present"
+      },
+      {
+        "path": "src/slic3r/Utils/bambu_networking.hpp",
+        "blob": "f34f6397fe50ffbd3ccd41b5d632a8c1feac5549",
+        "observation": "network plugin interface/error codes"
+      },
+      {
+        "path": "resources/printers/BL-P001.json",
+        "blob": "2d41839ef3925326e4950fdde3b30756e6474730",
+        "observation": "X1 Carbon; chamber, chamber fan, aux fan supported; chamber temperature edit false"
+      },
+      {
+        "path": "resources/printers/BL-P002.json",
+        "blob": "8db38e0369cf2e4cdc36c359ebeec7b9b91077c7",
+        "observation": "X1 same observed chamber feature flags"
+      },
+      {
+        "path": "resources/profiles/BBL/machine/Bambu Lab X1 Carbon.json",
+        "blob": "69ad735d191d25ac6cc08606165b6d8fecae24bc",
+        "observation": "X1 Carbon slicer material metadata, not external heater limits"
+      }
+    ]
+  },
+  "external_official_reference": [
+    "https://blog.bambulab.com/updates-and-third-party-integration-with-bambu-connect/",
+    "https://blog.bambulab.com/firmware-update-introducing-new-authorization-control-system-2/"
+  ],
+  "test_summary": {
+    "passed": 35,
+    "total": 35,
+    "execution": "connector JS"
+  }
+}

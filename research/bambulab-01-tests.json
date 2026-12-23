@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "scope": "Independent read-only telemetry policy model; synthetic clock and bit-pattern sentinels, not physical temperature limits, production parser or printer commands. No network/device execution.",
+  "synthetic_age_limit": 10,
+  "passed": 35,
+  "total": 35,
+  "cases": [
+    {
+      "name": "diff_before_full",
+      "pass": true
+    },
+    {
+      "name": "legacy_full",
+      "pass": true
+    },
+    {
+      "name": "zero_distinct_from_missing",
+      "pass": true
+    },
+    {
+      "name": "integer_string_progress",
+      "pass": true
+    },
+    {
+      "name": "diff_keeps_original_timestamp",
+      "pass": true
+    },
+    {
+      "name": "per_field_expiry",
+      "pass": true
+    },
+    {
+      "name": "same_value_refreshes_only_present_field",
+      "pass": true
+    },
+    {
+      "name": "full_replaces_missing_fields",
+      "pass": true
+    },
+    {
+      "name": "packed_low_high",
+      "pass": true
+    },
+    {
+      "name": "packed_equal_dual_representation",
+      "pass": true
+    },
+    {
+      "name": "packed_bit_split_sentinel",
+      "pass": true
+    },
+    {
+      "name": "packed_conflict_rejected",
+      "pass": true
+    },
+    {
+      "name": "no_diff_after_error",
+      "pass": true
+    },
+    {
+      "name": "full_without_msg",
+      "pass": true
+    },
+    {
+      "name": "unrelated_command_no_refresh",
+      "pass": true
+    },
+    {
+      "name": "clock_regression_rejected",
+      "pass": true
+    },
+    {
+      "name": "disconnect_invalidates",
+      "pass": true
+    },
+    {
+      "name": "late_old_epoch_ignored",
+      "pass": true
+    },
+    {
+      "name": "reconnect_requires_full",
+      "pass": true
+    },
+    {
+      "name": "new_epoch_full",
+      "pass": true
+    },
+    {
+      "name": "null_temperature",
+      "pass": true
+    },
+    {
+      "name": "string_temperature",
+      "pass": true
+    },
+    {
+      "name": "nan_temperature",
+      "pass": true
+    },
+    {
+      "name": "packed_fraction",
+      "pass": true
+    },
+    {
+      "name": "packed_out_of_range",
+      "pass": true
+    },
+    {
+      "name": "bad_nested_shape",
+      "pass": true
+    },
+    {
+      "name": "progress_out_of_range",
+      "pass": true
+    },
+    {
+      "name": "progress_noncanonical",
+      "pass": true
+    },
+    {
+      "name": "negative_remaining",
+      "pass": true
+    },
+    {
+      "name": "hms_nonarray",
+      "pass": true
+    },
+    {
+      "name": "error_noninteger",
+      "pass": true
+    },
+    {
+      "name": "state_nonstring",
+      "pass": true
+    },
+    {
+      "name": "unsupported_message_type",
+      "pass": true
+    },
+    {
+      "name": "hms_empty_is_observed",
+      "pass": true
+    },
+    {
+      "name": "unknown_fields_not_published",
+      "pass": true
+    }
+  ]
+}

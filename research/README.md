@@ -32,3 +32,5 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 
 - [Final targeted auxiliary source review](auxiliary-final.md), [pinned source evidence](auxiliary-final-evidence.json), [synthetic tests](auxiliary-final-tests.json), [offline model test](../tools/test_auxiliary_message_model.cjs). Recommend closure of broad auxiliary discovery; primary firmware and physical gates unchanged.
 - [Primary image and OTA integrity](ota-integrity-cross-version.md), [structured evidence](ota-integrity-evidence.json): six image boundaries, digest comparison, four-iteration journal CRC and recovery-path limits.
+
+- [Bambu Lab stage 01](bambulab-01.md), [public-source evidence](bambulab-01-evidence.json), [synthetic telemetry tests](bambulab-01-tests.json), [offline test model](../tools/test_bambulab_telemetry_model.cjs). Independent authorized read-only integration research; no primary firmware reanalysis.
