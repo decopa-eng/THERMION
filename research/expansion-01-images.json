@@ -1,0 +1,859 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "scope": "Additional official default-branch application images, exact Git blob identities checked; GZIP candidates not decompressed; exact strings are not runtime behavior. No vendor implementation or image bytes included.",
+  "sha256_abc_selftest": true,
+  "results": [
+    {
+      "repository": "bigtreetech/PandaKnomi3D",
+      "path": "Firmware/01.00.00.01/panda_knomi_3d_01.00.00.01.bin",
+      "git_blob": "8d984b69ba3431a921a13e2ba9f114ebc55187b3",
+      "size": 1797200,
+      "sha256": "77bd217937d27885d12352289ad8cb2594b732ec7111d453d502d90c48eee4cc",
+      "chip_id": 0,
+      "idf": "v5.3.1-dirty",
+      "project": "panda_knomi",
+      "build_date": "Sep  3 2025",
+      "app_descriptor_magic": true,
+      "xor_pass": true,
+      "embedded_digest_matches": true,
+      "strict_end_pass": true,
+      "bytes_after_digest": 0,
+      "segments": [
+        {
+          "address": "0x3f400020",
+          "size": 626020,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3ffb0000",
+          "size": 16868,
+          "file_offset": 626060
+        },
+        {
+          "address": "0x40080000",
+          "size": 12448,
+          "file_offset": 642936
+        },
+        {
+          "address": "0x400d0020",
+          "size": 1077928,
+          "file_offset": 655392
+        },
+        {
+          "address": "0x400830a0",
+          "size": 63832,
+          "file_offset": 1733328
+        }
+      ],
+      "exact_string_markers": [
+        "bambu_mqtt",
+        "bambu_udp",
+        "bambu_mqtt_info",
+        "wifi_info",
+        "wifi_init",
+        "wifi_init_default",
+        "wifi_netif",
+        "mqtt_client",
+        "mqtt_task",
+        "mqtt_process_receive",
+        "mqtt_message_receive",
+        "ota_fw",
+        "ota_img",
+        "ota_get_img",
+        "ota_gif",
+        "ota_unknown",
+        "gcode_state",
+        "print_error",
+        "sequence_id",
+        "pushall"
+      ],
+      "gzip_header_candidates": 1
+    },
+    {
+      "repository": "bigtreetech/PandaAura",
+      "path": "Firmware/v1.0.0/panda_aura_a1_v1.0.0.bin",
+      "git_blob": "29d7a13366778d92c49c33ecb2e0a4b9cf36a631",
+      "size": 1173056,
+      "sha256": "8d5946b464d7acaac758c348f8314ee412940e44945332164b5bb2f34ec9c4a1",
+      "chip_id": 5,
+      "idf": "v5.4.1",
+      "project": "panda_aura_a1",
+      "build_date": "Jul 15 2025",
+      "app_descriptor_magic": true,
+      "xor_pass": true,
+      "embedded_digest_matches": true,
+      "strict_end_pass": true,
+      "bytes_after_digest": 0,
+      "segments": [
+        {
+          "address": "0x3c0f0020",
+          "size": 161552,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3fc8ae00",
+          "size": 9960,
+          "file_offset": 161592
+        },
+        {
+          "address": "0x40380000",
+          "size": 25072,
+          "file_offset": 171560
+        },
+        {
+          "address": "0x42000020",
+          "size": 957024,
+          "file_offset": 196640
+        },
+        {
+          "address": "0x403861f0",
+          "size": 19300,
+          "file_offset": 1153672
+        },
+        {
+          "address": "0x50000200",
+          "size": 28,
+          "file_offset": 1172980
+        }
+      ],
+      "exact_string_markers": [
+        "bambu_mqtt",
+        "bambu_udp",
+        "bambu_mqtt_info",
+        "wifi_info",
+        "mqtt_task",
+        "ota_fw",
+        "ota_img",
+        "ota_unknown",
+        "gcode_state",
+        "print_error"
+      ],
+      "gzip_header_candidates": 1
+    },
+    {
+      "repository": "bigtreetech/PandaAura",
+      "path": "Firmware/v1.0.0/panda_aura_a1mini_v1.0.0.bin",
+      "git_blob": "2c9277ef281f463e0e41bac181163ff19cd4a6ba",
+      "size": 1173104,
+      "sha256": "10500bc1ddc188a078dc49f7a88023c8dc1c870caa8b1415f9e36092aa2db2e6",
+      "chip_id": 5,
+      "idf": "v5.4.1",
+      "project": "panda_aura_a1mini",
+      "build_date": "Jul 16 2025",
+      "app_descriptor_magic": true,
+      "xor_pass": true,
+      "embedded_digest_matches": true,
+      "strict_end_pass": true,
+      "bytes_after_digest": 0,
+      "segments": [
+        {
+          "address": "0x3c0f0020",
+          "size": 161576,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3fc8ae00",
+          "size": 9960,
+          "file_offset": 161616
+        },
+        {
+          "address": "0x40380000",
+          "size": 25048,
+          "file_offset": 171584
+        },
+        {
+          "address": "0x42000020",
+          "size": 957048,
+          "file_offset": 196640
+        },
+        {
+          "address": "0x403861d8",
+          "size": 19324,
+          "file_offset": 1153696
+        },
+        {
+          "address": "0x50000200",
+          "size": 28,
+          "file_offset": 1173028
+        }
+      ],
+      "exact_string_markers": [
+        "bambu_mqtt",
+        "bambu_udp",
+        "bambu_mqtt_info",
+        "wifi_info",
+        "mqtt_task",
+        "ota_fw",
+        "ota_img",
+        "ota_unknown",
+        "gcode_state",
+        "print_error"
+      ],
+      "gzip_header_candidates": 1
+    },
+    {
+      "repository": "bigtreetech/PandaCoolerA1",
+      "path": "Firmware/v1.0.0/panda_cooler_a1_v1.0.0.bin",
+      "git_blob": "fcfcc4ca725b0dc91f3c63bc93d7f575785f2820",
+      "size": 1392128,
+      "sha256": "5864ef24d72cd5ecd448a6a3e487302b3baa62d17f95f22392cc0b899ea48bec",
+      "chip_id": 5,
+      "idf": "v5.3.1-dirty",
+      "project": "panda_cooler_a1",
+      "build_date": "Aug 27 2025",
+      "app_descriptor_magic": true,
+      "xor_pass": true,
+      "embedded_digest_matches": true,
+      "strict_end_pass": true,
+      "bytes_after_digest": 0,
+      "segments": [
+        {
+          "address": "0x3c0d0020",
+          "size": 472216,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3fc8ec00",
+          "size": 12832,
+          "file_offset": 472256
+        },
+        {
+          "address": "0x40380000",
+          "size": 39216,
+          "file_offset": 485096
+        },
+        {
+          "address": "0x42000020",
+          "size": 847064,
+          "file_offset": 524320
+        },
+        {
+          "address": "0x40389930",
+          "size": 20696,
+          "file_offset": 1371392
+        }
+      ],
+      "exact_string_markers": [
+        "bambu_mqtt",
+        "bambu_udp",
+        "bambu_mqtt_info",
+        "wifi_info",
+        "wifi_init",
+        "wifi_init_default",
+        "wifi_netif",
+        "mqtt_client",
+        "mqtt_task",
+        "mqtt_process_receive",
+        "mqtt_message_receive",
+        "ota_fw",
+        "ota_img",
+        "ota_get_img",
+        "ota_gif",
+        "ota_unknown",
+        "gcode_state",
+        "print_error"
+      ],
+      "gzip_header_candidates": 0
+    },
+    {
+      "repository": "bigtreetech/Creator_Knomi_Hi",
+      "path": "Firmware/01.00.00.00/creator_knomi_hi_01.00.00.00.bin",
+      "git_blob": "d448ff653fd3870e507ce6ec6ee94354be77a4d3",
+      "size": 1517712,
+      "sha256": "93e5218fff6f3bb2a03d3647f88fd68aee9fb57c5313f702efd9e1868e1a2816",
+      "chip_id": 0,
+      "idf": "v5.5-rc1-dirty",
+      "project": "panda_knomi",
+      "build_date": "Jul 19 2025",
+      "app_descriptor_magic": true,
+      "xor_pass": true,
+      "embedded_digest_matches": true,
+      "strict_end_pass": true,
+      "bytes_after_digest": 0,
+      "segments": [
+        {
+          "address": "0x3f400020",
+          "size": 334840,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3ff80000",
+          "size": 32,
+          "file_offset": 334880
+        },
+        {
+          "address": "0x3ffb0000",
+          "size": 16652,
+          "file_offset": 334920
+        },
+        {
+          "address": "0x40080000",
+          "size": 41660,
+          "file_offset": 351580
+        },
+        {
+          "address": "0x400d0020",
+          "size": 1090112,
+          "file_offset": 393248
+        },
+        {
+          "address": "0x4008a2bc",
+          "size": 34304,
+          "file_offset": 1483368
+        }
+      ],
+      "exact_string_markers": [
+        "wifi_info",
+        "wifi_init",
+        "wifi_init_default",
+        "wifi_netif",
+        "ota_fw",
+        "ota_img",
+        "ota_get_img",
+        "ota_gif",
+        "ota_unknown"
+      ],
+      "gzip_header_candidates": 1
+    },
+    {
+      "repository": "bigtreetech/KNOMI",
+      "path": "KNOMI1/Firmware/knomi1_firmware.bin",
+      "git_blob": "dd4f93fd34716f1eaf5039705cb9f45f41254529",
+      "size": 2972048,
+      "sha256": "3065eb823dace303e0d9d9e2eea70fdb1b842c39f0ed8e58d9ffeefe84188dc9",
+      "chip_id": 0,
+      "idf": "v4.4.5",
+      "project": "arduino-lib-builder",
+      "build_date": "Jun 12 2023",
+      "app_descriptor_magic": true,
+      "xor_pass": true,
+      "embedded_digest_matches": true,
+      "strict_end_pass": true,
+      "bytes_after_digest": 0,
+      "segments": [
+        {
+          "address": "0x3f400020",
+          "size": 1927648,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3ffbdb60",
+          "size": 25408,
+          "file_offset": 1927688
+        },
+        {
+          "address": "0x40080000",
+          "size": 13000,
+          "file_offset": 1953104
+        },
+        {
+          "address": "0x400d0020",
+          "size": 931004,
+          "file_offset": 1966112
+        },
+        {
+          "address": "0x400832c8",
+          "size": 74880,
+          "file_offset": 2897124
+        }
+      ],
+      "exact_string_markers": [
+        "wifi_init",
+        "wifi_init_default",
+        "wifi_netif"
+      ],
+      "gzip_header_candidates": 1
+    },
+    {
+      "repository": "bigtreetech/KNOMI",
+      "path": "KNOMI2/Firmware/knomi2_firmware.bin",
+      "git_blob": "460b64db85e201b74530806d9a86e130a9e0100f",
+      "size": 2921248,
+      "sha256": "d5abaae39f650d7d333db224c6d447b402eb890f4f9743ab7556840ec5b9fc70",
+      "chip_id": 9,
+      "idf": "v4.4.5",
+      "project": "arduino-lib-builder",
+      "build_date": "Jun 12 2023",
+      "app_descriptor_magic": true,
+      "xor_pass": true,
+      "embedded_digest_matches": true,
+      "strict_end_pass": true,
+      "bytes_after_digest": 0,
+      "segments": [
+        {
+          "address": "0x3c0e0020",
+          "size": 1924856,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3fc95560",
+          "size": 22504,
+          "file_offset": 1924896
+        },
+        {
+          "address": "0x40374000",
+          "size": 18696,
+          "file_offset": 1947408
+        },
+        {
+          "address": "0x42000020",
+          "size": 902788,
+          "file_offset": 1966112
+        },
+        {
+          "address": "0x40378908",
+          "size": 52300,
+          "file_offset": 2868908
+        }
+      ],
+      "exact_string_markers": [
+        "wifi_init",
+        "wifi_init_default",
+        "wifi_netif"
+      ],
+      "gzip_header_candidates": 1
+    },
+    {
+      "repository": "bigtreetech/Panda-Lux-RGB",
+      "path": "Firmware/v1.0.0/panda_lux_rgb_v1.0.0.bin",
+      "git_blob": "2337542a4d93263bfdb4cb568c5177eb31600abe",
+      "size": 1145568,
+      "sha256": "969509614e5856d866890549c11d08702c50d67f40978afc3613b1c3748021be",
+      "chip_id": 5,
+      "idf": "v5.1.4-dirty",
+      "project": "panda_lux_rgb",
+      "build_date": "Jul 15 2025",
+      "app_descriptor_magic": true,
+      "xor_pass": true,
+      "embedded_digest_matches": true,
+      "strict_end_pass": true,
+      "bytes_after_digest": 0,
+      "segments": [
+        {
+          "address": "0x3c0e0020",
+          "size": 214360,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3fc8e200",
+          "size": 11228,
+          "file_offset": 214400
+        },
+        {
+          "address": "0x40380000",
+          "size": 36532,
+          "file_offset": 225636
+        },
+        {
+          "address": "0x42000020",
+          "size": 862072,
+          "file_offset": 262176
+        },
+        {
+          "address": "0x40388eb4",
+          "size": 21276,
+          "file_offset": 1124256
+        }
+      ],
+      "exact_string_markers": [
+        "bambu_mqtt",
+        "bambu_udp",
+        "bambu_mqtt_info",
+        "wifi_info",
+        "wifi_init",
+        "wifi_netif",
+        "mqtt_client",
+        "mqtt_task",
+        "mqtt_process_receive",
+        "mqtt_message_receive",
+        "ota_fw",
+        "ota_img",
+        "ota_get_img",
+        "ota_gif",
+        "ota_unknown",
+        "gcode_state",
+        "print_error"
+      ],
+      "gzip_header_candidates": 1
+    },
+    {
+      "repository": "bigtreetech/Panda_Aura_A1_Plus",
+      "path": "Firmware/panda_aura_a1_plus_v1.0.0.bin",
+      "git_blob": "e10472b372fbb57da19d507a1f2fba5c2c698d8a",
+      "size": 1449888,
+      "sha256": "de099dc5ca47e9a2e42878f2c8a1061c20efdd14714e10719e74b298264ea5f6",
+      "chip_id": 5,
+      "idf": "v5.4.1-dirty",
+      "project": "panda_aura_a1_plus",
+      "build_date": "Nov 21 2025",
+      "app_descriptor_magic": true,
+      "xor_pass": true,
+      "embedded_digest_matches": true,
+      "strict_end_pass": true,
+      "bytes_after_digest": 0,
+      "segments": [
+        {
+          "address": "0x3c0f0020",
+          "size": 423328,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3fc8ae00",
+          "size": 9968,
+          "file_offset": 423368
+        },
+        {
+          "address": "0x40380000",
+          "size": 25432,
+          "file_offset": 433344
+        },
+        {
+          "address": "0x42000020",
+          "size": 972076,
+          "file_offset": 458784
+        },
+        {
+          "address": "0x40386358",
+          "size": 18940,
+          "file_offset": 1430868
+        },
+        {
+          "address": "0x50000200",
+          "size": 28,
+          "file_offset": 1449816
+        }
+      ],
+      "exact_string_markers": [
+        "bambu_mqtt",
+        "bambu_udp",
+        "bambu_mqtt_info",
+        "wifi_info",
+        "mqtt_task",
+        "ota_fw",
+        "ota_img",
+        "ota_unknown",
+        "gcode_state",
+        "print_error"
+      ],
+      "gzip_header_candidates": 0
+    },
+    {
+      "repository": "bigtreetech/PandaJetpackV2",
+      "path": "Firmware/v1.0.0/panda_jetpack_v1.0.0.bin",
+      "git_blob": "c03017356557585e27b3173716925e1ff1bd91d5",
+      "size": 1152912,
+      "sha256": "05d3fe408dc59e1279ae1bc4fb3b97cb88714f8068fd3cb5eb5a426f3231588e",
+      "chip_id": 5,
+      "idf": "v5.1.4-dirty",
+      "project": "panda_jetpack",
+      "build_date": "Jul 29 2025",
+      "app_descriptor_magic": true,
+      "xor_pass": true,
+      "embedded_digest_matches": true,
+      "strict_end_pass": true,
+      "bytes_after_digest": 0,
+      "segments": [
+        {
+          "address": "0x3c0e0020",
+          "size": 215584,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3fc8e400",
+          "size": 11236,
+          "file_offset": 215624
+        },
+        {
+          "address": "0x40380000",
+          "size": 35300,
+          "file_offset": 226868
+        },
+        {
+          "address": "0x42000020",
+          "size": 867696,
+          "file_offset": 262176
+        },
+        {
+          "address": "0x403889e4",
+          "size": 22988,
+          "file_offset": 1129880
+        }
+      ],
+      "exact_string_markers": [
+        "bambu_mqtt",
+        "bambu_udp",
+        "bambu_mqtt_info",
+        "wifi_info",
+        "wifi_init",
+        "wifi_netif",
+        "mqtt_client",
+        "mqtt_task",
+        "mqtt_process_receive",
+        "mqtt_message_receive",
+        "ota_fw",
+        "ota_img",
+        "ota_get_img",
+        "ota_gif",
+        "ota_unknown",
+        "gcode_state",
+        "print_error"
+      ],
+      "gzip_header_candidates": 1
+    },
+    {
+      "repository": "bigtreetech/Panda_Bamboo_Feeder",
+      "path": "Firmware/01.00.00.01/panda_bambu_feeder-01.00.00.01.bin",
+      "git_blob": "6f298277c19884996849054c037693badeba8e80",
+      "size": 1587728,
+      "sha256": "e34167e5c617dac5b618621ba8f13dd8040677ddc2fad3ba0d30025052658759",
+      "chip_id": 9,
+      "idf": "v5.3.3-dirty",
+      "project": "pandafeeder",
+      "build_date": "Mar 26 2026",
+      "app_descriptor_magic": true,
+      "xor_pass": true,
+      "embedded_digest_matches": true,
+      "strict_end_pass": true,
+      "bytes_after_digest": 0,
+      "segments": [
+        {
+          "address": "0x3c110020",
+          "size": 377768,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3fc9e000",
+          "size": 15432,
+          "file_offset": 377808
+        },
+        {
+          "address": "0x42000020",
+          "size": 1083584,
+          "file_offset": 393248
+        },
+        {
+          "address": "0x3fca1c48",
+          "size": 4552,
+          "file_offset": 1476840
+        },
+        {
+          "address": "0x40374000",
+          "size": 106276,
+          "file_offset": 1481400
+        },
+        {
+          "address": "0x600fe000",
+          "size": 4,
+          "file_offset": 1587684
+        }
+      ],
+      "exact_string_markers": [
+        "bambu_mqtt",
+        "bambu_mqtt_info",
+        "wifi_info",
+        "mqtt_task",
+        "ota_fw",
+        "ota_img",
+        "ota_unknown",
+        "gcode_state",
+        "print_error",
+        "sequence_id",
+        "pushall"
+      ],
+      "gzip_header_candidates": 1
+    },
+    {
+      "repository": "bigtreetech/K-Touch",
+      "path": "v1.0.0/K-Touch_v1.0.0_firmware.bin",
+      "git_blob": "4578c2fb16424a0e2739f51d72e3a3b7e7f7c534",
+      "size": 1992512,
+      "sha256": "6dc6f8e0e5d7fb18497e00678188209ad389e8e7b84a1e101e3917345da232c8",
+      "chip_id": 9,
+      "idf": "v5.1.1-dirty",
+      "project": "K-Touch_B1_0_0_Beta.bin",
+      "build_date": "Jul 19 2024",
+      "app_descriptor_magic": true,
+      "xor_pass": true,
+      "embedded_digest_matches": true,
+      "strict_end_pass": true,
+      "bytes_after_digest": 0,
+      "segments": [
+        {
+          "address": "0x3c120020",
+          "size": 751748,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3fc9d000",
+          "size": 27852,
+          "file_offset": 751788
+        },
+        {
+          "address": "0x40378000",
+          "size": 6808,
+          "file_offset": 779648
+        },
+        {
+          "address": "0x42000020",
+          "size": 1126820,
+          "file_offset": 786464
+        },
+        {
+          "address": "0x40379a98",
+          "size": 79176,
+          "file_offset": 1913292
+        }
+      ],
+      "exact_string_markers": [
+        "wifi_init",
+        "wifi_netif"
+      ],
+      "gzip_header_candidates": 2
+    },
+    {
+      "repository": "bigtreetech/K-Touch",
+      "path": "v1.0.1/K-Touch_v1.0.1_firmware.bin",
+      "git_blob": "9e3cbdc78178509b5874a58f84c993e3bdf39a6d",
+      "size": 2070096,
+      "sha256": "11a0a9fd4f336e0e3a8c8b9c2474ceab5a2ecc939898a70df50d5d0471d88881",
+      "chip_id": 9,
+      "idf": "v5.1.1-dirty",
+      "project": "K-Touch_V1_0_1_Beta3.bin",
+      "build_date": "Sep 10 2024",
+      "app_descriptor_magic": true,
+      "xor_pass": true,
+      "embedded_digest_matches": true,
+      "strict_end_pass": true,
+      "bytes_after_digest": 0,
+      "segments": [
+        {
+          "address": "0x3c130020",
+          "size": 765452,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3fc9d100",
+          "size": 20964,
+          "file_offset": 765492
+        },
+        {
+          "address": "0x42000020",
+          "size": 1189888,
+          "file_offset": 786464
+        },
+        {
+          "address": "0x3fca22e4",
+          "size": 7656,
+          "file_offset": 1976360
+        },
+        {
+          "address": "0x40378000",
+          "size": 86028,
+          "file_offset": 1984024
+        }
+      ],
+      "exact_string_markers": [
+        "wifi_init",
+        "wifi_netif"
+      ],
+      "gzip_header_candidates": 2
+    },
+    {
+      "repository": "bigtreetech/K-Touch",
+      "path": "v1.0.1.1/K-Touch_v1.0.1.1_firmware.bin",
+      "git_blob": "96738bee9fcdeaf25de04e15769ebd6610b29c04",
+      "size": 2068288,
+      "sha256": "2d96d6b9027488b6eeeda665edfc40b153d814a2ea62578f753867bffe359bee",
+      "chip_id": 9,
+      "idf": "v5.1.1-dirty",
+      "project": "K-Touch_V1_0_1_1.bin",
+      "build_date": "Sep 26 2024",
+      "app_descriptor_magic": true,
+      "xor_pass": true,
+      "embedded_digest_matches": true,
+      "strict_end_pass": true,
+      "bytes_after_digest": 0,
+      "segments": [
+        {
+          "address": "0x3c130020",
+          "size": 765548,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3fc9d100",
+          "size": 20868,
+          "file_offset": 765588
+        },
+        {
+          "address": "0x42000020",
+          "size": 1187980,
+          "file_offset": 786464
+        },
+        {
+          "address": "0x3fca2284",
+          "size": 7752,
+          "file_offset": 1974452
+        },
+        {
+          "address": "0x40378000",
+          "size": 86028,
+          "file_offset": 1982212
+        }
+      ],
+      "exact_string_markers": [
+        "wifi_init",
+        "wifi_netif"
+      ],
+      "gzip_header_candidates": 2
+    },
+    {
+      "repository": "bigtreetech/K-Touch",
+      "path": "v1.1.0/K-Touch_v1.1.0_firmware.bin",
+      "git_blob": "0b0ba6cd22e700be2c0a97ae9ff51773687f1824",
+      "size": 2251584,
+      "sha256": "f22453852779a93c0d03722457502378d38d50fdcdc365f98be97d0737594032",
+      "chip_id": 9,
+      "idf": "v5.1.1-dirty",
+      "project": "K-Touch_V1_1_0_Beta1.bin",
+      "build_date": "Nov 11 2024",
+      "app_descriptor_magic": true,
+      "xor_pass": true,
+      "embedded_digest_matches": true,
+      "strict_end_pass": true,
+      "bytes_after_digest": 0,
+      "segments": [
+        {
+          "address": "0x3c140020",
+          "size": 868852,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3fc9d100",
+          "size": 28636,
+          "file_offset": 868892
+        },
+        {
+          "address": "0x40378000",
+          "size": 19992,
+          "file_offset": 897536
+        },
+        {
+          "address": "0x42000020",
+          "size": 1267924,
+          "file_offset": 917536
+        },
+        {
+          "address": "0x4037ce18",
+          "size": 66068,
+          "file_offset": 2185468
+        }
+      ],
+      "exact_string_markers": [
+        "wifi_init",
+        "wifi_netif"
+      ],
+      "gzip_header_candidates": 2
+    }
+  ]
+}
