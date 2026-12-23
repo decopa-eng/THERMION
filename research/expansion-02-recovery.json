@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "scope": "Read-only aligned scan of two merged recovery files and exact comparison to three official application images. XOR verified for detected ESP image candidates, not signatures or physical flash contents. No vendor byte streams retained.",
+  "results": [
+    {
+      "repository": "bigtreetech/Panda_Bamboo_Feeder",
+      "path": "recovery_tool/flash/panda_bamboo_feeder_flash.bin",
+      "git_blob": "6731660b909236ad155340ebf3625757fb7658ed",
+      "size": 1653264,
+      "images": [
+        {
+          "offset": 0,
+          "chip": 9,
+          "segments": [
+            [
+              1070475280,
+              6256
+            ],
+            [
+              1077708544,
+              4
+            ],
+            [
+              1077708548,
+              3128
+            ],
+            [
+              1077720832,
+              11984
+            ]
+          ],
+          "checksum_pass": true,
+          "hash_flag": true,
+          "image_length": 21472,
+          "app_desc": false
+        },
+        {
+          "offset": 65536,
+          "chip": 9,
+          "segments": [
+            [
+              1007747104,
+              377768
+            ],
+            [
+              1070194688,
+              15432
+            ],
+            [
+              1107296288,
+              1083584
+            ],
+            [
+              1070210120,
+              4552
+            ],
+            [
+              1077362688,
+              106276
+            ],
+            [
+              1611653120,
+              4
+            ]
+          ],
+          "checksum_pass": true,
+          "hash_flag": true,
+          "image_length": 1587728,
+          "app_desc": true
+        }
+      ],
+      "tables": [
+        {
+          "offset": 32768,
+          "parts": [
+            {
+              "type": 1,
+              "subtype": 2,
+              "offset": 36864,
+              "size": 20480,
+              "name": "nvs"
+            },
+            {
+              "type": 1,
+              "subtype": 0,
+              "offset": 57344,
+              "size": 8192,
+              "name": "otadata"
+            },
+            {
+              "type": 0,
+              "subtype": 16,
+              "offset": 65536,
+              "size": 4718592,
+              "name": "app0"
+            },
+            {
+              "type": 0,
+              "subtype": 17,
+              "offset": 4784128,
+              "size": 4718592,
+              "name": "app1"
+            },
+            {
+              "type": 1,
+              "subtype": 130,
+              "offset": 9502720,
+              "size": 7208960,
+              "name": "spiffs"
+            },
+            {
+              "type": 1,
+              "subtype": 3,
+              "offset": 16711680,
+              "size": 65536,
+              "name": "coredump"
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "standalone": "Firmware/01.00.00.01/panda_bambu_feeder-01.00.00.01.bin",
+          "bytes_compared": 1587728,
+          "equal_bytes": 1587728,
+          "exact_image_match": true,
+          "full_standalone_match": true
+        }
+      ]
+    },
+    {
+      "repository": "bigtreetech/PandaSensePro",
+      "path": "recovery_tool/flash/panda_sense_pro_recovery_flash.bin",
+      "git_blob": "c0e28ae0c7c0af57fb7f7a9d5eb506ccc07a4b4c",
+      "size": 1523536,
+      "images": [
+        {
+          "offset": 0,
+          "chip": 9,
+          "segments": [
+            [
+              1070475296,
+              428
+            ],
+            [
+              1077708544,
+              4
+            ],
+            [
+              1077708548,
+              2720
+            ],
+            [
+              1077720832,
+              10592
+            ]
+          ],
+          "checksum_pass": true,
+          "hash_flag": true,
+          "image_length": 13840,
+          "app_desc": false
+        },
+        {
+          "offset": 65536,
+          "chip": 9,
+          "segments": [
+            [
+              1007681568,
+              360892
+            ],
+            [
+              1070173184,
+              17964
+            ],
+            [
+              1077362688,
+              14336
+            ],
+            [
+              1107296288,
+              994120
+            ],
+            [
+              1077377024,
+              70588
+            ]
+          ],
+          "checksum_pass": true,
+          "hash_flag": true,
+          "image_length": 1458000,
+          "app_desc": true
+        }
+      ],
+      "tables": [
+        {
+          "offset": 32768,
+          "parts": [
+            {
+              "type": 1,
+              "subtype": 2,
+              "offset": 36864,
+              "size": 20480,
+              "name": "nvs"
+            },
+            {
+              "type": 1,
+              "subtype": 0,
+              "offset": 57344,
+              "size": 8192,
+              "name": "otadata"
+            },
+            {
+              "type": 0,
+              "subtype": 16,
+              "offset": 65536,
+              "size": 4718592,
+              "name": "app0"
+            },
+            {
+              "type": 0,
+              "subtype": 17,
+              "offset": 4784128,
+              "size": 4718592,
+              "name": "app1"
+            },
+            {
+              "type": 1,
+              "subtype": 131,
+              "offset": 9502720,
+              "size": 7208960,
+              "name": "storage"
+            },
+            {
+              "type": 1,
+              "subtype": 3,
+              "offset": 16711680,
+              "size": 65536,
+              "name": "coredump"
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "standalone": "Firmware/01.00.00.00/panda_sense_pro_01.00.00.00.bin",
+          "bytes_compared": 1458000,
+          "equal_bytes": 1458000,
+          "exact_image_match": true,
+          "full_standalone_match": false
+        },
+        {
+          "standalone": "Firmware/01.01.00.03/pandasensepro_01.01.00.03.bin",
+          "bytes_compared": 1458000,
+          "equal_bytes": 82996,
+          "exact_image_match": false,
+          "full_standalone_match": false
+        }
+      ]
+    }
+  ]
+}
