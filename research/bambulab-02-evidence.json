@@ -1,0 +1,396 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "source": {
+    "repository": "bambulab/BambuStudio",
+    "ref": "9d78c04efd9d0bb9354c1b7ee547a291c5d9f50e"
+  },
+  "scope": "Observed desktop source/configuration facts, not tested printer capabilities. Model names from repository records, not market availability. Null means absent, not false. Version records counted; only base flags and selected top-level overrides screened, no claim of fully resolved per-firmware capabilities.",
+  "models": [
+    {
+      "id": "BL-P001",
+      "name": "X1 Carbon",
+      "blob": "2d41839ef3925326e4950fdde3b30756e6474730",
+      "path": "resources/printers/BL-P001.json",
+      "version_records": 6,
+      "base_key": "00.00.00.00",
+      "flags": {
+        "chamber": true,
+        "display": null,
+        "edit": false,
+        "chamber_fan": true,
+        "aux_fan": true
+      },
+      "display_inferred": true
+    },
+    {
+      "id": "BL-P002",
+      "name": "X1",
+      "blob": "8db38e0369cf2e4cdc36c359ebeec7b9b91077c7",
+      "path": "resources/printers/BL-P002.json",
+      "version_records": 6,
+      "base_key": "00.00.00.00",
+      "flags": {
+        "chamber": true,
+        "display": null,
+        "edit": false,
+        "chamber_fan": true,
+        "aux_fan": true
+      },
+      "display_inferred": true
+    },
+    {
+      "id": "C11",
+      "name": "P1P",
+      "blob": "a571a254dcffb2b4532befe3af7df98acad24a15",
+      "path": "resources/printers/C11.json",
+      "version_records": 7,
+      "base_key": "00.00.00.00",
+      "flags": {
+        "chamber": false,
+        "display": null,
+        "edit": false,
+        "chamber_fan": true,
+        "aux_fan": true
+      },
+      "display_inferred": false
+    },
+    {
+      "id": "C12",
+      "name": "P1S",
+      "blob": "164e49d73f7a1623ec0a0a32f26544e8fee93b1a",
+      "path": "resources/printers/C12.json",
+      "version_records": 5,
+      "base_key": "00.00.00.00",
+      "flags": {
+        "chamber": true,
+        "display": false,
+        "edit": false,
+        "chamber_fan": true,
+        "aux_fan": true
+      },
+      "display_inferred": false
+    },
+    {
+      "id": "C13",
+      "name": "X1E",
+      "blob": "592ae59fb59a49d7cf612e0c8c8e6670ce45c343",
+      "path": "resources/printers/C13.json",
+      "version_records": 2,
+      "base_key": "00.00.00.00",
+      "flags": {
+        "chamber": true,
+        "display": null,
+        "edit": true,
+        "chamber_fan": true,
+        "aux_fan": true
+      },
+      "display_inferred": true
+    },
+    {
+      "id": "N1",
+      "name": "A1 mini",
+      "blob": "1fbffd531c00253b237f10021aca82cc8ce49b54",
+      "path": "resources/printers/N1.json",
+      "version_records": 2,
+      "base_key": "00.00.00.00",
+      "flags": {
+        "chamber": false,
+        "display": null,
+        "edit": false,
+        "chamber_fan": false,
+        "aux_fan": false
+      },
+      "display_inferred": false
+    },
+    {
+      "id": "N10",
+      "name": "H3C",
+      "blob": "379d11677df169a22aa59e83e0aca13212b872c9",
+      "path": "resources/printers/N10.json",
+      "version_records": 1,
+      "base_key": "00.00.00.00",
+      "flags": {
+        "chamber": true,
+        "display": null,
+        "edit": true,
+        "chamber_fan": true,
+        "aux_fan": true
+      },
+      "display_inferred": true
+    },
+    {
+      "id": "N11",
+      "name": "P3C",
+      "blob": "d2bb3360c216877e068dd64c4cdfe93ecd12400a",
+      "path": "resources/printers/N11.json",
+      "version_records": 1,
+      "base_key": "00.00.00.00",
+      "flags": {
+        "chamber": true,
+        "display": null,
+        "edit": false,
+        "chamber_fan": true,
+        "aux_fan": true
+      },
+      "display_inferred": true
+    },
+    {
+      "id": "N2S",
+      "name": "A1",
+      "blob": "ea3613f1d7fa2c4958f55b8dacce238a5a5641ee",
+      "path": "resources/printers/N2S.json",
+      "version_records": 2,
+      "base_key": "00.00.00.00",
+      "flags": {
+        "chamber": false,
+        "display": null,
+        "edit": false,
+        "chamber_fan": false,
+        "aux_fan": false
+      },
+      "display_inferred": false
+    },
+    {
+      "id": "N6",
+      "name": "X2D",
+      "blob": "6f93d81de930c06fd49957e6bdcac3ceb7984799",
+      "path": "resources/printers/N6.json",
+      "version_records": 1,
+      "base_key": "00.00.00.00",
+      "flags": {
+        "chamber": true,
+        "display": null,
+        "edit": true,
+        "chamber_fan": true,
+        "aux_fan": true
+      },
+      "display_inferred": true
+    },
+    {
+      "id": "N7",
+      "name": "P2S",
+      "blob": "b61f8fb36341907f527fe13f71b00a0f041a302a",
+      "path": "resources/printers/N7.json",
+      "version_records": 1,
+      "base_key": "00.00.00.00",
+      "flags": {
+        "chamber": true,
+        "display": null,
+        "edit": false,
+        "chamber_fan": true,
+        "aux_fan": true
+      },
+      "display_inferred": true
+    },
+    {
+      "id": "N8",
+      "name": "N8",
+      "blob": "f1e7a5c32df000642a1646a55bf3abbae66d44fa",
+      "path": "resources/printers/N8.json",
+      "version_records": 1,
+      "base_key": "00.00.00.00",
+      "flags": {
+        "chamber": null,
+        "display": null,
+        "edit": null,
+        "chamber_fan": null,
+        "aux_fan": null
+      },
+      "display_inferred": null
+    },
+    {
+      "id": "N9",
+      "name": "A2L",
+      "blob": "ff2a16dfb687cb9db3b0dca06f53e628d1fafd20",
+      "path": "resources/printers/N9.json",
+      "version_records": 2,
+      "base_key": "00.00.00.00",
+      "flags": {
+        "chamber": false,
+        "display": null,
+        "edit": false,
+        "chamber_fan": false,
+        "aux_fan": false
+      },
+      "display_inferred": false
+    },
+    {
+      "id": "O1C",
+      "name": "H2C",
+      "blob": "db9f1750314a04fd5ad5621f6687ae595a544b83",
+      "path": "resources/printers/O1C.json",
+      "version_records": 1,
+      "base_key": "00.00.00.00",
+      "flags": {
+        "chamber": true,
+        "display": null,
+        "edit": true,
+        "chamber_fan": true,
+        "aux_fan": true
+      },
+      "display_inferred": true
+    },
+    {
+      "id": "O1C2",
+      "name": "H2C",
+      "blob": "9959f327cfcb00ad51f24727a05dc30cf3a429ac",
+      "path": "resources/printers/O1C2.json",
+      "version_records": 1,
+      "base_key": "00.00.00.00",
+      "flags": {
+        "chamber": true,
+        "display": null,
+        "edit": true,
+        "chamber_fan": true,
+        "aux_fan": true
+      },
+      "display_inferred": true
+    },
+    {
+      "id": "O1D",
+      "name": "H2D",
+      "blob": "52eda20c7e1e11d678e9d986fda5c6fcf9ddae78",
+      "path": "resources/printers/O1D.json",
+      "version_records": 1,
+      "base_key": "00.00.00.00",
+      "flags": {
+        "chamber": true,
+        "display": null,
+        "edit": true,
+        "chamber_fan": true,
+        "aux_fan": true
+      },
+      "display_inferred": true
+    },
+    {
+      "id": "O1E",
+      "name": "H2D Pro",
+      "blob": "3e7e43a7e16305ee95666d26982e7ce12873ddc5",
+      "path": "resources/printers/O1E.json",
+      "version_records": 1,
+      "base_key": "00.00.00.00",
+      "flags": {
+        "chamber": true,
+        "display": null,
+        "edit": true,
+        "chamber_fan": true,
+        "aux_fan": true
+      },
+      "display_inferred": true
+    },
+    {
+      "id": "O1S",
+      "name": "H2S",
+      "blob": "789f4958ec9757c52cb9c093fa84b602dd0fd13f",
+      "path": "resources/printers/O1S.json",
+      "version_records": 1,
+      "base_key": "00.00.00.00",
+      "flags": {
+        "chamber": true,
+        "display": null,
+        "edit": true,
+        "chamber_fan": true,
+        "aux_fan": true
+      },
+      "display_inferred": true
+    }
+  ],
+  "legacy_comparison": {
+    "path": "src/slic3r/GUI/DeviceManager.cpp",
+    "tags": [
+      {
+        "ref": "v01.10.02.64",
+        "blob": "6bb21203031b8afc5b12b68ca9db24f88f14edfb",
+        "lines": 6302
+      },
+      {
+        "ref": "v02.00.00.95",
+        "blob": "fae151ca41fe6027e0611fb920ffa4a200933a2f",
+        "lines": 7865
+      }
+    ],
+    "exact_quoted_markers_in_both": [
+      "chamber_temper",
+      "ctt",
+      "gcode_state",
+      "push_status",
+      "mc_remaining_time",
+      "nozzle_temper",
+      "bed_temper",
+      "cooling_fan_speed",
+      "heatbreak_fan_speed",
+      "big_fan1_speed",
+      "big_fan2_speed"
+    ],
+    "limitation": "Presence only, not complete semantic equivalence. Tag-list API blocked. Did not access private networking plugin."
+  },
+  "source_files": [
+    {
+      "path": "src/slic3r/GUI/DeviceCore/DevBed.cpp",
+      "blob": "09fd55315915e7f46d515d59b5dddc78137fb0f6",
+      "lines": "6-22",
+      "observation": "Legacy separate numeric values; packed bed_temp uses two 16-bit halves."
+    },
+    {
+      "path": "src/slic3r/GUI/DeviceCore/DevExtruderSystem.cpp",
+      "blob": "bbcd79e6cb3a5c50fd291fa57018d1ae9eeb6fb0",
+      "lines": "319-333,408-459",
+      "observation": "Legacy nozzle fields; V2 extruder IDs, state bitfields and separate packed temp per extruder."
+    },
+    {
+      "path": "src/slic3r/GUI/DeviceCore/DevFan.cpp",
+      "blob": "94cfffc64263a3d2649c28486dce75169b42bb00",
+      "lines": "128-232",
+      "observation": "Packed fan_gear three bytes; legacy decimal string gear conversion; heatbreak separate; newer airduct array with part ID, type, function, state and range."
+    },
+    {
+      "path": "src/slic3r/GUI/DeviceCore/DevStatus.h",
+      "blob": "45f76d22399a5385149b4b8d9675bef877aaebd4",
+      "lines": "10-24,33-40",
+      "observation": "12 job states 0 through 11; optional for older firmware."
+    },
+    {
+      "path": "src/slic3r/GUI/DeviceCore/DevStatus.cpp",
+      "blob": "0175ca733cc4b0a497d40f733bfe8a7db225aa2a",
+      "lines": "7-21",
+      "observation": "Reads job.job_state; desktop maps Finishing to Finish."
+    },
+    {
+      "path": "src/slic3r/GUI/DeviceManager.cpp",
+      "blob": "1bfb1df65c32d62b917d86f9dabd8608d0e66594",
+      "lines": "2485-2524,3418-3419,3523-3550",
+      "observation": "Legacy printing group PAUSE/RUNNING/SLICING/PREPARE; FINISH/FAILED both finished; calls bed/chamber/extruder/fan parsers."
+    },
+    {
+      "path": "src/slic3r/GUI/DeviceCore/DevHMS.cpp",
+      "blob": "b7264c02fef99c305da33e74dd9a07e93748e514",
+      "lines": "8-27,43-68",
+      "observation": "attr four bytes, code upper 16 severity and lower 16 message; list is replaced when parsed."
+    },
+    {
+      "path": "src/slic3r/GUI/DeviceCore/DevHMS.h",
+      "blob": "d3f40574ca3e31dc73a12bf935777d443d656f84",
+      "lines": "30-38",
+      "observation": "Severity enum unknown/fatal/serious/common/info."
+    },
+    {
+      "path": "src/slic3r/GUI/DeviceCore/DevConfig.cpp",
+      "blob": "f40fab46fa287c80bab7b70fe2f7cd172c6966d0",
+      "lines": "11-47",
+      "observation": "Display capability defaults to chamber if override absent, explicit false retained; independent edit capability."
+    },
+    {
+      "path": "src/slic3r/GUI/DeviceCore/DevDryer.cpp",
+      "blob": "38157987c8debded9a0d2e953d1030b729a47d5d",
+      "lines": "75-99",
+      "observation": "Dryer temp/humidity/duration, state and forbid_reason; not external Breath heater settings."
+    },
+    {
+      "path": "src/slic3r/GUI/DeviceCore/DevChamber.cpp",
+      "blob": "393f086942e612cfd9872b2f1b8c82f3aaa5530f",
+      "lines": "22-46",
+      "observation": "Separate and packed chamber data; previous stage."
+    }
+  ]
+}

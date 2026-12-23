@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "scope": "Synthetic bit-pattern decoding and context classification only. No commands, hardware, safe temperature validation, actual parser conformance or physical limits.",
+  "total": 61,
+  "passed": 61,
+  "cases": [
+    {
+      "name": "packed16_0",
+      "pass": true
+    },
+    {
+      "name": "packed16_25",
+      "pass": true
+    },
+    {
+      "name": "packed16_1179700",
+      "pass": true
+    },
+    {
+      "name": "packed16_-2147418087",
+      "pass": true
+    },
+    {
+      "name": "packed16_4294967295",
+      "pass": true
+    },
+    {
+      "name": "packed_invalid_null",
+      "pass": true
+    },
+    {
+      "name": "packed_invalid_25",
+      "pass": true
+    },
+    {
+      "name": "packed_invalid_1.5",
+      "pass": true
+    },
+    {
+      "name": "packed_invalid_-2147483649",
+      "pass": true
+    },
+    {
+      "name": "packed_invalid_4294967296",
+      "pass": true
+    },
+    {
+      "name": "packed_invalid_NaN",
+      "pass": true
+    },
+    {
+      "name": "fan_bytes_0",
+      "pass": true
+    },
+    {
+      "name": "fan_bytes_66051",
+      "pass": true
+    },
+    {
+      "name": "fan_bytes_2717843584",
+      "pass": true
+    },
+    {
+      "name": "fan_bytes_4294967295",
+      "pass": true
+    },
+    {
+      "name": "fan_invalid_-1",
+      "pass": true
+    },
+    {
+      "name": "fan_invalid_1.5",
+      "pass": true
+    },
+    {
+      "name": "fan_invalid_255",
+      "pass": true
+    },
+    {
+      "name": "fan_invalid_null",
+      "pass": true
+    },
+    {
+      "name": "fan_invalid_4294967296",
+      "pass": true
+    },
+    {
+      "name": "job_state_0",
+      "pass": true
+    },
+    {
+      "name": "job_state_1",
+      "pass": true
+    },
+    {
+      "name": "job_state_2",
+      "pass": true
+    },
+    {
+      "name": "job_state_3",
+      "pass": true
+    },
+    {
+      "name": "job_state_4",
+      "pass": true
+    },
+    {
+      "name": "job_state_5",
+      "pass": true
+    },
+    {
+      "name": "job_state_6",
+      "pass": true
+    },
+    {
+      "name": "job_state_7",
+      "pass": true
+    },
+    {
+      "name": "job_state_8",
+      "pass": true
+    },
+    {
+      "name": "job_state_9",
+      "pass": true
+    },
+    {
+      "name": "job_state_10",
+      "pass": true
+    },
+    {
+      "name": "job_state_11",
+      "pass": true
+    },
+    {
+      "name": "unknown_job_-1",
+      "pass": true
+    },
+    {
+      "name": "unknown_job_12",
+      "pass": true
+    },
+    {
+      "name": "unknown_job_4",
+      "pass": true
+    },
+    {
+      "name": "unknown_job_null",
+      "pass": true
+    },
+    {
+      "name": "unknown_job_4.5",
+      "pass": true
+    },
+    {
+      "name": "legacy_running",
+      "pass": true
+    },
+    {
+      "name": "numeric_only",
+      "pass": true
+    },
+    {
+      "name": "agreement",
+      "pass": true
+    },
+    {
+      "name": "disagreement",
+      "pass": true
+    },
+    {
+      "name": "finishing_distinct",
+      "pass": true
+    },
+    {
+      "name": "unknown_not_idle",
+      "pass": true
+    },
+    {
+      "name": "missing_not_idle",
+      "pass": true
+    },
+    {
+      "name": "hms_severity_0",
+      "pass": true
+    },
+    {
+      "name": "hms_severity_1",
+      "pass": true
+    },
+    {
+      "name": "hms_severity_2",
+      "pass": true
+    },
+    {
+      "name": "hms_severity_3",
+      "pass": true
+    },
+    {
+      "name": "hms_severity_4",
+      "pass": true
+    },
+    {
+      "name": "hms_subfields",
+      "pass": true
+    },
+    {
+      "name": "hms_future_severity",
+      "pass": true
+    },
+    {
+      "name": "hms_invalid_-1",
+      "pass": true
+    },
+    {
+      "name": "hms_invalid_null",
+      "pass": true
+    },
+    {
+      "name": "hms_invalid_1",
+      "pass": true
+    },
+    {
+      "name": "hms_invalid_4294967296",
+      "pass": true
+    },
+    {
+      "name": "model_count",
+      "pass": true
+    },
+    {
+      "name": "x1c_monitor_not_edit",
+      "pass": true
+    },
+    {
+      "name": "p1s_explicit_display_false",
+      "pass": true
+    },
+    {
+      "name": "p1p_fan_not_chamber",
+      "pass": true
+    },
+    {
+      "name": "x1e_edit",
+      "pass": true
+    },
+    {
+      "name": "unknown_model_flags_not_false",
+      "pass": true
+    }
+  ]
+}
