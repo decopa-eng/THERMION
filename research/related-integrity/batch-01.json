@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "manifest_commit": "51fa9a0e9e23e4793e82fd3e58ac86c63a49537c",
+  "batch": 1,
+  "sha256_abc_selftest": true,
+  "results": [
+    {
+      "repository": "bigtreetech/PandaTouch",
+      "path": "Firmware/1.0.1/panda_touch-v1.0.1.bin",
+      "git_blob": "f067bc958cab3cb83c3556a7143e94eee14e2211",
+      "size": 4185552,
+      "sha256": "463c93993ddc6921a755b144fbf4ac5cb960b996333213068e34b286b116233f",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/PandaTouch",
+      "path": "Firmware/1.0.2/panda_touch-v1.0.2.bin",
+      "git_blob": "58d0069f73ba0fbebf699754847c2980c94d1ed2",
+      "size": 2614608,
+      "sha256": "ea10337ca64c4116e846fac4cd43d19022f0f03277bf275aaff2e519cfacaf5b",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/PandaTouch",
+      "path": "Firmware/1.0.4.1/panda_touch-v1.0.4.1.bin",
+      "git_blob": "8961514b46cb7089da1fdd19ce9254c40655f3b4",
+      "size": 1851648,
+      "sha256": "1472deeca230a7ab3d8de6bb98910deecfa6e2dbec8a2f70d1cd2f9c87320bba",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/PandaTouch",
+      "path": "Firmware/1.0.5.1/panda_touch-v1.0.5.1.bin",
+      "git_blob": "df1ba0a7d76343286fce8248e7636e0b2b1bced1",
+      "size": 2118768,
+      "sha256": "2d97bf820cfd5ddde9e00f23c15bd847d494e8872381220ea08ddd6a92e963b0",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/PandaTouch",
+      "path": "Firmware/1.0.6.3/panda_touch-v1.0.6.3.bin",
+      "git_blob": "453979f7416d9ac572331b6f9494c30a19000dce",
+      "size": 2078320,
+      "sha256": "1cc8a13993ccd412ae0778da0fec3c6e9abcf35dba313f589ae32fa036af8c50",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/PandaTouch",
+      "path": "Firmware/1.0.7.1/panda_touch-v1.0.7.1.bin",
+      "git_blob": "51fce44c07ccbd985be3dc539cc802492ce205db",
+      "size": 2169216,
+      "sha256": "152635ea2ce653426634aac141855965df64437243b6da405863468c03272228",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/PandaTouch",
+      "path": "Firmware/1.0.7.2/panda_touch-v1.0.7.2.bin",
+      "git_blob": "3746c65eb1875466087947c8f0a238c306af51a7",
+      "size": 2173504,
+      "sha256": "e6d8df6ac589e348f29ca2ce087f729f7d876ca78a9bea78da25c8b5f78f4916",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/PandaTouch",
+      "path": "Firmware/1.0.7.3/panda_touch-v1.0.7.3.bin",
+      "git_blob": "630a1a03a229107f142584efa74d149b3a757ab9",
+      "size": 2173152,
+      "sha256": "ea0cab9ba2d8e34f26780c557b6763269ed1f376a53270e6c46c0d21c1bacc4c",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    }
+  ]
+}
