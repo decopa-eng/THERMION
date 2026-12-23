@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "manifest_commit": "51fa9a0e9e23e4793e82fd3e58ac86c63a49537c",
+  "batch": 3,
+  "sha256_abc_selftest": true,
+  "results": [
+    {
+      "repository": "bigtreetech/PandaPWR",
+      "path": "Firmware/1.0.0.1/panda_pwr-v1.0.0.1.bin",
+      "git_blob": "3d3fc5bb5cfe0c112f969119d015ec7cc9a97372",
+      "size": 795056,
+      "sha256": "0244421e663c5fc0c8251cc2b87692bf366ae99db6e78102baf6a3aa669801ec",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/PandaPWR",
+      "path": "Beta/panda_pwr-v1.0.1_beta1.bin",
+      "git_blob": "ea1513888f02eb467a96454797a0ebc48a079c77",
+      "size": 795072,
+      "sha256": "e3ac7ddb67f92e0d1b52da8866c77ca60bef937108ede477a88ea93f3c0b3f84",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/PandaPWR",
+      "path": "pwr_mqtt_broker/01.00.02.05/panda_pwr_01.00.02.05.bin",
+      "git_blob": "7e1fea8ab62b4598140202215e45fd1b44b5a2e9",
+      "size": 750800,
+      "sha256": "b9121ee10e73c5eb99aba0ed9deec402adf1499c109225dfe654df03f2f9a1d5",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/PandaBifrost",
+      "path": "Firmware/01.00.00.00/panda_bifrost_01.00.00.00.bin",
+      "git_blob": "0b90929dcfa9901d83dfc9a0d082ab44541109de",
+      "size": 1030016,
+      "sha256": "1361f334923479c78150f62ba90fe0337f1155d5cf12f181bec88b9b727d1d4e",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/PandaSensePro",
+      "path": "Firmware/01.00.00.00/panda_sense_pro_01.00.00.00.bin",
+      "git_blob": "4604b9ee8f984c088532dd4810f9fcb8463dfef8",
+      "size": 1463840,
+      "sha256": "e1fc395ba0475073042e40891f20d6d9bf1fc297c75e29480bf157cbe826cb88",
+      "xor_pass": true,
+      "embedded_sha256_pass": false
+    },
+    {
+      "repository": "bigtreetech/PandaSensePro",
+      "path": "Firmware/01.01.00.03/pandasensepro_01.01.00.03.bin",
+      "git_blob": "8fe1b78e7e9816278eec11d667f0dfbe58631efa",
+      "size": 1464480,
+      "sha256": "699759f5601d5f85956fa91cc5abd602a66269d301bf2bf86e0157e29e988bec",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/PandaRGBController",
+      "path": "Firmware/v1.0.0/panda_rgb_controller_v1.0.0.bin",
+      "git_blob": "89669d6bd88a30e2effc0d52d2a726a68c13a842",
+      "size": 1133120,
+      "sha256": "b265e4c87433831ea8f259fec40b0e60cb4f5504af0619198bc554c65184a4a2",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/PandaRGBController",
+      "path": "Firmware/v1.0.1/panda_rgb_controller_v1.0.1.bin",
+      "git_blob": "f9085cc35694198d65b355062303d84b7c95dbc4",
+      "size": 1136832,
+      "sha256": "c12b74cd9541d95c8744d9f8169e84d7865bab40f16be56929bc860df920536f",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    }
+  ]
+}
