@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Actual pinned primary BIN streams reread via GitHub; file-header and partition-candidate scan; bounded local RV32IMC decode, call and string anchors; public SDK ROM reference. No runtime execution.",
+  "images": [
+    {
+      "version": "1.0.1",
+      "git_blob": "1aa0d3695f1dad183c419ae0d4caf741839779de",
+      "bytes": 1123136,
+      "image_magic": 233,
+      "app_descriptor_magic": "0xabcd5432",
+      "secure_version": 0,
+      "hash_appended": 1,
+      "segment_end": 1123088,
+      "checksum_aligned_end": 1123104,
+      "trailer_bytes": 32,
+      "partition_table_candidates": 0,
+      "partition_scan": "32-byte aligned adjacent 0x50aa entries with nonzero 4-KiB aligned sizes/offsets and end <= 16 MiB; not exhaustive"
+    },
+    {
+      "version": "1.0.2",
+      "git_blob": "fec40a7036563b4271f36333750a12d5d87a779e",
+      "bytes": 1122560,
+      "image_magic": 233,
+      "app_descriptor_magic": "0xabcd5432",
+      "secure_version": 0,
+      "hash_appended": 1,
+      "segment_end": 1122512,
+      "checksum_aligned_end": 1122528,
+      "trailer_bytes": 32,
+      "partition_table_candidates": 0,
+      "partition_scan": "32-byte aligned adjacent 0x50aa entries with nonzero 4-KiB aligned sizes/offsets and end <= 16 MiB; not exhaustive"
+    },
+    {
+      "version": "1.0.3",
+      "git_blob": "7ecca878477126bdd4df0bdb240928211c3ef189",
+      "bytes": 1318176,
+      "image_magic": 233,
+      "app_descriptor_magic": "0xabcd5432",
+      "secure_version": 0,
+      "hash_appended": 1,
+      "segment_end": 1318132,
+      "checksum_aligned_end": 1318144,
+      "trailer_bytes": 32,
+      "partition_table_candidates": 0,
+      "partition_scan": "32-byte aligned adjacent 0x50aa entries with nonzero 4-KiB aligned sizes/offsets and end <= 16 MiB; not exhaustive"
+    },
+    {
+      "version": "1.0.4",
+      "git_blob": "1e4afa90264f64227feebbdbf78a55e99cbde610",
+      "bytes": 1347680,
+      "image_magic": 233,
+      "app_descriptor_magic": "0xabcd5432",
+      "secure_version": 0,
+      "hash_appended": 1,
+      "segment_end": 1347632,
+      "checksum_aligned_end": 1347648,
+      "trailer_bytes": 32,
+      "partition_table_candidates": 0,
+      "partition_scan": "32-byte aligned adjacent 0x50aa entries with nonzero 4-KiB aligned sizes/offsets and end <= 16 MiB; not exhaustive"
+    },
+    {
+      "version": "1.0.5",
+      "git_blob": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+      "bytes": 1176464,
+      "image_magic": 233,
+      "app_descriptor_magic": "0xabcd5432",
+      "secure_version": 0,
+      "hash_appended": 1,
+      "segment_end": 1176416,
+      "checksum_aligned_end": 1176432,
+      "trailer_bytes": 32,
+      "partition_table_candidates": 0,
+      "partition_scan": "32-byte aligned adjacent 0x50aa entries with nonzero 4-KiB aligned sizes/offsets and end <= 16 MiB; not exhaustive"
+    },
+    {
+      "version": "04.00.00.02",
+      "git_blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+      "bytes": 1233184,
+      "image_magic": 233,
+      "app_descriptor_magic": "0xabcd5432",
+      "secure_version": 0,
+      "hash_appended": 1,
+      "segment_end": 1233148,
+      "checksum_aligned_end": 1233152,
+      "trailer_bytes": 32,
+      "partition_table_candidates": 0,
+      "partition_scan": "32-byte aligned adjacent 0x50aa entries with nonzero 4-KiB aligned sizes/offsets and end <= 16 MiB; not exhaustive"
+    }
+  ],
+  "ota04": {
+    "digest": {
+      "finish_candidate_call": "0x42010be8",
+      "finish_candidate": "0x42085056",
+      "comparison_branches": [
+        "0x42010c14",
+        "0x42010c24"
+      ],
+      "mismatch_label_ref": "0x42010ef8",
+      "mismatch_branch_target": "0x42010ee6",
+      "ota_end_candidate_call": "0x42010c4e",
+      "ota_end_candidate": "0x42048478",
+      "result_branch": "0x42010c54"
+    },
+    "flash": {
+      "write_call": "0x42010ad4",
+      "write_candidate": "0x420482fa",
+      "abort_call": "0x42010ff2",
+      "abort_candidate": "0x4204843c",
+      "abort_diagnostic_ref": "0x42011006",
+      "boot_select_call": "0x42011576",
+      "boot_select_candidate": "0x42048566",
+      "boot_select_result_branch": "0x4201157c",
+      "boot_select_diagnostic": "0x42011582",
+      "partition_capacity_diagnostic": "0x42011430"
+    },
+    "journal": {
+      "blob_bytes": 2288,
+      "base_ram": "0x3fc98a60",
+      "magic_numeric": "0x4f544131",
+      "magic_store": "0x4200fea6",
+      "version_field": 2,
+      "version_store": "0x4200feb4",
+      "crc_target": "0x40000628",
+      "crc_call": "0x4200feba",
+      "crc_initial_arg": 0,
+      "crc_input_bytes": 2280,
+      "crc_store_offset": 2280,
+      "crc_store": "0x4200fec2",
+      "write_call": "0x4200fed8",
+      "read_call": "0x42011b6e",
+      "loop_span": 2272,
+      "stride": 568,
+      "loop_count": 4,
+      "loop_end_constant": "0x42011b96",
+      "state_byte_relative_to_iteration_base": 564,
+      "state_load": "0x42011baa",
+      "state_upper_bound": 7,
+      "state_branch": "0x42011bb2",
+      "stride_instruction": "0x42011bd0",
+      "loop_branch": "0x42011bd4",
+      "sequence_record_bytes": 8,
+      "sequence_read": "0x42011c20",
+      "sequence_word_updates": [
+        "0x42012318",
+        "0x4201231a"
+      ],
+      "sequence_comparison_candidates": [
+        "0x42011c52",
+        "0x42011c58",
+        "0x42011c5e"
+      ]
+    },
+    "recovery_labels": [
+      [
+        "download_interrupted",
+        "0x42011f8c"
+      ],
+      [
+        "preparation_interrupted",
+        "0x42011f9e"
+      ],
+      [
+        "installation_interrupted",
+        "0x42012052"
+      ],
+      [
+        "reboot_interrupted_or_rolled_back",
+        "0x4201205c"
+      ],
+      [
+        "boot_check_failed",
+        "0x42012334"
+      ]
+    ],
+    "admission_labels": [
+      [
+        "command_conflict",
+        "0x4201187e"
+      ],
+      [
+        "already_recorded",
+        "0x420118b2"
+      ],
+      [
+        "task_identity_conflict",
+        "0x42011954"
+      ],
+      [
+        "wrong_device",
+        "0x42011a3e"
+      ],
+      [
+        "invalid_or_expired_command",
+        "0x42011a52"
+      ],
+      [
+        "downgrade_not_allowed",
+        "0x42011a5c"
+      ],
+      [
+        "ota_history_full",
+        "0x42011a66"
+      ]
+    ],
+    "boot_diagnostics": {
+      "version_storage_elapsed": "0x42012368",
+      "mark_valid_error": "0x42012384",
+      "actual_mark_valid_call_resolved": false
+    },
+    "http_error_refs": [
+      [
+        "http_status_rejected",
+        "0x420108b6"
+      ],
+      [
+        "http_encoding_unsupported",
+        "0x42010da8"
+      ],
+      [
+        "http_access_denied",
+        "0x42010dbc"
+      ],
+      [
+        "http_not_found",
+        "0x42010dd0"
+      ],
+      [
+        "http_rate_limited",
+        "0x42010df0"
+      ],
+      [
+        "http_redirect_rejected",
+        "0x42010e0a"
+      ],
+      [
+        "size_mismatch",
+        "0x42010e32"
+      ]
+    ]
+  },
+  "limitations": [
+    "Standalone primary BINs do not establish actual bootloader, partition layout, otadata, secure boot or eFuse state.",
+    "Hash trailer presence checked, not recalculated this turn.",
+    "OTA API target names are local argument/error diagnostic inferences, not recovered ELF symbols.",
+    "Digest mismatch route is statically corroborated; authentication of expected hash, all control paths and signed manifest unverified.",
+    "Journal loop count four; exact semantic layout including all header/trailing bytes and CRC validation on read unresolved.",
+    "No physical device, update, recovery or fault injection. P0 gates remain open."
+  ]
+}

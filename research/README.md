@@ -31,3 +31,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Printer telemetry normalization](printer-telemetry-cross-version.md), [structured evidence](printer-telemetry-evidence.json): six Bambu tables, two state mappings, Moonraker request and detailed response normalization.
 
 - [Final targeted auxiliary source review](auxiliary-final.md), [pinned source evidence](auxiliary-final-evidence.json), [synthetic tests](auxiliary-final-tests.json), [offline model test](../tools/test_auxiliary_message_model.cjs). Recommend closure of broad auxiliary discovery; primary firmware and physical gates unchanged.
+- [Primary image and OTA integrity](ota-integrity-cross-version.md), [structured evidence](ota-integrity-evidence.json): six image boundaries, digest comparison, four-iteration journal CRC and recovery-path limits.
