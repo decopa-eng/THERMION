@@ -1,0 +1,868 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Bounded RV32IMC direct CFG walk. Calls are not descended; direct/conditional branches are followed only inside windows; indirect jumps stop. Not complete function or safety reachability proof.",
+  "images": [
+    {
+      "version": "1.0.1",
+      "path": "Firmware/1.0.1/panda_breath_v1.0.1.bin",
+      "git_blob": "1aa0d3695f1dad183c419ae0d4caf741839779de",
+      "table": {
+        "address": "0x3c0e6570",
+        "entries": 116,
+        "finite": true,
+        "strictly_decreasing": true,
+        "strictly_increasing": false,
+        "prefix_comparison_to_1_0_1": {
+          "bytes_compared": 464,
+          "identical_bytes": 464,
+          "equal": true
+        }
+      },
+      "temperature_task": {
+        "entry": "0x4200ba90",
+        "window_bytes": 512,
+        "instruction_starts": 12,
+        "decoded_bytes": 42,
+        "edge_candidates": 12,
+        "backward_edges": 1,
+        "kinds": {
+          "linear": 4,
+          "call": 6,
+          "indirect_call": 1,
+          "jump": 1
+        },
+        "outside_window_successors": [],
+        "overlapping_halfwords": 0,
+        "direct_call_sites": [
+          {
+            "pc": "0x4200ba94",
+            "target": "0x4200b526"
+          },
+          {
+            "pc": "0x4200ba98",
+            "target": "0x4200b582"
+          },
+          {
+            "pc": "0x4200ba9c",
+            "target": "0x4200b9a4"
+          },
+          {
+            "pc": "0x4200baa0",
+            "target": "0x4200b644"
+          },
+          {
+            "pc": "0x4200baa4",
+            "target": "0x4200b7c0"
+          },
+          {
+            "pc": "0x4200baa8",
+            "target": "0x4200ad38"
+          }
+        ],
+        "distinct_direct_targets": 6,
+        "known_delay_calls": [],
+        "complete_function_claim": false
+      },
+      "control_task_candidate": {
+        "entry": "0x4200bf50",
+        "window_bytes": 4096,
+        "instruction_starts": 116,
+        "decoded_bytes": 392,
+        "edge_candidates": 131,
+        "backward_edges": 12,
+        "kinds": {
+          "linear": 79,
+          "call": 12,
+          "jump": 9,
+          "branch": 15,
+          "indirect_call": 1
+        },
+        "outside_window_successors": [],
+        "overlapping_halfwords": 0,
+        "direct_call_sites": [
+          {
+            "pc": "0x4200bf5a",
+            "target": "0x4200bb1a"
+          },
+          {
+            "pc": "0x4200bf5e",
+            "target": "0x4200baba"
+          },
+          {
+            "pc": "0x4200bf62",
+            "target": "0x4200baea"
+          },
+          {
+            "pc": "0x4200bf82",
+            "target": "0x4200ad2c"
+          },
+          {
+            "pc": "0x4200bf86",
+            "target": "0x4200ad44"
+          },
+          {
+            "pc": "0x4200bfbe",
+            "target": "0x4200bb76"
+          },
+          {
+            "pc": "0x4200bfea",
+            "target": "0x4200b99a"
+          },
+          {
+            "pc": "0x4200bff0",
+            "target": "0x4200d0dc"
+          },
+          {
+            "pc": "0x4200bff6",
+            "target": "0x4200d0d2"
+          },
+          {
+            "pc": "0x4200c06c",
+            "target": "0x420b7cc4"
+          },
+          {
+            "pc": "0x4200c078",
+            "target": "0x420b7cc4"
+          },
+          {
+            "pc": "0x4200c084",
+            "target": "0x420b7dec"
+          }
+        ],
+        "distinct_direct_targets": 11,
+        "known_delay_calls": [],
+        "complete_function_claim": false
+      }
+    },
+    {
+      "version": "1.0.2",
+      "path": "Firmware/1.0.2/panda_breath_v1.0.2.bin",
+      "git_blob": "fec40a7036563b4271f36333750a12d5d87a779e",
+      "table": {
+        "address": "0x3c0e6570",
+        "entries": 116,
+        "finite": true,
+        "strictly_decreasing": true,
+        "strictly_increasing": false,
+        "prefix_comparison_to_1_0_1": {
+          "bytes_compared": 464,
+          "identical_bytes": 464,
+          "equal": true
+        }
+      },
+      "temperature_task": {
+        "entry": "0x4200bacc",
+        "window_bytes": 512,
+        "instruction_starts": 12,
+        "decoded_bytes": 42,
+        "edge_candidates": 12,
+        "backward_edges": 1,
+        "kinds": {
+          "linear": 4,
+          "call": 6,
+          "indirect_call": 1,
+          "jump": 1
+        },
+        "outside_window_successors": [],
+        "overlapping_halfwords": 0,
+        "direct_call_sites": [
+          {
+            "pc": "0x4200bad0",
+            "target": "0x4200b526"
+          },
+          {
+            "pc": "0x4200bad4",
+            "target": "0x4200b582"
+          },
+          {
+            "pc": "0x4200bad8",
+            "target": "0x4200b9e0"
+          },
+          {
+            "pc": "0x4200badc",
+            "target": "0x4200b644"
+          },
+          {
+            "pc": "0x4200bae0",
+            "target": "0x4200b7e2"
+          },
+          {
+            "pc": "0x4200bae4",
+            "target": "0x4200ad38"
+          }
+        ],
+        "distinct_direct_targets": 6,
+        "known_delay_calls": [],
+        "complete_function_claim": false
+      },
+      "control_task_candidate": {
+        "entry": "0x4200be96",
+        "window_bytes": 4096,
+        "instruction_starts": 104,
+        "decoded_bytes": 344,
+        "edge_candidates": 118,
+        "backward_edges": 10,
+        "kinds": {
+          "linear": 69,
+          "call": 10,
+          "jump": 10,
+          "branch": 14,
+          "indirect_call": 1
+        },
+        "outside_window_successors": [],
+        "overlapping_halfwords": 0,
+        "direct_call_sites": [
+          {
+            "pc": "0x4200bea0",
+            "target": "0x4200bb56"
+          },
+          {
+            "pc": "0x4200bea4",
+            "target": "0x4200baf6"
+          },
+          {
+            "pc": "0x4200bea8",
+            "target": "0x4200bb26"
+          },
+          {
+            "pc": "0x4200bf0e",
+            "target": "0x4200bbb2"
+          },
+          {
+            "pc": "0x4200bf3a",
+            "target": "0x4200b9d6"
+          },
+          {
+            "pc": "0x4200bf40",
+            "target": "0x4200cff2"
+          },
+          {
+            "pc": "0x4200bf46",
+            "target": "0x4200cfe8"
+          },
+          {
+            "pc": "0x4200bf5e",
+            "target": "0x4200ad2c"
+          },
+          {
+            "pc": "0x4200bf62",
+            "target": "0x4200ad44"
+          },
+          {
+            "pc": "0x4200bfe8",
+            "target": "0x4200bdc4"
+          }
+        ],
+        "distinct_direct_targets": 10,
+        "known_delay_calls": [],
+        "complete_function_claim": false
+      }
+    },
+    {
+      "version": "1.0.3",
+      "path": "Firmware/1.0.3/panda_breath_v1.0.3.bin",
+      "git_blob": "7ecca878477126bdd4df0bdb240928211c3ef189",
+      "table": {
+        "address": "0x3c0e65e8",
+        "entries": 116,
+        "finite": true,
+        "strictly_decreasing": true,
+        "strictly_increasing": false,
+        "prefix_comparison_to_1_0_1": {
+          "bytes_compared": 464,
+          "identical_bytes": 464,
+          "equal": true
+        }
+      },
+      "temperature_task": {
+        "entry": "0x4200c8c2",
+        "window_bytes": 512,
+        "instruction_starts": 12,
+        "decoded_bytes": 42,
+        "edge_candidates": 12,
+        "backward_edges": 1,
+        "kinds": {
+          "linear": 4,
+          "call": 6,
+          "indirect_call": 1,
+          "jump": 1
+        },
+        "outside_window_successors": [],
+        "overlapping_halfwords": 0,
+        "direct_call_sites": [
+          {
+            "pc": "0x4200c8c6",
+            "target": "0x4200c3cc"
+          },
+          {
+            "pc": "0x4200c8ca",
+            "target": "0x4200c428"
+          },
+          {
+            "pc": "0x4200c8ce",
+            "target": "0x4200c7d6"
+          },
+          {
+            "pc": "0x4200c8d2",
+            "target": "0x4200c4ea"
+          },
+          {
+            "pc": "0x4200c8d6",
+            "target": "0x4200c632"
+          },
+          {
+            "pc": "0x4200c8da",
+            "target": "0x4200bcba"
+          }
+        ],
+        "distinct_direct_targets": 6,
+        "known_delay_calls": [],
+        "complete_function_claim": false
+      },
+      "control_task_candidate": {
+        "entry": "0x4200cc8c",
+        "window_bytes": 4096,
+        "instruction_starts": 104,
+        "decoded_bytes": 344,
+        "edge_candidates": 118,
+        "backward_edges": 10,
+        "kinds": {
+          "linear": 69,
+          "call": 10,
+          "jump": 10,
+          "branch": 14,
+          "indirect_call": 1
+        },
+        "outside_window_successors": [],
+        "overlapping_halfwords": 0,
+        "direct_call_sites": [
+          {
+            "pc": "0x4200cc96",
+            "target": "0x4200c94c"
+          },
+          {
+            "pc": "0x4200cc9a",
+            "target": "0x4200c8ec"
+          },
+          {
+            "pc": "0x4200cc9e",
+            "target": "0x4200c91c"
+          },
+          {
+            "pc": "0x4200cd04",
+            "target": "0x4200c9a8"
+          },
+          {
+            "pc": "0x4200cd30",
+            "target": "0x4200c7cc"
+          },
+          {
+            "pc": "0x4200cd36",
+            "target": "0x4200de4e"
+          },
+          {
+            "pc": "0x4200cd3c",
+            "target": "0x4200de44"
+          },
+          {
+            "pc": "0x4200cd54",
+            "target": "0x4200bcae"
+          },
+          {
+            "pc": "0x4200cd58",
+            "target": "0x4200bcc6"
+          },
+          {
+            "pc": "0x4200cdde",
+            "target": "0x4200cbba"
+          }
+        ],
+        "distinct_direct_targets": 10,
+        "known_delay_calls": [],
+        "complete_function_claim": false
+      }
+    },
+    {
+      "version": "1.0.4",
+      "path": "Firmware/1.0.4/panda_breath_v1.0.4.bin",
+      "git_blob": "1e4afa90264f64227feebbdbf78a55e99cbde610",
+      "table": {
+        "address": "0x3c0e6638",
+        "entries": 116,
+        "finite": true,
+        "strictly_decreasing": true,
+        "strictly_increasing": false,
+        "prefix_comparison_to_1_0_1": {
+          "bytes_compared": 464,
+          "identical_bytes": 464,
+          "equal": true
+        }
+      },
+      "temperature_task": {
+        "entry": "0x4200cfc4",
+        "window_bytes": 512,
+        "instruction_starts": 12,
+        "decoded_bytes": 42,
+        "edge_candidates": 12,
+        "backward_edges": 1,
+        "kinds": {
+          "linear": 4,
+          "call": 6,
+          "indirect_call": 1,
+          "jump": 1
+        },
+        "outside_window_successors": [],
+        "overlapping_halfwords": 0,
+        "direct_call_sites": [
+          {
+            "pc": "0x4200cfc8",
+            "target": "0x4200cace"
+          },
+          {
+            "pc": "0x4200cfcc",
+            "target": "0x4200cb2a"
+          },
+          {
+            "pc": "0x4200cfd0",
+            "target": "0x4200ced8"
+          },
+          {
+            "pc": "0x4200cfd4",
+            "target": "0x4200cbec"
+          },
+          {
+            "pc": "0x4200cfd8",
+            "target": "0x4200cd34"
+          },
+          {
+            "pc": "0x4200cfdc",
+            "target": "0x4200c3bc"
+          }
+        ],
+        "distinct_direct_targets": 6,
+        "known_delay_calls": [],
+        "complete_function_claim": false
+      },
+      "control_task_candidate": {
+        "entry": "0x4200d38e",
+        "window_bytes": 4096,
+        "instruction_starts": 104,
+        "decoded_bytes": 344,
+        "edge_candidates": 118,
+        "backward_edges": 10,
+        "kinds": {
+          "linear": 69,
+          "call": 10,
+          "jump": 10,
+          "branch": 14,
+          "indirect_call": 1
+        },
+        "outside_window_successors": [],
+        "overlapping_halfwords": 0,
+        "direct_call_sites": [
+          {
+            "pc": "0x4200d398",
+            "target": "0x4200d04e"
+          },
+          {
+            "pc": "0x4200d39c",
+            "target": "0x4200cfee"
+          },
+          {
+            "pc": "0x4200d3a0",
+            "target": "0x4200d01e"
+          },
+          {
+            "pc": "0x4200d406",
+            "target": "0x4200d0aa"
+          },
+          {
+            "pc": "0x4200d432",
+            "target": "0x4200cece"
+          },
+          {
+            "pc": "0x4200d438",
+            "target": "0x4200e5d4"
+          },
+          {
+            "pc": "0x4200d43e",
+            "target": "0x4200e5ca"
+          },
+          {
+            "pc": "0x4200d456",
+            "target": "0x4200c374"
+          },
+          {
+            "pc": "0x4200d45a",
+            "target": "0x4200c3c8"
+          },
+          {
+            "pc": "0x4200d4e0",
+            "target": "0x4200d2bc"
+          }
+        ],
+        "distinct_direct_targets": 10,
+        "known_delay_calls": [],
+        "complete_function_claim": false
+      }
+    },
+    {
+      "version": "1.0.5",
+      "path": "Firmware/1.0.5/panda_breath_v1.0.5.bin",
+      "git_blob": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+      "table": {
+        "address": "0x3c0e6650",
+        "entries": 116,
+        "finite": true,
+        "strictly_decreasing": true,
+        "strictly_increasing": false,
+        "prefix_comparison_to_1_0_1": {
+          "bytes_compared": 464,
+          "identical_bytes": 464,
+          "equal": true
+        }
+      },
+      "temperature_task": {
+        "entry": "0x4200cfd2",
+        "window_bytes": 512,
+        "instruction_starts": 12,
+        "decoded_bytes": 42,
+        "edge_candidates": 12,
+        "backward_edges": 1,
+        "kinds": {
+          "linear": 4,
+          "call": 6,
+          "indirect_call": 1,
+          "jump": 1
+        },
+        "outside_window_successors": [],
+        "overlapping_halfwords": 0,
+        "direct_call_sites": [
+          {
+            "pc": "0x4200cfd6",
+            "target": "0x4200cadc"
+          },
+          {
+            "pc": "0x4200cfda",
+            "target": "0x4200cb38"
+          },
+          {
+            "pc": "0x4200cfde",
+            "target": "0x4200cee6"
+          },
+          {
+            "pc": "0x4200cfe2",
+            "target": "0x4200cbfa"
+          },
+          {
+            "pc": "0x4200cfe6",
+            "target": "0x4200cd42"
+          },
+          {
+            "pc": "0x4200cfea",
+            "target": "0x4200c3ca"
+          }
+        ],
+        "distinct_direct_targets": 6,
+        "known_delay_calls": [],
+        "complete_function_claim": false
+      },
+      "control_task_candidate": {
+        "entry": "0x4200d39c",
+        "window_bytes": 4096,
+        "instruction_starts": 90,
+        "decoded_bytes": 294,
+        "edge_candidates": 102,
+        "backward_edges": 9,
+        "kinds": {
+          "linear": 59,
+          "call": 10,
+          "jump": 8,
+          "branch": 12,
+          "indirect_call": 1
+        },
+        "outside_window_successors": [],
+        "overlapping_halfwords": 0,
+        "direct_call_sites": [
+          {
+            "pc": "0x4200d3a6",
+            "target": "0x4200d05c"
+          },
+          {
+            "pc": "0x4200d3aa",
+            "target": "0x4200cffc"
+          },
+          {
+            "pc": "0x4200d3ae",
+            "target": "0x4200d02c"
+          },
+          {
+            "pc": "0x4200d41c",
+            "target": "0x4200d0b8"
+          },
+          {
+            "pc": "0x4200d448",
+            "target": "0x4200cedc"
+          },
+          {
+            "pc": "0x4200d44e",
+            "target": "0x4200e5c4"
+          },
+          {
+            "pc": "0x4200d454",
+            "target": "0x4200e5ba"
+          },
+          {
+            "pc": "0x4200d46c",
+            "target": "0x4200c382"
+          },
+          {
+            "pc": "0x4200d470",
+            "target": "0x4200c3d6"
+          },
+          {
+            "pc": "0x4200d4bc",
+            "target": "0x4200d2ca"
+          }
+        ],
+        "distinct_direct_targets": 10,
+        "known_delay_calls": [],
+        "complete_function_claim": false
+      }
+    },
+    {
+      "version": "04.00.00.02",
+      "path": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+      "git_blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+      "table": {
+        "address": "0x3c100784",
+        "entries": 100,
+        "finite": true,
+        "strictly_decreasing": true,
+        "strictly_increasing": false,
+        "prefix_comparison_to_1_0_1": {
+          "bytes_compared": 400,
+          "identical_bytes": 400,
+          "equal": true
+        }
+      },
+      "temperature_task": {
+        "entry": "0x420085a8",
+        "window_bytes": 512,
+        "instruction_starts": 161,
+        "decoded_bytes": 512,
+        "edge_candidates": 175,
+        "backward_edges": 4,
+        "kinds": {
+          "linear": 124,
+          "indirect_call": 10,
+          "call": 10,
+          "branch": 14,
+          "jump": 3
+        },
+        "outside_window_successors": [
+          "0x420087a8",
+          "0x420087be",
+          "0x4200887e"
+        ],
+        "overlapping_halfwords": 0,
+        "direct_call_sites": [
+          {
+            "pc": "0x420085da",
+            "target": "0x4204797e"
+          },
+          {
+            "pc": "0x420085e0",
+            "target": "0x420e7566"
+          },
+          {
+            "pc": "0x420085e6",
+            "target": "0x4204796a"
+          },
+          {
+            "pc": "0x42008612",
+            "target": "0x4200847c"
+          },
+          {
+            "pc": "0x42008652",
+            "target": "0x4206d7be"
+          },
+          {
+            "pc": "0x4200868e",
+            "target": "0x4206d8a2"
+          },
+          {
+            "pc": "0x420086e8",
+            "target": "0x42008306"
+          },
+          {
+            "pc": "0x420086f8",
+            "target": "0x420083b0"
+          },
+          {
+            "pc": "0x42008746",
+            "target": "0x4206d7be"
+          },
+          {
+            "pc": "0x420087a2",
+            "target": "0x4206d7be"
+          }
+        ],
+        "distinct_direct_targets": 8,
+        "known_delay_calls": [
+          "0x420085e0"
+        ],
+        "complete_function_claim": false
+      },
+      "control_task_candidate": {
+        "entry": "0x42008f6e",
+        "window_bytes": 4096,
+        "instruction_starts": 393,
+        "decoded_bytes": 1310,
+        "edge_candidates": 449,
+        "backward_edges": 23,
+        "kinds": {
+          "linear": 296,
+          "call": 21,
+          "branch": 56,
+          "jump": 11,
+          "indirect_call": 9
+        },
+        "outside_window_successors": [
+          "0x420e75c0"
+        ],
+        "overlapping_halfwords": 0,
+        "direct_call_sites": [
+          {
+            "pc": "0x42008f8e",
+            "target": "0x420e60ac"
+          },
+          {
+            "pc": "0x42008fba",
+            "target": "0x420151dc"
+          },
+          {
+            "pc": "0x42008fda",
+            "target": "0x42008ba8"
+          },
+          {
+            "pc": "0x4200900c",
+            "target": "0x420e61a0"
+          },
+          {
+            "pc": "0x42009158",
+            "target": "0x4200b606"
+          },
+          {
+            "pc": "0x42009162",
+            "target": "0x4200b624"
+          },
+          {
+            "pc": "0x42009172",
+            "target": "0x4200b606"
+          },
+          {
+            "pc": "0x4200917c",
+            "target": "0x4200b624"
+          },
+          {
+            "pc": "0x4200918a",
+            "target": "0x4201528e"
+          },
+          {
+            "pc": "0x420091c6",
+            "target": "0x42008c1c"
+          },
+          {
+            "pc": "0x420091ea",
+            "target": "0x4200b624"
+          },
+          {
+            "pc": "0x42009288",
+            "target": "0x4200a29c"
+          },
+          {
+            "pc": "0x4200928e",
+            "target": "0x42008ade"
+          },
+          {
+            "pc": "0x420092cc",
+            "target": "0x4200f3f8"
+          },
+          {
+            "pc": "0x420092d0",
+            "target": "0x4200f414"
+          },
+          {
+            "pc": "0x420092de",
+            "target": "0x420e7566"
+          },
+          {
+            "pc": "0x42009310",
+            "target": "0x4200a29c"
+          },
+          {
+            "pc": "0x42009354",
+            "target": "0x4200a3ce"
+          },
+          {
+            "pc": "0x42009436",
+            "target": "0x4200f3be"
+          },
+          {
+            "pc": "0x4200944a",
+            "target": "0x42007ea8"
+          },
+          {
+            "pc": "0x42009482",
+            "target": "0x420150ea"
+          }
+        ],
+        "distinct_direct_targets": 17,
+        "known_delay_calls": [
+          "0x420092de"
+        ],
+        "complete_function_claim": false
+      }
+    }
+  ],
+  "raw_window_comparison_1_0_4_to_1_0_5": {
+    "temperature_entry": [
+      {
+        "bytes_compared": 32,
+        "identical_bytes": 32,
+        "equal": true
+      },
+      {
+        "bytes_compared": 64,
+        "identical_bytes": 60,
+        "equal": false
+      },
+      {
+        "bytes_compared": 128,
+        "identical_bytes": 120,
+        "equal": false
+      }
+    ],
+    "control_entry": [
+      {
+        "bytes_compared": 64,
+        "identical_bytes": 33,
+        "equal": false
+      },
+      {
+        "bytes_compared": 128,
+        "identical_bytes": 38,
+        "equal": false
+      },
+      {
+        "bytes_compared": 256,
+        "identical_bytes": 40,
+        "equal": false
+      }
+    ]
+  },
+  "decoder_selftest_cases": 7
+}
