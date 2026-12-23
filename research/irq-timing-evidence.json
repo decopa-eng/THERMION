@@ -1,0 +1,344 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Six actual official BIN byte streams read via GitHub, bounded RV32IMC decoding and independent targeted re-read of threshold instructions and branches. ESP-IDF 5.1.4/5.3.3 public sources used for ABI and timer shape. No physical measurements or target execution.",
+  "images": [
+    {
+      "version": "1.0.1",
+      "config": {
+        "window": "0x4200bb1a",
+        "gpio_config_call": "0x4200bb32",
+        "isr_service_call": "0x4200bb38",
+        "isr_service_candidate": "0x4201e0a6",
+        "isr_service_name_xref": "0x4201e120",
+        "registration_call": "0x4200bb48",
+        "pin": 7,
+        "pin_mask": 128,
+        "mode": 1,
+        "pull_up": 1,
+        "pull_down": null,
+        "intr_type": 1,
+        "callback_parameter": 0,
+        "local_return_checks": false,
+        "isr_install_flags": 0,
+        "flags_evidence": "explicit literal",
+        "pull_down_initialization": "no store in inspected entry-to-call window"
+      },
+      "timing": {
+        "callback": "0x40381e9c",
+        "timer_candidate": "0x40381dc6",
+        "counter_call": "0x40381ddc",
+        "counter_candidate": "0x4038a496",
+        "conversion_indirect": "0x40381de0",
+        "conversion_form": "c.jalr",
+        "unit_inferred": "microseconds",
+        "threshold_lui": "0x40381ed6",
+        "threshold_addi": "0x40381ed8",
+        "threshold_branch": "0x40381edc",
+        "threshold": 18180,
+        "threshold_recheck": true,
+        "pair_at_or_below": [
+          220,
+          60
+        ],
+        "pair_above": [
+          110,
+          50
+        ],
+        "pair_literal_anchors": [
+          "0x40381ee0",
+          "0x40381ee4",
+          "0x40381f36",
+          "0x40381f3a"
+        ],
+        "counter_branch": "0x40381f54",
+        "pair_commit_stores": [
+          "0x40381f58",
+          "0x40381f5c"
+        ],
+        "pair_counter_threshold": 2
+      }
+    },
+    {
+      "version": "1.0.2",
+      "config": {
+        "window": "0x4200bb56",
+        "gpio_config_call": "0x4200bb6e",
+        "isr_service_call": "0x4200bb74",
+        "isr_service_candidate": "0x4201dfe0",
+        "isr_service_name_xref": "0x4201e05a",
+        "registration_call": "0x4200bb84",
+        "pin": 7,
+        "pin_mask": 128,
+        "mode": 1,
+        "pull_up": 1,
+        "pull_down": null,
+        "intr_type": 1,
+        "callback_parameter": 0,
+        "local_return_checks": false,
+        "isr_install_flags": 0,
+        "flags_evidence": "explicit literal",
+        "pull_down_initialization": "no store in inspected entry-to-call window"
+      },
+      "timing": {
+        "callback": "0x40381e9c",
+        "timer_candidate": "0x40381dc6",
+        "counter_call": "0x40381ddc",
+        "counter_candidate": "0x4038a496",
+        "conversion_indirect": "0x40381de0",
+        "conversion_form": "c.jalr",
+        "unit_inferred": "microseconds",
+        "threshold_lui": "0x40381ed6",
+        "threshold_addi": "0x40381ed8",
+        "threshold_branch": "0x40381edc",
+        "threshold": 18180,
+        "threshold_recheck": true,
+        "pair_at_or_below": [
+          220,
+          60
+        ],
+        "pair_above": [
+          110,
+          50
+        ],
+        "pair_literal_anchors": [
+          "0x40381ee0",
+          "0x40381ee4",
+          "0x40381f36",
+          "0x40381f3a"
+        ],
+        "counter_branch": "0x40381f54",
+        "pair_commit_stores": [
+          "0x40381f58",
+          "0x40381f5c"
+        ],
+        "pair_counter_threshold": 2
+      }
+    },
+    {
+      "version": "1.0.3",
+      "config": {
+        "window": "0x4200c94c",
+        "gpio_config_call": "0x4200c964",
+        "isr_service_call": "0x4200c96a",
+        "isr_service_candidate": "0x4202110a",
+        "isr_service_name_xref": "0x42021184",
+        "registration_call": "0x4200c97a",
+        "pin": 7,
+        "pin_mask": 128,
+        "mode": 1,
+        "pull_up": 1,
+        "pull_down": null,
+        "intr_type": 1,
+        "callback_parameter": 0,
+        "local_return_checks": false,
+        "isr_install_flags": 0,
+        "flags_evidence": "explicit literal",
+        "pull_down_initialization": "no store in inspected entry-to-call window"
+      },
+      "timing": {
+        "callback": "0x40381f0c",
+        "timer_candidate": "0x40381e36",
+        "counter_call": "0x40381e4c",
+        "counter_candidate": "0x4038a4dc",
+        "conversion_indirect": "0x40381e50",
+        "conversion_form": "c.jalr",
+        "unit_inferred": "microseconds",
+        "threshold_lui": "0x40381f46",
+        "threshold_addi": "0x40381f48",
+        "threshold_branch": "0x40381f4c",
+        "threshold": 18180,
+        "threshold_recheck": true,
+        "pair_at_or_below": [
+          220,
+          60
+        ],
+        "pair_above": [
+          110,
+          50
+        ],
+        "pair_literal_anchors": [
+          "0x40381f50",
+          "0x40381f54",
+          "0x40381fa6",
+          "0x40381faa"
+        ],
+        "counter_branch": "0x40381fc4",
+        "pair_commit_stores": [
+          "0x40381fc8",
+          "0x40381fcc"
+        ],
+        "pair_counter_threshold": 2
+      }
+    },
+    {
+      "version": "1.0.4",
+      "config": {
+        "window": "0x4200d04e",
+        "gpio_config_call": "0x4200d066",
+        "isr_service_call": "0x4200d06c",
+        "isr_service_candidate": "0x42022d62",
+        "isr_service_name_xref": "0x42022ddc",
+        "registration_call": "0x4200d07c",
+        "pin": 7,
+        "pin_mask": 128,
+        "mode": 1,
+        "pull_up": 1,
+        "pull_down": null,
+        "intr_type": 1,
+        "callback_parameter": 0,
+        "local_return_checks": false,
+        "isr_install_flags": 0,
+        "flags_evidence": "explicit literal",
+        "pull_down_initialization": "no store in inspected entry-to-call window"
+      },
+      "timing": {
+        "callback": "0x40381f0c",
+        "timer_candidate": "0x40381e36",
+        "counter_call": "0x40381e4c",
+        "counter_candidate": "0x4038a4dc",
+        "conversion_indirect": "0x40381e50",
+        "conversion_form": "c.jalr",
+        "unit_inferred": "microseconds",
+        "threshold_lui": "0x40381f46",
+        "threshold_addi": "0x40381f48",
+        "threshold_branch": "0x40381f4c",
+        "threshold": 18180,
+        "threshold_recheck": true,
+        "pair_at_or_below": [
+          220,
+          60
+        ],
+        "pair_above": [
+          110,
+          50
+        ],
+        "pair_literal_anchors": [
+          "0x40381f50",
+          "0x40381f54",
+          "0x40381fa6",
+          "0x40381faa"
+        ],
+        "counter_branch": "0x40381fc4",
+        "pair_commit_stores": [
+          "0x40381fc8",
+          "0x40381fcc"
+        ],
+        "pair_counter_threshold": 2
+      }
+    },
+    {
+      "version": "1.0.5",
+      "config": {
+        "window": "0x4200d05c",
+        "gpio_config_call": "0x4200d074",
+        "isr_service_call": "0x4200d07a",
+        "isr_service_candidate": "0x42022a4a",
+        "isr_service_name_xref": "0x42022ac4",
+        "registration_call": "0x4200d08a",
+        "pin": 7,
+        "pin_mask": 128,
+        "mode": 1,
+        "pull_up": 1,
+        "pull_down": null,
+        "intr_type": 1,
+        "callback_parameter": 0,
+        "local_return_checks": false,
+        "isr_install_flags": 0,
+        "flags_evidence": "explicit literal",
+        "pull_down_initialization": "no store in inspected entry-to-call window"
+      },
+      "timing": {
+        "callback": "0x40381f0c",
+        "timer_candidate": "0x40381e36",
+        "counter_call": "0x40381e4c",
+        "counter_candidate": "0x4038a4dc",
+        "conversion_indirect": "0x40381e50",
+        "conversion_form": "c.jalr",
+        "unit_inferred": "microseconds",
+        "threshold_lui": "0x40381f46",
+        "threshold_addi": "0x40381f48",
+        "threshold_branch": "0x40381f4c",
+        "threshold": 18180,
+        "threshold_recheck": true,
+        "pair_at_or_below": [
+          220,
+          60
+        ],
+        "pair_above": [
+          110,
+          50
+        ],
+        "pair_literal_anchors": [
+          "0x40381f50",
+          "0x40381f54",
+          "0x40381fa6",
+          "0x40381faa"
+        ],
+        "counter_branch": "0x40381fc4",
+        "pair_commit_stores": [
+          "0x40381fc8",
+          "0x40381fcc"
+        ],
+        "pair_counter_threshold": 2
+      }
+    },
+    {
+      "version": "04.00.00.02",
+      "config": {
+        "window": "0x42015248",
+        "gpio_config_call": "0x4201525e",
+        "isr_service_call": "0x42015266",
+        "isr_service_candidate": "0x42047bf0",
+        "isr_service_name_xref": null,
+        "registration_call": "0x42015282",
+        "pin": 7,
+        "pin_mask": 128,
+        "mode": 1,
+        "pull_up": 1,
+        "pull_down": 0,
+        "intr_type": 1,
+        "callback_parameter": 0,
+        "local_return_checks": true,
+        "isr_install_flags": 0,
+        "flags_evidence": "successful gpio_config return forwarded in a0",
+        "pull_down_initialization": "explicit zero store"
+      },
+      "timing": {
+        "callback": "0x4038186e",
+        "timer_candidate": "0x40381710",
+        "counter_call": "0x40381726",
+        "counter_candidate": "0x4038cbe4",
+        "conversion_indirect": "0x40381732",
+        "conversion_form": "tail c.jr",
+        "unit_inferred": "microseconds",
+        "threshold_lui": "0x403818a8",
+        "threshold_addi": "0x403818aa",
+        "threshold_branch": "0x403818ae",
+        "threshold": 18180,
+        "threshold_recheck": true,
+        "pair_at_or_below": [
+          220,
+          60
+        ],
+        "pair_above": [
+          110,
+          50
+        ],
+        "pair_literal_anchors": [
+          "0x403818b2",
+          "0x403818b6",
+          "0x40381954",
+          "0x40381958"
+        ],
+        "counter_branch": "0x403818d6",
+        "pair_commit_stores": [
+          "0x403818da",
+          "0x403818de"
+        ],
+        "pair_counter_threshold": 2
+      }
+    }
+  ]
+}
