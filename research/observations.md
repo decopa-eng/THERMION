@@ -37,3 +37,7 @@ Source: official Panda_Breath commit 2b9596864c24d57048f6ae2f8554dceb617c3241. S
 ## Limits
 
 Custom linear RV32IMC decoding and local pattern/data-flow inspection only, not full Ghidra decompilation, verified symbol recovery or execution. Network DNS from local sandbox failed; connector base64 retrieval worked. No physical PCB inspection, HIL, firmware flash or device control.
+
+## Stage 07 refinements
+
+See [stage-07-thermal-timing.md](stage-07-thermal-timing.md) for THM-RE-016 through THM-RE-019. THM-RE-012 is refined: vTaskDelay is identified in all six images, and 500 is a tick count; real tick frequency remains unknown. No physical safety gate is closed.

@@ -10,3 +10,5 @@ Six application images, 7,321,200 bytes. The six complete byte streams were fetc
 - [Verifier](../tools/verify_images.py): offline reproducible image/inventory verification (not full disassembly).
 
 Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENCE** = interpretation needing corroboration, **OPEN** = unproven. No physical measurements or target execution. Historical repository completeness and release history were not independently rechecked in this session.
+
+- [Stage 07: thermal arithmetic and task timing](stage-07-thermal-timing.md): ROM symbol validation, vTaskDelay identification across all six images, task registration and GPIO19 reference-selection evidence.
