@@ -1,0 +1,3526 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "source_snapshot": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Bounded direct CFG with adjacent AUIPC/JALR pair resolution. Calls not descended; presumed return fallthrough. Tail candidates stop. Windows are not function boundaries; pair treated as one unit, conditional branches followed both ways, unknown indirect jumps stop. Coarse opcode-class prefix edit distance discards operands and immediates; 32 linear instruction units may extend beyond a function. No vendor raw bytes or instruction sequences stored.",
+  "synthetic_decoder_tests": 8,
+  "images": [
+    {
+      "version": "1.0.1",
+      "git_blob": "1aa0d3695f1dad183c419ae0d4caf741839779de",
+      "walks": {
+        "temperature": {
+          "entry": "0x4200ba90",
+          "span": 1024,
+          "instruction_units": 11,
+          "decoded_bytes": 42,
+          "kinds": {
+            "linear": 3,
+            "call": 7,
+            "jump": 1
+          },
+          "edges": 11,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x4200ba94",
+              "target": "0x4200b526",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200ba98",
+              "target": "0x4200b582",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200ba9c",
+              "target": "0x4200b9a4",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200baa0",
+              "target": "0x4200b644",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200baa4",
+              "target": "0x4200b7c0",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200baa8",
+              "target": "0x4200ad38",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bab0",
+              "target": "0x403883c4",
+              "form": "AUIPC/JALR",
+              "delay": true,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 1,
+          "unresolved_indirect_calls": 0,
+          "unresolved_indirect_jumps": 0
+        },
+        "policy": {
+          "entry": "0x4200bf50",
+          "span": 2048,
+          "instruction_units": 115,
+          "decoded_bytes": 392,
+          "kinds": {
+            "linear": 78,
+            "call": 13,
+            "jump": 9,
+            "branch": 15
+          },
+          "edges": 130,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x4200bf5a",
+              "target": "0x4200bb1a",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bf5e",
+              "target": "0x4200baba",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bf62",
+              "target": "0x4200baea",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bf82",
+              "target": "0x4200ad2c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bf86",
+              "target": "0x4200ad44",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bfbe",
+              "target": "0x4200bb76",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bfc6",
+              "target": "0x403883c4",
+              "form": "AUIPC/JALR",
+              "delay": true,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bfea",
+              "target": "0x4200b99a",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bff0",
+              "target": "0x4200d0dc",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bff6",
+              "target": "0x4200d0d2",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200c06c",
+              "target": "0x420b7cc4",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200c078",
+              "target": "0x420b7cc4",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200c084",
+              "target": "0x420b7dec",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 1,
+          "unresolved_indirect_calls": 0,
+          "unresolved_indirect_jumps": 0
+        },
+        "button": {
+          "entry": "0x4200d1e0",
+          "span": 2048,
+          "instruction_units": 325,
+          "decoded_bytes": 1104,
+          "kinds": {
+            "linear": 245,
+            "call": 45,
+            "jump": 12,
+            "indirect_call": 4,
+            "branch": 19
+          },
+          "edges": 344,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x4200d1fc",
+              "target": "0x4200dc8e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d20a",
+              "target": "0x4200dc8e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d218",
+              "target": "0x4200dc8e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d226",
+              "target": "0x4200dc8e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d22c",
+              "target": "0x4200d154",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d232",
+              "target": "0x4200d154",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d238",
+              "target": "0x4200d154",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d23e",
+              "target": "0x4200d154",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d24c",
+              "target": "0x4200d126",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d256",
+              "target": "0x4200d146",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d26a",
+              "target": "0x4200d126",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d274",
+              "target": "0x4200d146",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d27a",
+              "target": "0x4200d126",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d284",
+              "target": "0x4200d146",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d2b6",
+              "target": "0x4200ad2c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d2bc",
+              "target": "0x4200c17a",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d2d4",
+              "target": "0x4200ad2c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d2da",
+              "target": "0x4200c17a",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d310",
+              "target": "0x4200ad2c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d316",
+              "target": "0x4200c17a",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d34a",
+              "target": "0x4200ad2c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d350",
+              "target": "0x4200c17a",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d378",
+              "target": "0x4200d126",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d382",
+              "target": "0x4200d146",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d394",
+              "target": "0x4200d126",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d39e",
+              "target": "0x4200d146",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d3b4",
+              "target": "0x403883c4",
+              "form": "AUIPC/JALR",
+              "delay": true,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d432",
+              "target": "0x4200d126",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d43c",
+              "target": "0x4200d146",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d44a",
+              "target": "0x4200d126",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d454",
+              "target": "0x4200d146",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d4e0",
+              "target": "0x4200d126",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d4ea",
+              "target": "0x4200d146",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d4fa",
+              "target": "0x40381dc6",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d52c",
+              "target": "0x4200d126",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d538",
+              "target": "0x4200d146",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d55e",
+              "target": "0x400007b4",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x4200d596",
+              "target": "0x4200d146",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d5a2",
+              "target": "0x4200ad2c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d5c8",
+              "target": "0x4200d126",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d5d2",
+              "target": "0x4200d146",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d5f8",
+              "target": "0x4200d126",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d602",
+              "target": "0x4200d146",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d610",
+              "target": "0x4200d126",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d61a",
+              "target": "0x4200d146",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 1,
+          "unresolved_indirect_calls": 4,
+          "unresolved_indirect_jumps": 0
+        },
+        "irq": {
+          "entry": "0x40381e9c",
+          "span": 512,
+          "instruction_units": 70,
+          "decoded_bytes": 258,
+          "kinds": {
+            "linear": 51,
+            "call": 3,
+            "branch": 11,
+            "return": 1,
+            "jump": 4
+          },
+          "edges": 80,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x40381ea0",
+              "target": "0x40381dc6",
+              "form": "C.JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x40381f6a",
+              "target": "0x4200bb52",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x40381f84",
+              "target": "0x4200bb64",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 0,
+          "unresolved_indirect_calls": 0,
+          "unresolved_indirect_jumps": 0
+        }
+      }
+    },
+    {
+      "version": "1.0.2",
+      "git_blob": "fec40a7036563b4271f36333750a12d5d87a779e",
+      "walks": {
+        "temperature": {
+          "entry": "0x4200bacc",
+          "span": 1024,
+          "instruction_units": 11,
+          "decoded_bytes": 42,
+          "kinds": {
+            "linear": 3,
+            "call": 7,
+            "jump": 1
+          },
+          "edges": 11,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x4200bad0",
+              "target": "0x4200b526",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bad4",
+              "target": "0x4200b582",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bad8",
+              "target": "0x4200b9e0",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200badc",
+              "target": "0x4200b644",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bae0",
+              "target": "0x4200b7e2",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bae4",
+              "target": "0x4200ad38",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200baec",
+              "target": "0x403883c4",
+              "form": "AUIPC/JALR",
+              "delay": true,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 1,
+          "unresolved_indirect_calls": 0,
+          "unresolved_indirect_jumps": 0
+        },
+        "policy": {
+          "entry": "0x4200be96",
+          "span": 2048,
+          "instruction_units": 103,
+          "decoded_bytes": 344,
+          "kinds": {
+            "linear": 68,
+            "call": 11,
+            "jump": 10,
+            "branch": 14
+          },
+          "edges": 117,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x4200bea0",
+              "target": "0x4200bb56",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bea4",
+              "target": "0x4200baf6",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bea8",
+              "target": "0x4200bb26",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bf0e",
+              "target": "0x4200bbb2",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bf16",
+              "target": "0x403883c4",
+              "form": "AUIPC/JALR",
+              "delay": true,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bf3a",
+              "target": "0x4200b9d6",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bf40",
+              "target": "0x4200cff2",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bf46",
+              "target": "0x4200cfe8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bf5e",
+              "target": "0x4200ad2c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bf62",
+              "target": "0x4200ad44",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200bfe8",
+              "target": "0x4200bdc4",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 1,
+          "unresolved_indirect_calls": 0,
+          "unresolved_indirect_jumps": 0
+        },
+        "button": {
+          "entry": "0x4200d0f6",
+          "span": 2048,
+          "instruction_units": 337,
+          "decoded_bytes": 1140,
+          "kinds": {
+            "linear": 253,
+            "call": 47,
+            "jump": 13,
+            "indirect_call": 4,
+            "branch": 20
+          },
+          "edges": 357,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x4200d112",
+              "target": "0x4200dbc8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d120",
+              "target": "0x4200dbc8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d12e",
+              "target": "0x4200dbc8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d13c",
+              "target": "0x4200dbc8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d142",
+              "target": "0x4200d06a",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d148",
+              "target": "0x4200d06a",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d14e",
+              "target": "0x4200d06a",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d154",
+              "target": "0x4200d06a",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d162",
+              "target": "0x4200d03c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d16c",
+              "target": "0x4200d05c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d180",
+              "target": "0x4200d03c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d18a",
+              "target": "0x4200d05c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d190",
+              "target": "0x4200d03c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d19a",
+              "target": "0x4200d05c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d1cc",
+              "target": "0x4200ad2c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d1d2",
+              "target": "0x4200c090",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d1da",
+              "target": "0x4200c090",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d1e4",
+              "target": "0x4200ad72",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d1fc",
+              "target": "0x4200ad2c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d202",
+              "target": "0x4200c090",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d238",
+              "target": "0x4200ad2c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d23e",
+              "target": "0x4200c090",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d272",
+              "target": "0x4200ad2c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d278",
+              "target": "0x4200c090",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d2a0",
+              "target": "0x4200d03c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d2aa",
+              "target": "0x4200d05c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d2bc",
+              "target": "0x4200d03c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d2c6",
+              "target": "0x4200d05c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d2dc",
+              "target": "0x403883c4",
+              "form": "AUIPC/JALR",
+              "delay": true,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d364",
+              "target": "0x4200d03c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d36e",
+              "target": "0x4200d05c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d37c",
+              "target": "0x4200d03c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d386",
+              "target": "0x4200d05c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d412",
+              "target": "0x4200d03c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d41c",
+              "target": "0x4200d05c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d42c",
+              "target": "0x40381dc6",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d45e",
+              "target": "0x4200d03c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d46a",
+              "target": "0x4200d05c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d490",
+              "target": "0x400007b4",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x4200d4c8",
+              "target": "0x4200d05c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d4d4",
+              "target": "0x4200ad2c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d502",
+              "target": "0x4200d03c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d50c",
+              "target": "0x4200d05c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d532",
+              "target": "0x4200d03c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d53c",
+              "target": "0x4200d05c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d54a",
+              "target": "0x4200d03c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d554",
+              "target": "0x4200d05c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 1,
+          "unresolved_indirect_calls": 4,
+          "unresolved_indirect_jumps": 0
+        },
+        "irq": {
+          "entry": "0x40381e9c",
+          "span": 512,
+          "instruction_units": 70,
+          "decoded_bytes": 258,
+          "kinds": {
+            "linear": 51,
+            "call": 3,
+            "branch": 11,
+            "return": 1,
+            "jump": 4
+          },
+          "edges": 80,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x40381ea0",
+              "target": "0x40381dc6",
+              "form": "C.JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x40381f6a",
+              "target": "0x4200bb8e",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x40381f84",
+              "target": "0x4200bba0",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 0,
+          "unresolved_indirect_calls": 0,
+          "unresolved_indirect_jumps": 0
+        }
+      }
+    },
+    {
+      "version": "1.0.3",
+      "git_blob": "7ecca878477126bdd4df0bdb240928211c3ef189",
+      "walks": {
+        "temperature": {
+          "entry": "0x4200c8c2",
+          "span": 1024,
+          "instruction_units": 11,
+          "decoded_bytes": 42,
+          "kinds": {
+            "linear": 3,
+            "call": 7,
+            "jump": 1
+          },
+          "edges": 11,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x4200c8c6",
+              "target": "0x4200c3cc",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200c8ca",
+              "target": "0x4200c428",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200c8ce",
+              "target": "0x4200c7d6",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200c8d2",
+              "target": "0x4200c4ea",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200c8d6",
+              "target": "0x4200c632",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200c8da",
+              "target": "0x4200bcba",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200c8e2",
+              "target": "0x4038840a",
+              "form": "AUIPC/JALR",
+              "delay": true,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 1,
+          "unresolved_indirect_calls": 0,
+          "unresolved_indirect_jumps": 0
+        },
+        "policy": {
+          "entry": "0x4200cc8c",
+          "span": 2048,
+          "instruction_units": 103,
+          "decoded_bytes": 344,
+          "kinds": {
+            "linear": 68,
+            "call": 11,
+            "jump": 10,
+            "branch": 14
+          },
+          "edges": 117,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x4200cc96",
+              "target": "0x4200c94c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cc9a",
+              "target": "0x4200c8ec",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cc9e",
+              "target": "0x4200c91c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cd04",
+              "target": "0x4200c9a8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cd0c",
+              "target": "0x4038840a",
+              "form": "AUIPC/JALR",
+              "delay": true,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cd30",
+              "target": "0x4200c7cc",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cd36",
+              "target": "0x4200de4e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cd3c",
+              "target": "0x4200de44",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cd54",
+              "target": "0x4200bcae",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cd58",
+              "target": "0x4200bcc6",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cdde",
+              "target": "0x4200cbba",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 1,
+          "unresolved_indirect_calls": 0,
+          "unresolved_indirect_jumps": 0
+        },
+        "button": {
+          "entry": "0x4200df56",
+          "span": 2048,
+          "instruction_units": 377,
+          "decoded_bytes": 1274,
+          "kinds": {
+            "linear": 284,
+            "call": 47,
+            "jump": 16,
+            "indirect_call": 4,
+            "branch": 26
+          },
+          "edges": 403,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x4200df72",
+              "target": "0x4200eab2",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200df80",
+              "target": "0x4200eab2",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200df8e",
+              "target": "0x4200eab2",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200df9c",
+              "target": "0x4200eab2",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200dfa2",
+              "target": "0x4200dec6",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200dfa8",
+              "target": "0x4200dec6",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200dfae",
+              "target": "0x4200dec6",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200dfb4",
+              "target": "0x4200dec6",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200dfc2",
+              "target": "0x4200de98",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200dfcc",
+              "target": "0x4200deb8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200dfe0",
+              "target": "0x4200de98",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200dfea",
+              "target": "0x4200deb8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200dff0",
+              "target": "0x4200de98",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200dffa",
+              "target": "0x4200deb8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e02c",
+              "target": "0x4200bcae",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e032",
+              "target": "0x4200ce86",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e03a",
+              "target": "0x4200ce86",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e044",
+              "target": "0x4200bcf4",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e05c",
+              "target": "0x4200bcae",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e062",
+              "target": "0x4200ce86",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e098",
+              "target": "0x4200bcae",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e09e",
+              "target": "0x4200ce86",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e0d2",
+              "target": "0x4200bcae",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e0d8",
+              "target": "0x4200ce86",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e17c",
+              "target": "0x4200de98",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e186",
+              "target": "0x4200deb8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e198",
+              "target": "0x4200de98",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e1a2",
+              "target": "0x4200deb8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e1b8",
+              "target": "0x4038840a",
+              "form": "AUIPC/JALR",
+              "delay": true,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e240",
+              "target": "0x4200de98",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e24a",
+              "target": "0x4200deb8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e258",
+              "target": "0x4200de98",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e262",
+              "target": "0x4200deb8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e300",
+              "target": "0x4200de98",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e30a",
+              "target": "0x4200deb8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e31a",
+              "target": "0x40381e36",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e34c",
+              "target": "0x4200de98",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e358",
+              "target": "0x4200deb8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e37e",
+              "target": "0x400007b4",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x4200e3b6",
+              "target": "0x4200deb8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e3c2",
+              "target": "0x4200bcae",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e3e8",
+              "target": "0x4200de98",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e3f2",
+              "target": "0x4200deb8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e418",
+              "target": "0x4200de98",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e422",
+              "target": "0x4200deb8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e430",
+              "target": "0x4200de98",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e43a",
+              "target": "0x4200deb8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 1,
+          "unresolved_indirect_calls": 4,
+          "unresolved_indirect_jumps": 0
+        },
+        "irq": {
+          "entry": "0x40381f0c",
+          "span": 512,
+          "instruction_units": 70,
+          "decoded_bytes": 258,
+          "kinds": {
+            "linear": 51,
+            "call": 3,
+            "branch": 11,
+            "return": 1,
+            "jump": 4
+          },
+          "edges": 80,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x40381f10",
+              "target": "0x40381e36",
+              "form": "C.JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x40381fda",
+              "target": "0x4200c984",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x40381ff4",
+              "target": "0x4200c996",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 0,
+          "unresolved_indirect_calls": 0,
+          "unresolved_indirect_jumps": 0
+        }
+      }
+    },
+    {
+      "version": "1.0.4",
+      "git_blob": "1e4afa90264f64227feebbdbf78a55e99cbde610",
+      "walks": {
+        "temperature": {
+          "entry": "0x4200cfc4",
+          "span": 1024,
+          "instruction_units": 11,
+          "decoded_bytes": 42,
+          "kinds": {
+            "linear": 3,
+            "call": 7,
+            "jump": 1
+          },
+          "edges": 11,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x4200cfc8",
+              "target": "0x4200cace",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cfcc",
+              "target": "0x4200cb2a",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cfd0",
+              "target": "0x4200ced8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cfd4",
+              "target": "0x4200cbec",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cfd8",
+              "target": "0x4200cd34",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cfdc",
+              "target": "0x4200c3bc",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cfe4",
+              "target": "0x4038840a",
+              "form": "AUIPC/JALR",
+              "delay": true,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 1,
+          "unresolved_indirect_calls": 0,
+          "unresolved_indirect_jumps": 0
+        },
+        "policy": {
+          "entry": "0x4200d38e",
+          "span": 2048,
+          "instruction_units": 103,
+          "decoded_bytes": 344,
+          "kinds": {
+            "linear": 68,
+            "call": 11,
+            "jump": 10,
+            "branch": 14
+          },
+          "edges": 117,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x4200d398",
+              "target": "0x4200d04e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d39c",
+              "target": "0x4200cfee",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d3a0",
+              "target": "0x4200d01e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d406",
+              "target": "0x4200d0aa",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d40e",
+              "target": "0x4038840a",
+              "form": "AUIPC/JALR",
+              "delay": true,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d432",
+              "target": "0x4200cece",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d438",
+              "target": "0x4200e5d4",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d43e",
+              "target": "0x4200e5ca",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d456",
+              "target": "0x4200c374",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d45a",
+              "target": "0x4200c3c8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d4e0",
+              "target": "0x4200d2bc",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 1,
+          "unresolved_indirect_calls": 0,
+          "unresolved_indirect_jumps": 0
+        },
+        "button": {
+          "entry": "0x4200e6dc",
+          "span": 2048,
+          "instruction_units": 377,
+          "decoded_bytes": 1274,
+          "kinds": {
+            "linear": 284,
+            "call": 47,
+            "jump": 16,
+            "indirect_call": 4,
+            "branch": 26
+          },
+          "edges": 403,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x4200e6f8",
+              "target": "0x420106a0",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e706",
+              "target": "0x420106a0",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e714",
+              "target": "0x420106a0",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e722",
+              "target": "0x420106a0",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e728",
+              "target": "0x4200e64c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e72e",
+              "target": "0x4200e64c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e734",
+              "target": "0x4200e64c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e73a",
+              "target": "0x4200e64c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e748",
+              "target": "0x4200e61e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e752",
+              "target": "0x4200e63e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e766",
+              "target": "0x4200e61e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e770",
+              "target": "0x4200e63e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e776",
+              "target": "0x4200e61e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e780",
+              "target": "0x4200e63e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e7b2",
+              "target": "0x4200c374",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e7b8",
+              "target": "0x4200d588",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e7c0",
+              "target": "0x4200d588",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e7ca",
+              "target": "0x4200c3f6",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e7e2",
+              "target": "0x4200c374",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e7e8",
+              "target": "0x4200d588",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e81e",
+              "target": "0x4200c374",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e824",
+              "target": "0x4200d588",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e858",
+              "target": "0x4200c374",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e85e",
+              "target": "0x4200d588",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e902",
+              "target": "0x4200e61e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e90c",
+              "target": "0x4200e63e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e91e",
+              "target": "0x4200e61e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e928",
+              "target": "0x4200e63e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e93e",
+              "target": "0x4038840a",
+              "form": "AUIPC/JALR",
+              "delay": true,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e9c6",
+              "target": "0x4200e61e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e9d0",
+              "target": "0x4200e63e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e9de",
+              "target": "0x4200e61e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200e9e8",
+              "target": "0x4200e63e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200ea86",
+              "target": "0x4200e61e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200ea90",
+              "target": "0x4200e63e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200eaa0",
+              "target": "0x40381e36",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200ead2",
+              "target": "0x4200e61e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200eade",
+              "target": "0x4200e63e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200eb04",
+              "target": "0x400007b4",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x4200eb3c",
+              "target": "0x4200e63e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200eb48",
+              "target": "0x4200c374",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200eb6e",
+              "target": "0x4200e61e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200eb78",
+              "target": "0x4200e63e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200eb9e",
+              "target": "0x4200e61e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200eba8",
+              "target": "0x4200e63e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200ebb6",
+              "target": "0x4200e61e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200ebc0",
+              "target": "0x4200e63e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 1,
+          "unresolved_indirect_calls": 4,
+          "unresolved_indirect_jumps": 0
+        },
+        "irq": {
+          "entry": "0x40381f0c",
+          "span": 512,
+          "instruction_units": 70,
+          "decoded_bytes": 258,
+          "kinds": {
+            "linear": 51,
+            "call": 3,
+            "branch": 11,
+            "return": 1,
+            "jump": 4
+          },
+          "edges": 80,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x40381f10",
+              "target": "0x40381e36",
+              "form": "C.JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x40381fda",
+              "target": "0x4200d086",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x40381ff4",
+              "target": "0x4200d098",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 0,
+          "unresolved_indirect_calls": 0,
+          "unresolved_indirect_jumps": 0
+        }
+      }
+    },
+    {
+      "version": "1.0.5",
+      "git_blob": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+      "walks": {
+        "temperature": {
+          "entry": "0x4200cfd2",
+          "span": 1024,
+          "instruction_units": 11,
+          "decoded_bytes": 42,
+          "kinds": {
+            "linear": 3,
+            "call": 7,
+            "jump": 1
+          },
+          "edges": 11,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x4200cfd6",
+              "target": "0x4200cadc",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cfda",
+              "target": "0x4200cb38",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cfde",
+              "target": "0x4200cee6",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cfe2",
+              "target": "0x4200cbfa",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cfe6",
+              "target": "0x4200cd42",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cfea",
+              "target": "0x4200c3ca",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200cff2",
+              "target": "0x4038840a",
+              "form": "AUIPC/JALR",
+              "delay": true,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 1,
+          "unresolved_indirect_calls": 0,
+          "unresolved_indirect_jumps": 0
+        },
+        "policy": {
+          "entry": "0x4200d39c",
+          "span": 2048,
+          "instruction_units": 89,
+          "decoded_bytes": 294,
+          "kinds": {
+            "linear": 58,
+            "call": 11,
+            "jump": 8,
+            "branch": 12
+          },
+          "edges": 101,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x4200d3a6",
+              "target": "0x4200d05c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d3aa",
+              "target": "0x4200cffc",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d3ae",
+              "target": "0x4200d02c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d41c",
+              "target": "0x4200d0b8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d424",
+              "target": "0x4038840a",
+              "form": "AUIPC/JALR",
+              "delay": true,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d448",
+              "target": "0x4200cedc",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d44e",
+              "target": "0x4200e5c4",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d454",
+              "target": "0x4200e5ba",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d46c",
+              "target": "0x4200c382",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d470",
+              "target": "0x4200c3d6",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200d4bc",
+              "target": "0x4200d2ca",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 1,
+          "unresolved_indirect_calls": 0,
+          "unresolved_indirect_jumps": 0
+        },
+        "button": {
+          "entry": "0x4200ebf8",
+          "span": 2048,
+          "instruction_units": 9,
+          "decoded_bytes": 34,
+          "kinds": {
+            "linear": 4,
+            "call": 4,
+            "jump": 1
+          },
+          "edges": 9,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x4200ebfc",
+              "target": "0x4200eb42",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200ec00",
+              "target": "0x4200e63c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200ec08",
+              "target": "0x4200ea0c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200ec10",
+              "target": "0x4038840a",
+              "form": "AUIPC/JALR",
+              "delay": true,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 1,
+          "unresolved_indirect_calls": 0,
+          "unresolved_indirect_jumps": 0
+        },
+        "irq": {
+          "entry": "0x40381f0c",
+          "span": 512,
+          "instruction_units": 70,
+          "decoded_bytes": 258,
+          "kinds": {
+            "linear": 51,
+            "call": 3,
+            "branch": 11,
+            "return": 1,
+            "jump": 4
+          },
+          "edges": 80,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x40381f10",
+              "target": "0x40381e36",
+              "form": "C.JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x40381fda",
+              "target": "0x4200d094",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x40381ff4",
+              "target": "0x4200d0a6",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 0,
+          "unresolved_indirect_calls": 0,
+          "unresolved_indirect_jumps": 0
+        }
+      }
+    },
+    {
+      "version": "04.00.00.02",
+      "git_blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+      "walks": {
+        "temperature": {
+          "entry": "0x420085a8",
+          "span": 1024,
+          "instruction_units": 246,
+          "decoded_bytes": 866,
+          "kinds": {
+            "linear": 178,
+            "call": 34,
+            "branch": 27,
+            "jump": 7
+          },
+          "edges": 273,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x420085d0",
+              "target": "0x40000358",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x420085da",
+              "target": "0x4204797e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x420085e0",
+              "target": "0x420e7566",
+              "form": "JAL",
+              "delay": true,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x420085e6",
+              "target": "0x4204796a",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200860a",
+              "target": "0x40000354",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x42008612",
+              "target": "0x4200847c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x42008652",
+              "target": "0x4206d7be",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x42008674",
+              "target": "0x4038a7d2",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200868e",
+              "target": "0x4206d8a2",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x420086ae",
+              "target": "0x40000800",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x420086bc",
+              "target": "0x40000800",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x420086c6",
+              "target": "0x40000854",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x420086d4",
+              "target": "0x40000898",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x420086e0",
+              "target": "0x400007bc",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x420086e8",
+              "target": "0x42008306",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x420086ee",
+              "target": "0x40000800",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x420086f8",
+              "target": "0x420083b0",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x42008700",
+              "target": "0x400007f0",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x42008746",
+              "target": "0x4206d7be",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x420087a2",
+              "target": "0x4206d7be",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x420087d0",
+              "target": "0x4206d8a2",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x420087f0",
+              "target": "0x40000800",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x420087fe",
+              "target": "0x40000800",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x4200880a",
+              "target": "0x40000854",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x42008818",
+              "target": "0x40000898",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x42008824",
+              "target": "0x400007bc",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x4200882c",
+              "target": "0x42008306",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x42008832",
+              "target": "0x40000800",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x4200883c",
+              "target": "0x420083b0",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x42008844",
+              "target": "0x400007f0",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x4200887e",
+              "target": "0x40381710",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200888c",
+              "target": "0x400008ac",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x420088d6",
+              "target": "0x42007eae",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x420088de",
+              "target": "0x420e7566",
+              "form": "JAL",
+              "delay": true,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 2,
+          "unresolved_indirect_calls": 0,
+          "unresolved_indirect_jumps": 0
+        },
+        "policy": {
+          "entry": "0x42008f6e",
+          "span": 2048,
+          "instruction_units": 384,
+          "decoded_bytes": 1310,
+          "kinds": {
+            "linear": 287,
+            "call": 30,
+            "branch": 56,
+            "jump": 11
+          },
+          "edges": 440,
+          "overlap": 0,
+          "outside": [
+            "0x420e75c0"
+          ],
+          "calls": [
+            {
+              "pc": "0x42008f8e",
+              "target": "0x420e60ac",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x42008fba",
+              "target": "0x420151dc",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x42008fda",
+              "target": "0x42008ba8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200900c",
+              "target": "0x420e61a0",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x42009012",
+              "target": "0x4038a9aa",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200902a",
+              "target": "0x4038a9d8",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x42009158",
+              "target": "0x4200b606",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x42009162",
+              "target": "0x4200b624",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x42009172",
+              "target": "0x4200b606",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200917c",
+              "target": "0x4200b624",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200918a",
+              "target": "0x4201528e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x420091c6",
+              "target": "0x42008c1c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x420091ea",
+              "target": "0x4200b624",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x420091fc",
+              "target": "0x40381710",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200920a",
+              "target": "0x400008ac",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x42009222",
+              "target": "0x4038a9aa",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x42009288",
+              "target": "0x4200a29c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200928e",
+              "target": "0x42008ade",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x420092a6",
+              "target": "0x4038a9d8",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x420092cc",
+              "target": "0x4200f3f8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x420092d0",
+              "target": "0x4200f414",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x420092de",
+              "target": "0x420e7566",
+              "form": "JAL",
+              "delay": true,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x42009310",
+              "target": "0x4200a29c",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200934a",
+              "target": "0x4038a9d8",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x42009354",
+              "target": "0x4200a3ce",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x420093b0",
+              "target": "0x40381710",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200940a",
+              "target": "0x400007b4",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": false
+            },
+            {
+              "pc": "0x42009436",
+              "target": "0x4200f3be",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200944a",
+              "target": "0x42007ea8",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x42009482",
+              "target": "0x420150ea",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 1,
+          "unresolved_indirect_calls": 0,
+          "unresolved_indirect_jumps": 0
+        },
+        "button": {
+          "entry": "0x4200b662",
+          "span": 2048,
+          "instruction_units": 144,
+          "decoded_bytes": 428,
+          "kinds": {
+            "linear": 87,
+            "call": 27,
+            "indirect_call": 4,
+            "branch": 18,
+            "jump": 8
+          },
+          "edges": 162,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x4200b68c",
+              "target": "0x42015010",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b696",
+              "target": "0x42015010",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b6a4",
+              "target": "0x42015010",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b6b2",
+              "target": "0x42015010",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b6b8",
+              "target": "0x4200b628",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b6be",
+              "target": "0x4200b628",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b6c4",
+              "target": "0x4200b628",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b6ca",
+              "target": "0x4200b628",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b714",
+              "target": "0x420089f4",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b730",
+              "target": "0x42008a06",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b740",
+              "target": "0x4204796a",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b748",
+              "target": "0x4204796a",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b750",
+              "target": "0x4204796a",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b758",
+              "target": "0x4204796a",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b764",
+              "target": "0x4038b144",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b77a",
+              "target": "0x420e7566",
+              "form": "JAL",
+              "delay": true,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b780",
+              "target": "0x4038b144",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b7a0",
+              "target": "0x42008a6a",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b7ae",
+              "target": "0x4200a3ce",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b7b8",
+              "target": "0x42007ed2",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b7bc",
+              "target": "0x42008aa4",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b7ca",
+              "target": "0x42008d7a",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b7ce",
+              "target": "0x4200b5f0",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b7dc",
+              "target": "0x42008d68",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b7e4",
+              "target": "0x4200f50e",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b7f2",
+              "target": "0x42008d68",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x4200b804",
+              "target": "0x42008d68",
+              "form": "JAL",
+              "delay": false,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 1,
+          "unresolved_indirect_calls": 4,
+          "unresolved_indirect_jumps": 0
+        },
+        "irq": {
+          "entry": "0x4038186e",
+          "span": 512,
+          "instruction_units": 69,
+          "decoded_bytes": 250,
+          "kinds": {
+            "linear": 53,
+            "call": 3,
+            "branch": 10,
+            "return": 1,
+            "jump": 2
+          },
+          "edges": 78,
+          "overlap": 0,
+          "outside": [],
+          "calls": [
+            {
+              "pc": "0x40381876",
+              "target": "0x40381710",
+              "form": "C.JAL",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x40381904",
+              "target": "0x42047918",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            },
+            {
+              "pc": "0x40381932",
+              "target": "0x42047918",
+              "form": "AUIPC/JALR",
+              "delay": false,
+              "target_mapped": true
+            }
+          ],
+          "resolved_delay_calls": 0,
+          "unresolved_indirect_calls": 0,
+          "unresolved_indirect_jumps": 0
+        }
+      }
+    }
+  ],
+  "prefix_pairs": [
+    {
+      "from": "1.0.1",
+      "to": "1.0.2",
+      "roles": {
+        "temperature": {
+          "units": 32,
+          "opcode_class_edit_distance": 0,
+          "raw_halfword_edit_distance": 9,
+          "raw_halfwords": [
+            45,
+            45
+          ]
+        },
+        "policy": {
+          "units": 32,
+          "opcode_class_edit_distance": 11,
+          "raw_halfword_edit_distance": 32,
+          "raw_halfwords": [
+            51,
+            49
+          ]
+        },
+        "button": {
+          "units": 32,
+          "opcode_class_edit_distance": 0,
+          "raw_halfword_edit_distance": 4,
+          "raw_halfwords": [
+            47,
+            47
+          ]
+        },
+        "irq": {
+          "units": 32,
+          "opcode_class_edit_distance": 0,
+          "raw_halfword_edit_distance": 0,
+          "raw_halfwords": [
+            58,
+            58
+          ]
+        },
+        "irq_setup": {
+          "units": 32,
+          "opcode_class_edit_distance": 0,
+          "raw_halfword_edit_distance": 5,
+          "raw_halfwords": [
+            39,
+            39
+          ]
+        }
+      }
+    },
+    {
+      "from": "1.0.2",
+      "to": "1.0.3",
+      "roles": {
+        "temperature": {
+          "units": 32,
+          "opcode_class_edit_distance": 0,
+          "raw_halfword_edit_distance": 10,
+          "raw_halfwords": [
+            45,
+            45
+          ]
+        },
+        "policy": {
+          "units": 32,
+          "opcode_class_edit_distance": 0,
+          "raw_halfword_edit_distance": 13,
+          "raw_halfwords": [
+            49,
+            49
+          ]
+        },
+        "button": {
+          "units": 32,
+          "opcode_class_edit_distance": 0,
+          "raw_halfword_edit_distance": 15,
+          "raw_halfwords": [
+            47,
+            47
+          ]
+        },
+        "irq": {
+          "units": 32,
+          "opcode_class_edit_distance": 0,
+          "raw_halfword_edit_distance": 16,
+          "raw_halfwords": [
+            58,
+            58
+          ]
+        },
+        "irq_setup": {
+          "units": 32,
+          "opcode_class_edit_distance": 0,
+          "raw_halfword_edit_distance": 9,
+          "raw_halfwords": [
+            39,
+            39
+          ]
+        }
+      }
+    },
+    {
+      "from": "1.0.3",
+      "to": "1.0.4",
+      "roles": {
+        "temperature": {
+          "units": 32,
+          "opcode_class_edit_distance": 0,
+          "raw_halfword_edit_distance": 6,
+          "raw_halfwords": [
+            45,
+            45
+          ]
+        },
+        "policy": {
+          "units": 32,
+          "opcode_class_edit_distance": 0,
+          "raw_halfword_edit_distance": 12,
+          "raw_halfwords": [
+            49,
+            49
+          ]
+        },
+        "button": {
+          "units": 32,
+          "opcode_class_edit_distance": 0,
+          "raw_halfword_edit_distance": 12,
+          "raw_halfwords": [
+            47,
+            47
+          ]
+        },
+        "irq": {
+          "units": 32,
+          "opcode_class_edit_distance": 0,
+          "raw_halfword_edit_distance": 15,
+          "raw_halfwords": [
+            58,
+            58
+          ]
+        },
+        "irq_setup": {
+          "units": 32,
+          "opcode_class_edit_distance": 0,
+          "raw_halfword_edit_distance": 8,
+          "raw_halfwords": [
+            39,
+            39
+          ]
+        }
+      }
+    },
+    {
+      "from": "1.0.4",
+      "to": "1.0.5",
+      "roles": {
+        "temperature": {
+          "units": 32,
+          "opcode_class_edit_distance": 0,
+          "raw_halfword_edit_distance": 3,
+          "raw_halfwords": [
+            45,
+            45
+          ]
+        },
+        "policy": {
+          "units": 32,
+          "opcode_class_edit_distance": 10,
+          "raw_halfword_edit_distance": 26,
+          "raw_halfwords": [
+            49,
+            48
+          ]
+        },
+        "button": {
+          "units": 32,
+          "opcode_class_edit_distance": 28,
+          "raw_halfword_edit_distance": 47,
+          "raw_halfwords": [
+            47,
+            47
+          ]
+        },
+        "irq": {
+          "units": 32,
+          "opcode_class_edit_distance": 0,
+          "raw_halfword_edit_distance": 9,
+          "raw_halfwords": [
+            58,
+            58
+          ]
+        },
+        "irq_setup": {
+          "units": 32,
+          "opcode_class_edit_distance": 0,
+          "raw_halfword_edit_distance": 4,
+          "raw_halfwords": [
+            39,
+            39
+          ]
+        }
+      }
+    },
+    {
+      "from": "1.0.5",
+      "to": "04.00.00.02",
+      "roles": {
+        "temperature": {
+          "units": 32,
+          "opcode_class_edit_distance": 31,
+          "raw_halfword_edit_distance": 45,
+          "raw_halfwords": [
+            45,
+            45
+          ]
+        },
+        "policy": {
+          "units": 32,
+          "opcode_class_edit_distance": 27,
+          "raw_halfword_edit_distance": 47,
+          "raw_halfwords": [
+            48,
+            35
+          ]
+        },
+        "button": {
+          "units": 32,
+          "opcode_class_edit_distance": 30,
+          "raw_halfword_edit_distance": 46,
+          "raw_halfwords": [
+            47,
+            45
+          ]
+        },
+        "irq": {
+          "units": 32,
+          "opcode_class_edit_distance": 14,
+          "raw_halfword_edit_distance": 51,
+          "raw_halfwords": [
+            58,
+            56
+          ]
+        },
+        "irq_setup": {
+          "units": 32,
+          "opcode_class_edit_distance": 24,
+          "raw_halfword_edit_distance": 37,
+          "raw_halfwords": [
+            39,
+            43
+          ]
+        }
+      }
+    }
+  ]
+}
