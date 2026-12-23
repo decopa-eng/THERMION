@@ -5,3 +5,5 @@ Scope: auxiliary BIGTREETECH and Bambu Lab public sources, independent protocol 
 Use only standard free GitHub-hosted runners on the public repo, no secrets/artifacts/cache or paid/self-hosted runner. Record observed test results separately from proposals. No broad repeated searches once marginal value is exhausted.
 Handoff pointers: research/auxiliary-final.md, research/bambulab-01.md through 03.md, research/agent01/README.md, .github/workflows/research-models.yml and .github/workflows/agent01-parser-research.yml.
 Current experiment: bounded ASCII projection prototype, host-only. Real authorized X1 Carbon traces and ESP32-C3 target measurements remain open. Read subsequent CI evidence before claiming pass.
+
+Verified stage 04: [CI evidence](ci-04.json), [run 51467644201](https://github.com/decopa-eng/THERMION/actions/runs/51467644201). 288 unique host tests passed in both builds. Next: real authorized telemetry and target resource measurements; ASCII subset prototype is not a production parser. No new physical tests.

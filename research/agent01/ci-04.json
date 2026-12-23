@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "agent": "01",
+  "date": "2026-12-24",
+  "tested_commit": "8b84814331915f16ee0e7dd442899d8d0b5925cc",
+  "run_id": 51467644201,
+  "job_id": 159048504853,
+  "conclusion": "success",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "tests": {
+    "sanitized": {
+      "passed": 288,
+      "total": 288
+    },
+    "optimized": {
+      "passed": 288,
+      "total": 288
+    },
+    "distinct_cases": 288
+  },
+  "benchmark": [
+    {
+      "bytes": 99,
+      "iterations": 10000,
+      "elapsed_us": 596,
+      "accepted": 10000,
+      "mean_ns": 59.6
+    },
+    {
+      "bytes": 227,
+      "iterations": 10000,
+      "elapsed_us": 1354,
+      "accepted": 10000,
+      "mean_ns": 135.4
+    },
+    {
+      "bytes": 1123,
+      "iterations": 10000,
+      "elapsed_us": 5801,
+      "accepted": 10000,
+      "mean_ns": 580.1
+    },
+    {
+      "bytes": 4195,
+      "iterations": 10000,
+      "elapsed_us": 20655,
+      "accepted": 10000,
+      "mean_ns": 2065.5
+    },
+    {
+      "bytes": 8291,
+      "iterations": 10000,
+      "elapsed_us": 40344,
+      "accepted": 10000,
+      "mean_ns": 4034.4
+    },
+    {
+      "bytes": 16483,
+      "iterations": 10000,
+      "elapsed_us": 80112,
+      "accepted": 10000,
+      "mean_ns": 8011.2
+    }
+  ],
+  "host_layout": {
+    "projection_bytes": 24,
+    "parser_object_bytes": 48,
+    "input_limit": 32768,
+    "recursion_limit": 12
+  },
+  "host_size_log": "  14772\t    808\t    576\t  16156\t   3f1c\t/home/runner/work/_temp/projection",
+  "compiler_stack_usage": [
+    "telemetry_projection.cpp:47:7:bool Parser::value(unsigned int)\t96\tstatic",
+    "telemetry_projection.cpp:62:7:bool Parser::print()\t240\tstatic",
+    "telemetry_projection.cpp:83:7:bool Parser::root()\t32\tstatic",
+    "telemetry_projection.cpp:95:6:bool project(SV, Projection&)\t96\tstatic"
+  ],
+  "warnings": 0,
+  "scope": "Single standard free Ubuntu hosted x86_64 run; synthetic complete-buffer ASCII subset, not ESP32, actual MQTT, firmware, thermal control or heap-allocation instrumentation. Same 288 cases repeated under two builds, not 576 distinct."
+}
