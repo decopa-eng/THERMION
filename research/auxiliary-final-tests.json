@@ -1,0 +1,288 @@
+{
+  "fixture_cap_ascii_chars": 4096,
+  "scope": "Synthetic ASCII complete-message accumulator with connection epochs; not a WebSocket implementation, parser conformance test, production limit, or thermal control test.",
+  "cases": [
+    {
+      "name": "316/whole",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "316/halves",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "316/127-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "316/one-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1536/whole",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1536/halves",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1536/127-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1536/one-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1537/whole",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1537/halves",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1537/127-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1537/one-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1664/whole",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1664/halves",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1664/127-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1664/one-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1791/whole",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1791/halves",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1791/127-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1791/one-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1792/whole",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1792/halves",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1792/127-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "1792/one-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "2047/whole",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "2047/halves",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "2047/127-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "2047/one-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "2048/whole",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "2048/halves",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "2048/127-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "2048/one-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "2049/whole",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "2049/halves",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "2049/127-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "2049/one-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "2765/whole",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "2765/halves",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "2765/127-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "2765/one-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "4096/whole",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "4096/halves",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "4096/127-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "4096/one-char",
+      "pass": true,
+      "detail": "accepted only at completion"
+    },
+    {
+      "name": "8192/whole",
+      "pass": true,
+      "detail": "rejected without publication"
+    },
+    {
+      "name": "8192/halves",
+      "pass": true,
+      "detail": "rejected without publication"
+    },
+    {
+      "name": "8192/127-char",
+      "pass": true,
+      "detail": "rejected without publication"
+    },
+    {
+      "name": "8192/one-char",
+      "pass": true,
+      "detail": "rejected without publication"
+    },
+    {
+      "name": "partial-before-disconnect",
+      "pass": true,
+      "detail": "no partial publication"
+    },
+    {
+      "name": "after-disconnect",
+      "pass": true,
+      "detail": "disconnected epoch ignored"
+    },
+    {
+      "name": "late-prior-epoch",
+      "pass": true,
+      "detail": "old epoch ignored"
+    },
+    {
+      "name": "new-epoch-complete",
+      "pass": true,
+      "detail": "new epoch independently parsed"
+    },
+    {
+      "name": "malformed",
+      "pass": true,
+      "detail": "reject malformed final JSON"
+    },
+    {
+      "name": "wrong-rpc-id",
+      "pass": true,
+      "detail": "reject mismatched response"
+    },
+    {
+      "name": "oversize-latched",
+      "pass": true,
+      "detail": "reject continuation after overflow"
+    },
+    {
+      "name": "overflow-recovery-new-epoch",
+      "pass": true,
+      "detail": "reset only on new model connection"
+    }
+  ],
+  "passed": 56,
+  "total": 56
+}

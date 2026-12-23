@@ -29,3 +29,5 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 11 — resolved PC-relative calls, task decomposition and ROM cross-check](stage-11-resolved-cfg.md), [CFG](stage-11-resolved-cfg.json), [button callee evidence](stage-11-button-callees.json), [ROM and resources](stage-11-rom-resources.json). Bounded static observations; no P0 closure.
 - [Operating modes and OTA control coordination](mode-ota-cross-version.md), [structured evidence](mode-ota-evidence.json): mode identity and enable fields, 04.x command validation, GPIO21 decision paths and software update guard handshake.
 - [Printer telemetry normalization](printer-telemetry-cross-version.md), [structured evidence](printer-telemetry-evidence.json): six Bambu tables, two state mappings, Moonraker request and detailed response normalization.
+
+- [Final targeted auxiliary source review](auxiliary-final.md), [pinned source evidence](auxiliary-final-evidence.json), [synthetic tests](auxiliary-final-tests.json), [offline model test](../tools/test_auxiliary_message_model.cjs). Recommend closure of broad auxiliary discovery; primary firmware and physical gates unchanged.

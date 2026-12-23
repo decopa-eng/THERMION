@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "scope": "Four selected public fork source reviews. No Panda_Breath binary reanalysis, no source copying, no target execution.",
+  "sources": [
+    {
+      "repo": "bigtreetech/RepRapFirmware",
+      "ref": "fb8ef993ac84dc33f61c488f99f7d992fe6aca6f",
+      "upstream": "gloomyandy/RepRapFirmware",
+      "upstream_branch": "v3.6-dev",
+      "ahead": 1,
+      "behind": 5379,
+      "unique_changed_paths": [
+        "src/targets/STM32/Boards/BIQU_SKR.h"
+      ],
+      "files": [
+        [
+          "src/Heating/FOPDT.cpp",
+          "ac4db04a3b446927dd91b1747c88c2a0191a7216"
+        ],
+        [
+          "src/Heating/HeaterMonitor.cpp",
+          "1b895215493fc2c37b87612e51227492b0fabdb8"
+        ],
+        [
+          "src/Heating/LocalHeater.cpp",
+          "949c6096c005a44455762efd0958dbeae9eaa233"
+        ],
+        [
+          "src/Heating/Heater.cpp",
+          "952f50ce80d8deeea231578cfa024764ef9f4676"
+        ]
+      ],
+      "observations": [
+        "Model represents heating rate, cooling with fan on/off, dead time and actuator saturation.",
+        "Separate load-change and setpoint-change PID parameter sets; bounded integral state; separate monitor evaluation.",
+        "Alternative on/off branch present. Sensor read faults, insufficient rise, excursion and monitor actions evaluated separately.",
+        "No vendor parameters imported; actuator compatibility, physical protections and characterization remain open."
+      ]
+    },
+    {
+      "repo": "bigtreetech/moonraker",
+      "ref": "d37f91c9c864302e750385297d2aa2a0c9b43035",
+      "upstream": "Arksine/moonraker",
+      "upstream_branch": "master",
+      "ahead": 0,
+      "behind": 953,
+      "files": [
+        [
+          "moonraker/websockets.py",
+          "76f090abac856626ff7ef51da6bb45974c4c98cd"
+        ],
+        [
+          "moonraker/klippy_connection.py",
+          "cbb02baa38e68cf531b34249e9080c99e4fe3068"
+        ],
+        [
+          "moonraker/components/mqtt.py",
+          "31f396b725e07672bac98f35da04829be80d807e"
+        ],
+        [
+          "tests/test_klippy_connection.py",
+          "4b6122f7e9802f6a259577a2d931afcbbb51f3b0"
+        ]
+      ],
+      "observations": [
+        "Request IDs and pending request map; JSON-RPC parse, request, method and argument errors; disconnect notifies outstanding requests and clears map.",
+        "The old pending wait logs every 60 seconds and is not a hard total deadline. Do not inherit the wait.",
+        "MQTT QoS, retained availability and reconnect lifecycle present; no authorization assumption. Existing test cases cover startup, reconnect, shutdown, read/write failure and invalid requests."
+      ]
+    },
+    {
+      "repo": "bigtreetech/esp-protocols",
+      "ref": "274b1d6662ed07e678adb5eb6532c884909a7404",
+      "upstream": "espressif/esp-protocols",
+      "upstream_branch": "master",
+      "upstream_ref": "f1806890de68fe1c4d30434d00be1e8514c6ca3d",
+      "ahead": 1,
+      "behind": 673,
+      "files": [
+        [
+          "components/esp_websocket_client/esp_websocket_client.c",
+          "6de307a76cc7f5189ab27cf015a3c61404d5cf9c"
+        ],
+        [
+          "components/esp_websocket_client/CHANGELOG.md",
+          "5e21ad8ed5f88294bec837807b243cabab628f34"
+        ]
+      ],
+      "file_ref_note": "The two listed blobs are from upstream_ref, not fork ref.",
+      "observations": [
+        "Fork-specific commit adds send-close return check. Upstream checks connected state, marks close requested before sending, handles negative send result and distinguishes close reconnect.",
+        "Upstream changelog identifies failed close, stale close bit, auto-reconnect close and task-stop race fixes. Still contains portMAX_DELAY waits; no runtime or 6.1.1 compatibility verification."
+      ]
+    },
+    {
+      "repo": "bigtreetech/FluidNC",
+      "ref": "7868121fe46181c97f23ed7d35cd781587fa7121",
+      "upstream": "bdring/FluidNC",
+      "upstream_branch": "main",
+      "ahead": 0,
+      "behind": 914,
+      "files": [
+        [
+          "FluidNC/src/WebUI/WebServer.cpp",
+          "d9cb1d74804f27502b76cc9f957cc69fdf7dda1f"
+        ],
+        [
+          "FluidNC/src/WebUI/WebServer.h",
+          "65b2c29a3d240c77714c9f3b34666b362d64a7cf"
+        ],
+        [
+          "FluidNC/src/Protocol.cpp",
+          "a3a101626dddd6e38de355cc1384885a09af01da"
+        ],
+        [
+          "FluidNC/src/Channel.cpp",
+          "8bb1af99fe05c58162471755c14259b2daae894d"
+        ],
+        [
+          "FluidNC/src/WebUI/InputBuffer.cpp",
+          "0fc7e2c0e69f9533adc91c8b459952ae64dacdcc"
+        ],
+        [
+          "LICENSE",
+          "52aaa2b45979e9c2aee7b7179ffdec017b75ba8d"
+        ]
+      ],
+      "observations": [
+        "File streaming and precompressed HTTP resources; separated polling, queued output and realtime command handling.",
+        "Implementation uses Arduino and pinned tasks, dynamic allocation and blocking queues. No transplant to single-core C3, no benchmark claim.",
+        "GPLv3-or-later license text; do not import source into independent implementation without licensing review."
+      ]
+    }
+  ],
+  "test_summary": {
+    "passed": 56,
+    "total": 56,
+    "fixture_blob": "c41ae221da228fbdd703ccaddbd61ca4dd191787",
+    "execution": "Connector JS, not Node CLI or physical target"
+  }
+}
