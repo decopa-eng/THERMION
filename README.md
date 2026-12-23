@@ -8,7 +8,7 @@ Independent clean-room firmware research for the BIGTREETECH / BIQU Panda Breath
 
 - Target: ESP32-C3 (RISC-V), subject to physical board verification.
 - Required language: C++23.
-- Required SDK target: ESP-IDF 6.1.1 (availability, exact toolchain and build compatibility not yet verified).
+- Required SDK target: ESP-IDF 6.1.1 (official tag verified at 051e4c4eb20346e043cdd47bc388fde75ff8af63; exact toolchain and build compatibility not yet verified; project C++23 must be explicitly selected).
 - Research source: [official Panda_Breath repository](https://github.com/bigtreetech/Panda_Breath).
 - No source, data, code, architecture or reverse-engineering results from EmberCore or EmberBase may be consulted or incorporated.
 - No vendor binaries, extracted UI, disassembly listings or copied implementation code are distributed here.

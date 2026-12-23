@@ -41,3 +41,7 @@ Custom linear RV32IMC decoding and local pattern/data-flow inspection only, not 
 ## Stage 07 refinements
 
 See [stage-07-thermal-timing.md](stage-07-thermal-timing.md) for THM-RE-016 through THM-RE-019. THM-RE-012 is refined: vTaskDelay is identified in all six images, and 500 is a tick count; real tick frequency remains unknown. No physical safety gate is closed.
+
+## Stage 08 refinements
+
+See [stage-08-architecture.md](stage-08-architecture.md) for THM-RE-020 through THM-RE-024. THM-RE-017 is further refined by six nominal 1000-us tick alarm arguments and SDK HAL cross-checks. Actual runtime timing remains unmeasured. The official v6.1.1 tag exists; C++23 requires explicit configuration rather than the SDK default. No physical P0 gate is closed.

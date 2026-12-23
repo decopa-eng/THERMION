@@ -9,10 +9,10 @@ P0 items remain open and block deployment; not blanket blockers on offline resea
 | THM-OPEN-003 | P0 | NTC topology, calibration, tolerances, stale/invalid/fault data handling |
 | THM-OPEN-004 | P0 | Independent physical thermal cutout, switch stuck-on fault, power isolation and protective earth as applicable |
 | THM-OPEN-005 | P0 | Flash partition, bootloader, secure boot/eFuse configuration, OTA rollback and recovery |
-| THM-OPEN-006 | P1 | Verified function boundaries, indirect calls, CFG, task scheduling and timing units |
+| THM-OPEN-006 | P1 | Verified function boundaries, indirect calls, CFG and measured task timing (nominal 1 kHz tick strongly corroborated in Stage 08) |
 | THM-OPEN-007 | P1 | Button/LED functions and hardware revision differences |
 | THM-OPEN-008 | P1 | NVS schema, HTTP/WebSocket/MQTT behavior and network authentication |
-| THM-OPEN-009 | P1 | Exact ESP-IDF 6.1.1 availability, C++23 toolchain and libraries/build verification |
+| THM-OPEN-009 | P1 | ESP-IDF v6.1.1 tag verified; exact C++23 compiler flags, toolchain, libraries and build compatibility still open |
 | THM-OPEN-010 | P1 | Strict clean-room analyst/implementer separation and licensing review before public implementation |
 | THM-OPEN-011 | P2 | Approved logo asset import and accessible small-size variant |
 

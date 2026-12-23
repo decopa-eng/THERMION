@@ -1,0 +1,542 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Direct parsing of 6 official binary images; bounded RV32IMC constant tracking; direct tick call and a2 literal independently reread. No execution. All addresses are virtual unless file_offset is explicitly named.",
+  "sdk": {
+    "target": "v6.1.1",
+    "tag_object": "28569fea03f8059256af6cf37d2651b030382c06",
+    "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "github_tag_verification": true,
+    "build_verified": false
+  },
+  "images": [
+    {
+      "version": "1.0.1",
+      "segments": [
+        {
+          "address": "0x3c0e0020",
+          "bytes": 202000,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3fc8da00",
+          "bytes": 11172,
+          "file_offset": 202040
+        },
+        {
+          "address": "0x40380000",
+          "bytes": 48948,
+          "file_offset": 213220
+        },
+        {
+          "address": "0x42000020",
+          "bytes": 854152,
+          "file_offset": 262176
+        },
+        {
+          "address": "0x4038bf34",
+          "bytes": 6740,
+          "file_offset": 1116336
+        },
+        {
+          "address": "0x50000010",
+          "bytes": 4,
+          "file_offset": 1123084
+        }
+      ],
+      "tick": {
+        "source_path_address": "0x3c0e35fc",
+        "source_path_xref": "0x403872f6",
+        "period_literal_address": "0x40387330",
+        "call": "0x4038733a",
+        "target": "0x4038a54c",
+        "indirect_conversion_call": "0x4038a57c",
+        "period_argument": 1000,
+        "nominal_tick_hz_inferred": 1000,
+        "anchor_recheck_pass": true
+      },
+      "task_create_candidate": "0x40387ec8",
+      "tasks": [
+        {
+          "name": "temp_task",
+          "entry": "0x4200ba90",
+          "name_address": "0x3c0e5e44",
+          "call": "0x4200866e",
+          "stack_bytes": 8192,
+          "priority": 9,
+          "parameters_null": true,
+          "handle_null": true
+        },
+        {
+          "name": "ptc_task",
+          "entry": "0x4200bf50",
+          "name_address": "0x3c0e5e50",
+          "call": "0x42008692",
+          "stack_bytes": 4096,
+          "priority": 9,
+          "parameters_null": true,
+          "handle_null": true
+        },
+        {
+          "name": "button_task",
+          "entry": "0x4200d1e0",
+          "name_address": "0x3c0e5e5c",
+          "call": "0x420086b6",
+          "stack_bytes": 4096,
+          "priority": 9,
+          "parameters_null": true,
+          "handle_null": true
+        }
+      ],
+      "delay_histogram_candidates": {
+        "1": 2,
+        "10": 1,
+        "100": 2,
+        "200": 1,
+        "500": 3,
+        "unknown": 2
+      }
+    },
+    {
+      "version": "1.0.2",
+      "segments": [
+        {
+          "address": "0x3c0e0020",
+          "bytes": 201624,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3fc8da00",
+          "bytes": 11172,
+          "file_offset": 201664
+        },
+        {
+          "address": "0x40380000",
+          "bytes": 49324,
+          "file_offset": 212844
+        },
+        {
+          "address": "0x42000020",
+          "bytes": 853952,
+          "file_offset": 262176
+        },
+        {
+          "address": "0x4038c0ac",
+          "bytes": 6364,
+          "file_offset": 1116136
+        },
+        {
+          "address": "0x50000010",
+          "bytes": 4,
+          "file_offset": 1122508
+        }
+      ],
+      "tick": {
+        "source_path_address": "0x3c0e35fc",
+        "source_path_xref": "0x403872f6",
+        "period_literal_address": "0x40387330",
+        "call": "0x4038733a",
+        "target": "0x4038a54c",
+        "indirect_conversion_call": "0x4038a57c",
+        "period_argument": 1000,
+        "nominal_tick_hz_inferred": 1000,
+        "anchor_recheck_pass": true
+      },
+      "task_create_candidate": "0x40387ec8",
+      "tasks": [
+        {
+          "name": "temp_task",
+          "entry": "0x4200bacc",
+          "name_address": "0x3c0e5e44",
+          "call": "0x4200866e",
+          "stack_bytes": 8192,
+          "priority": 9,
+          "parameters_null": true,
+          "handle_null": true
+        },
+        {
+          "name": "ptc_task",
+          "entry": "0x4200be96",
+          "name_address": "0x3c0e5e50",
+          "call": "0x42008692",
+          "stack_bytes": 4096,
+          "priority": 9,
+          "parameters_null": true,
+          "handle_null": true
+        },
+        {
+          "name": "button_task",
+          "entry": "0x4200d0f6",
+          "name_address": "0x3c0e5e5c",
+          "call": "0x420086b6",
+          "stack_bytes": 4096,
+          "priority": 9,
+          "parameters_null": true,
+          "handle_null": true
+        }
+      ],
+      "delay_histogram_candidates": {
+        "1": 2,
+        "10": 1,
+        "100": 2,
+        "200": 1,
+        "500": 3,
+        "unknown": 2
+      }
+    },
+    {
+      "version": "1.0.3",
+      "segments": [
+        {
+          "address": "0x3c0e0020",
+          "bytes": 370848,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3fc8da00",
+          "bytes": 11180,
+          "file_offset": 370888
+        },
+        {
+          "address": "0x40380000",
+          "bytes": 11164,
+          "file_offset": 382076
+        },
+        {
+          "address": "0x42000020",
+          "bytes": 880272,
+          "file_offset": 393248
+        },
+        {
+          "address": "0x40382b9c",
+          "bytes": 44592,
+          "file_offset": 1273528
+        },
+        {
+          "address": "0x50000010",
+          "bytes": 4,
+          "file_offset": 1318128
+        }
+      ],
+      "tick": {
+        "source_path_address": "0x3c0e3614",
+        "source_path_xref": "0x4038733c",
+        "period_literal_address": "0x40387376",
+        "call": "0x40387380",
+        "target": "0x4038a592",
+        "indirect_conversion_call": "0x4038a5c2",
+        "period_argument": 1000,
+        "nominal_tick_hz_inferred": 1000,
+        "anchor_recheck_pass": true
+      },
+      "task_create_candidate": "0x40387f0e",
+      "tasks": [
+        {
+          "name": "temp_task",
+          "entry": "0x4200c8c2",
+          "name_address": "0x3c0e5e80",
+          "call": "0x4200863e",
+          "stack_bytes": 8192,
+          "priority": 9,
+          "parameters_null": true,
+          "handle_null": true
+        },
+        {
+          "name": "ptc_task",
+          "entry": "0x4200cc8c",
+          "name_address": "0x3c0e5e8c",
+          "call": "0x42008662",
+          "stack_bytes": 4096,
+          "priority": 9,
+          "parameters_null": true,
+          "handle_null": true
+        },
+        {
+          "name": "button_task",
+          "entry": "0x4200df56",
+          "name_address": "0x3c0e5e98",
+          "call": "0x42008686",
+          "stack_bytes": 4096,
+          "priority": 9,
+          "parameters_null": true,
+          "handle_null": true
+        }
+      ],
+      "delay_histogram_candidates": {
+        "1": 2,
+        "10": 1,
+        "100": 2,
+        "200": 1,
+        "500": 3,
+        "unknown": 3
+      }
+    },
+    {
+      "version": "1.0.4",
+      "segments": [
+        {
+          "address": "0x3c0e0020",
+          "bytes": 393056,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3fc8da00",
+          "bytes": 144,
+          "file_offset": 393096
+        },
+        {
+          "address": "0x42000020",
+          "bytes": 887540,
+          "file_offset": 393248
+        },
+        {
+          "address": "0x3fc8da90",
+          "bytes": 11060,
+          "file_offset": 1280796
+        },
+        {
+          "address": "0x40380000",
+          "bytes": 55756,
+          "file_offset": 1291864
+        },
+        {
+          "address": "0x50000010",
+          "bytes": 4,
+          "file_offset": 1347628
+        }
+      ],
+      "tick": {
+        "source_path_address": "0x3c0e3614",
+        "source_path_xref": "0x4038733c",
+        "period_literal_address": "0x40387376",
+        "call": "0x40387380",
+        "target": "0x4038a592",
+        "indirect_conversion_call": "0x4038a5c2",
+        "period_argument": 1000,
+        "nominal_tick_hz_inferred": 1000,
+        "anchor_recheck_pass": true
+      },
+      "task_create_candidate": "0x40387f0e",
+      "tasks": [
+        {
+          "name": "temp_task",
+          "entry": "0x4200cfc4",
+          "name_address": "0x3c0e5e80",
+          "call": "0x42008640",
+          "stack_bytes": 8192,
+          "priority": 9,
+          "parameters_null": true,
+          "handle_null": true
+        },
+        {
+          "name": "ptc_task",
+          "entry": "0x4200d38e",
+          "name_address": "0x3c0e5e8c",
+          "call": "0x42008664",
+          "stack_bytes": 4096,
+          "priority": 9,
+          "parameters_null": true,
+          "handle_null": true
+        },
+        {
+          "name": "button_task",
+          "entry": "0x4200e6dc",
+          "name_address": "0x3c0e5e98",
+          "call": "0x42008688",
+          "stack_bytes": 4096,
+          "priority": 9,
+          "parameters_null": true,
+          "handle_null": true
+        }
+      ],
+      "delay_histogram_candidates": {
+        "1": 2,
+        "10": 1,
+        "100": 2,
+        "200": 1,
+        "500": 3,
+        "unknown": 3
+      }
+    },
+    {
+      "version": "1.0.5",
+      "segments": [
+        {
+          "address": "0x3c0e0020",
+          "bytes": 222632,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3fc8da00",
+          "bytes": 11204,
+          "file_offset": 222672
+        },
+        {
+          "address": "0x40380000",
+          "bytes": 28284,
+          "file_offset": 233884
+        },
+        {
+          "address": "0x42000020",
+          "bytes": 886748,
+          "file_offset": 262176
+        },
+        {
+          "address": "0x40386e7c",
+          "bytes": 27472,
+          "file_offset": 1148932
+        },
+        {
+          "address": "0x50000010",
+          "bytes": 4,
+          "file_offset": 1176412
+        }
+      ],
+      "tick": {
+        "source_path_address": "0x3c0e3614",
+        "source_path_xref": "0x4038733c",
+        "period_literal_address": "0x40387376",
+        "call": "0x40387380",
+        "target": "0x4038a592",
+        "indirect_conversion_call": "0x4038a5c2",
+        "period_argument": 1000,
+        "nominal_tick_hz_inferred": 1000,
+        "anchor_recheck_pass": true
+      },
+      "task_create_candidate": "0x40387f0e",
+      "tasks": [
+        {
+          "name": "temp_task",
+          "entry": "0x4200cfd2",
+          "name_address": "0x3c0e5e80",
+          "call": "0x42008640",
+          "stack_bytes": 8192,
+          "priority": 9,
+          "parameters_null": true,
+          "handle_null": true
+        },
+        {
+          "name": "ptc_task",
+          "entry": "0x4200d39c",
+          "name_address": "0x3c0e5e8c",
+          "call": "0x42008664",
+          "stack_bytes": 4096,
+          "priority": 9,
+          "parameters_null": true,
+          "handle_null": true
+        },
+        {
+          "name": "button_task",
+          "entry": "0x4200ebf8",
+          "name_address": "0x3c0e5e98",
+          "call": "0x42008688",
+          "stack_bytes": 4096,
+          "priority": 9,
+          "parameters_null": true,
+          "handle_null": true
+        }
+      ],
+      "delay_histogram_candidates": {
+        "1": 2,
+        "10": 1,
+        "100": 2,
+        "200": 1,
+        "500": 3,
+        "unknown": 3
+      }
+    },
+    {
+      "version": "04.00.00.02",
+      "segments": [
+        {
+          "address": "0x3c0f0020",
+          "bytes": 199324,
+          "file_offset": 32
+        },
+        {
+          "address": "0x3fc90200",
+          "bytes": 14016,
+          "file_offset": 199364
+        },
+        {
+          "address": "0x40380000",
+          "bytes": 48780,
+          "file_offset": 213388
+        },
+        {
+          "address": "0x42000020",
+          "bytes": 953976,
+          "file_offset": 262176
+        },
+        {
+          "address": "0x4038be8c",
+          "bytes": 16976,
+          "file_offset": 1216160
+        },
+        {
+          "address": "0x50000000",
+          "bytes": 4,
+          "file_offset": 1233144
+        }
+      ],
+      "tick": {
+        "source_path_address": "0x3c0f37c8",
+        "source_path_xref": "0x420e65ec",
+        "period_literal_address": "0x420e66a8",
+        "call": "0x420e66b2",
+        "target": "0x4038cc88",
+        "indirect_conversion_call": "0x4038ccbc",
+        "period_argument": 1000,
+        "nominal_tick_hz_inferred": 1000,
+        "anchor_recheck_pass": true
+      },
+      "task_create_candidate": "0x420e7cc0",
+      "tasks": [
+        {
+          "name": "button_task",
+          "entry": "0x4200b662",
+          "name_address": "0x3c0f3cd0",
+          "call": "0x42007706",
+          "stack_bytes": 2048,
+          "priority": 9,
+          "parameters_null": true,
+          "handle_null": true
+        },
+        {
+          "name": "temp_task",
+          "entry": "0x420085a8",
+          "name_address": "0x3c0f3cf4",
+          "call": "0x42007788",
+          "stack_bytes": 3072,
+          "priority": 9,
+          "parameters_null": true,
+          "handle_null": true
+        },
+        {
+          "name": "app_task",
+          "entry": "0x42008f6e",
+          "name_address": "0x3c0f3d00",
+          "call": "0x420077ac",
+          "stack_bytes": 3072,
+          "priority": 9,
+          "parameters_null": true,
+          "handle_null": true
+        }
+      ],
+      "delay_histogram_candidates": {
+        "1": 4,
+        "5": 1,
+        "10": 1,
+        "20": 1,
+        "50": 1,
+        "100": 7,
+        "200": 1,
+        "500": 2,
+        "1000": 1,
+        "unknown": 3,
+        "4294967295": 1
+      }
+    }
+  ]
+}

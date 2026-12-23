@@ -12,3 +12,5 @@ Six application images, 7,321,200 bytes. The six complete byte streams were fetc
 Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENCE** = interpretation needing corroboration, **OPEN** = unproven. No physical measurements or target execution. Historical repository completeness and release history were not independently rechecked in this session.
 
 - [Stage 07: thermal arithmetic and task timing](stage-07-thermal-timing.md): ROM symbol validation, vTaskDelay identification across all six images, task registration and GPIO19 reference-selection evidence.
+
+- [Stage 08: scheduling, resource allocation and SDK pinning](stage-08-architecture.md) and [structured evidence](stage-08-evidence.json): 36 segments, 18 task calls, nominal tick period corroborated in six images, and official SDK tag resolution.
