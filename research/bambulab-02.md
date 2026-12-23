@@ -41,3 +41,6 @@ Public repository verified. Standard hosted Ubuntu only, read-only checkout with
 
 ## Remaining
 Authorized actual X1 Carbon telemetry, model/firmware capability overrides, LAN discovery and selected official field-report verification remain open. No need for desktop geometry libraries or closed networking plugin bypass. No heat enable, physical P0 gate change or deployment.
+
+## Verified hosted runner result
+[Initial run](https://github.com/decopa-eng/THERMION/actions/runs/51465166835) and [updated Node24 checkout run](https://github.com/decopa-eng/THERMION/actions/runs/51465371342) completed successfully. Both runs independently executed 56 + 35 + 61 = 152 model tests and compared complete JSON output to checked-in evidence. Initial Node20 deprecation warning resolved by updating to pinned checkout v6; no warning lines in follow-up job log. [CI evidence](bambulab-02-ci.json). Synthetic checks only; no physical, production or actual network tests.
