@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "source": {
+    "repository": "bigtreetech/Panda_Breath",
+    "path": "Firmware/1.0.5/panda_breath_v1.0.5.bin",
+    "git_blob": "80483ad1f35841b8c7c95ceea85f2ceb532d6612"
+  },
+  "method": "Directional sampled 64-byte executable flash segment matches, minimum 16 adjacent changes, rolling hash followed by exact byte comparison; one representative per hash may miss matches. Includes SDK code, not function-level similarity.",
+  "results": [
+    {
+      "repository": "bigtreetech/PandaAura",
+      "path": "Firmware/v1.0.0/panda_aura_a1_v1.0.0.bin",
+      "git_blob": "29d7a13366778d92c49c33ecb2e0a4b9cf36a631",
+      "source_sampled": 13855,
+      "matched": 864,
+      "percent": 6.236015878744135,
+      "target_code_bytes": 957024
+    },
+    {
+      "repository": "bigtreetech/PandaAura",
+      "path": "Firmware/v1.0.0/panda_aura_a1mini_v1.0.0.bin",
+      "git_blob": "2c9277ef281f463e0e41bac181163ff19cd4a6ba",
+      "source_sampled": 13855,
+      "matched": 864,
+      "percent": 6.236015878744135,
+      "target_code_bytes": 957048
+    },
+    {
+      "repository": "bigtreetech/PandaCoolerA1",
+      "path": "Firmware/v1.0.0/panda_cooler_a1_v1.0.0.bin",
+      "git_blob": "fcfcc4ca725b0dc91f3c63bc93d7f575785f2820",
+      "source_sampled": 13855,
+      "matched": 1263,
+      "percent": 9.115842656080837,
+      "target_code_bytes": 847064
+    },
+    {
+      "repository": "bigtreetech/Panda-Lux-RGB",
+      "path": "Firmware/v1.0.0/panda_lux_rgb_v1.0.0.bin",
+      "git_blob": "2337542a4d93263bfdb4cb568c5177eb31600abe",
+      "source_sampled": 13855,
+      "matched": 4564,
+      "percent": 32.94117647058823,
+      "target_code_bytes": 862072
+    },
+    {
+      "repository": "bigtreetech/Panda_Aura_A1_Plus",
+      "path": "Firmware/panda_aura_a1_plus_v1.0.0.bin",
+      "git_blob": "e10472b372fbb57da19d507a1f2fba5c2c698d8a",
+      "source_sampled": 13855,
+      "matched": 864,
+      "percent": 6.236015878744135,
+      "target_code_bytes": 972076
+    },
+    {
+      "repository": "bigtreetech/PandaJetpackV2",
+      "path": "Firmware/v1.0.0/panda_jetpack_v1.0.0.bin",
+      "git_blob": "c03017356557585e27b3173716925e1ff1bd91d5",
+      "source_sampled": 13855,
+      "matched": 4569,
+      "percent": 32.97726452544208,
+      "target_code_bytes": 867696
+    }
+  ]
+}
