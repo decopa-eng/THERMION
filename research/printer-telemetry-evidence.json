@@ -1,0 +1,332 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Read pinned official BINs through GitHub; decode local RV32IMC instructions, read file-backed pointer arrays and IEEE754 doubles, extract and parse JSON request metadata. Static observations only.",
+  "bambu": [
+    {
+      "version": "1.0.1",
+      "table": "0x3fc8dcf8",
+      "fields": [
+        "nozzle_temper",
+        "bed_temper",
+        "bed_target_temper",
+        "ams_status",
+        "print_error",
+        "mc_percent",
+        "layer_num",
+        "stg_cur",
+        "mc_remaining",
+        "chamber_light"
+      ],
+      "topic_format_calls": {
+        "report": "0x4200ce42",
+        "request": "0x4200ce58"
+      }
+    },
+    {
+      "version": "1.0.2",
+      "table": "0x3fc8dcf8",
+      "fields": [
+        "nozzle_temper",
+        "bed_temper",
+        "bed_target_temper",
+        "ams_status",
+        "print_error",
+        "mc_percent",
+        "layer_num",
+        "stg_cur",
+        "mc_remaining",
+        "chamber_light"
+      ],
+      "topic_format_calls": {
+        "report": "0x4200cd58",
+        "request": "0x4200cd6e"
+      }
+    },
+    {
+      "version": "1.0.3",
+      "table": "0x3fc8dd00",
+      "fields": [
+        "nozzle_temper",
+        "bed_temper",
+        "bed_target_temper",
+        "ams_status",
+        "print_error",
+        "mc_percent",
+        "layer_num",
+        "stg_cur",
+        "mc_remaining",
+        "chamber_light"
+      ],
+      "topic_format_calls": {
+        "report": "0x4200dbb4",
+        "request": "0x4200dbca"
+      }
+    },
+    {
+      "version": "1.0.4",
+      "table": "0x3fc8dd00",
+      "fields": [
+        "nozzle_temper",
+        "bed_temper",
+        "bed_target_temper",
+        "ams_status",
+        "print_error",
+        "mc_percent",
+        "layer_num",
+        "stg_cur",
+        "mc_remaining",
+        "chamber_light"
+      ],
+      "topic_format_calls": {
+        "report": "0x4200e33a",
+        "request": "0x4200e350"
+      }
+    },
+    {
+      "version": "1.0.5",
+      "table": "0x3fc8dd00",
+      "fields": [
+        "nozzle_temper",
+        "bed_temper",
+        "bed_target_temper",
+        "ams_status",
+        "print_error",
+        "mc_percent",
+        "layer_num",
+        "stg_cur",
+        "mc_remaining",
+        "chamber_light"
+      ],
+      "topic_format_calls": {
+        "report": "0x4200e316",
+        "request": "0x4200e32c"
+      }
+    },
+    {
+      "version": "04.00.00.02",
+      "table": "0x3c100e60",
+      "fields": [
+        "nozzle_temper",
+        "bed_temper",
+        "bed_target_temper",
+        "ams_status",
+        "print_error",
+        "mc_percent",
+        "layer_num",
+        "stg_cur",
+        "mc_remaining",
+        "mc_remaining_time"
+      ],
+      "topic_format_calls": {
+        "report": "0x4200b24a",
+        "request": "0x4200b260"
+      }
+    }
+  ],
+  "bambu_detail": {
+    "v104": {
+      "parser": "0x4200df36",
+      "print_lookup": "0x4200df5a",
+      "command_lookup": "0x4200df90",
+      "push_status_check": "0x4200dfa8",
+      "numeric_field_loop": "0x4200dfb8",
+      "numeric_store": "0x4200dff0",
+      "state_store_offset": 68,
+      "state_mappings": [
+        [
+          "IDLE",
+          0,
+          "0x4200e04c"
+        ],
+        [
+          "PREPARE",
+          1,
+          "0x4200e064"
+        ],
+        [
+          "PAUSE",
+          2,
+          "0x4200e07a"
+        ],
+        [
+          "RUNNING",
+          3,
+          "0x4200e090"
+        ],
+        [
+          "FINISH",
+          4,
+          "0x4200e0a6"
+        ],
+        [
+          "FAILED",
+          5,
+          "0x4200e0bc"
+        ]
+      ],
+      "remaining_time_store": "0x4200e038",
+      "remaining_time_offset": 32,
+      "initial_snapshot_request_copy": "0x4200e0ec",
+      "numeric_conversion_candidate": "0x40000454",
+      "numeric_conversion_radix_argument": 10
+    },
+    "v04": {
+      "state_table": "0x3c100e48",
+      "states": [
+        "IDLE",
+        "PREPARE",
+        "PAUSE",
+        "RUNNING",
+        "FINISH",
+        "FAILED"
+      ],
+      "dispatch": "0x420218a6",
+      "push_status_check": "0x420218e6",
+      "state_store": "0x42021926",
+      "state_offset": 44,
+      "field_mask_offset": 48,
+      "field_mask_stores": [
+        "0x42021930"
+      ],
+      "numeric_parse": "0x4202194c",
+      "numeric_store": "0x4202195a",
+      "numeric_mask_update": "0x42021960"
+    }
+  },
+  "moonraker": {
+    "queries": [
+      {
+        "version": "1.0.3",
+        "anchor": "0x3c116376",
+        "send_call": "0x420091ee",
+        "lookup": "0x42016900"
+      },
+      {
+        "version": "1.0.4",
+        "anchor": "0x3c11ba3d",
+        "send_call": "0x4200922e",
+        "lookup": "0x42018502"
+      },
+      {
+        "version": "1.0.5",
+        "anchor": "0x3c0f207c",
+        "send_call": "0x4200922e",
+        "lookup": "0x420181ea"
+      }
+    ],
+    "id": 1001,
+    "objects": {
+      "webhooks": [
+        "state"
+      ],
+      "virtual_sdcard": [
+        "progress"
+      ],
+      "print_stats": [
+        "state"
+      ],
+      "extruder": [
+        "temperature",
+        "target"
+      ],
+      "heater_bed": [
+        "temperature",
+        "target"
+      ],
+      "gcode_macro _KNOMI_STATUS": null
+    },
+    "v104": {
+      "response_dispatch": "0x4200900a",
+      "id_lookup": "0x4200902a",
+      "id_compare": "0x4200903e",
+      "parser_call": "0x4200905e",
+      "parser": "0x42008ce8",
+      "result_lookup": "0x42008d00",
+      "status_lookup": "0x42008d24",
+      "ready_store": "0x42008e08",
+      "not_ready_store": "0x42008e0e",
+      "ready_offset": 0,
+      "progress": {
+        "lookup": "0x42008e1e",
+        "scale": 100,
+        "constant": "0x3c0e5fa8",
+        "mul_call": "0x42008e44",
+        "int_call": "0x42008e4c",
+        "store": "0x42008e50",
+        "offset": 4
+      },
+      "state_offset": 8,
+      "state_mappings": [
+        [
+          "standby",
+          0,
+          "0x42008e88"
+        ],
+        [
+          "printing",
+          1,
+          "0x42008ea4"
+        ],
+        [
+          "paused",
+          2,
+          "0x42008ebe"
+        ],
+        [
+          "complete",
+          3,
+          "0x42008ed8"
+        ],
+        [
+          "error",
+          4,
+          "0x42008ef2"
+        ],
+        [
+          "cancelled",
+          5,
+          "0x42008f0e"
+        ]
+      ],
+      "temperatures": [
+        [
+          "extruder.temperature",
+          12,
+          "0x42008f4c"
+        ],
+        [
+          "extruder.target",
+          16,
+          "0x42008f8a"
+        ],
+        [
+          "heater_bed.temperature",
+          20,
+          "0x42008fc8"
+        ],
+        [
+          "heater_bed.target",
+          24,
+          "0x42009006"
+        ]
+      ],
+      "temperature_add_constant": "0x3c0e5fb0",
+      "temperature_add_value": 0.5,
+      "macro_state_offset": 28,
+      "macro_store": "0x42008dd4"
+    },
+    "rom": {
+      "adddf3": "0x4000076c",
+      "muldf3": "0x40000848",
+      "fixdfsi": "0x400007dc"
+    }
+  },
+  "limitations": [
+    "Pointer arrays confirmed directly in six images; detailed parser semantics examined in 1.0.4 and 04.x, not all six.",
+    "Moonraker request presence in 1.0.3-1.0.5 does not establish runtime support in 04.x or other versions.",
+    "Field types, unknown-state handling, overflow, packet fragmentation, timeout, authentication and all connection-to-control paths remain open.",
+    "No live printer, network replay, code deployment, physical test or closure of P0 gates."
+  ]
+}
