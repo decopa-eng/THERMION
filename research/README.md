@@ -21,3 +21,5 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 
 - [Auxiliary integrity audit](related-integrity/README.md), [final 36-image SHA-256 manifest](related-integrity/manifest.json), [offline verifier](../tools/verify_related_images.py): all digests match; one unexplained trailer, no authenticity assertion.
 - [GPIO7 timing and initialization](irq-timing-cross-version.md), [structured evidence](irq-timing-evidence.json): six rising-edge setups, timer and 18.18 ms split, ISR allocation and initialization differences.
+
+- [Expansion 01 — additional official repository research](expansion-01.md), [38-tree screening/source evidence](expansion-01-screening.json), [15 new verified applications](expansion-01-images.json), [C3 comparison](expansion-01-c3-comparison.json). Organization research remains open; selected corpus 57 images.

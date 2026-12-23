@@ -1,0 +1,446 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "scope": "38 selected repository trees inspected in this pass; 37 successful nontruncated tree responses and one empty-repository 409. Listing is not per-file content audit, historical ref audit, releases audit or all-195 tree coverage. Tree IDs recorded as returned by connector.",
+  "repositories": [
+    {
+      "repository": "bigtreetech/Panda_Status_P2",
+      "ref": "master",
+      "tree": "427996b01088c10cf97ba41d9c059c25317b08c1",
+      "blobs": 1,
+      "classification": "README only",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/PandaKnomi3D",
+      "ref": "master",
+      "tree": "6c867bd68df7d652a97293426c1490d286427b16",
+      "blobs": 31,
+      "classification": "application, filesystem and boot assets",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/PandaAura",
+      "ref": "master",
+      "tree": "ca876920c5ce0af05038ef0a0698a41eae8c00ca",
+      "blobs": 3,
+      "classification": "two applications and filesystem",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/PandaCoolerA1",
+      "ref": "master",
+      "tree": "bfc6b8980a4eaeada59355b44b720b9dcc6f66e0",
+      "blobs": 8,
+      "classification": "application and manual",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/Creator-Status",
+      "ref": "master",
+      "tree": "88f422e8d35f40c1a6c8684fd05ed9ff10f78a2d",
+      "blobs": 2,
+      "classification": "PCB print files",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/Creator_Knomi_Hi",
+      "ref": "master",
+      "tree": "784643b5fcc51e9b2d6ffaee74fcc99e92eac4a6",
+      "blobs": 9,
+      "classification": "application, filesystem, configuration and boot assets",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/PandaStation",
+      "ref": "master",
+      "tree": "0177d245c5a753b7fae345265112284afbdb8e79",
+      "blobs": 12,
+      "classification": "print files",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/PandaHubPlus",
+      "ref": "master",
+      "tree": "7f4b58128ab65398f646cf6d56c9bbd6113592b0",
+      "blobs": 15,
+      "classification": "print files",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/pop-station-mini",
+      "ref": "master",
+      "tree": "fab602fd17e6e84bd5cff32e667ac11e90e7dc46",
+      "blobs": 24,
+      "classification": "Python desktop setup and tests; not MCU firmware",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/KNOMI",
+      "ref": "master",
+      "tree": "2afe62e1dd25622209307b3249e4d8d0f6cedf3f",
+      "blobs": 43,
+      "classification": "two applications; separate source branch",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/Panda-Branch",
+      "ref": "master",
+      "tree": "c5d2d28926c6a659b68e7bfd64555c46b72ddec6",
+      "blobs": 18,
+      "classification": "manuals/CAD/STL",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/Panda-Fur",
+      "ref": "master",
+      "tree": "f0a9e093b4d3a754e7267d90bbfb369b287d607c",
+      "blobs": 4,
+      "classification": "3D model and docs",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/Panda-Hub",
+      "ref": "master",
+      "tree": "849a6956f9a72aeb1293dc99fc713d79032ddc09",
+      "blobs": 7,
+      "classification": "manual/hardware/3D",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/Panda-Hub-PX2",
+      "ref": "master",
+      "tree": "eaff49cb84bd8fa993ae92dc5beb85b2f4d619d3",
+      "blobs": 3,
+      "classification": "3D and docs",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/Panda-Lux-RGB",
+      "ref": "master",
+      "tree": "e9c02ae00b9e543e30a75608794d4ce1764d2d1a",
+      "blobs": 6,
+      "classification": "application and docs",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/Panda-Lux-RGB-PX2",
+      "ref": "master",
+      "tree": "c94a0551c51189230ecaab11ee24e74266ee806c",
+      "blobs": 5,
+      "classification": "3D and docs",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/Panda_Aura_A1_Plus",
+      "ref": "master",
+      "tree": "8cce9bdabe91166d40708ee67f166351d050c9ef",
+      "blobs": 1,
+      "classification": "application",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/PandaStack",
+      "ref": "master",
+      "tree": "e12c2aa7bbc35ec9807c67ee1553e1ecbe3de921",
+      "blobs": 9,
+      "classification": "print files",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/PandaJetpackV2",
+      "ref": "master",
+      "tree": "36f13dc589ebb4fca14f08ae3546697c11cbaafe",
+      "blobs": 1,
+      "classification": "application",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/Panda_Perch",
+      "ref": "master",
+      "tree": "9ec725ce6605fceaf07ac1186ba7d23fb57ff68b",
+      "blobs": 91,
+      "classification": "mechanical/tool storage files",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/Panda_Bamboo_Feeder",
+      "ref": "master",
+      "tree": "bf776366275aa51b384ba568027ecfdfe66d9240",
+      "blobs": 25,
+      "classification": "application, recovery image, Klipper resources",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/Panda_Revo",
+      "ref": "master",
+      "tree": "ad89ccf1adbc9aa46005a798e5c96ccb37f423c8",
+      "blobs": 4,
+      "classification": "3D and docs",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/PandaPerchH2D",
+      "ref": "master",
+      "tree": "e10a2f793fe0064c07a19623e55de0ccf5b8dffe",
+      "blobs": 94,
+      "classification": "print files",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/Panda-Turbo-Kit",
+      "ref": "master",
+      "tree": "f47b116f4aaea274f0492b99fbc1cea66c764700",
+      "blobs": 7,
+      "classification": "3D and manuals",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/BIQU-HUB-APP-Community-Group",
+      "ref": null,
+      "tree": null,
+      "blobs": null,
+      "classification": "API 409 Git repository empty; issues/releases not assessed",
+      "truncated": null
+    },
+    {
+      "repository": "bigtreetech/BIQU-Vault",
+      "ref": "master",
+      "tree": "5f0767bcea8d2df994ddcff18da1bc7026be5b87",
+      "blobs": 2,
+      "classification": "assembly guide",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/K-Hub",
+      "ref": "master",
+      "tree": "dcb6cd8e945c74b47856c8b3c3fc5f987e8187f7",
+      "blobs": 11,
+      "classification": "print files",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/K-Touch",
+      "ref": "master",
+      "tree": "0f1eb443cf4e35dc821e51fa97a3c7b126484abd",
+      "blobs": 27,
+      "classification": "four applications and recovery ZIP",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/BTT-SD-TF-Cloud-V1.0",
+      "ref": "master",
+      "tree": "5f53d7c366cac384e7def7894a2040a74e534a91",
+      "blobs": 9,
+      "classification": "legacy WiFi SD BIN, not yet parsed; outside immediate thermal scope",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/BQDry_Mini",
+      "ref": "master",
+      "tree": "f8bb6c69aa655a145ab003adff79b6ea116b9674",
+      "blobs": 2,
+      "classification": "manual only",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/docs",
+      "ref": "5307676913e4ef12ae36ed3f4d88bbab0c0a5d42",
+      "tree": "5307676913e4ef12ae36ed3f4d88bbab0c0a5d42",
+      "blobs": 3592,
+      "classification": "docs tree, Breath images and navigation metadata; actual markdown not found by name filter",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/bigtreetech-wiki-neo-pr",
+      "ref": "main",
+      "tree": "10da50dd0ad4fe465197b595dc4a9125b357d1af",
+      "blobs": 2035,
+      "classification": "Docusaurus docs; no matching Breath filename in this tree",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/klipper",
+      "ref": "master",
+      "tree": "bfda326c2403bf96ff909140dcaf26509476fb3c",
+      "blobs": 2285,
+      "classification": "thermal verification and heater sources",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/Marlin",
+      "ref": "bugfix-2.1.x",
+      "tree": "03adbb18ef3c57590e47fb6b1346fdb4bfc49f29",
+      "blobs": 2782,
+      "classification": "temperature control and protection sources",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/AsyncElegantOTA",
+      "ref": "master",
+      "tree": "673a8cbfe5706e36e143c64f1e417c85af4f9770",
+      "blobs": 20,
+      "classification": "Arduino OTA library source",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/BIGTREETECH-MAX31865",
+      "ref": "master",
+      "tree": "ed0dcb1206833edfa67b44be0189809ae8e62fef",
+      "blobs": 18,
+      "classification": "RTD accessory hardware resources",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/BIGTREETECH-Relay-V1.2",
+      "ref": "master",
+      "tree": "e682215141f6a69a17a5585ca0e2011a98fc3270",
+      "blobs": 13,
+      "classification": "relay accessory docs, not Breath power hardware",
+      "truncated": false
+    },
+    {
+      "repository": "bigtreetech/KlipperPLR",
+      "ref": "main",
+      "tree": "2c627e60d944bee5a9c54366639dd2866990847e",
+      "blobs": 7,
+      "classification": "print recovery scripts; not automatic heater restart design",
+      "truncated": false
+    }
+  ],
+  "additional_branch": {
+    "repository": "bigtreetech/KNOMI",
+    "ref": "firmware",
+    "tree": "0c0cda214377b94b90efed274ba51b04d25c6e89",
+    "blobs": 125,
+    "truncated": false
+  },
+  "release_api": {
+    "checked": [
+      "PandaKnomi3D",
+      "PandaCoolerA1",
+      "PandaAura",
+      "K-Touch",
+      "KNOMI",
+      "Panda_Bamboo_Feeder",
+      "Panda-Lux-RGB",
+      "Panda_Aura_A1_Plus",
+      "PandaJetpackV2",
+      "Creator_Knomi_Hi"
+    ],
+    "nonempty": [
+      {
+        "repository": "PandaKnomi3D",
+        "tag": "01.00.00.02",
+        "published_at": "2026-12-01T02:18:31Z",
+        "assets": [
+          [
+            "panda_knomi_3d_01.00.00.02.bin",
+            1808880,
+            "ded857fe1e153ef02feca53ce68ba37e358ceca145cd61e66ea4306598ee663a"
+          ],
+          [
+            "panda_knomi_3d_01.00.00.02.img",
+            7208960,
+            "6e6d2f4b567ad3bb346b86dfcd4f21a020681f050b59cc56ad371cae97aa75b6"
+          ],
+          [
+            "panda_knomi_3d_bootloader.bin",
+            28416,
+            "c0740e2d7f89662632ca9ad6aca11c8603c21eed4f0d6491f5d443779cce7ad1"
+          ],
+          [
+            "panda_knomi_3d_ota_data.bin",
+            8192,
+            "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+          ],
+          [
+            "panda_knomi_3d_partition.bin",
+            3072,
+            "fc126312ea49c45d57f183e5cdc7934dc312034ff505de07dfd99abe2ccd3cab"
+          ]
+        ],
+        "verification": "publisher metadata only; not downloaded"
+      }
+    ]
+  },
+  "source_observations": [
+    {
+      "repository": "KNOMI",
+      "ref": "firmware",
+      "path": "platformio.ini",
+      "blob": "9ab2170fc7e7f99d511d9810dd7068c6b6836b4f",
+      "finding": "Arduino, espressif32@6.4.0, esp32r8 and esp32s3r8 environments"
+    },
+    {
+      "repository": "KNOMI",
+      "ref": "firmware",
+      "path": "src/moonraker.cpp",
+      "blob": "91a0ca4018c5c282f544140bf922991e171fe397",
+      "finding": "HTTP polling and separate queued request paths; 60 second HTTP timeout not a thermal design recommendation"
+    },
+    {
+      "repository": "KNOMI",
+      "ref": "firmware",
+      "path": "src/webserver.cpp",
+      "blob": "47710de2016eed9456cc14fc79653a3b14f42e2d",
+      "finding": "ESPAsyncWebServer, mDNS and AsyncElegantOTA integration"
+    },
+    {
+      "repository": "KNOMI",
+      "ref": "firmware",
+      "path": "src/wifi_setup.cpp",
+      "blob": "97fb13a692003502f6473b9f9208069267194e42",
+      "finding": "asynchronous scan, AP/STA setup, EEPROM configuration; no implementation reuse"
+    },
+    {
+      "repository": "KNOMI",
+      "ref": "firmware",
+      "path": "src/sht4x.cpp",
+      "blob": "efebc3693fa499fe0a2e96e7d9cf8e606e177eaa",
+      "finding": "SHT4x via I2C; does not imply Breath hardware"
+    },
+    {
+      "repository": "KNOMI",
+      "ref": "firmware",
+      "path": "spiffs_16MB.csv",
+      "blob": "2fd720504d78b2e1ffb9eef396c313709fb43560",
+      "finding": "16 MB dual OTA layout, matching partition blob identity across KNOMI, Knomi3D, Creator Knomi Hi and K-Touch; not Breath layout"
+    },
+    {
+      "repository": "klipper",
+      "ref": "master",
+      "path": "klippy/extras/verify_heater.py",
+      "blob": "6726e479f8b501eb0340293a77057b869afaa0f8",
+      "finding": "rise supervision, accumulated error, hysteresis and shutdown; independent test ideas only"
+    },
+    {
+      "repository": "Marlin",
+      "ref": "bugfix-2.1.x",
+      "path": "Marlin/src/module/temperature.cpp",
+      "blob": "fb3953841b7c03062143dd6f99b61fca45565986",
+      "finding": "separate chamber watch and thermal runaway checks; independent test ideas only"
+    },
+    {
+      "repository": "AsyncElegantOTA",
+      "ref": "master",
+      "path": "src/AsyncElegantOTA.cpp",
+      "blob": "6a51ef61866181b419c396f014b17767a1ac1cf6",
+      "finding": "MD5/Update begin/write/end and error status; no authenticated update or rollback proof"
+    },
+    {
+      "repository": "pop-station-mini",
+      "ref": "master",
+      "path": "source/device.py",
+      "blob": "0d776da17ce1a4d27bce565bf6ffb14aa51369a1",
+      "finding": "configuration fingerprint, verification, backup and restore in desktop setup; not device firmware; no commands executed"
+    },
+    {
+      "repository": "PandaCoolerA1",
+      "ref": "master",
+      "path": "readme.md",
+      "blob": "8357b81b2a7e9771245711603dd57aad10b05ccc",
+      "finding": "documented print-state cooling; not evidence of NTC regulation"
+    }
+  ]
+}
