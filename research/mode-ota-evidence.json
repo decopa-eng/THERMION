@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Direct read of official 1.0.3, 1.0.4 and 04.00.00.02 BINs; bounded UI event-handler extraction and local RV32IMC instruction/branch tracking; no execution, vendor source reproduction or hardware access.",
+  "ui": [
+    {
+      "version": "1.0.3",
+      "mode_fields": [
+        {
+          "name": "auto",
+          "value": 1,
+          "anchor": "0x3c0f7b00"
+        },
+        {
+          "name": "force",
+          "value": 2,
+          "anchor": "0x3c0f7db1"
+        },
+        {
+          "name": "material_drying",
+          "value": 3,
+          "anchor": "0x3c0f7f7a"
+        }
+      ],
+      "profile_pla": "0x3c113dad",
+      "profile_petg": "0x3c11405b",
+      "profile_custom": "0x3c0f5534",
+      "work_on_call": "0x3c113625",
+      "settings_fields": {
+        "set_temp": "0x3c0f375c",
+        "filtertemp": "0x3c0f4045",
+        "hotbedtemp": "0x3c0f4981",
+        "filament_temp": "0x3c0f54a9",
+        "filament_timer": "0x3c0f5f96",
+        "isrunning": "0x3c0f6895"
+      }
+    },
+    {
+      "version": "1.0.4",
+      "mode_fields": [
+        {
+          "name": "auto",
+          "value": 1,
+          "anchor": "0x3c0f9920"
+        },
+        {
+          "name": "force",
+          "value": 2,
+          "anchor": "0x3c0f9bd1"
+        },
+        {
+          "name": "material_drying",
+          "value": 3,
+          "anchor": "0x3c0f9d9a"
+        }
+      ],
+      "profile_pla": "0x3c1185e3",
+      "profile_petg": "0x3c118891",
+      "profile_custom": "0x3c0f7219",
+      "work_on_call": "0x3c118141",
+      "settings_fields": {
+        "set_temp": "0x3c0f5153",
+        "filtertemp": "0x3c0f59ea",
+        "hotbedtemp": "0x3c0f62d4",
+        "filament_temp": "0x3c0f718e",
+        "filament_timer": "0x3c0f7e89",
+        "isrunning": "0x3c0f86b5"
+      }
+    }
+  ],
+  "v04": {
+    "mode_paths": [
+      {
+        "name": "auto",
+        "ordinal": 1,
+        "command": "breath_auto_config",
+        "compare": "0x4200f6fc",
+        "mode_call": "0x4200f77a"
+      },
+      {
+        "name": "force",
+        "ordinal": 2,
+        "command": "breath_start",
+        "compare": "0x4200ed9a",
+        "mode_call": "0x4200ee04"
+      },
+      {
+        "name": "material_drying",
+        "ordinal": 3,
+        "command": "breath_start",
+        "compare": "0x4200ee2c",
+        "mode_literal": "0x4200efd0",
+        "mode_call": "0x4200ee04"
+      }
+    ],
+    "mode_setter": "0x42008c50",
+    "mode_record": "0x3fc94a44",
+    "mode_store": "0x42008d14",
+    "enable_offsets": [
+      4,
+      5,
+      6
+    ],
+    "enable_stores": [
+      "0x42008d16",
+      "0x42008d1a",
+      "0x42008d1e"
+    ],
+    "enable_getter": "0x42008c1c",
+    "input_validation": {
+      "chamber": {
+        "min": 15,
+        "max": 60,
+        "helper": "0x42008c14",
+        "force_call": "0x4200edd4",
+        "auto_call": "0x4200f744"
+      },
+      "fan_start": {
+        "min": 0,
+        "max": 120,
+        "branch": "0x4200f750"
+      },
+      "heat_start": {
+        "min": 40,
+        "max": 120,
+        "branch": "0x4200f75e"
+      },
+      "drying_temp": {
+        "min": 35,
+        "max": 70,
+        "branch": "0x4200eef0"
+      },
+      "duration_seconds": {
+        "min": 3600,
+        "max": 356400,
+        "branch": "0x4200ef18",
+        "unit": "duration_sec"
+      },
+      "material_compare_calls": [
+        "0x4200eeac",
+        "0x4200eec0",
+        "0x4200eed4"
+      ],
+      "materials": [
+        "PLA",
+        "PETG_ABS",
+        "CUSTOM"
+      ]
+    },
+    "gpio21": {
+      "call": "0x420091ea",
+      "mode_enable_call": "0x420091c6",
+      "mode1_policy_reads": [
+        "0x42009456",
+        "0x4200945e"
+      ],
+      "mode2_path": "0x420091d2",
+      "mode3_timer_reads": [
+        "0x4200946a",
+        "0x42009478"
+      ],
+      "status_store": "0x420091e6",
+      "physical_role": "unverified"
+    },
+    "ota": {
+      "guard_setter": "0x42008bba",
+      "guard_store": "0x42008bc2",
+      "guard_ram": "0x3fc9dd03",
+      "guard_request_call": "0x42012b16",
+      "guard_ack_getter": "0x42008acc",
+      "guard_ack_ram": "0x3fc9dd01",
+      "guard_ack_check_call": "0x42012b1a",
+      "control_outputs_off_label": "0x42012b24",
+      "guard_release_call": "0x42012d34",
+      "policy_clear_sites": [
+        "0x42009032",
+        "0x42009036"
+      ],
+      "ack_set_site": "0x4200929e",
+      "ack_gate_call": "0x4200928e",
+      "freshness_predicate": "0x42008ade",
+      "output_state_predicate": "0x420150ea",
+      "state_predicate_read_offsets": [
+        -380,
+        -381,
+        -382,
+        -383
+      ],
+      "time_comparison_literal": "0x42008b32",
+      "freshness_compare_max_ms": 1999,
+      "secondary_guard_setter": "0x42008bce",
+      "secondary_guard_set_call": "0x42011e02",
+      "secondary_guard_clear_call": "0x4201226e",
+      "mode_guard_checks": [
+        "0x42008c74",
+        "0x42008c9c",
+        "0x42008cae"
+      ],
+      "busy_admission_predicate": "0x4200890a",
+      "unbind_busy_call": "0x4200d500",
+      "busy_error_call": "0x4200d52a"
+    }
+  },
+  "limitations": [
+    "Plaintext UI analyzed only for 1.0.3 and 1.0.4; compressed UI in other three 1.x versions not redecoded this turn.",
+    "04.x command parsing is statically observed; no runtime wire transaction or authorization proof.",
+    "GPIO21 physical load and active polarity not verified.",
+    "Software guard acknowledgment is not direct current/voltage/airflow measurement or independent safety cutoff.",
+    "No physical P0 closure."
+  ]
+}
