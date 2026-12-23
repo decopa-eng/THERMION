@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "manifest_commit": "51fa9a0e9e23e4793e82fd3e58ac86c63a49537c",
+  "batch": 2,
+  "sha256_abc_selftest": true,
+  "results": [
+    {
+      "repository": "bigtreetech/PandaKnomi",
+      "path": "Firmware/v1.0.2/panda_knomi_v1.0.2.bin",
+      "git_blob": "de8ebe40c23a200b5666949b51a0cf36c2003361",
+      "size": 1562112,
+      "sha256": "75ebd109b2ac200b64cc6ba195aec8b73f5437c13a857f415fb1a67c239fc89f",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/PandaKnomi",
+      "path": "Firmware/v1.0.3/panda_knomi_v1.0.3.bin",
+      "git_blob": "8f3d967bfe88ee803458ec856e0436fdbef7a0d4",
+      "size": 1552992,
+      "sha256": "7eb73d8b61658af32f04b089c8460819574bf5be09235c3608593a0fd3e4567a",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/PandaKnomi",
+      "path": "Firmware/v1.0.3.1/panda_knomi_v1.0.3.1.bin",
+      "git_blob": "de5a5f4e7fe64684b87108aa8222c5423a2e37f3",
+      "size": 1553152,
+      "sha256": "cc411280dc6453f142ba458c099ba3b4e5227386998244b5317868c81f9d6ae0",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/PandaKnomi",
+      "path": "Firmware/v1.0.4/panda_knomi_v1.0.4.bin",
+      "git_blob": "dbad28b4793689f39b10b0df8bb31d162a327543",
+      "size": 1554048,
+      "sha256": "1b0827f164a12833f7872750b2b0e5767556dd41867cf63ad9d51755ac5f30c3",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/Panda_Status",
+      "path": "Firmware/v1.0.0/panda_status_v1.0.0.bin",
+      "git_blob": "88bc4eb6d188237001a0bd7f6811411e268d557b",
+      "size": 1446384,
+      "sha256": "f317a8a76f1b575467bec007a9768e7951c51603dfdf9de68c4152721a573732",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/Panda_Status",
+      "path": "Firmware/v1.0.1/panda_status_v1.0.1.bin",
+      "git_blob": "6e1c77d576529ee24012414d34e321c1be48ff49",
+      "size": 1447808,
+      "sha256": "b12127a83f8ed035a310097e7ecc2fdc4a66edc0071942d810068e996bd62228",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/Panda_Status",
+      "path": "Firmware/v1.0.2/panda_status_v1.0.2.bin",
+      "git_blob": "f217c29d8ac0586d1b2c90bbfb468b229870723b",
+      "size": 1452224,
+      "sha256": "eede7abf5e824f31d071bcd962c428cce112706086fa642989c33f95dc9d5358",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    },
+    {
+      "repository": "bigtreetech/PandaPWR",
+      "path": "Firmware/1.0.0/panda_pwr-v1.0.0.bin",
+      "git_blob": "dcc794fe6729a8545a38455568ec176e25dcd9bd",
+      "size": 795728,
+      "sha256": "1368def84726a5c308bd60911d7195dc4a2f4960c604b803756a40230b28e8bc",
+      "xor_pass": true,
+      "embedded_sha256_pass": true
+    }
+  ]
+}
