@@ -18,3 +18,5 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 09 delay-call reconciliation](stage-09-delay-refinement.md): revalidated six 500-tick anchors, clarified direct-only CFG metric.
 - [Auxiliary product research](related-products.md), [36-image manifest and comparison evidence](related-products.json), [BIGTREETECH repository catalog](bigtreetech-catalog.json).
 - [Protocol observations and independent test inventory](protocol-observations.md).
+
+- [Auxiliary integrity audit](related-integrity/README.md), [final 36-image SHA-256 manifest](related-integrity/manifest.json), [offline verifier](../tools/verify_related_images.py): all digests match; one unexplained trailer, no authenticity assertion.
