@@ -21,3 +21,6 @@ Observed 8 model records and selected explicit firmware overrides: X1/X1C AMS hu
 ## Boundaries and next decision
 
 Public source review now covers main high-value protocol/config/lifecycle/diagnostic areas. No supported authorized read-only transport established for owner's physical X1C yet. Actual packet capture and target resource measurements remain open; do not mistake metadata for physical compatibility. No hardware, settings, protection or other firmware project changes. No paid runner.
+
+## Verified public hosted CI
+[Run 51466683807](https://github.com/decopa-eng/THERMION/actions/runs/51466683807) succeeded on Ubuntu 24.04 with 221/221 independent synthetic model checks and exact JSON evidence comparison; zero warning lines in job logs. [CI evidence](bambulab-03-ci.json). No physical or network validation.

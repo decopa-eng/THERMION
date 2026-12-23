@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "commit": "576e3ca45f0a10f3fdbcbd8a8ba9330fa99e3a9b",
+  "run_id": 51466683807,
+  "job_id": 159045266872,
+  "conclusion": "success",
+  "runner_image": "ubuntu-24.04",
+  "node": "v22.23.5",
+  "passed": 221,
+  "total": 221,
+  "models": [
+    {
+      "name": "auxiliary-final",
+      "passed": 56,
+      "total": 56
+    },
+    {
+      "name": "bambulab-01",
+      "passed": 35,
+      "total": 35
+    },
+    {
+      "name": "bambulab-02",
+      "passed": 61,
+      "total": 61
+    },
+    {
+      "name": "bambulab-03",
+      "passed": 69,
+      "total": 69
+    }
+  ],
+  "warning_lines": 0,
+  "verification": "Read completed workflow job logs, confirmed all models and exact evidence comparison. No actual firmware, network, hardware or paid resource use."
+}
