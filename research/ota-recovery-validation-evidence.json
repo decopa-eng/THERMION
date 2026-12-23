@@ -18,11 +18,12 @@
     "record_region": {
       "start_inferred": 8,
       "count": 4,
-      "stride": "0x42011bd0",
+      "stride": 568,
       "end_exclusive": 2280,
       "loop_base_note": "Iteration pointer starts at blob base; record offsets below normalize by subtracting 8 from observed iteration-relative field accesses.",
       "loop_end": "0x42011b96",
-      "branch": "0x42011bd4"
+      "branch": "0x42011bd4",
+      "stride_instruction": "0x42011bd0"
     },
     "crc": {
       "offset": 2280,
