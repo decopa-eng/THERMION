@@ -1,0 +1,9 @@
+# Ajan 01 — Bambu Lab stage 04: bounded projection experiment
+24/12/2026. Research only. Independent C++23 prototype, no vendor implementation copied, no actual MQTT/TLS or hardware. 
+## Source review
+- DaveGamble/cJSON master cJSON.h blob cab5feb427725f8e5c82287f7fe59481b609b9b5: allocator hooks, heap-managed DOM, bounded-length parsing, configurable nesting limit default 1000. MIT license header.
+- zserge/jsmn master jsmn.h blob 8ac14c1bdec9d1600ae5217550902eecce0f56e1: caller-owned token array with explicit token exhaustion, MIT header; tokenization is not full semantic validation.
+- ESP-IDF v6.1.1 components/json/CMakeLists.txt fetch returned 404; cannot infer whether tag is absent, component moved or route unsupported. No IDF dependency selected.
+## Independent host experiment
+Compare a limited C++23 projection of legacy status fields against Python's standard JSON DOM for 256 deterministic synthetic valid messages, plus negative cases and boundary tests. No vendor data or user identifiers. Strict 32 KiB input cap and recursive depth cap 12 in research only. No dynamic allocation explicitly used by parser source; caller input buffer, recursion and standard-library conversion resources not included in sizeof. No claim of heap-free runtime without instrumentation. Reject non-ASCII strings, unicode escapes and escaped keys, duplicate selected fields and invalid selected types; unknown duplicate keys are not rejected. Not general JSON or streaming parser; complete input must already be buffered. Packed/new protocol fields not covered. No freshness policy in this prototype. No actual thermal limits.
+CI uses GCC C++23, ASan/UBSan and optimized host builds; measure six synthetic input sizes on same host. Python is semantic oracle only, not a cross-language speed baseline. Report stack usage as compiler estimates, not MCU stack high-water. No ESP32 RAM/CPU claim.

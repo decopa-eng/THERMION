@@ -1,0 +1,39 @@
+name: Ajan 01 bounded parser research (free host)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent01-parser-research.yml'
+      - 'research/agent01/telemetry_projection.cpp'
+      - 'research/agent01/test_projection.py'
+permissions:
+  contents: read
+concurrency:
+  group: agent01-parser-research-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  host-only:
+    if: github.event.repository.private == false && github.repository == 'decopa-eng/THERMION'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: C++23 strict build and sanitized differential
+        run: |
+          set -euo pipefail
+          cd research/agent01
+          g++ --version
+          g++ -std=c++23 -O1 -g -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie telemetry_projection.cpp -o "$RUNNER_TEMP/projection-san"
+          python3 test_projection.py "$RUNNER_TEMP/projection-san"
+      - name: Optimized host build and size scaling experiment
+        run: |
+          set -euo pipefail
+          cd research/agent01
+          g++ -std=c++23 -O2 -Wall -Wextra -Wpedantic -Werror -fstack-usage telemetry_projection.cpp -o "$RUNNER_TEMP/projection"
+          python3 test_projection.py "$RUNNER_TEMP/projection"
+          "$RUNNER_TEMP/projection" --bench
+          size "$RUNNER_TEMP/projection"
+          find "$RUNNER_TEMP" -maxdepth 1 -name '*.su' -exec grep -E 'project\(|Parser::(value|print|root)' {} \; || true

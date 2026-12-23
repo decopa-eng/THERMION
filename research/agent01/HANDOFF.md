@@ -1,0 +1,7 @@
+# THERMION — Ajan 01 / Agent 01
+Owner instruction 24/12/2026: this complementary research workstream is Ajan 01; preserve identity when moving to another conversation.
+Canonical repository: decopa-eng/THERMION. Read current HEAD first; do not overwrite other work.
+Scope: auxiliary BIGTREETECH and Bambu Lab public sources, independent protocol research and tests, relevant upstream technology. Primary Panda Breath reverse engineering belongs to the other workstream; EmberCore and EmberBase are excluded. No device commands, security bypass, physical deployment or relaxation of safety gates.
+Use only standard free GitHub-hosted runners on the public repo, no secrets/artifacts/cache or paid/self-hosted runner. Record observed test results separately from proposals. No broad repeated searches once marginal value is exhausted.
+Handoff pointers: research/auxiliary-final.md, research/bambulab-01.md through 03.md, research/agent01/README.md, .github/workflows/research-models.yml and .github/workflows/agent01-parser-research.yml.
+Current experiment: bounded ASCII projection prototype, host-only. Real authorized X1 Carbon traces and ESP32-C3 target measurements remain open. Read subsequent CI evidence before claiming pass.

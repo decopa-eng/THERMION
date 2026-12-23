@@ -40,3 +40,5 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 
 - [Bambu Lab stage 03 — readiness, version flags and diagnostics](bambulab-03.md), [evidence](bambulab-03-evidence.json), [tests](bambulab-03-tests.json). Static error candidate, independent synthetic regression checks; no physical verification.
 - [Primary segment fingerprints and IROM overlap](primary-fingerprints.md), [evidence](primary-fingerprints-evidence.json), [offline verifier](../tools/verify_primary_fingerprints.py): 36 segment digests, 15 pairwise comparisons, four directed independent repeats.
+
+- [Ajan 01 handoff](agent01/HANDOFF.md), [Bambu Lab stage 04 — bounded projection host experiment](agent01/README.md). Research only; CI results separate.
