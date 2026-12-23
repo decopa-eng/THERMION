@@ -44,3 +44,6 @@ Authorized actual X1 Carbon telemetry, model/firmware capability overrides, LAN 
 
 ## Verified hosted runner result
 [Initial run](https://github.com/decopa-eng/THERMION/actions/runs/51465166835) and [updated Node24 checkout run](https://github.com/decopa-eng/THERMION/actions/runs/51465371342) completed successfully. Both runs independently executed 56 + 35 + 61 = 152 model tests and compared complete JSON output to checked-in evidence. Initial Node20 deprecation warning resolved by updating to pinned checkout v6; no warning lines in follow-up job log. [CI evidence](bambulab-02-ci.json). Synthetic checks only; no physical, production or actual network tests.
+
+## Field-report cross-check
+[Five selected reports and independent validation targets](bambulab-02-field-reports.json). Distinguish discovery, authenticated connection, valid baseline, current per-field data and video availability. Reported failures are not reproduced. No printer commands, diagnostic uploads or security changes. Official vendor announcements are historical policy context, not a verified current per-firmware compatibility matrix.

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "scope": "Five selected public field reports, issue bodies/metadata and selected public search excerpts read. No user identifiers, logs, attachments, credentials, network addresses or workarounds copied. Not independently reproduced; closed status not proof of resolution.",
+  "issues": [
+    {
+      "id": 12595,
+      "date": "2026-10-13",
+      "state": "open",
+      "url": "https://github.com/bambulab/BambuStudio/issues/12595",
+      "observation": "X1E LAN-only recurring disappearance or partial connection, live temperatures/progress missing.",
+      "test": "Simulate partial connection and repeated disconnect; transport visibility is not telemetry readiness."
+    },
+    {
+      "id": 9410,
+      "date": "2026-01-15",
+      "state": "open",
+      "url": "https://github.com/bambulab/BambuStudio/issues/9410",
+      "observation": "X1 Carbon/H2C connection reported dependent on access point despite same subnet (title and public issue discussion).",
+      "test": "Test discovery separately from authenticated connectivity and existing network topology; no spoofed discovery or security changes."
+    },
+    {
+      "id": 5315,
+      "date": "2024-11-17",
+      "state": "closed",
+      "url": "https://github.com/bambulab/BambuStudio/issues/5315",
+      "observation": "X1 Carbon LAN connection reported dependent on desktop cloud login state.",
+      "test": "Keep local/cloud connection contexts distinct; offline read-only adapter test."
+    },
+    {
+      "id": 7938,
+      "date": "2025-08-19",
+      "state": "open",
+      "url": "https://github.com/bambulab/BambuStudio/issues/7938",
+      "observation": "P1S desktop hotbed target change reportedly reverts; comments also discuss display discrepancies.",
+      "test": "Keep measured value, reported target, requested setting and acknowledgement distinct; THERMION does not issue printer control commands."
+    },
+    {
+      "id": 10333,
+      "date": "2026-04-22",
+      "state": "closed",
+      "url": "https://github.com/bambulab/BambuStudio/issues/10333",
+      "observation": "X1C Studio live view reportedly fails while mobile live view works.",
+      "test": "Video availability must not be used as evidence of telemetry readiness; video not needed by THERMION."
+    }
+  ],
+  "official_policy_refs": [
+    "https://blog.bambulab.com/firmware-update-introducing-new-authorization-control-system-2/",
+    "https://blog.bambulab.com/updates-and-third-party-integration-with-bambu-connect/"
+  ],
+  "policy_observation": "Official announcements distinguish authorized control from status monitoring; optional developer mode is not required by this research. Verify actual printer model/firmware and approved read-only access; do not downgrade or bypass authorization."
+}
