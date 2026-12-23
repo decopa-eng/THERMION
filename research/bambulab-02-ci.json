@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "commit": "8e95f676a9c6aebeed2aa870d114eff9f708d3a3",
+  "run_id": 51465166835,
+  "job_id": 159040166411,
+  "conclusion": "success",
+  "runner_image": "ubuntu-24.04",
+  "runner_version": "2.338.2",
+  "node": "v22.23.5",
+  "result": [
+    {
+      "model": "auxiliary-final",
+      "passed": 56,
+      "total": 56
+    },
+    {
+      "model": "bambulab-01",
+      "passed": 35,
+      "total": 35
+    },
+    {
+      "model": "bambulab-02",
+      "passed": 61,
+      "total": 61
+    }
+  ],
+  "total": 152,
+  "passed": 152,
+  "verified": "GitHub Actions jobs and logs read; complete JSON output comparison succeeded",
+  "warning": "checkout v4 targeted Node20 and was forced to Node24; pin updated to verified official v6 commit with node24 runtime; new run must be verified separately",
+  "scope": "Synthetic models only, not target firmware or real network. No paid runner, artifact/cache uploads, secrets or deployment."
+}
