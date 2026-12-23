@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "version": "1.0.5",
+  "blob": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+  "method": "One-level expansion of three non-delay calls from button entry; each 2048-byte forward window, no recursive descent; calls assumed return; no function extent proof. Independent windows may overlap and must not be summed as unique instructions.",
+  "callees": [
+    {
+      "entry": "0x4200eb42",
+      "window": 2048,
+      "units": 36,
+      "kinds": {
+        "linear": 25,
+        "call": 10,
+        "return": 1
+      },
+      "unique_call_targets": 4,
+      "outside": 0,
+      "overlap": 0
+    },
+    {
+      "entry": "0x4200e63c",
+      "window": 2048,
+      "units": 120,
+      "kinds": {
+        "linear": 95,
+        "indirect_call": 4,
+        "branch": 5,
+        "return": 1,
+        "call": 10,
+        "jump": 5
+      },
+      "unique_call_targets": 5,
+      "outside": 0,
+      "overlap": 0
+    },
+    {
+      "entry": "0x4200ea0c",
+      "window": 2048,
+      "units": 74,
+      "kinds": {
+        "linear": 53,
+        "branch": 4,
+        "call": 12,
+        "return": 1,
+        "jump": 4
+      },
+      "unique_call_targets": 4,
+      "outside": 0,
+      "overlap": 0
+    }
+  ]
+}
