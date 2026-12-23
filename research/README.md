@@ -26,3 +26,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 
 - [Expansion 02 — recovery, executable overlap and field reports](expansion-02.md), [recovery evidence](expansion-02-recovery.json), [multi-reference code overlap](expansion-02-code-overlap.json), [issue evidence](expansion-02-issues.json), [synthetic protocol fixtures](fixtures/moonraker-response-lengths.json). No new unique applications; 57 remain verified.
 - [Thermal control and timing](thermal-control-cross-version.md), [structured evidence](thermal-control-evidence.json): request handoff, six 104/11999 comparison anchors, five 59999 anchors, and 04.x event-driven policy bridge.
+- [Stage 11 — resolved PC-relative calls, task decomposition and ROM cross-check](stage-11-resolved-cfg.md), [CFG](stage-11-resolved-cfg.json), [button callee evidence](stage-11-button-callees.json), [ROM and resources](stage-11-rom-resources.json). Bounded static observations; no P0 closure.

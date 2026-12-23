@@ -1,0 +1,362 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "method": "Matching SDK public ROM linker assignment cross-check; prior verified segment address maps grouped into file-backed resource categories. No vendor code or raw bytes published.",
+  "totals": {
+    "units": 3186,
+    "calls": 391,
+    "paired": 65,
+    "mapped": 368,
+    "rom_resolved": 23,
+    "unmapped_unresolved": 0,
+    "indirect": 20,
+    "delay": 19,
+    "overlap": 0,
+    "outside": 1
+  },
+  "rom_sources": [
+    {
+      "tag": "v5.1.4",
+      "path": "components/esp_rom/esp32c3/ld/esp32c3.rom.libgcc.ld",
+      "blob": "bda6a38058041402db60f96cb3047e0f005b6c29",
+      "matches": [
+        {
+          "address": "0x400007b4",
+          "symbol": "__divdi3"
+        },
+        {
+          "address": "0x400007bc",
+          "symbol": "__divsf3"
+        },
+        {
+          "address": "0x400007f0",
+          "symbol": "__fixunssfsi"
+        },
+        {
+          "address": "0x40000800",
+          "symbol": "__floatsisf"
+        },
+        {
+          "address": "0x40000854",
+          "symbol": "__mulsf3"
+        },
+        {
+          "address": "0x40000898",
+          "symbol": "__subsf3"
+        },
+        {
+          "address": "0x400008ac",
+          "symbol": "__udivdi3"
+        }
+      ]
+    },
+    {
+      "tag": "v5.1.4",
+      "path": "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib.ld",
+      "blob": "257a919f3e357db54bef64cccb5bc73955521ae7",
+      "matches": [
+        {
+          "address": "0x40000354",
+          "symbol": "memset"
+        },
+        {
+          "address": "0x40000358",
+          "symbol": "memcpy"
+        }
+      ]
+    },
+    {
+      "tag": "v5.3.3",
+      "path": "components/esp_rom/esp32c3/ld/esp32c3.rom.libgcc.ld",
+      "blob": "bda6a38058041402db60f96cb3047e0f005b6c29",
+      "matches": [
+        {
+          "address": "0x400007b4",
+          "symbol": "__divdi3"
+        },
+        {
+          "address": "0x400007bc",
+          "symbol": "__divsf3"
+        },
+        {
+          "address": "0x400007f0",
+          "symbol": "__fixunssfsi"
+        },
+        {
+          "address": "0x40000800",
+          "symbol": "__floatsisf"
+        },
+        {
+          "address": "0x40000854",
+          "symbol": "__mulsf3"
+        },
+        {
+          "address": "0x40000898",
+          "symbol": "__subsf3"
+        },
+        {
+          "address": "0x400008ac",
+          "symbol": "__udivdi3"
+        }
+      ]
+    },
+    {
+      "tag": "v5.3.3",
+      "path": "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib.ld",
+      "blob": "257a919f3e357db54bef64cccb5bc73955521ae7",
+      "matches": [
+        {
+          "address": "0x40000354",
+          "symbol": "memset"
+        },
+        {
+          "address": "0x40000358",
+          "symbol": "memcpy"
+        }
+      ]
+    }
+  ],
+  "external_call_reconciliation": [
+    {
+      "version": "1.0.1",
+      "sdk": "v5.1.4",
+      "external_calls": [
+        {
+          "role": "button",
+          "pc": "0x4200d55e",
+          "target": "0x400007b4",
+          "symbol": "__divdi3"
+        }
+      ]
+    },
+    {
+      "version": "1.0.2",
+      "sdk": "v5.1.4",
+      "external_calls": [
+        {
+          "role": "button",
+          "pc": "0x4200d490",
+          "target": "0x400007b4",
+          "symbol": "__divdi3"
+        }
+      ]
+    },
+    {
+      "version": "1.0.3",
+      "sdk": "v5.1.4",
+      "external_calls": [
+        {
+          "role": "button",
+          "pc": "0x4200e37e",
+          "target": "0x400007b4",
+          "symbol": "__divdi3"
+        }
+      ]
+    },
+    {
+      "version": "1.0.4",
+      "sdk": "v5.1.4",
+      "external_calls": [
+        {
+          "role": "button",
+          "pc": "0x4200eb04",
+          "target": "0x400007b4",
+          "symbol": "__divdi3"
+        }
+      ]
+    },
+    {
+      "version": "1.0.5",
+      "sdk": "v5.1.4",
+      "external_calls": []
+    },
+    {
+      "version": "04.00.00.02",
+      "sdk": "v5.3.3",
+      "external_calls": [
+        {
+          "role": "temperature",
+          "pc": "0x420085d0",
+          "target": "0x40000358",
+          "symbol": "memcpy"
+        },
+        {
+          "role": "temperature",
+          "pc": "0x4200860a",
+          "target": "0x40000354",
+          "symbol": "memset"
+        },
+        {
+          "role": "temperature",
+          "pc": "0x420086ae",
+          "target": "0x40000800",
+          "symbol": "__floatsisf"
+        },
+        {
+          "role": "temperature",
+          "pc": "0x420086bc",
+          "target": "0x40000800",
+          "symbol": "__floatsisf"
+        },
+        {
+          "role": "temperature",
+          "pc": "0x420086c6",
+          "target": "0x40000854",
+          "symbol": "__mulsf3"
+        },
+        {
+          "role": "temperature",
+          "pc": "0x420086d4",
+          "target": "0x40000898",
+          "symbol": "__subsf3"
+        },
+        {
+          "role": "temperature",
+          "pc": "0x420086e0",
+          "target": "0x400007bc",
+          "symbol": "__divsf3"
+        },
+        {
+          "role": "temperature",
+          "pc": "0x420086ee",
+          "target": "0x40000800",
+          "symbol": "__floatsisf"
+        },
+        {
+          "role": "temperature",
+          "pc": "0x42008700",
+          "target": "0x400007f0",
+          "symbol": "__fixunssfsi"
+        },
+        {
+          "role": "temperature",
+          "pc": "0x420087f0",
+          "target": "0x40000800",
+          "symbol": "__floatsisf"
+        },
+        {
+          "role": "temperature",
+          "pc": "0x420087fe",
+          "target": "0x40000800",
+          "symbol": "__floatsisf"
+        },
+        {
+          "role": "temperature",
+          "pc": "0x4200880a",
+          "target": "0x40000854",
+          "symbol": "__mulsf3"
+        },
+        {
+          "role": "temperature",
+          "pc": "0x42008818",
+          "target": "0x40000898",
+          "symbol": "__subsf3"
+        },
+        {
+          "role": "temperature",
+          "pc": "0x42008824",
+          "target": "0x400007bc",
+          "symbol": "__divsf3"
+        },
+        {
+          "role": "temperature",
+          "pc": "0x42008832",
+          "target": "0x40000800",
+          "symbol": "__floatsisf"
+        },
+        {
+          "role": "temperature",
+          "pc": "0x42008844",
+          "target": "0x400007f0",
+          "symbol": "__fixunssfsi"
+        },
+        {
+          "role": "temperature",
+          "pc": "0x4200888c",
+          "target": "0x400008ac",
+          "symbol": "__udivdi3"
+        },
+        {
+          "role": "policy",
+          "pc": "0x4200920a",
+          "target": "0x400008ac",
+          "symbol": "__udivdi3"
+        },
+        {
+          "role": "policy",
+          "pc": "0x4200940a",
+          "target": "0x400007b4",
+          "symbol": "__divdi3"
+        }
+      ]
+    }
+  ],
+  "resource_accounting": [
+    {
+      "version": "1.0.1",
+      "drom": 202000,
+      "irom": 854152,
+      "iram": 55688,
+      "dram": 11172,
+      "rtc_or_other": 4,
+      "file_backed_segment_bytes": 1123016,
+      "image_overhead": 120,
+      "file_bytes": 1123136
+    },
+    {
+      "version": "1.0.2",
+      "drom": 201624,
+      "irom": 853952,
+      "iram": 55688,
+      "dram": 11172,
+      "rtc_or_other": 4,
+      "file_backed_segment_bytes": 1122440,
+      "image_overhead": 120,
+      "file_bytes": 1122560
+    },
+    {
+      "version": "1.0.3",
+      "drom": 370848,
+      "irom": 880272,
+      "iram": 55756,
+      "dram": 11180,
+      "rtc_or_other": 4,
+      "file_backed_segment_bytes": 1318060,
+      "image_overhead": 116,
+      "file_bytes": 1318176
+    },
+    {
+      "version": "1.0.4",
+      "drom": 393056,
+      "irom": 887540,
+      "iram": 55756,
+      "dram": 11204,
+      "rtc_or_other": 4,
+      "file_backed_segment_bytes": 1347560,
+      "image_overhead": 120,
+      "file_bytes": 1347680
+    },
+    {
+      "version": "1.0.5",
+      "drom": 222632,
+      "irom": 886748,
+      "iram": 55756,
+      "dram": 11204,
+      "rtc_or_other": 4,
+      "file_backed_segment_bytes": 1176344,
+      "image_overhead": 120,
+      "file_bytes": 1176464
+    },
+    {
+      "version": "04.00.00.02",
+      "drom": 199324,
+      "irom": 953976,
+      "iram": 65756,
+      "dram": 14016,
+      "rtc_or_other": 4,
+      "file_backed_segment_bytes": 1233076,
+      "image_overhead": 108,
+      "file_bytes": 1233184
+    }
+  ]
+}
