@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "source": [
+    "Breath",
+    "Panda_Breath",
+    "Firmware/1.0.5/panda_breath_v1.0.5.bin",
+    "80483ad1f35841b8c7c95ceea85f2ceb532d6612"
+  ],
+  "targets": [
+    [
+      "RGB",
+      "PandaRGBController",
+      "Firmware/v1.0.2/panda_rgb_controller_v1.0.2.bin",
+      "0f3d5904ec21f8228831d34208d7a5faf9dc0200"
+    ],
+    [
+      "Lux",
+      "Panda-Lux-RGB",
+      "Firmware/v1.0.0/panda_lux_rgb_v1.0.0.bin",
+      "2337542a4d93263bfdb4cb568c5177eb31600abe"
+    ],
+    [
+      "Jetpack",
+      "PandaJetpackV2",
+      "Firmware/v1.0.0/panda_jetpack_v1.0.0.bin",
+      "c03017356557585e27b3173716925e1ff1bd91d5"
+    ],
+    [
+      "Lungs",
+      "PandaLungs",
+      "Firmware/v1.0.0/panda_lungs_v1.0.0.bin",
+      "a060c305d4966561118bfe6d1d9b0cc7da1ecbe1"
+    ],
+    [
+      "Alarm",
+      "PandaAlarm",
+      "Firmware/v1.0.0/panda_alarm_v1.0.0.bin",
+      "aa63b6c4c14e0c9232245757ce608b97b3be2c87"
+    ]
+  ],
+  "method": "Exact 64-byte matching of eligible non-overlapping source Flash executable blocks at any byte alignment in target executable segments. Minimum 16 adjacent byte changes. Unlike prior one-candidate rolling-hash method, retain all candidate positions for eligible source hashes and verify every byte. Mask bit order RGB/Lux/Jetpack/Lungs/Alarm. Not function-level similarity or attribution; unmatched blocks may be SDK relocation/configuration differences.",
+  "metrics": {
+    "samples": 13855,
+    "union_any": 5548,
+    "none": 8307,
+    "all_five": 791,
+    "same_sdk_union": 5543,
+    "same_sdk_all_three": 4551,
+    "cross_sdk_union": 1351,
+    "same_sdk_only": 4197,
+    "cross_sdk_only": 5,
+    "individual": [
+      {
+        "name": "RGB",
+        "matched": 5526,
+        "exclusive": 956
+      },
+      {
+        "name": "Lux",
+        "matched": 4564,
+        "exclusive": 0
+      },
+      {
+        "name": "Jetpack",
+        "matched": 4570,
+        "exclusive": 6
+      },
+      {
+        "name": "Lungs",
+        "matched": 1285,
+        "exclusive": 1
+      },
+      {
+        "name": "Alarm",
+        "matched": 866,
+        "exclusive": 4
+      }
+    ],
+    "mask_histogram": {
+      "0": 8307,
+      "1": 956,
+      "3": 2,
+      "4": 6,
+      "5": 2,
+      "6": 9,
+      "7": 3222,
+      "8": 1,
+      "9": 4,
+      "14": 1,
+      "15": 479,
+      "16": 4,
+      "17": 1,
+      "19": 1,
+      "20": 1,
+      "23": 59,
+      "25": 9,
+      "31": 791
+    }
+  }
+}
