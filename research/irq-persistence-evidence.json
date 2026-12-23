@@ -1,0 +1,735 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Official BINs via GitHub; bounded RV32IMC direct/tail calls and local constant tracking in IROM/IRAM. Static; directions inferred from API shape, not exhaustive CFG. 04.x common read not fully examined.",
+  "images": [
+    {
+      "version": "1.0.1",
+      "mode_table": {
+        "address": "0x3c0e6b9c",
+        "xref": "0x4200d138",
+        "record_count": 4,
+        "record_bytes": 12,
+        "pin_values": [
+          21,
+          6,
+          5,
+          4
+        ]
+      },
+      "irq": {
+        "registration": "0x4200bb48",
+        "pin": 7,
+        "registration_driver": "0x4201de8a",
+        "driver_name_xref": "0x4201df20",
+        "callback": "0x40381e9c",
+        "outputs": [
+          {
+            "pin": 18,
+            "call": "0x40381f6e",
+            "wrapper": "0x4200bb52",
+            "driver": "0x4201dbe0"
+          },
+          {
+            "pin": 3,
+            "call": "0x40381f88",
+            "wrapper": "0x4200bb64",
+            "driver": "0x4201dbe0"
+          }
+        ]
+      },
+      "nvs": {
+        "namespace": "app_nvs",
+        "namespace_calls": [
+          "0x4200c0f4",
+          "0x4200c140"
+        ],
+        "read_candidate": "0x4200c0d8",
+        "write_candidate": "0x4200c122",
+        "calls": [
+          {
+            "site": "0x4200c1d0",
+            "key": "sign",
+            "size": 4,
+            "direction_candidate": "read",
+            "target": "0x4200c0d8"
+          },
+          {
+            "site": "0x4200c1f8",
+            "key": "sign",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200c122"
+          },
+          {
+            "site": "0x4200c20e",
+            "key": "ntc_bit",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200c122"
+          },
+          {
+            "site": "0x4200c226",
+            "key": "wifi_info",
+            "size": 228,
+            "direction_candidate": "write",
+            "target": "0x4200c122"
+          },
+          {
+            "site": "0x4200c29c",
+            "key": "wifi_info",
+            "size": 228,
+            "direction_candidate": "read",
+            "target": "0x4200c0d8"
+          },
+          {
+            "site": "0x4200c2b2",
+            "key": "ntc_bit",
+            "size": 4,
+            "direction_candidate": "read",
+            "target": "0x4200c0d8"
+          },
+          {
+            "site": "0x4200c36e",
+            "key": "wifi_info",
+            "size": 228,
+            "direction_candidate": "write",
+            "target": "0x4200c122"
+          },
+          {
+            "site": "0x4200c410",
+            "key": "ntc_bit",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200c122"
+          },
+          {
+            "site": "0x4200c436",
+            "key": "sign",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200c122"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.2",
+      "mode_table": {
+        "address": "0x3c0e69ac",
+        "xref": "0x4200d04e",
+        "record_count": 4,
+        "record_bytes": 12,
+        "pin_values": [
+          21,
+          6,
+          5,
+          4
+        ]
+      },
+      "irq": {
+        "registration": "0x4200bb84",
+        "pin": 7,
+        "registration_driver": "0x4201ddc4",
+        "driver_name_xref": "0x4201de5a",
+        "callback": "0x40381e9c",
+        "outputs": [
+          {
+            "pin": 18,
+            "call": "0x40381f6e",
+            "wrapper": "0x4200bb8e",
+            "driver": "0x4201db1a"
+          },
+          {
+            "pin": 3,
+            "call": "0x40381f88",
+            "wrapper": "0x4200bba0",
+            "driver": "0x4201db1a"
+          }
+        ]
+      },
+      "nvs": {
+        "namespace": "app_nvs",
+        "namespace_calls": [
+          "0x4200c00a",
+          "0x4200c056"
+        ],
+        "read_candidate": "0x4200bfee",
+        "write_candidate": "0x4200c038",
+        "calls": [
+          {
+            "site": "0x4200c0e6",
+            "key": "sign",
+            "size": 4,
+            "direction_candidate": "read",
+            "target": "0x4200bfee"
+          },
+          {
+            "site": "0x4200c10e",
+            "key": "sign",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200c038"
+          },
+          {
+            "site": "0x4200c124",
+            "key": "ntc_bit",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200c038"
+          },
+          {
+            "site": "0x4200c13c",
+            "key": "wifi_info",
+            "size": 228,
+            "direction_candidate": "write",
+            "target": "0x4200c038"
+          },
+          {
+            "site": "0x4200c1b2",
+            "key": "wifi_info",
+            "size": 228,
+            "direction_candidate": "read",
+            "target": "0x4200bfee"
+          },
+          {
+            "site": "0x4200c1c8",
+            "key": "ntc_bit",
+            "size": 4,
+            "direction_candidate": "read",
+            "target": "0x4200bfee"
+          },
+          {
+            "site": "0x4200c284",
+            "key": "wifi_info",
+            "size": 228,
+            "direction_candidate": "write",
+            "target": "0x4200c038"
+          },
+          {
+            "site": "0x4200c326",
+            "key": "ntc_bit",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200c038"
+          },
+          {
+            "site": "0x4200c34c",
+            "key": "sign",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200c038"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.3",
+      "mode_table": {
+        "address": "0x3c0e6a34",
+        "xref": "0x4200deaa",
+        "record_count": 4,
+        "record_bytes": 12,
+        "pin_values": [
+          21,
+          6,
+          5,
+          4
+        ]
+      },
+      "irq": {
+        "registration": "0x4200c97a",
+        "pin": 7,
+        "registration_driver": "0x42020eee",
+        "driver_name_xref": "0x42020f84",
+        "callback": "0x40381f0c",
+        "outputs": [
+          {
+            "pin": 18,
+            "call": "0x40381fde",
+            "wrapper": "0x4200c984",
+            "driver": "0x42020c44"
+          },
+          {
+            "pin": 3,
+            "call": "0x40381ff8",
+            "wrapper": "0x4200c996",
+            "driver": "0x42020c44"
+          }
+        ]
+      },
+      "nvs": {
+        "namespace": "app_nvs",
+        "namespace_calls": [
+          "0x4200ce00",
+          "0x4200ce4c"
+        ],
+        "read_candidate": "0x4200cde4",
+        "write_candidate": "0x4200ce2e",
+        "calls": [
+          {
+            "site": "0x4200cedc",
+            "key": "sign",
+            "size": 4,
+            "direction_candidate": "read",
+            "target": "0x4200cde4"
+          },
+          {
+            "site": "0x4200cf04",
+            "key": "sign",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200ce2e"
+          },
+          {
+            "site": "0x4200cf1a",
+            "key": "ntc_bit",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200ce2e"
+          },
+          {
+            "site": "0x4200cf32",
+            "key": "wifi_info",
+            "size": 228,
+            "direction_candidate": "write",
+            "target": "0x4200ce2e"
+          },
+          {
+            "site": "0x4200cfc0",
+            "key": "wifi_info",
+            "size": 228,
+            "direction_candidate": "read",
+            "target": "0x4200cde4"
+          },
+          {
+            "site": "0x4200cfd6",
+            "key": "ntc_bit",
+            "size": 4,
+            "direction_candidate": "read",
+            "target": "0x4200cde4"
+          },
+          {
+            "site": "0x4200d0a8",
+            "key": "wifi_info",
+            "size": 228,
+            "direction_candidate": "write",
+            "target": "0x4200ce2e"
+          },
+          {
+            "site": "0x4200d170",
+            "key": "ntc_bit",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200ce2e"
+          },
+          {
+            "site": "0x4200d196",
+            "key": "sign",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200ce2e"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.4",
+      "mode_table": {
+        "address": "0x3c0e6a94",
+        "xref": "0x4200e630",
+        "record_count": 4,
+        "record_bytes": 12,
+        "pin_values": [
+          21,
+          6,
+          5,
+          4
+        ]
+      },
+      "irq": {
+        "registration": "0x4200d07c",
+        "pin": 7,
+        "registration_driver": "0x42022b46",
+        "driver_name_xref": "0x42022bdc",
+        "callback": "0x40381f0c",
+        "outputs": [
+          {
+            "pin": 18,
+            "call": "0x40381fde",
+            "wrapper": "0x4200d086",
+            "driver": "0x4202289c"
+          },
+          {
+            "pin": 3,
+            "call": "0x40381ff8",
+            "wrapper": "0x4200d098",
+            "driver": "0x4202289c"
+          }
+        ]
+      },
+      "nvs": {
+        "namespace": "app_nvs",
+        "namespace_calls": [
+          "0x4200d502",
+          "0x4200d54e"
+        ],
+        "read_candidate": "0x4200d4e6",
+        "write_candidate": "0x4200d530",
+        "calls": [
+          {
+            "site": "0x4200d5de",
+            "key": "sign",
+            "size": 4,
+            "direction_candidate": "read",
+            "target": "0x4200d4e6"
+          },
+          {
+            "site": "0x4200d606",
+            "key": "sign",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200d530"
+          },
+          {
+            "site": "0x4200d61c",
+            "key": "ntc_bit",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200d530"
+          },
+          {
+            "site": "0x4200d634",
+            "key": "wifi_info",
+            "size": 228,
+            "direction_candidate": "write",
+            "target": "0x4200d530"
+          },
+          {
+            "site": "0x4200d6da",
+            "key": "wifi_info",
+            "size": 228,
+            "direction_candidate": "read",
+            "target": "0x4200d4e6"
+          },
+          {
+            "site": "0x4200d6f0",
+            "key": "ntc_bit",
+            "size": 4,
+            "direction_candidate": "read",
+            "target": "0x4200d4e6"
+          },
+          {
+            "site": "0x4200d7e0",
+            "key": "wifi_info",
+            "size": 228,
+            "direction_candidate": "write",
+            "target": "0x4200d530"
+          },
+          {
+            "site": "0x4200d8ce",
+            "key": "ntc_bit",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200d530"
+          },
+          {
+            "site": "0x4200d8f4",
+            "key": "sign",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200d530"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.5",
+      "mode_table": {
+        "address": "0x3c0e6aac",
+        "xref": "0x4200e620",
+        "record_count": 4,
+        "record_bytes": 12,
+        "pin_values": [
+          21,
+          6,
+          5,
+          4
+        ]
+      },
+      "irq": {
+        "registration": "0x4200d08a",
+        "pin": 7,
+        "registration_driver": "0x4202282e",
+        "driver_name_xref": "0x420228c4",
+        "callback": "0x40381f0c",
+        "outputs": [
+          {
+            "pin": 18,
+            "call": "0x40381fde",
+            "wrapper": "0x4200d094",
+            "driver": "0x42022584"
+          },
+          {
+            "pin": 3,
+            "call": "0x40381ff8",
+            "wrapper": "0x4200d0a6",
+            "driver": "0x42022584"
+          }
+        ]
+      },
+      "nvs": {
+        "namespace": "app_nvs",
+        "namespace_calls": [
+          "0x4200d4de",
+          "0x4200d52a"
+        ],
+        "read_candidate": "0x4200d4c2",
+        "write_candidate": "0x4200d50c",
+        "calls": [
+          {
+            "site": "0x4200d5ba",
+            "key": "sign",
+            "size": 4,
+            "direction_candidate": "read",
+            "target": "0x4200d4c2"
+          },
+          {
+            "site": "0x4200d5e2",
+            "key": "sign",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200d50c"
+          },
+          {
+            "site": "0x4200d5f8",
+            "key": "ntc_bit",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200d50c"
+          },
+          {
+            "site": "0x4200d610",
+            "key": "wifi_info",
+            "size": 228,
+            "direction_candidate": "write",
+            "target": "0x4200d50c"
+          },
+          {
+            "site": "0x4200d6b6",
+            "key": "wifi_info",
+            "size": 228,
+            "direction_candidate": "read",
+            "target": "0x4200d4c2"
+          },
+          {
+            "site": "0x4200d6cc",
+            "key": "ntc_bit",
+            "size": 4,
+            "direction_candidate": "read",
+            "target": "0x4200d4c2"
+          },
+          {
+            "site": "0x4200d7bc",
+            "key": "wifi_info",
+            "size": 228,
+            "direction_candidate": "write",
+            "target": "0x4200d50c"
+          },
+          {
+            "site": "0x4200d8aa",
+            "key": "ntc_bit",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200d50c"
+          },
+          {
+            "site": "0x4200d8d0",
+            "key": "sign",
+            "size": 4,
+            "direction_candidate": "write",
+            "target": "0x4200d50c"
+          }
+        ]
+      }
+    },
+    {
+      "version": "04.00.00.02",
+      "mode_table": {
+        "address": "0x3c100b10",
+        "xref": "0x4200b616",
+        "record_count": 4,
+        "record_bytes": 12,
+        "pin_values": [
+          21,
+          6,
+          5,
+          4
+        ]
+      },
+      "irq": {
+        "registration": "0x42015282",
+        "pin": 7,
+        "registration_driver": "0x42047ab0",
+        "driver_name_xref": null,
+        "callback": "0x4038186e",
+        "outputs": [
+          {
+            "pin": 18,
+            "call": "0x40381908",
+            "wrapper": null,
+            "driver": "0x42047918"
+          },
+          {
+            "pin": 3,
+            "call": "0x40381936",
+            "wrapper": null,
+            "driver": "0x42047918"
+          }
+        ]
+      },
+      "nvs": {
+        "namespace": "app_nvs",
+        "namespace_calls": [
+          "0x4200a1ca",
+          "0x4200a226",
+          "0x4200fe52",
+          "0x42011b36"
+        ],
+        "read_candidate": "0x4200a1ae",
+        "exact_length_read_candidate": "0x4200fe34",
+        "write_candidate": "0x4200a1f4",
+        "calls": [
+          {
+            "site": "0x4200a358",
+            "key": "wifi_info",
+            "size": 228,
+            "target": "0x4200a1f4",
+            "direction_candidate": "write"
+          },
+          {
+            "site": "0x4200a440",
+            "key": "sign",
+            "size": 4,
+            "target": "0x4200a1ae",
+            "direction_candidate": "read"
+          },
+          {
+            "site": "0x4200a498",
+            "key": "sign",
+            "size": 4,
+            "target": "0x4200a1f4",
+            "direction_candidate": "write"
+          },
+          {
+            "site": "0x4200a4be",
+            "key": "wifi_info",
+            "size": 228,
+            "target": "0x4200a1f4",
+            "direction_candidate": "write"
+          },
+          {
+            "site": "0x4200a7ac",
+            "key": "ntc_bit",
+            "size": 4,
+            "target": "0x4200a1f4",
+            "direction_candidate": "write"
+          },
+          {
+            "site": "0x4200a7d6",
+            "key": "sign",
+            "size": 4,
+            "target": "0x4200a1f4",
+            "direction_candidate": "write"
+          },
+          {
+            "site": "0x4200fed8",
+            "key": "ota_journal_v2",
+            "size": 2288,
+            "target": "0x4200a1f4",
+            "direction_candidate": "write"
+          },
+          {
+            "site": "0x4200ff60",
+            "key": "ota_status_seq",
+            "size": 8,
+            "target": "0x4200a1f4",
+            "direction_candidate": "write"
+          },
+          {
+            "site": "0x42011b6e",
+            "key": "ota_journal_v2",
+            "size": 2288,
+            "target": "0x4200fe34",
+            "direction_candidate": "exact_length_read"
+          },
+          {
+            "site": "0x42011c20",
+            "key": "ota_status_seq",
+            "size": 8,
+            "target": "0x4200fe34",
+            "direction_candidate": "exact_length_read"
+          }
+        ]
+      }
+    }
+  ],
+  "control": {
+    "v104": {
+      "sensor_structure": "0x3fc9ca80",
+      "getter": "0x4200cece",
+      "status_writes": [
+        "0x4200cc86",
+        "0x4200ce04"
+      ],
+      "fault_branch_reads": [
+        "0x4200d442",
+        "0x4200d448"
+      ],
+      "fault_path_state_clear": "0x4200d452",
+      "requested_state_writers": [
+        "0x4200d3ce",
+        "0x4200d3d6",
+        "0x4200d48a",
+        "0x4200d4a8",
+        "0x4200d4d2",
+        "0x4200d4da"
+      ],
+      "irq_request_reads": [
+        "0x40381f84",
+        "0x40381f98"
+      ],
+      "irq_cache_reads": [
+        "0x40381f7c",
+        "0x40381f90"
+      ],
+      "irq_cache_writes": [
+        "0x40381fee",
+        "0x40382008"
+      ]
+    },
+    "v04": {
+      "app_entry": "0x42008f6e",
+      "mode_output_calls": [
+        "0x42009162",
+        "0x4200917c"
+      ],
+      "gpio21_call": "0x420091ea",
+      "request_reads": [
+        "0x403818f6",
+        "0x40381924"
+      ],
+      "cache_reads": [
+        "0x403818f2",
+        "0x40381928"
+      ],
+      "cache_writes": [
+        "0x40381918",
+        "0x40381946"
+      ],
+      "ota_read_size_compare": "0x4200fe74",
+      "ota_legacy_key_operation": "0x42011b46"
+    }
+  }
+}
