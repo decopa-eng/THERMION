@@ -1,0 +1,24 @@
+# THERMION — Ajan 00 continuity / handover
+
+Owner assigned identity Ajan 00 on 24/12/2026. This project identity is retained across new chat windows. Read current main HEAD, this file, research/README.md, research/open-issues.md and spec/requirements.md before continuing. Do not assume the previous chat's HEAD is current; other legitimate research commits may have arrived.
+
+## Scope and canonical references
+- Repository: https://github.com/decopa-eng/THERMION
+- Official primary source: https://github.com/bigtreetech/Panda_Breath/tree/2b9596864c24d57048f6ae2f8554dceb617c3241
+- Six primary BINs; 7,321,200 bytes, full/embedded SHA-256 and ESP XOR reverified; 36 segment digests and 30 directional IROM overlap counts in primary-fingerprints-evidence.json.
+- Target GNU C++23, ESP-IDF v6.1.1 commit 051e4c4eb20346e043cdd47bc388fde75ff8af63. SDK tag verified; target build not yet demonstrated.
+- Independent new firmware. Do not consult, include, reuse or modify EmberCore/EmberBase or other replacement firmware implementations. Observational research is not certification of strict independent-team clean-room separation.
+- No physical device access, no firmware deployment, no eFuse writes. All P0 hardware/safety gates remain open.
+
+## Latest Ajan 00 work
+Stage 17: six button task initialization maps; identical mode-output tables 6/6; event dispatch and read-clear behavior in 1.0.5/04.x; 04.x suppression path. See research/button-mode-cross-version.md and JSON. Prior stage 16 fingerprints and OTA stage 15 are indexed. Physical GPIO load assignments remain candidates.
+Other current research records in main (including Bambu stages) should be preserved and read as needed, not overwritten.
+
+## Next useful work, proposed
+1. Resolve 04.x BIQU Hub/BLE public compatibility and message lifecycle, avoiding any private credentials or unauthorized device interaction.
+2. Trace button event source timing and special GPIO9 path if needed for owner-facing feature parity; verify mode-to-output physical mapping only on an isolated safe bench.
+3. Trace network telemetry expiry through auto policy; specify conservative independent behavior and test fixtures.
+4. Consolidate independent requirements and verification gaps; do not start deployable implementation or claim release readiness without owner scope and applicable safety evidence.
+5. Preserve immutable source hashes, evidence anchors, explicit uncertainty and atomic non-force GitHub updates. Verify committed files by reread.
+
+Handover procedure: continue from current HEAD; use owner-approved Ajan 00 identity. No need to repeat earlier research merely to populate a new conversation. No assertion of background work or full completion.

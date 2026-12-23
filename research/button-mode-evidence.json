@@ -1,0 +1,575 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Six pinned official BINs reread; direct literal and call-site anchors in registered button task or its initializer; exact 48-byte integer table match in DROM; bounded local RV32IMC decoding for 1.0.5 and 04.00.00.02. No target execution.",
+  "images": [
+    {
+      "version": "1.0.1",
+      "button_entry": "0x4200d1e0",
+      "input_initializer": "0x4200dc8e",
+      "input_calls": [
+        {
+          "pin": 8,
+          "site": "0x4200d1fc"
+        },
+        {
+          "pin": 10,
+          "site": "0x4200d20a"
+        },
+        {
+          "pin": 2,
+          "site": "0x4200d218"
+        },
+        {
+          "pin": 9,
+          "site": "0x4200d226"
+        }
+      ],
+      "output_initializer": "0x4200d154",
+      "output_calls": [
+        {
+          "pin": 21,
+          "site": "0x4200d22c"
+        },
+        {
+          "pin": 4,
+          "site": "0x4200d232"
+        },
+        {
+          "pin": 5,
+          "site": "0x4200d238"
+        },
+        {
+          "pin": 6,
+          "site": "0x4200d23e"
+        }
+      ],
+      "mode_table": "0x3c0e6b9c",
+      "mode_rows": [
+        [
+          0,
+          0,
+          21
+        ],
+        [
+          1,
+          1,
+          6
+        ],
+        [
+          2,
+          2,
+          5
+        ],
+        [
+          3,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "version": "1.0.2",
+      "button_entry": "0x4200d0f6",
+      "input_initializer": "0x4200dbc8",
+      "input_calls": [
+        {
+          "pin": 8,
+          "site": "0x4200d112"
+        },
+        {
+          "pin": 10,
+          "site": "0x4200d120"
+        },
+        {
+          "pin": 2,
+          "site": "0x4200d12e"
+        },
+        {
+          "pin": 9,
+          "site": "0x4200d13c"
+        }
+      ],
+      "output_initializer": "0x4200d06a",
+      "output_calls": [
+        {
+          "pin": 21,
+          "site": "0x4200d142"
+        },
+        {
+          "pin": 4,
+          "site": "0x4200d148"
+        },
+        {
+          "pin": 5,
+          "site": "0x4200d14e"
+        },
+        {
+          "pin": 6,
+          "site": "0x4200d154"
+        }
+      ],
+      "mode_table": "0x3c0e69ac",
+      "mode_rows": [
+        [
+          0,
+          0,
+          21
+        ],
+        [
+          1,
+          1,
+          6
+        ],
+        [
+          2,
+          2,
+          5
+        ],
+        [
+          3,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "version": "1.0.3",
+      "button_entry": "0x4200df56",
+      "input_initializer": "0x4200eab2",
+      "input_calls": [
+        {
+          "pin": 8,
+          "site": "0x4200df72"
+        },
+        {
+          "pin": 10,
+          "site": "0x4200df80"
+        },
+        {
+          "pin": 2,
+          "site": "0x4200df8e"
+        },
+        {
+          "pin": 9,
+          "site": "0x4200df9c"
+        }
+      ],
+      "output_initializer": "0x4200dec6",
+      "output_calls": [
+        {
+          "pin": 21,
+          "site": "0x4200dfa2"
+        },
+        {
+          "pin": 4,
+          "site": "0x4200dfa8"
+        },
+        {
+          "pin": 5,
+          "site": "0x4200dfae"
+        },
+        {
+          "pin": 6,
+          "site": "0x4200dfb4"
+        }
+      ],
+      "mode_table": "0x3c0e6a34",
+      "mode_rows": [
+        [
+          0,
+          0,
+          21
+        ],
+        [
+          1,
+          1,
+          6
+        ],
+        [
+          2,
+          2,
+          5
+        ],
+        [
+          3,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "version": "1.0.4",
+      "button_entry": "0x4200e6dc",
+      "input_initializer": "0x420106a0",
+      "input_calls": [
+        {
+          "pin": 8,
+          "site": "0x4200e6f8"
+        },
+        {
+          "pin": 10,
+          "site": "0x4200e706"
+        },
+        {
+          "pin": 2,
+          "site": "0x4200e714"
+        },
+        {
+          "pin": 9,
+          "site": "0x4200e722"
+        }
+      ],
+      "output_initializer": "0x4200e64c",
+      "output_calls": [
+        {
+          "pin": 21,
+          "site": "0x4200e728"
+        },
+        {
+          "pin": 4,
+          "site": "0x4200e72e"
+        },
+        {
+          "pin": 5,
+          "site": "0x4200e734"
+        },
+        {
+          "pin": 6,
+          "site": "0x4200e73a"
+        }
+      ],
+      "mode_table": "0x3c0e6a94",
+      "mode_rows": [
+        [
+          0,
+          0,
+          21
+        ],
+        [
+          1,
+          1,
+          6
+        ],
+        [
+          2,
+          2,
+          5
+        ],
+        [
+          3,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "version": "1.0.5",
+      "button_entry": "0x4200ebf8",
+      "input_initializer": "0x42010388",
+      "input_calls": [
+        {
+          "pin": 8,
+          "site": "0x4200eb50"
+        },
+        {
+          "pin": 10,
+          "site": "0x4200eb5e"
+        },
+        {
+          "pin": 2,
+          "site": "0x4200eb6c"
+        },
+        {
+          "pin": 9,
+          "site": "0x4200eb7a"
+        }
+      ],
+      "output_initializer": "0x4200eaf6",
+      "output_calls": [
+        {
+          "pin": 21,
+          "site": "0x4200eb80"
+        },
+        {
+          "pin": 4,
+          "site": "0x4200eb86"
+        },
+        {
+          "pin": 5,
+          "site": "0x4200eb8c"
+        },
+        {
+          "pin": 6,
+          "site": "0x4200eb92"
+        }
+      ],
+      "mode_table": "0x3c0e6aac",
+      "mode_rows": [
+        [
+          0,
+          0,
+          21
+        ],
+        [
+          1,
+          1,
+          6
+        ],
+        [
+          2,
+          2,
+          5
+        ],
+        [
+          3,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "version": "04.00.00.02",
+      "button_entry": "0x4200b662",
+      "input_initializer": "0x42015010",
+      "input_calls": [
+        {
+          "pin": 8,
+          "site": "0x4200b68c"
+        },
+        {
+          "pin": 10,
+          "site": "0x4200b696"
+        },
+        {
+          "pin": 2,
+          "site": "0x4200b6a4"
+        },
+        {
+          "pin": 9,
+          "site": "0x4200b6b2"
+        }
+      ],
+      "output_initializer": "0x4200b628",
+      "output_calls": [
+        {
+          "pin": 21,
+          "site": "0x4200b6b8"
+        },
+        {
+          "pin": 4,
+          "site": "0x4200b6be"
+        },
+        {
+          "pin": 5,
+          "site": "0x4200b6c4"
+        },
+        {
+          "pin": 6,
+          "site": "0x4200b6ca"
+        }
+      ],
+      "mode_table": "0x3c100b10",
+      "mode_rows": [
+        [
+          0,
+          0,
+          21
+        ],
+        [
+          1,
+          1,
+          6
+        ],
+        [
+          2,
+          2,
+          5
+        ],
+        [
+          3,
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "detail105": {
+    "initializer": "0x4200eb42",
+    "object_reader": "0x4201006e",
+    "object_stride": 44,
+    "callback_offset": 40,
+    "event_offset": 36,
+    "event_width_bits": 16,
+    "event_read": "0x42010070",
+    "event_clear": "0x42010074",
+    "timer_create_call": "0x420103d0",
+    "timer_start_candidate_call": "0x420103e4",
+    "timer_period_argument": 1000,
+    "task_delay_ticks": 200,
+    "task_delay_call": "0x4200ec14",
+    "dispatch": "0x4200e63c",
+    "events": [
+      {
+        "pin": 8,
+        "code": 256,
+        "branch": "0x4200e6b2",
+        "mode": 1,
+        "mode_store": "0x4200e792"
+      },
+      {
+        "pin": 10,
+        "code": 256,
+        "branch": "0x4200e6aa",
+        "mode": 2,
+        "mode_store": "0x4200e75e"
+      },
+      {
+        "pin": 2,
+        "code": 256,
+        "branch": "0x4200e6a2",
+        "mode": 3,
+        "mode_store": "0x4200e746"
+      },
+      {
+        "pin": 9,
+        "code": 256,
+        "branch": "0x4200e694",
+        "enable_clear": "0x4200e6cc"
+      },
+      {
+        "pin": 9,
+        "code": 2048,
+        "branch": "0x4200e69c",
+        "action_call": "0x4200e726"
+      }
+    ],
+    "mode_lookup": "0x4200e60e",
+    "mode_lookup_word": "0x4200e626",
+    "output_level_wrapper": "0x4200e62e",
+    "mode_output_update": "0x4200ea0c",
+    "initializer_output_low_call": "0x4200eb2c"
+  },
+  "detail04": {
+    "object_reader": "0x42014e1e",
+    "object_stride": 44,
+    "callback_offset": 40,
+    "event_offset": 36,
+    "event_width_bits": 16,
+    "event_read": "0x42014e20",
+    "event_clear": "0x42014e24",
+    "timer_create_call": "0x42015058",
+    "timer_start_candidate_call": "0x4201506c",
+    "timer_period_argument": 1000,
+    "input_config": "0x42014fda",
+    "gpio_config_call": "0x42014ffc",
+    "input_mode": 1,
+    "pull_up": 1,
+    "pull_down": 0,
+    "intr_type": 0,
+    "raw_low_increments": "0x42014ea6",
+    "raw_high_decrements": "0x42014eb0",
+    "sample_gate_literal": "0x42014e38",
+    "sample_gate_value": 10,
+    "event_generation": [
+      {
+        "value": 256,
+        "site": "0x42014ed2"
+      },
+      {
+        "value": 512,
+        "site": "0x42014e86"
+      },
+      {
+        "value": 1024,
+        "site": "0x42014f0a"
+      },
+      {
+        "value": 2048,
+        "site": "0x42014efa"
+      }
+    ],
+    "elapsed_comparison_candidates": [
+      {
+        "value": 500,
+        "site": "0x42014f9a"
+      },
+      {
+        "value": 1000,
+        "site": "0x42014fbc"
+      },
+      {
+        "value": 5000,
+        "site": "0x42014ee8"
+      }
+    ],
+    "events": [
+      {
+        "pin": 8,
+        "code": 256,
+        "branch": "0x4200b7fc",
+        "mode": 1,
+        "second_arg": 1,
+        "call": "0x4200b804"
+      },
+      {
+        "pin": 10,
+        "code": 256,
+        "branch": "0x4200b7ea",
+        "mode": 2,
+        "second_arg": 1,
+        "call": "0x4200b7f2"
+      },
+      {
+        "pin": 2,
+        "code": 256,
+        "branch": "0x4200b7d4",
+        "mode": 3,
+        "second_arg": 0,
+        "call": "0x4200b7dc"
+      },
+      {
+        "pin": 9,
+        "code": 256,
+        "branch": "0x4200b7c6",
+        "call": "0x4200b7ca",
+        "disable_if_enabled": "0x42008d9a"
+      },
+      {
+        "pin": 9,
+        "code": 2048,
+        "branch": "0x4200b7aa",
+        "call": "0x4200b7ae"
+      }
+    ],
+    "mode_setter_bridge": "0x42008d68",
+    "mode_setter": "0x42008c50",
+    "task_delay_ticks": 50,
+    "task_delay_call": "0x4200b77a",
+    "suppression": {
+      "mode_change_branch": "0x4200b71e",
+      "set_flag": "0x4200b728",
+      "pin_read_calls": [
+        "0x4200b740",
+        "0x4200b748",
+        "0x4200b750",
+        "0x4200b758"
+      ],
+      "counter_getter": "0x4038b144",
+      "counter_address": "0x3fc9dbc4",
+      "comparison_literal": 1019,
+      "comparison_site": "0x4200b792",
+      "flag_clear": "0x4200b796"
+    }
+  },
+  "limitations": [
+    "Six initialization sequences and exact DROM tables verified; event semantics deeply analyzed in 1.0.5 and 04.x only.",
+    "GPIO2 mode-3 second argument differs from modes 1/2 in 04.x; not proof of immediate activation.",
+    "GPIO9 04.x disable is conditional on current enabled state; not independent safety shutdown.",
+    "Timer callback identity and absolute debounce/hold time not completely verified; observed arguments and counter comparisons only.",
+    "GPIO21 table index 0 does not establish LED/load physical role; 04.x separate application output path remains relevant.",
+    "No PCB, switch wiring, physical indicator color, thermal actuation, runtime or safety acceptance proof."
+  ]
+}

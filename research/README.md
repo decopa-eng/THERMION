@@ -42,3 +42,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Primary segment fingerprints and IROM overlap](primary-fingerprints.md), [evidence](primary-fingerprints-evidence.json), [offline verifier](../tools/verify_primary_fingerprints.py): 36 segment digests, 15 pairwise comparisons, four directed independent repeats.
 
 - [Ajan 01 handoff](agent01/HANDOFF.md), [Bambu Lab stage 04 — bounded projection host experiment](agent01/README.md). Research only; CI results separate.
+- [Stage 17 — button events and mode outputs](button-mode-cross-version.md), [structured evidence](button-mode-evidence.json), [Ajan 00 continuity](../AGENT-00-HANDOVER.md).
