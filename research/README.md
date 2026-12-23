@@ -36,3 +36,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Bambu Lab stage 01](bambulab-01.md), [public-source evidence](bambulab-01-evidence.json), [synthetic telemetry tests](bambulab-01-tests.json), [offline test model](../tools/test_bambulab_telemetry_model.cjs). Independent authorized read-only integration research; no primary firmware reanalysis.
 
 - [Bambu Lab stage 02 — capability matrix and telemetry schemas](bambulab-02.md), [source evidence](bambulab-02-evidence.json), [synthetic tests](bambulab-02-tests.json), [offline model](../tools/test_bambulab_schema_model.cjs).
+- [OTA read validation and first-boot confirmation](ota-recovery-validation.md), [structured evidence](ota-recovery-validation-evidence.json): read CRC, record bounds and history consistency, state query and mark-valid wrapper.

@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "git_blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned official BIN rereads; bounded RV32IMC instruction decoding and local register/branch analysis; comparison with pinned public ESP-IDF v5.3.3 OTA source, enums and ROM linker symbols. No target execution.",
+  "journal": {
+    "base": "0x3fc98a60",
+    "size": 2288,
+    "header": {
+      "magic": 1330921777,
+      "version": 2,
+      "bytes": 8,
+      "magic_check": "0x42011e6c",
+      "version_check": "0x42011e74"
+    },
+    "record_region": {
+      "start_inferred": 8,
+      "count": 4,
+      "stride": "0x42011bd0",
+      "end_exclusive": 2280,
+      "loop_base_note": "Iteration pointer starts at blob base; record offsets below normalize by subtracting 8 from observed iteration-relative field accesses.",
+      "loop_end": "0x42011b96",
+      "branch": "0x42011bd4"
+    },
+    "crc": {
+      "offset": 2280,
+      "length": 2280,
+      "bytes": 4,
+      "initial_arg": 0,
+      "rom": "0x40000628",
+      "read_call": "0x42011e8e",
+      "comparison": "0x42011e92",
+      "invalid_target": "0x42011e40"
+    },
+    "unmapped_tail": {
+      "offset": 2284,
+      "bytes": 4
+    },
+    "invalid_path": {
+      "clear_call": "0x42011e50",
+      "clear_target": "0x40000354",
+      "clear_size": 2288,
+      "ready_flag_clear": "0x42011e58",
+      "loop_error_flag_clear": "0x42011bba",
+      "later_clear_call": "0x42011c08"
+    },
+    "nvs_missing_path": "0x42011b7c",
+    "checks": [
+      {
+        "observed_iteration_offset": 564,
+        "record_offset_inferred": 556,
+        "width": 1,
+        "type": "state",
+        "max": 7,
+        "branch": "0x42011bb2",
+        "zero_skip": "0x42011bae"
+      },
+      {
+        "observed_iteration_offset": 565,
+        "record_offset_inferred": 557,
+        "width": 1,
+        "max": 100,
+        "branch": "0x42011e9c"
+      }
+    ],
+    "nul_checks": [
+      {
+        "observed_iteration_offset": 8,
+        "record_offset_inferred": 0,
+        "span": 129,
+        "call": "0x42011eae",
+        "branch": "0x42011eb2"
+      },
+      {
+        "observed_iteration_offset": 137,
+        "record_offset_inferred": 129,
+        "span": 12,
+        "call": "0x42011ec4",
+        "branch": "0x42011ec8"
+      },
+      {
+        "observed_iteration_offset": 149,
+        "record_offset_inferred": 141,
+        "span": 64,
+        "call": "0x42011edc",
+        "branch": "0x42011ee0"
+      },
+      {
+        "observed_iteration_offset": 229,
+        "record_offset_inferred": 221,
+        "span": 256,
+        "call": "0x42011ef2",
+        "branch": "0x42011ef6"
+      }
+    ],
+    "product_identity": {
+      "iteration_offset": 213,
+      "record_offset_inferred": 205,
+      "span": 13,
+      "compare_call": "0x42011f10",
+      "branch": "0x42011f14",
+      "conditional_exception_state": 7
+    },
+    "additional_checks": [
+      "0x42011f1e",
+      "0x42011f2c",
+      "0x42011f3a",
+      "0x42011f46",
+      "0x42011f56",
+      "0x42011f62"
+    ],
+    "multiple_active_candidate": {
+      "counter_increment": "0x42011bce",
+      "max": 1,
+      "branch": "0x42011bda",
+      "ready_flag_clear": "0x42011be2",
+      "classification_note": "count path for nonzero state outside 6/7; semantics of individual states not established"
+    },
+    "sequence": {
+      "low_word_increment": "0x42012220",
+      "carry": "0x42012224",
+      "high_word_add": "0x42012228",
+      "stores": [
+        "0x4201222c",
+        "0x4201222e"
+      ],
+      "persist_call": "0x4201224e",
+      "global_record_read": "0x42011c20",
+      "atomicity_unverified": true
+    }
+  },
+  "boot": {
+    "running_partition_candidate_call": "0x42011caa",
+    "get_state_call": "0x42011cba",
+    "get_state_candidate": "0x4204881c",
+    "candidate_output_store": "0x4204889a",
+    "state_1_compare": "0x42011cc4",
+    "state_2_compare": "0x42011cd8",
+    "state_1_flag_store": "0x42011cce",
+    "state_2_flag_store": "0x42011cee",
+    "boot_recovery_guard_call": "0x42011e02",
+    "mark_valid_call": "0x42012448",
+    "mark_valid_candidate": "0x42048810",
+    "valid_arg": 1,
+    "valid_tail": "0x42048812",
+    "common_target": "0x4204875c",
+    "alternate_wrapper": "0x42048816",
+    "alternate_arg": 0,
+    "alternate_tail": "0x42048818",
+    "valid_state_literal": "0x420487a6",
+    "valid_state_store": "0x420487b2",
+    "invalid_state_literal": "0x420487e0",
+    "invalid_state_store": "0x420487e6",
+    "mark_valid_result_branch": "0x42012450",
+    "mark_valid_error_store": "0x42012456",
+    "version_compare": "0x42012168",
+    "version_match_gate": "0x42012186",
+    "timer_comparison_candidates": [
+      {
+        "literal": "0x420121b4",
+        "value": 2999,
+        "branch": "0x420121b8"
+      },
+      {
+        "literal": "0x4201240e",
+        "value": 2999,
+        "branch": "0x42012412"
+      }
+    ],
+    "sdk_state_values": {
+      "NEW": 0,
+      "PENDING_VERIFY": 1,
+      "VALID": 2,
+      "INVALID": 3,
+      "ABORTED": 4
+    }
+  },
+  "rom": {
+    "memset": "0x40000354",
+    "memcmp": "0x40000360",
+    "strcmp": "0x4000036c",
+    "memchr": "0x400003c8",
+    "crc32_le": "0x40000628"
+  },
+  "limitations": [
+    "Detailed analysis only 04.x, not a complete CFG.",
+    "Record offset normalization inferred from header and pointer accesses; no vendor record contents extracted or published.",
+    "OTA state API names strongly corroborated by matching wrapper shape, enum and state-store behavior, not recovered ELF symbols.",
+    "No proof of physical bootloader configuration, rollback activation, all-path recovery, signature authentication, physical safety or atomic journal/sequence persistence.",
+    "No hardware, flash, eFuse or runtime test."
+  ]
+}
