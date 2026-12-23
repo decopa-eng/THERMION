@@ -14,3 +14,7 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 07: thermal arithmetic and task timing](stage-07-thermal-timing.md): ROM symbol validation, vTaskDelay identification across all six images, task registration and GPIO19 reference-selection evidence.
 - [Stage 08: scheduling, resource allocation and SDK pinning](stage-08-architecture.md) and [structured evidence](stage-08-evidence.json): 36 segments, 18 task calls, nominal tick period corroborated in six images, and official SDK tag resolution.
 - [Stage 09: bounded control-flow and NTC invariants](stage-09-control-flow.md), [structured evidence](stage-09-control-flow.json), [offline analysis tool](../tools/analyze_control_flow.cjs).
+
+- [Stage 09 delay-call reconciliation](stage-09-delay-refinement.md): revalidated six 500-tick anchors, clarified direct-only CFG metric.
+- [Auxiliary product research](related-products.md), [36-image manifest and comparison evidence](related-products.json), [BIGTREETECH repository catalog](bigtreetech-catalog.json).
+- [Protocol observations and independent test inventory](protocol-observations.md).

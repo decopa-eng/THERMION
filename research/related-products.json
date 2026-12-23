@@ -1,0 +1,680 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "provenance": "Consolidated from prior conversation's connector-fetched official repository archive images; not a new re-read of every ancillary BIN in Stage 09. Blob IDs identify files; source default branches may move. No vendor byte streams included.",
+  "images": [
+    {
+      "repository": "bigtreetech/PandaTouch",
+      "path": "Firmware/1.0.1/panda_touch-v1.0.1.bin",
+      "size": 4185552,
+      "git_blob": "f067bc958cab3cb83c3556a7143e94eee14e2211",
+      "chip_id": 9,
+      "idf": "5.1.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaTouch",
+      "path": "Firmware/1.0.2/panda_touch-v1.0.2.bin",
+      "size": 2614608,
+      "git_blob": "58d0069f73ba0fbebf699754847c2980c94d1ed2",
+      "chip_id": 9,
+      "idf": "5.1.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaTouch",
+      "path": "Firmware/1.0.4.1/panda_touch-v1.0.4.1.bin",
+      "size": 1851648,
+      "git_blob": "8961514b46cb7089da1fdd19ce9254c40655f3b4",
+      "chip_id": 9,
+      "idf": "5.1.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaTouch",
+      "path": "Firmware/1.0.5.1/panda_touch-v1.0.5.1.bin",
+      "size": 2118768,
+      "git_blob": "df1ba0a7d76343286fce8248e7636e0b2b1bced1",
+      "chip_id": 9,
+      "idf": "5.1.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaTouch",
+      "path": "Firmware/1.0.6.3/panda_touch-v1.0.6.3.bin",
+      "size": 2078320,
+      "git_blob": "453979f7416d9ac572331b6f9494c30a19000dce",
+      "chip_id": 9,
+      "idf": null,
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaTouch",
+      "path": "Firmware/1.0.7.1/panda_touch-v1.0.7.1.bin",
+      "size": 2169216,
+      "git_blob": "51fce44c07ccbd985be3dc539cc802492ce205db",
+      "chip_id": 9,
+      "idf": "5.1.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaTouch",
+      "path": "Firmware/1.0.7.2/panda_touch-v1.0.7.2.bin",
+      "size": 2173504,
+      "git_blob": "3746c65eb1875466087947c8f0a238c306af51a7",
+      "chip_id": 9,
+      "idf": "5.1.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaTouch",
+      "path": "Firmware/1.0.7.3/panda_touch-v1.0.7.3.bin",
+      "size": 2173152,
+      "git_blob": "630a1a03a229107f142584efa74d149b3a757ab9",
+      "chip_id": 9,
+      "idf": "5.1.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaKnomi",
+      "path": "Firmware/v1.0.2/panda_knomi_v1.0.2.bin",
+      "size": 1562112,
+      "git_blob": "de8ebe40c23a200b5666949b51a0cf36c2003361",
+      "chip_id": 0,
+      "idf": "5.3.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaKnomi",
+      "path": "Firmware/v1.0.3/panda_knomi_v1.0.3.bin",
+      "size": 1552992,
+      "git_blob": "8f3d967bfe88ee803458ec856e0436fdbef7a0d4",
+      "chip_id": 0,
+      "idf": "5.3.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaKnomi",
+      "path": "Firmware/v1.0.3.1/panda_knomi_v1.0.3.1.bin",
+      "size": 1553152,
+      "git_blob": "de5a5f4e7fe64684b87108aa8222c5423a2e37f3",
+      "chip_id": 0,
+      "idf": "5.3.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaKnomi",
+      "path": "Firmware/v1.0.4/panda_knomi_v1.0.4.bin",
+      "size": 1554048,
+      "git_blob": "dbad28b4793689f39b10b0df8bb31d162a327543",
+      "chip_id": 0,
+      "idf": "5.3.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaKnomi",
+      "path": "Firmware/v1.0.4.1/panda_knomi_v1.0.4.1.bin",
+      "size": 1554048,
+      "git_blob": "16051ac23e7386479e624e7ff770b3746e026b46",
+      "chip_id": 0,
+      "idf": "5.3.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": true,
+      "sha256": "2302b71720eb80dfff1882a8d6432def6d965ea50c150d10e27f491c8754ebb2"
+    },
+    {
+      "repository": "bigtreetech/Panda_Status",
+      "path": "Firmware/v1.0.0/panda_status_v1.0.0.bin",
+      "size": 1446384,
+      "git_blob": "88bc4eb6d188237001a0bd7f6811411e268d557b",
+      "chip_id": 5,
+      "idf": "5.3.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/Panda_Status",
+      "path": "Firmware/v1.0.1/panda_status_v1.0.1.bin",
+      "size": 1447808,
+      "git_blob": "6e1c77d576529ee24012414d34e321c1be48ff49",
+      "chip_id": 5,
+      "idf": "5.3.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/Panda_Status",
+      "path": "Firmware/v1.0.2/panda_status_v1.0.2.bin",
+      "size": 1452224,
+      "git_blob": "f217c29d8ac0586d1b2c90bbfb468b229870723b",
+      "chip_id": 5,
+      "idf": "5.3.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/Panda_Status",
+      "path": "Firmware/v2.0.0/panda_status_v1.0.3.bin",
+      "size": 1246784,
+      "git_blob": "98492939cc75dcdc358d4c5fe07f902eee7ca310",
+      "chip_id": 5,
+      "idf": "5.3.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": true,
+      "sha256": "e77549a31714cfa14e3632713e10232c93604eb4a84d0ce37434c7fab08e6c9a"
+    },
+    {
+      "repository": "bigtreetech/PandaPWR",
+      "path": "Firmware/1.0.0/panda_pwr-v1.0.0.bin",
+      "size": 795728,
+      "git_blob": "dcc794fe6729a8545a38455568ec176e25dcd9bd",
+      "chip_id": 12,
+      "idf": "5.1.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaPWR",
+      "path": "Firmware/1.0.0.1/panda_pwr-v1.0.0.1.bin",
+      "size": 795056,
+      "git_blob": "3d3fc5bb5cfe0c112f969119d015ec7cc9a97372",
+      "chip_id": 12,
+      "idf": "5.1.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaPWR",
+      "path": "Beta/panda_pwr-v1.0.1_beta1.bin",
+      "size": 795072,
+      "git_blob": "ea1513888f02eb467a96454797a0ebc48a079c77",
+      "chip_id": 12,
+      "idf": "5.1.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaPWR",
+      "path": "pwr_mqtt_broker/01.00.02.05/panda_pwr_01.00.02.05.bin",
+      "size": 750800,
+      "git_blob": "7e1fea8ab62b4598140202215e45fd1b44b5a2e9",
+      "chip_id": 12,
+      "idf": "5.3.3",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaBifrost",
+      "path": "Firmware/01.00.00.00/panda_bifrost_01.00.00.00.bin",
+      "size": 1030016,
+      "git_blob": "0b90929dcfa9901d83dfc9a0d082ab44541109de",
+      "chip_id": 9,
+      "idf": "5.3.3",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaBifrost",
+      "path": "Firmware/01.00.00.02/panda_bifrost_01.00.00.02.bin",
+      "size": 1030096,
+      "git_blob": "3e9a07f1a91aa0edf9540616caa1ec77a7f53b3a",
+      "chip_id": 9,
+      "idf": "5.3.3",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": true,
+      "sha256": "e702c070162245ab40d090128753659802790d7a2c73bef6a7a30d5867cd1d7c"
+    },
+    {
+      "repository": "bigtreetech/PandaSensePro",
+      "path": "Firmware/01.00.00.00/panda_sense_pro_01.00.00.00.bin",
+      "size": 1463840,
+      "git_blob": "4604b9ee8f984c088532dd4810f9fcb8463dfef8",
+      "chip_id": 9,
+      "idf": "5.3.3",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaSensePro",
+      "path": "Firmware/01.01.00.03/pandasensepro_01.01.00.03.bin",
+      "size": 1464480,
+      "git_blob": "8fe1b78e7e9816278eec11d667f0dfbe58631efa",
+      "chip_id": 9,
+      "idf": "5.3.3",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/Panda-Vent",
+      "path": "Firmware/panda_vent_v1.0.0.bin",
+      "size": 1143152,
+      "git_blob": "77bf7e4b704b413df39ff5323af5bd3cdd5b439d",
+      "chip_id": 0,
+      "idf": "5.3.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": true,
+      "sha256": "0f52294e00b41524e11f11236c92aebd55d3ebb0658d2affad498929dbc0c178"
+    },
+    {
+      "repository": "bigtreetech/PandaLungs",
+      "path": "Firmware/v1.0.0/panda_lungs_v1.0.0.bin",
+      "size": 1119488,
+      "git_blob": "a060c305d4966561118bfe6d1d9b0cc7da1ecbe1",
+      "chip_id": 5,
+      "idf": "5.3.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": true,
+      "sha256": "480e61e241193801c594c4056516a0a4afd083469d8ce7661c97c752b0c798c7"
+    },
+    {
+      "repository": "bigtreetech/PandaRGBController",
+      "path": "Firmware/v1.0.0/panda_rgb_controller_v1.0.0.bin",
+      "size": 1133120,
+      "git_blob": "89669d6bd88a30e2effc0d52d2a726a68c13a842",
+      "chip_id": 5,
+      "idf": "5.1.4",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaRGBController",
+      "path": "Firmware/v1.0.1/panda_rgb_controller_v1.0.1.bin",
+      "size": 1136832,
+      "git_blob": "f9085cc35694198d65b355062303d84b7c95dbc4",
+      "chip_id": 5,
+      "idf": "5.1.4",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaRGBController",
+      "path": "Firmware/v1.0.2/panda_rgb_controller_v1.0.2.bin",
+      "size": 1176496,
+      "git_blob": "0f3d5904ec21f8228831d34208d7a5faf9dc0200",
+      "chip_id": 5,
+      "idf": "5.1.4",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaAlarm",
+      "path": "Firmware/v1.0.0/panda_alarm_v1.0.0.bin",
+      "size": 1151536,
+      "git_blob": "aa63b6c4c14e0c9232245757ce608b97b3be2c87",
+      "chip_id": 5,
+      "idf": "5.4.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PandaBranchPlus",
+      "path": "Firmware/01.00.00.01/panda_branch_plus_01.00.00.01.bin",
+      "size": 1165408,
+      "git_blob": "6da0c71a1df5b7e592874923369a8cd4f8ce61b3",
+      "chip_id": 9,
+      "idf": "5.3.3",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/CreatorPWR",
+      "path": "Firmware/01.00.00.00/creator_pwr-01.00.00.00.bin",
+      "size": 702704,
+      "git_blob": "6d5b2bfac285a2c3608aa0d99a2703d35a3627b4",
+      "chip_id": 12,
+      "idf": "5.3.3",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/CreatorPWR",
+      "path": "Firmware/01.00.00.01/creator_pwr_01.00.00.01.bin",
+      "size": 702688,
+      "git_blob": "5a213dcf4143d2693b53051174a142db297f734c",
+      "chip_id": 12,
+      "idf": "5.3.3",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PopStatus",
+      "path": "Firmware/v1.0.0/pop_status_v1.0.0.bin",
+      "size": 1235360,
+      "git_blob": "03e7051e1122a6142c4d34982f265d86bc631b91",
+      "chip_id": 5,
+      "idf": "5.3.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": false,
+      "sha256": null
+    },
+    {
+      "repository": "bigtreetech/PopKnomi",
+      "path": "Firmware/pop_knomi_01.00.00.01.bin",
+      "size": 1634432,
+      "git_blob": "4758fb73408cb6dd5866d05a3f0043ca8809387b",
+      "chip_id": 0,
+      "idf": "5.3.1",
+      "prior_checksum_pass": true,
+      "prior_embedded_sha256_verified": true,
+      "sha256": "ac55e60c1d672769551d7ea3b29d4a028ffe8d8d4916400e75234c7a8e7fdc2f"
+    }
+  ],
+  "total_bytes": 53160624,
+  "unique_images": 36,
+  "duplicate_paths": [
+    {
+      "repository": "bigtreetech/PandaBranchPlus",
+      "path": "Firmware/01.00.00.00/panda_branch_plus_01.00.00.00.bin",
+      "same_blob": "6da0c71a1df5b7e592874923369a8cd4f8ce61b3"
+    }
+  ],
+  "web_resources": [
+    {
+      "product": "Panda-Vent",
+      "gzip_bytes": 66765,
+      "html_bytes": 357456,
+      "prior_crc32_pass": true,
+      "prior_isize_pass": true
+    },
+    {
+      "product": "Panda_Status 1.0.3",
+      "gzip_bytes": 62952,
+      "html_bytes": 313255,
+      "prior_crc32_pass": true,
+      "prior_isize_pass": true
+    },
+    {
+      "product": "PandaLungs",
+      "gzip_bytes": 38453,
+      "html_bytes": 177184,
+      "prior_crc32_pass": true,
+      "prior_isize_pass": true
+    },
+    {
+      "product": "PandaKnomi 1.0.4.1",
+      "gzip_bytes": 37638,
+      "html_bytes": 131299,
+      "prior_crc32_pass": true,
+      "prior_isize_pass": true
+    },
+    {
+      "product": "PopKnomi",
+      "gzip_bytes": 38198,
+      "html_bytes": 118994,
+      "prior_crc32_pass": true,
+      "prior_isize_pass": true
+    }
+  ],
+  "status_plain_html": [
+    [
+      "1.0.0",
+      282316
+    ],
+    [
+      "1.0.1",
+      282878
+    ],
+    [
+      "1.0.2",
+      283033
+    ]
+  ],
+  "block_comparisons": {
+    "method": "64-byte sampled source blocks with >=16 adjacent byte differences; rolling hash search in target segment bytes; verify exact bytes, single representative per hash may miss matches; directional; code/data included unless specified.",
+    "all_segments": [
+      [
+        "Vent",
+        "Knomi",
+        17733,
+        3541
+      ],
+      [
+        "Vent",
+        "PopKnomi",
+        17733,
+        3440
+      ],
+      [
+        "Knomi",
+        "PopKnomi",
+        24109,
+        10706
+      ],
+      [
+        "Lungs",
+        "Status new",
+        17411,
+        6991
+      ],
+      [
+        "Lungs",
+        "Status old",
+        17411,
+        7009
+      ],
+      [
+        "Status new",
+        "Status old",
+        19403,
+        8630
+      ]
+    ],
+    "c3_flash_code_only": [
+      [
+        "Breath 1.0.5",
+        "RGB Controller 1.0.2",
+        13855,
+        5525
+      ],
+      [
+        "Breath 1.0.5",
+        "Lungs",
+        13855,
+        1285
+      ],
+      [
+        "Breath 1.0.5",
+        "Status",
+        13855,
+        1266
+      ],
+      [
+        "Breath 1.0.5",
+        "Alarm",
+        13855,
+        866
+      ],
+      [
+        "Breath 1.0.5",
+        "Breath 04.x",
+        13855,
+        442
+      ],
+      [
+        "Breath 04.x",
+        "RGB Controller",
+        14905,
+        424
+      ],
+      [
+        "Breath 04.x",
+        "Status",
+        14905,
+        540
+      ],
+      [
+        "Breath 04.x",
+        "Lungs",
+        14905,
+        539
+      ],
+      [
+        "Breath 04.x",
+        "Alarm",
+        14905,
+        548
+      ]
+    ]
+  },
+  "partitions": [
+    {
+      "repo": "PandaKnomi",
+      "blob": "e6075803727acf4a8f66159b3ef229c6923d1ecb",
+      "parts": [
+        [
+          "nvs",
+          36864,
+          20480
+        ],
+        [
+          "otadata",
+          57344,
+          8192
+        ],
+        [
+          "app0",
+          65536,
+          4718592
+        ],
+        [
+          "app1",
+          4784128,
+          4718592
+        ],
+        [
+          "spiffs",
+          9502720,
+          7208960
+        ],
+        [
+          "coredump",
+          16711680,
+          65536
+        ]
+      ]
+    },
+    {
+      "repo": "PandaAlarm",
+      "blob": "25217a98dd9c61f2ee18e9f3b1f2575d7e96fa80",
+      "parts": [
+        [
+          "nvs",
+          36864,
+          20480
+        ],
+        [
+          "otadata",
+          57344,
+          8192
+        ],
+        [
+          "app0",
+          65536,
+          1703936
+        ],
+        [
+          "app1",
+          1769472,
+          1703936
+        ],
+        [
+          "storage",
+          3473408,
+          655360
+        ],
+        [
+          "coredump",
+          4128768,
+          65536
+        ]
+      ]
+    }
+  ],
+  "fork": {
+    "repository": "bigtreetech/esp-protocols",
+    "upstream": "espressif/esp-protocols",
+    "fork_head": "274b1d6662ed07e678adb5eb6532c884909a7404",
+    "upstream_head": "f1806890de68fe1c4d30434d00be1e8514c6ca3d",
+    "merge_base": "e9b21ea7a3cbe599e54d1b1100eec564fca6cd70",
+    "ahead": 1,
+    "behind": 673
+  },
+  "release_metadata_only": [
+    [
+      "PandaKnomi",
+      "V1.1.5",
+      "panda_knomi_v1.1.5.bin",
+      1644576,
+      "d8173752280205371f619c469386984b6be097629a4d39a37aec71aaa6f52c13"
+    ],
+    [
+      "PandaKnomi",
+      "V1.1.0",
+      "panda_knomi_v1.1.0.bin",
+      1636384,
+      "69379d05d4e40cc32e1c4619bd95495da280335db25b560847c4af755869a39a"
+    ],
+    [
+      "PandaKnomi",
+      "V1.0.5",
+      "panda_knomi_V1.0.5.zip",
+      2114447,
+      "844189a15829ca6444a587187fd2096573c5544e5b3a1b387d37a77b11592009"
+    ],
+    [
+      "PandaTouch",
+      "release/v1.0.8.1",
+      "panda_touch-v1.0.8.1.bin",
+      2779120,
+      "ae1b86bd78f1ce32af56973ccb1e62ea270c34c13fbf4b08a785dae91860d288"
+    ],
+    [
+      "PandaTouch",
+      "release/v1.0.8.0",
+      "panda_touch-v01.00.08.00.bin",
+      2509232,
+      "a0c9ba4170610bb0ea4017052f670496fb4491ff2e6485ff4b067af5badf79bd"
+    ]
+  ]
+}
