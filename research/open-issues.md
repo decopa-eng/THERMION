@@ -1,0 +1,19 @@
+# Research backlog / safety gates
+
+P0 items remain open and block deployment; not blanket blockers on offline research.
+
+| ID | Priority | Required evidence |
+|---|---|---|
+| THM-OPEN-001 | P0 | PCB revision, GPIO-to-load mapping, active levels, reset/ROM and brownout behavior; safe bench with load isolated |
+| THM-OPEN-002 | P0 | Heater/fan control flow, mutually exclusive/required states, shutdown latency and fault latching |
+| THM-OPEN-003 | P0 | NTC topology, calibration, tolerances, stale/invalid/fault data handling |
+| THM-OPEN-004 | P0 | Independent physical thermal cutout, switch stuck-on fault, power isolation and protective earth as applicable |
+| THM-OPEN-005 | P0 | Flash partition, bootloader, secure boot/eFuse configuration, OTA rollback and recovery |
+| THM-OPEN-006 | P1 | Verified function boundaries, indirect calls, CFG, task scheduling and timing units |
+| THM-OPEN-007 | P1 | Button/LED functions and hardware revision differences |
+| THM-OPEN-008 | P1 | NVS schema, HTTP/WebSocket/MQTT behavior and network authentication |
+| THM-OPEN-009 | P1 | Exact ESP-IDF 6.1.1 availability, C++23 toolchain and libraries/build verification |
+| THM-OPEN-010 | P1 | Strict clean-room analyst/implementer separation and licensing review before public implementation |
+| THM-OPEN-011 | P2 | Approved logo asset import and accessible small-size variant |
+
+Do not energize hardware or treat the original firmware's observed limits as a safety proof. No deployment until applicable physical and software safety evidence is reviewed.

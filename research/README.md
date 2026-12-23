@@ -1,0 +1,12 @@
+# Research index (2026-12-24)
+
+Immutable upstream snapshot: [2b9596864c24d57048f6ae2f8554dceb617c3241](https://github.com/bigtreetech/Panda_Breath/tree/2b9596864c24d57048f6ae2f8554dceb617c3241).
+Six application images, 7,321,200 bytes. The six complete byte streams were fetched via the GitHub connector and their SHA-256 and internal image checksum/digest independently recomputed in this session (SHA-256 implementation checked against the abc known-answer test). Internal image digest is not an authenticity signature.
+
+- [Manifest](manifest.json): paths, hashes, segment sizes, dates, address anchors and observed resource sizes.
+- [Observations](observations.md): evidence consolidated from research stages 1–6.
+- [Open issues](open-issues.md): unresolved hardware, software and verification boundaries.
+- [Independent requirements](../spec/requirements.md): proposed non-vendor design requirements.
+- [Verifier](../tools/verify_images.py): offline reproducible image/inventory verification (not full disassembly).
+
+Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENCE** = interpretation needing corroboration, **OPEN** = unproven. No physical measurements or target execution. Historical repository completeness and release history were not independently rechecked in this session.

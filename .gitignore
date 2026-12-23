@@ -1,0 +1,9 @@
+# Keep vendor binaries and analysis outputs out of the public repository
+*.bin
+*.elf
+*.map
+*.gpr
+*.rep/
+__pycache__/
+build/
+evidence-private/
