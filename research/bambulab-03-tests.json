@@ -1,0 +1,388 @@
+{
+  "schema": 1,
+  "scope": "Synthetic predicates, lifecycle, selected compatibility flags and UTF-8 serialized payload size only; not actual transport, parser allocation, thermal safety or MCU measurements.",
+  "total": 69,
+  "passed": 69,
+  "cases": [
+    {
+      "name": "predicate_0",
+      "pass": true
+    },
+    {
+      "name": "predicate_1",
+      "pass": true
+    },
+    {
+      "name": "predicate_14",
+      "pass": true
+    },
+    {
+      "name": "predicate_15",
+      "pass": true
+    },
+    {
+      "name": "predicate_14999",
+      "pass": true
+    },
+    {
+      "name": "predicate_15000",
+      "pass": true
+    },
+    {
+      "name": "predicate_15001",
+      "pass": true
+    },
+    {
+      "name": "predicate_30000",
+      "pass": true
+    },
+    {
+      "name": "predicate_60000",
+      "pass": true
+    },
+    {
+      "name": "predicate_86400000",
+      "pass": true
+    },
+    {
+      "name": "predicate_-1",
+      "pass": true
+    },
+    {
+      "name": "predicate_-14",
+      "pass": true
+    },
+    {
+      "name": "predicate_-15",
+      "pass": true
+    },
+    {
+      "name": "predicate_-1000",
+      "pass": true
+    },
+    {
+      "name": "discovery_not_ready",
+      "pass": true
+    },
+    {
+      "name": "unauthorized_not_connected",
+      "pass": true
+    },
+    {
+      "name": "connected_no_baseline",
+      "pass": true
+    },
+    {
+      "name": "delta_without_full",
+      "pass": true
+    },
+    {
+      "name": "foreign_device",
+      "pass": true
+    },
+    {
+      "name": "foreign_transport",
+      "pass": true
+    },
+    {
+      "name": "valid_full",
+      "pass": true
+    },
+    {
+      "name": "irrelevant_update_not_freshness",
+      "pass": true
+    },
+    {
+      "name": "delta_refresh",
+      "pass": true
+    },
+    {
+      "name": "bad_message_invalidates",
+      "pass": true
+    },
+    {
+      "name": "full_without_field",
+      "pass": true
+    },
+    {
+      "name": "clock_regression",
+      "pass": true
+    },
+    {
+      "name": "recover_full",
+      "pass": true
+    },
+    {
+      "name": "fresh_boundary",
+      "pass": true
+    },
+    {
+      "name": "disconnect",
+      "pass": true
+    },
+    {
+      "name": "old_epoch",
+      "pass": true
+    },
+    {
+      "name": "new_path_requires_baseline",
+      "pass": true
+    },
+    {
+      "name": "new_path_full",
+      "pass": true
+    },
+    {
+      "name": "BL-P001_00.00.00.00",
+      "pass": true
+    },
+    {
+      "name": "BL-P001_01.01.00.99",
+      "pass": true
+    },
+    {
+      "name": "BL-P001_01.01.01.00",
+      "pass": true
+    },
+    {
+      "name": "BL-P001_01.05.06.04",
+      "pass": true
+    },
+    {
+      "name": "BL-P001_01.05.06.05",
+      "pass": true
+    },
+    {
+      "name": "BL-P001_01.05.06.06",
+      "pass": true
+    },
+    {
+      "name": "BL-P001_01.06.06.00",
+      "pass": true
+    },
+    {
+      "name": "BL-P002_00.00.00.00",
+      "pass": true
+    },
+    {
+      "name": "BL-P002_01.01.00.99",
+      "pass": true
+    },
+    {
+      "name": "BL-P002_01.01.01.00",
+      "pass": true
+    },
+    {
+      "name": "BL-P002_01.05.06.04",
+      "pass": true
+    },
+    {
+      "name": "BL-P002_01.05.06.05",
+      "pass": true
+    },
+    {
+      "name": "BL-P002_01.05.06.06",
+      "pass": true
+    },
+    {
+      "name": "BL-P002_01.06.06.00",
+      "pass": true
+    },
+    {
+      "name": "C11_before",
+      "pass": true
+    },
+    {
+      "name": "C11_at",
+      "pass": true
+    },
+    {
+      "name": "C12_before",
+      "pass": true
+    },
+    {
+      "name": "C12_at",
+      "pass": true
+    },
+    {
+      "name": "x1e_base",
+      "pass": true
+    },
+    {
+      "name": "N1_base",
+      "pass": true
+    },
+    {
+      "name": "N2S_base",
+      "pass": true
+    },
+    {
+      "name": "N9_base",
+      "pass": true
+    },
+    {
+      "name": "malformed_version_1.5.6.5",
+      "pass": true
+    },
+    {
+      "name": "malformed_version_01.05.06",
+      "pass": true
+    },
+    {
+      "name": "malformed_version_01.05.06.05-beta",
+      "pass": true
+    },
+    {
+      "name": "malformed_version_",
+      "pass": true
+    },
+    {
+      "name": "malformed_version_null",
+      "pass": true
+    },
+    {
+      "name": "unknown_model",
+      "pass": true
+    },
+    {
+      "name": "payload_size_0",
+      "pass": true
+    },
+    {
+      "name": "payload_size_128",
+      "pass": true
+    },
+    {
+      "name": "payload_size_1024",
+      "pass": true
+    },
+    {
+      "name": "payload_size_4096",
+      "pass": true
+    },
+    {
+      "name": "payload_size_8192",
+      "pass": true
+    },
+    {
+      "name": "payload_size_16384",
+      "pass": true
+    },
+    {
+      "name": "utf8_non_ascii",
+      "pass": true
+    },
+    {
+      "name": "dictionary_count",
+      "pass": true
+    },
+    {
+      "name": "dictionary_bytes",
+      "pass": true
+    }
+  ],
+  "comparisons": [
+    {
+      "ageMs": 0,
+      "isolated_observed_predicate": true,
+      "independent_reference": true
+    },
+    {
+      "ageMs": 1,
+      "isolated_observed_predicate": true,
+      "independent_reference": true
+    },
+    {
+      "ageMs": 14,
+      "isolated_observed_predicate": true,
+      "independent_reference": true
+    },
+    {
+      "ageMs": 15,
+      "isolated_observed_predicate": true,
+      "independent_reference": true
+    },
+    {
+      "ageMs": 14999,
+      "isolated_observed_predicate": true,
+      "independent_reference": true
+    },
+    {
+      "ageMs": 15000,
+      "isolated_observed_predicate": true,
+      "independent_reference": true
+    },
+    {
+      "ageMs": 15001,
+      "isolated_observed_predicate": true,
+      "independent_reference": false
+    },
+    {
+      "ageMs": 30000,
+      "isolated_observed_predicate": true,
+      "independent_reference": false
+    },
+    {
+      "ageMs": 60000,
+      "isolated_observed_predicate": true,
+      "independent_reference": false
+    },
+    {
+      "ageMs": 86400000,
+      "isolated_observed_predicate": true,
+      "independent_reference": false
+    },
+    {
+      "ageMs": -1,
+      "isolated_observed_predicate": true,
+      "independent_reference": false
+    },
+    {
+      "ageMs": -14,
+      "isolated_observed_predicate": true,
+      "independent_reference": false
+    },
+    {
+      "ageMs": -15,
+      "isolated_observed_predicate": false,
+      "independent_reference": false
+    },
+    {
+      "ageMs": -1000,
+      "isolated_observed_predicate": false,
+      "independent_reference": false
+    }
+  ],
+  "payloads": [
+    {
+      "extension_chars": 0,
+      "full_bytes": 100,
+      "projected_json_bytes": 29
+    },
+    {
+      "extension_chars": 128,
+      "full_bytes": 228,
+      "projected_json_bytes": 29
+    },
+    {
+      "extension_chars": 1024,
+      "full_bytes": 1124,
+      "projected_json_bytes": 29
+    },
+    {
+      "extension_chars": 4096,
+      "full_bytes": 4196,
+      "projected_json_bytes": 29
+    },
+    {
+      "extension_chars": 8192,
+      "full_bytes": 8292,
+      "projected_json_bytes": 29
+    },
+    {
+      "extension_chars": 16384,
+      "full_bytes": 16484,
+      "projected_json_bytes": 29
+    }
+  ]
+}

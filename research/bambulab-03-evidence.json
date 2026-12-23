@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "source": {
+    "repo": "bambulab/BambuStudio",
+    "ref": "9d78c04efd9d0bb9354c1b7ee547a291c5d9f50e"
+  },
+  "scope": "Read-only public source and resource review. No closed networking library, real device, packet capture, vendor firmware changes or copied implementation.",
+  "findings": [
+    {
+      "id": "BBL-READY-01",
+      "path": "src/slic3r/GUI/DeviceManager.cpp",
+      "blob": "1bfb1df65c32d62b917d86f9dabd8608d0e66594",
+      "lines": "2611-2657,2749-2825",
+      "finding": "Receipt time and online state update before JSON validation. Readiness uses last_push_time minus current time in microseconds, compares against a positive 15000 millisecond constant. For older past timestamps, this isolated predicate remains true when message counters and version gates pass. Unit mismatch independently confirmed; no actual runtime failure or security impact established."
+    },
+    {
+      "id": "BBL-READY-02",
+      "path": "src/slic3r/GUI/DeviceManager.hpp",
+      "blob": "89f7716009a28d0a22a946dea4e333bf5c408aa4",
+      "lines": "37-41",
+      "finding": "Disconnect 30000 ms, push info 15000 ms, startup 20000 ms, keepalive 300000 ms, min push request 3000 ms. Desktop constants only, not THERMION deadlines."
+    },
+    {
+      "id": "BBL-LAN-01",
+      "path": "src/slic3r/GUI/DeviceCore/DevManager.cpp",
+      "blob": "1dc3b2824a3763cdf0894b6b23f4d30ce2c2781e",
+      "lines": "83-113,125-280,761-795",
+      "finding": "Discovery updates local and user machine records, distinguishes mode and network identity; access rights and availability separately checked. Discovery not equivalent to authenticated data."
+    },
+    {
+      "id": "BBL-LAN-02",
+      "path": "src/slic3r/GUI/DeviceCore/DevManager.h",
+      "blob": "0087ed40fe1abb708bda838c245acf96d2f0b053",
+      "lines": "24-30",
+      "finding": "Separate local SSDP and cloud machine maps."
+    },
+    {
+      "id": "BBL-CFG-01",
+      "path": "src/slic3r/Utils/json_diff.cpp",
+      "blob": "c1d2b7404b12c298271f466ae1cbe8e06d0eadb4",
+      "lines": "82-119",
+      "finding": "Compatibility loader walks sorted version keys up to reported version and merges settings. No claim of wire support or exact full recursive merge semantics."
+    },
+    {
+      "id": "BBL-CFG-02",
+      "path": "src/slic3r/GUI/DeviceCore/DevConfigUtil.h",
+      "blob": "1ed90b4195c09be24d6e3bb0193e87b5c815da62",
+      "lines": "165-238",
+      "finding": "Separate static config helpers read base key only; missing values may return type defaults. Preserve absent vs false in independent model."
+    },
+    {
+      "id": "BBL-HMS-01",
+      "path": "src/slic3r/GUI/DeviceCore/DevHMSQuery.cpp",
+      "blob": "ce64e97f757efc9b9e422ebdfcb3995459e1c842",
+      "lines": "169-205,296-390,525-596,661-667",
+      "finding": "Localized/versioned dictionaries with cloud/legacy/local/bundled fallback, snapshot serving, independent downloads, retry and explicit failure state. Ready with empty text means unknown code. Source comment describes ~1 MB dictionaries and 60s HTTP timeout. No network requests made."
+    }
+  ],
+  "historical_readiness": [
+    {
+      "tag": "v01.10.02.64",
+      "cpp_blob": "6bb21203031b8afc5b12b68ca9db24f88f14edfb",
+      "hpp_blob": "58d7c525fce992b614d2e8449b1eeb7d13a2b26b",
+      "line": 2700,
+      "reverse_subtraction": true,
+      "microseconds_vs_ms": true
+    },
+    {
+      "tag": "v02.00.00.95",
+      "cpp_blob": "fae151ca41fe6027e0611fb920ffa4a200933a2f",
+      "hpp_blob": "dc48b51a9fe28a1cff2286983c360f9bd3fd73e4",
+      "line": 3073,
+      "reverse_subtraction": true,
+      "microseconds_vs_ms": true
+    },
+    {
+      "tag": "9d78c04efd9d0bb9354c1b7ee547a291c5d9f50e",
+      "cpp_blob": "1bfb1df65c32d62b917d86f9dabd8608d0e66594",
+      "hpp_blob": "89f7716009a28d0a22a946dea4e333bf5c408aa4",
+      "line": 2640,
+      "reverse_subtraction": true,
+      "microseconds_vs_ms": true
+    }
+  ],
+  "compatibility_selected": [
+    {
+      "id": "BL-P001",
+      "blob": "2d41839ef3925326e4950fdde3b30756e6474730",
+      "records": [
+        [
+          "00.00.00.00",
+          false,
+          false,
+          false
+        ],
+        [
+          "01.01.01.00",
+          null,
+          null,
+          true
+        ],
+        [
+          "01.05.06.05",
+          true,
+          null,
+          null
+        ],
+        [
+          "01.05.06.06",
+          null,
+          true,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "BL-P002",
+      "blob": "8db38e0369cf2e4cdc36c359ebeec7b9b91077c7",
+      "records": [
+        [
+          "00.00.00.00",
+          false,
+          false,
+          false
+        ],
+        [
+          "01.01.01.00",
+          null,
+          null,
+          true
+        ],
+        [
+          "01.05.06.05",
+          true,
+          null,
+          null
+        ],
+        [
+          "01.05.06.06",
+          null,
+          true,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "C11",
+      "blob": "a571a254dcffb2b4532befe3af7df98acad24a15",
+      "records": [
+        [
+          "00.00.00.00",
+          false,
+          false,
+          true
+        ],
+        [
+          "01.03.50.01",
+          true,
+          true,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "C12",
+      "blob": "164e49d73f7a1623ec0a0a32f26544e8fee93b1a",
+      "records": [
+        [
+          "00.00.00.00",
+          false,
+          false,
+          true
+        ],
+        [
+          "01.03.50.01",
+          true,
+          true,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "C13",
+      "blob": "592ae59fb59a49d7cf612e0c8c8e6670ce45c343",
+      "records": [
+        [
+          "00.00.00.00",
+          true,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "id": "N1",
+      "blob": "1fbffd531c00253b237f10021aca82cc8ce49b54",
+      "records": [
+        [
+          "00.00.00.00",
+          true,
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "N2S",
+      "blob": "ea3613f1d7fa2c4958f55b8dacce238a5a5641ee",
+      "records": [
+        [
+          "00.00.00.00",
+          true,
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "N9",
+      "blob": "ff2a16dfb687cb9db3b0dca06f53e628d1fafd20",
+      "records": [
+        [
+          "00.00.00.00",
+          true,
+          true,
+          false
+        ]
+      ]
+    }
+  ],
+  "compatibility_columns": [
+    "version",
+    "mqtt_alive",
+    "tunnel_mqtt",
+    "ams_humidity"
+  ],
+  "compatibility_note": "Selected explicit flags only. null denotes absent override; omitted version records do not alter selected flags. No full compatibility matrix, no access authorization inference.",
+  "hms_inventory": {
+    "files": 378,
+    "bytes": 214358669,
+    "json": {
+      "count": 149,
+      "bytes": 168530806
+    },
+    "png": {
+      "count": 228,
+      "bytes": 45795466
+    },
+    "jpg": {
+      "count": 1,
+      "bytes": 32397
+    },
+    "action_json": {
+      "count": 9,
+      "bytes": 701406
+    },
+    "en_json": {
+      "count": 9,
+      "bytes": 9925201
+    },
+    "model_code_groups": [
+      "093",
+      "094",
+      "20P",
+      "22E",
+      "239",
+      "26A",
+      "31B",
+      "32X",
+      "331"
+    ],
+    "samples": [
+      {
+        "path": "resources/hms/hms_en_093.json",
+        "blob": "2afd6bb17f88f49c81ba40dd08d1e960d8be148e",
+        "bytes": 1121105,
+        "version": 202508192303,
+        "shape": "data object: device_hms, device_error"
+      },
+      {
+        "path": "resources/hms/hms_tr_331.json",
+        "blob": "f97518b7e874ef336411eaf77bf4181415643d4f",
+        "bytes": 1081282,
+        "version": 202611112031,
+        "shape": "data object: device_hms, device_error"
+      },
+      {
+        "path": "resources/hms/hms_action_331.json",
+        "blob": "ecaec5b9b8fbb5849eb064ca66f5f0af26f55b8d",
+        "bytes": 217355,
+        "version": 202611112031,
+        "shape": "data array of 1150 entries"
+      }
+    ],
+    "note": "Tree size accounting, 3 actual JSON samples read; no full dictionary extraction, code meaning verification or language coverage beyond observed tree. Only one Turkish dictionary filename observed; no mapping to X1C claimed."
+  }
+}

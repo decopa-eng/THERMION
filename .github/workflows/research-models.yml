@@ -12,6 +12,9 @@ on:
       - 'research/bambulab-01-tests.json'
       - 'research/bambulab-02-tests.json'
       - 'research/bambulab-02-evidence.json'
+      - 'tools/test_bambulab_lifecycle_model.cjs'
+      - 'research/bambulab-03-evidence.json'
+      - 'research/bambulab-03-tests.json'
       - 'research/fixtures/moonraker-response-lengths.json'
 permissions:
   contents: read
@@ -28,7 +31,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Execute and compare all three independent research models
+      - name: Execute and compare all four independent research models
         shell: bash
         run: |
           set -euo pipefail
@@ -36,6 +39,7 @@ jobs:
           node tools/test_auxiliary_message_model.cjs > "$RUNNER_TEMP/auxiliary.json"
           node tools/test_bambulab_telemetry_model.cjs > "$RUNNER_TEMP/bambu01.json"
           node tools/test_bambulab_schema_model.cjs > "$RUNNER_TEMP/bambu02.json"
+          node tools/test_bambulab_lifecycle_model.cjs > "$RUNNER_TEMP/bambu03.json"
           python3 - <<'PY'
           import json, os
           from pathlib import Path
@@ -43,6 +47,7 @@ jobs:
               ("auxiliary.json", "research/auxiliary-final-tests.json"),
               ("bambu01.json", "research/bambulab-01-tests.json"),
               ("bambu02.json", "research/bambulab-02-tests.json"),
+              ("bambu03.json", "research/bambulab-03-tests.json"),
           ]
           total = 0
           for actual, expected in jobs:

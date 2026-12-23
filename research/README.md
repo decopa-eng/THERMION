@@ -37,3 +37,5 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 
 - [Bambu Lab stage 02 — capability matrix and telemetry schemas](bambulab-02.md), [source evidence](bambulab-02-evidence.json), [synthetic tests](bambulab-02-tests.json), [offline model](../tools/test_bambulab_schema_model.cjs).
 - [OTA read validation and first-boot confirmation](ota-recovery-validation.md), [structured evidence](ota-recovery-validation-evidence.json): read CRC, record bounds and history consistency, state query and mark-valid wrapper.
+
+- [Bambu Lab stage 03 — readiness, version flags and diagnostics](bambulab-03.md), [evidence](bambulab-03-evidence.json), [tests](bambulab-03-tests.json). Static error candidate, independent synthetic regression checks; no physical verification.
