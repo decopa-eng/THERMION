@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "source": "https://github.com/bigtreetech/Panda_Breath/issues",
+  "scope": "13 selected public issue bodies read; comments additionally read on 5,8,25,27,32,39. Summarized without user identifiers, contact data, third-party implementation or unsafe repair instructions. Reports not independently reproduced; no issue writes.",
+  "issues": [
+    {
+      "id": 5,
+      "state": "open",
+      "url": "https://github.com/bigtreetech/Panda_Breath/issues/5",
+      "observation": "Cold-start PTC abnormality and erratic sensor readings reported; similar symptom reported after update.",
+      "independent_test": "Simulated sensor failure and inconsistent temperature trajectories; no physical rewiring or thresholds inferred."
+    },
+    {
+      "id": 8,
+      "state": "closed",
+      "url": "https://github.com/bigtreetech/Panda_Breath/issues/8",
+      "observation": "Reply dated March 20 states source is not planned for publication because of high-temperature safety risks.",
+      "independent_test": "Keep independent research and validated thermal limits; no vendor source claim."
+    },
+    {
+      "id": 18,
+      "state": "open",
+      "url": "https://github.com/bigtreetech/Panda_Breath/issues/18",
+      "observation": "User requests schematics or pinout; no comments in fetched issue.",
+      "independent_test": "Physical board mapping remains open; no pin assignment by analogy."
+    },
+    {
+      "id": 21,
+      "state": "open",
+      "url": "https://github.com/bigtreetech/Panda_Breath/issues/21",
+      "observation": "WLAN disconnect and unexpected fan stops reported; causal link user hypothesis.",
+      "independent_test": "Disconnect and stale-state regression with simulated actuator only."
+    },
+    {
+      "id": 22,
+      "state": "open",
+      "url": "https://github.com/bigtreetech/Panda_Breath/issues/22",
+      "observation": "Klipper fan-only activation does not occur as expected in reported setup.",
+      "independent_test": "Check heating/filter activation policies independently in simulation."
+    },
+    {
+      "id": 25,
+      "state": "open",
+      "url": "https://github.com/bigtreetech/Panda_Breath/issues/25",
+      "observation": "Full USB recovery BIN requested; a comment reports a private backup but bytes unavailable.",
+      "independent_test": "Require independently verified official recovery, no third-party restore or firmware transfer."
+    },
+    {
+      "id": 26,
+      "state": "open",
+      "url": "https://github.com/bigtreetech/Panda_Breath/issues/26",
+      "observation": "Reported difference between Breath and printer temperature measurements.",
+      "independent_test": "Sensor placement, gradients and independent reference calibration; no blind offset."
+    },
+    {
+      "id": 27,
+      "state": "closed",
+      "url": "https://github.com/bigtreetech/Panda_Breath/issues/27",
+      "observation": "HA MQTT binding failure in one network configuration, later user reports success.",
+      "independent_test": "Connection diagnostics, bounded retry and access-point transition tests."
+    },
+    {
+      "id": 29,
+      "state": "open",
+      "url": "https://github.com/bigtreetech/Panda_Breath/issues/29",
+      "observation": "Unexpected work-off in drying and heating reported on 1.0.3.",
+      "independent_test": "Fault/event reason, timer and command-source logs; safe off remains valid."
+    },
+    {
+      "id": 31,
+      "state": "open",
+      "url": "https://github.com/bigtreetech/Panda_Breath/issues/31",
+      "observation": "User reports equivalent JSON works at 316 and 1536 bytes but not 1792, 2047, 2049 or 2765 in 1.0.4; exact boundary unknown.",
+      "independent_test": "Synthetic equal-semantics length and fragmentation fixtures; no actual target test."
+    },
+    {
+      "id": 32,
+      "state": "closed",
+      "url": "https://github.com/bigtreetech/Panda_Breath/issues/32",
+      "observation": "After 1.0.4 update loss of reachability reported; reporter later says reconnecting via AP resolved issue.",
+      "independent_test": "Recovery and configuration migration tests; no proof of permanent brick."
+    },
+    {
+      "id": 34,
+      "state": "open",
+      "url": "https://github.com/bigtreetech/Panda_Breath/issues/34",
+      "observation": "Crash after hours/days reported; MQTT suspected by reporter.",
+      "independent_test": "Long-run heap/stack/reconnect soak with simulated outputs; no cause established."
+    },
+    {
+      "id": 39,
+      "state": "open",
+      "url": "https://github.com/bigtreetech/Panda_Breath/issues/39",
+      "observation": "December 8 reply directs rollback requests to support and says Klipper binding is planned; HA requires further planning.",
+      "independent_test": "Explicit compatibility manifest, authenticated rollback and safe migration; announced feature not verified."
+    }
+  ],
+  "comment_links": [
+    "https://github.com/bigtreetech/Panda_Breath/issues/8#issuecomment-4096110542",
+    "https://github.com/bigtreetech/Panda_Breath/issues/39#issuecomment-7509026558",
+    "https://github.com/bigtreetech/Panda_Breath/issues/39#issuecomment-7513302995",
+    "https://github.com/bigtreetech/Panda_Breath/issues/32#issuecomment-5730601429"
+  ]
+}

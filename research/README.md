@@ -23,3 +23,5 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [GPIO7 timing and initialization](irq-timing-cross-version.md), [structured evidence](irq-timing-evidence.json): six rising-edge setups, timer and 18.18 ms split, ISR allocation and initialization differences.
 
 - [Expansion 01 — additional official repository research](expansion-01.md), [38-tree screening/source evidence](expansion-01-screening.json), [15 new verified applications](expansion-01-images.json), [C3 comparison](expansion-01-c3-comparison.json). Organization research remains open; selected corpus 57 images.
+
+- [Expansion 02 — recovery, executable overlap and field reports](expansion-02.md), [recovery evidence](expansion-02-recovery.json), [multi-reference code overlap](expansion-02-code-overlap.json), [issue evidence](expansion-02-issues.json), [synthetic protocol fixtures](fixtures/moonraker-response-lengths.json). No new unique applications; 57 remain verified.
