@@ -1,0 +1,362 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "upstream": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Six official image byte streams reread; bounded linear RV32IMC decode, local branch/operand and RAM address tracking; detailed control regions decoded for 1.0.4 and 04.00.00.02. Not an exhaustive interprocedural CFG or runtime proof.",
+  "images": [
+    {
+      "version": "1.0.1",
+      "control_entry": "0x4200bf50",
+      "requests": [
+        {
+          "gpio": 18,
+          "ram": "0x3fc9674a",
+          "irq_read": "0x40381f14"
+        },
+        {
+          "gpio": 3,
+          "ram": "0x3fc96749",
+          "irq_read": "0x40381f28"
+        }
+      ],
+      "comparison_104": {
+        "literal": "0x4200c030",
+        "branch": "0x4200c034"
+      },
+      "comparison_15_literal": null,
+      "comparison_79_literal": null,
+      "elapsed_comparison_11999": {
+        "literal": "0x4200bda4",
+        "branch": "0x4200bda8"
+      },
+      "elapsed_comparison_59999": null,
+      "divdi3_calls_with_1000_argument": [
+        "0x4200bc78",
+        "0x4200bcea"
+      ]
+    },
+    {
+      "version": "1.0.2",
+      "control_entry": "0x4200be96",
+      "requests": [
+        {
+          "gpio": 18,
+          "ram": "0x3fc9675a",
+          "irq_read": "0x40381f14"
+        },
+        {
+          "gpio": 3,
+          "ram": "0x3fc96759",
+          "irq_read": "0x40381f28"
+        }
+      ],
+      "comparison_104": {
+        "literal": "0x4200bf9a",
+        "branch": "0x4200bf9e"
+      },
+      "comparison_15_literal": "0x4200bef2",
+      "comparison_79_literal": null,
+      "elapsed_comparison_11999": {
+        "literal": "0x4200bce4",
+        "branch": "0x4200bce8"
+      },
+      "elapsed_comparison_59999": {
+        "literal": "0x4200be64",
+        "branch": "0x4200be68"
+      },
+      "divdi3_calls_with_1000_argument": [
+        "0x4200bc04",
+        "0x4200bc50",
+        "0x4200bdf8",
+        "0x4200be46"
+      ]
+    },
+    {
+      "version": "1.0.3",
+      "control_entry": "0x4200cc8c",
+      "requests": [
+        {
+          "gpio": 18,
+          "ram": "0x3fc9bcd2",
+          "irq_read": "0x40381f84"
+        },
+        {
+          "gpio": 3,
+          "ram": "0x3fc9bcd1",
+          "irq_read": "0x40381f98"
+        }
+      ],
+      "comparison_104": {
+        "literal": "0x4200cd90",
+        "branch": "0x4200cd94"
+      },
+      "comparison_15_literal": "0x4200cce8",
+      "comparison_79_literal": "0x4200caf8",
+      "elapsed_comparison_11999": {
+        "literal": "0x4200cada",
+        "branch": "0x4200cade"
+      },
+      "elapsed_comparison_59999": {
+        "literal": "0x4200cc5a",
+        "branch": "0x4200cc5e"
+      },
+      "divdi3_calls_with_1000_argument": [
+        "0x4200c9fa",
+        "0x4200ca46",
+        "0x4200cbee",
+        "0x4200cc3c"
+      ]
+    },
+    {
+      "version": "1.0.4",
+      "control_entry": "0x4200d38e",
+      "requests": [
+        {
+          "gpio": 18,
+          "ram": "0x3fc9cac2",
+          "irq_read": "0x40381f84"
+        },
+        {
+          "gpio": 3,
+          "ram": "0x3fc9cac1",
+          "irq_read": "0x40381f98"
+        }
+      ],
+      "comparison_104": {
+        "literal": "0x4200d492",
+        "branch": "0x4200d496"
+      },
+      "comparison_15_literal": "0x4200d3ea",
+      "comparison_79_literal": "0x4200d1fa",
+      "elapsed_comparison_11999": {
+        "literal": "0x4200d1dc",
+        "branch": "0x4200d1e0"
+      },
+      "elapsed_comparison_59999": {
+        "literal": "0x4200d35c",
+        "branch": "0x4200d360"
+      },
+      "divdi3_calls_with_1000_argument": [
+        "0x4200d0fc",
+        "0x4200d148",
+        "0x4200d2f0",
+        "0x4200d33e"
+      ]
+    },
+    {
+      "version": "1.0.5",
+      "control_entry": "0x4200d39c",
+      "requests": [
+        {
+          "gpio": 18,
+          "ram": "0x3fc9cb7a",
+          "irq_read": "0x40381f84"
+        },
+        {
+          "gpio": 3,
+          "ram": "0x3fc9cb79",
+          "irq_read": "0x40381f98"
+        }
+      ],
+      "comparison_104": {
+        "literal": "0x4200d4a8",
+        "branch": "0x4200d4ac"
+      },
+      "comparison_15_literal": "0x4200d400",
+      "comparison_79_literal": "0x4200d208",
+      "elapsed_comparison_11999": {
+        "literal": "0x4200d1ea",
+        "branch": "0x4200d1ee"
+      },
+      "elapsed_comparison_59999": {
+        "literal": "0x4200d36a",
+        "branch": "0x4200d36e"
+      },
+      "divdi3_calls_with_1000_argument": [
+        "0x4200d10a",
+        "0x4200d156",
+        "0x4200d2fe",
+        "0x4200d34c"
+      ]
+    },
+    {
+      "version": "04.00.00.02",
+      "control_entry": "0x4201528e",
+      "requests": [
+        {
+          "gpio": 18,
+          "ram": "0x3fc9de84",
+          "irq_read": "0x403818f6"
+        },
+        {
+          "gpio": 3,
+          "ram": "0x3fc9de83",
+          "irq_read": "0x40381924"
+        }
+      ],
+      "comparison_104": {
+        "literal": "0x42015326",
+        "branch": "0x4201532c"
+      },
+      "comparison_15_literal": "0x42015388",
+      "comparison_79_literal": "0x420154c6",
+      "elapsed_comparison_11999": {
+        "literal": "0x4201549e",
+        "branch": "0x420154a2"
+      },
+      "elapsed_comparison_59999": {
+        "literal": "0x420151b6",
+        "branch": "0x420151ba"
+      },
+      "divdi3_calls_with_1000_argument": [
+        "0x42015176",
+        "0x4201519a",
+        "0x4201540a",
+        "0x4201543c"
+      ]
+    }
+  ],
+  "detail_104": {
+    "sensor_record": "0x3fc9ca80",
+    "sensor_status_reads": [
+      "0x4200d442",
+      "0x4200d448"
+    ],
+    "state_word": "0x3fc9ca78",
+    "request18_writes": [
+      "0x4200d3b4",
+      "0x4200d3be",
+      "0x4200d3d6",
+      "0x4200d4a8",
+      "0x4200d4c8",
+      "0x4200d4da"
+    ],
+    "request3_writes": [
+      "0x4200d3ce",
+      "0x4200d48a",
+      "0x4200d4b2",
+      "0x4200d4c0",
+      "0x4200d4d2"
+    ],
+    "target_comparison": "0x4200d49e",
+    "growth_helper": "0x4200d0aa",
+    "baseline_stores": [
+      "0x4200d15c",
+      "0x4200d164"
+    ],
+    "delta_comparisons": [
+      "0x4200d188",
+      "0x4200d1f0",
+      "0x4200d1f6",
+      "0x4200d270"
+    ],
+    "state_one_stores": [
+      "0x4200d19c",
+      "0x4200d252"
+    ],
+    "state_two_stores": [
+      "0x4200d22e",
+      "0x4200d2b0"
+    ],
+    "dual_request_clear_paths": [
+      [
+        "0x4200d284",
+        "0x4200d28c"
+      ],
+      [
+        "0x4200d368",
+        "0x4200d370"
+      ]
+    ],
+    "low_temperature_helper": "0x4200d2bc",
+    "delay_arg": "0x4200d40a",
+    "delay_call": "0x4200d412"
+  },
+  "detail_04": {
+    "app_entry": "0x42008f6e",
+    "event_wait": {
+      "function": "0x420e61a0",
+      "call": "0x4200900c",
+      "function_name_xref": "0x420e61be",
+      "bit_mask": 1,
+      "clear_on_exit": 1,
+      "wait_all": 0,
+      "timeout_ticks": 200
+    },
+    "conditional_delay": {
+      "call": "0x420092de",
+      "ticks": 5
+    },
+    "mode_word": "0x3fc94a44",
+    "mode_comparisons": [
+      "0x4200907a",
+      "0x42009080",
+      "0x4200908a"
+    ],
+    "policy_requests": [
+      "0x3fc9dce8",
+      "0x3fc9dce7"
+    ],
+    "policy_getters": [
+      "0x42008bf0",
+      "0x42008bfa"
+    ],
+    "bridge_call": "0x4200918a",
+    "bridge_entry": "0x4201528e",
+    "bridge_getter_calls": [
+      "0x420152c4",
+      "0x420152ca"
+    ],
+    "sensor_status_reads": [
+      "0x420152ce",
+      "0x420152da"
+    ],
+    "target_compare": "0x42015334",
+    "request18_write": "0x42015338",
+    "request3_write": "0x42015322",
+    "state_word": "0x3fc9dcb4",
+    "growth_baseline_stores": [
+      "0x4201541e",
+      "0x42015422"
+    ],
+    "growth_delta_compare": [
+      "0x42015464",
+      "0x420154ae",
+      "0x420154f0"
+    ],
+    "state_stores": [
+      "0x42015474",
+      "0x420154b8"
+    ],
+    "dual_clear_paths": [
+      [
+        "0x420154d8",
+        "0x420154dc"
+      ],
+      [
+        "0x420151c2",
+        "0x420151c6"
+      ]
+    ],
+    "low_temperature_helper": "0x42015124",
+    "bridge_tail": "0x42015524",
+    "fence_instruction_candidates": [
+      "0x42008fc0",
+      "0x42008fce",
+      "0x4200901a",
+      "0x42009022"
+    ]
+  },
+  "rom": {
+    "signed_div64": "0x400007b4",
+    "unsigned_div64": "0x400008ac",
+    "both_sdk_versions_confirmed": true
+  },
+  "limitations": [
+    "No physical or runtime evidence",
+    "Thresholds are observations not approved safety settings",
+    "1.0.1 second elapsed bound and 15/79 not identified in scanned window; 1.0.2 79 not identified",
+    "State word semantic labels unverified",
+    "No complete controller CFG or PID absence proof"
+  ]
+}
