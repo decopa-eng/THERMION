@@ -1,0 +1,57 @@
+name: Research model verification (free standard runner)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/research-models.yml'
+      - 'tools/test_auxiliary_message_model.cjs'
+      - 'tools/test_bambulab_telemetry_model.cjs'
+      - 'tools/test_bambulab_schema_model.cjs'
+      - 'research/auxiliary-final-tests.json'
+      - 'research/bambulab-01-tests.json'
+      - 'research/bambulab-02-tests.json'
+      - 'research/bambulab-02-evidence.json'
+      - 'research/fixtures/moonraker-response-lengths.json'
+permissions:
+  contents: read
+concurrency:
+  group: research-models-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  synthetic-models:
+    if: github.event.repository.private == false && github.repository == 'decopa-eng/THERMION'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Execute and compare all three independent research models
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node tools/test_auxiliary_message_model.cjs > "$RUNNER_TEMP/auxiliary.json"
+          node tools/test_bambulab_telemetry_model.cjs > "$RUNNER_TEMP/bambu01.json"
+          node tools/test_bambulab_schema_model.cjs > "$RUNNER_TEMP/bambu02.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          jobs = [
+              ("auxiliary.json", "research/auxiliary-final-tests.json"),
+              ("bambu01.json", "research/bambulab-01-tests.json"),
+              ("bambu02.json", "research/bambulab-02-tests.json"),
+          ]
+          total = 0
+          for actual, expected in jobs:
+              data = json.loads((Path(os.environ["RUNNER_TEMP"]) / actual).read_text())
+              reference = json.loads(Path(expected).read_text())
+              assert data == reference, f"Evidence mismatch: {expected}"
+              assert data["passed"] == data["total"] == len(data["cases"])
+              assert all(case["pass"] is True for case in data["cases"])
+              total += data["total"]
+              print(f"{expected}: {data['passed']}/{data['total']} PASS")
+          print(f"Total: {total}/{total} PASS (synthetic research models only)")
+          PY
