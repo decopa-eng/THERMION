@@ -9,7 +9,7 @@ volatile std::uint32_t witness_global = 0x12345678u;
 extern "C" __attribute__((used,noinline)) std::uint32_t witness() { return witness_global; }
 #elif PROFILE == 1
 thread_local volatile std::uint32_t witness_zero;
-extern "C" __attribute__((used,noinline)) std::uint32_t witness() { return ++witness_zero; }
+extern "C" __attribute__((used,noinline)) std::uint32_t witness() { const auto next = witness_zero + 1u; witness_zero = next; return next; }
 #elif PROFILE == 2
 constinit thread_local volatile std::uint32_t witness_initialized = 0x12345678u;
 extern "C" __attribute__((used,noinline)) std::uint32_t witness() { return witness_initialized; }

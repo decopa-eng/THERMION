@@ -350,3 +350,8 @@ Integrated six-image Flash/SRAM baseline, conditional MQTT/TLS ownership ledger,
 
 ## Stage 99 — Ajan 00
 Cross-agent compile evidence reviewed; distinct original C++23 TLS object experiment registered (global, zero, constinit, combined, dynamic/destructor profiles), exact SDK/Picolibc generated commands and ET_REL only. Runner pending; no actual target object result yet. See research/task-cpp23-tls-object-experiment.md. Prior CI 7473 unchanged. All physical P0 open.
+
+Stage 99 initial run 51571093213/job 159389722814 FAILED on deprecated volatile increment under strict C++23. Fixture corrected without warning suppression; full rerun pending.
+
+## Stage 100 — Ajan 00
+Selected 04.x TLSP pre-delete hook: callback presence, range branch structure, index/data dispatch, null/rejection paths. 4/4 new static connector groups PASS; registered replay pending. Target SDK language TLS, runtime TLS, TLSP and pthread lifetime distinctions reviewed. C++ destructor provider/execution and linked TLS extent remain open. See research/task-tls-cleanup-lifetime.md. CI 7473 unchanged; all physical P0 open.

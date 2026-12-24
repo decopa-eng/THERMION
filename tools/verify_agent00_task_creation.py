@@ -108,5 +108,15 @@ def main():
         assert passed,key
     print(f"PASS {len(context)}/{len(context)} initial context groups")
 
+    cleanup = {
+      "callback_presence": cw(0x420e6484,False,15,10,84) and cb(0x420e6486,6,15,0x420e64d0),
+      "range_branch_structure": br(0x420e6492,6,14,13,0x420e64a4) and br(0x420e64a0,7,14,13,0x420e64aa) and br(0x420e64b4,6,14,13,0x420e64a4) and br(0x420e64c0,6,14,13,0x420e64a4),
+      "callback_arguments_tail": cw(0x420e64a4,False,11,10,80) and ci(0x420e64a6,2,10,0) and h(0x420e64a8)&0xf07f==0x8002 and (h(0x420e64a8)>>7&31)==15,
+      "rejection_and_null_exit": pair(0x420e64c8)==0x4038e950 and h(0x420e64d0)&0xf07f==0x8002 and (h(0x420e64d0)>>7&31)==1,
+    }
+    for key,passed in cleanup.items():
+        assert passed,key
+    print(f"PASS {len(cleanup)}/{len(cleanup)} TLSP cleanup hook groups")
+
 if __name__=="__main__":
     main()
