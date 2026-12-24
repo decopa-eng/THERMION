@@ -1,0 +1,504 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R021",
+  "baseline": "49f0de2156f2bbf18e4c88a4f81a65601f14f9cf",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sourceIdentity": {
+    "path": "R021-target-numeric.cpp",
+    "blob": "0a3ae011121661eaa219aef2fe384036787229a6",
+    "sha256": "303e0c14a594fbb22fedd05ca8c903064a677bc6764bb58d104eee5b22df7034"
+  },
+  "publicSources": [
+    {
+      "path": "tools/cmake/build.cmake",
+      "blob": "1def8e5690e91dee1154ecadebda8e7891131908",
+      "lines": "178,208,246"
+    },
+    {
+      "path": "tools/cmake/toolchain_flags.cmake",
+      "blob": "cd273040fdb01baebc2ce5dcc93f58498d73dc62",
+      "lines": "screened for math option names"
+    },
+    {
+      "path": "Kconfig",
+      "blob": "0ccdeb5cc6ef0aa9b844268467acb4d2de4a9cd3",
+      "lines": "407–440"
+    },
+    {
+      "path": "components/esp_libc/CMakeLists.txt",
+      "blob": "ce2529d143c31fdaa0f697f090b59352721f9db0",
+      "lines": "screened for math option names"
+    },
+    {
+      "path": "components/esp_rom/esp32c3/ld/esp32c3.rom.libgcc.ld",
+      "blob": "bda6a38058041402db60f96cb3047e0f005b6c29",
+      "lines": "62–69"
+    },
+    {
+      "path": "components/esp_rom/CMakeLists.txt",
+      "blob": "eed0702b9fb0c2bc993599532c0c0104e08fe10d",
+      "lines": "85–111"
+    }
+  ],
+  "previousEvidence": {
+    "R020": "f344d0a7e40eda525588086c418131e54a375311",
+    "R016run": 51506176310,
+    "R016job": 159176309999,
+    "priorCommandExplicitOptimization": "-Os",
+    "priorCommandExplicitMathOptions": [],
+    "responseFileNotExpanded": true
+  },
+  "local": {
+    "execution": "Actual container clang++ invocations, readelf and llvm-objdump; all five objects passed ELF32 RISC-V ET_REL, entry zero, no program headers. No link or target execution.",
+    "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+    "commonArgs": [
+      "--target=riscv32-unknown-elf",
+      "-march=rv32imc",
+      "-mabi=ilp32",
+      "-std=gnu++23",
+      "-ffreestanding",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-c"
+    ],
+    "profiles": [
+      {
+        "profile": "strict_O2",
+        "flags": [
+          "-O2"
+        ],
+        "sha256": "b964481adfd66cee2108752301041794affd60540eb72d83bbfe31ad1fac3206",
+        "file_bytes": 2188,
+        "functions": {
+          "finite_check": {
+            "size": 14,
+            "instructions": 5,
+            "calls": []
+          },
+          "outside_negated": {
+            "size": 30,
+            "instructions": 11,
+            "calls": [
+              "__gtsf2"
+            ]
+          },
+          "ordered_interval": {
+            "size": 30,
+            "instructions": 11,
+            "calls": [
+              "__lesf2"
+            ]
+          },
+          "combined_check": {
+            "size": 44,
+            "instructions": 16,
+            "calls": [
+              "__gtsf2"
+            ]
+          },
+          "raw_finite": {
+            "size": 14,
+            "instructions": 5,
+            "calls": []
+          },
+          "raw_interval": {
+            "size": 16,
+            "instructions": 6,
+            "calls": []
+          },
+          "bitcast_finite": {
+            "size": 8,
+            "instructions": 2,
+            "calls": [
+              "raw_finite"
+            ]
+          },
+          "widened_i32": {
+            "size": 60,
+            "instructions": 21,
+            "calls": [
+              "__gesf2",
+              "__ltsf2"
+            ]
+          }
+        },
+        "undefined": [
+          "__gesf2",
+          "__gtsf2",
+          "__lesf2",
+          "__ltsf2"
+        ],
+        "relocations": 12,
+        "finiteCheckInstructions": [
+          "slli a0,a0,1",
+          "srli a0,a0,1",
+          "lui a1,0x7f800",
+          "slt a0,a0,a1",
+          "ret"
+        ],
+        "warnings": 0
+      },
+      {
+        "profile": "size_Os",
+        "flags": [
+          "-Os"
+        ],
+        "sha256": "b964481adfd66cee2108752301041794affd60540eb72d83bbfe31ad1fac3206",
+        "file_bytes": 2188,
+        "functions": {
+          "finite_check": {
+            "size": 14,
+            "instructions": 5,
+            "calls": []
+          },
+          "outside_negated": {
+            "size": 30,
+            "instructions": 11,
+            "calls": [
+              "__gtsf2"
+            ]
+          },
+          "ordered_interval": {
+            "size": 30,
+            "instructions": 11,
+            "calls": [
+              "__lesf2"
+            ]
+          },
+          "combined_check": {
+            "size": 44,
+            "instructions": 16,
+            "calls": [
+              "__gtsf2"
+            ]
+          },
+          "raw_finite": {
+            "size": 14,
+            "instructions": 5,
+            "calls": []
+          },
+          "raw_interval": {
+            "size": 16,
+            "instructions": 6,
+            "calls": []
+          },
+          "bitcast_finite": {
+            "size": 8,
+            "instructions": 2,
+            "calls": [
+              "raw_finite"
+            ]
+          },
+          "widened_i32": {
+            "size": 60,
+            "instructions": 21,
+            "calls": [
+              "__gesf2",
+              "__ltsf2"
+            ]
+          }
+        },
+        "undefined": [
+          "__gesf2",
+          "__gtsf2",
+          "__lesf2",
+          "__ltsf2"
+        ],
+        "relocations": 12,
+        "finiteCheckInstructions": [
+          "slli a0,a0,1",
+          "srli a0,a0,1",
+          "lui a1,0x7f800",
+          "slt a0,a0,a1",
+          "ret"
+        ],
+        "warnings": 0
+      },
+      {
+        "profile": "finite_only",
+        "flags": [
+          "-O2",
+          "-ffinite-math-only"
+        ],
+        "sha256": "07d6a66b7e13782966728e0919524766496ce0ffa9ecac9622113030d9cb5237",
+        "file_bytes": 2140,
+        "functions": {
+          "finite_check": {
+            "size": 4,
+            "instructions": 2,
+            "calls": []
+          },
+          "outside_negated": {
+            "size": 30,
+            "instructions": 11,
+            "calls": [
+              "__lesf2"
+            ]
+          },
+          "ordered_interval": {
+            "size": 30,
+            "instructions": 11,
+            "calls": [
+              "__lesf2"
+            ]
+          },
+          "combined_check": {
+            "size": 30,
+            "instructions": 11,
+            "calls": [
+              "__lesf2"
+            ]
+          },
+          "raw_finite": {
+            "size": 14,
+            "instructions": 5,
+            "calls": []
+          },
+          "raw_interval": {
+            "size": 16,
+            "instructions": 6,
+            "calls": []
+          },
+          "bitcast_finite": {
+            "size": 8,
+            "instructions": 2,
+            "calls": [
+              "raw_finite"
+            ]
+          },
+          "widened_i32": {
+            "size": 60,
+            "instructions": 21,
+            "calls": [
+              "__gesf2",
+              "__ltsf2"
+            ]
+          }
+        },
+        "undefined": [
+          "__gesf2",
+          "__lesf2",
+          "__ltsf2"
+        ],
+        "relocations": 12,
+        "finiteCheckInstructions": [
+          "li a0,1",
+          "ret"
+        ],
+        "warnings": 2
+      },
+      {
+        "profile": "fast_math",
+        "flags": [
+          "-O2",
+          "-ffast-math"
+        ],
+        "sha256": "07d6a66b7e13782966728e0919524766496ce0ffa9ecac9622113030d9cb5237",
+        "file_bytes": 2140,
+        "functions": {
+          "finite_check": {
+            "size": 4,
+            "instructions": 2,
+            "calls": []
+          },
+          "outside_negated": {
+            "size": 30,
+            "instructions": 11,
+            "calls": [
+              "__lesf2"
+            ]
+          },
+          "ordered_interval": {
+            "size": 30,
+            "instructions": 11,
+            "calls": [
+              "__lesf2"
+            ]
+          },
+          "combined_check": {
+            "size": 30,
+            "instructions": 11,
+            "calls": [
+              "__lesf2"
+            ]
+          },
+          "raw_finite": {
+            "size": 14,
+            "instructions": 5,
+            "calls": []
+          },
+          "raw_interval": {
+            "size": 16,
+            "instructions": 6,
+            "calls": []
+          },
+          "bitcast_finite": {
+            "size": 8,
+            "instructions": 2,
+            "calls": [
+              "raw_finite"
+            ]
+          },
+          "widened_i32": {
+            "size": 60,
+            "instructions": 21,
+            "calls": [
+              "__gesf2",
+              "__ltsf2"
+            ]
+          }
+        },
+        "undefined": [
+          "__gesf2",
+          "__lesf2",
+          "__ltsf2"
+        ],
+        "relocations": 12,
+        "finiteCheckInstructions": [
+          "li a0,1",
+          "ret"
+        ],
+        "warnings": 2
+      },
+      {
+        "profile": "fast_no_finite",
+        "flags": [
+          "-O2",
+          "-ffast-math",
+          "-fno-finite-math-only"
+        ],
+        "sha256": "b964481adfd66cee2108752301041794affd60540eb72d83bbfe31ad1fac3206",
+        "file_bytes": 2188,
+        "functions": {
+          "finite_check": {
+            "size": 14,
+            "instructions": 5,
+            "calls": []
+          },
+          "outside_negated": {
+            "size": 30,
+            "instructions": 11,
+            "calls": [
+              "__gtsf2"
+            ]
+          },
+          "ordered_interval": {
+            "size": 30,
+            "instructions": 11,
+            "calls": [
+              "__lesf2"
+            ]
+          },
+          "combined_check": {
+            "size": 44,
+            "instructions": 16,
+            "calls": [
+              "__gtsf2"
+            ]
+          },
+          "raw_finite": {
+            "size": 14,
+            "instructions": 5,
+            "calls": []
+          },
+          "raw_interval": {
+            "size": 16,
+            "instructions": 6,
+            "calls": []
+          },
+          "bitcast_finite": {
+            "size": 8,
+            "instructions": 2,
+            "calls": [
+              "raw_finite"
+            ]
+          },
+          "widened_i32": {
+            "size": 60,
+            "instructions": 21,
+            "calls": [
+              "__gesf2",
+              "__ltsf2"
+            ]
+          }
+        },
+        "undefined": [
+          "__gesf2",
+          "__gtsf2",
+          "__lesf2",
+          "__ltsf2"
+        ],
+        "relocations": 12,
+        "finiteCheckInstructions": [
+          "slli a0,a0,1",
+          "srli a0,a0,1",
+          "lui a1,0x7f800",
+          "slt a0,a0,a1",
+          "ret"
+        ],
+        "warnings": 0
+      }
+    ],
+    "compiles": 5,
+    "headerChecks": 5,
+    "functionSizeObservations": 40,
+    "distinctObjectHashes": 2
+  },
+  "targetLaunch": {
+    "workflow": ".github/workflows/agent98-r021-numeric-codegen.yml",
+    "workflowBlob": "9f33e15510e74fc8b54656e8be2f474c11c658dc",
+    "harnessBlob": "0784bfd1b838b187ce2148b9f8dc4699db318ef8",
+    "revision": "bb3275192e8212d4e755ba84f3d0c69c4892dbf2",
+    "run": 51511444711,
+    "job": 159193580458,
+    "status": "in_progress",
+    "conclusion": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Prepare original nondeployable probe",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Exact SDK generated command and five compile-only numeric profiles",
+        "status": "in_progress",
+        "conclusion": null,
+        "number": 4
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "pending",
+        "conclusion": null,
+        "number": 8
+      }
+    ],
+    "plannedProfiles": 5,
+    "plannedMacroReceipts": 5,
+    "plannedHeaderChecks": 5,
+    "plannedFunctionSizeObservations": 40,
+    "scope": "Pinned official SDK container, configure only plus generated-command object compiles; no application link, target execution or firmware image"
+  },
+  "limits": [
+    "Generic Clang target is not actual Espressif GCC or official SDK build",
+    "Two identical groups of object hashes; five builds, not five distinct implementations",
+    "Helper call relocations not dynamic call counts, actual final ROM/provider or placement",
+    "Raw-bit predicates are original research witnesses; no product implementation or policy selected",
+    "No target runtime evidence; official runner status is a snapshot, not a completion claim"
+  ]
+}
