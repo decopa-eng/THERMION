@@ -97,5 +97,12 @@
     "max_chunk_payload": 4000,
     "conditional_single_chunk_fit": true,
     "fragmented_formula": "1 + k + ceil(2288/32) entries where k is data chunks/pages"
+  },
+  "finding": "THM-A00-OTA-117-01",
+  "recovery_cleanup": {
+    "mismatched_indexes": "void helper; eraseItem status is checked only to break the local page loop; failures are not returned",
+    "orphan_data": "void helper; eraseItem return status is ignored",
+    "init": "invokes both cleanup helpers then sets ACTIVE",
+    "limit": "best-effort under storage erase failures; no injected failure or target test"
   }
 }

@@ -17,7 +17,7 @@ For the current NVS BLOB representation, `Storage::writeItem` looks up the curre
 
 Within `writeMultiPageBlob`, payload is split across one or more BLOB_DATA chunks/pages. Each page's variable-length item writer records metadata/CRC and then payload entries. The BLOB_INDEX is written only after all payload chunks are complete. On a reported write failure, the implementation locates and attempts to erase the new BLOB_DATA chunks already written. Cleanup failures are skipped while the original write error remains the returned result; this is not proof all partial debris was removed at that moment.
 
-On NVS initialization, the pinned storage path enumerates blob indexes, removes mismatched index/data associations, then removes orphan BLOB_DATA entries before setting storage ACTIVE. This is a concrete restart-repair path. It is not an injected power-loss test, and the abstract cut-point model below must not be mistaken for proof of actual flash atomicity.
+On NVS initialization, the pinned storage path enumerates blob indexes, attempts to erase mismatched index/data associations, then attempts to erase orphan BLOB_DATA entries before setting storage ACTIVE. Both cleanup helpers return void; an unsuccessful erase is not propagated to init. This is a best-effort restart-repair path, not an unconditional cleanup guarantee when flash erase continues failing. It is not an injected power-loss test, and the abstract cut-point model below must not be mistaken for proof of actual flash atomicity.
 
 ## Conditional mapping to the 2,288-byte firmware journal
 
@@ -26,6 +26,10 @@ The Panda Breath 04.x writer constructs a 2,288-byte record and calls helper can
 ## Restart cut-point classification
 
 Seven abstract cut points are recorded: before new BLOB, during chunks, after all chunks but before index, after new index before old deletion, after cleanup, index entry torn/CRC-invalid, and interruption during old cleanup. These are ordering classifications only. They assume the old index remains valid until new index is accepted and that NVS page-entry integrity rejects a torn index. The harness does not simulate flash program granularity, page-state writes, cache/driver behavior, power rail decay, erase interruption, or recovery code execution. It is not a probability model nor a claim about exact old/new behavior on hardware.
+
+## THM-A00-OTA-117-01 — Best-effort recovery cleanup
+
+The mismatch repair scans for a BLOB_INDEX whose observed data size or chunk count differs, then tries page erasure; the helper does not return an error. Orphan cleanup similarly calls `eraseItem` without checking its result. `Storage::init` calls both helpers and then marks the store ACTIVE. Thus, under successful flash operations the source performs reconciliation; under continuing erase failure, initialization has no explicit signal from these helpers that cleanup was incomplete. Do not claim this proves bad data is returned: normal lookup/CRC/entry-state validation remains separate. It is a source-level failure-reporting limitation, not a reproduced data-corruption defect.
 
 ## Entry geometry for the 2,288-byte request
 
@@ -37,3 +41,4 @@ Pinned source blobs are recorded in JSON. New CI replays eleven implementation-c
 
 
 **Geometry refinement:** pinned NVS constants and public BLOB entry formula added. For 2,288 B, one chunk requires at least 74 of 126 page entries; fragmentation adds one BLOB_DATA header per additional chunk. No actual page layout or flash write count inferred.
+

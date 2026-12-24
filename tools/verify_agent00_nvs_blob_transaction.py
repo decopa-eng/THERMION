@@ -44,6 +44,7 @@ checks={
  "pinned_nvs_geometry":all(x in constants for x in ("NVS_CONST_PAGE_SIZE 4096","NVS_CONST_ENTRY_SIZE 32","NVS_CONST_ENTRY_COUNT 126","NVS_CONST_CHUNK_MAX_SIZE (NVS_CONST_ENTRY_SIZE * (NVS_CONST_ENTRY_COUNT - 1))")),
  "old_blob_removed_after_new_write":b_write.index("writeMultiPageBlob")<b_write.index("eraseMultiPageBlob"),
  "dual_version_toggle":"nextStart" in b_write and "VER_1_OFFSET" in b_write and "VER_0_OFFSET" in b_write,
+ "recovery_helpers_best_effort":b_mismatch.count("p.eraseItem(")==1 and "if(p.eraseItem(" in b_mismatch and "p.eraseItem(" in b_orphans and "if(p.eraseItem(" not in b_orphans,
  "startup_repairs_before_active":b_init.index("eraseMismatchedBlobIndexes")<b_init.index("eraseOrphanDataBlobs")<b_init.index("StorageState::ACTIVE"),
  "page_header_then_payload":b_page.index("err = writeEntry(item)")<b_page.index("writeEntryData("),
  "partition_write_through":"esp_partition_write(mESPPartition, dst_offset, src, size)" in b_part
