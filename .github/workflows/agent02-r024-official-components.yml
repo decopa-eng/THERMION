@@ -1,0 +1,92 @@
+name: Ajan 02 R024 official component feasibility
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent02-r024-official-components.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: agent02-r024-official-components
+  cancel-in-progress: true
+jobs:
+  component-only:
+    if: github.event.repository.private == false && github.repository == 'decopa-eng/THERMION'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Prepare isolated declaration probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r024/main"
+          cd "$RUNNER_TEMP/r024"
+          cat > CMakeLists.txt <<'EOF'
+          cmake_minimum_required(VERSION 3.22)
+          include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+          project(thm_r024_research)
+          EOF
+          cat > main/CMakeLists.txt <<'EOF'
+          idf_component_register(SRCS "probe.cpp" INCLUDE_DIRS ".")
+          target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Werror)
+          EOF
+          cat > main/idf_component.yml <<'EOF'
+          dependencies:
+            espressif/cjson:
+              version: "==1.7.19~2"
+            espressif/esp_websocket_client:
+              version: "==1.9.0"
+            espressif/mdns:
+              version: "==1.16.0"
+          EOF
+          cat > sdkconfig.defaults <<'EOF'
+          CONFIG_LIBC_PICOLIBC=y
+          CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+          EOF
+          cat > main/probe.cpp <<'EOF'
+          #include <type_traits>
+          #include "sdkconfig.h"
+          #include "cJSON.h"
+          #include "esp_websocket_client.h"
+          #include "mdns.h"
+          static_assert(__cplusplus == 202302L);
+          static_assert(CONFIG_LIBC_PICOLIBC == 1);
+          static_assert(std::is_same_v<decltype(&cJSON_Delete), void(*)(cJSON*)>);
+          static_assert(std::is_same_v<decltype(&esp_websocket_client_destroy), esp_err_t(*)(esp_websocket_client_handle_t)>);
+          static_assert(std::is_same_v<decltype(&mdns_init), esp_err_t(*)()>);
+          extern "C" unsigned thm_r024_decl_size() noexcept {
+              return sizeof(cJSON) + sizeof(esp_websocket_event_data_t);
+          }
+          // No app_main, network operation, credentials or hardware functions.
+          EOF
+      - name: Configure exact SDK and compile candidate archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91"
+          docker pull "$image"
+          docker run --rm -v "$RUNNER_TEMP/r024:/project" -w /project "$image" bash -ec '
+            set -euo pipefail
+            git config --global --add safe.directory "$IDF_PATH"
+            actual="$(git -C "$IDF_PATH" rev-parse HEAD)"
+            echo "IDF_COMMIT=$actual"
+            test "$actual" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
+            idf.py --version
+            idf.py -DIDF_TARGET=esp32c3 reconfigure
+            grep "^CONFIG_LIBC_PICOLIBC=y$" sdkconfig
+            cat dependencies.lock
+            python3 -c "import yaml; d=yaml.safe_load(open(\"dependencies.lock\"))[\"dependencies\"]; expected={\"espressif/cjson\":\"1.7.19~2\",\"espressif/esp_websocket_client\":\"1.9.0\",\"espressif/mdns\":\"1.16.0\"}; assert all(str(d[k][\"version\"])==v for k,v in expected.items()); print(\"LOCK_VERSION_MATCH\", {k:d[k].get(\"component_hash\") for k in expected})"
+            ninja -C build esp-idf/main/libmain.a
+            for name in cjson esp_websocket_client mdns; do
+              a="build/esp-idf/espressif__$name/libespressif__$name.a"
+              test -f "$a"
+              riscv32-esp-elf-size "$a"
+            done
+            python3 -c "import json,re; a=json.load(open(\"build/compile_commands.json\")); x=[v for v in a if v[\"file\"].endswith(\"/main/probe.cpp\")]; assert len(x)==1; c=x[0][\"command\"]; print(c); assert re.findall(r\"-std=([^ ]+)\",c)[-1]==\"gnu++23\""
+            riscv32-esp-elf-size build/esp-idf/main/libmain.a
+            riscv32-esp-elf-readelf -h build/esp-idf/main/libmain.a
+            test ! -e build/thm_r024_research.elf
+            test ! -e build/thm_r024_research.bin
+            echo R024_COMPONENT_ONLY_PASS
+          '
