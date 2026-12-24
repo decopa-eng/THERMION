@@ -264,3 +264,5 @@ Stage 80 CI follow-up: free standard runner run 51534469052, job 159268335154, v
 
 ## Stage 81 — Ajan 00
 158 bounded legacy direct dirty transfers, 65 with literal mode bit (62 exact 8, three 72). Stage 74 provisional dirty_call/target resolved as first reporting flag setter, not NVS. Immediate fault/expiry paths distinct from explicit dirty requests; indirect coupling, durable outcomes unresolved. Host checker added; CI result separate. All physical P0 OPEN.
+
+Stage 81 CI follow-up: free standard runner run 51536304511, job 159274321925, verified commit 6482b2e2ae33262270b691554bc98f3608c8427d, completed success. 20 new static groups and prior regressions PASS (6759 counted groups/cases; 344 static, 6409 synthetic/abstract, 6 arithmetic). Prior expiry attribution corrected. Next prioritize distinct unresolved transport lifetime or remaining application gaps rather than repeat dirty setter scans. All physical P0 OPEN.
