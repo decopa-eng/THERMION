@@ -74,7 +74,7 @@
     "args": {
       "a0": {
         "register": "x10",
-        "meaning": "opaque MQTT client-handle argument; logical client identity unresolved"
+        "meaning": "Client handle loaded from worker-context slot [s0] at 0x4200db86; logical profile remains unresolved."
       },
       "a1": {
         "register": "x11",
@@ -134,7 +134,22 @@
         "address": "0x42016f46"
       }
     ],
-    "identification": "Strong static identification as ESP-MQTT publish entry from direct call, six-argument ABI, callee argument capture and pinned public API declaration; vendor SDK source equivalence remains unproven."
+    "identification": "Strong static identification as ESP-MQTT publish entry from direct call, six-argument ABI, callee argument capture and pinned public API declaration; vendor SDK source equivalence remains unproven.",
+    "worker_context": {
+      "slot_load": "c.lw a0,0(s0)",
+      "address": "0x4200db86",
+      "base_setup": [
+        "0x4200d76a",
+        "0x4200d864"
+      ]
+    },
+    "internal_path": {
+      "strlen_rom": "0x40000374",
+      "memmove_rom": "0x4000035c",
+      "publish_helper": "0x420156c6",
+      "store_flag": false,
+      "semantics": "Pinned ESP-MQTT publish path; internal helper invoked with store=false."
+    }
   },
   "ota_chain": {
     "stage131_run": 51619067401,
@@ -150,7 +165,27 @@
     "No physical safety gate is closed and no resource savings are claimed."
   ],
   "ci": {
-    "workflow": ".github/workflows/agent00-stage132-mqtt-consumer.yml",
-    "result": "pending"
+    "workflow": ".github/workflows/agent00-stage132-mqtt-publish.yml",
+    "verifier": "tools/verify_agent00_ota_mqtt_publish.py",
+    "result": "success",
+    "run_id": 51621981483,
+    "head_commit": "ef730e6b067c5449c854647d26f11244cca00bdd",
+    "groups": [
+      "3/3 outbound record metadata loads",
+      "4/4 worker context/client handle and up/ack route selection",
+      "6/6 callsite ABI: client/topic/payload/len/QoS1/retain0",
+      "6/6 callee argument preservation plus strlen/publish-helper path",
+      "3/3 publish-vs-enqueue store flag and internal packet helper",
+      "2/2 ESP32-C3 ROM strlen/memmove bindings",
+      "7/7 pinned ESP-MQTT publish/outbox/write/PUBACK source contracts"
+    ],
+    "physical_validation": false,
+    "network_delivery_proven": false
+  },
+  "esp_idf": {
+    "repository": "espressif/esp-idf",
+    "version": "5.3.3",
+    "commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+    "esp_mqtt_submodule_commit": "cac1552e62b0474c162547b7cce345d7cd1aecfe"
   }
 }
