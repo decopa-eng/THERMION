@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  
-**Status:** R027 COMPLETE (ABSTRACT BOOT IDENTITY AND RETAINED EVIDENCE) / ACTUAL RESET AND PRODUCT ACCEPTANCE OPEN
+**Status:** R028 COMPLETE (HOST DIAGNOSTIC REENTRY AND SDK CONTRACT) / TARGET ACCEPTANCE OPEN
 
 ## 1. Mandate
 
@@ -213,3 +213,9 @@ Run registration confirmed: [run 51501534422](https://github.com/decopa-eng/THER
 - [English report](R027-boot-identity.md), [executed evidence](R027-evidence.json), [original JS model](R027-boot-identity-model.js). Five prior project records and five pinned public SDK sources reviewed. Distinguish reset category, shutdown callback eligibility, noinit/RTC retention, durable state and entropy availability. RNG startup entropy and ADC/RF resource restrictions documented; no entropy-source change or real RNG test. No new OEM decoding.
 - Actual JS: 720 identity-policy evaluations; 240 per policy. Status-only 120 exposures / 108 with incorrect evidence; readback-only 80 / 56; checked readback plus assumed complete external history 12 / 0. Independent combinatorial recalculation matches. Historical prefix model yields 28 reused candidates among 40 counter/history/modulus combinations, including counter regression without wrap. History is an assumed oracle, not an available implementation. Immediate readback does not prove durability; deliberately independent status/readback states may be unreachable in actual SDK.
 - Separate 108 retained-state combinations, four predicates (432 evaluations), false eligibility 35 retention-only, 11 integrity-only, 2 ignoring epoch, 0 all-evidence reference by definition. Total 1,152 synthetic policy evaluations, not physical tests. Eligibility for further review only; no automatic re-arm or actuation. No actual resets, storage writes, random samples, device execution, firmware, production identity/authorization policy, deployment, standards survey or P0 closure. Independent Clean-Room Firmware mandatory.
+
+## 33. R028 — Diagnostic allocation failure and re-entry evidence
+
+- [English report](R028-diagnostic-reentry.md), [measured receipt](R028-evidence.json), [original host fixture](R028-hook-probe.cpp). Five prior project records and four pinned public SDK files reviewed. Selected heap failure helper invokes callback before configured abort, no explicit re-entry guard in that function; trace hooks and failure callback distinct; dynamic log tag allocation configuration-dependent. No demonstrated SDK defect.
+- Actual local GCC14.2 C++23 -O0, -O2 and -O1 UBSan builds and runs, all exit zero with identical stdout. Exact published source Git blob matches local; binary hashes recorded. 600 distinct policy inputs, 1,800 executions across profiles, 8,100 root notifications; simulated allocation-budget failures, not real OOM. Per profile each policy has 900 root events: unguarded/guarded diagnostic allocation saves 220, drops 680; nested calls 3,850/550, fixture ceiling 550/0; preallocated model saves 350, drops 550, no nested calls. Arithmetic independently verified. Single-threaded, depth-8 fixture ceiling only, no actual stack exhaustion, real allocator or scheduler. UBSan scoped to executed fixture.
+- No product logging/allocator/guard/capacity/abort choice, target build, actual ESP32 failure, new OEM decoding, physical test, firmware, deployment, standards survey or P0 closure. Independent Clean-Room Firmware mandatory. Next: distinct open evidence objective; avoid repeating synthetic queue/allocator models without new scope.
