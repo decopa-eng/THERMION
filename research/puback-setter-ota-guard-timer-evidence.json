@@ -102,10 +102,10 @@
         "0x42011ae0",
         "0x42011ae4"
       ],
-      "resolved_pc_relative_target": "0x41e89448",
+      "resolved_pc_relative_target": "0x40387e48",
       "api_identity": "esp_timer_start_periodic (static source-equivalence identification)",
       "formula": "LUI x11,0x000F4000 followed by ADDI x11,x11,576",
-      "unit_note": "Both documented ESP-IDF start_once/start_periodic APIs take a microsecond-valued uint64 parameter; raw value is one second. Exact target API identity remains unresolved.",
+      "unit_note": "Both documented ESP-IDF start APIs use a microsecond-valued uint64 parameter; raw value is one second. The implementation is source-equivalent to esp_timer_start_periodic, identified by minimum-period clamp and nonzero period store; no ELF symbol name recovered.",
       "raw_target": "0x40387e48",
       "period_us": 1000000,
       "periodic_evidence": {
@@ -186,5 +186,24 @@
     "Direct JAL scan does not exclude indirect function-pointer calls.",
     "No physical timer, broker PUBACK or server acceptance test.",
     "Periodic API identity is a static source-equivalence match in loaded IRAM, not ELF symbol recovery or live timer execution."
-  ]
+  ],
+  "ci": {
+    "workflow": ".github/workflows/agent00-stage137-ota-guard-timer.yml",
+    "verifier": "tools/verify_agent00_ota_guard_timer.py",
+    "run_id": 51631701343,
+    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51631701343",
+    "commit": "c40a8dd69c470a138e2d13f9942c6210ec296466",
+    "result": "success",
+    "runner": "ubuntu-24.04",
+    "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "idf_commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+    "checks": [
+      "Unique direct JAL caller and Boolean normalization",
+      "Exact ESP timer configuration structure and five fields",
+      "ota_guard name, callback address, handle slot and create/start failure cleanup",
+      "One-second timer period argument",
+      "Periodic minimum-period clamp and adjacent one-shot zero-period contrast",
+      "Callback state accesses and no direct previous_result_puback-byte access"
+    ]
+  }
 }
