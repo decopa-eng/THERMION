@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R035",
+  "scope": "actual local wide-domain boundary witness; SDK result separate",
+  "source": {
+    "path": "R035-boundary-host.cpp",
+    "blob": "d6377340dc56ec2348115d6c24039b039936bd81",
+    "sha256": "21fbb1a22cddf63331c8566f902ba320b0e803903548156bf0ce7e37215aae9e"
+  },
+  "inputs": [
+    {
+      "path": "R034-constant.cpp",
+      "blob": "f6d19df0daf666a4a00e96846baaa469a7bd32b2",
+      "sha256": "ce070a7bb9641cbd7e1a741c7bb333b157be4decd120c74c55a22eff6107c93e"
+    },
+    {
+      "path": "R033-rounding.cpp",
+      "blob": "a9e3d7710e4142e4f5123c69733d525cdb8e614f",
+      "sha256": "deef795fe231f83ccda062b579f7c8f50d9f2c12a61aae011b72f3c03aa1cf21"
+    }
+  ],
+  "host": "x86_64 Linux",
+  "profiles": [
+    {
+      "compiler": "g++",
+      "version": "14.2.0 Debian 14.2.0-19",
+      "flags": [
+        "-std=c++23",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Os"
+      ],
+      "sha256": "bc80bec812c77cc560b271ecfe99b7230ed38a6b0eb260ff102075592913dd54",
+      "exit": 0,
+      "stdout": [
+        "2 12299 12294",
+        "3 12299 12294",
+        "8 12300 12294",
+        "10 12300 12294",
+        "256 12300 12294"
+      ]
+    },
+    {
+      "compiler": "g++",
+      "version": "14.2.0 Debian 14.2.0-19",
+      "flags": [
+        "-std=c++23",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O1",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=all"
+      ],
+      "sha256": "0f4d49243176decf93794077d8d4654cc66b571c1a6903d61721adae1128f247",
+      "exit": 0,
+      "stdout": [
+        "2 12299 12294",
+        "3 12299 12294",
+        "8 12300 12294",
+        "10 12300 12294",
+        "256 12300 12294"
+      ]
+    },
+    {
+      "compiler": "clang++",
+      "version": "17.0.0 10999b6d034fe318f3d56c83bddb6572593a8bb0",
+      "flags": [
+        "-std=c++23",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Os"
+      ],
+      "sha256": "71ff27c3458917a91d5e5fa4c858da40fc7ce74da618dccefd9305f394655838",
+      "exit": 0,
+      "stdout": [
+        "2 12299 12294",
+        "3 12299 12294",
+        "8 12300 12294",
+        "10 12300 12294",
+        "256 12300 12294"
+      ]
+    },
+    {
+      "compiler": "clang++",
+      "version": "17.0.0 10999b6d034fe318f3d56c83bddb6572593a8bb0",
+      "flags": [
+        "-std=c++23",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O1",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=all"
+      ],
+      "sha256": "2f6315a3ac2acb00f5424b4467c010ed6d27fdec3beb7caa7a8747cb83e64243",
+      "exit": 0,
+      "stdout": [
+        "2 12299 12294",
+        "3 12299 12294",
+        "8 12300 12294",
+        "10 12300 12294",
+        "256 12300 12294"
+      ]
+    }
+  ],
+  "independentBigIntDomainCount": [
+    {
+      "divisor": 2,
+      "pairs": 12299,
+      "shift": 12294,
+      "unique": 8196
+    },
+    {
+      "divisor": 3,
+      "pairs": 12299,
+      "shift": 12294,
+      "unique": 8196
+    },
+    {
+      "divisor": 8,
+      "pairs": 12300,
+      "shift": 12294,
+      "unique": 12297
+    },
+    {
+      "divisor": 10,
+      "pairs": 12300,
+      "shift": 12294,
+      "unique": 12297
+    },
+    {
+      "divisor": 256,
+      "pairs": 12300,
+      "shift": 12294,
+      "unique": 12297
+    }
+  ],
+  "derived": {
+    "inputEvaluations": 245992,
+    "oracleComparisons": 983968,
+    "translationChecks": 245880,
+    "uniqueDivisorNumeratorPairs": 53283
+  },
+  "limitations": [
+    "Selected integer/half-integer quotient neighborhoods across full int32 range, not exhaustive int32; repeated inputs, including duplicated deltas and zero/sign overlap.",
+    "Four oracle comparisons per input; separate translation check when n+2*d remains representable.",
+    "All host processes exit zero; no target execution, latency, PID or physical control claim."
+  ]
+}
