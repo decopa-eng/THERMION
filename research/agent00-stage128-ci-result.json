@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "stage": 128,
+  "agent": "00",
+  "run_id": 51605593309,
+  "job_id": 159504784949,
+  "checker_commit": "d8550e644d8275355ed9c86a455bf833705bec70",
+  "conclusion": "success",
+  "checks": {
+    "exact_field_discriminator_and_status_strings": "13/13",
+    "stage_error_component_strcmp_ROM_calls": "3/3",
+    "required_core_field_lookup_type_sites": "4/4",
+    "FAILED_error_code_string_allowlist_control_flow": "6/6",
+    "immutable_OTA_failure_code_table": "22/22",
+    "optional_message_component_code_component_sn_guards": "4/4",
+    "CONFIRMED_reuse_of_release_version_components_tail": "2/2"
+  },
+  "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "idf_commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+  "scope": "Pinned firmware static disassembly and host CI only; no server/backend or device runtime acceptance."
+}

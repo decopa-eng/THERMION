@@ -62,3 +62,5 @@ When the event name is neither `ota_upgrade` nor `ota_device_status`, control re
 - 4/4 nested components.hw0003 lookup/type cut-points.
 
 This is static firmware disassembly and host CI. It does not confirm server-side schema acceptance, transport protocol, or real OTA session behavior. Exact vendor 5.3.3-dirty source equivalence is not proven. Independent Clean-Room Firmware remains mandatory.
+
+**Stage 128 closure:** the third fallback validator path is now mapped as an unnamed task-result contract. Its stage/task_id/cmd_id/progress field types, FAILED-gated 22-code error allow-list, optional message/component_code rules, component_sn presence rejection, and CONFIRMED reuse of the release_version/components.hw0003 tail are recorded in [Stage 128](ota-task-result-schema.md). Do not assign a third event name: this branch has no third event-name strcmp.

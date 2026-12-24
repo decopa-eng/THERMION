@@ -271,3 +271,5 @@ For the 36 additional distinct stage reports (71–106), current evidence accoun
 **Post-snapshot extension (Stage 126):** [OTA event JSON field contracts](ota-event-schema-validation.md). Distinguishes ota_upgrade and ota_device_status payload validation, exact JSON node types, and nested components.hw0003 string lookup; original catalogue counts remain unchanged.
 
 **Post-snapshot extension (Stage 127):** [OTA protocol generation delta](ota-generation-delta.md). Compares all archived 1.x binaries with 04.00.00.02, distinguishes legacy pushall sequence_id from the new journal-backed OTA status sequence, and establishes that ota_journal is not present in the archived 1.x snapshots.
+
+**Post-snapshot extension (Stage 128):** [OTA task-result fallback schema](ota-task-result-schema.md). Recovers the third validator branch, conditional FAILED error allow-list (22 entries), optional message/component_code, component_sn rejection and CONFIRMED metadata-tail reuse; original catalogue counts remain unchanged.

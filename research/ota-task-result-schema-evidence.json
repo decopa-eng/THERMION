@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "stage": 128,
+  "agent": "00",
+  "firmware": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "image": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+    "version": "04.00.00.02"
+  },
+  "sdk": {
+    "repository": "espressif/esp-idf",
+    "tag": "v5.3.3",
+    "commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+    "reported_vendor_version": "5.3.3-dirty"
+  },
+  "validator": {
+    "entry": "0x4200c9f2",
+    "known_event_names": [
+      "ota_upgrade",
+      "ota_device_status"
+    ],
+    "third_branch": "fallback task-result contract reached after both known names fail; this third branch has no third strcmp event-name discriminator",
+    "strcmp_rom": "0x4000036c",
+    "fields": {
+      "stage": {
+        "key": "stage",
+        "address": "0x3c0f42c0",
+        "type": "String",
+        "required": true
+      },
+      "task_id": {
+        "key": "task_id",
+        "address": "0x3c0f42c8",
+        "type": "Number",
+        "required": true
+      },
+      "cmd_id": {
+        "key": "cmd_id",
+        "address": "0x3c0f5314",
+        "type": "String",
+        "required": true
+      },
+      "progress": {
+        "key": "progress",
+        "address": "0x3c0f42d0",
+        "type": "Number",
+        "required": true
+      },
+      "error_code": {
+        "key": "error_code",
+        "address": "0x3c0f42dc",
+        "type": "String",
+        "required_when_stage": "FAILED",
+        "allowed_values": [
+          "TASK_START_FAILED",
+          "DOWNLOAD_TIMEOUT",
+          "DOWNLOAD_FAILED",
+          "MANIFEST_INVALID",
+          "PACKAGE_INVALID",
+          "PACKAGE_SIGNATURE_INVALID",
+          "PACKAGE_AUTH_FAILED",
+          "PACKAGE_HASH_MISMATCH",
+          "PACKAGE_TARGET_MISMATCH",
+          "INSUFFICIENT_MEMORY",
+          "IMAGE_TOO_LARGE",
+          "NO_APPLICABLE_TARGET",
+          "DEVICE_NOT_READY",
+          "HOST_WRITE_FAILED",
+          "HOST_ACTIVATE_FAILED",
+          "HOST_BOOT_CHECK_FAILED",
+          "NODE_INSTALL_FAILED",
+          "NODE_TRANSFER_TIMEOUT",
+          "NODE_APP_CHECK_TIMEOUT",
+          "NODE_APP_MISMATCH",
+          "RESULT_UNCONFIRMED",
+          "INTERNAL_ERROR"
+        ],
+        "allowlist_table": "0x3c100d20",
+        "allowlist_count": 22
+      },
+      "message": {
+        "key": "message",
+        "address": "0x3c0fb7f0",
+        "type": "String",
+        "presence": "optional in FAILED branch"
+      },
+      "component_code": {
+        "key": "component_code",
+        "address": "0x3c0f42e8",
+        "type": "String",
+        "presence": "optional",
+        "value_when_present": "hw0003"
+      },
+      "component_sn": {
+        "key": "component_sn",
+        "address": "0x3c0f42f8",
+        "presence": "if lookup returns a node, validator rejects; semantic reason unresolved"
+      }
+    },
+    "stage_rules": {
+      "FAILED": {
+        "literal": "FAILED",
+        "address": "0x3c0f0e3c",
+        "action": "require error_code String; run 22-code allow-list; message optional String"
+      },
+      "CONFIRMED": {
+        "literal": "CONFIRMED",
+        "address": "0x3c0f4310",
+        "action": "branch to existing release_version String + components Object + components.hw0003 String validator tail"
+      },
+      "other_values": "No complete stage enumeration is established by this branch; do not infer a finite status enum."
+    },
+    "json_helpers": {
+      "number": {
+        "entry": "0x42047214",
+        "tag_offset": 12,
+        "tag_value": 8
+      },
+      "string": {
+        "entry": "0x42047226",
+        "tag_offset": 12,
+        "tag_value": 16
+      },
+      "object": {
+        "entry": "0x42047238",
+        "tag_offset": 12,
+        "tag_value": 64
+      }
+    },
+    "allowlist_checker": "0x4201324c"
+  },
+  "ci": {
+    "run_id": 51605593309,
+    "job_id": 159504784949,
+    "checker_commit": "d8550e644d8275355ed9c86a455bf833705bec70",
+    "conclusion": "success",
+    "checks": {
+      "exact_field_discriminator_and_status_strings": "13/13",
+      "stage_error_component_strcmp_ROM_calls": "3/3",
+      "required_core_field_lookup_type_sites": "4/4",
+      "FAILED_error_code_string_allowlist_control_flow": "6/6",
+      "immutable_OTA_failure_code_table": "22/22",
+      "optional_message_component_code_component_sn_guards": "4/4",
+      "CONFIRMED_reuse_of_release_version_components_tail": "2/2"
+    }
+  },
+  "limits": [
+    "Third fallback branch's event-name value is not identified by this validator; no third strcmp name check exists in the observed slice.",
+    "No server-side schema acceptance or network capture was performed.",
+    "component_sn rejection is recorded as a branch fact only; product meaning is not inferred.",
+    "The local vendor SDK is reported 5.3.3-dirty; signed upstream v5.3.3 is a reference baseline, not proof of exact dirty source.",
+    "No OTA runtime, target hardware, power interruption, or physical flash test was performed."
+  ]
+}
