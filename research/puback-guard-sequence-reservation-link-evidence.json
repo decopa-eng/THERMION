@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "stage": 135,
+  "agent": "00",
+  "status": "STATIC_CROSS_STAGE_LINK_ESTABLISHED",
+  "firmware": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "path": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+    "version": "04.00.00.02",
+    "sha256": "a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207"
+  },
+  "prior_guard": {
+    "address": "0x3fc9de2e",
+    "label": "previous_result_puback",
+    "string_address": "0x3c0f501c",
+    "coordinator_read": "0x42012568",
+    "zero_branch": "0x42012570",
+    "nonzero_allocator_call": "0x42012574",
+    "allocator_return_branch": "0x42012578",
+    "allocator": "0x4200ff08"
+  },
+  "allocator": {
+    "source_stage": 124,
+    "key": "ota_status_seq",
+    "blob_bytes": 8,
+    "output_callsite": "0x42012574",
+    "other_call_sites": [
+      "0x420123e2",
+      "0x42012422"
+    ],
+    "high_water_ceiling": {
+      "load": "0x4200ff48",
+      "value": "0x00200000",
+      "branch": "0x4200ff50",
+      "failure_target": "0x4200ff66",
+      "meaning": "exclusive 2^53 high-word ceiling"
+    },
+    "nvs": {
+      "call": "0x4200ff60",
+      "zero_result_branch": "0x4200ff64",
+      "success_target": "0x4200ff8c"
+    },
+    "failure_fallback": {
+      "entry": "0x4200ff66",
+      "guard_clear": {
+        "pc": "0x4200ff6e",
+        "address": "0x3fc9de2e",
+        "instruction": "sb x0,-466(x15)"
+      },
+      "other_marker_set": {
+        "pc": "0x4200ff78",
+        "address": "0x3fc9de20",
+        "instruction": "sb x15,-480(x19)",
+        "value": 1
+      },
+      "return_zero": {
+        "pc": "0x4200ff7c",
+        "instruction": "c.li x10,0"
+      }
+    },
+    "success_path": {
+      "target": "0x4200ff8c",
+      "persisted_mirror_stores": [
+        "0x4200ff94",
+        "0x4200ff98"
+      ],
+      "volatile_cursor_stores": [
+        "0x4200ffb0",
+        "0x4200ffb4"
+      ],
+      "output_id_stores": [
+        "0x4200ffb8",
+        "0x4200ffba"
+      ],
+      "return_one": {
+        "pc": "0x4200ffa4",
+        "instruction": "c.li x10,1"
+      },
+      "does_not_clear_previous_result_puback": true
+    }
+  },
+  "distinct_completion_fields": {
+    "pending_publish_id": "global pointer -1640",
+    "published_context_source": "0x3fc9dd80",
+    "published_completion_token": "0x3fc9dd7c",
+    "guard_byte": "0x3fc9de2e"
+  },
+  "relationship": {
+    "published_callback_directly_clears_guard": false,
+    "allocator_failure_clears_guard": true,
+    "allocator_success_clears_guard": false
+  },
+  "limits": [
+    "Static control-flow only; no live MQTT callback or broker witness.",
+    "The semantic reason for allocating a new status sequence while the guard is set remains unresolved.",
+    "No proof of server-side acknowledgement or physical delivery.",
+    "The separate 0x3fc9de20 status marker is unnamed."
+  ],
+  "ci": {
+    "workflow": ".github/workflows/agent00-stage135-puback-sequence-guard.yml",
+    "verifier": "tools/verify_agent00_puback_sequence_guard.py",
+    "result": "pending"
+  }
+}
