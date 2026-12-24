@@ -52,7 +52,7 @@ def main():
         return (addr+sx(z,9))&0xffffffff
     def c_or(addr,rd,rs):
         x=h(addr)
-        return ((x&3)==1 and ((x>>13)&7)==4 and ((x>>12)&1)==1 and ((x>>10)&3)==3
+        return ((x&3)==1 and ((x>>13)&7)==4 and ((x>>12)&1)==0 and ((x>>10)&3)==3
                 and ((x>>5)&3)==2 and 8+((x>>7)&7)==rd and 8+((x>>2)&7)==rs)
     def branch(addr,f3,r1,r2):
         x=w(addr); assert (x&127)==0x63
