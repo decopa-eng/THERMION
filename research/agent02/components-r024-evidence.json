@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "stage": "THM-A02-R024",
+  "baseline": "48384fbbb8e5f8f3e0c9baca4f5c6c81b0e42ab0",
+  "source_blob": "3280c52a5611e722e0c782192e50cd67f824f1a6",
+  "record_pairs": [
+    {
+      "version": "1.0.1",
+      "input": 16717,
+      "output": 4429,
+      "sum": 21146
+    },
+    {
+      "version": "1.0.2",
+      "input": 16717,
+      "output": 4429,
+      "sum": 21146
+    },
+    {
+      "version": "1.0.3",
+      "input": 16717,
+      "output": 4429,
+      "sum": 21146
+    },
+    {
+      "version": "1.0.4",
+      "input": 16717,
+      "output": 4429,
+      "sum": 21146
+    },
+    {
+      "version": "1.0.5",
+      "input": 16717,
+      "output": 4429,
+      "sum": 21146
+    },
+    {
+      "version": "04.00.00.02",
+      "input": 16717,
+      "output": 4429,
+      "sum": 21146
+    }
+  ],
+  "checks": {
+    "six_record_pairs": true,
+    "record_sum": true,
+    "overhead_consistency": true,
+    "handshake_sum": true,
+    "five_request_sum": true
+  },
+  "handshake_requests": [
+    {
+      "role": "negotiating transform candidate",
+      "bytes": 220
+    },
+    {
+      "role": "negotiating session candidate",
+      "bytes": 152
+    },
+    {
+      "role": "handshake parameters candidate",
+      "bytes": 592
+    }
+  ],
+  "selected_five_request_sum": 22110,
+  "scope": "Recomputed historical static selected request arithmetic; not runtime, concurrent allocation or total TLS heap.",
+  "experiment": {
+    "workflow_commit": "18ed4a9cd61fe61da13dc1726e0cca7a246c7b57",
+    "run": 51488389919,
+    "jobs": [
+      {
+        "id": 159117785055,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "candidate_versions": {
+      "cjson": "1.7.19~2",
+      "esp_websocket_client": "1.9.0",
+      "mdns": "1.16.0"
+    },
+    "scope": "Candidate compile-only; no product admission or target execution; actual log not yet verified"
+  }
+}
