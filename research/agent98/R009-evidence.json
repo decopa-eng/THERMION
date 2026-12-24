@@ -1,0 +1,443 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "baseline": "7653082a98c2da5548f10a094ee6c57f245bfd77",
+  "scope": "Local original non-executable RV32IMC instruction fixtures, not firmware",
+  "compiler": "clang version 17.0.0 (10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+  "args": [
+    "--target=riscv32-unknown-elf",
+    "-march=rv32imc",
+    "-mabi=ilp32",
+    "-c"
+  ],
+  "sourceIdentities": [
+    {
+      "path": "R009-branches.S",
+      "sha256": "e8a15d714000f5d4ba08ad181d4e58d9bf46a68f6f05af8b676ef64cd39e8d38",
+      "gitBlob": "beeed3926f91ba99f43eaca99f982c861468d4d3",
+      "bytes": 1110
+    },
+    {
+      "path": "R009-scan.py",
+      "sha256": "1a76ad122e2b04bf8be345448387e08d8e0553702e35f5e5ca9c766f2b0149f6",
+      "gitBlob": "80d098797dbb59c9f5790ef7c6f4edad5e93b660",
+      "bytes": 4914
+    }
+  ],
+  "profiles": [
+    {
+      "profile": "relax",
+      "bytes": 2132,
+      "sha256": "5dc840cfbe77e2a3936c75b91fc40878f8a01b1060fe141b7bce420c74875e3b",
+      "relocations": 5,
+      "relax_records": 2,
+      "results": {
+        "reg_call": {
+          "section_bytes": 4,
+          "events": [
+            {
+              "offset": 0,
+              "width": 4,
+              "encoding": "000500e7",
+              "label": "INDIRECT_UNKNOWN",
+              "target": null
+            }
+          ],
+          "label": "INDIRECT_UNKNOWN"
+        },
+        "reg_tail": {
+          "section_bytes": 4,
+          "events": [
+            {
+              "offset": 0,
+              "width": 4,
+              "encoding": "00050067",
+              "label": "INDIRECT_UNKNOWN",
+              "target": null
+            }
+          ],
+          "label": "INDIRECT_UNKNOWN"
+        },
+        "ordinary_return": {
+          "section_bytes": 4,
+          "events": [
+            {
+              "offset": 0,
+              "width": 4,
+              "encoding": "00008067",
+              "label": "RETURN_PATTERN",
+              "target": null
+            }
+          ],
+          "label": "RETURN_PATTERN"
+        },
+        "offset_return": {
+          "section_bytes": 4,
+          "events": [
+            {
+              "offset": 0,
+              "width": 4,
+              "encoding": "00408067",
+              "label": "INDIRECT_UNKNOWN",
+              "target": null
+            }
+          ],
+          "label": "INDIRECT_UNKNOWN"
+        },
+        "direct_call": {
+          "section_bytes": 8,
+          "events": [
+            {
+              "offset": 4,
+              "width": 4,
+              "encoding": "000080e7",
+              "label": "SYMBOLIC_PAIR_UNRESOLVED",
+              "target": {
+                "symbol": "external_provider",
+                "undefined": true,
+                "type": 19,
+                "addend": 0
+              }
+            }
+          ],
+          "label": "SYMBOLIC_PAIR_UNRESOLVED"
+        },
+        "direct_tail": {
+          "section_bytes": 8,
+          "events": [
+            {
+              "offset": 4,
+              "width": 4,
+              "encoding": "00030067",
+              "label": "SYMBOLIC_PAIR_UNRESOLVED",
+              "target": {
+                "symbol": "external_provider",
+                "undefined": true,
+                "type": 19,
+                "addend": 0
+              }
+            }
+          ],
+          "label": "SYMBOLIC_PAIR_UNRESOLVED"
+        },
+        "unbound_pair": {
+          "section_bytes": 8,
+          "events": [
+            {
+              "offset": 4,
+              "width": 4,
+              "encoding": "000080e7",
+              "label": "INDIRECT_UNKNOWN",
+              "target": null
+            }
+          ],
+          "label": "INDIRECT_UNKNOWN"
+        },
+        "local_jump": {
+          "section_bytes": 8,
+          "events": [
+            {
+              "offset": 0,
+              "width": 4,
+              "encoding": "0000006f",
+              "label": "DIRECT_JUMP_PATTERN",
+              "target": null
+            }
+          ],
+          "label": "DIRECT_JUMP_PATTERN"
+        },
+        "ordinary_alu": {
+          "section_bytes": 4,
+          "events": [],
+          "label": "NO_TRANSFER_OBSERVED"
+        },
+        "compressed_call": {
+          "section_bytes": 2,
+          "events": [
+            {
+              "offset": 0,
+              "width": 2,
+              "encoding": "9502",
+              "label": "INDIRECT_UNKNOWN",
+              "target": null
+            }
+          ],
+          "label": "INDIRECT_UNKNOWN"
+        },
+        "compressed_tail": {
+          "section_bytes": 2,
+          "events": [
+            {
+              "offset": 0,
+              "width": 2,
+              "encoding": "8502",
+              "label": "INDIRECT_UNKNOWN",
+              "target": null
+            }
+          ],
+          "label": "INDIRECT_UNKNOWN"
+        },
+        "compressed_return": {
+          "section_bytes": 2,
+          "events": [
+            {
+              "offset": 0,
+              "width": 2,
+              "encoding": "8082",
+              "label": "RETURN_PATTERN",
+              "target": null
+            }
+          ],
+          "label": "RETURN_PATTERN"
+        },
+        "compressed_break": {
+          "section_bytes": 2,
+          "events": [],
+          "label": "NO_TRANSFER_OBSERVED"
+        },
+        "compressed_move": {
+          "section_bytes": 2,
+          "events": [],
+          "label": "NO_TRANSFER_OBSERVED"
+        },
+        "compressed_add": {
+          "section_bytes": 2,
+          "events": [],
+          "label": "NO_TRANSFER_OBSERVED"
+        }
+      }
+    },
+    {
+      "profile": "norelax",
+      "bytes": 2028,
+      "sha256": "272b6e1f3a63acfce844e598b1211aea021ae804a0fb19a42719501972b05013",
+      "relocations": 2,
+      "relax_records": 0,
+      "results": {
+        "reg_call": {
+          "section_bytes": 4,
+          "events": [
+            {
+              "offset": 0,
+              "width": 4,
+              "encoding": "000500e7",
+              "label": "INDIRECT_UNKNOWN",
+              "target": null
+            }
+          ],
+          "label": "INDIRECT_UNKNOWN"
+        },
+        "reg_tail": {
+          "section_bytes": 4,
+          "events": [
+            {
+              "offset": 0,
+              "width": 4,
+              "encoding": "00050067",
+              "label": "INDIRECT_UNKNOWN",
+              "target": null
+            }
+          ],
+          "label": "INDIRECT_UNKNOWN"
+        },
+        "ordinary_return": {
+          "section_bytes": 4,
+          "events": [
+            {
+              "offset": 0,
+              "width": 4,
+              "encoding": "00008067",
+              "label": "RETURN_PATTERN",
+              "target": null
+            }
+          ],
+          "label": "RETURN_PATTERN"
+        },
+        "offset_return": {
+          "section_bytes": 4,
+          "events": [
+            {
+              "offset": 0,
+              "width": 4,
+              "encoding": "00408067",
+              "label": "INDIRECT_UNKNOWN",
+              "target": null
+            }
+          ],
+          "label": "INDIRECT_UNKNOWN"
+        },
+        "direct_call": {
+          "section_bytes": 8,
+          "events": [
+            {
+              "offset": 4,
+              "width": 4,
+              "encoding": "000080e7",
+              "label": "SYMBOLIC_PAIR_UNRESOLVED",
+              "target": {
+                "symbol": "external_provider",
+                "undefined": true,
+                "type": 19,
+                "addend": 0
+              }
+            }
+          ],
+          "label": "SYMBOLIC_PAIR_UNRESOLVED"
+        },
+        "direct_tail": {
+          "section_bytes": 8,
+          "events": [
+            {
+              "offset": 4,
+              "width": 4,
+              "encoding": "00030067",
+              "label": "SYMBOLIC_PAIR_UNRESOLVED",
+              "target": {
+                "symbol": "external_provider",
+                "undefined": true,
+                "type": 19,
+                "addend": 0
+              }
+            }
+          ],
+          "label": "SYMBOLIC_PAIR_UNRESOLVED"
+        },
+        "unbound_pair": {
+          "section_bytes": 8,
+          "events": [
+            {
+              "offset": 4,
+              "width": 4,
+              "encoding": "000080e7",
+              "label": "INDIRECT_UNKNOWN",
+              "target": null
+            }
+          ],
+          "label": "INDIRECT_UNKNOWN"
+        },
+        "local_jump": {
+          "section_bytes": 8,
+          "events": [
+            {
+              "offset": 0,
+              "width": 4,
+              "encoding": "0040006f",
+              "label": "DIRECT_JUMP_PATTERN",
+              "target": null
+            }
+          ],
+          "label": "DIRECT_JUMP_PATTERN"
+        },
+        "ordinary_alu": {
+          "section_bytes": 4,
+          "events": [],
+          "label": "NO_TRANSFER_OBSERVED"
+        },
+        "compressed_call": {
+          "section_bytes": 2,
+          "events": [
+            {
+              "offset": 0,
+              "width": 2,
+              "encoding": "9502",
+              "label": "INDIRECT_UNKNOWN",
+              "target": null
+            }
+          ],
+          "label": "INDIRECT_UNKNOWN"
+        },
+        "compressed_tail": {
+          "section_bytes": 2,
+          "events": [
+            {
+              "offset": 0,
+              "width": 2,
+              "encoding": "8502",
+              "label": "INDIRECT_UNKNOWN",
+              "target": null
+            }
+          ],
+          "label": "INDIRECT_UNKNOWN"
+        },
+        "compressed_return": {
+          "section_bytes": 2,
+          "events": [
+            {
+              "offset": 0,
+              "width": 2,
+              "encoding": "8082",
+              "label": "RETURN_PATTERN",
+              "target": null
+            }
+          ],
+          "label": "RETURN_PATTERN"
+        },
+        "compressed_break": {
+          "section_bytes": 2,
+          "events": [],
+          "label": "NO_TRANSFER_OBSERVED"
+        },
+        "compressed_move": {
+          "section_bytes": 2,
+          "events": [],
+          "label": "NO_TRANSFER_OBSERVED"
+        },
+        "compressed_add": {
+          "section_bytes": 2,
+          "events": [],
+          "label": "NO_TRANSFER_OBSERVED"
+        }
+      }
+    }
+  ],
+  "distinct_fixtures": 15,
+  "classifications": 30,
+  "decode_rejections": [
+    {
+      "hex": "02",
+      "error": "truncated parcel"
+    },
+    {
+      "hex": "6700",
+      "error": "truncated instruction"
+    },
+    {
+      "hex": "1f00",
+      "error": "unsupported instruction length"
+    }
+  ],
+  "firstAttempt": {
+    "result": "FAIL",
+    "cause": "Whole result dictionary equality incorrectly required identical instruction encodings across relaxation profiles; both per-fixture classifications had already passed",
+    "difference": "local_jump encoding 0000006f with R_RISCV_JAL relocation, 0040006f without",
+    "correction": "Compare labels, section sizes, instruction offsets/widths and symbolic pair target evidence; preserve differing raw encodings",
+    "rerun": "PASS"
+  },
+  "officialToolchain": {
+    "local": "command not found",
+    "download": "curl HEAD request failed: Could not resolve host github.com (6); no download or extraction",
+    "existingAgent02Run": {
+      "run": 51475767351,
+      "job": 159075905051,
+      "commit": "bd101c6351f6bd82ba53b512cbdb3df9822f9dd0",
+      "status": "completed",
+      "conclusion": "success",
+      "compiler": "riscv32-esp-elf-g++ (crosstool-NG esp-15.2.0_20251204) 15.2.0",
+      "archiveDigestLog": "toolchain.tar.xz: OK",
+      "object": "ELF32 RISC-V ET_REL; no undefined symbols",
+      "scope": "Historical Agent 02 separate source; log re-read, not newly executed by Agent 98"
+    }
+  },
+  "publicReferences": [
+    "https://docs.riscv.org/reference/abi/riscv-elf-object-files.html",
+    "https://docs.riscv.org/reference/abi/riscv-elf-linker-relaxation.html",
+    "https://docs.riscv.org/reference/isa/unpriv/c-st-ext.html"
+  ],
+  "limitations": [
+    "Instruction pattern screening only, no complete ISA decoder, control-flow or data-flow analysis",
+    "No data/code disambiguation outside controlled sections; no target address or cache closure proof",
+    "SYMBOLIC_PAIR_DEFINED, compressed direct jump and legacy CALL paths in decoder not exercised by current fixtures",
+    "Assertions assume trusted objects and normal Python execution, not a hardened arbitrary-input parser",
+    "No official compiler rerun, new CI, OEM disassembly, application code, target execution or device operation"
+  ]
+}
