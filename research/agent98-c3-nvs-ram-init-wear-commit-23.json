@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/nvs_flash/Kconfig",
+      "blob_sha": "9c024b3ac51728686132759d5f8ddab6a92b21f8"
+    },
+    {
+      "path": "components/nvs_flash/src/nvs_api.cpp",
+      "blob_sha": "18f5229717792da563ebb8c5dc880e1983d75a31"
+    },
+    {
+      "path": "components/nvs_flash/src/nvs_storage.cpp",
+      "blob_sha": "f1080d20b142641abdff67de867f07cf17b3d6fc"
+    },
+    {
+      "path": "components/nvs_flash/src/nvs_page.cpp",
+      "blob_sha": "2a1226ea8500894cf2c0f6ff3361392ed7df426b"
+    },
+    {
+      "path": "docs/en/api-reference/storage/nvs_flash.rst",
+      "blob_sha": "9f8e041c42c95393e0f8456713727c70f8ab5b1c"
+    }
+  ],
+  "documented_estimates": {
+    "ram_per_1mb_partition_bytes": 22528,
+    "ram_per_1000_keys_bytes": 5632,
+    "init_seconds_per_1000_keys": 0.5,
+    "erase_frequency_reduction_for_single_entry_types": 126
+  },
+  "semantics": {
+    "update_model": "append new key-value at log tail; mark previous value erased; physical erase deferred",
+    "nvs_commit_v6_1_1": "no-op in current implementation; intermediate cache not implemented",
+    "set_calls": "nvs_set_* invoke storage setters directly",
+    "page_reclamation": "request new page; valid entries may be moved before sector erase",
+    "blobs": "may span multiple pages with data chunks and final index entry"
+  },
+  "defaults": {
+    "nvs_encryption": "enabled when secure flash encryption is enabled; XTS-AES; key from encrypted partition or eFuse HMAC",
+    "nvs_allocate_cache_in_spiram": false,
+    "nvs_flash_verify_erase": false,
+    "nvs_flash_erase_attempts_when_verify_enabled": 2,
+    "nvs_flash_erase_attempts_range": [
+      1,
+      10
+    ]
+  },
+  "constraints": [
+    "RAM figures are approximate documentation estimates, not measured THERMION allocations or a declared additive formula.",
+    "Wear factor 126 applies to types fitting one entry; not generalized to arbitrary blobs or all flash endurance.",
+    "PSRAM cache allocation is not assumed available on C3 without verified external PSRAM.",
+    "No THERMION partition/key/caller inventory or power-cut test performed."
+  ],
+  "unresolved": [
+    "Actual THERMION NVS partition size and table",
+    "Populated key count and update history",
+    "NVS write frequency and large blob use",
+    "Secure NVS encryption key provisioning",
+    "Power-fail and page-recovery hardware behavior"
+  ]
+}
