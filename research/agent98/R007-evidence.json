@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "baseline": "cf52b7305d3b5ae1b320b30adc74b8f2ea1f52b1",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sources": [
+    {
+      "path": "docs/en/api-reference/system/intr_alloc.rst",
+      "blob": "e734e2a0446eb1b8b921f86cc2459d0e0dca74c9",
+      "lines": "102–138"
+    },
+    {
+      "path": "docs/en/api-guides/cplusplus.rst",
+      "blob": "435246da61d1fde262d3f3bdb31108eecb4db0df",
+      "lines": "60–94,203"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9",
+      "lines": "136–142"
+    },
+    {
+      "path": "docs/en/api-reference/peripherals/spi_flash/spi_flash_concurrency.rst",
+      "blob": "245d326357de3bcd24fbe1a19b78d1aa4aa95f89",
+      "lines": "64–107"
+    },
+    {
+      "path": "components/esp_common/include/esp_attr.h",
+      "blob": "5c799e533d9ecd258826331e6f9a3c3c115976f7",
+      "lines": "23–30"
+    },
+    {
+      "path": "docs/en/api-guides/thread-local-storage.rst",
+      "blob": "8065199430f980fbc19f88c79a774c364049605a",
+      "lines": "C11 Standard section"
+    },
+    {
+      "path": "tools/tools.json",
+      "blob": "cb3c9af548a60af831b01b6032d7e3e87b5e97bc",
+      "lines": "riscv32-esp-elf recommended entry"
+    }
+  ],
+  "officialToolchain": {
+    "name": "riscv32-esp-elf",
+    "recommended": "esp-15.2.0_20251204",
+    "linuxBytes": 393927372,
+    "linuxSHA256": "ace5aae6afe98f754947be043d40173e2e22ace57754b11a394b7238eefa01cf",
+    "downloaded": false
+  },
+  "experiment": {
+    "sourceSha256": "09c0cb41a690524a2d8c3ea6424ec246a7d1dff62595dd1ed4806811c83e098d",
+    "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+    "args": [
+      "--target=riscv32-unknown-elf",
+      "-march=rv32imc",
+      "-mabi=ilp32",
+      "-std=gnu++23",
+      "-Os",
+      "-ffreestanding",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-c"
+    ],
+    "elfClass": "ELF32",
+    "type": "REL",
+    "machine": "RISC-V",
+    "flags": "0x1 RVC soft-float ABI",
+    "profiles": [
+      {
+        "name": "default",
+        "bytes": 2920,
+        "sha256": "4e434235b7c0965ead85fdd7f32396aef033d54fc1430a12d6bff97f0cc780c6",
+        "researchCodeBytes": 190,
+        "relocations": 43,
+        "guardBytes": 8,
+        "undefined": [
+          "__udivdi3",
+          "__cxa_guard_acquire",
+          "seed",
+          "__cxa_guard_release",
+          "__atomic_fetch_add_4",
+          "__atomic_fetch_add_8"
+        ],
+        "functions": {
+          "direct": 6,
+          "wide_div": 18,
+          "dynamic_local": 68,
+          "constant_local": 4,
+          "atomic32": 22,
+          "atomic64": 24,
+          "indirect": 6,
+          "instance": 10,
+          "lookup": 18,
+          "tls": 14
+        }
+      },
+      {
+        "name": "no_guard",
+        "extra": "-fno-threadsafe-statics",
+        "bytes": 2792,
+        "sha256": "ed7453b21af17745ab626210d97b1144945130e880cd75596878da608c920254",
+        "researchCodeBytes": 178,
+        "relocations": 38,
+        "guardBytes": 1,
+        "undefined": [
+          "__udivdi3",
+          "seed",
+          "__atomic_fetch_add_4",
+          "__atomic_fetch_add_8"
+        ],
+        "functions": {
+          "direct": 6,
+          "wide_div": 18,
+          "dynamic_local": 56,
+          "constant_local": 4,
+          "atomic32": 22,
+          "atomic64": 24,
+          "indirect": 6,
+          "instance": 10,
+          "lookup": 18,
+          "tls": 14
+        }
+      }
+    ],
+    "both": {
+      "vtableBytes": 12,
+      "vtableSection": ".rodata._ZTV7Derived",
+      "tableBytes": 32,
+      "tableSection": ".rodata.cst32",
+      "threadLocalSection": ".tbss._ZZ3tlsE1v",
+      "threadLocalBytes": 4,
+      "atomicWarnings": [
+        "4 bytes exceeds max lock-free size 0",
+        "8 bytes exceeds max lock-free size 0"
+      ],
+      "directDivisionInstruction": "divu",
+      "virtualDispatch": [
+        "lw a1, 0x0(a0)",
+        "lw a5, 0x0(a1)",
+        "jr a5"
+      ],
+      "tlsRelocationTypes": [
+        "R_RISCV_TPREL_HI20",
+        "R_RISCV_TPREL_ADD",
+        "R_RISCV_TPREL_LO12_I"
+      ]
+    }
+  },
+  "limitations": [
+    "Actual local RV32IMC relocatable objects, not official ESP GCC, SDK link, emulator, firmware or execution",
+    "Research section name is not an IRAM placement guarantee",
+    "No target helper provider, memory placement, atomic semantics, timing, stack or physical safety verified",
+    "No OEM disassembly, code transfer, physical operation or approved flag change"
+  ]
+}
