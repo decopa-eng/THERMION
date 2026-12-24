@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/esp_driver_i2c/Kconfig",
+      "blob_sha": "2dbf9a4186975da647c2487f6b9d77019ec0a0b1"
+    },
+    {
+      "path": "components/esp_driver_i2c/i2c_master.c",
+      "blob_sha": "8c6c56b76978df5ad2fbc5292c279075f6434149"
+    },
+    {
+      "path": "components/esp_driver_i2c/i2c_common.c",
+      "blob_sha": "79da1df1c2a9225e19b7fd031e98c8e38c23da01"
+    },
+    {
+      "path": "components/esp_driver_i2c/include/driver/i2c_master.h",
+      "blob_sha": "b16ea51602596cc9fa74b982558a1696f3ab5bec"
+    },
+    {
+      "path": "components/driver/i2c/i2c.c",
+      "blob_sha": "aba642e880eca07b96a325eb9b8f570b5fbe1f6f"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob_sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    },
+    {
+      "path": "docs/en/api-reference/peripherals/i2c.rst",
+      "blob_sha": "cc88e94e274be1e9bfa79f3e8f03c7d179c38af4"
+    }
+  ],
+  "c3_capabilities": {
+    "i2c_supported": true,
+    "high_performance_i2c_controllers": 1,
+    "clock_sources": [
+      "XTAL",
+      "RC_FAST"
+    ],
+    "apb_clock_capability_defined": false,
+    "supports_7bit_address": true,
+    "supports_10bit_address": true,
+    "documented_master_scl_max_hz": 400000,
+    "i2c_sleep_retention_capability_defined": false
+  },
+  "driver_defaults": {
+    "i2c_isr_iram_safe": false,
+    "i2c_master_isr_handler_in_iram": true,
+    "trans_queue_depth": 0,
+    "transaction_mode": "synchronous unless asynchronous queue configured",
+    "async_mode": "experimental for general use; normal bus errors cannot be surfaced through API; incompatible with i2c_master_probe",
+    "allow_pd": "not supported when SOC_I2C_SUPPORT_SLEEP_RETENTION absent"
+  },
+  "memory_and_ownership": {
+    "master_bus_object_allocation": "MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT",
+    "initial_transaction_descriptor_count": 20,
+    "async_queue_memory": "additional queues and operation arrays sized by trans_queue_depth",
+    "synchronous_operation_descriptors": "copied into bus-owned operation array; payload remains caller-owned pointer",
+    "async_operation_descriptors": "copied into driver operation array; payload buffers remain caller-owned",
+    "callback_context": "ISR",
+    "callback_lifetime": "write/read buffer must remain prepared and valid until callback completion"
+  },
+  "timing_and_pm": {
+    "irq_deferred_during_flash_cache_off_by_default": true,
+    "isr_iram_safe_enables_cache_off_service": true,
+    "xtal_clock": "no PM lock; lower-power choice if timing resolution sufficient",
+    "apb_clock": "APB max PM lock around I2C transactions when enabled, but C3 capability header does not define APB I2C support",
+    "scl_wait_us": "hardware wait/clock-stretch timeout in microseconds",
+    "xfer_timeout_ms": "software bus/transaction wait budget in milliseconds; -1 may wait forever"
+  },
+  "constraints": [
+    "No THERMION board pin mapping or sensor protocol inventory inspected.",
+    "No generated sdkconfig or current new-versus-legacy driver usage audited.",
+    "No bus electrical waveform, actual pull-up BOM or clock-stretch sensor test.",
+    "No runtime bus-creation memory delta or transaction latency measurement.",
+    "No cache-off I2C callback hardware test."
+  ],
+  "unresolved": [
+    "Current THERMION I2C callsites and driver generation",
+    "Sensor count/address/register/read cadence",
+    "Board-level SDA/SCL GPIO and pull-up values",
+    "Selected I2C source clock and effective SCL",
+    "Actual callback/ISR cache-off requirements",
+    "Measured NACK/timeout/recovery and latency distribution"
+  ]
+}
