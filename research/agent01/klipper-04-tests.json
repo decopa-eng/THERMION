@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "scope": "Independent synthetic sample batch and observation sequence validation, not vendor packet format, parser conformance, real network, or physical measurement.",
+  "passed": 34,
+  "total": 34,
+  "cases": [
+    {
+      "name": "batch_1",
+      "pass": true
+    },
+    {
+      "name": "batch_2",
+      "pass": true
+    },
+    {
+      "name": "batch_3",
+      "pass": true
+    },
+    {
+      "name": "batch_4",
+      "pass": true
+    },
+    {
+      "name": "batch_5",
+      "pass": true
+    },
+    {
+      "name": "batch_6",
+      "pass": true
+    },
+    {
+      "name": "batch_7",
+      "pass": true
+    },
+    {
+      "name": "batch_8",
+      "pass": true
+    },
+    {
+      "name": "word_order",
+      "pass": true
+    },
+    {
+      "name": "invalid_record_0",
+      "pass": true
+    },
+    {
+      "name": "invalid_record_1",
+      "pass": true
+    },
+    {
+      "name": "invalid_record_2",
+      "pass": true
+    },
+    {
+      "name": "invalid_record_3",
+      "pass": true
+    },
+    {
+      "name": "invalid_record_4",
+      "pass": true
+    },
+    {
+      "name": "invalid_record_5",
+      "pass": true
+    },
+    {
+      "name": "invalid_record_6",
+      "pass": true
+    },
+    {
+      "name": "invalid_record_7",
+      "pass": true
+    },
+    {
+      "name": "invalid_record_8",
+      "pass": true
+    },
+    {
+      "name": "invalid_clock_0",
+      "pass": true
+    },
+    {
+      "name": "invalid_clock_1",
+      "pass": true
+    },
+    {
+      "name": "invalid_clock_2",
+      "pass": true
+    },
+    {
+      "name": "invalid_clock_3",
+      "pass": true
+    },
+    {
+      "name": "invalid_clock_4",
+      "pass": true
+    },
+    {
+      "name": "invalid_clock_5",
+      "pass": true
+    },
+    {
+      "name": "first",
+      "pass": true
+    },
+    {
+      "name": "next",
+      "pass": true
+    },
+    {
+      "name": "rollover",
+      "pass": true
+    },
+    {
+      "name": "duplicate",
+      "pass": true
+    },
+    {
+      "name": "gap",
+      "pass": true
+    },
+    {
+      "name": "old",
+      "pass": true
+    },
+    {
+      "name": "half_range",
+      "pass": true
+    },
+    {
+      "name": "invalid_sequence",
+      "pass": true
+    },
+    {
+      "name": "old_session",
+      "pass": true
+    },
+    {
+      "name": "new_session",
+      "pass": true
+    }
+  ]
+}

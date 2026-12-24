@@ -21,6 +21,8 @@ on:
       - 'research/agent01/klipper-02-tests.json'
       - 'tools/test_klipper_observation_model.cjs'
       - 'research/agent01/klipper-03-tests.json'
+      - 'tools/test_klipper_sample_batch_model.cjs'
+      - 'research/agent01/klipper-04-tests.json'
       - 'research/fixtures/moonraker-response-lengths.json'
 permissions:
   contents: read
@@ -37,7 +39,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Execute and compare all seven independent research models
+      - name: Execute and compare all eight independent research models
         shell: bash
         run: |
           set -euo pipefail
@@ -49,6 +51,7 @@ jobs:
           node tools/test_klipper_research_model.cjs > "$RUNNER_TEMP/klipper01.json"
           node tools/test_klipper_clock_subscription_model.cjs > "$RUNNER_TEMP/klipper02.json"
           node tools/test_klipper_observation_model.cjs > "$RUNNER_TEMP/klipper03.json"
+          node tools/test_klipper_sample_batch_model.cjs > "$RUNNER_TEMP/klipper04.json"
           python3 - <<'PY'
           import json, os
           from pathlib import Path
@@ -60,6 +63,7 @@ jobs:
               ("klipper01.json", "research/agent01/klipper-01-tests.json"),
               ("klipper02.json", "research/agent01/klipper-02-tests.json"),
               ("klipper03.json", "research/agent01/klipper-03-tests.json"),
+              ("klipper04.json", "research/agent01/klipper-04-tests.json"),
           ]
           total = 0
           for actual, expected in jobs:

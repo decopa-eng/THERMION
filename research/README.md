@@ -47,3 +47,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [04.x BLE provisioning transport](ble-provisioning-cross-version.md), [structured evidence](ble-provisioning-evidence.json): direct GATT table, bounds, MTU-aware pending path and seven GAP events.
 - [AJAN 01 — Klipper stage 02](agent01/klipper-02.md), [evidence](agent01/klipper-02-evidence.json), [tests](agent01/klipper-02-tests.json).
 - [AJAN 01 — Klipper stage 03 targeted closure](agent01/klipper-03.md), [evidence](agent01/klipper-03-evidence.json), [tests](agent01/klipper-03-tests.json).
+- [AJAN 01 — Klipper final evidence audit](agent01/klipper-04.md), [evidence](agent01/klipper-04-evidence.json), [tests](agent01/klipper-04-tests.json).

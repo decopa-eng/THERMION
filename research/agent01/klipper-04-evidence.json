@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "source": {
+    "repo": "Klipper3d/klipper",
+    "ref": "f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19"
+  },
+  "scope": "Final independent evidence identity audit and selected sample delivery/ADC batching review. No device, vendor code transfer or safety verification.",
+  "audit": {
+    "records": 41,
+    "unique_paths": 36,
+    "matching": 41,
+    "rows": [
+      {
+        "stage": 1,
+        "path": "klippy/extras/verify_heater.py",
+        "expected": "6726e479f8b501eb0340293a77057b869afaa0f8",
+        "actual": "6726e479f8b501eb0340293a77057b869afaa0f8"
+      },
+      {
+        "stage": 1,
+        "path": "klippy/extras/heaters.py",
+        "expected": "f8ed904ccb63675b54027d39c3ad0599da328f8b",
+        "actual": "f8ed904ccb63675b54027d39c3ad0599da328f8b"
+      },
+      {
+        "stage": 1,
+        "path": "klippy/extras/temperature_combined.py",
+        "expected": "51468bc9b867a40119915e639db6c34e9d956a41",
+        "actual": "51468bc9b867a40119915e639db6c34e9d956a41"
+      },
+      {
+        "stage": 1,
+        "path": "klippy/extras/thermistor.py",
+        "expected": "db26b50c8466859b2b188cf8a078b00851eb6e4c",
+        "actual": "db26b50c8466859b2b188cf8a078b00851eb6e4c"
+      },
+      {
+        "stage": 1,
+        "path": "klippy/extras/adc_scaled.py",
+        "expected": "82c4aedf3cda9a1b2093961fde21c10f84bca01a",
+        "actual": "82c4aedf3cda9a1b2093961fde21c10f84bca01a"
+      },
+      {
+        "stage": 1,
+        "path": "klippy/extras/fan.py",
+        "expected": "2bcc512d7f6944d7ca7cefaae8321080e6d17544",
+        "actual": "2bcc512d7f6944d7ca7cefaae8321080e6d17544"
+      },
+      {
+        "stage": 1,
+        "path": "klippy/extras/temperature_fan.py",
+        "expected": "a9aa4d0bab52ec94c52e5042e1c858e83179ab35",
+        "actual": "a9aa4d0bab52ec94c52e5042e1c858e83179ab35"
+      },
+      {
+        "stage": 1,
+        "path": "src/adccmds.c",
+        "expected": "97af9268162278c7e32336dcc19e5e819023c6e4",
+        "actual": "97af9268162278c7e32336dcc19e5e819023c6e4"
+      },
+      {
+        "stage": 1,
+        "path": "src/pwmcmds.c",
+        "expected": "d214a95a71a2f4dfadf0ecb580da4587a1b5b7f6",
+        "actual": "d214a95a71a2f4dfadf0ecb580da4587a1b5b7f6"
+      },
+      {
+        "stage": 1,
+        "path": "src/gpiocmds.c",
+        "expected": "42c9f37125662bd6d2ced7282b567ebccfdc0a6f",
+        "actual": "42c9f37125662bd6d2ced7282b567ebccfdc0a6f"
+      },
+      {
+        "stage": 1,
+        "path": "klippy/extras/print_stats.py",
+        "expected": "2eb7a01ea613535760c6ed28eee59b156cc89d5d",
+        "actual": "2eb7a01ea613535760c6ed28eee59b156cc89d5d"
+      },
+      {
+        "stage": 1,
+        "path": "klippy/extras/idle_timeout.py",
+        "expected": "cc31a97c9e78ae87b897c9ca250a957c1c1dc8f0",
+        "actual": "cc31a97c9e78ae87b897c9ca250a957c1c1dc8f0"
+      },
+      {
+        "stage": 1,
+        "path": "klippy/extras/temperature_sensor.py",
+        "expected": "19733731e526e464da5979db54376533151420a6",
+        "actual": "19733731e526e464da5979db54376533151420a6"
+      },
+      {
+        "stage": 1,
+        "path": "docs/API_Server.md",
+        "expected": "99a09fab651500cdb605ae526b82c1ba8676cd83",
+        "actual": "99a09fab651500cdb605ae526b82c1ba8676cd83"
+      },
+      {
+        "stage": 1,
+        "path": "docs/Status_Reference.md",
+        "expected": "85f65e9a3a3e174586f5a6877bd56174768ca489",
+        "actual": "85f65e9a3a3e174586f5a6877bd56174768ca489"
+      },
+      {
+        "stage": 1,
+        "path": "test/klippy/temperature.test",
+        "expected": "31acde325dcbb4d0f113bbf51336a74fbf55b2cd",
+        "actual": "31acde325dcbb4d0f113bbf51336a74fbf55b2cd"
+      },
+      {
+        "stage": 1,
+        "path": "test/klippy/temperature.cfg",
+        "expected": "de55698b603ad0178acffc1c9a16baf4f50fd4f6",
+        "actual": "de55698b603ad0178acffc1c9a16baf4f50fd4f6"
+      },
+      {
+        "stage": 2,
+        "path": "src/sched.c",
+        "expected": "51d159bc6e5c59f802cd8b6bc52ef77d2f7bf79a",
+        "actual": "51d159bc6e5c59f802cd8b6bc52ef77d2f7bf79a"
+      },
+      {
+        "stage": 2,
+        "path": "src/generic/timer_irq.c",
+        "expected": "0b54b0dad00b2f147a76a07f759c707e7a7dcbdc",
+        "actual": "0b54b0dad00b2f147a76a07f759c707e7a7dcbdc"
+      },
+      {
+        "stage": 2,
+        "path": "src/stm32/watchdog.c",
+        "expected": "47c6b35ce6a1f232cf1a39c9f8745f6b2b21f74f",
+        "actual": "47c6b35ce6a1f232cf1a39c9f8745f6b2b21f74f"
+      },
+      {
+        "stage": 2,
+        "path": "src/rp2040/watchdog.c",
+        "expected": "dda7aa55654b4482d2c6383c0e3ef99947d53620",
+        "actual": "dda7aa55654b4482d2c6383c0e3ef99947d53620"
+      },
+      {
+        "stage": 2,
+        "path": "src/avr/watchdog.c",
+        "expected": "61b5fc5f92c58395771186e04ca5f0548bac426c",
+        "actual": "61b5fc5f92c58395771186e04ca5f0548bac426c"
+      },
+      {
+        "stage": 2,
+        "path": "src/command.c",
+        "expected": "05780a704a7e7642c40d9a9424c525877ff2be76",
+        "actual": "05780a704a7e7642c40d9a9424c525877ff2be76"
+      },
+      {
+        "stage": 2,
+        "path": "src/basecmd.c",
+        "expected": "d6d6e846503737d8cfe11a9cdd9c5d9b320b0c37",
+        "actual": "d6d6e846503737d8cfe11a9cdd9c5d9b320b0c37"
+      },
+      {
+        "stage": 2,
+        "path": "klippy/webhooks.py",
+        "expected": "97d17cd2b30c3caa00685919594a0b9957131973",
+        "actual": "97d17cd2b30c3caa00685919594a0b9957131973"
+      },
+      {
+        "stage": 2,
+        "path": "klippy/clocksync.py",
+        "expected": "539296417f2715240fa8c76eae6b3d4bb8efc4e8",
+        "actual": "539296417f2715240fa8c76eae6b3d4bb8efc4e8"
+      },
+      {
+        "stage": 2,
+        "path": "klippy/extras/pid_calibrate.py",
+        "expected": "96495956171aaf16276b3ab69c915a5ee66b6bb4",
+        "actual": "96495956171aaf16276b3ab69c915a5ee66b6bb4"
+      },
+      {
+        "stage": 2,
+        "path": "klippy/extras/pulse_counter.py",
+        "expected": "2f771fe06ea431ff60813925250d81f30f92ea13",
+        "actual": "2f771fe06ea431ff60813925250d81f30f92ea13"
+      },
+      {
+        "stage": 2,
+        "path": "klippy/extras/adc_temperature.py",
+        "expected": "9661e84ef4700535be9188b8852cc4cfb25a0d0f",
+        "actual": "9661e84ef4700535be9188b8852cc4cfb25a0d0f"
+      },
+      {
+        "stage": 2,
+        "path": "klippy/extras/heaters.py",
+        "expected": "f8ed904ccb63675b54027d39c3ad0599da328f8b",
+        "actual": "f8ed904ccb63675b54027d39c3ad0599da328f8b"
+      },
+      {
+        "stage": 2,
+        "path": "klippy/extras/verify_heater.py",
+        "expected": "6726e479f8b501eb0340293a77057b869afaa0f8",
+        "actual": "6726e479f8b501eb0340293a77057b869afaa0f8"
+      },
+      {
+        "stage": 2,
+        "path": "test/klippy/temperature.test",
+        "expected": "31acde325dcbb4d0f113bbf51336a74fbf55b2cd",
+        "actual": "31acde325dcbb4d0f113bbf51336a74fbf55b2cd"
+      },
+      {
+        "stage": 3,
+        "path": "klippy/extras/heater_fan.py",
+        "expected": "3630366e915f13948d9335de1ac5c173a0466671",
+        "actual": "3630366e915f13948d9335de1ac5c173a0466671"
+      },
+      {
+        "stage": 3,
+        "path": "klippy/extras/controller_fan.py",
+        "expected": "b1286b59712aebcad533233771b80c8209235492",
+        "actual": "b1286b59712aebcad533233771b80c8209235492"
+      },
+      {
+        "stage": 3,
+        "path": "klippy/extras/fan.py",
+        "expected": "2bcc512d7f6944d7ca7cefaae8321080e6d17544",
+        "actual": "2bcc512d7f6944d7ca7cefaae8321080e6d17544"
+      },
+      {
+        "stage": 3,
+        "path": "klippy/extras/temperature_host.py",
+        "expected": "83b2a54ace25b8f23e2a4dc46c93e4268011811c",
+        "actual": "83b2a54ace25b8f23e2a4dc46c93e4268011811c"
+      },
+      {
+        "stage": 3,
+        "path": "klippy/extras/output_pin.py",
+        "expected": "58a7302caea364ae823479dd06fecd73711c7d1f",
+        "actual": "58a7302caea364ae823479dd06fecd73711c7d1f"
+      },
+      {
+        "stage": 3,
+        "path": "klippy/extras/temperature_mcu.py",
+        "expected": "686deea24a3b2d06fed7779fa44948b05751bad8",
+        "actual": "686deea24a3b2d06fed7779fa44948b05751bad8"
+      },
+      {
+        "stage": 3,
+        "path": "klippy/extras/query_adc.py",
+        "expected": "55e509a0f7a97c082597004f9263ad4d248e50f5",
+        "actual": "55e509a0f7a97c082597004f9263ad4d248e50f5"
+      },
+      {
+        "stage": 3,
+        "path": "klippy/extras/temperature_fan.py",
+        "expected": "a9aa4d0bab52ec94c52e5042e1c858e83179ab35",
+        "actual": "a9aa4d0bab52ec94c52e5042e1c858e83179ab35"
+      },
+      {
+        "stage": 3,
+        "path": "docs/Config_checks.md",
+        "expected": "ba4a5015fd3efd33801ec5fd7c7265938e5dd37d",
+        "actual": "ba4a5015fd3efd33801ec5fd7c7265938e5dd37d"
+      }
+    ],
+    "limitation": "Tree blob identity only; not full line-range or semantic proof. Attempt to reread all unique files in one tool batch exceeded call limit; no full line validation claimed."
+  },
+  "sources": [
+    {
+      "path": "klippy/mcu.py",
+      "blob": "34551925a379edd0a5d4eb2ec8d466f44aaee7f2",
+      "lines": "560-660",
+      "observation": "ADC state begins with zero pair; legacy single-value and newer batched response paths reconstruct sample times from next clock and report interval. Host configuration bounds aggregate to 16-bit range. Independent receiver should validate record count, complete sample width, nonempty batches and explicit first-valid observation; received data is not automatically valid physical data."
+    },
+    {
+      "path": "klippy/extras/bulk_sensor.py",
+      "blob": "651e14aa72dbd31d0b141643b585a9b45d137295",
+      "lines": "118-299",
+      "observation": "Thread-protected queue, batch drain, sequence and overflow counters, timestamp regression. Session start clears stale queue. Queue count and clock reconstruction require explicit independent capacity, ordering and uncertainty policies."
+    },
+    {
+      "path": "src/sensor_bulk.c",
+      "blob": "9b5c782c5c93522c6784c7a0932d20e82a007f56",
+      "lines": "12-38",
+      "observation": "MCU reports sequence, buffered count and possible-overflow count separately; resets counters and pending sample count at session reset."
+    },
+    {
+      "path": "docs/Protocol.md",
+      "blob": "ce5719e19f12772de8f575e8edd222f6ef92ff3a",
+      "lines": "307-350",
+      "observation": "Host-to-MCU command delivery is sequenced with retries and ACKs; MCU-to-host responses may be lost and are not automatically retransmitted. Response sequence field is not a telemetry sequence counter."
+    },
+    {
+      "path": "docs/Debugging.md",
+      "blob": "b400d6e95f4cc578c1322091f5472cd483f79aab",
+      "lines": "5-23",
+      "observation": "Upstream regression harness requires generated platform dictionaries. Not executed: no upstream toolchain or dictionaries installed; independent research model does not substitute for native tests."
+    }
+  ],
+  "closure": "Selected public-source research closed. No further generic Klipper search justified; actual telemetry/target testing separate."
+}
