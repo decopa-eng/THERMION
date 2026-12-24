@@ -332,3 +332,8 @@ Stage 93 CI follow-up: free standard runner run 51559912176, job 159352286535, v
 
 ## Stage 95 — Ajan 00
 04.x selected full stack fill, aligned high pointer, 16-byte name bound, priority/list ownership, optional handle publication before ready admission, first-task ready lists and selected strict higher-priority yield. Ten new connector static groups PASS. Stage 94 replay tool now registered in existing free runner workflow together with Stage 95 groups; runner receipt pending. No measured runtime/resource savings, target execution or physical P0 closure. See research/task-initialization-admission.md.
+
+Stage 95 CI follow-up: initial run 51569021569 failed on checker branch operand. Corrected run 51569198524, job 159383415497, exact commit 4cc8936156100f9af4cc9f28cbd711c75b37073f succeeded; 6,932 counted groups/cases (501 static, 6,425 synthetic/abstract, 6 arithmetic). See research/agent00-stage95-ci-result.json.
+
+## Stage 96 — Ajan 00
+Selected RISC-V port initial context, alignment, four equal TLS symbol addresses, 160-byte frame reservation and 144-byte zero region. Five new connector static groups PASS; CI pending. No target SDK ABI equivalence, measured savings, or P0 closure. See research/task-context-tls-boundary.md.

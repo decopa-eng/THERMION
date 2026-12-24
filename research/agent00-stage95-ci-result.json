@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "agent": "00",
+  "stages": [
+    94,
+    95
+  ],
+  "failed_run": {
+    "id": 51569021569,
+    "job": 159382814135,
+    "commit": "9660c52384792f5bb559e545a61adb3fc846b65c",
+    "reason": "incorrect compressed branch source register in checker"
+  },
+  "verified_commit": "4cc8936156100f9af4cc9f28cbd711c75b37073f",
+  "run_id": 51569198524,
+  "job_id": 159383415497,
+  "conclusion": "success",
+  "creation_rollback": {
+    "passed": 9,
+    "total": 9
+  },
+  "initialization_admission": {
+    "passed": 10,
+    "total": 10
+  },
+  "abstract_creation_reclamation": {
+    "passed": 16,
+    "total": 16
+  },
+  "cumulative": {
+    "static": 501,
+    "synthetic_abstract": 6425,
+    "arithmetic": 6,
+    "total": 6932
+  },
+  "scope": "Static and abstract only, no runtime or physical acceptance"
+}

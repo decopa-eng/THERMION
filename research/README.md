@@ -152,3 +152,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 93 — Task termination and reclamation](task-termination-reclaim.md), [evidence](task-termination-reclaim-evidence.json): selected task disposal, ownership and watermark callers.
 - [Stage 94 — Dynamic task creation and rollback](task-creation-rollback-ownership.md): selected stack/TCB allocations, second-failure release, ready admission and conditional site arithmetic; connector verification, CI pending.
 - [Stage 95 — Task initialization and admission](task-initialization-admission.md): stack fill/alignment, name and priority bounds, handle publication and ready-list admission; Stage 94/95 replay registered, CI pending.
+- [Stage 96 — RISC-V context and TLS boundary](task-context-tls-boundary.md): selected alignment, TLS extent candidates, frame reservation, Stage 95 CI correction and new replay.

@@ -97,5 +97,16 @@ def main():
         count+=1
     print(f"PASS {count}/{count} abstract creation reclamation cases")
 
+    context = {
+      "alignment": imm(0x420e63c6,7,15,10,15),
+      "tls_symbols": len({(rd(p)&0xfffff000)+sx(rd(q)>>20,12) for p,q in ((0x420e63f0,0x420e63fc),(0x420e63f4,0x420e63f8),(0x420e6406,0x420e640a),(0x420e640e,0x420e6416))})==1,
+      "tls_routines": pair(0x420e6430)==0x40000358 and pair(0x420e6442)==0x40000354,
+      "frame": imm(0x420e644a,0,10,8,-156) and imm(0x420e644e,0,12,0,144) and pair(0x420e6454)==0x40000354 and imm(0x420e645c,0,9,8,-160),
+      "initial_fields": cw(0x420e6460,True,8,9,16) and imm(0x420e6466,0,15,3,0) and mem(0x420e646a,True,2,21,9,0) and mem(0x420e646e,True,2,20,9,40) and cw(0x420e6472,True,15,9,12),
+    }
+    for key,passed in context.items():
+        assert passed,key
+    print(f"PASS {len(context)}/{len(context)} initial context groups")
+
 if __name__=="__main__":
     main()
