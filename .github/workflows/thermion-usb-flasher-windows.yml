@@ -68,7 +68,8 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path release | Out-Null
           Copy-Item dist/THERMION_USB_Flasher.exe release/
-          Copy-Item README.md release/README.txt
+          Copy-Item README.md release/README_EN.txt
+          Copy-Item README_TR.md release/README_TR.txt
           Copy-Item LICENSE release/
           Compress-Archive -Path release/* -DestinationPath THERMION_USB_Flasher_Windows_x64.zip -Force
           Get-FileHash THERMION_USB_Flasher_Windows_x64.zip -Algorithm SHA256 |
