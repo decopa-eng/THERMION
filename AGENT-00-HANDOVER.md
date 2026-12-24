@@ -214,3 +214,5 @@ Primary analyst catalogue: 68 reports, 12 domains, 276 canonical editorial ident
 
 ## Stage 71 — Ajan 00
 Selected record producer one direct incoming transfer; type and optional string bounds, equality-to-eight guard, ring-like insertion using head candidate plus depth, 608 B span and control words contained in verified BSS. Adjacent state helper has one direct incoming transfer, no demonstrated consumer/clear. No actual lost events, complete consumer, hardware state or P0 proof. New host checker added; result separate. No implementation/deployment.
+
+Stage 71 CI follow-up: free standard runner run 51521229598, job 159225286904, verified commit 9d29cfcdecb57ee1cddb62caa72a16ce4f19f339, completed success. 11 new static groups and all prior regressions PASS (5413 counted groups/cases; 185 static, 5222 synthetic/abstract, 6 arithmetic). Consumer unresolved; do not repeat bounded negative scans without a new hypothesis. Next prioritize independently reviewable remaining application behavior and acceptance gaps. Physical P0 OPEN.
