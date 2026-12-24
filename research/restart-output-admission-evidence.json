@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "stage": 88,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Selected local operand and transfer reread, bounded direct caller inventory, cross-link to prior NVS, GPIO and readiness evidence.",
+  "restart": {
+    "address": "0x3fc9dd40",
+    "getter": "0x4200a29c",
+    "read": "0x4200a2a4",
+    "setter": "0x4200a3ce",
+    "mask": 112,
+    "mask_branch": "0x4200a3d2",
+    "literal": "0x4200a3dc",
+    "store": "0x4200a3de",
+    "callers": [
+      "0x42009288",
+      "0x42009310",
+      "0x420101d0",
+      "0x420101e4"
+    ]
+  },
+  "app": {
+    "bridge": "0x4200918a",
+    "guard_reads": [
+      "0x42009196",
+      "0x420091a4",
+      "0x420091b6"
+    ],
+    "guard_branches": [
+      "0x4200919e",
+      "0x420091ac",
+      "0x420091be"
+    ],
+    "enable_call": "0x420091c6",
+    "enable_branch": "0x420091cc",
+    "zero": "0x420091e2",
+    "pin": "0x420091e4",
+    "intent_store": "0x420091e6",
+    "intent_address": "0x3fc9dcd0",
+    "level_call": "0x420091ea",
+    "level_wrapper": "0x4200b624",
+    "driver": "0x42047918",
+    "post_read": "0x420091ee",
+    "compare": "0x420091f2",
+    "change_literal": "0x420091f6",
+    "change_store": "0x420091f8",
+    "time_call": "0x42009200",
+    "divide_call": "0x4200920e",
+    "time_store": "0x4200921a",
+    "time_address": "0x3fc9dcf0",
+    "restart_gate": "0x42009288",
+    "restart_branch": "0x4200928c",
+    "ready_call": "0x4200928e",
+    "ready_branch": "0x42009292",
+    "ack_store": "0x4200929e",
+    "latch_gate": "0x42009310",
+    "latch_branch": "0x42009314"
+  },
+  "status": {
+    "available_read": "0x420101c6",
+    "available_branch": "0x420101ce",
+    "restart_call": "0x420101d0",
+    "restart_branch": "0x420101d4",
+    "available_reread": "0x420101da",
+    "available_recheck": "0x420101e2",
+    "restart_recall": "0x420101e4",
+    "restart_recheck": "0x420101e8",
+    "ack_call": "0x420101ea",
+    "ack_branch": "0x420101ee",
+    "ready_call": "0x420101f0",
+    "ready_branch": "0x420101f6",
+    "labels": [
+      {
+        "name": "device_not_safe",
+        "address": "0x3c0f4980",
+        "upper": "0x420101f8",
+        "lower": "0x420101fc",
+        "offset": -1664
+      },
+      {
+        "name": "nvs_unavailable",
+        "address": "0x3c0f495c",
+        "upper": "0x4201020e",
+        "lower": "0x42010212",
+        "offset": -1700
+      },
+      {
+        "name": "restart_requested",
+        "address": "0x3c0f496c",
+        "upper": "0x42010218",
+        "lower": "0x4201021c",
+        "offset": -1684
+      }
+    ]
+  },
+  "limits": [
+    "Selected readiness helper has four logical request/mirror reads; GPIO21 intent is separate, not evidence of physical load identity or unsafe behavior.",
+    "Restart flag is not a durable write result, completed restart, thermal latch or measured availability.",
+    "Status labels are selected local branch outcomes, not full transport or all OTA admission proof.",
+    "No physical output, runtime execution or P0 closure."
+  ]
+}

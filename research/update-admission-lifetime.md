@@ -21,3 +21,5 @@ A bounded nearby-LUI/ADDI screen located the previously identified thermal notif
 **CI execution follow-up:** [run 51505079890](https://github.com/decopa-eng/THERMION/actions/runs/51505079890), job 159172745058, exact commit a5cbebef7ad66d63b288d487f77a39531a123381. Completed success; 12/12 new static admission checks and all prior regression checks passed. [CI result](agent00-stage59-ci-result.json). No physical safety acceptance.
 
 **Stage 60 follow-up:** [THM-FAULT-009–012](notification-producer-inventory.md) inventories seven notification producers and 17 direct transfers; a wider bounded address search did not resolve consumer/clear. No proof of absence or physical fault-latch closure.
+
+**Stage 88 follow-up:** [Restart and output admission](restart-output-admission.md) resolves the selected restart-coordination getter and distinct status labels, and cross-links the additional output intent to the readiness boundary. No physical off or actual restart proof.
