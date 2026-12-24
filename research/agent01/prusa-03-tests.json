@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "scope": "Synthetic display metadata and identity classification only; not a protocol parser or device control.",
+  "total": 20,
+  "passed": 20,
+  "cases": [
+    {
+      "name": "label_0",
+      "pass": true
+    },
+    {
+      "name": "label_1",
+      "pass": true
+    },
+    {
+      "name": "label_2",
+      "pass": true
+    },
+    {
+      "name": "label_3",
+      "pass": true
+    },
+    {
+      "name": "label_4",
+      "pass": true
+    },
+    {
+      "name": "invalid_label",
+      "pass": true
+    },
+    {
+      "name": "identity_0",
+      "pass": true
+    },
+    {
+      "name": "identity_1",
+      "pass": true
+    },
+    {
+      "name": "identity_2",
+      "pass": true
+    },
+    {
+      "name": "identity_3",
+      "pass": true
+    },
+    {
+      "name": "identity_4",
+      "pass": true
+    },
+    {
+      "name": "identity_5",
+      "pass": true
+    },
+    {
+      "name": "identity_6",
+      "pass": true
+    },
+    {
+      "name": "identity_7",
+      "pass": true
+    },
+    {
+      "name": "identity_8",
+      "pass": true
+    },
+    {
+      "name": "metadata_0",
+      "pass": true
+    },
+    {
+      "name": "metadata_1",
+      "pass": true
+    },
+    {
+      "name": "metadata_2",
+      "pass": true
+    },
+    {
+      "name": "metadata_3",
+      "pass": true
+    },
+    {
+      "name": "metadata_4",
+      "pass": true
+    }
+  ]
+}

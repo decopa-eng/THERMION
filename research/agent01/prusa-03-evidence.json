@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "New independent public documentation and SDK metadata study; no vendor code transfer or live connections.",
+  "inventory": [
+    {
+      "repo": "prusa3d/Prusa-Connect-SDK-Printer",
+      "ref": "1504104ec2fde39aab1f8c2ef6ed8ee75a3e9662",
+      "blobs": 57,
+      "truncated": false
+    },
+    {
+      "repo": "prusa3d/prusa-connect",
+      "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+      "blobs": 7476,
+      "truncated": false
+    }
+  ],
+  "sources": [
+    {
+      "repo": "prusa3d/Prusa-Connect-SDK-Printer",
+      "ref": "1504104ec2fde39aab1f8c2ef6ed8ee75a3e9662",
+      "path": "prusa/connect/printer/const.py",
+      "blob": "a937e824f134575337324edadb124fb38a7a3be1",
+      "lines": "27-55",
+      "observation": "Printer and job states are distinct enums; the legacy SDK model enum must not be treated as a complete modern product list."
+    },
+    {
+      "repo": "prusa3d/Prusa-Connect-SDK-Printer",
+      "ref": "1504104ec2fde39aab1f8c2ef6ed8ee75a3e9662",
+      "path": "prusa/connect/printer/models.py",
+      "blob": "a84200a528e73750c0398d8bd1dea3961f504fdb",
+      "lines": "58-67,180-200",
+      "observation": "Telemetry envelope has a state and optional caller timestamp; an envelope timestamp does not identify the acquisition time of each field."
+    },
+    {
+      "repo": "prusa3d/Prusa-Connect-SDK-Printer",
+      "ref": "1504104ec2fde39aab1f8c2ef6ed8ee75a3e9662",
+      "path": "tests/test_telemetry.py",
+      "blob": "a903965abbe6148743570647fedb25077d65374c",
+      "lines": "7-18",
+      "observation": "Tests document omitted None and explicit timestamp behavior; tests read, not executed."
+    },
+    {
+      "repo": "prusa3d/prusa-connect",
+      "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+      "path": "docs/src/content/docs/device-models.md",
+      "blob": "523016e939b47382ce9717d27428c004ec229314",
+      "lines": "14-24",
+      "observation": "Model spelling, display name and icon family are separate; unknown models may use baseline capabilities. Vocabulary content and format version are separate."
+    },
+    {
+      "repo": "prusa3d/prusa-connect",
+      "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+      "path": "docs/vocabularies/device-models.json",
+      "blob": "5ea998428d87d420f0d9e449de6c5d2be5534a1e",
+      "lines": "1-116",
+      "observation": "Generated model catalogue records distinct CORE One INDX and L INDX entries and other families. A catalogue entry alone does not prove actual device support."
+    },
+    {
+      "repo": "prusa3d/prusa-connect",
+      "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+      "path": "docs/changes/20261215-105017-xlp-model-alias.md",
+      "blob": "f015f1e80da826333319a79796d8695e1caee607",
+      "lines": "1-3",
+      "observation": "Release note identifies XLP and type ID 3.1.1 as aliases for the XL+ profile. Preserve the reported model as well as normalized family."
+    },
+    {
+      "repo": "prusa3d/prusa-connect",
+      "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+      "path": "docs/decisions/20261016-qrp-a-driver-declares-the-models-it-reaches.md",
+      "blob": "a765073377cf5d17bcfbffc067d40a9225515e57",
+      "lines": "21-98",
+      "observation": "Driver-defined model vocabulary, collision checks and baseline capability distinction; display metadata must not be mistaken for verified capabilities."
+    },
+    {
+      "repo": "prusa3d/prusa-connect",
+      "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+      "path": "docs/decisions/20261022-6df-every-printer-reports-its-tools-on-one-model.md",
+      "blob": "af4c5f75d75c90aea6f75706182a45ed4fcf50af",
+      "lines": "12-54",
+      "observation": "Historical flat tool model partially superseded; do not implement it as current contract."
+    },
+    {
+      "repo": "prusa3d/prusa-connect",
+      "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+      "path": "docs/decisions/20261023-gna-a-printers-tools-are-a-tree-of-heads-and-feeder-slots.md",
+      "blob": "7c9c4410b3f84a8038c7d81b7faacf0ccd4a6f6d",
+      "lines": "14-20,35-86",
+      "observation": "Hierarchical identity distinguishes heads from feeder slots; absent paths are unknown. Several rules subsequently amended or superseded."
+    },
+    {
+      "repo": "prusa3d/prusa-connect",
+      "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+      "path": "docs/decisions/20261024-34x-each-tool-says-whether-it-is-active.md",
+      "blob": "218529c4290d20a259453428e95d7921587c93b3",
+      "lines": "19-41,59-66",
+      "observation": "Later decision separates selected head and loaded feeder slot. Multiple active members can coexist; a loaded slot is not a selected head. Documentation is not a verified wire capture."
+    }
+  ],
+  "limitations": [
+    "Prusa-Connect-Status-Test main branch returned 404; not counted.",
+    "Earlier stage 02 write was blocked and stage 02 records are absent from main. This is a distinct documentation study; that earlier operation was not retried.",
+    "Selected architecture decisions describe a source snapshot, not installed firmware or verified device behavior. No device access, native vendor execution or physical tests."
+  ]
+}
