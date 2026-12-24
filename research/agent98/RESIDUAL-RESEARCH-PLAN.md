@@ -56,7 +56,7 @@ An actual unresolved desk question remains OPEN. Do not close it merely because 
 | RP01 | CLOSED-EVIDENCED — [coverage matrix](RP01-flow-coverage.md); underlying primary unknowns preserved |
 | RP02 | DESK-CLOSED-EXTERNAL — [GPIO lifecycle](RP02-gpio-lifecycle.md); actual board evidence open |
 | RP03 | CLOSED-EVIDENCED — [correlated uncertainty](RP03-sensor-uncertainty.md); physical calibration open |
-| RP04 | OPEN — not yet evaluated under this plan |
+| RP04 | CLOSED-EVIDENCED — [authority continuity](RP04-authority-continuity.md); runtime and physical supervision open |
 | RP05 | OPEN — not yet evaluated under this plan |
 | RP06 | OPEN — not yet evaluated under this plan |
 | RP07 | OPEN — not yet evaluated under this plan |
@@ -66,4 +66,4 @@ An actual unresolved desk question remains OPEN. Do not close it merely because 
 | RP11 | OPEN — not yet evaluated under this plan |
 | RP12 | OPEN — not yet evaluated under this plan |
 
-**Residual research plan:** 3/12 (25%) desk dispositions. RP01–RP03 complete within stated desk scope. Physical/primary-analysis dependencies remain open. Next: RP04. Previous completed evidence remains valid. Firmware development remains deferred by owner instruction until the research phase is reviewed and completed. Independent Clean-Room Firmware mandatory.
+**Residual research plan:** 4/12 (33.33%) desk dispositions. RP01–RP04 complete within stated desk scope. Physical/primary-analysis dependencies remain open. Next: RP05. Previous completed evidence remains valid. Firmware development remains deferred by owner instruction until the research phase is reviewed and completed. Independent Clean-Room Firmware mandatory.
