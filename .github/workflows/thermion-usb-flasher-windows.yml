@@ -47,7 +47,7 @@ jobs:
       - name: Build standalone Windows executable
         working-directory: tools/thermion_usb_flasher
         shell: pwsh
-        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name THERMION_USB_Flasher --collect-all PySide6 --collect-all esptool --collect-all esp_pylib --collect-all serial --collect-all reedsolo --collect-all rich_click --collect-all rich --collect-all cryptography --hidden-import yaml --hidden-import intelhex thermion_flasher.py
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name THERMION_USB_Flasher --collect-all esptool --collect-all esp_pylib --collect-all serial --collect-all reedsolo --collect-all rich_click --collect-all rich --collect-all cryptography --hidden-import yaml --hidden-import intelhex thermion_flasher.py
 
       - name: Smoke-test packaged executable
         working-directory: tools/thermion_usb_flasher
