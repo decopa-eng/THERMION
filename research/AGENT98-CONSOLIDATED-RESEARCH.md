@@ -125,15 +125,16 @@ Required measures: final image/partition bytes; static and peak internal RAM by 
 Diagnostic builds and production timing builds must be reported separately. Static Kconfig defaults, theoretical memory envelopes and source-level candidates are not measured THERMION results.
 
 ## 6. Source inventory and traceability
-- Indexed Agent 98 Markdown entries: 50.
-- Unique stage numbers discovered: 50.
-- Stage numbers not represented by an indexed report: 2.
+- Indexed Agent 98 Markdown entries: 51.
+- Unique stage numbers discovered: 51.
+- Stage numbers not represented by an indexed report: none.
 - Original reports and their paired JSON evidence remain in `research/`; this master does not overwrite or delete them.
 - Detailed source hashes and code-level citations remain in each source report's evidence manifest.
 - The canonical backlog is [research/open-issues.md](open-issues.md).
 
 ## 7. Original report links
 - Stage 01: [`agent98-optimization-research-01.md`](agent98-optimization-research-01.md)
+- Stage 02: [`agent98-wifi-memory-power-contracts-02.md`](agent98-wifi-memory-power-contracts-02.md)
 - Stage 03: [`agent98-cpu-flash-profiling-deep-dive-03.md`](agent98-cpu-flash-profiling-deep-dive-03.md)
 - Stage 04: [`agent98-esp32c3-soft-float-rom-proof-04.md`](agent98-esp32c3-soft-float-rom-proof-04.md)
 - Stage 05: [`agent98-esp32c3-64bit-division-cost-05.md`](agent98-esp32c3-64bit-division-cost-05.md)
