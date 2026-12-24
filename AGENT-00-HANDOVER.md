@@ -70,3 +70,6 @@ Two-family direct task creation inventory: 22 sites each, known literal stack re
 
 ## Stage 33 — Ajan 00
 04.x two selected MQTT init configurations: Bambu-associated stack/input/output 3072/4096/512 B, outbox limit 0; cloud-associated 4096/3072/1024 B, outbox 8192; both task priority 11. Dynamic create site remains record-driven. SDK allocation and failure/normal selected destroy path traced. No peak heap, TLS/Wi-Fi buffer sizing or actual reclaim measurement; P0 open. See research/mqtt-memory-lifecycle.md and JSON. Status-only chat.
+
+## Stage 34 — Ajan 00
+Six images: selected Wi-Fi init 10 static RX, 32 dynamic RX, 16 static TX, 0 dynamic TX, BA window 6; twenty shared fields traced. 04.x outbox 40-byte metadata plus separate payload request, selected nominal 30000-ms expiry and cleanup. Not measured heap or inbound freshness; TLS and active connected PS unresolved. See research/wifi-outbox-resource.md and JSON. P0 open, status-only chat.

@@ -1,0 +1,1079 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Six pinned primary BIN rereads; magic-anchor search and local mixed-width stack-store constant propagation; selected 04.x wrapper and consumer checks; bounded MQTT outbox operands and direct-call screening; pinned public SDK comparison. No runtime.",
+  "sdk": {
+    "refs": [
+      "v5.1.4",
+      "v5.3.3"
+    ],
+    "wifi_header": "components/esp_wifi/include/esp_wifi.h",
+    "wifi_kconfig": "components/esp_wifi/Kconfig",
+    "mqtt_submodule": "cac1552e62b0474c162547b7cce345d7cd1aecfe",
+    "mqtt_source": "mqtt_client.c",
+    "mqtt_outbox": "lib/mqtt_outbox.c",
+    "mqtt_defaults": "lib/include/mqtt_config.h",
+    "mqtt_clock": "lib/platform_esp32_idf.c",
+    "heap_header": "components/heap/include/esp_heap_caps.h"
+  },
+  "wifi": {
+    "magic": "0x1f2f3f4f",
+    "images": [
+      {
+        "version": "1.0.1",
+        "blob": "1aa0d3695f1dad183c419ae0d4caf741839779de",
+        "magic_lui": "0x42008b60",
+        "config_sp_offset": 8,
+        "magic_offset": 208,
+        "magic_store": "0x42008b68",
+        "init_call": "0x42008b6c",
+        "init_target": "0x42047a44",
+        "fields": [
+          {
+            "name": "static_rx_buf_num",
+            "offset": 120,
+            "value": 10,
+            "site": "0x42008b1c",
+            "width": 4
+          },
+          {
+            "name": "dynamic_rx_buf_num",
+            "offset": 124,
+            "value": 32,
+            "site": "0x42008b22",
+            "width": 4
+          },
+          {
+            "name": "tx_buf_type",
+            "offset": 128,
+            "value": 0,
+            "site": "0x42008b24",
+            "width": 4
+          },
+          {
+            "name": "static_tx_buf_num",
+            "offset": 132,
+            "value": 16,
+            "site": "0x42008b28",
+            "width": 4
+          },
+          {
+            "name": "dynamic_tx_buf_num",
+            "offset": 136,
+            "value": 0,
+            "site": "0x42008b2a",
+            "width": 4
+          },
+          {
+            "name": "rx_mgmt_buf_type",
+            "offset": 140,
+            "value": 0,
+            "site": "0x42008b2c",
+            "width": 4
+          },
+          {
+            "name": "rx_mgmt_buf_num",
+            "offset": 144,
+            "value": 5,
+            "site": "0x42008b30",
+            "width": 4
+          },
+          {
+            "name": "cache_tx_buf_num",
+            "offset": 148,
+            "value": 0,
+            "site": "0x42008b32",
+            "width": 4
+          },
+          {
+            "name": "csi_enable",
+            "offset": 152,
+            "value": 0,
+            "site": "0x42008b34",
+            "width": 4
+          },
+          {
+            "name": "ampdu_rx_enable",
+            "offset": 156,
+            "value": 1,
+            "site": "0x42008b38",
+            "width": 4
+          },
+          {
+            "name": "ampdu_tx_enable",
+            "offset": 160,
+            "value": 1,
+            "site": "0x42008b3a",
+            "width": 4
+          },
+          {
+            "name": "amsdu_tx_enable",
+            "offset": 164,
+            "value": 0,
+            "site": "0x42008b3c",
+            "width": 4
+          },
+          {
+            "name": "nvs_enable",
+            "offset": 168,
+            "value": 0,
+            "site": "0x42008b3e",
+            "width": 4
+          },
+          {
+            "name": "nano_enable",
+            "offset": 172,
+            "value": 0,
+            "site": "0x42008b40",
+            "width": 4
+          },
+          {
+            "name": "rx_ba_win",
+            "offset": 176,
+            "value": 6,
+            "site": "0x42008b44",
+            "width": 4
+          },
+          {
+            "name": "wifi_task_core_id",
+            "offset": 180,
+            "value": 0,
+            "site": "0x42008b46",
+            "width": 4
+          },
+          {
+            "name": "beacon_max_len",
+            "offset": 184,
+            "value": 752,
+            "site": "0x42008b4c",
+            "width": 4
+          },
+          {
+            "name": "mgmt_sbuf_num",
+            "offset": 188,
+            "value": 32,
+            "site": "0x42008b4e",
+            "width": 4
+          },
+          {
+            "name": "sta_disconnected_pm",
+            "offset": 200,
+            "value": 1,
+            "site": "0x42008b58",
+            "width": 1
+          },
+          {
+            "name": "espnow_max_encrypt_num",
+            "offset": 204,
+            "value": 7,
+            "site": "0x42008b5e",
+            "width": 4
+          }
+        ],
+        "feature_caps": {
+          "low": 1,
+          "high": 0,
+          "low_store": "0x42008b54",
+          "high_store": "0x42008b56"
+        },
+        "extra": []
+      },
+      {
+        "version": "1.0.2",
+        "blob": "fec40a7036563b4271f36333750a12d5d87a779e",
+        "magic_lui": "0x42008b60",
+        "config_sp_offset": 8,
+        "magic_offset": 208,
+        "magic_store": "0x42008b68",
+        "init_call": "0x42008b6c",
+        "init_target": "0x4204797e",
+        "fields": [
+          {
+            "name": "static_rx_buf_num",
+            "offset": 120,
+            "value": 10,
+            "site": "0x42008b1c",
+            "width": 4
+          },
+          {
+            "name": "dynamic_rx_buf_num",
+            "offset": 124,
+            "value": 32,
+            "site": "0x42008b22",
+            "width": 4
+          },
+          {
+            "name": "tx_buf_type",
+            "offset": 128,
+            "value": 0,
+            "site": "0x42008b24",
+            "width": 4
+          },
+          {
+            "name": "static_tx_buf_num",
+            "offset": 132,
+            "value": 16,
+            "site": "0x42008b28",
+            "width": 4
+          },
+          {
+            "name": "dynamic_tx_buf_num",
+            "offset": 136,
+            "value": 0,
+            "site": "0x42008b2a",
+            "width": 4
+          },
+          {
+            "name": "rx_mgmt_buf_type",
+            "offset": 140,
+            "value": 0,
+            "site": "0x42008b2c",
+            "width": 4
+          },
+          {
+            "name": "rx_mgmt_buf_num",
+            "offset": 144,
+            "value": 5,
+            "site": "0x42008b30",
+            "width": 4
+          },
+          {
+            "name": "cache_tx_buf_num",
+            "offset": 148,
+            "value": 0,
+            "site": "0x42008b32",
+            "width": 4
+          },
+          {
+            "name": "csi_enable",
+            "offset": 152,
+            "value": 0,
+            "site": "0x42008b34",
+            "width": 4
+          },
+          {
+            "name": "ampdu_rx_enable",
+            "offset": 156,
+            "value": 1,
+            "site": "0x42008b38",
+            "width": 4
+          },
+          {
+            "name": "ampdu_tx_enable",
+            "offset": 160,
+            "value": 1,
+            "site": "0x42008b3a",
+            "width": 4
+          },
+          {
+            "name": "amsdu_tx_enable",
+            "offset": 164,
+            "value": 0,
+            "site": "0x42008b3c",
+            "width": 4
+          },
+          {
+            "name": "nvs_enable",
+            "offset": 168,
+            "value": 0,
+            "site": "0x42008b3e",
+            "width": 4
+          },
+          {
+            "name": "nano_enable",
+            "offset": 172,
+            "value": 0,
+            "site": "0x42008b40",
+            "width": 4
+          },
+          {
+            "name": "rx_ba_win",
+            "offset": 176,
+            "value": 6,
+            "site": "0x42008b44",
+            "width": 4
+          },
+          {
+            "name": "wifi_task_core_id",
+            "offset": 180,
+            "value": 0,
+            "site": "0x42008b46",
+            "width": 4
+          },
+          {
+            "name": "beacon_max_len",
+            "offset": 184,
+            "value": 752,
+            "site": "0x42008b4c",
+            "width": 4
+          },
+          {
+            "name": "mgmt_sbuf_num",
+            "offset": 188,
+            "value": 32,
+            "site": "0x42008b4e",
+            "width": 4
+          },
+          {
+            "name": "sta_disconnected_pm",
+            "offset": 200,
+            "value": 1,
+            "site": "0x42008b58",
+            "width": 1
+          },
+          {
+            "name": "espnow_max_encrypt_num",
+            "offset": 204,
+            "value": 7,
+            "site": "0x42008b5e",
+            "width": 4
+          }
+        ],
+        "feature_caps": {
+          "low": 1,
+          "high": 0,
+          "low_store": "0x42008b54",
+          "high_store": "0x42008b56"
+        },
+        "extra": []
+      },
+      {
+        "version": "1.0.3",
+        "blob": "7ecca878477126bdd4df0bdb240928211c3ef189",
+        "magic_lui": "0x42009822",
+        "config_sp_offset": 8,
+        "magic_offset": 208,
+        "magic_store": "0x4200982a",
+        "init_call": "0x4200982e",
+        "init_target": "0x4204aab0",
+        "fields": [
+          {
+            "name": "static_rx_buf_num",
+            "offset": 120,
+            "value": 10,
+            "site": "0x420097de",
+            "width": 4
+          },
+          {
+            "name": "dynamic_rx_buf_num",
+            "offset": 124,
+            "value": 32,
+            "site": "0x420097e4",
+            "width": 4
+          },
+          {
+            "name": "tx_buf_type",
+            "offset": 128,
+            "value": 0,
+            "site": "0x420097e6",
+            "width": 4
+          },
+          {
+            "name": "static_tx_buf_num",
+            "offset": 132,
+            "value": 16,
+            "site": "0x420097ea",
+            "width": 4
+          },
+          {
+            "name": "dynamic_tx_buf_num",
+            "offset": 136,
+            "value": 0,
+            "site": "0x420097ec",
+            "width": 4
+          },
+          {
+            "name": "rx_mgmt_buf_type",
+            "offset": 140,
+            "value": 0,
+            "site": "0x420097ee",
+            "width": 4
+          },
+          {
+            "name": "rx_mgmt_buf_num",
+            "offset": 144,
+            "value": 5,
+            "site": "0x420097f2",
+            "width": 4
+          },
+          {
+            "name": "cache_tx_buf_num",
+            "offset": 148,
+            "value": 0,
+            "site": "0x420097f4",
+            "width": 4
+          },
+          {
+            "name": "csi_enable",
+            "offset": 152,
+            "value": 0,
+            "site": "0x420097f6",
+            "width": 4
+          },
+          {
+            "name": "ampdu_rx_enable",
+            "offset": 156,
+            "value": 1,
+            "site": "0x420097fa",
+            "width": 4
+          },
+          {
+            "name": "ampdu_tx_enable",
+            "offset": 160,
+            "value": 1,
+            "site": "0x420097fc",
+            "width": 4
+          },
+          {
+            "name": "amsdu_tx_enable",
+            "offset": 164,
+            "value": 0,
+            "site": "0x420097fe",
+            "width": 4
+          },
+          {
+            "name": "nvs_enable",
+            "offset": 168,
+            "value": 0,
+            "site": "0x42009800",
+            "width": 4
+          },
+          {
+            "name": "nano_enable",
+            "offset": 172,
+            "value": 0,
+            "site": "0x42009802",
+            "width": 4
+          },
+          {
+            "name": "rx_ba_win",
+            "offset": 176,
+            "value": 6,
+            "site": "0x42009806",
+            "width": 4
+          },
+          {
+            "name": "wifi_task_core_id",
+            "offset": 180,
+            "value": 0,
+            "site": "0x42009808",
+            "width": 4
+          },
+          {
+            "name": "beacon_max_len",
+            "offset": 184,
+            "value": 752,
+            "site": "0x4200980e",
+            "width": 4
+          },
+          {
+            "name": "mgmt_sbuf_num",
+            "offset": 188,
+            "value": 32,
+            "site": "0x42009810",
+            "width": 4
+          },
+          {
+            "name": "sta_disconnected_pm",
+            "offset": 200,
+            "value": 1,
+            "site": "0x4200981a",
+            "width": 1
+          },
+          {
+            "name": "espnow_max_encrypt_num",
+            "offset": 204,
+            "value": 7,
+            "site": "0x42009820",
+            "width": 4
+          }
+        ],
+        "feature_caps": {
+          "low": 1,
+          "high": 0,
+          "low_store": "0x42009816",
+          "high_store": "0x42009818"
+        },
+        "extra": []
+      },
+      {
+        "version": "1.0.4",
+        "blob": "1e4afa90264f64227feebbdbf78a55e99cbde610",
+        "magic_lui": "0x420098aa",
+        "config_sp_offset": 8,
+        "magic_offset": 208,
+        "magic_store": "0x420098b2",
+        "init_call": "0x420098b6",
+        "init_target": "0x4204c708",
+        "fields": [
+          {
+            "name": "static_rx_buf_num",
+            "offset": 120,
+            "value": 10,
+            "site": "0x42009866",
+            "width": 4
+          },
+          {
+            "name": "dynamic_rx_buf_num",
+            "offset": 124,
+            "value": 32,
+            "site": "0x4200986c",
+            "width": 4
+          },
+          {
+            "name": "tx_buf_type",
+            "offset": 128,
+            "value": 0,
+            "site": "0x4200986e",
+            "width": 4
+          },
+          {
+            "name": "static_tx_buf_num",
+            "offset": 132,
+            "value": 16,
+            "site": "0x42009872",
+            "width": 4
+          },
+          {
+            "name": "dynamic_tx_buf_num",
+            "offset": 136,
+            "value": 0,
+            "site": "0x42009874",
+            "width": 4
+          },
+          {
+            "name": "rx_mgmt_buf_type",
+            "offset": 140,
+            "value": 0,
+            "site": "0x42009876",
+            "width": 4
+          },
+          {
+            "name": "rx_mgmt_buf_num",
+            "offset": 144,
+            "value": 5,
+            "site": "0x4200987a",
+            "width": 4
+          },
+          {
+            "name": "cache_tx_buf_num",
+            "offset": 148,
+            "value": 0,
+            "site": "0x4200987c",
+            "width": 4
+          },
+          {
+            "name": "csi_enable",
+            "offset": 152,
+            "value": 0,
+            "site": "0x4200987e",
+            "width": 4
+          },
+          {
+            "name": "ampdu_rx_enable",
+            "offset": 156,
+            "value": 1,
+            "site": "0x42009882",
+            "width": 4
+          },
+          {
+            "name": "ampdu_tx_enable",
+            "offset": 160,
+            "value": 1,
+            "site": "0x42009884",
+            "width": 4
+          },
+          {
+            "name": "amsdu_tx_enable",
+            "offset": 164,
+            "value": 0,
+            "site": "0x42009886",
+            "width": 4
+          },
+          {
+            "name": "nvs_enable",
+            "offset": 168,
+            "value": 0,
+            "site": "0x42009888",
+            "width": 4
+          },
+          {
+            "name": "nano_enable",
+            "offset": 172,
+            "value": 0,
+            "site": "0x4200988a",
+            "width": 4
+          },
+          {
+            "name": "rx_ba_win",
+            "offset": 176,
+            "value": 6,
+            "site": "0x4200988e",
+            "width": 4
+          },
+          {
+            "name": "wifi_task_core_id",
+            "offset": 180,
+            "value": 0,
+            "site": "0x42009890",
+            "width": 4
+          },
+          {
+            "name": "beacon_max_len",
+            "offset": 184,
+            "value": 752,
+            "site": "0x42009896",
+            "width": 4
+          },
+          {
+            "name": "mgmt_sbuf_num",
+            "offset": 188,
+            "value": 32,
+            "site": "0x42009898",
+            "width": 4
+          },
+          {
+            "name": "sta_disconnected_pm",
+            "offset": 200,
+            "value": 1,
+            "site": "0x420098a2",
+            "width": 1
+          },
+          {
+            "name": "espnow_max_encrypt_num",
+            "offset": 204,
+            "value": 7,
+            "site": "0x420098a8",
+            "width": 4
+          }
+        ],
+        "feature_caps": {
+          "low": 1,
+          "high": 0,
+          "low_store": "0x4200989e",
+          "high_store": "0x420098a0"
+        },
+        "extra": []
+      },
+      {
+        "version": "1.0.5",
+        "blob": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+        "magic_lui": "0x420098aa",
+        "config_sp_offset": 8,
+        "magic_offset": 208,
+        "magic_store": "0x420098b2",
+        "init_call": "0x420098b6",
+        "init_target": "0x4204c3f0",
+        "fields": [
+          {
+            "name": "static_rx_buf_num",
+            "offset": 120,
+            "value": 10,
+            "site": "0x42009866",
+            "width": 4
+          },
+          {
+            "name": "dynamic_rx_buf_num",
+            "offset": 124,
+            "value": 32,
+            "site": "0x4200986c",
+            "width": 4
+          },
+          {
+            "name": "tx_buf_type",
+            "offset": 128,
+            "value": 0,
+            "site": "0x4200986e",
+            "width": 4
+          },
+          {
+            "name": "static_tx_buf_num",
+            "offset": 132,
+            "value": 16,
+            "site": "0x42009872",
+            "width": 4
+          },
+          {
+            "name": "dynamic_tx_buf_num",
+            "offset": 136,
+            "value": 0,
+            "site": "0x42009874",
+            "width": 4
+          },
+          {
+            "name": "rx_mgmt_buf_type",
+            "offset": 140,
+            "value": 0,
+            "site": "0x42009876",
+            "width": 4
+          },
+          {
+            "name": "rx_mgmt_buf_num",
+            "offset": 144,
+            "value": 5,
+            "site": "0x4200987a",
+            "width": 4
+          },
+          {
+            "name": "cache_tx_buf_num",
+            "offset": 148,
+            "value": 0,
+            "site": "0x4200987c",
+            "width": 4
+          },
+          {
+            "name": "csi_enable",
+            "offset": 152,
+            "value": 0,
+            "site": "0x4200987e",
+            "width": 4
+          },
+          {
+            "name": "ampdu_rx_enable",
+            "offset": 156,
+            "value": 1,
+            "site": "0x42009882",
+            "width": 4
+          },
+          {
+            "name": "ampdu_tx_enable",
+            "offset": 160,
+            "value": 1,
+            "site": "0x42009884",
+            "width": 4
+          },
+          {
+            "name": "amsdu_tx_enable",
+            "offset": 164,
+            "value": 0,
+            "site": "0x42009886",
+            "width": 4
+          },
+          {
+            "name": "nvs_enable",
+            "offset": 168,
+            "value": 0,
+            "site": "0x42009888",
+            "width": 4
+          },
+          {
+            "name": "nano_enable",
+            "offset": 172,
+            "value": 0,
+            "site": "0x4200988a",
+            "width": 4
+          },
+          {
+            "name": "rx_ba_win",
+            "offset": 176,
+            "value": 6,
+            "site": "0x4200988e",
+            "width": 4
+          },
+          {
+            "name": "wifi_task_core_id",
+            "offset": 180,
+            "value": 0,
+            "site": "0x42009890",
+            "width": 4
+          },
+          {
+            "name": "beacon_max_len",
+            "offset": 184,
+            "value": 752,
+            "site": "0x42009896",
+            "width": 4
+          },
+          {
+            "name": "mgmt_sbuf_num",
+            "offset": 188,
+            "value": 32,
+            "site": "0x42009898",
+            "width": 4
+          },
+          {
+            "name": "sta_disconnected_pm",
+            "offset": 200,
+            "value": 1,
+            "site": "0x420098a2",
+            "width": 1
+          },
+          {
+            "name": "espnow_max_encrypt_num",
+            "offset": 204,
+            "value": 7,
+            "site": "0x420098a8",
+            "width": 4
+          }
+        ],
+        "feature_caps": {
+          "low": 1,
+          "high": 0,
+          "low_store": "0x4200989e",
+          "high_store": "0x420098a0"
+        },
+        "extra": []
+      },
+      {
+        "version": "04.00.00.02",
+        "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+        "magic_lui": "0x42018790",
+        "config_sp_offset": 0,
+        "magic_offset": 216,
+        "magic_store": "0x420187c4",
+        "init_call": "0x420187c6",
+        "init_target": "0x4206916e",
+        "fields": [
+          {
+            "name": "static_rx_buf_num",
+            "offset": 120,
+            "value": 10,
+            "site": "0x4201876e",
+            "width": 4
+          },
+          {
+            "name": "dynamic_rx_buf_num",
+            "offset": 124,
+            "value": 32,
+            "site": "0x42018794",
+            "width": 4
+          },
+          {
+            "name": "tx_buf_type",
+            "offset": 128,
+            "value": 0,
+            "site": "0x420187a8",
+            "width": 4
+          },
+          {
+            "name": "static_tx_buf_num",
+            "offset": 132,
+            "value": 16,
+            "site": "0x42018772",
+            "width": 4
+          },
+          {
+            "name": "dynamic_tx_buf_num",
+            "offset": 136,
+            "value": 0,
+            "site": "0x420187aa",
+            "width": 4
+          },
+          {
+            "name": "rx_mgmt_buf_type",
+            "offset": 140,
+            "value": 0,
+            "site": "0x420187ac",
+            "width": 4
+          },
+          {
+            "name": "rx_mgmt_buf_num",
+            "offset": 144,
+            "value": 5,
+            "site": "0x42018776",
+            "width": 4
+          },
+          {
+            "name": "cache_tx_buf_num",
+            "offset": 148,
+            "value": 0,
+            "site": "0x420187ae",
+            "width": 4
+          },
+          {
+            "name": "csi_enable",
+            "offset": 152,
+            "value": 0,
+            "site": "0x420187b0",
+            "width": 4
+          },
+          {
+            "name": "ampdu_rx_enable",
+            "offset": 156,
+            "value": 1,
+            "site": "0x42018780",
+            "width": 4
+          },
+          {
+            "name": "ampdu_tx_enable",
+            "offset": 160,
+            "value": 1,
+            "site": "0x42018782",
+            "width": 4
+          },
+          {
+            "name": "amsdu_tx_enable",
+            "offset": 164,
+            "value": 0,
+            "site": "0x420187b2",
+            "width": 4
+          },
+          {
+            "name": "nvs_enable",
+            "offset": 168,
+            "value": 0,
+            "site": "0x420187b4",
+            "width": 4
+          },
+          {
+            "name": "nano_enable",
+            "offset": 172,
+            "value": 0,
+            "site": "0x420187b6",
+            "width": 4
+          },
+          {
+            "name": "rx_ba_win",
+            "offset": 176,
+            "value": 6,
+            "site": "0x42018784",
+            "width": 4
+          },
+          {
+            "name": "wifi_task_core_id",
+            "offset": 180,
+            "value": 0,
+            "site": "0x420187b8",
+            "width": 4
+          },
+          {
+            "name": "beacon_max_len",
+            "offset": 184,
+            "value": 752,
+            "site": "0x42018796",
+            "width": 4
+          },
+          {
+            "name": "mgmt_sbuf_num",
+            "offset": 188,
+            "value": 32,
+            "site": "0x42018798",
+            "width": 4
+          },
+          {
+            "name": "sta_disconnected_pm",
+            "offset": 200,
+            "value": 1,
+            "site": "0x42018786",
+            "width": 1
+          },
+          {
+            "name": "espnow_max_encrypt_num",
+            "offset": 204,
+            "value": 7,
+            "site": "0x420187be",
+            "width": 4
+          }
+        ],
+        "feature_caps": {
+          "low": 161,
+          "high": 0,
+          "low_store": "0x420187ba",
+          "high_store": "0x420187bc"
+        },
+        "extra": [
+          {
+            "name": "tx_hetb_queue_num",
+            "offset": 208,
+            "value": 1,
+            "site": "0x4201878e"
+          },
+          {
+            "name": "dump_hesigb_enable",
+            "offset": 212,
+            "value": 0,
+            "site": "0x420187c0"
+          }
+        ]
+      }
+    ],
+    "new_wrapper": {
+      "entry": "0x4206916e",
+      "initialized_flag": "0x3fc9e1d8",
+      "flag_test": "0x4206917e",
+      "driver_call": "0x420691b6",
+      "driver_target": "0x4208d6e4",
+      "driver_result_test": "0x420691bc",
+      "flag_store": "0x420691d0",
+      "failure_cleanup": "0x420691e2",
+      "magic_consumer": {
+        "load": "0x42097cf4",
+        "compare": "0x42097d00",
+        "offset": 216
+      }
+    },
+    "resource_estimate": {
+      "static_rx_count": 10,
+      "static_tx_count": 16,
+      "combined_count": 26,
+      "sdk_approx_bytes_per_buffer_decimal": 1600,
+      "illustrative_bytes": 41600,
+      "measured": false
+    }
+  },
+  "outbox": {
+    "version": "04.00.00.02",
+    "enqueue": {
+      "entry": "0x42017938",
+      "metadata_count": 1,
+      "metadata_size": 40,
+      "metadata_call": "0x42017958",
+      "metadata_fail": "0x4201795c",
+      "message_length_load": "0x42017976",
+      "remaining_length_load": "0x42017978",
+      "sum": "0x4201797e",
+      "length_store": "0x42017980",
+      "payload_alloc_call": "0x42017986",
+      "payload_capability": 4096,
+      "payload_alloc_target": "0x403807c0",
+      "payload_fail": "0x4201798c",
+      "metadata_free_on_fail": "0x42017994",
+      "copy_calls": [
+        "0x420179b4",
+        "0x420179c8"
+      ],
+      "append": "0x420179de",
+      "tail_store": "0x420179e4",
+      "account_add": "0x420179ec",
+      "caller": "0x420156ba",
+      "time_call": "0x420156ae",
+      "time_target": "0x42017d12"
+    },
+    "expiry": {
+      "entry": "0x42017b66",
+      "caller": "0x4201577a",
+      "time_call": "0x42015762",
+      "timeout_lui": "0x42015770",
+      "timeout_addi": "0x42015772",
+      "timeout_ms": 30000,
+      "age_subtractions": [
+        "0x42017b92",
+        "0x42017b9a"
+      ],
+      "comparisons": [
+        "0x42017ba0",
+        "0x42017ba4",
+        "0x42017ba8"
+      ],
+      "payload_free": "0x42017bc4",
+      "account_subtract": "0x42017bd6",
+      "metadata_free": "0x42017be0"
+    },
+    "delete_all": {
+      "entry": "0x42017c1e",
+      "account_subtract": "0x42017c64",
+      "payload_free": "0x42017c6e",
+      "metadata_free": "0x42017c78",
+      "caller": "0x42017c94"
+    }
+  },
+  "limits": [
+    "Wi-Fi fields are selected initial requests; runtime reconfiguration, driver allocation success and exact byte cost not measured.",
+    "Static buffer estimate uses decimal interpretation of SDK approximate 1.6KB, not an allocation trace; dynamic RX and management memory excluded.",
+    "Feature capability word delta not decoded; station disconnected PM is not proof of active modem sleep mode.",
+    "Outbox expiry is outbound queue age, not inbound printer telemetry freshness or guaranteed cleanup deadline; actual execution unmeasured.",
+    "No TLS heap sizing, physical tests, firmware change, credential access or P0 closure."
+  ]
+}
