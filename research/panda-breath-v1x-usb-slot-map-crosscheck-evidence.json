@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "stage": 143,
+  "agent": "00",
+  "status": "PRODUCT_SPECIFIC_V1X_MAP_CORROBORATED_4X_UNRESOLVED",
+  "official_v105": {
+    "repo": "bigtreetech/Panda_Breath",
+    "path": "Firmware/1.0.5/panda_breath_v1.0.5.bin",
+    "size": 1176464,
+    "git_blob_sha1": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+    "release_note": "Adds P3C binding support based on version 1.0.4 functionality"
+  },
+  "independent_stock_map_source": {
+    "repo": "plastikman/DragonBreath",
+    "partition_file": "partitions.csv",
+    "claim": "stock Panda layout byte-identical; confirmed on stock 1.0.3 and 1.0.4"
+  },
+  "partitions": [
+    {
+      "name": "nvs",
+      "offset": "0x9000",
+      "size": "0x5000"
+    },
+    {
+      "name": "otadata",
+      "offset": "0xe000",
+      "size": "0x2000"
+    },
+    {
+      "name": "app0",
+      "subtype": "ota_0",
+      "offset": "0x10000",
+      "size": "0x1e0000",
+      "size_bytes": 1966080
+    },
+    {
+      "name": "app1",
+      "subtype": "ota_1",
+      "offset": "0x1f0000",
+      "size": "0x1e0000",
+      "size_bytes": 1966080
+    },
+    {
+      "name": "spiffs",
+      "offset": "0x3d0000",
+      "size": "0x2f000"
+    },
+    {
+      "name": "coredump",
+      "offset": "0x3ff000",
+      "size": "0x1000"
+    }
+  ],
+  "v105_fit": {
+    "app_bytes": 1176464,
+    "slot_bytes": 1966080,
+    "fits_both_slots": true
+  },
+  "confidence": {
+    "v103_v104_stock_map": "directly documented as byte-identical",
+    "v105_same_map": "strong continuity inference from release note; no direct V1.0.5 target dump",
+    "v4x_same_map": "not established; do not assume"
+  },
+  "usb": {
+    "app0_offset": "0x10000",
+    "app1_offset": "0x1f0000",
+    "partition_table_offset": "0x8000",
+    "bootloader_offset": "0x0",
+    "otadata_offset": "0xe000",
+    "write_both_slots_only_after_verified_full_backup_and_actual_map_check": true
+  },
+  "preservation": {
+    "preserve_nvs": true,
+    "preserve_bootloader": true,
+    "preserve_partition_table": true,
+    "preserve_otadata_unless_explicitly_migrating": true,
+    "global_erase": false
+  },
+  "limits": [
+    "No target device flash dump or live COM port available in this session.",
+    "No physical USB write performed.",
+    "For 4.x/current unknown layout, app-only cross-family flashing is not supported by current evidence."
+  ]
+}
