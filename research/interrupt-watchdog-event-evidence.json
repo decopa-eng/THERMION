@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned primary binary reread, bounded RV32IMC instruction/operand decode, direct SDK source comparison, linear executable access screening with limited register propagation and aligned data-pointer scan. No runtime.",
+  "sdk": {
+    "ref": "v5.3.3",
+    "source": "components/esp_system/int_wdt.c",
+    "startup": "components/freertos/app_startup.c",
+    "source_nominal_tick_us": 500
+  },
+  "iwdt": {
+    "startup_entry": "0x420e5f42",
+    "init_call": "0x420e5f46",
+    "init_entry": "0x4204a384",
+    "cpu_init_call": "0x420e5f4a",
+    "cpu_init_entry": "0x4204a43c",
+    "hal_init_call": "0x4204a3e2",
+    "hal_init_target": "0x4038cdb4",
+    "hal_instance_argument": 2,
+    "prescaler_argument": 20000,
+    "prescaler_anchor": "0x4204a3d4",
+    "context_ram": "0x3fc9e074",
+    "stage_config_target": "0x4038cf80",
+    "initial_stages": [
+      {
+        "stage": 0,
+        "count": 10000,
+        "action": 1,
+        "call": "0x4204a404"
+      },
+      {
+        "stage": 1,
+        "count": 10000,
+        "action": 3,
+        "call": "0x4204a41a"
+      }
+    ],
+    "enable_candidate_call": "0x4204a426",
+    "tick_hook": "0x40387ad8",
+    "hook_materialization": "0x4204a444",
+    "registration_call": "0x4204a44a",
+    "runtime_stages": [
+      {
+        "stage": 0,
+        "count": 600,
+        "action": 1,
+        "call": "0x40387af6"
+      },
+      {
+        "stage": 1,
+        "count": 1200,
+        "action": 3,
+        "call": "0x40387b06"
+      }
+    ],
+    "feed_candidate_call": "0x40387b0e",
+    "nominal_stage_durations_ms": {
+      "initial": [
+        5000,
+        5000
+      ],
+      "runtime": [
+        300,
+        600
+      ]
+    },
+    "diagnostic": {
+      "address": "0x3c0f0764",
+      "xref": "0x420015ca",
+      "compare_anchor": "0x420015be",
+      "raw_cause": 24
+    },
+    "rtc_wdt_config_resolved": false
+  },
+  "gpio_event": {
+    "callback": "0x4038186e",
+    "timestamp_words": [
+      "0x3fc9de58",
+      "0x3fc9de5c"
+    ],
+    "timestamp_reads": [
+      "0x4038187c",
+      "0x40381880"
+    ],
+    "timestamp_writes": [
+      "0x403818fa",
+      "0x403818ee"
+    ],
+    "scan": {
+      "segments": [
+        {
+          "address": "0x40380000",
+          "bytes": 48780
+        },
+        {
+          "address": "0x42000020",
+          "bytes": 953976
+        },
+        {
+          "address": "0x4038be8c",
+          "bytes": 16976
+        }
+      ],
+      "timestamp_access_hits": 4,
+      "cache_access_hits": 4,
+      "aligned_pointer_hits": 0,
+      "other_immediate_offset_candidates": 3,
+      "external_timestamp_consumer_resolved": false
+    },
+    "outputs": [
+      {
+        "pin": 18,
+        "request": "0x3fc9de84",
+        "cache": "0x3fc9de56",
+        "mirror": "0x3fc9de82",
+        "request_read": "0x403818f6",
+        "compare": "0x403818fe",
+        "gpio_call": "0x40381908",
+        "post_call_request_read": "0x4038190c",
+        "mirror_store": "0x40381914",
+        "cache_store": "0x40381918"
+      },
+      {
+        "pin": 3,
+        "request": "0x3fc9de83",
+        "cache": "0x3fc9de55",
+        "mirror": "0x3fc9de81",
+        "request_read": "0x40381924",
+        "compare": "0x4038192c",
+        "gpio_call": "0x40381936",
+        "post_call_request_read": "0x4038193a",
+        "mirror_store": "0x40381942",
+        "cache_store": "0x40381946"
+      }
+    ],
+    "gpio_target": "0x42047918",
+    "local_gpio_result_checked": false,
+    "physical_readback_proven": false
+  },
+  "limitations": [
+    "Nominal watchdog durations use public SDK intended tick unit; actual clock and stage timing unmeasured. No aggregate reset deadline inferred.",
+    "IWDT monitors tick progress, not necessarily external GPIO event arrival or thermal task progress.",
+    "Linear scan does not establish absence of aliased/indirect accesses or all instruction boundaries; register propagation may over/under-approximate.",
+    "GPIO request/cache/mirror observations are not physical feedback or evidence of unsafe runtime behavior.",
+    "RTC watchdog configuration, independent cutoff and physical reset/power loss behavior unresolved. No target runtime or P0 closure."
+  ]
+}

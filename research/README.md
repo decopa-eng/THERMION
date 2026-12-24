@@ -67,3 +67,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [AJAN 01 — Snapmaker stage 09](agent01/snapmaker-09.md), [evidence](agent01/snapmaker-09-evidence.json), [tests](agent01/snapmaker-09-tests.json).
 - [Stage 27 — Reset reason and OTA rollback invocation](reset-recovery.md), [evidence](reset-recovery-evidence.json): normalized reset classifier, recovery diagnostic dataflow, selected rollback call and distinct boot timer comparisons.
 - [AJAN 01 — Prusa stage 01](agent01/prusa-01.md), [evidence](agent01/prusa-01-evidence.json), [tests](agent01/prusa-01-tests.json).
+- [Stage 28 — Interrupt watchdog and external event observation](interrupt-watchdog-event.md), [evidence](interrupt-watchdog-event-evidence.json): IWDT startup/tick-hook stages, bounded timestamp reference screen, request/cache/mirror distinction.

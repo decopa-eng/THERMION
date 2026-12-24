@@ -52,3 +52,6 @@ All six primary images: initial TWDT config 5000 ms, idle CPU0 mask 1, panic fal
 
 ## Stage 27 — Ajan 00
 04.x SDK reset normalization and getter to recovery diagnostic traced; selected application rollback call at 0x420123ae resolves earlier gap. Distinct 2999/4999/30000 elapsed comparisons documented. Physical reset/ROM/brownout behavior, fallback partition availability, power-loss recovery, actual safe shutdown remain OPEN. See research/reset-recovery.md and JSON. Status-only chat, no P0 closure.
+
+## Stage 28 — Ajan 00
+04.x IWDT startup and tick-hook stages structurally matched public SDK; nominal initial 5000/5000 ms and tick-hook 300/600 ms stage values, not measured deadlines. GPIO7 previous-event timestamp bounded reference screen and output mirror/cache stores traced. No independent event-loss cutoff proven; RTC watchdog configuration and physical safety OPEN. See research/interrupt-watchdog-event.md and JSON. Status-only chat, no P0 closure.
