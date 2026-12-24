@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "stage": "R059",
+  "date": "2026-12-24",
+  "baseline": "0e754c527c8b008e9a17b152d5ccd3b0695b3a92",
+  "source": {
+    "path": "R059-receipt-preflight.js",
+    "blob": "4b969a3a9f688e98adb8708b3c8f6aec41b0b6e3"
+  },
+  "preflight": {
+    "execution": "Actual JS isolate execution of the published selftest and preflight functions",
+    "positiveSyntheticShapes": 8,
+    "rejectedSyntheticShapes": 163,
+    "total": 171,
+    "requiredRoleAssignments": 38,
+    "admissions": 0
+  },
+  "crossAgent": {
+    "stage99": {
+      "path": "research/agent00-stage99-tls-ci-result.json",
+      "blob": "e315e9161b3269745fa6cbe03fd63125880b037b",
+      "run": 51571791195,
+      "job": 159392016720,
+      "liveStatus": "completed",
+      "liveConclusion": "success",
+      "liveHeadReturned": null,
+      "priorHead": "1095cec2ce863ce233ef33b31d7d952d1c9d03d5",
+      "reconciledProfiles": [
+        [
+          "global",
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          "zero_tls",
+          0,
+          4,
+          20,
+          0
+        ],
+        [
+          "constinit_tls",
+          4,
+          0,
+          14,
+          0
+        ],
+        [
+          "both_tls",
+          4,
+          4,
+          28,
+          0
+        ],
+        [
+          "dynamic_tls",
+          0,
+          5,
+          118,
+          16
+        ]
+      ],
+      "columns": [
+        "profile",
+        "initializedTLSBytes",
+        "zeroTLSBytes",
+        "executableInputBytes",
+        "maxReportedLocalFrameBytes"
+      ],
+      "dynamicUndefined": [
+        "__cxa_thread_atexit",
+        "__dso_handle",
+        "witness_seed",
+        "witness_sink"
+      ]
+    },
+    "stage100": {
+      "path": "research/agent00-stage100-ci-result.json",
+      "blob": "ed94d110c2d8f7cce82bafbe61853845d5ae891d",
+      "run": 51571791065,
+      "job": 159392016466,
+      "liveStatus": "completed",
+      "liveConclusion": "success",
+      "liveHeadReturned": null,
+      "priorHead": "1095cec2ce863ce233ef33b31d7d952d1c9d03d5",
+      "scope": "Historical static and abstract checks; stage99 separate"
+    }
+  },
+  "progress": {
+    "completed": 8,
+    "total": 16,
+    "percent": 50,
+    "desk": 100,
+    "changed": false
+  },
+  "limits": [
+    "Preflight checks only declared metadata shape, required role names and equality of declared manifest digests. It does not open files, compute digests, verify review references, validate actual measurements or decide acceptance. Synthetic identifiers and digests are placeholders, never evidence.",
+    "Matching feature/workload/environment manifests is a conservative proposed metadata convention, not a new mandatory policy or prohibition on justified matched experimental variants. Build manifests may differ. Actual semantic equivalence and controlled differences require human review.",
+    "Live CI job statuses rechecked; job response omitted head SHA, prior receipt retains head provenance. Section arithmetic recomputed from stored Stage99 data, not new compilation, historical log replay or real TLS lifetime experiment.",
+    "No independent product build tree at pinned root. No actual device access, new OEM decoding, implementation, physical testing, savings or P0 closure."
+  ]
+}
