@@ -157,7 +157,7 @@
         "operation": "load"
       },
       {
-        "pc": "0x4200fdec",
+        "pc": "0x4200fdf0",
         "address": "0x3fc9de0c",
         "width": "word",
         "operation": "load"
