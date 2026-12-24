@@ -13,7 +13,7 @@ P0 items remain open and block deployment; not blanket blockers on offline resea
 | THM-OPEN-007 | P1 | Button/LED functions and hardware revision differences |
 | THM-OPEN-008 | P1 | NVS schema, HTTP/WebSocket/MQTT behavior and network authentication |
 | THM-OPEN-009 | P1 | ESP-IDF v6.1.1 tag verified; exact C++23 compiler flags, toolchain, libraries and build compatibility still open |
-| THM-OPEN-010 | P1 | Independent implementation provenance, licensing and clean-room process review before public implementation; comparative research authorized by the owner (2026-12-24), Agent 99 quarantine removed, no claim of independently staffed clean-room attestation |
+| THM-OPEN-010 | P1 | Source-reuse rights, license compatibility, notices, confidentiality, provenance and independent component validation remain open; owner permits verbatim reuse and direct adaptation of EmberCore/EmberBase (2026-12-24). No strict clean-room claim for reused implementations. No safety waiver. |
 | THM-OPEN-011 | P2 | Approved logo asset import and accessible small-size variant |
 
 Do not energize hardware or treat the original firmware's observed limits as a safety proof. No deployment until applicable physical and software safety evidence is reviewed.
