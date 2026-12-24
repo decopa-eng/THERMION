@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Six pinned primary BIN rereads; exact 32-bit LUI materialization sweep at mixed-width executable boundaries; selected 04.x operands, branches, register-offset arithmetic and direct targets checked against pinned public SDK. No execution.",
+  "sdk": {
+    "idf": "v5.3.3",
+    "hal": "components/hal/systimer_hal.c",
+    "registers": "components/soc/esp32c3/include/soc/systimer_reg.h",
+    "clock": "components/esp_hw_support/port/esp32c3/systimer.c",
+    "os": "components/freertos/port_systick.c",
+    "timer": "components/esp_timer/src/esp_timer_impl_systimer.c",
+    "rom": "components/esp_rom/esp32c3/ld/esp32c3.rom.libgcc.ld"
+  },
+  "images": [
+    {
+      "version": "1.0.1",
+      "blob": "1aa0d3695f1dad183c419ae0d4caf741839779de",
+      "base_materialization": "0x4038a476",
+      "exact_lui_hits": 1
+    },
+    {
+      "version": "1.0.2",
+      "blob": "fec40a7036563b4271f36333750a12d5d87a779e",
+      "base_materialization": "0x4038a476",
+      "exact_lui_hits": 1
+    },
+    {
+      "version": "1.0.3",
+      "blob": "7ecca878477126bdd4df0bdb240928211c3ef189",
+      "base_materialization": "0x4038a4bc",
+      "exact_lui_hits": 1
+    },
+    {
+      "version": "1.0.4",
+      "blob": "1e4afa90264f64227feebbdbf78a55e99cbde610",
+      "base_materialization": "0x4038a4bc",
+      "exact_lui_hits": 1
+    },
+    {
+      "version": "1.0.5",
+      "blob": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+      "base_materialization": "0x4038a4bc",
+      "exact_lui_hits": 1
+    },
+    {
+      "version": "04.00.00.02",
+      "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+      "base_materialization": "0x4038cbc4",
+      "exact_lui_hits": 1
+    }
+  ],
+  "new_04": {
+    "device": {
+      "base": "0x60023000",
+      "init": "0x4038cbc4",
+      "device_store": "0x4038cbd2",
+      "clock_enable_store": "0x4038cbd6",
+      "conversion_install": "0x4038cbda",
+      "conversion_stores": [
+        "0x4038cbdc",
+        "0x4038cbe0"
+      ],
+      "snapshot": {
+        "entry": "0x4038cbe4",
+        "counter_argument": 1,
+        "op_stride": 4,
+        "op_base_offset": 4,
+        "update_bit": 30,
+        "valid_bit": 29,
+        "update_store": "0x4038cbf6",
+        "valid_poll": "0x4038cbf8",
+        "valid_branch": "0x4038cbfe",
+        "value_stride": 8,
+        "value_hi_offset": 64,
+        "value_lo_offset": 68,
+        "first_lo": "0x4038cc0a",
+        "hi": "0x4038cc16",
+        "second_lo": "0x4038cc1a",
+        "retry": "0x4038cc1e",
+        "hi_mask": 1048575,
+        "lo_width": 32,
+        "hi_width": 20
+      }
+    },
+    "conversion": {
+      "ticks_to_us": "0x4038a2e2",
+      "us_to_ticks": "0x4038a2ee",
+      "right_shift": 4,
+      "left_shift": 4,
+      "ticks_per_us": 16,
+      "nominal_clock_hz": 16000000,
+      "nominal_tick_ns": 62.5,
+      "esp_timer_install_call": "0x420046e0",
+      "os_install_call": "0x420e6656"
+    },
+    "esp_timer": {
+      "context": "0x3fc94214",
+      "time_entry": "0x40381710",
+      "conversion_pointer_load": "0x4038171c",
+      "counter_zero_argument": "0x4038171e",
+      "snapshot_call": "0x40381726",
+      "conversion_tail": "0x40381732",
+      "init_call": "0x420046d2",
+      "counter_enable": "0x420046ee",
+      "alarm_mode_call": "0x420046fe",
+      "alarm_connect_call": "0x4200470e",
+      "alarm": 2,
+      "counter": 0,
+      "oneshot_mode": 0,
+      "alarm_target_call": "0x403817a2",
+      "alarm_target_entry": "0x4038cc28",
+      "target_disable": "0x4038cc50",
+      "target_hi_store": "0x4038cc6c",
+      "target_lo_store": "0x4038cc70",
+      "target_apply": "0x4038cc74",
+      "target_enable": "0x4038cc80"
+    },
+    "os_tick": {
+      "counter": 1,
+      "alarm": 0,
+      "init_call": "0x420e6634",
+      "zero_counter_stores": [
+        "0x420e6670",
+        "0x420e6672"
+      ],
+      "counter_apply": "0x420e6678",
+      "alarm_connect": "0x420e66a0",
+      "period_us": 1000,
+      "period_literal": "0x420e66a8",
+      "period_call": "0x420e66b2",
+      "period_entry": "0x4038cc88",
+      "period_conversion_call": "0x4038ccbc",
+      "period_store": "0x4038ccfe",
+      "period_ticks": 16000,
+      "nominal_frequency_hz": 1000,
+      "periodic_mode_call": "0x420e66c2",
+      "interrupt_enable": "0x420e66e2",
+      "counter_enable": "0x420e66f0",
+      "isr": "0x4038aaf6",
+      "interrupt_clear": "0x4038ab1a",
+      "snapshot_call": "0x4038ab1c",
+      "period_read": "0x4038ab24",
+      "division_call": "0x4038ab2e",
+      "division_target": "0x400008ac",
+      "handled_count": "0x3fc9dbf8",
+      "handled_load": "0x4038ab32",
+      "difference": "0x4038ab36",
+      "first_tick_special_branch": "0x4038ab3e",
+      "first_tick_one": "0x4038ab42",
+      "handled_store": "0x4038ab44",
+      "replay_decrement": "0x4038ab48",
+      "port_tick_call": "0x4038ab4a",
+      "port_tick_target": "0x4038aac6",
+      "replay_loop": "0x4038ab4e",
+      "interrupt_status_load": "0x4038ab52",
+      "outer_repeat": "0x4038ab56",
+      "kernel_tick_call": "0x4038aad8",
+      "kernel_tick_target": "0x4038b162"
+    }
+  },
+  "limits": [
+    "One exact base LUI per BIN is a bounded literal inventory, not proof of all SYSTIMER users or identical legacy timer configuration.",
+    "04.x 16 ticks/us and 1000-us configured period are selected static values; oscillator accuracy, actual jitter, timing error and counter operation are unmeasured.",
+    "Snapshot poll and replay loops do not establish finite worst-case elapsed time. Hardware ISR catch-up is distinct from Stage 47 scheduler-suspension replay.",
+    "No measured CPU or cache latency, no physical operation, implementation change or P0 closure. Initially guessed SDK systimer_periph.c path failed; actual conversion source located and used."
+  ]
+}

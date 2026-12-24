@@ -112,3 +112,6 @@ Six images: matching physical SRAM region descriptors, legacy/new stride 16/20; 
 
 ## Stage 47 — Ajan 00
 04.x selected IRAM interrupt enter/exit, nesting counter, ISR stack transition, switch flag and assist-debug stack bounds; nested scheduler suspension and resume pending-ready/tick replay corroborated. Full trap frame, guard violation handling, measured latency/CPU and physical P0 remain OPEN. See research/interrupt-context-resume.md and JSON. No implementation or P0 closure; status-only chat.
+
+## Stage 48 — Ajan 00
+Six primary images one exact SYSTIMER base LUI each. 04.x selected 52-bit snapshot, 16 ticks/us, esp_timer counter0/alarm2 one-shot; OS counter1/alarm0 1000-us periodic configuration, hardware ISR catch-up distinct from Stage 47 suspension replay. Actual jitter, oscillator accuracy, CPU cost, legacy tick settings and physical P0 OPEN. See research/systimer-tick.md and JSON. No implementation or P0 closure; status-only chat.
