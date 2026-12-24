@@ -171,7 +171,7 @@ def main():
     def image_string(addr):
         for base,data in seg:
             if base<=addr<base+len(data):
-                off=addr-base; end=data.find(b"\\0",off)
+                off=addr-base; end=data.find(b"\0",off)
                 return data[off:end]
         raise AssertionError("unmapped timer name")
     assert image_string(0x3c0f4f24)==b"ota_guard"
