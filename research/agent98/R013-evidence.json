@@ -1,0 +1,273 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R013",
+  "scope": "Completed R012 run evidence extraction and incremental public SDK dependency review",
+  "run": {
+    "id": 51502743343,
+    "job": 159165055021,
+    "head": "ff3105ca12a714fba61d038fa5852c663b28cca0",
+    "conclusion": "success",
+    "workflowBlob": "0aefdb929c1cec166b2d88401a432738d282e6bb",
+    "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "containerDigest": "sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+    "compiler": "Espressif GCC 15.2.0 esp-15.2.0_20251204",
+    "probeDialect": "gnu++23",
+    "sdkDefaultDialectEarlierInCommand": "gnu++26",
+    "multilib": "rv32imc_zicsr_zifencei/ilp32/no-rtti",
+    "config": [
+      "CONFIG_LIBC_PICOLIBC=y",
+      "CONFIG_COMPILER_FLOAT_LIB_FROM_GCCLIB=y",
+      "CONFIG_FREERTOS_UNICORE=y"
+    ],
+    "buildStepsReported": 1002,
+    "originalSourceBlob": "c5ea74c8b259f88a8eae09f9754160d65048a76e",
+    "originalSourceSHA256": "09c0cb41a690524a2d8c3ea6424ec246a7d1dff62595dd1ed4806811c83e098d",
+    "format": "ELF32 RISC-V ET_REL; entry 0; no program headers",
+    "noDiscardedSections": true
+  },
+  "archives": [
+    {
+      "path": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+      "sha256": "586c29ebc3968fabe65aec8253db372b016edf3bf79986e8a87ceed61633d07c",
+      "definitions": []
+    },
+    {
+      "path": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+      "sha256": "576efde2afce3254cc32a2057fa7653e774b2f5bf0010719706b3698e5ea9ef5",
+      "definitions": [
+        {
+          "member": "_udivdi3.o",
+          "binding": "T",
+          "symbol": "__udivdi3"
+        }
+      ]
+    },
+    {
+      "path": "build/esp-idf/cxx/libcxx.a",
+      "sha256": "509abba90dbc7f6689e9369f4dea1553b1f9f74ad05dc6227b984139809d2892",
+      "definitions": [
+        {
+          "member": "cxx_guards.cpp.obj",
+          "binding": "T",
+          "symbol": "__cxa_guard_acquire"
+        },
+        {
+          "member": "cxx_guards.cpp.obj",
+          "binding": "T",
+          "symbol": "__cxa_guard_release"
+        }
+      ]
+    },
+    {
+      "path": "build/esp-idf/esp_libc/libesp_libc.a",
+      "sha256": "06b60706ba3b118b355d16473253b95eddc1db022a292716372b821bccd6298f",
+      "definitions": [
+        {
+          "member": "stdatomic.c.obj",
+          "binding": "T",
+          "symbol": "__atomic_fetch_add_4"
+        },
+        {
+          "member": "stdatomic.c.obj",
+          "binding": "T",
+          "symbol": "__atomic_fetch_add_8"
+        }
+      ]
+    }
+  ],
+  "originalUndefined": [
+    "__atomic_fetch_add_4",
+    "__atomic_fetch_add_8",
+    "__cxa_guard_acquire",
+    "__cxa_guard_release",
+    "__udivdi3",
+    "seed"
+  ],
+  "partialDefined": [
+    "__atomic_fetch_add_4",
+    "__atomic_fetch_add_8",
+    "__cxa_guard_acquire",
+    "__cxa_guard_release",
+    "__udivdi3"
+  ],
+  "partialUndefined": [
+    "esp_system_abort",
+    "seed",
+    "spi_flash_cache_enabled",
+    "vPortClearInterruptMaskFromISR",
+    "vPortEnterCritical",
+    "vPortExitCritical",
+    "xPortSetInterruptMaskFromISR",
+    "xQueueCreateCountingSemaphore",
+    "xQueueCreateMutex",
+    "xQueueGenericSend",
+    "xQueueSemaphoreTake",
+    "xTaskGetSchedulerState"
+  ],
+  "archiveExtraction": [
+    {
+      "archive": "build/esp-idf/cxx/libcxx.a",
+      "member": "cxx_guards.cpp.obj",
+      "requestedBy": "build/esp-idf/main/CMakeFiles/__idf_main.dir/probe.cpp.obj",
+      "symbol": "__cxa_guard_acquire"
+    },
+    {
+      "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+      "member": "abort.c.obj",
+      "requestedBy": "build/esp-idf/cxx/libcxx.a(cxx_guards.cpp.obj)",
+      "symbol": "abort"
+    },
+    {
+      "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+      "member": "assert.c.obj",
+      "requestedBy": "build/esp-idf/cxx/libcxx.a(cxx_guards.cpp.obj)",
+      "symbol": "__assert_func"
+    },
+    {
+      "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+      "member": "stdatomic.c.obj",
+      "requestedBy": "build/esp-idf/main/CMakeFiles/__idf_main.dir/probe.cpp.obj",
+      "symbol": "__atomic_fetch_add_4"
+    },
+    {
+      "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+      "member": "memcpy.c.obj",
+      "requestedBy": "build/esp-idf/esp_libc/libesp_libc.a(assert.c.obj)",
+      "symbol": "memcpy"
+    },
+    {
+      "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+      "member": "memcmp.c.obj",
+      "requestedBy": "build/esp-idf/esp_libc/libesp_libc.a(stdatomic.c.obj)",
+      "symbol": "memcmp"
+    },
+    {
+      "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+      "member": "_udivdi3.o",
+      "requestedBy": "build/esp-idf/main/CMakeFiles/__idf_main.dir/probe.cpp.obj",
+      "symbol": "__udivdi3"
+    },
+    {
+      "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+      "member": "_clz.o",
+      "requestedBy": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a(_udivdi3.o)",
+      "symbol": "__clz_tab"
+    },
+    {
+      "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+      "member": "memset.S.o",
+      "requestedBy": "build/esp-idf/esp_libc/libesp_libc.a(abort.c.obj)",
+      "symbol": "memset"
+    },
+    {
+      "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+      "member": "strlen.c.o",
+      "requestedBy": "build/esp-idf/esp_libc/libesp_libc.a(assert.c.obj)",
+      "symbol": "strlen"
+    },
+    {
+      "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+      "member": "libc_stdlib_itoa.c.o",
+      "requestedBy": "build/esp-idf/esp_libc/libesp_libc.a(abort.c.obj)",
+      "symbol": "itoa"
+    },
+    {
+      "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+      "member": "libc_stdlib_utoa.c.o",
+      "requestedBy": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a(libc_stdlib_itoa.c.o)",
+      "symbol": "__utoa"
+    },
+    {
+      "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+      "member": "libc_string_strcat.c.o",
+      "requestedBy": "build/esp-idf/esp_libc/libesp_libc.a(abort.c.obj)",
+      "symbol": "strcat"
+    }
+  ],
+  "residualGroups": [
+    {
+      "category": "Original fixture",
+      "symbols": [
+        "seed"
+      ]
+    },
+    {
+      "category": "System/cache",
+      "symbols": [
+        "esp_system_abort",
+        "spi_flash_cache_enabled"
+      ]
+    },
+    {
+      "category": "Port interrupt/critical paths",
+      "symbols": [
+        "vPortClearInterruptMaskFromISR",
+        "vPortEnterCritical",
+        "vPortExitCritical",
+        "xPortSetInterruptMaskFromISR"
+      ]
+    },
+    {
+      "category": "RTOS synchronization",
+      "symbols": [
+        "xQueueCreateCountingSemaphore",
+        "xQueueCreateMutex",
+        "xQueueGenericSend",
+        "xQueueSemaphoreTake"
+      ]
+    },
+    {
+      "category": "RTOS scheduler",
+      "symbols": [
+        "xTaskGetSchedulerState"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "file": "build/esp-idf/main/CMakeFiles/__idf_main.dir/probe.cpp.obj",
+      "text": 220,
+      "data": 4,
+      "bss": 16,
+      "sha256": "169c5bc3bbbde163ce72894c45835c8ef54df592d1b19424e682094d8d6495b7"
+    },
+    {
+      "file": "partial.o",
+      "text": 10193,
+      "data": 4,
+      "bss": 36,
+      "sha256": "0128ba0e55017e4105e5510d5d1f2b8a30170916440af89c62932cc16efa4145"
+    }
+  ],
+  "delta": {
+    "text": 9973,
+    "data": 0,
+    "bss": 20
+  },
+  "picolibcArchiveMatchesA02R022": true,
+  "newSources": [
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/semphr.h",
+      "blob": "3228e979fed969c0ea6cbfe97d1e16489eb37240",
+      "lines": "279, 428, 632–678"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/portable/riscv/port.c",
+      "blob": "61c02998fb700d614c0e5cc1b3a5c9acdba8500b",
+      "lines": "487–500, 602–619"
+    },
+    {
+      "path": "components/spi_flash/cache_utils.c",
+      "blob": "d18f81dc474025e2baa554d470a947a6efd9542b",
+      "lines": "377"
+    }
+  ],
+  "limitations": [
+    "Actual successful CI run, not a new run in R013",
+    "Explicit archive group, no final SDK ROM/linker fragments or section GC",
+    "No binary artifact independently downloaded or rehashed; hashes from CI log",
+    "Aggregate cost cannot be assigned to individual helper or final firmware",
+    "No target execution, actual resource measurement, OEM decompilation or physical safety acceptance"
+  ]
+}
