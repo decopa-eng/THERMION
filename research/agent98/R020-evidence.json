@@ -1,0 +1,364 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R020",
+  "baseline": "1dca2fe691f0766b57087f1c3add0a2bb6581f06",
+  "priorProjectSources": [
+    {
+      "path": "research/adc-calibration-arithmetic.md",
+      "blob": "4de720e874d6a7344e456310f0b2d9fbea246d7e"
+    },
+    {
+      "path": "research/adc-filter-workload.md",
+      "blob": "0a9e197fc4778c9160efd5e342c28d36a6bb242c"
+    },
+    {
+      "path": "research/sensor-status-freshness.md",
+      "blob": "6b5afcf6e7c5512c167e35017721ba548836d0cd"
+    },
+    {
+      "path": "research/agent99/R009-provenance-measurement.md",
+      "blob": "983c6dae7c32543398fbb22fa6ccaada43564539"
+    }
+  ],
+  "publicReferences": [
+    {
+      "url": "https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Optimize-Options.html",
+      "scope": "finite-math-only, fast-math, signed-zero and arithmetic reassociation options; GCC 15.2.0 documentation, not actual SDK effective flags"
+    },
+    {
+      "url": "https://eel.is/c++draft/conv.fpint",
+      "scope": "floating-integral conversion contract; public language draft, no thermal/electrical standards survey"
+    }
+  ],
+  "host": {
+    "execution": "Actual local container compilation and execution, six successful host process exits",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "target": "x86_64-linux-gnu",
+    "sourceBlob": "faddd94d31555eb0e0242bf33b5efa3cc381394e",
+    "sourceSHA256": "fe0aa2a0796f389c1f56717fca5ed933a55b759db4768a21db9a32d106887e37",
+    "commonFlags": [
+      "-std=c++23",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "profiles": [
+      {
+        "profile": "strict_O2",
+        "flags": [
+          "-O2"
+        ],
+        "sha256": "c9a34df604158351c94000a8af35876c28b6ff4fe711c0b166d5865ac1ff86cf",
+        "size": 16056,
+        "cases": 3584,
+        "nonfinite": 14,
+        "interval_eligible": 1780,
+        "i32_eligible": 2213,
+        "predicates": [
+          {
+            "name": "isfinite",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          },
+          {
+            "name": "negated_outside_range",
+            "false_accept": 12,
+            "false_reject": 0,
+            "first_false_accept": "7f800001",
+            "first_false_reject": null
+          },
+          {
+            "name": "ordered_closed_interval",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          },
+          {
+            "name": "finite_and_negated_outside_range",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          },
+          {
+            "name": "widened_i32_range",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          }
+        ]
+      },
+      {
+        "profile": "size_Os",
+        "flags": [
+          "-Os"
+        ],
+        "sha256": "1aff28a46ad729fb7bf9c4e5123613ee4bd77d720d8c00826012106b9e633a0b",
+        "size": 16056,
+        "cases": 3584,
+        "nonfinite": 14,
+        "interval_eligible": 1780,
+        "i32_eligible": 2213,
+        "predicates": [
+          {
+            "name": "isfinite",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          },
+          {
+            "name": "negated_outside_range",
+            "false_accept": 12,
+            "false_reject": 0,
+            "first_false_accept": "7f800001",
+            "first_false_reject": null
+          },
+          {
+            "name": "ordered_closed_interval",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          },
+          {
+            "name": "finite_and_negated_outside_range",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          },
+          {
+            "name": "widened_i32_range",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          }
+        ]
+      },
+      {
+        "profile": "finite_only",
+        "flags": [
+          "-O2",
+          "-ffinite-math-only"
+        ],
+        "sha256": "b76b90e4be525cff4b6d9523141891768035838d968a182464fb85547965e9ae",
+        "size": 16056,
+        "cases": 3584,
+        "nonfinite": 14,
+        "interval_eligible": 1780,
+        "i32_eligible": 2213,
+        "predicates": [
+          {
+            "name": "isfinite",
+            "false_accept": 14,
+            "false_reject": 0,
+            "first_false_accept": "7f800000",
+            "first_false_reject": null
+          },
+          {
+            "name": "negated_outside_range",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          },
+          {
+            "name": "ordered_closed_interval",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          },
+          {
+            "name": "finite_and_negated_outside_range",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          },
+          {
+            "name": "widened_i32_range",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          }
+        ]
+      },
+      {
+        "profile": "fast_math",
+        "flags": [
+          "-O2",
+          "-ffast-math"
+        ],
+        "sha256": "91e3879ccedd866900bc7434ea852e93f8056d3f156fbb72e600f26dcea593fb",
+        "size": 17552,
+        "cases": 3584,
+        "nonfinite": 14,
+        "interval_eligible": 1780,
+        "i32_eligible": 2213,
+        "predicates": [
+          {
+            "name": "isfinite",
+            "false_accept": 14,
+            "false_reject": 0,
+            "first_false_accept": "7f800000",
+            "first_false_reject": null
+          },
+          {
+            "name": "negated_outside_range",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          },
+          {
+            "name": "ordered_closed_interval",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          },
+          {
+            "name": "finite_and_negated_outside_range",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          },
+          {
+            "name": "widened_i32_range",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          }
+        ]
+      },
+      {
+        "profile": "fast_no_finite",
+        "flags": [
+          "-O2",
+          "-ffast-math",
+          "-fno-finite-math-only"
+        ],
+        "sha256": "c3e53bb8980f95839825aa131cf74e3f2304958cc5edbccad99beef79dc71c83",
+        "size": 17552,
+        "cases": 3584,
+        "nonfinite": 14,
+        "interval_eligible": 1780,
+        "i32_eligible": 2213,
+        "predicates": [
+          {
+            "name": "isfinite",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          },
+          {
+            "name": "negated_outside_range",
+            "false_accept": 12,
+            "false_reject": 0,
+            "first_false_accept": "7f800001",
+            "first_false_reject": null
+          },
+          {
+            "name": "ordered_closed_interval",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          },
+          {
+            "name": "finite_and_negated_outside_range",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          },
+          {
+            "name": "widened_i32_range",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          }
+        ]
+      },
+      {
+        "profile": "strict_LTO",
+        "flags": [
+          "-O2",
+          "-flto"
+        ],
+        "sha256": "a54234f796474b8d68fd71484485d5fcbf6b2eb02941bc07e00b4cc39be6916f",
+        "size": 16032,
+        "cases": 3584,
+        "nonfinite": 14,
+        "interval_eligible": 1780,
+        "i32_eligible": 2213,
+        "predicates": [
+          {
+            "name": "isfinite",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          },
+          {
+            "name": "negated_outside_range",
+            "false_accept": 12,
+            "false_reject": 0,
+            "first_false_accept": "7f800001",
+            "first_false_reject": null
+          },
+          {
+            "name": "ordered_closed_interval",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          },
+          {
+            "name": "finite_and_negated_outside_range",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          },
+          {
+            "name": "widened_i32_range",
+            "false_accept": 0,
+            "false_reject": 0,
+            "first_false_accept": null,
+            "first_false_reject": null
+          }
+        ]
+      }
+    ]
+  },
+  "totals": {
+    "hostRuns": 6,
+    "uniqueInputPatterns": 3584,
+    "profileInputEvaluations": 21504,
+    "predicateComparisons": 107520,
+    "nonfinitePatterns": 14,
+    "nanPatterns": 12,
+    "infinitePatterns": 2
+  },
+  "limits": [
+    "IEEE binary32 host assumptions, sampled fraction patterns not exhaustive binary32",
+    "Integer oracle independent of floating-point comparisons; no real sensor data or control thresholds",
+    "Inputs violating finite-math assumptions are deliberate counterexamples; observed results under those flags not portable guarantees",
+    "No actual integer conversion executed; only predicate checked, no fenv/trap/rounding/FTZ guarantees",
+    "No target compiler, SDK flag verification, product configuration or physical execution"
+  ]
+}
