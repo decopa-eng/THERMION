@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "stage": 115,
+  "agent": "00",
+  "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "inputs": {
+    "owner_bytes": 4,
+    "matching_regions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "metrics": [
+      "heap_caps_get_free_size",
+      "heap_caps_get_info.total_free_bytes"
+    ]
+  },
+  "cases": [
+    {
+      "regions": 1,
+      "free_size_raw": 1000,
+      "info_total_free": 996,
+      "difference": 4
+    },
+    {
+      "regions": 2,
+      "free_size_raw": 2000,
+      "info_total_free": 1992,
+      "difference": 8
+    },
+    {
+      "regions": 3,
+      "free_size_raw": 3000,
+      "info_total_free": 2988,
+      "difference": 12
+    },
+    {
+      "regions": 4,
+      "free_size_raw": 4000,
+      "info_total_free": 3984,
+      "difference": 16
+    }
+  ],
+  "scope": "Hypothetical exact equality per-region raw free bytes, positive regions, tracking enabled, conditionally 4-byte TaskHandle_t, poisoning effects excluded. No actual API execution."
+}

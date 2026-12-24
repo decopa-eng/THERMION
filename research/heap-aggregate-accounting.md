@@ -25,3 +25,5 @@ The model uses 8/16/32 positive hypothetical per-region largest values, 1–5 re
 ## Stage 113 closure
 
 [Run 51579175131](https://github.com/decopa-eng/THERMION/actions/runs/51579175131), job 159416641331, exact head 100efb8dcc7eb4890640473cd66fb957c47f142e, SUCCESS; 48/48 heap monitor identity cases. [Receipt](agent00-stage113-ci-result.json). Primary cumulative 7,489 unchanged. Stage 114 host replay pending. No target execution, heap instrumentation, production config change, measured savings, physical operation or P0 closure. Independent Clean-Room Firmware mandatory.
+
+**CI correction:** initial Stage114 run 51579991463 failed on evidence/checker enumeration order only. Checker now matches evidence builder ordering; no arithmetic finding changed. Rerun pending. [Initial failure receipt](agent00-stage114-initial-ci-result.json).

@@ -417,3 +417,8 @@ Stage 113 CI closure: run 51579175131/job 159416641331 SUCCESS, 48/48 identity c
 
 ## Stage 114 — Ajan 00
 Multi-region heap metric recurrence refined; THM-A00-FIND-114-01 for repeated owner deduction on largest-free aggregation. Synthetic combinations 726 connector-side, host replay pending. Summed free/minimum deductions remain semantic comparison, not proven bug. See research/heap-aggregate-accounting.md. Primary suite 7489 unchanged; no P0 closure.
+
+Stage 114 initial CI run 51579991463/job 159419398240 FAILED solely at generated combination row-order equality. Fixed checker loop order; evidence/model values unchanged. Rerun pending. See research/agent00-stage114-initial-ci-result.json.
+
+## Stage 115 — Ajan 00
+Conditional free metric semantics: heap_caps_get_free_size sums raw multi_heap_free_size, while heap_caps_get_info.total_free_bytes deducts owner size once per matching region. With task tracking and RV32 owner width 4 B, illustrative difference 4N. API intent may differ; not proven defect. See research/heap-api-cross-metric.md. Stage114 checker ordering corrected, rerun pending. No target measurement or P0 closure.

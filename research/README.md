@@ -171,3 +171,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 112 — Heap diagnostic accounting](heap-diagnostic-accounting.md): target source contracts and abstract aggregation review; Stage111 CI closure.
 - [Stage 113 — Heap monitor lifetime](heap-monitor-lifetime.md): observer cost, region identity and Stage112 CI closure.
 - [Stage 114 — Heap aggregate accounting](heap-aggregate-accounting.md): multi-region largest-fit and summed free/minimum metrics; Stage113 CI closure.
+- [Stage 115 — Heap API cross-metric semantics](heap-api-cross-metric.md): conditional get_free_size vs info total_free accounting and Stage114 checker correction.

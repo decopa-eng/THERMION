@@ -95,3 +95,7 @@ The Stage 104–105 first-use/ownership concerns are source/abstract evidence, n
 | pthread_setspecific | 0x5e | 0x66 |
 
 The three recognized immediate overwrites of a0 without an observed intervening read corroborate the selected source-level status handling concerns. This is actual compiled member evidence, not a whole-function CFG, final application provider proof, or target reproduction of either failure. Primary cumulative suite remains 7,477; count this distinct replay (24 cases) and three archive observations separately. No runtime savings or physical P0 closure.
+
+## Stage 115 catalogue update
+
+Conditional heap free metric comparison and Stage114 deterministic CI replay correction: [Stage 115 report](heap-api-cross-metric.md). No actual runtime mismatch established.

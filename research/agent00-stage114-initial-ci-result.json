@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "agent": "00",
+  "stage": 114,
+  "run_id": 51579991463,
+  "job_id": 159419398240,
+  "head": "4c19ea17a13d03b7d8872ed063dab58755908467",
+  "conclusion": "failure",
+  "reason": "deterministic enumeration order mismatch between evidence and checker; not arithmetic failure",
+  "fix": "checker enumeration now matches evidence builder"
+}
