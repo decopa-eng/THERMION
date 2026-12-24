@@ -46,6 +46,14 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: python tools/usb_flasher/thermion_usb_flasher.py --self-test
+      - name: Build standalone executable
+        shell: pwsh
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --windowed `
+            --name THERMION_USB_Flasher `
+            --collect-all PySide6 `
+            --collect-all esptool `
+            tools/usb_flasher/thermion_usb_flasher.py
       - name: Smoke-test packaged GUI executable
         shell: pwsh
         env:
@@ -60,14 +68,6 @@ jobs:
           & dist/THERMION_USB_Flasher.exe --esptool-child --help
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Build standalone executable
-        shell: pwsh
-        run: |
-          python -m PyInstaller --noconfirm --clean --onefile --windowed `
-            --name THERMION_USB_Flasher `
-            --collect-all PySide6 `
-            --collect-all esptool `
-            tools/usb_flasher/thermion_usb_flasher.py
       - name: Package release
         shell: pwsh
         run: |
