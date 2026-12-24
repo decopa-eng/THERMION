@@ -1,0 +1,601 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R044",
+  "baseline": "e9f841002928ae04924b21fbd439c88fb91bbf3d",
+  "prior": {
+    "path": "R043-evidence.json",
+    "blob": "e6b9cd7eb8f0a45bd194d4f4002ef033e0693b3d",
+    "configMatches": [
+      true,
+      true
+    ],
+    "memcpySourceMatch": true,
+    "memcpySymbolBytesMatch": true
+  },
+  "sdkSources": [
+    {
+      "path": "components/esp_libc/CMakeLists.txt",
+      "blob": "ce2529d143c31fdaa0f697f090b59352721f9db0",
+      "lines": "53–72,135–145"
+    },
+    {
+      "path": "components/esp_libc/Kconfig",
+      "blob": "4ebdf757a4be31f867593d51ed4002d32b1decfe",
+      "lines": "177–195"
+    },
+    {
+      "path": "components/esp_libc/src/esp_libc.lf",
+      "blob": "401418ee7a070e9da884925df582548caa82f291",
+      "lines": "2–19"
+    },
+    {
+      "path": "components/esp_system/app.lf",
+      "blob": "728957b221a8f0354a089bb7c5027c25cd4c7c5f",
+      "lines": "36–39"
+    },
+    {
+      "path": "components/esp_rom/CMakeLists.txt",
+      "blob": "eed0702b9fb0c2bc993599532c0c0104e08fe10d",
+      "lines": "313–330"
+    },
+    {
+      "path": "components/esp_rom/esp32c3/ld/esp32c3.rom.libc-suboptimal_for_misaligned_mem.ld",
+      "blob": "61aa184d24da42eb7cf78568498acddeb829b993",
+      "lines": "6–15"
+    },
+    {
+      "path": "components/esp_rom/esp32c3/ld/esp32c3.rom.libc.ld",
+      "blob": "f206243491b5da34dfa57b8075f884ab906addcb",
+      "lines": "7"
+    },
+    {
+      "path": "components/esp_libc/src/port/riscv/memcpy.c",
+      "blob": "fbc6c1df9f33b357b5c38241dd0390bf2a659ced",
+      "lines": "20–152"
+    },
+    {
+      "path": "components/esp_libc/src/port/riscv/memmove.c",
+      "blob": "3b5d5568a6bd1f9e94e3a48b473c5b252a5f0e90",
+      "lines": "15–148"
+    },
+    {
+      "path": "components/esp_libc/src/string/memcmp.c",
+      "blob": "4445d09da21b36db63a91b3b2660e8d269d2305b",
+      "lines": "12–56"
+    },
+    {
+      "path": "components/esp_libc/src/port/riscv/strcpy.c",
+      "blob": "76bda0d39092690d1b19e67eb382b64d4a687dbe",
+      "lines": "34–104"
+    },
+    {
+      "path": "components/esp_libc/src/string/strncpy.c",
+      "blob": "0916244d354cb0b36b38a98586d95663f8d76f78",
+      "lines": "13–54"
+    },
+    {
+      "path": "components/esp_libc/src/string/strncmp.c",
+      "blob": "ed71b484e7dcca4ed8dfb221e0d7fe0824e08423",
+      "lines": "13–60"
+    },
+    {
+      "path": "components/esp_libc/src/port/riscv/strcmp.S",
+      "blob": "c67edec6ad3724efd482a68ad2c87d2d3691e578",
+      "lines": "22–195"
+    }
+  ],
+  "sdk": {
+    "run": 51552840722,
+    "job": 159328829998,
+    "head": "6b33f3055a782fde009fe2c4ef6bee6172e48556",
+    "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "containerDigest": "sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+    "conclusion": "success",
+    "harnessBlob": "c64c720cda5f2f5932a9ad9b501cf3901b4a81f8",
+    "harnessSHA256": "35abc220702254807dd1d970fcad5bc180a674b8c9879f0225e54f3936fe0bd1",
+    "workflowBlob": "4ea82f92ed81c148080b32e54a186d2fb30772df",
+    "normalizedLogCharacters": 99228,
+    "jsonCharacters": 48196,
+    "rows": [
+      {
+        "mode": "optimized",
+        "config_sha256": "16c292d18c8129b025c9a728f0ae3a3c2e563bc7a935162c2ec01047eb685311",
+        "source_entries": 7,
+        "anchors": {
+          "memcpy": true,
+          "memmove": true,
+          "strcmp": true,
+          "strcpy": true,
+          "memcmp": true,
+          "strncmp": true,
+          "strncpy": true
+        },
+        "rom_script_referenced": false,
+        "objects": [
+          {
+            "path": "src/port/riscv/memcpy.c",
+            "source_sha256": "e45ecc29cc7e52f7728676da8f9470c2459dce05975ac4e13f12b86882cdeeff",
+            "object_sha256": "2799b6713060358d6c485cb8b0c244181de59b679e96939425e35905e49b5bc9",
+            "generated_command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/optimized/build/config -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/esp_libc/priv_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/spi_flash/include -I/opt/esp/idf/components/esp_hal_mspi/include -I/opt/esp/idf/components/esp_hal_mspi/esp32c3/include -I/opt/esp/idf/components/esp_hal_gpspi/include -I/opt/esp/idf/components/esp_hal_gpspi/esp32c3/include -I/opt/esp/idf/components/esp_hal_clock/include -I/opt/esp/idf/components/esp_hal_clock/esp32c3/include -I/opt/esp/idf/components/esp_blockdev/include @\"/project/optimized/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/optimized=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -O2 -o esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/port/riscv/memcpy.c.obj -c /opt/esp/idf/components/esp_libc/src/port/riscv/memcpy.c",
+            "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          12144 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         27\n  Section header string table index: 26\n",
+            "alloc": [
+              {
+                "name": ".text",
+                "type": "PROGBITS",
+                "bytes": 0,
+                "flags": "AX"
+              },
+              {
+                "name": ".data",
+                "type": "PROGBITS",
+                "bytes": 0,
+                "flags": "WA"
+              },
+              {
+                "name": ".bss",
+                "type": "NOBITS",
+                "bytes": 0,
+                "flags": "WA"
+              },
+              {
+                "name": ".text.memcpy",
+                "type": "PROGBITS",
+                "bytes": 210,
+                "flags": "AX"
+              },
+              {
+                "name": ".text.esp_libc_include_memcpy_impl",
+                "type": "PROGBITS",
+                "bytes": 2,
+                "flags": "AX"
+              }
+            ],
+            "functions": {
+              "memcpy": 210,
+              "esp_libc_include_memcpy_impl": 2
+            },
+            "undefined": "",
+            "stack": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/include/string.h:85:10:memcpy\t0\tstatic\n/opt/esp/idf/components/esp_libc/src/port/riscv/memcpy.c:150:6:esp_libc_include_memcpy_impl\t0\tstatic\n",
+            "stack_sha256": "847ef9e074b9aff939aeff446823ba53293108a862954702b8f5cf15cbfd3331"
+          },
+          {
+            "path": "src/port/riscv/memmove.c",
+            "source_sha256": "d79ead5124d9262e9047b93f2090a119e125664527bd82ecd7c03415107b0ae7",
+            "object_sha256": "9d8ac82f6f63bc489e1478ee0267799dc753fd971969b9616820cdc29d0f4a83",
+            "generated_command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/optimized/build/config -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/esp_libc/priv_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/spi_flash/include -I/opt/esp/idf/components/esp_hal_mspi/include -I/opt/esp/idf/components/esp_hal_mspi/esp32c3/include -I/opt/esp/idf/components/esp_hal_gpspi/include -I/opt/esp/idf/components/esp_hal_gpspi/esp32c3/include -I/opt/esp/idf/components/esp_hal_clock/include -I/opt/esp/idf/components/esp_hal_clock/esp32c3/include -I/opt/esp/idf/components/esp_blockdev/include @\"/project/optimized/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/optimized=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -O2 -o esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/port/riscv/memmove.c.obj -c /opt/esp/idf/components/esp_libc/src/port/riscv/memmove.c",
+            "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          10804 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         27\n  Section header string table index: 26\n",
+            "alloc": [
+              {
+                "name": ".text",
+                "type": "PROGBITS",
+                "bytes": 0,
+                "flags": "AX"
+              },
+              {
+                "name": ".data",
+                "type": "PROGBITS",
+                "bytes": 0,
+                "flags": "WA"
+              },
+              {
+                "name": ".bss",
+                "type": "NOBITS",
+                "bytes": 0,
+                "flags": "WA"
+              },
+              {
+                "name": ".text.memmove",
+                "type": "PROGBITS",
+                "bytes": 204,
+                "flags": "AX"
+              },
+              {
+                "name": ".text.esp_libc_include_memmove_impl",
+                "type": "PROGBITS",
+                "bytes": 2,
+                "flags": "AX"
+              }
+            ],
+            "functions": {
+              "memmove": 204,
+              "esp_libc_include_memmove_impl": 2
+            },
+            "undefined": "",
+            "stack": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/include/string.h:89:10:memmove\t0\tstatic\n/opt/esp/idf/components/esp_libc/src/port/riscv/memmove.c:148:6:esp_libc_include_memmove_impl\t0\tstatic\n",
+            "stack_sha256": "ef4aa5d29afcd1061c15ee807094c9a4a290a3cf293bfdf9b8ce70284b3067c3"
+          },
+          {
+            "path": "src/port/riscv/strcmp.S",
+            "source_sha256": "e19e897e217385f4fa52fd0fcd0644f87f7c452e05e53793927e08d72257d647",
+            "object_sha256": "383fbe2c3381da38bd53f3cf8cb5088a6268a8cd597a18f606999551d6258e74",
+            "generated_command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/optimized/build/config -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/esp_libc/priv_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/spi_flash/include -I/opt/esp/idf/components/esp_hal_mspi/include -I/opt/esp/idf/components/esp_hal_mspi/esp32c3/include -I/opt/esp/idf/components/esp_hal_gpspi/include -I/opt/esp/idf/components/esp_hal_gpspi/esp32c3/include -I/opt/esp/idf/components/esp_hal_clock/include -I/opt/esp/idf/components/esp_hal_clock/esp32c3/include -I/opt/esp/idf/components/esp_blockdev/include @\"/project/optimized/build/toolchain/asmflags\" -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/optimized=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -o esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/port/riscv/strcmp.S.obj -c /opt/esp/idf/components/esp_libc/src/port/riscv/strcmp.S",
+            "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          3704 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         17\n  Section header string table index: 16\n",
+            "alloc": [
+              {
+                "name": ".text",
+                "type": "PROGBITS",
+                "bytes": 278,
+                "flags": "AX"
+              },
+              {
+                "name": ".data",
+                "type": "PROGBITS",
+                "bytes": 0,
+                "flags": "WA"
+              },
+              {
+                "name": ".bss",
+                "type": "NOBITS",
+                "bytes": 0,
+                "flags": "WA"
+              }
+            ],
+            "functions": {
+              "strcmp": 278,
+              "esp_libc_include_strcmp_impl": 0
+            },
+            "undefined": "",
+            "stack": null,
+            "stack_sha256": null
+          },
+          {
+            "path": "src/port/riscv/strcpy.c",
+            "source_sha256": "447642ef3f9a24967746693fa8ae0822dea6f80018baa8056d7e3b1c5b427a9e",
+            "object_sha256": "1009386a6ad96c14d896e9749ec04df54e54c534960f2a2bd10e97e067d3106f",
+            "generated_command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/optimized/build/config -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/esp_libc/priv_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/spi_flash/include -I/opt/esp/idf/components/esp_hal_mspi/include -I/opt/esp/idf/components/esp_hal_mspi/esp32c3/include -I/opt/esp/idf/components/esp_hal_gpspi/include -I/opt/esp/idf/components/esp_hal_gpspi/esp32c3/include -I/opt/esp/idf/components/esp_hal_clock/include -I/opt/esp/idf/components/esp_hal_clock/esp32c3/include -I/opt/esp/idf/components/esp_blockdev/include @\"/project/optimized/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/optimized=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -O2 -o esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/port/riscv/strcpy.c.obj -c /opt/esp/idf/components/esp_libc/src/port/riscv/strcpy.c",
+            "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          9752 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         27\n  Section header string table index: 26\n",
+            "alloc": [
+              {
+                "name": ".text",
+                "type": "PROGBITS",
+                "bytes": 0,
+                "flags": "AX"
+              },
+              {
+                "name": ".data",
+                "type": "PROGBITS",
+                "bytes": 0,
+                "flags": "WA"
+              },
+              {
+                "name": ".bss",
+                "type": "NOBITS",
+                "bytes": 0,
+                "flags": "WA"
+              },
+              {
+                "name": ".text.strcpy",
+                "type": "PROGBITS",
+                "bytes": 90,
+                "flags": "AX"
+              },
+              {
+                "name": ".text.esp_libc_include_strcpy_impl",
+                "type": "PROGBITS",
+                "bytes": 2,
+                "flags": "AX"
+              }
+            ],
+            "functions": {
+              "strcpy": 90,
+              "esp_libc_include_strcpy_impl": 2
+            },
+            "undefined": "",
+            "stack": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/include/string.h:118:8:strcpy\t0\tstatic\n/opt/esp/idf/components/esp_libc/src/port/riscv/strcpy.c:104:6:esp_libc_include_strcpy_impl\t0\tstatic\n",
+            "stack_sha256": "1bea0fb6eb188a6e297893f32709411aacc978365ee0f2508443d77838ade172"
+          },
+          {
+            "path": "src/string/memcmp.c",
+            "source_sha256": "65620105b2f2d22acdda1c9537dfe5512bd08042c8fd3ebe8f80868003821196",
+            "object_sha256": "ed4bb7a09bad0302e4c2d2303548c32ce7c719f0d15ccbdbe202b63a6cfebb74",
+            "generated_command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/optimized/build/config -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/esp_libc/priv_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/spi_flash/include -I/opt/esp/idf/components/esp_hal_mspi/include -I/opt/esp/idf/components/esp_hal_mspi/esp32c3/include -I/opt/esp/idf/components/esp_hal_gpspi/include -I/opt/esp/idf/components/esp_hal_gpspi/esp32c3/include -I/opt/esp/idf/components/esp_hal_clock/include -I/opt/esp/idf/components/esp_hal_clock/esp32c3/include -I/opt/esp/idf/components/esp_blockdev/include @\"/project/optimized/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/optimized=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -O2 -o esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/string/memcmp.c.obj -c /opt/esp/idf/components/esp_libc/src/string/memcmp.c",
+            "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          7136 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         27\n  Section header string table index: 26\n",
+            "alloc": [
+              {
+                "name": ".text",
+                "type": "PROGBITS",
+                "bytes": 0,
+                "flags": "AX"
+              },
+              {
+                "name": ".data",
+                "type": "PROGBITS",
+                "bytes": 0,
+                "flags": "WA"
+              },
+              {
+                "name": ".bss",
+                "type": "NOBITS",
+                "bytes": 0,
+                "flags": "WA"
+              },
+              {
+                "name": ".text.memcmp",
+                "type": "PROGBITS",
+                "bytes": 60,
+                "flags": "AX"
+              },
+              {
+                "name": ".text.esp_libc_include_memcmp_impl",
+                "type": "PROGBITS",
+                "bytes": 2,
+                "flags": "AX"
+              }
+            ],
+            "functions": {
+              "memcmp": 60,
+              "esp_libc_include_memcmp_impl": 2
+            },
+            "undefined": "",
+            "stack": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/include/string.h:84:7:memcmp\t0\tstatic\n/opt/esp/idf/components/esp_libc/src/string/memcmp.c:56:6:esp_libc_include_memcmp_impl\t0\tstatic\n",
+            "stack_sha256": "b74f78850b53d0e604bdc6ad217f6279dbf4cd6d290bfb1da4c2827bd1fecc53"
+          },
+          {
+            "path": "src/string/strncmp.c",
+            "source_sha256": "d8a43039da1c7086eadeb623c2748eee438378c0b32eb9047abf317cfe200b0c",
+            "object_sha256": "ea544e45eadc55c539f437d93fea5184991ba24409b1e3557cf7bac4d9b72ad2",
+            "generated_command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/optimized/build/config -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/esp_libc/priv_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/spi_flash/include -I/opt/esp/idf/components/esp_hal_mspi/include -I/opt/esp/idf/components/esp_hal_mspi/esp32c3/include -I/opt/esp/idf/components/esp_hal_gpspi/include -I/opt/esp/idf/components/esp_hal_gpspi/esp32c3/include -I/opt/esp/idf/components/esp_hal_clock/include -I/opt/esp/idf/components/esp_hal_clock/esp32c3/include -I/opt/esp/idf/components/esp_blockdev/include @\"/project/optimized/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/optimized=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -O2 -o esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/string/strncmp.c.obj -c /opt/esp/idf/components/esp_libc/src/string/strncmp.c",
+            "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          8012 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         27\n  Section header string table index: 26\n",
+            "alloc": [
+              {
+                "name": ".text",
+                "type": "PROGBITS",
+                "bytes": 0,
+                "flags": "AX"
+              },
+              {
+                "name": ".data",
+                "type": "PROGBITS",
+                "bytes": 0,
+                "flags": "WA"
+              },
+              {
+                "name": ".bss",
+                "type": "NOBITS",
+                "bytes": 0,
+                "flags": "WA"
+              },
+              {
+                "name": ".text.strncmp",
+                "type": "PROGBITS",
+                "bytes": 114,
+                "flags": "AX"
+              },
+              {
+                "name": ".text.esp_libc_include_strncmp_impl",
+                "type": "PROGBITS",
+                "bytes": 2,
+                "flags": "AX"
+              }
+            ],
+            "functions": {
+              "strncmp": 114,
+              "esp_libc_include_strncmp_impl": 2
+            },
+            "undefined": "",
+            "stack": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/include/string.h:170:6:strncmp\t0\tstatic\n/opt/esp/idf/components/esp_libc/src/string/strncmp.c:60:6:esp_libc_include_strncmp_impl\t0\tstatic\n",
+            "stack_sha256": "d6175489a152156b3077b60efa95c7b337663fd8baa651af2ce29c9a4e525746"
+          },
+          {
+            "path": "src/string/strncpy.c",
+            "source_sha256": "1693b3842d2ae5840097b3edca1d144a7a5e4c434ea411c3e4f2f9816fff0f22",
+            "object_sha256": "c6504958cadfbfafee81e715384846b35cddb98ef02905986506915d1664d249",
+            "generated_command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/optimized/build/config -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/esp_libc/priv_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/spi_flash/include -I/opt/esp/idf/components/esp_hal_mspi/include -I/opt/esp/idf/components/esp_hal_mspi/esp32c3/include -I/opt/esp/idf/components/esp_hal_gpspi/include -I/opt/esp/idf/components/esp_hal_gpspi/esp32c3/include -I/opt/esp/idf/components/esp_hal_clock/include -I/opt/esp/idf/components/esp_hal_clock/esp32c3/include -I/opt/esp/idf/components/esp_blockdev/include @\"/project/optimized/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/optimized=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -O2 -o esp-idf/esp_libc/CMakeFiles/__idf_esp_libc.dir/src/string/strncpy.c.obj -c /opt/esp/idf/components/esp_libc/src/string/strncpy.c",
+            "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          9520 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         27\n  Section header string table index: 26\n",
+            "alloc": [
+              {
+                "name": ".text",
+                "type": "PROGBITS",
+                "bytes": 0,
+                "flags": "AX"
+              },
+              {
+                "name": ".data",
+                "type": "PROGBITS",
+                "bytes": 0,
+                "flags": "WA"
+              },
+              {
+                "name": ".bss",
+                "type": "NOBITS",
+                "bytes": 0,
+                "flags": "WA"
+              },
+              {
+                "name": ".text.strncpy",
+                "type": "PROGBITS",
+                "bytes": 116,
+                "flags": "AX"
+              },
+              {
+                "name": ".text.esp_libc_include_strncpy_impl",
+                "type": "PROGBITS",
+                "bytes": 2,
+                "flags": "AX"
+              }
+            ],
+            "functions": {
+              "strncpy": 116,
+              "esp_libc_include_strncpy_impl": 2
+            },
+            "undefined": "         U memset\n",
+            "stack": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/include/string.h:171:8:strncpy\t32\tstatic\n/opt/esp/idf/components/esp_libc/src/string/strncpy.c:54:6:esp_libc_include_strncpy_impl\t0\tstatic\n",
+            "stack_sha256": "b1c1524ae9a59854e59bc149f60cf990ad11faab2c1f0adda4ed5290731f4610"
+          }
+        ]
+      },
+      {
+        "mode": "rom",
+        "config_sha256": "239cac2815151b20ed2b34b04bdce304eedc98da904135ef0afac4098dba2550",
+        "source_entries": 0,
+        "anchors": {
+          "memcpy": false,
+          "memmove": false,
+          "strcmp": false,
+          "strcpy": false,
+          "memcmp": false,
+          "strncmp": false,
+          "strncpy": false
+        },
+        "rom_script_referenced": true,
+        "objects": []
+      }
+    ]
+  },
+  "derived": {
+    "profiles": 2,
+    "compiledObjects": 7,
+    "headerChecks": 7,
+    "sectionReconciliations": 7,
+    "textBytes": 1084,
+    "otherAllocatedBytes": 0,
+    "mainSymbolBytes": 1072,
+    "anchorReportedSymbolBytes": 12,
+    "stackReports": 12,
+    "zeroReports": 11,
+    "assemblyStackUnknown": true,
+    "objects": [
+      {
+        "name": "memcpy",
+        "text": 212,
+        "otherAllocatedBytes": 0,
+        "mainSymbolBytes": 210,
+        "anchorReportedSymbolBytes": 2,
+        "stack": [
+          {
+            "name": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/include/string.h:85:10:memcpy",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "name": "/opt/esp/idf/components/esp_libc/src/port/riscv/memcpy.c:150:6:esp_libc_include_memcpy_impl",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "undefined": []
+      },
+      {
+        "name": "memmove",
+        "text": 206,
+        "otherAllocatedBytes": 0,
+        "mainSymbolBytes": 204,
+        "anchorReportedSymbolBytes": 2,
+        "stack": [
+          {
+            "name": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/include/string.h:89:10:memmove",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "name": "/opt/esp/idf/components/esp_libc/src/port/riscv/memmove.c:148:6:esp_libc_include_memmove_impl",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "undefined": []
+      },
+      {
+        "name": "strcmp",
+        "text": 278,
+        "otherAllocatedBytes": 0,
+        "mainSymbolBytes": 278,
+        "anchorReportedSymbolBytes": 0,
+        "stack": null,
+        "undefined": []
+      },
+      {
+        "name": "strcpy",
+        "text": 92,
+        "otherAllocatedBytes": 0,
+        "mainSymbolBytes": 90,
+        "anchorReportedSymbolBytes": 2,
+        "stack": [
+          {
+            "name": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/include/string.h:118:8:strcpy",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "name": "/opt/esp/idf/components/esp_libc/src/port/riscv/strcpy.c:104:6:esp_libc_include_strcpy_impl",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "undefined": []
+      },
+      {
+        "name": "memcmp",
+        "text": 62,
+        "otherAllocatedBytes": 0,
+        "mainSymbolBytes": 60,
+        "anchorReportedSymbolBytes": 2,
+        "stack": [
+          {
+            "name": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/include/string.h:84:7:memcmp",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "name": "/opt/esp/idf/components/esp_libc/src/string/memcmp.c:56:6:esp_libc_include_memcmp_impl",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "undefined": []
+      },
+      {
+        "name": "strncmp",
+        "text": 116,
+        "otherAllocatedBytes": 0,
+        "mainSymbolBytes": 114,
+        "anchorReportedSymbolBytes": 2,
+        "stack": [
+          {
+            "name": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/include/string.h:170:6:strncmp",
+            "bytes": 0,
+            "kind": "static"
+          },
+          {
+            "name": "/opt/esp/idf/components/esp_libc/src/string/strncmp.c:60:6:esp_libc_include_strncmp_impl",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "undefined": []
+      },
+      {
+        "name": "strncpy",
+        "text": 118,
+        "otherAllocatedBytes": 0,
+        "mainSymbolBytes": 116,
+        "anchorReportedSymbolBytes": 2,
+        "stack": [
+          {
+            "name": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/include/string.h:171:8:strncpy",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "name": "/opt/esp/idf/components/esp_libc/src/string/strncpy.c:54:6:esp_libc_include_strncpy_impl",
+            "bytes": 0,
+            "kind": "static"
+          }
+        ],
+        "undefined": [
+          "memset"
+        ]
+      }
+    ],
+    "memsetRomAssignment": "0x40000354"
+  },
+  "limits": [
+    "Generated configuration and seven separately compiled SDK ET_REL objects only. No final linker resolution, placement, GC, alignment or runtime.",
+    "Input executable bytes are not actual IRAM or Flash savings. Noflash mapping is a source rule.",
+    "Assembly strcmp has no .su entry; zero-size anchor symbol is not evidence of zero executable contribution or stack frame. Do not infer stack use from symbol sizes.",
+    "strncpy imports memset; ROM linker assignment is source-level only, not actual final provider. Compiler stack reports are local, not call-chain bounds.",
+    "Kconfig help mentions memset but the inspected C3 optimized group contains no memset source entry; separate ROM assignment exists. No global SDK equivalence claim.",
+    "No new OEM decoding, product flags, target execution, firmware, physical performance or P0 closure."
+  ]
+}
