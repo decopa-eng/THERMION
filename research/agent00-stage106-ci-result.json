@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "stage": 106,
+  "agent": "00",
+  "run_id": 51574677122,
+  "job_id": 159401622076,
+  "verified_commit": "24b6dbe07467fb4b2dd0bca6235158e87b4624eb",
+  "conclusion": "success",
+  "abstract_replay": {
+    "passed": 24,
+    "total": 24
+  },
+  "archive_inspection": {
+    "member_hashes": {
+      "libstdc++": "ead442a5a43a83bcf26693d157ceb60cdbda509bd2d79fc372e1364d171421ad",
+      "libsupc++": "ead442a5a43a83bcf26693d157ceb60cdbda509bd2d79fc372e1364d171421ad"
+    },
+    "identical_members": true,
+    "observations": [
+      {
+        "section": ".text._ZN12_GLOBAL__N_1L8key_initEv",
+        "call_offset": 42,
+        "symbol": "pthread_key_create",
+        "fallthrough": {
+          "outcome": "overwritten_without_observed_read",
+          "offset": 50,
+          "examined": 1
+        }
+      },
+      {
+        "section": ".text.__cxa_thread_atexit",
+        "call_offset": 36,
+        "symbol": "pthread_once",
+        "fallthrough": {
+          "outcome": "overwritten_without_observed_read",
+          "offset": 44,
+          "examined": 1
+        }
+      },
+      {
+        "section": ".text.__cxa_thread_atexit",
+        "call_offset": 94,
+        "symbol": "pthread_setspecific",
+        "fallthrough": {
+          "outcome": "overwritten_without_observed_read",
+          "offset": 102,
+          "examined": 1
+        }
+      }
+    ]
+  },
+  "scope": "Actual public compiler ET_REL archive inspection; linear immediate return-register observation only. No final link, target execution, reproduced leak or race."
+}

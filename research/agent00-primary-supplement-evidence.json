@@ -234,12 +234,15 @@
     "arithmetic": 6,
     "run": 51571791065,
     "target_object_profiles": 5,
-    "target_partial_links": 1
+    "target_partial_links": 1,
+    "separate_abstract_replay": 24,
+    "separate_archive_observations": 3
   },
   "pending": {
     "run": 51574677122,
     "job": 159401622076,
-    "status": "in_progress last observed"
+    "status": "completed success",
+    "receipt": "research/agent00-stage106-ci-result.json"
   },
   "scope": "Editorial reconciliation of file identities and handover conclusions; not new firmware decoding, full source audit, new tests or acceptance."
 }
