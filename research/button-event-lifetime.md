@@ -23,3 +23,5 @@ Independent acceptance: test input acquisition, partial init failure, held/bounc
 **Verifier correction:** The first CI attempt (run 51509833462) passed prior regressions and the first six new anchor groups, then failed `pending_literals`. The verifier had treated two compressed C.LUI instructions as 32-bit LUI. The decoder now checks instruction width and supports both forms. No primary finding changed; final CI status is recorded separately.
 
 **CI execution follow-up:** [run 51509980327](https://github.com/decopa-eng/THERMION/actions/runs/51509980327), job 159188798726, exact commit 1dca2fe691f0766b57087f1c3add0a2bb6581f06. Completed successfully after verifier correction; ten new button anchor groups and all earlier regression groups passed. [CI result](agent00-stage65-ci-result.json). No physical event delivery or safety acceptance.
+
+**Stage 66 follow-up:** [THM-UI-009–012](local-action-indicator.md) links the selected 2048 action to a deferred marker mismatch/default-write/restart chain and bounded action-record producer. Complete factory reset semantics and delivery remain open.
