@@ -259,3 +259,5 @@ Stage 79 CI follow-up: free standard runner run 51533255870, job 159264392145, v
 
 ## Stage 80 — Ajan 00
 Five legacy flag consumer pairs read/clear before projection; first maps live byte zero to work_on, second selects offset 3 ptc_sensor_status first or offset 2 warehouse_sensor_status. Distinct dirty word load/OR/store, mask 8 clear before live-record write, selected wrapper open/set/commit checks and error cleanup boundary. No proven immediate fault-to-dirty link, delivery or durable write. Host checker added; CI result separate. All physical P0 OPEN.
+
+Stage 80 CI follow-up: free standard runner run 51534469052, job 159268335154, verified commit 5413474d4b769a4af2ece168496d96e1a6e566b0, completed success. 25 new static groups and prior regressions PASS (6739 counted groups/cases; 324 static, 6409 synthetic/abstract, 6 arithmetic). Next prioritize distinct unresolved dirty producer coupling and reporting lifecycle, not repeated offset scans. All physical P0 OPEN.
