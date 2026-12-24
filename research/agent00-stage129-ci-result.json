@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "stage": 129,
+  "agent": "00",
+  "run_id": 51611386246,
+  "job_id": 159524253609,
+  "checker_commit": "c0fe48f051bb1c7e9eb188f049cca03dc0816a63",
+  "conclusion": "success",
+  "checks": {
+    "exact_envelope_key_and_constant_strings": "11/11",
+    "OTA_envelope_caller_argument_and_prologue_mappings": "5/5",
+    "JSON_envelope_property_setter_and_conditional_payload_reply_to_branches": "8/8",
+    "timestamp_integer_divide_and_double_ROM_bindings": "4/4",
+    "msg_id_ten_character_local_buffer_loop": "4/4",
+    "hardware_RNG_register_reads_and_CPU_frequency_ROM_bindings": "7/7"
+  },
+  "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "idf_reference_commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+  "scope": "Pinned-image static disassembly and CI; no network capture, random-quality assessment or device runtime."
+}

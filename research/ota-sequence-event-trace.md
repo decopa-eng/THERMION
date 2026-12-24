@@ -51,3 +51,5 @@ This is pinned-image static disassembly and host CI. It does not exercise a real
 **Stage 126 event schema extension:** the ota_device_status JSON payload's `sequence` field is validated as Number, `release_version` as String, and `components.hw0003` as String. The separate ota_upgrade event uses cmd_id/status/message strings and biz_code number. See [Stage 126](ota-event-schema-validation.md).
 
 **Stage 127 provenance note:** archived 1.0.1–1.0.5 images retain a separate generic sequence_id/pushall marker, but no ota_status_seq or ota_device_status markers. They do not contain the literal ota_journal key either. See [Stage 127](ota-generation-delta.md).
+
+**Stage 129 envelope connection:** the OTA status payload is wrapped in a JSON envelope with type=ack, sub_type=ota_device_status, ten-iteration locally generated msg_id, timestamp number, serial, and conditional payload/reply_to. The generator reads ESP32-C3 SYSCON_RND_DATA_REG and calls ets_get_cpu_frequency; cryptographic entropy is not proven. Timestamp is signed i64 /1000 -> double; source epoch/unit unresolved. See [Stage 129](ota-envelope-builder.md).

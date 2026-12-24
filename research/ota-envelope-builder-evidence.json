@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "stage": 129,
+  "agent": "00",
+  "firmware": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "image": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+    "version": "04.00.00.02"
+  },
+  "sdk_reference": {
+    "repository": "espressif/esp-idf",
+    "commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+    "version": "v5.3.3",
+    "vendor_reported": "5.3.3-dirty"
+  },
+  "envelope": {
+    "builder": "0x4200c36a",
+    "OTA_status_caller": "0x4200cc0c",
+    "root_json_object_tag": {
+      "store": "0x420471d8",
+      "offset": 12,
+      "value": 64
+    },
+    "keys": {
+      "ver": "0x3c0f423c",
+      "msg_id": "0x3c0f4240",
+      "reply_to": "0x3c0f4248",
+      "payload": "0x3c0f4254",
+      "ts": "0x3c0f4324",
+      "sub_type": "0x3c0f4378",
+      "type": "0x3c0f437c",
+      "sn": "0x3c0f4600"
+    },
+    "constants": {
+      "version": "1.0",
+      "message_type": "ack",
+      "ota_sub_type": "ota_device_status"
+    },
+    "arguments": {
+      "a0": "device serial context",
+      "a1": "type",
+      "a2": "sub_type",
+      "a3": "optional reply_to",
+      "a4": "optional payload"
+    },
+    "property_rules": {
+      "ver": "String constant 1.0",
+      "msg_id": "local generated String; ten iterations",
+      "ts": "signed 64-bit integer / 1000 then signed int64-to-double, JSON Number; source epoch/unit unresolved",
+      "sn": "String",
+      "type": "String",
+      "sub_type": "String",
+      "payload": "conditionally inserted generic JSON value/object",
+      "reply_to": "conditionally inserted String"
+    }
+  },
+  "msg_id_generator": {
+    "loop": "0x4200c3c6",
+    "iterations": 10,
+    "helper": "0x40387c2c",
+    "register": "0x600260b0",
+    "register_symbol": "SYSCON_RND_DATA_REG",
+    "base_symbol": "DR_REG_SYSCON_BASE=0x60026000",
+    "read_sites": [
+      "0x40387c58",
+      "0x40387c68"
+    ],
+    "cpu_frequency_helper_rom": "0x40000584",
+    "rom_symbol": "ets_get_cpu_frequency",
+    "call_sites": [
+      "0x40380d8a",
+      "0x40380db2"
+    ],
+    "security_assessment": "RNG-register reads are proven. Entropy readiness, Wi-Fi/Bluetooth state, alphabet mapping, collision rate, and CSPRNG suitability are not proven."
+  },
+  "timestamp": {
+    "source_helper": "0x42045d4e",
+    "division": "0x4200c482 -> 0x400007b4 (__divdi3)",
+    "divisor": 1000,
+    "double_conversion": "0x4200c48a -> 0x400007f4 (__floatdidf)",
+    "setter": "0x4200c4a0 -> 0x42047102",
+    "unit": "unknown"
+  },
+  "ci": {
+    "run_id": 51611386246,
+    "job_id": 159524253609,
+    "checker_commit": "c0fe48f051bb1c7e9eb188f049cca03dc0816a63",
+    "conclusion": "success",
+    "checks": {
+      "exact_envelope_key_and_constant_strings": "11/11",
+      "OTA_envelope_caller_argument_and_prologue_mappings": "5/5",
+      "JSON_envelope_property_setter_and_conditional_payload_reply_to_branches": "8/8",
+      "timestamp_integer_divide_and_double_ROM_bindings": "4/4",
+      "msg_id_ten_character_local_buffer_loop": "4/4",
+      "hardware_RNG_register_reads_and_CPU_frequency_ROM_bindings": "7/7"
+    }
+  },
+  "limits": [
+    "No network packet capture; transport protocol remains unknown.",
+    "Timestamp epoch and original unit are unresolved; division by 1000 alone does not prove milliseconds.",
+    "Hardware RNG register use does not prove entropy quality or cryptographic security.",
+    "Ten-character length is proven; output alphabet and entropy per character are not recovered.",
+    "Vendor 5.3.3-dirty source equivalence to upstream v5.3.3 is not proven.",
+    "No server acceptance, OTA runtime or physical test."
+  ]
+}
