@@ -1,0 +1,516 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R033",
+  "baseline": "51f4b14b70d496e9be58decbe84bda23de3053b8",
+  "sourceIdentities": [
+    {
+      "path": "R033-rounding.cpp",
+      "blob": "a9e3d7710e4142e4f5123c69733d525cdb8e614f",
+      "sha256": "deef795fe231f83ccda062b579f7c8f50d9f2c12a61aae011b72f3c03aa1cf21"
+    },
+    {
+      "path": "R033-host.cpp",
+      "blob": "1ee29a0f408a38be4e2d29f09021effa2723fb65",
+      "sha256": "f959fae2f4b0835dee98272b7b4cc8ddf46427bca79dee831c609724eccdfa92"
+    },
+    {
+      "path": "R033-quantization.js",
+      "blob": "288b34a152393d38d68499ee2f40ff0c6dc99b06"
+    }
+  ],
+  "priorProjectSources": [
+    {
+      "path": "research/adc-filter-workload.md",
+      "blob": "0a9e197fc4778c9160efd5e342c28d36a6bb242c"
+    },
+    {
+      "path": "research/adc-calibration-arithmetic.md",
+      "blob": "4de720e874d6a7344e456310f0b2d9fbea246d7e"
+    },
+    {
+      "path": "research/agent98/R032-integer-range.md",
+      "blob": "578361e1d894302452426609f21d923e31ff9829"
+    },
+    {
+      "path": "research/agent98/R019-time-domain-boundaries.md",
+      "blob": "b3d0e70c1955c170f167866ee166ff6302048a57"
+    }
+  ],
+  "languageReference": "https://timsong-cpp.github.io/cppwp/std23/expr.mul",
+  "host": {
+    "environment": "x86_64 Linux; GCC 14.2.0 Debian and Clang 17.0.0 10999b6d034fe318f3d56c83bddb6572593a8bb0",
+    "commonFlags": [
+      "-std=c++23",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "profiles": [
+      {
+        "compiler": "clang++",
+        "mode": "Os",
+        "flags": [
+          "-Os"
+        ],
+        "sha256": "45e70a16c3bcaf53b5c70c5f25d6b938eaf8d1b13e660df01a07fc6a62ec6802",
+        "exit": 0,
+        "stdout": [
+          "grid 2097408 2047208 22272 11196 1023604 1015576 0 -133708873 0 0",
+          "edges 187 130 11 6 67 35 -2147615941 -34360530938 -66512 -66508"
+        ]
+      },
+      {
+        "compiler": "g++",
+        "mode": "Os",
+        "flags": [
+          "-Os"
+        ],
+        "sha256": "5d1aaadc5256bdf34251130e3be7006b910c19bce38e483907903831ce184ea4",
+        "exit": 0,
+        "stdout": [
+          "grid 2097408 2047208 22272 11196 1023604 1015576 0 -133708873 0 0",
+          "edges 187 130 11 6 67 35 -2147615941 -34360530938 -66512 -66508"
+        ]
+      },
+      {
+        "compiler": "clang++",
+        "mode": "ubsan",
+        "flags": [
+          "-O1",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all"
+        ],
+        "sha256": "a7d2cdfece8f8911ae19de267a8337b4288e6d44026874dd602abdd1c9543400",
+        "exit": 0,
+        "stdout": [
+          "grid 2097408 2047208 22272 11196 1023604 1015576 0 -133708873 0 0",
+          "edges 187 130 11 6 67 35 -2147615941 -34360530938 -66512 -66508"
+        ]
+      },
+      {
+        "compiler": "g++",
+        "mode": "ubsan",
+        "flags": [
+          "-O1",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all"
+        ],
+        "sha256": "d5a7422d7015bc33ef59d554b3f323469908bd2b2892118dae222f10e922d1ce",
+        "exit": 0,
+        "stdout": [
+          "grid 2097408 2047208 22272 11196 1023604 1015576 0 -133708873 0 0",
+          "edges 187 130 11 6 67 35 -2147615941 -34360530938 -66512 -66508"
+        ]
+      }
+    ],
+    "domains": {
+      "grid": {
+        "numerator": [
+          -4096,
+          4096
+        ],
+        "denominator": [
+          1,
+          256
+        ]
+      },
+      "edges": {
+        "numerators": [
+          -2147483648,
+          -2147483647,
+          -65536,
+          -32769,
+          -32768,
+          -257,
+          -256,
+          -1,
+          0,
+          1,
+          255,
+          256,
+          32767,
+          32768,
+          65535,
+          2147483646,
+          2147483647
+        ],
+        "denominators": [
+          1,
+          2,
+          3,
+          7,
+          255,
+          256,
+          257,
+          32767,
+          65536,
+          2147483646,
+          2147483647
+        ]
+      }
+    },
+    "counts": {
+      "grid": {
+        "total": 2097408,
+        "nonintegral": 2047208,
+        "ties": 22272,
+        "away_even": 11196,
+        "trunc_floor": 1023604,
+        "trunc_near": 1015576,
+        "trunc_error": 0,
+        "floor_error": -133708873,
+        "away_error": 0,
+        "even_error": 0
+      },
+      "edges": {
+        "total": 187,
+        "nonintegral": 130,
+        "ties": 11,
+        "away_even": 6,
+        "trunc_floor": 67,
+        "trunc_near": 35,
+        "trunc_error": -2147615941,
+        "floor_error": -34360530938,
+        "away_error": -66512,
+        "even_error": -66508
+      }
+    }
+  },
+  "target": {
+    "compiler": "Clang 17.0.0",
+    "commonFlags": [
+      "--target=riscv32-unknown-elf",
+      "-march=rv32imc",
+      "-mabi=ilp32",
+      "-std=gnu++23",
+      "-ffreestanding",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-ffunction-sections",
+      "-fdata-sections"
+    ],
+    "profiles": [
+      {
+        "optimization": "-Os",
+        "sha256": "a65b8f04b2c4a3c0c7bae1ad9cce0984a82bf58828dbe3821f7c70c05ac9bf69",
+        "header": {
+          "class": "ELF32",
+          "type": "REL",
+          "machine": "RISC-V",
+          "entry": 0,
+          "programHeaders": 0
+        },
+        "undefined": [],
+        "functions": {
+          "trunc_q": {
+            "bytes": 6,
+            "staticInstructions": 2,
+            "encodings": [
+              "02b54533",
+              "8082"
+            ]
+          },
+          "floor_q": {
+            "bytes": 16,
+            "staticInstructions": 6,
+            "encodings": [
+              "02b54633",
+              "02b605b3",
+              "8d0d",
+              "857d",
+              "9532",
+              "8082"
+            ]
+          },
+          "nearest_away_q": {
+            "bytes": 40,
+            "staticInstructions": 14,
+            "encodings": [
+              "02b54633",
+              "02b606b3",
+              "40d506b3",
+              "41f6d713",
+              "8eb9",
+              "8e99",
+              "8d95",
+              "00b6a5b3",
+              "857d",
+              "00156513",
+              "15fd",
+              "8d6d",
+              "9532",
+              "8082"
+            ]
+          },
+          "nearest_even_q": {
+            "bytes": 52,
+            "staticInstructions": 16,
+            "encodings": [
+              "02b54633",
+              "02b606b3",
+              "40d506b3",
+              "41f6d713",
+              "8eb9",
+              "8e99",
+              "40d58733",
+              "00d74063",
+              "00167793",
+              "4581",
+              "c381",
+              "00e69063",
+              "857d",
+              "00156593",
+              "00c58533",
+              "8082"
+            ]
+          }
+        },
+        "nearestEvenBranchRelocations": [
+          {
+            "offset": 24,
+            "type": "R_RISCV_BRANCH"
+          },
+          {
+            "offset": 34,
+            "type": "R_RISCV_RVC_BRANCH"
+          },
+          {
+            "offset": 36,
+            "type": "R_RISCV_BRANCH"
+          }
+        ]
+      },
+      {
+        "optimization": "-O2",
+        "sha256": "a65b8f04b2c4a3c0c7bae1ad9cce0984a82bf58828dbe3821f7c70c05ac9bf69",
+        "header": {
+          "class": "ELF32",
+          "type": "REL",
+          "machine": "RISC-V",
+          "entry": 0,
+          "programHeaders": 0
+        },
+        "undefined": [],
+        "functions": {
+          "trunc_q": {
+            "bytes": 6,
+            "staticInstructions": 2,
+            "encodings": [
+              "02b54533",
+              "8082"
+            ]
+          },
+          "floor_q": {
+            "bytes": 16,
+            "staticInstructions": 6,
+            "encodings": [
+              "02b54633",
+              "02b605b3",
+              "8d0d",
+              "857d",
+              "9532",
+              "8082"
+            ]
+          },
+          "nearest_away_q": {
+            "bytes": 40,
+            "staticInstructions": 14,
+            "encodings": [
+              "02b54633",
+              "02b606b3",
+              "40d506b3",
+              "41f6d713",
+              "8eb9",
+              "8e99",
+              "8d95",
+              "00b6a5b3",
+              "857d",
+              "00156513",
+              "15fd",
+              "8d6d",
+              "9532",
+              "8082"
+            ]
+          },
+          "nearest_even_q": {
+            "bytes": 52,
+            "staticInstructions": 16,
+            "encodings": [
+              "02b54633",
+              "02b606b3",
+              "40d506b3",
+              "41f6d713",
+              "8eb9",
+              "8e99",
+              "40d58733",
+              "00d74063",
+              "00167793",
+              "4581",
+              "c381",
+              "00e69063",
+              "857d",
+              "00156593",
+              "00c58533",
+              "8082"
+            ]
+          }
+        },
+        "nearestEvenBranchRelocations": [
+          {
+            "offset": 24,
+            "type": "R_RISCV_BRANCH"
+          },
+          {
+            "offset": 34,
+            "type": "R_RISCV_RVC_BRANCH"
+          },
+          {
+            "offset": 36,
+            "type": "R_RISCV_BRANCH"
+          }
+        ]
+      }
+    ],
+    "scope": "compile only; readelf, nm and llvm-objdump; no runtime"
+  },
+  "sequence": {
+    "actualJSExecution": true,
+    "policies": {
+      "each_trunc": {
+        "histories": 78125,
+        "exact": 10993,
+        "nonzero": 67132,
+        "positiveError": 33566,
+        "negativeError": 33566,
+        "maxAbsNumeratorError": 12,
+        "sumNumeratorError": 0,
+        "witness": {
+          "d": 3,
+          "x": [
+            -2,
+            -2,
+            -2,
+            -2,
+            -2,
+            -2
+          ],
+          "sum": -12,
+          "result": 0,
+          "errorNumerator": 12
+        }
+      },
+      "each_nearest_even": {
+        "histories": 78125,
+        "exact": 12083,
+        "nonzero": 66042,
+        "positiveError": 33021,
+        "negativeError": 33021,
+        "maxAbsNumeratorError": 12,
+        "sumNumeratorError": 0,
+        "witness": {
+          "d": 4,
+          "x": [
+            -2,
+            -2,
+            -2,
+            -2,
+            -2,
+            -2
+          ],
+          "sum": -12,
+          "result": 0,
+          "errorNumerator": 12
+        }
+      },
+      "end_trunc": {
+        "histories": 78125,
+        "exact": 22057,
+        "nonzero": 56068,
+        "positiveError": 28034,
+        "negativeError": 28034,
+        "maxAbsNumeratorError": 7,
+        "sumNumeratorError": 0,
+        "witness": {
+          "d": 8,
+          "x": [
+            2,
+            -1,
+            -2,
+            -2,
+            -2,
+            -2
+          ],
+          "sum": -7,
+          "result": 0,
+          "errorNumerator": 7
+        }
+      },
+      "end_nearest_even": {
+        "histories": 78125,
+        "exact": 22057,
+        "nonzero": 56068,
+        "positiveError": 28034,
+        "negativeError": 28034,
+        "maxAbsNumeratorError": 4,
+        "sumNumeratorError": 0,
+        "witness": {
+          "d": 8,
+          "x": [
+            -2,
+            -2,
+            -2,
+            -2,
+            -2,
+            -2
+          ],
+          "sum": -12,
+          "result": -2,
+          "errorNumerator": -4
+        }
+      }
+    },
+    "independentConvolution": {
+      "each_trunc": {
+        "exact": 10993,
+        "positive": 33566,
+        "negative": 33566,
+        "max": 12
+      },
+      "each_nearest_even": {
+        "exact": 12083,
+        "positive": 33021,
+        "negative": 33021,
+        "max": 12
+      },
+      "end_trunc": {
+        "exact": 22057,
+        "positive": 28034,
+        "negative": 28034,
+        "max": 7
+      },
+      "end_nearest_even": {
+        "exact": 22057,
+        "positive": 28034,
+        "negative": 28034,
+        "max": 4
+      }
+    },
+    "histories": 78125,
+    "evaluations": 312500
+  },
+  "derived": {
+    "inputPairsPerHostProfile": 2097595,
+    "hostInputEvaluations": 8390380,
+    "hostPredicateChecks": 33561520,
+    "targetFunctionObservations": 8
+  },
+  "limits": [
+    "Positive denominators only; no division by zero or INT_MIN/-1 tested.",
+    "Finite grid plus selected full-width boundary inputs; not exhaustive int32 domain.",
+    "Error numerator is q*d-n; sums across different denominators are descriptive, not quotient-unit bias or field probabilities.",
+    "Sequence model dimensionless, no control or physical dynamics; exact arithmetic within bounded values.",
+    "Static RV32 code generation with generic Clang, not official SDK, final link, runtime latency or target footprint.",
+    "No production rounding policy, scaling, PID change, device operation, OEM decoding or P0 closure."
+  ]
+}
