@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/heap/heap_caps.c",
+      "blob_sha": "b34a9b4408202dcce373c7705d6de6c302325a85"
+    },
+    {
+      "path": "components/heap/heap_caps_init.c",
+      "blob_sha": "f2d0f90eac1bf0062dc85dead3a4f046a5af7e2e"
+    },
+    {
+      "path": "components/heap/multi_heap.c",
+      "blob_sha": "bb58882ec06bec12d5e23257dbbb427777571c88"
+    },
+    {
+      "path": "components/heap/multi_heap_poisoning.c",
+      "blob_sha": "c171b9f8d1adcfeb478013e6fade45efa89ba930"
+    },
+    {
+      "path": "components/heap/Kconfig",
+      "blob_sha": "0988bf03dc31d14b16c6c4ae9f4323b6b8ab05af"
+    },
+    {
+      "path": "components/heap/include/esp_heap_caps.h",
+      "blob_sha": "235b02ca9940288373056db21f98b11f4c3d6305"
+    },
+    {
+      "path": "components/heap/include/esp_heap_trace.h",
+      "blob_sha": "d6430a1fb2fcca2733decd27c40986077de1300b"
+    },
+    {
+      "path": "docs/en/api-reference/system/mem_alloc.rst",
+      "blob_sha": "0f8bb1ab5ef603c9f9d4b1f0eabc779da2292cfe"
+    },
+    {
+      "path": "docs/en/api-reference/system/heap_debug.rst",
+      "blob_sha": "cfe1ea605d96a1d1da6d7e20a5c9476d1a12838a"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob_sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    }
+  ],
+  "c3_memory": {
+    "cpu_cores": 1,
+    "soc_spiram_supported_macro_defined": false,
+    "external_psram_assumed": false,
+    "default_external_malloc_policy": "disabled until heap_caps_malloc_extmem_enable is called; malloc_alwaysinternal_limit initialized to -1",
+    "heap_allocator": "multiple capability-filtered heaps with TLSF-backed multi_heap pools",
+    "registered_heap_order": "ascending size; smaller eligible heaps consumed first",
+    "memory_types": [
+      "DRAM",
+      "IRAM",
+      "D/IRAM"
+    ],
+    "d_iram_free_stats_overlap": true
+  },
+  "capability_contract": {
+    "MALLOC_CAP_8BIT": "byte-addressable",
+    "MALLOC_CAP_32BIT": "32-bit access only; may return IRAM",
+    "MALLOC_CAP_INTERNAL": "remains accessible while flash/PSRAM cache disabled",
+    "MALLOC_CAP_DMA": "DMA-capable; general allocation guide excludes external PSRAM",
+    "MALLOC_CAP_SPIRAM": "external SPI RAM where SoC supports it",
+    "malloc_default": "MALLOC_CAP_DEFAULT | MALLOC_CAP_INTERNAL while extmem allocation disabled",
+    "heap_caps_malloc_default_vs_heap_caps_malloc_default_capmask": "different placement policy may apply",
+    "malloc_prefer": "tries requested capability masks in caller-supplied order"
+  },
+  "measurement_semantics": {
+    "total_free": "sum of free bytes across all matching heaps",
+    "largest_free": "largest single block allocatable for requested capability mask",
+    "minimum_free": "sum of each matching heap's own low-water mark; minima may occur at different times",
+    "dynamic_heaps": "runtime-added heaps excluded from built-in minimum-free calculation",
+    "fragmentation_indicator": "largest_free_block / total_free_bytes; diagnostic ratio only, no universal threshold",
+    "overlapping_capability_views": "never sum free size from overlapping D/IRAM and DRAM capability classes as independent physical RAM"
+  },
+  "allocator_diagnostics": {
+    "heap_poisoning_default": "disabled",
+    "heap_tracing_default": "off",
+    "heap_trace_stack_depth_default": 2,
+    "heap_trace_stack_depth_c3_riscv_no_frame_pointer_may_force": 0,
+    "heap_trace_hash_map_default": false,
+    "heap_trace_hashmap_default_entries_if_enabled": 512,
+    "heap_trace_hashmap_entry_bytes": 8,
+    "heap_abort_when_allocation_fails_default": false,
+    "poison_overhead_formula": "sizeof(poison_head_t) + sizeof(poison_tail_t)",
+    "heap_trace_active_performance": "substantially slower malloc/free/realloc",
+    "heap_trace_inactive_performance": "small overhead when tracing compiled in",
+    "standalone_trace_buffer_external_ram": "allowed but ISR allocations cannot be recorded"
+  },
+  "safety_contract": {
+    "heap_calls_from_isr": "technically possible but strongly discouraged; can delay other interrupts",
+    "recommended_isr_buffer_policy": "preallocate outside ISR",
+    "alloc_failure_hook": "must be concise, nonblocking, allocation-free",
+    "optional_alloc_failure": "degrade/drop optional feature",
+    "critical_alloc_failure": "preallocate at startup or enter explicit safe state",
+    "dma_fallback": "never fall back to generic non-DMA memory if peripheral still requires DMA"
+  },
+  "constraints": [
+    "No exact C3 memory-region size or physical board RAM map copied into this report.",
+    "No THERMION generated sdkconfig or runtime heap callsite inventory inspected.",
+    "No measured largest-block/high-water series or allocation latency captured.",
+    "No product PSRAM is assumed; the inspected C3 SoC capability header does not advertise SOC_SPIRAM_SUPPORTED.",
+    "No exact poisoning per-block total byte overhead asserted; allocator alignment/metadata also apply.",
+    "No heap policy or diagnostic setting modified."
+  ],
+  "unresolved": [
+    "Actual runtime registered C3 heap regions/capability masks",
+    "Generated sdkconfig heap poisoning/tracing/task-tracking settings",
+    "Whether product code calls heap_caps_malloc_extmem_enable",
+    "Per-component allocation sizes, capabilities, ownership and lifetimes",
+    "Largest-free-block trace during Wi-Fi/TLS/OTA/NVS pressure",
+    "DMA allocation alignment and peripheral-specific buffer inventory",
+    "Allocation failure frequency and controlled safe-degradation behavior"
+  ]
+}
