@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "agent": "00",
+  "stage": 100,
+  "verified_commit": "1095cec2ce863ce233ef33b31d7d952d1c9d03d5",
+  "run_id": 51571791065,
+  "job_id": 159392016466,
+  "conclusion": "success",
+  "tlsp_cleanup": {
+    "passed": 4,
+    "total": 4
+  },
+  "cumulative": {
+    "oem_static": 510,
+    "public_source": 8,
+    "synthetic_abstract": 6953,
+    "arithmetic": 6,
+    "total": 7477
+  },
+  "scope": "Static source/primary checks and abstract cases only; stage99 target object run excluded."
+}

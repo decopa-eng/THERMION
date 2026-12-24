@@ -355,3 +355,8 @@ Stage 99 initial run 51571093213/job 159389722814 FAILED on deprecated volatile 
 
 ## Stage 100 — Ajan 00
 Selected 04.x TLSP pre-delete hook: callback presence, range branch structure, index/data dispatch, null/rejection paths. 4/4 new static connector groups PASS; registered replay pending. Target SDK language TLS, runtime TLS, TLSP and pthread lifetime distinctions reviewed. C++ destructor provider/execution and linked TLS extent remain open. See research/task-tls-cleanup-lifetime.md. CI 7473 unchanged; all physical P0 open.
+
+Stage 100 CI follow-up: run 51571791065, job 159392016466, commit 1095cec2ce863ce233ef33b31d7d952d1c9d03d5 SUCCESS; 4/4 new TLSP groups, 7477 cumulative counted groups/cases. See research/agent00-stage100-ci-result.json.
+
+## Stage 101 — Ajan 00
+Exact Espressif GCC tag/commit and upstream-equal selected destructor source confirmed; conditional fallback node ownership, unchecked selected key-operation status review, SDK linker policy and official raw FreeRTOS task destructor test intent identified. Source only, no reproduced leak or target provider/lifetime proof. Stage 99 corrected run last observed in progress. See research/task-cpp23-destructor-provider.md. No new binary anchor/test counts or P0 closure.
