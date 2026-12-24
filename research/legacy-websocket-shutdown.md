@@ -27,3 +27,5 @@ The selected queue wrapper returns -1 after the negative control-send route and 
 Proposed review requirements, not production policy: allocation failure leaves no orphaned partial ownership; queue rejection leaves producer responsible for cleanup; accepted work has exactly one completion or explicit cancellation owner; shutdown fences new producers and resolves accepted work before releasing its resources; report receipt remains separate from fault inhibition and deliberate re-arm. No specific implementation selected. The selected static anchors cannot prove a leak, correct shutdown, physical behavior or safety. All physical P0 remain open.
 
 Host-only replay checks four selected groups per primary image; no execution of firmware. GNU C++23 / ESP-IDF 6.1.1 unchanged.
+
+**CI execution follow-up:** [run 51539099776](https://github.com/decopa-eng/THERMION/actions/runs/51539099776), job 159283405889, exact commit 677eb7fdc6bd280614637a34c5650f74bfc0724a. Success; 20/20 new selected static groups and all 39 prior PASS summary lines verified. [CI result](agent00-stage83-ci-result.json). No actual allocation failure or shutdown behavior measured.
