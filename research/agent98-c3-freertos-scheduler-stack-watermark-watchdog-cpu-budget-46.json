@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/freertos/config/include/freertos/FreeRTOSConfig.h",
+      "blob_sha": "4634a2dec086b823e4994e2dad391ead7cc5180e"
+    },
+    {
+      "path": "components/freertos/Kconfig",
+      "blob_sha": "7df72816bff068275caf7593f3f2afaf35789462"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos/portmacro.h",
+      "blob_sha": "462fd852e6dba6f216e12fdf85b4d622b4465956"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/tasks.c",
+      "blob_sha": "ee5b800eabd136efded02fdcfb179f6a07ef4495"
+    },
+    {
+      "path": "components/esp_system/Kconfig",
+      "blob_sha": "0804d0d6923a5a03640077d55881996dd93e2a67"
+    },
+    {
+      "path": "components/esp_system/task_wdt/task_wdt.c",
+      "blob_sha": "04d0d020649db283629eca5b0a1e4bce574b4caf"
+    },
+    {
+      "path": "components/esp_system/include/esp_task_wdt.h",
+      "blob_sha": "58b6482a40809971ab62768031a2cbcd60e3f6a4"
+    },
+    {
+      "path": "components/esp_timer/Kconfig",
+      "blob_sha": "9ffe0f5d1e887b79885348eccc820890f43603d8"
+    },
+    {
+      "path": "docs/en/api-reference/system/freertos.rst",
+      "blob_sha": "bfaf8e3118a166fc9b10ddf4ad7df0603f959216"
+    },
+    {
+      "path": "docs/en/api-reference/system/freertos_idf.rst",
+      "blob_sha": "b8231bb07725c8d391c0a8e5673144bc03655991"
+    },
+    {
+      "path": "docs/en/api-reference/system/wdts.rst",
+      "blob_sha": "43ec703e428ec19bdb1d3245ed213b1a180f4e5f"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob_sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    }
+  ],
+  "c3_scheduler": {
+    "cores": 1,
+    "unicore": true,
+    "preemptive": true,
+    "time_slicing": true,
+    "max_priorities": 25,
+    "valid_priority_range": [
+      0,
+      24
+    ],
+    "tick_rate_hz_default": 100,
+    "tick_period_ms_default": 10,
+    "tickless_idle_configurable": true,
+    "idle_priority": 0,
+    "idle_should_yield": false,
+    "stack_type": "uint8_t",
+    "stack_type_bytes": 1,
+    "task_stack_sizes_unit": "bytes",
+    "stack_high_water_unit": "bytes for this C3 RISC-V port",
+    "default_stack_overflow_check": "method 2 canary",
+    "canary_checked_on": "context switch",
+    "end_stack_watchpoint_default": false,
+    "end_stack_watchpoint_region_bytes": 32,
+    "end_stack_watchpoint_usable_stack_cost_up_to_bytes": 60,
+    "runtime_stats_default": false
+  },
+  "default_task_resources": {
+    "idle0_stack_bytes": 1536,
+    "main_stack_bytes": 3584,
+    "event_loop_stack_bytes": 2304,
+    "esp_timer_task_stack_bytes": 3584,
+    "freertos_timer_daemon_stack_bytes": 2048,
+    "freertos_timer_daemon_priority": 1,
+    "freertos_timer_queue_length": 10,
+    "freertos_timer_daemon_created_only_when_timer_apis_used": true
+  },
+  "watchdog": {
+    "interrupt_wdt": {
+      "enabled_default": true,
+      "timeout_ms_default_without_psram": 300,
+      "timeout_ms_default_with_psram": 800,
+      "feeds_from": "FreeRTOS tick interrupt",
+      "failure_domain": "interrupt/tick starvation",
+      "panic_then_second_stage_hard_reset": true
+    },
+    "task_wdt": {
+      "enabled_default": true,
+      "auto_init_default": true,
+      "timeout_seconds_default": 5,
+      "cpu0_idle_subscribed_default": true,
+      "panic_default": false,
+      "uses_esp_timer_default_on_c3": false,
+      "reset_semantics": "all subscribed task/user entries must check in before underlying timer is fed",
+      "task_user_handles_supported": true
+    }
+  },
+  "scheduler_implications": [
+    "No CPU affinity or second-core isolation exists on C3.",
+    "At 100 Hz, vTaskDelay tick granularity is 10 ms nominal and is not a precision timer.",
+    "A continuously-ready high-priority task can starve all lower priority tasks and IDLE0.",
+    "Feeding TWDT before verifying work completion can conceal lack of functional progress.",
+    "Flash cache-off can suspend tasks and defer non-IRAM interrupts; watch-dog policy must be designed with flash maintenance windows."
+  ],
+  "measurement": {
+    "stack_high_water": "task kernel counts untouched bytes and divides by sizeof(StackType_t); C3 StackType_t is 1 byte, so returned high-water is byte count",
+    "runtime_stats": "disabled by default; enabling selects trace and stats formatting",
+    "stack_canary": "method 2 checks on context switch",
+    "watchpoint": "optional last 32-byte stack region; alignment can cost up to 60 usable bytes",
+    "diagnostic_vs_production": "separate runtime stats/trace build from clean timing build"
+  },
+  "constraints": [
+    "No generated THERMION sdkconfig was available in this source audit.",
+    "Default task stack figures are SDK defaults and only apply if those tasks are instantiated.",
+    "No actual task runtime, stack high-water, WCET or watchdog reset trace was captured.",
+    "No watchdog timeout, priority, tick or stack config changed.",
+    "C3 uses hardware TWDT path per Kconfig (ESP_TIMER software backend default is special to C2)."
+  ],
+  "unresolved": [
+    "Actual THERMION task inventory and priority topology",
+    "Actual generated tick rate and tickless-idle value",
+    "Actual control-task stack high-water after worst-case error paths",
+    "Actual runtime stats clock/source and measurement overhead",
+    "Measured control release jitter and WCET under Wi-Fi/TLS/OTA/NVS stress",
+    "TWDT users/checkpoints required by real firmware workstreams",
+    "IWDT/TWDT traces during cache-off flash operations and I2C fault recovery"
+  ]
+}
