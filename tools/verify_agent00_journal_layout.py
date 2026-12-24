@@ -49,6 +49,13 @@ def main():
         r=8+((h>>2)&7);base=8+((h>>7)&7)
         z=(((h>>10)&7)<<3)|(((h>>6)&1)<<2)|(((h>>5)&1)<<6)
         return (r,base,z)==(rd,rs,off)
+    def c_addi(addr,rd,imm):
+        h=u16(addr)
+        if h&3!=1 or ((h>>13)&7)!=0 or ((h>>7)&31)!=rd:return False
+        return sx((((h>>12)&1)<<5)|((h>>2)&31),6)==imm
+    def lbu(addr,rd,rs,off):
+        w=u32(addr)
+        return (w&127)==3 and ((w>>12)&7)==4 and ((w>>7)&31)==rd and ((w>>15)&31)==rs and sx(w>>20,12)==off
     def c_add(addr,rd,rs):
         h=u16(addr)
         return (h&3)==2 and ((h>>13)&7)==4 and ((h>>12)&1)==1 and ((h>>7)&31)==rd and ((h>>2)&31)==rs
@@ -102,6 +109,18 @@ def main():
     w=u32(0x42011baa);assert (w&127)==3 and ((w>>7)&31)==26 and ((w>>15)&31)==8 and sx(w>>20,12)==564
     assert addi(0x42011bd0,8,8,568)
     assert 4*568==2272 and 2288-2272==16
+    # Per-slot byte fields: status at +564, progress at +565; status 0 is skipped,
+    # accepted status range is <=7, and progress is bounded by 100.
+    assert lbu(0x42011baa,26,8,564)
+    assert lbu(0x42011e98,15,8,565)
+    t,f,rs1,rs2=branch(0x42011bb2);assert (t,f,rs1,rs2)==(0x42011e98,7,23,26)
+    t,f,rs1,rs2=branch(0x42011e9c);assert (t,f,rs1,rs2)==(0x42011bb6,6,24,15)
+    assert addi(0x42011ba6,24,0,100)
+    # States 1..5 increment a per-journal count; states 6 and 7 take the other path.
+    assert c_addi(0x42011bc8,15,-6)
+    t,f,rs1,rs2=branch(0x42011bca);assert (t,f,rs1,rs2)==(0x42011bd0,7,25,15)
+    assert c_addi(0x42011bce,20,1)
+    t,f,rs1,rs2=branch(0x42011bda);assert (t,f,rs1,rs2)==(0x42011bea,7,15,20)
     # OTA status-sequence load asks for exactly 8 bytes and initializes local 64-bit default {1,0}.
     assert c_li(0x42011c14,12,8)
     assert c_li(0x42011c10,14,1) and c_li(0x42011c12,15,0)
@@ -111,6 +130,6 @@ def main():
     print("PASS 3/3 ESP32-C3 ROM function call/address fingerprints")
     print("PASS 5/5 missing-key, read-error and CRC control-flow cut points")
     print("PASS 6/6 magic, version, CRC range and slot-layout assertions")
-    print("PASS 3/3 fixed-slot journal and status-sequence structure checks")
+    print("PASS 3/3 fixed-slot journal and status-sequence structure checks")\n    print("PASS 8/8 per-slot status, progress and active-state counting checks")
     print("LIMIT: final 4 bytes of the 2,288-byte blob and vendor 5.3.3-dirty source differences remain unresolved")
 if __name__=="__main__": main()
