@@ -30,6 +30,9 @@ def main():
     def andi(addr,rd,rs,imm):
         x=w(addr)
         return (x&127)==0x13 and ((x>>7)&31)==rd and ((x>>15)&31)==rs and ((x>>12)&7)==7 and sx(x>>20,12)==imm
+    def andi(addr,rd,rs,imm):
+        x=w(addr)
+        return (x&127)==0x13 and ((x>>7)&31)==rd and ((x>>15)&31)==rs and ((x>>12)&7)==7 and sx(x>>20,12)==imm
     def lui(addr,rd,upper):
         x=w(addr)
         return (x&127)==0x37 and ((x>>7)&31)==rd and (x&0xfffff000)==upper
@@ -128,28 +131,28 @@ def main():
 
     # Eleven equality-sentinel branches, their updates, state stores and side effects.
     cases=[
-      (1,0x4200a68a,0x4200a68e,0x4200a6b4,"andi",0x4200a690,-2,0x4200a69e,[0x4200a6a2,0x4200a6b0]),
-      (2,0x4200a6b8,0x4200a6bc,0x4200a6d4,"andi",0x4200a6be,-3,0x4200a6cc,[0x4200a6d0]),
-      (512,0x4200a6d8,0x4200a6dc,0x4200a6fa,"addi",0x4200a6e2,-513,0x4200a6f2,[0x4200a6f6]),
-      (4,0x4200a6fe,0x4200a702,0x4200a720,"andi",0x4200a70c,-5,0x4200a718,[0x4200a71c]),
-      (128,0x4200a724,0x4200a728,0x4200a74a,"addi",0x4200a732,-129,0x4200a742,[0x4200a746]),
-      (8,0x4200a74e,0x4200a752,0x4200a75e,"andi",0x4200a754,-9,0x4200a756,[0x4200a75a]),
-      (1024,0x4200a762,0x4200a766,0x4200a788,"addi",0x4200a770,-1025,0x4200a780,[0x4200a784]),
-      (256,0x4200a78c,0x4200a790,0x4200a7b0,"addi",0x4200a79a,-257,0x4200a7a8,[0x4200a7ac]),
-      (16,0x4200a7b4,0x4200a7b8,0x4200a7e6,"andi",0x4200a7ba,-17,0x4200a7bc,[0x4200a7d6]),
-      (32,0x4200a7ea,0x4200a7ee,0x4200a808,"addi",0x4200a7f0,-33,0x4200a7f4,[0x4200a7f8]),
-      (64,0x4200a80c,0x4200a810,0x4200a67e,"addi",0x4200a814,-65,0x4200a818,[0x4200a81c])
+      (1,0x4200a68a,0x4200a68e,0x4200a6b4,"candi",0x4200a690,-2,0x4200a69e,[0x4200a6a2,0x4200a6b0]),
+      (2,0x4200a6b8,0x4200a6bc,0x4200a6d4,"candi",0x4200a6be,-3,0x4200a6cc,[0x4200a6d0]),
+      (512,0x4200a6d8,0x4200a6dc,0x4200a6fa,"andi",0x4200a6e2,-513,0x4200a6f2,[0x4200a6f6]),
+      (4,0x4200a6fe,0x4200a702,0x4200a720,"candi",0x4200a70c,-5,0x4200a718,[0x4200a71c]),
+      (128,0x4200a724,0x4200a728,0x4200a74a,"andi",0x4200a732,-129,0x4200a742,[0x4200a746]),
+      (8,0x4200a74e,0x4200a752,0x4200a75e,"candi",0x4200a754,-9,0x4200a756,[0x4200a75a]),
+      (1024,0x4200a762,0x4200a766,0x4200a788,"andi",0x4200a770,-1025,0x4200a780,[0x4200a784]),
+      (256,0x4200a78c,0x4200a790,0x4200a7b0,"andi",0x4200a79a,-257,0x4200a7a8,[0x4200a7ac]),
+      (16,0x4200a7b4,0x4200a7b8,0x4200a7e6,"candi",0x4200a7ba,-17,0x4200a7bc,[0x4200a7d6]),
+      (32,0x4200a7ea,0x4200a7ee,0x4200a808,"andi",0x4200a7f0,-33,0x4200a7f4,[0x4200a7f8]),
+      (64,0x4200a80c,0x4200a810,0x4200a67e,"andi",0x4200a814,-65,0x4200a818,[0x4200a81c])
     ]
     for n,test_pc,br,skip,kind,upc,imm,spc,calls in cases:
-        assert addi(test_pc,14,15,n),hex(test_pc)
+        assert andi(test_pc,14,15,n),hex(test_pc)
         if br==0x4200a810:
             assert branch(br,0,14,0)==skip
         else:
             assert c_beqz_target(br,14)==skip
-        if kind=="andi":
+        if kind=="candi":
             assert c_andi(upc,15,imm),hex(upc)
         else:
-            assert addi(upc,15,15,imm),hex(upc)
+            assert andi(upc,15,15,imm),hex(upc)
         assert store(spc,2,15,8,-700),hex(spc)
         for call in calls:
             target=jal_target(call)
@@ -169,8 +172,8 @@ def main():
     print("PASS producer helper ORs caller marker into dd44; values <112 also set dd40")
     print("PASS all 19 direct caller sites and exact marker arguments")
     print("PASS worker 1000-argument wait and dd44 load")
-    print("PASS all 11 ordered sentinel comparisons, state updates and write/follow-on targets")
-    print("PASS marker 32 path uses 2000-argument wait; marker 64 path loops only at state == -64")
+    print("PASS all 11 dirty-bit ANDI tests, complementary bit clears and write/follow-on targets")
+    print("PASS marker 32 path uses 2000-argument wait; marker 64 clear path returns to the 1000-argument wait")
     print("LIMIT: no delay units, runtime scheduling, NVS durability or broker ACK witness.")
 
 if __name__=="__main__": main()
