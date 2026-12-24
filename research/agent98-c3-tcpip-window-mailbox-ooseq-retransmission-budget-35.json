@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "pinned_esp_lwip_commit": "c6f2f878e7b0f86033214b85547d579be43351e3",
+  "sources": [
+    {
+      "repo": "espressif/esp-idf",
+      "ref": "v6.1.1",
+      "path": "components/lwip/Kconfig",
+      "blob_sha": "9500ed266b2e1026a59e9dae1f4e6cacd3ab3809"
+    },
+    {
+      "repo": "espressif/esp-idf",
+      "ref": "v6.1.1",
+      "path": "components/lwip/port/include/lwipopts.h",
+      "blob_sha": "85e7b6037c241da57b7beb98d861919bface0df4"
+    },
+    {
+      "repo": "espressif/esp-idf",
+      "ref": "v6.1.1",
+      "path": "docs/en/api-guides/lwip.rst",
+      "blob_sha": "22a4d1c0019847de6f7e121937fb396b33163159"
+    },
+    {
+      "repo": "espressif/esp-idf",
+      "ref": "v6.1.1",
+      "path": "components/esp_wifi/Kconfig",
+      "blob_sha": "c8803d747f5f3c51242ad2145b843585b0928ce2"
+    },
+    {
+      "repo": "espressif/esp-idf",
+      "ref": "v6.1.1",
+      "path": "components/esp_system/include/esp_task.h",
+      "blob_sha": ""
+    },
+    {
+      "repo": "espressif/esp-lwip",
+      "ref": "c6f2f878e7b0f86033214b85547d579be43351e3",
+      "path": "src/include/lwip/opt.h",
+      "blob_sha": "bea0f4cc576d491426a118f5aa19ea914d93ac0e"
+    },
+    {
+      "repo": "espressif/esp-lwip",
+      "ref": "c6f2f878e7b0f86033214b85547d579be43351e3",
+      "path": "src/core/tcp.c",
+      "blob_sha": "fd352a5e78a7819ddc72109088616ef1e4ed5e44"
+    },
+    {
+      "repo": "espressif/esp-lwip",
+      "ref": "c6f2f878e7b0f86033214b85547d579be43351e3",
+      "path": "src/core/tcp_in.c",
+      "blob_sha": "9af29630f71a78dc022aad23c035216a072d1ca6"
+    },
+    {
+      "repo": "espressif/esp-lwip",
+      "ref": "c6f2f878e7b0f86033214b85547d579be43351e3",
+      "path": "src/core/tcp_out.c",
+      "blob_sha": "64579ee5cbd81f821f42b916efb707323541e916"
+    }
+  ],
+  "defaults": {
+    "max_sockets": 10,
+    "max_active_tcp": 16,
+    "max_listening_tcp": 16,
+    "tcp_mss_bytes": 1440,
+    "tcp_snd_buf_bytes": 5760,
+    "tcp_receive_window_bytes": 5760,
+    "tcp_receive_mailbox_entries_per_socket": 6,
+    "tcp_accept_mailbox_entries_per_listen_socket": 6,
+    "tcpip_receive_mailbox_entries": 32,
+    "tcp_queue_ooseq": true,
+    "ooseq_max_pbufs_per_pcb_no_psram": 4,
+    "ooseq_max_pbufs_per_pcb_psram_preferred": 0,
+    "memp_num_tcp_seg_upstream_default": 16,
+    "tcp_oversize_default": "MSS",
+    "tcp_timer_interval_ms": 250,
+    "tcp_msl_ms": 60000,
+    "tcp_fin_wait_timeout_ms": 20000,
+    "tcp_max_data_retransmissions": 12,
+    "tcp_syn_retransmissions": 12,
+    "tcp_high_speed_retransmission": true,
+    "ipv4": true,
+    "ipv6": true,
+    "tcpip_task_priority": 18,
+    "tcpip_task_stack_config_bytes": 3072,
+    "lwip_timers_ondemand": true
+  },
+  "derived_budgets": {
+    "tcp_window_bytes_per_connection": 11520,
+    "theoretical_full_window_bytes_at_16_active_connections": 184320,
+    "receive_mailbox_capacity_at_16_active_connections": 96,
+    "central_tcpip_mailbox_entries": 32,
+    "wifi_dynamic_rx_buffers_stage25": 32,
+    "tcp_oo_seq_recommended_upper_bound_formula": "floor(CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM / (MAX_TCP_NUMBER + 1))",
+    "derived_oo_seq_integer_cap_if_max_tcp_16": 1,
+    "default_ooseq_4_exceeds_derived_cap_if_16_concurrent_tcp": true,
+    "caveat": "All calculated envelopes are capacity bounds, not fixed boot allocations or measured runtime use."
+  },
+  "documented_savings": {
+    "disable_ipv6_firmware_bytes_approx": 39936,
+    "disable_ipv6_ram_at_powerup_bytes_approx": 2048,
+    "disable_ipv6_runtime_ram_bytes_approx": 7168,
+    "disable_ipv4_firmware_bytes_approx": 26624,
+    "disable_ipv4_ram_at_powerup_bytes_approx": 614,
+    "disable_ipv4_runtime_ram_bytes_approx": 6144
+  },
+  "semantics": {
+    "lwip_memory": "mostly on-demand; reducing queue/window settings may change peak not idle heap",
+    "active_tcp_limit": "admission ceiling, not preallocated memory",
+    "ooseq": "pbufs retained by ref in pcb->ooseq until gap recovery/pruning",
+    "ooseq_over_limit": "tcp_in frees segment crossing configured byte/pbuf limit and following queued segments",
+    "tcp_oversize": "extra pbuf capacity reserved by tcp_write to reduce future pbuf-chain length",
+    "mailbox_full": "TCP receive mailbox full can drop packets; accept mailbox full sends RST",
+    "conn_close": "multiple old TCP close-state PCBs may coexist while retries create new connections"
+  },
+  "unresolved": [
+    "Actual THERMION active TCP count and simultaneous reconnect behavior",
+    "Generated values for all LWIP_* options and PSRAM preference",
+    "Runtime TCP mailbox occupancy and queue-full/drop/RST counts",
+    "Actual OOSEQ pbuf high-water and Wi-Fi RX buffer return latency",
+    "Socket PCB close-state occupancy and retransmission/RTT traces",
+    "No IPv4/IPv6 endpoint dependency inventory",
+    "No measured TCP peak heap or CPU/thermal-jitter data"
+  ]
+}
