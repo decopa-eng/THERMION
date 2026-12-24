@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "stage": "THM-A02-R022",
+  "baseline": "6cb9f55a8dbe1574f86d88abbb0d2090065ba557",
+  "ci": {
+    "run": 51486524137,
+    "job": 159111622250,
+    "workflow_commit": "a2ec882a6baf489d139be006972425d6f730da93",
+    "conclusion": "success",
+    "log_lines": 703,
+    "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "image_digest": "sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+    "multilib": "rv32imc_zicsr_zifencei/ilp32/no-rtti",
+    "format": "ELF32 ET_REL RISC-V RVC soft-float; zero entry point and program headers",
+    "explicit_archive_extraction": true,
+    "full_application_link": false,
+    "execution": false
+  },
+  "profiles": {
+    "picolibc": {
+      "archive_sha256": "586c29ebc3968fabe65aec8253db372b016edf3bf79986e8a87ceed61633d07c",
+      "path_suffix": "picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+      "members": [
+        "strlen.c.o",
+        "libc_tinystdio_strtoul.c.o",
+        "libc_errno_errno.c.o"
+      ],
+      "probe": {
+        "text": 100,
+        "data": 0,
+        "bss": 0
+      },
+      "partial": {
+        "text": 378,
+        "data": 0,
+        "bss": 4
+      },
+      "remaining_undefined": []
+    },
+    "newlib": {
+      "archive_sha256": "233ba870ed9e95f1f665541be24e4492ace40d41c0f263eaf91adb996d574442",
+      "path_suffix": "riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+      "members": [
+        "libc_a-strtoul.o",
+        "libc_a-ctype_.o",
+        "libc_a-strlen.o"
+      ],
+      "probe": {
+        "text": 100,
+        "data": 0,
+        "bss": 0
+      },
+      "partial": {
+        "text": 813,
+        "data": 0,
+        "bss": 0
+      },
+      "remaining_undefined": [
+        "__getreent"
+      ]
+    }
+  },
+  "derived": {
+    "text_delta_bytes": -435,
+    "text_reduction_pct": 53.505535055350556,
+    "total_delta_bytes": -431,
+    "bss_delta_bytes": 4
+  },
+  "failed_predecessors": [
+    {
+      "run": 51485127033,
+      "reason": "same archive selected by default lookup"
+    },
+    {
+      "run": 51485615813,
+      "reason": "executable placement script incompatible with ET_REL"
+    }
+  ],
+  "upstream_heads": {
+    "dragon_core": "cc66dfaccc3b62a1ab08ab130a49c5a3b249cdee",
+    "dragon_breath": "274acfdf8c6f62ed824bed2ef599a38176dcf3dc"
+  },
+  "sdk_contracts": [
+    {
+      "path": "components/mbedtls/Kconfig",
+      "blob": "069b15c467205e486cfaf9beed1928e7e5ab4798"
+    },
+    {
+      "path": "components/esp-tls/esp_tls.h",
+      "blob": "5f84f10813b77f7a59952934b6a7cbb904e6d9ea"
+    },
+    {
+      "path": "components/esp-tls/esp_tls.c",
+      "blob": "b879e73d8bf851445b3053b8750551ff8b51d17e"
+    }
+  ],
+  "scope": "Actual explicit archive relocatable linkage only; no executable, final SDK symbol resolution or ROM mapping, no runtime CPU/RAM/Flash or TLS measurements. No Dragon-family code/dependency transfer."
+}
