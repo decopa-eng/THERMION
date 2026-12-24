@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "stage": 108,
+  "agent": "00",
+  "run_id": 51575607780,
+  "job_id": 159404763692,
+  "verified_commit": "c72c990e94991757a2c2b053d8127153d23c42b1",
+  "conclusion": "success",
+  "fragment_groups": {
+    "passed": 6,
+    "total": 6
+  },
+  "primary_cumulative": {
+    "static": 516,
+    "public_source": 8,
+    "synthetic_abstract": 6953,
+    "arithmetic": 6,
+    "total": 7483
+  },
+  "scope": "Verified selected static groups and prior regressions; not independent discoveries or target runtime."
+}

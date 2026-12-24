@@ -387,3 +387,8 @@ Stage 106 CI closure: run 51574677122/job 159401622076, exact head 24b6dbe07467f
 
 ## Stage 108 — Ajan 00
 Selected 04.x MQTT fragment reset-and-tail vs direct result-2 rejection, feed return-3 branch, progress/completion and active clear before finalization. Six connector static groups PASS, partly corroborate Stage21; pinned-input CI replay pending. See research/mqtt-fragment-lifecycle.md. No private payloads, runtime, measured savings, or P0 closure. Historical counts unchanged.
+
+Stage 108 CI closure: run 51575607780/job 159404763692, head c72c990e94991757a2c2b053d8127153d23c42b1 SUCCESS; 7483 cumulative primary groups/cases. See research/agent00-stage108-ci-result.json.
+
+## Stage 109 — Ajan 00
+Selected common rejection helper returns 3 and clears 64 B; finalizer prior rejection, conditional completion, structural predicate, completion marker and return-1 vs return-2 publication boundary. Six connector static groups PASS; existing checker extended, runner pending. No payload, target operation, complete CFG, measured saving or physical P0 closure. See research/mqtt-finalization-lifecycle.md.

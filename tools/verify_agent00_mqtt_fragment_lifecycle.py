@@ -58,5 +58,20 @@ def main():
     }
     for k,v in checks.items():assert v,k
     print(f"PASS {len(checks)}/{len(checks)} MQTT fragment lifecycle groups")
+    def pair(z):
+        p=int(z,16);x=rd(z);y=rd(hex(p+4))
+        assert x&127==23 and y&127==103 and (x>>7&31)==(y>>15&31)
+        return hex((p+(x&0xfffff000)+sx(y>>20,12))&0xffffffff)
+    def ret(z):return rd(z,2)==0x8082
+    final={
+        "reject_result":li("0x42021846",15,1) and mem("0x42021848",True,0,15,10,406) and imm("0x4202184c",0,12,0,64) and li("0x42021850",11,0) and pair("0x42021852")=="0x40000354" and li("0x4202185c",10,3) and ret("0x42021860"),
+        "prior_reject":mem("0x42022296",False,4,15,10,406) and cb("0x4202229a",6,15,"0x420222aa") and li("0x4202229c",10,3) and ret("0x4202229e"),
+        "conditional_finish":mem("0x420222b0",False,4,14,10,389) and li("0x420222b4",15,2) and br("0x420222b8",1,14,15,"0x420222de") and mem("0x420222bc",False,4,10,10,396) and edge("0x420222c0")=="0x42021ac4" and cb("0x420222c4",6,10,"0x420222de") and edge("0x420222ca")=="0x420218a6" and mem("0x420222ce",False,4,15,8,406) and cb("0x420222d2",7,15,"0x420222a0") and edge("0x420222d6")=="0x42021826" and mem("0x420222da",True,0,0,8,389),
+        "structure_gate":mem("0x420222de",False,5,15,8,388) and cb("0x420222e2",7,15,"0x420222ea") and mem("0x420222e4",False,4,15,8,405) and cb("0x420222e8",7,15,"0x420222f6") and edge("0x420222f2")=="0x42021842",
+        "final_publication":li("0x420222f6",15,1) and mem("0x420222f8",True,0,15,8,407) and mem("0x420222fc",False,4,15,8,408) and li("0x42022300",10,1) and cb("0x42022302",7,15,"0x420222a2"),
+        "nonpublication":imm("0x42022304",0,12,0,64) and li("0x42022308",11,0) and pair("0x4202230c")=="0x40000354" and li("0x42022314",10,2)
+    }
+    for k,v in final.items():assert v,k
+    print(f"PASS {len(final)}/{len(final)} MQTT finalization lifecycle groups")
 if __name__=="__main__":
     main()

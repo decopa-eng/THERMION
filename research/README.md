@@ -165,3 +165,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 106 — TLS return-flow evidence](task-tls-return-flow.md): verified historical relocation chain and new focused archive inspection/model replay pending.
 - [Stage 107 — Primary catalogue supplement](agent00-primary-supplement.md): stages 71–106 grouped, 36 additional reports pinned, outstanding gates preserved.
 - [Stage 108 — MQTT fragment lifecycle](mqtt-fragment-lifecycle.md): selected result/reset/ownership boundaries, replay pending.
+- [Stage 109 — MQTT finalization lifecycle](mqtt-finalization-lifecycle.md): selected reject result, clearing and publication boundary; Stage 108 CI receipt.

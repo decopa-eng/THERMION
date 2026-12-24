@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "stage": 109,
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "version": "04.00.00.02",
+  "groups": [
+    "reject_result",
+    "prior_reject",
+    "conditional_finish",
+    "structure_gate",
+    "final_publication",
+    "nonpublication"
+  ],
+  "connector_static_pass": 6,
+  "scope": "Selected local finalization and clearing behavior; no payload, live service or runtime test."
+}
