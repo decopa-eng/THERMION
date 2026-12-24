@@ -49,7 +49,7 @@ def main():
  def sltiu_one(addr):
   x=u32(addr);return x&127==0x13 and (x>>12)&7==3 and (x>>7)&31==10 and (x>>15)&31==10 and sx(x>>20,12)==1
  # Exact key/event strings used by OTA event validator.
- strings={0x3c0f4278:"ota_upgrade",0x3c0f429c:"ota_device_status",0x3c0f5314:"cmd_id",0x3c0f5890:"status",0x3c0f4284:"biz_code",0x3c0fb7f0:"message",0x3c0f4290:"sequence",0x3c0f42b0:"release_version"}
+ strings={0x3c0f4278:"ota_upgrade",0x3c0f429c:"ota_device_status",0x3c0f5314:"cmd_id",0x3c0f5890:"status",0x3c0f4284:"biz_code",0x3c0fb7f0:"message",0x3c0f4290:"sequence",0x3c0f42b0:"release_version",0x3c0f431c:"components",0x3c0f4308:"hw0003"}
  for addr,value in strings.items():assert cstr(addr)==value,(hex(addr),cstr(addr),value)
  # Both event discriminators use the ESP32-C3 ROM strcmp entry.
  newlib=(a.idf_root/"components/esp_rom/esp32c3/ld/esp32c3.rom.newlib.ld").read_text()
@@ -85,11 +85,22 @@ def main():
  assert jal(0x4200cab4)==0x42047214
  assert lui(0x4200cace,11,0x3c0f4000) and addi(0x4200cad2,11,11,688)
  assert jal(0x4200cadc)==0x42047226
+ # ota_device_status nested component map: components["hw0003"] must resolve to a String node.
+ assert lui(0x4200cae2,11,0x3c0f4000) and addi(0x4200cae6,11,11,796)
+ assert jal(0x4200caec)==getter
+ assert lui(0x4200caf0,11,0x3c0f4000) and addi(0x4200caf4,11,11,776)
+ # The compressed jump reuses the same object-field lookup and String type guard.
+ h=u16(0x4200caf8)
+ assert h&3==1 and ((h>>13)&7)==5
+ imm=(((h>>12)&1)<<11)|(((h>>11)&1)<<4)|(((h>>9)&3)<<8)|(((h>>8)&1)<<10)|(((h>>7)&1)<<6)|(((h>>6)&1)<<7)|(((h>>3)&7)<<1)|(((h>>2)&1)<<5)
+ assert (0x4200caf8+sx(imm,12))&0xffffffff==0x4200ca98
+ assert jal(0x4200ca98)==getter and jal(0x4200ca9c)==0x42047226
  print("PASS 8/8 exact event/field string identities")
  print("PASS 2/2 event-name discriminator calls mapped to ESP32-C3 strcmp")
  print("PASS 6/6 JSON field lookups precede explicit type validation")
  print("PASS 3/3 JSON Number/String/Object type-check helper semantics")
  print("PASS 4/4 ota_upgrade field/type bindings")
  print("PASS 2/2 ota_device_status sequence/release_version type bindings")
+ print("PASS 4/4 components.hw0003 nested object/string lookup cut-points")
  print("LIMIT: conditional/nested components schema and downstream server contract remain open")
 if __name__=="__main__":main()
