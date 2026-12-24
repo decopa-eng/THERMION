@@ -130,6 +130,7 @@ def main():
     print("PASS 3/3 ESP32-C3 ROM function call/address fingerprints")
     print("PASS 5/5 missing-key, read-error and CRC control-flow cut points")
     print("PASS 6/6 magic, version, CRC range and slot-layout assertions")
-    print("PASS 3/3 fixed-slot journal and status-sequence structure checks")\n    print("PASS 8/8 per-slot status, progress and active-state counting checks")
+    print("PASS 3/3 fixed-slot journal and status-sequence structure checks")
+    print("PASS 8/8 per-slot status, progress and active-state counting checks")
     print("LIMIT: final 4 bytes of the 2,288-byte blob and vendor 5.3.3-dirty source differences remain unresolved")
 if __name__=="__main__": main()
