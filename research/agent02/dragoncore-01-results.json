@@ -1,0 +1,44 @@
+{
+  "result": "PASS",
+  "checks": 3,
+  "authority": {
+    "cases": 128,
+    "allowed": 2,
+    "advisoryChanges": 0,
+    "violations": 0
+  },
+  "history": {
+    "histories": 440,
+    "complete": 265,
+    "invalidated": 175,
+    "witness": [
+      {
+        "cap": 1,
+        "initial": 1,
+        "reads": 0,
+        "writes": 1
+      },
+      {
+        "cap": 1,
+        "initial": 1,
+        "reads": 0,
+        "writes": 2
+      },
+      {
+        "cap": 1,
+        "initial": 1,
+        "reads": 0,
+        "writes": 3
+      }
+    ]
+  },
+  "ui": {
+    "uiCases": 64,
+    "stopCases": 16,
+    "ambiguousStop": 3
+  },
+  "total": 632,
+  "scope": "synthetic logical demonstrations, no firmware, network, hardware or production implementation test",
+  "execution": "V8 isolate 2026-12-24; serialized same function",
+  "model_commit": "27685e66e1db71970ea41834dbf685fbafe70bf8"
+}
