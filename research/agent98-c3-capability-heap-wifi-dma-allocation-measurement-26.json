@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/esp_wifi/esp32c3/esp_adapter.c",
+      "blob_sha": "1e66c48b210cce7cbabf81c9b0d1faffaa7783a4"
+    },
+    {
+      "path": "components/heap/include/esp_heap_caps.h",
+      "blob_sha": "235b02ca9940288373056db21f98b11f4c3d6305"
+    },
+    {
+      "path": "components/heap/heap_caps.c",
+      "blob_sha": "b34a9b4408202dcce373c7705d6de6c302325a85"
+    },
+    {
+      "path": "components/heap/Kconfig",
+      "blob_sha": "0988bf03dc31d14b16c6c4ae9f4323b6b8ab05af"
+    },
+    {
+      "path": "components/heap/include/esp_heap_trace.h",
+      "blob_sha": "d6430a1fb2fcca2733decd27c40986077de1300b"
+    },
+    {
+      "path": "components/heap/include/esp_heap_task_info.h",
+      "blob_sha": "ee3cab820fc2870f57fcc90421348ae8de0d9a58"
+    },
+    {
+      "path": "components/heap/heap_task_info.c",
+      "blob_sha": "f3a69996ad845c7bdcfa1b68169ef8a81a6a83ce"
+    },
+    {
+      "path": "docs/en/api-reference/system/heap_debug.rst",
+      "blob_sha": "cfe1ea605d96a1d1da6d7e20a5c9476d1a12838a"
+    },
+    {
+      "path": "docs/en/api-reference/system/mem_alloc.rst",
+      "blob_sha": "0f8bb1ab5ef603c9f9d4b1f0eabc779da2292cfe"
+    }
+  ],
+  "wifi_internal_alloc_caps": [
+    "MALLOC_CAP_8BIT",
+    "MALLOC_CAP_DMA",
+    "MALLOC_CAP_INTERNAL"
+  ],
+  "exact_wrappers": {
+    "realloc_internal_wrapper": "heap_caps_realloc(ptr,size,MALLOC_CAP_8BIT|MALLOC_CAP_DMA|MALLOC_CAP_INTERNAL)",
+    "calloc_internal_wrapper": "heap_caps_calloc(n,size,MALLOC_CAP_8BIT|MALLOC_CAP_DMA|MALLOC_CAP_INTERNAL)",
+    "zalloc_internal_wrapper": "heap_caps_calloc(1,size,MALLOC_CAP_8BIT|MALLOC_CAP_DMA|MALLOC_CAP_INTERNAL)"
+  },
+  "heap_metric_semantics": {
+    "free_size": "sum of all free bytes across regions matching caps; not equivalent to maximum allocation",
+    "largest_free_block": "maximum single allocation possible for the requested caps",
+    "minimum_free_size": "sum of per-region low-water marks; minima may occur at different times; runtime-added heaps excluded",
+    "dma_excludes_external_psram": true,
+    "malloc_cap_internal": "memory remains available while flash/PSRAM cache is switched off"
+  },
+  "instrumentation_bias": {
+    "heap_tracing_enabled": "moderate IRAM increase and minor heap-function CPU overhead even when trace inactive",
+    "tracing_stack_depth_default": 2,
+    "deeper_trace_stack": "more trace-buffer memory and slower allocation",
+    "standalone_trace_buffer": "external RAM allowed but ISR allocations not recorded; ESP-IDF example uses internal RAM",
+    "hash_map_default": false,
+    "hash_map_entry_bytes": 8,
+    "hash_map_default_entries_if_enabled": 512,
+    "list_only": "lower RAM but free lookup slows as trace grows",
+    "list_plus_hash": "faster free lookup at additional RAM cost",
+    "task_tracking": "non-negligible RAM overhead, severe allocator performance impact, internal bookkeeping not visible in reported statistics",
+    "hooks": "can be invoked from ISR; callbacks must remain short and nonblocking"
+  },
+  "validation_builds": {
+    "P0": "uninstrumented production profile; source of acceptance comparisons",
+    "D1": "short bounded heap-trace diagnostic profile; qualitative allocation attribution only",
+    "D2": "task-tracking/poisoning corruption diagnostic profile; not valid for final performance comparisons"
+  },
+  "unresolved": [
+    "No generated THERMION sdkconfig or allocator map inspected.",
+    "No per-capability heap snapshots on C3 hardware.",
+    "No runtime high-water for Wi-Fi internal DMA callback allocations.",
+    "No matched P0/D1/D2 instrumented versus clean build measurement.",
+    "No complete product allocation-caller audit."
+  ]
+}
