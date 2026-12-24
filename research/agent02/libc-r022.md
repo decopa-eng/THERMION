@@ -1,0 +1,30 @@
+# THM-A02-R022 — Verified libc archive comparison and TLS resource contracts
+24/12/2026 | Ajan 02 | Independent clean-room research only.
+
+## Scope
+Starting main 6cb9f55a8dbe1574f86d88abbb0d2090065ba557, tree bd76993b799dc494ea9f318b86b33d9981698a30. Agent00 stage37, Agent01 blocker triage and Agent02 R021 handoffs checked. DragonCore main cc66dfaccc3b62a1ab08ab130a49c5a3b249cdee and DragonBreath main 274acfdf8c6f62ed824bed2ef599a38176dcf3dc rechecked unchanged. No new primary BIN decoding, replacement implementation reads or imports, product dependency admission, device or network operation.
+
+## R019–R021 experiment closure
+[Run 51486524137](https://github.com/decopa-eng/THERMION/actions/runs/51486524137), job 159111622250, completed success. Full 703-line log inspected. Earlier run 51485127033 failed distinct archive check; run 51485615813 failed because generated specs introduced executable placement script into relocatable link. Both failures remain valid historical records. Third attempt explicitly resolved two multilib archives and used raw ld -r. Verified SHA256 differs, actual map confirms each selected archive member. [Structured evidence](libc-r022-evidence.json), commit b904830b303d25892e62b41b039de8706371e6fa.
+
+Same original source and configured C++23 probe calls strlen and strtoul; both original objects TEXT 100 B. Both linked objects ELF32 ET_REL RISC-V RVC soft-float, no entry or program headers. No application ELF/BIN generated. Actual Picolibc archive member names strlen.c.o, libc_tinystdio_strtoul.c.o, libc_errno_errno.c.o; Newlib members libc_a-strtoul.o, libc_a-ctype_.o, libc_a-strlen.o. No undefined symbol printed for Picolibc; Newlib retains __getreent. No execution or correctness comparison of numerical conversion behavior. The unresolved Newlib symbol and distinct errno mechanism make a fully linked comparison especially important before deriving final costs.
+
+| Partial object | TEXT | DATA | BSS | size sum |
+|---|---:|---:|---:|---:|
+| Picolibc | 378 | 0 | 4 | 382 |
+| Newlib | 813 | 0 | 0 | 813 |
+
+TEXT difference -435 B (53.505535% relative to Newlib partial object), BSS +4 B, section sum difference -431 B. These are size-tool categories, not final flash/RAM placement, file size, full application footprint or runtime performance. Explicit archive extraction proves availability and symbol linkage in this research artifact only. It bypasses SDK final link scripts, ROM providers, startup, section GC and platform wrappers; no claim of full default SDK provider resolution, complete Picolibc product link or real savings. Owner's Picolibc decision unchanged. R012 and R018 component archive evidence remain separate. No new runner required this stage.
+
+## TLS resource and lifetime contract cross-check
+Target SDK exact pin 051e4c4eb20346e043cdd47bc388fde75ff8af63, R020 mbedTLS gitlink ce3f3485a121c100f58f36d700cb35b060f6e866. [Kconfig](https://github.com/espressif/esp-idf/blob/051e4c4eb20346e043cdd47bc388fde75ff8af63/components/mbedtls/Kconfig), blob 069b15c467205e486cfaf9beed1928e7e5ab4798, lines 190–303, 802 onward: allocator modes include internal/default/custom and conditional external SPIRAM. Asymmetric content lengths default enabled, incoming 16384/outgoing 4096 bytes, dynamic buffers default disabled. These are declared defaults only, not generated THERMION config, actual OEM settings or total connection heap. Dynamic buffers depend on no DTLS, no variable-buffer-length mode and non-Linux target. Optional release of config/certificate material introduces explicit re-registration requirements for subsequent handshake. Do not turn these on or reduce record lengths merely to optimize memory. Need equivalent verified peer authentication, reconnect and failure behavior; no weakening of certificate checking.
+
+[esp_tls.h](https://github.com/espressif/esp-idf/blob/051e4c4eb20346e043cdd47bc388fde75ff8af63/components/esp-tls/esp_tls.h), blob 5f84f10813b77f7a59952934b6a7cbb904e6d9ea: synchronous connection result differs from async progress, successful TLS transport is not fresh valid observation. [esp_tls.c](https://github.com/espressif/esp-idf/blob/051e4c4eb20346e043cdd47bc388fde75ff8af63/components/esp-tls/esp_tls.c), blob b879e73d8bf851445b3053b8750551ff8b51d17e:
+- Lines 180–202: selected non-null destroy path destroys TLS resources, closes socket if valid, destroys error tracker and frees context, returning socket close result. Failure return does not establish retained context; do not retry freed handle. Local null assignment does not clear caller handle. This corroborates the broader R012/R013 lifetime distinction in a different SDK surface, not a real runtime test or claim of vulnerability.
+- Lines 204–220: init context allocation and tracker allocation are separate; selected second-allocation failure releases context. No complete resource budget or proof of every failure path.
+- Lines 806 onward: error retrieval clears tracker state; the tracker pointer is owned by the TLS context. Capture diagnostics with defined lifetime and one consumer, not assume repeat reads preserve history. No private data or credentials captured.
+
+AC18/19/20 refinements: connection phase, resource ownership, error recording and safe retirement are distinct. Require independent handshake/steady-state/reconnect heap measurements, context lifecycle and transport error cases, actual allocator failure tests, and measurement overhead. No production TLS sizing or config selected. Agent00 OEM TLS sizing gap remains open. No new synthetic test count.
+
+## Status
+151 historical records/25 domains unchanged. AC22/23 now include actual explicit archive relocation comparison PASS in addition to R012/R018 component compile PASS; no product acceptance closure, full link or runtime. All physical P0 gates open. No DragonCore/DragonBreath code or dependency transferred. Preserve agents' lanes. Next focus on reproducible evidence from actual independent implementation when authorized, final link/provider review and measured resources; avoid repeating successful isolated experiments. Status-only chat.
