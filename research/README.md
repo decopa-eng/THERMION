@@ -83,3 +83,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [AJAN 01 — Prusa stage 10 and cross-ecosystem evidence index](agent01/prusa-10.md), [evidence](agent01/prusa-10-evidence.json).
 - [Stage 34 — Wi-Fi and MQTT outbox resources](wifi-outbox-resource.md), [evidence](wifi-outbox-resource-evidence.json): six-image initial Wi-Fi buffer configuration, illustrative resource estimate, per-item outbox allocation and expiry.
 - [AJAN 01 — cross-ecosystem traceability 01](agent01/traceability-01.md), [evidence ledger](agent01/traceability-01-evidence.json).
+- [Stage 35 — lwIP core thread and mailbox resources](lwip-mailbox-resource.md), [evidence](lwip-mailbox-resource-evidence.json): six-image TCPIP parameters, 04.x queue allocation/error cleanup, thread wrapper linkage and TLS evidence limits.

@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Six pinned BIN rereads; exact diagnostic cross-reference and local mixed-width RV32IMC argument checks; selected 04.x queue and task wrapper operands and direct-call screening; public pinned SDK/submodule source comparison. No target execution.",
+  "sdk": {
+    "idf_refs": [
+      "v5.1.4",
+      "v5.3.3"
+    ],
+    "lwip_submodules": [
+      "f79221431fa9042b3572d271d687de66da7560c4",
+      "392707e5c3a5d8e2531461db77843b9759cd5a43"
+    ],
+    "mbedtls_submodules": [
+      "09bba150d0d822aad2e58d71723f5407da5c21e0",
+      "98fcfd6d2cea90d306e8fde8e5bffd6087c9cda8"
+    ],
+    "tcpip_source": "src/api/tcpip.c",
+    "netconn_source": "src/api/api_msg.c",
+    "sys_arch": "components/lwip/port/freertos/sys_arch.c",
+    "lwipopts": "components/lwip/port/include/lwipopts.h",
+    "tls": "components/esp-tls/esp_tls.c",
+    "tls_kconfig": "components/mbedtls/Kconfig"
+  },
+  "images": [
+    {
+      "version": "1.0.1",
+      "blob": "1aa0d3695f1dad183c419ae0d4caf741839779de",
+      "diagnostic": "0x4202a95a",
+      "mailbox_literal": "0x4202a91c",
+      "mailbox_call": "0x4202a928",
+      "mailbox_target": "0x4203eb58",
+      "priority_literal": "0x4202a92e",
+      "stack_literal": "0x4202a932",
+      "thread_call": "0x4202a948",
+      "thread_target": "0x4203ed7c",
+      "thread_entry": "0x4202a62e",
+      "mailbox_slots": 32,
+      "stack_bytes": 3584,
+      "priority": 18
+    },
+    {
+      "version": "1.0.2",
+      "blob": "fec40a7036563b4271f36333750a12d5d87a779e",
+      "diagnostic": "0x4202a894",
+      "mailbox_literal": "0x4202a856",
+      "mailbox_call": "0x4202a862",
+      "mailbox_target": "0x4203ea92",
+      "priority_literal": "0x4202a868",
+      "stack_literal": "0x4202a86c",
+      "thread_call": "0x4202a882",
+      "thread_target": "0x4203ecb6",
+      "thread_entry": "0x4202a568",
+      "mailbox_slots": 32,
+      "stack_bytes": 3584,
+      "priority": 18
+    },
+    {
+      "version": "1.0.3",
+      "blob": "7ecca878477126bdd4df0bdb240928211c3ef189",
+      "diagnostic": "0x4202d9c6",
+      "mailbox_literal": "0x4202d988",
+      "mailbox_call": "0x4202d994",
+      "mailbox_target": "0x42041e34",
+      "priority_literal": "0x4202d99a",
+      "stack_literal": "0x4202d99e",
+      "thread_call": "0x4202d9b4",
+      "thread_target": "0x42042058",
+      "thread_entry": "0x4202d696",
+      "mailbox_slots": 32,
+      "stack_bytes": 3584,
+      "priority": 18
+    },
+    {
+      "version": "1.0.4",
+      "blob": "1e4afa90264f64227feebbdbf78a55e99cbde610",
+      "diagnostic": "0x4202f61e",
+      "mailbox_literal": "0x4202f5e0",
+      "mailbox_call": "0x4202f5ec",
+      "mailbox_target": "0x42043a8c",
+      "priority_literal": "0x4202f5f2",
+      "stack_literal": "0x4202f5f6",
+      "thread_call": "0x4202f60c",
+      "thread_target": "0x42043cb0",
+      "thread_entry": "0x4202f2ee",
+      "mailbox_slots": 32,
+      "stack_bytes": 3584,
+      "priority": 18
+    },
+    {
+      "version": "1.0.5",
+      "blob": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+      "diagnostic": "0x4202f306",
+      "mailbox_literal": "0x4202f2c8",
+      "mailbox_call": "0x4202f2d4",
+      "mailbox_target": "0x42043774",
+      "priority_literal": "0x4202f2da",
+      "stack_literal": "0x4202f2de",
+      "thread_call": "0x4202f2f4",
+      "thread_target": "0x42043998",
+      "thread_entry": "0x4202efd6",
+      "mailbox_slots": 32,
+      "stack_bytes": 3584,
+      "priority": 18
+    },
+    {
+      "version": "04.00.00.02",
+      "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+      "diagnostic": "0x4205252c",
+      "mailbox_literal": "0x4205250a",
+      "mailbox_call": "0x4205251a",
+      "mailbox_target": "0x420629d0",
+      "priority_literal": "0x42052554",
+      "stack_literal": "0x42052556",
+      "thread_call": "0x42052566",
+      "thread_target": "0x42062ba6",
+      "thread_entry": "0x420521b4",
+      "mailbox_slots": 32,
+      "stack_bytes": 3584,
+      "priority": 18
+    }
+  ],
+  "new_mailbox": {
+    "entry": "0x420629d0",
+    "object_bytes": 8,
+    "object_size_literal": "0x420629d6",
+    "allocation_call": "0x420629e0",
+    "allocation_target": "0x420528c4",
+    "pointer_store": "0x420629e4",
+    "queue_item_bytes": 4,
+    "queue_item_literal": "0x420629ec",
+    "queue_create": "0x420629f0",
+    "queue_target": "0x420e68fa",
+    "queue_handle_store": "0x420629f4",
+    "queue_handle_read": "0x420629f8",
+    "failure_free": "0x42062a00",
+    "failure_result": -1,
+    "success_clear": "0x42062a12",
+    "success_result": 0,
+    "global_mailbox": "0x3fc9e100",
+    "other_direct_caller": {
+      "site": "0x420643aa",
+      "slots": 6,
+      "slot_literal": "0x420643a4",
+      "destination_offset": 16,
+      "role": "unresolved"
+    }
+  },
+  "new_thread": {
+    "entry": "0x42062ba6",
+    "create": "0x42062bbe",
+    "create_target": "0x420e7cc0",
+    "affinity_arg": 2147483647,
+    "result_compare": "0x42062bc4",
+    "success_return_handle": true,
+    "fail_return_zero": true
+  },
+  "resource_arithmetic": {
+    "core_queue_item_storage_bytes": 128,
+    "mailbox_object_bytes": 8,
+    "combined_selected_queue_object_and_item_storage_bytes": 136,
+    "additional_six_slot_item_storage_bytes": 24,
+    "not_measured": true
+  },
+  "tls": {
+    "sdk_default_in_content": 16384,
+    "sdk_default_out_content": 4096,
+    "sdk_default_dynamic_buffer": false,
+    "binary_error_label_address": "0x3c0f1da0",
+    "binary_error_label": "ESP_ERR_MBEDTLS_SSL_SETUP_FAILED",
+    "selected_direct_diagnostic_reference_resolved": false,
+    "actual_input_content_bytes": null,
+    "actual_output_content_bytes": null,
+    "dynamic_buffer_enabled": null,
+    "measured_heap_bytes": null
+  },
+  "limits": [
+    "TCPIP thread parameters and queue lengths are static arguments, not actual allocation success, concurrent use or latency.",
+    "Pointer storage arithmetic excludes FreeRTOS queue control structure, allocation overhead and queued message/pbuf payloads.",
+    "Additional six-slot mailbox caller identified but role not assigned.",
+    "SDK TLS defaults are reference-only; error-name presence is not evidence of buffer sizes, dynamic buffers or active TLS sessions.",
+    "No measured heap, TLS configuration, TCP window sizes, CPU load or physical P0 closure."
+  ]
+}

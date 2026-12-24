@@ -73,3 +73,6 @@ Two-family direct task creation inventory: 22 sites each, known literal stack re
 
 ## Stage 34 — Ajan 00
 Six images: selected Wi-Fi init 10 static RX, 32 dynamic RX, 16 static TX, 0 dynamic TX, BA window 6; twenty shared fields traced. 04.x outbox 40-byte metadata plus separate payload request, selected nominal 30000-ms expiry and cleanup. Not measured heap or inbound freshness; TLS and active connected PS unresolved. See research/wifi-outbox-resource.md and JSON. P0 open, status-only chat.
+
+## Stage 35 — Ajan 00
+Six primary images: selected TCPIP mailbox 32 slots, stack 3584 B, priority 18. 04.x mailbox object 8 B, queue item 4 B and failure free; second six-slot call role unresolved. Generic task wrapper linked to Stage 32. Pinned lwIP/mbedTLS submodules identified; actual TLS buffer sizes, TCP windows and measured heap/CPU remain OPEN. See research/lwip-mailbox-resource.md and JSON. No P0 closure; status-only chat.
