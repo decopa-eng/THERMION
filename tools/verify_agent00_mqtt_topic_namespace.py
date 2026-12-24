@@ -48,6 +48,15 @@ def main():
     def addi(addr,rd,rs,imm):
         x=u32(addr)
         return x&127==0x13 and ((x>>7)&31)==rd and ((x>>15)&31)==rs and ((x>>12)&7)==0 and sx(x>>20,12)==imm
+    def verify_lui_addi(lui_pc,addi_pc,out_rd,target):
+        x=u32(lui_pc);y=u32(addi_pc)
+        assert x&127==0x37,(hex(lui_pc),hex(x))
+        base_rd=(x>>7)&31
+        assert y&127==0x13 and ((y>>12)&7)==0
+        assert ((y>>7)&31)==out_rd and ((y>>15)&31)==base_rd
+        effective=((x&0xfffff000)+sx(y>>20,12))&0xffffffff
+        assert effective==target,(hex(lui_pc),hex(addi_pc),hex(effective),hex(target))
+        return effective
     def c_bnez_target(addr,rd):
         x=u16(addr);assert x&3==1 and ((x>>13)&7)==7 and (8+((x>>7)&7))==rd
         imm=(((x>>12)&1)<<8)|(((x>>10)&3)<<3)|(((x>>5)&3)<<6)|(((x>>3)&3)<<1)|(((x>>2)&1)<<5)
@@ -82,17 +91,8 @@ def main():
     ]
     for call,hi,lo,dir_hi,dir_lo,channel,direction,_,_ in routes:
         assert jal(call)==0x420454fc,(hex(call),hex(jal(call)))
-        assert u32(hi)&127==0x37,(hex(hi),hex(u32(hi)))
-        assert addi(lo,(u32(hi)>>7)&31,(u32(hi)>>7)&31,
-                      sx(u32(lo)>>20,12)),(hex(lo),hex(u32(lo)))
-        base=(u32(hi)&0xfffff000)
-        assert (base+sx(u32(lo)>>20,12))&0xffffffff==channel,(hex(call),hex(base),hex(channel))
-        assert u32(dir_hi)&127==0x37
-        assert addi(dir_lo,(u32(dir_lo)>>7)&31,(u32(dir_lo)>>15)&31,
-                      sx(u32(dir_lo)>>20,12))
-        dbase=u32(dir_hi)&0xfffff000
-        daddr=(dbase+sx(u32(dir_lo)>>20,12))&0xffffffff
-        assert daddr==direction,(hex(call),hex(daddr),hex(direction))
+        verify_lui_addi(hi,lo,(u32(hi)>>7)&31,channel)
+        verify_lui_addi(dir_hi,dir_lo,13,direction)
     # The non-null topic-set wrapper delegates to the seven-entry formatter.
     assert jal(0x4200ddd2)==0x42045530
     assert c_bnez_target(0x42045530,10)==0x42045548
@@ -118,7 +118,7 @@ def main():
     assert "esp_mqtt_client_publish" in header and "esp_mqtt_client_enqueue" in header
     assert "Messages with QoS 0 is sent only once" in docs
     assert "A transmission retry for unacknowledged messages" in docs
-    print("PASS 18/18 exact firmware topic, channel, client and MQTT marker strings")
+    print("PASS 19/19 exact firmware topic, channel, client and MQTT marker strings")
     print("PASS 1/1 shared three-segment topic formatting helper")
     print("PASS 7/7 channel topic callsites and exact direction/channel addresses")
     print("PASS 2/2 legacy report/request topic literals kept separate")
