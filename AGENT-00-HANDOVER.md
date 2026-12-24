@@ -462,3 +462,7 @@ Signed upstream v5.3.3 pinned-source checker succeeded: run 51586624038/job 1594
 ## Stage 120 — Ajan 00
 
 v5.3.3 PageManager source explicitly documents power loss after new item write before old delete; latest sequence page chosen and prior duplicate removal attempted. BLOB_INDEX has legacy BLOB fallback; same-page duplicates evict earlier item; interrupted FREEING-page recovery copies then erases. Eight additional source-contract assertions were added to the v5.3.3 checker; CI pending. Source-backed only, no real power cut. See research/ota-nvs-page-manager-recovery.md. No P0 closure.
+
+## Stage 120 CI closure
+
+[Run 51587085855](https://github.com/decopa-eng/THERMION/actions/runs/51587085855), job 159443060637, checker commit 8ba4103ace921004dc7bab7ad4b9593ce0540a06 SUCCESS: 24/24 ESP-IDF v5.3.3 NVS source-contract and power-recovery groups. [Receipt](research/agent00-stage120-ci-result.json). These are pinned public-source checks, not physical power-cut tests or proof of the dirty SDK tree.

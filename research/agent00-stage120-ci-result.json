@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "stage": 120,
+  "agent": "00",
+  "run_id": 51587085855,
+  "job_id": 159443060637,
+  "checker_commit": "8ba4103ace921004dc7bab7ad4b9593ce0540a06",
+  "conclusion": "success",
+  "checks": {
+    "nvs_source_and_power_recovery": "24/24"
+  },
+  "sdk_tag": "v5.3.3",
+  "sdk_commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+  "scope": "Pinned public upstream source patterns and bounded cut-point classifications only; no target flash or power-cut execution."
+}
