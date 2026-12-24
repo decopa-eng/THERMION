@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "source": {
+    "repo": "Klipper3d/klipper",
+    "ref": "f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19",
+    "base": "bfda326c2403bf96ff909140dcaf26509476fb3c"
+  },
+  "scope": "Selected public source review, no code transfer or hardware operation. Static candidates only, not demonstrated bugs.",
+  "sources": [
+    {
+      "path": "klippy/extras/heater_fan.py",
+      "lines": "15-38",
+      "blob": "3630366e915f13948d9335de1ac5c173a0466671",
+      "base_blob": "3630366e915f13948d9335de1ac5c173a0466671",
+      "identical": true,
+      "observation": "Fan demand depends on heater target or reported current temperature; get_temp may substitute zero for stale input (previous stage). If both values are zero, the inspected condition does not demand cooling. Actual hardware and other protections unverified; distinguish residual-heat uncertainty from cold measurement.",
+      "anchor_lines": [
+        31,
+        32
+      ]
+    },
+    {
+      "path": "klippy/extras/controller_fan.py",
+      "lines": "43-67",
+      "blob": "b1286b59712aebcad533233771b80c8209235492",
+      "base_blob": "b1286b59712aebcad533233771b80c8209235492",
+      "identical": true,
+      "observation": "Activity inferred from enabled motors or nonzero heater target. Idle interval advances once per callback, not by explicit elapsed time; delayed callbacks alter wall-clock interpretation. No measured scheduler failure.",
+      "anchor_lines": [
+        62,
+        66
+      ]
+    },
+    {
+      "path": "klippy/extras/fan.py",
+      "lines": "9-102",
+      "blob": "2bcc512d7f6944d7ca7cefaae8321080e6d17544",
+      "base_blob": "c5677ba068a316ac6683e08c54e52b22d9b498d4",
+      "identical": false,
+      "observation": "Reported speed is requested value after scaling, not verified rotation; kick-start and output are separate. Tachometer optional; absent is None, cached frequency reported without local age test. PWM default and optional enable output are distinct. No shutdown speed or kick-start parameters adopted.",
+      "anchor_lines": [
+        79,
+        101,
+        99
+      ]
+    },
+    {
+      "path": "klippy/extras/temperature_host.py",
+      "lines": "55-84",
+      "blob": "83b2a54ace25b8f23e2a4dc46c93e4268011811c",
+      "base_blob": "94a736033d199a7f287dfcdd7810a7b52f7a4c74",
+      "identical": false,
+      "observation": "Read/parse exception sets cached temperature to zero and stops this timer; get_status reports cached zero without a validity field. The local exception branch returns before min/max check or callback; other system fault paths remain unverified. Distinguish measurement failure from genuine zero.",
+      "anchor_lines": [
+        64,
+        65,
+        83
+      ]
+    },
+    {
+      "path": "klippy/extras/output_pin.py",
+      "lines": "28-89",
+      "blob": "58a7302caea364ae823479dd06fecd73711c7d1f",
+      "base_blob": "4e79f2ad5e75e3938dea792c60390087e2839f42",
+      "identical": false,
+      "observation": "Scheduled request coalescing, minimum scheduling interval, callback discard/reschedule/repeat protocol. No explicit byte/count cap visible at the inspected list append; surrounding motion queue limits not audited. No claim of exploitable resource exhaustion.",
+      "anchor_lines": [
+        62,
+        53
+      ]
+    },
+    {
+      "path": "klippy/extras/temperature_mcu.py",
+      "lines": "90-104",
+      "blob": "686deea24a3b2d06fed7779fa44948b05751bad8",
+      "base_blob": "6f3386a4ba740d719f858084bb97bb524c8b67f5",
+      "identical": false,
+      "observation": "Manual two-point calibration computes slope from ADC difference; inverse conversion divides by slope. No explicit local guards for equal ADC points or zero slope in these selected expressions. Configuration constraints elsewhere not established; require validated finite calibration data.",
+      "anchor_lines": [
+        95,
+        60
+      ]
+    },
+    {
+      "path": "klippy/extras/query_adc.py",
+      "lines": "17-32",
+      "blob": "55e509a0f7a97c082597004f9263ad4d248e50f5",
+      "base_blob": "2102aaf8ffef404fcade279ecb16dc4712bd4281",
+      "identical": false,
+      "observation": "Reports ADC value and associated timestamp; optional resistance calculation clips ratio near endpoints. Diagnostic resistance is not evidence of valid physical sensor; preserve raw fault and observation age.",
+      "anchor_lines": [
+        24,
+        29
+      ]
+    },
+    {
+      "path": "klippy/extras/temperature_fan.py",
+      "lines": "118-185",
+      "blob": "a9aa4d0bab52ec94c52e5042e1c858e83179ab35",
+      "base_blob": "a9aa4d0bab52ec94c52e5042e1c858e83179ab35",
+      "identical": true,
+      "observation": "Hysteresis and bounded PID cooling alternatives; output direction differs from heater regulation. Do not transfer control coefficients or fan duty/physical settings.",
+      "anchor_lines": [
+        173,
+        182
+      ]
+    },
+    {
+      "path": "docs/Config_checks.md",
+      "lines": "15-43,125-150",
+      "blob": "ba4a5015fd3efd33801ec5fd7c7265938e5dd37d",
+      "base_blob": "ba4a5015fd3efd33801ec5fd7c7265938e5dd37d",
+      "identical": true,
+      "observation": "Documents initial sensor validation and safe shutdown checks, followed by calibration; hardware procedures not copied or performed. Physical verification remains separate.",
+      "anchor_lines": [
+        15,
+        125
+      ]
+    }
+  ],
+  "anchor_count": 20,
+  "identical": 4,
+  "changed": 5,
+  "test_filename_screen": [
+    {
+      "path": "test/klippy/temperature.cfg",
+      "blob": "de55698b603ad0178acffc1c9a16baf4f50fd4f6",
+      "size": 2661
+    },
+    {
+      "path": "test/klippy/temperature.test",
+      "blob": "31acde325dcbb4d0f113bbf51336a74fbf55b2cd",
+      "size": 212
+    }
+  ],
+  "test_filename_screen_limit": "Filename filtering only, not whole test suite coverage analysis. Existing tests not executed.",
+  "closure": "High-value Klipper public source research complete for selected scope; reopen only for a concrete integration question."
+}

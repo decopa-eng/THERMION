@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "scope": "Independent synthetic observation and numerical validation checks; not production logic, no heater/fan actuation, no target execution. Clock units and input numbers synthetic.",
+  "total": 31,
+  "passed": 31,
+  "cases": [
+    {
+      "name": "missing",
+      "pass": true
+    },
+    {
+      "name": "no_status",
+      "pass": true
+    },
+    {
+      "name": "null",
+      "pass": true
+    },
+    {
+      "name": "nan",
+      "pass": true
+    },
+    {
+      "name": "infinite",
+      "pass": true
+    },
+    {
+      "name": "clock_back",
+      "pass": true
+    },
+    {
+      "name": "fractional_clock",
+      "pass": true
+    },
+    {
+      "name": "zero",
+      "pass": true
+    },
+    {
+      "name": "fresh",
+      "pass": true
+    },
+    {
+      "name": "stale",
+      "pass": true
+    },
+    {
+      "name": "stale_zero",
+      "pass": true
+    },
+    {
+      "name": "negative_temperature",
+      "pass": true
+    },
+    {
+      "name": "no_tach",
+      "pass": true
+    },
+    {
+      "name": "tach_stale",
+      "pass": true
+    },
+    {
+      "name": "tach_zero",
+      "pass": true
+    },
+    {
+      "name": "tach_motion",
+      "pass": true
+    },
+    {
+      "name": "coast",
+      "pass": true
+    },
+    {
+      "name": "zero_off",
+      "pass": true
+    },
+    {
+      "name": "negative_rpm",
+      "pass": true
+    },
+    {
+      "name": "invalid_request",
+      "pass": true
+    },
+    {
+      "name": "calibration_0",
+      "pass": true
+    },
+    {
+      "name": "calibration_1",
+      "pass": true
+    },
+    {
+      "name": "calibration_2",
+      "pass": true
+    },
+    {
+      "name": "calibration_3",
+      "pass": true
+    },
+    {
+      "name": "calibration_4",
+      "pass": true
+    },
+    {
+      "name": "calibration_5",
+      "pass": true
+    },
+    {
+      "name": "calibration_6",
+      "pass": true
+    },
+    {
+      "name": "elapsed_vs_callback_0",
+      "pass": true
+    },
+    {
+      "name": "elapsed_vs_callback_1",
+      "pass": true
+    },
+    {
+      "name": "elapsed_vs_callback_2",
+      "pass": true
+    },
+    {
+      "name": "elapsed_vs_callback_3",
+      "pass": true
+    }
+  ]
+}

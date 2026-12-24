@@ -46,3 +46,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [AJAN 01 — Klipper3D upstream stage 01](agent01/klipper-01.md), [evidence](agent01/klipper-01-evidence.json), [tests](agent01/klipper-01-tests.json).
 - [04.x BLE provisioning transport](ble-provisioning-cross-version.md), [structured evidence](ble-provisioning-evidence.json): direct GATT table, bounds, MTU-aware pending path and seven GAP events.
 - [AJAN 01 — Klipper stage 02](agent01/klipper-02.md), [evidence](agent01/klipper-02-evidence.json), [tests](agent01/klipper-02-tests.json).
+- [AJAN 01 — Klipper stage 03 targeted closure](agent01/klipper-03.md), [evidence](agent01/klipper-03-evidence.json), [tests](agent01/klipper-03-tests.json).

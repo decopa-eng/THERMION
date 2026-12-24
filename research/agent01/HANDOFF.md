@@ -11,3 +11,5 @@ Verified stage 04: [CI evidence](ci-04.json), [run 51467644201](https://github.c
 Klipper3D research 01: [report](klipper-01.md), [evidence](klipper-01-evidence.json), [synthetic tests](klipper-01-tests.json). Upstream 797 commits ahead of BIGTREETECH fork. Next: MCU scheduling and protocol subscriptions; no physical verification. Hosted CI status must be checked separately.
 
 Klipper 01 verified [CI](klipper-01-ci.json): 269/269. Stage 02: [report](klipper-02.md), [evidence](klipper-02-evidence.json), [tests](klipper-02-tests.json). Selected source review nearing closure; actual integration and target validation open. Check hosted CI separately.
+
+Klipper 02 CI verified 346/346 ([evidence](klipper-02-ci.json)). Stage 03 [targeted closure](klipper-03.md), [source evidence](klipper-03-evidence.json), [tests](klipper-03-tests.json). Klipper public-source research complete for selected scope; reopen only for specific integration question. Hosted CI result separately verified. Actual hardware/network tests remain open.
