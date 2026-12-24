@@ -82,3 +82,6 @@ Six primary images: selected TCPIP mailbox 32 slots, stack 3584 B, priority 18. 
 
 ## Stage 37 — Ajan 00
 04.x selected TCP PCB initialization: 208-byte object, 5760-byte initial send/receive/advertised windows, MSS 536; 18 memp descriptor sizes; pbuf header 16 B, pool element 1532 B and partial-chain cleanup. Corrected Stage 36 C.LUI omission; 8 literal matches across six images, legacy initial window sizes not proven. Actual TCP/TLS, heap/CPU, physical safety OPEN. See research/tcp-pbuf-allocation.md and JSON. No P0 closure; status-only chat.
+
+## Stage 38 — Ajan 00
+Six primary images: selected TLS setup requests 16717/4429 B, matching normal zeroize/free sizes; 04.x conditional handshake requests 220/152/592 B, allocator indirection. Actual TLS peak, compiled resizing options, dispatch target, negotiated crypto and CPU remain OPEN. See research/tls-record-allocation.md and JSON. No P0 closure; status-only chat.

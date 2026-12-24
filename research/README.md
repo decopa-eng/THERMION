@@ -89,3 +89,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [AJAN 01 — provider metadata contracts 01](agent01/provider-metadata-01.md), [evidence](agent01/provider-metadata-01-evidence.json).
 - [AJAN 01 — outstanding verification triage](agent01/blocker-triage-01.md), [evidence](agent01/blocker-triage-01-evidence.json).
 - [Stage 37 — TCP PCB and pbuf allocation](tcp-pbuf-allocation.md), [evidence](tcp-pbuf-allocation-evidence.json): corrected mixed-width screen, selected 04.x initial TCP fields, 18 descriptor sizes and pbuf allocation cleanup.
+- [Stage 38 — TLS record and handshake allocation](tls-record-allocation.md), [evidence](tls-record-allocation-evidence.json): six-image record allocation sizes and cleanup, 04.x handshake requests and allocator dispatch.

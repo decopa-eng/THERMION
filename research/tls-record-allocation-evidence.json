@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Six pinned primary BIN rereads; mixed-width LUI/C.LUI plus ADDI constant screening, selected setup/error/normal cleanup operand and target checks; 04.x handshake allocation and cleanup wrapper analysis; pinned public MbedTLS source comparison. No target execution.",
+  "sdk": {
+    "idf_refs": [
+      "v5.1.4",
+      "v5.3.3"
+    ],
+    "mbedtls_submodules": [
+      "09bba150d0d822aad2e58d71723f5407da5c21e0",
+      "98fcfd6d2cea90d306e8fde8e5bffd6087c9cda8"
+    ],
+    "source": "library/ssl_tls.c",
+    "record_overhead": "library/ssl_misc.h",
+    "idf_allocator": "components/mbedtls/port/esp_mem.c"
+  },
+  "images": [
+    {
+      "version": "1.0.1",
+      "blob": "1aa0d3695f1dad183c419ae0d4caf741839779de",
+      "input": {
+        "literal": "0x42057710",
+        "call": "0x42057716",
+        "store": "0x4205771a",
+        "context_offset": 96,
+        "bytes": 16717
+      },
+      "output": {
+        "literal": "0x42057720",
+        "call": "0x42057726",
+        "store": "0x4205772a",
+        "context_offset": 156,
+        "bytes": 4429
+      },
+      "allocation_count_argument": 1,
+      "alloc_target": "0x42066e3c",
+      "error_free": {
+        "input": "0x4205774a",
+        "output": "0x42057752",
+        "target": "0x42066e4c"
+      },
+      "normal_zero_free": {
+        "output": "0x42057844",
+        "input": "0x42057856",
+        "target": "0x42066e7a"
+      }
+    },
+    {
+      "version": "1.0.2",
+      "blob": "fec40a7036563b4271f36333750a12d5d87a779e",
+      "input": {
+        "literal": "0x4205764a",
+        "call": "0x42057650",
+        "store": "0x42057654",
+        "context_offset": 96,
+        "bytes": 16717
+      },
+      "output": {
+        "literal": "0x4205765a",
+        "call": "0x42057660",
+        "store": "0x42057664",
+        "context_offset": 156,
+        "bytes": 4429
+      },
+      "allocation_count_argument": 1,
+      "alloc_target": "0x42066d76",
+      "error_free": {
+        "input": "0x42057684",
+        "output": "0x4205768c",
+        "target": "0x42066d86"
+      },
+      "normal_zero_free": {
+        "output": "0x4205777e",
+        "input": "0x42057790",
+        "target": "0x42066db4"
+      }
+    },
+    {
+      "version": "1.0.3",
+      "blob": "7ecca878477126bdd4df0bdb240928211c3ef189",
+      "input": {
+        "literal": "0x4205d25e",
+        "call": "0x4205d264",
+        "store": "0x4205d268",
+        "context_offset": 96,
+        "bytes": 16717
+      },
+      "output": {
+        "literal": "0x4205d26e",
+        "call": "0x4205d274",
+        "store": "0x4205d278",
+        "context_offset": 156,
+        "bytes": 4429
+      },
+      "allocation_count_argument": 1,
+      "alloc_target": "0x4206d300",
+      "error_free": {
+        "input": "0x4205d298",
+        "output": "0x4205d2a0",
+        "target": "0x4206d310"
+      },
+      "normal_zero_free": {
+        "output": "0x4205d392",
+        "input": "0x4205d3a4",
+        "target": "0x4206d33e"
+      }
+    },
+    {
+      "version": "1.0.4",
+      "blob": "1e4afa90264f64227feebbdbf78a55e99cbde610",
+      "input": {
+        "literal": "0x4205eeb6",
+        "call": "0x4205eebc",
+        "store": "0x4205eec0",
+        "context_offset": 96,
+        "bytes": 16717
+      },
+      "output": {
+        "literal": "0x4205eec6",
+        "call": "0x4205eecc",
+        "store": "0x4205eed0",
+        "context_offset": 156,
+        "bytes": 4429
+      },
+      "allocation_count_argument": 1,
+      "alloc_target": "0x4206ef58",
+      "error_free": {
+        "input": "0x4205eef0",
+        "output": "0x4205eef8",
+        "target": "0x4206ef68"
+      },
+      "normal_zero_free": {
+        "output": "0x4205efea",
+        "input": "0x4205effc",
+        "target": "0x4206ef96"
+      }
+    },
+    {
+      "version": "1.0.5",
+      "blob": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+      "input": {
+        "literal": "0x4205eb9e",
+        "call": "0x4205eba4",
+        "store": "0x4205eba8",
+        "context_offset": 96,
+        "bytes": 16717
+      },
+      "output": {
+        "literal": "0x4205ebae",
+        "call": "0x4205ebb4",
+        "store": "0x4205ebb8",
+        "context_offset": 156,
+        "bytes": 4429
+      },
+      "allocation_count_argument": 1,
+      "alloc_target": "0x4206ec40",
+      "error_free": {
+        "input": "0x4205ebd8",
+        "output": "0x4205ebe0",
+        "target": "0x4206ec50"
+      },
+      "normal_zero_free": {
+        "output": "0x4205ecd2",
+        "input": "0x4205ece4",
+        "target": "0x4206ec7e"
+      }
+    },
+    {
+      "version": "04.00.00.02",
+      "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+      "input": {
+        "literal": "0x42072d9a",
+        "call": "0x42072da0",
+        "store": "0x42072da4",
+        "context_offset": 96,
+        "bytes": 16717
+      },
+      "output": {
+        "literal": "0x42072df4",
+        "call": "0x42072dfa",
+        "store": "0x42072dfe",
+        "context_offset": 156,
+        "bytes": 4429
+      },
+      "allocation_count_argument": 1,
+      "alloc_target": "0x42080d20",
+      "error_free": {
+        "input": "0x42072db0",
+        "output": "0x42072db8",
+        "target": "0x42080d26"
+      },
+      "normal_zero_free": {
+        "output": "0x42072eca",
+        "input": "0x42072edc",
+        "target": "0x42080d4e"
+      }
+    }
+  ],
+  "record_arithmetic": {
+    "input_bytes": 16717,
+    "output_bytes": 4429,
+    "selected_sum": 21146,
+    "consistent_content_input": 16384,
+    "consistent_content_output": 4096,
+    "consistent_overhead": 333,
+    "example_overhead_components": [
+      13,
+      16,
+      48,
+      256
+    ],
+    "content_configuration_status": "consistent with SDK macro combination; allocation requests directly observed, exact compiled macro set not reconstructed"
+  },
+  "new_04": {
+    "setup_entry": "0x42072d66",
+    "config_store": "0x42072d70",
+    "version_compare": "0x42072d76",
+    "config_predicate": "0x42072d8e",
+    "input_null_test": "0x42072da6",
+    "output_null_test": "0x42072e02",
+    "reset_pointer_call": "0x42072e06",
+    "handshake_call": "0x42072e0c",
+    "error_pointer_clear": [
+      "0x42072dbc",
+      "0x42072dc0",
+      "0x42072dc4"
+    ],
+    "normal_free_entry": "0x42072eb2",
+    "normal_output_clear": "0x42072ece",
+    "normal_input_clear": "0x42072ee0",
+    "context_zero_call": "0x42072f4e",
+    "context_zero_bytes": 252,
+    "handshake": {
+      "entry": "0x42072c7e",
+      "objects": [
+        {
+          "role": "negotiating transform candidate",
+          "bytes": 220,
+          "context_offset": 80,
+          "call": "0x42072cac",
+          "store": "0x42072cb0"
+        },
+        {
+          "role": "negotiating session candidate",
+          "bytes": 152,
+          "context_offset": 60,
+          "call": "0x42072cbc",
+          "store": "0x42072cc0"
+        },
+        {
+          "role": "handshake parameters candidate",
+          "bytes": 592,
+          "context_offset": 64,
+          "call": "0x42072ccc",
+          "store": "0x42072cd0"
+        }
+      ],
+      "null_checks": [
+        "0x42072cd4",
+        "0x42072cd8",
+        "0x42072cdc"
+      ],
+      "failure_free_calls": [
+        "0x42072d3a",
+        "0x42072d44",
+        "0x42072d4e"
+      ],
+      "failure_clear_stores": [
+        "0x42072d40",
+        "0x42072d4a",
+        "0x42072d54"
+      ],
+      "selected_sum": 964
+    },
+    "allocator": {
+      "calloc_wrapper": "0x42080d20",
+      "calloc_pointer_gp_offset": -1444,
+      "calloc_tail": "0x42080d24",
+      "free_wrapper": "0x42080d26",
+      "free_pointer_gp_offset": -1448,
+      "free_tail": "0x42080d2a",
+      "zeroize_helper": "0x42080d2c",
+      "zeroize_indirect_call": "0x42080d42",
+      "zero_free_wrapper": "0x42080d4e",
+      "zero_call": "0x42080d58",
+      "free_tail_after_zero": "0x42080d64",
+      "actual_allocator_target_resolved": false
+    }
+  },
+  "selected_five_request_sum": 22110,
+  "limits": [
+    "Observed allocation requests, not measured simultaneous TLS heap peak; handshake objects may be reused; certificate, crypto, transport, context allocation and allocator overhead not included.",
+    "Fixed setup/free sizes in selected paths do not by themselves establish all dynamic buffer options or resizing behavior; exact compiled macros not recovered.",
+    "No active ciphersuite, cryptographic CPU load, handshake timing or actual allocation/failure behavior measured.",
+    "Allocator indirection identified but runtime target not resolved. No credentials, network traffic, device execution, firmware change or P0 closure."
+  ]
+}

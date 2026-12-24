@@ -21,3 +21,5 @@ Pinned public ESP-IDF v5.3.3 [esp_tls.c](https://github.com/espressif/esp-idf/bl
 Independent measurement targets: per-connection TLS handshake and steady-state heap peaks, actual SSL record capacities, fragmentation, queue occupancy, pbuf lifetimes, TCP window/send-buffer configuration and scheduling latency under reconnect. No production size change selected; no firmware build, target execution or P0 closure. GNU C++23 / ESP-IDF 6.1.1 unchanged.
 
 **Stage 36 follow-up:** [THM-RES-017](netconn-pbuf-resource.md) attributes the selected six-slot call to netconn receive-mailbox allocation. Listening accept queue capacity remains unresolved.
+
+**Stage 38 follow-up:** [THM-RES-025](tls-record-allocation.md) corroborates selected 16717/4429-byte record-buffer allocation arguments in all six BINs. Actual TLS peak and runtime buffer lifecycle remain unmeasured.
