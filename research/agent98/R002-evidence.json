@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "baseline": "f2d351f1d9a8f6c0c6dab0f140861dcaf7741f29",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sources": {
+    "reproducibility": {
+      "path": "docs/en/api-guides/reproducible-builds.rst",
+      "blob": "ac5be352f71f61a5afab639ee6be80bb204473df"
+    },
+    "coreConfig": {
+      "path": "components/espcoredump/Kconfig",
+      "blob": "c9770a308bdf50eaf9fab0991c0c0645cb7774a8"
+    },
+    "coreDocs": {
+      "path": "docs/en/api-guides/core_dump.rst",
+      "blob": "d53ad69f3fcb633223b80d38273e20664129d7a0"
+    },
+    "coreHeader": {
+      "path": "components/espcoredump/include/esp_core_dump.h",
+      "blob": "67e6b3ee2c979e7f0ceb318709e336c9d9acde30"
+    },
+    "appDesc": {
+      "path": "components/esp_app_format/include/esp_app_desc.h",
+      "blob": "675ab781169241b4408e004cf139dbd7bd969744"
+    },
+    "timerHeader": {
+      "path": "components/esp_timer/include/esp_timer.h",
+      "blob": "e48a213634d3e2cd6ba1dec657687a756d48c291"
+    },
+    "timerDocs": {
+      "path": "docs/en/api-reference/system/esp_timer.rst",
+      "blob": "cbbc390a3d8b33e04192d9459b6a47581c48010a"
+    }
+  },
+  "host": {
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "target": "x86_64-linux-gnu",
+    "sourceSha256": "2a012d313980607a6b668ff470e267ec7e0b81b903a82adeb0b36d12d67bb7f1",
+    "profiles": [
+      {
+        "name": "baseline",
+        "map": false,
+        "epoch": false,
+        "objectHashes": [
+          "b9f5c628eb6252c1980f81c9067c387b6648ad417a8f3fb977247879fe40a53e",
+          "a9717b1c85557fd2eacf1c5fb4d92e1de4b66f9e8532fad63a8f70d593035bb5"
+        ],
+        "elfHashes": [
+          "535917aad3a5638b2684047de8870f463f948d53700fc9ee6695a9c2d53da847",
+          "1400eebe750dbdb68ae0664f6315f7479e60f56180d2f58304ab05c05b82ce50"
+        ],
+        "objectSizes": [
+          9016,
+          9064
+        ],
+        "elfSizes": [
+          20024,
+          20040
+        ],
+        "objectIdentical": false,
+        "elfIdentical": false,
+        "pathBytesPresent": [
+          true,
+          true
+        ],
+        "epochs": [
+          946684800,
+          946771200
+        ]
+      },
+      {
+        "name": "path_only",
+        "map": true,
+        "epoch": false,
+        "objectHashes": [
+          "c4ae276f5435d971f13723dd0cca92e8971735bc73d60ac1834d800f49c68bd3",
+          "01392ec0dd7b13bd86e84b8ce17f0afbbfb0a410885597adf84670c03506d0bc"
+        ],
+        "elfHashes": [
+          "6934aff09f862326e3d0205af81a0f7c49a7403086ea49e91cea641c4f57c555",
+          "03b08a47cf6d2300b9796f072d997c72cc4cd7e4170deea008ea8091049ee06b"
+        ],
+        "objectSizes": [
+          8896,
+          8896
+        ],
+        "elfSizes": [
+          19976,
+          19976
+        ],
+        "objectIdentical": false,
+        "elfIdentical": false,
+        "pathBytesPresent": [
+          false,
+          false
+        ],
+        "epochs": [
+          946684800,
+          946771200
+        ]
+      },
+      {
+        "name": "epoch_only",
+        "map": false,
+        "epoch": true,
+        "objectHashes": [
+          "b9f5c628eb6252c1980f81c9067c387b6648ad417a8f3fb977247879fe40a53e",
+          "92baaacea74bbf369b65916124f7a1c2f279f4332712a087072dd08d9dd1e80b"
+        ],
+        "elfHashes": [
+          "535917aad3a5638b2684047de8870f463f948d53700fc9ee6695a9c2d53da847",
+          "018edf6b0e57d951b4b2a7c993133d5620e27829f4bb0f98c61c27b10f382c0e"
+        ],
+        "objectSizes": [
+          9016,
+          9064
+        ],
+        "elfSizes": [
+          20024,
+          20040
+        ],
+        "objectIdentical": false,
+        "elfIdentical": false,
+        "pathBytesPresent": [
+          true,
+          true
+        ],
+        "epochs": [
+          946684800,
+          946684800
+        ]
+      },
+      {
+        "name": "both",
+        "map": true,
+        "epoch": true,
+        "objectHashes": [
+          "c4ae276f5435d971f13723dd0cca92e8971735bc73d60ac1834d800f49c68bd3",
+          "c4ae276f5435d971f13723dd0cca92e8971735bc73d60ac1834d800f49c68bd3"
+        ],
+        "elfHashes": [
+          "6934aff09f862326e3d0205af81a0f7c49a7403086ea49e91cea641c4f57c555",
+          "6934aff09f862326e3d0205af81a0f7c49a7403086ea49e91cea641c4f57c555"
+        ],
+        "objectSizes": [
+          8896,
+          8896
+        ],
+        "elfSizes": [
+          19976,
+          19976
+        ],
+        "objectIdentical": true,
+        "elfIdentical": true,
+        "pathBytesPresent": [
+          false,
+          false
+        ],
+        "epochs": [
+          946684800,
+          946684800
+        ]
+      }
+    ],
+    "firstAttempt": "Assertion failed: argument slicing removed prefix-map option from object compilation. Corrected full common argument list and distinct working directories; no first-attempt hash receipt retained.",
+    "correctedAttempt": "Eight host executables ran successfully; eight objects and eight ELFs produced; four paired comparisons per artifact class."
+  },
+  "lifetime": {
+    "axes": {
+      "context": [
+        "task",
+        "isr",
+        "own_callback",
+        "foreign_callback"
+      ],
+      "outcome": [
+        "ok",
+        "timeout",
+        "not_finished",
+        "invalid"
+      ],
+      "inflight": [
+        false,
+        true
+      ],
+      "sameBoot": [
+        false,
+        true
+      ],
+      "sameGeneration": [
+        false,
+        true
+      ],
+      "resourcesRetired": [
+        false,
+        true
+      ],
+      "fresh": [
+        false,
+        true
+      ],
+      "fault": [
+        false,
+        true
+      ]
+    },
+    "count": 1024,
+    "accepted": 1,
+    "rejected": 1023,
+    "omissionMutants": {
+      "ignoreBoot": 1,
+      "ignoreGeneration": 1,
+      "ignoreInflight": 1,
+      "ignoreFault": 1,
+      "ignoreFreshness": 1,
+      "ignoreResult": 3,
+      "ignoreContext": 3,
+      "ignoreRetirement": 1
+    },
+    "firstCounterexamples": {
+      "ignoreBoot": {
+        "context": "task",
+        "outcome": "ok",
+        "inflight": false,
+        "sameBoot": false,
+        "sameGeneration": true,
+        "resourcesRetired": true,
+        "fresh": true,
+        "fault": false
+      },
+      "ignoreGeneration": {
+        "context": "task",
+        "outcome": "ok",
+        "inflight": false,
+        "sameBoot": true,
+        "sameGeneration": false,
+        "resourcesRetired": true,
+        "fresh": true,
+        "fault": false
+      },
+      "ignoreRetirement": {
+        "context": "task",
+        "outcome": "ok",
+        "inflight": false,
+        "sameBoot": true,
+        "sameGeneration": true,
+        "resourcesRetired": false,
+        "fresh": true,
+        "fault": false
+      },
+      "ignoreFreshness": {
+        "context": "task",
+        "outcome": "ok",
+        "inflight": false,
+        "sameBoot": true,
+        "sameGeneration": true,
+        "resourcesRetired": true,
+        "fresh": false,
+        "fault": false
+      },
+      "ignoreFault": {
+        "context": "task",
+        "outcome": "ok",
+        "inflight": false,
+        "sameBoot": true,
+        "sameGeneration": true,
+        "resourcesRetired": true,
+        "fresh": true,
+        "fault": true
+      },
+      "ignoreInflight": {
+        "context": "task",
+        "outcome": "ok",
+        "inflight": true,
+        "sameBoot": true,
+        "sameGeneration": true,
+        "resourcesRetired": true,
+        "fresh": true,
+        "fault": false
+      },
+      "ignoreResult": {
+        "context": "task",
+        "outcome": "timeout",
+        "inflight": false,
+        "sameBoot": true,
+        "sameGeneration": true,
+        "resourcesRetired": true,
+        "fresh": true,
+        "fault": false
+      },
+      "ignoreContext": {
+        "context": "isr",
+        "outcome": "ok",
+        "inflight": false,
+        "sameBoot": true,
+        "sameGeneration": true,
+        "resourcesRetired": true,
+        "fresh": true,
+        "fault": false
+      }
+    },
+    "scope": "Abstract conjunction classifier; conservative task-context reclamation review eligibility, not firmware or SDK execution; impossible tuples intentionally included"
+  },
+  "wrap": [
+    {
+      "name": "no_wrap",
+      "old": 10,
+      "now": 20,
+      "actualElapsedTicks": 10,
+      "modularDelta": 10,
+      "canProveAgeFromPairAlone": false
+    },
+    {
+      "name": "single_wrap",
+      "old": 4294967290,
+      "now": 4,
+      "actualElapsedTicks": 10,
+      "modularDelta": 10,
+      "canProveAgeFromPairAlone": false
+    },
+    {
+      "name": "one_full_cycle",
+      "old": 10,
+      "now": 20,
+      "actualElapsedTicks": 4294967306,
+      "modularDelta": 10,
+      "canProveAgeFromPairAlone": false
+    },
+    {
+      "name": "two_full_cycles",
+      "old": 10,
+      "now": 20,
+      "actualElapsedTicks": 8589934602,
+      "modularDelta": 10,
+      "canProveAgeFromPairAlone": false
+    },
+    {
+      "name": "different_boot",
+      "old": 10,
+      "now": 20,
+      "actualElapsedTicks": null,
+      "modularDelta": 10,
+      "canProveAgeFromPairAlone": false
+    }
+  ],
+  "limitations": [
+    "No ESP32 target builds, emulation or device operation",
+    "No crash dump acquired; no flash write or actual resource measurement",
+    "No production timer policy or safety thresholds approved",
+    "No independent clean-room process attestation"
+  ]
+}
