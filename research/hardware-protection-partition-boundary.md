@@ -10,7 +10,7 @@ The [manufacturer wiki](https://btt.dev.biquwiki.com/en/docs/panda-series/module
 
 The same wiki's firmware warning identifies a thermistor-related software protection sensitivity issue and a first-heating calibration change in V1.0.2. This is a manufacturer statement, not a reproduced malfunction; no workaround or reduction of protection proposed. The [pinned product README](https://github.com/bigtreetech/Panda_Breath/blob/2b9596864c24d57048f6ae2f8554dceb617c3241/readme.md) documents a manual main power switch; installation documentation describes thermal insulation at specified mounting locations. Neither proves an automatic independent thermal cutoff, stuck-switch protection, electrical isolation topology or protective earth. The reviewed pinned repository inventory does not identify a PCB schematic or independent cutoff component specification. The physical P0 requirements remain open: qualified verification of actual revision, component identity and ratings, circuit independence, safe reset and single-fault behavior. Do not energize or bypass protection to obtain evidence.
 
-## THM-OTA-011 — full-file bytewise partition signature screen
+## THM-OTA-013 — full-file bytewise partition signature screen
 
 The pinned official repository tree contains six application BINs and two firmware release-note text files; no separately identified bootloader or partition table file. Stage 14's aligned scan is expanded to every complete 32-byte file window. Results:
 
@@ -32,3 +32,5 @@ All six selected headers identify ESP32-C3, DIO, size code 2 (4 MiB header capac
 The independent CI verifier repeats image hash, bytewise screen, header and digest boundary checks, including embedded SHA-256 verification. It does not verify mutable manufacturer statements or physical protection. GNU C++23 / ESP-IDF 6.1.1 unchanged. No implementation, deployment or P0 closure.
 
 **CI execution follow-up:** [run 51509068370](https://github.com/decopa-eng/THERMION/actions/runs/51509068370), job 159185821169, exact commit d2919fd3fdf713ec729aa7a3f9d20c783189f42a. Completed successfully; six new application partition boundary groups and all earlier regression groups passed. [CI result](agent00-stage64-ci-result.json). No physical safety acceptance.
+
+**Registry correction (Stage 70):** The original Stage 64 partition-screen ID THM-OTA-011 collided with the Stage 27 boot-comparison record. Canonical partition-screen ID is THM-OTA-013; THM-OTA-012 is unchanged. Historical commits, evidence JSON and CI results remain unchanged.

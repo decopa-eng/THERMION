@@ -1,0 +1,1067 @@
+{
+  "schema": 1,
+  "stage": 70,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_snapshot": "3ab3212e1cec9145e3a1a4c45d4ad2d4cefc78be",
+  "primary_source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "scope": "68 root-level primary research reports; excludes auxiliary-product work, other agents, index, backlog and cross-agent master. Historical files preserved.",
+  "domains": [
+    {
+      "id": "A",
+      "title": "Primary image and provenance",
+      "summary": "Six official applications, 7,321,200 bytes; all six file/internal digests and XOR checked; 36 segment fingerprints and 30 directed exact-block comparisons. Header size is a declaration, not installed Flash; no secure-boot authenticity. Keep 04.x a separate analysis family. No source or binary reuse.",
+      "gates": "THM-OPEN-005,006,010"
+    },
+    {
+      "id": "B",
+      "title": "Thermal request, fault and safety control",
+      "summary": "Two-stage policy/request/IRQ handoff; selected sensor-status and elapsed supervision paths clear requests. Conditional mode-disable setter, notification word, update busy word, operation count and physical feedback are distinct. No universal fault latch, physical off or shutdown-time proof. Vendor comparison constants are observations, never approved limits.",
+      "gates": "THM-OPEN-001,002,003,004,006"
+    },
+    {
+      "id": "C",
+      "title": "Sensor acquisition, calibration and freshness",
+      "summary": "Two selected ADC channels, separate calibration gates and five-sample averaging; table invariants corroborated for six images without reproducing tables. Raw classification, calibrated value, loop timestamp, validity and coherent publication are not interchangeable. Physical roles, calibrated accuracy and sample age remain unverified.",
+      "gates": "THM-OPEN-003,002,006"
+    },
+    {
+      "id": "D",
+      "title": "Startup, interrupts, reset and independent physical protection",
+      "summary": "All six selected BSS clear ranges contain prior logical requests; five legacy local control entries register IRQ before output configuration; selected 04.x reverses that order and checks errors. GPIO latch, output enable, pad/load state and sensor-ready state are distinct. Watchdog/brownout paths are static; independent cutoff and actual revision remain unproven.",
+      "gates": "THM-OPEN-001,002,003,004,006"
+    },
+    {
+      "id": "E",
+      "title": "Operating modes, local inputs and indicators",
+      "summary": "Mode selection and enable fields are separate. Selected 04.x input timer/list, 10-ms nominal observation window, pending vs published events and update-generation suppression are evidenced. Deferred defaults/restart linkage and indicator mapping are not complete factory-reset semantics or physical LED behavior.",
+      "gates": "THM-OPEN-001,002,007,008"
+    },
+    {
+      "id": "F",
+      "title": "Printer telemetry, AUTO freshness and public protocol boundaries",
+      "summary": "Bambu and Moonraker field projection, session state and selected AUTO consumer traced; both selected threshold operands use target temperature. Klipper-associated alternate record is not proof of a live connection. Retry/discovery/connection timers are not per-field expiry. Network authentication, complete producer coverage and stale behavior open.",
+      "gates": "THM-OPEN-002,006,008"
+    },
+    {
+      "id": "G",
+      "title": "BLE provisioning and radio lifecycle",
+      "summary": "Selected GATT bounds, callback staging, host/controller lifecycle and cleanup evidence. Normal shutdown, complete authenticated lifecycle and actual resource reclaim remain open. No private credential extraction or cloud impersonation.",
+      "gates": "THM-OPEN-006,008,010"
+    },
+    {
+      "id": "H",
+      "title": "OTA integrity, journal and recovery",
+      "summary": "Application digest, journal CRC/bounds, selected mark-valid and rollback invocation are distinct from actual security policy and physical isolation. Stage 64 full-file screen found three raw magic hits, zero plausible standard records. No installed partition/eFuse/bootloader evidence; no deployment.",
+      "gates": "THM-OPEN-001,002,004,005,008"
+    },
+    {
+      "id": "I",
+      "title": "Persistent schema, deferred writes and migration",
+      "summary": "Selected legacy payload sums 429/429/565/711/719 B and 04.x 1021 B; six distinct expected markers. 255 direction/key cases, 285 abstract interruption prefixes and 570 abstract publication cases demonstrate model boundaries only. Per-key commit is not a multi-key transaction; actual migration and durable intent remain open.",
+      "gates": "THM-OPEN-002,005,008"
+    },
+    {
+      "id": "J",
+      "title": "Network and crypto resource lifecycle",
+      "summary": "Selected task stacks and MQTT buffers, Wi-Fi requests, pbuf/TCP and TLS allocation paths; all six selected TLS record requests total 21,146 B per setup path, not measured peak. Revised mailbox requests 220/116 B include queue control. Crypto lock/DMA lifetime and actual simultaneous contexts open.",
+      "gates": "THM-OPEN-006,008,009"
+    },
+    {
+      "id": "K",
+      "title": "Heap, SRAM and power budget",
+      "summary": "Selected capability routing, TLSF/coalescing/realloc, SRAM alias and startup reclaim contracts; no free-heap/fragmentation benchmark. Nominal clock-query and Wi-Fi power-save paths do not prove runtime frequency, current consumption or safe power-state choice.",
+      "gates": "THM-OPEN-001,006,009"
+    },
+    {
+      "id": "L",
+      "title": "Scheduler, timers and synchronization",
+      "summary": "Selected ready-list, ISR context, tick replay, timer backlog, notifications, queue/mutex and Event Group paths. Nominal tick 1 kHz; actual control period, starvation, latency, cache-disabled closure and full CFG not measured. Timeout bitmap review concern is not a reproduced fault.",
+      "gates": "THM-OPEN-002,006,009"
+    }
+  ],
+  "records": [
+    {
+      "domain": "A",
+      "path": "research/observations.md",
+      "snapshot_blob": "aead08828241c1f63c9d77332b6939276e9cb837",
+      "ids": [
+        "THM-RE-001",
+        "THM-RE-002",
+        "THM-RE-003",
+        "THM-RE-004",
+        "THM-RE-005",
+        "THM-RE-006",
+        "THM-RE-007",
+        "THM-RE-008",
+        "THM-RE-009",
+        "THM-RE-010",
+        "THM-RE-011",
+        "THM-RE-012",
+        "THM-RE-013",
+        "THM-RE-014",
+        "THM-RE-015"
+      ]
+    },
+    {
+      "domain": "A",
+      "path": "research/primary-fingerprints.md",
+      "snapshot_blob": "deb6e117d1649b1fc2aa11b68bbc617e1e0b7a77",
+      "ids": [
+        "THM-BIN-001",
+        "THM-BIN-002",
+        "THM-BIN-003"
+      ]
+    },
+    {
+      "domain": "A",
+      "path": "research/stage-08-architecture.md",
+      "snapshot_blob": "ec022f1d9ee43dc668c6a57ee6e121197c7e0841",
+      "ids": [
+        "THM-RE-020",
+        "THM-RE-021",
+        "THM-RE-022",
+        "THM-RE-023",
+        "THM-RE-024"
+      ]
+    },
+    {
+      "domain": "A",
+      "path": "research/stage-11-resolved-cfg.md",
+      "snapshot_blob": "e6e16183197ed0c87fc9339cab4cb99caa0cddbc",
+      "ids": [
+        "THM-RE-CFG-011",
+        "THM-RE-CFG-012",
+        "THM-RE-CFG-013",
+        "THM-RE-CFG-014",
+        "THM-RE-RES-011"
+      ]
+    },
+    {
+      "domain": "B",
+      "path": "research/stage-07-thermal-timing.md",
+      "snapshot_blob": "3cf200b996d8ab100649dd1291606389dd942314",
+      "ids": [
+        "THM-RE-016",
+        "THM-RE-017",
+        "THM-RE-018",
+        "THM-RE-019"
+      ]
+    },
+    {
+      "domain": "B",
+      "path": "research/stage-09-control-flow.md",
+      "snapshot_blob": "6e1f768d4a82d76037cd5420f4be0e9a16d637e2",
+      "ids": [
+        "THM-RE-025",
+        "THM-RE-026",
+        "THM-RE-027"
+      ]
+    },
+    {
+      "domain": "B",
+      "path": "research/stage-09-delay-refinement.md",
+      "snapshot_blob": "e585794e42fced1c11eac499d7f7c18670079674",
+      "ids": []
+    },
+    {
+      "domain": "B",
+      "path": "research/thermal-control-cross-version.md",
+      "snapshot_blob": "c36339586f6ff51eb6c889a54f91e4c61381e374",
+      "ids": [
+        "THM-CTL-001",
+        "THM-CTL-002",
+        "THM-CTL-003",
+        "THM-CTL-004"
+      ]
+    },
+    {
+      "domain": "B",
+      "path": "research/thermal-fault-routing.md",
+      "snapshot_blob": "62cad0c1df47658bd523a1a5ad14a1a5fe416dbe",
+      "ids": [
+        "THM-FAULT-001",
+        "THM-FAULT-002",
+        "THM-FAULT-003",
+        "THM-FAULT-004"
+      ]
+    },
+    {
+      "domain": "B",
+      "path": "research/update-admission-lifetime.md",
+      "snapshot_blob": "6247a96d982d9aa3c2648a85a9e1fd73f1838548",
+      "ids": [
+        "THM-FAULT-005",
+        "THM-FAULT-006",
+        "THM-FAULT-007",
+        "THM-FAULT-008"
+      ]
+    },
+    {
+      "domain": "B",
+      "path": "research/notification-producer-inventory.md",
+      "snapshot_blob": "56f92d8e84af5e244aba9f162240c0bc4ec88a59",
+      "ids": [
+        "THM-FAULT-009",
+        "THM-FAULT-010",
+        "THM-FAULT-011",
+        "THM-FAULT-012"
+      ]
+    },
+    {
+      "domain": "C",
+      "path": "research/sensor-status-freshness.md",
+      "snapshot_blob": "6b5afcf6e7c5512c167e35017721ba548836d0cd",
+      "ids": [
+        "THM-SENS-001",
+        "THM-SENS-002",
+        "THM-SENS-003",
+        "THM-SENS-004"
+      ]
+    },
+    {
+      "domain": "C",
+      "path": "research/thermal-state-persistence.md",
+      "snapshot_blob": "6e26fb660171f85c4fa3500d622f97b9f81cdc5f",
+      "ids": [
+        "THM-SENS-005",
+        "THM-SENS-006",
+        "THM-SENS-007",
+        "THM-SENS-008"
+      ]
+    },
+    {
+      "domain": "C",
+      "path": "research/adc-filter-workload.md",
+      "snapshot_blob": "0a9e197fc4778c9160efd5e342c28d36a6bb242c",
+      "ids": [
+        "THM-RES-089",
+        "THM-RES-090",
+        "THM-RES-091",
+        "THM-RES-092"
+      ]
+    },
+    {
+      "domain": "C",
+      "path": "research/adc-calibration-cross-version.md",
+      "snapshot_blob": "e52f3b435135b6f76f46f515abeb6f16b5e1ec66",
+      "ids": [
+        "THM-RES-093",
+        "THM-RES-094",
+        "THM-RES-095",
+        "THM-RES-096"
+      ]
+    },
+    {
+      "domain": "C",
+      "path": "research/adc-calibration-arithmetic.md",
+      "snapshot_blob": "4de720e874d6a7344e456310f0b2d9fbea246d7e",
+      "ids": [
+        "THM-RES-097",
+        "THM-RES-098",
+        "THM-RES-099",
+        "THM-RES-100"
+      ]
+    },
+    {
+      "domain": "C",
+      "path": "research/sensor-publication-coherency.md",
+      "snapshot_blob": "3fa4b19057c7ee01e8a9d78af512b93ed13d064a",
+      "ids": [
+        "THM-SENS-009",
+        "THM-SENS-010",
+        "THM-SENS-011",
+        "THM-SENS-012"
+      ]
+    },
+    {
+      "domain": "D",
+      "path": "research/irq-timing-cross-version.md",
+      "snapshot_blob": "44bee7e0278e4c4084cdfa816e171977ba887219",
+      "ids": [
+        "THM-IRQ-004",
+        "THM-IRQ-005",
+        "THM-IRQ-006"
+      ]
+    },
+    {
+      "domain": "D",
+      "path": "research/irq-persistence-cross-version.md",
+      "snapshot_blob": "fb33f818d7a6875a5cf07cfd040aecc7218be7f7",
+      "ids": [
+        "THM-IRQ-001",
+        "THM-IRQ-002",
+        "THM-IRQ-003",
+        "THM-NVS-001",
+        "THM-NVS-002",
+        "THM-NVS-003"
+      ]
+    },
+    {
+      "domain": "D",
+      "path": "research/startup-watchdog.md",
+      "snapshot_blob": "1878aaa2ac9dc76c31e98191826d9eb147af088d",
+      "ids": [
+        "THM-BOOT-001",
+        "THM-BOOT-002",
+        "THM-BOOT-003",
+        "THM-BOOT-004"
+      ]
+    },
+    {
+      "domain": "D",
+      "path": "research/reset-recovery.md",
+      "snapshot_blob": "bf7a9b670904fc43637cc1d58bd2819eade921f1",
+      "ids": [
+        "THM-BOOT-005",
+        "THM-BOOT-006",
+        "THM-OTA-010",
+        "THM-OTA-011"
+      ]
+    },
+    {
+      "domain": "D",
+      "path": "research/interrupt-watchdog-event.md",
+      "snapshot_blob": "7d43ab0ddbcd43f4d7502da057a91888fbe4e5f3",
+      "ids": [
+        "THM-BOOT-007",
+        "THM-BOOT-008",
+        "THM-IRQ-007",
+        "THM-IRQ-008"
+      ]
+    },
+    {
+      "domain": "D",
+      "path": "research/rtc-watchdog-lifecycle.md",
+      "snapshot_blob": "feb970e0e88676fb5ba5b5ef9aa6ad99bae1f7d1",
+      "ids": [
+        "THM-BOOT-009",
+        "THM-BOOT-010",
+        "THM-BOOT-011",
+        "THM-BOOT-012"
+      ]
+    },
+    {
+      "domain": "D",
+      "path": "research/brownout-shutdown.md",
+      "snapshot_blob": "12cf6d52b633b0a0834d2d121e9afa4840550735",
+      "ids": [
+        "THM-BOOT-013",
+        "THM-BOOT-014",
+        "THM-BOOT-015",
+        "THM-BOOT-016"
+      ]
+    },
+    {
+      "domain": "D",
+      "path": "research/startup-request-initialization.md",
+      "snapshot_blob": "c36aaee269bdb6f2037bc42ef38372de67f5d1a2",
+      "ids": [
+        "THM-BOOT-017",
+        "THM-BOOT-018",
+        "THM-BOOT-019",
+        "THM-BOOT-020"
+      ]
+    },
+    {
+      "domain": "D",
+      "path": "research/control-startup-order.md",
+      "snapshot_blob": "9acabb3fc02cb55953f9858846542155944f438a",
+      "ids": [
+        "THM-BOOT-021",
+        "THM-BOOT-022",
+        "THM-BOOT-023",
+        "THM-BOOT-024"
+      ]
+    },
+    {
+      "domain": "D",
+      "path": "research/gpio-driver-service.md",
+      "snapshot_blob": "f00b53f398e486e0562ef7135b5bd4273d8f72ef",
+      "ids": [
+        "THM-BOOT-025",
+        "THM-BOOT-026",
+        "THM-BOOT-027",
+        "THM-BOOT-028"
+      ]
+    },
+    {
+      "domain": "D",
+      "path": "research/hardware-protection-partition-boundary.md",
+      "snapshot_blob": "906cd79cc3757c014041512073e013c6fbe602fb",
+      "ids": [
+        "THM-HW-001",
+        "THM-HW-002",
+        "THM-OTA-012",
+        "THM-OTA-013"
+      ]
+    },
+    {
+      "domain": "E",
+      "path": "research/mode-ota-cross-version.md",
+      "snapshot_blob": "5d51703958ae3fea8bac624ca0253858760d9730",
+      "ids": [
+        "THM-MODE-001",
+        "THM-MODE-002",
+        "THM-MODE-003",
+        "THM-OTA-001",
+        "THM-OTA-002"
+      ]
+    },
+    {
+      "domain": "E",
+      "path": "research/button-mode-cross-version.md",
+      "snapshot_blob": "88eae3c685098f5f878f40e2dc5c4f1789417c95",
+      "ids": [
+        "THM-UI-001",
+        "THM-UI-002",
+        "THM-UI-003",
+        "THM-UI-004"
+      ]
+    },
+    {
+      "domain": "E",
+      "path": "research/button-event-lifetime.md",
+      "snapshot_blob": "27ccbf6b80cd2e2859960017d7a516c7243f2125",
+      "ids": [
+        "THM-UI-005",
+        "THM-UI-006",
+        "THM-UI-007",
+        "THM-UI-008"
+      ]
+    },
+    {
+      "domain": "E",
+      "path": "research/local-action-indicator.md",
+      "snapshot_blob": "5107b430779e9bf73d503f0dd15b34f9d5109993",
+      "ids": [
+        "THM-UI-009",
+        "THM-UI-010",
+        "THM-UI-011",
+        "THM-UI-012"
+      ]
+    },
+    {
+      "domain": "F",
+      "path": "research/printer-telemetry-cross-version.md",
+      "snapshot_blob": "b396f306b45991162d852bee41551d1d01f33e77",
+      "ids": [
+        "THM-NET-001",
+        "THM-NET-002",
+        "THM-NET-003",
+        "THM-NET-004"
+      ]
+    },
+    {
+      "domain": "F",
+      "path": "research/protocol-observations.md",
+      "snapshot_blob": "9bfd5a28adeaf5cbfd31362decfafb010cdc4689",
+      "ids": []
+    },
+    {
+      "domain": "F",
+      "path": "research/ble-app-auto-cross-version.md",
+      "snapshot_blob": "7244d3c75fa893117a06ac18ed966cc482260850",
+      "ids": [
+        "THM-BLE-005",
+        "THM-BLE-006",
+        "THM-BLE-007",
+        "THM-NET-005",
+        "THM-NET-006"
+      ]
+    },
+    {
+      "domain": "F",
+      "path": "research/auto-source-freshness.md",
+      "snapshot_blob": "6337be58aee9d1fc39ad8ab0e22250b8c3cb4111",
+      "ids": [
+        "THM-NET-007",
+        "THM-NET-008",
+        "THM-NET-009"
+      ]
+    },
+    {
+      "domain": "F",
+      "path": "research/mqtt-event-projection.md",
+      "snapshot_blob": "c190141b6c3783eedf4da8fe3571549214252d8d",
+      "ids": [
+        "THM-NET-010",
+        "THM-NET-011",
+        "THM-NET-012",
+        "THM-NET-013"
+      ]
+    },
+    {
+      "domain": "G",
+      "path": "research/ble-provisioning-cross-version.md",
+      "snapshot_blob": "1408582d287301b85b29de1ec03f6fbe55b489b1",
+      "ids": [
+        "THM-BLE-001",
+        "THM-BLE-002",
+        "THM-BLE-003",
+        "THM-BLE-004"
+      ]
+    },
+    {
+      "domain": "G",
+      "path": "research/ble-lifecycle.md",
+      "snapshot_blob": "f22af2b2965a1ee56957fff2c8758264a1313052",
+      "ids": [
+        "THM-BLE-008",
+        "THM-BLE-009",
+        "THM-BLE-010",
+        "THM-BLE-011"
+      ]
+    },
+    {
+      "domain": "H",
+      "path": "research/ota-integrity-cross-version.md",
+      "snapshot_blob": "5249aa87ccf3ef127e89c5df7e0bb0650df86d54",
+      "ids": [
+        "THM-OTA-003",
+        "THM-OTA-004",
+        "THM-OTA-005",
+        "THM-OTA-006"
+      ]
+    },
+    {
+      "domain": "H",
+      "path": "research/ota-recovery-validation.md",
+      "snapshot_blob": "59a9e291c264eb0f4a9e95ff3382dde6744aa813",
+      "ids": [
+        "THM-OTA-007",
+        "THM-OTA-008",
+        "THM-OTA-009"
+      ]
+    },
+    {
+      "domain": "I",
+      "path": "research/nvs-restore-error.md",
+      "snapshot_blob": "6ef9df737b0b876ec3f560e58bdd5c030e3df5e3",
+      "ids": [
+        "THM-NVS-004",
+        "THM-NVS-005",
+        "THM-NVS-006",
+        "THM-NVS-007"
+      ]
+    },
+    {
+      "domain": "I",
+      "path": "research/nvs-schema-deferred-write.md",
+      "snapshot_blob": "c864a6caf5c1a0e65d1688bd3c0b60c92b3fe82a",
+      "ids": [
+        "THM-NVS-008",
+        "THM-NVS-009",
+        "THM-NVS-010",
+        "THM-NVS-011"
+      ]
+    },
+    {
+      "domain": "I",
+      "path": "research/nvs-cross-version-migration.md",
+      "snapshot_blob": "52c8318e9ea47e933f8915773b52f517c8b62aad",
+      "ids": [
+        "THM-NVS-012",
+        "THM-NVS-013",
+        "THM-NVS-014",
+        "THM-NVS-015"
+      ]
+    },
+    {
+      "domain": "I",
+      "path": "research/nvs-migration-fault-model.md",
+      "snapshot_blob": "69bc915d5290bb35380917e963eb727ff1efbf21",
+      "ids": [
+        "THM-NVS-016",
+        "THM-NVS-017",
+        "THM-NVS-018",
+        "THM-NVS-019"
+      ]
+    },
+    {
+      "domain": "J",
+      "path": "research/task-resource-inventory.md",
+      "snapshot_blob": "aeb0b6c106675f2bbe6cb0fd060676ab06d9ed44",
+      "ids": [
+        "THM-RES-001",
+        "THM-RES-002",
+        "THM-RES-003",
+        "THM-RES-004"
+      ]
+    },
+    {
+      "domain": "J",
+      "path": "research/mqtt-memory-lifecycle.md",
+      "snapshot_blob": "97caeab5af2174508652a4a0377c89fa5937b5f6",
+      "ids": [
+        "THM-RES-005",
+        "THM-RES-006",
+        "THM-RES-007",
+        "THM-RES-008"
+      ]
+    },
+    {
+      "domain": "J",
+      "path": "research/wifi-outbox-resource.md",
+      "snapshot_blob": "be4bdcf5d33e2c8e58291205cd6572304e7975b5",
+      "ids": [
+        "THM-RES-009",
+        "THM-RES-010",
+        "THM-RES-011",
+        "THM-RES-012"
+      ]
+    },
+    {
+      "domain": "J",
+      "path": "research/lwip-mailbox-resource.md",
+      "snapshot_blob": "b214f0bc5d553b62ca84807caa9bfe01dc2fd9d1",
+      "ids": [
+        "THM-RES-013",
+        "THM-RES-014",
+        "THM-RES-015",
+        "THM-RES-016"
+      ]
+    },
+    {
+      "domain": "J",
+      "path": "research/netconn-pbuf-resource.md",
+      "snapshot_blob": "ebc4caae974afb8cbec2c0a77fc689f01cfd300c",
+      "ids": [
+        "THM-RES-017",
+        "THM-RES-018",
+        "THM-RES-019",
+        "THM-RES-020"
+      ]
+    },
+    {
+      "domain": "J",
+      "path": "research/tcp-pbuf-allocation.md",
+      "snapshot_blob": "ed7af78918fd6af22ec63824a7a377b38e28b483",
+      "ids": [
+        "THM-RES-021",
+        "THM-RES-022",
+        "THM-RES-023",
+        "THM-RES-024"
+      ]
+    },
+    {
+      "domain": "J",
+      "path": "research/tls-record-allocation.md",
+      "snapshot_blob": "f28d9e8c04b9278f40ebd302b092cefb0e057ff7",
+      "ids": [
+        "THM-RES-025",
+        "THM-RES-026",
+        "THM-RES-027",
+        "THM-RES-028"
+      ]
+    },
+    {
+      "domain": "J",
+      "path": "research/crypto-allocator-resource.md",
+      "snapshot_blob": "817f629993f9b748771ca03475fd91e792520df1",
+      "ids": [
+        "THM-RES-029",
+        "THM-RES-030",
+        "THM-RES-031",
+        "THM-RES-032"
+      ]
+    },
+    {
+      "domain": "J",
+      "path": "research/crypto-gdma-lock.md",
+      "snapshot_blob": "ab3417d8057fb7037816497d810493375f29335e",
+      "ids": [
+        "THM-RES-033",
+        "THM-RES-034",
+        "THM-RES-035",
+        "THM-RES-036"
+      ]
+    },
+    {
+      "domain": "J",
+      "path": "research/ecc-curve-resource.md",
+      "snapshot_blob": "7dc55fa6d34dd6567748254d117ecb5213da685a",
+      "ids": [
+        "THM-RES-037",
+        "THM-RES-038",
+        "THM-RES-039",
+        "THM-RES-040"
+      ]
+    },
+    {
+      "domain": "K",
+      "path": "research/clock-power-saving.md",
+      "snapshot_blob": "dd0442e54e0f0cbc2e5f438c59a097a1bf90c164",
+      "ids": [
+        "THM-PWR-001",
+        "THM-PWR-002",
+        "THM-PWR-003",
+        "THM-PWR-004"
+      ]
+    },
+    {
+      "domain": "K",
+      "path": "research/heap-tlsf-resource.md",
+      "snapshot_blob": "5631a052272dc5491c2b6d2e8457d5d0d1c04c67",
+      "ids": [
+        "THM-RES-041",
+        "THM-RES-042",
+        "THM-RES-043",
+        "THM-RES-044"
+      ]
+    },
+    {
+      "domain": "K",
+      "path": "research/heap-realloc-coalescing.md",
+      "snapshot_blob": "ae2a807b5b85c50e845f6d5eb78c87fa3d736cf4",
+      "ids": [
+        "THM-RES-045",
+        "THM-RES-046",
+        "THM-RES-047",
+        "THM-RES-048"
+      ]
+    },
+    {
+      "domain": "K",
+      "path": "research/sram-cache-boundary.md",
+      "snapshot_blob": "19351dba962f1509429ced87d11b2488ea559279",
+      "ids": [
+        "THM-RES-049",
+        "THM-RES-050",
+        "THM-RES-051",
+        "THM-RES-052"
+      ]
+    },
+    {
+      "domain": "K",
+      "path": "research/startup-heap-reclaim.md",
+      "snapshot_blob": "9ccc269d0e3b79669881a81e678af38d1c08588d",
+      "ids": [
+        "THM-RES-053",
+        "THM-RES-054",
+        "THM-RES-055",
+        "THM-RES-056"
+      ]
+    },
+    {
+      "domain": "L",
+      "path": "research/scheduler-selection.md",
+      "snapshot_blob": "713874bbd2468738c3ef1979fcd03e65f779014c",
+      "ids": [
+        "THM-RES-057",
+        "THM-RES-058",
+        "THM-RES-059",
+        "THM-RES-060"
+      ]
+    },
+    {
+      "domain": "L",
+      "path": "research/interrupt-context-resume.md",
+      "snapshot_blob": "db6e1d12f05a2693177abba3c785ba3e9ec9c52c",
+      "ids": [
+        "THM-RES-061",
+        "THM-RES-062",
+        "THM-RES-063",
+        "THM-RES-064"
+      ]
+    },
+    {
+      "domain": "L",
+      "path": "research/systimer-tick.md",
+      "snapshot_blob": "90da78878ff1e35b42b177e69487fcb554dcb713",
+      "ids": [
+        "THM-RES-065",
+        "THM-RES-066",
+        "THM-RES-067",
+        "THM-RES-068"
+      ]
+    },
+    {
+      "domain": "L",
+      "path": "research/esp-timer-dispatch.md",
+      "snapshot_blob": "7d0dc18bd8211764d6c98532c2e6a8a888e921b1",
+      "ids": [
+        "THM-RES-069",
+        "THM-RES-070",
+        "THM-RES-071",
+        "THM-RES-072"
+      ]
+    },
+    {
+      "domain": "L",
+      "path": "research/task-notification-resource.md",
+      "snapshot_blob": "da9421a6eef8903cb175fa0ce7bf9fb42ca056f2",
+      "ids": [
+        "THM-RES-073",
+        "THM-RES-074",
+        "THM-RES-075",
+        "THM-RES-076"
+      ]
+    },
+    {
+      "domain": "L",
+      "path": "research/queue-mutex-resource.md",
+      "snapshot_blob": "06afd9629a442e8bd4d058df5a18ff890c8350da",
+      "ids": [
+        "THM-RES-077",
+        "THM-RES-078",
+        "THM-RES-079",
+        "THM-RES-080"
+      ]
+    },
+    {
+      "domain": "L",
+      "path": "research/mutex-timeout-event-group.md",
+      "snapshot_blob": "968bae44212f3c9d06dc69f5978c09b5388a5064",
+      "ids": [
+        "THM-RES-081",
+        "THM-RES-082",
+        "THM-RES-083",
+        "THM-RES-084"
+      ]
+    },
+    {
+      "domain": "L",
+      "path": "research/task-delay-timeout.md",
+      "snapshot_blob": "4e4dac415935b983206dfa73ba9ae80006de31ee",
+      "ids": [
+        "THM-RES-085",
+        "THM-RES-086",
+        "THM-RES-087",
+        "THM-RES-088"
+      ]
+    }
+  ],
+  "canonical_identifier_count": 276,
+  "corrections": [
+    {
+      "id": "C01",
+      "earlier": "observations.md / THM-RE-001",
+      "current": "primary-fingerprints.md / THM-BIN-001; hardware-protection-partition-boundary.md / THM-OTA-012",
+      "decision": "Header speed nibble F means divider one; replace early 80 MHz wording. Actual clock unmeasured."
+    },
+    {
+      "id": "C02",
+      "earlier": "observations.md / THM-RE-012",
+      "current": "stage-07-thermal-timing.md; stage-08-architecture.md; stage-09-delay-refinement.md",
+      "decision": "500 is a tick argument; nominal tick established later; no measured period."
+    },
+    {
+      "id": "C03",
+      "earlier": "ble-app-auto-cross-version.md / THM-NET-006",
+      "current": "mqtt-event-projection.md / THM-NET-013",
+      "decision": "Both selected threshold operands are target, not actual."
+    },
+    {
+      "id": "C04",
+      "earlier": "netconn-pbuf-resource.md / THM-RES-020",
+      "current": "tcp-pbuf-allocation.md / THM-RES-021–022",
+      "decision": "Earlier literal screen missed C.LUI; selected 04.x initial 5760 B established, not legacy runtime windows."
+    },
+    {
+      "id": "C05",
+      "earlier": "lwip-mailbox-resource.md / THM-RES-014",
+      "current": "queue-mutex-resource.md / THM-RES-078",
+      "decision": "Earlier 136 B was an incomplete subtotal; 220 B core and 116 B receive mailbox are calculated requests including queue control."
+    },
+    {
+      "id": "C06",
+      "earlier": "sensor-publication-coherency.md (historical IDs 005–008)",
+      "current": "thermal-fault-routing.md registry correction; current SENS-009–012",
+      "decision": "Stage 24 retains SENS-005–008; stage 57 uses SENS-009–012."
+    },
+    {
+      "id": "C07",
+      "earlier": "button-mode-cross-version.md / THM-UI-004",
+      "current": "button-event-lifetime.md / THM-UI-008",
+      "decision": "Suppression tracks update busy generation, not demonstrated mode change."
+    },
+    {
+      "id": "C08",
+      "earlier": "button-event-lifetime.md initial CI failure",
+      "current": "1dca2fe691f0766b57087f1c3add0a2bb6581f06",
+      "decision": "Compressed-LUI decoder fixed; final successful run preserved."
+    },
+    {
+      "id": "C09",
+      "earlier": "hardware-protection-partition-boundary.md historical THM-OTA-011",
+      "current": "current THM-OTA-013",
+      "decision": "Stage 27 THM-OTA-011 retains distinct boot-comparison identity. Stage 64 partition screen renumbered only; CI and evidence unchanged."
+    },
+    {
+      "id": "C10",
+      "earlier": "task-resource-inventory.md",
+      "current": "primary-fingerprints.md; manifest.json",
+      "decision": "Per-image overhead, not constant. 1.0.4 plaintext 212139 B versus 1.0.5 uncompressed 212141 B are different version measurements; compression correlation is not attribution."
+    },
+    {
+      "id": "C11",
+      "earlier": "mode-ota-cross-version.md / THM-OTA-001",
+      "current": "update-admission-lifetime.md; thermal-fault-routing.md",
+      "decision": "Software guard acknowledgment is not proof of physical off or permission to re-arm. Mode ordinal zero is not independently verified physical off."
+    },
+    {
+      "id": "C12",
+      "earlier": "ota-integrity-cross-version.md unresolved mark-valid/rollback",
+      "current": "ota-recovery-validation.md; reset-recovery.md",
+      "decision": "Selected invocation resolved; actual bootloader/eFuse/rollback configuration remains unknown."
+    }
+  ],
+  "prior_ci": {
+    "verified_commit": "c8bf6e2c5d20ec7fcece859605508521106a4fec",
+    "run_id": 51513093976,
+    "job_id": 159198949337,
+    "groups": [
+      {
+        "group": "primary_images",
+        "passed": 6,
+        "total": 6,
+        "kind": "static anchor/image group"
+      },
+      {
+        "group": "static_calibration",
+        "passed": 12,
+        "total": 12,
+        "kind": "static anchor/image group"
+      },
+      {
+        "group": "synthetic_raw_cases",
+        "passed": 4096,
+        "total": 4096,
+        "kind": "synthetic/abstract"
+      },
+      {
+        "group": "static_publication",
+        "passed": 12,
+        "total": 12,
+        "kind": "static anchor/image group"
+      },
+      {
+        "group": "abstract_publication",
+        "passed": 16,
+        "total": 16,
+        "kind": "synthetic/abstract"
+      },
+      {
+        "group": "static_fault_routing",
+        "passed": 12,
+        "total": 12,
+        "kind": "static anchor/image group"
+      },
+      {
+        "group": "static_update_admission",
+        "passed": 12,
+        "total": 12,
+        "kind": "static anchor/image group"
+      },
+      {
+        "group": "notification_producer_inventory",
+        "passed": 8,
+        "total": 8,
+        "kind": "static anchor/image group"
+      },
+      {
+        "group": "startup_request_initialization",
+        "passed": 6,
+        "total": 6,
+        "kind": "static anchor/image group"
+      },
+      {
+        "group": "control_startup_order",
+        "passed": 6,
+        "total": 6,
+        "kind": "static anchor/image group"
+      },
+      {
+        "group": "gpio_driver_service",
+        "passed": 10,
+        "total": 10,
+        "kind": "static anchor/image group"
+      },
+      {
+        "group": "application_partition_boundary",
+        "passed": 6,
+        "total": 6,
+        "kind": "static anchor/image group"
+      },
+      {
+        "group": "button_event_lifetime",
+        "passed": 10,
+        "total": 10,
+        "kind": "static anchor/image group"
+      },
+      {
+        "group": "local_action_indicator",
+        "passed": 10,
+        "total": 10,
+        "kind": "static anchor/image group"
+      },
+      {
+        "group": "nvs_record_groups",
+        "passed": 11,
+        "total": 11,
+        "kind": "static anchor/image group"
+      },
+      {
+        "group": "nvs_deferred_write",
+        "passed": 7,
+        "total": 7,
+        "kind": "static anchor/image group"
+      },
+      {
+        "group": "legacy_nvs_record_groups",
+        "passed": 40,
+        "total": 40,
+        "kind": "static anchor/image group"
+      },
+      {
+        "group": "cross_version_marker_groups",
+        "passed": 6,
+        "total": 6,
+        "kind": "static anchor/image group"
+      },
+      {
+        "group": "synthetic_directional_lengths",
+        "passed": 255,
+        "total": 255,
+        "kind": "synthetic/abstract"
+      },
+      {
+        "group": "abstract_migration_prefix",
+        "passed": 285,
+        "total": 285,
+        "kind": "synthetic/abstract"
+      },
+      {
+        "group": "abstract_publication_gate",
+        "passed": 570,
+        "total": 570,
+        "kind": "synthetic/abstract"
+      },
+      {
+        "group": "nominal_nvs_entry_arithmetic",
+        "passed": 6,
+        "total": 6,
+        "kind": "arithmetic"
+      }
+    ],
+    "static_groups": 174,
+    "synthetic_abstract_cases": 5222,
+    "arithmetic_groups": 6,
+    "total_counted": 5402,
+    "physical_tests": 0
+  },
+  "open": {
+    "P0": 5,
+    "P1": 5,
+    "P2": 1,
+    "closed": 0,
+    "scope": "Existing shared backlog, not a completion percentage."
+  },
+  "limits": [
+    "Editorial traceability audit, not a new primary image decode or full CFG.",
+    "Identifier count is indexed editorial records, not unique independent discoveries, safety requirements or tested features.",
+    "Archive blob IDs refer to pre-audit snapshot; current Stage 64 partition screen canonical ID is THM-OTA-013.",
+    "No new firmware/hardware execution or clean-room staffing attestation."
+  ]
+}

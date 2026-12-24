@@ -4,7 +4,7 @@ Source: official Panda_Breath commit 2b9596864c24d57048f6ae2f8554dceb617c3241. S
 
 | ID | Evidence | Finding / limitation |
 |---|---|---|
-| THM-RE-001 | STATIC, 6/6 | ESP application magic E9, chip ID 5 (ESP32-C3), six segments, DIO, image declares 4 MB / 80 MHz. Physical flash, eFuses and bootloader unverified. |
+| THM-RE-001 | STATIC, 6/6 | ESP application magic E9, chip ID 5 (ESP32-C3), six segments, DIO, image declares 4 MiB capacity and speed nibble F (clock source divisor one; actual frequency unmeasured). Physical flash, eFuses and bootloader unverified. |
 | THM-RE-002 | STATIC, 6/6 | SDK descriptors 5.1.4-dirty (1.x), 5.3.3-dirty (04.x); image internal digest and XOR pass. |
 | THM-RE-003 | STATIC, 3 GZIP resources | GZIP CRC32/size checks previously passed for 1.0.1, 1.0.2, 1.0.5. 1.0.5 HTML 212141 bytes uncompressed, 41504 compressed. 1.0.3 and 1.0.4 plaintext HTML observed. No HTML found in 04.x by prior scan; absence is not proof of no HTTP service. |
 | THM-RE-004 | STATIC, 6/6 | Linear scan produced 122843 direct-call candidates (not unique functions or a complete CFG). Address anchors in manifest. |
@@ -45,3 +45,5 @@ See [stage-07-thermal-timing.md](stage-07-thermal-timing.md) for THM-RE-016 thro
 ## Stage 08 refinements
 
 See [stage-08-architecture.md](stage-08-architecture.md) for THM-RE-020 through THM-RE-024. THM-RE-017 is further refined by six nominal 1000-us tick alarm arguments and SDK HAL cross-checks. Actual runtime timing remains unmeasured. The official v6.1.1 tag exists; C++23 requires explicit configuration rather than the SDK default. No physical P0 gate is closed.
+
+**Stage 70 correction:** THM-RE-001's early 80 MHz header interpretation is superseded by THM-BIN-001 and THM-OTA-012. The header encodes a divider, not a measured frequency. Historical versions preserved.
