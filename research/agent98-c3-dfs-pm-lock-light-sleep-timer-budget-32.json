@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/esp_pm/Kconfig",
+      "blob_sha": "092b36edea46fb44a0f565f2c43239b67593b813"
+    },
+    {
+      "path": "components/esp_pm/pm_impl.c",
+      "blob_sha": "a5fab99f16654e5f39ecfa64f7613815f5bf52d5"
+    },
+    {
+      "path": "components/esp_pm/pm_locks.c",
+      "blob_sha": "85d54def3f08df0a3ac10b2e60e6bbb7ef37b70c"
+    },
+    {
+      "path": "components/esp_pm/include/esp_pm.h",
+      "blob_sha": "8ba33b16da70bbe7a6b8bc9856c7f19c541b5cb9"
+    },
+    {
+      "path": "docs/en/api-reference/system/power_management.rst",
+      "blob_sha": "f8cb54b3913d2f883eb18955dab3cd66e4a6c343"
+    },
+    {
+      "path": "components/esp_timer/Kconfig",
+      "blob_sha": "9ffe0f5d1e887b79885348eccc820890f43603d8"
+    },
+    {
+      "path": "components/esp_timer/src/esp_timer_impl_systimer.c",
+      "blob_sha": "237a435061da654876f6f112dd050ddde1ffa887"
+    },
+    {
+      "path": "components/esp_timer/src/esp_timer.c",
+      "blob_sha": "a37485bb361b406f4bd753300efe8d69e1c142c0"
+    },
+    {
+      "path": "docs/en/api-reference/system/esp_timer.rst",
+      "blob_sha": "cbbc390a3d8b33e04192d9459b6a47581c48010a"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob_sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    }
+  ],
+  "defaults": {
+    "pm_enable": false,
+    "dfs_auto_init": false,
+    "pm_profiling": false,
+    "pm_trace": false,
+    "power_down_peripheral_in_light_sleep": false,
+    "esp_timer_implementation": "SYSTIMER",
+    "esp_timer_resolution_us": 1,
+    "esp_timer_task_stack_bytes": 3584,
+    "esp_timer_interrupt_level": 1,
+    "esp_timer_dispatch": "TASK",
+    "esp_timer_isr_dispatch_support": false,
+    "esp_timer_task_affinity": "CPU0",
+    "esp_timer_isr_affinity": "CPU0"
+  },
+  "lock_contract": {
+    "types": [
+      "ESP_PM_CPU_FREQ_MAX",
+      "ESP_PM_APB_FREQ_MAX",
+      "ESP_PM_NO_LIGHT_SLEEP"
+    ],
+    "recursive": true,
+    "must_match_acquires_and_releases": true,
+    "wifi_holds_apb_max": "from esp_wifi_start to esp_wifi_stop, except radio-off modem sleep intervals",
+    "gptimer_holds_apb_max": "between gptimer_enable and gptimer_disable",
+    "c3_max_apb_mhz": 80
+  },
+  "timing_contract": {
+    "pm_extra_interrupt_latency_documented_us": {
+      "min": 0.2,
+      "max": 40
+    },
+    "timer_group_rate_changes_with_apb_dfs": true,
+    "ref_tick_xtal_rc_fast_affected_by_apb_dfs": false,
+    "tickless_idle_required_for_automatic_light_sleep": true,
+    "light_sleep_peripheral_interrupts_generated": false,
+    "esp_timer_suspended_in_light_sleep": true,
+    "missed_periodic_callbacks_replayed_after_wake": true,
+    "skip_unhandled_events": "coalesces one or more missed expirations to one callback after wake"
+  },
+  "peripheral_power_down": {
+    "default": false,
+    "experimental": true,
+    "documented_min_free_heap_bytes": 4550,
+    "consequence": "non-retained peripherals behave as reset after wake"
+  },
+  "constraints": [
+    "Kconfig warnings and documentation values are SDK contracts, not measured THERMION C3 timing/current.",
+    "No product sdkconfig or PM lock callsite inventory inspected.",
+    "No physical sleep/wake, ADC sample continuity or PWM output validation performed.",
+    "PM profiling/trace were not used as production measurements."
+  ],
+  "unresolved": [
+    "Effective THERMION PM/DFS/tickless-idle sdkconfig",
+    "All esp_pm_lock_create/acquire/release callsites and lock leakage",
+    "Actual Wi-Fi modem-sleep and APB lock intervals",
+    "Selected GPTimer/LEDC clock sources and timebase stability",
+    "Required GPIO/timer wake sources and light-sleep admission policy",
+    "No hardware wake latency, control-jitter or current measurement"
+  ]
+}
