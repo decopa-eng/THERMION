@@ -126,7 +126,8 @@
   },
   "recovery_script": {
     "file": "recover-panda-v1.0.ps1",
-    "sha256": "4bc2960980bcefed96acfb4790fda647089fad476de6553607562b602a44a6ec",
-    "execution_status": "not run on physical board"
+    "sha256": "e1b015a009ad93f6bb43e37b691eb40dcf2b3e0bfa08d95587ae8f0f63b6aad7",
+    "execution_status": "not run on physical board",
+    "package_sha256": "602e8432dfd0c94940a3e32cc4553814078aef025c97bcb447764e5925945224"
   }
 }
