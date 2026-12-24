@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R016",
+  "baseline": "87819f97d75f3683ca13fedb89ea73879e430696",
+  "local": {
+    "compiler": "clang version 17.0.0 (10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+    "target": "riscv32-unknown-elf RV32IMC ILP32",
+    "linker": "ld.lld",
+    "sourceIdentities": [
+      {
+        "path": "R016-reloc.py",
+        "blob": "f7f46762d46b3824c41fdd7e40d8424855dea6f7",
+        "sha256": "df3e688992cda8ae12ba34bc24b36eb7668df920a857e54fadbc41c1b4b5b119"
+      },
+      {
+        "path": "R016-root.S",
+        "blob": "64352c3d5839881c92822e4f47d8be4bc33b7f30",
+        "sha256": "334867434f63ccd21f379338b2b3ffae2b3c38c2c237f577e8b2005b626d8dc0"
+      },
+      {
+        "path": "R016-provider.S",
+        "blob": "8adf7192d20ff48d6dd33dc93481958c81b77047",
+        "sha256": "fc41a97067e6a4e3b0d82fb9c3cd0ffe37c8dc91ce21b3257e7f6d79541ecc61"
+      }
+    ],
+    "profiles": [
+      {
+        "mode": "extract",
+        "sha256": "128447d1fba316ca82fc4583d35fbabe1a5905a4bac5389eede796c420c88b2d",
+        "undefined": [
+          "unresolved_alloc",
+          "unresolved_metadata"
+        ],
+        "alloc_referenced": [
+          "unresolved_alloc"
+        ],
+        "nonalloc_only": [
+          "unresolved_metadata"
+        ],
+        "no_nonmarker_reference": [],
+        "counts": {
+          "raw": 5,
+          "alloc": 4,
+          "relax": 2,
+          "nonalloc": 1
+        },
+        "references": {
+          "alloc": {
+            "unresolved_alloc": {
+              "6:.text.helper_b:type19": 1
+            }
+          },
+          "nonalloc": {
+            "unresolved_metadata": {
+              "8:.research_debug:type1": 1
+            }
+          }
+        }
+      },
+      {
+        "mode": "root_gc",
+        "sha256": "f31791a7e0998b7a1e8ea9472e0471ce81997061762bb88f67fecdef0d953222",
+        "undefined": [],
+        "alloc_referenced": [],
+        "nonalloc_only": [],
+        "no_nonmarker_reference": [],
+        "counts": {
+          "raw": 3,
+          "alloc": 2,
+          "relax": 1,
+          "nonalloc": 1,
+          "nonmarker_null_symbol": 1
+        },
+        "references": {
+          "alloc": {},
+          "nonalloc": {}
+        }
+      }
+    ],
+    "negativeChecks": [
+      {
+        "fixture": "empty input",
+        "result": "rejected",
+        "message": "ELF32 little-endian required"
+      },
+      {
+        "fixture": "first 52 bytes only",
+        "result": "rejected",
+        "message": "unsupported section table"
+      },
+      {
+        "fixture": "changed ELF class to ELF64",
+        "result": "rejected",
+        "message": "ELF32 little-endian required"
+      }
+    ],
+    "readelfCrosscheck": {
+      "extract": [
+        {
+          "section": ".rela.text.research_root",
+          "type": "R_RISCV_CALL_PLT",
+          "symbol": "helper_a"
+        },
+        {
+          "section": ".rela.text.helper_b",
+          "type": "R_RISCV_CALL_PLT",
+          "symbol": "unresolved_alloc"
+        },
+        {
+          "section": ".rela.research_debug",
+          "type": "R_RISCV_32",
+          "symbol": "unresolved_metadata"
+        }
+      ],
+      "root_gc": [
+        {
+          "section": ".rela.text.research_root",
+          "type": "R_RISCV_CALL_PLT",
+          "symbol": "helper_a"
+        },
+        {
+          "section": ".rela.research_debug",
+          "type": "R_RISCV_32",
+          "symbolIndex": 0,
+          "addend": 0
+        }
+      ]
+    },
+    "scope": "Actual local generic Clang/LLD ET_REL fixtures; no execution, not official GNU target toolchain."
+  },
+  "plannedTarget": {
+    "workflow": ".github/workflows/agent98-r016-retained-relocations.yml",
+    "workflowBlob": "fcbdd3d1a5d559b7d71e598bbb0d80adfece1154",
+    "revision": "4be4275274ed002b28c68fb716f264fcb55000db",
+    "run": 51506176310,
+    "job": 159176309999,
+    "status": "in_progress",
+    "conclusion": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Prepare original nondeployable probe",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Exact SDK archives and seven-mask ET_REL relocation comparison",
+        "status": "in_progress",
+        "conclusion": null,
+        "number": 4
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "pending",
+        "conclusion": null,
+        "number": 8
+      }
+    ],
+    "harnessBlob": "0de64059313e2b98d031392d2d337146e5963703",
+    "originalProbeBlob": "9de19c12d2aebe8f007db2109955e263e959bae4",
+    "masks": [
+      0,
+      1,
+      2,
+      4,
+      6,
+      8,
+      15
+    ],
+    "plannedCompiles": 7,
+    "plannedPartialLinks": 14,
+    "plannedHeaderChecks": 21,
+    "plannedInventories": 14
+  },
+  "limits": [
+    "SHF_ALLOC is an input-section attribute, not actual mapped memory or execution reachability",
+    "Nonmarker relocation presence is not a complete semantic decoder; null-symbol records are explicitly counted",
+    "Nonalloc-only and no-reference classifications apply to scanned artifact, not final link behavior",
+    "Only bounded generated ELF32 RISC-V ET_REL inputs, not hardened arbitrary-file parser",
+    "No final SDK link, runtime or physical safety evidence, production modifications or new OEM decompilation"
+  ]
+}
