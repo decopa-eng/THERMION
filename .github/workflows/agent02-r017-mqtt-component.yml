@@ -1,0 +1,84 @@
+name: Ajan 02 R017 MQTT component research
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent02-r017-mqtt-component.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: agent02-r017-mqtt-component
+  cancel-in-progress: true
+jobs:
+  component-only:
+    if: github.event.repository.private == false && github.repository == 'decopa-eng/THERMION'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Prepare non-actuating declaration probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/r017"
+          mkdir -p "$work/main"
+          cat > "$work/CMakeLists.txt" <<'EOF'
+          cmake_minimum_required(VERSION 3.22)
+          include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+          project(thm_r017_research)
+          EOF
+          cat > "$work/main/CMakeLists.txt" <<'EOF'
+          idf_component_register(SRCS "probe.cpp" INCLUDE_DIRS ".")
+          target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Werror)
+          EOF
+          cat > "$work/main/idf_component.yml" <<'EOF'
+          dependencies:
+            espressif/mqtt:
+              version: "==1.2.0"
+          EOF
+          cat > "$work/sdkconfig.defaults" <<'EOF'
+          CONFIG_LIBC_PICOLIBC=y
+          CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+          EOF
+          cat > "$work/main/probe.cpp" <<'EOF'
+          #include <type_traits>
+          #include "sdkconfig.h"
+          #include "mqtt_client.h"
+          static_assert(__cplusplus == 202302L);
+          static_assert(CONFIG_LIBC_PICOLIBC == 1);
+          static_assert(std::is_same_v<decltype(esp_mqtt_event_t::data_len), int>);
+          static_assert(std::is_same_v<decltype(esp_mqtt_event_t::total_data_len), int>);
+          static_assert(std::is_same_v<decltype(esp_mqtt_event_t::current_data_offset), int>);
+          static_assert(std::is_same_v<decltype(&esp_mqtt_client_stop), esp_err_t(*)(esp_mqtt_client_handle_t)>);
+          static_assert(std::is_same_v<decltype(&esp_mqtt_client_destroy), esp_err_t(*)(esp_mqtt_client_handle_t)>);
+          extern "C" unsigned thm_r017_event_size() noexcept { return sizeof(esp_mqtt_event_t); }
+          // No app_main, networking, credentials or actuator calls.
+          EOF
+      - name: Pinned SDK and managed MQTT component archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91"
+          docker pull "$image"
+          docker run --rm -v "$RUNNER_TEMP/r017:/project" -w /project "$image" bash -ec '
+            set -euo pipefail
+            git config --global --add safe.directory "$IDF_PATH"
+            actual="$(git -C "$IDF_PATH" rev-parse HEAD)"
+            echo "IDF_COMMIT=$actual"
+            test "$actual" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
+            idf.py --version
+            riscv32-esp-elf-g++ --version
+            idf.py -DIDF_TARGET=esp32c3 reconfigure
+            grep "^CONFIG_LIBC_PICOLIBC=y$" sdkconfig
+            cat dependencies.lock
+            python3 -c "import yaml; d=yaml.safe_load(open(\"dependencies.lock\")); x=d[\"dependencies\"][\"espressif/mqtt\"]; assert str(x[\"version\"])==\"1.2.0\"; print(\"MQTT_LOCK_VERSION=\",x[\"version\"],\"MQTT_COMPONENT_HASH=\",x.get(\"component_hash\"))"
+            ninja -C build esp-idf/main/libmain.a
+            test -f build/esp-idf/espressif__mqtt/libespressif__mqtt.a
+            python3 -c "import json,re; a=json.load(open(\"build/compile_commands.json\")); x=[v for v in a if v[\"file\"].endswith(\"/main/probe.cpp\")]; assert len(x)==1; c=x[0][\"command\"]; print(c); assert re.findall(r\"-std=([^ ]+)\",c)[-1]==\"gnu++23\""
+            riscv32-esp-elf-size build/esp-idf/main/libmain.a
+            riscv32-esp-elf-size build/esp-idf/espressif__mqtt/libespressif__mqtt.a
+            riscv32-esp-elf-readelf -h build/esp-idf/main/libmain.a
+            test ! -e build/thm_r017_research.elf
+            test ! -e build/thm_r017_research.bin
+            echo MQTT_COMPONENT_ONLY_PASS
+          '
