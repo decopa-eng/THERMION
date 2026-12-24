@@ -1,0 +1,118 @@
+{
+  "result": "PASS",
+  "checks": 2,
+  "storage": {
+    "cases": 16,
+    "bothOld": 1,
+    "bothNew": 1,
+    "mixed": 2,
+    "invalid": 12,
+    "rows": [
+      {
+        "left": "old",
+        "right": "old",
+        "complete": true,
+        "coherent": true
+      },
+      {
+        "left": "old",
+        "right": "new",
+        "complete": true,
+        "coherent": false
+      },
+      {
+        "left": "old",
+        "right": "missing",
+        "complete": false,
+        "coherent": false
+      },
+      {
+        "left": "old",
+        "right": "corrupt",
+        "complete": false,
+        "coherent": false
+      },
+      {
+        "left": "new",
+        "right": "old",
+        "complete": true,
+        "coherent": false
+      },
+      {
+        "left": "new",
+        "right": "new",
+        "complete": true,
+        "coherent": true
+      },
+      {
+        "left": "new",
+        "right": "missing",
+        "complete": false,
+        "coherent": false
+      },
+      {
+        "left": "new",
+        "right": "corrupt",
+        "complete": false,
+        "coherent": false
+      },
+      {
+        "left": "missing",
+        "right": "old",
+        "complete": false,
+        "coherent": false
+      },
+      {
+        "left": "missing",
+        "right": "new",
+        "complete": false,
+        "coherent": false
+      },
+      {
+        "left": "missing",
+        "right": "missing",
+        "complete": false,
+        "coherent": false
+      },
+      {
+        "left": "missing",
+        "right": "corrupt",
+        "complete": false,
+        "coherent": false
+      },
+      {
+        "left": "corrupt",
+        "right": "old",
+        "complete": false,
+        "coherent": false
+      },
+      {
+        "left": "corrupt",
+        "right": "new",
+        "complete": false,
+        "coherent": false
+      },
+      {
+        "left": "corrupt",
+        "right": "missing",
+        "complete": false,
+        "coherent": false
+      },
+      {
+        "left": "corrupt",
+        "right": "corrupt",
+        "complete": false,
+        "coherent": false
+      }
+    ]
+  },
+  "ota": {
+    "combinations": 64,
+    "complete": 1,
+    "progressOnlyFalsePositive": 31,
+    "validationOnlyFalsePositive": 15
+  },
+  "scope": "symbolic classifications only; not probabilities, real power loss, NVS transactions, OTA protocol, safety or firmware tests",
+  "model_commit": "564a8a6114920522299fa7d2f80189ce0ad57af2",
+  "execution": "V8 isolate 2026-12-24; same function serialized"
+}
