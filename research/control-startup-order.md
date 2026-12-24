@@ -31,3 +31,5 @@ The selected temp task creation transfer precedes app task creation in the appli
 Independent acceptance requires validated coherent input and hardware-off prerequisites before any heating permission, safe behavior despite missing external events, init failure and asynchronous reset, with actual physical verification before deployment. No production policy or electrical polarity adopted. Host CI verifies selected anchors and cross-version records; no target execution or physical P0 closure. GNU C++23 / ESP-IDF 6.1.1 unchanged.
 
 **CI execution follow-up:** [run 51507639954](https://github.com/decopa-eng/THERMION/actions/runs/51507639954), job 159181112142, exact commit be074046732bc2532687d663df29d2435f925e0c. Completed successfully; all six control startup image groups and prior regressions passed. [CI result](agent00-stage62-ci-result.json). No hardware execution or physical safety acceptance.
+
+**Stage 63 follow-up:** [THM-BOOT-025–028](gpio-driver-service.md) corroborates the selected GPIO register boundary, ISR service allocation/rollback and conditional pending-status dispatch. No physical state or measured event delivery guarantee.
