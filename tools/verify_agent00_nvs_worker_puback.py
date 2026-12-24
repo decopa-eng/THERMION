@@ -109,7 +109,7 @@ def main():
       0x3c0f4054:b"wifi_info",
       0x3c0f4060:b"hotspot_ip",
       0x3c0f406c:b"device_auth",
-      0x3c0f4070:b"ce_auth",
+      0x3c0f4034:b"panda_breath",
       0x3c0f4078:b"sign",
       0x3c0f4080:b"ntc_bit",
       0x3c0f4088:b"bambu_mqtt_info",
@@ -118,6 +118,46 @@ def main():
       0x3c0f40b0:b"moonraker_info"
     }
     for addr,value in keys.items(): assert string_at(addr)==value,(hex(addr),string_at(addr))
+    # Exact key/value/length argument tuples at each NVS BLOB writer call.
+    tuples=[
+      (0x4200a696,9,1712,0x4200a69a,18,84,0x4200a692,228,0x4200a6a2),
+      (0x4200a6a8,19,-884,0x4200a6ac,20,96,0x4200a6a6,4,0x4200a6b0),
+      (0x4200a6c4,21,-88,0x4200a6c8,22,136,0x4200a6c0,169,0x4200a6d0),
+      (0x4200a6ea,23,260,0x4200a6ee,10,152,0x4200a6e6,146,0x4200a6f6),
+      (0x4200a710,11,-888,0x4200a714,10,168,0x4200a70e,4,0x4200a71c),
+      (0x4200a73a,11,632,0x4200a73e,10,176,0x4200a736,132,0x4200a746),
+      (0x4200a778,23,408,0x4200a77c,22,108,0x4200a774,290,0x4200a784),
+      (0x4200a7a0,11,-844,0x4200a7a4,10,128,0x4200a79e,4,0x4200a7ac)
+    ]
+    for vpc,vr,vi,kpc,kr,ki,lpc,length,callpc in tuples:
+        assert addi(vpc,vr,vr,vi)
+        assert addi(kpc,kr,kr,ki)
+        assert addi(lpc,12,0,length) or c_li(lpc,12,length)
+        assert jal_target(callpc)==0x4200a1f4
+    # Sign key: the 4-byte value is stored in a stack-local slot and passed by pointer.
+    def c_addi4spn(addr,rd,imm):
+        x=h(addr)
+        if (x&3)!=0 or ((x>>13)&7)!=0 or 8+((x>>2)&7)!=rd: return False
+        z=(((x>>11)&3)<<4)|(((x>>7)&15)<<6)|(((x>>6)&1)<<2)|(((x>>5)&1)<<3)
+        return z==imm
+    def c_swsp(addr,rs,imm):
+        x=h(addr)
+        z=(((x>>9)&15)<<2)|(((x>>7)&3)<<6)
+        return (x&3)==2 and ((x>>13)&7)==6 and ((x>>2)&31)==rs and z==imm
+    assert c_addi4spn(0x4200a7ce,11,12)
+    assert c_swsp(0x4200a7d4,15,12)
+    assert lui(0x4200a7c0,10,0x3c0f4000)
+    assert addi(0x4200a7d0,10,10,120)
+    assert addi(0x4200a7c8,15,15,277)
+    assert jal_target(0x4200a7d6)==0x4200a1f4
+    # Product identity key is written by the worker's helper via the same BLOB writer.
+    assert lui(0x4200a268,11,0x3fc95000)
+    assert addi(0x4200a270,11,11,-1468)
+    assert addi(0x4200a26c,12,0,36)
+    assert lui(0x4200a280,10,0x3c0f4000)
+    assert addi(0x4200a28a,10,10,52)
+    assert jal_target(0x4200a292)==0x4200a1f4
+
     # No direct load/store of previous_result_puback in this NVS worker range.
     for pc in range(0x4200a64a,0x4200a820,2):
         half=h(pc)
