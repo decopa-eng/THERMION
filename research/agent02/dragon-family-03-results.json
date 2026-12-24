@@ -3,11 +3,11 @@
   "result": "PASS",
   "checks": 2,
   "thermal": {
-    "cases": 320,
-    "belowTargetAtMaximumInput": 235,
-    "equalTargetAtMaximumInput": 0,
-    "aboveTargetAtMaximumInput": 85,
-    "simulationSteps": 163840,
+    "cases": 576,
+    "belowTargetAtMaximumInput": 410,
+    "equalTargetAtMaximumInput": 27,
+    "aboveTargetAtMaximumInput": 139,
+    "simulationSteps": 294912,
     "simulationMismatch": 0,
     "maxResidual": 6.039613253960852e-14,
     "example": {
@@ -71,6 +71,7 @@
     ]
   },
   "scope": "synthetic dimensionless constant-input model and discrete filter identity only; no controller tuning, hardware parameters, product thresholds or target execution",
-  "model_commit": "cafe3e2c9880bf8030c6f3a1209b45333d9809e0",
-  "execution": "V8 isolate 2026-12-24; same run function serialized"
+  "execution": "V8 isolate 2026-12-24; same run function serialized",
+  "model_commit": "671f59f9c856ee4fdd5e1e0b2a33cf8b4a1e0eb6",
+  "previous_grid": "320 cases passed but odd-only cap grid omitted exact equality; expanded to include boundary"
 }
