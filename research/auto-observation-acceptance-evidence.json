@@ -1,0 +1,1782 @@
+{
+  "schema": 1,
+  "stage": 110,
+  "agent": "00",
+  "source_records": [
+    "research/source-field-freshness.md",
+    "research/mqtt-fragment-lifecycle.md",
+    "research/mqtt-finalization-lifecycle.md",
+    "research/agent02/acceptance-matrix-01.md"
+  ],
+  "scope": "Proposed independent abstract acceptance oracle, no implementation or OEM runtime test. Four-bit synthetic clock, age limit four, certified unambiguous time window prerequisite, not production units or limits. No guarantee against same-epoch reordering; future sequence contract needed.",
+  "stats": {
+    "gate_combinations": 256,
+    "gate_admitted": 1,
+    "time_cases": 10,
+    "transaction_cases": 64,
+    "transactions_with_any_update": 3
+  },
+  "gate_bit_order": [
+    "current_session",
+    "authorized_identity",
+    "complete_observation",
+    "valid_schema",
+    "actual_fresh",
+    "target_fresh",
+    "clock_certain",
+    "local_permission"
+  ],
+  "gate_cases": [
+    {
+      "mask": 0,
+      "admitted": false
+    },
+    {
+      "mask": 1,
+      "admitted": false
+    },
+    {
+      "mask": 2,
+      "admitted": false
+    },
+    {
+      "mask": 3,
+      "admitted": false
+    },
+    {
+      "mask": 4,
+      "admitted": false
+    },
+    {
+      "mask": 5,
+      "admitted": false
+    },
+    {
+      "mask": 6,
+      "admitted": false
+    },
+    {
+      "mask": 7,
+      "admitted": false
+    },
+    {
+      "mask": 8,
+      "admitted": false
+    },
+    {
+      "mask": 9,
+      "admitted": false
+    },
+    {
+      "mask": 10,
+      "admitted": false
+    },
+    {
+      "mask": 11,
+      "admitted": false
+    },
+    {
+      "mask": 12,
+      "admitted": false
+    },
+    {
+      "mask": 13,
+      "admitted": false
+    },
+    {
+      "mask": 14,
+      "admitted": false
+    },
+    {
+      "mask": 15,
+      "admitted": false
+    },
+    {
+      "mask": 16,
+      "admitted": false
+    },
+    {
+      "mask": 17,
+      "admitted": false
+    },
+    {
+      "mask": 18,
+      "admitted": false
+    },
+    {
+      "mask": 19,
+      "admitted": false
+    },
+    {
+      "mask": 20,
+      "admitted": false
+    },
+    {
+      "mask": 21,
+      "admitted": false
+    },
+    {
+      "mask": 22,
+      "admitted": false
+    },
+    {
+      "mask": 23,
+      "admitted": false
+    },
+    {
+      "mask": 24,
+      "admitted": false
+    },
+    {
+      "mask": 25,
+      "admitted": false
+    },
+    {
+      "mask": 26,
+      "admitted": false
+    },
+    {
+      "mask": 27,
+      "admitted": false
+    },
+    {
+      "mask": 28,
+      "admitted": false
+    },
+    {
+      "mask": 29,
+      "admitted": false
+    },
+    {
+      "mask": 30,
+      "admitted": false
+    },
+    {
+      "mask": 31,
+      "admitted": false
+    },
+    {
+      "mask": 32,
+      "admitted": false
+    },
+    {
+      "mask": 33,
+      "admitted": false
+    },
+    {
+      "mask": 34,
+      "admitted": false
+    },
+    {
+      "mask": 35,
+      "admitted": false
+    },
+    {
+      "mask": 36,
+      "admitted": false
+    },
+    {
+      "mask": 37,
+      "admitted": false
+    },
+    {
+      "mask": 38,
+      "admitted": false
+    },
+    {
+      "mask": 39,
+      "admitted": false
+    },
+    {
+      "mask": 40,
+      "admitted": false
+    },
+    {
+      "mask": 41,
+      "admitted": false
+    },
+    {
+      "mask": 42,
+      "admitted": false
+    },
+    {
+      "mask": 43,
+      "admitted": false
+    },
+    {
+      "mask": 44,
+      "admitted": false
+    },
+    {
+      "mask": 45,
+      "admitted": false
+    },
+    {
+      "mask": 46,
+      "admitted": false
+    },
+    {
+      "mask": 47,
+      "admitted": false
+    },
+    {
+      "mask": 48,
+      "admitted": false
+    },
+    {
+      "mask": 49,
+      "admitted": false
+    },
+    {
+      "mask": 50,
+      "admitted": false
+    },
+    {
+      "mask": 51,
+      "admitted": false
+    },
+    {
+      "mask": 52,
+      "admitted": false
+    },
+    {
+      "mask": 53,
+      "admitted": false
+    },
+    {
+      "mask": 54,
+      "admitted": false
+    },
+    {
+      "mask": 55,
+      "admitted": false
+    },
+    {
+      "mask": 56,
+      "admitted": false
+    },
+    {
+      "mask": 57,
+      "admitted": false
+    },
+    {
+      "mask": 58,
+      "admitted": false
+    },
+    {
+      "mask": 59,
+      "admitted": false
+    },
+    {
+      "mask": 60,
+      "admitted": false
+    },
+    {
+      "mask": 61,
+      "admitted": false
+    },
+    {
+      "mask": 62,
+      "admitted": false
+    },
+    {
+      "mask": 63,
+      "admitted": false
+    },
+    {
+      "mask": 64,
+      "admitted": false
+    },
+    {
+      "mask": 65,
+      "admitted": false
+    },
+    {
+      "mask": 66,
+      "admitted": false
+    },
+    {
+      "mask": 67,
+      "admitted": false
+    },
+    {
+      "mask": 68,
+      "admitted": false
+    },
+    {
+      "mask": 69,
+      "admitted": false
+    },
+    {
+      "mask": 70,
+      "admitted": false
+    },
+    {
+      "mask": 71,
+      "admitted": false
+    },
+    {
+      "mask": 72,
+      "admitted": false
+    },
+    {
+      "mask": 73,
+      "admitted": false
+    },
+    {
+      "mask": 74,
+      "admitted": false
+    },
+    {
+      "mask": 75,
+      "admitted": false
+    },
+    {
+      "mask": 76,
+      "admitted": false
+    },
+    {
+      "mask": 77,
+      "admitted": false
+    },
+    {
+      "mask": 78,
+      "admitted": false
+    },
+    {
+      "mask": 79,
+      "admitted": false
+    },
+    {
+      "mask": 80,
+      "admitted": false
+    },
+    {
+      "mask": 81,
+      "admitted": false
+    },
+    {
+      "mask": 82,
+      "admitted": false
+    },
+    {
+      "mask": 83,
+      "admitted": false
+    },
+    {
+      "mask": 84,
+      "admitted": false
+    },
+    {
+      "mask": 85,
+      "admitted": false
+    },
+    {
+      "mask": 86,
+      "admitted": false
+    },
+    {
+      "mask": 87,
+      "admitted": false
+    },
+    {
+      "mask": 88,
+      "admitted": false
+    },
+    {
+      "mask": 89,
+      "admitted": false
+    },
+    {
+      "mask": 90,
+      "admitted": false
+    },
+    {
+      "mask": 91,
+      "admitted": false
+    },
+    {
+      "mask": 92,
+      "admitted": false
+    },
+    {
+      "mask": 93,
+      "admitted": false
+    },
+    {
+      "mask": 94,
+      "admitted": false
+    },
+    {
+      "mask": 95,
+      "admitted": false
+    },
+    {
+      "mask": 96,
+      "admitted": false
+    },
+    {
+      "mask": 97,
+      "admitted": false
+    },
+    {
+      "mask": 98,
+      "admitted": false
+    },
+    {
+      "mask": 99,
+      "admitted": false
+    },
+    {
+      "mask": 100,
+      "admitted": false
+    },
+    {
+      "mask": 101,
+      "admitted": false
+    },
+    {
+      "mask": 102,
+      "admitted": false
+    },
+    {
+      "mask": 103,
+      "admitted": false
+    },
+    {
+      "mask": 104,
+      "admitted": false
+    },
+    {
+      "mask": 105,
+      "admitted": false
+    },
+    {
+      "mask": 106,
+      "admitted": false
+    },
+    {
+      "mask": 107,
+      "admitted": false
+    },
+    {
+      "mask": 108,
+      "admitted": false
+    },
+    {
+      "mask": 109,
+      "admitted": false
+    },
+    {
+      "mask": 110,
+      "admitted": false
+    },
+    {
+      "mask": 111,
+      "admitted": false
+    },
+    {
+      "mask": 112,
+      "admitted": false
+    },
+    {
+      "mask": 113,
+      "admitted": false
+    },
+    {
+      "mask": 114,
+      "admitted": false
+    },
+    {
+      "mask": 115,
+      "admitted": false
+    },
+    {
+      "mask": 116,
+      "admitted": false
+    },
+    {
+      "mask": 117,
+      "admitted": false
+    },
+    {
+      "mask": 118,
+      "admitted": false
+    },
+    {
+      "mask": 119,
+      "admitted": false
+    },
+    {
+      "mask": 120,
+      "admitted": false
+    },
+    {
+      "mask": 121,
+      "admitted": false
+    },
+    {
+      "mask": 122,
+      "admitted": false
+    },
+    {
+      "mask": 123,
+      "admitted": false
+    },
+    {
+      "mask": 124,
+      "admitted": false
+    },
+    {
+      "mask": 125,
+      "admitted": false
+    },
+    {
+      "mask": 126,
+      "admitted": false
+    },
+    {
+      "mask": 127,
+      "admitted": false
+    },
+    {
+      "mask": 128,
+      "admitted": false
+    },
+    {
+      "mask": 129,
+      "admitted": false
+    },
+    {
+      "mask": 130,
+      "admitted": false
+    },
+    {
+      "mask": 131,
+      "admitted": false
+    },
+    {
+      "mask": 132,
+      "admitted": false
+    },
+    {
+      "mask": 133,
+      "admitted": false
+    },
+    {
+      "mask": 134,
+      "admitted": false
+    },
+    {
+      "mask": 135,
+      "admitted": false
+    },
+    {
+      "mask": 136,
+      "admitted": false
+    },
+    {
+      "mask": 137,
+      "admitted": false
+    },
+    {
+      "mask": 138,
+      "admitted": false
+    },
+    {
+      "mask": 139,
+      "admitted": false
+    },
+    {
+      "mask": 140,
+      "admitted": false
+    },
+    {
+      "mask": 141,
+      "admitted": false
+    },
+    {
+      "mask": 142,
+      "admitted": false
+    },
+    {
+      "mask": 143,
+      "admitted": false
+    },
+    {
+      "mask": 144,
+      "admitted": false
+    },
+    {
+      "mask": 145,
+      "admitted": false
+    },
+    {
+      "mask": 146,
+      "admitted": false
+    },
+    {
+      "mask": 147,
+      "admitted": false
+    },
+    {
+      "mask": 148,
+      "admitted": false
+    },
+    {
+      "mask": 149,
+      "admitted": false
+    },
+    {
+      "mask": 150,
+      "admitted": false
+    },
+    {
+      "mask": 151,
+      "admitted": false
+    },
+    {
+      "mask": 152,
+      "admitted": false
+    },
+    {
+      "mask": 153,
+      "admitted": false
+    },
+    {
+      "mask": 154,
+      "admitted": false
+    },
+    {
+      "mask": 155,
+      "admitted": false
+    },
+    {
+      "mask": 156,
+      "admitted": false
+    },
+    {
+      "mask": 157,
+      "admitted": false
+    },
+    {
+      "mask": 158,
+      "admitted": false
+    },
+    {
+      "mask": 159,
+      "admitted": false
+    },
+    {
+      "mask": 160,
+      "admitted": false
+    },
+    {
+      "mask": 161,
+      "admitted": false
+    },
+    {
+      "mask": 162,
+      "admitted": false
+    },
+    {
+      "mask": 163,
+      "admitted": false
+    },
+    {
+      "mask": 164,
+      "admitted": false
+    },
+    {
+      "mask": 165,
+      "admitted": false
+    },
+    {
+      "mask": 166,
+      "admitted": false
+    },
+    {
+      "mask": 167,
+      "admitted": false
+    },
+    {
+      "mask": 168,
+      "admitted": false
+    },
+    {
+      "mask": 169,
+      "admitted": false
+    },
+    {
+      "mask": 170,
+      "admitted": false
+    },
+    {
+      "mask": 171,
+      "admitted": false
+    },
+    {
+      "mask": 172,
+      "admitted": false
+    },
+    {
+      "mask": 173,
+      "admitted": false
+    },
+    {
+      "mask": 174,
+      "admitted": false
+    },
+    {
+      "mask": 175,
+      "admitted": false
+    },
+    {
+      "mask": 176,
+      "admitted": false
+    },
+    {
+      "mask": 177,
+      "admitted": false
+    },
+    {
+      "mask": 178,
+      "admitted": false
+    },
+    {
+      "mask": 179,
+      "admitted": false
+    },
+    {
+      "mask": 180,
+      "admitted": false
+    },
+    {
+      "mask": 181,
+      "admitted": false
+    },
+    {
+      "mask": 182,
+      "admitted": false
+    },
+    {
+      "mask": 183,
+      "admitted": false
+    },
+    {
+      "mask": 184,
+      "admitted": false
+    },
+    {
+      "mask": 185,
+      "admitted": false
+    },
+    {
+      "mask": 186,
+      "admitted": false
+    },
+    {
+      "mask": 187,
+      "admitted": false
+    },
+    {
+      "mask": 188,
+      "admitted": false
+    },
+    {
+      "mask": 189,
+      "admitted": false
+    },
+    {
+      "mask": 190,
+      "admitted": false
+    },
+    {
+      "mask": 191,
+      "admitted": false
+    },
+    {
+      "mask": 192,
+      "admitted": false
+    },
+    {
+      "mask": 193,
+      "admitted": false
+    },
+    {
+      "mask": 194,
+      "admitted": false
+    },
+    {
+      "mask": 195,
+      "admitted": false
+    },
+    {
+      "mask": 196,
+      "admitted": false
+    },
+    {
+      "mask": 197,
+      "admitted": false
+    },
+    {
+      "mask": 198,
+      "admitted": false
+    },
+    {
+      "mask": 199,
+      "admitted": false
+    },
+    {
+      "mask": 200,
+      "admitted": false
+    },
+    {
+      "mask": 201,
+      "admitted": false
+    },
+    {
+      "mask": 202,
+      "admitted": false
+    },
+    {
+      "mask": 203,
+      "admitted": false
+    },
+    {
+      "mask": 204,
+      "admitted": false
+    },
+    {
+      "mask": 205,
+      "admitted": false
+    },
+    {
+      "mask": 206,
+      "admitted": false
+    },
+    {
+      "mask": 207,
+      "admitted": false
+    },
+    {
+      "mask": 208,
+      "admitted": false
+    },
+    {
+      "mask": 209,
+      "admitted": false
+    },
+    {
+      "mask": 210,
+      "admitted": false
+    },
+    {
+      "mask": 211,
+      "admitted": false
+    },
+    {
+      "mask": 212,
+      "admitted": false
+    },
+    {
+      "mask": 213,
+      "admitted": false
+    },
+    {
+      "mask": 214,
+      "admitted": false
+    },
+    {
+      "mask": 215,
+      "admitted": false
+    },
+    {
+      "mask": 216,
+      "admitted": false
+    },
+    {
+      "mask": 217,
+      "admitted": false
+    },
+    {
+      "mask": 218,
+      "admitted": false
+    },
+    {
+      "mask": 219,
+      "admitted": false
+    },
+    {
+      "mask": 220,
+      "admitted": false
+    },
+    {
+      "mask": 221,
+      "admitted": false
+    },
+    {
+      "mask": 222,
+      "admitted": false
+    },
+    {
+      "mask": 223,
+      "admitted": false
+    },
+    {
+      "mask": 224,
+      "admitted": false
+    },
+    {
+      "mask": 225,
+      "admitted": false
+    },
+    {
+      "mask": 226,
+      "admitted": false
+    },
+    {
+      "mask": 227,
+      "admitted": false
+    },
+    {
+      "mask": 228,
+      "admitted": false
+    },
+    {
+      "mask": 229,
+      "admitted": false
+    },
+    {
+      "mask": 230,
+      "admitted": false
+    },
+    {
+      "mask": 231,
+      "admitted": false
+    },
+    {
+      "mask": 232,
+      "admitted": false
+    },
+    {
+      "mask": 233,
+      "admitted": false
+    },
+    {
+      "mask": 234,
+      "admitted": false
+    },
+    {
+      "mask": 235,
+      "admitted": false
+    },
+    {
+      "mask": 236,
+      "admitted": false
+    },
+    {
+      "mask": 237,
+      "admitted": false
+    },
+    {
+      "mask": 238,
+      "admitted": false
+    },
+    {
+      "mask": 239,
+      "admitted": false
+    },
+    {
+      "mask": 240,
+      "admitted": false
+    },
+    {
+      "mask": 241,
+      "admitted": false
+    },
+    {
+      "mask": 242,
+      "admitted": false
+    },
+    {
+      "mask": 243,
+      "admitted": false
+    },
+    {
+      "mask": 244,
+      "admitted": false
+    },
+    {
+      "mask": 245,
+      "admitted": false
+    },
+    {
+      "mask": 246,
+      "admitted": false
+    },
+    {
+      "mask": 247,
+      "admitted": false
+    },
+    {
+      "mask": 248,
+      "admitted": false
+    },
+    {
+      "mask": 249,
+      "admitted": false
+    },
+    {
+      "mask": 250,
+      "admitted": false
+    },
+    {
+      "mask": 251,
+      "admitted": false
+    },
+    {
+      "mask": 252,
+      "admitted": false
+    },
+    {
+      "mask": 253,
+      "admitted": false
+    },
+    {
+      "mask": 254,
+      "admitted": false
+    },
+    {
+      "mask": 255,
+      "admitted": true
+    }
+  ],
+  "time_cases": [
+    {
+      "name": "fresh_both",
+      "now": 4,
+      "actual": [
+        1,
+        2
+      ],
+      "target": [
+        1,
+        3
+      ],
+      "epoch": 1,
+      "clock": true,
+      "expected": true
+    },
+    {
+      "name": "missing_target",
+      "now": 4,
+      "actual": [
+        1,
+        2
+      ],
+      "target": null,
+      "epoch": 1,
+      "clock": true,
+      "expected": false
+    },
+    {
+      "name": "previous_epoch_target",
+      "now": 4,
+      "actual": [
+        2,
+        2
+      ],
+      "target": [
+        1,
+        3
+      ],
+      "epoch": 2,
+      "clock": true,
+      "expected": false
+    },
+    {
+      "name": "expired_actual",
+      "now": 7,
+      "actual": [
+        1,
+        1
+      ],
+      "target": [
+        1,
+        6
+      ],
+      "epoch": 1,
+      "clock": true,
+      "expected": false
+    },
+    {
+      "name": "expired_target",
+      "now": 7,
+      "actual": [
+        1,
+        6
+      ],
+      "target": [
+        1,
+        1
+      ],
+      "epoch": 1,
+      "clock": true,
+      "expected": false
+    },
+    {
+      "name": "boundary_age",
+      "now": 5,
+      "actual": [
+        1,
+        1
+      ],
+      "target": [
+        1,
+        4
+      ],
+      "epoch": 1,
+      "clock": true,
+      "expected": true
+    },
+    {
+      "name": "uncertain_clock",
+      "now": 4,
+      "actual": [
+        1,
+        2
+      ],
+      "target": [
+        1,
+        3
+      ],
+      "epoch": 1,
+      "clock": false,
+      "expected": false
+    },
+    {
+      "name": "wrap_within_bound",
+      "now": 1,
+      "actual": [
+        1,
+        14
+      ],
+      "target": [
+        1,
+        15
+      ],
+      "epoch": 1,
+      "clock": true,
+      "expected": true
+    },
+    {
+      "name": "wrap_expired",
+      "now": 4,
+      "actual": [
+        1,
+        14
+      ],
+      "target": [
+        1,
+        3
+      ],
+      "epoch": 1,
+      "clock": true,
+      "expected": false
+    },
+    {
+      "name": "future_or_ambiguous_age",
+      "now": 4,
+      "actual": [
+        1,
+        5
+      ],
+      "target": [
+        1,
+        3
+      ],
+      "epoch": 1,
+      "clock": true,
+      "expected": false
+    }
+  ],
+  "transaction_cases": [
+    {
+      "complete": false,
+      "valid": false,
+      "epoch": "current",
+      "identity": "matched",
+      "fields": 0,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": false,
+      "epoch": "current",
+      "identity": "matched",
+      "fields": 1,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": false,
+      "epoch": "current",
+      "identity": "matched",
+      "fields": 2,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": false,
+      "epoch": "current",
+      "identity": "matched",
+      "fields": 3,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": false,
+      "epoch": "current",
+      "identity": "other",
+      "fields": 0,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": false,
+      "epoch": "current",
+      "identity": "other",
+      "fields": 1,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": false,
+      "epoch": "current",
+      "identity": "other",
+      "fields": 2,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": false,
+      "epoch": "current",
+      "identity": "other",
+      "fields": 3,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": false,
+      "epoch": "retired",
+      "identity": "matched",
+      "fields": 0,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": false,
+      "epoch": "retired",
+      "identity": "matched",
+      "fields": 1,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": false,
+      "epoch": "retired",
+      "identity": "matched",
+      "fields": 2,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": false,
+      "epoch": "retired",
+      "identity": "matched",
+      "fields": 3,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": false,
+      "epoch": "retired",
+      "identity": "other",
+      "fields": 0,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": false,
+      "epoch": "retired",
+      "identity": "other",
+      "fields": 1,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": false,
+      "epoch": "retired",
+      "identity": "other",
+      "fields": 2,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": false,
+      "epoch": "retired",
+      "identity": "other",
+      "fields": 3,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": true,
+      "epoch": "current",
+      "identity": "matched",
+      "fields": 0,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": true,
+      "epoch": "current",
+      "identity": "matched",
+      "fields": 1,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": true,
+      "epoch": "current",
+      "identity": "matched",
+      "fields": 2,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": true,
+      "epoch": "current",
+      "identity": "matched",
+      "fields": 3,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": true,
+      "epoch": "current",
+      "identity": "other",
+      "fields": 0,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": true,
+      "epoch": "current",
+      "identity": "other",
+      "fields": 1,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": true,
+      "epoch": "current",
+      "identity": "other",
+      "fields": 2,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": true,
+      "epoch": "current",
+      "identity": "other",
+      "fields": 3,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": true,
+      "epoch": "retired",
+      "identity": "matched",
+      "fields": 0,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": true,
+      "epoch": "retired",
+      "identity": "matched",
+      "fields": 1,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": true,
+      "epoch": "retired",
+      "identity": "matched",
+      "fields": 2,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": true,
+      "epoch": "retired",
+      "identity": "matched",
+      "fields": 3,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": true,
+      "epoch": "retired",
+      "identity": "other",
+      "fields": 0,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": true,
+      "epoch": "retired",
+      "identity": "other",
+      "fields": 1,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": true,
+      "epoch": "retired",
+      "identity": "other",
+      "fields": 2,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": false,
+      "valid": true,
+      "epoch": "retired",
+      "identity": "other",
+      "fields": 3,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": false,
+      "epoch": "current",
+      "identity": "matched",
+      "fields": 0,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": false,
+      "epoch": "current",
+      "identity": "matched",
+      "fields": 1,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": false,
+      "epoch": "current",
+      "identity": "matched",
+      "fields": 2,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": false,
+      "epoch": "current",
+      "identity": "matched",
+      "fields": 3,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": false,
+      "epoch": "current",
+      "identity": "other",
+      "fields": 0,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": false,
+      "epoch": "current",
+      "identity": "other",
+      "fields": 1,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": false,
+      "epoch": "current",
+      "identity": "other",
+      "fields": 2,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": false,
+      "epoch": "current",
+      "identity": "other",
+      "fields": 3,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": false,
+      "epoch": "retired",
+      "identity": "matched",
+      "fields": 0,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": false,
+      "epoch": "retired",
+      "identity": "matched",
+      "fields": 1,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": false,
+      "epoch": "retired",
+      "identity": "matched",
+      "fields": 2,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": false,
+      "epoch": "retired",
+      "identity": "matched",
+      "fields": 3,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": false,
+      "epoch": "retired",
+      "identity": "other",
+      "fields": 0,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": false,
+      "epoch": "retired",
+      "identity": "other",
+      "fields": 1,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": false,
+      "epoch": "retired",
+      "identity": "other",
+      "fields": 2,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": false,
+      "epoch": "retired",
+      "identity": "other",
+      "fields": 3,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": true,
+      "epoch": "current",
+      "identity": "matched",
+      "fields": 0,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": true,
+      "epoch": "current",
+      "identity": "matched",
+      "fields": 1,
+      "actual_changed": true,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": true,
+      "epoch": "current",
+      "identity": "matched",
+      "fields": 2,
+      "actual_changed": false,
+      "target_changed": true
+    },
+    {
+      "complete": true,
+      "valid": true,
+      "epoch": "current",
+      "identity": "matched",
+      "fields": 3,
+      "actual_changed": true,
+      "target_changed": true
+    },
+    {
+      "complete": true,
+      "valid": true,
+      "epoch": "current",
+      "identity": "other",
+      "fields": 0,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": true,
+      "epoch": "current",
+      "identity": "other",
+      "fields": 1,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": true,
+      "epoch": "current",
+      "identity": "other",
+      "fields": 2,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": true,
+      "epoch": "current",
+      "identity": "other",
+      "fields": 3,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": true,
+      "epoch": "retired",
+      "identity": "matched",
+      "fields": 0,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": true,
+      "epoch": "retired",
+      "identity": "matched",
+      "fields": 1,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": true,
+      "epoch": "retired",
+      "identity": "matched",
+      "fields": 2,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": true,
+      "epoch": "retired",
+      "identity": "matched",
+      "fields": 3,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": true,
+      "epoch": "retired",
+      "identity": "other",
+      "fields": 0,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": true,
+      "epoch": "retired",
+      "identity": "other",
+      "fields": 1,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": true,
+      "epoch": "retired",
+      "identity": "other",
+      "fields": 2,
+      "actual_changed": false,
+      "target_changed": false
+    },
+    {
+      "complete": true,
+      "valid": true,
+      "epoch": "retired",
+      "identity": "other",
+      "fields": 3,
+      "actual_changed": false,
+      "target_changed": false
+    }
+  ]
+}

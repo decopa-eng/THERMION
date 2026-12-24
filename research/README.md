@@ -166,3 +166,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 107 — Primary catalogue supplement](agent00-primary-supplement.md): stages 71–106 grouped, 36 additional reports pinned, outstanding gates preserved.
 - [Stage 108 — MQTT fragment lifecycle](mqtt-fragment-lifecycle.md): selected result/reset/ownership boundaries, replay pending.
 - [Stage 109 — MQTT finalization lifecycle](mqtt-finalization-lifecycle.md): selected reject result, clearing and publication boundary; Stage 108 CI receipt.
+- [Stage 110 — Observation publication acceptance](auto-observation-acceptance.md): independent abstract test oracle and Stage109 CI receipt.

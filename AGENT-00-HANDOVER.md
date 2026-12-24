@@ -392,3 +392,8 @@ Stage 108 CI closure: run 51575607780/job 159404763692, head c72c990e94991757a2c
 
 ## Stage 109 — Ajan 00
 Selected common rejection helper returns 3 and clears 64 B; finalizer prior rejection, conditional completion, structural predicate, completion marker and return-1 vs return-2 publication boundary. Six connector static groups PASS; existing checker extended, runner pending. No payload, target operation, complete CFG, measured saving or physical P0 closure. See research/mqtt-finalization-lifecycle.md.
+
+Stage109 CI closure: run 51576197693/job 159406693733 SUCCESS; six new static groups, cumulative primary 7489. See research/agent00-stage109-ci-result.json.
+
+## Stage 110 — Ajan 00
+Independent proposed observation acceptance oracle: 256 gate combinations, 10 synthetic age/epoch cases, 64 publication combinations executed connector-side; 330 total, hosted replay pending. No new OEM scan, no production policy/timeouts, no actual runtime or P0 closure. See research/auto-observation-acceptance.md. Prior primary 7489 unchanged.

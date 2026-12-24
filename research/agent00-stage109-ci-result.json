@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "stage": 109,
+  "agent": "00",
+  "run_id": 51576197693,
+  "job_id": 159406693733,
+  "verified_commit": "4de0aaed423638d856c68545f84e23f8571ad918",
+  "conclusion": "success",
+  "finalization_groups": {
+    "passed": 6,
+    "total": 6
+  },
+  "primary_cumulative": {
+    "static": 522,
+    "public_source": 8,
+    "synthetic_abstract": 6953,
+    "arithmetic": 6,
+    "total": 7489
+  }
+}

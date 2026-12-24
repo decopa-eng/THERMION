@@ -19,3 +19,5 @@ Six selected static groups independently checked connector-side (reject result, 
 ## Acceptance boundaries
 
 Independently specify complete-message validation and transactional publication of only valid current-session observations. Treat rejected or incomplete observations separately from the last known published value, and ensure stale state cannot satisfy control admission. No copied parser, vendor state layout or numerical production threshold. No real malformed-input test, authorization claim, resource saving, physical load operation or P0 closure. Stage 109 replay pending. Independent Clean-Room Firmware mandatory.
+
+**Stage 109 CI closure:** run 51576197693 SUCCESS, six finalization groups, [receipt](agent00-stage109-ci-result.json). [Stage 110](auto-observation-acceptance.md) proposes independent abstract acceptance criteria, not OEM runtime verification.
