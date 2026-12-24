@@ -1,0 +1,442 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "New bounded direct task-creation target scan of two pinned primary BINs; mixed-width RV32IMC local constant propagation with 100-byte last-definition window, caller-clobber invalidation and branch reset; targeted reread of dynamic stack and selected priority sites. Six-image accounting derived from previous verified segment fingerprints/manifest, not a new digest run.",
+  "images": [
+    {
+      "version": "1.0.1",
+      "file_bytes": 1123136,
+      "segments": {
+        "DROM": 202000,
+        "IROM": 854152,
+        "IRAM": 55688,
+        "DRAM": 11172,
+        "other": 4
+      },
+      "flash_mapped_bytes": 1056152,
+      "file_backed_internal_ram_bytes": 66860,
+      "overhead": 120,
+      "blob": "1aa0d3695f1dad183c419ae0d4caf741839779de"
+    },
+    {
+      "version": "1.0.2",
+      "file_bytes": 1122560,
+      "segments": {
+        "DROM": 201624,
+        "IROM": 853952,
+        "IRAM": 55688,
+        "DRAM": 11172,
+        "other": 4
+      },
+      "flash_mapped_bytes": 1055576,
+      "file_backed_internal_ram_bytes": 66860,
+      "overhead": 120,
+      "blob": "fec40a7036563b4271f36333750a12d5d87a779e"
+    },
+    {
+      "version": "1.0.3",
+      "file_bytes": 1318176,
+      "segments": {
+        "DROM": 370848,
+        "IROM": 880272,
+        "IRAM": 55756,
+        "DRAM": 11180,
+        "other": 4
+      },
+      "flash_mapped_bytes": 1251120,
+      "file_backed_internal_ram_bytes": 66936,
+      "overhead": 116,
+      "blob": "7ecca878477126bdd4df0bdb240928211c3ef189"
+    },
+    {
+      "version": "1.0.4",
+      "file_bytes": 1347680,
+      "segments": {
+        "DROM": 393056,
+        "IROM": 887540,
+        "IRAM": 55756,
+        "DRAM": 11204,
+        "other": 4
+      },
+      "flash_mapped_bytes": 1280596,
+      "file_backed_internal_ram_bytes": 66960,
+      "overhead": 120,
+      "blob": "1e4afa90264f64227feebbdbf78a55e99cbde610"
+    },
+    {
+      "version": "1.0.5",
+      "file_bytes": 1176464,
+      "segments": {
+        "DROM": 222632,
+        "IROM": 886748,
+        "IRAM": 55756,
+        "DRAM": 11204,
+        "other": 4
+      },
+      "flash_mapped_bytes": 1109380,
+      "file_backed_internal_ram_bytes": 66960,
+      "overhead": 120,
+      "blob": "80483ad1f35841b8c7c95ceea85f2ceb532d6612"
+    },
+    {
+      "version": "04.00.00.02",
+      "file_bytes": 1233184,
+      "segments": {
+        "DROM": 199324,
+        "IROM": 953976,
+        "IRAM": 65756,
+        "DRAM": 14016,
+        "other": 4
+      },
+      "flash_mapped_bytes": 1153300,
+      "file_backed_internal_ram_bytes": 79772,
+      "overhead": 108,
+      "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e"
+    }
+  ],
+  "delta_104_105": {
+    "from": "1.0.4",
+    "to": "1.0.5",
+    "file": -171216,
+    "flash_mapped": -171216,
+    "file_backed_internal_ram": 0,
+    "DROM": -170424,
+    "IROM": -792,
+    "IRAM": 0,
+    "DRAM": 0,
+    "other": 0
+  },
+  "delta_104_04": {
+    "from": "1.0.4",
+    "to": "04.00.00.02",
+    "file": -114496,
+    "flash_mapped": -127296,
+    "file_backed_internal_ram": 12812,
+    "DROM": -193732,
+    "IROM": 66436,
+    "IRAM": 10000,
+    "DRAM": 2812,
+    "other": 0
+  },
+  "ui_comparison": {
+    "legacy_html_bytes": 212139,
+    "new_gzip_bytes": 41504,
+    "nominal_payload_delta": -170635,
+    "drom_delta": -170424,
+    "unattributed_difference": 211
+  },
+  "task_inventories": [
+    {
+      "version": "1.0.4",
+      "target": "0x40387f0e",
+      "direct_sites": 22,
+      "resolved_stack_sites": 14,
+      "unresolved_stack_sites": 8,
+      "known_site_stack_sum": 47616,
+      "sites": [
+        {
+          "name": "esp_timer",
+          "site": "0x42005490",
+          "stack_bytes": 4096,
+          "priority": 22
+        },
+        {
+          "name": "wifi",
+          "site": "0x420085b6",
+          "stack_bytes": 3072,
+          "priority": 10
+        },
+        {
+          "name": "web",
+          "site": "0x420085f6",
+          "stack_bytes": 2048,
+          "priority": 5
+        },
+        {
+          "name": "dns_server",
+          "site": "0x4200861c",
+          "stack_bytes": 1536,
+          "priority": 4
+        },
+        {
+          "name": "temp_task",
+          "site": "0x42008640",
+          "stack_bytes": 8192,
+          "priority": 9
+        },
+        {
+          "name": "ptc_task",
+          "site": "0x42008664",
+          "stack_bytes": 4096,
+          "priority": 9
+        },
+        {
+          "name": "button_task",
+          "site": "0x42008688",
+          "stack_bytes": 4096,
+          "priority": 9
+        },
+        {
+          "name": "btt_mqtt",
+          "site": "0x420086ae",
+          "stack_bytes": null,
+          "priority": 9
+        },
+        {
+          "name": "nvs",
+          "site": "0x420086de",
+          "stack_bytes": 2048,
+          "priority": 24
+        },
+        {
+          "name": "bambu_mqtt",
+          "site": "0x4200870a",
+          "stack_bytes": 2560,
+          "priority": 9
+        },
+        {
+          "name": "bambu_udp",
+          "site": "0x42008730",
+          "stack_bytes": 2560,
+          "priority": 5
+        },
+        {
+          "name": "moonraker_websocket",
+          "site": "0x42008760",
+          "stack_bytes": 2560,
+          "priority": 9
+        },
+        {
+          "name": "moonraker_scan",
+          "site": "0x42008786",
+          "stack_bytes": 2560,
+          "priority": 8
+        },
+        {
+          "name": null,
+          "site": "0x420125c8",
+          "stack_bytes": null,
+          "priority": null
+        },
+        {
+          "name": "mqtt_task",
+          "site": "0x42015722",
+          "stack_bytes": null,
+          "priority": null
+        },
+        {
+          "name": "mdns",
+          "site": "0x4201cbc6",
+          "stack_bytes": 4096,
+          "priority": 1
+        },
+        {
+          "name": null,
+          "site": "0x42043cce",
+          "stack_bytes": null,
+          "priority": null
+        },
+        {
+          "name": null,
+          "site": "0x4204d0ba",
+          "stack_bytes": null,
+          "priority": null
+        },
+        {
+          "name": null,
+          "site": "0x4204d0d8",
+          "stack_bytes": null,
+          "priority": null
+        },
+        {
+          "name": "httpd",
+          "site": "0x42059224",
+          "stack_bytes": null,
+          "priority": null
+        },
+        {
+          "name": null,
+          "site": "0x420d6d7a",
+          "stack_bytes": null,
+          "priority": null
+        },
+        {
+          "name": "main",
+          "site": "0x420d7f98",
+          "stack_bytes": 4096,
+          "priority": 1
+        }
+      ]
+    },
+    {
+      "version": "04.00.00.02",
+      "target": "0x420e7cc0",
+      "direct_sites": 22,
+      "resolved_stack_sites": 16,
+      "unresolved_stack_sites": 6,
+      "known_site_stack_sum": 58880,
+      "sites": [
+        {
+          "name": "nvs",
+          "site": "0x4200764e",
+          "stack_bytes": 2048,
+          "priority": 1
+        },
+        {
+          "name": "cloud_mqtt",
+          "site": "0x420076de",
+          "stack_bytes": 7168,
+          "priority": 3
+        },
+        {
+          "name": "button_task",
+          "site": "0x42007706",
+          "stack_bytes": 2048,
+          "priority": 9
+        },
+        {
+          "name": "bambu_mqtt",
+          "site": "0x42007736",
+          "stack_bytes": 2560,
+          "priority": 9
+        },
+        {
+          "name": "bambu_udp",
+          "site": "0x42007760",
+          "stack_bytes": 3072,
+          "priority": 5
+        },
+        {
+          "name": "temp_task",
+          "site": "0x42007788",
+          "stack_bytes": 3072,
+          "priority": 9
+        },
+        {
+          "name": "app_task",
+          "site": "0x420077ac",
+          "stack_bytes": 3072,
+          "priority": 9
+        },
+        {
+          "name": "ota_manager",
+          "site": "0x420077d8",
+          "stack_bytes": 4096,
+          "priority": 3
+        },
+        {
+          "name": "wifi_monitor",
+          "site": "0x42007c12",
+          "stack_bytes": 3072,
+          "priority": 10
+        },
+        {
+          "name": "dns_server",
+          "site": "0x420082c4",
+          "stack_bytes": 3072,
+          "priority": 4
+        },
+        {
+          "name": "provisioning",
+          "site": "0x4200a18e",
+          "stack_bytes": 3072,
+          "priority": 4
+        },
+        {
+          "name": "app_ota",
+          "site": "0x42012cd6",
+          "stack_bytes": 6144,
+          "priority": 3
+        },
+        {
+          "name": "mqtt_task",
+          "site": "0x42016c3e",
+          "stack_bytes": null,
+          "priority": null
+        },
+        {
+          "name": "mdns",
+          "site": "0x4201e5be",
+          "stack_bytes": 4096,
+          "priority": 1
+        },
+        {
+          "name": "nimble_host",
+          "site": "0x42022658",
+          "stack_bytes": 4096,
+          "priority": 5
+        },
+        {
+          "name": null,
+          "site": "0x4202315c",
+          "stack_bytes": null,
+          "priority": null
+        },
+        {
+          "name": "esp_timer",
+          "site": "0x4204bb7e",
+          "stack_bytes": 4096,
+          "priority": 22
+        },
+        {
+          "name": null,
+          "site": "0x42062bbe",
+          "stack_bytes": null,
+          "priority": null
+        },
+        {
+          "name": null,
+          "site": "0x4206988a",
+          "stack_bytes": null,
+          "priority": null
+        },
+        {
+          "name": null,
+          "site": "0x42069898",
+          "stack_bytes": null,
+          "priority": null
+        },
+        {
+          "name": null,
+          "site": "0x420e487a",
+          "stack_bytes": null,
+          "priority": null
+        },
+        {
+          "name": "main",
+          "site": "0x420e5f6c",
+          "stack_bytes": 4096,
+          "priority": 1
+        }
+      ]
+    }
+  ],
+  "selected_checks": {
+    "legacy_btt_mqtt_stack": "a2 formed from unresolved x9 minus 1024 at 0x42008696; left unknown",
+    "legacy_nvs_priority_anchor": "0x420086c0",
+    "new_cloud_stack_anchors": [
+      "0x420076c0",
+      "0x420076d2"
+    ],
+    "mqtt_dynamic": {
+      "legacy_call": "0x42015722",
+      "new_call": "0x42016c3e",
+      "stack_and_priority_from_record": true
+    },
+    "thermal_core_known_sum": {
+      "legacy": 16384,
+      "new": 8192
+    },
+    "new_ble_selected_stack_sum": 7168,
+    "new_ota_selected_stack_sum": 10240
+  },
+  "limits": [
+    "Site sums are not concurrent allocation, free heap, lower bounds on runtime RAM or peak use; unresolved and indirect calls excluded.",
+    "Local tracking is heuristic; reachability and all argument definitions not proven; no affinity inference.",
+    "File-backed RAM excludes BSS, heap, TCBs, allocator metadata and live buffers.",
+    "UI size correlation not exact attribution or feature equivalence.",
+    "No measured memory, CPU, energy, timing, build or hardware test; P0 remains open."
+  ]
+}

@@ -76,3 +76,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 31 — CPU clock and Wi-Fi power saving](clock-power-saving.md), [evidence](clock-power-saving-evidence.json): six-image ROM clock query, APB distinction, two-family update references and five legacy power-save diagnostic references.
 - [AJAN 01 — Prusa stage 06](agent01/prusa-06.md), [evidence](agent01/prusa-06-evidence.json), [tests](agent01/prusa-06-tests.json).
 - [AJAN 01 — Prusa stage 07](agent01/prusa-07.md), [evidence](agent01/prusa-07-evidence.json).
+- [Stage 32 — Task creation and resource inventory](task-resource-inventory.md), [evidence](task-resource-inventory-evidence.json): 44 direct task-create sites, selected stack requests and six-image flash/RAM category deltas.

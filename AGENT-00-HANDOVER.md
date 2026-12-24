@@ -64,3 +64,6 @@ All six primary images: initial TWDT config 5000 ms, idle CPU0 mask 1, panic fal
 
 ## Stage 31 — Ajan 00
 All six primary images: ROM clock query with MHz-to-Hz scaling; 1.0.4/04.x selected APB getter cap and three ROM clock update references each. All five 1.x PS diagnostic references; 1.0.4 candidate argument traced to caller record byte. Actual CPU frequency, DFS, active Wi-Fi PS, 04.x setter, energy savings and physical timing OPEN. See research/clock-power-saving.md and JSON. No P0 closure; status-only chat.
+
+## Stage 32 — Ajan 00
+Two-family direct task creation inventory: 22 sites each, known literal stack requests and unknowns distinguished; six-image resource category accounting and UI-size correlation. No runtime peak/heap/stack/CPU or energy measurement; no production sizing decision, P0 remains OPEN. See research/task-resource-inventory.md and JSON. Status-only chat.
