@@ -124,3 +124,15 @@ A guarded, resumable PowerShell recovery script was assembled in the local recov
 Local recovery kit: `Panda_Breath_V1.0_Recovery_Kit.zip` (SHA-256 `602e8432dfd0c94940a3e32cc4553814078aef025c97bcb447764e5925945224`); PowerShell script SHA-256 `e1b015a009ad93f6bb43e37b691eb40dcf2b3e0bfa08d95587ae8f0f63b6aad7`.
 
 **Execution status:** script passed static invariant checks but has not been run on the physical board. No flash write, erase, or reset action was performed by the assistant. The recovery bootloader is a DragonBreath-built ESP-IDF 5.3.5 candidate, not an OEM BTT bootloader. V1.0 and eFuse preflight facts are now confirmed; the script still requires a fresh readback and explicit local confirmation before any write.
+
+
+## 8. Follow-up: Windows PowerShell 5.1 stderr handling patch
+
+The owner attempted the guarded recovery script on Windows PowerShell 5.1. The first read-only `esptool chip-id` call emitted the benign esptool warning that ESP32-C3 has no chip ID and the MAC address is read instead. Windows PowerShell 5.1 surfaced the native stderr line as `NativeCommandError` while the script had `$ErrorActionPreference = 'Stop'`, aborting before it checked the process exit code. The chip remained on COM5; no write/erase command was reached.
+
+Recovery kit revision 1.0.1 fixes `Invoke-Native` by temporarily using `$ErrorActionPreference='Continue'`, capturing merged stdout/stderr, restoring the caller's preference, and deciding success from `$LASTEXITCODE`. PowerShell script and Turkish guide are now UTF-8 with BOM to avoid Windows PowerShell 5.1 mojibake.
+
+Updated package SHA-256: `da247b0a40d0787ea20150467a5bc37e3e8959a4989eb3118839388268bf0776`.  
+Updated script SHA-256 (UTF-8 BOM included): `dc4746f0447806b1b50cb927efc890ee798f77aafdbd5601511512ab77593380`.
+
+Static checks confirmed the guarded offsets remain unchanged, both application slots are preservation-only, and no full-chip erase command is present. Package ZIP integrity and manifest/script SHA-256 agreement passed. This patch has not yet been executed on Windows or on the physical device; no flash write/erase was performed during this correction.
