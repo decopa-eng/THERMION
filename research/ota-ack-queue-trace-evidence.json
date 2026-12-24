@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "stage": 131,
+  "agent": "00",
+  "firmware": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "path": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+    "version": "04.00.00.02",
+    "sha256": "a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207"
+  },
+  "prerequisite_topic_mapping": {
+    "stage130_run": 51616546191,
+    "topic_template": "device/%s/%s/%s",
+    "ordered_topics": [
+      "device/<serial>/down/cmd",
+      "device/<serial>/down/config",
+      "device/<serial>/down/reply",
+      "device/<serial>/up/state",
+      "device/<serial>/up/telemetry",
+      "device/<serial>/up/event",
+      "device/<serial>/up/ack"
+    ],
+    "ordered_global_output_slots": [
+      "0x3fc9636d (base+877)",
+      "0x3fc963cd (base+973)",
+      "0x3fc9642d (base+1069)",
+      "0x3fc9648d (base+1165)",
+      "0x3fc964ed (base+1261)",
+      "0x3fc9654d (base+1357)",
+      "0x3fc965ad (base+1453)"
+    ],
+    "stack_descriptor_offsets": [
+      32,
+      40,
+      48,
+      56,
+      64,
+      72,
+      80
+    ]
+  },
+  "OTA_caller": {
+    "entry_call": "0x4200ccce",
+    "callee": "0x4200c67c",
+    "route_global_address": "0x3fc965ad",
+    "route_global_expression": "0x3fc96000+1453",
+    "payload_register": "a1 <- s1",
+    "aux_context_register": "a3 <- s2",
+    "optional_context_register": "a2=0",
+    "call_arguments": {
+      "a0": "address of seventh configured topic output slot (base+1453)",
+      "a1": "OTA serialized payload pointer (s1)",
+      "a2": 0,
+      "a3": "additional metadata/context (s2)"
+    },
+    "static_conclusion": "The OTA status producer hands its payload to the common outbound staging function using topic output slot 7."
+  },
+  "queue_dispatcher": {
+    "entry": "0x4200c67c",
+    "route_key_register": "a0 captured to s3",
+    "payload_register": "a1 captured to s6",
+    "optional_context_register": "a2 captured to s7",
+    "aux_metadata_register": "a3 captured to s4",
+    "recognized_outbound_route_slots": [
+      {
+        "address": "0x3fc9648d",
+        "offset": 1165,
+        "channel_index": 0,
+        "stage130_topic": "device/<serial>/up/state"
+      },
+      {
+        "address": "0x3fc964ed",
+        "offset": 1261,
+        "channel_index": 1,
+        "stage130_topic": "device/<serial>/up/telemetry"
+      },
+      {
+        "address": "0x3fc9654d",
+        "offset": 1357,
+        "channel_index": 2,
+        "stage130_topic": "device/<serial>/up/event"
+      },
+      {
+        "address": "0x3fc965ad",
+        "offset": 1453,
+        "channel_index": 3,
+        "stage130_topic": "device/<serial>/up/ack"
+      }
+    ],
+    "selected_OTA_channel_index": 3
+  },
+  "payload_limits": {
+    "length_source": "strlen(payload)+1",
+    "strlen_call": "0x4200c6da -> 0x40000374",
+    "strlen_rom_symbol": "strlen = 0x40000374",
+    "per_payload_limit_including_NUL": 2048,
+    "reject_condition": "unsigned 2048 < strlen(payload)+1",
+    "aggregate_extent_limit_bytes": 6144,
+    "aggregate_limit_branch": "0x4200c77a",
+    "max_pending_records": 4,
+    "max_record_count_branch": "0x4200c76e",
+    "copy_call": "0x4200c78c -> 0x40000358",
+    "copy_rom_symbol": "memcpy = 0x40000358",
+    "destination_buffer_base": "0x3fc96610 (0x3fc96000+1552)",
+    "copy_length": "strlen(payload)+1"
+  },
+  "record_layout": {
+    "length": {
+      "base_register": "s1",
+      "offset": 816,
+      "width_bytes": 2,
+      "store_site": "0x4200c7ac"
+    },
+    "channel_index": {
+      "base_register": "s1",
+      "offset": 818,
+      "width_bytes": 1,
+      "store_site": "0x4200c7b6",
+      "OTA_value": 3
+    },
+    "aux_context": {
+      "base_register": "s1",
+      "offset": 820,
+      "width_bytes": 4,
+      "store_site": "0x4200c7ba"
+    },
+    "pending_count": {
+      "base_register": "s2",
+      "offset": 866,
+      "width_bytes": 1,
+      "store_site": "0x4200c7b0"
+    },
+    "aggregate_used_or_cursor": {
+      "base_register": "s2",
+      "offset": 864,
+      "width_bytes": 2,
+      "store_site": "0x4200c7be"
+    }
+  },
+  "CI": {
+    "run_id": 51619067401,
+    "job_id": 159550058801,
+    "checker_commit": "22c89ffc089eab9801836c213ca6b9de790c752a",
+    "conclusion": "success",
+    "checks": {
+      "OTA_caller_route_payload_context_ABI_to_shared_staging": "4/4",
+      "topic_slot_address_assignments_and_seven_entry_descriptor_order": "7/7",
+      "outbound_route_slot_comparisons_and_channel_index_selection": "4/4",
+      "payload_strlen_NUL_accounting_2048_byte_maximum_and_reject_branch": "4/4",
+      "bounded_staging_buffer_four_record_limit_6144_byte_extent_memcpy_and_metadata": "7/7",
+      "ESP32C3_ROM_strlen_memcpy_symbol_bindings": "2/2"
+    }
+  },
+  "limits": [
+    "The OTA payload is proven to enter the outbound application staging function under route index 3, mapped to the seventh configured topic (up/ack) by Stage 130's independently verified topic-construction order.",
+    "No downstream consumer from this staging queue to esp_mqtt_client_publish/enqueue has been closed.",
+    "No QoS value, broker URI, client-instance binding, PUBACK or server acceptance is established.",
+    "No network packet capture, target execution, physical or live backend test was performed.",
+    "No claim that queue insertion equals network transmission or delivery."
+  ]
+}

@@ -42,3 +42,7 @@ The builder obtains a signed 64-bit integer through helper 0x42045d4e, divides i
 The checker pins the exact public firmware snapshot and SDK reference. This remains static disassembly and host CI: no network capture, entropy-quality assessment, backend acceptance or device runtime. Exact equivalence of vendor 5.3.3-dirty sources to upstream 5.3.3 is not proven. Independent Clean-Room Firmware remains mandatory.
 
 **Stage 130 transport context:** the same 04.00.00.02 image has an independently verified MQTT topic namespace: device/<serial>/down/{cmd,config,reply} and device/<serial>/up/{state,telemetry,event,ack}. The exact pinned upstream ESP-MQTT submodule revision was checked against ESP-IDF v5.3.3. This establishes MQTT context, not the exact OTA envelope publish call, MQTT client instance, topic selection or QoS. See [Stage 130](mqtt-topic-namespace.md).
+
+## Stage 131 — OTA output route
+
+The OTA status producer's call at 0x4200ccce passes topic slot 0x3fc965ad (global base+1453) and payload pointer s1 to common outbound staging function 0x4200c67c. Stage 130's seven-entry topic constructor maps the seventh output slot to `device/<serial>/up/ack`. Stage 131 verifies dispatcher selection index 3, payload `strlen+1` with 2048-byte maximum, four pending records, 6144-byte aggregate bound and the ROM memcpy/record metadata path. This closes application queue routing only; downstream MQTT publish and broker delivery remain unresolved. See [Stage 131](ota-ack-queue-trace.md).

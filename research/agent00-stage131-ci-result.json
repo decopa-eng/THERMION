@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "stage": 131,
+  "agent": "00",
+  "run_id": 51619067401,
+  "job_id": 159550058801,
+  "checker_commit": "22c89ffc089eab9801836c213ca6b9de790c752a",
+  "conclusion": "success",
+  "checks": {
+    "OTA_caller_route_payload_context_ABI_to_shared_staging": "4/4",
+    "topic_slot_address_assignments_and_seven_entry_descriptor_order": "7/7",
+    "outbound_route_slot_comparisons_and_channel_index_selection": "4/4",
+    "payload_strlen_NUL_accounting_2048_byte_maximum_and_reject_branch": "4/4",
+    "bounded_staging_buffer_four_record_limit_6144_byte_extent_memcpy_and_metadata": "7/7",
+    "ESP32C3_ROM_strlen_memcpy_symbol_bindings": "2/2"
+  },
+  "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "firmware_sha256": "a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207",
+  "idf_reference_commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+  "stage130_topic_ci_run": 51616546191,
+  "scope": "Pinned firmware static call/data-flow checks; no publish API call, broker delivery, PUBACK, QoS or device runtime proven."
+}

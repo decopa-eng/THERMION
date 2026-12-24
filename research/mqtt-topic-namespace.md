@@ -69,3 +69,7 @@ The same pinned firmware snapshot's `Firmware/04.00.00.02/readme.txt` states tha
 The strongest remaining open link is not “does the firmware use MQTT?”—the binary, topic family and pinned MQTT component establish that context. The open link is **which concrete MQTT client instance and publish API receive the OTA JSON envelope**. No exact OTA payload-to-`esp_mqtt_client_publish` callsite, topic-buffer selection, QoS value, session/retry configuration, broker route or server delivery has been proven in this stage. There is no network capture or target runtime. The vendor image's `5.3.3-dirty` SDK equivalence to the public v5.3.3 tree is not proven.
 
 The next reverse-engineering step is to follow the seven topic buffers into their owner structure, identify the MQTT client instance(s), then close the OTA envelope-to-publish call path. Independent Clean-Room Firmware remains mandatory.
+
+## Stage 131 — OTA route linkage update
+
+Stage 131 closes the previously open application queue route: OTA caller 0x4200ccce passes global topic slot base+1453 to common staging function 0x4200c67c with payload pointer s1. Stage 130 maps the seventh generated topic slot to `device/<serial>/up/ack`; the staging function maps that slot to channel index 3, copies the payload into its bounded queue and records metadata. This proves OTA-to-up/ack queue staging, not broker publication. See [Stage 131](ota-ack-queue-trace.md).
