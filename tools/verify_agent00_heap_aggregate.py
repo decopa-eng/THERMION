@@ -6,7 +6,13 @@ e=json.loads((Path(__file__).resolve().parents[1]/"research/heap-aggregate-evide
 rows=[]
 for owner in (0,4):
     for n in range(1,6):
-        for k in range(3**n):\n            x=k\n            values=[]\n            for _ in range(n):\n                values.append((8,16,32)[x%3])\n                x//=3\n            values=tuple(values)
+        for k in range(3**n):
+            x=k
+            values=[]
+            for _ in range(n):
+                values.append((8,16,32)[x%3])
+                x//=3
+            values=tuple(values)
             current=0
             for value in values:
                 current=max(current,value)
