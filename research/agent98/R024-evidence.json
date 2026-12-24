@@ -1,0 +1,645 @@
+{
+  "schema": 1,
+  "stage": "R024",
+  "date": "2026-12-24",
+  "baseline": "fb25fab8028cf313a497888e9c862133f3557de6",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "priorProjectSources": [
+    {
+      "path": "research/sensor-publication-coherency.md",
+      "blob": "3fa4b19057c7ee01e8a9d78af512b93ed13d064a"
+    },
+    {
+      "path": "research/agent99/R005-network-lifetime.md",
+      "blob": "aa0f0190c3309b96ee3da7d10cef85f69f1033e2"
+    },
+    {
+      "path": "research/agent98/R002-repro-crash-lifetime.md",
+      "blob": "f3d4ba60553406920da489379582f67fe19b9ecf"
+    },
+    {
+      "path": "research/agent98/R017-measured-relocations.md",
+      "blob": "30a5295ba7c4f8d17818612c5e823b9a75f3c6c8"
+    }
+  ],
+  "sources": [
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/queue.h",
+      "blob": "2b131bc2f9b4578e1b219fbf101aaa09789aa5fe",
+      "lines": "108,172,478–492,993–1018"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/semphr.h",
+      "blob": "3228e979fed969c0ea6cbfe97d1e16489eb37240",
+      "lines": "376"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos/portmacro.h",
+      "blob": "462fd852e6dba6f216e12fdf85b4d622b4465956",
+      "lines": "506–547"
+    }
+  ],
+  "languageReferences": [
+    {
+      "url": "https://eel.is/c++draft/intro.races",
+      "scope": "Data race and sequentially consistent race-free executions"
+    },
+    {
+      "url": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2022/p1478r8.html",
+      "scope": "Discussion of sequence-counter payload data races; proposal, not adopted C++23 API evidence"
+    }
+  ],
+  "execution": "Both original functions executed in the connector JavaScript isolate; no C++ concurrent execution or target build",
+  "singleWriter": {
+    "results": [
+      {
+        "family": "sequence",
+        "writes": 1,
+        "modulus": 0,
+        "policy": "even_equal",
+        "total": 70,
+        "accepted": 2,
+        "mixed": 0,
+        "coherent": 2,
+        "rejected": 68,
+        "witness": null
+      },
+      {
+        "family": "sequence",
+        "writes": 1,
+        "modulus": 2,
+        "policy": "even_equal",
+        "total": 70,
+        "accepted": 17,
+        "mixed": 5,
+        "coherent": 12,
+        "rejected": 53,
+        "witness": {
+          "trace": "RWWRRWWR",
+          "lo": 0,
+          "hi": 0,
+          "x": 1,
+          "y": 0
+        }
+      },
+      {
+        "family": "sequence",
+        "writes": 1,
+        "modulus": 4,
+        "policy": "even_equal",
+        "total": 70,
+        "accepted": 2,
+        "mixed": 0,
+        "coherent": 2,
+        "rejected": 68,
+        "witness": null
+      },
+      {
+        "family": "sequence",
+        "writes": 1,
+        "modulus": 8,
+        "policy": "even_equal",
+        "total": 70,
+        "accepted": 2,
+        "mixed": 0,
+        "coherent": 2,
+        "rejected": 68,
+        "witness": null
+      },
+      {
+        "family": "sequence",
+        "writes": 1,
+        "modulus": 16,
+        "policy": "even_equal",
+        "total": 70,
+        "accepted": 2,
+        "mixed": 0,
+        "coherent": 2,
+        "rejected": 68,
+        "witness": null
+      },
+      {
+        "family": "sequence",
+        "writes": 1,
+        "modulus": 0,
+        "policy": "equal_only",
+        "total": 70,
+        "accepted": 17,
+        "mixed": 5,
+        "coherent": 12,
+        "rejected": 53,
+        "witness": {
+          "trace": "WWRRRWRW",
+          "lo": 1,
+          "hi": 1,
+          "x": 1,
+          "y": 0
+        }
+      },
+      {
+        "family": "sequence",
+        "writes": 1,
+        "modulus": 0,
+        "policy": "no_validation",
+        "total": 70,
+        "accepted": 70,
+        "mixed": 18,
+        "coherent": 52,
+        "rejected": 0,
+        "witness": {
+          "trace": "WWRRRWWR",
+          "lo": 1,
+          "hi": 2,
+          "x": 1,
+          "y": 0
+        }
+      },
+      {
+        "family": "two_slots",
+        "writes": 1,
+        "policy": "index_once",
+        "total": 35,
+        "accepted": 35,
+        "mixed": 0,
+        "coherent": 35,
+        "rejected": 0,
+        "witness": null
+      },
+      {
+        "family": "two_slots",
+        "writes": 1,
+        "policy": "index_recheck",
+        "total": 35,
+        "accepted": 16,
+        "mixed": 0,
+        "coherent": 16,
+        "rejected": 19,
+        "witness": null
+      },
+      {
+        "family": "sequence",
+        "writes": 2,
+        "modulus": 0,
+        "policy": "even_equal",
+        "total": 495,
+        "accepted": 3,
+        "mixed": 0,
+        "coherent": 3,
+        "rejected": 492,
+        "witness": null
+      },
+      {
+        "family": "sequence",
+        "writes": 2,
+        "modulus": 2,
+        "policy": "even_equal",
+        "total": 495,
+        "accepted": 78,
+        "mixed": 32,
+        "coherent": 46,
+        "rejected": 417,
+        "witness": {
+          "trace": "WWWWRWWRRWWR",
+          "lo": 0,
+          "hi": 0,
+          "x": 2,
+          "y": 1
+        }
+      },
+      {
+        "family": "sequence",
+        "writes": 2,
+        "modulus": 4,
+        "policy": "even_equal",
+        "total": 495,
+        "accepted": 48,
+        "mixed": 22,
+        "coherent": 26,
+        "rejected": 447,
+        "witness": {
+          "trace": "RWWWWWWRRWWR",
+          "lo": 0,
+          "hi": 0,
+          "x": 2,
+          "y": 1
+        }
+      },
+      {
+        "family": "sequence",
+        "writes": 2,
+        "modulus": 8,
+        "policy": "even_equal",
+        "total": 495,
+        "accepted": 3,
+        "mixed": 0,
+        "coherent": 3,
+        "rejected": 492,
+        "witness": null
+      },
+      {
+        "family": "sequence",
+        "writes": 2,
+        "modulus": 16,
+        "policy": "even_equal",
+        "total": 495,
+        "accepted": 3,
+        "mixed": 0,
+        "coherent": 3,
+        "rejected": 492,
+        "witness": null
+      },
+      {
+        "family": "sequence",
+        "writes": 2,
+        "modulus": 0,
+        "policy": "equal_only",
+        "total": 495,
+        "accepted": 33,
+        "mixed": 10,
+        "coherent": 23,
+        "rejected": 462,
+        "witness": {
+          "trace": "WWWWWWRRRWRW",
+          "lo": 3,
+          "hi": 3,
+          "x": 2,
+          "y": 1
+        }
+      },
+      {
+        "family": "sequence",
+        "writes": 2,
+        "modulus": 0,
+        "policy": "no_validation",
+        "total": 495,
+        "accepted": 495,
+        "mixed": 159,
+        "coherent": 336,
+        "rejected": 0,
+        "witness": {
+          "trace": "WWWWWWRRRWWR",
+          "lo": 3,
+          "hi": 4,
+          "x": 2,
+          "y": 1
+        }
+      },
+      {
+        "family": "two_slots",
+        "writes": 2,
+        "policy": "index_once",
+        "total": 210,
+        "accepted": 210,
+        "mixed": 36,
+        "coherent": 174,
+        "rejected": 0,
+        "witness": {
+          "trace": "WWRWWRRWWR",
+          "start": 0,
+          "end": 0,
+          "x": 2,
+          "y": 0
+        }
+      },
+      {
+        "family": "two_slots",
+        "writes": 2,
+        "policy": "index_recheck",
+        "total": 210,
+        "accepted": 95,
+        "mixed": 21,
+        "coherent": 74,
+        "rejected": 115,
+        "witness": {
+          "trace": "WWRWWRRWWR",
+          "start": 0,
+          "end": 0,
+          "x": 2,
+          "y": 0
+        }
+      },
+      {
+        "family": "sequence",
+        "writes": 3,
+        "modulus": 0,
+        "policy": "even_equal",
+        "total": 1820,
+        "accepted": 4,
+        "mixed": 0,
+        "coherent": 4,
+        "rejected": 1816,
+        "witness": null
+      },
+      {
+        "family": "sequence",
+        "writes": 3,
+        "modulus": 2,
+        "policy": "even_equal",
+        "total": 1820,
+        "accepted": 230,
+        "mixed": 114,
+        "coherent": 116,
+        "rejected": 1590,
+        "witness": {
+          "trace": "WWWWWWWWRWWRRWWR",
+          "lo": 0,
+          "hi": 0,
+          "x": 3,
+          "y": 2
+        }
+      },
+      {
+        "family": "sequence",
+        "writes": 3,
+        "modulus": 4,
+        "policy": "even_equal",
+        "total": 1820,
+        "accepted": 94,
+        "mixed": 44,
+        "coherent": 50,
+        "rejected": 1726,
+        "witness": {
+          "trace": "WWWWRWWWWWWRRWWR",
+          "lo": 2,
+          "hi": 2,
+          "x": 3,
+          "y": 2
+        }
+      },
+      {
+        "family": "sequence",
+        "writes": 3,
+        "modulus": 8,
+        "policy": "even_equal",
+        "total": 1820,
+        "accepted": 4,
+        "mixed": 0,
+        "coherent": 4,
+        "rejected": 1816,
+        "witness": null
+      },
+      {
+        "family": "sequence",
+        "writes": 3,
+        "modulus": 16,
+        "policy": "even_equal",
+        "total": 1820,
+        "accepted": 4,
+        "mixed": 0,
+        "coherent": 4,
+        "rejected": 1816,
+        "witness": null
+      },
+      {
+        "family": "sequence",
+        "writes": 3,
+        "modulus": 0,
+        "policy": "equal_only",
+        "total": 1820,
+        "accepted": 49,
+        "mixed": 15,
+        "coherent": 34,
+        "rejected": 1771,
+        "witness": {
+          "trace": "WWWWWWWWWWRRRWRW",
+          "lo": 5,
+          "hi": 5,
+          "x": 3,
+          "y": 2
+        }
+      },
+      {
+        "family": "sequence",
+        "writes": 3,
+        "modulus": 0,
+        "policy": "no_validation",
+        "total": 1820,
+        "accepted": 1820,
+        "mixed": 760,
+        "coherent": 1060,
+        "rejected": 0,
+        "witness": {
+          "trace": "WWWWWWWWWWRRRWWR",
+          "lo": 5,
+          "hi": 6,
+          "x": 3,
+          "y": 2
+        }
+      },
+      {
+        "family": "two_slots",
+        "writes": 3,
+        "policy": "index_once",
+        "total": 715,
+        "accepted": 715,
+        "mixed": 189,
+        "coherent": 526,
+        "rejected": 0,
+        "witness": {
+          "trace": "WWWWWRWWRRWWR",
+          "start": 1,
+          "end": 1,
+          "x": 3,
+          "y": 1
+        }
+      },
+      {
+        "family": "two_slots",
+        "writes": 3,
+        "policy": "index_recheck",
+        "total": 715,
+        "accepted": 368,
+        "mixed": 111,
+        "coherent": 257,
+        "rejected": 347,
+        "witness": {
+          "trace": "WWWWWRWWRRWWR",
+          "start": 1,
+          "end": 1,
+          "x": 3,
+          "y": 1
+        }
+      },
+      {
+        "family": "sequence",
+        "writes": 4,
+        "modulus": 0,
+        "policy": "even_equal",
+        "total": 4845,
+        "accepted": 5,
+        "mixed": 0,
+        "coherent": 5,
+        "rejected": 4840,
+        "witness": null
+      },
+      {
+        "family": "sequence",
+        "writes": 4,
+        "modulus": 2,
+        "policy": "even_equal",
+        "total": 4845,
+        "accepted": 535,
+        "mixed": 300,
+        "coherent": 235,
+        "rejected": 4310,
+        "witness": {
+          "trace": "WWWWWWWWWWWWRWWRRWWR",
+          "lo": 0,
+          "hi": 0,
+          "x": 4,
+          "y": 3
+        }
+      },
+      {
+        "family": "sequence",
+        "writes": 4,
+        "modulus": 4,
+        "policy": "even_equal",
+        "total": 4845,
+        "accepted": 293,
+        "mixed": 170,
+        "coherent": 123,
+        "rejected": 4552,
+        "witness": {
+          "trace": "WWWWWWWWRWWWWWWRRWWR",
+          "lo": 0,
+          "hi": 0,
+          "x": 4,
+          "y": 3
+        }
+      },
+      {
+        "family": "sequence",
+        "writes": 4,
+        "modulus": 8,
+        "policy": "even_equal",
+        "total": 4845,
+        "accepted": 158,
+        "mixed": 104,
+        "coherent": 54,
+        "rejected": 4687,
+        "witness": {
+          "trace": "RWWWWWWWWWWWWWWRRWWR",
+          "lo": 0,
+          "hi": 0,
+          "x": 4,
+          "y": 3
+        }
+      },
+      {
+        "family": "sequence",
+        "writes": 4,
+        "modulus": 16,
+        "policy": "even_equal",
+        "total": 4845,
+        "accepted": 5,
+        "mixed": 0,
+        "coherent": 5,
+        "rejected": 4840,
+        "witness": null
+      },
+      {
+        "family": "sequence",
+        "writes": 4,
+        "modulus": 0,
+        "policy": "equal_only",
+        "total": 4845,
+        "accepted": 65,
+        "mixed": 20,
+        "coherent": 45,
+        "rejected": 4780,
+        "witness": {
+          "trace": "WWWWWWWWWWWWWWRRRWRW",
+          "lo": 7,
+          "hi": 7,
+          "x": 4,
+          "y": 3
+        }
+      },
+      {
+        "family": "sequence",
+        "writes": 4,
+        "modulus": 0,
+        "policy": "no_validation",
+        "total": 4845,
+        "accepted": 4845,
+        "mixed": 2413,
+        "coherent": 2432,
+        "rejected": 0,
+        "witness": {
+          "trace": "WWWWWWWWWWWWWWRRRWWR",
+          "lo": 7,
+          "hi": 8,
+          "x": 4,
+          "y": 3
+        }
+      },
+      {
+        "family": "two_slots",
+        "writes": 4,
+        "policy": "index_once",
+        "total": 1820,
+        "accepted": 1820,
+        "mixed": 603,
+        "coherent": 1217,
+        "rejected": 0,
+        "witness": {
+          "trace": "WWWWWWWWRWWRRWWR",
+          "start": 0,
+          "end": 0,
+          "x": 4,
+          "y": 2
+        }
+      },
+      {
+        "family": "two_slots",
+        "writes": 4,
+        "policy": "index_recheck",
+        "total": 1820,
+        "accepted": 876,
+        "mixed": 315,
+        "coherent": 561,
+        "rejected": 944,
+        "witness": {
+          "trace": "WWWWWWWWRWWRRWWR",
+          "start": 0,
+          "end": 0,
+          "x": 4,
+          "y": 2
+        }
+      }
+    ],
+    "sum": {
+      "total": 56170,
+      "accepted": 13021,
+      "mixed": 5466,
+      "coherent": 7555,
+      "rejected": 43149
+    }
+  },
+  "multipleWriters": {
+    "total": 34650,
+    "accepted": 2894,
+    "mixed": 1482,
+    "coherent": 1412,
+    "rejected": 31756,
+    "acceptedWhileWriterActive": 2752,
+    "witness": {
+      "trace": "AAABBRRRBRAB",
+      "lo": 2,
+      "hi": 2,
+      "x": 2,
+      "y": 1,
+      "activeAtStart": 2,
+      "activeAtEnd": 2
+    }
+  },
+  "totalEvaluations": 90820,
+  "limits": [
+    "Abstract sequential interleavings with indivisible operations and invented generation labels; not a C++ memory-model simulator",
+    "Accepted coherent means only equal field labels, not committed, current, valid or safe",
+    "Repeated schedules across policies are counted separately; no probabilities",
+    "No actual counter width, target timing, queue/lock choice, ownership protocol or production implementation selected",
+    "No OEM decoding, physical test, firmware or P0 closure"
+  ]
+}
