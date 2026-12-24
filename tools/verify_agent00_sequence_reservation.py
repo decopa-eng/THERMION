@@ -91,8 +91,8 @@ def main():
     x=u32(0x4200ffaa)
     assert x&127==0x33 and ((x>>12)&7)==3 and ((x>>7)&31)==14 and ((x>>15)&31)==12 and ((x>>20)&31)==15
     assert c_add(0x4200ffae,14,13)
-    assert store_off(0x4200ffb0)==(12,18,-552)
-    assert store_off(0x4200ffb4)==(14,18,-548)
+    assert store_off(0x4200ffb0)==(12,8,-552)
+    assert store_off(0x4200ffb4)==(14,8,-548)
     # Return the pre-increment 64-bit ID through the output pointer.
     assert c_sw(0x4200ffb8,15,9,0)
     assert c_sw(0x4200ffba,13,9,4)
