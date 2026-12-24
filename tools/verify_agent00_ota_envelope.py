@@ -42,6 +42,9 @@ def main():
     def c_mv(addr,rd,rs):
         x=u16(addr)
         return x&3==2 and ((x>>13)&7)==4 and ((x>>12)&1)==0 and ((x>>7)&31)==rd and ((x>>2)&31)==rs
+    def lui(addr,rd,imm):
+        x=u32(addr)
+        return x&127==0x37 and ((x>>7)&31)==rd and (x&0xfffff000)==imm
     def c_addi4spn(addr,rd,imm):
         x=u16(addr)
         if x&3!=0 or ((x>>13)&7)!=0 or (8+((x>>2)&7))!=rd:return False
