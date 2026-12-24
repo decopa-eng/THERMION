@@ -1,0 +1,1095 @@
+{
+  "schema": 1,
+  "stage": "R053",
+  "date": "2026-12-24",
+  "baseline": "6c35da4460bb4ace8e32e3fffa5bd0415a80897d",
+  "source": {
+    "path": "R053-descriptor-cost.c",
+    "blob": "2a0d556b41c97aff95b7ece3d1390ad4a18506f6",
+    "sha256": "21b129e97313157029c8d1b3a0c3836c8931d9d67c104b0eec2b98dccb20d7b2"
+  },
+  "sdk": {
+    "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "references": [
+      {
+        "path": "components/vfs/Kconfig",
+        "blob": "7b874a35bc3fa646a108094fb93ac6c331bd2106",
+        "lines": "41–69"
+      },
+      {
+        "path": "components/lwip/Kconfig",
+        "blob": "9500ed266b2e1026a59e9dae1f4e6cacd3ab3809",
+        "lines": "137–153"
+      },
+      {
+        "path": "components/lwip/port/esp32xx/vfs_lwip.c",
+        "blob": "dc466e4c4f882ba6777db4a45e0ed4d6bc4aabf1",
+        "lines": "21–29,108–145"
+      },
+      {
+        "path": "components/lwip/port/include/lwipopts.h",
+        "blob": "85e7b6037c241da57b7beb98d861919bface0df4",
+        "lines": "987–996"
+      },
+      {
+        "path": "components/vfs/vfs.c",
+        "blob": "e0ffc7c4dbb6e73c03f321e0b3eb735ea0a685e7",
+        "lines": "878–902"
+      },
+      {
+        "path": "docs/en/api-guides/lwip.rst",
+        "blob": "22a4d1c0019847de6f7e121937fb396b33163159",
+        "lines": "114,417,582,604"
+      }
+    ]
+  },
+  "prior": [
+    {
+      "path": "R052-tcp-wait-cost.md",
+      "blob": "b5f9681d64c4adaa12d9cd2556e96426b5f956eb"
+    },
+    {
+      "path": "R051-socket-readiness.md",
+      "blob": "4138e203e300a1f9b7db1f7838843c5e9405edba"
+    }
+  ],
+  "actualHost": {
+    "environment": "Linux 6.18.64, GCC Debian 14.2.0-19, C17, local AF_UNIX socketpair",
+    "command": "gcc -std=c17 -O2 -Wall -Wextra -Werror R053-descriptor-cost.c -o probe && ./probe > receipt.csv",
+    "binarySHA256": "05ff64e893683beb5854c371367ae46fad2f8012a7e732216128e606a18d5db9",
+    "rawCsvSHA256": "71fac3e655746f3640dfc87ef195d52fa1b16580e5ee50a0cc9972a7d0a94732",
+    "exit": 0,
+    "batches": 240,
+    "calls": 4800000,
+    "readyReturns": 2400000,
+    "allReadinessAssertionsPassed": true,
+    "groups": [
+      {
+        "count": 1,
+        "base": 64,
+        "maxfd": 64,
+        "ready": 0,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          7214194,
+          5245622,
+          4716494,
+          8042417,
+          5028448
+        ],
+        "medianNsPerCall": 262.2811,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 1,
+        "base": 64,
+        "maxfd": 64,
+        "ready": 0,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          3541103,
+          3273736,
+          4050942,
+          3630687,
+          3955220
+        ],
+        "medianNsPerCall": 181.53435,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 1,
+        "base": 64,
+        "maxfd": 64,
+        "ready": 1,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          5060936,
+          5501473,
+          5937673,
+          6037862,
+          8101205
+        ],
+        "medianNsPerCall": 296.88365,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 1,
+        "base": 64,
+        "maxfd": 64,
+        "ready": 1,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          3195318,
+          3045856,
+          3235458,
+          3383840,
+          3379593
+        ],
+        "medianNsPerCall": 161.7729,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 1,
+        "base": 512,
+        "maxfd": 512,
+        "ready": 0,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          6997706,
+          5209238,
+          5334064,
+          6277909,
+          11966420
+        ],
+        "medianNsPerCall": 313.89545,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 1,
+        "base": 512,
+        "maxfd": 512,
+        "ready": 0,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          4054008,
+          3978729,
+          3722183,
+          4173956,
+          5607551
+        ],
+        "medianNsPerCall": 202.7004,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 1,
+        "base": 512,
+        "maxfd": 512,
+        "ready": 1,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          8784127,
+          8122256,
+          4964733,
+          10206109,
+          12273683
+        ],
+        "medianNsPerCall": 439.20635,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 1,
+        "base": 512,
+        "maxfd": 512,
+        "ready": 1,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          3643206,
+          3639380,
+          4043121,
+          5451182,
+          2608384
+        ],
+        "medianNsPerCall": 182.1603,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 1,
+        "base": 960,
+        "maxfd": 960,
+        "ready": 0,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          6211991,
+          5757895,
+          5970982,
+          8141636,
+          6435354
+        ],
+        "medianNsPerCall": 310.59955,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 1,
+        "base": 960,
+        "maxfd": 960,
+        "ready": 0,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          2511580,
+          3061920,
+          2788743,
+          2697597,
+          4218141
+        ],
+        "medianNsPerCall": 139.43715,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 1,
+        "base": 960,
+        "maxfd": 960,
+        "ready": 1,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          9193065,
+          16918315,
+          8271388,
+          17176761,
+          12474317
+        ],
+        "medianNsPerCall": 623.71585,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 1,
+        "base": 960,
+        "maxfd": 960,
+        "ready": 1,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          5609594,
+          5632458,
+          4206350,
+          6818093,
+          4170411
+        ],
+        "medianNsPerCall": 280.4797,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 4,
+        "base": 64,
+        "maxfd": 67,
+        "ready": 0,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          5961849,
+          5424028,
+          5356657,
+          7010981,
+          5119544
+        ],
+        "medianNsPerCall": 271.2014,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 4,
+        "base": 64,
+        "maxfd": 67,
+        "ready": 0,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          4439602,
+          4444940,
+          5050591,
+          5062759,
+          5410512
+        ],
+        "medianNsPerCall": 252.52955,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 4,
+        "base": 64,
+        "maxfd": 67,
+        "ready": 1,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          5782411,
+          8325413,
+          5503836,
+          6171220,
+          5854989
+        ],
+        "medianNsPerCall": 292.74945,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 4,
+        "base": 64,
+        "maxfd": 67,
+        "ready": 1,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          3589816,
+          3135890,
+          6085853,
+          4500052,
+          6607470
+        ],
+        "medianNsPerCall": 225.0026,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 4,
+        "base": 512,
+        "maxfd": 515,
+        "ready": 0,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          7424346,
+          8790701,
+          6504086,
+          6073885,
+          7434772
+        ],
+        "medianNsPerCall": 371.2173,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 4,
+        "base": 512,
+        "maxfd": 515,
+        "ready": 0,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          5373993,
+          5077381,
+          5717309,
+          4403137,
+          3485731
+        ],
+        "medianNsPerCall": 253.86905,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 4,
+        "base": 512,
+        "maxfd": 515,
+        "ready": 1,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          6509213,
+          5488464,
+          8398207,
+          6518377,
+          8243006
+        ],
+        "medianNsPerCall": 325.91885,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 4,
+        "base": 512,
+        "maxfd": 515,
+        "ready": 1,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          5109349,
+          3741773,
+          3843984,
+          4925595,
+          7384287
+        ],
+        "medianNsPerCall": 246.27975,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 4,
+        "base": 960,
+        "maxfd": 963,
+        "ready": 0,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          9683951,
+          9305578,
+          11617731,
+          8056798,
+          8882718
+        ],
+        "medianNsPerCall": 465.2789,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 4,
+        "base": 960,
+        "maxfd": 963,
+        "ready": 0,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          4196820,
+          3584859,
+          5211211,
+          3715583,
+          3541283
+        ],
+        "medianNsPerCall": 185.77915,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 4,
+        "base": 960,
+        "maxfd": 963,
+        "ready": 1,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          9153442,
+          14727573,
+          11566315,
+          8267963,
+          7688650
+        ],
+        "medianNsPerCall": 457.6721,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 4,
+        "base": 960,
+        "maxfd": 963,
+        "ready": 1,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          3664197,
+          4650166,
+          4982490,
+          6121386,
+          3509266
+        ],
+        "medianNsPerCall": 232.5083,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 16,
+        "base": 64,
+        "maxfd": 79,
+        "ready": 0,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          7822229,
+          8924571,
+          8749960,
+          7522463,
+          9725168
+        ],
+        "medianNsPerCall": 437.498,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 16,
+        "base": 64,
+        "maxfd": 79,
+        "ready": 0,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          10258287,
+          6966916,
+          6243437,
+          6820167,
+          9349163
+        ],
+        "medianNsPerCall": 348.3458,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 16,
+        "base": 64,
+        "maxfd": 79,
+        "ready": 1,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          9101284,
+          9664884,
+          10527798,
+          13063464,
+          10575700
+        ],
+        "medianNsPerCall": 526.3899,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 16,
+        "base": 64,
+        "maxfd": 79,
+        "ready": 1,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          10256134,
+          11225998,
+          8444916,
+          7271228,
+          7277939
+        ],
+        "medianNsPerCall": 422.2458,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 16,
+        "base": 512,
+        "maxfd": 527,
+        "ready": 0,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          12682898,
+          13804548,
+          14261284,
+          10898681,
+          8557504
+        ],
+        "medianNsPerCall": 634.1449,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 16,
+        "base": 512,
+        "maxfd": 527,
+        "ready": 0,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          10302227,
+          12055804,
+          12642898,
+          9582871,
+          12290643
+        ],
+        "medianNsPerCall": 602.7902,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 16,
+        "base": 512,
+        "maxfd": 527,
+        "ready": 1,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          16971374,
+          14148896,
+          10638813,
+          8487930,
+          12566074
+        ],
+        "medianNsPerCall": 628.3037,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 16,
+        "base": 512,
+        "maxfd": 527,
+        "ready": 1,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          10123862,
+          12161140,
+          6437557,
+          6314554,
+          6031342
+        ],
+        "medianNsPerCall": 321.87785,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 16,
+        "base": 960,
+        "maxfd": 975,
+        "ready": 0,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          10529481,
+          9823039,
+          9530954,
+          10698543,
+          10928745
+        ],
+        "medianNsPerCall": 526.47405,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 16,
+        "base": 960,
+        "maxfd": 975,
+        "ready": 0,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          6665657,
+          6099604,
+          5848440,
+          5976351,
+          6046385
+        ],
+        "medianNsPerCall": 302.31925,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 16,
+        "base": 960,
+        "maxfd": 975,
+        "ready": 1,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          12226608,
+          9469763,
+          9412687,
+          9879873,
+          9455392
+        ],
+        "medianNsPerCall": 473.48815,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 16,
+        "base": 960,
+        "maxfd": 975,
+        "ready": 1,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          6729532,
+          6415434,
+          5746768,
+          5867949,
+          6369346
+        ],
+        "medianNsPerCall": 318.4673,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 32,
+        "base": 64,
+        "maxfd": 95,
+        "ready": 0,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          12522538,
+          13072427,
+          12793082,
+          13880191,
+          13930065
+        ],
+        "medianNsPerCall": 653.62135,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 32,
+        "base": 64,
+        "maxfd": 95,
+        "ready": 0,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          14291734,
+          16235789,
+          11604562,
+          11760404,
+          11691522
+        ],
+        "medianNsPerCall": 588.0202,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 32,
+        "base": 64,
+        "maxfd": 95,
+        "ready": 1,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          12383141,
+          15509187,
+          13066068,
+          13181361,
+          13448819
+        ],
+        "medianNsPerCall": 659.06805,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 32,
+        "base": 64,
+        "maxfd": 95,
+        "ready": 1,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          14031466,
+          15642656,
+          13036104,
+          13372365,
+          12529890
+        ],
+        "medianNsPerCall": 668.61825,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 32,
+        "base": 512,
+        "maxfd": 543,
+        "ready": 0,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          14972468,
+          14690888,
+          14573203,
+          14454145,
+          13950425
+        ],
+        "medianNsPerCall": 728.66015,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 32,
+        "base": 512,
+        "maxfd": 543,
+        "ready": 0,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          13431753,
+          12887222,
+          13121951,
+          12459996,
+          13447166
+        ],
+        "medianNsPerCall": 656.09755,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 32,
+        "base": 512,
+        "maxfd": 543,
+        "ready": 1,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          13525002,
+          13831979,
+          13135101,
+          14395598,
+          13445033
+        ],
+        "medianNsPerCall": 676.2501,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 32,
+        "base": 512,
+        "maxfd": 543,
+        "ready": 1,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          12585633,
+          12594707,
+          12581117,
+          13024677,
+          13277854
+        ],
+        "medianNsPerCall": 629.73535,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 32,
+        "base": 960,
+        "maxfd": 991,
+        "ready": 0,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          15504881,
+          15545932,
+          15678158,
+          16760370,
+          15404091
+        ],
+        "medianNsPerCall": 777.2966,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 32,
+        "base": 960,
+        "maxfd": 991,
+        "ready": 0,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          11708306,
+          11267580,
+          12968423,
+          18117000,
+          11649669
+        ],
+        "medianNsPerCall": 585.4153,
+        "observedPerBatch": 0
+      },
+      {
+        "count": 32,
+        "base": 960,
+        "maxfd": 991,
+        "ready": 1,
+        "method": "select",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          15362669,
+          15473513,
+          15707151,
+          16305623,
+          15535175
+        ],
+        "medianNsPerCall": 776.75875,
+        "observedPerBatch": 20000
+      },
+      {
+        "count": 32,
+        "base": 960,
+        "maxfd": 991,
+        "ready": 1,
+        "method": "poll",
+        "iterationsPerBatch": 20000,
+        "batchCpuNs": [
+          12228111,
+          12185177,
+          11979080,
+          11573145,
+          12778019
+        ],
+        "medianNsPerCall": 609.25885,
+        "observedPerBatch": 20000
+      }
+    ],
+    "receiptNote": "Exact integer batch timing values transcribed from actual local CSV grouped by count, requested base, ready flag and method. Group array order is repeat 0..4. Independent Python validation of CSV and JavaScript reconciliation of transcribed counts. Observed maxfd for each count/base equals base+count-1. The original batch order follows source and alternates method by repeat."
+  },
+  "derived": {
+    "pairs": [
+      {
+        "count": 1,
+        "base": 64,
+        "maxfd": 64,
+        "ready": 0,
+        "select": 262.2811,
+        "poll": 181.53435
+      },
+      {
+        "count": 1,
+        "base": 64,
+        "maxfd": 64,
+        "ready": 1,
+        "select": 296.88365,
+        "poll": 161.7729
+      },
+      {
+        "count": 1,
+        "base": 512,
+        "maxfd": 512,
+        "ready": 0,
+        "select": 313.89545,
+        "poll": 202.7004
+      },
+      {
+        "count": 1,
+        "base": 512,
+        "maxfd": 512,
+        "ready": 1,
+        "select": 439.20635,
+        "poll": 182.1603
+      },
+      {
+        "count": 1,
+        "base": 960,
+        "maxfd": 960,
+        "ready": 0,
+        "select": 310.59955,
+        "poll": 139.43715
+      },
+      {
+        "count": 1,
+        "base": 960,
+        "maxfd": 960,
+        "ready": 1,
+        "select": 623.71585,
+        "poll": 280.4797
+      },
+      {
+        "count": 4,
+        "base": 64,
+        "maxfd": 67,
+        "ready": 0,
+        "select": 271.2014,
+        "poll": 252.52955
+      },
+      {
+        "count": 4,
+        "base": 64,
+        "maxfd": 67,
+        "ready": 1,
+        "select": 292.74945,
+        "poll": 225.0026
+      },
+      {
+        "count": 4,
+        "base": 512,
+        "maxfd": 515,
+        "ready": 0,
+        "select": 371.2173,
+        "poll": 253.86905
+      },
+      {
+        "count": 4,
+        "base": 512,
+        "maxfd": 515,
+        "ready": 1,
+        "select": 325.91885,
+        "poll": 246.27975
+      },
+      {
+        "count": 4,
+        "base": 960,
+        "maxfd": 963,
+        "ready": 0,
+        "select": 465.2789,
+        "poll": 185.77915
+      },
+      {
+        "count": 4,
+        "base": 960,
+        "maxfd": 963,
+        "ready": 1,
+        "select": 457.6721,
+        "poll": 232.5083
+      },
+      {
+        "count": 16,
+        "base": 64,
+        "maxfd": 79,
+        "ready": 0,
+        "select": 437.498,
+        "poll": 348.3458
+      },
+      {
+        "count": 16,
+        "base": 64,
+        "maxfd": 79,
+        "ready": 1,
+        "select": 526.3899,
+        "poll": 422.2458
+      },
+      {
+        "count": 16,
+        "base": 512,
+        "maxfd": 527,
+        "ready": 0,
+        "select": 634.1449,
+        "poll": 602.7902
+      },
+      {
+        "count": 16,
+        "base": 512,
+        "maxfd": 527,
+        "ready": 1,
+        "select": 628.3037,
+        "poll": 321.87785
+      },
+      {
+        "count": 16,
+        "base": 960,
+        "maxfd": 975,
+        "ready": 0,
+        "select": 526.47405,
+        "poll": 302.31925
+      },
+      {
+        "count": 16,
+        "base": 960,
+        "maxfd": 975,
+        "ready": 1,
+        "select": 473.48815,
+        "poll": 318.4673
+      },
+      {
+        "count": 32,
+        "base": 64,
+        "maxfd": 95,
+        "ready": 0,
+        "select": 653.62135,
+        "poll": 588.0202
+      },
+      {
+        "count": 32,
+        "base": 64,
+        "maxfd": 95,
+        "ready": 1,
+        "select": 659.06805,
+        "poll": 668.61825
+      },
+      {
+        "count": 32,
+        "base": 512,
+        "maxfd": 543,
+        "ready": 0,
+        "select": 728.66015,
+        "poll": 656.09755
+      },
+      {
+        "count": 32,
+        "base": 512,
+        "maxfd": 543,
+        "ready": 1,
+        "select": 676.2501,
+        "poll": 629.73535
+      },
+      {
+        "count": 32,
+        "base": 960,
+        "maxfd": 991,
+        "ready": 0,
+        "select": 777.2966,
+        "poll": 585.4153
+      },
+      {
+        "count": 32,
+        "base": 960,
+        "maxfd": 991,
+        "ready": 1,
+        "select": 776.75875,
+        "poll": 609.25885
+      }
+    ],
+    "pollLowerMedianPairs": 23,
+    "selectLowerMedianPairs": 1
+  },
+  "progress": {
+    "completed": 8,
+    "total": 16,
+    "percent": 50
+  },
+  "limits": [
+    "Linux host AF_UNIX socketpair only, no IP, RF, actual lwIP or target runtime. Linux poll implementation differs from the documented IDF poll-via-select relationship.",
+    "Zero-timeout polling checks, not blocking waits, packet traffic, throughput, reconnection or thermal task deadlines. Ready state persists within each measured batch without consumption; one byte drained afterward.",
+    "Thread CPU time includes user setup/copy, assertions and system-call cost; not isolated kernel or cycle count. No affinity, controlled clock or confidence intervals. Five repeated batches, descriptive medians only.",
+    "Host descriptor numbering and fd_set are not target ABI evidence. No change to VFS, socket limits, UART support, safety, firmware or product configuration."
+  ]
+}
