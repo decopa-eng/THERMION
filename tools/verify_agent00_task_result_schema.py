@@ -93,7 +93,7 @@ def main():
     assert load_byte_12(0x42047228) and c_addi(0x4204722c,10,-16) and sltiu_one(0x4204722e)
     # stage == FAILED selects error_code:String and the 22-entry allow-list check.
     assert lui(0x4200cb68,11,0x3c0f1000) and addi(0x4200cb6c,11,11,-452)
-    assert jal(0x4200cb70)==0x4000036c
+    assert auipc_jalr(0x4200cb70,0x4200cb74)==0x4000036c
     assert c_bnez(0x4200cb78)==0x4200cc74
     assert jal(0x4200cb7e)==0x42047226
     assert c_beqz(0x4200cb82)==0x4200ca5e
@@ -121,7 +121,7 @@ def main():
     assert c_bnez(0x4200cbb6)==0x4200cc52
     assert jal(0x4200cc54)==0x42047226
     assert lui(0x4200cc60,11,0x3c0f4000) and addi(0x4200cc64,11,11,776)
-    assert jal(0x4200cc68)==0x4000036c
+    assert auipc_jalr(0x4200cc68,0x4200cc6c)==0x4000036c
     assert c_beqz(0x4200cc70)==0x4200cbba
     # Presence of component_sn is explicitly rejected by the observed branch.
     assert jal(0x4200cbc4)==0x42046fd6
