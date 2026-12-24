@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "stage": "THM-A02-R006",
+  "date": "2026-12-24",
+  "sdk": {
+    "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "toolchain": "esp-15.2.0_20251204",
+    "archive_sha256": "ace5aae6afe98f754947be043d40173e2e22ace57754b11a394b7238eefa01cf",
+    "archive_digest_check": "PASS",
+    "default_chip_cpp": "gnu++26",
+    "requested_cpp": "gnu++23",
+    "picolibc_manifest_version": "1.8.10",
+    "actual_idf_component_build": "NOT_RUN",
+    "actual_picolibc_link": "NOT_RUN"
+  },
+  "source": {
+    "commit": "7dec44d6ef2ed3c1f391132b3580688d3253c99d",
+    "blob": "a18171d1eb4841dda86547a54344134edc590506",
+    "sha256": "35a393832630dee2b3dc89a3cd2ab2c12e4e34ebb91c31ecd3f14934a068d08d",
+    "local_remote_identity": "MATCH"
+  },
+  "local": {
+    "compiler": "GCC 14.2.0 Debian 14.2.0-19",
+    "optimizations": [
+      "-O0",
+      "-O2",
+      "-Os"
+    ],
+    "result": "PASS",
+    "ubsan": "no finding observed",
+    "object": {
+      "text": 84,
+      "data": 0,
+      "bss": 0,
+      "undefined_symbols": 0
+    }
+  },
+  "ci": {
+    "first": {
+      "run": 51475704721,
+      "job": 159075687602,
+      "workflow_commit": "a05eba7cb21d84f6bf2db480763289e3dec1d341",
+      "host_compiler": "GCC 13.3.0",
+      "result": "FAIL",
+      "failure": "exact __cplusplus == 202302L assertion",
+      "cross": "SKIPPED"
+    },
+    "second": {
+      "run": 51475767351,
+      "job": 159075905051,
+      "workflow_commit": "bd101c6351f6bd82ba53b512cbdb3df9822f9dd0",
+      "host_compiler": "GCC 14.2.0 Ubuntu 14.2.0-4ubuntu2~24.04.1",
+      "host": "PASS",
+      "cross": "PASS",
+      "conclusion": "success",
+      "cross_compiler": "riscv32-esp-elf-g++ (crosstool-NG esp-15.2.0_20251204) 15.2.0",
+      "object": {
+        "elf_class": "ELF32",
+        "type": "REL",
+        "machine": "RISC-V",
+        "text": 32,
+        "data": 0,
+        "bss": 0,
+        "undefined_symbols": 0
+      },
+      "runner": "ubuntu-24.04 standard public hosted",
+      "log_verified": true
+    }
+  },
+  "per_host_run": {
+    "cpp_macro": 202302,
+    "pad_inputs": 256,
+    "exposed": 15,
+    "unavailable": 7,
+    "invalid": 234,
+    "predicates": 64,
+    "admitted": 1,
+    "event_sequences": 32768,
+    "transition_evaluations": 163840,
+    "eligible_final": 569
+  },
+  "scope": "synthetic research object, no SDK app build/link, no Picolibc link evidence, no target runtime, no physical safety validation, no production code or pin authorization"
+}
