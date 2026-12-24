@@ -1,0 +1,23 @@
+# Stage 43 — TLSF coalescing and realloc lifecycle
+
+Ajan 00 / 2026-12-24. Official 04.00.00.02 BIN pinned at 2b9596864c24d57048f6ae2f8554dceb617c3241, blob 5ec0b14457892932d9faf7d2a1d7c184c2e8513e. [Structured evidence](heap-realloc-coalescing-evidence.json). Selected local operand and branch examination; pinned public TLSF 8fc595fe223cd0b3b5d7b29eb86825e4bd38e6e8. No vendor implementation or raw firmware published.
+
+## THM-RES-045 — two-sided free-block coalescing
+
+The selected free routine at 0x4038d3dc continues beyond Stage 42's flag check. If the previous-free condition holds, it loads the prior physical block pointer, checks its flag, unlinks the block from the selected free list, conditionally clears the corresponding bitmap bits, updates combined size and writes the physical link. It then computes the following physical block, checks its free flag, and on the selected free path performs a second unlink, bitmap update, combined-size store and physical link update. Finally, a selected insertion path writes list links, list head and both bitmap levels. Exact observed anchors are recorded in JSON. This strongly corroborates the public [TLSF merge helpers](https://github.com/espressif/tlsf/blob/8fc595fe223cd0b3b5d7b29eb86825e4bd38e6e8/tlsf.c#L463-L491) and [free routine](https://github.com/espressif/tlsf/blob/8fc595fe223cd0b3b5d7b29eb86825e4bd38e6e8/tlsf.c#L1194-L1207). The full CFG and allocator integrity are not proven; coalescing does not eliminate fragmentation.
+
+## THM-RES-046 — realloc edge cases and allocation failure
+
+The selected realloc entry 0x4038e2a0 branches on null pointer and zero request. Null pointer tail-dispatches to the previously matched allocation helper; a nonnull pointer with zero request calls the selected free helper. Ordinary growth checks current size and the adjacent block's free flag and combined size. If growth in place cannot satisfy the request, the selected path calls allocation at 0x4038e38c. A null result branches to the return epilogue before copy/free; the original block is not freed on this selected path. On success the copy length is selected from old size and new request, the ROM copy call occurs at 0x4038e3a4, and old block free follows at 0x4038e3ac. This matches [public realloc semantics](https://github.com/espressif/tlsf/blob/8fc595fe223cd0b3b5d7b29eb86825e4bd38e6e8/tlsf.c#L1220-L1285). Newly extended bytes are not shown to be zeroed. No failure injection or runtime copy validation.
+
+## THM-RES-047 — in-place expansion, trimming and accounting
+
+The alternate growth path removes the adjacent free block, updates combined size and marks the block used. The selected trim path checks whether the remaining space can meet the split threshold (local adjusted-request +16 comparison), retains the original pointer when no split is needed, or writes a new split block size, reduced current size and physical neighbor link. This is selected static evidence of in-place expansion and trimming, not a full proof of all split paths. The +16 threshold is not a universal per-allocation overhead.
+
+The multi-heap realloc wrapper at 0x4038d326 locks, reads the previous block size, calls the selected TLSF realloc and checks its result. On success it adds the old block size to the free-byte counter, subtracts the new size and conditionally updates the minimum-free counter; unlock follows. Matches [public multi_heap_realloc_impl](https://github.com/espressif/esp-idf/blob/v5.3.3/components/heap/multi_heap.c#L239-L272). No additional overhead subtraction observed in this selected success accounting. Public capability-wrapper edge cases remain distinct.
+
+## THM-RES-048 — fragmentation measurement boundary
+
+A bounded printable-string screen of the first DROM segment (runs 4..160 characters; six documented diagnostic patterns) yielded no matches for the selected free/large-block helper names and messages. This is not absence evidence; inlined, stripped, differently named and other-region helpers are not excluded. The actual largest-block aggregation entry remains unresolved. Stage 42's measurement limits stand.
+
+Independent acceptance targets: compare matched-capability total free and largest free blocks before/during/after reconnect and OTA; force selected allocation failure and verify ownership retention; exercise shrink, adjacent growth, moved growth, free-order permutations and long-running mixed-size workloads on an independent test target. Measure allocator/lock latency separately from thermal control latency. No runtime fragmentation estimate, resource savings, production allocation policy, firmware build, physical operation or P0 closure. GNU C++23 / ESP-IDF 6.1.1 unchanged.

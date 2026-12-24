@@ -97,3 +97,6 @@ Six primary images: 12 identical ECP curve metadata entries, 12-byte stride, zer
 
 ## Stage 42 — Ajan 00
 04.x capability-aware heap: checked calloc, three priority passes, selected 409600-byte adjusted-size guard (not available RAM), free/minimum counters and four-byte TLSF block overhead; linked TLSF allocation/free paths corroborated. Full coalescing CFG, largest-block helper, runtime fragmentation/CPU/heap/power and physical P0 remain OPEN. See research/heap-tlsf-resource.md and JSON. No implementation or P0 closure; status-only chat.
+
+## Stage 43 — Ajan 00
+04.x selected TLSF two-sided coalescing and reinsertion; realloc null/zero, adjacent growth, split and move/failure ownership paths; multi-heap success accounting corroborated. Largest-block helper and full CFG remain unresolved; no measured fragmentation/CPU/heap or physical P0 closure. See research/heap-realloc-coalescing.md and JSON. Status-only chat.

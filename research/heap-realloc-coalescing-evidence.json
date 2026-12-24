@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned primary BIN reread; mixed-width instruction operand and selected branch examination of TLSF free/realloc and multi-heap wrapper; pinned public SDK comparison. No execution.",
+  "sdk": {
+    "idf": "v5.3.3",
+    "tlsf_submodule": "8fc595fe223cd0b3b5d7b29eb86825e4bd38e6e8",
+    "source": "tlsf.c",
+    "multi_heap": "components/heap/multi_heap.c"
+  },
+  "coalescing": {
+    "entry": "0x4038d3dc",
+    "previous_free_branch": "0x4038d46c",
+    "previous_pointer_load": "0x4038d470",
+    "previous_size_load": "0x4038d498",
+    "previous_flag_check": "0x4038d49c",
+    "previous_unlink": [
+      "0x4038d56e",
+      "0x4038d570"
+    ],
+    "previous_bitmap_clear": [
+      "0x4038d5a8",
+      "0x4038d5b8"
+    ],
+    "previous_merged_size_store": "0x4038d5f6",
+    "previous_link_store": "0x4038d600",
+    "next_header_calculation": "0x4038d61a",
+    "next_size_load": "0x4038d656",
+    "next_flag_test": "0x4038d65e",
+    "next_not_free_branch": "0x4038d66a",
+    "next_unlink": [
+      "0x4038d694",
+      "0x4038d696"
+    ],
+    "next_bitmap_clear": [
+      "0x4038d6ce",
+      "0x4038d6de"
+    ],
+    "next_merged_size_store": "0x4038d6fc",
+    "next_link_store": "0x4038d706",
+    "insert_path": "0x4038d71e",
+    "insert_links": [
+      "0x4038d7f4",
+      "0x4038d7f8",
+      "0x4038d7fc"
+    ],
+    "insert_head_store": "0x4038d846",
+    "insert_bitmap_stores": [
+      "0x4038d852",
+      "0x4038d866"
+    ],
+    "header_overhead_bytes": 4,
+    "complete_cfg_proven": false
+  },
+  "realloc": {
+    "entry": "0x4038e2a0",
+    "null_pointer_branch": "0x4038e2b8",
+    "zero_size_branch": "0x4038e2ba",
+    "zero_size_free_call": "0x4038e2bc",
+    "zero_size_free_target": "0x4038d3dc",
+    "null_pointer_malloc_tail": "0x4038e2f4",
+    "malloc_target": "0x4038d87a",
+    "old_size_load": "0x4038e2f8",
+    "old_size_mask": "0x4038e302",
+    "next_size_load": "0x4038e336",
+    "adjusted_size_limit_branch": "0x4038e340",
+    "min_block_literal": "0x4038e344",
+    "min_block_bytes": 12,
+    "growth_branch": "0x4038e372",
+    "next_free_test": "0x4038e376",
+    "next_free_branch": "0x4038e37a",
+    "combined_size_branch": "0x4038e384",
+    "move_allocation": "0x4038e38c",
+    "move_failure_branch": "0x4038e392",
+    "move_failure_target": "0x4038e2c2",
+    "copy_length_select": "0x4038e396",
+    "copy_call": "0x4038e3a4",
+    "copy_target": "0x40000358",
+    "old_free_call": "0x4038e3ac",
+    "inplace_next_unlink": [
+      "0x4038e448",
+      "0x4038e44a"
+    ],
+    "inplace_size_store": "0x4038e4c2",
+    "mark_used_store": "0x4038e502",
+    "trim_path": "0x4038e506",
+    "split_threshold_add": "0x4038e528",
+    "split_threshold_extra_bytes": 16,
+    "no_split_return_path": "0x4038e530",
+    "split_size_store": "0x4038e568",
+    "trim_current_size_store": "0x4038e594",
+    "new_neighbor_link_store": "0x4038e5a8",
+    "original_preserved_on_selected_move_failure": true
+  },
+  "multi_heap": {
+    "realloc_entry": "0x4038d326",
+    "null_pointer_tail": "0x4038d362",
+    "lock_call": "0x4038d372",
+    "old_size_call": "0x4038d378",
+    "tlsf_realloc_call": "0x4038d382",
+    "tlsf_realloc_target": "0x4038e2a0",
+    "result_null_branch": "0x4038d388",
+    "old_size_account_store": "0x4038d38e",
+    "new_size_call": "0x4038d390",
+    "new_size_account_store": "0x4038d398",
+    "min_compare": "0x4038d39a",
+    "min_store": "0x4038d39e",
+    "unlock_call": "0x4038d3a2"
+  },
+  "measurement": {
+    "largest_free_block_binary_helper_resolved": false,
+    "diagnostic_screen": {
+      "scope": "DROM first segment, printable ASCII runs 4..160 characters",
+      "patterns": [
+        "largest.free.block",
+        "minimum.free",
+        "free heap",
+        "heap_caps_get_info",
+        "multi_heap_get_info",
+        "heap free"
+      ],
+      "hits": 0
+    },
+    "runtime_fragmentation": null
+  },
+  "limits": [
+    "Selected previous/next coalescing and insertion paths corroborated, not a complete control-flow or heap integrity proof.",
+    "Selected moving realloc failure retains original block; no claim for invalid pointers or every public capability wrapper case.",
+    "16-byte split threshold increment is local arithmetic, not blanket allocation overhead.",
+    "Negative diagnostic screen does not exclude inlined, stripped or differently encoded measurement helpers.",
+    "No runtime measurements, failure injection, firmware build, hardware execution or P0 closure."
+  ]
+}

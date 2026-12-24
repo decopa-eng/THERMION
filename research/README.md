@@ -96,3 +96,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 40 — Shared crypto locks and GDMA allocation](crypto-gdma-lock.md), [evidence](crypto-gdma-lock-evidence.json): shared AES/SHA lock, nested candidate, lazy channel pair, retry and selected cleanup.
 - [Stage 41 — ECP curve metadata and GDMA release boundary](ecc-curve-resource.md), [evidence](ecc-curve-resource-evidence.json): six-image 12-entry curve tables, 04.x lookup paths, C3 capability distinction and bounded release screening.
 - [Stage 42 — Capability-aware heap and TLSF](heap-tlsf-resource.md), [evidence](heap-tlsf-resource-evidence.json): checked calloc, priority-based heap selection, selected free/minimum accounting and TLSF linkage.
+- [Stage 43 — TLSF coalescing and realloc](heap-realloc-coalescing.md), [evidence](heap-realloc-coalescing-evidence.json): selected two-sided merge, free-list/bitmap updates, realloc ownership and accounting.
