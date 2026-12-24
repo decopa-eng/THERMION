@@ -38,6 +38,8 @@ on:
       - 'tools/verify_agent00_source_freshness.py'
       - 'tools/verify_agent00_gpio_mirror.py'
       - 'tools/verify_agent00_restart_output.py'
+      - 'tools/verify_agent00_mqtt_tls.py'
+      - 'research/mqtt-tls-verification-evidence.json'
       - 'research/restart-output-admission-evidence.json'
       - 'research/gpio-request-mirror-evidence.json'
       - 'research/source-field-freshness-evidence.json'
@@ -139,3 +141,4 @@ jobs:
           python3 tools/verify_agent00_source_freshness.py "$root"
           python3 tools/verify_agent00_gpio_mirror.py "$root"
           python3 tools/verify_agent00_restart_output.py "$root"
+          python3 tools/verify_agent00_mqtt_tls.py "$root"

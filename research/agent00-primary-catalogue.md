@@ -245,3 +245,5 @@ GNU C++23 · ESP-IDF 6.1.1 · Independent Clean-Room Firmware. Research evidence
 **Post-snapshot extension (Stage 87):** [THM-CTL-005–007](gpio-request-mirror.md). Selected callback mirror provenance; original archive counts unchanged.
 
 **Post-snapshot extension (Stage 88):** [THM-CTL-008 / THM-FAULT-023–024](restart-output-admission.md). Selected restart and output admission; original archive counts unchanged.
+
+**Post-snapshot extension (Stage 89):** [THM-NET-027A–029A](mqtt-tls-verification.md). Selected TLS verification configuration; original archive counts unchanged.
