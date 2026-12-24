@@ -125,6 +125,21 @@
   "ci": {
     "workflow": ".github/workflows/agent00-stage134-mqtt-id-correlation.yml",
     "verifier": "tools/verify_agent00_mqtt_id_correlation.py",
-    "result": "pending"
+    "run_id": 51626142312,
+    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51626142312",
+    "commit": "2f11977c9a0c2f06de8ef24af22db61b9d4eae5e",
+    "result": "success",
+    "runner": "ubuntu-24.04",
+    "checks": [
+      "Shared OTA worker/client handle slot address",
+      "Same client slot worker read and second-client handle store",
+      "ANY_ID callback registration and callback pointer",
+      "Publish call, return-ID save and pending-ID slot store",
+      "PUBLISHED event branch, event msg_id, pending-ID compare and mismatch branch",
+      "Match-only auxiliary-context completion transfer",
+      "Pinned ESP-MQTT API return-ID contract and RV32 event structure"
+    ],
+    "physical_validation": false,
+    "broker_delivery_proven": false
   }
 }
