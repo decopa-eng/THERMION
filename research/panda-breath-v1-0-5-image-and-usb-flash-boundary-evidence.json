@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "stage": 142,
+  "agent": "00",
+  "status": "PASS_STATIC_IMAGE_FORMAT_USB_ADDRESS_UNRESOLVED",
+  "source": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "directory": "Firmware/1.0.5"
+  },
+  "artifact": {
+    "path": "Firmware/1.0.5/panda_breath_v1.0.5.bin",
+    "size": 1176464,
+    "git_blob_sha1": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+    "magic": "0xe9",
+    "segments": 6,
+    "spi_mode": 2,
+    "entry_point": "0x40380438",
+    "chip_id": 5,
+    "segments_table": [
+      {
+        "index": 0,
+        "load": "0x3c0e0020",
+        "length": 222632,
+        "file_offset": "0x20"
+      },
+      {
+        "index": 1,
+        "load": "0x3fc8da00",
+        "length": 11204,
+        "file_offset": "0x36820"
+      },
+      {
+        "index": 2,
+        "load": "0x40380000",
+        "length": 28284,
+        "file_offset": "0x3931c"
+      },
+      {
+        "index": 3,
+        "load": "0x42000020",
+        "length": 886748,
+        "file_offset": "0x3ff20"
+      },
+      {
+        "index": 4,
+        "load": "0x40386e7c",
+        "length": 27472,
+        "file_offset": "0x11a8a4"
+      },
+      {
+        "index": 5,
+        "load": "0x50000010",
+        "length": 4,
+        "file_offset": "0x11f35c"
+      }
+    ],
+    "image_tail_offset": "0x11f360",
+    "partition_table_artifact_in_v1_0_5_directory": false,
+    "bootloader_artifact_in_v1_0_5_directory": false,
+    "factory_bundle_in_v1_0_5_directory": false
+  },
+  "version_note": {
+    "path": "Firmware/1.0.5/readme.txt",
+    "size": 73,
+    "text": "1.0.5\n\nAdded binding support for P3C based on version 1.0.4 functionality"
+  },
+  "official_release_assets": [],
+  "official_update_method": {
+    "path": "BIGTREETECH Panda Breath official Wiki",
+    "steps": [
+      "Settings",
+      "Firmware OTA Update",
+      "Select .bin file",
+      "Wait for automatic restart"
+    ],
+    "factory_reset_is_separate_action": true
+  },
+  "address_conclusion": {
+    "usb_flash_offset": null,
+    "reason": "no official partition table/flash manifest or complete factory package in inspected V1.0.5 directory",
+    "do_not_guess": [
+      "0x0000",
+      "0x8000",
+      "0x10000",
+      "other conventional offsets"
+    ]
+  },
+  "preservation": {
+    "recommended_default": "preserve settings",
+    "global_erase_authorized": false,
+    "guarantee_of_all_nvs_key_preservation": "not established by public guide"
+  },
+  "limits": [
+    "Application-image format does not encode the app partition's absolute flash address.",
+    "No USB bootloader/partition-table/factory bundle supplied in official V1.0.5 directory.",
+    "No actual device flash partition-table dump is available.",
+    "OTA settings-preservation is not guaranteed at individual NVS-key level by public documentation."
+  ]
+}
