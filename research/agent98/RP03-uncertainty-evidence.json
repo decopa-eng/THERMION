@@ -1,0 +1,68 @@
+{
+  "stage": "RP03",
+  "baseline": "e030d3657503d8bb53ec3c56508bda152ba5572b",
+  "source": {
+    "path": "RP03-uncertainty-model.js",
+    "blob": "318fe24dad4222d31c51726290ee295e845b0f89"
+  },
+  "execution": "Actual JavaScript tool isolate execution of the published original study function",
+  "result": {
+    "r": {
+      "pairs": 625,
+      "commonCases": 3125,
+      "unequalCommonDiffChanged": 2400,
+      "unequalCommonOrderChanged": 0,
+      "equalCommonNonzeroBias": 100,
+      "sharedIntervalStrictlyNarrower": 625,
+      "sharedIntervalEqual": 0,
+      "independentNoiseCases": 28125,
+      "noiseOrderOrTieChanged": 990,
+      "maxSharedWidth": 10.502564102564104,
+      "maxIndependentWidth": 21.333333333333336
+    },
+    "m": {
+      "tuples": 16807,
+      "equal": 7,
+      "strict": 16800,
+      "maxGap": 2.992207792207792,
+      "witness": {
+        "seq": [
+          56,
+          56,
+          56,
+          56,
+          8
+        ],
+        "averageConverted": 5.628571428571428,
+        "convertedAverage": 2.6363636363636362
+      }
+    },
+    "assumptions": "Dimensionless invented grid, additive uncertainty only; common shift not an actual reference circuit; f strictly increasing/convex in this domain. Widths are finite-grid envelopes, not continuous uncertainty intervals, physical temperature, calibration or safety thresholds."
+  },
+  "prior": [
+    [
+      "research/adc-calibration-arithmetic.md",
+      "4de720e874d6a7344e456310f0b2d9fbea246d7e"
+    ],
+    [
+      "research/adc-calibration-cross-version.md",
+      "e52f3b435135b6f76f46f515abeb6f5e1ec66"
+    ],
+    [
+      "research/sensor-publication-coherency.md",
+      "3fa4b19057c7ee01e8a9d78af512b93ed13d064a"
+    ],
+    [
+      "research/adc-filter-workload.md",
+      "0a9e197fc4778c9160efd5e342c28d36a6bb242c"
+    ],
+    [
+      "research/agent98/R003-thermal-observability.md",
+      "91b0a54ef9da1180ae1575658a2491e86e2ad9d2"
+    ],
+    [
+      "research/agent02/pin-audit-02.md",
+      "11fc992bf0798b65445a789324f2aee06cbabc7d"
+    ]
+  ]
+}
