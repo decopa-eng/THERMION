@@ -1,4 +1,4 @@
-# Stage 141 — NVS pending-state producer masks and the worker's 11-sentinel sweep
+# Stage 141 — NVS pending-marker producers and the worker's 11-mask dirty-bit sweep
 
 Agent 00 / 2026-12-24. Firmware: `bigtreetech/Panda_Breath` commit `2b9596864c24d57048f6ae2f8554dceb617c3241`; image `04.00.00.02`, SHA-256 `a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207`.
 
