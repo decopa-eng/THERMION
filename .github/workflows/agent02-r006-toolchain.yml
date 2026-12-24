@@ -24,8 +24,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          g++ --version
-          g++ -std=gnu++23 -O2 -Wall -Wextra -Wconversion -Wshadow -Werror -fno-exceptions -fno-rtti -fsanitize=undefined -fno-sanitize-recover=all research/agent02/sdk-r006-contract.cpp -o "$RUNNER_TEMP/thm-r006-host"
+          command -v g++-14
+          g++-14 --version
+          g++-14 -std=gnu++23 -O2 -Wall -Wextra -Wconversion -Wshadow -Werror -fno-exceptions -fno-rtti -fsanitize=undefined -fno-sanitize-recover=all research/agent02/sdk-r006-contract.cpp -o "$RUNNER_TEMP/thm-r006-host"
           "$RUNNER_TEMP/thm-r006-host"
       - name: Pinned Espressif toolchain object only (no firmware image)
         shell: bash
