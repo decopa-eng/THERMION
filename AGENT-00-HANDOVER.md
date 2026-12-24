@@ -22,3 +22,6 @@ Other current research records in main (including Bambu stages) should be preser
 5. Preserve immutable source hashes, evidence anchors, explicit uncertainty and atomic non-force GitHub updates. Verify committed files by reread.
 
 Handover procedure: continue from current HEAD; use owner-approved Ajan 00 identity. No need to repeat earlier research merely to populate a new conversation. No assertion of background work or full completion.
+
+## Stage 18 — Ajan 00
+BLE 04.x service/characteristic table, local RX/TX bounds, GAP lifecycle and host/provisioning task separation documented in research/ble-provisioning-cross-version.md and evidence JSON. Remaining focus: app callback chain, session lifetime/radio shutdown, network telemetry expiry to auto policy and independent requirements consolidation. No live BLE or physical P0 closure. Previous records retained.

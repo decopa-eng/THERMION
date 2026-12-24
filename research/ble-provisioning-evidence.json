@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "git_blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "sdk": {
+    "idf": "v5.3.3",
+    "nimble_submodule": "fc098022e7965ddbabb33cfdf38f1f9235b71538",
+    "headers": [
+      "nimble/host/include/host/ble_gatt.h",
+      "nimble/host/include/host/ble_uuid.h",
+      "nimble/host/include/host/ble_gap.h",
+      "nimble/host/include/host/ble_att.h"
+    ]
+  },
+  "method": "Actual official BIN rereads; direct file-backed RV32 table and UUID pointer decoding; bounded RV32IMC call/branch analysis; pinned SDK submodule header comparison. No live connection or credential extraction.",
+  "gatt": {
+    "service": {
+      "base": "0x3c100ed8",
+      "type": 1,
+      "uuid_type": 16,
+      "uuid": "0xfff0",
+      "uuid_pointer": "0x3c100f00",
+      "includes": null,
+      "characteristic_table": "0x3fc90740",
+      "terminator_all_zero": true
+    },
+    "characteristics": [
+      {
+        "base": "0x3fc90740",
+        "uuid": "0xfff1",
+        "uuid_type": 16,
+        "uuid_pointer": "0x3c100efc",
+        "callback": "0x42022db6",
+        "flags": 528,
+        "flag_names": [
+          "NOTIFY",
+          "READ_ENC"
+        ],
+        "min_key_size": 0,
+        "val_handle_pointer": "0x3fc9def2",
+        "arg": null,
+        "descriptors": null,
+        "cpfd": null
+      },
+      {
+        "base": "0x3fc9075c",
+        "uuid": "0xfff2",
+        "uuid_type": 16,
+        "uuid_pointer": "0x3c100ef8",
+        "callback": "0x42022c9c",
+        "flags": 4108,
+        "flag_names": [
+          "WRITE_NO_RSP",
+          "WRITE",
+          "WRITE_ENC"
+        ],
+        "min_key_size": 0,
+        "val_handle_pointer": "0x3fc9def0",
+        "arg": null,
+        "descriptors": null,
+        "cpfd": null
+      }
+    ],
+    "characteristic_stride": 28,
+    "characteristic_terminator": "0x3fc90778",
+    "characteristic_terminator_all_zero": true,
+    "registration": {
+      "call": "0x42022616",
+      "entry": "0x42022df2",
+      "count_candidate_call": "0x42022e24",
+      "result_check": "0x42022e28",
+      "add_candidate_tail": "0x42022e34",
+      "register_callback_name_reference": "0x42022e5e"
+    }
+  },
+  "rx": {
+    "callback": "0x42022c9c",
+    "stack_frame_bytes": 544,
+    "write_op_check": "0x42022cba",
+    "attribute_handle_check": "0x42022ce0",
+    "connection_handle_check": "0x42022cea",
+    "state_check": "0x42022cf6",
+    "callback_pointer_check": "0x42022d00",
+    "length_load": "0x42022d0a",
+    "length_bound_branch": "0x42022d16",
+    "accepted_length_range": [
+      1,
+      512
+    ],
+    "flatten_capacity": "0x42022d1e",
+    "flatten_call": "0x42022d24",
+    "flatten_result_check": "0x42022d2a",
+    "copied_length_check": "0x42022d30",
+    "indirect_dispatch": "0x42022d42",
+    "errors": {
+      "wrong_operation_or_selected_other_checks": 14,
+      "connection_mismatch": 15,
+      "length_outside_range": 13
+    }
+  },
+  "tx": {
+    "entry": "0x42023006",
+    "input_bound_branch": "0x4202301c",
+    "length_range": [
+      1,
+      256
+    ],
+    "active_handle_check": "0x42023028",
+    "readiness_call": "0x4202302e",
+    "buffer_copy": "0x42023044",
+    "pending_length_store": "0x4202304c",
+    "pending_buffer": "0x3fc99c90",
+    "pending_flag_set": "0x42023066",
+    "readiness_predicate": "0x42022efc",
+    "mtu_payload_helper": "0x42022d46",
+    "mtu_query_candidate_call": "0x42022d62",
+    "mtu_minimum_branch": "0x42022d68",
+    "mtu_minus_three": "0x42022d6c",
+    "send_helper": "0x42022d70",
+    "capacity_check": "0x42022d80",
+    "mbuf_candidate_call": "0x42022d98",
+    "notify_candidate_call": "0x42022dac",
+    "retry_helper": "0x42022f20",
+    "pending_retry_call": "0x42022f48",
+    "pending_clear_on_success": "0x42022f4e"
+  },
+  "gap": {
+    "dispatcher": "0x42022a98",
+    "callback_pointer_site": "0x42022a70",
+    "advertise_candidate_call": "0x42022a7c",
+    "event_paths": [
+      {
+        "event": 0,
+        "name": "CONNECT",
+        "compare": "0x42022abc",
+        "success_call": "0x42022b28",
+        "handler": "0x42022e76"
+      },
+      {
+        "event": 1,
+        "name": "DISCONNECT",
+        "compare": "0x42022ac0",
+        "call": "0x42022baa",
+        "handler": "0x42022eb0"
+      },
+      {
+        "event": 9,
+        "name": "ADV_COMPLETE",
+        "compare": "0x42022aca",
+        "restart_tail": "0x42022b20"
+      },
+      {
+        "event": 10,
+        "name": "ENC_CHANGE",
+        "compare": "0x42022aaa",
+        "success_call": "0x42022ba0",
+        "failure_call": "0x42022b8e",
+        "handler": "0x42022f96"
+      },
+      {
+        "event": 13,
+        "name": "NOTIFY_TX",
+        "compare": "0x42022ae4",
+        "call": "0x42022bb0"
+      },
+      {
+        "event": 14,
+        "name": "SUBSCRIBE",
+        "compare": "0x42022aea",
+        "call": "0x42022aee",
+        "handler": "0x42022fbc"
+      },
+      {
+        "event": 15,
+        "name": "MTU",
+        "compare": "0x42022ada",
+        "call": "0x42022bba",
+        "handler": "0x42022f5a"
+      }
+    ],
+    "connect_handle_store": "0x42022e76",
+    "disconnect_handle_reset": "0x42022eb2",
+    "disconnect_pending_clear": "0x42022edc",
+    "subscription_handle_check": "0x42022fd6",
+    "subscription_flag_store": "0x42022fe4",
+    "encryption_flag_store": "0x42022fa2",
+    "advertising_restart_candidate": "0x4202297e"
+  },
+  "tasks": {
+    "host": {
+      "name": "nimble_host",
+      "name_reference": "0x4202264c",
+      "creation_call": "0x42022658",
+      "stack_argument": 4096,
+      "priority_argument": 5
+    },
+    "provisioning": {
+      "name": "provisioning",
+      "name_reference": "0x4200a186",
+      "creation_call": "0x4200a18e",
+      "stack_argument": 3072,
+      "priority_argument": 4
+    }
+  },
+  "application_refs": [
+    {
+      "name": "cmd",
+      "site": "0x4200967a"
+    },
+    {
+      "name": "get_sn",
+      "site": "0x4200969c"
+    },
+    {
+      "name": "set_host",
+      "site": "0x4200998c"
+    },
+    {
+      "name": "set_wifi",
+      "site": "0x420099f0"
+    },
+    {
+      "name": "hmac",
+      "site": "0x420096d2"
+    },
+    {
+      "name": "timestamp",
+      "site": "0x42009794"
+    }
+  ],
+  "limitations": [
+    "No live GATT discovery, pairing or encrypted transport test.",
+    "SDK layout and flag matching do not establish MITM protection, key lifecycle or application authentication.",
+    "Application command reference scan does not resolve complete indirect BLE-to-application callback chain.",
+    "No complete CFG, transport fragmentation/reassembly proof, delivery guarantee or full queue analysis.",
+    "BLE-to-thermal policy and radio shutdown not established; no P0 closure."
+  ]
+}
