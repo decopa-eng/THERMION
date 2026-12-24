@@ -251,3 +251,5 @@ GNU C++23 · ESP-IDF 6.1.1 · Independent Clean-Room Firmware. Research evidence
 **Post-snapshot extension (Stage 90):** [THM-BLE-012–014](ble-parser-admission.md). Selected application parser and rejection boundary; original archive counts unchanged.
 
 **Post-snapshot extension (Stage 91):** [THM-RES-057A–059A](static-sram-budget-cross-version.md). Six-image static SRAM budget; original archive counts unchanged.
+
+**Post-snapshot extension (Stage 92):** [THM-RES-060A–062A](heap-telemetry-largest-fit.md). Resolves selected largest-fit helper; original archive counts unchanged.

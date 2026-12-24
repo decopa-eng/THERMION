@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "stage": 92,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned primary mixed-width instruction and direct-transfer replay, selected structure offsets and public SDK contract correlation; no execution.",
+  "sdk": {
+    "ref": "v5.3.3",
+    "heap_caps_blob": "bad0e2b88f61e0bb518609dd32031b1086d16882",
+    "multi_heap_blob": "a92b4aa564c57348ebc3031b80ce6175e9543ac3",
+    "header_blob": "20e1ba977e6a2654c6405b4ceab007d711b1ca61",
+    "regions": [
+      "components/heap/heap_caps.c:277-306,367-389",
+      "components/heap/multi_heap.c:375-432",
+      "components/heap/include/multi_heap.h:163-173"
+    ]
+  },
+  "match": {
+    "entry": "0x420019aa",
+    "handle": "0x420019aa",
+    "null_branch": "0x420019ac",
+    "caps_reads": [
+      "0x420019ae",
+      "0x420019b0",
+      "0x420019b4"
+    ],
+    "combine": "0x420019b6",
+    "result": "0x420019be",
+    "null_result": "0x420019c4"
+  },
+  "free": {
+    "entry": "0x420019c8",
+    "head": "0x420019d0",
+    "initial": "0x420019dc",
+    "match_call": "0x420019f2",
+    "match_branch": "0x420019f4",
+    "handle": "0x420019f6",
+    "read_call": "0x420019f8",
+    "read_target": "0x420e860a",
+    "sum": "0x420019fc",
+    "next": "0x420019fe",
+    "loop": "0x42001a00",
+    "null_branch": "0x420e860a",
+    "field_read": "0x420e860c",
+    "null_result": "0x420e8610",
+    "direct_callers": [
+      "0x4200db82",
+      "0x4200dba6",
+      "0x420e5eec"
+    ]
+  },
+  "aggregate": {
+    "entry": "0x42001a02",
+    "size": "0x42001a06",
+    "zero": "0x42001a0a",
+    "clear": "0x42001a18",
+    "head": "0x42001a20",
+    "match_call": "0x42001a36",
+    "match_branch": "0x42001a38",
+    "handle": "0x42001a3a",
+    "info_call": "0x42001a3e",
+    "info_target": "0x420e8614",
+    "max_branch": "0x42001a56",
+    "max_store": "0x42001a5e",
+    "sum_stores": [
+      "0x42001a48",
+      "0x42001a50",
+      "0x42001a64",
+      "0x42001a6c",
+      "0x42001a74",
+      "0x42001a7c"
+    ],
+    "sum_offsets": [
+      0,
+      4,
+      12,
+      16,
+      20,
+      24
+    ],
+    "next": "0x42001a7e",
+    "loop": "0x42001a80",
+    "largest_entry": "0x42001a82",
+    "largest_call": "0x42001a8a",
+    "largest_read": "0x42001a8e",
+    "largest_direct_callers": [
+      "0x403878ea",
+      "0x403878f8"
+    ]
+  },
+  "multi": {
+    "entry": "0x420e8614",
+    "size": "0x420e861c",
+    "clear": "0x420e862e",
+    "null_branch": "0x420e8632",
+    "lock": "0x420e863a",
+    "pool": "0x420e8644",
+    "callback_upper": "0x420e8648",
+    "callback_lower": "0x420e864e",
+    "walk": "0x420e8652",
+    "walk_target": "0x420e86ea",
+    "overhead": "0x420e865c",
+    "allocated_blocks_read": "0x420e8654",
+    "multiply": "0x420e8664",
+    "pool_size_read": "0x420e8660",
+    "allocator_size": "0x420e866e",
+    "free_read": "0x420e8672",
+    "minimum_read": "0x420e8674",
+    "largest_read": "0x420e8676",
+    "allocated_store": "0x420e8686",
+    "minimum_store": "0x420e868a",
+    "free_store": "0x420e868c",
+    "fit_call": "0x420e868e",
+    "fit_target": "0x420e8770",
+    "largest_store": "0x420e8690",
+    "unlock": "0x420e86a4"
+  },
+  "callback": {
+    "entry": "0x420e857c",
+    "used_branch": "0x420e857c",
+    "allocated_read": "0x420e857e",
+    "allocated_store": "0x420e8582",
+    "total_read": "0x420e8584",
+    "total_store": "0x420e858a",
+    "free_read": "0x420e858e",
+    "free_store": "0x420e8592",
+    "largest_read": "0x420e8594",
+    "largest_compare": "0x420e8596",
+    "largest_store": "0x420e859a"
+  },
+  "limits": [
+    "Selected structural match and bounded direct-call inventory; no complete alias/indirect call analysis.",
+    "Aggregate minimum is the sum of per-region historical minima, not a synchronized minimum of the aggregate.",
+    "Largest reported fit is capability-specific and not a guaranteed future allocation; no actual runtime sample, fragmentation or CPU cost.",
+    "No production code, device execution or physical P0 closure."
+  ]
+}
