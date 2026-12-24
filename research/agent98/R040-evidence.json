@@ -1,0 +1,508 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R040",
+  "baseline": "96bc1d633b4838b0a9b45b2f7c00f72757f244cf",
+  "prior": {
+    "path": "R039-evidence.json",
+    "blob": "45bfce0ed95ad1ccf3abced13efade2c5ee70816",
+    "twoArchiveHashesMatch": true
+  },
+  "sdkSources": [
+    {
+      "path": "components/esp_wifi/CMakeLists.txt",
+      "blob": "a0c6f614167afc5515f23bab83238242ef434b54",
+      "lines": "88–124"
+    },
+    {
+      "path": "components/esp_wifi/linker.lf",
+      "blob": "830cdef2de8456696a738a67d461cbde18f99b6c",
+      "lines": "103–166"
+    },
+    {
+      "path": "components/esp_wifi/src/wifi_init.c",
+      "blob": "7209805dbe560af4b456cf41d184c16671e5efff",
+      "lines": "450–490"
+    },
+    {
+      "path": "components/esp_wifi/include/esp_wifi.h",
+      "blob": "d37c9da0e6e1c111f3b564fb677e27defbeea7a7",
+      "lines": "390–430"
+    },
+    {
+      "path": "docs/en/api-guides/performance/size.rst",
+      "blob": "88156f6cbda98a8934279ad167eeed8ecb778098",
+      "lines": "19–32"
+    }
+  ],
+  "sdk": {
+    "run": 51544855701,
+    "job": 159302370972,
+    "head": "42bc9ad3b1d46ed7c07ed495c2dcfe09ac7a50ce",
+    "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "conclusion": "success",
+    "containerDigest": "sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+    "harnessBlob": "1ffbe456233dac157f0a3e696e3a98bb0467c6c5",
+    "harnessSHA256": "b8b11a10857b4cc62235258425472c4b078a99c1665435e2019077a9af5200c3",
+    "workflowBlob": "e2fce6db2009e894720390e88c95883a295ddfef",
+    "normalizedLogCharacters": 17996,
+    "jsonCharacters": 4631,
+    "raw": {
+      "rows": [
+        {
+          "archive": "core",
+          "members": 1,
+          "sha256": "f5b991ebbe5c026fa8bd56732cfba63c6b298b0e3bcfe97235489ae3754ec6c9",
+          "file_bytes": 4108,
+          "definitions": 8,
+          "imports": 4,
+          "classes": {
+            "weak_only": 0,
+            "same_archive_possible": 0,
+            "outside_inventory": 2,
+            "unique_other_archive": 2,
+            "multiple_other_archives": 0
+          }
+        },
+        {
+          "archive": "espnow",
+          "members": 2,
+          "sha256": "5e12275896a7d56ca2cef900ad8a0a8a6dc8a0279c58bf4a7bf55f996620c226",
+          "file_bytes": 68300,
+          "definitions": 48,
+          "imports": 61,
+          "classes": {
+            "weak_only": 0,
+            "same_archive_possible": 21,
+            "outside_inventory": 5,
+            "unique_other_archive": 35,
+            "multiple_other_archives": 0
+          }
+        },
+        {
+          "archive": "mesh",
+          "members": 15,
+          "sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+          "file_bytes": 1004804,
+          "definitions": 596,
+          "imports": 307,
+          "classes": {
+            "weak_only": 0,
+            "same_archive_possible": 192,
+            "outside_inventory": 28,
+            "unique_other_archive": 87,
+            "multiple_other_archives": 0
+          }
+        },
+        {
+          "archive": "net80211",
+          "members": 50,
+          "sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+          "file_bytes": 1287346,
+          "definitions": 1188,
+          "imports": 793,
+          "classes": {
+            "weak_only": 6,
+            "same_archive_possible": 522,
+            "outside_inventory": 78,
+            "unique_other_archive": 187,
+            "multiple_other_archives": 0
+          }
+        },
+        {
+          "archive": "pp",
+          "members": 30,
+          "sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+          "file_bytes": 541180,
+          "definitions": 937,
+          "imports": 517,
+          "classes": {
+            "weak_only": 1,
+            "same_archive_possible": 408,
+            "outside_inventory": 80,
+            "unique_other_archive": 28,
+            "multiple_other_archives": 0
+          }
+        },
+        {
+          "archive": "smartconfig",
+          "members": 8,
+          "sha256": "ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf",
+          "file_bytes": 199862,
+          "definitions": 154,
+          "imports": 97,
+          "classes": {
+            "weak_only": 0,
+            "same_archive_possible": 70,
+            "outside_inventory": 15,
+            "unique_other_archive": 12,
+            "multiple_other_archives": 0
+          }
+        },
+        {
+          "archive": "wapi",
+          "members": 3,
+          "sha256": "75c66b369538c1a2a5e981dd1720ba12645b52f6f5d667108a9900c75dd2c35e",
+          "file_bytes": 46870,
+          "definitions": 25,
+          "imports": 26,
+          "classes": {
+            "weak_only": 0,
+            "same_archive_possible": 9,
+            "outside_inventory": 6,
+            "unique_other_archive": 11,
+            "multiple_other_archives": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "core",
+          "target": "espnow",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "core",
+          "target": "mesh",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "core",
+          "target": "net80211",
+          "unique": 2,
+          "possible": 2
+        },
+        {
+          "source": "core",
+          "target": "pp",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "core",
+          "target": "smartconfig",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "core",
+          "target": "wapi",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "espnow",
+          "target": "core",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "espnow",
+          "target": "mesh",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "espnow",
+          "target": "net80211",
+          "unique": 31,
+          "possible": 31
+        },
+        {
+          "source": "espnow",
+          "target": "pp",
+          "unique": 4,
+          "possible": 4
+        },
+        {
+          "source": "espnow",
+          "target": "smartconfig",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "espnow",
+          "target": "wapi",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "mesh",
+          "target": "core",
+          "unique": 1,
+          "possible": 1
+        },
+        {
+          "source": "mesh",
+          "target": "espnow",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "mesh",
+          "target": "net80211",
+          "unique": 72,
+          "possible": 72
+        },
+        {
+          "source": "mesh",
+          "target": "pp",
+          "unique": 14,
+          "possible": 14
+        },
+        {
+          "source": "mesh",
+          "target": "smartconfig",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "mesh",
+          "target": "wapi",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "net80211",
+          "target": "core",
+          "unique": 6,
+          "possible": 6
+        },
+        {
+          "source": "net80211",
+          "target": "espnow",
+          "unique": 3,
+          "possible": 3
+        },
+        {
+          "source": "net80211",
+          "target": "mesh",
+          "unique": 14,
+          "possible": 14
+        },
+        {
+          "source": "net80211",
+          "target": "pp",
+          "unique": 164,
+          "possible": 164
+        },
+        {
+          "source": "net80211",
+          "target": "smartconfig",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "net80211",
+          "target": "wapi",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "pp",
+          "target": "core",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "pp",
+          "target": "espnow",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "pp",
+          "target": "mesh",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "pp",
+          "target": "net80211",
+          "unique": 28,
+          "possible": 28
+        },
+        {
+          "source": "pp",
+          "target": "smartconfig",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "pp",
+          "target": "wapi",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "smartconfig",
+          "target": "core",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "smartconfig",
+          "target": "espnow",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "smartconfig",
+          "target": "mesh",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "smartconfig",
+          "target": "net80211",
+          "unique": 12,
+          "possible": 12
+        },
+        {
+          "source": "smartconfig",
+          "target": "pp",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "smartconfig",
+          "target": "wapi",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "wapi",
+          "target": "core",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "wapi",
+          "target": "espnow",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "wapi",
+          "target": "mesh",
+          "unique": 0,
+          "possible": 0
+        },
+        {
+          "source": "wapi",
+          "target": "net80211",
+          "unique": 10,
+          "possible": 10
+        },
+        {
+          "source": "wapi",
+          "target": "pp",
+          "unique": 1,
+          "possible": 1
+        },
+        {
+          "source": "wapi",
+          "target": "smartconfig",
+          "unique": 0,
+          "possible": 0
+        }
+      ]
+    }
+  },
+  "derived": {
+    "totals": {
+      "members": 109,
+      "file_bytes": 3152470,
+      "definitions": 2956,
+      "imports": 1805,
+      "weak_only": 7,
+      "same_archive_possible": 1222,
+      "outside_inventory": 214,
+      "unique_other_archive": 362,
+      "multiple_other_archives": 0
+    },
+    "declaredDirectedPairs": 42,
+    "nonzeroUniqueCandidateEdges": 14,
+    "closure": {
+      "core": [
+        "core",
+        "espnow",
+        "mesh",
+        "net80211",
+        "pp"
+      ],
+      "espnow": [
+        "core",
+        "espnow",
+        "mesh",
+        "net80211",
+        "pp"
+      ],
+      "mesh": [
+        "core",
+        "espnow",
+        "mesh",
+        "net80211",
+        "pp"
+      ],
+      "net80211": [
+        "core",
+        "espnow",
+        "mesh",
+        "net80211",
+        "pp"
+      ],
+      "pp": [
+        "core",
+        "espnow",
+        "mesh",
+        "net80211",
+        "pp"
+      ],
+      "smartconfig": [
+        "core",
+        "espnow",
+        "mesh",
+        "net80211",
+        "pp",
+        "smartconfig"
+      ],
+      "wapi": [
+        "core",
+        "espnow",
+        "mesh",
+        "net80211",
+        "pp",
+        "wapi"
+      ]
+    },
+    "stronglyConnectedGroups": [
+      [
+        "core",
+        "espnow",
+        "mesh",
+        "net80211",
+        "pp"
+      ],
+      [
+        "smartconfig"
+      ],
+      [
+        "wapi"
+      ]
+    ]
+  },
+  "host": {
+    "path": "R040-host-evidence.json",
+    "blob": "04ba137984517c9a1f692c7e336f445f4d775653"
+  },
+  "limits": [
+    "Distinct symbol names per archive, summed counts include duplicates across archives. GLOBAL/WEAK/UNIQUE bindings only; definitions include weak/absolute/common and do not imply viable link resolution.",
+    "Unique means one other archive in the seven-archive inventory, not a unique definition in the complete SDK, not a retained relocation or required extracted member.",
+    "Same archive possible does not establish internal resolution. Outside inventory does not imply unresolved final link.",
+    "Graph aggregates potential imports from all members, even discarded/unselected ones; SCC and closure are not final dependencies or runtime calls.",
+    "No actual SDK linking, removal of libraries, target execution, product size or CPU/heap/RF measurement. Host fixture is separate. No OEM decoding, production changes or physical acceptance."
+  ]
+}
