@@ -39,6 +39,8 @@ At `0x4200db9a`, the firmware makes a direct RISC-V `jal` to `0x42016f24`. The c
 | `a4` (`x14`) | `1` | QoS argument |
 | `a5` (`x15`) | `0` | Retain argument |
 
+Immediately before the call, the worker context dereference at `0x4200db86` loads `a0` from `[s0]` (`c.lw a0, 0(s0)`). This resolves the earlier uncertainty about whether `a0` was a pointer-to-context: the API receives the client-handle value stored in the worker's slot. The selected logical client profile (cloud vs. Bambu) is still not identified.
+
 The target function entry at `0x42016f24` preserves the six incoming ABI arguments in distinct callee-saved registers: `a0→s0`, `a1→s2`, `a3→s1`, `a2→s3`, `a4→s4`, and `a5→s5`. This is consistent with the exact six-parameter declaration in the pinned ESP-MQTT header:
 
 ```c
@@ -52,7 +54,7 @@ int esp_mqtt_client_publish(
 );
 ```
 
-The same pinned implementation contains the corresponding `esp_mqtt_client_publish` entry and documents/implements immediate publish handling, outbox admission for QoS>0, disconnected-state handling and a return value. The combination of (1) a direct call, (2) the exact six-argument ABI, (3) the callee's six-argument capture pattern and (4) the exact API prototype makes `0x42016f24` a strong static identification of the ESP-MQTT publish entry. The binary does not retain a symbol table or link map, and the vendor SDK's complete equivalence to the public v5.3.3 tree is not proven; retain that provenance qualification.
+The callee's internal path further matches the pinned implementation: it delegates to the internal publish helper with `store=false` (the public `publish` path, not the distinct enqueue API), and the binary's conditional zero/negative-length path resolves to the ESP32-C3 ROM `strlen` address `0x40000374`. After the queue consumer's publish path, its staging-buffer compaction call resolves to ROM `memmove` at `0x4000035c`. The exact ESP-IDF v5.3.3 tree points its `components/mqtt/esp-mqtt` submodule to the same pinned ESP-MQTT commit. The pinned source contains `mqtt_client_enqueue_publish(..., false)`, `esp_mqtt_write`, the QoS outbox `TRANSMITTED` state/timestamp path, and the `MQTT_EVENT_PUBLISHED` event definition. These are SDK source contracts; they do not prove runtime event registration or a delivered packet. The combination of (1) a direct call, (2) the exact six-argument ABI, (3) the callee's six-argument capture pattern and (4) the exact API prototype makes `0x42016f24` a strong static identification of the ESP-MQTT publish entry. The binary does not retain a symbol table or link map, and the vendor SDK's complete equivalence to the public v5.3.3 tree is not proven; retain that provenance qualification.
 
 **OTA-specific result:** together with Stage 131's route selection, OTA status is not merely enqueued for an abstract outbound channel: its queue record is consumed through the `up/ack` topic-selection branch and reaches the direct publish-API call with QoS argument 1 and retain argument 0.
 
@@ -66,7 +68,7 @@ The application queue's four-record/6144-byte/2048-byte constraints remain Stage
 
 ## 4. Reproducibility and evidence
 
-The new verifier decodes the pinned image's RISC-V instructions and checks the queue-field loads, channel-to-topic address selection, direct call target, six caller arguments, callee argument capture and the pinned ESP-MQTT declaration/implementation marker. The CI workflow fetches immutable source commits and runs these static checks. No device execution, packet capture or physical test is claimed.
+The canonical verifier (`tools/verify_agent00_ota_mqtt_publish.py`) decodes the pinned image's RISC-V instructions and checks worker-context/client-handle loading, OTA queue fields, channel-3 up/ack selection, all six caller and callee ABI registers, the internal publish helper/store flag, ROM `strlen`/`memmove` bindings, the ESP-IDF submodule pointer, and the pinned ESP-MQTT source contracts. Standard GitHub-hosted Linux CI run [51621981483](https://github.com/decopa-eng/THERMION/actions/runs/51621981483) passed all seven check groups (31 assertions/checks in aggregate). No device execution, packet capture or physical test is claimed.
 
 ## 5. Next discriminator
 
