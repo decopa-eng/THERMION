@@ -1,0 +1,511 @@
+{
+  "schema": 1,
+  "stage": "R042",
+  "date": "2026-12-24",
+  "baseline": "f255bee50aa6f23d62992bd484aae9d805e85ee5",
+  "prior": {
+    "path": "R041-evidence.json",
+    "blob": "de32b273e525f55308b03dc32d891eea80a4815e",
+    "sourceBlobs": [
+      {
+        "path": "R041-fifo.hpp",
+        "blob": "0315c6f310a5ef1b32e8f76d95c24f4b3a5c325e"
+      },
+      {
+        "path": "R041-host.cpp",
+        "blob": "da2b99560bc54b13532495af4e93bcfafdf70642"
+      },
+      {
+        "path": "R041-target.cpp",
+        "blob": "c799bbf762d2d733d8175f5e8d91f9284d0b6ad9"
+      }
+    ],
+    "localRetainedHostBinaryHashMatches": 4,
+    "localRetainedHostStdoutMatches": 4,
+    "localRetainedTargetHashMatches": 2,
+    "hostExecutionRepeated": false
+  },
+  "generic": {
+    "path": "R042-generic-stack-evidence.json",
+    "blob": "72c0e4e728de7591e299d6fac25920007c46731d"
+  },
+  "sdkSources": [
+    {
+      "path": "docs/en/api-guides/performance/ram-usage.rst",
+      "blob": "142ccdf864971c51004323ebddab3032b0a5db3a",
+      "lines": "51–108"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/task.h",
+      "blob": "a52179fccd3abb2515e13a7e5e153239a7d1a181",
+      "lines": "1490–1535"
+    },
+    {
+      "path": "docs/en/api-reference/system/freertos_idf.rst",
+      "blob": "b8231bb07725c8d391c0a8e5673144bc03655991",
+      "lines": "92"
+    }
+  ],
+  "sdk": {
+    "run": 51547023734,
+    "job": 159309578496,
+    "head": "3a879d501d5f3c2e97cf25071ad97655c60486de",
+    "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "containerDigest": "sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+    "conclusion": "success",
+    "harnessBlob": "9c414283fb11dc1fc3d4542523da2f76718dc0a5",
+    "harnessSHA256": "e2c8513c3edebd8217148d8d9ffbccecac089e94dd755f8837e9fefbefb5da10",
+    "workflowBlob": "8c319187ec6ad96f846cce22bac9baa480b9c272",
+    "normalizedLogCharacters": 113284,
+    "jsonCharacters": 66966,
+    "compiler": "COMPILER=riscv32-esp-elf-g++ (crosstool-NG esp-15.2.0_20251204) 15.2.0",
+    "generatedCommand": "GENERATED_COMMAND=/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-g++ -DESP_PLATFORM -DESP_PSA_ITS_AVAILABLE -DIDF_VER=\\\"v6.1.1\\\" -DMBEDTLS_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\" -DMBEDTLS_MAJOR_VERSION=4 -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -DTF_PSA_CRYPTO_USER_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\" -DUNITY_INCLUDE_CONFIG_H -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -D__STDC_WANT_LIB_EXT1__=0 -I/project/build/config -I/project/main -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/esp_hal_gpspi/include -I/opt/esp/idf/components/esp_hal_gpspi/esp32c3/include -I/opt/esp/idf/components/esp_hal_clock/include -I/opt/esp/idf/components/esp_hal_clock/esp32c3/include -I/opt/esp/idf/components/esp_hal_mspi/include -I/opt/esp/idf/components/esp_hal_mspi/esp32c3/include -I/opt/esp/idf/components/esp_blockdev/include -I/opt/esp/idf/components/esp_hal_security/esp32c3/include -I/opt/esp/idf/components/esp_hal_security/include -I/opt/esp/idf/components/esp_app_format/include -I/opt/esp/idf/components/esp_bootloader_format/include -I/opt/esp/idf/components/app_update/include -I/opt/esp/idf/components/bootloader_support/include -I/opt/esp/idf/components/bootloader_support/bootloader_flash/include -I/opt/esp/idf/components/esp_partition/include -I/opt/esp/idf/components/efuse/include -I/opt/esp/idf/components/efuse/esp32c3/include -I/opt/esp/idf/components/esp_security/include -I/opt/esp/idf/components/esp_driver_gpio/include -I/opt/esp/idf/components/esp_pm/include -I/opt/esp/idf/components/esp_mm/include -I/opt/esp/idf/components/esp_driver_dma/include -I/opt/esp/idf/components/mbedtls/port/include -I/opt/esp/idf/components/mbedtls/mbedtls/include -I/opt/esp/idf/components/mbedtls/mbedtls/library -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/core -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/extras -I/opt/esp/idf/components/mbedtls/esp_crt_bundle/include -I/opt/esp/idf/components/mbedtls/port/psa_driver/include -I/opt/esp/idf/components/mbedtls/port/psa_crypto_storage/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/include -I/project/build/esp-idf/mbedtls/mbedtls/tf-psa-crypto/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/everest/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/p256-m/p256-m -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/pqcp/include -I/opt/esp/idf/components/esp_hal_timg/include -I/opt/esp/idf/components/esp_hal_timg/esp32c3/include -I/opt/esp/idf/components/esp_hal_wdt/include -I/opt/esp/idf/components/esp_hal_wdt/esp32c3/include -I/opt/esp/idf/components/esp_hal_rtc_timer/include -I/opt/esp/idf/components/esp_hal_rtc_timer/esp32c3/include -I/opt/esp/idf/components/spi_flash/include -I/opt/esp/idf/components/esp_usb_cdc_rom_console/include -I/opt/esp/idf/components/esp_hal_systimer/include -I/opt/esp/idf/components/esp_hal_systimer/esp32c3/include -I/opt/esp/idf/components/esp_hal_touch_sens/include -I/opt/esp/idf/components/pthread/include -I/opt/esp/idf/components/esp_timer/include -I/opt/esp/idf/components/esp_ringbuf/include -I/opt/esp/idf/components/esp_psram/include -I/opt/esp/idf/components/esp_psram/device/include -I/opt/esp/idf/components/esp_driver_uart/include -I/opt/esp/idf/components/vfs/include -I/opt/esp/idf/components/esp_driver_gptimer/include -I/opt/esp/idf/components/app_trace/include -I/opt/esp/idf/components/esp_event/include -I/opt/esp/idf/components/nvs_sec_provider/include -I/opt/esp/idf/components/nvs_flash/include -I/opt/esp/idf/components/esp_phy/include -I/opt/esp/idf/components/esp_phy/esp32c3/include -I/opt/esp/idf/components/esp_driver_usb_serial_jtag/include -I/opt/esp/idf/components/esp_netif/include -I/opt/esp/idf/components/wpa_supplicant/include -I/opt/esp/idf/components/wpa_supplicant/port/include -I/opt/esp/idf/components/wpa_supplicant/esp_supplicant/include -I/opt/esp/idf/components/esp_coex/include -I/opt/esp/idf/components/esp_wifi/include -I/opt/esp/idf/components/esp_wifi/include/local -I/opt/esp/idf/components/esp_wifi/wifi_apps/include -I/opt/esp/idf/components/esp_wifi/wifi_apps/nan_app/include -I/opt/esp/idf/components/esp_wifi/remote/include -I/opt/esp/idf/components/esp_driver_spi/include -I/opt/esp/idf/components/esp_gdbstub/include -I/opt/esp/idf/components/unity/include -I/opt/esp/idf/components/unity/unity/src -I/opt/esp/idf/components/cmock/CMock/src -I/opt/esp/idf/components/console -I/opt/esp/idf/components/esp_hal_i2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_i2c/include -I/opt/esp/idf/components/esp_hal_twai/include -I/opt/esp/idf/components/esp_hal_twai/esp32c3/include -I/opt/esp/idf/components/driver/i2c/include -I/opt/esp/idf/components/driver/touch_sensor/include -I/opt/esp/idf/components/driver/twai/include -I/opt/esp/idf/components/http_parser -I/opt/esp/idf/components/esp-tls -I/opt/esp/idf/components/esp-tls/esp-tls-crypto -I/opt/esp/idf/components/esp_adc/include -I/opt/esp/idf/components/esp_adc/interface -I/opt/esp/idf/components/esp_adc/esp32c3/include -I/opt/esp/idf/components/esp_hal_asrc/include -I/opt/esp/idf/components/esp_asrc_adapter/include -I/opt/esp/idf/components/esp_blockdev_util/include -I/opt/esp/idf/components/esp_hal_ana_cmpr/include -I/opt/esp/idf/components/esp_driver_ana_cmpr/include -I/opt/esp/idf/components/esp_driver_bitscrambler/include -I/opt/esp/idf/components/esp_hal_cam/include -I/opt/esp/idf/components/esp_driver_isp/include -I/opt/esp/idf/components/esp_driver_cam/include -I/opt/esp/idf/components/esp_driver_cam/interface -I/opt/esp/idf/components/esp_hal_cordic/include -I/opt/esp/idf/components/esp_driver_cordic/include -I/opt/esp/idf/components/esp_driver_dac/include -I/opt/esp/idf/components/esp_driver_i2c/include -I/opt/esp/idf/components/esp_hal_i2s/include -I/opt/esp/idf/components/esp_hal_i2s/esp32c3/include -I/opt/esp/idf/components/esp_driver_i2s/include -I/opt/esp/idf/components/esp_hal_i3c/include -I/opt/esp/idf/components/esp_driver_i3c/include -I/opt/esp/idf/components/esp_hal_jpeg/include -I/opt/esp/idf/components/esp_driver_jpeg/include -I/opt/esp/idf/components/esp_hal_ledc/include -I/opt/esp/idf/components/esp_hal_ledc/esp32c3/include -I/opt/esp/idf/components/esp_driver_ledc/include -I/opt/esp/idf/components/esp_hal_mcpwm/include -I/opt/esp/idf/components/esp_driver_mcpwm/include -I/opt/esp/idf/components/esp_hal_parlio/include -I/opt/esp/idf/components/esp_driver_parlio/include -I/opt/esp/idf/components/esp_hal_pcnt/include -I/opt/esp/idf/components/esp_driver_pcnt/include -I/opt/esp/idf/components/esp_hal_ppa/include -I/opt/esp/idf/components/esp_driver_ppa/include -I/opt/esp/idf/components/esp_hal_rmt/include -I/opt/esp/idf/components/esp_hal_rmt/esp32c3/include -I/opt/esp/idf/components/esp_driver_rmt/include -I/opt/esp/idf/components/esp_hal_sd/include -I/opt/esp/idf/components/sdmmc/include -I/opt/esp/idf/components/esp_driver_sd_intf/include -I/opt/esp/idf/components/esp_driver_sdio/include -I/opt/esp/idf/components/esp_driver_sdm/include -I/opt/esp/idf/components/esp_driver_sdmmc/include -I/opt/esp/idf/components/esp_driver_sdmmc/legacy/include -I/opt/esp/idf/components/esp_driver_sdspi/include -I/opt/esp/idf/components/esp_driver_tsens/include -I/opt/esp/idf/components/esp_driver_twai/include -I/opt/esp/idf/components/esp_hal_emac/include -I/opt/esp/idf/components/esp_eth/include -I/opt/esp/idf/components/esp_hal_ieee802154/include -I/opt/esp/idf/components/esp_hal_lcd/include -I/opt/esp/idf/components/esp_hid/include -I/opt/esp/idf/components/tcp_transport/include -I/opt/esp/idf/components/esp_http_client/include -I/opt/esp/idf/components/esp_http_server/include -I/opt/esp/idf/components/esp_https_ota/include -I/opt/esp/idf/components/esp_https_server/include -I/opt/esp/idf/components/esp_lcd/include -I/opt/esp/idf/components/esp_lcd/interface -I/opt/esp/idf/components/protobuf-c/protobuf-c -I/opt/esp/idf/components/protocomm/include/common -I/opt/esp/idf/components/protocomm/include/security -I/opt/esp/idf/components/protocomm/include/transports -I/opt/esp/idf/components/protocomm/include/crypto/srp6a -I/opt/esp/idf/components/protocomm/proto-c -I/opt/esp/idf/components/esp_local_ctrl/include -I/opt/esp/idf/components/esp_trace/include -I/opt/esp/idf/components/wear_levelling/include -I/opt/esp/idf/components/fatfs/diskio -I/opt/esp/idf/components/fatfs/src -I/opt/esp/idf/components/fatfs/vfs -I/opt/esp/idf/components/ieee802154/include -I/opt/esp/idf/components/rt/include -I/opt/esp/idf/components/spiffs/include @\"/project/build/toolchain/cxxflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu++26 -fno-exceptions -fuse-cxa-atexit -std=gnu++23 -o esp-idf/main/CMakeFiles/__idf_main.dir/probe.cpp.obj -c /project/main/probe.cpp",
+    "responseFilesNotExpanded": true,
+    "rawRows": [
+      {
+        "mode": "base",
+        "sha256": "e3b11cd697e43e4a20fc4b4a0d3afbaccd70e84c6fdbd9e215016bcf7c7f669e",
+        "stack_sha256": "627f0658fdc4c34cdbcf717970ee285e01e01f33bd548d9f70d2998eeee71e9b",
+        "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          40004 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         42\n  Section header string table index: 41\n",
+        "sections": "There are 42 section headers, starting at offset 0x9c44:\n\nSection Headers:\n  [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al\n  [ 0]                   NULL            00000000 000000 000000 00      0   0  0\n  [ 1] .group            GROUP           00000000 000034 00000c 04     39 603  4\n  [ 2] .text             PROGBITS        00000000 000040 000000 00  AX  0   0  2\n  [ 3] .data             PROGBITS        00000000 000040 000000 00  WA  0   0  1\n  [ 4] .bss              NOBITS          00000000 000040 000000 00  WA  0   0  1\n  [ 5] .text._Z10copy_bytesPhPKhjR5Stats PROGBITS        00000000 000040 00002a 00 AXG  0   0  2\n  [ 6] .rela.text._Z10copy_bytesPhPKhjR5Stats RELA            00000000 0061a0 000024 0c  IG 39   5  4\n  [ 7] .text.fixed_push  PROGBITS        00000000 00006a 000076 00  AX  0   0  2\n  [ 8] .rela.text.fixed_push RELA            00000000 0061c4 000060 0c   I 39   7  4\n  [ 9] .text.fixed_pop   PROGBITS        00000000 0000e0 000058 00  AX  0   0  2\n  [10] .rela.text.fixed_pop RELA            00000000 006224 000054 0c   I 39   9  4\n  [11] .text.arena1024_push PROGBITS        00000000 000138 0000c4 00  AX  0   0  2\n  [12] .rela.text.arena1024_push RELA            00000000 006278 000090 0c   I 39  11  4\n  [13] .text.arena1024_pop PROGBITS        00000000 0001fc 00009e 00  AX  0   0  2\n  [14] .rela.text.arena1024_pop RELA            00000000 006308 000078 0c   I 39  13  4\n  [15] .text.arena384_push PROGBITS        00000000 00029a 0000c8 00  AX  0   0  2\n  [16] .rela.text.arena384_push RELA            00000000 006380 000090 0c   I 39  15  4\n  [17] .text.arena384_pop PROGBITS        00000000 000362 0000a2 00  AX  0   0  2\n  [18] .rela.text.arena384_pop RELA            00000000 006410 000078 0c   I 39  17  4\n  [19] .bss.arena384_queue NOBITS          00000000 000404 000192 00  WA  0   0  4\n  [20] .bss.arena1024_queue NOBITS          00000000 000404 000412 00  WA  0   0  4\n  [21] .bss.fixed_queue  NOBITS          00000000 000404 00040c 00  WA  0   0  4\n  [22] .debug_info       PROGBITS        00000000 000404 000ba7 00      0   0  1\n  [23] .rela.debug_info  RELA            00000000 006488 000af8 0c   I 39  22  4\n  [24] .debug_abbrev     PROGBITS        00000000 000fab 000265 00      0   0  1\n  [25] .debug_loc        PROGBITS        00000000 001210 000b0d 00      0   0  1\n  [26] .rela.debug_loc   RELA            00000000 006f80 000f30 0c   I 39  25  4\n  [27] .debug_aranges    PROGBITS        00000000 001d1d 000050 00      0   0  1\n  [28] .rela.debug_aranges RELA            00000000 007eb0 000108 0c   I 39  27  4\n  [29] .debug_ranges     PROGBITS        00000000 001d6d 000148 00      0   0  1\n  [30] .rela.debug_ranges RELA            00000000 007fb8 000318 0c   I 39  29  4\n  [31] .debug_line       PROGBITS        00000000 001eb5 00078b 00      0   0  1\n  [32] .rela.debug_line  RELA            00000000 0082d0 0014b8 0c   I 39  31  4\n  [33] .debug_str        PROGBITS        00000000 002640 00040a 01  MS  0   0  1\n  [34] .comment          PROGBITS        00000000 002a4a 000030 01  MS  0   0  1\n  [35] .note.GNU-stack   PROGBITS        00000000 002a7a 000000 00      0   0  1\n  [36] .debug_frame      PROGBITS        00000000 002a7c 000124 00      0   0  4\n  [37] .rela.debug_frame RELA            00000000 009788 0002e8 0c   I 39  36  4\n  [38] .riscv.attributes RISCV_ATTRIBUTES 00000000 002ba0 00004d 00      0   0  1\n  [39] .symtab           SYMTAB          00000000 002bf0 002660 10     40 603  4\n  [40] .strtab           STRTAB          00000000 005250 000f50 00      0   0  1\n  [41] .shstrtab         STRTAB          00000000 009a70 0001d2 00      0   0  1\nKey to Flags:\n  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),\n  L (link order), O (extra OS processing required), G (group), T (TLS),\n  C (compressed), x (unknown), o (OS specific), E (exclude),\n  D (mbind), p (processor specific)\n",
+        "symbols": [
+          {
+            "name": "_Z10copy_bytesPhPKhjR5Stats",
+            "bytes": 42,
+            "type": "FUNC",
+            "bind": "WEAK",
+            "section": 5
+          },
+          {
+            "name": "fixed_push",
+            "bytes": 118,
+            "type": "FUNC",
+            "bind": "GLOBAL",
+            "section": 7
+          },
+          {
+            "name": "fixed_queue",
+            "bytes": 1036,
+            "type": "OBJECT",
+            "bind": "GLOBAL",
+            "section": 21
+          },
+          {
+            "name": "fixed_pop",
+            "bytes": 88,
+            "type": "FUNC",
+            "bind": "GLOBAL",
+            "section": 9
+          },
+          {
+            "name": "arena1024_push",
+            "bytes": 196,
+            "type": "FUNC",
+            "bind": "GLOBAL",
+            "section": 11
+          },
+          {
+            "name": "arena1024_queue",
+            "bytes": 1042,
+            "type": "OBJECT",
+            "bind": "GLOBAL",
+            "section": 20
+          },
+          {
+            "name": "arena1024_pop",
+            "bytes": 158,
+            "type": "FUNC",
+            "bind": "GLOBAL",
+            "section": 13
+          },
+          {
+            "name": "arena384_push",
+            "bytes": 200,
+            "type": "FUNC",
+            "bind": "GLOBAL",
+            "section": 15
+          },
+          {
+            "name": "arena384_queue",
+            "bytes": 402,
+            "type": "OBJECT",
+            "bind": "GLOBAL",
+            "section": 19
+          },
+          {
+            "name": "arena384_pop",
+            "bytes": 162,
+            "type": "FUNC",
+            "bind": "GLOBAL",
+            "section": 17
+          }
+        ],
+        "stack": [
+          {
+            "name": "/project/main/R041-fifo.hpp:6:13:void copy_bytes(u8*, const u8*, u32, Stats&)",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "name": "/project/main/probe.cpp:5:1:bool fixed_push(const u8*, u16, Stats*)",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "name": "/project/main/probe.cpp:5:1:u16 fixed_pop(u8*, Stats*)",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "name": "/project/main/probe.cpp:6:1:bool arena1024_push(const u8*, u16, Stats*)",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "name": "/project/main/probe.cpp:6:1:u16 arena1024_pop(u8*, Stats*)",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "name": "/project/main/probe.cpp:7:1:bool arena384_push(const u8*, u16, Stats*)",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "name": "/project/main/probe.cpp:7:1:u16 arena384_pop(u8*, Stats*)",
+            "bytes": 32,
+            "kind": "static"
+          }
+        ],
+        "undefined": "         U memcpy\n",
+        "disassembly": "\n/project/research-output/base.o:     file format elf32-littleriscv\n\n\nDisassembly of section .text._Z10copy_bytesPhPKhjR5Stats:\n\n00000000 <_Z10copy_bytesPhPKhjR5Stats>:\n   0:\tc605                \tbeqz\ta2,28 <.L7>\n\t\t\t0: R_RISCV_RVC_BRANCH\t.L7\n\n00000002 <.LM3>:\n   2:\t1101                \taddi\tsp,sp,-32\n   4:\tce06                \tsw\tra,28(sp)\n   6:\tc636                \tsw\ta3,12(sp)\n   8:\tc432                \tsw\ta2,8(sp)\n\n0000000a <.LBB4>:\n   a:\t00000097          \tauipc\tra,0x0\n\t\t\ta: R_RISCV_CALL_PLT\tmemcpy\n\t\t\ta: R_RISCV_RELAX\t*ABS*\n   e:\t000080e7          \tjalr\tra # a <.LBB4>\n\n00000012 <.LM7>:\n  12:\t46b2                \tlw\ta3,12(sp)\n\n00000014 <.LM8>:\n  14:\t47a2                \tlw\ta5,8(sp)\n\n00000016 <.LBE4>:\n  16:\t40f2                \tlw\tra,28(sp)\n\n00000018 <.LBB7>:\n  18:\t4298                \tlw\ta4,0(a3)\n  1a:\t0705                \taddi\ta4,a4,1\n  1c:\tc298                \tsw\ta4,0(a3)\n\n0000001e <.LM11>:\n  1e:\t42d8                \tlw\ta4,4(a3)\n  20:\t97ba                \tadd\ta5,a5,a4\n  22:\tc2dc                \tsw\ta5,4(a3)\n\n00000024 <.LBE7>:\n  24:\t6105                \taddi\tsp,sp,32\n\n00000026 <.LM15>:\n  26:\t8082                \tret\n\n00000028 <.L7>:\n  28:\t8082                \tret\n\nDisassembly of section .text.fixed_push:\n\n00000000 <fixed_push>:\n   0:\tfff58793          \taddi\ta5,a1,-1\n\n00000004 <.LM22>:\n   4:\t07c2                \tslli\ta5,a5,0x10\n   6:\t83c1                \tsrli\ta5,a5,0x10\n   8:\t0ff00713          \tli\ta4,255\n   c:\t06f76263          \tbltu\ta4,a5,70 <.L12>\n\t\t\tc: R_RISCV_BRANCH\t.L12\n\n00000010 <.LBE10>:\n  10:\t1101                \taddi\tsp,sp,-32\n  12:\tca26                \tsw\ts1,20(sp)\n\n00000014 <.LBB16>:\n  14:\t000004b7          \tlui\ts1,0x0\n\t\t\t14: R_RISCV_HI20\tfixed_queue\n\t\t\t14: R_RISCV_RELAX\t*ABS*\n  18:\t00048493          \tmv\ts1,s1\n\t\t\t18: R_RISCV_LO12_I\tfixed_queue\n\t\t\t18: R_RISCV_RELAX\t*ABS*\n\n0000001c <.LBE16>:\n  1c:\tcc22                \tsw\ts0,24(sp)\n\n0000001e <.LBB17>:\n  1e:\t40a4d403          \tlhu\ts0,1034(s1) # 40a <.LASF14+0x5>\n\n00000022 <.LBE17>:\n  22:\tce06                \tsw\tra,28(sp)\n\n00000024 <.LBB18>:\n  24:\t4711                \tli\ta4,4\n\n00000026 <.LM29>:\n  26:\t4781                \tli\ta5,0\n\n00000028 <.LM30>:\n  28:\t02e40e63          \tbeq\ts0,a4,64 <.L11>\n\t\t\t28: R_RISCV_BRANCH\t.L11\n\n0000002c <.LM31>:\n  2c:\t4084d783          \tlhu\ta5,1032(s1)\n  30:\t86b2                \tmv\ta3,a2\n  32:\t862e                \tmv\ta2,a1\n\n00000034 <.LM32>:\n  34:\t943e                \tadd\ts0,s0,a5\n\n00000036 <.LM33>:\n  36:\t880d                \tandi\ts0,s0,3\n  38:\t85aa                \tmv\ta1,a0\n\n0000003a <.LM34>:\n  3a:\t00841513          \tslli\ta0,s0,0x8\n\n0000003e <.LM37>:\n  3e:\t9526                \tadd\ta0,a0,s1\n  40:\tc632                \tsw\ta2,12(sp)\n  42:\t00000097          \tauipc\tra,0x0\n\t\t\t42: R_RISCV_CALL_PLT\t_Z10copy_bytesPhPKhjR5Stats\n\t\t\t42: R_RISCV_RELAX\t*ABS*\n  46:\t000080e7          \tjalr\tra # 42 <.LM37+0x4>\n\n0000004a <.LM38>:\n  4a:\t40a4d783          \tlhu\ta5,1034(s1)\n\n0000004e <.LM40>:\n  4e:\t4632                \tlw\ta2,12(sp)\n  50:\t20040413          \taddi\ts0,s0,512\n\n00000054 <.LM41>:\n  54:\t0406                \tslli\ts0,s0,0x1\n\n00000056 <.LM42>:\n  56:\t0785                \taddi\ta5,a5,1\n\n00000058 <.LM43>:\n  58:\t9426                \tadd\ts0,s0,s1\n\n0000005a <.LM44>:\n  5a:\t40f49523          \tsh\ta5,1034(s1)\n\n0000005e <.LM45>:\n  5e:\t00c41023          \tsh\ta2,0(s0)\n\n00000062 <.LM46>:\n  62:\t4785                \tli\ta5,1\n\n00000064 <.L11>:\n  64:\t40f2                \tlw\tra,28(sp)\n  66:\t4462                \tlw\ts0,24(sp)\n  68:\t44d2                \tlw\ts1,20(sp)\n  6a:\t853e                \tmv\ta0,a5\n  6c:\t6105                \taddi\tsp,sp,32\n  6e:\t8082                \tret\n\n00000070 <.L12>:\n  70:\t4781                \tli\ta5,0\n\n00000072 <.LBE19>:\n  72:\t853e                \tmv\ta0,a5\n\n00000074 <.LM54>:\n  74:\t8082                \tret\n\nDisassembly of section .text.fixed_pop:\n\n00000000 <fixed_pop>:\n   0:\t1101                \taddi\tsp,sp,-32\n   2:\tcc22                \tsw\ts0,24(sp)\n\n00000004 <.LBB31>:\n   4:\t00000437          \tlui\ts0,0x0\n\t\t\t4: R_RISCV_HI20\tfixed_queue\n\t\t\t4: R_RISCV_RELAX\t*ABS*\n   8:\t00040413          \tmv\ts0,s0\n\t\t\t8: R_RISCV_LO12_I\tfixed_queue\n\t\t\t8: R_RISCV_RELAX\t*ABS*\n   c:\t40a45603          \tlhu\ta2,1034(s0) # 40a <.LASF14+0x5>\n\n00000010 <.LBE31>:\n  10:\tce06                \tsw\tra,28(sp)\n\n00000012 <.LBB32>:\n  12:\tce15                \tbeqz\ta2,4e <.L19>\n\t\t\t12: R_RISCV_RVC_BRANCH\t.L19\n\n00000014 <.LBB26>:\n  14:\t40845703          \tlhu\ta4,1032(s0)\n  18:\t86ae                \tmv\ta3,a1\n\n0000001a <.LBI26>:\n  1a:\t20070793          \taddi\ta5,a4,512\n  1e:\t0786                \tslli\ta5,a5,0x1\n  20:\t97a2                \tadd\ta5,a5,s0\n  22:\t0007d603          \tlhu\ta2,0(a5)\n\n00000026 <.LM68>:\n  26:\t0722                \tslli\ta4,a4,0x8\n\n00000028 <.LM70>:\n  28:\t00e405b3          \tadd\ta1,s0,a4\n\n0000002c <.LM71>:\n  2c:\tc632                \tsw\ta2,12(sp)\n  2e:\t00000097          \tauipc\tra,0x0\n\t\t\t2e: R_RISCV_CALL_PLT\t_Z10copy_bytesPhPKhjR5Stats\n\t\t\t2e: R_RISCV_RELAX\t*ABS*\n  32:\t000080e7          \tjalr\tra # 2e <.LM71+0x2>\n\n00000036 <.LM72>:\n  36:\t40845783          \tlhu\ta5,1032(s0)\n\n0000003a <.LM74>:\n  3a:\t4632                \tlw\ta2,12(sp)\n\n0000003c <.LM75>:\n  3c:\t0785                \taddi\ta5,a5,1\n\n0000003e <.LM76>:\n  3e:\t8b8d                \tandi\ta5,a5,3\n\n00000040 <.LM77>:\n  40:\t40f41423          \tsh\ta5,1032(s0)\n\n00000044 <.LM78>:\n  44:\t40a45783          \tlhu\ta5,1034(s0)\n  48:\t17fd                \taddi\ta5,a5,-1\n  4a:\t40f41523          \tsh\ta5,1034(s0)\n\n0000004e <.L19>:\n  4e:\t40f2                \tlw\tra,28(sp)\n  50:\t4462                \tlw\ts0,24(sp)\n  52:\t8532                \tmv\ta0,a2\n  54:\t6105                \taddi\tsp,sp,32\n  56:\t8082                \tret\n\nDisassembly of section .text.arena1024_push:\n\n00000000 <arena1024_push>:\n   0:\tfff58793          \taddi\ta5,a1,-1\n\n00000004 <.LM87>:\n   4:\t07c2                \tslli\ta5,a5,0x10\n   6:\t83c1                \tsrli\ta5,a5,0x10\n   8:\t0ff00713          \tli\ta4,255\n   c:\t0af76963          \tbltu\ta4,a5,be <.L27>\n\t\t\tc: R_RISCV_BRANCH\t.L27\n\n00000010 <.LBE35>:\n  10:\t1101                \taddi\tsp,sp,-32\n  12:\tcc22                \tsw\ts0,24(sp)\n\n00000014 <.LBB40>:\n  14:\t00000437          \tlui\ts0,0x0\n\t\t\t14: R_RISCV_HI20\tarena1024_queue\n\t\t\t14: R_RISCV_RELAX\t*ABS*\n  18:\t00040413          \tmv\ts0,s0\n\t\t\t18: R_RISCV_LO12_I\tarena1024_queue\n\t\t\t18: R_RISCV_RELAX\t*ABS*\n\n0000001c <.LM90>:\n  1c:\t40a45683          \tlhu\ta3,1034(s0) # 40a <.LASF14+0x5>\n\n00000020 <.LBE40>:\n  20:\tce06                \tsw\tra,28(sp)\n  22:\tca26                \tsw\ts1,20(sp)\n  24:\tc84a                \tsw\ts2,16(sp)\n\n00000026 <.LBB41>:\n  26:\t4711                \tli\ta4,4\n\n00000028 <.LM93>:\n  28:\t4781                \tli\ta5,0\n\n0000002a <.LM94>:\n  2a:\t08e68363          \tbeq\ta3,a4,b0 <.L25>\n\t\t\t2a: R_RISCV_BRANCH\t.L25\n\n0000002e <.LM95>:\n  2e:\t41045703          \tlhu\ta4,1040(s0)\n\n00000032 <.LM96>:\n  32:\t40000913          \tli\ts2,1024\n  36:\t40e90733          \tsub\ta4,s2,a4\n\n0000003a <.LM97>:\n  3a:\t06b74b63          \tblt\ta4,a1,b0 <.L25>\n\t\t\t3a: R_RISCV_BRANCH\t.L25\n\n0000003e <.LM98>:\n  3e:\t40e45783          \tlhu\ta5,1038(s0)\n\n00000042 <.LM99>:\n  42:\t40f90933          \tsub\ts2,s2,a5\n\n00000046 <.LM100>:\n  46:\t0125d363          \tbge\ta1,s2,4c <.L26>\n\t\t\t46: R_RISCV_BRANCH\t.L26\n  4a:\t892e                \tmv\ts2,a1\n\n0000004c <.L26>:\n  4c:\t84ae                \tmv\ts1,a1\n  4e:\t86b2                \tmv\ta3,a2\n  50:\t85aa                \tmv\ta1,a0\n\n00000052 <.LM101>:\n  52:\tc632                \tsw\ta2,12(sp)\n  54:\tc42a                \tsw\ta0,8(sp)\n  56:\t864a                \tmv\ta2,s2\n\n00000058 <.LM102>:\n  58:\t00f40533          \tadd\ta0,s0,a5\n\n0000005c <.LM103>:\n  5c:\t00000097          \tauipc\tra,0x0\n\t\t\t5c: R_RISCV_CALL_PLT\t_Z10copy_bytesPhPKhjR5Stats\n\t\t\t5c: R_RISCV_RELAX\t*ABS*\n  60:\t000080e7          \tjalr\tra # 5c <.LM103>\n\n00000064 <.LM104>:\n  64:\t45a2                \tlw\ta1,8(sp)\n  66:\t46b2                \tlw\ta3,12(sp)\n  68:\t41248633          \tsub\ta2,s1,s2\n  6c:\t95ca                \tadd\ta1,a1,s2\n  6e:\t8522                \tmv\ta0,s0\n  70:\t00000097          \tauipc\tra,0x0\n\t\t\t70: R_RISCV_CALL_PLT\t_Z10copy_bytesPhPKhjR5Stats\n\t\t\t70: R_RISCV_RELAX\t*ABS*\n  74:\t000080e7          \tjalr\tra # 70 <.LM104+0xc>\n\n00000078 <.LM105>:\n  78:\t40e45783          \tlhu\ta5,1038(s0)\n\n0000007c <.LM106>:\n  7c:\t40a45703          \tlhu\ta4,1034(s0)\n\n00000080 <.LM107>:\n  80:\t97a6                \tadd\ta5,a5,s1\n  82:\t3ff7f793          \tandi\ta5,a5,1023\n\n00000086 <.LM108>:\n  86:\t40f41723          \tsh\ta5,1038(s0)\n\n0000008a <.LM109>:\n  8a:\t41045783          \tlhu\ta5,1040(s0)\n  8e:\t97a6                \tadd\ta5,a5,s1\n  90:\t40f41823          \tsh\ta5,1040(s0)\n\n00000094 <.LM110>:\n  94:\t40845783          \tlhu\ta5,1032(s0)\n  98:\t97ba                \tadd\ta5,a5,a4\n  9a:\t8b8d                \tandi\ta5,a5,3\n\n0000009c <.LM111>:\n  9c:\t20078793          \taddi\ta5,a5,512\n  a0:\t0786                \tslli\ta5,a5,0x1\n  a2:\t97a2                \tadd\ta5,a5,s0\n\n000000a4 <.LM112>:\n  a4:\t0705                \taddi\ta4,a4,1\n\n000000a6 <.LM113>:\n  a6:\t00979023          \tsh\ts1,0(a5)\n\n000000aa <.LM114>:\n  aa:\t40e41523          \tsh\ta4,1034(s0)\n\n000000ae <.LM115>:\n  ae:\t4785                \tli\ta5,1\n\n000000b0 <.L25>:\n  b0:\t40f2                \tlw\tra,28(sp)\n  b2:\t4462                \tlw\ts0,24(sp)\n  b4:\t44d2                \tlw\ts1,20(sp)\n  b6:\t4942                \tlw\ts2,16(sp)\n  b8:\t853e                \tmv\ta0,a5\n  ba:\t6105                \taddi\tsp,sp,32\n  bc:\t8082                \tret\n\n000000be <.L27>:\n  be:\t4781                \tli\ta5,0\n\n000000c0 <.LBE42>:\n  c0:\t853e                \tmv\ta0,a5\n\n000000c2 <.LM121>:\n  c2:\t8082                \tret\n\nDisassembly of section .text.arena1024_pop:\n\n00000000 <arena1024_pop>:\n   0:\t1101                \taddi\tsp,sp,-32\n   2:\tcc22                \tsw\ts0,24(sp)\n\n00000004 <.LBB49>:\n   4:\t00000437          \tlui\ts0,0x0\n\t\t\t4: R_RISCV_HI20\tarena1024_queue\n\t\t\t4: R_RISCV_RELAX\t*ABS*\n   8:\t00040413          \tmv\ts0,s0\n\t\t\t8: R_RISCV_LO12_I\tarena1024_queue\n\t\t\t8: R_RISCV_RELAX\t*ABS*\n\n0000000c <.LBE49>:\n   c:\tca26                \tsw\ts1,20(sp)\n\n0000000e <.LBB50>:\n   e:\t40a45483          \tlhu\ts1,1034(s0) # 40a <.LASF14+0x5>\n\n00000012 <.LBE50>:\n  12:\tce06                \tsw\tra,28(sp)\n  14:\tc84a                \tsw\ts2,16(sp)\n\n00000016 <.LBB51>:\n  16:\tccad                \tbeqz\ts1,90 <.L35>\n\t\t\t16: R_RISCV_RVC_BRANCH\t.L35\n\n00000018 <.LM131>:\n  18:\t40845783          \tlhu\ta5,1032(s0)\n\n0000001c <.LM132>:\n  1c:\t40000913          \tli\ts2,1024\n\n00000020 <.LM133>:\n  20:\t20078793          \taddi\ta5,a5,512\n  24:\t0786                \tslli\ta5,a5,0x1\n  26:\t97a2                \tadd\ta5,a5,s0\n  28:\t0007d483          \tlhu\ts1,0(a5)\n\n0000002c <.LM134>:\n  2c:\t40c45783          \tlhu\ta5,1036(s0)\n\n00000030 <.LM135>:\n  30:\t40f90933          \tsub\ts2,s2,a5\n\n00000034 <.LM136>:\n  34:\t0124d363          \tbge\ts1,s2,3a <.L36>\n\t\t\t34: R_RISCV_BRANCH\t.L36\n  38:\t8926                \tmv\ts2,s1\n\n0000003a <.L36>:\n  3a:\t86ae                \tmv\ta3,a1\n\n0000003c <.LM137>:\n  3c:\tc62e                \tsw\ta1,12(sp)\n  3e:\t864a                \tmv\ta2,s2\n  40:\t00f405b3          \tadd\ta1,s0,a5\n\n00000044 <.LM138>:\n  44:\tc42a                \tsw\ta0,8(sp)\n  46:\t00000097          \tauipc\tra,0x0\n\t\t\t46: R_RISCV_CALL_PLT\t_Z10copy_bytesPhPKhjR5Stats\n\t\t\t46: R_RISCV_RELAX\t*ABS*\n  4a:\t000080e7          \tjalr\tra # 46 <.LM138+0x2>\n\n0000004e <.LM139>:\n  4e:\t4522                \tlw\ta0,8(sp)\n  50:\t46b2                \tlw\ta3,12(sp)\n  52:\t41248633          \tsub\ta2,s1,s2\n  56:\t85a2                \tmv\ta1,s0\n  58:\t954a                \tadd\ta0,a0,s2\n  5a:\t00000097          \tauipc\tra,0x0\n\t\t\t5a: R_RISCV_CALL_PLT\t_Z10copy_bytesPhPKhjR5Stats\n\t\t\t5a: R_RISCV_RELAX\t*ABS*\n  5e:\t000080e7          \tjalr\tra # 5a <.LM139+0xc>\n\n00000062 <.LM140>:\n  62:\t40c45783          \tlhu\ta5,1036(s0)\n  66:\t97a6                \tadd\ta5,a5,s1\n  68:\t3ff7f793          \tandi\ta5,a5,1023\n\n0000006c <.LM141>:\n  6c:\t40f41623          \tsh\ta5,1036(s0)\n\n00000070 <.LM142>:\n  70:\t41045783          \tlhu\ta5,1040(s0)\n  74:\t8f85                \tsub\ta5,a5,s1\n  76:\t40f41823          \tsh\ta5,1040(s0)\n\n0000007a <.LM143>:\n  7a:\t40845783          \tlhu\ta5,1032(s0)\n\n0000007e <.LM144>:\n  7e:\t0785                \taddi\ta5,a5,1\n\n00000080 <.LM145>:\n  80:\t8b8d                \tandi\ta5,a5,3\n\n00000082 <.LM146>:\n  82:\t40f41423          \tsh\ta5,1032(s0)\n\n00000086 <.LM147>:\n  86:\t40a45783          \tlhu\ta5,1034(s0)\n  8a:\t17fd                \taddi\ta5,a5,-1\n  8c:\t40f41523          \tsh\ta5,1034(s0)\n\n00000090 <.L35>:\n  90:\t40f2                \tlw\tra,28(sp)\n  92:\t4462                \tlw\ts0,24(sp)\n  94:\t4942                \tlw\ts2,16(sp)\n  96:\t8526                \tmv\ta0,s1\n  98:\t44d2                \tlw\ts1,20(sp)\n  9a:\t6105                \taddi\tsp,sp,32\n  9c:\t8082                \tret\n\nDisassembly of section .text.arena384_push:\n\n00000000 <arena384_push>:\n   0:\tfff58793          \taddi\ta5,a1,-1\n\n00000004 <.LM154>:\n   4:\t07c2                \tslli\ta5,a5,0x10\n   6:\t83c1                \tsrli\ta5,a5,0x10\n   8:\t0ff00713          \tli\ta4,255\n   c:\t0af76b63          \tbltu\ta4,a5,c2 <.L44>\n\t\t\tc: R_RISCV_BRANCH\t.L44\n\n00000010 <.LBE54>:\n  10:\t1101                \taddi\tsp,sp,-32\n  12:\tcc22                \tsw\ts0,24(sp)\n\n00000014 <.LBB59>:\n  14:\t00000437          \tlui\ts0,0x0\n\t\t\t14: R_RISCV_HI20\tarena384_queue\n\t\t\t14: R_RISCV_RELAX\t*ABS*\n  18:\t00040413          \tmv\ts0,s0\n\t\t\t18: R_RISCV_LO12_I\tarena384_queue\n\t\t\t18: R_RISCV_RELAX\t*ABS*\n\n0000001c <.LM157>:\n  1c:\t18a45683          \tlhu\ta3,394(s0) # 18a <.LLST41+0x5>\n\n00000020 <.LBE59>:\n  20:\tce06                \tsw\tra,28(sp)\n  22:\tca26                \tsw\ts1,20(sp)\n  24:\tc84a                \tsw\ts2,16(sp)\n\n00000026 <.LBB60>:\n  26:\t4711                \tli\ta4,4\n\n00000028 <.LM160>:\n  28:\t4781                \tli\ta5,0\n\n0000002a <.LM161>:\n  2a:\t08e68563          \tbeq\ta3,a4,b4 <.L42>\n\t\t\t2a: R_RISCV_BRANCH\t.L42\n\n0000002e <.LM162>:\n  2e:\t19045703          \tlhu\ta4,400(s0)\n\n00000032 <.LM163>:\n  32:\t18000913          \tli\ts2,384\n  36:\t40e90733          \tsub\ta4,s2,a4\n\n0000003a <.LM164>:\n  3a:\t06b74d63          \tblt\ta4,a1,b4 <.L42>\n\t\t\t3a: R_RISCV_BRANCH\t.L42\n\n0000003e <.LM165>:\n  3e:\t18e45783          \tlhu\ta5,398(s0)\n\n00000042 <.LM166>:\n  42:\t40f90933          \tsub\ts2,s2,a5\n\n00000046 <.LM167>:\n  46:\t0125d363          \tbge\ta1,s2,4c <.L43>\n\t\t\t46: R_RISCV_BRANCH\t.L43\n  4a:\t892e                \tmv\ts2,a1\n\n0000004c <.L43>:\n  4c:\t84ae                \tmv\ts1,a1\n  4e:\t86b2                \tmv\ta3,a2\n  50:\t85aa                \tmv\ta1,a0\n\n00000052 <.LM168>:\n  52:\tc632                \tsw\ta2,12(sp)\n  54:\tc42a                \tsw\ta0,8(sp)\n  56:\t864a                \tmv\ta2,s2\n\n00000058 <.LM169>:\n  58:\t00f40533          \tadd\ta0,s0,a5\n\n0000005c <.LM170>:\n  5c:\t00000097          \tauipc\tra,0x0\n\t\t\t5c: R_RISCV_CALL_PLT\t_Z10copy_bytesPhPKhjR5Stats\n\t\t\t5c: R_RISCV_RELAX\t*ABS*\n  60:\t000080e7          \tjalr\tra # 5c <.LM170>\n\n00000064 <.LM171>:\n  64:\t45a2                \tlw\ta1,8(sp)\n  66:\t46b2                \tlw\ta3,12(sp)\n  68:\t41248633          \tsub\ta2,s1,s2\n  6c:\t95ca                \tadd\ta1,a1,s2\n  6e:\t8522                \tmv\ta0,s0\n  70:\t00000097          \tauipc\tra,0x0\n\t\t\t70: R_RISCV_CALL_PLT\t_Z10copy_bytesPhPKhjR5Stats\n\t\t\t70: R_RISCV_RELAX\t*ABS*\n  74:\t000080e7          \tjalr\tra # 70 <.LM171+0xc>\n\n00000078 <.LM172>:\n  78:\t18e45783          \tlhu\ta5,398(s0)\n\n0000007c <.LM173>:\n  7c:\t18000713          \tli\ta4,384\n\n00000080 <.LM174>:\n  80:\t97a6                \tadd\ta5,a5,s1\n\n00000082 <.LM175>:\n  82:\t02e7e7b3          \trem\ta5,a5,a4\n\n00000086 <.LM176>:\n  86:\t18a45703          \tlhu\ta4,394(s0)\n\n0000008a <.LM177>:\n  8a:\t18f41723          \tsh\ta5,398(s0)\n\n0000008e <.LM178>:\n  8e:\t19045783          \tlhu\ta5,400(s0)\n  92:\t97a6                \tadd\ta5,a5,s1\n  94:\t18f41823          \tsh\ta5,400(s0)\n\n00000098 <.LM179>:\n  98:\t18845783          \tlhu\ta5,392(s0)\n  9c:\t97ba                \tadd\ta5,a5,a4\n  9e:\t8b8d                \tandi\ta5,a5,3\n\n000000a0 <.LM180>:\n  a0:\t0c078793          \taddi\ta5,a5,192\n  a4:\t0786                \tslli\ta5,a5,0x1\n  a6:\t97a2                \tadd\ta5,a5,s0\n\n000000a8 <.LM181>:\n  a8:\t0705                \taddi\ta4,a4,1\n\n000000aa <.LM182>:\n  aa:\t00979023          \tsh\ts1,0(a5)\n\n000000ae <.LM183>:\n  ae:\t18e41523          \tsh\ta4,394(s0)\n\n000000b2 <.LM184>:\n  b2:\t4785                \tli\ta5,1\n\n000000b4 <.L42>:\n  b4:\t40f2                \tlw\tra,28(sp)\n  b6:\t4462                \tlw\ts0,24(sp)\n  b8:\t44d2                \tlw\ts1,20(sp)\n  ba:\t4942                \tlw\ts2,16(sp)\n  bc:\t853e                \tmv\ta0,a5\n  be:\t6105                \taddi\tsp,sp,32\n  c0:\t8082                \tret\n\n000000c2 <.L44>:\n  c2:\t4781                \tli\ta5,0\n\n000000c4 <.LBE61>:\n  c4:\t853e                \tmv\ta0,a5\n\n000000c6 <.LM190>:\n  c6:\t8082                \tret\n\nDisassembly of section .text.arena384_pop:\n\n00000000 <arena384_pop>:\n   0:\t1101                \taddi\tsp,sp,-32\n   2:\tcc22                \tsw\ts0,24(sp)\n\n00000004 <.LBB68>:\n   4:\t00000437          \tlui\ts0,0x0\n\t\t\t4: R_RISCV_HI20\tarena384_queue\n\t\t\t4: R_RISCV_RELAX\t*ABS*\n   8:\t00040413          \tmv\ts0,s0\n\t\t\t8: R_RISCV_LO12_I\tarena384_queue\n\t\t\t8: R_RISCV_RELAX\t*ABS*\n\n0000000c <.LBE68>:\n   c:\tca26                \tsw\ts1,20(sp)\n\n0000000e <.LBB69>:\n   e:\t18a45483          \tlhu\ts1,394(s0) # 18a <.LLST41+0x5>\n\n00000012 <.LBE69>:\n  12:\tce06                \tsw\tra,28(sp)\n  14:\tc84a                \tsw\ts2,16(sp)\n\n00000016 <.LBB70>:\n  16:\tccbd                \tbeqz\ts1,94 <.L52>\n\t\t\t16: R_RISCV_RVC_BRANCH\t.L52\n\n00000018 <.LM200>:\n  18:\t18845783          \tlhu\ta5,392(s0)\n\n0000001c <.LM201>:\n  1c:\t18000913          \tli\ts2,384\n\n00000020 <.LM202>:\n  20:\t0c078793          \taddi\ta5,a5,192\n  24:\t0786                \tslli\ta5,a5,0x1\n  26:\t97a2                \tadd\ta5,a5,s0\n  28:\t0007d483          \tlhu\ts1,0(a5)\n\n0000002c <.LM203>:\n  2c:\t18c45783          \tlhu\ta5,396(s0)\n\n00000030 <.LM204>:\n  30:\t40f90933          \tsub\ts2,s2,a5\n\n00000034 <.LM205>:\n  34:\t0124d363          \tbge\ts1,s2,3a <.L53>\n\t\t\t34: R_RISCV_BRANCH\t.L53\n  38:\t8926                \tmv\ts2,s1\n\n0000003a <.L53>:\n  3a:\t86ae                \tmv\ta3,a1\n\n0000003c <.LM206>:\n  3c:\tc62e                \tsw\ta1,12(sp)\n  3e:\t864a                \tmv\ta2,s2\n  40:\t00f405b3          \tadd\ta1,s0,a5\n\n00000044 <.LM207>:\n  44:\tc42a                \tsw\ta0,8(sp)\n  46:\t00000097          \tauipc\tra,0x0\n\t\t\t46: R_RISCV_CALL_PLT\t_Z10copy_bytesPhPKhjR5Stats\n\t\t\t46: R_RISCV_RELAX\t*ABS*\n  4a:\t000080e7          \tjalr\tra # 46 <.LM207+0x2>\n\n0000004e <.LM208>:\n  4e:\t4522                \tlw\ta0,8(sp)\n  50:\t46b2                \tlw\ta3,12(sp)\n  52:\t41248633          \tsub\ta2,s1,s2\n  56:\t85a2                \tmv\ta1,s0\n  58:\t954a                \tadd\ta0,a0,s2\n  5a:\t00000097          \tauipc\tra,0x0\n\t\t\t5a: R_RISCV_CALL_PLT\t_Z10copy_bytesPhPKhjR5Stats\n\t\t\t5a: R_RISCV_RELAX\t*ABS*\n  5e:\t000080e7          \tjalr\tra # 5a <.LM208+0xc>\n\n00000062 <.LM209>:\n  62:\t18c45783          \tlhu\ta5,396(s0)\n\n00000066 <.LM210>:\n  66:\t18000713          \tli\ta4,384\n\n0000006a <.LM211>:\n  6a:\t97a6                \tadd\ta5,a5,s1\n\n0000006c <.LM212>:\n  6c:\t02e7e7b3          \trem\ta5,a5,a4\n\n00000070 <.LM213>:\n  70:\t18f41623          \tsh\ta5,396(s0)\n\n00000074 <.LM214>:\n  74:\t19045783          \tlhu\ta5,400(s0)\n  78:\t8f85                \tsub\ta5,a5,s1\n  7a:\t18f41823          \tsh\ta5,400(s0)\n\n0000007e <.LM215>:\n  7e:\t18845783          \tlhu\ta5,392(s0)\n\n00000082 <.LM216>:\n  82:\t0785                \taddi\ta5,a5,1\n\n00000084 <.LM217>:\n  84:\t8b8d                \tandi\ta5,a5,3\n\n00000086 <.LM218>:\n  86:\t18f41423          \tsh\ta5,392(s0)\n\n0000008a <.LM219>:\n  8a:\t18a45783          \tlhu\ta5,394(s0)\n  8e:\t17fd                \taddi\ta5,a5,-1\n  90:\t18f41523          \tsh\ta5,394(s0)\n\n00000094 <.L52>:\n  94:\t40f2                \tlw\tra,28(sp)\n  96:\t4462                \tlw\ts0,24(sp)\n  98:\t4942                \tlw\ts2,16(sp)\n  9a:\t8526                \tmv\ta0,s1\n  9c:\t44d2                \tlw\ts1,20(sp)\n  9e:\t6105                \taddi\tsp,sp,32\n  a0:\t8082                \tret\n"
+      },
+      {
+        "mode": "O2",
+        "sha256": "556b2dc277e3bbf39125153eb0123d35c4e7c4083e44030cc48275c1cff216a7",
+        "stack_sha256": "bb79bc1424b8569371da6915466b70936b850415dfa7a1afef516c5087b4db59",
+        "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          77928 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         39\n  Section header string table index: 38\n",
+        "sections": "There are 39 section headers, starting at offset 0x13068:\n\nSection Headers:\n  [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al\n  [ 0]                   NULL            00000000 000000 000000 00      0   0  0\n  [ 1] .text             PROGBITS        00000000 000034 000000 00  AX  0   0  2\n  [ 2] .data             PROGBITS        00000000 000034 000000 00  WA  0   0  1\n  [ 3] .bss              NOBITS          00000000 000034 000000 00  WA  0   0  1\n  [ 4] .text.fixed_push  PROGBITS        00000000 000034 00008e 00  AX  0   0  2\n  [ 5] .rela.text.fixed_push RELA            00000000 00b850 000090 0c   I 36   4  4\n  [ 6] .text.fixed_pop   PROGBITS        00000000 0000c2 000088 00  AX  0   0  2\n  [ 7] .rela.text.fixed_pop RELA            00000000 00b8e0 000090 0c   I 36   6  4\n  [ 8] .text.arena1024_push PROGBITS        00000000 00014a 000114 00  AX  0   0  2\n  [ 9] .rela.text.arena1024_push RELA            00000000 00b970 0000f0 0c   I 36   8  4\n  [10] .text.arena1024_pop PROGBITS        00000000 00025e 0000fc 00  AX  0   0  2\n  [11] .rela.text.arena1024_pop RELA            00000000 00ba60 00012c 0c   I 36  10  4\n  [12] .text.arena384_push PROGBITS        00000000 00035a 00012c 00  AX  0   0  2\n  [13] .rela.text.arena384_push RELA            00000000 00bb8c 0000f0 0c   I 36  12  4\n  [14] .text.arena384_pop PROGBITS        00000000 000486 000114 00  AX  0   0  2\n  [15] .rela.text.arena384_pop RELA            00000000 00bc7c 00012c 0c   I 36  14  4\n  [16] .bss.arena384_queue NOBITS          00000000 00059c 000192 00  WA  0   0  4\n  [17] .bss.arena1024_queue NOBITS          00000000 00059c 000412 00  WA  0   0  4\n  [18] .bss.fixed_queue  NOBITS          00000000 00059c 00040c 00  WA  0   0  4\n  [19] .debug_info       PROGBITS        00000000 00059c 000fbe 00      0   0  1\n  [20] .rela.debug_info  RELA            00000000 00bda8 001320 0c   I 36  19  4\n  [21] .debug_abbrev     PROGBITS        00000000 00155a 00026a 00      0   0  1\n  [22] .debug_loc        PROGBITS        00000000 0017c4 001abc 00      0   0  1\n  [23] .rela.debug_loc   RELA            00000000 00d0c8 0025e0 0c   I 36  22  4\n  [24] .debug_aranges    PROGBITS        00000000 003280 000048 00      0   0  1\n  [25] .rela.debug_aranges RELA            00000000 00f6a8 0000e4 0c   I 36  24  4\n  [26] .debug_ranges     PROGBITS        00000000 0032c8 0003c8 00      0   0  1\n  [27] .rela.debug_ranges RELA            00000000 00f78c 000948 0c   I 36  26  4\n  [28] .debug_line       PROGBITS        00000000 003690 000f39 00      0   0  1\n  [29] .rela.debug_line  RELA            00000000 0100d4 002b80 0c   I 36  28  4\n  [30] .debug_str        PROGBITS        00000000 0045c9 00040e 01  MS  0   0  1\n  [31] .comment          PROGBITS        00000000 0049d7 000030 01  MS  0   0  1\n  [32] .note.GNU-stack   PROGBITS        00000000 004a07 000000 00      0   0  1\n  [33] .debug_frame      PROGBITS        00000000 004a08 0000d8 00      0   0  4\n  [34] .rela.debug_frame RELA            00000000 012c54 000270 0c   I 36  33  4\n  [35] .riscv.attributes RISCV_ATTRIBUTES 00000000 004ae0 00004d 00      0   0  1\n  [36] .symtab           SYMTAB          00000000 004b30 004be0 10     37 1204  4\n  [37] .strtab           STRTAB          00000000 009710 002140 00      0   0  1\n  [38] .shstrtab         STRTAB          00000000 012ec4 0001a4 00      0   0  1\nKey to Flags:\n  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),\n  L (link order), O (extra OS processing required), G (group), T (TLS),\n  C (compressed), x (unknown), o (OS specific), E (exclude),\n  D (mbind), p (processor specific)\n",
+        "symbols": [
+          {
+            "name": "fixed_push",
+            "bytes": 142,
+            "type": "FUNC",
+            "bind": "GLOBAL",
+            "section": 4
+          },
+          {
+            "name": "fixed_queue",
+            "bytes": 1036,
+            "type": "OBJECT",
+            "bind": "GLOBAL",
+            "section": 18
+          },
+          {
+            "name": "fixed_pop",
+            "bytes": 136,
+            "type": "FUNC",
+            "bind": "GLOBAL",
+            "section": 6
+          },
+          {
+            "name": "arena1024_push",
+            "bytes": 276,
+            "type": "FUNC",
+            "bind": "GLOBAL",
+            "section": 8
+          },
+          {
+            "name": "arena1024_queue",
+            "bytes": 1042,
+            "type": "OBJECT",
+            "bind": "GLOBAL",
+            "section": 17
+          },
+          {
+            "name": "arena1024_pop",
+            "bytes": 252,
+            "type": "FUNC",
+            "bind": "GLOBAL",
+            "section": 10
+          },
+          {
+            "name": "arena384_push",
+            "bytes": 300,
+            "type": "FUNC",
+            "bind": "GLOBAL",
+            "section": 12
+          },
+          {
+            "name": "arena384_queue",
+            "bytes": 402,
+            "type": "OBJECT",
+            "bind": "GLOBAL",
+            "section": 16
+          },
+          {
+            "name": "arena384_pop",
+            "bytes": 276,
+            "type": "FUNC",
+            "bind": "GLOBAL",
+            "section": 14
+          }
+        ],
+        "stack": [
+          {
+            "name": "/project/main/probe.cpp:5:1:bool fixed_push(const u8*, u16, Stats*)",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "name": "/project/main/probe.cpp:5:1:u16 fixed_pop(u8*, Stats*)",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "name": "/project/main/probe.cpp:6:1:bool arena1024_push(const u8*, u16, Stats*)",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "name": "/project/main/probe.cpp:6:1:u16 arena1024_pop(u8*, Stats*)",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "name": "/project/main/probe.cpp:7:1:bool arena384_push(const u8*, u16, Stats*)",
+            "bytes": 32,
+            "kind": "static"
+          },
+          {
+            "name": "/project/main/probe.cpp:7:1:u16 arena384_pop(u8*, Stats*)",
+            "bytes": 32,
+            "kind": "static"
+          }
+        ],
+        "undefined": "         U memcpy\n",
+        "disassembly": "\n/project/research-output/O2.o:     file format elf32-littleriscv\n\n\nDisassembly of section .text.fixed_push:\n\n00000000 <fixed_push>:\n   0:\tfff58793          \taddi\ta5,a1,-1\n\n00000004 <.LM4>:\n   4:\t07c2                \tslli\ta5,a5,0x10\n   6:\t83c1                \tsrli\ta5,a5,0x10\n   8:\t0ff00713          \tli\ta4,255\n\n0000000c <.LBI36>:\n   c:\t06f76e63          \tbltu\ta4,a5,88 <.L3>\n\t\t\tc: R_RISCV_BRANCH\t.L3\n\n00000010 <.LM8>:\n  10:\t00000737          \tlui\ta4,0x0\n\t\t\t10: R_RISCV_HI20\tfixed_queue\n\t\t\t10: R_RISCV_RELAX\t*ABS*\n  14:\t00070713          \tmv\ta4,a4\n\t\t\t14: R_RISCV_LO12_I\tfixed_queue\n\t\t\t14: R_RISCV_RELAX\t*ABS*\n  18:\t40a75783          \tlhu\ta5,1034(a4) # 40a <.LASF14+0x1>\n\n0000001c <.LM9>:\n  1c:\t4811                \tli\ta6,4\n\n0000001e <.LM10>:\n  1e:\t4681                \tli\ta3,0\n\n00000020 <.LM11>:\n  20:\t07078563          \tbeq\ta5,a6,8a <.L6>\n\t\t\t20: R_RISCV_BRANCH\t.L6\n\n00000024 <.LM12>:\n  24:\t40875803          \tlhu\ta6,1032(a4)\n\n00000028 <.LBE36>:\n  28:\t1101                \taddi\tsp,sp,-32\n  2a:\tc632                \tsw\ta2,12(sp)\n\n0000002c <.LBB64>:\n  2c:\t97c2                \tadd\ta5,a5,a6\n\n0000002e <.LM16>:\n  2e:\t8b8d                \tandi\ta5,a5,3\n\n00000030 <.LBB38>:\n  30:\t862e                \tmv\ta2,a1\n\n00000032 <.LM22>:\n  32:\t85aa                \tmv\ta1,a0\n\n00000034 <.LBE38>:\n  34:\t00879513          \tslli\ta0,a5,0x8\n\n00000038 <.LBB53>:\n  38:\t953a                \tadd\ta0,a0,a4\n\n0000003a <.LBE53>:\n  3a:\tce06                \tsw\tra,28(sp)\n\n0000003c <.LBB54>:\n  3c:\tc432                \tsw\ta2,8(sp)\n\n0000003e <.LBE54>:\n  3e:\tc23e                \tsw\ta5,4(sp)\n\n00000040 <.LBB55>:\n  40:\t00000097          \tauipc\tra,0x0\n\t\t\t40: R_RISCV_CALL_PLT\tmemcpy\n\t\t\t40: R_RISCV_RELAX\t*ABS*\n  44:\t000080e7          \tjalr\tra # 40 <.LBB55>\n\n00000048 <.LM31>:\n  48:\t46b2                \tlw\ta3,12(sp)\n\n0000004a <.LBE55>:\n  4a:\t000007b7          \tlui\ta5,0x0\n\t\t\t4a: R_RISCV_HI20\tfixed_queue\n\t\t\t4a: R_RISCV_RELAX\t*ABS*\n  4e:\t00078713          \tmv\ta4,a5\n\t\t\t4e: R_RISCV_LO12_I\tfixed_queue\n\t\t\t4e: R_RISCV_RELAX\t*ABS*\n\n00000052 <.LM33>:\n  52:\t4792                \tlw\ta5,4(sp)\n\n00000054 <.LBB56>:\n  54:\t0006a803          \tlw\ta6,0(a3)\n\n00000058 <.LM35>:\n  58:\t42c8                \tlw\ta0,4(a3)\n  5a:\t4622                \tlw\ta2,8(sp)\n\n0000005c <.LBE56>:\n  5c:\t40a75583          \tlhu\ta1,1034(a4)\n\n00000060 <.LM37>:\n  60:\t20078793          \taddi\ta5,a5,512 # 200 <.LLST103+0x3e>\n\n00000064 <.LBE65>:\n  64:\t40f2                \tlw\tra,28(sp)\n\n00000066 <.LBB57>:\n  66:\t9532                \tadd\ta0,a0,a2\n\n00000068 <.LBE57>:\n  68:\t0786                \tslli\ta5,a5,0x1\n\n0000006a <.LBB58>:\n  6a:\t0805                \taddi\ta6,a6,1\n\n0000006c <.LM42>:\n  6c:\tc2c8                \tsw\ta0,4(a3)\n\n0000006e <.LM43>:\n  6e:\t0106a023          \tsw\ta6,0(a3)\n\n00000072 <.LBE58>:\n  72:\t97ba                \tadd\ta5,a5,a4\n\n00000074 <.LM48>:\n  74:\t00158693          \taddi\ta3,a1,1\n  78:\t40d71523          \tsh\ta3,1034(a4)\n\n0000007c <.LM49>:\n  7c:\t00c79023          \tsh\ta2,0(a5)\n\n00000080 <.LM50>:\n  80:\t4685                \tli\ta3,1\n\n00000082 <.LBE66>:\n  82:\t8536                \tmv\ta0,a3\n  84:\t6105                \taddi\tsp,sp,32\n\n00000086 <.LM55>:\n  86:\t8082                \tret\n\n00000088 <.L3>:\n  88:\t4681                \tli\ta3,0\n\n0000008a <.L6>:\n  8a:\t8536                \tmv\ta0,a3\n\n0000008c <.LM59>:\n  8c:\t8082                \tret\n\nDisassembly of section .text.fixed_pop:\n\n00000000 <fixed_pop>:\n   0:\t000007b7          \tlui\ta5,0x0\n\t\t\t0: R_RISCV_HI20\tfixed_queue\n\t\t\t0: R_RISCV_RELAX\t*ABS*\n   4:\t00078793          \tmv\ta5,a5\n\t\t\t4: R_RISCV_LO12_I\tfixed_queue\n\t\t\t4: R_RISCV_RELAX\t*ABS*\n   8:\t40a7d703          \tlhu\ta4,1034(a5) # 40a <.LASF14+0x1>\n\n0000000c <.LBI78>:\n   c:\tc315                \tbeqz\ta4,30 <.L20>\n\t\t\tc: R_RISCV_RVC_BRANCH\t.L20\n\n0000000e <.LBB80>:\n   e:\t4087d683          \tlhu\ta3,1032(a5)\n\n00000012 <.LM69>:\n  12:\t20068613          \taddi\ta2,a3,512\n  16:\t0606                \tslli\ta2,a2,0x1\n  18:\t963e                \tadd\ta2,a2,a5\n  1a:\t00065603          \tlhu\ta2,0(a2)\n\n0000001e <.LBB82>:\n  1e:\tea19                \tbnez\ta2,34 <.L24>\n\t\t\t1e: R_RISCV_RVC_BRANCH\t.L24\n\n00000020 <.LBE82>:\n  20:\t0685                \taddi\ta3,a3,1\n\n00000022 <.LM76>:\n  22:\t177d                \taddi\ta4,a4,-1\n\n00000024 <.LM77>:\n  24:\t8a8d                \tandi\ta3,a3,3\n\n00000026 <.LM78>:\n  26:\t40e79523          \tsh\ta4,1034(a5)\n\n0000002a <.LM79>:\n  2a:\t40d79423          \tsh\ta3,1032(a5)\n\n0000002e <.LM80>:\n  2e:\t8732                \tmv\ta4,a2\n\n00000030 <.L20>:\n  30:\t853a                \tmv\ta0,a4\n\n00000032 <.LM85>:\n  32:\t8082                \tret\n\n00000034 <.L24>:\n  34:\t1101                \taddi\tsp,sp,-32\n\n00000036 <.LBB105>:\n  36:\t06a2                \tslli\ta3,a3,0x8\n\n00000038 <.LM90>:\n  38:\tc62e                \tsw\ta1,12(sp)\n\n0000003a <.LBB106>:\n  3a:\t00d785b3          \tadd\ta1,a5,a3\n\n0000003e <.LBE106>:\n  3e:\tce06                \tsw\tra,28(sp)\n\n00000040 <.LBB107>:\n  40:\tc432                \tsw\ta2,8(sp)\n  42:\t00000097          \tauipc\tra,0x0\n\t\t\t42: R_RISCV_CALL_PLT\tmemcpy\n\t\t\t42: R_RISCV_RELAX\t*ABS*\n  46:\t000080e7          \tjalr\tra # 42 <.LBB107+0x2>\n\n0000004a <.LM95>:\n  4a:\t4832                \tlw\ta6,12(sp)\n\n0000004c <.LBE107>:\n  4c:\t000007b7          \tlui\ta5,0x0\n\t\t\t4c: R_RISCV_HI20\tfixed_queue\n\t\t\t4c: R_RISCV_RELAX\t*ABS*\n  50:\t00078793          \tmv\ta5,a5\n\t\t\t50: R_RISCV_LO12_I\tfixed_queue\n\t\t\t50: R_RISCV_RELAX\t*ABS*\n\n00000054 <.LBB108>:\n  54:\t00082503          \tlw\ta0,0(a6)\n\n00000058 <.LM98>:\n  58:\t00482583          \tlw\ta1,4(a6)\n\n0000005c <.LBE108>:\n  5c:\t4087d683          \tlhu\ta3,1032(a5) # 408 <.LLST112+0x5>\n\n00000060 <.LBB109>:\n  60:\t4622                \tlw\ta2,8(sp)\n\n00000062 <.LBE109>:\n  62:\t40a7d703          \tlhu\ta4,1034(a5)\n\n00000066 <.LBE116>:\n  66:\t40f2                \tlw\tra,28(sp)\n\n00000068 <.LBB110>:\n  68:\t0505                \taddi\ta0,a0,1\n\n0000006a <.LM104>:\n  6a:\t95b2                \tadd\ta1,a1,a2\n\n0000006c <.LBE110>:\n  6c:\t0685                \taddi\ta3,a3,1\n\n0000006e <.LBB111>:\n  6e:\t00a82023          \tsw\ta0,0(a6)\n\n00000072 <.LM107>:\n  72:\t00b82223          \tsw\ta1,4(a6)\n\n00000076 <.LBE111>:\n  76:\t8a8d                \tandi\ta3,a3,3\n\n00000078 <.LM112>:\n  78:\t177d                \taddi\ta4,a4,-1\n\n0000007a <.LM113>:\n  7a:\t40d79423          \tsh\ta3,1032(a5)\n\n0000007e <.LM114>:\n  7e:\t40e79523          \tsh\ta4,1034(a5)\n\n00000082 <.LBE117>:\n  82:\t8532                \tmv\ta0,a2\n  84:\t6105                \taddi\tsp,sp,32\n\n00000086 <.LM118>:\n  86:\t8082                \tret\n\nDisassembly of section .text.arena1024_push:\n\n00000000 <arena1024_push>:\n   0:\tfff58793          \taddi\ta5,a1,-1\n\n00000004 <.LM123>:\n   4:\t07c2                \tslli\ta5,a5,0x10\n   6:\t83c1                \tsrli\ta5,a5,0x10\n   8:\t0ff00693          \tli\ta3,255\n   c:\t0af6e963          \tbltu\ta3,a5,be <.L30>\n\t\t\tc: R_RISCV_BRANCH\t.L30\n\n00000010 <.LM124>:\n  10:\t000007b7          \tlui\ta5,0x0\n\t\t\t10: R_RISCV_HI20\tarena1024_queue\n\t\t\t10: R_RISCV_RELAX\t*ABS*\n  14:\t00078793          \tmv\ta5,a5\n\t\t\t14: R_RISCV_LO12_I\tarena1024_queue\n\t\t\t14: R_RISCV_RELAX\t*ABS*\n\n00000018 <.LM125>:\n  18:\t40a7d803          \tlhu\ta6,1034(a5) # 40a <.LASF14+0x1>\n  1c:\t4691                \tli\ta3,4\n  1e:\t872a                \tmv\ta4,a0\n\n00000020 <.LM126>:\n  20:\t4501                \tli\ta0,0\n\n00000022 <.LM127>:\n  22:\t08d80d63          \tbeq\ta6,a3,bc <.L40>\n\t\t\t22: R_RISCV_BRANCH\t.L40\n\n00000026 <.LM128>:\n  26:\t4107d683          \tlhu\ta3,1040(a5)\n\n0000002a <.LM129>:\n  2a:\t40000813          \tli\ta6,1024\n  2e:\t40d806b3          \tsub\ta3,a6,a3\n\n00000032 <.LM130>:\n  32:\t08b6c563          \tblt\ta3,a1,bc <.L40>\n\t\t\t32: R_RISCV_BRANCH\t.L40\n\n00000036 <.LM131>:\n  36:\t40e7d503          \tlhu\ta0,1038(a5)\n\n0000003a <.LBE141>:\n  3a:\t1101                \taddi\tsp,sp,-32\n  3c:\tce06                \tsw\tra,28(sp)\n\n0000003e <.LBB179>:\n  3e:\t40a80833          \tsub\ta6,a6,a0\n\n00000042 <.LM134>:\n  42:\t0905c063          \tblt\ta1,a6,c2 <.L43>\n\t\t\t42: R_RISCV_BRANCH\t.L43\n  46:\t88b2                \tmv\ta7,a2\n  48:\t86ae                \tmv\ta3,a1\n\n0000004a <.LBB143>:\n  4a:\t862e                \tmv\ta2,a1\n\n0000004c <.LBB156>:\n  4c:\t08081163          \tbnez\ta6,ce <.L44>\n\t\t\t4c: R_RISCV_BRANCH\t.L44\n\n00000050 <.L28>:\n  50:\t85ba                \tmv\ta1,a4\n  52:\t853e                \tmv\ta0,a5\n  54:\tc446                \tsw\ta7,8(sp)\n  56:\tc236                \tsw\ta3,4(sp)\n\n00000058 <.LBI159>:\n  58:\tc032                \tsw\ta2,0(sp)\n  5a:\t00000097          \tauipc\tra,0x0\n\t\t\t5a: R_RISCV_CALL_PLT\tmemcpy\n\t\t\t5a: R_RISCV_RELAX\t*ABS*\n  5e:\t000080e7          \tjalr\tra # 5a <.LBI159+0x2>\n\n00000062 <.LM145>:\n  62:\t48a2                \tlw\ta7,8(sp)\n  64:\t4602                \tlw\ta2,0(sp)\n\n00000066 <.LM146>:\n  66:\t4692                \tlw\ta3,4(sp)\n\n00000068 <.LM147>:\n  68:\t0048a583          \tlw\ta1,4(a7)\n\n0000006c <.LM148>:\n  6c:\t0008a703          \tlw\ta4,0(a7)\n\n00000070 <.LM149>:\n  70:\t87aa                \tmv\ta5,a0\n\n00000072 <.LM150>:\n  72:\t95b2                \tadd\ta1,a1,a2\n\n00000074 <.LM153>:\n  74:\t0705                \taddi\ta4,a4,1\n\n00000076 <.LM154>:\n  76:\t00b8a223          \tsw\ta1,4(a7)\n\n0000007a <.LM155>:\n  7a:\t00e8a023          \tsw\ta4,0(a7)\n\n0000007e <.L29>:\n  7e:\t40a7d583          \tlhu\ta1,1034(a5)\n\n00000082 <.LM159>:\n  82:\t4087d703          \tlhu\ta4,1032(a5)\n\n00000086 <.LM160>:\n  86:\t40e7d603          \tlhu\ta2,1038(a5)\n\n0000008a <.LM161>:\n  8a:\t4107d503          \tlhu\ta0,1040(a5)\n\n0000008e <.LM162>:\n  8e:\t972e                \tadd\ta4,a4,a1\n  90:\t8b0d                \tandi\ta4,a4,3\n\n00000092 <.LM163>:\n  92:\t20070713          \taddi\ta4,a4,512\n\n00000096 <.LBE165>:\n  96:\t40f2                \tlw\tra,28(sp)\n\n00000098 <.LBB168>:\n  98:\t0706                \tslli\ta4,a4,0x1\n\n0000009a <.LM166>:\n  9a:\t9636                \tadd\ta2,a2,a3\n\n0000009c <.LM167>:\n  9c:\t9536                \tadd\ta0,a0,a3\n\n0000009e <.LM168>:\n  9e:\t973e                \tadd\ta4,a4,a5\n\n000000a0 <.LM169>:\n  a0:\t0585                \taddi\ta1,a1,1\n\n000000a2 <.LM170>:\n  a2:\t3ff67613          \tandi\ta2,a2,1023\n\n000000a6 <.LM171>:\n  a6:\t40a79823          \tsh\ta0,1040(a5)\n\n000000aa <.LM172>:\n  aa:\t00d71023          \tsh\ta3,0(a4)\n\n000000ae <.LM173>:\n  ae:\t40b79523          \tsh\ta1,1034(a5)\n\n000000b2 <.LM174>:\n  b2:\t40c79723          \tsh\ta2,1038(a5)\n\n000000b6 <.LM175>:\n  b6:\t4505                \tli\ta0,1\n\n000000b8 <.LBE168>:\n  b8:\t6105                \taddi\tsp,sp,32\n  ba:\t8082                \tret\n\n000000bc <.L40>:\n  bc:\t8082                \tret\n\n000000be <.L30>:\n  be:\t4501                \tli\ta0,0\n\n000000c0 <.LM180>:\n  c0:\t8082                \tret\n\n000000c2 <.L43>:\n  c2:\t882e                \tmv\ta6,a1\n  c4:\t88b2                \tmv\ta7,a2\n  c6:\t86ae                \tmv\ta3,a1\n\n000000c8 <.LBB169>:\n  c8:\t862e                \tmv\ta2,a1\n\n000000ca <.LBB170>:\n  ca:\tf80803e3          \tbeqz\ta6,50 <.L28>\n\t\t\tca: R_RISCV_BRANCH\t.L28\n\n000000ce <.L44>:\n  ce:\t8642                \tmv\ta2,a6\n  d0:\tc42e                \tsw\ta1,8(sp)\n  d2:\t953e                \tadd\ta0,a0,a5\n  d4:\t85ba                \tmv\ta1,a4\n\n000000d6 <.LM189>:\n  d6:\tc646                \tsw\ta7,12(sp)\n  d8:\tc242                \tsw\ta6,4(sp)\n  da:\tc03a                \tsw\ta4,0(sp)\n  dc:\t00000097          \tauipc\tra,0x0\n\t\t\tdc: R_RISCV_CALL_PLT\tmemcpy\n\t\t\tdc: R_RISCV_RELAX\t*ABS*\n  e0:\t000080e7          \tjalr\tra # dc <.LM189+0x6>\n\n000000e4 <.LM190>:\n  e4:\t48b2                \tlw\ta7,12(sp)\n\n000000e6 <.LBE145>:\n  e6:\t4812                \tlw\ta6,4(sp)\n  e8:\t46a2                \tlw\ta3,8(sp)\n\n000000ea <.LBB149>:\n  ea:\t0008a503          \tlw\ta0,0(a7)\n\n000000ee <.LM193>:\n  ee:\t0048a583          \tlw\ta1,4(a7)\n\n000000f2 <.LBB172>:\n  f2:\t000007b7          \tlui\ta5,0x0\n\t\t\tf2: R_RISCV_HI20\tarena1024_queue\n\t\t\tf2: R_RISCV_RELAX\t*ABS*\n\n000000f6 <.LBB150>:\n  f6:\t0505                \taddi\ta0,a0,1\n\n000000f8 <.LM196>:\n  f8:\t95c2                \tadd\ta1,a1,a6\n\n000000fa <.LM197>:\n  fa:\t00a8a023          \tsw\ta0,0(a7)\n\n000000fe <.LM198>:\n  fe:\t00b8a223          \tsw\ta1,4(a7)\n\n00000102 <.LBB174>:\n 102:\t4702                \tlw\ta4,0(sp)\n\n00000104 <.LBE174>:\n 104:\t41068633          \tsub\ta2,a3,a6\n\n00000108 <.LBB175>:\n 108:\t00078793          \tmv\ta5,a5\n\t\t\t108: R_RISCV_LO12_I\tarena1024_queue\n\t\t\t108: R_RISCV_RELAX\t*ABS*\n 10c:\tf70689e3          \tbeq\ta3,a6,7e <.L29>\n\t\t\t10c: R_RISCV_BRANCH\t.L29\n\n00000110 <.LBE175>:\n 110:\t9742                \tadd\ta4,a4,a6\n\n00000112 <.LM207>:\n 112:\tbf3d                \tj\t50 <.L28>\n\t\t\t112: R_RISCV_RVC_JUMP\t.L28\n\nDisassembly of section .text.arena1024_pop:\n\n00000000 <arena1024_pop>:\n   0:\t000007b7          \tlui\ta5,0x0\n\t\t\t0: R_RISCV_HI20\tarena1024_queue\n\t\t\t0: R_RISCV_RELAX\t*ABS*\n   4:\t00078793          \tmv\ta5,a5\n\t\t\t4: R_RISCV_LO12_I\tarena1024_queue\n\t\t\t4: R_RISCV_RELAX\t*ABS*\n   8:\t40a7d703          \tlhu\ta4,1034(a5) # 40a <.LASF14+0x1>\n\n0000000c <.LBI192>:\n   c:\tc775                \tbeqz\ta4,f8 <.L60>\n\t\t\tc: R_RISCV_RVC_BRANCH\t.L60\n\n0000000e <.LM214>:\n   e:\t4087d703          \tlhu\ta4,1032(a5)\n\n00000012 <.LM215>:\n  12:\t40c7d603          \tlhu\ta2,1036(a5)\n\n00000016 <.LBE192>:\n  16:\t1101                \taddi\tsp,sp,-32\n\n00000018 <.LBB215>:\n  18:\t20070713          \taddi\ta4,a4,512\n  1c:\t0706                \tslli\ta4,a4,0x1\n  1e:\t973e                \tadd\ta4,a4,a5\n  20:\t00075703          \tlhu\ta4,0(a4)\n\n00000024 <.LM218>:\n  24:\t40000693          \tli\ta3,1024\n\n00000028 <.LBE215>:\n  28:\tce06                \tsw\tra,28(sp)\n\n0000002a <.LBB216>:\n  2a:\t8e91                \tsub\ta3,a3,a2\n\n0000002c <.LM221>:\n  2c:\t04d74463          \tblt\ta4,a3,74 <.L63>\n\t\t\t2c: R_RISCV_BRANCH\t.L63\n  30:\t882e                \tmv\ta6,a1\n  32:\t88aa                \tmv\ta7,a0\n\n00000034 <.LBB194>:\n  34:\te2c9                \tbnez\ta3,b6 <.L64>\n\t\t\t34: R_RISCV_RVC_BRANCH\t.L64\n\n00000036 <.L48>:\n  36:\t40d70633          \tsub\ta2,a4,a3\n\n0000003a <.LBB200>:\n  3a:\t04d71263          \tbne\ta4,a3,7e <.L65>\n\t\t\t3a: R_RISCV_BRANCH\t.L65\n\n0000003e <.L49>:\n  3e:\t40c7d603          \tlhu\ta2,1036(a5)\n\n00000042 <.LM230>:\n  42:\t4087d683          \tlhu\ta3,1032(a5)\n\n00000046 <.LM231>:\n  46:\t4107d503          \tlhu\ta0,1040(a5)\n\n0000004a <.LM232>:\n  4a:\t40a7d583          \tlhu\ta1,1034(a5)\n\n0000004e <.LBE216>:\n  4e:\t40f2                \tlw\tra,28(sp)\n\n00000050 <.LBB217>:\n  50:\t963a                \tadd\ta2,a2,a4\n\n00000052 <.LM235>:\n  52:\t0685                \taddi\ta3,a3,1\n\n00000054 <.LM236>:\n  54:\t8d19                \tsub\ta0,a0,a4\n\n00000056 <.LM237>:\n  56:\t3ff67613          \tandi\ta2,a2,1023\n\n0000005a <.LM238>:\n  5a:\t8a8d                \tandi\ta3,a3,3\n\n0000005c <.LM239>:\n  5c:\t15fd                \taddi\ta1,a1,-1\n\n0000005e <.LM240>:\n  5e:\t40a79823          \tsh\ta0,1040(a5)\n\n00000062 <.LM241>:\n  62:\t40c79623          \tsh\ta2,1036(a5)\n\n00000066 <.LM242>:\n  66:\t40d79423          \tsh\ta3,1032(a5)\n\n0000006a <.LM243>:\n  6a:\t40b79523          \tsh\ta1,1034(a5)\n\n0000006e <.LBE217>:\n  6e:\t853a                \tmv\ta0,a4\n  70:\t6105                \taddi\tsp,sp,32\n  72:\t8082                \tret\n\n00000074 <.L63>:\n  74:\t86ba                \tmv\ta3,a4\n  76:\t882e                \tmv\ta6,a1\n  78:\t88aa                \tmv\ta7,a0\n\n0000007a <.LBB206>:\n  7a:\tded5                \tbeqz\ta3,36 <.L48>\n\t\t\t7a: R_RISCV_RVC_BRANCH\t.L48\n\n0000007c <.LM249>:\n  7c:\ta82d                \tj\tb6 <.L64>\n\t\t\t7c: R_RISCV_RVC_JUMP\t.L64\n\n0000007e <.L65>:\n  7e:\t85be                \tmv\ta1,a5\n  80:\t00d88533          \tadd\ta0,a7,a3\n  84:\tc642                \tsw\ta6,12(sp)\n\n00000086 <.LM254>:\n  86:\tc43a                \tsw\ta4,8(sp)\n  88:\tc232                \tsw\ta2,4(sp)\n  8a:\t00000097          \tauipc\tra,0x0\n\t\t\t8a: R_RISCV_CALL_PLT\tmemcpy\n\t\t\t8a: R_RISCV_RELAX\t*ABS*\n  8e:\t000080e7          \tjalr\tra # 8a <.LM254+0x4>\n\n00000092 <.LM255>:\n  92:\t4832                \tlw\ta6,12(sp)\n  94:\t4612                \tlw\ta2,4(sp)\n\n00000096 <.LM257>:\n  96:\t000007b7          \tlui\ta5,0x0\n\t\t\t96: R_RISCV_HI20\tarena1024_queue\n\t\t\t96: R_RISCV_RELAX\t*ABS*\n\n0000009a <.LM258>:\n  9a:\t00482583          \tlw\ta1,4(a6)\n\n0000009e <.LM259>:\n  9e:\t00082683          \tlw\ta3,0(a6)\n  a2:\t4722                \tlw\ta4,8(sp)\n\n000000a4 <.LM260>:\n  a4:\t95b2                \tadd\ta1,a1,a2\n\n000000a6 <.LM261>:\n  a6:\t0685                \taddi\ta3,a3,1\n\n000000a8 <.LM262>:\n  a8:\t00b82223          \tsw\ta1,4(a6)\n\n000000ac <.LM263>:\n  ac:\t00d82023          \tsw\ta3,0(a6)\n  b0:\t00078793          \tmv\ta5,a5\n\t\t\tb0: R_RISCV_LO12_I\tarena1024_queue\n\t\t\tb0: R_RISCV_RELAX\t*ABS*\n\n000000b4 <.LM264>:\n  b4:\tb769                \tj\t3e <.L49>\n\t\t\tb4: R_RISCV_RVC_JUMP\t.L49\n\n000000b6 <.L64>:\n  b6:\tc62e                \tsw\ta1,12(sp)\n\n000000b8 <.LM269>:\n  b8:\t00c785b3          \tadd\ta1,a5,a2\n\n000000bc <.LM270>:\n  bc:\t8636                \tmv\ta2,a3\n  be:\tc43a                \tsw\ta4,8(sp)\n  c0:\tc236                \tsw\ta3,4(sp)\n  c2:\t00000097          \tauipc\tra,0x0\n\t\t\tc2: R_RISCV_CALL_PLT\tmemcpy\n\t\t\tc2: R_RISCV_RELAX\t*ABS*\n  c6:\t000080e7          \tjalr\tra # c2 <.LM270+0x6>\n\n000000ca <.LM271>:\n  ca:\t4832                \tlw\ta6,12(sp)\n\n000000cc <.LM272>:\n  cc:\t4692                \tlw\ta3,4(sp)\n  ce:\t4722                \tlw\ta4,8(sp)\n\n000000d0 <.LM273>:\n  d0:\t00082583          \tlw\ta1,0(a6)\n\n000000d4 <.LM274>:\n  d4:\t00482603          \tlw\ta2,4(a6)\n  d8:\t000007b7          \tlui\ta5,0x0\n\t\t\td8: R_RISCV_HI20\tarena1024_queue\n\t\t\td8: R_RISCV_RELAX\t*ABS*\n\n000000dc <.LM275>:\n  dc:\t0585                \taddi\ta1,a1,1\n\n000000de <.LM276>:\n  de:\t9636                \tadd\ta2,a2,a3\n  e0:\t00c82223          \tsw\ta2,4(a6)\n\n000000e4 <.LM277>:\n  e4:\t00b82023          \tsw\ta1,0(a6)\n\n000000e8 <.LM278>:\n  e8:\t88aa                \tmv\ta7,a0\n\n000000ea <.LM279>:\n  ea:\t00078793          \tmv\ta5,a5\n\t\t\tea: R_RISCV_LO12_I\tarena1024_queue\n\t\t\tea: R_RISCV_RELAX\t*ABS*\n\n000000ee <.LBE196>:\n  ee:\t40d70633          \tsub\ta2,a4,a3\n\n000000f2 <.LBB209>:\n  f2:\tf4d706e3          \tbeq\ta4,a3,3e <.L49>\n\t\t\tf2: R_RISCV_BRANCH\t.L49\n\n000000f6 <.LM286>:\n  f6:\tb761                \tj\t7e <.L65>\n\t\t\tf6: R_RISCV_RVC_JUMP\t.L65\n\n000000f8 <.L60>:\n  f8:\t853a                \tmv\ta0,a4\n\n000000fa <.LM289>:\n  fa:\t8082                \tret\n\nDisassembly of section .text.arena384_push:\n\n00000000 <arena384_push>:\n   0:\tfff58793          \taddi\ta5,a1,-1\n\n00000004 <.LM293>:\n   4:\t07c2                \tslli\ta5,a5,0x10\n   6:\t83c1                \tsrli\ta5,a5,0x10\n   8:\t0ff00693          \tli\ta3,255\n\n0000000c <.LBI229>:\n   c:\t0cf6e563          \tbltu\ta3,a5,d6 <.L71>\n\t\t\tc: R_RISCV_BRANCH\t.L71\n\n00000010 <.LM297>:\n  10:\t000007b7          \tlui\ta5,0x0\n\t\t\t10: R_RISCV_HI20\tarena384_queue\n\t\t\t10: R_RISCV_RELAX\t*ABS*\n  14:\t00078793          \tmv\ta5,a5\n\t\t\t14: R_RISCV_LO12_I\tarena384_queue\n\t\t\t14: R_RISCV_RELAX\t*ABS*\n\n00000018 <.LM298>:\n  18:\t18a7d803          \tlhu\ta6,394(a5) # 18a <.LLST102+0x3b>\n  1c:\t4691                \tli\ta3,4\n  1e:\t872a                \tmv\ta4,a0\n\n00000020 <.LM299>:\n  20:\t4501                \tli\ta0,0\n\n00000022 <.LM300>:\n  22:\t0ad80963          \tbeq\ta6,a3,d4 <.L81>\n\t\t\t22: R_RISCV_BRANCH\t.L81\n\n00000026 <.LM301>:\n  26:\t1907d683          \tlhu\ta3,400(a5)\n\n0000002a <.LM302>:\n  2a:\t18000813          \tli\ta6,384\n  2e:\t40d806b3          \tsub\ta3,a6,a3\n\n00000032 <.LM303>:\n  32:\t0ab6c163          \tblt\ta3,a1,d4 <.L81>\n\t\t\t32: R_RISCV_BRANCH\t.L81\n\n00000036 <.LM304>:\n  36:\t18e7d503          \tlhu\ta0,398(a5)\n\n0000003a <.LBE229>:\n  3a:\t1101                \taddi\tsp,sp,-32\n  3c:\tce06                \tsw\tra,28(sp)\n\n0000003e <.LBB264>:\n  3e:\t40a80833          \tsub\ta6,a6,a0\n\n00000042 <.LM307>:\n  42:\t0905cc63          \tblt\ta1,a6,da <.L84>\n\t\t\t42: R_RISCV_BRANCH\t.L84\n  46:\t88b2                \tmv\ta7,a2\n  48:\t86ae                \tmv\ta3,a1\n\n0000004a <.LBB231>:\n  4a:\t862e                \tmv\ta2,a1\n\n0000004c <.LBB244>:\n  4c:\t08081d63          \tbnez\ta6,e6 <.L85>\n\t\t\t4c: R_RISCV_BRANCH\t.L85\n\n00000050 <.L69>:\n  50:\t85ba                \tmv\ta1,a4\n  52:\t853e                \tmv\ta0,a5\n  54:\tc446                \tsw\ta7,8(sp)\n  56:\tc236                \tsw\ta3,4(sp)\n\n00000058 <.LBI247>:\n  58:\tc032                \tsw\ta2,0(sp)\n  5a:\t00000097          \tauipc\tra,0x0\n\t\t\t5a: R_RISCV_CALL_PLT\tmemcpy\n\t\t\t5a: R_RISCV_RELAX\t*ABS*\n  5e:\t000080e7          \tjalr\tra # 5a <.LBI247+0x2>\n\n00000062 <.LM318>:\n  62:\t48a2                \tlw\ta7,8(sp)\n  64:\t4602                \tlw\ta2,0(sp)\n\n00000066 <.LM319>:\n  66:\t4692                \tlw\ta3,4(sp)\n\n00000068 <.LM320>:\n  68:\t0048a583          \tlw\ta1,4(a7)\n\n0000006c <.LM321>:\n  6c:\t0008a703          \tlw\ta4,0(a7)\n\n00000070 <.LM322>:\n  70:\t87aa                \tmv\ta5,a0\n\n00000072 <.LM323>:\n  72:\t95b2                \tadd\ta1,a1,a2\n\n00000074 <.LM326>:\n  74:\t0705                \taddi\ta4,a4,1\n\n00000076 <.LM327>:\n  76:\t00b8a223          \tsw\ta1,4(a7)\n\n0000007a <.LM328>:\n  7a:\t00e8a023          \tsw\ta4,0(a7)\n\n0000007e <.L70>:\n  7e:\t18e7d583          \tlhu\ta1,398(a5)\n\n00000082 <.LM330>:\n  82:\taaaab637          \tlui\ta2,0xaaaab\n  86:\taab60613          \taddi\ta2,a2,-1365 # aaaaaaab <.LLST15+0xaaaa900e>\n\n0000008a <.LM331>:\n  8a:\t95b6                \tadd\ta1,a1,a3\n\n0000008c <.LM332>:\n  8c:\t02c5b633          \tmulhu\ta2,a1,a2\n\n00000090 <.LM333>:\n  90:\t18a7d703          \tlhu\ta4,394(a5)\n\n00000094 <.LM334>:\n  94:\t1887d503          \tlhu\ta0,392(a5)\n\n00000098 <.LM335>:\n  98:\t1907d803          \tlhu\ta6,400(a5)\n\n0000009c <.LM336>:\n  9c:\t00170893          \taddi\ta7,a4,1\n\n000000a0 <.LM337>:\n  a0:\t972a                \tadd\ta4,a4,a0\n  a2:\t8b0d                \tandi\ta4,a4,3\n\n000000a4 <.LM338>:\n  a4:\t0c070713          \taddi\ta4,a4,192\n\n000000a8 <.LBE264>:\n  a8:\t40f2                \tlw\tra,28(sp)\n\n000000aa <.LBB265>:\n  aa:\t0706                \tslli\ta4,a4,0x1\n\n000000ac <.LM341>:\n  ac:\t8221                \tsrli\ta2,a2,0x8\n  ae:\t00161513          \tslli\ta0,a2,0x1\n  b2:\t962a                \tadd\ta2,a2,a0\n  b4:\t061e                \tslli\ta2,a2,0x7\n  b6:\t8d91                \tsub\ta1,a1,a2\n\n000000b8 <.LM342>:\n  b8:\t973e                \tadd\ta4,a4,a5\n\n000000ba <.LM343>:\n  ba:\t01068633          \tadd\ta2,a3,a6\n\n000000be <.LM344>:\n  be:\t18b79723          \tsh\ta1,398(a5)\n\n000000c2 <.LM345>:\n  c2:\t00d71023          \tsh\ta3,0(a4)\n\n000000c6 <.LM346>:\n  c6:\t19179523          \tsh\ta7,394(a5)\n\n000000ca <.LM347>:\n  ca:\t18c79823          \tsh\ta2,400(a5)\n\n000000ce <.LM348>:\n  ce:\t4505                \tli\ta0,1\n\n000000d0 <.LBE265>:\n  d0:\t6105                \taddi\tsp,sp,32\n  d2:\t8082                \tret\n\n000000d4 <.L81>:\n  d4:\t8082                \tret\n\n000000d6 <.L71>:\n  d6:\t4501                \tli\ta0,0\n\n000000d8 <.LM353>:\n  d8:\t8082                \tret\n\n000000da <.L84>:\n  da:\t882e                \tmv\ta6,a1\n  dc:\t88b2                \tmv\ta7,a2\n  de:\t86ae                \tmv\ta3,a1\n\n000000e0 <.LBB253>:\n  e0:\t862e                \tmv\ta2,a1\n\n000000e2 <.LBB254>:\n  e2:\tf60807e3          \tbeqz\ta6,50 <.L69>\n\t\t\te2: R_RISCV_BRANCH\t.L69\n\n000000e6 <.L85>:\n  e6:\t8642                \tmv\ta2,a6\n  e8:\tc42e                \tsw\ta1,8(sp)\n  ea:\t953e                \tadd\ta0,a0,a5\n  ec:\t85ba                \tmv\ta1,a4\n\n000000ee <.LM362>:\n  ee:\tc646                \tsw\ta7,12(sp)\n\n000000f0 <.LM363>:\n  f0:\tc242                \tsw\ta6,4(sp)\n  f2:\tc03a                \tsw\ta4,0(sp)\n  f4:\t00000097          \tauipc\tra,0x0\n\t\t\tf4: R_RISCV_CALL_PLT\tmemcpy\n\t\t\tf4: R_RISCV_RELAX\t*ABS*\n  f8:\t000080e7          \tjalr\tra # f4 <.LM363+0x4>\n\n000000fc <.LM364>:\n  fc:\t48b2                \tlw\ta7,12(sp)\n\n000000fe <.LBE233>:\n  fe:\t4812                \tlw\ta6,4(sp)\n 100:\t46a2                \tlw\ta3,8(sp)\n\n00000102 <.LBB237>:\n 102:\t0008a503          \tlw\ta0,0(a7)\n\n00000106 <.LM367>:\n 106:\t0048a583          \tlw\ta1,4(a7)\n\n0000010a <.LBB256>:\n 10a:\t000007b7          \tlui\ta5,0x0\n\t\t\t10a: R_RISCV_HI20\tarena384_queue\n\t\t\t10a: R_RISCV_RELAX\t*ABS*\n\n0000010e <.LBB238>:\n 10e:\t0505                \taddi\ta0,a0,1\n\n00000110 <.LM370>:\n 110:\t95c2                \tadd\ta1,a1,a6\n\n00000112 <.LM371>:\n 112:\t00a8a023          \tsw\ta0,0(a7)\n\n00000116 <.LM372>:\n 116:\t00b8a223          \tsw\ta1,4(a7)\n\n0000011a <.LBB258>:\n 11a:\t4702                \tlw\ta4,0(sp)\n\n0000011c <.LBE258>:\n 11c:\t41068633          \tsub\ta2,a3,a6\n\n00000120 <.LBB259>:\n 120:\t00078793          \tmv\ta5,a5\n\t\t\t120: R_RISCV_LO12_I\tarena384_queue\n\t\t\t120: R_RISCV_RELAX\t*ABS*\n 124:\tf5068de3          \tbeq\ta3,a6,7e <.L70>\n\t\t\t124: R_RISCV_BRANCH\t.L70\n\n00000128 <.LBE259>:\n 128:\t9742                \tadd\ta4,a4,a6\n\n0000012a <.LM381>:\n 12a:\tb71d                \tj\t50 <.L69>\n\t\t\t12a: R_RISCV_RVC_JUMP\t.L69\n\nDisassembly of section .text.arena384_pop:\n\n00000000 <arena384_pop>:\n   0:\t000007b7          \tlui\ta5,0x0\n\t\t\t0: R_RISCV_HI20\tarena384_queue\n\t\t\t0: R_RISCV_RELAX\t*ABS*\n   4:\t00078793          \tmv\ta5,a5\n\t\t\t4: R_RISCV_LO12_I\tarena384_queue\n\t\t\t4: R_RISCV_RELAX\t*ABS*\n   8:\t18a7d703          \tlhu\ta4,394(a5) # 18a <.LLST102+0x3b>\n\n0000000c <.LBI277>:\n   c:\t10070263          \tbeqz\ta4,110 <.L101>\n\t\t\tc: R_RISCV_BRANCH\t.L101\n\n00000010 <.LM388>:\n  10:\t1887d703          \tlhu\ta4,392(a5)\n\n00000014 <.LM389>:\n  14:\t18c7d603          \tlhu\ta2,396(a5)\n\n00000018 <.LBE277>:\n  18:\t1101                \taddi\tsp,sp,-32\n\n0000001a <.LBB300>:\n  1a:\t0c070713          \taddi\ta4,a4,192\n  1e:\t0706                \tslli\ta4,a4,0x1\n  20:\t973e                \tadd\ta4,a4,a5\n  22:\t00075703          \tlhu\ta4,0(a4)\n\n00000026 <.LM392>:\n  26:\t18000693          \tli\ta3,384\n\n0000002a <.LBE300>:\n  2a:\tce06                \tsw\tra,28(sp)\n\n0000002c <.LBB301>:\n  2c:\t8e91                \tsub\ta3,a3,a2\n\n0000002e <.LM395>:\n  2e:\t04d74f63          \tblt\ta4,a3,8c <.L104>\n\t\t\t2e: R_RISCV_BRANCH\t.L104\n  32:\t882e                \tmv\ta6,a1\n  34:\t88aa                \tmv\ta7,a0\n\n00000036 <.LBB279>:\n  36:\teec1                \tbnez\ta3,ce <.L105>\n\t\t\t36: R_RISCV_RVC_BRANCH\t.L105\n\n00000038 <.L89>:\n  38:\t40d70633          \tsub\ta2,a4,a3\n\n0000003c <.LBB285>:\n  3c:\t04d71d63          \tbne\ta4,a3,96 <.L106>\n\t\t\t3c: R_RISCV_BRANCH\t.L106\n\n00000040 <.L90>:\n  40:\t18c7d603          \tlhu\ta2,396(a5)\n\n00000044 <.LM404>:\n  44:\taaaab6b7          \tlui\ta3,0xaaaab\n  48:\taab68693          \taddi\ta3,a3,-1365 # aaaaaaab <.LLST15+0xaaaa900e>\n\n0000004c <.LM405>:\n  4c:\t963a                \tadd\ta2,a2,a4\n\n0000004e <.LM406>:\n  4e:\t02d636b3          \tmulhu\ta3,a2,a3\n\n00000052 <.LM407>:\n  52:\t1887d583          \tlhu\ta1,392(a5)\n\n00000056 <.LM408>:\n  56:\t1907d803          \tlhu\ta6,400(a5)\n\n0000005a <.LM409>:\n  5a:\t18a7d503          \tlhu\ta0,394(a5)\n\n0000005e <.LM410>:\n  5e:\t0585                \taddi\ta1,a1,1\n\n00000060 <.LM411>:\n  60:\t898d                \tandi\ta1,a1,3\n\n00000062 <.LM412>:\n  62:\t18b79423          \tsh\ta1,392(a5)\n\n00000066 <.LBE301>:\n  66:\t40f2                \tlw\tra,28(sp)\n\n00000068 <.LBB302>:\n  68:\t157d                \taddi\ta0,a0,-1\n\n0000006a <.LM415>:\n  6a:\t40e80833          \tsub\ta6,a6,a4\n\n0000006e <.LM416>:\n  6e:\t82a1                \tsrli\ta3,a3,0x8\n  70:\t00169593          \tslli\ta1,a3,0x1\n  74:\t96ae                \tadd\ta3,a3,a1\n  76:\t069e                \tslli\ta3,a3,0x7\n  78:\t8e15                \tsub\ta2,a2,a3\n\n0000007a <.LM417>:\n  7a:\t18a79523          \tsh\ta0,394(a5)\n\n0000007e <.LM418>:\n  7e:\t19079823          \tsh\ta6,400(a5)\n\n00000082 <.LM419>:\n  82:\t18c79623          \tsh\ta2,396(a5)\n\n00000086 <.LBE302>:\n  86:\t853a                \tmv\ta0,a4\n  88:\t6105                \taddi\tsp,sp,32\n  8a:\t8082                \tret\n\n0000008c <.L104>:\n  8c:\t86ba                \tmv\ta3,a4\n  8e:\t882e                \tmv\ta6,a1\n  90:\t88aa                \tmv\ta7,a0\n\n00000092 <.LBB291>:\n  92:\td2dd                \tbeqz\ta3,38 <.L89>\n\t\t\t92: R_RISCV_RVC_BRANCH\t.L89\n\n00000094 <.LM424>:\n  94:\ta82d                \tj\tce <.L105>\n\t\t\t94: R_RISCV_RVC_JUMP\t.L105\n\n00000096 <.L106>:\n  96:\t85be                \tmv\ta1,a5\n  98:\t00d88533          \tadd\ta0,a7,a3\n  9c:\tc642                \tsw\ta6,12(sp)\n\n0000009e <.LM429>:\n  9e:\tc43a                \tsw\ta4,8(sp)\n  a0:\tc232                \tsw\ta2,4(sp)\n  a2:\t00000097          \tauipc\tra,0x0\n\t\t\ta2: R_RISCV_CALL_PLT\tmemcpy\n\t\t\ta2: R_RISCV_RELAX\t*ABS*\n  a6:\t000080e7          \tjalr\tra # a2 <.LM429+0x4>\n\n000000aa <.LM430>:\n  aa:\t4832                \tlw\ta6,12(sp)\n  ac:\t4612                \tlw\ta2,4(sp)\n\n000000ae <.LM432>:\n  ae:\t000007b7          \tlui\ta5,0x0\n\t\t\tae: R_RISCV_HI20\tarena384_queue\n\t\t\tae: R_RISCV_RELAX\t*ABS*\n\n000000b2 <.LM433>:\n  b2:\t00482583          \tlw\ta1,4(a6)\n\n000000b6 <.LM434>:\n  b6:\t00082683          \tlw\ta3,0(a6)\n  ba:\t4722                \tlw\ta4,8(sp)\n\n000000bc <.LM435>:\n  bc:\t95b2                \tadd\ta1,a1,a2\n\n000000be <.LM436>:\n  be:\t0685                \taddi\ta3,a3,1\n\n000000c0 <.LM437>:\n  c0:\t00b82223          \tsw\ta1,4(a6)\n\n000000c4 <.LM438>:\n  c4:\t00d82023          \tsw\ta3,0(a6)\n  c8:\t00078793          \tmv\ta5,a5\n\t\t\tc8: R_RISCV_LO12_I\tarena384_queue\n\t\t\tc8: R_RISCV_RELAX\t*ABS*\n\n000000cc <.LM439>:\n  cc:\tbf95                \tj\t40 <.L90>\n\t\t\tcc: R_RISCV_RVC_JUMP\t.L90\n\n000000ce <.L105>:\n  ce:\tc62e                \tsw\ta1,12(sp)\n\n000000d0 <.LM444>:\n  d0:\t00c785b3          \tadd\ta1,a5,a2\n\n000000d4 <.LM445>:\n  d4:\t8636                \tmv\ta2,a3\n  d6:\tc43a                \tsw\ta4,8(sp)\n  d8:\tc236                \tsw\ta3,4(sp)\n  da:\t00000097          \tauipc\tra,0x0\n\t\t\tda: R_RISCV_CALL_PLT\tmemcpy\n\t\t\tda: R_RISCV_RELAX\t*ABS*\n  de:\t000080e7          \tjalr\tra # da <.LM445+0x6>\n\n000000e2 <.LM446>:\n  e2:\t4832                \tlw\ta6,12(sp)\n\n000000e4 <.LM447>:\n  e4:\t4692                \tlw\ta3,4(sp)\n  e6:\t4722                \tlw\ta4,8(sp)\n\n000000e8 <.LM448>:\n  e8:\t00082583          \tlw\ta1,0(a6)\n\n000000ec <.LM449>:\n  ec:\t00482603          \tlw\ta2,4(a6)\n  f0:\t000007b7          \tlui\ta5,0x0\n\t\t\tf0: R_RISCV_HI20\tarena384_queue\n\t\t\tf0: R_RISCV_RELAX\t*ABS*\n\n000000f4 <.LM450>:\n  f4:\t0585                \taddi\ta1,a1,1\n\n000000f6 <.LM451>:\n  f6:\t9636                \tadd\ta2,a2,a3\n  f8:\t00c82223          \tsw\ta2,4(a6)\n\n000000fc <.LM452>:\n  fc:\t00b82023          \tsw\ta1,0(a6)\n\n00000100 <.LM453>:\n 100:\t88aa                \tmv\ta7,a0\n\n00000102 <.LM454>:\n 102:\t00078793          \tmv\ta5,a5\n\t\t\t102: R_RISCV_LO12_I\tarena384_queue\n\t\t\t102: R_RISCV_RELAX\t*ABS*\n\n00000106 <.LBE281>:\n 106:\t40d70633          \tsub\ta2,a4,a3\n\n0000010a <.LBB294>:\n 10a:\tf2d70be3          \tbeq\ta4,a3,40 <.L90>\n\t\t\t10a: R_RISCV_BRANCH\t.L90\n\n0000010e <.LM461>:\n 10e:\tb761                \tj\t96 <.L106>\n\t\t\t10e: R_RISCV_RVC_JUMP\t.L106\n\n00000110 <.L101>:\n 110:\t853a                \tmv\ta0,a4\n\n00000112 <.LM464>:\n 112:\t8082                \tret\n"
+      }
+    ],
+    "derived": [
+      {
+        "mode": "base",
+        "bss": [
+          {
+            "name": "fixed_queue",
+            "bytes": 1036,
+            "type": "OBJECT",
+            "bind": "GLOBAL",
+            "section": 21,
+            "sectionType": "NOBITS"
+          },
+          {
+            "name": "arena1024_queue",
+            "bytes": 1042,
+            "type": "OBJECT",
+            "bind": "GLOBAL",
+            "section": 20,
+            "sectionType": "NOBITS"
+          },
+          {
+            "name": "arena384_queue",
+            "bytes": 402,
+            "type": "OBJECT",
+            "bind": "GLOBAL",
+            "section": 19,
+            "sectionType": "NOBITS"
+          }
+        ],
+        "functions": {
+          "_Z10copy_bytesPhPKhjR5Stats": {
+            "callRelocations": [
+              "memcpy"
+            ],
+            "negativeSPAdjustments": [
+              32
+            ],
+            "bytes": 42,
+            "stackBytes": 32
+          },
+          "fixed_push": {
+            "callRelocations": [
+              "_Z10copy_bytesPhPKhjR5Stats"
+            ],
+            "negativeSPAdjustments": [
+              32
+            ],
+            "bytes": 118,
+            "stackBytes": 32
+          },
+          "fixed_pop": {
+            "callRelocations": [
+              "_Z10copy_bytesPhPKhjR5Stats"
+            ],
+            "negativeSPAdjustments": [
+              32
+            ],
+            "bytes": 88,
+            "stackBytes": 32
+          },
+          "arena1024_push": {
+            "callRelocations": [
+              "_Z10copy_bytesPhPKhjR5Stats",
+              "_Z10copy_bytesPhPKhjR5Stats"
+            ],
+            "negativeSPAdjustments": [
+              32
+            ],
+            "bytes": 196,
+            "stackBytes": 32
+          },
+          "arena1024_pop": {
+            "callRelocations": [
+              "_Z10copy_bytesPhPKhjR5Stats",
+              "_Z10copy_bytesPhPKhjR5Stats"
+            ],
+            "negativeSPAdjustments": [
+              32
+            ],
+            "bytes": 158,
+            "stackBytes": 32
+          },
+          "arena384_push": {
+            "callRelocations": [
+              "_Z10copy_bytesPhPKhjR5Stats",
+              "_Z10copy_bytesPhPKhjR5Stats"
+            ],
+            "negativeSPAdjustments": [
+              32
+            ],
+            "bytes": 200,
+            "stackBytes": 32
+          },
+          "arena384_pop": {
+            "callRelocations": [
+              "_Z10copy_bytesPhPKhjR5Stats",
+              "_Z10copy_bytesPhPKhjR5Stats"
+            ],
+            "negativeSPAdjustments": [
+              32
+            ],
+            "bytes": 162,
+            "stackBytes": 32
+          }
+        },
+        "counts": {
+          "helper": 10,
+          "memcpy": 1
+        },
+        "codeBytes": 964,
+        "knownFrameAtExternalCallBytes": 64
+      },
+      {
+        "mode": "O2",
+        "bss": [
+          {
+            "name": "fixed_queue",
+            "bytes": 1036,
+            "type": "OBJECT",
+            "bind": "GLOBAL",
+            "section": 18,
+            "sectionType": "NOBITS"
+          },
+          {
+            "name": "arena1024_queue",
+            "bytes": 1042,
+            "type": "OBJECT",
+            "bind": "GLOBAL",
+            "section": 17,
+            "sectionType": "NOBITS"
+          },
+          {
+            "name": "arena384_queue",
+            "bytes": 402,
+            "type": "OBJECT",
+            "bind": "GLOBAL",
+            "section": 16,
+            "sectionType": "NOBITS"
+          }
+        ],
+        "functions": {
+          "fixed_push": {
+            "callRelocations": [
+              "memcpy"
+            ],
+            "negativeSPAdjustments": [
+              32
+            ],
+            "bytes": 142,
+            "stackBytes": 32
+          },
+          "fixed_pop": {
+            "callRelocations": [
+              "memcpy"
+            ],
+            "negativeSPAdjustments": [
+              32
+            ],
+            "bytes": 136,
+            "stackBytes": 32
+          },
+          "arena1024_push": {
+            "callRelocations": [
+              "memcpy",
+              "memcpy"
+            ],
+            "negativeSPAdjustments": [
+              32
+            ],
+            "bytes": 276,
+            "stackBytes": 32
+          },
+          "arena1024_pop": {
+            "callRelocations": [
+              "memcpy",
+              "memcpy"
+            ],
+            "negativeSPAdjustments": [
+              32
+            ],
+            "bytes": 252,
+            "stackBytes": 32
+          },
+          "arena384_push": {
+            "callRelocations": [
+              "memcpy",
+              "memcpy"
+            ],
+            "negativeSPAdjustments": [
+              32
+            ],
+            "bytes": 300,
+            "stackBytes": 32
+          },
+          "arena384_pop": {
+            "callRelocations": [
+              "memcpy",
+              "memcpy"
+            ],
+            "negativeSPAdjustments": [
+              32
+            ],
+            "bytes": 276,
+            "stackBytes": 32
+          }
+        },
+        "counts": {
+          "helper": 0,
+          "memcpy": 10
+        },
+        "codeBytes": 1382,
+        "knownFrameAtExternalCallBytes": 32
+      }
+    ]
+  },
+  "limits": [
+    "Two official compile-only objects, no final link, target execution, stack high-watermark or runtime cost.",
+    "Compiler static frame reports and observed SP decrement are individual function facts. The known nested subtotal at memcpy excludes the provider, caller, exception/interrupt and scheduler context; not a task stack bound.",
+    "Shared helper counted once per translation unit; no final reachability or linked resource claims. Generic and SDK flags differ, not compiler-only comparison.",
+    "Unchanged R041 fixtures only; no production queue or stack size selected, no OEM decoding, hardware action, deployment or P0 closure."
+  ]
+}
