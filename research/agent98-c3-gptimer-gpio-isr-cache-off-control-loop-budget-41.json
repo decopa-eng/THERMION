@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/esp_driver_gptimer/Kconfig",
+      "blob_sha": "2fd9eb05eb407d26274537ae115300a946aaea60"
+    },
+    {
+      "path": "components/esp_driver_gptimer/src/gptimer.c",
+      "blob_sha": "308695f5e5e1de443764a1c6f925cddef5e3ef98"
+    },
+    {
+      "path": "components/esp_driver_gptimer/include/driver/gptimer.h",
+      "blob_sha": "fecacf84386cdec9252676c5f1346d278f573b10"
+    },
+    {
+      "path": "components/esp_driver_gpio/Kconfig",
+      "blob_sha": "597b8833a6cc502c7f8f7a652645554eded11711"
+    },
+    {
+      "path": "components/esp_driver_gpio/src/gpio.c",
+      "blob_sha": "9118f41f4510401a952157dcdfaeee83749c6d76"
+    },
+    {
+      "path": "components/esp_driver_gpio/include/driver/gpio.h",
+      "blob_sha": "ff5d452e7c017146bb84c44807066310e6450048"
+    },
+    {
+      "path": "components/esp_hw_support/include/esp_intr_alloc.h",
+      "blob_sha": "6a36fd1547f2c462aa6b84e512cc3fa41841bb8f"
+    },
+    {
+      "path": "components/esp_hw_support/intr_alloc.c",
+      "blob_sha": "daa73d7bd1dba33b22cc99e45c0447b7f9296939"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob_sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/clk_tree_defs.h",
+      "blob_sha": ""
+    },
+    {
+      "path": "docs/en/api-reference/peripherals/gptimer.rst",
+      "blob_sha": "5ddb93d6e493050dfee8335b316bff576a70817c"
+    },
+    {
+      "path": "docs/en/api-reference/peripherals/gpio.rst",
+      "blob_sha": "b164726c4a1b7166abf806a45532bc7d8faca303"
+    },
+    {
+      "path": "docs/en/api-reference/system/intr_alloc.rst",
+      "blob_sha": ""
+    }
+  ],
+  "c3_hardware": {
+    "cpu_cores": 1,
+    "external_async_interrupt_inputs": 32,
+    "clint_local_interrupt_sources": 3,
+    "gptimer_supported": true,
+    "gptimer_clock_sources": [
+      "APB",
+      "XTAL"
+    ],
+    "gptimer_default_clock_source": "APB",
+    "apb_depends_on_cpu_clock": true,
+    "xtal_fixed_external_crystal": true,
+    "gpio_count": 22,
+    "gpio_range": [
+      0,
+      21
+    ],
+    "hp_peripheral_power_down_sleep_gpio_wakeable": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "timer_sleep_retention_capability_defined": false
+  },
+  "gptimer_defaults": {
+    "isr_handler_in_iram": true,
+    "isr_cache_safe": false,
+    "ctrl_func_in_iram": false,
+    "object_cache_safe": false,
+    "timer_object_memory": "MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT",
+    "callback_context": "ISR",
+    "callback_registered_before_enable": true,
+    "default_clock": "APB",
+    "min_practical_period_documented_us": 5,
+    "pm_lock_acquired_at": "gptimer_enable",
+    "pm_lock_released_at": "gptimer_disable",
+    "stop_releases_pm_lock": false,
+    "c3_allow_pd_supported": false
+  },
+  "gpio_defaults": {
+    "ctrl_func_in_iram": false,
+    "per_pin_isr_service": "one global ISR plus function/argument table per GPIO",
+    "isr_callback_context": "ISR",
+    "iram_flag_allocates_table_internal": true,
+    "callback_table_allocated_at_service_install": true,
+    "per_pin_callbacks_serial_in_global_gpio_isr": true,
+    "per_pin_handler_stack_lower_than_global_handler": true
+  },
+  "interrupt_contract": {
+    "iram_flag": "ESP_INTR_FLAG_IRAM",
+    "shared_default_priority": 1,
+    "shared_level2_3_requires": "ESP_INTR_FLAG_SHARED | ESP_INTR_FLAG_LOWMED",
+    "shared_interrupt_trigger": "level-triggered only",
+    "c_handler_levels": [
+      1,
+      2,
+      3
+    ],
+    "high_priority_levels": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "high_priority_handlers": "assembly required",
+    "transitive_iram_dram_requirement": true
+  },
+  "unresolved": [
+    "Actual THERMION GPTimer instance count/group allocation",
+    "Generated GPTIMER_ISR_CACHE_SAFE and GPIO_CTRL_FUNC_IN_IRAM values",
+    "Full callback transitive call graph/map placement",
+    "Actual timer clock/resolution/interrupt priority and PM lock lifetime",
+    "Actual GPIO pin assignment and wake pin requirements",
+    "No ISR stack high-water, cache-off latency or physical jitter measurements",
+    "No GPIO simultaneous-edge loss or timer deadline fault injection"
+  ]
+}
