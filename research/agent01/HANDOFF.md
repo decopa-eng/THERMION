@@ -23,3 +23,5 @@ Snapmaker 01 CI verified 452/452 ([evidence](snapmaker-01-ci.json)). Stage 02 [c
 Snapmaker 02 CI verified 495/495 ([evidence](snapmaker-02-ci.json)). Stage 03 [U1 source comparison](snapmaker-03.md), [evidence](snapmaker-03-evidence.json), [tests](snapmaker-03-tests.json). Next screen/module firmware and legacy discovery. Prusa deferred. CI verification separate.
 
 Snapmaker 03 CI verified 540/540 ([evidence](snapmaker-03-ci.json)). Stage 04 [screen/module review](snapmaker-04.md), [evidence](snapmaker-04-evidence.json), [tests](snapmaker-04-tests.json). Next U1 Fluidd and targeted legacy status/issue evidence. Prusa deferred; CI separate.
+
+Snapmaker 04 CI verified 578/578 ([evidence](snapmaker-04-ci.json)). Stage 05 [U1 Fluidd and legacy status](snapmaker-05.md), [evidence](snapmaker-05-evidence.json), [tests](snapmaker-05-tests.json). Next targeted issue evidence and provenance audit. Prusa deferred; CI separate.

@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "scope": "Synthetic legacy screen mapping, capability gating and UI observation coalescing; not vendor parser, real transport, actual firmware or heater policy. Clock units synthetic.",
+  "total": 42,
+  "passed": 42,
+  "cases": [
+    {
+      "name": "screen_state_0",
+      "pass": true
+    },
+    {
+      "name": "screen_state_1",
+      "pass": true
+    },
+    {
+      "name": "screen_state_2",
+      "pass": true
+    },
+    {
+      "name": "screen_state_3",
+      "pass": true
+    },
+    {
+      "name": "screen_state_4",
+      "pass": true
+    },
+    {
+      "name": "screen_state_5",
+      "pass": true
+    },
+    {
+      "name": "screen_state_6",
+      "pass": true
+    },
+    {
+      "name": "screen_state_7",
+      "pass": true
+    },
+    {
+      "name": "screen_state_8",
+      "pass": true
+    },
+    {
+      "name": "screen_state_9",
+      "pass": true
+    },
+    {
+      "name": "screen_state_10",
+      "pass": true
+    },
+    {
+      "name": "invalid_state_-1",
+      "pass": true
+    },
+    {
+      "name": "invalid_state_11",
+      "pass": true
+    },
+    {
+      "name": "invalid_state_2.1",
+      "pass": true
+    },
+    {
+      "name": "invalid_state_2",
+      "pass": true
+    },
+    {
+      "name": "invalid_state_null",
+      "pass": true
+    },
+    {
+      "name": "context_0",
+      "pass": true
+    },
+    {
+      "name": "context_3",
+      "pass": true
+    },
+    {
+      "name": "context_4",
+      "pass": true
+    },
+    {
+      "name": "context_2",
+      "pass": true
+    },
+    {
+      "name": "context_null",
+      "pass": true
+    },
+    {
+      "name": "conditional_nozzle_0",
+      "pass": true
+    },
+    {
+      "name": "conditional_nozzle_1",
+      "pass": true
+    },
+    {
+      "name": "conditional_nozzle_2",
+      "pass": true
+    },
+    {
+      "name": "conditional_nozzle_3",
+      "pass": true
+    },
+    {
+      "name": "conditional_nozzle_4",
+      "pass": true
+    },
+    {
+      "name": "conditional_nozzle_5",
+      "pass": true
+    },
+    {
+      "name": "no_initial",
+      "pass": true
+    },
+    {
+      "name": "initial",
+      "pass": true
+    },
+    {
+      "name": "zero",
+      "pass": true
+    },
+    {
+      "name": "queue",
+      "pass": true
+    },
+    {
+      "name": "explicit_flush",
+      "pass": true
+    },
+    {
+      "name": "unrelated_field_no_refresh",
+      "pass": true
+    },
+    {
+      "name": "not_sample_age",
+      "pass": true
+    },
+    {
+      "name": "null",
+      "pass": true
+    },
+    {
+      "name": "silent_expiry",
+      "pass": true
+    },
+    {
+      "name": "old_epoch",
+      "pass": true
+    },
+    {
+      "name": "new_baseline",
+      "pass": true
+    },
+    {
+      "name": "enclosure_0",
+      "pass": true
+    },
+    {
+      "name": "enclosure_1",
+      "pass": true
+    },
+    {
+      "name": "enclosure_2",
+      "pass": true
+    },
+    {
+      "name": "enclosure_3",
+      "pass": true
+    }
+  ]
+}
