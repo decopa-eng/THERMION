@@ -30,31 +30,31 @@ A whole executable-segment direct-JAL scan finds 19 direct callsites to `0x4200a
 
 The 19 callsites include 18 linking JALs and one tail JAL. The callsite scan found no additional direct-JAL references to this helper in the pinned executable segments. This table records only the supplied integer values; it does not infer the business meaning of each originating operation.
 
-## 3. Worker consumer: ordered sentinel sweep
+## 3. Worker consumer: ordered dirty-bit sweep
 
-The `nvs` callback at `0x4200a64a` begins each pass by calling wait helper `0x42007894` with literal argument 1000 (`0x4200a67e–0x4200a682`). It then loads the pending-state word at `0x3fc9dd44` and evaluates eleven ordered sentinels. Each check computes `state + N` and branches when the result is zero, i.e. when the current value equals `-N`.
+The `nvs` callback at `0x4200a64a` begins each pass by calling wait helper `0x42007894` with literal argument 1000 (`0x4200a67e–0x4200a682`). It then loads the pending-state word at `0x3fc9dd44` and evaluates eleven ordered masks. Each check executes `ANDI x14,x15,N` and skips the corresponding work when the masked result is zero. Thus a bit is pending exactly when `(state & N) != 0`. After processing the item, the worker clears that bit with `state &= ~N` (using compressed or 32-bit ANDI).
 
-| Sentinel N | Equality skip site → next check | State update if not equal | Persistence / follow-on action |
+| Mask N | Bit-test / zero-skip site | Bit-clear operation | Persistence / follow-on action |
 |---:|---|---|---|
-| 1 | `0x4200a68e → 0x4200a6b4` | `C.ANDI x15,-2` | `wifi_info` (228 B) and `hotspot_ip` (4 B) |
-| 2 | `0x4200a6bc → 0x4200a6d4` | `C.ANDI x15,-3` | `bambu_mqtt_info` (169 B) |
-| 512 | `0x4200a6dc → 0x4200a6fa` | `ADDI x15,x15,-513` | `ha_mqtt_info` (146 B) |
-| 4 | `0x4200a702 → 0x4200a720` | `C.ANDI x15,-5` | `ui_info` (4 B) |
-| 128 | `0x4200a728 → 0x4200a74a` | `ADDI x15,x15,-129` | `moonraker_info` (132 B) |
-| 8 | `0x4200a752 → 0x4200a75e` | `C.ANDI x15,-9` | helper `0x4200a266` writes `panda_breath` (36 B) |
-| 1024 | `0x4200a766 → 0x4200a788` | `ADDI x15,x15,-1025` | `device_auth` (290 B) |
-| 256 | `0x4200a790 → 0x4200a7b0` | `ADDI x15,x15,-257` | `ntc_bit` (4 B) |
-| 16 | `0x4200a7b8 → 0x4200a7e6` | `C.ANDI x15,-17` | `sign` (4 B) |
-| 32 | `0x4200a7ee → 0x4200a808` | `ADDI x15,x15,-33` | wait wrapper `0x420150e2`, with literal argument 2000 to the same wait helper |
-| 64 | `0x4200a810 → 0x4200a67e` when equal | `ADDI x15,x15,-65` when not equal | helper `0x4200059a` is called on the non-sentinel path |
+| 1 | `0x4200a68a: ANDI x14,x15,1`; `0x4200a68e → 0x4200a6b4` | `C.ANDI x15,-2` (`state &= ~1`) | `wifi_info` (228 B) and `hotspot_ip` (4 B) |
+| 2 | `0x4200a6b8: ANDI x14,x15,2`; `0x4200a6bc → 0x4200a6d4` | `C.ANDI x15,-3` (`state &= ~2`) | `bambu_mqtt_info` (169 B) |
+| 512 | `0x4200a6d8: ANDI x14,x15,512`; `0x4200a6dc → 0x4200a6fa` | `ANDI x15,x15,-513` (`state &= ~512`) | `ha_mqtt_info` (146 B) |
+| 4 | `0x4200a6fe: ANDI x14,x15,4`; `0x4200a702 → 0x4200a720` | `C.ANDI x15,-5` (`state &= ~4`) | `ui_info` (4 B) |
+| 128 | `0x4200a724: ANDI x14,x15,128`; `0x4200a728 → 0x4200a74a` | `ANDI x15,x15,-129` (`state &= ~128`) | `moonraker_info` (132 B) |
+| 8 | `0x4200a74e: ANDI x14,x15,8`; `0x4200a752 → 0x4200a75e` | `C.ANDI x15,-9` (`state &= ~8`) | helper `0x4200a266` writes `panda_breath` (36 B) |
+| 1024 | `0x4200a762: ANDI x14,x15,1024`; `0x4200a766 → 0x4200a788` | `ANDI x15,x15,-1025` (`state &= ~1024`) | `device_auth` (290 B) |
+| 256 | `0x4200a78c: ANDI x14,x15,256`; `0x4200a790 → 0x4200a7b0` | `ANDI x15,x15,-257` (`state &= ~256`) | `ntc_bit` (4 B) |
+| 16 | `0x4200a7b4: ANDI x14,x15,16`; `0x4200a7b8 → 0x4200a7e6` | `C.ANDI x15,-17` (`state &= ~16`) | `sign` (4 B) |
+| 32 | `0x4200a7ea: ANDI x14,x15,32`; `0x4200a7ee → 0x4200a808` | `ANDI x15,x15,-33` (`state &= ~32`) | wait wrapper `0x420150e2`, with literal argument 2000 to the same wait helper |
+| 64 | `0x4200a80c: ANDI x14,x15,64`; `0x4200a810 → 0x4200a67e` when the bit is clear | `ANDI x15,x15,-65` (`state &= ~64`) when not equal | helper `0x4200059a` is called on the non-sentinel path |
 
-The worker writes the updated state word back to `0x3fc9dd44` at each corresponding store. It makes ten BLOB writes over nine direct writer calls and one helper-mediated call; two of those writes (`wifi_info` and `hotspot_ip`) share sentinel 1. The final sentinel 64 has a distinct control-flow role: an exact `state == -64` branches back to the 1000-argument wait point; other values are updated and sent to `0x4200059a`. The helper's final business meaning is not assigned here.
+The worker writes the updated state word back to `0x3fc9dd44` at each corresponding store. It makes ten BLOB writes over nine direct writer calls and one helper-mediated call; two of those writes (`wifi_info` and `hotspot_ip`) share sentinel 1. The final mask 64 has a distinct control-flow role: if `(state & 64) == 0`, the worker returns to the 1000-argument wait point; if set, it clears bit 64 and calls `0x4200059a`. The helper's final business meaning is not assigned here.
 
-## 4. What can and cannot be called a “bitmask”
+## 4. Cross-check: producer OR and consumer AND form a dirty-bit state machine
 
 The producer explicitly ORs incoming positive marker values into the shared word, so it is fair to call the caller inputs marker masks. However, the worker does **not** simply test individual bits. It compares the entire current word with negative sentinel values `-N` and then applies a mixture of `C.ANDI` and subtractive `ADDI` updates. The exact signed-state transition sequence is therefore preserved above rather than simplified to a conventional dirty-bit model.
 
-The direct producer values observed so far (2, 8, 16, 64, 128, 256, 1024) do not cover every worker sentinel (1, 4, 32, 512). This is an observed coverage gap, not proof that those other values can never be produced: indirect calls or other state initializers remain possible.
+The direct producer values observed so far (2, 8, 16, 64, 128, 256, 1024) do not cover every worker mask (1, 4, 32, 512). This is an observed coverage gap, not proof that those other bits can never be produced: indirect calls or other state initializers remain possible.
 
 ## 5. Limits
 
