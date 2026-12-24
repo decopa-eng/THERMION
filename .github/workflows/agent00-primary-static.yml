@@ -9,6 +9,8 @@ on:
       - 'tools/verify_agent00_adc_arithmetic.py'
       - 'tools/verify_agent00_sensor_publication.py'
       - 'tools/verify_agent00_thermal_fault.py'
+      - 'tools/verify_agent00_update_admission.py'
+      - 'research/update-admission-lifetime-evidence.json'
       - 'research/thermal-fault-routing-evidence.json'
       - 'research/sensor-publication-coherency-evidence.json'
       - 'research/adc-calibration-arithmetic-evidence.json'
@@ -52,3 +54,4 @@ jobs:
           python3 tools/verify_agent00_adc_arithmetic.py "$root"
           python3 tools/verify_agent00_sensor_publication.py "$root"
           python3 tools/verify_agent00_thermal_fault.py "$root"
+          python3 tools/verify_agent00_update_admission.py "$root"

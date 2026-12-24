@@ -114,3 +114,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 56 — ADC calibration arithmetic](adc-calibration-arithmetic.md), [evidence](adc-calibration-arithmetic-evidence.json): selected constructor/callback, allocations, term workload and independent raw-count envelope.
 - [Stage 57 — Sensor publication coherency](sensor-publication-coherency.md), [evidence](sensor-publication-coherency-evidence.json): selected error/abort contract, gated publication and independent coherency model.
 - [Stage 58 — Thermal fault routing](thermal-fault-routing.md), [evidence](thermal-fault-routing-evidence.json): selected conditional mode-disable, notification and request-clear paths; Stage 57 ID collision corrected.
+- [Stage 59 — Update admission lifetime](update-admission-lifetime.md), [evidence](update-admission-lifetime-evidence.json): selected operation counter, busy generation, guard acknowledgement and unresolved notification consumer.

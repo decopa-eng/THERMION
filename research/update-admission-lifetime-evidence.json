@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "stage": 59,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned primary BIN reread; selected mixed-width operands, branch/call targets and bounded direct-transfer/address-materialization inventory. No execution.",
+  "domains": {
+    "notification_word": "0x3fc9dc9c",
+    "busy_word": "0x3fc9dcfc",
+    "busy_generation": "0x3fc9dcf8",
+    "active_operations": "0x3fc9dcec",
+    "guard": "0x3fc9dd03",
+    "secondary_guard": "0x3fc9dd02",
+    "latched_guard": "0x3fc9dd00",
+    "ack": "0x3fc9dd01"
+  },
+  "admission": {
+    "entry": "0x4200890a",
+    "critical_enter": "0x42008912",
+    "guard_reads": [
+      "0x4200891e",
+      "0x42008944",
+      "0x42008956",
+      "0x42008968"
+    ],
+    "guard_offsets": [
+      -765,
+      -768,
+      -766,
+      -767
+    ],
+    "count_load": "0x42008976",
+    "increment": "0x4200897c",
+    "count_store": "0x4200897e",
+    "critical_exit": "0x42008930",
+    "direct_callers": [
+      "0x4200d500",
+      "0x4200f578",
+      "0x4200f62e"
+    ],
+    "other_entry": "0x42008a6a",
+    "other_busy_call": "0x42008a76",
+    "other_busy_target": "0x42008a06",
+    "other_increment": "0x42008a8c",
+    "other_store": "0x42008a8e",
+    "release_entry": "0x42008aa4",
+    "release_load": "0x42008ab4",
+    "release_zero_branch": "0x42008ab8",
+    "release_decrement": "0x42008aba",
+    "release_store": "0x42008abc",
+    "release_zero_target": "0x42008ac0",
+    "balanced_all_paths_proven": false
+  },
+  "busy": {
+    "entry": "0x42008984",
+    "critical_enter": "0x42008994",
+    "word_load": "0x420089a0",
+    "clear_complement": "0x420089aa",
+    "set_branch": "0x420089a8",
+    "generation_load": "0x420089da",
+    "generation_increment": "0x420089e6",
+    "generation_store": "0x420089e8",
+    "intersection_test": "0x420089cc",
+    "overlap_branch": "0x420089d0",
+    "word_store": "0x420089b4",
+    "critical_exit": "0x420089c8",
+    "direct_callers": [
+      "0x420104c0",
+      "0x420113d8",
+      "0x420119ec",
+      "0x42011e0a",
+      "0x42012286",
+      "0x42012d3c"
+    ],
+    "getter": "0x420089f4",
+    "predicate": "0x42008a06",
+    "predicate_word_read": "0x42008a0e",
+    "predicate_guard_reads": [
+      "0x42008a26",
+      "0x42008a38",
+      "0x42008a4a",
+      "0x42008a5c"
+    ],
+    "generation_wrap_proven": false
+  },
+  "guard": {
+    "primary_setter": "0x42008bba",
+    "primary_store": "0x42008bc2",
+    "secondary_setter": "0x42008bce",
+    "secondary_store": "0x42008bd6",
+    "wake": "0x42008ba8",
+    "primary_tail": "0x42008bca",
+    "secondary_tail": "0x42008bde",
+    "app_critical_enter": "0x42009226",
+    "release_guard_reads": [
+      "0x4200922e",
+      "0x4200923c"
+    ],
+    "ack_clear": "0x4200924e",
+    "latched_clear": "0x4200925a",
+    "ack_guard_reads": [
+      "0x42009266",
+      "0x42009274"
+    ],
+    "ack_count_read": "0x42009282",
+    "ack_count_branch": "0x42009286",
+    "readiness_call": "0x4200928e",
+    "readiness_target": "0x42008ade",
+    "ack_set": "0x4200929e",
+    "app_critical_exit": "0x420092aa",
+    "latched_count_read": "0x42009308",
+    "latched_set": "0x4200931e",
+    "mode_flag_halfword_clear": "0x4200932c",
+    "mode_flag_byte_clear": "0x42009332",
+    "dirty_call": "0x42009354",
+    "dirty_target": "0x4200a3ce"
+  },
+  "notification": {
+    "bounded_exact_address_materializations": [
+      "0x42007e8a"
+    ],
+    "consumer_resolved": false,
+    "clearing_resolved": false,
+    "scope": "Exact LUI to ADDI -868 with nearby 0x3fc9e000 materialization candidate screen; excludes other addressing and pointer propagation."
+  },
+  "limits": [
+    "Selected guard lifecycle is update coordination, not a thermal fault latch.",
+    "Counter increment/decrement and busy generation are static paths; balance, wrap, all caller roles and ownership unproven.",
+    "Admission and acknowledgement are software predicates, not physical safe-state proof or authorization to re-enable heating.",
+    "Notification consumer and clearing still unresolved; do not equate busy mask with notification word.",
+    "No actual device operation, production implementation, physical P0 closure or measured latency."
+  ]
+}

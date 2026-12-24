@@ -153,3 +153,6 @@ Stage 57 CI follow-up: free standard Ubuntu run 51503618114, job 159167902632, c
 04.x selected sensor fault branch, conditional mode disable, separate notification word and selected dual-request clear paths. Persistent latch, re-arm, notification consumer, full CFG, physical output timing and P0 OPEN. Stage 57 canonical IDs corrected to THM-SENS-009–012 (Stage 24 retains 005–008). Free CI anchor verifier added; result recorded separately. No implementation or deployment.
 
 Stage 58 CI follow-up: free standard runner run 51504411971, job 159170524549, verified commit ac7b820fbf1a344b9084776b1c1eb26c0e6ee0d8, completed success. 12/12 new static anchors and prior regressions PASS. Next: notification consumer and clear semantics, fault persistence and re-arm evidence; physical P0 open.
+
+## Stage 59 — Ajan 00
+04.x selected operation admission increment and guarded decrement, separate busy mask/generation, selected update guard/ack clear and mode-byte clearing. Distinguish from thermal notification/latch. Notification consumer and clear, balanced operation lifetime, actual re-arm and physical P0 OPEN. Free CI anchor checks added; actual result separate. No firmware implementation or deployment.
