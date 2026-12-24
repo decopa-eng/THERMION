@@ -21,6 +21,7 @@ api=read("components/nvs_flash/src/nvs_api.cpp")
 simple=read("components/nvs_flash/src/nvs_handle_simple.cpp")
 storage=read("components/nvs_flash/src/nvs_storage.cpp")
 page=read("components/nvs_flash/src/nvs_page.cpp")
+pm=read("components/nvs_flash/src/nvs_pagemanager.cpp")
 header=read("components/nvs_flash/include/nvs.h")
 page_h=read("components/nvs_flash/src/nvs_page.hpp")
 b_commit=block(api,'extern "C" esp_err_t nvs_commit')
@@ -35,6 +36,10 @@ b_write=block(storage,'esp_err_t Storage::writeItem')
 b_mismatch=block(storage,'void Storage::eraseMismatchedBlobIndexes')
 b_orphan=block(storage,'void Storage::eraseOrphanDataBlobs')
 b_init=block(storage,'esp_err_t Storage::init')
+b_pm_load=block(pm,'esp_err_t PageManager::load')
+b_pm_new=block(pm,'esp_err_t PageManager::requestNewPage')
+b_page_load=block(page,'esp_err_t Page::load')
+b_entry_load=block(page,'esp_err_t Page::mLoadEntryTable')
 checks={
  "commit_api_explicit_noop":"no-op for now" in b_commit and "return handle->commit()" in b_commit,
  "commit_impl_only_validates_handle":"return ESP_OK;" in b_commit_simple and "mStoragePtr" not in b_commit_simple,
@@ -53,5 +58,16 @@ checks={
  "api_docs_commit_expectation":"nvs_commit() must be called" in header,
  "blob_docs_describe_update_space":"In case of value update for existing key, space occupied by the existing value and 2 overhead entries" in header
 }
+
+checks.update({
+ "page_sequence_order_ascending":"otherSeqNumber > seqNumber" in b_pm_load and "mPageList.insert(pos, &mPages[i])" in b_pm_load,
+ "restart_duplicate_latest_item":"power went out after a new item" in b_pm_load and "Page& lastPage = back()" in b_pm_load and "lastPage.findItem" in b_pm_load,
+ "restart_duplicate_removes_prior_version":"it->eraseItem(item.nsIndex, item.datatype, item.key, item.chunkIndex)" in b_pm_load,
+ "restart_blob_index_legacy_fallback":"item.datatype == ItemType::BLOB_IDX" in b_pm_load and "ItemType::BLOB, item.key, item.chunkIndex" in b_pm_load,
+ "freeing_page_restart_recovery":"PageState::FREEING" in b_pm_load and "it->copyItems(*newPage)" in b_pm_load and "it->erase()" in b_pm_load,
+ "compaction_order_mark_copy_erase":b_pm_new.index("markFreeing")<b_pm_new.index("copyItems")<b_pm_new.index("erasedPage->erase"),
+ "same_page_duplicate_keeps_later_item":"duplicateIndex < i" in b_entry_load and "eraseEntryAndSpan(duplicateIndex)" in b_entry_load,
+ "inconsistent_page_entries_rejected":"EntryState::ILLEGAL" in b_entry_load and "checkHeaderConsistency(i)" in b_entry_load
+})
 for k,v in checks.items():assert v,k
-print(f"PASS {len(checks)}/{len(checks)} ESP-IDF v5.3.3 NVS source-contract groups")
+print(f"PASS {len(checks)}/{len(checks)} ESP-IDF v5.3.3 NVS source-contract and recovery groups")
