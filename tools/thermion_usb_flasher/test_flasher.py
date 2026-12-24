@@ -26,7 +26,7 @@ def test_reject_overlapping_flash_sectors(tmp_path: Path):
     a.write_bytes(b"A" * 0x1001)
     b.write_bytes(b"B" * 0x1000)
     with pytest.raises(ValueError, match="overlap"):
-        validate_images([("0x0", str(a)), ("0x2000", str(b))])
+        validate_images([("0x0", str(a)), ("0x1000", str(b))])
 
 def test_reject_empty_and_non_bin(tmp_path: Path):
     empty, txt = tmp_path / "empty.bin", tmp_path / "image.txt"
