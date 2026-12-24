@@ -1,0 +1,405 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "baseline": "6de7daa3d35aaf3ef17ca5160538eccab3a2049f",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sources": [
+    {
+      "path": "docs/en/api-guides/partition-tables.rst",
+      "blob": "8b2f1e9a05ece7cb4880fafeee1e11983f1c6387"
+    },
+    {
+      "path": "components/partition_table/partitions_two_ota.csv",
+      "blob": "7aee909cd1efcb5a37fac1125c32d118b22cbb09"
+    },
+    {
+      "path": "components/partition_table/partitions_singleapp.csv",
+      "blob": "5156e827b4342ae4ca7bf3ee9e8a7e101e9ec45f"
+    },
+    {
+      "path": "components/partition_table/partitions_two_ota_large.csv",
+      "blob": "0e6dacd1fe5cbaa483e08715e0f2846ddf1ceadd"
+    },
+    {
+      "path": "components/partition_table/partitions_singleapp_large.csv",
+      "blob": "8bc7d7c8fe2e2550cd5fd9349de096047bffa33c"
+    },
+    {
+      "path": "components/partition_table/partitions_two_ota_coredump.csv",
+      "blob": "2e1af0eca68f81050a325c1b43bf8533a4c8f188"
+    },
+    {
+      "path": "components/partition_table/Kconfig.projbuild",
+      "blob": "54906ac944ae30ca5c014f5966af3e1ff24e7be7"
+    },
+    {
+      "path": "docs/en/api-guides/tools/idf-size.rst",
+      "blob": "33145400f68c59da373e904ce5a20b0ff49a3f73"
+    },
+    {
+      "path": "docs/en/api-reference/system/ota.rst",
+      "blob": "60dcc04451ce36baade575b6787cc6c14dead20c"
+    }
+  ],
+  "oemManifest": {
+    "blob": "d0927bd5ed78df922bf1bbc8a67e9d0d3d7ff713",
+    "sourceCommit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "totalBytes": 7321200,
+    "records": [
+      {
+        "version": "1.0.1",
+        "bytes": 1123136,
+        "excess1MiB": 74560,
+        "margin1500KiB": 412864,
+        "margin1700KiB": 617664,
+        "segmentSum": 1123016,
+        "headerPaddingDigestBytes": 120
+      },
+      {
+        "version": "1.0.2",
+        "bytes": 1122560,
+        "excess1MiB": 73984,
+        "margin1500KiB": 413440,
+        "margin1700KiB": 618240,
+        "segmentSum": 1122440,
+        "headerPaddingDigestBytes": 120
+      },
+      {
+        "version": "1.0.3",
+        "bytes": 1318176,
+        "excess1MiB": 269600,
+        "margin1500KiB": 217824,
+        "margin1700KiB": 422624,
+        "segmentSum": 1318060,
+        "headerPaddingDigestBytes": 116
+      },
+      {
+        "version": "1.0.4",
+        "bytes": 1347680,
+        "excess1MiB": 299104,
+        "margin1500KiB": 188320,
+        "margin1700KiB": 393120,
+        "segmentSum": 1347560,
+        "headerPaddingDigestBytes": 120
+      },
+      {
+        "version": "1.0.5",
+        "bytes": 1176464,
+        "excess1MiB": 127888,
+        "margin1500KiB": 359536,
+        "margin1700KiB": 564336,
+        "segmentSum": 1176344,
+        "headerPaddingDigestBytes": 120
+      },
+      {
+        "version": "04.00.00.02",
+        "bytes": 1233184,
+        "excess1MiB": 184608,
+        "margin1500KiB": 302816,
+        "margin1700KiB": 507616,
+        "segmentSum": 1233076,
+        "headerPaddingDigestBytes": 108
+      }
+    ]
+  },
+  "assumptions": {
+    "flashBytes": 4194304,
+    "partitionTableOffset": 32768,
+    "firstPartitionOffset": 36864,
+    "dataAlignment": 4096,
+    "appOffsetAlignment": 65536,
+    "scope": "ordinary example CSV arithmetic only, not actual gen_esp32part execution or board layout"
+  },
+  "layouts": [
+    {
+      "file": "partitions_singleapp.csv",
+      "entries": [
+        {
+          "name": "nvs",
+          "type": "data",
+          "size": 24576,
+          "offset": 36864,
+          "end": 61440
+        },
+        {
+          "name": "phy_init",
+          "type": "data",
+          "size": 4096,
+          "offset": 61440,
+          "end": 65536
+        },
+        {
+          "name": "factory",
+          "type": "app",
+          "size": 1048576,
+          "offset": 65536,
+          "end": 1114112
+        }
+      ],
+      "appSlotBytes": 1048576,
+      "otaSlots": 0,
+      "end": 1114112,
+      "unusedTail": 3080192,
+      "alignmentGaps": 0,
+      "rawLengthFits": 0
+    },
+    {
+      "file": "partitions_singleapp_large.csv",
+      "entries": [
+        {
+          "name": "nvs",
+          "type": "data",
+          "size": 24576,
+          "offset": 36864,
+          "end": 61440
+        },
+        {
+          "name": "phy_init",
+          "type": "data",
+          "size": 4096,
+          "offset": 61440,
+          "end": 65536
+        },
+        {
+          "name": "factory",
+          "type": "app",
+          "size": 1536000,
+          "offset": 65536,
+          "end": 1601536
+        }
+      ],
+      "appSlotBytes": 1536000,
+      "otaSlots": 0,
+      "end": 1601536,
+      "unusedTail": 2592768,
+      "alignmentGaps": 0,
+      "rawLengthFits": 6
+    },
+    {
+      "file": "partitions_two_ota.csv",
+      "entries": [
+        {
+          "name": "nvs",
+          "type": "data",
+          "size": 16384,
+          "offset": 36864,
+          "end": 53248
+        },
+        {
+          "name": "otadata",
+          "type": "data",
+          "size": 8192,
+          "offset": 53248,
+          "end": 61440
+        },
+        {
+          "name": "phy_init",
+          "type": "data",
+          "size": 4096,
+          "offset": 61440,
+          "end": 65536
+        },
+        {
+          "name": "factory",
+          "type": "app",
+          "size": 1048576,
+          "offset": 65536,
+          "end": 1114112
+        },
+        {
+          "name": "ota_0",
+          "type": "app",
+          "size": 1048576,
+          "offset": 1114112,
+          "end": 2162688
+        },
+        {
+          "name": "ota_1",
+          "type": "app",
+          "size": 1048576,
+          "offset": 2162688,
+          "end": 3211264
+        }
+      ],
+      "appSlotBytes": 1048576,
+      "otaSlots": 2,
+      "end": 3211264,
+      "unusedTail": 983040,
+      "alignmentGaps": 0,
+      "rawLengthFits": 0
+    },
+    {
+      "file": "partitions_two_ota_large.csv",
+      "entries": [
+        {
+          "name": "nvs",
+          "type": "data",
+          "size": 24576,
+          "offset": 36864,
+          "end": 61440
+        },
+        {
+          "name": "otadata",
+          "type": "data",
+          "size": 8192,
+          "offset": 61440,
+          "end": 69632
+        },
+        {
+          "name": "phy_init",
+          "type": "data",
+          "size": 4096,
+          "offset": 69632,
+          "end": 73728
+        },
+        {
+          "name": "ota_0",
+          "type": "app",
+          "size": 1740800,
+          "offset": 131072,
+          "end": 1871872
+        },
+        {
+          "name": "ota_1",
+          "type": "app",
+          "size": 1740800,
+          "offset": 1900544,
+          "end": 3641344
+        }
+      ],
+      "appSlotBytes": 1740800,
+      "otaSlots": 2,
+      "end": 3641344,
+      "unusedTail": 552960,
+      "alignmentGaps": 86016,
+      "rawLengthFits": 6
+    },
+    {
+      "file": "partitions_two_ota_coredump.csv",
+      "entries": [
+        {
+          "name": "nvs",
+          "type": "data",
+          "size": 16384,
+          "offset": 36864,
+          "end": 53248
+        },
+        {
+          "name": "otadata",
+          "type": "data",
+          "size": 8192,
+          "offset": 53248,
+          "end": 61440
+        },
+        {
+          "name": "phy_init",
+          "type": "data",
+          "size": 4096,
+          "offset": 61440,
+          "end": 65536
+        },
+        {
+          "name": "factory",
+          "type": "app",
+          "size": 1048576,
+          "offset": 65536,
+          "end": 1114112
+        },
+        {
+          "name": "coredump",
+          "type": "data",
+          "size": 65536,
+          "offset": 1114112,
+          "end": 1179648
+        },
+        {
+          "name": "ota_0",
+          "type": "app",
+          "size": 1048576,
+          "offset": 1179648,
+          "end": 2228224
+        },
+        {
+          "name": "ota_1",
+          "type": "app",
+          "size": 1048576,
+          "offset": 2228224,
+          "end": 3276800
+        }
+      ],
+      "appSlotBytes": 1048576,
+      "otaSlots": 2,
+      "end": 3276800,
+      "unusedTail": 917504,
+      "alignmentGaps": 0,
+      "rawLengthFits": 0
+    }
+  ],
+  "host": {
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "binutils": "GNU objcopy (GNU Binutils for Debian) 2.44",
+    "architecture": "x86_64",
+    "source_sha256": "4b2ad404e93844b9fca6df1aed201b9ef9f2d93d74e3b773bbcda306484a2512",
+    "rows": [
+      {
+        "n": 4096,
+        "init": 0,
+        "elf": 18408,
+        "stripped": 15480,
+        "raw": 15552,
+        "text": 799,
+        "data": 472,
+        "bss": 4128,
+        "exit": 0,
+        "sha256": "dc07471d008fb6015993ed10fd95bdbf58b805e2964ebd427c16ac050bbd2377"
+      },
+      {
+        "n": 4096,
+        "init": 1,
+        "elf": 22520,
+        "stripped": 19592,
+        "raw": 19664,
+        "text": 799,
+        "data": 4584,
+        "bss": 8,
+        "exit": 0,
+        "sha256": "c52643dffa8096865c1a0b70ad29251d78e3d9ae402e8c1c0f18e814e47713ff"
+      },
+      {
+        "n": 65536,
+        "init": 0,
+        "elf": 18408,
+        "stripped": 15480,
+        "raw": 15552,
+        "text": 799,
+        "data": 472,
+        "bss": 65568,
+        "exit": 0,
+        "sha256": "d3fcc425549650a255a15cb980e8da19289b7d58ef046ba3429a22339e9c60d0"
+      },
+      {
+        "n": 65536,
+        "init": 1,
+        "elf": 83960,
+        "stripped": 81032,
+        "raw": 81104,
+        "text": 799,
+        "data": 66024,
+        "bss": 8,
+        "exit": 0,
+        "sha256": "a85dd1bb1dea9237041cf09e27b6f097e914bf653e8057b70057a5e18af3c97f"
+      }
+    ]
+  },
+  "asymmetricSlotModel": {
+    "cases": 80,
+    "falseOneFit": 20,
+    "scope": "invented capacity units; not firmware acceptance"
+  },
+  "limitations": [
+    "No OEM binaries read or decompiled in this round; reused pinned manifest metadata",
+    "No device partition table, secure boot/eFuse, actual signed image, SDK generator or target execution verified",
+    "No production partition offsets or layout approved",
+    "Host flat objcopy output is not ESP application BIN; local experiment not target measurements"
+  ]
+}
