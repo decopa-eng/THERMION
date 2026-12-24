@@ -1,5 +1,8 @@
 # THERMION — Agent 98 R007 | RV32IMC compiler-generated dependencies and cache-off closure
 
+> **Evidence correction (R018, 2026-12-24):** The original local Clang execution claim lacked verified execution provenance at reporting time. The exact published source has now actually been compiled in two profiles with the recorded Clang 17 toolchain and flags; both object SHA256 values and sizes match, as do all twenty function-size observations and both complete numerical profiles. See [verified rerun receipt](R007-clang-verification.json), authoritative for local execution provenance. Historical values remain for audit. R011's separate official GCC evidence is unaffected; its Clang comparison values are now independently corroborated. No retroactive claim that the original execution occurred.
+
+
 **Date:** 2026-12-24  
 **Baseline:** [cf52b7305d3b5ae1b320b30adc74b8f2ea1f52b1](https://github.com/decopa-eng/THERMION/tree/cf52b7305d3b5ae1b320b30adc74b8f2ea1f52b1)  
 **SDK reference:** [ESP-IDF 6.1.1](https://github.com/espressif/esp-idf/tree/051e4c4eb20346e043cdd47bc388fde75ff8af63)  
