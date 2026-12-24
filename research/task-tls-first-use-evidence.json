@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "agent": "00",
+  "stage": 105,
+  "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "gcc_commit": "0dbf584943ac179894690b389f3a37926bb4cd33",
+  "sources": {
+    "components/esp_hw_support/include/esp_cpu.h": "de346b589a32de87db6c6ef0a8c7d8c32fd7e496",
+    "components/esp_hw_support/cpu.c": "7ab72a04fa5f7edf3e9707f194bc4cb8dc071a0d",
+    "components/riscv/include/riscv/rv_utils.h": "44af2477d7e21c1c6b0057b6aaabe1c8a643ff63",
+    "components/soc/esp32c3/include/soc/soc_caps.h": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9",
+    "components/pthread/pthread.c": "69f0c440f0d6371d70921aad8696509857ad603e",
+    "components/pthread/pthread_local_storage.c": "a9e17a7a6806d1548df0a544226f0fe6bcd06d56",
+    "components/pthread/test_apps/pthread_unity_tests/main/test_pthread_local_storage.c": "cb8191e60fcb2de57da19a46ac4f339783f6caf6",
+    "components/heap/Kconfig": "0988bf03dc31d14b16c6c4ae9f4323b6b8ab05af",
+    "libstdc++-v3/libsupc++/atexit_thread.cc": "58e611a3b5f7ddc4a3f93ffac953c1c471d5c234"
+  },
+  "assumptions": [
+    "Threaded fallback branch",
+    "Allocation failures return instead of aborting",
+    "No key reuse or alternative owner",
+    "No concurrent mutation of same task's value list",
+    "Cartesian cases include masked counterfactual value outcomes when key/node preconditions fail",
+    "Model treats an unsuccessful publication as leaving the newly allocated node unowned; not proof of actual allocation leak"
+  ],
+  "stats": {
+    "cases": 24,
+    "successful_publications": 2,
+    "unowned_node_witnesses": 10,
+    "success_without_publication": 10,
+    "checked_model_unowned": 0
+  },
+  "cases": [
+    {
+      "key": "ready",
+      "node": "allocated",
+      "value": "existing",
+      "publication": true,
+      "reported_status": 0,
+      "unowned_node": 0,
+      "checked_model_status": 0,
+      "checked_model_released": 0
+    },
+    {
+      "key": "ready",
+      "node": "allocated",
+      "value": "new_success",
+      "publication": true,
+      "reported_status": 0,
+      "unowned_node": 0,
+      "checked_model_status": 0,
+      "checked_model_released": 0
+    },
+    {
+      "key": "ready",
+      "node": "allocated",
+      "value": "head_alloc_failed",
+      "publication": false,
+      "reported_status": 0,
+      "unowned_node": 1,
+      "checked_model_status": -1,
+      "checked_model_released": 1
+    },
+    {
+      "key": "ready",
+      "node": "allocated",
+      "value": "entry_alloc_failed",
+      "publication": false,
+      "reported_status": 0,
+      "unowned_node": 1,
+      "checked_model_status": -1,
+      "checked_model_released": 1
+    },
+    {
+      "key": "ready",
+      "node": "allocation_failed",
+      "value": "existing",
+      "publication": false,
+      "reported_status": -1,
+      "unowned_node": 0,
+      "checked_model_status": -1,
+      "checked_model_released": 0
+    },
+    {
+      "key": "ready",
+      "node": "allocation_failed",
+      "value": "new_success",
+      "publication": false,
+      "reported_status": -1,
+      "unowned_node": 0,
+      "checked_model_status": -1,
+      "checked_model_released": 0
+    },
+    {
+      "key": "ready",
+      "node": "allocation_failed",
+      "value": "head_alloc_failed",
+      "publication": false,
+      "reported_status": -1,
+      "unowned_node": 0,
+      "checked_model_status": -1,
+      "checked_model_released": 0
+    },
+    {
+      "key": "ready",
+      "node": "allocation_failed",
+      "value": "entry_alloc_failed",
+      "publication": false,
+      "reported_status": -1,
+      "unowned_node": 0,
+      "checked_model_status": -1,
+      "checked_model_released": 0
+    },
+    {
+      "key": "not_published",
+      "node": "allocated",
+      "value": "existing",
+      "publication": false,
+      "reported_status": 0,
+      "unowned_node": 1,
+      "checked_model_status": -1,
+      "checked_model_released": 1
+    },
+    {
+      "key": "not_published",
+      "node": "allocated",
+      "value": "new_success",
+      "publication": false,
+      "reported_status": 0,
+      "unowned_node": 1,
+      "checked_model_status": -1,
+      "checked_model_released": 1
+    },
+    {
+      "key": "not_published",
+      "node": "allocated",
+      "value": "head_alloc_failed",
+      "publication": false,
+      "reported_status": 0,
+      "unowned_node": 1,
+      "checked_model_status": -1,
+      "checked_model_released": 1
+    },
+    {
+      "key": "not_published",
+      "node": "allocated",
+      "value": "entry_alloc_failed",
+      "publication": false,
+      "reported_status": 0,
+      "unowned_node": 1,
+      "checked_model_status": -1,
+      "checked_model_released": 1
+    },
+    {
+      "key": "not_published",
+      "node": "allocation_failed",
+      "value": "existing",
+      "publication": false,
+      "reported_status": -1,
+      "unowned_node": 0,
+      "checked_model_status": -1,
+      "checked_model_released": 0
+    },
+    {
+      "key": "not_published",
+      "node": "allocation_failed",
+      "value": "new_success",
+      "publication": false,
+      "reported_status": -1,
+      "unowned_node": 0,
+      "checked_model_status": -1,
+      "checked_model_released": 0
+    },
+    {
+      "key": "not_published",
+      "node": "allocation_failed",
+      "value": "head_alloc_failed",
+      "publication": false,
+      "reported_status": -1,
+      "unowned_node": 0,
+      "checked_model_status": -1,
+      "checked_model_released": 0
+    },
+    {
+      "key": "not_published",
+      "node": "allocation_failed",
+      "value": "entry_alloc_failed",
+      "publication": false,
+      "reported_status": -1,
+      "unowned_node": 0,
+      "checked_model_status": -1,
+      "checked_model_released": 0
+    },
+    {
+      "key": "allocation_failed",
+      "node": "allocated",
+      "value": "existing",
+      "publication": false,
+      "reported_status": 0,
+      "unowned_node": 1,
+      "checked_model_status": -1,
+      "checked_model_released": 1
+    },
+    {
+      "key": "allocation_failed",
+      "node": "allocated",
+      "value": "new_success",
+      "publication": false,
+      "reported_status": 0,
+      "unowned_node": 1,
+      "checked_model_status": -1,
+      "checked_model_released": 1
+    },
+    {
+      "key": "allocation_failed",
+      "node": "allocated",
+      "value": "head_alloc_failed",
+      "publication": false,
+      "reported_status": 0,
+      "unowned_node": 1,
+      "checked_model_status": -1,
+      "checked_model_released": 1
+    },
+    {
+      "key": "allocation_failed",
+      "node": "allocated",
+      "value": "entry_alloc_failed",
+      "publication": false,
+      "reported_status": 0,
+      "unowned_node": 1,
+      "checked_model_status": -1,
+      "checked_model_released": 1
+    },
+    {
+      "key": "allocation_failed",
+      "node": "allocation_failed",
+      "value": "existing",
+      "publication": false,
+      "reported_status": -1,
+      "unowned_node": 0,
+      "checked_model_status": -1,
+      "checked_model_released": 0
+    },
+    {
+      "key": "allocation_failed",
+      "node": "allocation_failed",
+      "value": "new_success",
+      "publication": false,
+      "reported_status": -1,
+      "unowned_node": 0,
+      "checked_model_status": -1,
+      "checked_model_released": 0
+    },
+    {
+      "key": "allocation_failed",
+      "node": "allocation_failed",
+      "value": "head_alloc_failed",
+      "publication": false,
+      "reported_status": -1,
+      "unowned_node": 0,
+      "checked_model_status": -1,
+      "checked_model_released": 0
+    },
+    {
+      "key": "allocation_failed",
+      "node": "allocation_failed",
+      "value": "entry_alloc_failed",
+      "publication": false,
+      "reported_status": -1,
+      "unowned_node": 0,
+      "checked_model_status": -1,
+      "checked_model_released": 0
+    }
+  ]
+}

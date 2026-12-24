@@ -33,3 +33,5 @@ First-call concurrency, initialization failure, cleanup and task deletion should
 ## Evidence and limits
 
 17/17 symbols classified without overlap; 10 abstract interleavings enumerated, six satisfy model precondition. No new historical primary CI count; 7,477 prior static/source/abstract records, five successful isolated target objects and one successful explicit partial link remain separately tracked. No new runner necessary for this bounded source audit. No measured Flash/RAM/CPU improvement, actual final link, deployment, or physical P0 closure. Independent Clean-Room Firmware mandatory.
+
+**Stage 105 follow-up:** [First-use publication and failure ownership](task-tls-first-use-publication.md) refines CAS protection boundaries and separately models conditional publication failures; no actual race or leak reproduced.

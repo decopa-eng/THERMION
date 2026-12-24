@@ -161,3 +161,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 102 — TLS archive attribution](task-tls-archive-attribution.md): exact target provider candidate and one-member ET_REL experiment, runner pending.
 - [Stage 103 — TLS placement and compatibility](task-tls-placement-compatibility.md): Stage 102 actual provider closure and pinned linker contracts.
 - [Stage 104 — TLS residual dependency ledger](task-tls-residual-dependencies.md): 17-symbol source attribution and bounded initialization ordering witness.
+- [Stage 105 — TLS first-use publication](task-tls-first-use-publication.md): CAS scope, returning allocation failures and abstract ownership model.

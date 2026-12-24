@@ -373,3 +373,6 @@ Pinned target linker TLS adjacency, initialized vs NOLOAD zero storage, Picolibc
 
 ## Stage 104 — Ajan 00
 Stage 102 residual 17 symbols classified exactly once; target guards, conditional unwind wrappers, pthread key/once, GCC allocation candidates, unresolved atexit and fixture callbacks. THM-A00-FIND-104-01: selected pthread_once source publication order; independent abstract 10 interleavings, six first-claim cases, three early-return and one early-use witness. No reproduced race, runtime or product patch. See research/task-tls-residual-dependencies.md and evidence JSON. Prior CI counts unchanged; all physical P0 open.
+
+## Stage 105 — Ajan 00
+Pinned C3 single-core CAS boundary and returning allocation failure source audit. THM-A00-FIND-104-01 refined; THM-A00-FIND-105-01 conditional cleanup-node publication ownership. 24 abstract Cartesian combinations executed connector-side, 10 conditional nonpublication witnesses; not reachable-path counts or reproduced leak. Standalone replay not run by CI. Upstream stress and repeated-destructor test intent reviewed, not executed. See research/task-tls-first-use-publication.md and evidence. Prior CI 7477, five ET_REL objects and one partial link unchanged. No P0 closure.
