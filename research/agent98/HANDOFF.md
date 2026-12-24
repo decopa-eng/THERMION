@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  
-**Status:** R045 COMPLETE (CPU AND WIFI PM CONSTRAINT RESIDENCY MODEL) / ACTUAL RESIDENCY AND PERFORMANCE OPEN
+**Status:** R046 COMPLETE (SCAN ADMISSION AND RESULT OWNERSHIP MODEL) / OPTIMIZATION EVIDENCE COVERAGE 8 OF 16 / LINK AND RUNTIME OPEN
 
 ## 1. Mandate
 
@@ -314,3 +314,8 @@ Run registration confirmed: [run 51501534422](https://github.com/decopa-eng/THER
 
 - [English report](R045-pm-lock-residency.md), [actual model evidence](R045-evidence.json), [original model](R045-pm-lock-model.js). Eight pinned SDK references and four prior project records screened. C3 PM table max160: CPU-max CPU/APB 160/80 MHz; APB-only 80/80 MHz; neither uses configured minima subject to system state. PM runtime configuration and tickless idle are separate prerequisites; Wi-Fi APB lock may release during radio-disabled periods with modem sleep. Recursive lock counts and same-handle concurrency restriction; timer skip changes wake/catch-up semantics, not permission to skip safety sampling. No adopted power policy.
 - Actual JS model: 36 intervals x36 intervals x256 radio masks =331,776 histories, 2,654,208 slots. Counter matches membership; independent bitmask partition per history. Correct CPU-max/APB-only/free demand 1,708,032/473,088/473,088 slots; Boolean misses 365,568 max-demand slots, falsely free 182,784; 172,032 histories with false low. Summed durations double-count 503,808 overlap slots. Radio-only misses 854,016 constrained radio-inactive slots. Independent interval arithmetic reproduces aggregate counts. Dimensionless invented domain, not real frequency/sleep residency, measured CPU load, field probability, Wi-Fi performance or energy. No SDK build this round, no new OEM decoding, target execution, production settings, firmware, deployment or P0 closure. Independent Clean-Room Firmware mandatory.
+
+## 51. R046 — Wi-Fi scan admission and result ownership; bounded total progress index
+
+- [English report](R046-wifi-scan-ownership.md), [evidence](R046-evidence.json), [executed original model](R046-scan-model.js). Three pinned SDK source contracts, four prior project records. Connection priority, concurrent scan restriction, blocked/internal scan event distinction, default scan parameter coupling, result-list ownership and explicit cleanup status. Two guessed guide paths absent, actual station-scenarios guide found. Actual JS 576 hypothetical busy/gap profiles (288 feasible, 288 no opportunity); 561 single-generation record ownership cases, 528 residual cases and 5984 record units without successful cleanup. 2289 checks. First oracle failed for L>horizon, corrected and rerun; not a product defect. No actual Wi-Fi, heap, latency or CPU measurements, product settings, OEM decoding or physical action.
+- [Optimization progress baseline](OPTIMIZATION-PROGRESS.md), blob 97f16f2ed0f184f6d4c1ea17c1b6395c8605c1fb: provisional analyst-defined fixed 16 equal-count evidence checkpoints across OPT-FW/RAM/CPU/WIFI; 8/16 (50%) evidenced, two bounded source/static checkpoints per lane. Complete links/runtime/acceptance open. Not whole project completion, measured savings, work-time estimate or owner-approved schedule. Denominator frozen absent documented scope change; no safety waiver. Independent Clean-Room Firmware mandatory.
