@@ -2,19 +2,19 @@
 
 Agent 00 / 2026-12-24. Baseline 9f3a062cd9815b3f7e7e6e2292b525ff4dfb97bc. Signed upstream ESP-IDF v5.3.3 tag commit 6db3dc25df7325c1c81b7cd7d4e42babff7a818e. Extends Stages 119–120. [Structured evidence](ota-nvs-2288-entry-budget-evidence.json).
 
-## Scope guard
+## API binding closure
 
-The Panda Breath image contains a 2,288-byte journal buffer and a shared persistence helper. Its final API and exact length argument at the opaque wrapper boundary have not been conclusively mapped to nvs_set_blob. Every calculation below is conditional: if the exact 2,288-byte journal payload is passed as the NVS BLOB length to this v5.3.3 backend.
+Stage 122 resolved the shared helper as an NVS nvs_set_blob call by matching direct branch destinations, argument flow, NVSHandle virtual slot +12 and the upstream ESP-IDF v5.3.3 declaration. The caller passes exactly 2,288 bytes for ota_journal_v2; ota_status_seq is a separate 8-byte BLOB. This is a strong static binary/source correlation; the vendor-reported 5.3.3-dirty tree may differ from signed upstream v5.3.3, and no ELF symbols or target run were available.
 
 ## One-chunk entry geometry
 
-Pinned NVS geometry is 32-byte entries, 126 entries per page, and 4,000-byte maximum chunk payload. For a 2,288-byte BLOB:
+Pinned NVS geometry is 32-byte entries, 126 entries per page, and 4,000-byte maximum chunk payload. For the binary-confirmed 2,288-byte BLOB:
 - payload entries: ceil(2288/32) = 72;
 - rounded payload capacity: 2,304 bytes, of which the last entry has 16 bytes of 0xFF tail padding;
 - one BLOB_DATA metadata entry plus one BLOB_INDEX entry;
 - minimum total: 74 entries.
 
-An otherwise empty page can fit those 74 entries, leaving 52 entry slots. The source writes new BLOB_DATA chunks first and then BLOB_INDEX. If the current page has insufficient tailroom, the blob is split across chunks/pages; the metadata cost becomes 73 + k entries for k data chunks. This is not proof of how the Panda helper uses NVS or how the real partition is fragmented.
+An otherwise empty page can fit those 74 entries, leaving 52 entry slots. The source writes new BLOB_DATA chunks first and then BLOB_INDEX. If the current page has insufficient tailroom, the blob is split across chunks/pages; the metadata cost becomes 73 + k entries for k data chunks. The NVS API binding and payload length are now established statically; the actual partition occupancy, free-tail position, and fragmentation remain unknown.
 
 ## Partition abstraction write-call shape
 
@@ -28,4 +28,4 @@ This is deliberately not called flash write amplification. Page activation/heade
 
 Each extra BLOB_DATA chunk adds one chunk header; BLOB_INDEX remains one entry. The data entry count and state-table word count are page-position dependent. If the first chunk leaves less than one entry of tailroom, the writer marks the page full and requests a new page before writing the index. Therefore, even a single data chunk does not prove the index shares the same page in every real layout.
 
-The host checker now verifies source-level entry/data/state-table call paths, 53 legal contiguous start positions for a 74-entry one-page fit, the 8–9 state-word write range, and 8 fragmentation metadata cases. [Stage 121 CI run 51587899156](https://github.com/decopa-eng/THERMION/actions/runs/51587899156), job 159445741856, checker commit 9f3a062cd9815b3f7e7e6e2292b525ff4dfb97bc succeeded: 29/29 NVS source/recovery groups, 53/53 page-start placements, 8/8 fragmentation cases. [Receipt](agent00-stage121-ci-result.json). No claim of real device payload length, NVS API binding, flash endurance, measured RAM/CPU cost, target execution or physical P0 closure. Independent Clean-Room Firmware mandatory.
+The host checker now verifies source-level entry/data/state-table call paths, 53 legal contiguous start positions for a 74-entry one-page fit, the 8–9 state-word write range, and 8 fragmentation metadata cases. [Stage 121 CI run 51587899156](https://github.com/decopa-eng/THERMION/actions/runs/51587899156), job 159445741856, checker commit 9f3a062cd9815b3f7e7e6e2292b525ff4dfb97bc succeeded: 29/29 NVS source/recovery groups, 53/53 page-start placements, 8/8 fragmentation cases. [Receipt](agent00-stage121-ci-result.json). No claim of flash endurance, measured RAM/CPU cost, target execution or physical P0 closure. Independent Clean-Room Firmware mandatory.

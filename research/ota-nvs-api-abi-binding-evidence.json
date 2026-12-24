@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "stage": 122,
+  "agent": "00",
+  "firmware": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "path": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+    "reported_idf": "5.3.3-dirty"
+  },
+  "sdk": {
+    "repository": "espressif/esp-idf",
+    "tag": "v5.3.3",
+    "commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+    "tag_object": "93b06e4ddc4fe7654ab53ad901ade1b6ac954051"
+  },
+  "namespace": {
+    "name": "app_nvs",
+    "address": "0x3c0f402c"
+  },
+  "partition": {
+    "default_label": "nvs",
+    "address": "0x3c0f4030",
+    "open_wrapper": "0x4204bdfa",
+    "open_from_partition_body": "0x4204bd4e"
+  },
+  "keys": {
+    "legacy": "ota_journal",
+    "address": "0x3c0f4f30",
+    "journal_v2": "ota_journal_v2",
+    "journal_v2_address": "0x3c0f48ec",
+    "status_seq": "ota_status_seq",
+    "status_seq_address": "0x3c0f48fc"
+  },
+  "writers": [
+    {
+      "call": "0x4200fed8",
+      "helper": "0x4200a1f4",
+      "key": "ota_journal_v2",
+      "length": 2288,
+      "api": "nvs_set_blob"
+    },
+    {
+      "call": "0x4200ff60",
+      "helper": "0x4200a1f4",
+      "key": "ota_status_seq",
+      "length": 8,
+      "api": "nvs_set_blob"
+    }
+  ],
+  "reader": {
+    "helper": "0x4200fe34",
+    "call_sites": [
+      {
+        "call": "0x42011b6e",
+        "key": "ota_journal_v2"
+      },
+      {
+        "call": "0x42011c20",
+        "key": "ota_status_seq"
+      }
+    ],
+    "api": "nvs_get_blob"
+  },
+  "legacy_cleanup": {
+    "open_call": "0x42011b36",
+    "open_mode": "NVS_READWRITE",
+    "erase_call": "0x42011b46",
+    "erase_wrapper": "0x4204be0c",
+    "virtual_slot_byte_offset": 32,
+    "virtual_method": "NVSHandle::erase_item",
+    "commit_call": "0x42011b4e",
+    "conditional": "only when nvs_erase_key returns ESP_OK",
+    "close_call": "0x42011b54",
+    "next": "read ota_journal_v2 at 0x42011b6e",
+    "semantics": "best-effort legacy key removal followed by v2 load; no old-value migration/read is present in this path"
+  },
+  "writer_lifecycle": {
+    "entry": "0x4200a1f4",
+    "operation_guard_acquire": "0x420e7094",
+    "operation_guard_release": "0x420e6d02",
+    "open": "0x4204bdfa",
+    "mode": "NVS_READWRITE",
+    "set_blob": "0x4204bfa4",
+    "vtable_slot_byte_offset": 12,
+    "commit": "0x4204bf72",
+    "vtable_slot_byte_offset_commit": 40,
+    "commit_on_set_success_only": true,
+    "close": "0x4204c118",
+    "close_on_set_success_or_failure": true,
+    "release_guard_after_close": true
+  },
+  "reader_lifecycle": {
+    "entry": "0x4200fe34",
+    "open": "0x4204bdfa",
+    "mode": "NVS_READONLY",
+    "get_blob_bridge": "0x4204c0ee",
+    "type_tag": 65,
+    "type_hex": "0x41",
+    "close": "0x4204c118",
+    "shared_reader": "0x4204bc82",
+    "vtable_slots": {
+      "get_item_size": 24,
+      "get_typed_item": 52
+    }
+  },
+  "nvs_internal_lock": {
+    "lock_wrapper": "0x4204d8a0",
+    "unlock_wrapper": "0x4204d8b0",
+    "shared_global_address": "0x3fc9e0cc",
+    "upstream_source": "components/nvs_flash/src/nvs_platform.cpp",
+    "source_semantics": "Lock constructor calls _lock_acquire(&mSemaphore); destructor calls _lock_release(&mSemaphore)",
+    "classification": "high-confidence source/binary correlation; lower-level newlib lock symbols are not recovered"
+  },
+  "ci": {
+    "run_id": 51592081577,
+    "job_id": 159459664069,
+    "checker_commit": "4e50ff41a6969ae0d88765bb58db3973190e9aee",
+    "conclusion": "success",
+    "checks": {
+      "firmware_call_destinations_modes_and_helpers": "12/12",
+      "namespace_partition_key_bindings": "5/5",
+      "NVS_vtable_ABI": "8/8",
+      "direct_write_helper_JAL_xrefs": "25/25",
+      "exact_payload_lengths": "journal 2288 bytes; status sequence 8 bytes",
+      "upstream_IDF_v5_3_3_API_order": "corroborated"
+    }
+  },
+  "limits": [
+    "The firmware reports ESP-IDF 5.3.3-dirty; public signed v5.3.3 source is a version-matched baseline, not exact proof of the vendor dirty tree.",
+    "The source-level mapping and ABI shape are strongly correlated, but no ELF symbol table or exact dirty SDK source was recovered.",
+    "The operation guard at 0x420e7094/0x420e6d02 is distinct from the NVS Lock wrappers; its exact primitive/name remains unresolved.",
+    "No device runtime, physical flash, power-cut, or deployment test was performed."
+  ]
+}

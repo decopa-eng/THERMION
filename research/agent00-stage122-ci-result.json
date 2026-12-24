@@ -1,0 +1,14 @@
+{
+  "id": 51592081577,
+  "job": 159459664069,
+  "commit": "4e50ff41a6969ae0d88765bb58db3973190e9aee",
+  "conclusion": "success",
+  "checks": {
+    "firmware_call_destinations_modes_and_helpers": "12/12",
+    "namespace_partition_key_bindings": "5/5",
+    "NVS_vtable_ABI": "8/8",
+    "direct_write_helper_JAL_xrefs": "25/25",
+    "exact_payload_lengths": "journal 2288 bytes; status sequence 8 bytes",
+    "upstream_IDF_v5_3_3_API_order": "corroborated"
+  }
+}

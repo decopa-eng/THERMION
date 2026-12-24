@@ -178,9 +178,12 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 117 — OTA NVS blob transaction](ota-nvs-blob-transaction.md): pinned SDK write-through, versioned BLOB ordering and startup repair; firmware helper mapping remains conditional.
 - Stage 117 geometry refinement: pinned NVS page is 4096 B, 32 B entries, 126 entries; 2288-B blob requires 74 entries at one chunk, plus one metadata entry per additional chunk. See ota-nvs-blob-transaction.md.
 - [Stage 118 — OTA journal helper xrefs](ota-journal-helper-xrefs.md): 25 helper callsites and exact journal/status key arguments; backend identity unresolved.
-- Stage 118 read-path refinement: app_nvs namespace and legacy ota_journal-before-ota_journal_v2 lookup path, with exact shared read-helper evidence. See ota-journal-helper-xrefs.md.
+- Stage 118 read-path observation was corrected in Stage 122: legacy `ota_journal` is erased, not read; commit only on successful erase; then `ota_journal_v2` is read. See `ota-nvs-api-abi-binding.md`.
 - [Stage 119 — Target-version NVS contract](ota-nvs-533-target-contract.md): ESP-IDF 5.3.3 signed release baseline for firmware reporting 5.3.3-dirty; API address mapping remains unresolved.
 - [Stage 120 — v5.3.3 NVS PageManager recovery](ota-nvs-page-manager-recovery.md): sequence-ordered duplicate resolution, legacy blob fallback and interrupted page compaction recovery; source-only, CI pending.
 - [Stage 120 CI receipt](agent00-stage120-ci-result.json): 24/24 pinned v5.3.3 NVS source-contract and recovery groups; no physical power-cut execution.
 - [Stage 121 — Conditional OTA NVS entry budget](ota-nvs-2288-entry-budget.md): conditional 2,288-byte BLOB entry geometry, partition API write shape and fragmentation arithmetic; actual backend/length binding unresolved.
 - [Stage 121 CI receipt](agent00-stage121-ci-result.json): 29/29 source/recovery, 53/53 one-chunk placement and 8/8 fragmentation checks; conditional payload/API assumptions remain.
+
+- [Stage 122 — OTA NVS API ABI binding](ota-nvs-api-abi-binding.md): strong binary/source correlation for NVS open/set_blob/get_blob/erase_key/commit/close, exact 2,288-byte and 8-byte BLOB lengths, separate application and NVS internal lock scopes.
+- [Stage 122 CI receipt](agent00-stage122-ci-result.json): 12/12 call/mode/helper, 5/5 address, 8/8 ABI, 25/25 helper xrefs; static-only.

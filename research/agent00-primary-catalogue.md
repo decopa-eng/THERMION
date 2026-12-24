@@ -259,3 +259,5 @@ GNU C++23 · ESP-IDF 6.1.1 · Independent Clean-Room Firmware. Research evidence
 ## Stage 107 catalogue update
 
 For the 36 additional distinct stage reports (71–106), current evidence accounting and residual gaps, see the [primary supplement](agent00-primary-supplement.md). Historical Stage 70 scope and counts above are preserved. The two catalogues jointly index 104 report files, not independent findings.
+
+**Post-snapshot extension (Stage 122):** [OTA NVS API ABI binding](ota-nvs-api-abi-binding.md). Resolves NVS BLOB API flow, exact OTA payload sizes, legacy-key erase-before-v2-read semantics, and distinct lock layers; the original catalogue snapshot counts remain unchanged.

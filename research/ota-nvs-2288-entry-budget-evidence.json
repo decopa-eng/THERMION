@@ -397,7 +397,7 @@
       "total_entries": 81
     }
   ],
-  "scope": "Arithmetic and source-call shape for a hypothetical one-chunk payload in an otherwise empty page. Excludes page activation/header writes, old-value coexistence, page reclaim, flash encryption implementation, lower-level flash program/erase amplification, and unresolved target API/length mapping.",
+  "scope": "Arithmetic and source-call shape for a binary-confirmed 2,288-byte payload in an otherwise empty page. Excludes page activation/header writes, old-value coexistence, page reclaim, flash encryption implementation, lower-level flash program/erase amplification, and unresolved target API/length mapping. Actual partition occupancy and page-tail location remain unknown.",
   "ci": {
     "run_id": 51587899156,
     "job_id": 159445741856,
@@ -406,5 +406,12 @@
     "one_chunk_layouts": "53/53",
     "fragmentation_cases": "8/8",
     "conclusion": "success"
+  },
+  "binding": {
+    "api": "nvs_set_blob",
+    "binary_confirmed": true,
+    "exact_journal_payload_bytes": 2288,
+    "exact_status_sequence_payload_bytes": 8,
+    "proof": "Stage 122 exact call targets, argument flow, NVSHandle vtable slot +12 and ESP-IDF v5.3.3 declaration"
   }
 }

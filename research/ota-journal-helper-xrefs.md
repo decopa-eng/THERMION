@@ -27,7 +27,7 @@ The read helper calls opaque wrappers at 0x4204bdfa, 0x4204c0ee and 0x4204c118. 
 
 Established: the journal and sequence record names are both routed through the same application helper. This is stronger than the previous single-address observation and places both OTA records in a common persistence family.
 
-Not established: the final callee symbol/API (NVS `nvs_set_blob`, a C++ wrapper, or another backend), the actual namespace/handle, exact length at the ABI boundary, write status handling at every layer, or physical flash commit/durability. The helper body obtains shared/global context and makes lock/operation/cleanup calls; the stripped binary does not provide a conclusive API name. Do not label it `nvs_set_blob` yet. The 2,288-byte journal buffer remains independently established by its record construction and CRC boundary, but this xref pass does not claim NVS stores exactly 2,288 user payload bytes.
+Stage 122 resolves the API as `nvs_set_blob` with exact 2,288-byte and 8-byte BLOB lengths, using the `app_nvs` namespace on default `nvs` partition. This remains a strong static binary/source correlation rather than an ELF-symbol proof; see [Stage 122](ota-nvs-api-abi-binding.md). Physical flash durability and exact vendor dirty-tree equivalence remain unproven.
 
 ## Stage 117 CI honesty and correction
 
@@ -38,3 +38,8 @@ Stage 117 core [run 51583318798](https://github.com/decopa-eng/THERMION/actions/
 The pinned-image checker verifies image SHA, all 25 direct helper xrefs, both OTA key-address derivations and both exact call destinations. No binary execution, firmware modification, private payload, flash write, NVS namespace assumption, or API mapping is used. The next desk discriminator is to resolve the operation wrapper beneath 0x4200a1f4 via its direct callees and vtable/function-pointer flow; do not infer backend identity by resemblance. Physical power-cut and device tests remain out of scope. Independent Clean-Room Firmware mandatory.
 
 **Target SDK alignment:** the actual firmware reports 5.3.3-dirty. [Stage 119](ota-nvs-533-target-contract.md) validates the NVS source-level behavior against signed upstream v5.3.3; it does not prove opaque helper addresses map to the same API symbols or that the dirty tree is identical.
+
+
+## Stage 122 correction and API binding
+
+The previous legacy-key interpretation is superseded: `ota_journal` is erased (not read), commit is attempted only on successful erase, and the handle is always closed before `ota_journal_v2` is read. The generic writer and reader are strongly matched to NVS set/get BLOB APIs. Full call graph, exact lengths, ABI offsets, lock distinction and CI receipt are recorded in [Stage 122](ota-nvs-api-abi-binding.md).
