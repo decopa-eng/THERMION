@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R040",
+  "scope": "Actual original host relocatable archive ordering witness",
+  "environment": "x86_64 Linux GCC 14.2.0 Debian 14.2.0-19, GNU ld 2.44",
+  "reproducer": {
+    "path": "R040-host-repro.sh",
+    "blob": "4475eddd3b38330bf14956b9fcb7ed61faa72744"
+  },
+  "sourceCommands": "The reproducer preserves the original four C source bodies and equivalent successful compile/archive/link invocations; shell quoting and pipefail were added for publication.",
+  "compiles": 4,
+  "archives": 3,
+  "partialLinks": 3,
+  "headers": {
+    "type": "REL",
+    "entry": 0,
+    "programHeaders": 0
+  },
+  "inputs": {
+    "a.o": "496428226d45ea0d324e6732ac7ccd35d402adc5988924c62f8d9fb5e588f3ff",
+    "b.o": "038c12f596ce4ad87534c042251d8613e08e7964242840d18f49bc63549a5fca",
+    "c.o": "ad96afe82ef2dc1badee651adc06a1625b30dc9314f17f19b6ad8216484cbbdd",
+    "sibling.o": "e2f0338ef6b9deab27d1e737af21d3c84e586980cff9c3cec597b3f4fef56737",
+    "liba.a": "fccdd34f36ec3e8f1eba8df5d2829341c6fd0f22173b7ecce6dc71c47bb14451",
+    "libb.a": "d3ff787ec5b1638057c5caf81f5fdd96ef2879915a73f06a17c975fa7b733c9d",
+    "libcfixture.a": "ba74214f0371f104bd3f8a265feb3c49a761ac9e0c72cf8474fa11cb54e1708c"
+  },
+  "rows": [
+    {
+      "mode": "ordered",
+      "sha256": "b7ee7337cc44870b4a5417566a783f8ec4936f95327c9f5e978d98cd44ebf70e",
+      "defined": [
+        "b",
+        "c",
+        "optional",
+        "root",
+        "shared",
+        "sibling"
+      ],
+      "undefinedStrong": [
+        "ext"
+      ],
+      "undefinedWeak": []
+    },
+    {
+      "mode": "reversed",
+      "sha256": "eb878a77fae3efbcfe8433c1a1c9502d98c4e1ed98f7abe1a24b95fb0d10e698",
+      "defined": [
+        "root",
+        "sibling"
+      ],
+      "undefinedStrong": [
+        "b",
+        "ext",
+        "shared"
+      ],
+      "undefinedWeak": [
+        "optional"
+      ]
+    },
+    {
+      "mode": "grouped",
+      "sha256": "432f9a1359ad620d6a484812507eac0b404e1919b64bcaf9162184ac228625bb",
+      "defined": [
+        "b",
+        "c",
+        "optional",
+        "root",
+        "shared",
+        "sibling"
+      ],
+      "undefinedStrong": [
+        "ext"
+      ],
+      "undefinedWeak": []
+    }
+  ],
+  "limitations": [
+    "Host synthetic test, no SDK archive link or execution. Original symbols unrelated to Wi-Fi. Group and order effects under this GNU ld invocation only. No actual product extraction, relocation reachability, final footprint or latency conclusion."
+  ]
+}
