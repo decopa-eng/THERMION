@@ -1,0 +1,166 @@
+{
+  "result": "PASS",
+  "checks": 5,
+  "inventory": {
+    "pins": 22,
+    "roles": {
+      "0": "adc0",
+      "1": "adc1",
+      "2": "button",
+      "3": "load_candidate",
+      "4": "indicator",
+      "5": "indicator",
+      "6": "indicator",
+      "7": "event",
+      "8": "button",
+      "9": "button",
+      "10": "button",
+      "11": "unresolved",
+      "12": "flash_reserved",
+      "13": "flash_reserved",
+      "14": "flash_reserved",
+      "15": "flash_reserved",
+      "16": "flash_reserved",
+      "17": "flash_reserved",
+      "18": "load_candidate",
+      "19": "board_id_candidate",
+      "20": "uart_candidate",
+      "21": "indicator_uart_conflict"
+    },
+    "overlaps": {
+      "strap": [
+        {
+          "pin": 2,
+          "role": "button"
+        },
+        {
+          "pin": 8,
+          "role": "button"
+        },
+        {
+          "pin": 9,
+          "role": "button"
+        }
+      ],
+      "usb": [
+        {
+          "pin": 18,
+          "role": "load_candidate"
+        },
+        {
+          "pin": 19,
+          "role": "board_id_candidate"
+        }
+      ],
+      "padJtag": [
+        {
+          "pin": 4,
+          "role": "indicator"
+        },
+        {
+          "pin": 5,
+          "role": "indicator"
+        },
+        {
+          "pin": 6,
+          "role": "indicator"
+        },
+        {
+          "pin": 7,
+          "role": "event"
+        }
+      ],
+      "uart": [
+        {
+          "pin": 20,
+          "role": "uart_candidate"
+        },
+        {
+          "pin": 21,
+          "role": "indicator_uart_conflict"
+        }
+      ],
+      "flash": [
+        {
+          "pin": 12,
+          "role": "flash_reserved"
+        },
+        {
+          "pin": 13,
+          "role": "flash_reserved"
+        },
+        {
+          "pin": 14,
+          "role": "flash_reserved"
+        },
+        {
+          "pin": 15,
+          "role": "flash_reserved"
+        },
+        {
+          "pin": 16,
+          "role": "flash_reserved"
+        },
+        {
+          "pin": 17,
+          "role": "flash_reserved"
+        }
+      ],
+      "adc1": [
+        {
+          "pin": 0,
+          "role": "adc0"
+        },
+        {
+          "pin": 1,
+          "role": "adc1"
+        },
+        {
+          "pin": 2,
+          "role": "button"
+        },
+        {
+          "pin": 3,
+          "role": "load_candidate"
+        },
+        {
+          "pin": 4,
+          "role": "indicator"
+        }
+      ],
+      "adc2": [
+        {
+          "pin": 5,
+          "role": "indicator"
+        }
+      ]
+    }
+  },
+  "strap": {
+    "combinations": 8,
+    "counts": {
+      "spi": 4,
+      "joint": 2,
+      "undefined": 2
+    },
+    "assumption": "ideal sampled digital straps, GPIO2 not mode selector; physical glitch and eFuse effects excluded"
+  },
+  "reset": {
+    "cases": 60,
+    "possible": 10,
+    "unknown": 40,
+    "remaining": 10
+  },
+  "ownership": {
+    "pairs": 225,
+    "conflicts": 15
+  },
+  "eventDependency": {
+    "events": 8,
+    "missing": 1
+  },
+  "totalCombinations": 301,
+  "scope": "abstract research only; no GPIO API, target, physical safety or board-specific electrical inference",
+  "model_commit": "f2eaa4c26824f89b7612e90c65206da3b3d9445c",
+  "execution": "V8 isolate 2026-12-24; standalone source generated from executed function"
+}
