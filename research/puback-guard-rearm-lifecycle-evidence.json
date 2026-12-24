@@ -104,5 +104,24 @@
     "No direct PUBLISHED-callback write to either de2e or de20 was found.",
     "No live MQTT PUBACK, broker, server or physical validation.",
     "No product-level meaning assigned to the inhibit byte beyond observed set/clear/re-arm gating."
-  ]
+  ],
+  "ci": {
+    "workflow": ".github/workflows/agent00-stage136-puback-state.yml",
+    "verifier": "tools/verify_agent00_puback_state.py",
+    "run_id": 51627298191,
+    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51627298191",
+    "commit": "698b77542787174b45e1006f4215eaf2acbf1e93",
+    "result": "success",
+    "runner": "ubuntu-24.04",
+    "check_groups": [
+      "previous_result_puback existing-state read and nonzero skip",
+      "sequence inhibit byte read at 0x3fc9de20",
+      "exact two inhibit writes and one load across executable image",
+      "re-arm requires inhibit zero before setting previous_result_puback=1",
+      "allocator failure=0 / successful reservation=1",
+      "adjacent ota_result_pending string"
+    ],
+    "physical_validation": false,
+    "live_broker_puback_proven": false
+  }
 }
