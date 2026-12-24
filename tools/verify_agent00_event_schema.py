@@ -45,7 +45,7 @@ def main():
  def c_addi(addr,rd,imm):
   x=u16(addr);return x&3==1 and (x>>13)&7==0 and (x>>7)&31==rd and sx((((x>>12)&1)<<5)|((x>>2)&31),6)==imm
  def load_byte_12(addr):
-  x=u32(addr);return x&127==3 and (x>>12)&7==2 and (x>>7)&31==10 and (x>>15)&31==10 and sx(x>>20,12)==12
+  x=u32(addr);return x&127==3 and (x>>12)&7==4 and (x>>7)&31==10 and (x>>15)&31==10 and sx(x>>20,12)==12
  def sltiu_one(addr):
   x=u32(addr);return x&127==0x13 and (x>>12)&7==3 and (x>>7)&31==10 and (x>>15)&31==10 and sx(x>>20,12)==1
  # Exact key/event strings used by OTA event validator.
@@ -68,7 +68,7 @@ def main():
  for call in [0x4200ca54,0x4200ca70,0x4200ca84,0x4200ca98,0x4200cab0,0x4200cad8]:
   assert jal(call)==getter,(hex(call),hex(jal(call)))
  # JSON type-check helpers compare the node type at +12 against Number=8, String=16, Object=64.
- assert load_word_12(0x42047216) and c_addi(0x4204721a,10,-8) and sltiu_one(0x4204721c)
+ assert load_byte_12(0x42047216) and c_addi(0x4204721a,10,-8) and sltiu_one(0x4204721c)
  assert load_word_12(0x42047228) and c_addi(0x4204722c,10,-16) and sltiu_one(0x4204722e)
  assert load_word_12(0x4204723a) and addi(0x4204723e,10,10,-64) and sltiu_one(0x42047242)
  # ota_upgrade branch: cmd_id and status are strings; biz_code is numeric; message is a string.
