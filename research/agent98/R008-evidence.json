@@ -1,0 +1,273 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "baseline": "3f5f5364cbb04e3954342a1218db578622d59e3e",
+  "scope": "Original local static ELF32 RISC-V ET_REL fixture analysis; no bootable image",
+  "compiler": "Clang 17.0.0 10999b6d034fe318f3d56c83bddb6572593a8bb0",
+  "linker": "LLD 17.0.0",
+  "flags": [
+    "--target=riscv32-unknown-elf",
+    "-march=rv32imc",
+    "-mabi=ilp32",
+    "-std=gnu++23",
+    "-Os",
+    "-ffreestanding",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "-ffunction-sections",
+    "-fdata-sections"
+  ],
+  "sourceHashes": {
+    "roots.cpp": "da227382917e7b1597ec91e768ce0c97af6f82d5980ecda3878b275bce1a57e1",
+    "providers.cpp": "3e57a4b17dcc8b54fc76ce54be5cc8f9377f484452768610c5523e9a5c94d23c",
+    "scan.py": "68b5fb86f5d7930e9cc011a1d6bae8c4508afd977fbd6b67755e2a24894e8923"
+  },
+  "inputObjects": [
+    {
+      "name": "roots-relax.o",
+      "bytes": 2032,
+      "sha256": "84f1ee898bf1429a71089d6066d108328b49c1a8baadb38e7a81eb8c1191c9ed"
+    },
+    {
+      "name": "roots-norelax.o",
+      "bytes": 1948,
+      "sha256": "a81bd80b9e35b68248622b31dd648349a9f2f5dcc57718a2081c721d6935de71"
+    },
+    {
+      "name": "providers-relax.o",
+      "bytes": 1272,
+      "sha256": "34376f93ea064ebbe9a39dcd38af2c63aef48b8fdbe8edd004192ff0ef9dc0ef"
+    },
+    {
+      "name": "providers-norelax.o",
+      "bytes": 1272,
+      "sha256": "34376f93ea064ebbe9a39dcd38af2c63aef48b8fdbe8edd004192ff0ef9dc0ef"
+    }
+  ],
+  "results": [
+    {
+      "profile": "relax",
+      "sha256": "2d94765da5dc9b92a36c4249912970bb8086c230020f724823a0f88a811761af",
+      "bytes": 2948,
+      "raw_relocations": 15,
+      "relax_records": 7,
+      "edges": {
+        ".research.internal.ptr": [
+          ".research.external.code"
+        ],
+        ".research.root.clean": [
+          ".research.internal.code"
+        ],
+        ".research.root.data": [
+          ".research.external.data"
+        ],
+        ".research.root.direct": [
+          ".research.external.code"
+        ],
+        ".research.root.indirect": [
+          ".research.internal.ptr"
+        ],
+        ".research.root.unknown": [
+          "UNRESOLVED:unresolved"
+        ]
+      },
+      "roots": {
+        ".research.root.clean": {
+          "reachable": [
+            ".research.internal.code"
+          ],
+          "external": [],
+          "unresolved": [],
+          "manual_indirect": false,
+          "result": "NO_EXTERNAL_EDGE_OBSERVED"
+        },
+        ".research.root.data": {
+          "reachable": [
+            ".research.external.data"
+          ],
+          "external": [
+            ".research.external.data"
+          ],
+          "unresolved": [],
+          "manual_indirect": false,
+          "result": "EXTERNAL_WITNESS"
+        },
+        ".research.root.direct": {
+          "reachable": [
+            ".research.external.code"
+          ],
+          "external": [
+            ".research.external.code"
+          ],
+          "unresolved": [],
+          "manual_indirect": false,
+          "result": "EXTERNAL_WITNESS"
+        },
+        ".research.root.indirect": {
+          "reachable": [
+            ".research.external.code",
+            ".research.internal.ptr"
+          ],
+          "external": [
+            ".research.external.code"
+          ],
+          "unresolved": [],
+          "manual_indirect": true,
+          "result": "EXTERNAL_WITNESS"
+        },
+        ".research.root.param": {
+          "reachable": [],
+          "external": [],
+          "unresolved": [],
+          "manual_indirect": true,
+          "result": "UNKNOWN"
+        },
+        ".research.root.unknown": {
+          "reachable": [
+            "UNRESOLVED:unresolved"
+          ],
+          "external": [],
+          "unresolved": [
+            "UNRESOLVED:unresolved"
+          ],
+          "manual_indirect": false,
+          "result": "UNKNOWN"
+        }
+      }
+    },
+    {
+      "profile": "norelax",
+      "sha256": "30011cf639f4cb39a297b85658d06e28330764d16e4d5d41f0124edbed26b96e",
+      "bytes": 2864,
+      "raw_relocations": 8,
+      "relax_records": 0,
+      "edges": {
+        ".research.internal.ptr": [
+          ".research.external.code"
+        ],
+        ".research.root.clean": [
+          ".research.internal.code"
+        ],
+        ".research.root.data": [
+          ".research.external.data"
+        ],
+        ".research.root.direct": [
+          ".research.external.code"
+        ],
+        ".research.root.indirect": [
+          ".research.internal.ptr"
+        ],
+        ".research.root.unknown": [
+          "UNRESOLVED:unresolved"
+        ]
+      },
+      "roots": {
+        ".research.root.clean": {
+          "reachable": [
+            ".research.internal.code"
+          ],
+          "external": [],
+          "unresolved": [],
+          "manual_indirect": false,
+          "result": "NO_EXTERNAL_EDGE_OBSERVED"
+        },
+        ".research.root.data": {
+          "reachable": [
+            ".research.external.data"
+          ],
+          "external": [
+            ".research.external.data"
+          ],
+          "unresolved": [],
+          "manual_indirect": false,
+          "result": "EXTERNAL_WITNESS"
+        },
+        ".research.root.direct": {
+          "reachable": [
+            ".research.external.code"
+          ],
+          "external": [
+            ".research.external.code"
+          ],
+          "unresolved": [],
+          "manual_indirect": false,
+          "result": "EXTERNAL_WITNESS"
+        },
+        ".research.root.indirect": {
+          "reachable": [
+            ".research.external.code",
+            ".research.internal.ptr"
+          ],
+          "external": [
+            ".research.external.code"
+          ],
+          "unresolved": [],
+          "manual_indirect": true,
+          "result": "EXTERNAL_WITNESS"
+        },
+        ".research.root.param": {
+          "reachable": [],
+          "external": [],
+          "unresolved": [],
+          "manual_indirect": true,
+          "result": "UNKNOWN"
+        },
+        ".research.root.unknown": {
+          "reachable": [
+            "UNRESOLVED:unresolved"
+          ],
+          "external": [],
+          "unresolved": [
+            "UNRESOLVED:unresolved"
+          ],
+          "manual_indirect": false,
+          "result": "UNKNOWN"
+        }
+      }
+    }
+  ],
+  "observations": {
+    "rootChecks": 12,
+    "distinctFixtures": 6,
+    "uniqueGraphEdges": 6,
+    "externalWitnessesPerProfile": 3,
+    "unknownPerProfile": 2,
+    "noExternalEdgeObservedPerProfile": 1,
+    "manualDisassembly": [
+      {
+        "root": "root_indirect",
+        "offset": "0xc",
+        "instruction": "jalr a1"
+      },
+      {
+        "root": "root_param",
+        "offset": "0x8",
+        "instruction": "jalr a2"
+      }
+    ],
+    "pointerRelocation": "R_RISCV_32 callback_slot -> external",
+    "referenceTypes": [
+      "R_RISCV_CALL_PLT",
+      "R_RISCV_HI20",
+      "R_RISCV_LO12_I",
+      "R_RISCV_32",
+      "R_RISCV_RELAX"
+    ]
+  },
+  "publicReferences": [
+    {
+      "url": "https://docs.riscv.org/reference/abi/v1.0/riscv-elf-object-files.html",
+      "scope": "CALL_PLT and RELAX markers, static link relaxation"
+    },
+    {
+      "url": "https://docs.riscv.org/reference/abi/riscv-elf-linker-relaxation.html",
+      "scope": "grouped relocations and final instruction changes"
+    }
+  ],
+  "limits": [
+    "Only trusted generated ELF fixtures; parser is not hardened for arbitrary inputs, does not implement every relocation or addend semantic",
+    "Manual indirect-call labels are fixture-specific; not automatic instruction analysis",
+    "Section labels are invented, not mapped IRAM/DRAM addresses",
+    "No final link, SDK runtime, official GCC, executable, emulation, OEM decompilation or product acceptance"
+  ]
+}
