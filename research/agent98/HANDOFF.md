@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  
-**Status:** R009 COMPLETE (AUTOMATED INSTRUCTION PATTERN EVIDENCE) / OFFICIAL TARGET RERUN AND PRODUCT ACCEPTANCE OPEN
+**Status:** R010 COMPLETE (STORAGE LIFECYCLE CONTRACTS + WRITE-DEMAND MODEL) / PRODUCT AND TARGET ACCEPTANCE OPEN
 
 ## 1. Mandate
 
@@ -94,3 +94,9 @@ When a conversation is replaced, read this record and subsequent Agent 98 resear
 - [English report](R009-indirect-transfer.md), [original assembly fixtures](R009-branches.S), [original decoder](R009-scan.py), [machine-readable evidence](R009-evidence.json). Two actual local RV32IMC ET_REL objects, 15 distinct fixtures and 30 correct classifications across relaxation profiles; three boundary decoder cases rejected. Local source Git blob identities match remote exactly. No fixture execution or application link.
 - Per profile: six unresolved register-indirect witnesses, two return patterns, two unresolved symbolic pairs, one direct jump pattern and four no-selected-transfer cases. Automatic encoding screen replaces fixture-specific manual labels for these controlled cases only. First comparison failed because a local jump's raw word differed with relaxation; corrected to compare selected semantic evidence, retaining raw encodings. No general ELF/ISA/CFG qualification or cache-off safety proof.
 - Existing Agent 02 official GCC15.2.0 run 51475767351/job 159075905051 verified from live metadata and logs; not a new Agent 98 execution. Official compiler absent locally; public archive HEAD attempt failed DNS. No network workaround or new CI run. No OEM decompilation, device operation, code transfer, standards survey or P0 closure. A98-001 remains excluded. Next: exact official target evidence only when available, or genuinely new cross-domain gaps; avoid repetitive fixture expansion without an independent objective.
+
+## 14. R010 — Persistent-write demand, storage ageing and recovery evidence
+
+- [English report](R010-storage-lifecycle.md), [original executable model](R010-storage-demand.js), [machine-readable evidence](R010-evidence.json). Seven exact SDK6.1.1 source identities, twelve storage contract findings and a documented WL default discrepancy (README 512-byte Performance vs Kconfig 4096-byte default, conditional 512-byte Safety default). NVS replacement headroom, reserved/available entry distinction, invalid/partial statistics, logical deletion versus purge, aged startup and erase-verification costs documented. No SDK runtime or effective generated configuration verified.
+- Original invented noncritical-preference model: 6561 distinct histories across five policies, 32805 policy/history runs, 262440 completed-interval cut observations; all oracle and final-boundary checks passed. Abstract write counts 52488/34992/17496/8748/4374 respectively. Coalescing trades write demand for stale preferences; not authorization to delay critical records. Sixteen payload-size examples and eighteen workload arithmetic cases. No actual flash writes, erase counts, endurance prediction or interrupted-write tests.
+- Seven independent evidence objectives recorded. No new OEM decompilation, firmware, device operation, production storage policy, standards survey or physical gate closure. A98-001 excluded. Next: prioritize exact target evidence or new actionable blind spots, including OTA data-format downgrade compatibility, storage schema evolution and dependency admission; avoid repeating prior AC13/14 and OTA recovery studies.
