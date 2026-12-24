@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "baseline": "511fd2a0b67005abbe18b65eafd8d3031e7795b7",
+  "date": "2026-12-24",
+  "sourceType": "Original dimensionless numerical experiments; executed in connector JavaScript",
+  "model": {
+    "equilibrium": {
+      "witnesses": [
+        {
+          "coupling": 0.25,
+          "h": 2,
+          "a": 1,
+          "s": 5,
+          "heaterInput": 3,
+          "independentSource": 6,
+          "residual": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coupling": 0.5,
+          "h": 2,
+          "a": 1,
+          "s": 3,
+          "heaterInput": 3,
+          "independentSource": 4,
+          "residual": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coupling": 1,
+          "h": 2,
+          "a": 1,
+          "s": 2,
+          "heaterInput": 3,
+          "independentSource": 3,
+          "residual": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coupling": 2,
+          "h": 2,
+          "a": 1,
+          "s": 1.5,
+          "heaterInput": 3,
+          "independentSource": 2.5,
+          "residual": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coupling": 4,
+          "h": 2,
+          "a": 1,
+          "s": 1.25,
+          "heaterInput": 3,
+          "independentSource": 2.25,
+          "residual": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "transient": {
+      "cases": 243,
+      "steps": 1119744,
+      "maxEnergyResidual": 1.1368683772161603e-13,
+      "maxEndpointDelta": 0.00020152823519481444,
+      "maxPeakDelta": 0.006240422782965993,
+      "riseCases": 206,
+      "initialRise": 144,
+      "hiddenPeakAboveBoth": 108,
+      "representative": [
+        {
+          "p": {
+            "q": 3,
+            "sa": 0.25,
+            "ga": 1,
+            "initial": [
+              0,
+              0.5,
+              0
+            ],
+            "cap": [
+              1,
+              2,
+              2
+            ],
+            "ha": 1,
+            "gh": 0.5,
+            "gs": 0.5
+          },
+          "coarse": {
+            "end": [
+              0.4440734415173576,
+              0.6662332986955649,
+              4.220956824641266
+            ],
+            "peak": [
+              0.4440734415173576,
+              0.6662332986955649,
+              4.220956824641266
+            ],
+            "rises": 1451,
+            "maxResidual": 6.039613253960852e-14,
+            "steps": 1536
+          },
+          "fine": {
+            "end": [
+              0.44406957276836834,
+              0.6662287770876941,
+              4.220943595488634
+            ],
+            "peak": [
+              0.44406957276836834,
+              0.6662287770876941,
+              4.220943595488634
+            ],
+            "rises": 2901,
+            "maxResidual": 5.3290705182007514e-14,
+            "steps": 3072
+          }
+        }
+      ]
+    },
+    "sampling": {
+      "phaseCases": 128,
+      "missed": 92,
+      "widths": [
+        {
+          "width": 1,
+          "phases": 16,
+          "hits": 1,
+          "misses": 15
+        },
+        {
+          "width": 2,
+          "phases": 16,
+          "hits": 2,
+          "misses": 14
+        },
+        {
+          "width": 3,
+          "phases": 16,
+          "hits": 3,
+          "misses": 13
+        },
+        {
+          "width": 4,
+          "phases": 16,
+          "hits": 4,
+          "misses": 12
+        },
+        {
+          "width": 5,
+          "phases": 16,
+          "hits": 5,
+          "misses": 11
+        },
+        {
+          "width": 6,
+          "phases": 16,
+          "hits": 6,
+          "misses": 10
+        },
+        {
+          "width": 7,
+          "phases": 16,
+          "hits": 7,
+          "misses": 9
+        },
+        {
+          "width": 8,
+          "phases": 16,
+          "hits": 8,
+          "misses": 8
+        }
+      ],
+      "historyExample": {
+        "samples": 16,
+        "sampled": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "pointSampleSum": 1,
+        "actualEventSlots": 3
+      }
+    }
+  },
+  "publicReferences": [
+    {
+      "url": "https://bigladdersoftware.com/epx/docs/25-2/engineering-reference/inside-heat-balance.html",
+      "scope": "coupled surface heat exchange and model limitations; not product values"
+    },
+    {
+      "url": "https://bigladdersoftware.com/epx/docs/25-1/engineering-reference/zone-internal-gains.html",
+      "scope": "independent internal thermal gains and surface exchange; not Panda Breath calibration"
+    }
+  ],
+  "limitations": [
+    "No OEM decompilation performed in R003",
+    "All inputs dimensionless invented fixtures, not physical limits, power, seconds or temperatures",
+    "No firmware, physical, emulator or controller execution",
+    "Numerical checks do not validate the physical model or guarantee cutoff",
+    "Periodic phase enumeration is not measured probability of failures"
+  ]
+}
