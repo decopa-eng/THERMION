@@ -17,3 +17,5 @@ Both generic read wrappers open app_nvs with mode 1 (NVS_READWRITE according to 
 Independent verification targets: separate configuration from active heat requests; exact-size/version/range validation; retain failed-write intent and bounded retry policy; safe defaults and deliberate re-arm; test missing/short/corrupt records and simulated open/get/set/commit failures with synthetic host fixtures. No implementation, production policy change, target runtime or P0 closure. GNU C++23 / ESP-IDF 6.1.1 unchanged.
 
 **Stage 67 follow-up:** [THM-NVS-008–011](nvs-schema-deferred-write.md) inventories 11 selected keys, matching requested lengths, 11 worker mask checks and 19 bounded producer transfers. No actual durability, concurrency or credential contents established.
+
+**Stage 78 follow-up:** [THM-BOOT-029 / THM-NVS-020–022](mode-restore-rearm.md) cross-links all six mode-record intervals to BSS, selected restore-derived fields and logical work gates, and 04.x normalization. No actual reset/re-arm or physical off proof.

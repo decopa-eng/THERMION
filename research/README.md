@@ -134,3 +134,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 75 — Drying material and cancellation](drying-material-cancellation.md), [evidence](drying-material-cancellation-evidence.json): canonical profile mapping, explicit start parameter ownership and stop/reset boundaries.
 - [Stage 76 — Legacy profile attribution](drying-legacy-profile.md), [evidence](drying-legacy-profile-evidence.json): legacy numeric branch mapping and independent time-accounting examples.
 - [Stage 77 — Mode change and recovery](mode-change-recovery.md), [evidence](mode-change-recovery-evidence.json): selected admission return contract, change flag consumption and fault recovery boundary.
+- [Stage 78 — Mode restore and re-arm boundary](mode-restore-rearm.md), [evidence](mode-restore-rearm-evidence.json): six-image record containment, five legacy work gates and 04.x selected normalization.
