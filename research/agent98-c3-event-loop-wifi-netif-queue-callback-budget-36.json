@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/esp_event/esp_event.c",
+      "blob_sha": "594679f34387cbcb60545e930ba37747aff98266"
+    },
+    {
+      "path": "components/esp_event/default_event_loop.c",
+      "blob_sha": "3f208ee100812dbe1b04978775fa51b240e188f2"
+    },
+    {
+      "path": "components/esp_event/Kconfig",
+      "blob_sha": "2b66113a2ceca9c2e72e09acf8e6022d244b096e"
+    },
+    {
+      "path": "components/esp_event/include/esp_event.h",
+      "blob_sha": "2d0f5ff4be9204934da0b80a3fbd4efc05f96b88"
+    },
+    {
+      "path": "components/esp_wifi/src/wifi_default.c",
+      "blob_sha": "3798a647ac81e4f8c9924bfdd910b02935583199"
+    },
+    {
+      "path": "components/esp_netif/lwip/esp_netif_lwip.c",
+      "blob_sha": "e264965ecff7b98ee9ebff3bfe4f4e585f277141"
+    },
+    {
+      "path": "components/esp_system/Kconfig",
+      "blob_sha": "0804d0d6923a5a03640077d55881996dd93e2a67"
+    },
+    {
+      "path": "components/esp_system/include/esp_task.h",
+      "blob_sha": "8dbbbf73ab94c1eec96fdebed2806dfff2ec82c1"
+    },
+    {
+      "path": "docs/en/api-reference/system/esp_event.rst",
+      "blob_sha": "7cb522f77219a17a7222393a24f29cb4b71e32c0"
+    },
+    {
+      "path": "docs/en/api-reference/network/esp_netif.rst",
+      "blob_sha": "7da8cc2533b49b1f09c3c4bf449000b82d5f4b6c"
+    },
+    {
+      "path": "docs/en/api-guides/performance/speed.rst",
+      "blob_sha": ""
+    }
+  ],
+  "defaults": {
+    "system_event_queue_size": 32,
+    "system_event_task_name": "sys_evt",
+    "system_event_task_stack_config_bytes": 2304,
+    "task_extra_stack_bytes_if_not_newlib_nano": 512,
+    "effective_stack_bytes_without_core_locking_non_newlib_nano": 2816,
+    "extra_stack_bytes_when_lwip_core_locking": 2048,
+    "effective_stack_bytes_with_core_locking_non_newlib_nano": 4864,
+    "system_event_task_priority": 20,
+    "system_event_task_core": 0,
+    "event_loop_profiling": false,
+    "event_post_from_isr": true,
+    "event_post_from_iram_isr": true,
+    "event_loop_in_external_ram": false,
+    "event_post_from_isr_inline_payload_threshold_bytes": 4
+  },
+  "semantics": {
+    "callback_execution": "synchronous and serialized on event-loop task",
+    "event_queue_full_task_post": "ESP_ERR_TIMEOUT after configured wait",
+    "event_queue_full_isr_post": "immediate failure; cannot wait",
+    "task_payload_le_4_bytes": "inline copy when ISR-post support enabled",
+    "task_payload_gt_4_bytes": "heap allocation and copy when ISR-post support enabled",
+    "task_payload_when_isr_support_disabled": "always heap copy for nonempty payload",
+    "isr_payload_gt_inline_threshold": "ESP_ERR_INVALID_ARG",
+    "handler_payload_lifetime": "valid only during callback; copy to retain",
+    "handler_lookup": "O(n) linked-list; RB tree rejected due to insignificant speed gain vs pointer overhead",
+    "handler_registration_order": "matching handlers run in registration order",
+    "self_unregister": "allowed; other registration/unregistration from same handler on same loop generally prohibited",
+    "iram_isr_with_ext_ram": "queue remains internal RAM when IRAM ISR posting is enabled"
+  },
+  "wifi_netif_ordering": {
+    "default_event_loop_before_driver_init": true,
+    "netif_attach_before_application_handlers": true,
+    "reason": "system default handlers must register before application handlers; dispatch order follows registration order",
+    "lifecycle_events": "Wi-Fi link and IP acquisition/loss are separate state transitions"
+  },
+  "unresolved": [
+    "No THERMION application event handler/callsite inventory",
+    "No generated sdkconfig verification for event loop settings",
+    "No measured event queue high-water, drops or producer burst rates",
+    "No per-handler WCET or event-to-application latency trace",
+    "No event payload size distribution or heap allocation count",
+    "No event-task stack high-water under verbose logs or lwIP core locking"
+  ]
+}
