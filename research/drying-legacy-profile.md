@@ -33,3 +33,5 @@ Compare the previously observed local whole-second/rebase behavior with a refere
 The reference is independent of partitioning of the elapsed interval. Explicit cancellation, clock anomalies, overflow, reset and fresh permission require separate acceptance; no automatic restart or heater authorization follows from a countdown. The examples establish no device latency or thermal behavior.
 
 Host-only verification checks four selected static groups on each legacy image and five arithmetic scenarios. No proprietary implementation, firmware bytes or disassembly distributed; no physical P0 closure, deployment or production settings. GNU C++23 / ESP-IDF 6.1.1 unchanged.
+
+**CI execution follow-up:** [run 51528749414](https://github.com/decopa-eng/THERMION/actions/runs/51528749414), job 159249733252, exact commit 3ebbaadd531e5c1f6214cf7958b6f2c7c689eafc. Completed successfully; 20/20 legacy profile groups, 5/5 synthetic timing examples and all previous regression groups passed. [CI result](agent00-stage76-ci-result.json). No physical acceptance.

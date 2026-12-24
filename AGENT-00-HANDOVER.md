@@ -239,3 +239,5 @@ Stage 75 CI follow-up: free standard runner run 51527263846, job 159244881234, v
 
 ## Stage 76 — Ajan 00
 Five legacy filament_drying_mode selected branches 1/2/3 map to 55/60 temperature-like literals with 12 hours, or custom byte loads. Common hours setter also reached by direct duration edits and startup restore. Legacy UI label evidence limited to 1.0.3/1.0.4. Five independent synthetic time-accounting examples; not measured drift. Host checker added; CI result separate. Physical P0 OPEN.
+
+Stage 76 CI follow-up: free standard runner run 51528749414, job 159249733252, verified commit 3ebbaadd531e5c1f6214cf7958b6f2c7c689eafc, completed success. 20 new static groups and five synthetic examples, prior regressions PASS (5493 counted groups/cases; 260 static, 5227 synthetic/abstract, 6 arithmetic). Legacy numeric profiles now corroborated across all five; no need to repeat countdown scans. Next prioritize unexamined application behavior or neutral acceptance boundaries, including reset/re-arm and fault recovery. All physical P0 gates OPEN.
