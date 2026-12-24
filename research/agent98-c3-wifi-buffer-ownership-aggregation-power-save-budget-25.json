@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/esp_wifi/Kconfig",
+      "blob_sha": "c8803d747f5f3c51242ad2145b843585b0928ce2"
+    },
+    {
+      "path": "components/esp_wifi/src/wifi_init.c",
+      "blob_sha": "7209805dbe560af4b456cf41d184c16671e5efff"
+    },
+    {
+      "path": "components/esp_wifi/include/esp_wifi.h",
+      "blob_sha": "d37c9da0e6e1c111f3b564fb677e27defbeea7a7"
+    },
+    {
+      "path": "components/esp_wifi/include/esp_wifi_types_generic.h",
+      "blob_sha": "29c57e5f656cdd2a6361e3323dde334de116bc24"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob_sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    }
+  ],
+  "defaults_without_psram_preference": {
+    "static_rx_buffers": 10,
+    "static_rx_buffer_approx_bytes": 1600,
+    "static_rx_reserved_approx_bytes": 16000,
+    "dynamic_rx_buffers": 32,
+    "dynamic_rx_zero_means": "unlimited, allocation bounded only by available RAM",
+    "tx_buffer_type": "dynamic",
+    "dynamic_tx_buffers": 32,
+    "static_tx_buffers_if_selected": 16,
+    "static_tx_buffer_approx_bytes": 1600,
+    "rx_management_buffer_type": "static",
+    "rx_management_buffers": 5,
+    "rx_management_buffer_approx_bytes": 500,
+    "ampdu_tx": true,
+    "ampdu_rx": true,
+    "tx_ba_window": 6,
+    "rx_ba_window": 6,
+    "csi_enabled": false,
+    "csi_support_on_c3": true,
+    "wifi_iram_opt": true,
+    "wifi_rx_iram_opt": true,
+    "power_save": "WIFI_PS_MIN_MODEM",
+    "slp_min_active_time_ms": 50,
+    "slp_max_active_keepalive_seconds": 10,
+    "slp_wait_broadcast_data_ms": 15
+  },
+  "psram_preference_defaults": {
+    "static_rx_buffers": 16,
+    "rx_ba_window": 16,
+    "static_tx_cache_buffers": 32,
+    "note": "Only applies when SPIRAM_TRY_ALLOCATE_WIFI_LWIP && !SPIRAM_IGNORE_NOTFOUND; not assumed in normal C3 internal-RAM configuration."
+  },
+  "documented_footprints": {
+    "static_rx_each_approx_bytes": 1600,
+    "static_tx_each_approx_bytes": 1600,
+    "static_management_rx_each_approx_bytes": 500,
+    "static_rx_default_total_approx_bytes": 16000,
+    "static_tx_if_selected_default_total_approx_bytes": 25600,
+    "static_management_rx_default_total_approx_bytes": 2500,
+    "iram_general_optimization_disable_saving_bytes_gt": 10240,
+    "iram_rx_optimization_disable_saving_bytes_gt": 17408,
+    "note": "Approximate SDK Kconfig help values, not measured THERMION allocations; IRAM is not interchangeable with generic heap."
+  },
+  "semantics": {
+    "static_rx_lifetime": "allocated at esp_wifi_init and held until esp_wifi_deinit",
+    "dynamic_rx_lifetime": "copy received frame, pass upward, free after higher layer accepts it",
+    "dynamic_tx_lifetime": "frame-sized allocation, free after transmission",
+    "static_tx_lifetime": "fixed-size allocation at init, held until deinit",
+    "rx_finite_limit_minimum": "should be >= static RX buffer count",
+    "ampdu_rx_relation": "static RX buffer count recommended >= RX BA window",
+    "ps_modes": [
+      "WIFI_PS_NONE",
+      "WIFI_PS_MIN_MODEM",
+      "WIFI_PS_MAX_MODEM"
+    ]
+  },
+  "limits": [
+    "No generated THERMION sdkconfig inspected.",
+    "No live RX/TX/management buffer high-water or allocation failure trace.",
+    "No AP DTIM/listen interval, latency or current measurement.",
+    "No AMPDU compatibility stress or IRAM linker-map A/B."
+  ]
+}
