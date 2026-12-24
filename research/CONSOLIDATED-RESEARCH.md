@@ -1,6 +1,6 @@
 # THERMION — Unified Research and Evidence Catalogue
 
-**Document:** THM-RESEARCH-MASTER · **Revision:** 06 · **Date:** 2026-12-24  
+**Document:** THM-RESEARCH-MASTER · **Revision:** 07 · **Date:** 2026-12-24  
 **Scope:** Agents 00, 01, 02, 98 and 99 · **Language:** Technical English  
 **Pinned source snapshot:** [`d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc`](https://github.com/decopa-eng/THERMION/tree/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc)  
 **Status:** TARGETED_DESK_RESEARCH_COMPLETE / INDEPENDENT_CLEAN_ROOM_MANDATORY / IMPLEMENTATION_AND_ACCEPTANCE_OPEN
@@ -11,7 +11,7 @@
 
 | Agent | Canonical source at the pinned snapshot | Source blob | Coverage and evidence boundary |
 |---|---|---|---|
-| 00 | [Agent 00 primary research catalogue](agent00-primary-catalogue.md) | `8862802a07540c663a5d20fc7abe680b913f794d` | Primary Panda Breath reverse-engineering lane; post-catalogue OTA/MQTT/NVS evidence through Stages 134–142 are synthesized in section I; detailed reports and CI receipts remain linked |
+| 00 | [Agent 00 primary research catalogue](agent00-primary-catalogue.md) | `8862802a07540c663a5d20fc7abe680b913f794d` | Primary Panda Breath reverse-engineering lane; post-catalogue OTA/MQTT/NVS evidence through Stages 134–143 are synthesized in section I; detailed reports and CI receipts remain linked |
 | 01 | [Consolidated Research, Rev 04](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent01/CONSOLIDATED-RESEARCH.md) | `1b8a72fea3a12e5f84c1b5754f20873147c664c8` | 31 technical record groups, 10 common principles, six open items, 120 archival references; auxiliary products and four printer ecosystems |
 | 02 | [Consolidated Research, R001–R026](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md) | `8dcadac2a434e9a3cd51cb2cf7a98ed651a14807` | 25 acceptance domains, 151 historical records, 61 archived artifacts; independent desk research and partial SDK experiments |
 | 99 | [Research Master, R001–R015 — historical snapshot](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md) | `fc429c29d2a052449d54cd63c2b1944ace2c9dcc` | 12 work packages, 58 editorial clusters, 121 historical identifiers; research authorized, product acceptance OPEN |
@@ -1601,6 +1601,27 @@ Review of both THERMION USB Flasher generations found an unsafe convenience defa
 Detailed evidence: [Stage 142 report](panda-breath-v1-0-5-image-and-usb-flash-boundary.md) · [structured evidence](panda-breath-v1-0-5-image-and-usb-flash-boundary-evidence.json) · [verifier](../tools/verify_agent00_v105_image_boundary.py) · [workflow](../.github/workflows/agent00-stage142-v105-image-boundary.yml) · [successful CI receipt](agent00-stage142-ci-result.json).
 
 Open USB requirements remain: vendor-provided V1.0.5 absolute flash manifest, complete matching factory package, or a safe read-only dump of the actual device partition table and bootloader metadata with recovery plan. Until then no USB address is authorized by evidence.
+
+### I.8 Stage 143 — product-specific V1.x USB slot map cross-check
+
+The independent DragonBreath project publishes a stock Panda Breath partition table and explicitly says it is byte-identical to stock, confirmed on firmware 1.0.3 and 1.0.4:
+
+| Partition | Offset | Size |
+|---|---:|---:|
+| NVS | 0x9000 | 0x5000 |
+| OTA data | 0xE000 | 0x2000 |
+| app0 / ota_0 | 0x10000 | 0x1E0000 |
+| app1 / ota_1 | 0x1F0000 | 0x1E0000 |
+| SPIFFS | 0x3D0000 | 0x2F000 |
+| coredump | 0x3FF000 | 0x1000 |
+
+The V1.0.5 application image (1,176,464 bytes) fits either 1,966,080-byte application slot. Its release note says the firmware adds P3C binding based on V1.0.4 functionality. This gives a strong product-specific continuity case for the same V1.x offsets, but the available public evidence still lacks a direct V1.0.5 device partition-table dump.
+
+For an actual device whose partition table confirms the V1.x layout, the application addresses are app0 0x10000 and app1 0x1F0000. A write to app0 alone may not become active if otadata selects app1. A slot-aware operation must inspect the boot metadata or, after a verified full backup and confirmed layout, deliberately populate both application slots with the same verified image. Preserve bootloader, partition table, OTA metadata and NVS; do not global-erase for an ordinary app replacement.
+
+This map must not be projected onto 04.00.00.02. The official guide treats 4.x as a distinct firmware family, and the independent project reports that restoring a 4.x unit to stock V1.x may require a complete older V1.0.4 backup; app-only flashing was not confirmed in its test. For 4.x or unknown layouts, first read the entire 4 MiB flash, then inspect the actual partition table and OTA data; a matching complete factory image may be required.
+
+Detailed record: [Stage 143 report](panda-breath-v1x-usb-slot-map-crosscheck.md) · [structured evidence](panda-breath-v1x-usb-slot-map-crosscheck-evidence.json).
 
 ## J. Editorial integrity and completion
 
