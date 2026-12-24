@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "stage": 137,
+  "agent": "00",
+  "status": "STATIC_SETTER_CALLER_AND_TIMER_CONFIG_ESTABLISHED",
+  "firmware": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "path": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+    "version": "04.00.00.02",
+    "sha256": "a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207"
+  },
+  "idf": {
+    "repository": "espressif/esp-idf",
+    "commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+    "file": "components/esp_timer/include/esp_timer.h",
+    "contract": "esp_timer_create_args_t; esp_timer_create; esp_timer_start_once; esp_timer_start_periodic"
+  },
+  "setter": {
+    "entry": "0x42011a6e",
+    "incoming_a0_saved": "0x42011a7a",
+    "flag_store": "0x42011afe",
+    "flag_address": "0x3fc9de2e",
+    "direct_jal_callers": [
+      "0x42007682"
+    ],
+    "cjal_callers": [],
+    "caller_value": {
+      "source_register": "x9",
+      "move_to_a0": "0x42007680",
+      "initialized_zero": "0x42007628",
+      "helper_call": "0x4200764e",
+      "helper_return_passthrough": [
+        "0x42007652",
+        "0x42007656"
+      ],
+      "semantic": "caller-provided byte-like result; helper meaning unresolved"
+    }
+  },
+  "timer": {
+    "name": "ota_guard",
+    "name_address": "0x3c0f4f24",
+    "create_args": {
+      "base": "sp+28",
+      "fields": [
+        {
+          "field": "callback",
+          "address": "sp+28",
+          "value": "0x4200fd52",
+          "stores": [
+            "0x42011aaa"
+          ],
+          "value_materialization": [
+            "0x42011aa2",
+            "0x42011aa6"
+          ]
+        },
+        {
+          "field": "arg",
+          "address": "sp+32",
+          "value": 0,
+          "store": "0x42011ac4"
+        },
+        {
+          "field": "dispatch_method",
+          "address": "sp+36",
+          "value": 0,
+          "meaning": "ESP_TIMER_TASK",
+          "store": "0x42011ac6"
+        },
+        {
+          "field": "name",
+          "address": "sp+40",
+          "value": "ota_guard",
+          "store": "0x42011aba",
+          "value_materialization": [
+            "0x42011aac",
+            "0x42011ab0"
+          ]
+        },
+        {
+          "field": "skip_unhandled_events",
+          "address": "sp+44",
+          "value": 1,
+          "initial_zero_store": "0x42011ab8",
+          "set": "0x42011ac8"
+        }
+      ],
+      "arg_pointer_setup": "0x42011ac2",
+      "create_call": "0x42011acc",
+      "create_target": "0x4204ba5e",
+      "handle_slot": "0x3fc9de18",
+      "handle_out_pointer_setup": "0x42011abc"
+    },
+    "start": {
+      "handle_load": "0x42011ad2",
+      "second_argument": "0x00f40240",
+      "decimal": 16000576,
+      "callsite": [
+        "0x42011ae0",
+        "0x42011ae4"
+      ],
+      "resolved_pc_relative_target": "0x41e89448",
+      "api_identity": "unresolved: start_once vs start_periodic"
+    },
+    "failure_cleanup": {
+      "branch": "0x42011ae8",
+      "cleanup_call": "0x42011aee",
+      "handle_clear": "0x42011af2"
+    }
+  },
+  "callback": {
+    "entry": "0x4200fd52",
+    "direct_state_accesses": [
+      {
+        "pc": "0x4200fd6e",
+        "address": "0x3fc9de00",
+        "width": "byte",
+        "operation": "load"
+      },
+      {
+        "pc": "0x4200fd8e",
+        "address": "0x3fc9de14",
+        "width": "word",
+        "operation": "load"
+      },
+      {
+        "pc": "0x4200fda0",
+        "address": "0x3fc9de08",
+        "width": "word",
+        "operation": "load"
+      },
+      {
+        "pc": "0x4200fdb2",
+        "address": "0x3fc9de10",
+        "width": "word",
+        "operation": "load"
+      },
+      {
+        "pc": "0x4200fdec",
+        "address": "0x3fc9de0c",
+        "width": "word",
+        "operation": "load"
+      },
+      {
+        "pc": "0x4200fe08",
+        "address": "0x3fc9de04",
+        "width": "word",
+        "operation": "load"
+      },
+      {
+        "pc": "0x4200fe20",
+        "address": "0x3fc9de00",
+        "width": "byte",
+        "operation": "clear"
+      }
+    ],
+    "direct_previous_result_puback_access_in_callback": false,
+    "range": [
+      "0x4200fd52",
+      "0x4200fe34"
+    ]
+  },
+  "limits": [
+    "The return meaning of 0x420e7cc0 is unresolved.",
+    "Linked start target 0x41e89448 not mapped to start_once vs start_periodic without vendor ELF/map.",
+    "Direct JAL scan does not exclude indirect function-pointer calls.",
+    "No physical timer, broker PUBACK or server acceptance test."
+  ]
+}
