@@ -1,0 +1,86 @@
+name: Ajan 02 R019 libc relocatable research
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent02-r019-libc-relocatable.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: agent02-r019-libc-relocatable
+  cancel-in-progress: true
+jobs:
+  relocatable-only:
+    if: github.event.repository.private == false && github.repository == 'decopa-eng/THERMION'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Prepare non-executable comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r019/main"
+          cd "$RUNNER_TEMP/r019"
+          cat > CMakeLists.txt <<'EOF'
+          cmake_minimum_required(VERSION 3.22)
+          include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+          project(thm_r019_research)
+          EOF
+          cat > main/CMakeLists.txt <<'EOF'
+          idf_component_register(SRCS "probe.cpp" INCLUDE_DIRS ".")
+          target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -fno-builtin -Wall -Wextra -Werror)
+          EOF
+          cat > main/probe.cpp <<'EOF'
+          #include <cstdlib>
+          #include <cstring>
+          #include "sdkconfig.h"
+          static_assert(__cplusplus == 202302L);
+          extern "C" unsigned long thm_r019_probe(const char* s, char** end) {
+              return std::strtoul(s, end, 10) + std::strlen(s);
+          }
+          // Deliberately no app_main or hardware functions.
+          EOF
+      - name: Compare SDK-selected libc archive members by relocatable link
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91"
+          docker pull "$image"
+          docker run --rm -v "$RUNNER_TEMP/r019:/project" -w /project "$image" bash -ec '
+            set -euo pipefail
+            git config --global --add safe.directory "$IDF_PATH"
+            test "$(git -C "$IDF_PATH" rev-parse HEAD)" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
+            idf.py --version
+            for profile in PICOLIBC NEWLIB; do
+              b="build_$profile"
+              printf "CONFIG_LIBC_%s=y\nCONFIG_COMPILER_OPTIMIZATION_SIZE=y\n" "$profile" > "defaults_$profile"
+              idf.py -B "$b" -DIDF_TARGET=esp32c3 -DSDKCONFIG="/project/config_$profile" -DSDKCONFIG_DEFAULTS="/project/defaults_$profile" reconfigure
+              grep "^CONFIG_LIBC_${profile}=y$" "config_$profile"
+              echo "PROFILE=$profile"
+              cat "$b/toolchain/cxxflags"
+              cat "$b/toolchain/ldflags"
+              cxx=riscv32-esp-elf-g++
+              libc="$($cxx @"$b/toolchain/cxxflags" -print-file-name=libc.a)"
+              echo "LIBC_PATH=$libc"
+              test -f "$libc"
+              sha256sum "$libc"
+              # Compile using the exact SDK response file and config; no application link.
+              $cxx @"$b/toolchain/cxxflags" -I"$b/config" -std=gnu++23 -Os -fno-builtin -c main/probe.cpp -o "$b/probe.o"
+              riscv32-esp-elf-nm -u "$b/probe.o"
+              # -r emits only ET_REL, without entry point, startup, ROM or flash layout.
+              riscv32-esp-elf-ld -r -Map="$b/partial.map" -o "$b/partial.o" "$b/probe.o" "$libc"
+              head -n 35 "$b/partial.map"
+              riscv32-esp-elf-readelf -h "$b/partial.o"
+              riscv32-esp-elf-size "$b/probe.o" "$b/partial.o"
+              riscv32-esp-elf-nm "$b/partial.o" | grep -E " [TtWw] (strtoul|strlen)$"
+              riscv32-esp-elf-nm -u "$b/partial.o"
+              test ! -e "$b/thm_r019_research.elf"
+              test ! -e "$b/thm_r019_research.bin"
+              echo "RELOCATABLE_PROFILE_PASS=$profile"
+            done
+            p="$(riscv32-esp-elf-g++ @build_PICOLIBC/toolchain/cxxflags -print-file-name=libc.a)"
+            n="$(riscv32-esp-elf-g++ @build_NEWLIB/toolchain/cxxflags -print-file-name=libc.a)"
+            test "$(sha256sum "$p" | cut -d " " -f1)" != "$(sha256sum "$n" | cut -d " " -f1)"
+            echo LIBC_RELOCATABLE_COMPARISON_PASS
+          '
