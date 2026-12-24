@@ -94,11 +94,11 @@ def main():
     # stage == FAILED selects error_code:String and the 22-entry allow-list check.
     assert lui(0x4200cb68,11,0x3c0f1000) and addi(0x4200cb6c,11,11,-452)
     assert auipc_jalr(0x4200cb70,0x4200cb74)==0x4000036c
-    assert c_bnez(0x4200cb78)==0x4200cc74
+    assert branch(0x4200cb78)==(0x4200cc74,1,10,0)
     assert jal(0x4200cb7e)==0x42047226
-    assert c_beqz(0x4200cb82)==0x4200ca5e
+    assert branch(0x4200cb82)==(0x4200ca5e,0,10,0)
     assert jal(0x4200cb8a)==0x4201324c
-    assert c_beqz(0x4200cb8e)==0x4200ca5e
+    assert branch(0x4200cb8e)==(0x4200ca5e,0,10,0)
     # The allow-list is a pointer table of exactly 22 fixed error strings.
     table=0x3c100d20
     codes=[cstr(int.from_bytes(raw(table+i*4,4),"little")) for i in range(22)]
@@ -114,21 +114,21 @@ def main():
     assert codes==expected,(codes,expected)
     # FAILED branch: message is optional, but a present message must be String.
     assert jal(0x4200cb9c)==0x42046fd6
-    assert c_bnez(0x4200cbb2)==0x4200cc32
+    assert branch(0x4200cbb2)==(0x4200cc32,1,24,0)
     assert jal(0x4200cc34)==0x42047226
     # component_code is optional; when present it is String and must equal hw0003.
     assert jal(0x4200cbac)==0x42046fd6
-    assert c_bnez(0x4200cbb6)==0x4200cc52
+    assert branch(0x4200cbb6)==(0x4200cc52,1,22,0)
     assert jal(0x4200cc54)==0x42047226
     assert lui(0x4200cc60,11,0x3c0f4000) and addi(0x4200cc64,11,11,776)
     assert auipc_jalr(0x4200cc68,0x4200cc6c)==0x4000036c
     assert c_beqz(0x4200cc70)==0x4200cbba
     # Presence of component_sn is explicitly rejected by the observed branch.
     assert jal(0x4200cbc4)==0x42046fd6
-    assert c_bnez(0x4200cbc8)==0x4200ca5e
+    assert branch(0x4200cbc8)==(0x4200ca5e,1,10,0)
     # stage == CONFIRMED reuses the release_version + components.hw0003 checks.
     assert lui(0x4200cbd0,11,0x3c0f4000) and addi(0x4200cbd4,11,11,784)
-    assert c_beqz(0x4200cbe0)==0x4200cace
+    assert branch(0x4200cbe0)==(0x4200cace,0,10,0)
     print("PASS 13/13 exact field, discriminator and status strings")
     print("PASS 3/3 stage/error/component strcmp calls mapped to ESP32-C3 ROM")
     print("PASS 4/4 required core field lookup/type callsites")
