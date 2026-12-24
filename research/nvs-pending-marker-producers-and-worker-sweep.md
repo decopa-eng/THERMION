@@ -6,13 +6,13 @@ Agent 00 / 2026-12-24. Firmware: `bigtreetech/Panda_Breath` commit `2b9596864c24
 
 The helper at `0x4200a3ce` is a producer for the word at `0x3fc9dd44`:
 
-- `0x4200a3ce`: `sltiu x15,x10,112` tests the incoming `a0` value against 112.
-- `0x4200a3d2`: if that result is zero (incoming value ≥112), skip the notification-byte update.
-- For incoming values below 112, the helper writes byte value 1 to `0x3fc9dd40` at `0x4200a3de`.
+- `0x4200a3ce`: `andi x15,x10,112` computes `a0 & 0x70`, testing marker bits 4, 5 and 6 (values 16, 32 and 64).
+- `0x4200a3d2`: if that masked result is zero, skip the notification-byte update.
+- When any of bits 16/32/64 is present, the helper writes byte value 1 to `0x3fc9dd40` at `0x4200a3de`.
 - It then loads the current word at `0x3fc9dd44` (`0x4200a3ea`), executes compressed `C.OR x15,x10` (`0x4200a3ee`), and stores the combined value back to `0x3fc9dd44` (`0x4200a3f0`).
 - The helper returns immediately after this update.
 
-This establishes that callers OR their supplied marker into the shared worker state. The notification-byte threshold is independent: values below 112 set `dd40=1`, while values ≥112 still update `dd44` but skip that byte write. No semantic name is assigned to `dd40`.
+This establishes that callers OR their supplied marker into the shared worker state. The notification-byte test is a bit-mask gate, not a numeric threshold: `16`, `32` and `64` set `dd40=1`; markers without any of those bits still update `dd44` but skip the byte write. No semantic name is assigned to `dd40`.
 
 ## 2. Direct producer callsites and raw marker values
 
