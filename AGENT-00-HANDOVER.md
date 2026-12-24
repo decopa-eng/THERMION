@@ -376,3 +376,6 @@ Stage 102 residual 17 symbols classified exactly once; target guards, conditiona
 
 ## Stage 105 — Ajan 00
 Pinned C3 single-core CAS boundary and returning allocation failure source audit. THM-A00-FIND-104-01 refined; THM-A00-FIND-105-01 conditional cleanup-node publication ownership. 24 abstract Cartesian combinations executed connector-side, 10 conditional nonpublication witnesses; not reachable-path counts or reproduced leak. Standalone replay not run by CI. Upstream stress and repeated-destructor test intent reviewed, not executed. See research/task-tls-first-use-publication.md and evidence. Prior CI 7477, five ET_REL objects and one partial link unchanged. No P0 closure.
+
+## Stage 106 — Ajan 00
+Reread actual Stage 99/102 relocation logs: TLS guard/store and initializer registration dependency, provider once/get/allocate/set and key initializer calls. New focused archive-hash/member identity and bounded fallthrough return-register inspection plus Stage 105 model replay workflow registered; no repeat compile or firmware build. Runner pending, prior 7477/five ET_REL/one partial link unchanged. See research/task-tls-return-flow.md. No P0 closure.

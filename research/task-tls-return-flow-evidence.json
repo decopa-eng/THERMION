@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "agent": "00",
+  "stage": 106,
+  "source_runs": [
+    {
+      "run": 51571791195,
+      "job": 159392016720,
+      "section": ".text.__tls_init",
+      "relocations": [
+        {
+          "offset": 0,
+          "symbol": "__tls_guard",
+          "type": "R_RISCV_TPREL_HI20"
+        },
+        {
+          "offset": 20,
+          "symbol": "__tls_guard",
+          "type": "R_RISCV_TPREL_LO12_S"
+        },
+        {
+          "offset": 24,
+          "symbol": "witness_seed",
+          "type": "R_RISCV_CALL_PLT"
+        },
+        {
+          "offset": 66,
+          "symbol": "__cxa_thread_atexit",
+          "type": "R_RISCV_CALL_PLT"
+        }
+      ]
+    },
+    {
+      "run": 51572855506,
+      "job": 159395540529,
+      "section": ".text.__cxa_thread_atexit",
+      "relocations": [
+        {
+          "offset": 36,
+          "symbol": "pthread_once",
+          "type": "R_RISCV_CALL_PLT"
+        },
+        {
+          "offset": 48,
+          "symbol": "pthread_getspecific",
+          "type": "R_RISCV_CALL_PLT"
+        },
+        {
+          "offset": 68,
+          "symbol": "_ZnwjRKSt9nothrow_t",
+          "type": "R_RISCV_CALL_PLT"
+        },
+        {
+          "offset": 94,
+          "symbol": "pthread_setspecific",
+          "type": "R_RISCV_CALL_PLT"
+        }
+      ]
+    },
+    {
+      "run": 51572855506,
+      "job": 159395540529,
+      "section": ".text._ZN12_GLOBAL__N_1L8key_initEv",
+      "relocations": [
+        {
+          "offset": 42,
+          "symbol": "pthread_key_create",
+          "type": "R_RISCV_CALL_PLT"
+        },
+        {
+          "offset": 58,
+          "symbol": "atexit",
+          "type": "R_RISCV_CALL_PLT"
+        },
+        {
+          "offset": 70,
+          "symbol": "__cxa_guard_release",
+          "type": "R_RISCV_CALL_PLT"
+        },
+        {
+          "offset": 94,
+          "symbol": "atexit",
+          "type": "R_RISCV_CALL_PLT"
+        }
+      ]
+    }
+  ],
+  "scope": "Reread actual historical ET_REL relocation logs; section-relative offsets, not final addresses, instruction flow or execution."
+}
