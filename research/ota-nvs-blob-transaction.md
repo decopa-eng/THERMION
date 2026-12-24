@@ -37,7 +37,7 @@ Pinned `nvs_constants.h` gives 4,096-byte pages, 32-byte entries, 126 entries pe
 
 ## Evidence and next discriminator
 
-Pinned source blobs are recorded in JSON. New CI replays eleven implementation-contract groups plus seven abstract classifications. The key remaining discriminator is a reviewed isolated test of the exact storage helper / provider mapping with a benign data fixture and controlled host-side interrupted-write backend; no physical flash/power-cut exercise is part of this round. Do not copy the vendor journal schema, magic, version, offsets or implementation into THERMION. No product settings, device writes, eFuse changes, deployment, measured endurance or P0 closure. Independent Clean-Room Firmware mandatory.
+Pinned source blobs are recorded in JSON. New CI replays thirteen implementation-contract groups plus seven abstract classifications. The key remaining discriminator is a reviewed isolated test of the exact storage helper / provider mapping with a benign data fixture and controlled host-side interrupted-write backend; no physical flash/power-cut exercise is part of this round. Do not copy the vendor journal schema, magic, version, offsets or implementation into THERMION. No product settings, device writes, eFuse changes, deployment, measured endurance or P0 closure. Independent Clean-Room Firmware mandatory.
 
 
 **Geometry refinement:** pinned NVS constants and public BLOB entry formula added. For 2,288 B, one chunk requires at least 74 of 126 page entries; fragmentation adds one BLOB_DATA header per additional chunk. No actual page layout or flash write count inferred.
