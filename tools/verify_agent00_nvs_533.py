@@ -24,6 +24,7 @@ page=read("components/nvs_flash/src/nvs_page.cpp")
 pm=read("components/nvs_flash/src/nvs_pagemanager.cpp")
 header=read("components/nvs_flash/include/nvs.h")
 page_h=read("components/nvs_flash/src/nvs_page.hpp")
+compressed=read("components/nvs_flash/src/compressed_enum_table.hpp")
 b_commit=block(api,'extern "C" esp_err_t nvs_commit')
 b_set=block(api,'extern "C" esp_err_t nvs_set_blob')
 b_get=block(api,'extern "C" esp_err_t nvs_get_blob')
@@ -39,6 +40,9 @@ b_init=block(storage,'esp_err_t Storage::init')
 b_pm_load=block(pm,'esp_err_t PageManager::load')
 b_pm_new=block(pm,'esp_err_t PageManager::requestNewPage')
 b_page_load=block(page,'esp_err_t Page::load')
+b_write_entry=block(page,'esp_err_t Page::writeEntry(')
+b_write_data=block(page,'esp_err_t Page::writeEntryData(')
+b_state_range=block(page,'esp_err_t Page::alterEntryRangeState(')
 b_entry_load=block(page,'esp_err_t Page::mLoadEntryTable')
 checks={
  "commit_api_explicit_noop":"no-op for now" in b_commit and "return handle->commit()" in b_commit,
@@ -69,5 +73,36 @@ checks.update({
  "same_page_duplicate_keeps_later_item":"duplicateIndex < i" in b_entry_load and "eraseEntryAndSpan(duplicateIndex)" in b_entry_load,
  "inconsistent_page_entries_rejected":"EntryState::ILLEGAL" in b_entry_load and "checkHeaderConsistency(i)" in b_entry_load
 })
+checks.update({
+ "entry_write_calls_partition_then_state": "mPartition->write(phyAddr, &item, sizeof(item))" in b_write_entry and "alterEntryState(mNextFreeEntry, EntryState::WRITTEN)" in b_write_entry,
+ "bulk_payload_one_write_then_state_range": "mPartition->write(phyAddr, data, size)" in b_write_data and "alterEntryRangeState(mNextFreeEntry, mNextFreeEntry + count, EntryState::WRITTEN)" in b_write_data,
+ "state_table_word_packing": "ITEMS_PER_WORD = 32 / Nbits" in compressed and "return index / ITEMS_PER_WORD" in compressed,
+ "state_range_flushes_word_at_boundaries": "if (nextWordIndex != wordIndex)" in b_state_range and "write_raw" in b_state_range,
+ "partial_payload_tail_is_ff_padded": "std::fill_n(item.rawData, ENTRY_SIZE, 0xff)" in b_page,
+})
 for k,v in checks.items():assert v,k
 print(f"PASS {len(checks)}/{len(checks)} ESP-IDF v5.3.3 NVS source-contract and recovery groups")
+# Conditional 2,288-byte NVS BLOB entry/write-call arithmetic.
+ENTRY=32
+PAGE_ENTRIES=126
+MAX_CHUNK=ENTRY*(PAGE_ENTRIES-1)
+LENGTH=2288
+payload_entries=(LENGTH+ENTRY-1)//ENTRY
+bulk_bytes=LENGTH-(LENGTH%ENTRY)
+tail_bytes=LENGTH%ENTRY
+assert MAX_CHUNK==4000 and payload_entries==72 and bulk_bytes==2272 and tail_bytes==16
+one_chunk_entries=payload_entries+1+1
+assert one_chunk_entries==74 and PAGE_ENTRIES-one_chunk_entries==52
+for start in range(PAGE_ENTRIES-one_chunk_entries+1):
+    bulk_first=start+1
+    bulk_last=start+payload_entries-1
+    bulk_words=(bulk_last//16)-(bulk_first//16)+1
+    state_word_writes=3+bulk_words
+    assert start+one_chunk_entries<=PAGE_ENTRIES
+    assert state_word_writes in (8,9)
+print("PASS 53/53 conditional one-chunk page-entry placement cases")
+for k in range(1,9):
+    entries=payload_entries+k+1
+    assert entries==73+k
+print("PASS 8/8 conditional fragmentation metadata cases")
+print("CONDITIONAL: exact helper payload length and NVS backend not proven from firmware")
