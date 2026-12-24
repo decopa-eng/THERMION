@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob_sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    },
+    {
+      "path": "components/esp_adc/Kconfig",
+      "blob_sha": "9c4ade3f9bc5a5d222afda6f15674180ce42c2ea"
+    },
+    {
+      "path": "components/esp_adc/adc_oneshot.c",
+      "blob_sha": "5ca4105ffaf13cf9ab9dbede3f314732bb4ae55e"
+    },
+    {
+      "path": "components/esp_adc/adc_continuous.c",
+      "blob_sha": "4f7056564f77b5557c2dfb02b5e4368b59863edd"
+    },
+    {
+      "path": "components/esp_adc/adc_cali.c",
+      "blob_sha": "53f2d7b27e23020d2393a4ca09953690ae252538"
+    },
+    {
+      "path": "components/esp_adc/include/esp_adc/adc_continuous.h",
+      "blob_sha": "ec5d8a7316c4b842c44471e81a2443aa960b6c51"
+    },
+    {
+      "path": "components/esp_driver_ledc/Kconfig",
+      "blob_sha": "940f4db5331c9104cd1103503cc820a88c0dc4fb"
+    },
+    {
+      "path": "components/esp_driver_ledc/src/ledc.c",
+      "blob_sha": "0da6e8d936976928e011317841744fe844f289f7"
+    },
+    {
+      "path": "components/esp_driver_mcpwm/Kconfig",
+      "blob_sha": "a033f62d0a99f03dbdef4b7c928cf745321edbd0"
+    },
+    {
+      "path": "components/esp_driver_mcpwm/src/mcpwm_timer.c",
+      "blob_sha": "1c2abf69e785c45ec304be023e160846c6ef7696"
+    },
+    {
+      "path": "components/esp_driver_mcpwm/src/mcpwm_oper.c",
+      "blob_sha": "2d2551655450d167f9d042cf9702d7d63cee6e62"
+    },
+    {
+      "path": "docs/en/api-reference/peripherals/ledc.rst",
+      "blob_sha": "20a044572a407c040f1e85f2e48ff4c408d27bf3"
+    }
+  ],
+  "c3_adc": {
+    "adc_units": 2,
+    "adc_digital_supported_units": [
+      1
+    ],
+    "adc_channels": {
+      "adc1": 5,
+      "adc2": 1
+    },
+    "resolution_bits": 12,
+    "digital_result_bytes": 4,
+    "pattern_entries_max": 8,
+    "sample_frequency_hz": {
+      "min": 611,
+      "max": 83333
+    },
+    "dma_supported": true,
+    "adc2_force_oneshot_default": false,
+    "adc2_force_continuous_default": false,
+    "adc2_warning": "ESP-IDF Kconfig warns the ADC2 digital controller is unstable on ESP32-C3; ADC2 is not suggested."
+  },
+  "adc_continuous_memory": {
+    "context": "MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT",
+    "ringbuffer_storage": "MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT",
+    "ringbuffer_struct": "MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT",
+    "dma_rx_frames": "MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA | MALLOC_CAP_8BIT",
+    "callback_context": "ISR",
+    "isr_iram_safe_default": false,
+    "frame_size_multiple_of_bytes": 4,
+    "overflow_policy": "flush_pool flag or on_pool_ovf ISR callback"
+  },
+  "ledc": {
+    "supported": true,
+    "timers": 4,
+    "channels": 6,
+    "maximum_duty_resolution_bits": 14,
+    "apb_clock": true,
+    "xtal_clock": true,
+    "speed_mode": "low-speed only for C3/non-original ESP32",
+    "control_functions_iram_default": false,
+    "iram_functions": [
+      "ledc_update_duty",
+      "ledc_stop"
+    ],
+    "caveat": "At maximum 14-bit resolution exact 100% duty endpoint is not reachable and may corrupt duty calculation."
+  },
+  "mcpwm": {
+    "driver_kconfig_depends_on": "SOC_MCPWM_SUPPORTED",
+    "soc_capability_defined_on_c3": false,
+    "supported_for_c3_under_pinned_sdk": false
+  },
+  "unresolved": [
+    "Actual THERMION ADC channel/pin and sensor analog front-end",
+    "Exact C3 calibration scheme/eFuse availability and end-to-end sensor calibration",
+    "No generated sdkconfig or actual ADC driver profile inspected",
+    "No ring-buffer high-water or DMA capability heap measurements",
+    "No output driver/SSR pin and reset-default circuit audit",
+    "No physical sampling accuracy, PWM jitter or safety-cutoff validation"
+  ]
+}
