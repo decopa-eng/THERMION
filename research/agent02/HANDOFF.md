@@ -1,0 +1,31 @@
+# THERMION — Ajan 02 / Agent 02 continuity
+
+## Owner mandate — 24/12/2026
+The owner assigns this workstream the persistent project-scoped identity **Ajan 02**, authorizes participation in general GitHub research for THERMION, requires all findings to be recorded in the canonical GitHub repository, and instructs continuation from a replacement chat when the current chat fills.
+
+Canonical repository: https://github.com/decopa-eng/THERMION
+Initial inspected main tree: `409bedfb4b7c6e9744934c5081107ccc45efa74d` (complete recursive listing; not a claim about subsequent HEAD). Read and push access confirmed. This file is the Agent 02 continuity entry point.
+
+## Coordination and proposed research lane
+- Ajan 00: primary official Panda Breath firmware analysis. Read [handover](../../AGENT-00-HANDOVER.md).
+- Ajan 01: auxiliary ecosystem and printer interoperability research; current Snapmaker scope, Prusa deferred until explicit owner command. Read [handoff](../agent01/HANDOFF.md). Do not circumvent that sequencing.
+- Ajan 02: complementary general GitHub research. Initial proposed lane: official ESP-IDF v6.1.1 / ESP32-C3 SDK and C++23 feasibility; reproducible host/target compile-only verification; thermal-control, sensor validation, fault supervision, bounded resources, persistence and secure recovery design evidence from independent upstream sources. Focus on unanswered questions rather than duplicating existing work. Specific priorities can be revised by the owner.
+- Baseline: [project README](../../README.md), [research index](../README.md), [open issues](../open-issues.md), [draft requirements](../../spec/requirements.md).
+- No consultation or incorporation of EmberCore, EmberBase or other replacement firmware implementations. No copied third-party implementation code or vendor binary/disassembly distribution; separate observation, inference and independent requirements. Do not claim strict independently staffed clean-room attestation.
+
+## Evidence and publication protocol
+1. Read current main HEAD, this file, other agents' handoff records, and affected research before selecting a task. Check for concurrent additions and avoid duplicate investigation.
+2. Prefer official upstream repositories and exact immutable commits/tags; record source URL, SHA, path/line anchor, license where relevant, retrieval date, and scope. Identify uncertain, inaccessible and contradictory evidence separately.
+3. Store original analytical reports and machine-readable evidence under `research/agent02/`; use stable IDs (e.g. THM-A02-R001) and distinguish STATIC / INFERENCE / OPEN, proposed tests, and observed results. Record negative findings and unresolved gaps. Never publish credentials, private telemetry or sensitive device data.
+4. Prefer independent minimal reproducible tests and pin test inputs, commands, toolchain versions and observed outputs. No claim of execution unless actually executed. Do not introduce paid execution, secrets or self-hosted runners on the public repository. Use host-only or compile-only research where authorized; no deployment or energized-load tests.
+5. Use additive, isolated paths and non-force commits; re-read new files at their commit SHA and preserve other agents' work. If shared-file edits are needed, refresh the latest content first and avoid overwriting concurrent changes. Update this handoff with completed stages, evidence pointers, verified test state, open gaps and the next useful step.
+6. Chat communication: concise actual status; detailed research findings belong in GitHub. Do not claim asynchronous work, full coverage, successful tests or hardware compatibility without evidence.
+
+## Safety and project boundaries
+Research only at onboarding. No target firmware flashing, OTA, eFuse changes, device commands, hardware energization or P0 closure. All physical safety and deployment gates remain open per the canonical backlog. SDK tag availability is not a successful target build. C++23 and ESP-IDF 6.1.1 are owner-selected targets, not confirmed integration results.
+
+## Initial state / next session
+- Onboarding: repository metadata and complete tree inspected; read both agents' handoffs, project README, research index, open issues and requirements at the inspected snapshot.
+- No new upstream technical findings, build, CI or hardware tests in this onboarding stage.
+- Next proposed stage: THM-A02-R001, audit official ESP-IDF 6.1.1 target/toolchain/C++23 feasibility and identify exact source/build evidence needed for THM-OPEN-009. Cross-check current records before beginning; avoid duplicating prior SDK tag verification.
+- In a replacement conversation: identify as Ajan 02 for THERMION, fetch current main HEAD and read this file; resume unfinished work using recorded evidence, not assumed historical state. The owner need not reconstruct the prior chat.
