@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned primary BIN reread; mixed-width executable direct-target sweep, local operand/branch checks, DROM name dereferences and public ESP-IDF comparison. No execution.",
+  "sdk": {
+    "idf": "v5.3.3",
+    "source": "components/esp_timer/src/esp_timer.c",
+    "implementation": "components/esp_timer/src/esp_timer_impl_systimer.c"
+  },
+  "creation": {
+    "entry": "0x4204ba5e",
+    "initialized_slot": "0x3fc9e0b8",
+    "initialized_check": "0x4204ba66",
+    "dispatch_load": "0x4204ba80",
+    "nonzero_dispatch_reject": "0x4204ba82",
+    "allocation_count": 1,
+    "allocation_bytes": 32,
+    "capability": 2052,
+    "allocation_call": "0x4204ba94",
+    "allocation_target": "0x40380940",
+    "failure_branch": "0x4204ba9e",
+    "callback_store": "0x4204baa8",
+    "argument_store": "0x4204baae",
+    "flags_store": "0x4204bab8",
+    "handle_store": "0x4204babc",
+    "layout": {
+      "alarm": 0,
+      "period": 8,
+      "flags": 15,
+      "callback_or_event": 16,
+      "arg": 20,
+      "next": 24,
+      "previous_link": 28
+    },
+    "direct_sites": [
+      {
+        "site": "0x42011acc",
+        "name": "ota_guard",
+        "name_address": "0x3c0f4f24"
+      },
+      {
+        "site": "0x42015058",
+        "name": "button_irq",
+        "name_address": "0x3c0f5634"
+      },
+      {
+        "site": "0x4201e57c",
+        "name": "mdns_timer",
+        "name_address": "0x3c0f5810"
+      },
+      {
+        "site": "0x420237a2",
+        "name": "btSlp",
+        "name_address": "0x3c0f5aa0"
+      },
+      {
+        "site": "0x4202e358",
+        "name": "nimble_timer",
+        "name_address": "0x3c0f5fc4"
+      },
+      {
+        "site": "0x4204bbf8",
+        "name": "ETSTimer",
+        "name_address": "0x3c0f7f40"
+      },
+      {
+        "site": "0x4204f82e",
+        "name": "phy-track-pll-timer",
+        "name_address": "0x3c0f850c"
+      }
+    ],
+    "selected_skip_enabled": {
+      "name": "ota_guard",
+      "store": "0x42011ac8",
+      "argument_byte_offset": 16,
+      "value": 1
+    },
+    "simultaneous_instances_proven": false
+  },
+  "dispatch": {
+    "task_entry": "0x4204b92c",
+    "task_create_call": "0x4204bb7e",
+    "task_stack_bytes": 4096,
+    "task_priority": 22,
+    "task_wait_call": "0x4204b95c",
+    "task_wait_target": "0x420e746e",
+    "wait_clear_count": 1,
+    "wait_ticks": "0xffffffff",
+    "lock_call": "0x4204b964",
+    "lock_target": "0x40387d4a",
+    "list_head": "0x3fc9e0bc",
+    "head_load": "0x4204b96a",
+    "now_call": "0x4204b972",
+    "now_target": "0x40381710",
+    "due_compare": [
+      "0x4204b984",
+      "0x4204b988",
+      "0x4204b98c"
+    ],
+    "unlink_stores": [
+      "0x4204b996",
+      "0x4204b99a"
+    ],
+    "callback_load": "0x4204ba08",
+    "argument_load": "0x4204ba06",
+    "unlock_call": "0x4204ba10",
+    "unlock_target": "0x40387d3a",
+    "callback_indirect": "0x4204ba16",
+    "relock_call": "0x4204ba1c",
+    "next_alarm_call": "0x4204ba44",
+    "next_alarm_target": "0x40381734",
+    "empty_alarm_literal": [
+      "0x4204ba58",
+      "0x4204ba5a"
+    ],
+    "handler": "0x40387d12",
+    "handler_init_ref": "0x4204bb90",
+    "handler_init_call": "0x4204bb94",
+    "notify_call": "0x40387d24",
+    "notify_target": "0x4038b4fe",
+    "yield_check": "0x40387d2c",
+    "yield_call": "0x40387d30",
+    "yield_target": "0x4038aa2a"
+  },
+  "periodic": {
+    "entry": "0x40387e48",
+    "min_helper": "0x403817b8",
+    "min_literal": "0x403817b8",
+    "minimum_period_us": 50,
+    "min_check_calls": [
+      "0x40387e6c",
+      "0x40387e7c"
+    ],
+    "time_call": "0x40387e84",
+    "armed_check": "0x40387e9a",
+    "deadline_stores": [
+      "0x40387ea4",
+      "0x40387eb8"
+    ],
+    "period_stores": [
+      "0x40387ebc",
+      "0x40387ec0"
+    ],
+    "insert_call": "0x40387ec6",
+    "insert_target": "0x40387c90",
+    "period_mask": 16777215,
+    "period_bits": 56,
+    "skip_flag_test": "0x4204b9c6",
+    "division_call": "0x4204b9e0",
+    "division_target": "0x400008ac",
+    "skip_threshold": 1,
+    "skip_compare": "0x4204b9e6",
+    "skip_now_plus_period_stores": [
+      "0x4204b9f4",
+      "0x4204b9f6"
+    ],
+    "normal_old_plus_period": "0x4204ba22",
+    "reinsert_call": "0x4204ba02",
+    "oneshot_clear": [
+      "0x4204ba32",
+      "0x4204ba34"
+    ],
+    "direct_sites": [
+      {
+        "site": "0x40387ff0",
+        "period_us": null
+      },
+      {
+        "site": "0x40388096",
+        "period_us": null
+      },
+      {
+        "site": "0x42011ae4",
+        "period_us": 1000000,
+        "associated_name": "ota_guard"
+      },
+      {
+        "site": "0x4201506c",
+        "period_us": 1000,
+        "associated_name": "button_irq"
+      },
+      {
+        "site": "0x4201e592",
+        "period_us": 100000,
+        "associated_name": "mdns_timer"
+      },
+      {
+        "site": "0x4204f86a",
+        "period_us": 1000000,
+        "associated_name": "phy-track-pll-timer"
+      }
+    ]
+  },
+  "list": {
+    "entry": "0x40387c90",
+    "head_insert": [
+      "0x40387ca8",
+      "0x40387cac",
+      "0x40387cae"
+    ],
+    "compare": [
+      "0x40387cd4",
+      "0x40387cd8",
+      "0x40387cde"
+    ],
+    "walk_next": "0x40387d02",
+    "before_insert": [
+      "0x40387ce4",
+      "0x40387ce6",
+      "0x40387ce8",
+      "0x40387cee"
+    ],
+    "tail_insert": [
+      "0x40387d06",
+      "0x40387d0a",
+      "0x40387d0e"
+    ],
+    "head_alarm_call": "0x40387cba",
+    "remove_entry": "0x40387d5a",
+    "remove_zero": [
+      "0x40387d98",
+      "0x40387d9e",
+      "0x40387da2"
+    ],
+    "remove_next_alarm": "0x40387dba"
+  },
+  "deletion": {
+    "entry": "0x4204bace",
+    "armed_check": "0x4204bafa",
+    "marker": "0xf0de1e1e",
+    "marker_store": "0x4204bb16",
+    "insert_call": "0x4204bb2c",
+    "task_compare": "0x4204b99e",
+    "task_free": "0x4204b9a8",
+    "free_target": "0x4038eb14"
+  },
+  "limits": [
+    "Selected 32-byte request excludes allocator overhead; seven direct creation sites are not seven live instances or an exhaustive indirect-call inventory.",
+    "Selected create rejects nonzero dispatch; this does not establish all interrupt handling or callback closure.",
+    "50-us clamp is a lower requested-period limit, not guaranteed callback latency or safe thermal deadline.",
+    "Timer names are observed labels, not physical pin or safety-role proof; two periodic-call arguments unresolved.",
+    "No measured CPU usage, queue length, callback duration, missed periods, physical operation, implementation or P0 closure."
+  ]
+}

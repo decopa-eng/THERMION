@@ -115,3 +115,6 @@ Six images: matching physical SRAM region descriptors, legacy/new stride 16/20; 
 
 ## Stage 48 — Ajan 00
 Six primary images one exact SYSTIMER base LUI each. 04.x selected 52-bit snapshot, 16 ticks/us, esp_timer counter0/alarm2 one-shot; OS counter1/alarm0 1000-us periodic configuration, hardware ISR catch-up distinct from Stage 47 suspension replay. Actual jitter, oscillator accuracy, CPU cost, legacy tick settings and physical P0 OPEN. See research/systimer-tick.md and JSON. No implementation or P0 closure; status-only chat.
+
+## Stage 49 — Ajan 00
+04.x selected ESP Timer 32-byte object, seven named direct creation sites, six periodic-start sites (four fixed periods), 50-us minimum clamp, task dispatch and ordered list, skip vs catch-up, deferred deletion. Actual live timers, callback latency/CPU, two period arguments, full IRQ closure and physical P0 OPEN. See research/esp-timer-dispatch.md and JSON. Status-only chat; no implementation or P0 closure.
