@@ -13,7 +13,7 @@ from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QFileDialog, QFrame, QGridLayout, QHBoxLayout,
     QHeaderView, QLabel, QMainWindow, QMessageBox, QProgressBar, QPushButton,
-    QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
+    QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget, QPlainTextEdit,
 )
 
 APP_NAME = "THERMION USB Flasher"
@@ -287,11 +287,12 @@ class FlasherWindow(QMainWindow):
         self.progress.setRange(0, 100)
         self.progress.setValue(0)
         progress_layout.addWidget(self.progress)
-        self.log = QLabel("Waiting for a device.")
+        self.log = QPlainTextEdit()
         self.log.setObjectName("log")
-        self.log.setWordWrap(True)
-        self.log.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        self.log.setMinimumHeight(44)
+        self.log.setReadOnly(True)
+        self.log.setMaximumBlockCount(500)
+        self.log.setMinimumHeight(78)
+        self.log.setPlainText("Waiting for a device.")
         progress_layout.addWidget(self.log)
         layout.addWidget(progress_box)
 
@@ -356,7 +357,8 @@ class FlasherWindow(QMainWindow):
             return
         self._set_busy(True, label)
         self.progress.setRange(0, 0)
-        self.log.setText("Connecting to device…")
+        self.log.clear()
+        self.log.appendPlainText("Connecting to device…")
         self.thread = QThread(self)
         self.worker = FlashWorker(args)
         self.worker.moveToThread(self.thread)
@@ -369,7 +371,11 @@ class FlasherWindow(QMainWindow):
         self.thread.start()
 
     def _append_log(self, text: str) -> None:
-        self.log.setText(text[-500:])
+        self.log.appendPlainText(text)
+        match = re.search(r"(\\d{1,3})%", text)
+        if match:
+            self.progress.setRange(0, 100)
+            self.progress.setValue(max(0, min(100, int(match.group(1)))))
 
     def _set_busy(self, busy: bool, label: str = "") -> None:
         for widget in (self.detect_button, self.add_button, self.remove_button, self.clear_button, self.flash_button, self.refresh_button):
@@ -385,7 +391,9 @@ class FlasherWindow(QMainWindow):
         self._set_busy(False)
         self.status_label.setText("SUCCESS" if success else "FAILED")
         self.status_label.setStyleSheet("color:#55d6a5" if success else "color:#ff727e")
-        self.log.setText(message)
+        self.log.appendPlainText(message)
+        self.thread = None
+        self.worker = None
         if success:
             self.port_hint.setText("Device operation completed.")
         else:
@@ -406,8 +414,8 @@ class FlasherWindow(QMainWindow):
         for filename in files:
             row = self.table.rowCount()
             self.table.insertRow(row)
-            address = QTableWidgetItem("0x10000")
-            address.setToolTip("Common ESP-IDF app slot offset only. Check your partition table.")
+            address = QTableWidgetItem("0x10000" if row == 0 else "")
+            address.setToolTip("Common ESP-IDF app slot offset only. Check your partition table; additional images need their own offsets.")
             self.table.setItem(row, 0, address)
             self.table.setItem(row, 1, QTableWidgetItem(filename))
             self.table.setItem(row, 2, QTableWidgetItem(f"{Path(filename).stat().st_size:,} bytes"))
@@ -485,7 +493,7 @@ QLabel#muted, QLabel#footer { color:#8ea2af; font-size:8.5pt; }
 QLabel#safetyText { color:#c8d4db; padding:8px 0; }
 QLabel#warning { color:#ffbf72; background:#34291d; border:1px solid #6b4a28; border-radius:8px; padding:9px; font-weight:600; }
 QLabel#status { color:#55d6a5; font-size:8pt; font-weight:800; letter-spacing:1px; }
-QLabel#log { color:#a8bbc7; background:#0c1319; border:1px solid #243744; border-radius:7px; padding:10px; font-family:Consolas; font-size:8.5pt; }
+QPlainTextEdit#log { color:#a8bbc7; background:#0c1319; border:1px solid #243744; border-radius:7px; padding:10px; font-family:Consolas; font-size:8.5pt; }
 QComboBox { background:#0e171e; color:#edf5f8; border:1px solid #354957; border-radius:7px; padding:9px; min-height:20px; }
 QComboBox QAbstractItemView { background:#17232d; color:#edf5f8; selection-background-color:#176d78; }
 QPushButton { border:0; border-radius:8px; padding:10px 14px; font-weight:700; }
@@ -508,9 +516,10 @@ def run_self_test() -> int:
     import serial
     from PySide6.QtWidgets import QApplication as QtApplication
 
+    app = QtApplication.instance() or QtApplication(["THERMION_USB_Flasher", "--self-test"])
     assert parse_address("0x10000") == 0x10000
     assert parse_address("32768") == 32768
-    assert QtApplication is not None
+    assert app is not None
     assert hasattr(esptool, "main")
     assert hasattr(serial, "Serial")
     print(f"{APP_NAME} {APP_VERSION}")
