@@ -1,0 +1,39 @@
+name: Agent 00 stage 123 OTA journal format and CRC integrity
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent00-stage123-journal.yml'
+      - 'tools/verify_agent00_journal_layout.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pinned-binary-rom-sdk:
+    if: github.event.repository.private == false && github.repository == 'decopa-eng/THERMION'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Fetch exact Panda Breath firmware snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/panda"
+          git -C "$RUNNER_TEMP/panda" remote add origin https://github.com/bigtreetech/Panda_Breath.git
+          git -C "$RUNNER_TEMP/panda" fetch --depth 1 origin 2b9596864c24d57048f6ae2f8554dceb617c3241
+          git -C "$RUNNER_TEMP/panda" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/panda" rev-parse HEAD)" = 2b9596864c24d57048f6ae2f8554dceb617c3241
+      - name: Fetch ESP-IDF v5.3.3 source and ESP32-C3 ROM maps
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/esp-idf"
+          git -C "$RUNNER_TEMP/esp-idf" remote add origin https://github.com/espressif/esp-idf.git
+          git -C "$RUNNER_TEMP/esp-idf" fetch --depth 1 origin 6db3dc25df7325c1c81b7cd7d4e42babff7a818e
+          git -C "$RUNNER_TEMP/esp-idf" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/esp-idf" rev-parse HEAD)" = 6db3dc25df7325c1c81b7cd7d4e42babff7a818e
+      - name: Verify journal layout, missing-key handling and CRC32
+        run: python3 tools/verify_agent00_journal_layout.py "$RUNNER_TEMP/panda" "$RUNNER_TEMP/esp-idf"
