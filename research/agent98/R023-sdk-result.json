@@ -1,0 +1,544 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R023 completed official result",
+  "run": {
+    "id": 51513668150,
+    "job": 159200831298,
+    "revision": "0030461303b891dcbc5f292661d68d96384d7a42",
+    "conclusion": "success",
+    "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "config": [
+      "CONFIG_LIBC_PICOLIBC=y",
+      "CONFIG_COMPILER_FLOAT_LIB_FROM_GCCLIB=y",
+      "CONFIG_FREERTOS_UNICORE=y"
+    ],
+    "workflowBlob": "be1deceb6bc15228df7473e4c22c8e9db12bf10b",
+    "compiles": 6,
+    "headerChecks": 6,
+    "memberChecks": 30,
+    "sectionDumps": 12,
+    "sourceIdentities": [
+      {
+        "path": "R023-cross-language.h",
+        "blob": "3066d9f9cb6c00453f1f8887b6079d1a4427fbb8",
+        "sha256": "f20068b75833d240ed7d6862b5547853bbab97bc39735d5ecd5625182826e80e"
+      },
+      {
+        "path": "R023-sdk-abi.py",
+        "blob": "342a757dd317f1d3f4ce375492705a31d79f614b",
+        "sha256": "a03969550aefa3c7217919359741f5451249605a9954cbb6a05e6a80b3f7eb8a"
+      }
+    ]
+  },
+  "priorHostReceiptBlob": "ae940d5bc1c955ff95752c9c39bd9954e2fdfd73",
+  "generatedCommands": {
+    "c": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DESP_PSA_ITS_AVAILABLE -DIDF_VER=\\\"v6.1.1\\\" -DMBEDTLS_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\" -DMBEDTLS_MAJOR_VERSION=4 -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -DTF_PSA_CRYPTO_USER_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\" -DUNITY_INCLUDE_CONFIG_H -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -D__STDC_WANT_LIB_EXT1__=0 -I/project/build/config -I/project/main -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/esp_hal_gpspi/include -I/opt/esp/idf/components/esp_hal_gpspi/esp32c3/include -I/opt/esp/idf/components/esp_hal_clock/include -I/opt/esp/idf/components/esp_hal_clock/esp32c3/include -I/opt/esp/idf/components/esp_hal_mspi/include -I/opt/esp/idf/components/esp_hal_mspi/esp32c3/include -I/opt/esp/idf/components/esp_blockdev/include -I/opt/esp/idf/components/esp_hal_security/esp32c3/include -I/opt/esp/idf/components/esp_hal_security/include -I/opt/esp/idf/components/esp_app_format/include -I/opt/esp/idf/components/esp_bootloader_format/include -I/opt/esp/idf/components/app_update/include -I/opt/esp/idf/components/bootloader_support/include -I/opt/esp/idf/components/bootloader_support/bootloader_flash/include -I/opt/esp/idf/components/esp_partition/include -I/opt/esp/idf/components/efuse/include -I/opt/esp/idf/components/efuse/esp32c3/include -I/opt/esp/idf/components/esp_security/include -I/opt/esp/idf/components/esp_driver_gpio/include -I/opt/esp/idf/components/esp_pm/include -I/opt/esp/idf/components/esp_mm/include -I/opt/esp/idf/components/esp_driver_dma/include -I/opt/esp/idf/components/mbedtls/port/include -I/opt/esp/idf/components/mbedtls/mbedtls/include -I/opt/esp/idf/components/mbedtls/mbedtls/library -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/core -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/extras -I/opt/esp/idf/components/mbedtls/esp_crt_bundle/include -I/opt/esp/idf/components/mbedtls/port/psa_driver/include -I/opt/esp/idf/components/mbedtls/port/psa_crypto_storage/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/include -I/project/build/esp-idf/mbedtls/mbedtls/tf-psa-crypto/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/everest/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/p256-m/p256-m -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/pqcp/include -I/opt/esp/idf/components/esp_hal_timg/include -I/opt/esp/idf/components/esp_hal_timg/esp32c3/include -I/opt/esp/idf/components/esp_hal_wdt/include -I/opt/esp/idf/components/esp_hal_wdt/esp32c3/include -I/opt/esp/idf/components/esp_hal_rtc_timer/include -I/opt/esp/idf/components/esp_hal_rtc_timer/esp32c3/include -I/opt/esp/idf/components/spi_flash/include -I/opt/esp/idf/components/esp_usb_cdc_rom_console/include -I/opt/esp/idf/components/esp_hal_systimer/include -I/opt/esp/idf/components/esp_hal_systimer/esp32c3/include -I/opt/esp/idf/components/esp_hal_touch_sens/include -I/opt/esp/idf/components/pthread/include -I/opt/esp/idf/components/esp_timer/include -I/opt/esp/idf/components/esp_ringbuf/include -I/opt/esp/idf/components/esp_psram/include -I/opt/esp/idf/components/esp_psram/device/include -I/opt/esp/idf/components/esp_driver_uart/include -I/opt/esp/idf/components/vfs/include -I/opt/esp/idf/components/esp_driver_gptimer/include -I/opt/esp/idf/components/app_trace/include -I/opt/esp/idf/components/esp_event/include -I/opt/esp/idf/components/nvs_sec_provider/include -I/opt/esp/idf/components/nvs_flash/include -I/opt/esp/idf/components/esp_phy/include -I/opt/esp/idf/components/esp_phy/esp32c3/include -I/opt/esp/idf/components/esp_driver_usb_serial_jtag/include -I/opt/esp/idf/components/esp_netif/include -I/opt/esp/idf/components/wpa_supplicant/include -I/opt/esp/idf/components/wpa_supplicant/port/include -I/opt/esp/idf/components/wpa_supplicant/esp_supplicant/include -I/opt/esp/idf/components/esp_coex/include -I/opt/esp/idf/components/esp_wifi/include -I/opt/esp/idf/components/esp_wifi/include/local -I/opt/esp/idf/components/esp_wifi/wifi_apps/include -I/opt/esp/idf/components/esp_wifi/wifi_apps/nan_app/include -I/opt/esp/idf/components/esp_wifi/remote/include -I/opt/esp/idf/components/esp_driver_spi/include -I/opt/esp/idf/components/esp_gdbstub/include -I/opt/esp/idf/components/unity/include -I/opt/esp/idf/components/unity/unity/src -I/opt/esp/idf/components/cmock/CMock/src -I/opt/esp/idf/components/console -I/opt/esp/idf/components/esp_hal_i2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_i2c/include -I/opt/esp/idf/components/esp_hal_twai/include -I/opt/esp/idf/components/esp_hal_twai/esp32c3/include -I/opt/esp/idf/components/driver/i2c/include -I/opt/esp/idf/components/driver/touch_sensor/include -I/opt/esp/idf/components/driver/twai/include -I/opt/esp/idf/components/http_parser -I/opt/esp/idf/components/esp-tls -I/opt/esp/idf/components/esp-tls/esp-tls-crypto -I/opt/esp/idf/components/esp_adc/include -I/opt/esp/idf/components/esp_adc/interface -I/opt/esp/idf/components/esp_adc/esp32c3/include -I/opt/esp/idf/components/esp_hal_asrc/include -I/opt/esp/idf/components/esp_asrc_adapter/include -I/opt/esp/idf/components/esp_blockdev_util/include -I/opt/esp/idf/components/esp_hal_ana_cmpr/include -I/opt/esp/idf/components/esp_driver_ana_cmpr/include -I/opt/esp/idf/components/esp_driver_bitscrambler/include -I/opt/esp/idf/components/esp_hal_cam/include -I/opt/esp/idf/components/esp_driver_isp/include -I/opt/esp/idf/components/esp_driver_cam/include -I/opt/esp/idf/components/esp_driver_cam/interface -I/opt/esp/idf/components/esp_hal_cordic/include -I/opt/esp/idf/components/esp_driver_cordic/include -I/opt/esp/idf/components/esp_driver_dac/include -I/opt/esp/idf/components/esp_driver_i2c/include -I/opt/esp/idf/components/esp_hal_i2s/include -I/opt/esp/idf/components/esp_hal_i2s/esp32c3/include -I/opt/esp/idf/components/esp_driver_i2s/include -I/opt/esp/idf/components/esp_hal_i3c/include -I/opt/esp/idf/components/esp_driver_i3c/include -I/opt/esp/idf/components/esp_hal_jpeg/include -I/opt/esp/idf/components/esp_driver_jpeg/include -I/opt/esp/idf/components/esp_hal_ledc/include -I/opt/esp/idf/components/esp_hal_ledc/esp32c3/include -I/opt/esp/idf/components/esp_driver_ledc/include -I/opt/esp/idf/components/esp_hal_mcpwm/include -I/opt/esp/idf/components/esp_driver_mcpwm/include -I/opt/esp/idf/components/esp_hal_parlio/include -I/opt/esp/idf/components/esp_driver_parlio/include -I/opt/esp/idf/components/esp_hal_pcnt/include -I/opt/esp/idf/components/esp_driver_pcnt/include -I/opt/esp/idf/components/esp_hal_ppa/include -I/opt/esp/idf/components/esp_driver_ppa/include -I/opt/esp/idf/components/esp_hal_rmt/include -I/opt/esp/idf/components/esp_hal_rmt/esp32c3/include -I/opt/esp/idf/components/esp_driver_rmt/include -I/opt/esp/idf/components/esp_hal_sd/include -I/opt/esp/idf/components/sdmmc/include -I/opt/esp/idf/components/esp_driver_sd_intf/include -I/opt/esp/idf/components/esp_driver_sdio/include -I/opt/esp/idf/components/esp_driver_sdm/include -I/opt/esp/idf/components/esp_driver_sdmmc/include -I/opt/esp/idf/components/esp_driver_sdmmc/legacy/include -I/opt/esp/idf/components/esp_driver_sdspi/include -I/opt/esp/idf/components/esp_driver_tsens/include -I/opt/esp/idf/components/esp_driver_twai/include -I/opt/esp/idf/components/esp_hal_emac/include -I/opt/esp/idf/components/esp_eth/include -I/opt/esp/idf/components/esp_hal_ieee802154/include -I/opt/esp/idf/components/esp_hal_lcd/include -I/opt/esp/idf/components/esp_hid/include -I/opt/esp/idf/components/tcp_transport/include -I/opt/esp/idf/components/esp_http_client/include -I/opt/esp/idf/components/esp_http_server/include -I/opt/esp/idf/components/esp_https_ota/include -I/opt/esp/idf/components/esp_https_server/include -I/opt/esp/idf/components/esp_lcd/include -I/opt/esp/idf/components/esp_lcd/interface -I/opt/esp/idf/components/protobuf-c/protobuf-c -I/opt/esp/idf/components/protocomm/include/common -I/opt/esp/idf/components/protocomm/include/security -I/opt/esp/idf/components/protocomm/include/transports -I/opt/esp/idf/components/protocomm/include/crypto/srp6a -I/opt/esp/idf/components/protocomm/proto-c -I/opt/esp/idf/components/esp_local_ctrl/include -I/opt/esp/idf/components/esp_trace/include -I/opt/esp/idf/components/wear_levelling/include -I/opt/esp/idf/components/fatfs/diskio -I/opt/esp/idf/components/fatfs/src -I/opt/esp/idf/components/fatfs/vfs -I/opt/esp/idf/components/ieee802154/include -I/opt/esp/idf/components/rt/include -I/opt/esp/idf/components/spiffs/include @\"/project/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -o esp-idf/main/CMakeFiles/__idf_main.dir/probe.c.obj -c /project/main/probe.c",
+    "cpp": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-g++ -DESP_PLATFORM -DESP_PSA_ITS_AVAILABLE -DIDF_VER=\\\"v6.1.1\\\" -DMBEDTLS_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\" -DMBEDTLS_MAJOR_VERSION=4 -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -DTF_PSA_CRYPTO_USER_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\" -DUNITY_INCLUDE_CONFIG_H -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -D__STDC_WANT_LIB_EXT1__=0 -I/project/build/config -I/project/main -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/esp_hal_gpspi/include -I/opt/esp/idf/components/esp_hal_gpspi/esp32c3/include -I/opt/esp/idf/components/esp_hal_clock/include -I/opt/esp/idf/components/esp_hal_clock/esp32c3/include -I/opt/esp/idf/components/esp_hal_mspi/include -I/opt/esp/idf/components/esp_hal_mspi/esp32c3/include -I/opt/esp/idf/components/esp_blockdev/include -I/opt/esp/idf/components/esp_hal_security/esp32c3/include -I/opt/esp/idf/components/esp_hal_security/include -I/opt/esp/idf/components/esp_app_format/include -I/opt/esp/idf/components/esp_bootloader_format/include -I/opt/esp/idf/components/app_update/include -I/opt/esp/idf/components/bootloader_support/include -I/opt/esp/idf/components/bootloader_support/bootloader_flash/include -I/opt/esp/idf/components/esp_partition/include -I/opt/esp/idf/components/efuse/include -I/opt/esp/idf/components/efuse/esp32c3/include -I/opt/esp/idf/components/esp_security/include -I/opt/esp/idf/components/esp_driver_gpio/include -I/opt/esp/idf/components/esp_pm/include -I/opt/esp/idf/components/esp_mm/include -I/opt/esp/idf/components/esp_driver_dma/include -I/opt/esp/idf/components/mbedtls/port/include -I/opt/esp/idf/components/mbedtls/mbedtls/include -I/opt/esp/idf/components/mbedtls/mbedtls/library -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/core -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/extras -I/opt/esp/idf/components/mbedtls/esp_crt_bundle/include -I/opt/esp/idf/components/mbedtls/port/psa_driver/include -I/opt/esp/idf/components/mbedtls/port/psa_crypto_storage/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/include -I/project/build/esp-idf/mbedtls/mbedtls/tf-psa-crypto/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/everest/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/p256-m/p256-m -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/pqcp/include -I/opt/esp/idf/components/esp_hal_timg/include -I/opt/esp/idf/components/esp_hal_timg/esp32c3/include -I/opt/esp/idf/components/esp_hal_wdt/include -I/opt/esp/idf/components/esp_hal_wdt/esp32c3/include -I/opt/esp/idf/components/esp_hal_rtc_timer/include -I/opt/esp/idf/components/esp_hal_rtc_timer/esp32c3/include -I/opt/esp/idf/components/spi_flash/include -I/opt/esp/idf/components/esp_usb_cdc_rom_console/include -I/opt/esp/idf/components/esp_hal_systimer/include -I/opt/esp/idf/components/esp_hal_systimer/esp32c3/include -I/opt/esp/idf/components/esp_hal_touch_sens/include -I/opt/esp/idf/components/pthread/include -I/opt/esp/idf/components/esp_timer/include -I/opt/esp/idf/components/esp_ringbuf/include -I/opt/esp/idf/components/esp_psram/include -I/opt/esp/idf/components/esp_psram/device/include -I/opt/esp/idf/components/esp_driver_uart/include -I/opt/esp/idf/components/vfs/include -I/opt/esp/idf/components/esp_driver_gptimer/include -I/opt/esp/idf/components/app_trace/include -I/opt/esp/idf/components/esp_event/include -I/opt/esp/idf/components/nvs_sec_provider/include -I/opt/esp/idf/components/nvs_flash/include -I/opt/esp/idf/components/esp_phy/include -I/opt/esp/idf/components/esp_phy/esp32c3/include -I/opt/esp/idf/components/esp_driver_usb_serial_jtag/include -I/opt/esp/idf/components/esp_netif/include -I/opt/esp/idf/components/wpa_supplicant/include -I/opt/esp/idf/components/wpa_supplicant/port/include -I/opt/esp/idf/components/wpa_supplicant/esp_supplicant/include -I/opt/esp/idf/components/esp_coex/include -I/opt/esp/idf/components/esp_wifi/include -I/opt/esp/idf/components/esp_wifi/include/local -I/opt/esp/idf/components/esp_wifi/wifi_apps/include -I/opt/esp/idf/components/esp_wifi/wifi_apps/nan_app/include -I/opt/esp/idf/components/esp_wifi/remote/include -I/opt/esp/idf/components/esp_driver_spi/include -I/opt/esp/idf/components/esp_gdbstub/include -I/opt/esp/idf/components/unity/include -I/opt/esp/idf/components/unity/unity/src -I/opt/esp/idf/components/cmock/CMock/src -I/opt/esp/idf/components/console -I/opt/esp/idf/components/esp_hal_i2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_i2c/include -I/opt/esp/idf/components/esp_hal_twai/include -I/opt/esp/idf/components/esp_hal_twai/esp32c3/include -I/opt/esp/idf/components/driver/i2c/include -I/opt/esp/idf/components/driver/touch_sensor/include -I/opt/esp/idf/components/driver/twai/include -I/opt/esp/idf/components/http_parser -I/opt/esp/idf/components/esp-tls -I/opt/esp/idf/components/esp-tls/esp-tls-crypto -I/opt/esp/idf/components/esp_adc/include -I/opt/esp/idf/components/esp_adc/interface -I/opt/esp/idf/components/esp_adc/esp32c3/include -I/opt/esp/idf/components/esp_hal_asrc/include -I/opt/esp/idf/components/esp_asrc_adapter/include -I/opt/esp/idf/components/esp_blockdev_util/include -I/opt/esp/idf/components/esp_hal_ana_cmpr/include -I/opt/esp/idf/components/esp_driver_ana_cmpr/include -I/opt/esp/idf/components/esp_driver_bitscrambler/include -I/opt/esp/idf/components/esp_hal_cam/include -I/opt/esp/idf/components/esp_driver_isp/include -I/opt/esp/idf/components/esp_driver_cam/include -I/opt/esp/idf/components/esp_driver_cam/interface -I/opt/esp/idf/components/esp_hal_cordic/include -I/opt/esp/idf/components/esp_driver_cordic/include -I/opt/esp/idf/components/esp_driver_dac/include -I/opt/esp/idf/components/esp_driver_i2c/include -I/opt/esp/idf/components/esp_hal_i2s/include -I/opt/esp/idf/components/esp_hal_i2s/esp32c3/include -I/opt/esp/idf/components/esp_driver_i2s/include -I/opt/esp/idf/components/esp_hal_i3c/include -I/opt/esp/idf/components/esp_driver_i3c/include -I/opt/esp/idf/components/esp_hal_jpeg/include -I/opt/esp/idf/components/esp_driver_jpeg/include -I/opt/esp/idf/components/esp_hal_ledc/include -I/opt/esp/idf/components/esp_hal_ledc/esp32c3/include -I/opt/esp/idf/components/esp_driver_ledc/include -I/opt/esp/idf/components/esp_hal_mcpwm/include -I/opt/esp/idf/components/esp_driver_mcpwm/include -I/opt/esp/idf/components/esp_hal_parlio/include -I/opt/esp/idf/components/esp_driver_parlio/include -I/opt/esp/idf/components/esp_hal_pcnt/include -I/opt/esp/idf/components/esp_driver_pcnt/include -I/opt/esp/idf/components/esp_hal_ppa/include -I/opt/esp/idf/components/esp_driver_ppa/include -I/opt/esp/idf/components/esp_hal_rmt/include -I/opt/esp/idf/components/esp_hal_rmt/esp32c3/include -I/opt/esp/idf/components/esp_driver_rmt/include -I/opt/esp/idf/components/esp_hal_sd/include -I/opt/esp/idf/components/sdmmc/include -I/opt/esp/idf/components/esp_driver_sd_intf/include -I/opt/esp/idf/components/esp_driver_sdio/include -I/opt/esp/idf/components/esp_driver_sdm/include -I/opt/esp/idf/components/esp_driver_sdmmc/include -I/opt/esp/idf/components/esp_driver_sdmmc/legacy/include -I/opt/esp/idf/components/esp_driver_sdspi/include -I/opt/esp/idf/components/esp_driver_tsens/include -I/opt/esp/idf/components/esp_driver_twai/include -I/opt/esp/idf/components/esp_hal_emac/include -I/opt/esp/idf/components/esp_eth/include -I/opt/esp/idf/components/esp_hal_ieee802154/include -I/opt/esp/idf/components/esp_hal_lcd/include -I/opt/esp/idf/components/esp_hid/include -I/opt/esp/idf/components/tcp_transport/include -I/opt/esp/idf/components/esp_http_client/include -I/opt/esp/idf/components/esp_http_server/include -I/opt/esp/idf/components/esp_https_ota/include -I/opt/esp/idf/components/esp_https_server/include -I/opt/esp/idf/components/esp_lcd/include -I/opt/esp/idf/components/esp_lcd/interface -I/opt/esp/idf/components/protobuf-c/protobuf-c -I/opt/esp/idf/components/protocomm/include/common -I/opt/esp/idf/components/protocomm/include/security -I/opt/esp/idf/components/protocomm/include/transports -I/opt/esp/idf/components/protocomm/include/crypto/srp6a -I/opt/esp/idf/components/protocomm/proto-c -I/opt/esp/idf/components/esp_local_ctrl/include -I/opt/esp/idf/components/esp_trace/include -I/opt/esp/idf/components/wear_levelling/include -I/opt/esp/idf/components/fatfs/diskio -I/opt/esp/idf/components/fatfs/src -I/opt/esp/idf/components/fatfs/vfs -I/opt/esp/idf/components/ieee802154/include -I/opt/esp/idf/components/rt/include -I/opt/esp/idf/components/spiffs/include @\"/project/build/toolchain/cxxflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu++26 -fno-exceptions -fuse-cxa-atexit -std=gnu++23 -o esp-idf/main/CMakeFiles/__idf_main.dir/probe.cpp.obj -c /project/main/probe.cpp"
+  },
+  "rawRunnerReceipt": [
+    {
+      "language": "c",
+      "mode": "base",
+      "flags": [],
+      "layout": {
+        "size": 32,
+        "align": 8,
+        "enum": 4,
+        "bool": 1,
+        "tag": 0,
+        "mode": 4,
+        "valid": 8,
+        "stamp": 16,
+        "count": 24
+      },
+      "sample": "12000000020000000100000000000000efcdab89674523019a78563400000000",
+      "sha256": "9f31154db374ea568c487fd89011a618ef5dcad23d31972f2513f809f08cefc4",
+      "file_bytes": 5784,
+      "function_sizes": {
+        "read_stamp": 6,
+        "read_valid": 6
+      },
+      "disassembly": "\n/project/research-output/c-base.o:     file format elf32-littleriscv\n\n\nDisassembly of section .text.read_stamp:\n\n00000000 <read_stamp>:\n   0:\t494c                \tlw\ta1,20(a0)\n   2:\t4908                \tlw\ta0,16(a0)\n\n00000004 <.LM4>:\n   4:\t8082                \tret\n\nDisassembly of section .text.read_valid:\n\n00000000 <read_valid>:\n   0:\t00854503          \tlbu\ta0,8(a0)\n\n00000004 <.LM8>:\n   4:\t8082                \tret\n",
+      "undefined": ""
+    },
+    {
+      "language": "c",
+      "mode": "short_enum",
+      "flags": [
+        "-fshort-enums"
+      ],
+      "layout": {
+        "size": 24,
+        "align": 8,
+        "enum": 1,
+        "bool": 1,
+        "tag": 0,
+        "mode": 1,
+        "valid": 2,
+        "stamp": 8,
+        "count": 16
+      },
+      "sample": "1202010000000000efcdab89674523019a78563400000000",
+      "sha256": "cfbb732c142b695e692f23187b2615d832cc3803a65e0d934dbf9598b489fd37",
+      "file_bytes": 5788,
+      "function_sizes": {
+        "read_stamp": 6,
+        "read_valid": 6
+      },
+      "disassembly": "\n/project/research-output/c-short_enum.o:     file format elf32-littleriscv\n\n\nDisassembly of section .text.read_stamp:\n\n00000000 <read_stamp>:\n   0:\t454c                \tlw\ta1,12(a0)\n   2:\t4508                \tlw\ta0,8(a0)\n\n00000004 <.LM4>:\n   4:\t8082                \tret\n\nDisassembly of section .text.read_valid:\n\n00000000 <read_valid>:\n   0:\t00254503          \tlbu\ta0,2(a0)\n\n00000004 <.LM8>:\n   4:\t8082                \tret\n",
+      "undefined": ""
+    },
+    {
+      "language": "c",
+      "mode": "packed",
+      "flags": [
+        "-fpack-struct=1"
+      ],
+      "layout": {
+        "size": 18,
+        "align": 1,
+        "enum": 4,
+        "bool": 1,
+        "tag": 0,
+        "mode": 1,
+        "valid": 5,
+        "stamp": 6,
+        "count": 14
+      },
+      "sample": "120200000001efcdab89674523019a785634",
+      "sha256": "349c162b194d653f434771dc6ee2df68ae46f8ca97ae12080c5053b0cdac297c",
+      "file_bytes": 5792,
+      "function_sizes": {
+        "read_stamp": 10,
+        "read_valid": 6
+      },
+      "disassembly": "\n/project/research-output/c-packed.o:     file format elf32-littleriscv\n\n\nDisassembly of section .text.read_stamp:\n\n00000000 <read_stamp>:\n   0:\t00a52583          \tlw\ta1,10(a0)\n   4:\t00652503          \tlw\ta0,6(a0)\n\n00000008 <.LM4>:\n   8:\t8082                \tret\n\nDisassembly of section .text.read_valid:\n\n00000000 <read_valid>:\n   0:\t00554503          \tlbu\ta0,5(a0)\n\n00000004 <.LM8>:\n   4:\t8082                \tret\n",
+      "undefined": ""
+    },
+    {
+      "language": "cpp",
+      "mode": "base",
+      "flags": [],
+      "layout": {
+        "size": 32,
+        "align": 8,
+        "enum": 4,
+        "bool": 1,
+        "tag": 0,
+        "mode": 4,
+        "valid": 8,
+        "stamp": 16,
+        "count": 24
+      },
+      "sample": "12000000020000000100000000000000efcdab89674523019a78563400000000",
+      "sha256": "60dc693342be827065550660a64836ab318af24f7f1bf6120be2542b7088d547",
+      "file_bytes": 5948,
+      "function_sizes": {
+        "read_stamp": 6,
+        "read_valid": 6
+      },
+      "disassembly": "\n/project/research-output/cpp-base.o:     file format elf32-littleriscv\n\n\nDisassembly of section .text.read_stamp:\n\n00000000 <read_stamp>:\n   0:\t494c                \tlw\ta1,20(a0)\n   2:\t4908                \tlw\ta0,16(a0)\n\n00000004 <.LM4>:\n   4:\t8082                \tret\n\nDisassembly of section .text.read_valid:\n\n00000000 <read_valid>:\n   0:\t00854503          \tlbu\ta0,8(a0)\n\n00000004 <.LM8>:\n   4:\t8082                \tret\n",
+      "undefined": ""
+    },
+    {
+      "language": "cpp",
+      "mode": "short_enum",
+      "flags": [
+        "-fshort-enums"
+      ],
+      "layout": {
+        "size": 24,
+        "align": 8,
+        "enum": 1,
+        "bool": 1,
+        "tag": 0,
+        "mode": 1,
+        "valid": 2,
+        "stamp": 8,
+        "count": 16
+      },
+      "sample": "1202010000000000efcdab89674523019a78563400000000",
+      "sha256": "7eee93e8cf616bbe78b4959b8361f109db42e85e55a75135ac6618ad6b50edfc",
+      "file_bytes": 5956,
+      "function_sizes": {
+        "read_stamp": 6,
+        "read_valid": 6
+      },
+      "disassembly": "\n/project/research-output/cpp-short_enum.o:     file format elf32-littleriscv\n\n\nDisassembly of section .text.read_stamp:\n\n00000000 <read_stamp>:\n   0:\t454c                \tlw\ta1,12(a0)\n   2:\t4508                \tlw\ta0,8(a0)\n\n00000004 <.LM4>:\n   4:\t8082                \tret\n\nDisassembly of section .text.read_valid:\n\n00000000 <read_valid>:\n   0:\t00254503          \tlbu\ta0,2(a0)\n\n00000004 <.LM8>:\n   4:\t8082                \tret\n",
+      "undefined": ""
+    },
+    {
+      "language": "cpp",
+      "mode": "packed",
+      "flags": [
+        "-fpack-struct=1"
+      ],
+      "layout": {
+        "size": 18,
+        "align": 1,
+        "enum": 4,
+        "bool": 1,
+        "tag": 0,
+        "mode": 1,
+        "valid": 5,
+        "stamp": 6,
+        "count": 14
+      },
+      "sample": "120200000001efcdab89674523019a785634",
+      "sha256": "1813667d36287663013303c7c0a429fa5508113ff15f7559a51b0248b5fd3b46",
+      "file_bytes": 5956,
+      "function_sizes": {
+        "read_stamp": 10,
+        "read_valid": 6
+      },
+      "disassembly": "\n/project/research-output/cpp-packed.o:     file format elf32-littleriscv\n\n\nDisassembly of section .text.read_stamp:\n\n00000000 <read_stamp>:\n   0:\t00a52583          \tlw\ta1,10(a0)\n   4:\t00652503          \tlw\ta0,6(a0)\n\n00000008 <.LM4>:\n   8:\t8082                \tret\n\nDisassembly of section .text.read_valid:\n\n00000000 <read_valid>:\n   0:\t00554503          \tlbu\ta0,5(a0)\n\n00000004 <.LM8>:\n   4:\t8082                \tret\n",
+      "undefined": ""
+    }
+  ],
+  "derived": {
+    "summary": [
+      {
+        "language": "c",
+        "mode": "base",
+        "layout": {
+          "size": 32,
+          "align": 8,
+          "enum": 4,
+          "bool": 1,
+          "tag": 0,
+          "mode": 4,
+          "valid": 8,
+          "stamp": 16,
+          "count": 24
+        },
+        "hostLayoutAndSampleMatch": true,
+        "function_sizes": {
+          "read_stamp": 6,
+          "read_valid": 6
+        },
+        "instructions": {
+          "read_stamp": [
+            {
+              "encoding": "494c",
+              "instruction": "lw\ta1,20(a0)"
+            },
+            {
+              "encoding": "4908",
+              "instruction": "lw\ta0,16(a0)"
+            },
+            {
+              "encoding": "8082",
+              "instruction": "ret"
+            }
+          ],
+          "read_valid": [
+            {
+              "encoding": "00854503",
+              "instruction": "lbu\ta0,8(a0)"
+            },
+            {
+              "encoding": "8082",
+              "instruction": "ret"
+            }
+          ]
+        },
+        "undefined": [],
+        "sha256": "9f31154db374ea568c487fd89011a618ef5dcad23d31972f2513f809f08cefc4"
+      },
+      {
+        "language": "c",
+        "mode": "short_enum",
+        "layout": {
+          "size": 24,
+          "align": 8,
+          "enum": 1,
+          "bool": 1,
+          "tag": 0,
+          "mode": 1,
+          "valid": 2,
+          "stamp": 8,
+          "count": 16
+        },
+        "hostLayoutAndSampleMatch": true,
+        "function_sizes": {
+          "read_stamp": 6,
+          "read_valid": 6
+        },
+        "instructions": {
+          "read_stamp": [
+            {
+              "encoding": "454c",
+              "instruction": "lw\ta1,12(a0)"
+            },
+            {
+              "encoding": "4508",
+              "instruction": "lw\ta0,8(a0)"
+            },
+            {
+              "encoding": "8082",
+              "instruction": "ret"
+            }
+          ],
+          "read_valid": [
+            {
+              "encoding": "00254503",
+              "instruction": "lbu\ta0,2(a0)"
+            },
+            {
+              "encoding": "8082",
+              "instruction": "ret"
+            }
+          ]
+        },
+        "undefined": [],
+        "sha256": "cfbb732c142b695e692f23187b2615d832cc3803a65e0d934dbf9598b489fd37"
+      },
+      {
+        "language": "c",
+        "mode": "packed",
+        "layout": {
+          "size": 18,
+          "align": 1,
+          "enum": 4,
+          "bool": 1,
+          "tag": 0,
+          "mode": 1,
+          "valid": 5,
+          "stamp": 6,
+          "count": 14
+        },
+        "hostLayoutAndSampleMatch": true,
+        "function_sizes": {
+          "read_stamp": 10,
+          "read_valid": 6
+        },
+        "instructions": {
+          "read_stamp": [
+            {
+              "encoding": "00a52583",
+              "instruction": "lw\ta1,10(a0)"
+            },
+            {
+              "encoding": "00652503",
+              "instruction": "lw\ta0,6(a0)"
+            },
+            {
+              "encoding": "8082",
+              "instruction": "ret"
+            }
+          ],
+          "read_valid": [
+            {
+              "encoding": "00554503",
+              "instruction": "lbu\ta0,5(a0)"
+            },
+            {
+              "encoding": "8082",
+              "instruction": "ret"
+            }
+          ]
+        },
+        "undefined": [],
+        "sha256": "349c162b194d653f434771dc6ee2df68ae46f8ca97ae12080c5053b0cdac297c"
+      },
+      {
+        "language": "cpp",
+        "mode": "base",
+        "layout": {
+          "size": 32,
+          "align": 8,
+          "enum": 4,
+          "bool": 1,
+          "tag": 0,
+          "mode": 4,
+          "valid": 8,
+          "stamp": 16,
+          "count": 24
+        },
+        "hostLayoutAndSampleMatch": true,
+        "function_sizes": {
+          "read_stamp": 6,
+          "read_valid": 6
+        },
+        "instructions": {
+          "read_stamp": [
+            {
+              "encoding": "494c",
+              "instruction": "lw\ta1,20(a0)"
+            },
+            {
+              "encoding": "4908",
+              "instruction": "lw\ta0,16(a0)"
+            },
+            {
+              "encoding": "8082",
+              "instruction": "ret"
+            }
+          ],
+          "read_valid": [
+            {
+              "encoding": "00854503",
+              "instruction": "lbu\ta0,8(a0)"
+            },
+            {
+              "encoding": "8082",
+              "instruction": "ret"
+            }
+          ]
+        },
+        "undefined": [],
+        "sha256": "60dc693342be827065550660a64836ab318af24f7f1bf6120be2542b7088d547"
+      },
+      {
+        "language": "cpp",
+        "mode": "short_enum",
+        "layout": {
+          "size": 24,
+          "align": 8,
+          "enum": 1,
+          "bool": 1,
+          "tag": 0,
+          "mode": 1,
+          "valid": 2,
+          "stamp": 8,
+          "count": 16
+        },
+        "hostLayoutAndSampleMatch": true,
+        "function_sizes": {
+          "read_stamp": 6,
+          "read_valid": 6
+        },
+        "instructions": {
+          "read_stamp": [
+            {
+              "encoding": "454c",
+              "instruction": "lw\ta1,12(a0)"
+            },
+            {
+              "encoding": "4508",
+              "instruction": "lw\ta0,8(a0)"
+            },
+            {
+              "encoding": "8082",
+              "instruction": "ret"
+            }
+          ],
+          "read_valid": [
+            {
+              "encoding": "00254503",
+              "instruction": "lbu\ta0,2(a0)"
+            },
+            {
+              "encoding": "8082",
+              "instruction": "ret"
+            }
+          ]
+        },
+        "undefined": [],
+        "sha256": "7eee93e8cf616bbe78b4959b8361f109db42e85e55a75135ac6618ad6b50edfc"
+      },
+      {
+        "language": "cpp",
+        "mode": "packed",
+        "layout": {
+          "size": 18,
+          "align": 1,
+          "enum": 4,
+          "bool": 1,
+          "tag": 0,
+          "mode": 1,
+          "valid": 5,
+          "stamp": 6,
+          "count": 14
+        },
+        "hostLayoutAndSampleMatch": true,
+        "function_sizes": {
+          "read_stamp": 10,
+          "read_valid": 6
+        },
+        "instructions": {
+          "read_stamp": [
+            {
+              "encoding": "00a52583",
+              "instruction": "lw\ta1,10(a0)"
+            },
+            {
+              "encoding": "00652503",
+              "instruction": "lw\ta0,6(a0)"
+            },
+            {
+              "encoding": "8082",
+              "instruction": "ret"
+            }
+          ],
+          "read_valid": [
+            {
+              "encoding": "00554503",
+              "instruction": "lbu\ta0,5(a0)"
+            },
+            {
+              "encoding": "8082",
+              "instruction": "ret"
+            }
+          ]
+        },
+        "undefined": [],
+        "sha256": "1813667d36287663013303c7c0a429fa5508113ff15f7559a51b0248b5fd3b46"
+      }
+    ],
+    "hostLayoutAndSampleMatches": 6,
+    "matchedLanguagePairs": 3,
+    "packedAddressResidues": [
+      {
+        "baseMod4": 0,
+        "firstWordAddressMod4": 2,
+        "secondWordAddressMod4": 2,
+        "bothAligned": false
+      },
+      {
+        "baseMod4": 1,
+        "firstWordAddressMod4": 3,
+        "secondWordAddressMod4": 3,
+        "bothAligned": false
+      },
+      {
+        "baseMod4": 2,
+        "firstWordAddressMod4": 0,
+        "secondWordAddressMod4": 0,
+        "bothAligned": true
+      },
+      {
+        "baseMod4": 3,
+        "firstWordAddressMod4": 1,
+        "secondWordAddressMod4": 1,
+        "bothAligned": false
+      }
+    ]
+  },
+  "pinnedSources": [
+    {
+      "path": "tools/cmake/build.cmake",
+      "blob": "1def8e5690e91dee1154ecadebda8e7891131908",
+      "lines": "207–208,231,246"
+    },
+    {
+      "path": "tools/cmake/toolchain-esp32c3.cmake",
+      "blob": "9833188d7db04241ff3e962d83be0e7e6044e51e"
+    },
+    {
+      "path": "tools/cmake/toolchain_flags.cmake",
+      "blob": "cd273040fdb01baebc2ce5dcc93f58498d73dc62"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    }
+  ],
+  "limits": [
+    "CI-reported object hashes; no independently downloaded binary",
+    "Actual SDK reconfigure and compile only, no cross-language target link or execution",
+    "Address residue calculation is arithmetic, not a distribution, access permission or hardware fault finding",
+    "No product ABI, packed layout, flags, runtime or physical safety decision"
+  ]
+}
