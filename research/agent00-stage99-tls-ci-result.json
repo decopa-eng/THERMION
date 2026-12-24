@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "agent": "00",
+  "stage": 99,
+  "run_id": 51571791195,
+  "job_id": 159392016720,
+  "verified_commit": "1095cec2ce863ce233ef33b31d7d952d1c9d03d5",
+  "conclusion": "success",
+  "profiles": [
+    {
+      "profile": "global",
+      "sha256": "392bba44125ba432cb9134042de92bb5a5ce5ae382b54a9536c42479af6f96be",
+      "tls_initialized": 0,
+      "tls_zero": 0,
+      "executable_section_bytes": 10,
+      "sections": [
+        {
+          "name": ".text.witness",
+          "type": "PROGBITS",
+          "size": 10,
+          "flags": "AX",
+          "alignment": 2
+        },
+        {
+          "name": ".sdata.witness_global",
+          "type": "PROGBITS",
+          "size": 4,
+          "flags": "WA",
+          "alignment": 4
+        }
+      ],
+      "undefined": [],
+      "stack_usage": "/project/main/probe.cpp:9:57:uint32_t witness()\t0\tstatic\n"
+    },
+    {
+      "profile": "zero_tls",
+      "sha256": "482f48e87eefbf1d98e2af031411875f842dfc2455c71258679ac5b81774adde",
+      "tls_initialized": 0,
+      "tls_zero": 4,
+      "executable_section_bytes": 20,
+      "sections": [
+        {
+          "name": ".text.witness",
+          "type": "PROGBITS",
+          "size": 20,
+          "flags": "AX",
+          "alignment": 2
+        },
+        {
+          "name": ".tbss.witness_zero",
+          "type": "NOBITS",
+          "size": 4,
+          "flags": "WAT",
+          "alignment": 4
+        }
+      ],
+      "undefined": [],
+      "stack_usage": "/project/main/probe.cpp:12:57:uint32_t witness()\t0\tstatic\n"
+    },
+    {
+      "profile": "constinit_tls",
+      "sha256": "d5a515890330fa4446884c75e0a4b8db3419bc65e26b5fa16e073bcac44a52e9",
+      "tls_initialized": 4,
+      "tls_zero": 0,
+      "executable_section_bytes": 14,
+      "sections": [
+        {
+          "name": ".text.witness",
+          "type": "PROGBITS",
+          "size": 14,
+          "flags": "AX",
+          "alignment": 2
+        },
+        {
+          "name": ".tdata.witness_initialized",
+          "type": "PROGBITS",
+          "size": 4,
+          "flags": "WAT",
+          "alignment": 4
+        }
+      ],
+      "undefined": [],
+      "stack_usage": "/project/main/probe.cpp:15:57:uint32_t witness()\t0\tstatic\n"
+    },
+    {
+      "profile": "both_tls",
+      "sha256": "b9438072aad342cc87f30efcc90f76212abcdd7fb214754665e34345e191be0e",
+      "tls_initialized": 4,
+      "tls_zero": 4,
+      "executable_section_bytes": 28,
+      "sections": [
+        {
+          "name": ".text.witness",
+          "type": "PROGBITS",
+          "size": 28,
+          "flags": "AX",
+          "alignment": 2
+        },
+        {
+          "name": ".tdata.witness_initialized",
+          "type": "PROGBITS",
+          "size": 4,
+          "flags": "WAT",
+          "alignment": 4
+        },
+        {
+          "name": ".tbss.witness_zero",
+          "type": "NOBITS",
+          "size": 4,
+          "flags": "WAT",
+          "alignment": 4
+        }
+      ],
+      "undefined": [],
+      "stack_usage": "/project/main/probe.cpp:19:57:uint32_t witness()\t0\tstatic\n"
+    },
+    {
+      "profile": "dynamic_tls",
+      "sha256": "7e5cef97da954288f56828eedd1a5f0f70e8daf21e44850e02cbb64348b0d451",
+      "tls_initialized": 0,
+      "tls_zero": 5,
+      "executable_section_bytes": 118,
+      "sections": [
+        {
+          "name": ".text._ZN7WitnessD2Ev",
+          "type": "PROGBITS",
+          "size": 10,
+          "flags": "AXG",
+          "alignment": 2
+        },
+        {
+          "name": ".text.__tls_init",
+          "type": "PROGBITS",
+          "size": 76,
+          "flags": "AX",
+          "alignment": 2
+        },
+        {
+          "name": ".text.witness",
+          "type": "PROGBITS",
+          "size": 32,
+          "flags": "AX",
+          "alignment": 2
+        },
+        {
+          "name": ".tbss.__tls_guard",
+          "type": "NOBITS",
+          "size": 1,
+          "flags": "WAT",
+          "alignment": 1
+        },
+        {
+          "name": ".tbss.witness_dynamic",
+          "type": "NOBITS",
+          "size": 4,
+          "flags": "WAT",
+          "alignment": 4
+        }
+      ],
+      "undefined": [
+        "__cxa_thread_atexit",
+        "__dso_handle",
+        "witness_seed",
+        "witness_sink"
+      ],
+      "stack_usage": "/project/main/probe.cpp:26:5:Witness::~Witness()\t0\tstatic\n/project/main/probe.cpp:28:22:void __tls_init()\t16\tstatic\n/project/main/probe.cpp:29:57:uint32_t witness()\t16\tstatic\n"
+    }
+  ],
+  "scope": "Five original isolated ET_REL profiles, no target link, execution, or runtime measurement."
+}

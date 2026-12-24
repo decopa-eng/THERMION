@@ -360,3 +360,5 @@ Stage 100 CI follow-up: run 51571791065, job 159392016466, commit 1095cec2ce863c
 
 ## Stage 101 — Ajan 00
 Exact Espressif GCC tag/commit and upstream-equal selected destructor source confirmed; conditional fallback node ownership, unchecked selected key-operation status review, SDK linker policy and official raw FreeRTOS task destructor test intent identified. Source only, no reproduced leak or target provider/lifetime proof. Stage 99 corrected run last observed in progress. See research/task-cpp23-destructor-provider.md. No new binary anchor/test counts or P0 closure.
+
+Stage 99 closure: corrected run 51571791195, job 159392016720, exact commit 1095cec2ce863ce233ef33b31d7d952d1c9d03d5 SUCCESS, 5/5 original ET_REL profiles. Actual dynamic TLS 5 B, executable section subtotal 118 B, __cxa_thread_atexit unresolved. See research/agent00-stage99-tls-ci-result.json. Count separately from 7477 primary static/source/abstract records; no full link/runtime or physical closure.
