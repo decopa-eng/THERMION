@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "stage": 133,
+  "agent": "00",
+  "status": "PASS_STATIC_ONLY",
+  "workflow": ".github/workflows/agent00-stage133-puback-guard.yml",
+  "verifier": "tools/verify_agent00_puback_guard.py",
+  "github_actions": {
+    "run_id": 51623406491,
+    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51623406491",
+    "commit": "d4058fd1adffdba32bdfe8e49c2adfe9a104d5f0",
+    "conclusion": "success",
+    "runner": "ubuntu-24.04",
+    "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241"
+  },
+  "checks": {
+    "assertions": 17,
+    "summary": [
+      "Exact NUL-terminated previous_result_puback token and image offset",
+      "Global flag load plus nonzero branch to rejection reason",
+      "Error reason pointer and common OTA handler target",
+      "7/7 observed state-byte set/clear write sites",
+      "Caller-provided boolean propagation into one writer"
+    ]
+  },
+  "limits": [
+    "Static firmware analysis only; no hardware execution.",
+    "No proof that the writer is MQTT_EVENT_PUBLISHED callback or actual PUBACK handler.",
+    "No message-ID correlation, broker receipt, or server acknowledgement proof.",
+    "Client/profile attribution remains unresolved."
+  ]
+}
