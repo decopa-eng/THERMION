@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "result": "PASS",
+  "checks": 2,
+  "thermal": {
+    "cases": 320,
+    "belowTargetAtMaximumInput": 235,
+    "equalTargetAtMaximumInput": 0,
+    "aboveTargetAtMaximumInput": 85,
+    "simulationSteps": 163840,
+    "simulationMismatch": 0,
+    "maxResidual": 6.039613253960852e-14,
+    "example": {
+      "loss": 1,
+      "target": 2,
+      "assist": -2,
+      "cap": 3,
+      "balance": -1,
+      "equilibrium": 1,
+      "simulationEnd": 0.9999999999999956
+    }
+  },
+  "filter": {
+    "cases": 9,
+    "retention": [
+      {
+        "perStepCoefficient": 0.1,
+        "steps": 4,
+        "residual": 0.6561000000000001
+      },
+      {
+        "perStepCoefficient": 0.1,
+        "steps": 8,
+        "residual": 0.43046721000000016
+      },
+      {
+        "perStepCoefficient": 0.1,
+        "steps": 16,
+        "residual": 0.1853020188851842
+      },
+      {
+        "perStepCoefficient": 0.25,
+        "steps": 4,
+        "residual": 0.31640625
+      },
+      {
+        "perStepCoefficient": 0.25,
+        "steps": 8,
+        "residual": 0.1001129150390625
+      },
+      {
+        "perStepCoefficient": 0.25,
+        "steps": 16,
+        "residual": 0.010022595757618546
+      },
+      {
+        "perStepCoefficient": 0.5,
+        "steps": 4,
+        "residual": 0.0625
+      },
+      {
+        "perStepCoefficient": 0.5,
+        "steps": 8,
+        "residual": 0.00390625
+      },
+      {
+        "perStepCoefficient": 0.5,
+        "steps": 16,
+        "residual": 0.0000152587890625
+      }
+    ]
+  },
+  "scope": "synthetic dimensionless constant-input model and discrete filter identity only; no controller tuning, hardware parameters, product thresholds or target execution",
+  "model_commit": "cafe3e2c9880bf8030c6f3a1209b45333d9809e0",
+  "execution": "V8 isolate 2026-12-24; same run function serialized"
+}
