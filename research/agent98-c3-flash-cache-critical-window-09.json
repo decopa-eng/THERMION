@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/spi_flash/Kconfig",
+      "sha": "e99d071f06f40a8872ae796a3dcb74177eb47ed2"
+    },
+    {
+      "path": "components/spi_flash/esp_flash_api.c",
+      "sha": "9d00ae471f0ca278ed52115331d2f06ee9b0873f"
+    },
+    {
+      "path": "components/spi_flash/flash_ops.c",
+      "sha": "d76ac0eed7b713eb853cf774241251ff3a561c9e"
+    },
+    {
+      "path": "components/spi_flash/include/esp_private/spi_flash_os.h",
+      "sha": "e835c1f1e94e7d5f7d32aaf523f4feecc3419de3"
+    },
+    {
+      "path": "components/spi_flash/linker.lf",
+      "sha": "0ce868cf029a0ac211029de4634dec68feadcfbd"
+    },
+    {
+      "path": "components/spi_flash/spi_flash_os_func_app.c",
+      "sha": "b38af2aefb2b32494eaf8e30e238e3d872e16256"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    }
+  ],
+  "contracts": {
+    "write_chunk_size": {
+      "default_bytes": 8192,
+      "min_bytes": 256,
+      "max_bytes": 8192,
+      "smaller_chunk_effect": "shorter cache/non-IRAM-interrupt blackout; more command/guard/yield overhead"
+    },
+    "source_buffer": {
+      "direct_when": "esp_ptr_in_dram(buffer) or host supports_direct_write",
+      "staging_bytes": 32,
+      "staging_words": 8,
+      "staging_path": "copy up to 32 bytes into stack staging buffer per iteration"
+    },
+    "guard": {
+      "start": "disable flash cache and non-IRAM interrupts",
+      "end": "restore cache and non-IRAM interrupts",
+      "table": "DRAM_ATTR",
+      "callbacks": "IRAM"
+    },
+    "auto_suspend": {
+      "soc_caps": [
+        "AUTO_SUSPEND",
+        "AUTO_RESUME",
+        "SW_SUSPEND",
+        "CHECK_SUS"
+      ],
+      "kconfig_default": false,
+      "depends_on": "SOC_SPI_MEM_SUPPORT_AUTO_SUSPEND && !SPI_FLASH_ROM_IMPL",
+      "ota_bootloader_support_required": true
+    },
+    "timing": {
+      "tsus_default_us": 50,
+      "tsus_range_us": [
+        20,
+        100
+      ],
+      "tres_default_us": 50,
+      "tres_range_us": [
+        20,
+        200
+      ]
+    },
+    "iram": {
+      "kconfig_default": true,
+      "estimated_saving_if_disabled": "almost 10 KB depending on functions used",
+      "baseline_decision": "retain enabled"
+    }
+  },
+  "unresolved": [
+    "No exact THERMION external flash part/datasheet identified.",
+    "No cache-disabled window timing or chunk sweep on hardware.",
+    "No final THERMION ELF/map noflash closure measured.",
+    "No production configuration changed."
+  ]
+}
