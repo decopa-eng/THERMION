@@ -1,0 +1,81 @@
+{
+  "stage": "RP04",
+  "baseline": "e030d3657503d8bb53ec3c56508bda152ba5572b",
+  "source": {
+    "path": "RP04-authority-model.js",
+    "blob": "056478e9eaced51a65553b63aaab39b5c53baa51"
+  },
+  "execution": "Actual original JS study executed in tool isolate",
+  "result": {
+    "schedules": 42,
+    "rows": {
+      "unconditional": {
+        "decisions": 84,
+        "falseAccept": 51,
+        "falseReject": 0,
+        "oldAcceptedAfterRearm": 12
+      },
+      "permissionOnly": {
+        "decisions": 84,
+        "falseAccept": 8,
+        "falseReject": 0,
+        "oldAcceptedAfterRearm": 8
+      },
+      "identityAndPermission": {
+        "decisions": 84,
+        "falseAccept": 0,
+        "falseReject": 0,
+        "oldAcceptedAfterRearm": 0
+      }
+    },
+    "witnesses": {
+      "unconditional": {
+        "sequence": [
+          "revoke",
+          "recover",
+          "freshGrant",
+          "oldComplete",
+          "newComplete",
+          "secondFault",
+          "oldReport"
+        ],
+        "event": "oldComplete"
+      },
+      "permissionOnly": {
+        "sequence": [
+          "revoke",
+          "recover",
+          "freshGrant",
+          "oldComplete",
+          "newComplete",
+          "secondFault",
+          "oldReport"
+        ],
+        "event": "oldComplete"
+      }
+    },
+    "scope": "Invented non-actuating completion labels; initial authorization exists. Causal constraints fixed, second fault after fresh grant, report after old completion. No real concurrency, physical effect, product command semantics, time or selected implementation."
+  },
+  "prior": [
+    [
+      "fault-work-gate-acceptance.md",
+      "62ff06fab5a6ac38fca5f71f3b3789b819b0e824"
+    ],
+    [
+      "restart-output-admission.md",
+      "863e320eb9fc47a651971d539a0a34700d457cec"
+    ],
+    [
+      "mode-change-recovery.md",
+      "1d52583a5afb8418db9e23a438be3800958c45c5"
+    ],
+    [
+      "drying-session-lifetime.md",
+      "d5e7af1e17786bffc80625fd6acb6e6d4a305963"
+    ],
+    [
+      "agent99/R003-thermal-authority.md",
+      "5c771aaf10c270280d6e4ea814ec886226623e7a"
+    ]
+  ]
+}
