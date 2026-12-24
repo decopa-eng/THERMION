@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  
-**Status:** R061 COMPLETE (CONSOLIDATED RESEARCH AND FINAL HANDOFF) / DESK RESEARCH CLOSED / OPTIMIZATION EVIDENCE COVERAGE 8 OF 16 / PRODUCT LINK AND TARGET ACCEPTANCE OPEN
+**Status:** R062 COMPLETE (FINAL OUTSTANDING RECEIPT VERIFIED) / DESK RESEARCH CLOSED / OPTIMIZATION EVIDENCE COVERAGE 8 OF 16 / PRODUCT LINK AND TARGET ACCEPTANCE OPEN
 
 ## 1. Mandate
 
@@ -389,3 +389,7 @@ Run registration confirmed: [run 51501534422](https://github.com/decopa-eng/THER
 
 - [Single consolidated English research record](CONSOLIDATED-RESEARCH.md), blob 7e8084411112d6136be5bf88d5f85fc6a7fb1a7a. Pinned baseline 24b6dbe07467fb4b2dd0bca6235158e87b4624eb; 60 contiguous stages, 215 files (62 Markdown, 69 JSON, 84 other) and 18 workflows indexed at immutable revision. All 102 prior pinned file references match. No fresh replay or full independent content audit implied. Four new aggregate assertion groups rechecked Agent 00 Stage105's stored 24 Cartesian cases and conditional ownership counts; no original test duplication. Stage106 result absent at pinned baseline; direct workflow listing rejected, outcome unverified.
 - All eight bounded desk checkpoints complete; total optimization evidence remains 8/16 (50%). Eight product link/runtime receipts still open, no independent product build tree at pinned root. No production setting, measured savings, new OEM decoding, hardware action, deployment or P0 closure. Further work depends on specific new evidence or admitted independent implementation, not repeated desktop checks. Independent Clean-Room Firmware mandatory.
+
+## R062 — Final outstanding receipt verification (2026-12-24)
+
+[English verification record](R062-final-receipt-verification.md), blob 44199cf927ceda2b5d0f09fc12cbc433592d68d2. Stage 106 run 51574677122/job 159401622076 verified success against actual normalized log (13,685 chars), exact checkout, 24/24 abstract replay, identical archive member hashes matching Stage 102 and three bounded return-register observations. Supersedes R061 pending status only; no runtime reproduction. Stage 108 six static groups screened; hosted replay unverified, no duplicated counts. RAM-04/WIFI-04/CPU-04 traceability clarified. No new qualifying product receipts; fixed 8/16 (50%), bounded desk 8/8 (100%). No production change, physical measurement or P0 closure. Independent Clean-Room Firmware mandatory.
