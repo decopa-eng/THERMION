@@ -25,3 +25,5 @@ Snapmaker 02 CI verified 495/495 ([evidence](snapmaker-02-ci.json)). Stage 03 [U
 Snapmaker 03 CI verified 540/540 ([evidence](snapmaker-03-ci.json)). Stage 04 [screen/module review](snapmaker-04.md), [evidence](snapmaker-04-evidence.json), [tests](snapmaker-04-tests.json). Next U1 Fluidd and targeted legacy status/issue evidence. Prusa deferred; CI separate.
 
 Snapmaker 04 CI verified 578/578 ([evidence](snapmaker-04-ci.json)). Stage 05 [U1 Fluidd and legacy status](snapmaker-05.md), [evidence](snapmaker-05-evidence.json), [tests](snapmaker-05-tests.json). Next targeted issue evidence and provenance audit. Prusa deferred; CI separate.
+
+Snapmaker 05 CI 620/620. Stage 06 [source identity and field reports](snapmaker-06.md), [evidence](snapmaker-06-evidence.json), [tests](snapmaker-06-tests.json). All 65 prior source records matched. Original-specific access open; no Prusa until owner command. CI separate.

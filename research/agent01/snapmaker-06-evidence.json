@@ -1,0 +1,567 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "Source identity and selected issue audit. No manufacturer code or hardware settings copied. No device access. Prusa deferred.",
+  "audit": {
+    "input_commit": "9c5182d485f24efaa15cb01914c27e2587e7e98b",
+    "records": 65,
+    "matching": 65,
+    "unique_paths": 63,
+    "repository_snapshots": 14,
+    "method": "Earlier in this session each record was compared against its nontruncated pinned Git tree: 65 checked, 65 matching, no mismatch. The input references are listed below; this is identity verification, not a semantic or line-range audit.",
+    "rows": [
+      {
+        "stage": 1,
+        "repo": "Snapmaker/Snapmaker-SACP",
+        "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+        "path": "docs/Packet.md",
+        "expected": "cbf50409c2a97d65a464d20120e16b53e8dcdd68"
+      },
+      {
+        "stage": 1,
+        "repo": "Snapmaker/Snapmaker-SACP",
+        "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+        "path": "docs/System-Commands.md",
+        "expected": "e032036e1332626dcb4ee032d45fda8151df013f"
+      },
+      {
+        "stage": 1,
+        "repo": "Snapmaker/Snapmaker-SACP",
+        "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+        "path": "src/communication/Header.ts",
+        "expected": "601993e13827d21a9897720b93ecf2df4a65e389"
+      },
+      {
+        "stage": 1,
+        "repo": "Snapmaker/Snapmaker-SACP",
+        "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+        "path": "src/communication/Packet.ts",
+        "expected": "1c29ef19689d6a392dd5d1ff35c2cc902e708ca7"
+      },
+      {
+        "stage": 1,
+        "repo": "Snapmaker/Snapmaker-SACP",
+        "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+        "path": "src/communication/Dispatcher.ts",
+        "expected": "d5cf18d8e4d12dabddeb09667e6d1030973982ec"
+      },
+      {
+        "stage": 1,
+        "repo": "Snapmaker/Snapmaker-SACP",
+        "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+        "path": "src/helper.ts",
+        "expected": "eadb28312f866816399816792436afce6f9eba9d"
+      },
+      {
+        "stage": 1,
+        "repo": "Snapmaker/Snapmaker-SACP",
+        "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+        "path": "src/models/BedInfo.ts",
+        "expected": "7d496165d2e7d14d079c7bb73feeb2cc1d0c9b60"
+      },
+      {
+        "stage": 1,
+        "repo": "Snapmaker/Snapmaker-SACP",
+        "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+        "path": "src/models/ZoneInfo.ts",
+        "expected": "eba143be2858a2a5b0b53dccacbf1db9cabdab85"
+      },
+      {
+        "stage": 1,
+        "repo": "Snapmaker/Snapmaker-SACP",
+        "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+        "path": "src/models/GetHotBed.ts",
+        "expected": "cc7622bcd400cd236eee04d362fdfac3f68acc42"
+      },
+      {
+        "stage": 1,
+        "repo": "Snapmaker/Snapmaker-SACP",
+        "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+        "path": "src/models/ExtruderInfo.ts",
+        "expected": "2ae3c37a59aa45995629d179db328d2d21110ac3"
+      },
+      {
+        "stage": 1,
+        "repo": "Snapmaker/Snapmaker-SACP",
+        "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+        "path": "src/models/EnclosureInfo.ts",
+        "expected": "c0c46a8c7d0f973053d34f0fa45c86cc60618b4e"
+      },
+      {
+        "stage": 1,
+        "repo": "Snapmaker/Snapmaker-SACP",
+        "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+        "path": "src/models/DryBoxInfo.ts",
+        "expected": "068bec8a9968a6cb3f3c17a33ead159da348e203"
+      },
+      {
+        "stage": 1,
+        "repo": "Snapmaker/Snapmaker-SACP",
+        "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+        "path": "src/models/MotherBoardTemperatureInfo.ts",
+        "expected": "b0a6d7af991a0720d2b9ff27afc90b407d86620b"
+      },
+      {
+        "stage": 1,
+        "repo": "Snapmaker/Snapmaker-SACP",
+        "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+        "path": "src/models/ModuleInfo.ts",
+        "expected": "94c7e3ad519fc6ef685062e28f0852acb3ae2acc"
+      },
+      {
+        "stage": 1,
+        "repo": "Snapmaker/Luban",
+        "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+        "path": "src/server/services/machine/channels/SacpChannel.ts",
+        "expected": "7a95fd3b65b524bdcd14cd3696539b311006f02e"
+      },
+      {
+        "stage": 1,
+        "repo": "Snapmaker/Luban",
+        "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+        "path": "src/server/services/machine/channels/SacpTcpChannel.ts",
+        "expected": "1cc11c7da69fd2bf5f1bef395e85de2a9cbb7c5d"
+      },
+      {
+        "stage": 1,
+        "repo": "Snapmaker/Luban",
+        "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+        "path": "src/server/services/machine/sacp/SacpClient.ts",
+        "expected": "80cdd8ee83eb1866b9580760d065855ffefc42bb"
+      },
+      {
+        "stage": 1,
+        "repo": "Snapmaker/u1-klipper",
+        "ref": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
+        "path": "README.md",
+        "expected": "c15100c18b9490f9ebfd13aec9d64756cda7c3b8"
+      },
+      {
+        "stage": 1,
+        "repo": "Snapmaker/u1-moonraker",
+        "ref": "5c6acec791005d9d845537ae736d7e688fb51224",
+        "path": "README.md",
+        "expected": "28c82672c0b09a3772cd594bba776aeadc060e97"
+      },
+      {
+        "stage": 2,
+        "repo": "Snapmaker/Snapmaker-SACP",
+        "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+        "path": "src/communication/Communication.ts",
+        "expected": "9dddcca4320be75d36a1b54235b1e8b43cffd4bb"
+      },
+      {
+        "stage": 2,
+        "repo": "Snapmaker/Snapmaker-SACP",
+        "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+        "path": "src/communication/Dispatcher.ts",
+        "expected": "d5cf18d8e4d12dabddeb09667e6d1030973982ec"
+      },
+      {
+        "stage": 2,
+        "repo": "Snapmaker/Snapmaker-SACP",
+        "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+        "path": "src/communication/Response.ts",
+        "expected": "385f8585f68f2a48813866b530af6469c463752c"
+      },
+      {
+        "stage": 2,
+        "repo": "Snapmaker/Snapmaker-SACP",
+        "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+        "path": "src/models/GetHotBed.ts",
+        "expected": "cc7622bcd400cd236eee04d362fdfac3f68acc42"
+      },
+      {
+        "stage": 2,
+        "repo": "Snapmaker/SnapmakerController-IDEX",
+        "ref": "14f1d3d529a663cd2fc968ba15ad47b6e22c47e4",
+        "path": "snapmaker/J1/common_type.h",
+        "expected": "bf6489907f5d58315fabc2ee0bf89ef62944d1a3"
+      },
+      {
+        "stage": 2,
+        "repo": "Snapmaker/SnapmakerController-IDEX",
+        "ref": "14f1d3d529a663cd2fc968ba15ad47b6e22c47e4",
+        "path": "snapmaker/module/bed_control.h",
+        "expected": "3cee037e803ce0da729a025b40095a43c91c2ca5"
+      },
+      {
+        "stage": 2,
+        "repo": "Snapmaker/SnapmakerController-IDEX",
+        "ref": "14f1d3d529a663cd2fc968ba15ad47b6e22c47e4",
+        "path": "snapmaker/module/bed_control.cpp",
+        "expected": "e2d3243a4323b64fc625c0c96d507754c47f800c"
+      },
+      {
+        "stage": 2,
+        "repo": "Snapmaker/SnapmakerController-IDEX",
+        "ref": "14f1d3d529a663cd2fc968ba15ad47b6e22c47e4",
+        "path": "snapmaker/event/event_bed.cpp",
+        "expected": "f630a37e54698d6ae541f3657b9a8b498859ed1b"
+      },
+      {
+        "stage": 2,
+        "repo": "Snapmaker/SnapmakerController-IDEX",
+        "ref": "14f1d3d529a663cd2fc968ba15ad47b6e22c47e4",
+        "path": "snapmaker/module/fdm.h",
+        "expected": "885d4bbf536f14b960734ed887b0e023fea75860"
+      },
+      {
+        "stage": 2,
+        "repo": "Snapmaker/SnapmakerController-IDEX",
+        "ref": "14f1d3d529a663cd2fc968ba15ad47b6e22c47e4",
+        "path": "snapmaker/module/fdm.cpp",
+        "expected": "ed23dd6b3663c7c0901f28ee5c388e4842bc43e2"
+      },
+      {
+        "stage": 2,
+        "repo": "Snapmaker/SnapmakerController-IDEX",
+        "ref": "14f1d3d529a663cd2fc968ba15ad47b6e22c47e4",
+        "path": "snapmaker/event/event_fdm.cpp",
+        "expected": "e370fc8af480d49fed527fb38fad7f0a69f8db6f"
+      },
+      {
+        "stage": 2,
+        "repo": "Snapmaker/SnapmakerController-IDEX",
+        "ref": "14f1d3d529a663cd2fc968ba15ad47b6e22c47e4",
+        "path": "snapmaker/event/event_enclouser.cpp",
+        "expected": "0308afd4215479bb2818351b94a321169625b47b"
+      },
+      {
+        "stage": 2,
+        "repo": "Snapmaker/Artisan-Controller",
+        "ref": "f5af621ef909b0f2a22c839f8779dabc647bac0a",
+        "path": "snapmaker/src/module/bed_virt.h",
+        "expected": "402a1adb391b74a407c6014ab87ce3690a849dd0"
+      },
+      {
+        "stage": 2,
+        "repo": "Snapmaker/Artisan-Controller",
+        "ref": "f5af621ef909b0f2a22c839f8779dabc647bac0a",
+        "path": "snapmaker/src/module/bed_virt.cpp",
+        "expected": "7b01e9f7afb9bd4a021c3adb003025819244394b"
+      },
+      {
+        "stage": 2,
+        "repo": "Snapmaker/Snapmaker2-Controller",
+        "ref": "314c167b0a1ce331d867b10abd32e00908e4aa9c",
+        "path": "snapmaker/src/common/protocol_sstp.h",
+        "expected": "172ee634ce6f61fa7f7832e7b2c0c9d21f207a49"
+      },
+      {
+        "stage": 3,
+        "repo": "Snapmaker/u1-klipper",
+        "ref": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
+        "path": "klippy/extras/heaters.py",
+        "expected": "31159b42c04aed7c5f18b03e28edf510e5a682fc"
+      },
+      {
+        "stage": 3,
+        "repo": "Snapmaker/u1-klipper",
+        "ref": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
+        "path": "klippy/extras/temperature_sensor.py",
+        "expected": "8eec15d28f9fead303da2a48dc4afc34bfb4b287"
+      },
+      {
+        "stage": 3,
+        "repo": "Snapmaker/u1-klipper",
+        "ref": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
+        "path": "klippy/extras/fan.py",
+        "expected": "0964ab0ae537f7b65562402248c821b542dd9f72"
+      },
+      {
+        "stage": 3,
+        "repo": "Snapmaker/u1-klipper",
+        "ref": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
+        "path": "klippy/extras/print_stats.py",
+        "expected": "433dcb62ca4aedd7336b12fa77641ad979b1a95e"
+      },
+      {
+        "stage": 3,
+        "repo": "Snapmaker/u1-klipper",
+        "ref": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
+        "path": "klippy/extras/machine_state_manager.py",
+        "expected": "87728a67afbf4f90e70fe7d41f2d330434cddf2d"
+      },
+      {
+        "stage": 3,
+        "repo": "Snapmaker/u1-klipper",
+        "ref": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
+        "path": "klippy/extras/purifier.py",
+        "expected": "913ed9350ca38c83595e83f1c4bd63b70f81f591"
+      },
+      {
+        "stage": 3,
+        "repo": "Snapmaker/u1-klipper",
+        "ref": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
+        "path": "klippy/extras/adc_current_sensor.py",
+        "expected": "b4c7278fca41a029ab95b738463fd598ae105b77"
+      },
+      {
+        "stage": 3,
+        "repo": "Snapmaker/u1-moonraker",
+        "ref": "5c6acec791005d9d845537ae736d7e688fb51224",
+        "path": "moonraker/components/klippy_apis.py",
+        "expected": "c04e46bbada442432e936a974af2e595bba84a8d"
+      },
+      {
+        "stage": 3,
+        "repo": "Snapmaker/u1-moonraker",
+        "ref": "5c6acec791005d9d845537ae736d7e688fb51224",
+        "path": "moonraker/components/klippy_connection.py",
+        "expected": "bb970699716679322d3f86930e517bcb8943e233"
+      },
+      {
+        "stage": 3,
+        "repo": "Snapmaker/u1-moonraker",
+        "ref": "5c6acec791005d9d845537ae736d7e688fb51224",
+        "path": "moonraker/components/job_state.py",
+        "expected": "098382f82b10cb8166214cb64072d2eccb7a41d2"
+      },
+      {
+        "stage": 3,
+        "repo": "Snapmaker/u1-moonraker",
+        "ref": "5c6acec791005d9d845537ae736d7e688fb51224",
+        "path": "moonraker/components/exception_manager.py",
+        "expected": "f53af7c67c999f177ea2b87e95f663841f637b29"
+      },
+      {
+        "stage": 4,
+        "repo": "Snapmaker/Snapmaker-J1-Screen-App",
+        "ref": "58703911ffd1bd5831325eecd664f2bb5870eaa6",
+        "path": "platform/base/src/main/java/fabscreen/platform/base/legacy/connection/fabpacket/sacp/SACPPacketInputStream.java",
+        "expected": "9194e39d28a605e47a6ec1eecb5c74384898c8cb"
+      },
+      {
+        "stage": 4,
+        "repo": "Snapmaker/Snapmaker-Artisan-Screen-App",
+        "ref": "7f75f6fc6ae5ae63e94b7db2b2b4aba356db7628",
+        "path": "platform/base/src/main/java/fabscreen/platform/base/service/machine/protocol/SACPProtocol.java",
+        "expected": "d333c385bf6dc01b1393049c9c973f7d3cfd7bf2"
+      },
+      {
+        "stage": 4,
+        "repo": "Snapmaker/Snapmaker-SM2-Screen-App",
+        "ref": "b9c47648d165ab343b2c4d9d1b52960093e7b7fa",
+        "path": "libraries/fabscreen-legacy/src/main/java/fabscreen/libraries/legacy/server/socket/DiscoverServer.java",
+        "expected": "52055f81455f646a96a72d6dfe558ec21d136a6c"
+      },
+      {
+        "stage": 4,
+        "repo": "Snapmaker/Luban",
+        "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+        "path": "src/server/services/machine/network-discover/BroadcastMachineFinder.ts",
+        "expected": "aa12ac962d87509517b364ddcd10512523e1b142"
+      },
+      {
+        "stage": 4,
+        "repo": "Snapmaker/Snapmaker2-Modules",
+        "ref": "a2fefd5c127ecf9e4158c594ab6ff1e874c32a07",
+        "path": "Marlin/src/device/temperature.cpp",
+        "expected": "1c712038a4ec3ba89a798879a8eb2246a7e312c5"
+      },
+      {
+        "stage": 4,
+        "repo": "Snapmaker/Snapmaker2-Modules",
+        "ref": "a2fefd5c127ecf9e4158c594ab6ff1e874c32a07",
+        "path": "Marlin/src/device/fan_fb.cpp",
+        "expected": "92b84e2df55c4b02a6abac7194777fb620b7bfcc"
+      },
+      {
+        "stage": 4,
+        "repo": "Snapmaker/Snapmaker2-Modules",
+        "ref": "a2fefd5c127ecf9e4158c594ab6ff1e874c32a07",
+        "path": "Marlin/src/module/enclosure_a400.cpp",
+        "expected": "9d29eb08365af9a2c102b45d4bf2f9dc8d6b3efa"
+      },
+      {
+        "stage": 4,
+        "repo": "Snapmaker/snapmaker_control",
+        "ref": "5c6f23d4d1890cf562e3d0fbc3f33ebacf6f5468",
+        "path": "README.md",
+        "expected": "300fe5a08fe2bdad9c86c922a13da049e3b3d5de"
+      },
+      {
+        "stage": 4,
+        "repo": "Snapmaker/snapmaker-monitor-directr2",
+        "ref": "a874556c83453f37a97c605b2bd5f9f1d605e7ae",
+        "path": "README.md",
+        "expected": "ef858b73ca63cc49450c5af3f4700f7f60e0ab83"
+      },
+      {
+        "stage": 5,
+        "repo": "Snapmaker/u1-fluidd",
+        "ref": "727005d55885dedddb67e69cb7881b0a8dfd0544",
+        "path": "src/plugins/socketClient.ts",
+        "expected": "1fa38410081d6c5e542c79beb171651cf07b1a4b"
+      },
+      {
+        "stage": 5,
+        "repo": "Snapmaker/u1-fluidd",
+        "ref": "727005d55885dedddb67e69cb7881b0a8dfd0544",
+        "path": "src/store/printer/actions.ts",
+        "expected": "0bb6d91a7944bfe3e6ec8eb19cec3a429b67088f"
+      },
+      {
+        "stage": 5,
+        "repo": "Snapmaker/u1-fluidd",
+        "ref": "727005d55885dedddb67e69cb7881b0a8dfd0544",
+        "path": "src/store/printer/mutations.ts",
+        "expected": "c1b524bfe6758dbe333df6ed8bcb420d1fbd54ab"
+      },
+      {
+        "stage": 5,
+        "repo": "Snapmaker/u1-fluidd",
+        "ref": "727005d55885dedddb67e69cb7881b0a8dfd0544",
+        "path": "src/store/printer/getters.ts",
+        "expected": "5c4f33b9dcd408a64071c99b6839146fe610f572"
+      },
+      {
+        "stage": 5,
+        "repo": "Snapmaker/u1-fluidd",
+        "ref": "727005d55885dedddb67e69cb7881b0a8dfd0544",
+        "path": "src/store/socket/actions.ts",
+        "expected": "ec57410006a98d913632406cbc95c3717c3c0a78"
+      },
+      {
+        "stage": 5,
+        "repo": "Snapmaker/u1-fluidd",
+        "ref": "727005d55885dedddb67e69cb7881b0a8dfd0544",
+        "path": "src/api/socketActions.ts",
+        "expected": "66082370b3e5371cdb3552b7df2679337e41d13a"
+      },
+      {
+        "stage": 5,
+        "repo": "Snapmaker/Snapmaker2-Controller",
+        "ref": "314c167b0a1ce331d867b10abd32e00908e4aa9c",
+        "path": "snapmaker/src/service/system.h",
+        "expected": "883beb25fae97d568dd3a30db41966dc83b9bd2f"
+      },
+      {
+        "stage": 5,
+        "repo": "Snapmaker/Snapmaker2-Controller",
+        "ref": "314c167b0a1ce331d867b10abd32e00908e4aa9c",
+        "path": "snapmaker/src/service/system.cpp",
+        "expected": "d3a2b666ef4cf7e94eee38ea5c59b079241c0a0b"
+      },
+      {
+        "stage": 5,
+        "repo": "Snapmaker/Snapmaker2-Controller",
+        "ref": "314c167b0a1ce331d867b10abd32e00908e4aa9c",
+        "path": "snapmaker/src/hmi/event_handler.cpp",
+        "expected": "eea2a43a547d6f11da62be1999be17db535529b1"
+      },
+      {
+        "stage": 5,
+        "repo": "Snapmaker/Snapmaker2-Controller",
+        "ref": "314c167b0a1ce331d867b10abd32e00908e4aa9c",
+        "path": "snapmaker/src/module/toolhead_3dp.cpp",
+        "expected": "3fe3e1d172d2b3b580f7f624cfe258e5149640bb"
+      },
+      {
+        "stage": 5,
+        "repo": "Snapmaker/Snapmaker2-Controller",
+        "ref": "314c167b0a1ce331d867b10abd32e00908e4aa9c",
+        "path": "snapmaker/src/module/enclosure.cpp",
+        "expected": "a3624f4036f4036b9fd3833a78ce0110184d00d0"
+      }
+    ]
+  },
+  "issues": [
+    {
+      "repo": "Snapmaker/SnapmakerJ1-Firmware-Issues",
+      "id": 1,
+      "date": "2022-12-15",
+      "state_at_read": "open",
+      "observation": "Copy-mode preview reportedly differed from running screen in per-tool temperatures/materials. Distinguish preview metadata and actual observations.",
+      "qualification": "Issue body read; not independently reproduced. Comments and attachments not audited."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-Artisan-Firmware-Issues",
+      "id": 1,
+      "date": "2023-03-14",
+      "state_at_read": "open",
+      "observation": "UI enhancement request for elapsed time, speed and enclosure controls, not confirmed protocol defect.",
+      "qualification": "Issue body read; not independently reproduced. Comments and attachments not audited."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "id": 1824,
+      "date": "2022-12-22",
+      "state_at_read": "open",
+      "observation": "DHCP address change reportedly required confirmation; name-based workaround and stable identifier requested. Mutable name/address not trusted identity.",
+      "qualification": "Issue body read; not independently reproduced. Comments and attachments not audited."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "id": 2382,
+      "date": "2023-10-14",
+      "state_at_read": "open",
+      "observation": "SACP serial readiness reportedly regressed on macOS 14 with Luban 4.9.1. Separate transport and application readiness.",
+      "qualification": "Issue body read; not independently reproduced. Comments and attachments not audited."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "id": 2435,
+      "date": "2023-11-23",
+      "state_at_read": "open",
+      "observation": "Original serial connection reportedly regressed from Luban 4.8.2 to 4.9.0. Original-specific support remains open.",
+      "qualification": "Issue body read; not independently reproduced. Comments and attachments not audited."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "id": 2467,
+      "date": "2024-03-06",
+      "state_at_read": "open",
+      "observation": "Serial permission error reportedly only visible in log. Explicit denial status, no bypass.",
+      "qualification": "Issue body read; not independently reproduced. Comments and attachments not audited."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "id": 2189,
+      "date": "2023-05-27",
+      "state_at_read": "open",
+      "observation": "Artisan laser job reportedly lacks remaining-time display. Missing ETA not zero; distinguish job type.",
+      "qualification": "Issue body read; not independently reproduced. Comments and attachments not audited."
+    },
+    {
+      "repo": "Snapmaker/u1-moonraker",
+      "id": 5,
+      "date": "2026-09-13",
+      "state_at_read": "open",
+      "observation": "Reporter sees config and settings missing from cached subscription but present in HTTP query. Source corroborates conditional omission mechanism.",
+      "qualification": "Issue body read; not independently reproduced. Comments and attachments not audited."
+    },
+    {
+      "repo": "Snapmaker/u1-klipper",
+      "id": 15,
+      "date": "2026-09-19",
+      "state_at_read": "open",
+      "observation": "Reporter questions power-supply fan table semantics. No proposed settings adopted or verified.",
+      "qualification": "Issue body read; not independently reproduced. Comments and attachments not audited."
+    },
+    {
+      "repo": "Snapmaker/u1-klipper",
+      "id": 18,
+      "date": "2026-10-15",
+      "state_at_read": "open",
+      "observation": "Third-party modified firmware reportedly has part fan timing discrepancy. Not proof of official runtime behavior; separate request, schedule and observation.",
+      "qualification": "Issue body read; not independently reproduced. Comments and attachments not audited."
+    }
+  ],
+  "corroboration": {
+    "repo": "Snapmaker/u1-moonraker",
+    "ref": "5c6acec791005d9d845537ae736d7e688fb51224",
+    "path": "moonraker/components/klippy_connection.py",
+    "blob": "bb970699716679322d3f86930e517bcb8943e233",
+    "lines": "56-58,968-1067",
+    "observation": "Cache excludes configfile.config and configfile.settings; covered-subscription fast path checks subscription coverage and object existence, not actual field presence. Under these preconditions a cached response omits requested fields. Source corroborates issue 5 mechanism, no vendor runtime reproduction."
+  },
+  "limitations": [
+    "No issue comment or attachment audit, no real firmware execution.",
+    "SM2 firmware tracker temperature search returned no results, not evidence of absence of faults.",
+    "Original-specific authorized interface not established.",
+    "First combined write attempt exceeded tool call limit; no stage 06 files were present on subsequent read; split operation."
+  ]
+}

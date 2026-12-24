@@ -58,3 +58,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [AJAN 01 — Snapmaker stage 04](agent01/snapmaker-04.md), [evidence](agent01/snapmaker-04-evidence.json), [tests](agent01/snapmaker-04-tests.json).
 - [AJAN 01 — Snapmaker stage 05](agent01/snapmaker-05.md), [evidence](agent01/snapmaker-05-evidence.json), [tests](agent01/snapmaker-05-tests.json).
 - [Stage 23 — Sensor status and sample-age readiness](sensor-status-freshness.md), [evidence](sensor-status-freshness-evidence.json): direct status dataflow in two families, state-dependent publication, local timestamp consumer and idle readiness boundary.
+- [AJAN 01 — Snapmaker stage 06](agent01/snapmaker-06.md), [evidence](agent01/snapmaker-06-evidence.json), [tests](agent01/snapmaker-06-tests.json).

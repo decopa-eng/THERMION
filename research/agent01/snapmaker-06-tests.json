@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "scope": "Independent synthetic field coverage and identity classification; no actual protocol, device, or thermal control.",
+  "total": 26,
+  "passed": 26,
+  "cases": [
+    {
+      "name": "coverage_0",
+      "pass": true
+    },
+    {
+      "name": "coverage_1",
+      "pass": true
+    },
+    {
+      "name": "coverage_2",
+      "pass": true
+    },
+    {
+      "name": "coverage_3",
+      "pass": true
+    },
+    {
+      "name": "coverage_4",
+      "pass": true
+    },
+    {
+      "name": "coverage_5",
+      "pass": true
+    },
+    {
+      "name": "coverage_6",
+      "pass": true
+    },
+    {
+      "name": "coverage_7",
+      "pass": true
+    },
+    {
+      "name": "coverage_8",
+      "pass": true
+    },
+    {
+      "name": "coverage_9",
+      "pass": true
+    },
+    {
+      "name": "zero_not_missing",
+      "pass": true
+    },
+    {
+      "name": "null_not_missing",
+      "pass": true
+    },
+    {
+      "name": "missing_field",
+      "pass": true
+    },
+    {
+      "name": "missing_object",
+      "pass": true
+    },
+    {
+      "name": "identity_0",
+      "pass": true
+    },
+    {
+      "name": "identity_1",
+      "pass": true
+    },
+    {
+      "name": "identity_2",
+      "pass": true
+    },
+    {
+      "name": "identity_3",
+      "pass": true
+    },
+    {
+      "name": "identity_4",
+      "pass": true
+    },
+    {
+      "name": "identity_5",
+      "pass": true
+    },
+    {
+      "name": "connection_permission_denied",
+      "pass": true
+    },
+    {
+      "name": "connection_unsupported",
+      "pass": true
+    },
+    {
+      "name": "connection_timeout",
+      "pass": true
+    },
+    {
+      "name": "connection_disconnected",
+      "pass": true
+    },
+    {
+      "name": "connection_ready",
+      "pass": true
+    },
+    {
+      "name": "future_status",
+      "pass": true
+    }
+  ]
+}
