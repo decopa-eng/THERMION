@@ -26,3 +26,5 @@ The existing idle helper reads the two request bytes and two public mirrors, ret
 Independent review criteria: distinguish requested state, accepted driver operation, applied-state evidence and independent physical protection; define ownership of a command snapshot and failure handling; validate missing event, failed write, reset and stuck-switch behavior with isolated load-safe hardware. No vendor implementation or numeric safety settings adopted. All physical P0 gates remain open; no device execution or deployment. GNU C++23 / ESP-IDF 6.1.1 unchanged.
 
 Host replay verifies two selected callback groups per image and two additional 04.x idle/init groups. CI separately recorded.
+
+**CI execution follow-up:** [run 51547550018](https://github.com/decopa-eng/THERMION/actions/runs/51547550018), job 159311320761, exact commit db279bcac2f96a6a3a42428fe8d551d63d9bf455. Success; 14/14 new selected static groups and all 43 prior PASS summary lines verified. [CI result](agent00-stage87-ci-result.json). No actual driver failure or physical output measured.

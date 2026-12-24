@@ -294,3 +294,5 @@ Stage 86 CI follow-up: free standard runner run 51545739099, job 159305322212, v
 
 ## Stage 87 — Ajan 00
 Six selected callbacks reload request after driver call and cache that value without local status branch. 04.x distinct private comparison and public mirror pairs; idle reads requests plus public mirrors, not physical feedback. Checked initial level calls before public mirror clears. No actual mismatch, failed operation, race, hardware or P0 closure. Host checker added; CI separate.
+
+Stage 87 CI follow-up: free standard runner run 51547550018, job 159311320761, verified commit db279bcac2f96a6a3a42428fe8d551d63d9bf455, completed success. 14 new static groups and prior regressions PASS (6850 counted groups/cases; 435 static, 6409 synthetic/abstract, 6 arithmetic). Next prioritize distinct unresolved control paths or authentication boundary; no repeated mirror or raw-offset scan. All physical P0 OPEN.
