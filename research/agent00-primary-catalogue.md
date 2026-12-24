@@ -255,3 +255,7 @@ GNU C++23 · ESP-IDF 6.1.1 · Independent Clean-Room Firmware. Research evidence
 **Post-snapshot extension (Stage 92):** [THM-RES-060A–062A](heap-telemetry-largest-fit.md). Resolves selected largest-fit helper; original archive counts unchanged.
 
 **Post-snapshot extension (Stage 93):** [THM-RES-063A–065A](task-termination-reclaim.md). Selected task reclamation; original archive counts unchanged.
+
+## Stage 107 catalogue update
+
+For the 36 additional distinct stage reports (71–106), current evidence accounting and residual gaps, see the [primary supplement](agent00-primary-supplement.md). Historical Stage 70 scope and counts above are preserved. The two catalogues jointly index 104 report files, not independent findings.

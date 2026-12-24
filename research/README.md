@@ -163,3 +163,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 104 — TLS residual dependency ledger](task-tls-residual-dependencies.md): 17-symbol source attribution and bounded initialization ordering witness.
 - [Stage 105 — TLS first-use publication](task-tls-first-use-publication.md): CAS scope, returning allocation failures and abstract ownership model.
 - [Stage 106 — TLS return-flow evidence](task-tls-return-flow.md): verified historical relocation chain and new focused archive inspection/model replay pending.
+- [Stage 107 — Primary catalogue supplement](agent00-primary-supplement.md): stages 71–106 grouped, 36 additional reports pinned, outstanding gates preserved.

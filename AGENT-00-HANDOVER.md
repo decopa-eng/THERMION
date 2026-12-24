@@ -379,3 +379,6 @@ Pinned C3 single-core CAS boundary and returning allocation failure source audit
 
 ## Stage 106 — Ajan 00
 Reread actual Stage 99/102 relocation logs: TLS guard/store and initializer registration dependency, provider once/get/allocate/set and key initializer calls. New focused archive-hash/member identity and bounded fallthrough return-register inspection plus Stage 105 model replay workflow registered; no repeat compile or firmware build. Runner pending, prior 7477/five ET_REL/one partial link unchanged. See research/task-tls-return-flow.md. No P0 closure.
+
+## Stage 107 — Ajan 00
+Editorial reconciliation of stages 71–106: 36 distinct stage reports indexed by snapshot blob, supplements Stage70's 68 reports (104 report files total). Stage106 run 51574677122 last observed in progress. No new scan or test counts, all acceptance gates preserved. See research/agent00-primary-supplement.md; prioritize distinct evidence rather than equivalent scans.

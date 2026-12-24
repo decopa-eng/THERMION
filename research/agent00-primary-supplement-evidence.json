@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "agent": "00",
+  "stage": 107,
+  "source_snapshot": "24b6dbe07467fb4b2dd0bca6235158e87b4624eb",
+  "base_catalogue": {
+    "stage": 70,
+    "records": 68,
+    "blob": "84f6828cd8d3e6a6f2bc605da160187f127b27c3"
+  },
+  "records": [
+    {
+      "stage": 71,
+      "domain": "Event and lifecycle",
+      "path": "research/local-action-record-ownership.md",
+      "blob": "3a7421e06d80807197527cc782bf9557beaa2e5c"
+    },
+    {
+      "stage": 72,
+      "domain": "Event and lifecycle",
+      "path": "research/local-action-address-provenance.md",
+      "blob": "5a294c29927b5c5d36d5cb44cb21da10730c1ac7"
+    },
+    {
+      "stage": 73,
+      "domain": "Drying and mode semantics",
+      "path": "research/drying-session-lifetime.md",
+      "blob": "d5e7af1e17786bffc80625fd6acb6e6d4a305963"
+    },
+    {
+      "stage": 74,
+      "domain": "Drying and mode semantics",
+      "path": "research/drying-cross-version.md",
+      "blob": "52738ac668f1e6814d4c584aa862133a2a28ad9d"
+    },
+    {
+      "stage": 75,
+      "domain": "Drying and mode semantics",
+      "path": "research/drying-material-cancellation.md",
+      "blob": "1fff90b06d9df8c9a93948c9912abde19eb738b8"
+    },
+    {
+      "stage": 76,
+      "domain": "Drying and mode semantics",
+      "path": "research/drying-legacy-profile.md",
+      "blob": "99c52bc73423828ac345bb22954e46bb70c5c22d"
+    },
+    {
+      "stage": 77,
+      "domain": "Drying and mode semantics",
+      "path": "research/mode-change-recovery.md",
+      "blob": "1d52583a5afb8418db9e23a438be3800958c45c5"
+    },
+    {
+      "stage": 78,
+      "domain": "Drying and mode semantics",
+      "path": "research/mode-restore-rearm.md",
+      "blob": "3f4e076d277a89dded0f6f228a285e26ed7d3d8a"
+    },
+    {
+      "stage": 79,
+      "domain": "Drying and mode semantics",
+      "path": "research/fault-work-gate-acceptance.md",
+      "blob": "62ff06fab5a6ac38fca5f71f3b3789b819b0e824"
+    },
+    {
+      "stage": 80,
+      "domain": "Drying and mode semantics",
+      "path": "research/legacy-fault-report-durability.md",
+      "blob": "8d37816136f8c8788837aa67c84542486dc477f3"
+    },
+    {
+      "stage": 81,
+      "domain": "Drying and mode semantics",
+      "path": "research/legacy-dirty-producers.md",
+      "blob": "bbfaa2e97f79ef1e70b5a535a24f821b6ae2d04a"
+    },
+    {
+      "stage": 82,
+      "domain": "Transport and admission",
+      "path": "research/legacy-websocket-lifetime.md",
+      "blob": "c0d8acba3a3ab9f13c41dd5b47c4f6fe833fc2db"
+    },
+    {
+      "stage": 83,
+      "domain": "Transport and admission",
+      "path": "research/legacy-websocket-shutdown.md",
+      "blob": "9c95949c7b6786a2bd876e6eddb1374c5d007c64"
+    },
+    {
+      "stage": 84,
+      "domain": "Transport and admission",
+      "path": "research/cloud-mqtt-session-lifetime.md",
+      "blob": "c658882f839a6a7d001c61d092532abc231d1971"
+    },
+    {
+      "stage": 85,
+      "domain": "Transport and admission",
+      "path": "research/mqtt-reconnect-lifetime.md",
+      "blob": "2220aeda2d1e09021fe491b9cbfcc18b6fd01ab4"
+    },
+    {
+      "stage": 86,
+      "domain": "Transport and admission",
+      "path": "research/source-field-freshness.md",
+      "blob": "7e2bfaf13936e8c4c6d42ec15c2d4ff16ad2dca6"
+    },
+    {
+      "stage": 89,
+      "domain": "Transport and admission",
+      "path": "research/mqtt-tls-verification.md",
+      "blob": "4333813fd94c6042fd9786a5a61030f4ceffba90"
+    },
+    {
+      "stage": 90,
+      "domain": "Transport and admission",
+      "path": "research/ble-parser-admission.md",
+      "blob": "fd33fc568c3e5674999ccb8e688cc6795f88c479"
+    },
+    {
+      "stage": 87,
+      "domain": "Logical outputs and restart",
+      "path": "research/gpio-request-mirror.md",
+      "blob": "4d380d4d4e144b593a6d9f816457563b8f3aec6a"
+    },
+    {
+      "stage": 88,
+      "domain": "Logical outputs and restart",
+      "path": "research/restart-output-admission.md",
+      "blob": "863e320eb9fc47a651971d539a0a34700d457cec"
+    },
+    {
+      "stage": 91,
+      "domain": "Resource and scheduling",
+      "path": "research/static-sram-budget-cross-version.md",
+      "blob": "13e06bd3de8056e3685eca357ff3a0d968a158b2"
+    },
+    {
+      "stage": 92,
+      "domain": "Resource and scheduling",
+      "path": "research/heap-telemetry-largest-fit.md",
+      "blob": "a294888446bf000766ba4e1dd5fc8d371a05db5c"
+    },
+    {
+      "stage": 93,
+      "domain": "Resource and scheduling",
+      "path": "research/task-termination-reclaim.md",
+      "blob": "72ea3d05b059f5be4a3962e1395a25ca56367ac2"
+    },
+    {
+      "stage": 94,
+      "domain": "Resource and scheduling",
+      "path": "research/task-creation-rollback-ownership.md",
+      "blob": "b5ee86539f4e247c9b42dcd5b799466047a1198d"
+    },
+    {
+      "stage": 95,
+      "domain": "Resource and scheduling",
+      "path": "research/task-initialization-admission.md",
+      "blob": "ceb0b4a5c83027c929dcc01a3ecc18d4c51917e0"
+    },
+    {
+      "stage": 96,
+      "domain": "Resource and scheduling",
+      "path": "research/task-context-tls-boundary.md",
+      "blob": "1811cb563c77b0e30984fbcfafbf3f1c602c90b1"
+    },
+    {
+      "stage": 97,
+      "domain": "Resource and scheduling",
+      "path": "research/task-stack-target-contract.md",
+      "blob": "e7e4d1ab3b51198ec4879f4cdc3dd40812ad8d71"
+    },
+    {
+      "stage": 98,
+      "domain": "Resource and scheduling",
+      "path": "research/primary-resource-ledger.md",
+      "blob": "9d7febc22d90cb9f254d6589494dfe35b6880c91"
+    },
+    {
+      "stage": 99,
+      "domain": "Target C++23 TLS and runtime ABI",
+      "path": "research/task-cpp23-tls-object-experiment.md",
+      "blob": "5e688ede418a977535c9ad6a28cb38057441d73c"
+    },
+    {
+      "stage": 100,
+      "domain": "Target C++23 TLS and runtime ABI",
+      "path": "research/task-tls-cleanup-lifetime.md",
+      "blob": "6f1eb2e65d32a58bc150a882d5f181e2dbcfbc31"
+    },
+    {
+      "stage": 101,
+      "domain": "Target C++23 TLS and runtime ABI",
+      "path": "research/task-cpp23-destructor-provider.md",
+      "blob": "9424612ab9824ff6643292fa8b72855f6d930b36"
+    },
+    {
+      "stage": 102,
+      "domain": "Target C++23 TLS and runtime ABI",
+      "path": "research/task-tls-archive-attribution.md",
+      "blob": "e2025cf546970a6f01c5046e03a766dd614f0874"
+    },
+    {
+      "stage": 103,
+      "domain": "Target C++23 TLS and runtime ABI",
+      "path": "research/task-tls-placement-compatibility.md",
+      "blob": "b845aed5ece1a10140d6b0ca46929989bf5912b1"
+    },
+    {
+      "stage": 104,
+      "domain": "Target C++23 TLS and runtime ABI",
+      "path": "research/task-tls-residual-dependencies.md",
+      "blob": "d150bfaacafee90b8c8d122765cc94d9cb1c59a0"
+    },
+    {
+      "stage": 105,
+      "domain": "Target C++23 TLS and runtime ABI",
+      "path": "research/task-tls-first-use-publication.md",
+      "blob": "5de61fa9b316669c66cb9ae7c3ee885944c457b6"
+    },
+    {
+      "stage": 106,
+      "domain": "Target C++23 TLS and runtime ABI",
+      "path": "research/task-tls-return-flow.md",
+      "blob": "bbee09d1bf32a8a00e5ef7d5b0a03f6414a18d48"
+    }
+  ],
+  "verified_ci": {
+    "primary_total": 7477,
+    "primary_static": 510,
+    "public_source": 8,
+    "synthetic_abstract": 6953,
+    "arithmetic": 6,
+    "run": 51571791065,
+    "target_object_profiles": 5,
+    "target_partial_links": 1
+  },
+  "pending": {
+    "run": 51574677122,
+    "job": 159401622076,
+    "status": "in_progress last observed"
+  },
+  "scope": "Editorial reconciliation of file identities and handover conclusions; not new firmware decoding, full source audit, new tests or acceptance."
+}
