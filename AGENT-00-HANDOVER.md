@@ -454,3 +454,11 @@ Stage 118 extension: app_nvs namespace is reconstructed for both read/write wrap
 
 ## Stage 119 — target SDK version correction
 Panda Breath 04.00.00.02 manifest reports ESP-IDF 5.3.3-dirty. Pinned signed upstream tag v5.3.3 (verified tag object 93b06e4ddc4fe7654ab53ad901ade1b6ac954051; commit 6db3dc25df7325c1c81b7cd7d4e42babff7a818e) confirms write-through set_blob, no-op commit, versioned BLOB_DATA/BLOB_INDEX replacement, partial chunk cleanup, and best-effort startup repair in the matching release baseline. The dirty build may differ; no exact binary API mapping. See research/ota-nvs-533-target-contract.md.
+
+## Stage 119 CI closure
+
+Signed upstream v5.3.3 pinned-source checker succeeded: run 51586624038/job 159441514552, 16/16 groups. See research/agent00-stage119-ci-result.json. It is not exact 5.3.3-dirty binary equivalence.
+
+## Stage 120 — Ajan 00
+
+v5.3.3 PageManager source explicitly documents power loss after new item write before old delete; latest sequence page chosen and prior duplicate removal attempted. BLOB_INDEX has legacy BLOB fallback; same-page duplicates evict earlier item; interrupted FREEING-page recovery copies then erases. Eight additional source-contract assertions were added to the v5.3.3 checker; CI pending. Source-backed only, no real power cut. See research/ota-nvs-page-manager-recovery.md. No P0 closure.

@@ -36,3 +36,5 @@ This makes NVS a strong architectural candidate, but no machine-code link has ye
 ## Acceptance boundary
 
 The v5.3.3 source-contract checker is a host-only, pinned-source replay. It does not build or execute firmware, access a device, write flash, inject power loss, or prove the dirty local SDK matches the release tag. No flash wear estimate, durable commit proof, API address binding, production code change, or P0 closure. Independent Clean-Room Firmware mandatory.
+
+**Stage 119 CI closure:** [run 51586624038](https://github.com/decopa-eng/THERMION/actions/runs/51586624038), job 159441514552, exact checker commit 804abfc64e409bff04f2e131b94058d0c0683653, SUCCESS: 16/16 ESP-IDF v5.3.3 NVS source-contract groups. [Receipt](agent00-stage119-ci-result.json). Public release tag is version-matched baseline; the vendor dirty local tree is not proven identical.

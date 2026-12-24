@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "stage": 119,
+  "agent": "00",
+  "run_id": 51586624038,
+  "job_id": 159441514552,
+  "commit": "804abfc64e409bff04f2e131b94058d0c0683653",
+  "conclusion": "success",
+  "source_contract_groups": "16/16",
+  "baseline": "signed upstream ESP-IDF v5.3.3",
+  "firmware_reported_version": "5.3.3-dirty",
+  "scope": "Pinned public-source audit; not exact dirty-tree or Panda API-symbol proof."
+}

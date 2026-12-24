@@ -180,3 +180,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 118 — OTA journal helper xrefs](ota-journal-helper-xrefs.md): 25 helper callsites and exact journal/status key arguments; backend identity unresolved.
 - Stage 118 read-path refinement: app_nvs namespace and legacy ota_journal-before-ota_journal_v2 lookup path, with exact shared read-helper evidence. See ota-journal-helper-xrefs.md.
 - [Stage 119 — Target-version NVS contract](ota-nvs-533-target-contract.md): ESP-IDF 5.3.3 signed release baseline for firmware reporting 5.3.3-dirty; API address mapping remains unresolved.
+- [Stage 120 — v5.3.3 NVS PageManager recovery](ota-nvs-page-manager-recovery.md): sequence-ordered duplicate resolution, legacy blob fallback and interrupted page compaction recovery; source-only, CI pending.

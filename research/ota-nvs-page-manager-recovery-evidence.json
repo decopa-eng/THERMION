@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "stage": 120,
+  "agent": "00",
+  "sdk_commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+  "tag": "v5.3.3",
+  "tag_object": "93b06e4ddc4fe7654ab53ad901ade1b6ac954051",
+  "checks_added": 8,
+  "scenarios": [
+    {
+      "cut": "before_new_blob_data",
+      "old_index": true,
+      "new_index": false,
+      "expected": "old index remains selected"
+    },
+    {
+      "cut": "during_new_blob_data",
+      "old_index": true,
+      "new_index": false,
+      "expected": "old index remains; orphan data cleanup is attempted during initialization"
+    },
+    {
+      "cut": "after_all_data_before_new_index",
+      "old_index": true,
+      "new_index": false,
+      "expected": "old index remains; unindexed new data is an orphan candidate"
+    },
+    {
+      "cut": "after_new_index_before_old_index_erase",
+      "old_index": true,
+      "new_index": true,
+      "expected": "highest-sequence page contains candidate winner; prior matching item erase is attempted"
+    },
+    {
+      "cut": "legacy_blob_to_new_blob_index_update",
+      "old_legacy_blob": true,
+      "new_index": true,
+      "expected": "BLOB_INDEX duplicate resolver has a legacy BLOB fallback"
+    },
+    {
+      "cut": "during_page_compaction_freeing",
+      "freeing_page": true,
+      "expected": "startup copies remaining entries from FREEING page to active page, then erases the old page"
+    },
+    {
+      "cut": "partial_or_illegal_entry",
+      "entry_state": "ILLEGAL",
+      "expected": "entry-span erase is attempted; errors can invalidate page or propagate"
+    }
+  ],
+  "source_blobs": {
+    "components/nvs_flash/src/nvs_pagemanager.cpp": "9bbe32c98ab41959c10827b16292cca08b27e63d",
+    "components/nvs_flash/src/nvs_page.cpp": "d9d666261630ea34d6c5137cb591240e705768c4",
+    "components/nvs_flash/src/nvs_storage.cpp": "0cf28149ab8be920117e34bf377c2ce5dd1fa21a"
+  },
+  "scope": "Source-backed ordering classifications, not flash simulator or real power-loss test. Assumes successful erase/write when the code path reaches completion; dirty local SDK may differ."
+}
