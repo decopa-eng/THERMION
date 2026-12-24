@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Six pinned primary BIN rereads: selected float32 table word equality, strict descending order, finite values and bounded LUI/ADDI reference inventory; targeted legacy filter and 04.x ADC initialization operands; pinned public SDK contracts. No vendor execution.",
+  "tables": [
+    {
+      "version": "1.0.1",
+      "address": "0x3c0e6570",
+      "entries": 116,
+      "matching_prefix_words": 116,
+      "finite": true,
+      "strictly_descending": true,
+      "refs": [
+        "0x4200b2cc",
+        "0x4200b2ee"
+      ]
+    },
+    {
+      "version": "1.0.2",
+      "address": "0x3c0e6570",
+      "entries": 116,
+      "matching_prefix_words": 116,
+      "finite": true,
+      "strictly_descending": true,
+      "refs": [
+        "0x4200b2cc",
+        "0x4200b2ee"
+      ]
+    },
+    {
+      "version": "1.0.3",
+      "address": "0x3c0e65e8",
+      "entries": 116,
+      "matching_prefix_words": 116,
+      "finite": true,
+      "strictly_descending": true,
+      "refs": [
+        "0x4200c24e",
+        "0x4200c270"
+      ]
+    },
+    {
+      "version": "1.0.4",
+      "address": "0x3c0e6638",
+      "entries": 116,
+      "matching_prefix_words": 116,
+      "finite": true,
+      "strictly_descending": true,
+      "refs": [
+        "0x4200c950",
+        "0x4200c972"
+      ]
+    },
+    {
+      "version": "1.0.5",
+      "address": "0x3c0e6650",
+      "entries": 116,
+      "matching_prefix_words": 116,
+      "finite": true,
+      "strictly_descending": true,
+      "refs": [
+        "0x4200c95e",
+        "0x4200c980"
+      ]
+    },
+    {
+      "version": "04.00.00.02",
+      "address": "0x3c100784",
+      "entries": 100,
+      "matching_prefix_words": 100,
+      "finite": true,
+      "strictly_descending": true,
+      "refs": [
+        "0x42008322"
+      ]
+    }
+  ],
+  "legacy_filter": {
+    "version": "1.0.4",
+    "entry": "0x4200c9ce",
+    "base": "0x3fc96b84",
+    "selected_channel_stride": 60,
+    "stride_sites": [
+      "0x4200c9e2",
+      "0x4200c9e6",
+      "0x4200c9ea"
+    ],
+    "sample_offset": 8,
+    "sample_store": "0x4200c9f8",
+    "sample_count": 5,
+    "index_offset": 28,
+    "count_offset": 32,
+    "modulo": "0x4200c9fe",
+    "index_store": "0x4200ca02",
+    "count_check": "0x4200ca08",
+    "count_store": "0x4200ca20",
+    "sum_call": "0x4200ca46",
+    "sum_target": "0x40000770",
+    "count_conversion": "0x4200ca6a",
+    "divide_call": "0x4200ca76",
+    "divide_target": "0x400007bc",
+    "lookup_entry": "0x4200c91a",
+    "lookup_upper_literal": "0x4200c92c",
+    "lookup_upper": 115,
+    "complete_record_layout_proven": false
+  },
+  "new_adc": {
+    "initializer": "0x4200847c",
+    "unit_create": "0x42008494",
+    "unit_target": "0x4206d5c6",
+    "unit_argument": 0,
+    "channel_config_calls": [
+      "0x420084ce",
+      "0x420084f2"
+    ],
+    "channel_config_target": "0x4206d70a",
+    "channel_arguments": [
+      0,
+      1
+    ],
+    "attenuation_enum": 3,
+    "attenuation_nominal_db": 12,
+    "bitwidth_enum": 12,
+    "bitwidth": 12,
+    "curve_create_calls": [
+      "0x4200851c",
+      "0x42008546"
+    ],
+    "curve_create_candidate": "0x4206da24",
+    "curve_config_words": [
+      [
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        1,
+        3,
+        0
+      ]
+    ],
+    "curve_ready_stores": [
+      "0x42008532",
+      "0x42008560"
+    ],
+    "curve_handle_stores": [
+      "0x4200852a",
+      "0x42008554"
+    ],
+    "creator_body_traced": false,
+    "physical_accuracy_proven": false
+  },
+  "ci": {
+    "authorization_date": "2026-12-24",
+    "repository_public_verified": true,
+    "runner": "ubuntu-24.04",
+    "timeout_minutes": 5,
+    "scope": "read-only host static primary image integrity and table comparison; no artifact upload or vendor execution",
+    "workflow": ".github/workflows/agent00-primary-static.yml",
+    "script": "tools/verify_agent00_adc_tables.py",
+    "result": "not yet observed"
+  },
+  "limits": [
+    "Legacy 60-byte stride does not establish complete record layout or total allocation; 04.x 28-byte stride separately established.",
+    "Table prefix equality and strict order do not establish sensor transfer accuracy, physical mapping, or safe temperature limits.",
+    "Curve fitting constructor strongly matched by public configuration layout; body and actual eFuse values not traced. No production settings adopted.",
+    "No runtime CPU, physical P0 closure, firmware implementation or hardware operation."
+  ]
+}

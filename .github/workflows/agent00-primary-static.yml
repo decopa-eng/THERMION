@@ -1,0 +1,45 @@
+name: Agent 00 primary static research (free standard runner)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent00-primary-static.yml'
+      - 'tools/verify_agent00_adc_tables.py'
+      - 'research/adc-calibration-cross-version-evidence.json'
+permissions:
+  contents: read
+jobs:
+  primary-static:
+    if: github.event.repository.private == false && github.repository == 'decopa-eng/THERMION'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Download pinned public inputs and verify as data
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$(mktemp -d)"
+          trap 'rm -rf "$root"' EXIT
+          python3 - "$root" <<'PY'
+          import hashlib, json, sys, urllib.request
+          from pathlib import Path
+          m = json.loads(Path("research/manifest.json").read_text())
+          assert m["source_repository"] == "bigtreetech/Panda_Breath"
+          assert m["source_commit"] == "2b9596864c24d57048f6ae2f8554dceb617c3241"
+          expected = {f"Firmware/{v}/panda_breath_v{v}.bin" for v in ("1.0.1","1.0.2","1.0.3","1.0.4","1.0.5")}
+          expected.add("Firmware/04.00.00.02/panda_breath_04.00.00.02.bin")
+          assert len(m["images"]) == 6 and {x["path"] for x in m["images"]} == expected
+          for row in m["images"]:
+              path = Path(sys.argv[1]) / row["path"]
+              path.parent.mkdir(parents=True, exist_ok=True)
+              url = "https://raw.githubusercontent.com/bigtreetech/Panda_Breath/2b9596864c24d57048f6ae2f8554dceb617c3241/" + row["path"]
+              with urllib.request.urlopen(url, timeout=30) as response:
+                  data = response.read(row["size"] + 1)
+              assert len(data) == row["size"] and hashlib.sha256(data).hexdigest() == row["sha256"]
+              path.write_bytes(data)
+          PY
+          python3 tools/verify_agent00_adc_tables.py "$root"

@@ -133,3 +133,6 @@ Six primary images one exact SYSTIMER base LUI each. 04.x selected 52-bit snapsh
 
 ## Stage 54 — Ajan 00
 04.x selected ADC read lock/critical/release, indirect calibration dispatch; 2 x 28-byte filter records with five samples each, 100-entry bounded lookup, selected both-channel normal path 11 read/10 calibration/10 filter calls; final raw classification distinct from rolling mean. Derived floating helper count not CPU timing. Legacy selected call edges corroborated but filter body not retraced. Actual per-channel success age, calibration internals, physical validity and P0 OPEN. See research/adc-filter-workload.md and JSON. Status-only chat; no implementation or P0 closure.
+
+## Stage 55 — Ajan 00
+Six primary tables finite/descending and exact common-prefix words; 1.0.4 rolling mean body now traced (selected stride 60 vs 04.x 28), selected 04.x channel configuration 12-bit/attenuation enum3, curve fitting constructor candidate with two gates. Owner authorizes free standard hosted runners; read-only primary table verifier prepared, execution status separate. Physical P0, runtime performance and calibration internals OPEN. See research/adc-calibration-cross-version.md and JSON. Status-only chat.
