@@ -30,3 +30,5 @@ Record allocator provider, poison and task-tracking flags, exact capability mask
 Stage 111 [run 51577335720](https://github.com/decopa-eng/THERMION/actions/runs/51577335720), job 159410503037, exact head d292d8d2a0973e0ba2377cbd6f59954a8a7f1a08 SUCCESS: 24+720=744 schedules, 2232 policy evaluations, tracked separately. [Receipt](agent00-stage111-ci-result.json). Primary suite 7489 unchanged. Stage 112 128 abstract combinations executed connector-side; [host replay](../tools/verify_agent00_heap_diagnostic_accounting.py) pending. No OEM execution, product implementation, physical P0 closure or deployment. Independent Clean-Room Firmware mandatory.
 
 **Stage 112 CI closure:** run 51578329593 SUCCESS, 128/128 abstract cases. [Receipt](agent00-stage112-ci-result.json). [Stage 113](heap-monitor-lifetime.md) investigates separate monitoring lifetime and region identity.
+
+**Stage 113 CI closure:** run 51579175131 SUCCESS, 48/48 abstract region identity cases. [Receipt](agent00-stage113-ci-result.json). [Stage114](heap-aggregate-accounting.md) further examines largest-free normalization.

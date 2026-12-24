@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "stage": 113,
+  "agent": "00",
+  "run_id": 51579175131,
+  "job_id": 159416641331,
+  "verified_commit": "100efb8dcc7eb4890640473cd66fb957c47f142e",
+  "conclusion": "success",
+  "abstract_cases": 48,
+  "scope": "Synthetic region identity model; separate from primary suite."
+}

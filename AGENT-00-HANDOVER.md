@@ -412,3 +412,8 @@ Stage 112 CI closure: run 51578329593/job 159413810845 SUCCESS, 128 abstract cas
 
 ## Stage 113 — Ajan 00
 Pinned SDK local minimum monitor allocation, repeated-start documentation discrepancy, stop lifecycle and region-head insertion identity concern THM-A00-FIND-113-01. 48 abstract cases executed connector-side; no actual SDK defect, measured heap or patch. Host replay pending. See research/heap-monitor-lifetime.md. Primary 7489 unchanged; no P0 closure.
+
+Stage 113 CI closure: run 51579175131/job 159416641331 SUCCESS, 48/48 identity cases. See research/agent00-stage113-ci-result.json.
+
+## Stage 114 — Ajan 00
+Multi-region heap metric recurrence refined; THM-A00-FIND-114-01 for repeated owner deduction on largest-free aggregation. Synthetic combinations 726 connector-side, host replay pending. Summed free/minimum deductions remain semantic comparison, not proven bug. See research/heap-aggregate-accounting.md. Primary suite 7489 unchanged; no P0 closure.
