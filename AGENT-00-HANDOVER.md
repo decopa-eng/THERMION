@@ -40,3 +40,6 @@ Five MQTT events and six event-field offsets matched pinned ESP-MQTT SDK; 424-by
 
 ## Stage 23 — Ajan 00
 Direct sensor status stores and control consumers in 1.0.4/04.x; state-dependent 04.x channel publication; local acquisition-loop timestamp reader and nominal 2-second readiness checks resolved. Not continuous thermal cutoff proof; per-channel success age and second timestamp writer remain open. MQTT expiry remains separate and unresolved. See research/sensor-status-freshness.md and JSON. No physical P0 closure. Status-only chat.
+
+## Stage 24 — Ajan 00
+Confirmed routing-associated state values 1/2 feed deferred ntc_bit persistence in 1.0.4 and 04.x; 1.0.4 selected read-back. Second app-loop timestamp writer 0x4200921a linked to readiness, and selected device_not_safe outcome corroborated. Distinguish configuration from fault latch; 04.x restore, write failure handling, continuous interlock and network freshness remain open. See research/thermal-state-persistence.md and JSON. No P0 closure; status-only chat.
