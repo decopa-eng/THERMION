@@ -7,7 +7,7 @@ class FlashPlanTests(unittest.TestCase):
   with self.assertRaises(ValueError): parse_address("0x1001")
  def test_overlap(self):
   with tempfile.TemporaryDirectory() as d:
-   a=Path(d)/"a.bin"; b=Path(d)/"b.bin"; a.write_bytes(b"A"*4096); b.write_bytes(b"B"*4096)
+   a=Path(d)/"a.bin"; b=Path(d)/"b.bin"; a.write_bytes(b"A"*8192); b.write_bytes(b"B"*4096)
    with self.assertRaises(ValueError): make_plan([(str(a),"0x1000"),(str(b),"0x2000")])
  def test_valid_plan(self):
   with tempfile.TemporaryDirectory() as d:
