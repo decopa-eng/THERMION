@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "stage": "THM-A02-R015",
+  "baseline": "8cebaa50b9bdf1747eed9f370f3531777fa834b0",
+  "sources": [
+    {
+      "path": "research/task-resource-inventory-evidence.json",
+      "blob": "6b52c1d6ffbfddbafc2a6fdeb35ef3246be98704"
+    },
+    {
+      "path": "research/agent02/dragon-family-02-evidence.json",
+      "blob": "5da5210d54c2f68700e9c0a79dd341a77ee656c1"
+    }
+  ],
+  "images": [
+    {
+      "version": "1.0.1",
+      "bytes": 1123136,
+      "flash": 1056152,
+      "internal_file_backed": 66860,
+      "other": 4,
+      "overhead": 120,
+      "accounting_ok": true
+    },
+    {
+      "version": "1.0.2",
+      "bytes": 1122560,
+      "flash": 1055576,
+      "internal_file_backed": 66860,
+      "other": 4,
+      "overhead": 120,
+      "accounting_ok": true
+    },
+    {
+      "version": "1.0.3",
+      "bytes": 1318176,
+      "flash": 1251120,
+      "internal_file_backed": 66936,
+      "other": 4,
+      "overhead": 116,
+      "accounting_ok": true
+    },
+    {
+      "version": "1.0.4",
+      "bytes": 1347680,
+      "flash": 1280596,
+      "internal_file_backed": 66960,
+      "other": 4,
+      "overhead": 120,
+      "accounting_ok": true
+    },
+    {
+      "version": "1.0.5",
+      "bytes": 1176464,
+      "flash": 1109380,
+      "internal_file_backed": 66960,
+      "other": 4,
+      "overhead": 120,
+      "accounting_ok": true
+    },
+    {
+      "version": "04.00.00.02",
+      "bytes": 1233184,
+      "flash": 1153300,
+      "internal_file_backed": 79772,
+      "other": 4,
+      "overhead": 108,
+      "accounting_ok": true
+    }
+  ],
+  "tasks": [
+    {
+      "version": "1.0.4",
+      "sites": 22,
+      "known": 14,
+      "unknown": 8,
+      "known_site_sum": 47616,
+      "accounting_ok": true
+    },
+    {
+      "version": "04.00.00.02",
+      "sites": 22,
+      "known": 16,
+      "unknown": 6,
+      "known_site_sum": 58880,
+      "accounting_ok": true
+    }
+  ],
+  "common_named_sites": [
+    {
+      "name": "esp_timer",
+      "legacy": 4096,
+      "newer": 4096,
+      "delta": 0,
+      "priority_legacy": 22,
+      "priority_newer": 22
+    },
+    {
+      "name": "dns_server",
+      "legacy": 1536,
+      "newer": 3072,
+      "delta": 1536,
+      "priority_legacy": 4,
+      "priority_newer": 4
+    },
+    {
+      "name": "temp_task",
+      "legacy": 8192,
+      "newer": 3072,
+      "delta": -5120,
+      "priority_legacy": 9,
+      "priority_newer": 9
+    },
+    {
+      "name": "button_task",
+      "legacy": 4096,
+      "newer": 2048,
+      "delta": -2048,
+      "priority_legacy": 9,
+      "priority_newer": 9
+    },
+    {
+      "name": "nvs",
+      "legacy": 2048,
+      "newer": 2048,
+      "delta": 0,
+      "priority_legacy": 24,
+      "priority_newer": 1
+    },
+    {
+      "name": "bambu_mqtt",
+      "legacy": 2560,
+      "newer": 2560,
+      "delta": 0,
+      "priority_legacy": 9,
+      "priority_newer": 9
+    },
+    {
+      "name": "bambu_udp",
+      "legacy": 2560,
+      "newer": 3072,
+      "delta": 512,
+      "priority_legacy": 5,
+      "priority_newer": 5
+    },
+    {
+      "name": "mdns",
+      "legacy": 4096,
+      "newer": 4096,
+      "delta": 0,
+      "priority_legacy": 1,
+      "priority_newer": 1
+    },
+    {
+      "name": "main",
+      "legacy": 4096,
+      "newer": 4096,
+      "delta": 0,
+      "priority_legacy": 1,
+      "priority_newer": 1
+    }
+  ],
+  "upstream_release_sizes": [
+    {
+      "version": "v1.1.20",
+      "bytes": 1168768,
+      "partition": 1966080,
+      "remaining": 797312,
+      "accounting_ok": true
+    },
+    {
+      "version": "v1.1.21",
+      "bytes": 1170512,
+      "partition": 1966080,
+      "remaining": 795568,
+      "accounting_ok": true
+    },
+    {
+      "version": "v1.1.22",
+      "bytes": 1181056,
+      "partition": 1966080,
+      "remaining": 785024,
+      "accounting_ok": true
+    }
+  ],
+  "deltas": {
+    "known_site_sum": 11264,
+    "known_site_sum_pct": 23.655913978494624,
+    "file": -114496,
+    "file_backed_internal": 12812,
+    "flash": -127296
+  },
+  "result": "PASS",
+  "scope": "Arithmetic cross-audit of prior evidence only, no fresh BIN decode, concurrent task allocation, comparative feature-equivalent firmware or measured RAM/CPU/power claim"
+}
