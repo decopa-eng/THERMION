@@ -13,15 +13,13 @@
   "producer": {
     "entry": "0x4200a3ce",
     "input_register": "a0/x10",
-    "input_threshold": 112,
-    "threshold_compare": "0x4200a3ce: sltiu x15,x10,112",
     "skip_notification_branch": "0x4200a3d2",
     "notification_byte": {
       "address": "0x3fc9dd40",
       "width": "byte",
       "value": 1,
       "store": "0x4200a3de",
-      "condition": "input < 112"
+      "condition": "(input & 0x70) != 0; flags 16, 32, 64"
     },
     "pending_word": {
       "address": "0x3fc9dd44",
@@ -157,7 +155,20 @@
       "256": 2,
       "1024": 1
     },
-    "other_call_mechanisms_not_excluded": true
+    "other_call_mechanisms_not_excluded": true,
+    "notification_mask": "0x70",
+    "notification_condition": "(a0 & 0x70) != 0",
+    "direct_jal_values_notify_dd40": [
+      16,
+      64
+    ],
+    "direct_jal_values_no_dd40": [
+      2,
+      8,
+      128,
+      256,
+      1024
+    ]
   },
   "worker": {
     "entry": "0x4200a64a",
