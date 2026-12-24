@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "stage": 133,
+  "agent": "00",
+  "status": "STATIC_GATE_FOUND",
+  "firmware": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "path": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+    "version": "04.00.00.02",
+    "sha256": "a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207"
+  },
+  "token": {
+    "value": "previous_result_puback",
+    "file_offset": "0x501c",
+    "address": "0x3c0f501c",
+    "references": [
+      {
+        "pc": "0x42012db0",
+        "operation": "lui x10,0x3c0f5000"
+      },
+      {
+        "pc": "0x42012db4",
+        "operation": "addi x10,x10,28"
+      },
+      {
+        "pc": "0x42012db8",
+        "operation": "c.j 0x42012b28"
+      }
+    ]
+  },
+  "gate": {
+    "flag_address": "0x3fc9de2e",
+    "effective_address": "0x3fc9e000 - 466",
+    "load": {
+      "pc": "0x42012d92",
+      "operation": "lbu x15,-466(x19)"
+    },
+    "branch": {
+      "pc": "0x42012d9a",
+      "operation": "c.bnez x15,0x42012db0"
+    },
+    "nonzero_result": "routes previous_result_puback token to common OTA error/admission routine"
+  },
+  "writes": [
+    {
+      "pc": "0x4200fee6",
+      "operation": "sb x0,-466(x15)",
+      "effect": "clear"
+    },
+    {
+      "pc": "0x4200ff6e",
+      "operation": "sb x0,-466(x15)",
+      "effect": "clear"
+    },
+    {
+      "pc": "0x42011afe",
+      "operation": "sb x19,-466(x9)",
+      "effect": "write input boolean/value",
+      "input": {
+        "pc": "0x42011a7a",
+        "operation": "c.mv x19,x10"
+      }
+    },
+    {
+      "pc": "0x42011bba",
+      "operation": "sb x0,-466(x9)",
+      "effect": "clear"
+    },
+    {
+      "pc": "0x42011be2",
+      "operation": "sb x0,-466(x9)",
+      "effect": "clear"
+    },
+    {
+      "pc": "0x42011c38",
+      "operation": "sb x0,-466(x9)",
+      "effect": "clear"
+    },
+    {
+      "pc": "0x42012126",
+      "operation": "sb x15,-466(x19)",
+      "effect": "set 1",
+      "input": {
+        "pc": "0x42012124",
+        "operation": "c.li x15,1"
+      }
+    }
+  ],
+  "interpretation": {
+    "confidence": "strong naming/control-flow correlation; lifecycle source unresolved",
+    "supported": "nonzero global flag selects previous_result_puback rejection reason in OTA admission path",
+    "not_proven": [
+      "flag is set by MQTT_EVENT_PUBLISHED callback",
+      "flag is cleared only by actual MQTT PUBACK",
+      "message-ID correlation",
+      "broker receipt or server acknowledgement",
+      "cloud vs Bambu client identity",
+      "live hardware behavior"
+    ]
+  },
+  "ci": {
+    "workflow": ".github/workflows/agent00-stage133-puback-guard.yml",
+    "verifier": "tools/verify_agent00_puback_guard.py",
+    "result": "pending"
+  }
+}
