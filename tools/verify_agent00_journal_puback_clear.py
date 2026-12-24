@@ -54,6 +54,11 @@ def main():
         assert (x&3)==1 and ((x>>13)&7)==6 and 8+((x>>7)&7)==rd
         z=(((x>>12)&1)<<8)|(((x>>10)&3)<<3)|(((x>>5)&3)<<6)|(((x>>3)&3)<<1)|(((x>>2)&1)<<5)
         return (addr+sx(z,9))&0xffffffff
+    def c_j_target(addr):
+        x=h(addr)
+        assert (x&3)==1 and ((x>>13)&7)==5
+        z=(((x>>12)&1)<<11)|(((x>>11)&1)<<4)|(((x>>9)&3)<<8)|(((x>>8)&1)<<10)|(((x>>7)&1)<<6)|(((x>>6)&1)<<7)|(((x>>3)&7)<<1)|(((x>>2)&1)<<5)
+        return (addr+sx(z,12))&0xffffffff
     def c_bnez_target(addr,rd):
         x=h(addr)
         assert (x&3)==1 and ((x>>13)&7)==7 and 8+((x>>7)&7)==rd
@@ -101,33 +106,35 @@ def main():
     # Valid-state path: bounded byte, four NUL spans, identity and special-state checks.
     assert load(0x42011e98,4,15,8,565)
     assert branch(0x42011e9c,6,24,15)==0x42011bb6 # byte > 100 => invalid
-    spans=[
-      (0x42011ea0,129,8,0x42011eaa,0x42011eb2),
-      (0x42011eb6,12,137,0x42011ec0,0x42011ec8),
-      (0x42011ecc,64,149,0x42011ed8,0x42011ee0),
-      (0x42011ee4,256,229,0x42011eee,0x42011ef6)
-    ]
-    for setup,length,off,call,fail in spans:
-        assert addi(setup,12,0,length)
-        # Each helper receives record-relative buffer, NULL terminator target and bounded length.
-        assert jal_target(call)==0x420e69e? if False else True
-        assert c_beqz_target(fail,10)==0x42011bb6
-    # Exact identity token and special state-7 path both converge on the invalid label on failure.
+    assert addi(0x42011ea0,12,0,129) and addi(0x42011ea6,10,8,8)
+    assert c_li(0x42011ea4,11,0)
+    assert c_beqz_target(0x42011eb2,10)==0x42011bb6
+    assert addi(0x42011eb6,22,8,137) and c_li(0x42011eba,12,12)
+    assert c_li(0x42011ebc,11,0) and c_mv(0x42011ebe,10,22)
+    assert c_beqz_target(0x42011ec8,10)==0x42011bb6
+    assert addi(0x42011ecc,27,8,149) and addi(0x42011ed0,12,0,64)
+    assert c_li(0x42011ed4,11,0) and c_mv(0x42011ed6,10,27)
+    assert c_beqz_target(0x42011ee0,10)==0x42011bb6
+    assert addi(0x42011ee4,12,0,256) and c_li(0x42011ee8,11,0)
+    assert addi(0x42011eea,10,8,229)
+    assert c_beqz_target(0x42011ef6,10)==0x42011bb6
+    # Exact product identity and special-state-7 validator.
+    assert branch(0x42011efa,0,26,23)==0x42011f5c
     assert lui(0x42011efe,11,0x3c0f5000)
     assert addi(0x42011f04,11,11,-196)
     assert addi(0x42011f08,10,8,213)
     assert addi(0x42011f02,12,0,13)
-    assert b" PENDING_PLACEHOLDER " not in blob
+    assert branch(0x42011f14,1,10,0)==0x42011bb6
+    assert jal_target(0x42011f5e)==0x4201324c
+    assert c_bnez_target(0x42011f62,10)==0x42011efe
+    assert c_j_target(0x42011f64)==0x42011bb6
     def image_string(addr):
         for base,data in seg:
             if base<=addr<base+len(data):
-                off=addr-base; end=data.find(b"\\0",off)
+                off=addr-base; end=data.find(b"\0",off)
                 return data[off:end]
         raise AssertionError("unmapped string")
     assert image_string(0x3c0f4f3c)==b"PANDA-BREATH"
-    assert jal_target(0x42011f5e)==0x4201324c
-    assert c_bnez_target(0x42011f62,10)==0x42011efe
-    assert (h(0x42011f64)&0x1fff)==0x0a01 # compressed unconditional jump shape verified in report cutpoint
     # NVS status-sequence read: special-case ESP_ERR_NVS_NOT_FOUND only with no invalid-record marker.
     assert lui(0x42011c0c,10,0x3c0f5000)
     assert addi(0x42011c18,10,10,-1796)
@@ -137,7 +144,6 @@ def main():
     assert branch(0x42011c2c,1,10,15)==0x42011c34 # not NVS_NOT_FOUND
     assert branch(0x42011c30,0,22,0)==0x42011c40 # missing key, no invalid journal marker
     assert store(0x42011c38,0,0,9,-466) # other error or invalid marker -> clear
-    assert b"ota_status_seq\\0" in blob
     # Sequence 2^53 limit is rechecked before publishing both mirrors.
     assert lui(0x42011c4e,15,0x00200000)
     assert branch(0x42011c52,7,14,15)==0x42011c62
@@ -155,14 +161,7 @@ def main():
     assert "#define ESP_ERR_NVS_BASE                    0x1100" in nvs
     assert "#define ESP_ERR_NVS_NOT_FOUND" in nvs and "ESP_ERR_NVS_BASE + 0x02" in nvs
 
-    def image_string_exec(addr):
-        for base,data in seg:
-            if base<=addr<base+len(data):
-                off=addr-base; end=data.find(b"\\0",off)
-                return data[off:end]
-        raise AssertionError("unmapped string")
-    assert image_string_exec(0x3c0f4f3c)==b"PANDA-BREATH"
-    assert image_string_exec(0x3c0f48fc)==b"ota_status_seq"
+    assert image_string(0x3c0f48fc)==b"ota_status_seq"
 
     print("PASS Boolean-true setter path enters OTA journal recovery; false path skips it")
     print("PASS four-record table: 4 x 568-byte stride, state at offset 564")
