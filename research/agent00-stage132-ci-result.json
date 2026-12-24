@@ -2,36 +2,22 @@
   "schema": 1,
   "stage": 132,
   "agent": "00",
-  "status": "PASS_STATIC_ONLY",
-  "workflow": ".github/workflows/agent00-stage132-mqtt-publish.yml",
-  "verifier": "tools/verify_agent00_ota_mqtt_publish.py",
-  "github_actions": {
-    "run_id": 51621981483,
-    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51621981483",
-    "commit": "ef730e6b067c5449c854647d26f11244cca00bdd",
-    "conclusion": "success",
-    "runner": "ubuntu-24.04",
-    "scope": "public standard GitHub-hosted runner"
-  },
+  "run_id": 51621981483,
+  "job_id": 159559825603,
+  "checker_commit": "ef730e6b067c5449c854647d26f11244cca00bdd",
+  "conclusion": "success",
   "checks": {
-    "outbound_record_metadata": "3/3",
-    "worker_context_client_handle_up_ack_route": "4/4",
-    "publish_call_abi": "6/6",
-    "callee_argument_preservation_and_strlen_path": "6/6",
-    "publish_enqueue_store_flag_and_internal_packet_helper": "3/3",
-    "esp32c3_rom_strlen_memmove_bindings": "2/2",
-    "pinned_esp_mqtt_source_contracts": "7/7",
-    "total": "31/31 grouped static checks"
+    "queue_record_metadata": "3/3",
+    "client_and_up_ack_route": "4/4",
+    "publish_abi_qos1_retain0": "6/6",
+    "callee_and_strlen_path": "6/6",
+    "publish_vs_enqueue": "3/3",
+    "rom_strlen_memmove": "2/2",
+    "pinned_esp_mqtt_contract": "7/7"
   },
-  "pinned_inputs": {
-    "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
-    "esp_idf_commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
-    "esp_mqtt_commit": "cac1552e62b0474c162547b7cce345d7cd1aecfe"
-  },
-  "limits": [
-    "Static analysis only; no device or physical test.",
-    "No packet capture or proof of broker acceptance/PUBACK receipt/server processing.",
-    "Client profile (cloud vs Bambu) remains unidentified.",
-    "No firmware resource savings measured; no physical safety gate closed."
-  ]
+  "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "firmware_sha256": "a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207",
+  "idf_reference_commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+  "mqtt_submodule_commit": "cac1552e62b0474c162547b7cce345d7cd1aecfe",
+  "scope": "Static firmware data-flow and pinned public source comparison only; no packet capture or broker/server runtime."
 }

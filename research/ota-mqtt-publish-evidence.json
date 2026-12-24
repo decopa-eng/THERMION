@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "stage": 132,
+  "firmware": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "image": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+    "sha256": "a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207"
+  },
+  "sdk": {
+    "repository": "espressif/esp-idf",
+    "commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+    "vendor_reported": "5.3.3-dirty"
+  },
+  "mqtt": {
+    "repository": "espressif/esp-mqtt",
+    "commit": "cac1552e62b0474c162547b7cce345d7cd1aecfe"
+  },
+  "route": {
+    "worker_context": "0x3fc96000+736",
+    "client_handle_load": "0x4200db86",
+    "queue_record": {
+      "length_u16": "offset 816, includes NUL",
+      "channel_u8": "offset 818",
+      "aux_u32": "offset 820"
+    },
+    "channel_index": 3,
+    "topic_slot": "0x3fc96000+1453",
+    "topic": "device/<serial>/up/ack"
+  },
+  "publish": {
+    "callsite": "0x4200db9a",
+    "callee": "0x42016f24",
+    "args": {
+      "a0": "client handle",
+      "a1": "up/ack topic",
+      "a2": "payload buffer 0x3fc96610",
+      "a3": "queued length minus one (NUL excluded)",
+      "a4": "QoS 1",
+      "a5": "retain false"
+    },
+    "callee_registers": {
+      "s0": "client",
+      "s2": "topic",
+      "s3": "payload",
+      "s1": "length",
+      "s4": "QoS",
+      "s5": "retain"
+    },
+    "strlen_fallback": "0x42016f56/0x42016f5a -> ROM 0x40000374",
+    "publish_helper": "0x42016fc2 -> 0x420156c6",
+    "store_flag": "a6=0 at 0x42016fb6",
+    "packet_builder": "0x420156f6 -> 0x420175da",
+    "queue_compaction": "0x4200dc16/0x4200dc1a -> ROM memmove 0x4000035c"
+  },
+  "source_match": {
+    "api": "esp_mqtt_client_publish(client, topic, data, len, qos, retain)",
+    "basis": "six-argument ABI plus null guard, strlen fallback, publish packet/outbox path and immediate-write behavior match pinned public source; no binary symbol table supplied"
+  },
+  "limits": [
+    "No network packet capture or target runtime.",
+    "Broker acceptance and PUBACK arrival are not proven.",
+    "Server-side processing is not proven.",
+    "Exact client instance mapping, broker endpoint, TLS/session, QoS retry configuration and outbox limit remain open.",
+    "Vendor 5.3.3-dirty exact source equivalence remains unproven."
+  ]
+}
