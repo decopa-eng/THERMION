@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "stage": "THM-A02-R026",
+  "run": 51488389919,
+  "job": 159117785055,
+  "conclusion": "success",
+  "log_lines": 1445,
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "config": "CONFIG_LIBC_PICOLIBC=y",
+  "effective_probe_std": "gnu++23",
+  "versions": {
+    "cjson": "1.7.19~2",
+    "esp_websocket_client": "1.9.0",
+    "mdns": "1.16.0"
+  },
+  "registry_hashes": {
+    "cjson": "e788323270d90738662d66fffa910bfe1fba019bba087f01557e70c40485b469",
+    "esp_websocket_client": "5a1afd42ebf82269a50245fcc163c69e1b71b3c9d920836d8ddcc47cbadac398",
+    "mdns": "b45092fd24df8389889e42e2c23aa9490bd4edf763cf912f3db8a4047733da4d"
+  },
+  "archive_size_sums": {
+    "cjson": {
+      "text": 14171,
+      "data": 12,
+      "bss": 23,
+      "objects": 2
+    },
+    "esp_websocket_client": {
+      "text": 12472,
+      "data": 0,
+      "bss": 0,
+      "objects": 1
+    },
+    "mdns": {
+      "text": 88869,
+      "data": 48,
+      "bss": 4150,
+      "objects": 14
+    }
+  },
+  "probe": {
+    "text": 6,
+    "data": 0,
+    "bss": 0,
+    "format": "ELF32 ET_REL RISC-V"
+  },
+  "scope": "Actual component archive compilation. Not final linked size, full application, runtime, security certification or product dependency admission."
+}
