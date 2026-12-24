@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/esp_wifi/Kconfig",
+      "blob_sha": "c8803d747f5f3c51242ad2145b843585b0928ce2"
+    },
+    {
+      "path": "components/esp_wifi/include/esp_wifi.h",
+      "blob_sha": "d37c9da0e6e1c111f3b564fb677e27defbeea7a7"
+    },
+    {
+      "path": "docs/en/api-guides/performance/size.rst",
+      "blob_sha": "88156f6cbda98a8934279ad167eeed8ecb778098"
+    },
+    {
+      "path": "docs/en/api-guides/wifi-security.rst",
+      "blob_sha": "32c7742ae8a42487d04925966933ec2d98c808b8"
+    }
+  ],
+  "defaults": {
+    "ESP_WIFI_SOFTAP_SUPPORT": true,
+    "ESP_WIFI_SOFTAP_SAE_SUPPORT": true,
+    "ESP_WIFI_ENABLE_WPA3_OWE_SOFTAP": true,
+    "ESP_WIFI_ENABLE_WPA3_SAE": true,
+    "ESP_WIFI_ENABLE_SAE_H2E": true,
+    "ESP_WIFI_ENABLE_SAE_PK": true,
+    "ESP_WIFI_WPA3_COMPATIBLE_SUPPORT": true,
+    "ESP_WIFI_ENABLE_WPA3_OWE_STA": true,
+    "ESP_WIFI_ENTERPRISE_SUPPORT": true,
+    "ESP_WIFI_MBEDTLS_CRYPTO": true,
+    "ESP_WIFI_GCMP_SUPPORT": false,
+    "ESP_WIFI_GMAC_SUPPORT": true,
+    "ESP_WIFI_11R_SUPPORT": false,
+    "ESP_WIFI_WPS_SOFTAP_REGISTRAR": false,
+    "ESP_WIFI_PASN_SUPPORT": false
+  },
+  "dependency_edges": {
+    "ESP_WIFI_ENABLE_WPA3_SAE": [
+      "ESP_WIFI_MBEDTLS_CRYPTO"
+    ],
+    "ESP_WIFI_ENABLE_WPA3_OWE_STA": [
+      "ESP_WIFI_MBEDTLS_CRYPTO"
+    ],
+    "ESP_WIFI_ENABLE_WPA3_OWE_SOFTAP": [
+      "ESP_WIFI_MBEDTLS_CRYPTO",
+      "ESP_WIFI_SOFTAP_SUPPORT"
+    ],
+    "ESP_WIFI_SOFTAP_SAE_SUPPORT": [
+      "ESP_WIFI_ENABLE_WPA3_SAE",
+      "ESP_WIFI_SOFTAP_SUPPORT"
+    ],
+    "ESP_WIFI_ENABLE_SAE_H2E": [
+      "ESP_WIFI_ENABLE_WPA3_SAE"
+    ],
+    "ESP_WIFI_ENABLE_SAE_PK": [
+      "ESP_WIFI_ENABLE_SAE_H2E"
+    ],
+    "ESP_WIFI_WPA3_COMPATIBLE_SUPPORT": [
+      "ESP_WIFI_ENABLE_SAE_H2E"
+    ]
+  },
+  "size_guide_candidates": [
+    "ESP_WIFI_ENABLE_WPA3_SAE",
+    "ESP_WIFI_SOFTAP_SUPPORT",
+    "ESP_WIFI_ENTERPRISE_SUPPORT",
+    "ESP_WIFI_ENABLE_SAE_H2E"
+  ],
+  "task_stack_formula": {
+    "WPA3_SAE_or_OWE_STA": 6144,
+    "otherwise": 3072,
+    "plus_512_if_newlib_nano_disabled": true
+  },
+  "limits": [
+    "No THERMION source callsite audit in this pass.",
+    "No per-feature ELF/map binary delta measured.",
+    "No security feature removed.",
+    "No task stack reduction claimed."
+  ]
+}
