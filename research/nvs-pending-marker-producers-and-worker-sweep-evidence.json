@@ -188,7 +188,8 @@
         "update": {
           "pc": "0x4200a690",
           "kind": "C.ANDI",
-          "imm": -2
+          "operation": "state &= ~mask",
+          "immediate": -2
         },
         "store": "0x4200a69e",
         "writes": [
@@ -198,7 +199,20 @@
         "writer_calls": [
           "0x4200a6a2",
           "0x4200a6b0"
-        ]
+        ],
+        "test": {
+          "pc": "0x4200a68a",
+          "operation": "ANDI",
+          "registers": [
+            "x14",
+            "x15"
+          ],
+          "mask": 1,
+          "skip_branch": "0x4200a68e",
+          "zero_target": "0x4200a6b4",
+          "meaning": "skip when (state & mask) == 0"
+        },
+        "meaning": "process when (state & mask) != 0; clear this bit after handling"
       },
       {
         "n": 2,
@@ -208,7 +222,8 @@
         "update": {
           "pc": "0x4200a6be",
           "kind": "C.ANDI",
-          "imm": -3
+          "operation": "state &= ~mask",
+          "immediate": -3
         },
         "store": "0x4200a6cc",
         "writes": [
@@ -216,7 +231,20 @@
         ],
         "writer_calls": [
           "0x4200a6d0"
-        ]
+        ],
+        "test": {
+          "pc": "0x4200a6b8",
+          "operation": "ANDI",
+          "registers": [
+            "x14",
+            "x15"
+          ],
+          "mask": 2,
+          "skip_branch": "0x4200a6bc",
+          "zero_target": "0x4200a6d4",
+          "meaning": "skip when (state & mask) == 0"
+        },
+        "meaning": "process when (state & mask) != 0; clear this bit after handling"
       },
       {
         "n": 512,
@@ -225,8 +253,9 @@
         "equal_target": "0x4200a6fa",
         "update": {
           "pc": "0x4200a6e2",
-          "kind": "ADDI",
-          "imm": -513
+          "kind": "ANDI",
+          "operation": "state &= ~mask",
+          "immediate": -513
         },
         "store": "0x4200a6f2",
         "writes": [
@@ -234,7 +263,20 @@
         ],
         "writer_calls": [
           "0x4200a6f6"
-        ]
+        ],
+        "test": {
+          "pc": "0x4200a6d8",
+          "operation": "ANDI",
+          "registers": [
+            "x14",
+            "x15"
+          ],
+          "mask": 512,
+          "skip_branch": "0x4200a6dc",
+          "zero_target": "0x4200a6fa",
+          "meaning": "skip when (state & mask) == 0"
+        },
+        "meaning": "process when (state & mask) != 0; clear this bit after handling"
       },
       {
         "n": 4,
@@ -244,7 +286,8 @@
         "update": {
           "pc": "0x4200a70c",
           "kind": "C.ANDI",
-          "imm": -5
+          "operation": "state &= ~mask",
+          "immediate": -5
         },
         "store": "0x4200a718",
         "writes": [
@@ -252,7 +295,20 @@
         ],
         "writer_calls": [
           "0x4200a71c"
-        ]
+        ],
+        "test": {
+          "pc": "0x4200a6fe",
+          "operation": "ANDI",
+          "registers": [
+            "x14",
+            "x15"
+          ],
+          "mask": 4,
+          "skip_branch": "0x4200a702",
+          "zero_target": "0x4200a720",
+          "meaning": "skip when (state & mask) == 0"
+        },
+        "meaning": "process when (state & mask) != 0; clear this bit after handling"
       },
       {
         "n": 128,
@@ -261,8 +317,9 @@
         "equal_target": "0x4200a74a",
         "update": {
           "pc": "0x4200a732",
-          "kind": "ADDI",
-          "imm": -129
+          "kind": "ANDI",
+          "operation": "state &= ~mask",
+          "immediate": -129
         },
         "store": "0x4200a742",
         "writes": [
@@ -270,7 +327,20 @@
         ],
         "writer_calls": [
           "0x4200a746"
-        ]
+        ],
+        "test": {
+          "pc": "0x4200a724",
+          "operation": "ANDI",
+          "registers": [
+            "x14",
+            "x15"
+          ],
+          "mask": 128,
+          "skip_branch": "0x4200a728",
+          "zero_target": "0x4200a74a",
+          "meaning": "skip when (state & mask) == 0"
+        },
+        "meaning": "process when (state & mask) != 0; clear this bit after handling"
       },
       {
         "n": 8,
@@ -280,14 +350,28 @@
         "update": {
           "pc": "0x4200a754",
           "kind": "C.ANDI",
-          "imm": -9
+          "operation": "state &= ~mask",
+          "immediate": -9
         },
         "store": "0x4200a756",
         "writes": [
           "panda_breath:36"
         ],
         "helper": "0x4200a266",
-        "writer_call": "0x4200a292"
+        "writer_call": "0x4200a292",
+        "test": {
+          "pc": "0x4200a74e",
+          "operation": "ANDI",
+          "registers": [
+            "x14",
+            "x15"
+          ],
+          "mask": 8,
+          "skip_branch": "0x4200a752",
+          "zero_target": "0x4200a75e",
+          "meaning": "skip when (state & mask) == 0"
+        },
+        "meaning": "process when (state & mask) != 0; clear this bit after handling"
       },
       {
         "n": 1024,
@@ -296,8 +380,9 @@
         "equal_target": "0x4200a788",
         "update": {
           "pc": "0x4200a770",
-          "kind": "ADDI",
-          "imm": -1025
+          "kind": "ANDI",
+          "operation": "state &= ~mask",
+          "immediate": -1025
         },
         "store": "0x4200a780",
         "writes": [
@@ -305,7 +390,20 @@
         ],
         "writer_calls": [
           "0x4200a784"
-        ]
+        ],
+        "test": {
+          "pc": "0x4200a762",
+          "operation": "ANDI",
+          "registers": [
+            "x14",
+            "x15"
+          ],
+          "mask": 1024,
+          "skip_branch": "0x4200a766",
+          "zero_target": "0x4200a788",
+          "meaning": "skip when (state & mask) == 0"
+        },
+        "meaning": "process when (state & mask) != 0; clear this bit after handling"
       },
       {
         "n": 256,
@@ -314,8 +412,9 @@
         "equal_target": "0x4200a7b0",
         "update": {
           "pc": "0x4200a79a",
-          "kind": "ADDI",
-          "imm": -257
+          "kind": "ANDI",
+          "operation": "state &= ~mask",
+          "immediate": -257
         },
         "store": "0x4200a7a8",
         "writes": [
@@ -323,7 +422,20 @@
         ],
         "writer_calls": [
           "0x4200a7ac"
-        ]
+        ],
+        "test": {
+          "pc": "0x4200a78c",
+          "operation": "ANDI",
+          "registers": [
+            "x14",
+            "x15"
+          ],
+          "mask": 256,
+          "skip_branch": "0x4200a790",
+          "zero_target": "0x4200a7b0",
+          "meaning": "skip when (state & mask) == 0"
+        },
+        "meaning": "process when (state & mask) != 0; clear this bit after handling"
       },
       {
         "n": 16,
@@ -333,7 +445,8 @@
         "update": {
           "pc": "0x4200a7ba",
           "kind": "C.ANDI",
-          "imm": -17
+          "operation": "state &= ~mask",
+          "immediate": -17
         },
         "store": "0x4200a7bc",
         "writes": [
@@ -341,7 +454,20 @@
         ],
         "writer_calls": [
           "0x4200a7d6"
-        ]
+        ],
+        "test": {
+          "pc": "0x4200a7b4",
+          "operation": "ANDI",
+          "registers": [
+            "x14",
+            "x15"
+          ],
+          "mask": 16,
+          "skip_branch": "0x4200a7b8",
+          "zero_target": "0x4200a7e6",
+          "meaning": "skip when (state & mask) == 0"
+        },
+        "meaning": "process when (state & mask) != 0; clear this bit after handling"
       },
       {
         "n": 32,
@@ -350,8 +476,9 @@
         "equal_target": "0x4200a808",
         "update": {
           "pc": "0x4200a7f0",
-          "kind": "ADDI",
-          "imm": -33
+          "kind": "ANDI",
+          "operation": "state &= ~mask",
+          "immediate": -33
         },
         "store": "0x4200a7f4",
         "followup": {
@@ -359,7 +486,20 @@
           "target": "0x420150e2",
           "wait_value": 2000,
           "wait_target": "0x42007894"
-        }
+        },
+        "test": {
+          "pc": "0x4200a7ea",
+          "operation": "ANDI",
+          "registers": [
+            "x14",
+            "x15"
+          ],
+          "mask": 32,
+          "skip_branch": "0x4200a7ee",
+          "zero_target": "0x4200a808",
+          "meaning": "skip when (state & mask) == 0"
+        },
+        "meaning": "process when (state & mask) != 0; clear this bit after handling"
       },
       {
         "n": 64,
@@ -368,22 +508,41 @@
         "equal_target": "0x4200a67e",
         "update": {
           "pc": "0x4200a814",
-          "kind": "ADDI",
-          "imm": -65
+          "kind": "ANDI",
+          "operation": "state &= ~mask",
+          "immediate": -65
         },
         "store": "0x4200a818",
         "non_equal_followup": {
           "call": "0x4200a81c",
           "target": "0x4200059a"
-        }
+        },
+        "test": {
+          "pc": "0x4200a80c",
+          "operation": "ANDI",
+          "registers": [
+            "x14",
+            "x15"
+          ],
+          "mask": 64,
+          "skip_branch": "0x4200a810",
+          "zero_target": "0x4200a67e",
+          "meaning": "skip when (state & mask) == 0"
+        },
+        "meaning": "process when (state & mask) != 0; clear this bit after handling"
       }
     ],
     "direct_blob_writer_target": "0x4200a1f4",
     "direct_writer_calls": 9,
     "helper_writer_calls": 1,
     "total_blob_writes": 10,
-    "equality_semantics": "state == -N",
-    "standard_bitmask_model_proven": false
+    "standard_bitmask_model_proven": false,
+    "bitmask_semantics": {
+      "producer": "pending_state |= marker",
+      "consumer": "if (pending_state & mask) process; pending_state &= ~mask",
+      "word_address": "0x3fc9dd44",
+      "notification_address": "0x3fc9dd40"
+    }
   },
   "limits": [
     "No live scheduler/task or NVS commit witness.",
