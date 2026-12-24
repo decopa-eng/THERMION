@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "Public issue and PR metadata evidence; no vendor code transfer, device operation, live connectivity or physical validation.",
+  "issues": [
+    {
+      "repo": "prusa3d/Prusa-Firmware-Buddy",
+      "id": 4459,
+      "state": "open",
+      "created": "2025-02-05",
+      "comments_retrieved": 31,
+      "observation": "CORE One chamber status and measured/target temperature exposure requested. Recent comments still describe missing data; not proof for every firmware version.",
+      "qualification": "Public report and selected comments; not independently reproduced."
+    },
+    {
+      "repo": "prusa3d/Prusa-Firmware-Buddy",
+      "id": 5313,
+      "state": "open",
+      "created": "2026-06-01",
+      "comments_retrieved": null,
+      "observation": "CORE One L chamber and filtration fan observation requested; absence must not be interpreted as stopped fan.",
+      "qualification": "Public report and selected comments; not independently reproduced."
+    },
+    {
+      "repo": "prusa3d/Prusa-Firmware-Buddy",
+      "id": 5570,
+      "state": "open",
+      "created": "2026-10-24",
+      "comments_retrieved": 0,
+      "observation": "CORE One+ INDX firmware 8.0.0 reporter describes single active-nozzle-style status without per-tool identity. Consistent with selected status renderer reviewed in stage 04; not a device test.",
+      "qualification": "Public report and selected comments; not independently reproduced."
+    },
+    {
+      "repo": "prusa3d/Prusa-Firmware-Buddy",
+      "id": 5555,
+      "state": "open",
+      "created": "2026-10-19",
+      "comments_retrieved": null,
+      "observation": "Two models on different firmware reportedly lose application connectivity while printing continues. Reachability indicators do not establish fresh printer observations.",
+      "qualification": "Public report and selected comments; not independently reproduced."
+    },
+    {
+      "repo": "prusa3d/Prusa-Firmware-Buddy",
+      "id": 5193,
+      "state": "open",
+      "created": "2026-03-23",
+      "comments_retrieved": null,
+      "observation": "Reported network association with application unavailable. Separate network metadata and application availability.",
+      "qualification": "Public report and selected comments; not independently reproduced."
+    },
+    {
+      "repo": "prusa3d/Prusa-Link",
+      "id": 1044,
+      "state": "closed",
+      "created": "2026-05-21",
+      "comments_retrieved": 1,
+      "observation": "Chamber and filtration telemetry request redirected to Buddy issues in 2026-12-04 comment; closure is routing, not evidence of implementation.",
+      "qualification": "Public report and selected comments; not independently reproduced."
+    },
+    {
+      "repo": "prusa3d/Prusa-Link",
+      "id": 1032,
+      "state": "closed",
+      "created": "2025-10-13",
+      "comments_retrieved": 4,
+      "observation": "Legacy bridge BUSY and delayed telemetry reported with specific firmware combination. 2026-12-10 comment distinguishes changes merged to master from 0.8.1 and prospective release; later release availability not verified.",
+      "qualification": "Public report and selected comments; not independently reproduced."
+    },
+    {
+      "repo": "prusa3d/Prusa-Link",
+      "id": 1024,
+      "state": "closed",
+      "created": "2025-04-29",
+      "comments_retrieved": 4,
+      "observation": "Reporter describes missing temperatures on self-built MK2.5S firmware; local change reported effective in follow-up. Closure does not establish released fix.",
+      "qualification": "Public report and selected comments; not independently reproduced."
+    },
+    {
+      "repo": "prusa3d/Prusa-Link",
+      "id": 1036,
+      "state": "closed",
+      "created": "2025-12-25",
+      "comments_retrieved": 3,
+      "observation": "Legacy accessory recognition discussion; 2026-12-03 comment describes unit coverage and lack of physical MK2.5S accessory test. No hardware compatibility claim.",
+      "qualification": "Public report and selected comments; not independently reproduced."
+    }
+  ],
+  "pull_requests": [
+    {
+      "repo": "prusa3d/Prusa-Firmware-Buddy",
+      "id": 5194,
+      "state": "open",
+      "merged": false,
+      "merged_at": null,
+      "created": "2026-03-23T19:36:35Z",
+      "observation": "Proposed chamber status addition; no merge at observation time. No shipped support inferred."
+    },
+    {
+      "repo": "prusa3d/Prusa-Link",
+      "id": 1009,
+      "state": "closed",
+      "merged": true,
+      "merged_at": "2026-03-06T07:57:24Z",
+      "created": "2024-12-18T09:43:21Z",
+      "observation": "Merged legacy accessory compatibility change; no release membership independently established."
+    },
+    {
+      "repo": "prusa3d/Prusa-Link",
+      "id": 1080,
+      "state": "closed",
+      "merged": true,
+      "merged_at": "2026-12-14T13:46:46Z",
+      "created": "2026-12-10T09:23:41Z",
+      "observation": "Merged bridge status behavior change; release membership not independently established."
+    }
+  ],
+  "limitations": [
+    "Nine issue bodies retrieved; comments fetched for six issues (43 comments returned; selected recent comments examined, not full comment or attachment audit).",
+    "Three pull request metadata records checked; diffs not used as implementation material.",
+    "Open request, closed issue, merged source and published release are separate claims. No minimum firmware compatibility established by issue status.",
+    "Stage 02 write gap remains open; prior blocked operation not retried.",
+    "No additional CI model needed for issue metadata review; previous verified baseline 868/868 retained."
+  ]
+}
