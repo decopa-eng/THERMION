@@ -304,3 +304,5 @@ Stage 88 CI follow-up: free standard runner run 51552509647, job 159327751159, v
 
 ## Stage 89 — Ajan 00
 04.x selected MQTT TLS transport and distinct verification construction; cloud callback structurally matches public certificate bundle attach. Seven selected field transfers, no OEM insecure fallback setting or actual peer validation established. No credentials/trust contents or network tests. Host checker added; CI separate. Physical P0 OPEN.
+
+Stage 89 CI follow-up: free standard runner run 51553884084, job 159332240435, verified commit 3a5aad0d35267a82d3769cc3e35edc98fc135629, completed success. 5 new static groups and prior regressions PASS (6863 counted groups/cases; 448 static, 6409 synthetic/abstract, 6 arithmetic). Next prioritize distinct application authorization and command admission or other open research, not repeat TLS config scans. All physical P0 OPEN.

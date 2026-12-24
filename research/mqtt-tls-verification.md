@@ -17,3 +17,5 @@ The public ESP-TLS [client setup contract](https://github.com/espressif/esp-idf/
 Independent review requirements: explicit peer trust policy, verified identity, protected credentials, no silent verification downgrade, independent authorization for control actions, and distinct current-session and per-field validity. Validate intended trust, wrong peer, expired or invalid certificate, unavailable trust material, callback failure and reconnect with revoked identity on isolated synthetic peers. Do not adopt the vendor's observed trust configuration. No network tests, credentials, actual TLS verification outcome, hardware operation, production code or physical P0 closure. GNU C++23 / ESP-IDF 6.1.1 unchanged.
 
 Host replay checks five selected groups. CI separately recorded.
+
+**CI execution follow-up:** [run 51553884084](https://github.com/decopa-eng/THERMION/actions/runs/51553884084), job 159332240435, exact commit 3a5aad0d35267a82d3769cc3e35edc98fc135629. Success; 5/5 new selected static groups and all 45 prior PASS summary lines verified. [CI result](agent00-stage89-ci-result.json). No actual TLS peer authentication measured.
