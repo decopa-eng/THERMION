@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/esp_netif/lwip/esp_netif_lwip.c",
+      "blob_sha": "e264965ecff7b98ee9ebff3bfe4f4e585f277141"
+    },
+    {
+      "path": "components/esp_netif/include/esp_netif.h",
+      "blob_sha": "b0c3893ead90264173912d65e7fbdb8eb63b6568"
+    },
+    {
+      "path": "components/lwip/Kconfig",
+      "blob_sha": "9500ed266b2e1026a59e9dae1f4e6cacd3ab3809"
+    },
+    {
+      "path": "components/lwip/port/include/lwipopts.h",
+      "blob_sha": "85e7b6037c241da57b7beb98d861919bface0df4"
+    },
+    {
+      "path": "components/esp_system/include/esp_task.h",
+      "blob_sha": "8dbbbf73ab94c1eec96fdebed2806dfff2ec82c1"
+    },
+    {
+      "path": "docs/en/api-guides/lwip.rst",
+      "blob_sha": "22a4d1c0019847de6f7e121937fb396b33163159"
+    }
+  ],
+  "defaults": {
+    "tcpip_recv_mailbox": 32,
+    "tcpip_task_stack_base_bytes": 3072,
+    "tcpip_task_priority": 18,
+    "tcpip_core_locking": false,
+    "extra_task_stack_bytes": {
+      "newlib_nano": 0,
+      "non_nano": 512
+    },
+    "dns_max_servers": 3,
+    "dns_max_host_ip": 1,
+    "dns_mdns_queries": true,
+    "dhcp_offer_check": "simple ARP",
+    "dhcp_arp_probe_duration_seconds": "approximately 1-2",
+    "dhcp_restore_last_ip": false,
+    "dhcp_disable_vendor_class_id": true,
+    "dhcp_options_len_vendor_class_disabled": 69,
+    "dhcp_options_len_vendor_class_enabled": 109,
+    "dns_fallback_server_support": false,
+    "dns_server_storage": "global in default lwIP mode"
+  },
+  "contracts": {
+    "netif_api_ipc": "stack-local API message; synchronous wait for TCP/IP callback completion; direct execution when caller is TCP/IP/core-lock context",
+    "core_locking_off_path": "api_lock_sem serializes; tcpip_send_msg_wait_sem with api_sync_sem",
+    "dhcpc_start": "reset IP info; clear DNS servers except fallback; zero interface IPv4 state; start IP-lost timer; call dhcp_start",
+    "dhcpc_stop": "dhcp_stop; reset IP; disable IP-lost timer; state STOPPED; erase persisted last IP if restore feature enabled",
+    "dns_per_default_netif": "optional CONFIG_ESP_NETIF_SET_DNS_PER_DEFAULT_NETIF stores DNS per netif and applies on default route update",
+    "dhcp_address_validation": [
+      "simple ARP default (two probes, approx 1-2 s)",
+      "RFC5227 ACD (several seconds; AP own-MAC echo may cause DECLINE loops)",
+      "no check (fastest; no duplicate validation)"
+    ]
+  },
+  "limits": [
+    "No THERMION netif topology or DNS callsite audit completed.",
+    "No generated sdkconfig or actual TCPIP task high-water/IPC wait measurements.",
+    "MAX_TCP_NUMBER remains a symbolic term in OOSEQ Kconfig guidance; numeric binding not resolved by current indexed source search.",
+    "No production DHCP/DNS/mailbox/stack settings changed."
+  ]
+}
