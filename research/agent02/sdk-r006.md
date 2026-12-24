@@ -45,3 +45,6 @@ PASS pads=15 unavailable=7 invalid=234 predicates=64 admitted=1 sequences=32768 
 
 ## Boundaries
 71 cumulative overlapping findings including eight new. Physical P0 gates and THM-OPEN-009 full target SDK build remain open. No production firmware, source reuse, pin assignment authorization, hardware operation or safety gate closure. Next: verify corrected CI, then isolated SDK component compile-only with actual sdkconfig and flag audit, followed by independent resource baseline; preserve Agent 00 and Agent 01 scope. No asynchronous completion promised.
+
+## Verified corrected runner outcome
+[Run 51475767351](https://github.com/decopa-eng/THERMION/actions/runs/51475767351), job 159075905051, completed successfully. Actual job log: GCC 14.2.0 host PASS with identical model counts, official toolchain SHA-256 check OK, Espressif GCC 15.2.0 version confirmed, ELF32 / REL / RISC-V header checks PASS, 32 bytes text / zero data and BSS, no undefined symbols. [Structured evidence](sdk-r006-ci.json), commit 95ad296185b3eb2c5357c28f2a2861124ba96a5d. This closes the standalone cross-compiler object feasibility subquestion only; the full IDF 6.1.1 component build and actual Picolibc link remain untested. No firmware image or device operation. Four host executions of the same model (three local, one hosted), not four distinct sets of tests.
