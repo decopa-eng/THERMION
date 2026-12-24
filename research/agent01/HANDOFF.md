@@ -59,3 +59,5 @@ Cross-ecosystem [traceability 01](traceability-01.md), [evidence](traceability-0
 [Provider metadata contracts 01](provider-metadata-01.md), [evidence](provider-metadata-01-evidence.json): five pinned source identities in four snapshots; PrusaLink server-version semantics differ by provider, upstream/U1 RPM documentation differs without proving runtime absence. Previous 868/868 CI retained. Actual compatibility, target, physical and stage 02 gaps remain open.
 
 [Blocker triage 01](blocker-triage-01.md), [evidence](blocker-triage-01-evidence.json): stage 02 still absent; no blocked operation retried. ESP32 target evidence status corrected to partial (Agent02 isolated compilation evidence, R019 and R020 failed comparisons). Actual printer interoperability and physical P0 gates remain open. No new CI or device operation.
+
+**Birleşik araştırma okuma noktası:** [CONSOLIDATED-RESEARCH.md](CONSOLIDATED-RESEARCH.md). 36 kaynak raporu ve 84 JSON kanıt kaydı sabitlenmiş kaynakla karşılaştırıldı; tekrarlar ve tarihsel sayaçlar uzlaştırıldı. Özgün kayıtlar korunuyor. Aşama 02 ve fiziksel/gerçek cihaz/target kapıları açık. Yeni test yürütülmedi.
