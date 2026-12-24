@@ -2,18 +2,20 @@
 
 Ajan 00 / 2026-12-24. Selected official 04.00.00.02 BIN, pinned snapshot 2b9596864c24d57048f6ae2f8554dceb617c3241, blob 5ec0b14457892932d9faf7d2a1d7c184c2e8513e. [Structured evidence](sensor-publication-coherency-evidence.json). Static selected evidence and independent abstract tests; no vendor implementation, bytes or device execution.
 
-## THM-SENS-005 — acquisition error contract
+## THM-SENS-009 — acquisition error contract
 Five selected nonzero ADC/calibration result paths converge on the same error-check helper. The helper calls a diagnostic printer and an abort candidate, strongly corroborating the pinned [ESP_ERROR_CHECK contract](https://github.com/espressif/esp-idf/blob/v5.3.3/components/esp_system/esp_err.c) and [abort implementation](https://github.com/espressif/esp-idf/blob/v5.3.3/components/newlib/abort.c). Selected panic state/detail stores and fault trigger match the public [panic contract](https://github.com/espressif/esp-idf/blob/v5.3.3/components/esp_system/panic.c). Do not infer that a read failure merely becomes a sensor status or that it safely resumes acquisition. Full panic/reset configuration, actual restart and physical actuator state remain unproven.
 
-## THM-SENS-006 — gated publication and common loop progress
+## THM-SENS-010 — gated publication and common loop progress
 Separate calibration-ready tests skip the selected channel-0 publication and channel-1 filtered publication, respectively. The selected preliminary channel-1 read remains outside its calibration gate. When the gates are false and the nonfatal paths reach the end of the loop, the common timestamp update still occurs. Thus a fresh loop progress timestamp does not prove both channels have a new valid calibrated sample. This strengthens the Stage 23 boundary without establishing how often such paths occur. Two fences bracket the timestamp store; they do not by themselves establish atomicity of the other fields.
 
-## THM-SENS-007 — independent role reads and publication granularity
+## THM-SENS-011 — independent role reads and publication granularity
 The selected four-byte shared record is updated via separate temperature and status byte stores for each role. The role selector is read independently after each gated channel batch. The bounded direct getter scan identifies six transfers including the selected control bridge, where the two status bytes are read separately before the selected temperature access. This is a static coherency concern: no consistent-generation snapshot or stable-selector guarantee is established by these local paths. Actual concurrent access, scheduling interleaving and output effect are not reproduced. Do not classify this as an observed device malfunction.
 
-## THM-SENS-008 — abstract coherency verification
+## THM-SENS-012 — abstract coherency verification
 The independent host verifier checks selected static success and failure edges, gate skips, getter transfers, byte stores, word timestamp store, fences and status loads. A separate generation-tag model enumerates all 16 combinations of two independent binary role selections and two calibration gates, with readers abstracted at individual publication cut points. It contains 64 cut points; 14 of 16 final snapshots are incomplete despite the abstract loop timestamp advancing (only both gates enabled and consistent selectors provide two distinct fresh channel pairs). Intermediate mixed field generations are possible in this model. This is a counterexample to assuming timestamp alone proves sample validity under the model assumptions, not a measured occurrence or vendor firmware simulation. Real concurrency, selector synchronization and exception behavior need independent verification.
 
 Independent requirements for future design review: publish a coherent generation with separately established successful-sample age, validity and role provenance; reject invalid, incomplete or stale inputs according to independently validated safety requirements. Test error propagation and reset/physical protection on a qualified isolated test setup before any deployment. No production implementation selected. Physical P0 remains open; GNU C++23 / ESP-IDF 6.1.1 unchanged. CI results recorded separately.
 
 **CI execution follow-up:** [run 51503618114](https://github.com/decopa-eng/THERMION/actions/runs/51503618114), job 159167902632, exact commit fa6db97e15bb5610be76c117756023160e09dd8d. Completed success; 6/6 primary images, 12/12 calibration anchors, 4096/4096 synthetic raw cases, 12/12 publication anchors and 16/16 abstract publication scenarios (64 cut points; 14 incomplete final snapshots under model assumptions). [CI result](agent00-stage57-ci-result.json). No reproduced hardware fault.
+
+**Registry correction (Stage 58):** canonical IDs 009–012 replace colliding Stage 57 IDs 005–008. Stage 24 retains 005–008; historical evidence remains immutable.

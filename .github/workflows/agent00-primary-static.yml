@@ -8,6 +8,8 @@ on:
       - 'tools/verify_agent00_adc_tables.py'
       - 'tools/verify_agent00_adc_arithmetic.py'
       - 'tools/verify_agent00_sensor_publication.py'
+      - 'tools/verify_agent00_thermal_fault.py'
+      - 'research/thermal-fault-routing-evidence.json'
       - 'research/sensor-publication-coherency-evidence.json'
       - 'research/adc-calibration-arithmetic-evidence.json'
       - 'research/adc-calibration-cross-version-evidence.json'
@@ -49,3 +51,4 @@ jobs:
           python3 tools/verify_agent00_adc_tables.py "$root"
           python3 tools/verify_agent00_adc_arithmetic.py "$root"
           python3 tools/verify_agent00_sensor_publication.py "$root"
+          python3 tools/verify_agent00_thermal_fault.py "$root"

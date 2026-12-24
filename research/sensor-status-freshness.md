@@ -19,4 +19,4 @@ Preserve separate raw validity, calibration result, per-channel successful-sampl
 
 **Stage 54 follow-up:** [THM-RES-089–092](adc-filter-workload.md) corroborates selected ADC lock/conversion and calibration dispatch, two-channel rolling mean, lookup workload and the distinction between final raw classification and filtered temperature. No physical validity or timing guarantee.
 
-**Stage 57 follow-up:** [THM-SENS-005–008](sensor-publication-coherency.md) corroborates selected abort paths, calibration-gate publication skips, separate role reads and field stores. The shared loop stamp does not prove per-channel valid success. Model counterexamples are not reproduced hardware faults.
+**Stage 57 follow-up:** [THM-SENS-009–012](sensor-publication-coherency.md) corroborates selected abort paths, calibration-gate publication skips, separate role reads and field stores. The shared loop stamp does not prove per-channel valid success. Model counterexamples are not reproduced hardware faults.

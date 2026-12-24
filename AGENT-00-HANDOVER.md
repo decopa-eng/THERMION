@@ -148,3 +148,6 @@ Stage 56 CI follow-up: free standard Ubuntu run 51502931509, job 159165664041, c
 04.x five selected error checks converge on abort; independent calibration-ready gates can skip publication while common loop timestamp advances; separate role reads and byte stores, six bounded getter transfers. Independent abstract generation model and static checks added to free CI; no reproduced race/fault or physical safety proof. Next prioritize project-specific fault routing and remaining P0 evidence. No implementation, deployment or P0 closure.
 
 Stage 57 CI follow-up: free standard Ubuntu run 51503618114, job 159167902632, commit fa6db97e15bb5610be76c117756023160e09dd8d, completed success. 12/12 new static publication anchors, 16/16 abstract scenarios (64 cuts, 14 incomplete final snapshots under model assumptions), prior regression checks PASS. See research/agent00-stage57-ci-result.json. Physical P0 remains open.
+
+## Stage 58 — Ajan 00
+04.x selected sensor fault branch, conditional mode disable, separate notification word and selected dual-request clear paths. Persistent latch, re-arm, notification consumer, full CFG, physical output timing and P0 OPEN. Stage 57 canonical IDs corrected to THM-SENS-009–012 (Stage 24 retains 005–008). Free CI anchor verifier added; result recorded separately. No implementation or deployment.

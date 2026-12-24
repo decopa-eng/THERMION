@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "stage": 58,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Selected primary BIN reread, mixed-width direct branches and calls, local register operands; independent host anchor verification. No vendor execution.",
+  "fault": {
+    "bridge": "0x4201528e",
+    "status_reads": [
+      "0x420152ce",
+      "0x420152da"
+    ],
+    "first_branch": "0x420152d8",
+    "first_branch_target": "0x420152e0",
+    "second_branch": "0x420152de",
+    "second_branch_target": "0x42015306",
+    "disable_call": "0x420152e0",
+    "disable_target": "0x42008d7a",
+    "notification_calls": [
+      "0x420152e4",
+      "0x420152e8"
+    ],
+    "notification_targets": [
+      "0x42007ea8",
+      "0x42007eb6"
+    ],
+    "zero_local_sites": [
+      "0x42015302",
+      "0x42015304"
+    ],
+    "direct_clear_nonzero_selector": [
+      "0x4201535e",
+      "0x42015362"
+    ],
+    "zero_selector_transfer": "0x420153e6",
+    "zero_selector_target": "0x42015338",
+    "later_status_reads": [
+      "0x42015372",
+      "0x42015378"
+    ],
+    "physical_off_proven": false
+  },
+  "mode": {
+    "disable_entry": "0x42008d7a",
+    "mode_word": "0x3fc94a44",
+    "enable_read_call": "0x42008d8a",
+    "enable_read_target": "0x42008c1c",
+    "enabled_gate": "0x42008d8e",
+    "enabled_gate_target": "0x42008d9e",
+    "disable_argument": "0x42008d96",
+    "setter_tail": "0x42008d9a",
+    "setter": "0x42008c50",
+    "setter_critical_enter": "0x42008c68",
+    "inhibit_reads": [
+      "0x42008c74",
+      "0x42008c9c",
+      "0x42008cae"
+    ],
+    "inhibit_addresses": [
+      "0x3fc9dd00",
+      "0x3fc9dd02",
+      "0x3fc9dd01"
+    ],
+    "mode_flag_stores": [
+      "0x42008d16",
+      "0x42008d1a",
+      "0x42008d1e"
+    ],
+    "event_wake": "0x42008d62",
+    "event_wake_target": "0x42008ba8",
+    "event_set_tail": "0x42008bb4",
+    "event_set_target": "0x420e60d2",
+    "event_mask": 1,
+    "unconditional_disable_proven": false
+  },
+  "notification": {
+    "word": "0x3fc9dc9c",
+    "wrapper": "0x42007e82",
+    "or_helper": "0x4038ec2c",
+    "or_tail": "0x42007e92",
+    "critical_enter": "0x4038ec3a",
+    "critical_exit": "0x4038ec48",
+    "paths": [
+      {
+        "mask": 8,
+        "entry": "0x42007ea8",
+        "tail": "0x42007eaa"
+      },
+      {
+        "mask": 512,
+        "entry": "0x42007eae",
+        "tail": "0x42007eb2"
+      },
+      {
+        "mask": 1024,
+        "entry": "0x42007eb6",
+        "tail": "0x42007eba"
+      },
+      {
+        "mask": 2048,
+        "entry": "0x42007ebe",
+        "tail": "0x42007ec4"
+      }
+    ],
+    "consumer_attribution": "not fully traced; masks are notification requests, not fault codes or fault latch proof"
+  },
+  "supervision": {
+    "elapsed_helper": "0x42015124",
+    "request_gate": "0x4201513e",
+    "condition_gate": "0x42015144",
+    "inactive_clear": [
+      "0x42015146",
+      "0x4201514a"
+    ],
+    "first_timestamp_stores": [
+      "0x4201517c",
+      "0x42015180"
+    ],
+    "active_store": "0x42015184",
+    "threshold_branch": "0x420151ba",
+    "clear_pair": [
+      "0x420151c2",
+      "0x420151c6"
+    ],
+    "disable_call": "0x420151ca",
+    "notification_calls": [
+      "0x420151ce",
+      "0x420151d2"
+    ],
+    "notification_targets": [
+      "0x42007ea8",
+      "0x42007ebe"
+    ],
+    "active_clear": "0x420151d6",
+    "bridge_observation_clear_pair": [
+      "0x420154d8",
+      "0x420154dc"
+    ],
+    "bridge_disable_call": "0x420154e0",
+    "bridge_notification_calls": [
+      "0x420154e4",
+      "0x420154e8"
+    ],
+    "request_addresses": [
+      "0x3fc9de83",
+      "0x3fc9de84"
+    ]
+  },
+  "id_correction": {
+    "stage": 57,
+    "previous": [
+      "THM-SENS-005",
+      "THM-SENS-006",
+      "THM-SENS-007",
+      "THM-SENS-008"
+    ],
+    "canonical": [
+      "THM-SENS-009",
+      "THM-SENS-010",
+      "THM-SENS-011",
+      "THM-SENS-012"
+    ],
+    "reason": "Previous IDs collide with Stage 24; Stage 24 retains its IDs. Historical commit and CI evidence preserved."
+  },
+  "limits": [
+    "Selected local fault paths are not complete CFG or physical output timing proof.",
+    "Mode-disable helper has enabled-state and setter admission conditions; universal persistent fault latch or guaranteed re-arm inhibition not established.",
+    "Notification masks are not proven user-facing fault codes; downstream consumer and reset semantics remain open.",
+    "No new firmware behavior, actual hardware execution, benchmark or physical P0 closure."
+  ]
+}
