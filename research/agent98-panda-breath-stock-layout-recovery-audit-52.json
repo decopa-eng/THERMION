@@ -100,7 +100,12 @@
     ],
     "must_refresh_full_backup": true,
     "bootloader_is_unsigned_non_oem": true,
-    "device_write_performed": false
+    "device_write_performed": false,
+    "board_revision_confirmed": "V1.0",
+    "secure_boot_disabled": true,
+    "flash_encryption_disabled": true,
+    "download_mode_disabled": false,
+    "assistant_performed_flash_write": false
   },
   "source_blobs": {
     "DragonBreath/partitions.csv": "0bddb47edba9758a1c96d5a0e455dde64ce2cc69",
@@ -109,5 +114,19 @@
     "DragonBreath/main/idf_component.yml": "28eeedc00d4cf80e35dfd84d078ab56cbc9c44ce",
     "dragon-core/README.md": "b42fba6c17c30b5dd7e8513455269ce43e37c0aa",
     "ESP-IDF v5.3.5 bootloader_utility.c": "b28aa656aa9c0c9ec207466bb1badbe5eebf7830"
+  },
+  "board_revision": "Panda Breath PCB V1.0 (owner confirmed)",
+  "efuse_readonly_summary": {
+    "version": "espefuse v5.7.0",
+    "SECURE_BOOT_EN": false,
+    "SPI_BOOT_CRYPT_CNT": 0,
+    "DIS_DOWNLOAD_MODE": false,
+    "FLASH_CAP": "4M",
+    "FLASH_VENDOR": "XMC"
+  },
+  "recovery_script": {
+    "file": "recover-panda-v1.0.ps1",
+    "sha256": "4bc2960980bcefed96acfb4790fda647089fad476de6553607562b602a44a6ec",
+    "execution_status": "not run on physical board"
   }
 }
