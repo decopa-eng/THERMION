@@ -62,8 +62,8 @@ An actual unresolved desk question remains OPEN. Do not close it merely because 
 | RP07 | CLOSED-EVIDENCED — [network ownership](RP07-network-ownership.md); runtime acceptance open |
 | RP08 | CLOSED-EVIDENCED — [persistence and recovery](RP08-persistence-recovery.md); actual boot and recovery open |
 | RP09 | CLOSED-DUPLICATE — [provider boundary](RP09-interoperability-boundary.md); actual compatibility and provenance gaps open |
-| RP10 | OPEN — not yet evaluated under this plan |
-| RP11 | OPEN — not yet evaluated under this plan |
+| RP10 | CLOSED-EVIDENCED — [SDK integration](RP10-sdk-integration.md); final build/runtime open |
+| RP11 | CLOSED-EVIDENCED — [coupled optimization](RP11-coupled-optimization.md); measured product optimization open |
 | RP12 | OPEN — not yet evaluated under this plan |
 
-**Residual research plan:** 9/12 (75%) desk dispositions. RP01–RP09 complete within stated desk scope. Physical/primary-analysis dependencies remain open. Next: RP10. Previous completed evidence remains valid. Firmware development remains deferred by owner instruction until the research phase is reviewed and completed. Independent Clean-Room Firmware mandatory.
+**Residual research plan:** 11/12 (91.67%) desk dispositions. RP01–RP11 complete within stated desk scope. Physical/primary-analysis dependencies remain open. Next: RP12. Previous completed evidence remains valid. Firmware development remains deferred by owner instruction until the research phase is reviewed and completed. Independent Clean-Room Firmware mandatory.
