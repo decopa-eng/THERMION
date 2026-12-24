@@ -34,7 +34,8 @@
         "0x42007652",
         "0x42007656"
       ],
-      "semantic": "caller-provided byte-like result; helper meaning unresolved"
+      "semantic": "boolean normalized as helper_return == 1; addi x9,a0,-1 at 0x42007652 then sltiu x9,x9,1 at 0x42007656; zero otherwise",
+      "normalize_instruction": "sltiu x9,x9,1"
     }
   },
   "timer": {
