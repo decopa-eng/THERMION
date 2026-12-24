@@ -1,0 +1,420 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R023",
+  "baseline": "3ab3212e1cec9145e3a1a4c45d4ad2d4cefc78be",
+  "priorEvidence": {
+    "path": "R022-evidence.json",
+    "blob": "a94cab280b86f30e4c1190b37f92aacfd7ea9fae"
+  },
+  "sourceIdentities": [
+    {
+      "path": "R023-cross-language.h",
+      "blob": "3066d9f9cb6c00453f1f8887b6079d1a4427fbb8",
+      "sha256": "f20068b75833d240ed7d6862b5547853bbab97bc39735d5ecd5625182826e80e"
+    },
+    {
+      "path": "R023-caller.cpp",
+      "blob": "9894f09e31394723bd27085cabd2fac821b07e95",
+      "sha256": "df360f9b83c98166842ce7fe4acab371c5c723543b600fc28e23191536f8ea14"
+    }
+  ],
+  "local": {
+    "compiler": "gcc/g++ Debian 14.2.0-19",
+    "linker": "GNU ld 2.44",
+    "architecture": "x86_64",
+    "commonFlags": [
+      "-Os",
+      "-ffreestanding",
+      "-ffunction-sections",
+      "-fdata-sections"
+    ],
+    "languageFlags": {
+      "c": "-std=gnu23",
+      "cpp": "-std=gnu++23"
+    },
+    "modes": {
+      "base": [],
+      "short_enum": [
+        "-fshort-enums"
+      ],
+      "packed": [
+        "-fpack-struct=1"
+      ]
+    },
+    "actualExecution": "Container executed compilation, section extraction, ELF header/symbol checks and ld -r; no linked object executed.",
+    "profiles": [
+      {
+        "language": "c",
+        "mode": "base",
+        "file_bytes": 1648,
+        "sha256": "ab9c51ee93e5ee1142a2154dc6b180c5ebce6cdf1a5ce2fb94f87d871c2f0c9a",
+        "layout": {
+          "size": 32,
+          "align": 8,
+          "enum": 4,
+          "bool": 1,
+          "tag": 0,
+          "mode": 4,
+          "valid": 8,
+          "stamp": 16,
+          "count": 24
+        },
+        "sample": "12000000020000000100000000000000efcdab89674523019a78563400000000",
+        "undefined": [],
+        "readStamp": {
+          "instructions": 2,
+          "bytes": 5,
+          "loadOffset": 16
+        },
+        "readValid": {
+          "instructions": 2,
+          "bytes": 5,
+          "loadOffset": 8
+        }
+      },
+      {
+        "language": "c",
+        "mode": "short_enum",
+        "file_bytes": 1640,
+        "sha256": "4df33cebd73dae7ffe89f244620b839df7b6c33e8ec459a37d38c71a011bff5f",
+        "layout": {
+          "size": 24,
+          "align": 8,
+          "enum": 1,
+          "bool": 1,
+          "tag": 0,
+          "mode": 1,
+          "valid": 2,
+          "stamp": 8,
+          "count": 16
+        },
+        "sample": "1202010000000000efcdab89674523019a78563400000000",
+        "undefined": [],
+        "readStamp": {
+          "instructions": 2,
+          "bytes": 5,
+          "loadOffset": 8
+        },
+        "readValid": {
+          "instructions": 2,
+          "bytes": 5,
+          "loadOffset": 2
+        }
+      },
+      {
+        "language": "c",
+        "mode": "packed",
+        "file_bytes": 1640,
+        "sha256": "842f641976483743359e85c4c736129bb5e6fa887f6d03d5dd2c254b8d451082",
+        "layout": {
+          "size": 18,
+          "align": 1,
+          "enum": 4,
+          "bool": 1,
+          "tag": 0,
+          "mode": 1,
+          "valid": 5,
+          "stamp": 6,
+          "count": 14
+        },
+        "sample": "120200000001efcdab89674523019a785634",
+        "undefined": [],
+        "readStamp": {
+          "instructions": 2,
+          "bytes": 5,
+          "loadOffset": 6
+        },
+        "readValid": {
+          "instructions": 2,
+          "bytes": 5,
+          "loadOffset": 5
+        }
+      },
+      {
+        "language": "cpp",
+        "mode": "base",
+        "file_bytes": 1648,
+        "sha256": "efe261e5c3f6f617880a696a7431fa823ac124b36d469507316cf167ad237aa6",
+        "layout": {
+          "size": 32,
+          "align": 8,
+          "enum": 4,
+          "bool": 1,
+          "tag": 0,
+          "mode": 4,
+          "valid": 8,
+          "stamp": 16,
+          "count": 24
+        },
+        "sample": "12000000020000000100000000000000efcdab89674523019a78563400000000",
+        "undefined": [],
+        "readStamp": {
+          "instructions": 2,
+          "bytes": 5,
+          "loadOffset": 16
+        },
+        "readValid": {
+          "instructions": 2,
+          "bytes": 5,
+          "loadOffset": 8
+        }
+      },
+      {
+        "language": "cpp",
+        "mode": "short_enum",
+        "file_bytes": 1640,
+        "sha256": "27e76a86f5fee8e5a434493a62f6040c8ae348b9be73e9d80b7bfb469b5ff640",
+        "layout": {
+          "size": 24,
+          "align": 8,
+          "enum": 1,
+          "bool": 1,
+          "tag": 0,
+          "mode": 1,
+          "valid": 2,
+          "stamp": 8,
+          "count": 16
+        },
+        "sample": "1202010000000000efcdab89674523019a78563400000000",
+        "undefined": [],
+        "readStamp": {
+          "instructions": 2,
+          "bytes": 5,
+          "loadOffset": 8
+        },
+        "readValid": {
+          "instructions": 2,
+          "bytes": 5,
+          "loadOffset": 2
+        }
+      },
+      {
+        "language": "cpp",
+        "mode": "packed",
+        "file_bytes": 1640,
+        "sha256": "4574e2e2e94afc1f5aecf6770575c1534874ff0757a597521abfa989592552ce",
+        "layout": {
+          "size": 18,
+          "align": 1,
+          "enum": 4,
+          "bool": 1,
+          "tag": 0,
+          "mode": 1,
+          "valid": 5,
+          "stamp": 6,
+          "count": 14
+        },
+        "sample": "120200000001efcdab89674523019a785634",
+        "undefined": [],
+        "readStamp": {
+          "instructions": 2,
+          "bytes": 5,
+          "loadOffset": 6
+        },
+        "readValid": {
+          "instructions": 2,
+          "bytes": 5,
+          "loadOffset": 5
+        }
+      }
+    ],
+    "callerCompiles": 3,
+    "partialLinks": [
+      {
+        "caller": "base",
+        "provider": "base",
+        "file_bytes": 2480,
+        "sha256": "60ba0a0d1c520d5c205d6ec0f9e2c2b311f2c6311413faa0eae80358e351b612",
+        "undefined": [],
+        "caller_bytes": 32,
+        "provider_stamp_offset": 16,
+        "provider_valid_offset": 8,
+        "fields": {
+          "stamp": "matches_sample",
+          "valid": "matches_sample"
+        }
+      },
+      {
+        "caller": "base",
+        "provider": "short_enum",
+        "file_bytes": 2472,
+        "sha256": "015204ad16a3de73b8445fa3be6c409b0fa92a2ae6b8c919b8f731e24615d4ed",
+        "undefined": [],
+        "caller_bytes": 32,
+        "provider_stamp_offset": 8,
+        "provider_valid_offset": 2,
+        "fields": {
+          "stamp": "different_raw_value",
+          "valid": "different_raw_value"
+        }
+      },
+      {
+        "caller": "base",
+        "provider": "packed",
+        "file_bytes": 2472,
+        "sha256": "9024c1b3bf8bccdb271dc0dc844d54a557a19f36547e771622b98e824cf6fcd7",
+        "undefined": [],
+        "caller_bytes": 32,
+        "provider_stamp_offset": 6,
+        "provider_valid_offset": 5,
+        "fields": {
+          "stamp": "different_raw_value",
+          "valid": "different_raw_value"
+        }
+      },
+      {
+        "caller": "short_enum",
+        "provider": "base",
+        "file_bytes": 2472,
+        "sha256": "1032cfa3605a3bc242093b26422f1aff42e3ff6951c8630e7af80c721ab41884",
+        "undefined": [],
+        "caller_bytes": 24,
+        "provider_stamp_offset": 16,
+        "provider_valid_offset": 8,
+        "fields": {
+          "stamp": "different_raw_value",
+          "valid": "different_raw_value"
+        }
+      },
+      {
+        "caller": "short_enum",
+        "provider": "short_enum",
+        "file_bytes": 2464,
+        "sha256": "7d4a8fd3ffdba2c22eefd6b07effca849fdd738da2af0ae3f2906ad8925a2d01",
+        "undefined": [],
+        "caller_bytes": 24,
+        "provider_stamp_offset": 8,
+        "provider_valid_offset": 2,
+        "fields": {
+          "stamp": "matches_sample",
+          "valid": "matches_sample"
+        }
+      },
+      {
+        "caller": "short_enum",
+        "provider": "packed",
+        "file_bytes": 2464,
+        "sha256": "99090d0c52a449b15fd448c5a81fa347fcc59f54b107ee9d05a3eb0edeecacd0",
+        "undefined": [],
+        "caller_bytes": 24,
+        "provider_stamp_offset": 6,
+        "provider_valid_offset": 5,
+        "fields": {
+          "stamp": "different_raw_value",
+          "valid": "different_raw_value"
+        }
+      },
+      {
+        "caller": "packed",
+        "provider": "base",
+        "file_bytes": 2472,
+        "sha256": "3e26032e090025cc1f3a92d630a7b5745cc8a9072998ca0602169499d0246a58",
+        "undefined": [],
+        "caller_bytes": 18,
+        "provider_stamp_offset": 16,
+        "provider_valid_offset": 8,
+        "fields": {
+          "stamp": "outside_object",
+          "valid": "different_raw_value"
+        }
+      },
+      {
+        "caller": "packed",
+        "provider": "short_enum",
+        "file_bytes": 2464,
+        "sha256": "ec232f2c21a1e20947a1cd4d515c1f225eacb9d259d3a6caa9b0a9fe068302d0",
+        "undefined": [],
+        "caller_bytes": 18,
+        "provider_stamp_offset": 8,
+        "provider_valid_offset": 2,
+        "fields": {
+          "stamp": "different_raw_value",
+          "valid": "different_raw_value"
+        }
+      },
+      {
+        "caller": "packed",
+        "provider": "packed",
+        "file_bytes": 2464,
+        "sha256": "eb661c7c479959fe6333758eab412af42ca467c6c8cbf8131c5b70bf5f0d2f35",
+        "undefined": [],
+        "caller_bytes": 18,
+        "provider_stamp_offset": 6,
+        "provider_valid_offset": 5,
+        "fields": {
+          "stamp": "matches_sample",
+          "valid": "matches_sample"
+        }
+      }
+    ],
+    "checks": {
+      "fixtureCompiles": 6,
+      "memberValueChecks": 30,
+      "callerSampleMatches": 3,
+      "partialLinkHeaders": 9,
+      "noUndefinedNames": 9
+    },
+    "derived": {
+      "matchedModeLinks": 3,
+      "mismatchedModeLinks": 6,
+      "stampOutsideObjectWitnesses": 1
+    }
+  },
+  "officialLaunch": {
+    "workflow": ".github/workflows/agent98-r023-cross-language-abi.yml",
+    "workflowBlob": "be1deceb6bc15228df7473e4c22c8e9db12bf10b",
+    "harnessBlob": "342a757dd317f1d3f4ce375492705a31d79f614b",
+    "revision": "0030461303b891dcbc5f292661d68d96384d7a42",
+    "run": 51513668150,
+    "job": 159200831298,
+    "status": "completed",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Prepare original nondeployable probe",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Exact SDK C23 and C++23 generated commands, six compile-only ABI profiles",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      }
+    ],
+    "plannedCompiles": 6,
+    "plannedFieldChecks": 30
+  },
+  "limits": [
+    "Host links are ET_REL only; no mismatched call or invalid typed read executed",
+    "The outside-object witness is an arithmetic range analysis of the observed load width and offset, not observed memory corruption",
+    "Identical sampled values and layouts do not prove full C/C++ ABI compatibility",
+    "Official target launch result is separate; no target performance, product code or firmware admission"
+  ]
+}
