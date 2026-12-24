@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "Read-only public source research, no vendor code, device access or Prusa research.",
+  "sources": [
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "path": "src/app/machines/snapmaker-original.ts",
+      "blob": "fae8f4bbb1c074ed119ad6026c049eb75234e237",
+      "lines": "18-52",
+      "observation": "Original model supports multiple toolhead types; model name is not active toolhead evidence."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "path": "src/app/machines/snapmaker-original-extended.ts",
+      "blob": "e84bf1ca51709a7cc6346e8605a5469b2897736f",
+      "lines": "21-55",
+      "observation": "Extended Z variant separately identified."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "path": "src/server/services/machine/ConnectionManager.ts",
+      "blob": "b610cfcbdea38307a79437c125dad0000a700af2",
+      "lines": "292-349",
+      "observation": "Separate SACP TCP/UDP, HTTP and serial channels."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "path": "src/server/services/machine/ProtocolDetector.ts",
+      "blob": "84fad665fa1f7a031ff0a5731ebc577801254eba",
+      "lines": "125-208",
+      "observation": "Silence defaults to binary dialect; one-byte marker may access absent second byte; error completion not guaranteed in selected branch. Static candidates only."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "path": "src/server/services/machine/channels/TextSerialChannel.ts",
+      "blob": "51f10f06a97fbc9ce3a89da8df57162d3b248566",
+      "lines": "35-112",
+      "observation": "Port open and application ready differ; generic close path includes tool-specific operation. Do not reuse command lifecycle for read-only adapter."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "path": "src/server/lib/SerialConnection.js",
+      "blob": "e943c070faf79a51b71e18975432fc61c4fd323d",
+      "lines": "147-172",
+      "observation": "Separate binary and newline framing."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "path": "src/server/controllers/Marlin/Marlin.js",
+      "blob": "ce510dd8b3f949c12d93b6fb5d3cd0f0c7031036",
+      "lines": "541-599,903-907,1165-1172",
+      "observation": "Text nozzle/bed current and target values stored as decimal strings. Permissive numeric character class lacks explicit finite check. Zero defaults and acknowledgement are not measurement evidence."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "path": "src/server/controllers/Marlin/MarlinController.js",
+      "blob": "b75d0ac023ea7cda778f9a00a6240e285ed6bf6a",
+      "lines": "465-479,859-920",
+      "observation": "Temperature event used as Original readiness hint in absence of series size. Port open precedes probe completion. No startup command sequence adopted."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "path": "src/server/services/machine/channels/SstpHttpChannel.ts",
+      "blob": "b2f6656bd919575205ff04b6a15e5272d6b2518f",
+      "lines": "314-380",
+      "observation": "Offline and empty response distinguished; metadata merged. No Original LAN proof."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "path": "test/marlin.js",
+      "blob": "0195e5df96ab912ed30872836af611d72abb44ae",
+      "lines": "1-58",
+      "observation": "Five tests read; no temperature case in this file. Not executed; no suite-wide claim."
+    }
+  ],
+  "historical": [
+    {
+      "tag": "v4.8.2",
+      "ref": "9c23a2ae5925d814469c4240bff7e5361ac9b951",
+      "tree": "27fd3bca71b356d53d514feb44fb66f1bf39c429",
+      "detector_path_present": false,
+      "controller_blob": "4ffb6cac09a0ab318cfe3ec73f5fd74d1cf42200",
+      "connection_manager_blob": "71738f97b2a132ab77010db8ef062257511fce41"
+    },
+    {
+      "tag": "v4.9.0",
+      "ref": "aa38af9af27974fb58c90d50f9ac439d4d4191b9",
+      "tree": "7634fb13929b94c231276da6996bb44d26b16656",
+      "detector_path_present": true,
+      "detector_blob": "098daefb8c69eaf83e55284b2e1a9db4a7f880d5",
+      "controller_blob": "a37e0cbff680cc803a2b18c10bc2a4a08dd87f79",
+      "connection_manager_blob": "823832366be2969b5a6280a0d9cda7a971cfb60f",
+      "lines": "125-195"
+    }
+  ],
+  "issue": {
+    "url": "https://github.com/Snapmaker/Luban/issues/2435",
+    "observation": "Reported Original serial regression between 4.8.2 and 4.9.0. New protocol detector path in exact historical trees corroborates version change, not causal root cause."
+  },
+  "limitations": [
+    "No original firmware or actual serial trace verified; no hardware or network tests.",
+    "Tags endpoint rejected; resolved exact commit IDs instead.",
+    "No startup command sequence adopted. Initial write attempt failed; fresh head read before retry."
+  ]
+}

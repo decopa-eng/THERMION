@@ -1,0 +1,12 @@
+#!/usr/bin/env node
+// Independent offline research.
+function runTests(){const cases=[];function check(name,pass){cases.push({name,pass:!!pass});if(!pass)throw Error(name);}
+function decimal(s){if(typeof s!=="string"||s.length>24||!/^[-+]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)$/.test(s))return null;const n=Number(s);return Number.isFinite(n)?n:null;}
+for(const [i,[s,v]] of [["0",0],["-0.5",-0.5],["25.125",25.125],["+1",1],[".5",0.5],["-.",null],["1..2",null],["--1",null],["1-2",null],["NaN",null],["Infinity",null],["",null],["1e9",null],[" 1",null],["1 ",null],[null,null],["9".repeat(25),null]].entries())check("decimal_"+i,decimal(s)===v);
+function state({port,denied,deadline,dialect,identified,baseline}){if(denied===true)return "denied";if(port!==true)return "closed";if(deadline===true&&!dialect)return "unknown_timeout";if(!["text","binary"].includes(dialect))return "unknown";if(identified!==true)return "dialect_only";return baseline===true?"observation_ready":"identified";}
+const b={port:true,denied:false,deadline:false,dialect:"text",identified:true,baseline:true};
+for(const [i,[p,x]] of [[{},"observation_ready"],[{port:false},"closed"],[{denied:true},"denied"],[{dialect:null,deadline:true},"unknown_timeout"],[{dialect:null},"unknown"],[{dialect:"hint"},"unknown"],[{identified:false},"dialect_only"],[{baseline:false},"identified"],[{dialect:"binary"},"observation_ready"]].entries())check("readiness_"+i,state({...b,...p})===x);
+function lines(cap=32){let tail="",bad=false;return{feed(s){if(bad)return {status:"closed",records:[]};let records=[];for(const c of s){if(c==="\n"){records.push(tail.endsWith("\r")?tail.slice(0,-1):tail);tail="";}else if(tail.length>=cap){bad=true;tail="";return {status:"overflow",records};}else tail+=c;}return {status:"ok",records};}}}
+const payload="alpha\r\nbeta\nzero:0\n";for(const n of [1,2,3,7,64]){let m=lines(),o=[];for(let i=0;i<payload.length;i+=n)o.push(...m.feed(payload.slice(i,i+n)).records);check("fragment_"+n,JSON.stringify(o)===JSON.stringify(["alpha","beta","zero:0"]));}
+let m=lines(4);check("partial",m.feed("ab").records.length===0);check("exact_cap",m.feed("cd\n").records[0]==="abcd");check("overflow",m.feed("abcde").status==="overflow");check("latched",m.feed("x\n").status==="closed");return {schema:1,scope:"Synthetic decimal validation, readiness evidence and bounded ASCII line framing; not vendor parser or physical protocol validation.",total:cases.length,passed:cases.filter(x=>x.pass).length,cases};}
+console.log(JSON.stringify(runTests(),null,2));

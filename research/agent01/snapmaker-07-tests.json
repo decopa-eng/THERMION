@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "scope": "Synthetic decimal validation, readiness evidence and bounded ASCII line framing; not vendor parser or physical protocol validation.",
+  "total": 35,
+  "passed": 35,
+  "cases": [
+    {
+      "name": "decimal_0",
+      "pass": true
+    },
+    {
+      "name": "decimal_1",
+      "pass": true
+    },
+    {
+      "name": "decimal_2",
+      "pass": true
+    },
+    {
+      "name": "decimal_3",
+      "pass": true
+    },
+    {
+      "name": "decimal_4",
+      "pass": true
+    },
+    {
+      "name": "decimal_5",
+      "pass": true
+    },
+    {
+      "name": "decimal_6",
+      "pass": true
+    },
+    {
+      "name": "decimal_7",
+      "pass": true
+    },
+    {
+      "name": "decimal_8",
+      "pass": true
+    },
+    {
+      "name": "decimal_9",
+      "pass": true
+    },
+    {
+      "name": "decimal_10",
+      "pass": true
+    },
+    {
+      "name": "decimal_11",
+      "pass": true
+    },
+    {
+      "name": "decimal_12",
+      "pass": true
+    },
+    {
+      "name": "decimal_13",
+      "pass": true
+    },
+    {
+      "name": "decimal_14",
+      "pass": true
+    },
+    {
+      "name": "decimal_15",
+      "pass": true
+    },
+    {
+      "name": "decimal_16",
+      "pass": true
+    },
+    {
+      "name": "readiness_0",
+      "pass": true
+    },
+    {
+      "name": "readiness_1",
+      "pass": true
+    },
+    {
+      "name": "readiness_2",
+      "pass": true
+    },
+    {
+      "name": "readiness_3",
+      "pass": true
+    },
+    {
+      "name": "readiness_4",
+      "pass": true
+    },
+    {
+      "name": "readiness_5",
+      "pass": true
+    },
+    {
+      "name": "readiness_6",
+      "pass": true
+    },
+    {
+      "name": "readiness_7",
+      "pass": true
+    },
+    {
+      "name": "readiness_8",
+      "pass": true
+    },
+    {
+      "name": "fragment_1",
+      "pass": true
+    },
+    {
+      "name": "fragment_2",
+      "pass": true
+    },
+    {
+      "name": "fragment_3",
+      "pass": true
+    },
+    {
+      "name": "fragment_7",
+      "pass": true
+    },
+    {
+      "name": "fragment_64",
+      "pass": true
+    },
+    {
+      "name": "partial",
+      "pass": true
+    },
+    {
+      "name": "exact_cap",
+      "pass": true
+    },
+    {
+      "name": "overflow",
+      "pass": true
+    },
+    {
+      "name": "latched",
+      "pass": true
+    }
+  ]
+}
