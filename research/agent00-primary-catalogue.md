@@ -211,3 +211,5 @@ Each source links to the exact pre-audit snapshot and retains its finding identi
 GNU C++23 · ESP-IDF 6.1.1 · Independent Clean-Room Firmware. Research evidence only.
 
 **Post-snapshot extension (Stage 71):** [THM-UI-013–015 / THM-FAULT-013](local-action-record-ownership.md). The original 68-report/276-ID pinned catalogue counts remain unchanged; this additional research is not counted in that archived snapshot. Consumer and physical P0 gates remain open.
+
+**Post-snapshot extension (Stage 72):** [THM-UI-016–017 / THM-FAULT-014](local-action-address-provenance.md). Method validation, not additional consumer behavior. Original archived counts unchanged.

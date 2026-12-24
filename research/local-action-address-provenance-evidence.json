@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "stage": 72,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Bounded single-register provenance walk from full-width LUI/AUIPC seeds; follows both conditional successors, direct jumps and ABI-preserved registers past call fallthrough. Analyst-side first run and independently authored host replay. No target execution.",
+  "ranges": [
+    [
+      "0x3fc94794",
+      "0x3fc949f4"
+    ],
+    [
+      "0x3fc9dc90",
+      "0x3fc9dca4"
+    ]
+  ],
+  "seed_margin_bytes": 8192,
+  "step_limit": 96,
+  "instruction_candidates": 357562,
+  "seed_count": 2685,
+  "visited_states": 82238,
+  "step_limit_arrivals": 570,
+  "hits": [
+    {
+      "site": "0x42007e8a",
+      "kind": "address",
+      "value": "0x3fc9dc9c",
+      "width": 1,
+      "seed": "0x42007e84",
+      "base_reg": 10
+    },
+    {
+      "site": "0x42007ecc",
+      "kind": "store",
+      "value": "0x3fc9dca0",
+      "width": 4,
+      "seed": "0x42007ec8",
+      "base_reg": 15
+    },
+    {
+      "site": "0x42007f12",
+      "kind": "load",
+      "value": "0x3fc9dc94",
+      "width": 4,
+      "seed": "0x42007f06",
+      "base_reg": 9
+    },
+    {
+      "site": "0x42007f50",
+      "kind": "load",
+      "value": "0x3fc9dc90",
+      "width": 4,
+      "seed": "0x42007f4c",
+      "base_reg": 14
+    },
+    {
+      "site": "0x42007f58",
+      "kind": "address",
+      "value": "0x3fc94794",
+      "width": 1,
+      "seed": "0x42007f54",
+      "base_reg": 10
+    },
+    {
+      "site": "0x42007f5e",
+      "kind": "store",
+      "value": "0x3fc9dc90",
+      "width": 4,
+      "seed": "0x42007f4c",
+      "base_reg": 14
+    },
+    {
+      "site": "0x42007f68",
+      "kind": "load",
+      "value": "0x3fc9dc98",
+      "width": 4,
+      "seed": "0x42007f64",
+      "base_reg": 15
+    },
+    {
+      "site": "0x42007f8a",
+      "kind": "store",
+      "value": "0x3fc9dc94",
+      "width": 4,
+      "seed": "0x42007f06",
+      "base_reg": 9
+    }
+  ],
+  "linear_comparison": {
+    "hit_count": 6,
+    "missing_sites": [
+      "0x42007f12",
+      "0x42007f8a"
+    ],
+    "scope": "Analyst-side linear register propagation resets on calls; counts not independently replayed by host checker."
+  },
+  "consumer_resolved": false,
+  "clear_resolved": false,
+  "limits": [
+    "Hit count includes two address materializations, not eight distinct memory accesses or new findings.",
+    "Prior Stage 71 already corroborated depth read and write locally; this pass recovers them by more general address provenance, not a new vendor behavior.",
+    "Each seed traces one known register and derived copies. No stack reload, memory-loaded pointer, general register combination, relocation alias, indirect target or full function boundary analysis.",
+    "Branches treated as potentially feasible; calls assume standard RV32 ABI preserved registers and resume at fallthrough. No proof of runtime reachability.",
+    "Finite walk; step-limit arrivals are not distinct control paths or coverage fraction. Negative result does not prove absence of consumer or clear.",
+    "No device execution, implementation, deployment or physical P0 closure."
+  ]
+}
