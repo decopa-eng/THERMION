@@ -49,3 +49,6 @@ Confirmed routing-associated state values 1/2 feed deferred ntc_bit persistence 
 
 ## Stage 26 — Ajan 00
 All six primary images: initial TWDT config 5000 ms, idle CPU0 mask 1, panic false. 04.x direct-call screening and startup/GPIO initialization ordering refined; two output-only records decoded against SDK. No continuous thermal interlock, complete watchdog coverage, reset/ROM/brownout physical safety or runtime proof. See research/startup-watchdog.md and JSON. Status-only chat; P0 open.
+
+## Stage 27 — Ajan 00
+04.x SDK reset normalization and getter to recovery diagnostic traced; selected application rollback call at 0x420123ae resolves earlier gap. Distinct 2999/4999/30000 elapsed comparisons documented. Physical reset/ROM/brownout behavior, fallback partition availability, power-loss recovery, actual safe shutdown remain OPEN. See research/reset-recovery.md and JSON. Status-only chat, no P0 closure.

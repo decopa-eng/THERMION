@@ -65,3 +65,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [AJAN 01 — Snapmaker stage 08](agent01/snapmaker-08.md), [evidence](agent01/snapmaker-08-evidence.json), [tests](agent01/snapmaker-08-tests.json).
 - [Stage 26 — Startup watchdog and output initialization](startup-watchdog.md), [evidence](startup-watchdog-evidence.json): six-image initial TWDT configuration, reference scope, startup calls and checked GPIO init ordering.
 - [AJAN 01 — Snapmaker stage 09](agent01/snapmaker-09.md), [evidence](agent01/snapmaker-09-evidence.json), [tests](agent01/snapmaker-09-tests.json).
+- [Stage 27 — Reset reason and OTA rollback invocation](reset-recovery.md), [evidence](reset-recovery-evidence.json): normalized reset classifier, recovery diagnostic dataflow, selected rollback call and distinct boot timer comparisons.

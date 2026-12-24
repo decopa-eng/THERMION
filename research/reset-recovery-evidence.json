@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned primary BIN reread, bounded RV32IMC branch/operand decode, linear direct-call screening, public SDK v5.3.3 reset and OTA source corroboration; no runtime.",
+  "sdk": {
+    "ref": "v5.3.3",
+    "reset": "components/esp_system/port/soc/esp32c3/reset_reason.c",
+    "enum": "components/esp_system/include/esp_system.h",
+    "rom_enum": "components/esp_rom/include/esp32c3/rom/rtc.h",
+    "rom_linker": "components/esp_rom/esp32c3/ld/esp32c3.rom.ld",
+    "ota": "components/app_update/esp_ota_ops.c"
+  },
+  "reset": {
+    "classifier_entry": "0x42000a1e",
+    "hint_reader": "0x420009fa",
+    "hint_call": "0x42000a24",
+    "rom_call": "0x42000a2e",
+    "rom_target": "0x40000018",
+    "cpu_argument": 0,
+    "result_ram": "0x3fc9db50",
+    "result_store": "0x42000a62",
+    "hint_clear": "0x42000a70",
+    "getter": "0x420009f0",
+    "getter_load": "0x420009f4",
+    "mappings": [
+      {
+        "raw": [
+          1
+        ],
+        "normalized": 1,
+        "anchor": "0x42000a48",
+        "meaning": "POWERON"
+      },
+      {
+        "raw": [
+          3,
+          12
+        ],
+        "normalized": 3,
+        "anchor": "0x42000ac2",
+        "meaning": "SW, unless recognized hint"
+      },
+      {
+        "raw": [
+          5
+        ],
+        "normalized": 8,
+        "anchor": "0x42000ae6",
+        "meaning": "DEEPSLEEP"
+      },
+      {
+        "raw": [
+          7
+        ],
+        "normalized": 6,
+        "anchor": "0x42000a5c",
+        "meaning": "TASK_WDT"
+      },
+      {
+        "raw": [
+          8
+        ],
+        "normalized": 5,
+        "anchor": "0x42000ae2",
+        "meaning": "INT_WDT"
+      },
+      {
+        "raw": [
+          9,
+          11,
+          13,
+          16,
+          17,
+          18
+        ],
+        "normalized": 7,
+        "anchor": "0x42000a9c",
+        "meaning": "WDT"
+      },
+      {
+        "raw": [
+          15
+        ],
+        "normalized": 9,
+        "anchor": "0x42000aea",
+        "meaning": "BROWNOUT"
+      },
+      {
+        "raw": [
+          20
+        ],
+        "normalized": 1,
+        "anchor": "0x42000aba",
+        "meaning": "POWERON mapping consistent with SDK conditional eFuse-reset workaround"
+      },
+      {
+        "raw": [
+          21,
+          22
+        ],
+        "normalized": 11,
+        "anchor": "0x42000aee",
+        "meaning": "USB"
+      }
+    ],
+    "software_hint_values": [
+      4,
+      9,
+      6,
+      5
+    ],
+    "software_hint_branches": [
+      "0x42000ac6",
+      "0x42000ace",
+      "0x42000ad6",
+      "0x42000ae0"
+    ],
+    "note": "Normalized reasons are diagnostic enums, not measured reset causes or guaranteed safety actions."
+  },
+  "recovery": {
+    "getter_call": "0x42011fd0",
+    "format_string_address": "0x3c0f4fb4",
+    "format_arg": "0x42011fda",
+    "format_call": "0x42011fe4",
+    "format_capacity": 256,
+    "record_state_store": "0x42011fea",
+    "record_state": 7,
+    "progress_store": "0x42011fee",
+    "previous_stage_labels": [
+      {
+        "raw_stage": 4,
+        "label": "installation_interrupted",
+        "anchor": "0x42012052"
+      },
+      {
+        "raw_stage": 5,
+        "label": "reboot_interrupted_or_rolled_back",
+        "anchor": "0x4201205c"
+      },
+      {
+        "raw_stage": [
+          2,
+          3
+        ],
+        "label": "download_interrupted",
+        "anchor": "0x42011f8c"
+      }
+    ],
+    "reset_reason_used_for_diagnostic": true,
+    "reset_reason_specific_recovery_policy_proven": false
+  },
+  "ota": {
+    "pending_flag": "0x3fc9de2b",
+    "pending_flag_set": "0x42011cce",
+    "valid_flag": "0x3fc9de28",
+    "valid_flag_set": "0x42011cee",
+    "success_call": "0x42012448",
+    "success_wrapper": "0x42048810",
+    "failure_call": "0x420123ae",
+    "failure_wrapper": "0x42048816",
+    "failure_flag_read": "0x420123a8",
+    "failure_flag_gate": "0x420123ac",
+    "shared_target": "0x4204875c",
+    "valid_state_store": "0x420487b2",
+    "invalid_state_store": "0x420487e6",
+    "rollback_possible_candidate_call": "0x420487d0",
+    "rollback_possible_candidate": "0x420486b2",
+    "rollback_possible_test": "0x420487d4",
+    "metadata_write_candidate_call": "0x420487f8",
+    "metadata_result_test": "0x420487fc",
+    "restart_candidate_call": "0x420487fe",
+    "restart_candidate": "0x4200059a",
+    "direct_wrapper_call_sites": [
+      "0x420123ae",
+      "0x42012448"
+    ],
+    "failure_label": "0x42012334",
+    "failure_journal_write": "0x42012392",
+    "timers": {
+      "clock": "0x4200fbe0",
+      "divisor": 1000,
+      "comparisons": [
+        {
+          "site": "0x420121b8",
+          "bound": 2999,
+          "meaning": "selected confirmation processing age gate"
+        },
+        {
+          "site": "0x420123fc",
+          "bound": 4999,
+          "meaning": "selected retry/time gate"
+        },
+        {
+          "site": "0x420122c6",
+          "bound": 30000,
+          "meaning": "selected boot failure handling age gate"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "No bootloader, physical otadata, flash partition/eFuse configuration or target runtime evidence.",
+    "Reset reason recorded in diagnostic; no distinct per-reason actuator policy established.",
+    "Rollback API invoked on a selected branch, not proof fallback partition exists or rollback succeeds.",
+    "Observed timer comparisons are not deadlines for physical safety, and not adopted as THERMION production values.",
+    "No physical brownout, watchdog, power-loss or reset tests; P0 gates remain open."
+  ]
+}
