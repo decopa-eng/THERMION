@@ -36,3 +36,18 @@ def test_reject_empty_and_non_bin(tmp_path: Path):
         validate_images([("0x0", str(empty))])
     with pytest.raises(ValueError):
         validate_images([("0x0", str(txt))])
+
+
+def test_validate_images_rejects_missing_flash_offset(tmp_path: Path):
+    image = tmp_path / "app.bin"
+    image.write_bytes(b"APP")
+    with pytest.raises(ValueError, match="address"):
+        validate_images([("", str(image))])
+
+def test_validate_images_rejects_missing_address_even_with_other_valid_image(tmp_path: Path):
+    valid = tmp_path / "valid.bin"
+    missing = tmp_path / "missing.bin"
+    valid.write_bytes(b"A" * 512)
+    missing.write_bytes(b"B" * 512)
+    with pytest.raises(ValueError, match="address"):
+        validate_images([("0x10000", str(valid)), ("", str(missing))])
