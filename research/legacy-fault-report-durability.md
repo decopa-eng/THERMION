@@ -29,3 +29,5 @@ Independent acceptance should separate safety inhibition, report projection, tra
 **CI execution follow-up:** [run 51534469052](https://github.com/decopa-eng/THERMION/actions/runs/51534469052), job 159268335154, exact commit 5413474d4b769a4af2ece168496d96e1a6e566b0. Completed successfully; 25/25 new selected static groups and all prior regression groups passed. [CI result](agent00-stage80-ci-result.json). No actual durable write, transport or physical acceptance.
 
 **Stage 81 follow-up:** [bounded producer inventory](legacy-dirty-producers.md): 158 direct sites, 65 with mode bit 8; indirect coupling and durability unresolved.
+
+**Stage 82 follow-up:** [WebSocket report ownership](legacy-websocket-lifetime.md) links selected flag projections to serialization, per-client copying, queue admission and callback release. No measured delivery or resource loss.
