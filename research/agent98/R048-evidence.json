@@ -1,0 +1,4397 @@
+{
+  "schema": 1,
+  "stage": "R048",
+  "date": "2026-12-24",
+  "baseline": "da291fbec640c0b33207de34575bff86f5e23406",
+  "prior": {
+    "path": "R047-evidence.json",
+    "blob": "9aede85368acf73659e565f9b539647104f2ba2b"
+  },
+  "sdkSources": [
+    {
+      "path": "components/freertos/Kconfig",
+      "blob": "7df72816bff068275caf7593f3f2afaf35789462",
+      "lines": "256–317,502–540"
+    },
+    {
+      "path": "components/freertos/config/include/freertos/FreeRTOSConfig.h",
+      "blob": "4634a2dec086b823e4994e2dad391ead7cc5180e",
+      "lines": "160–177"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/tasks.c",
+      "blob": "ee5b800eabd136efded02fdcfb179f6a07ef4495",
+      "lines": "444–472,550–563,2970–3045,3669–3697,5552–5663"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/task.h",
+      "blob": "a52179fccd3abb2515e13a7e5e153239a7d1a181",
+      "lines": "162–188"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/FreeRTOS.h",
+      "blob": "cc7cff29f9f364a8c564089f97d11777df3a6c85",
+      "lines": "1003–1008,1298–1323"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/portable/riscv/port.c",
+      "blob": "61c02998fb700d614c0e5cc1b3a5c9acdba8500b",
+      "lines": "946–957"
+    }
+  ],
+  "sdk": {
+    "run": 51556572805,
+    "job": 159341134609,
+    "head": "a84bbd416a06b42975abfece2fa73de532ef2b58",
+    "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "containerDigest": "sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+    "conclusion": "success",
+    "harnessBlob": "afb33ace6863e8e1e4ce97cdae0d871104f188e3",
+    "harnessSHA256": "c25c4f4e54047911c17859b314dae3cc193af15d8f874ac4148b2adb7318d83b",
+    "workflowBlob": "13e63220fbce4fd12a591a1156c53c91d273db85",
+    "normalizedLogCharacters": 187002,
+    "jsonCharacters": 117507,
+    "rows": [
+      {
+        "mode": "off",
+        "config_sha256": "941e61afeeffdeb2bd90d26f698492d69186c41dedd0d807d0b7fddbadaacada",
+        "selected_config": [
+          "CONFIG_FREERTOS_UNICORE=y",
+          "# CONFIG_FREERTOS_USE_TRACE_FACILITY is not set",
+          "# CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS is not set"
+        ],
+        "abi": null,
+        "kernel": {
+          "sha256": "a242021405a290c79ececf9b6f21ea851742c1ad634fd37506873aa286d9b280",
+          "command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/off/build/config -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/freertos -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include/freertos -I/opt/esp/idf/components/freertos/esp_additions -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/esp_hal_systimer/include -I/opt/esp/idf/components/esp_hal_systimer/esp32c3/include @\"/project/off/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/off=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -o esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/tasks.c.obj -c /opt/esp/idf/components/freertos/FreeRTOS-Kernel/tasks.c",
+          "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          396472 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         266\n  Section header string table index: 265\n",
+          "allocated": [
+            {
+              "name": ".text",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "AX"
+            },
+            {
+              "name": ".data",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss",
+              "type": "NOBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".text.prvSearchForNameWithinSingleList",
+              "type": "PROGBITS",
+              "bytes": 96,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.prvAddCurrentTaskToDelayedList",
+              "type": "PROGBITS",
+              "bytes": 240,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.prvAddNewTaskToReadyList",
+              "type": "PROGBITS",
+              "bytes": 340,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.prvResetNextTaskUnblockTime",
+              "type": "PROGBITS",
+              "bytes": 34,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.prvDeleteTCB.str1.4",
+              "type": "PROGBITS",
+              "bytes": 102,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.prvDeleteTCB",
+              "type": "PROGBITS",
+              "bytes": 106,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.prvIdleTask",
+              "type": "PROGBITS",
+              "bytes": 110,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.prvInitialiseNewTask.constprop.0.str1.4",
+              "type": "PROGBITS",
+              "bytes": 20,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.prvInitialiseNewTask.constprop.0",
+              "type": "PROGBITS",
+              "bytes": 226,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskDelete.str1.4",
+              "type": "PROGBITS",
+              "bytes": 130,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskDelete",
+              "type": "PROGBITS",
+              "bytes": 304,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.eTaskGetState.str1.4",
+              "type": "PROGBITS",
+              "bytes": 6,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.eTaskGetState",
+              "type": "PROGBITS",
+              "bytes": 168,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskPriorityGet",
+              "type": "PROGBITS",
+              "bytes": 46,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskPriorityGetFromISR",
+              "type": "PROGBITS",
+              "bytes": 46,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskPrioritySet.str1.4",
+              "type": "PROGBITS",
+              "bytes": 23,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskPrioritySet",
+              "type": "PROGBITS",
+              "bytes": 304,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskResume.str1.4",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskResume",
+              "type": "PROGBITS",
+              "bytes": 218,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskResumeFromISR",
+              "type": "PROGBITS",
+              "bytes": 256,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskEndScheduler",
+              "type": "PROGBITS",
+              "bytes": 32,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskSuspendAll",
+              "type": "PROGBITS",
+              "bytes": 16,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetTickCount",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetTickCountFromISR",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskGetNumberOfTasks",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.pcTaskGetName",
+              "type": "PROGBITS",
+              "bytes": 60,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskGetStaticBuffers.str1.4",
+              "type": "PROGBITS",
+              "bytes": 61,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskGetStaticBuffers",
+              "type": "PROGBITS",
+              "bytes": 124,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskIncrementTick.str1.4",
+              "type": "PROGBITS",
+              "bytes": 118,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskIncrementTick",
+              "type": "PROGBITS",
+              "bytes": 424,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskResumeAll.str1.4",
+              "type": "PROGBITS",
+              "bytes": 130,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskResumeAll",
+              "type": "PROGBITS",
+              "bytes": 386,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskDelayUntil.str1.4",
+              "type": "PROGBITS",
+              "bytes": 44,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskDelayUntil",
+              "type": "PROGBITS",
+              "bytes": 198,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskDelay",
+              "type": "PROGBITS",
+              "bytes": 104,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskGetHandle.str1.4",
+              "type": "PROGBITS",
+              "bytes": 29,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskGetHandle",
+              "type": "PROGBITS",
+              "bytes": 224,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskCatchUpTicks",
+              "type": "PROGBITS",
+              "bytes": 106,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskAbortDelay",
+              "type": "PROGBITS",
+              "bytes": 236,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskSwitchContext.str1.4",
+              "type": "PROGBITS",
+              "bytes": 69,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskSwitchContext",
+              "type": "PROGBITS",
+              "bytes": 222,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskSuspend.str1.4",
+              "type": "PROGBITS",
+              "bytes": 40,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskSuspend",
+              "type": "PROGBITS",
+              "bytes": 282,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskPlaceOnEventList.str1.4",
+              "type": "PROGBITS",
+              "bytes": 12,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskPlaceOnEventList",
+              "type": "PROGBITS",
+              "bytes": 84,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskPlaceOnUnorderedEventList.str1.4",
+              "type": "PROGBITS",
+              "bytes": 40,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskPlaceOnUnorderedEventList",
+              "type": "PROGBITS",
+              "bytes": 158,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskPlaceOnEventListRestricted",
+              "type": "PROGBITS",
+              "bytes": 120,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskRemoveFromEventList.str1.4",
+              "type": "PROGBITS",
+              "bytes": 15,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskRemoveFromEventList",
+              "type": "PROGBITS",
+              "bytes": 250,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskRemoveFromUnorderedEventList.str1.4",
+              "type": "PROGBITS",
+              "bytes": 48,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskRemoveFromUnorderedEventList",
+              "type": "PROGBITS",
+              "bytes": 250,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskSetTimeOutState.str1.4",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskSetTimeOutState",
+              "type": "PROGBITS",
+              "bytes": 88,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskInternalSetTimeOutState",
+              "type": "PROGBITS",
+              "bytes": 22,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskCheckForTimeOut.str1.4",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskCheckForTimeOut",
+              "type": "PROGBITS",
+              "bytes": 198,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskMissedYield",
+              "type": "PROGBITS",
+              "bytes": 12,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskSetThreadLocalStoragePointer.str1.4",
+              "type": "PROGBITS",
+              "bytes": 21,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskSetThreadLocalStoragePointer",
+              "type": "PROGBITS",
+              "bytes": 70,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.pvTaskGetThreadLocalStoragePointer",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskGetStackHighWaterMark",
+              "type": "PROGBITS",
+              "bytes": 36,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskGetStackHighWaterMark2",
+              "type": "PROGBITS",
+              "bytes": 8,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetCurrentTaskHandle",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetSchedulerState",
+              "type": "PROGBITS",
+              "bytes": 28,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskPriorityInherit",
+              "type": "PROGBITS",
+              "bytes": 218,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskPriorityDisinherit.str1.4",
+              "type": "PROGBITS",
+              "bytes": 49,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskPriorityDisinherit",
+              "type": "PROGBITS",
+              "bytes": 242,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskPriorityDisinheritAfterTimeout.str1.4",
+              "type": "PROGBITS",
+              "bytes": 28,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskPriorityDisinheritAfterTimeout",
+              "type": "PROGBITS",
+              "bytes": 266,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskResetEventItemValue",
+              "type": "PROGBITS",
+              "bytes": 28,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.pvTaskIncrementMutexHeldCount",
+              "type": "PROGBITS",
+              "bytes": 26,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.ulTaskGenericNotifyTake.str1.4",
+              "type": "PROGBITS",
+              "bytes": 18,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.ulTaskGenericNotifyTake",
+              "type": "PROGBITS",
+              "bytes": 176,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGenericNotifyWait",
+              "type": "PROGBITS",
+              "bytes": 222,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskGenericNotify.str1.4",
+              "type": "PROGBITS",
+              "bytes": 131,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskGenericNotify",
+              "type": "PROGBITS",
+              "bytes": 374,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGenericNotifyFromISR",
+              "type": "PROGBITS",
+              "bytes": 424,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskGenericNotifyGiveFromISR",
+              "type": "PROGBITS",
+              "bytes": 320,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskGenericNotifyStateClear.str1.4",
+              "type": "PROGBITS",
+              "bytes": 19,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskGenericNotifyStateClear",
+              "type": "PROGBITS",
+              "bytes": 104,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.ulTaskGenericNotifyValueClear",
+              "type": "PROGBITS",
+              "bytes": 70,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskCreatePinnedToCore.str1.4",
+              "type": "PROGBITS",
+              "bytes": 257,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskCreatePinnedToCore",
+              "type": "PROGBITS",
+              "bytes": 202,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskCreateStaticPinnedToCore.str1.4",
+              "type": "PROGBITS",
+              "bytes": 101,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskCreateStaticPinnedToCore",
+              "type": "PROGBITS",
+              "bytes": 274,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTimerCreateTimerTask",
+              "type": "PROGBITS",
+              "bytes": 4,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskStartScheduler.str1.4",
+              "type": "PROGBITS",
+              "bytes": 26,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskStartScheduler",
+              "type": "PROGBITS",
+              "bytes": 190,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetCoreID",
+              "type": "PROGBITS",
+              "bytes": 4,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskGetIdleTaskHandleForCore.str1.4",
+              "type": "PROGBITS",
+              "bytes": 190,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskGetIdleTaskHandleForCore",
+              "type": "PROGBITS",
+              "bytes": 80,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetIdleTaskHandle",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetCurrentTaskHandleForCore",
+              "type": "PROGBITS",
+              "bytes": 52,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetStackStart",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.pxTaskGetStackStart",
+              "type": "PROGBITS",
+              "bytes": 8,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.prvTaskPriorityRaise.str1.4",
+              "type": "PROGBITS",
+              "bytes": 27,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.prvTaskPriorityRaise",
+              "type": "PROGBITS",
+              "bytes": 252,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.prvTaskPriorityRestore",
+              "type": "PROGBITS",
+              "bytes": 234,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskSetThreadLocalStoragePointerAndDelCallback",
+              "type": "PROGBITS",
+              "bytes": 24,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetNext",
+              "type": "PROGBITS",
+              "bytes": 214,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskGetSnapshot",
+              "type": "PROGBITS",
+              "bytes": 56,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskGetSnapshotAll",
+              "type": "PROGBITS",
+              "bytes": 110,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.pvTaskGetCurrentTCBForCore",
+              "type": "PROGBITS",
+              "bytes": 52,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.__func__.0",
+              "type": "PROGBITS",
+              "bytes": 27,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.1",
+              "type": "PROGBITS",
+              "bytes": 21,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.2",
+              "type": "PROGBITS",
+              "bytes": 33,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.3",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.4",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.5",
+              "type": "PROGBITS",
+              "bytes": 21,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.6",
+              "type": "PROGBITS",
+              "bytes": 24,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.7",
+              "type": "PROGBITS",
+              "bytes": 29,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.8",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.9",
+              "type": "PROGBITS",
+              "bytes": 26,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.10",
+              "type": "PROGBITS",
+              "bytes": 19,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.11",
+              "type": "PROGBITS",
+              "bytes": 23,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.12",
+              "type": "PROGBITS",
+              "bytes": 24,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.13",
+              "type": "PROGBITS",
+              "bytes": 36,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.14",
+              "type": "PROGBITS",
+              "bytes": 24,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.15",
+              "type": "PROGBITS",
+              "bytes": 34,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.16",
+              "type": "PROGBITS",
+              "bytes": 21,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.17",
+              "type": "PROGBITS",
+              "bytes": 21,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.18",
+              "type": "PROGBITS",
+              "bytes": 34,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.19",
+              "type": "PROGBITS",
+              "bytes": 25,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.20",
+              "type": "PROGBITS",
+              "bytes": 32,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.21",
+              "type": "PROGBITS",
+              "bytes": 31,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.22",
+              "type": "PROGBITS",
+              "bytes": 22,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.23",
+              "type": "PROGBITS",
+              "bytes": 19,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.24",
+              "type": "PROGBITS",
+              "bytes": 19,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.25",
+              "type": "PROGBITS",
+              "bytes": 16,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.26",
+              "type": "PROGBITS",
+              "bytes": 18,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.27",
+              "type": "PROGBITS",
+              "bytes": 22,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.28",
+              "type": "PROGBITS",
+              "bytes": 15,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.29",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.30",
+              "type": "PROGBITS",
+              "bytes": 15,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.31",
+              "type": "PROGBITS",
+              "bytes": 20,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.32",
+              "type": "PROGBITS",
+              "bytes": 19,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.34",
+              "type": "PROGBITS",
+              "bytes": 12,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.35",
+              "type": "PROGBITS",
+              "bytes": 13,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.36",
+              "type": "PROGBITS",
+              "bytes": 17,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.37",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.38",
+              "type": "PROGBITS",
+              "bytes": 11,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.39",
+              "type": "PROGBITS",
+              "bytes": 16,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.40",
+              "type": "PROGBITS",
+              "bytes": 13,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.41",
+              "type": "PROGBITS",
+              "bytes": 12,
+              "flags": "A"
+            },
+            {
+              "name": ".dram1.0",
+              "type": "PROGBITS",
+              "bytes": 16,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.non_ready_task_lists",
+              "type": "PROGBITS",
+              "bytes": 20,
+              "flags": "A"
+            },
+            {
+              "name": ".sbss.uxSchedulerSuspended",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".srodata.uxTopUsedPriority",
+              "type": "PROGBITS",
+              "bytes": 4,
+              "flags": "A"
+            },
+            {
+              "name": ".sbss.xIdleTaskHandle",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xNextTaskUnblockTime",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.uxTaskNumber",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xNumOfOverflows",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xYieldPending",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xPendedTicks",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xSchedulerRunning",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.uxTopReadyPriority",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xTickCount",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.uxCurrentNumberOfTasks",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.xSuspendedTaskList",
+              "type": "NOBITS",
+              "bytes": 20,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.uxDeletedTasksWaitingCleanUp",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.xTasksWaitingTermination",
+              "type": "NOBITS",
+              "bytes": 20,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.xPendingReadyList",
+              "type": "NOBITS",
+              "bytes": 20,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.pxOverflowDelayedTaskList",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.pxDelayedTaskList",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.xDelayedTaskList2",
+              "type": "NOBITS",
+              "bytes": 20,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.xDelayedTaskList1",
+              "type": "NOBITS",
+              "bytes": 20,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.pxReadyTasksLists",
+              "type": "NOBITS",
+              "bytes": 500,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.pxCurrentTCBs",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            }
+          ],
+          "undefined": "         U __assert_func\n         U __clzsi2\n         U esp_vApplicationIdleHook\n         U memset\n         U pvPortMalloc\n         U pxPortInitialiseStack\n         U strlen\n         U uxListRemove\n         U vApplicationGetIdleTaskMemory\n         U vApplicationStackOverflowHook\n         U vListInitialise\n         U vListInitialiseItem\n         U vListInsert\n         U vListInsertEnd\n         U vPortClearInterruptMaskFromISR\n         U vPortEndScheduler\n         U vPortEnterCritical\n         U vPortExitCritical\n         U vPortFree\n         U vPortTCBPreDeleteHook\n         U vPortYield\n         U xPortCheckValidListMem\n         U xPortCheckValidTCBMem\n         U xPortSetInterruptMaskFromISR\n         U xPortStartScheduler\n         U xPortcheckValidStackMem\n",
+          "selected_symbols": [
+            "   241: 00000000     0 SECTION LOCAL  DEFAULT   71 .rodata.vTaskSwitchContext.str1.4",
+            "   242: 00000000     0 SECTION LOCAL  DEFAULT   72 .text.vTaskSwitchContext",
+            "  6221: 00000000   222 FUNC    GLOBAL DEFAULT   72 vTaskSwitchContext"
+          ]
+        },
+        "port": {
+          "sha256": "f97f7489a87063c99facdc36440625b52582d7da2484353dbba2bef5e6ab0387",
+          "command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/off/build/config -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/freertos -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include/freertos -I/opt/esp/idf/components/freertos/esp_additions -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/esp_hal_systimer/include -I/opt/esp/idf/components/esp_hal_systimer/esp32c3/include @\"/project/off/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/off=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -o esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/portable/riscv/port.c.obj -c /opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/port.c",
+          "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          65020 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         72\n  Section header string table index: 71\n",
+          "allocated": [
+            {
+              "name": ".text",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "AX"
+            },
+            {
+              "name": ".data",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss",
+              "type": "NOBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".text.unlikely.vPortEndScheduler",
+              "type": "PROGBITS",
+              "bytes": 12,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.pxPortInitialiseStack.str1.4",
+              "type": "PROGBITS",
+              "bytes": 100,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.pxPortInitialiseStack",
+              "type": "PROGBITS",
+              "bytes": 208,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xPortInIsrContext",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vPortAssertIfInISR.str1.4",
+              "type": "PROGBITS",
+              "bytes": 25,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vPortAssertIfInISR",
+              "type": "PROGBITS",
+              "bytes": 52,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xPortInterruptedFromISRContext",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xPortSetInterruptMaskFromISR",
+              "type": "PROGBITS",
+              "bytes": 26,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vPortClearInterruptMaskFromISR",
+              "type": "PROGBITS",
+              "bytes": 16,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vPortEnterCritical",
+              "type": "PROGBITS",
+              "bytes": 50,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vPortExitCritical.str1.4",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vPortExitCritical",
+              "type": "PROGBITS",
+              "bytes": 90,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vPortYieldFromISR",
+              "type": "PROGBITS",
+              "bytes": 20,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vPortYield",
+              "type": "PROGBITS",
+              "bytes": 70,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xPortStartScheduler",
+              "type": "PROGBITS",
+              "bytes": 106,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vPortYieldOtherCore",
+              "type": "PROGBITS",
+              "bytes": 8,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vApplicationStackOverflowHook.str1.4",
+              "type": "PROGBITS",
+              "bytes": 60,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vApplicationStackOverflowHook",
+              "type": "PROGBITS",
+              "bytes": 78,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xPortGetTickRateHz",
+              "type": "PROGBITS",
+              "bytes": 6,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vPortSetStackWatchpoint",
+              "type": "PROGBITS",
+              "bytes": 22,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vPortTCBPreDeleteHook.str1.4",
+              "type": "PROGBITS",
+              "bytes": 115,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vPortTCBPreDeleteHook",
+              "type": "PROGBITS",
+              "bytes": 100,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.__func__.0",
+              "type": "PROGBITS",
+              "bytes": 18,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.1",
+              "type": "PROGBITS",
+              "bytes": 19,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.2",
+              "type": "PROGBITS",
+              "bytes": 22,
+              "flags": "A"
+            },
+            {
+              "name": ".sbss.xIsrStackBottom",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xIsrStackTop",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.xIsrStack",
+              "type": "NOBITS",
+              "bytes": 1536,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.port_uxCoreStartupDone",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xPortSwitchFlag",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.port_uxOldInterruptState",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.port_uxCriticalNesting",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.port_uxInterruptNesting",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.port_xSchedulerRunning",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            }
+          ],
+          "undefined": "         U __assert_func\n         U __global_pointer$\n         U _thread_local_bss_end\n         U _thread_local_bss_start\n         U _thread_local_data_end\n         U _thread_local_data_start\n         U abort\n         U esp_cpu_set_watchpoint\n         U esp_crosscore_int_send_yield\n         U esp_log_default_level\n         U esp_log_timestamp\n         U esp_ptr_executable\n         U esp_rom_printf\n         U esp_system_abort\n         U esprv_int_set_threshold\n         U memcpy\n         U memset\n         U strcat\n         U vPortSetupTimer\n",
+          "selected_symbols": []
+        }
+      },
+      {
+        "mode": "u32",
+        "config_sha256": "6a78d197987a89fe35f2bff642898a991e4b5730a4dc77566f4a9f5925de478a",
+        "selected_config": [
+          "CONFIG_FREERTOS_UNICORE=y",
+          "CONFIG_FREERTOS_USE_TRACE_FACILITY=y",
+          "CONFIG_FREERTOS_USE_STATS_FORMATTING_FUNCTIONS=y",
+          "CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS=y",
+          "CONFIG_FREERTOS_RUN_TIME_COUNTER_TYPE_U32=y",
+          "# CONFIG_FREERTOS_RUN_TIME_COUNTER_TYPE_U64 is not set",
+          "CONFIG_FREERTOS_RUN_TIME_STATS_USING_ESP_TIMER=y"
+        ],
+        "abi": {
+          "sha256": "29a9cc8b9987eb2e1d47ea8919324ee2bf67080bef5e7335658c798704bd51cf",
+          "command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-g++ -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/u32/build/config -I/project/u32/main -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/esp_timer/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys @\"/project/u32/build/toolchain/cxxflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/u32=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu++26 -fno-exceptions -fuse-cxa-atexit -std=gnu++23 -o esp-idf/main/CMakeFiles/__idf_main.dir/probe.cpp.obj -c /project/u32/main/probe.cpp",
+          "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          4952 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         22\n  Section header string table index: 21\n",
+          "allocated": [
+            {
+              "name": ".text",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "AX"
+            },
+            {
+              "name": ".data",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss",
+              "type": "NOBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.counter_offset_plus_one",
+              "type": "NOBITS",
+              "bytes": 25,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.counter_size",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.status_alignment",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.status_size",
+              "type": "NOBITS",
+              "bytes": 36,
+              "flags": "WA"
+            }
+          ],
+          "symbols": "\nSymbol table '.symtab' contains 71 entries:\n   Num:    Value  Size Type    Bind   Vis      Ndx Name\n     0: 00000000     0 NOTYPE  LOCAL  DEFAULT  UND \n     1: 00000000     0 FILE    LOCAL  DEFAULT  ABS probe.cpp\n     2: 00000000     0 SECTION LOCAL  DEFAULT    1 .text\n     3: 00000000     0 SECTION LOCAL  DEFAULT    2 .data\n     4: 00000000     0 SECTION LOCAL  DEFAULT    3 .bss\n     5: 00000000     0 SECTION LOCAL  DEFAULT    4 .bss.counter_offset_plus_one\n     6: 00000000     0 SECTION LOCAL  DEFAULT    5 .sbss.counter_size\n     7: 00000000     0 SECTION LOCAL  DEFAULT    6 .sbss.status_alignment\n     8: 00000000     0 SECTION LOCAL  DEFAULT    7 .bss.status_size\n     9: 00000000     0 SECTION LOCAL  DEFAULT    8 .debug_info\n    10: 00000000     0 SECTION LOCAL  DEFAULT   10 .debug_abbrev\n    11: 00000000     0 SECTION LOCAL  DEFAULT   11 .debug_aranges\n    12: 00000000     0 SECTION LOCAL  DEFAULT   13 .debug_line\n    13: 00000000     0 SECTION LOCAL  DEFAULT   15 .debug_str\n    14: 00000000     0 SECTION LOCAL  DEFAULT   17 .note.GNU-stack\n    15: 00000000     0 NOTYPE  LOCAL  DEFAULT   10 .Ldebug_abbrev0\n    16: 00000096     0 NOTYPE  LOCAL  DEFAULT   15 .LASF40\n    17: 00000399     0 NOTYPE  LOCAL  DEFAULT   15 .LASF41\n    18: 000002e5     0 NOTYPE  LOCAL  DEFAULT   15 .LASF42\n    19: 00000000     0 NOTYPE  LOCAL  DEFAULT   13 .Ldebug_line0\n    20: 000002b0     0 NOTYPE  LOCAL  DEFAULT   15 .LASF0\n    21: 0000030e     0 NOTYPE  LOCAL  DEFAULT   15 .LASF1\n    22: 00000381     0 NOTYPE  LOCAL  DEFAULT   15 .LASF2\n    23: 0000038d     0 NOTYPE  LOCAL  DEFAULT   15 .LASF3\n    24: 00000000     0 NOTYPE  LOCAL  DEFAULT   15 .LASF8\n    25: 00000077     0 NOTYPE  LOCAL  DEFAULT   15 .LASF4\n    26: 0000034d     0 NOTYPE  LOCAL  DEFAULT   15 .LASF5\n    27: 000003b5     0 NOTYPE  LOCAL  DEFAULT   15 .LASF6\n    28: 00000378     0 NOTYPE  LOCAL  DEFAULT   15 .LASF7\n    29: 00000282     0 NOTYPE  LOCAL  DEFAULT   15 .LASF9\n    30: 00000242     0 NOTYPE  LOCAL  DEFAULT   15 .LASF10\n    31: 000002bd     0 NOTYPE  LOCAL  DEFAULT   15 .LASF11\n    32: 000002d4     0 NOTYPE  LOCAL  DEFAULT   15 .LASF12\n    33: 0000036f     0 NOTYPE  LOCAL  DEFAULT   15 .LASF13\n    34: 00000327     0 NOTYPE  LOCAL  DEFAULT   15 .LASF14\n    35: 00000048     0 NOTYPE  LOCAL  DEFAULT   15 .LASF15\n    36: 0000032c     0 NOTYPE  LOCAL  DEFAULT   15 .LASF16\n    37: 000003dd     0 NOTYPE  LOCAL  DEFAULT   15 .LASF17\n    38: 00000362     0 NOTYPE  LOCAL  DEFAULT   15 .LASF18\n    39: 0000028d     0 NOTYPE  LOCAL  DEFAULT   15 .LASF43\n    40: 00000301     0 NOTYPE  LOCAL  DEFAULT   15 .LASF44\n    41: 0000003f     0 NOTYPE  LOCAL  DEFAULT   15 .LASF19\n    42: 00000346     0 NOTYPE  LOCAL  DEFAULT   15 .LASF20\n    43: 000002f8     0 NOTYPE  LOCAL  DEFAULT   15 .LASF21\n    44: 0000031c     0 NOTYPE  LOCAL  DEFAULT   15 .LASF22\n    45: 00000260     0 NOTYPE  LOCAL  DEFAULT   15 .LASF23\n    46: 000002dc     0 NOTYPE  LOCAL  DEFAULT   15 .LASF24\n    47: 0000001c     0 NOTYPE  LOCAL  DEFAULT   15 .LASF25\n    48: 000003e9     0 NOTYPE  LOCAL  DEFAULT   15 .LASF45\n    49: 000003f6     0 NOTYPE  LOCAL  DEFAULT   15 .LASF26\n    50: 00000357     0 NOTYPE  LOCAL  DEFAULT   15 .LASF27\n    51: 00000276     0 NOTYPE  LOCAL  DEFAULT   15 .LASF28\n    52: 00000338     0 NOTYPE  LOCAL  DEFAULT   15 .LASF29\n    53: 0000000a     0 NOTYPE  LOCAL  DEFAULT   15 .LASF30\n    54: 000002a1     0 NOTYPE  LOCAL  DEFAULT   15 .LASF31\n    55: 00000085     0 NOTYPE  LOCAL  DEFAULT   15 .LASF32\n    56: 00000254     0 NOTYPE  LOCAL  DEFAULT   15 .LASF33\n    57: 000003c8     0 NOTYPE  LOCAL  DEFAULT   15 .LASF34\n    58: 0000004d     0 NOTYPE  LOCAL  DEFAULT   15 .LASF35\n    59: 0000005a     0 NOTYPE  LOCAL  DEFAULT   15 .LASF36\n    60: 00000066     0 NOTYPE  LOCAL  DEFAULT   15 .LASF37\n    61: 00000269     0 NOTYPE  LOCAL  DEFAULT   15 .LASF38\n    62: 00000027     0 NOTYPE  LOCAL  DEFAULT   15 .LASF39\n    63: 00000000     0 NOTYPE  LOCAL  DEFAULT    8 .Ldebug_info0\n    64: 00000000     0 NOTYPE  LOCAL  DEFAULT    1 .Letext0\n    65: 00000000     0 SECTION LOCAL  DEFAULT   16 .comment\n    66: 00000000     0 SECTION LOCAL  DEFAULT   18 .riscv.attributes\n    67: 00000000    25 OBJECT  GLOBAL DEFAULT    4 counter_offset_plus_one\n    68: 00000000     4 OBJECT  GLOBAL DEFAULT    5 counter_size\n    69: 00000000     4 OBJECT  GLOBAL DEFAULT    6 status_alignment\n    70: 00000000    36 OBJECT  GLOBAL DEFAULT    7 status_size\n",
+          "undefined": "",
+          "fields": {
+            "counter_offset_plus_one": 25,
+            "counter_size": 4,
+            "status_alignment": 4,
+            "status_size": 36
+          }
+        },
+        "kernel": {
+          "sha256": "848fb32d48a29d4f1994f90271dd6e25d2ac76541395f05d296af734b4d34704",
+          "command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/u32/build/config -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/freertos -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include/freertos -I/opt/esp/idf/components/freertos/esp_additions -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/esp_timer/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/esp_hal_systimer/include -I/opt/esp/idf/components/esp_hal_systimer/esp32c3/include @\"/project/u32/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/u32=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -o esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/tasks.c.obj -c /opt/esp/idf/components/freertos/FreeRTOS-Kernel/tasks.c",
+          "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          448304 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         296\n  Section header string table index: 295\n",
+          "allocated": [
+            {
+              "name": ".text",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "AX"
+            },
+            {
+              "name": ".data",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss",
+              "type": "NOBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".text.prvSearchForNameWithinSingleList",
+              "type": "PROGBITS",
+              "bytes": 96,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.prvAddCurrentTaskToDelayedList",
+              "type": "PROGBITS",
+              "bytes": 240,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.prvWriteNameToBuffer",
+              "type": "PROGBITS",
+              "bytes": 82,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.prvAddNewTaskToReadyList",
+              "type": "PROGBITS",
+              "bytes": 342,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.prvResetNextTaskUnblockTime",
+              "type": "PROGBITS",
+              "bytes": 34,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.prvDeleteTCB.str1.4",
+              "type": "PROGBITS",
+              "bytes": 102,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.prvDeleteTCB",
+              "type": "PROGBITS",
+              "bytes": 106,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.prvIdleTask",
+              "type": "PROGBITS",
+              "bytes": 110,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.prvInitialiseNewTask.constprop.0.str1.4",
+              "type": "PROGBITS",
+              "bytes": 20,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.prvInitialiseNewTask.constprop.0",
+              "type": "PROGBITS",
+              "bytes": 226,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskDelete.str1.4",
+              "type": "PROGBITS",
+              "bytes": 130,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskDelete",
+              "type": "PROGBITS",
+              "bytes": 304,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.eTaskGetState.str1.4",
+              "type": "PROGBITS",
+              "bytes": 6,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.eTaskGetState",
+              "type": "PROGBITS",
+              "bytes": 168,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskPriorityGet",
+              "type": "PROGBITS",
+              "bytes": 46,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskPriorityGetFromISR",
+              "type": "PROGBITS",
+              "bytes": 46,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskPrioritySet.str1.4",
+              "type": "PROGBITS",
+              "bytes": 23,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskPrioritySet",
+              "type": "PROGBITS",
+              "bytes": 304,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskResume.str1.4",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskResume",
+              "type": "PROGBITS",
+              "bytes": 218,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskResumeFromISR",
+              "type": "PROGBITS",
+              "bytes": 256,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskEndScheduler",
+              "type": "PROGBITS",
+              "bytes": 32,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskSuspendAll",
+              "type": "PROGBITS",
+              "bytes": 16,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetTickCount",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetTickCountFromISR",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskGetNumberOfTasks",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.pcTaskGetName",
+              "type": "PROGBITS",
+              "bytes": 60,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskGetStaticBuffers.str1.4",
+              "type": "PROGBITS",
+              "bytes": 61,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskGetStaticBuffers",
+              "type": "PROGBITS",
+              "bytes": 124,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskIncrementTick.str1.4",
+              "type": "PROGBITS",
+              "bytes": 118,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskIncrementTick",
+              "type": "PROGBITS",
+              "bytes": 424,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskResumeAll.str1.4",
+              "type": "PROGBITS",
+              "bytes": 130,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskResumeAll",
+              "type": "PROGBITS",
+              "bytes": 386,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskDelayUntil.str1.4",
+              "type": "PROGBITS",
+              "bytes": 44,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskDelayUntil",
+              "type": "PROGBITS",
+              "bytes": 198,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskDelay",
+              "type": "PROGBITS",
+              "bytes": 104,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskGetHandle.str1.4",
+              "type": "PROGBITS",
+              "bytes": 29,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskGetHandle",
+              "type": "PROGBITS",
+              "bytes": 224,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskCatchUpTicks",
+              "type": "PROGBITS",
+              "bytes": 106,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskAbortDelay",
+              "type": "PROGBITS",
+              "bytes": 236,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskSwitchContext.str1.4",
+              "type": "PROGBITS",
+              "bytes": 69,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskSwitchContext",
+              "type": "PROGBITS",
+              "bytes": 278,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskSuspend.str1.4",
+              "type": "PROGBITS",
+              "bytes": 40,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskSuspend",
+              "type": "PROGBITS",
+              "bytes": 282,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskPlaceOnEventList.str1.4",
+              "type": "PROGBITS",
+              "bytes": 12,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskPlaceOnEventList",
+              "type": "PROGBITS",
+              "bytes": 84,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskPlaceOnUnorderedEventList.str1.4",
+              "type": "PROGBITS",
+              "bytes": 40,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskPlaceOnUnorderedEventList",
+              "type": "PROGBITS",
+              "bytes": 158,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskPlaceOnEventListRestricted",
+              "type": "PROGBITS",
+              "bytes": 120,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskRemoveFromEventList.str1.4",
+              "type": "PROGBITS",
+              "bytes": 15,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskRemoveFromEventList",
+              "type": "PROGBITS",
+              "bytes": 250,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskRemoveFromUnorderedEventList.str1.4",
+              "type": "PROGBITS",
+              "bytes": 48,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskRemoveFromUnorderedEventList",
+              "type": "PROGBITS",
+              "bytes": 250,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskSetTimeOutState.str1.4",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskSetTimeOutState",
+              "type": "PROGBITS",
+              "bytes": 88,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskInternalSetTimeOutState",
+              "type": "PROGBITS",
+              "bytes": 22,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskCheckForTimeOut.str1.4",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskCheckForTimeOut",
+              "type": "PROGBITS",
+              "bytes": 198,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskMissedYield",
+              "type": "PROGBITS",
+              "bytes": 12,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskGetTaskNumber",
+              "type": "PROGBITS",
+              "bytes": 6,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskSetTaskNumber",
+              "type": "PROGBITS",
+              "bytes": 6,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskSetThreadLocalStoragePointer.str1.4",
+              "type": "PROGBITS",
+              "bytes": 21,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskSetThreadLocalStoragePointer",
+              "type": "PROGBITS",
+              "bytes": 70,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.pvTaskGetThreadLocalStoragePointer",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskGetInfo",
+              "type": "PROGBITS",
+              "bytes": 166,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.prvListTasksWithinSingleList",
+              "type": "PROGBITS",
+              "bytes": 132,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskGetSystemState",
+              "type": "PROGBITS",
+              "bytes": 246,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskGetStackHighWaterMark",
+              "type": "PROGBITS",
+              "bytes": 36,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskGetStackHighWaterMark2",
+              "type": "PROGBITS",
+              "bytes": 8,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetCurrentTaskHandle",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetSchedulerState",
+              "type": "PROGBITS",
+              "bytes": 28,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskPriorityInherit",
+              "type": "PROGBITS",
+              "bytes": 218,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskPriorityDisinherit.str1.4",
+              "type": "PROGBITS",
+              "bytes": 49,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskPriorityDisinherit",
+              "type": "PROGBITS",
+              "bytes": 242,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskPriorityDisinheritAfterTimeout.str1.4",
+              "type": "PROGBITS",
+              "bytes": 28,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskPriorityDisinheritAfterTimeout",
+              "type": "PROGBITS",
+              "bytes": 266,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskList.str1.4",
+              "type": "PROGBITS",
+              "bytes": 15,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskList",
+              "type": "PROGBITS",
+              "bytes": 260,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskGetRunTimeStats.str1.4",
+              "type": "PROGBITS",
+              "bytes": 24,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskGetRunTimeStats",
+              "type": "PROGBITS",
+              "bytes": 228,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskResetEventItemValue",
+              "type": "PROGBITS",
+              "bytes": 28,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.pvTaskIncrementMutexHeldCount",
+              "type": "PROGBITS",
+              "bytes": 26,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.ulTaskGenericNotifyTake.str1.4",
+              "type": "PROGBITS",
+              "bytes": 18,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.ulTaskGenericNotifyTake",
+              "type": "PROGBITS",
+              "bytes": 176,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGenericNotifyWait",
+              "type": "PROGBITS",
+              "bytes": 222,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskGenericNotify.str1.4",
+              "type": "PROGBITS",
+              "bytes": 131,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskGenericNotify",
+              "type": "PROGBITS",
+              "bytes": 374,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGenericNotifyFromISR",
+              "type": "PROGBITS",
+              "bytes": 424,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskGenericNotifyGiveFromISR",
+              "type": "PROGBITS",
+              "bytes": 320,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskGenericNotifyStateClear.str1.4",
+              "type": "PROGBITS",
+              "bytes": 19,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskGenericNotifyStateClear",
+              "type": "PROGBITS",
+              "bytes": 104,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.ulTaskGenericNotifyValueClear",
+              "type": "PROGBITS",
+              "bytes": 70,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.ulTaskGetIdleRunTimeCounter",
+              "type": "PROGBITS",
+              "bytes": 12,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskCreatePinnedToCore.str1.4",
+              "type": "PROGBITS",
+              "bytes": 257,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskCreatePinnedToCore",
+              "type": "PROGBITS",
+              "bytes": 202,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskCreateStaticPinnedToCore.str1.4",
+              "type": "PROGBITS",
+              "bytes": 101,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskCreateStaticPinnedToCore",
+              "type": "PROGBITS",
+              "bytes": 274,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTimerCreateTimerTask",
+              "type": "PROGBITS",
+              "bytes": 4,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskStartScheduler.str1.4",
+              "type": "PROGBITS",
+              "bytes": 26,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskStartScheduler",
+              "type": "PROGBITS",
+              "bytes": 190,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetCoreID",
+              "type": "PROGBITS",
+              "bytes": 4,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskGetIdleTaskHandleForCore.str1.4",
+              "type": "PROGBITS",
+              "bytes": 190,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskGetIdleTaskHandleForCore",
+              "type": "PROGBITS",
+              "bytes": 80,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetIdleTaskHandle",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetCurrentTaskHandleForCore",
+              "type": "PROGBITS",
+              "bytes": 52,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.ulTaskGetIdleRunTimeCounterForCore",
+              "type": "PROGBITS",
+              "bytes": 54,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.ulTaskGetIdleRunTimePercentForCore",
+              "type": "PROGBITS",
+              "bytes": 90,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.ulTaskGetIdleRunTimePercent",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetStackStart",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.pxTaskGetStackStart",
+              "type": "PROGBITS",
+              "bytes": 8,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.prvTaskPriorityRaise.str1.4",
+              "type": "PROGBITS",
+              "bytes": 27,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.prvTaskPriorityRaise",
+              "type": "PROGBITS",
+              "bytes": 252,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.prvTaskPriorityRestore",
+              "type": "PROGBITS",
+              "bytes": 234,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskSetThreadLocalStoragePointerAndDelCallback",
+              "type": "PROGBITS",
+              "bytes": 24,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetNext",
+              "type": "PROGBITS",
+              "bytes": 214,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskGetSnapshot",
+              "type": "PROGBITS",
+              "bytes": 56,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskGetSnapshotAll",
+              "type": "PROGBITS",
+              "bytes": 110,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.pvTaskGetCurrentTCBForCore",
+              "type": "PROGBITS",
+              "bytes": 52,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.__func__.0",
+              "type": "PROGBITS",
+              "bytes": 27,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.1",
+              "type": "PROGBITS",
+              "bytes": 21,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.2",
+              "type": "PROGBITS",
+              "bytes": 35,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.3",
+              "type": "PROGBITS",
+              "bytes": 35,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.4",
+              "type": "PROGBITS",
+              "bytes": 33,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.5",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.6",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.7",
+              "type": "PROGBITS",
+              "bytes": 21,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.8",
+              "type": "PROGBITS",
+              "bytes": 24,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.9",
+              "type": "PROGBITS",
+              "bytes": 29,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.10",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.11",
+              "type": "PROGBITS",
+              "bytes": 26,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.12",
+              "type": "PROGBITS",
+              "bytes": 19,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.13",
+              "type": "PROGBITS",
+              "bytes": 23,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.14",
+              "type": "PROGBITS",
+              "bytes": 24,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.15",
+              "type": "PROGBITS",
+              "bytes": 36,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.16",
+              "type": "PROGBITS",
+              "bytes": 24,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.17",
+              "type": "PROGBITS",
+              "bytes": 34,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.18",
+              "type": "PROGBITS",
+              "bytes": 21,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.19",
+              "type": "PROGBITS",
+              "bytes": 21,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.20",
+              "type": "PROGBITS",
+              "bytes": 34,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.21",
+              "type": "PROGBITS",
+              "bytes": 25,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.22",
+              "type": "PROGBITS",
+              "bytes": 32,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.23",
+              "type": "PROGBITS",
+              "bytes": 31,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.24",
+              "type": "PROGBITS",
+              "bytes": 22,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.25",
+              "type": "PROGBITS",
+              "bytes": 19,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.26",
+              "type": "PROGBITS",
+              "bytes": 19,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.27",
+              "type": "PROGBITS",
+              "bytes": 16,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.28",
+              "type": "PROGBITS",
+              "bytes": 18,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.29",
+              "type": "PROGBITS",
+              "bytes": 22,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.30",
+              "type": "PROGBITS",
+              "bytes": 15,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.31",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.32",
+              "type": "PROGBITS",
+              "bytes": 15,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.33",
+              "type": "PROGBITS",
+              "bytes": 20,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.34",
+              "type": "PROGBITS",
+              "bytes": 19,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.36",
+              "type": "PROGBITS",
+              "bytes": 12,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.37",
+              "type": "PROGBITS",
+              "bytes": 13,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.38",
+              "type": "PROGBITS",
+              "bytes": 17,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.39",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.40",
+              "type": "PROGBITS",
+              "bytes": 11,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.41",
+              "type": "PROGBITS",
+              "bytes": 16,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.42",
+              "type": "PROGBITS",
+              "bytes": 13,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.43",
+              "type": "PROGBITS",
+              "bytes": 12,
+              "flags": "A"
+            },
+            {
+              "name": ".dram1.0",
+              "type": "PROGBITS",
+              "bytes": 16,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.non_ready_task_lists",
+              "type": "PROGBITS",
+              "bytes": 20,
+              "flags": "A"
+            },
+            {
+              "name": ".sbss.ulTotalRunTime",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.ulTaskSwitchedInTime",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.uxSchedulerSuspended",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".srodata.uxTopUsedPriority",
+              "type": "PROGBITS",
+              "bytes": 4,
+              "flags": "A"
+            },
+            {
+              "name": ".sbss.xIdleTaskHandle",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xNextTaskUnblockTime",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.uxTaskNumber",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xNumOfOverflows",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xYieldPending",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xPendedTicks",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xSchedulerRunning",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.uxTopReadyPriority",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xTickCount",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.uxCurrentNumberOfTasks",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.xSuspendedTaskList",
+              "type": "NOBITS",
+              "bytes": 20,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.uxDeletedTasksWaitingCleanUp",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.xTasksWaitingTermination",
+              "type": "NOBITS",
+              "bytes": 20,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.xPendingReadyList",
+              "type": "NOBITS",
+              "bytes": 20,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.pxOverflowDelayedTaskList",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.pxDelayedTaskList",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.xDelayedTaskList2",
+              "type": "NOBITS",
+              "bytes": 20,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.xDelayedTaskList1",
+              "type": "NOBITS",
+              "bytes": 20,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.pxReadyTasksLists",
+              "type": "NOBITS",
+              "bytes": 500,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.pxCurrentTCBs",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            }
+          ],
+          "undefined": "         U __assert_func\n         U __clzsi2\n         U esp_vApplicationIdleHook\n         U memset\n         U pvPortMalloc\n         U pxPortInitialiseStack\n         U sprintf\n         U strcpy\n         U strlen\n         U uxListRemove\n         U vApplicationGetIdleTaskMemory\n         U vApplicationStackOverflowHook\n         U vListInitialise\n         U vListInitialiseItem\n         U vListInsert\n         U vListInsertEnd\n         U vPortClearInterruptMaskFromISR\n         U vPortEndScheduler\n         U vPortEnterCritical\n         U vPortExitCritical\n         U vPortFree\n         U vPortTCBPreDeleteHook\n         U vPortYield\n         U xPortCheckValidListMem\n         U xPortCheckValidTCBMem\n         U xPortGetRunTimeCounterValue\n         U xPortSetInterruptMaskFromISR\n         U xPortStartScheduler\n         U xPortcheckValidStackMem\n",
+          "selected_symbols": [
+            "   248: 00000000     0 SECTION LOCAL  DEFAULT   73 .rodata.vTaskSwitchContext.str1.4",
+            "   249: 00000000     0 SECTION LOCAL  DEFAULT   74 .text.vTaskSwitchContext",
+            "   254: 00000000     4 OBJECT  LOCAL  DEFAULT  252 ulTotalRunTime",
+            "   255: 00000000     4 OBJECT  LOCAL  DEFAULT  253 ulTaskSwitchedInTime",
+            "   370: 00000000     0 SECTION LOCAL  DEFAULT  116 .text.uxTaskGetSystemState",
+            "   678: 00000000     0 SECTION LOCAL  DEFAULT  252 .sbss.ulTotalRunTime",
+            "   679: 00000000     0 SECTION LOCAL  DEFAULT  253 .sbss.ulTaskSwitchedInTime",
+            "  7038: 00000000   278 FUNC    GLOBAL DEFAULT   74 vTaskSwitchContext",
+            "  7039: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND xPortGetRunTimeCounterValue",
+            "  7057: 00000000   246 FUNC    GLOBAL DEFAULT  116 uxTaskGetSystemState"
+          ]
+        },
+        "port": {
+          "sha256": "ba6d71e3e5bb86596177506838c3f1a06983d837ac0972c224eb79e62bd1fab9",
+          "command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/u32/build/config -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/freertos -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include/freertos -I/opt/esp/idf/components/freertos/esp_additions -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/esp_timer/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/esp_hal_systimer/include -I/opt/esp/idf/components/esp_hal_systimer/esp32c3/include @\"/project/u32/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/u32=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -o esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/portable/riscv/port.c.obj -c /opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/port.c",
+          "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          66340 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         74\n  Section header string table index: 73\n",
+          "allocated": [
+            {
+              "name": ".text",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "AX"
+            },
+            {
+              "name": ".data",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss",
+              "type": "NOBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".text.unlikely.vPortEndScheduler",
+              "type": "PROGBITS",
+              "bytes": 12,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.pxPortInitialiseStack.str1.4",
+              "type": "PROGBITS",
+              "bytes": 100,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.pxPortInitialiseStack",
+              "type": "PROGBITS",
+              "bytes": 208,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xPortInIsrContext",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vPortAssertIfInISR.str1.4",
+              "type": "PROGBITS",
+              "bytes": 25,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vPortAssertIfInISR",
+              "type": "PROGBITS",
+              "bytes": 52,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xPortInterruptedFromISRContext",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xPortSetInterruptMaskFromISR",
+              "type": "PROGBITS",
+              "bytes": 26,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vPortClearInterruptMaskFromISR",
+              "type": "PROGBITS",
+              "bytes": 16,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vPortEnterCritical",
+              "type": "PROGBITS",
+              "bytes": 50,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vPortExitCritical.str1.4",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vPortExitCritical",
+              "type": "PROGBITS",
+              "bytes": 90,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vPortYieldFromISR",
+              "type": "PROGBITS",
+              "bytes": 20,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vPortYield",
+              "type": "PROGBITS",
+              "bytes": 70,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xPortStartScheduler",
+              "type": "PROGBITS",
+              "bytes": 106,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vPortYieldOtherCore",
+              "type": "PROGBITS",
+              "bytes": 8,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vApplicationStackOverflowHook.str1.4",
+              "type": "PROGBITS",
+              "bytes": 60,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vApplicationStackOverflowHook",
+              "type": "PROGBITS",
+              "bytes": 78,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xPortGetTickRateHz",
+              "type": "PROGBITS",
+              "bytes": 6,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vPortSetStackWatchpoint",
+              "type": "PROGBITS",
+              "bytes": 22,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vPortTCBPreDeleteHook.str1.4",
+              "type": "PROGBITS",
+              "bytes": 115,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vPortTCBPreDeleteHook",
+              "type": "PROGBITS",
+              "bytes": 100,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xPortGetRunTimeCounterValue",
+              "type": "PROGBITS",
+              "bytes": 18,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.__func__.0",
+              "type": "PROGBITS",
+              "bytes": 18,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.1",
+              "type": "PROGBITS",
+              "bytes": 19,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.2",
+              "type": "PROGBITS",
+              "bytes": 22,
+              "flags": "A"
+            },
+            {
+              "name": ".sbss.xIsrStackBottom",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xIsrStackTop",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.xIsrStack",
+              "type": "NOBITS",
+              "bytes": 1536,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.port_uxCoreStartupDone",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xPortSwitchFlag",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.port_uxOldInterruptState",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.port_uxCriticalNesting",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.port_uxInterruptNesting",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.port_xSchedulerRunning",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            }
+          ],
+          "undefined": "         U __assert_func\n         U __global_pointer$\n         U _thread_local_bss_end\n         U _thread_local_bss_start\n         U _thread_local_data_end\n         U _thread_local_data_start\n         U abort\n         U esp_cpu_set_watchpoint\n         U esp_crosscore_int_send_yield\n         U esp_log_default_level\n         U esp_log_timestamp\n         U esp_ptr_executable\n         U esp_rom_printf\n         U esp_system_abort\n         U esp_timer_get_time\n         U esprv_int_set_threshold\n         U memcpy\n         U memset\n         U strcat\n         U vPortSetupTimer\n",
+          "selected_symbols": [
+            "   102: 00000000     0 SECTION LOCAL  DEFAULT   40 .text.xPortGetRunTimeCounterValue",
+            "  1020: 00000000    18 FUNC    GLOBAL DEFAULT   40 xPortGetRunTimeCounterValue"
+          ]
+        }
+      },
+      {
+        "mode": "u64",
+        "config_sha256": "6035bd6f66cf8d4b15581b1b2e3e9630c45d747e1f77aee669f0dba12a08d911",
+        "selected_config": [
+          "CONFIG_FREERTOS_UNICORE=y",
+          "CONFIG_FREERTOS_USE_TRACE_FACILITY=y",
+          "CONFIG_FREERTOS_USE_STATS_FORMATTING_FUNCTIONS=y",
+          "CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS=y",
+          "# CONFIG_FREERTOS_RUN_TIME_COUNTER_TYPE_U32 is not set",
+          "CONFIG_FREERTOS_RUN_TIME_COUNTER_TYPE_U64=y",
+          "CONFIG_FREERTOS_RUN_TIME_STATS_USING_ESP_TIMER=y"
+        ],
+        "abi": {
+          "sha256": "6719b94d6b50c89d244fa75a499449cc3cf57259c0fa1507691c07d228de74f0",
+          "command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-g++ -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/u64/build/config -I/project/u64/main -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/esp_timer/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys @\"/project/u64/build/toolchain/cxxflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/u64=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu++26 -fno-exceptions -fuse-cxa-atexit -std=gnu++23 -o esp-idf/main/CMakeFiles/__idf_main.dir/probe.cpp.obj -c /project/u64/main/probe.cpp",
+          "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          5068 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         22\n  Section header string table index: 21\n",
+          "allocated": [
+            {
+              "name": ".text",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "AX"
+            },
+            {
+              "name": ".data",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss",
+              "type": "NOBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.counter_offset_plus_one",
+              "type": "NOBITS",
+              "bytes": 25,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.counter_size",
+              "type": "NOBITS",
+              "bytes": 8,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.status_alignment",
+              "type": "NOBITS",
+              "bytes": 8,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.status_size",
+              "type": "NOBITS",
+              "bytes": 40,
+              "flags": "WA"
+            }
+          ],
+          "symbols": "\nSymbol table '.symtab' contains 73 entries:\n   Num:    Value  Size Type    Bind   Vis      Ndx Name\n     0: 00000000     0 NOTYPE  LOCAL  DEFAULT  UND \n     1: 00000000     0 FILE    LOCAL  DEFAULT  ABS probe.cpp\n     2: 00000000     0 SECTION LOCAL  DEFAULT    1 .text\n     3: 00000000     0 SECTION LOCAL  DEFAULT    2 .data\n     4: 00000000     0 SECTION LOCAL  DEFAULT    3 .bss\n     5: 00000000     0 SECTION LOCAL  DEFAULT    4 .bss.counter_offset_plus_one\n     6: 00000000     0 SECTION LOCAL  DEFAULT    5 .sbss.counter_size\n     7: 00000000     0 SECTION LOCAL  DEFAULT    6 .sbss.status_alignment\n     8: 00000000     0 SECTION LOCAL  DEFAULT    7 .bss.status_size\n     9: 00000000     0 SECTION LOCAL  DEFAULT    8 .debug_info\n    10: 00000000     0 SECTION LOCAL  DEFAULT   10 .debug_abbrev\n    11: 00000000     0 SECTION LOCAL  DEFAULT   11 .debug_aranges\n    12: 00000000     0 SECTION LOCAL  DEFAULT   13 .debug_line\n    13: 00000000     0 SECTION LOCAL  DEFAULT   15 .debug_str\n    14: 00000000     0 SECTION LOCAL  DEFAULT   17 .note.GNU-stack\n    15: 00000000     0 NOTYPE  LOCAL  DEFAULT   10 .Ldebug_abbrev0\n    16: 0000008a     0 NOTYPE  LOCAL  DEFAULT   15 .LASF42\n    17: 000002f0     0 NOTYPE  LOCAL  DEFAULT   15 .LASF43\n    18: 00000077     0 NOTYPE  LOCAL  DEFAULT   15 .LASF44\n    19: 00000000     0 NOTYPE  LOCAL  DEFAULT   13 .Ldebug_line0\n    20: 000002bb     0 NOTYPE  LOCAL  DEFAULT   15 .LASF0\n    21: 00000322     0 NOTYPE  LOCAL  DEFAULT   15 .LASF1\n    22: 000003a0     0 NOTYPE  LOCAL  DEFAULT   15 .LASF2\n    23: 000003ac     0 NOTYPE  LOCAL  DEFAULT   15 .LASF3\n    24: 00000000     0 NOTYPE  LOCAL  DEFAULT   15 .LASF8\n    25: 0000026a     0 NOTYPE  LOCAL  DEFAULT   15 .LASF4\n    26: 00000361     0 NOTYPE  LOCAL  DEFAULT   15 .LASF5\n    27: 000003c9     0 NOTYPE  LOCAL  DEFAULT   15 .LASF6\n    28: 0000038c     0 NOTYPE  LOCAL  DEFAULT   15 .LASF7\n    29: 00000284     0 NOTYPE  LOCAL  DEFAULT   15 .LASF9\n    30: 00000236     0 NOTYPE  LOCAL  DEFAULT   15 .LASF10\n    31: 00000395     0 NOTYPE  LOCAL  DEFAULT   15 .LASF11\n    32: 000002c8     0 NOTYPE  LOCAL  DEFAULT   15 .LASF12\n    33: 000002df     0 NOTYPE  LOCAL  DEFAULT   15 .LASF13\n    34: 00000383     0 NOTYPE  LOCAL  DEFAULT   15 .LASF14\n    35: 0000028f     0 NOTYPE  LOCAL  DEFAULT   15 .LASF15\n    36: 0000033b     0 NOTYPE  LOCAL  DEFAULT   15 .LASF16\n    37: 00000048     0 NOTYPE  LOCAL  DEFAULT   15 .LASF17\n    38: 00000340     0 NOTYPE  LOCAL  DEFAULT   15 .LASF18\n    39: 000003f1     0 NOTYPE  LOCAL  DEFAULT   15 .LASF19\n    40: 00000376     0 NOTYPE  LOCAL  DEFAULT   15 .LASF20\n    41: 00000298     0 NOTYPE  LOCAL  DEFAULT   15 .LASF45\n    42: 00000315     0 NOTYPE  LOCAL  DEFAULT   15 .LASF46\n    43: 0000003f     0 NOTYPE  LOCAL  DEFAULT   15 .LASF21\n    44: 0000035a     0 NOTYPE  LOCAL  DEFAULT   15 .LASF22\n    45: 0000030c     0 NOTYPE  LOCAL  DEFAULT   15 .LASF23\n    46: 00000330     0 NOTYPE  LOCAL  DEFAULT   15 .LASF24\n    47: 00000254     0 NOTYPE  LOCAL  DEFAULT   15 .LASF25\n    48: 000002e7     0 NOTYPE  LOCAL  DEFAULT   15 .LASF26\n    49: 0000001c     0 NOTYPE  LOCAL  DEFAULT   15 .LASF27\n    50: 000003fd     0 NOTYPE  LOCAL  DEFAULT   15 .LASF47\n    51: 0000040a     0 NOTYPE  LOCAL  DEFAULT   15 .LASF28\n    52: 0000036b     0 NOTYPE  LOCAL  DEFAULT   15 .LASF29\n    53: 00000278     0 NOTYPE  LOCAL  DEFAULT   15 .LASF30\n    54: 0000034c     0 NOTYPE  LOCAL  DEFAULT   15 .LASF31\n    55: 0000000a     0 NOTYPE  LOCAL  DEFAULT   15 .LASF32\n    56: 000002ac     0 NOTYPE  LOCAL  DEFAULT   15 .LASF33\n    57: 000003b8     0 NOTYPE  LOCAL  DEFAULT   15 .LASF34\n    58: 00000248     0 NOTYPE  LOCAL  DEFAULT   15 .LASF35\n    59: 000003dc     0 NOTYPE  LOCAL  DEFAULT   15 .LASF36\n    60: 0000004d     0 NOTYPE  LOCAL  DEFAULT   15 .LASF37\n    61: 0000005a     0 NOTYPE  LOCAL  DEFAULT   15 .LASF38\n    62: 00000066     0 NOTYPE  LOCAL  DEFAULT   15 .LASF39\n    63: 0000025d     0 NOTYPE  LOCAL  DEFAULT   15 .LASF40\n    64: 00000027     0 NOTYPE  LOCAL  DEFAULT   15 .LASF41\n    65: 00000000     0 NOTYPE  LOCAL  DEFAULT    8 .Ldebug_info0\n    66: 00000000     0 NOTYPE  LOCAL  DEFAULT    1 .Letext0\n    67: 00000000     0 SECTION LOCAL  DEFAULT   16 .comment\n    68: 00000000     0 SECTION LOCAL  DEFAULT   18 .riscv.attributes\n    69: 00000000    25 OBJECT  GLOBAL DEFAULT    4 counter_offset_plus_one\n    70: 00000000     8 OBJECT  GLOBAL DEFAULT    5 counter_size\n    71: 00000000     8 OBJECT  GLOBAL DEFAULT    6 status_alignment\n    72: 00000000    40 OBJECT  GLOBAL DEFAULT    7 status_size\n",
+          "undefined": "",
+          "fields": {
+            "counter_offset_plus_one": 25,
+            "counter_size": 8,
+            "status_alignment": 8,
+            "status_size": 40
+          }
+        },
+        "kernel": {
+          "sha256": "0f64b64856782d5215ebfbb55a328576c41d4d4509dab67c8637357436b0ea13",
+          "command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/u64/build/config -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/freertos -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include/freertos -I/opt/esp/idf/components/freertos/esp_additions -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/esp_timer/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/esp_hal_systimer/include -I/opt/esp/idf/components/esp_hal_systimer/esp32c3/include @\"/project/u64/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/u64=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -o esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/tasks.c.obj -c /opt/esp/idf/components/freertos/FreeRTOS-Kernel/tasks.c",
+          "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          449312 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         296\n  Section header string table index: 295\n",
+          "allocated": [
+            {
+              "name": ".text",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "AX"
+            },
+            {
+              "name": ".data",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss",
+              "type": "NOBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".text.prvSearchForNameWithinSingleList",
+              "type": "PROGBITS",
+              "bytes": 96,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.prvAddCurrentTaskToDelayedList",
+              "type": "PROGBITS",
+              "bytes": 240,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.prvWriteNameToBuffer",
+              "type": "PROGBITS",
+              "bytes": 82,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.prvAddNewTaskToReadyList",
+              "type": "PROGBITS",
+              "bytes": 342,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.prvResetNextTaskUnblockTime",
+              "type": "PROGBITS",
+              "bytes": 34,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.prvDeleteTCB.str1.4",
+              "type": "PROGBITS",
+              "bytes": 102,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.prvDeleteTCB",
+              "type": "PROGBITS",
+              "bytes": 106,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.prvIdleTask",
+              "type": "PROGBITS",
+              "bytes": 110,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.prvInitialiseNewTask.constprop.0.str1.4",
+              "type": "PROGBITS",
+              "bytes": 20,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.prvInitialiseNewTask.constprop.0",
+              "type": "PROGBITS",
+              "bytes": 226,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskDelete.str1.4",
+              "type": "PROGBITS",
+              "bytes": 130,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskDelete",
+              "type": "PROGBITS",
+              "bytes": 304,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.eTaskGetState.str1.4",
+              "type": "PROGBITS",
+              "bytes": 6,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.eTaskGetState",
+              "type": "PROGBITS",
+              "bytes": 168,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskPriorityGet",
+              "type": "PROGBITS",
+              "bytes": 46,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskPriorityGetFromISR",
+              "type": "PROGBITS",
+              "bytes": 46,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskPrioritySet.str1.4",
+              "type": "PROGBITS",
+              "bytes": 23,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskPrioritySet",
+              "type": "PROGBITS",
+              "bytes": 304,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskResume.str1.4",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskResume",
+              "type": "PROGBITS",
+              "bytes": 218,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskResumeFromISR",
+              "type": "PROGBITS",
+              "bytes": 256,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskEndScheduler",
+              "type": "PROGBITS",
+              "bytes": 32,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskSuspendAll",
+              "type": "PROGBITS",
+              "bytes": 16,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetTickCount",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetTickCountFromISR",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskGetNumberOfTasks",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.pcTaskGetName",
+              "type": "PROGBITS",
+              "bytes": 60,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskGetStaticBuffers.str1.4",
+              "type": "PROGBITS",
+              "bytes": 61,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskGetStaticBuffers",
+              "type": "PROGBITS",
+              "bytes": 124,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskIncrementTick.str1.4",
+              "type": "PROGBITS",
+              "bytes": 118,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskIncrementTick",
+              "type": "PROGBITS",
+              "bytes": 424,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskResumeAll.str1.4",
+              "type": "PROGBITS",
+              "bytes": 130,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskResumeAll",
+              "type": "PROGBITS",
+              "bytes": 386,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskDelayUntil.str1.4",
+              "type": "PROGBITS",
+              "bytes": 44,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskDelayUntil",
+              "type": "PROGBITS",
+              "bytes": 198,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskDelay",
+              "type": "PROGBITS",
+              "bytes": 104,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskGetHandle.str1.4",
+              "type": "PROGBITS",
+              "bytes": 29,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskGetHandle",
+              "type": "PROGBITS",
+              "bytes": 224,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskCatchUpTicks",
+              "type": "PROGBITS",
+              "bytes": 106,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskAbortDelay",
+              "type": "PROGBITS",
+              "bytes": 236,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskSwitchContext.str1.4",
+              "type": "PROGBITS",
+              "bytes": 69,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskSwitchContext",
+              "type": "PROGBITS",
+              "bytes": 326,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskSuspend.str1.4",
+              "type": "PROGBITS",
+              "bytes": 40,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskSuspend",
+              "type": "PROGBITS",
+              "bytes": 282,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskPlaceOnEventList.str1.4",
+              "type": "PROGBITS",
+              "bytes": 12,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskPlaceOnEventList",
+              "type": "PROGBITS",
+              "bytes": 84,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskPlaceOnUnorderedEventList.str1.4",
+              "type": "PROGBITS",
+              "bytes": 40,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskPlaceOnUnorderedEventList",
+              "type": "PROGBITS",
+              "bytes": 158,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskPlaceOnEventListRestricted",
+              "type": "PROGBITS",
+              "bytes": 120,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskRemoveFromEventList.str1.4",
+              "type": "PROGBITS",
+              "bytes": 15,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskRemoveFromEventList",
+              "type": "PROGBITS",
+              "bytes": 250,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskRemoveFromUnorderedEventList.str1.4",
+              "type": "PROGBITS",
+              "bytes": 48,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskRemoveFromUnorderedEventList",
+              "type": "PROGBITS",
+              "bytes": 250,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskSetTimeOutState.str1.4",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskSetTimeOutState",
+              "type": "PROGBITS",
+              "bytes": 88,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskInternalSetTimeOutState",
+              "type": "PROGBITS",
+              "bytes": 22,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskCheckForTimeOut.str1.4",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskCheckForTimeOut",
+              "type": "PROGBITS",
+              "bytes": 198,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskMissedYield",
+              "type": "PROGBITS",
+              "bytes": 12,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskGetTaskNumber",
+              "type": "PROGBITS",
+              "bytes": 6,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskSetTaskNumber",
+              "type": "PROGBITS",
+              "bytes": 6,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskSetThreadLocalStoragePointer.str1.4",
+              "type": "PROGBITS",
+              "bytes": 21,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskSetThreadLocalStoragePointer",
+              "type": "PROGBITS",
+              "bytes": 70,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.pvTaskGetThreadLocalStoragePointer",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskGetInfo",
+              "type": "PROGBITS",
+              "bytes": 170,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.prvListTasksWithinSingleList",
+              "type": "PROGBITS",
+              "bytes": 132,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskGetSystemState",
+              "type": "PROGBITS",
+              "bytes": 250,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskGetStackHighWaterMark",
+              "type": "PROGBITS",
+              "bytes": 36,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskGetStackHighWaterMark2",
+              "type": "PROGBITS",
+              "bytes": 8,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetCurrentTaskHandle",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetSchedulerState",
+              "type": "PROGBITS",
+              "bytes": 28,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskPriorityInherit",
+              "type": "PROGBITS",
+              "bytes": 218,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskPriorityDisinherit.str1.4",
+              "type": "PROGBITS",
+              "bytes": 49,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskPriorityDisinherit",
+              "type": "PROGBITS",
+              "bytes": 242,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskPriorityDisinheritAfterTimeout.str1.4",
+              "type": "PROGBITS",
+              "bytes": 28,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskPriorityDisinheritAfterTimeout",
+              "type": "PROGBITS",
+              "bytes": 266,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskList.str1.4",
+              "type": "PROGBITS",
+              "bytes": 15,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskList",
+              "type": "PROGBITS",
+              "bytes": 260,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskGetRunTimeStats.str1.4",
+              "type": "PROGBITS",
+              "bytes": 24,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskGetRunTimeStats",
+              "type": "PROGBITS",
+              "bytes": 292,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskResetEventItemValue",
+              "type": "PROGBITS",
+              "bytes": 28,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.pvTaskIncrementMutexHeldCount",
+              "type": "PROGBITS",
+              "bytes": 26,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.ulTaskGenericNotifyTake.str1.4",
+              "type": "PROGBITS",
+              "bytes": 18,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.ulTaskGenericNotifyTake",
+              "type": "PROGBITS",
+              "bytes": 176,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGenericNotifyWait",
+              "type": "PROGBITS",
+              "bytes": 222,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskGenericNotify.str1.4",
+              "type": "PROGBITS",
+              "bytes": 131,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskGenericNotify",
+              "type": "PROGBITS",
+              "bytes": 374,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGenericNotifyFromISR",
+              "type": "PROGBITS",
+              "bytes": 424,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskGenericNotifyGiveFromISR",
+              "type": "PROGBITS",
+              "bytes": 320,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskGenericNotifyStateClear.str1.4",
+              "type": "PROGBITS",
+              "bytes": 19,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskGenericNotifyStateClear",
+              "type": "PROGBITS",
+              "bytes": 104,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.ulTaskGenericNotifyValueClear",
+              "type": "PROGBITS",
+              "bytes": 70,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.ulTaskGetIdleRunTimeCounter",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskCreatePinnedToCore.str1.4",
+              "type": "PROGBITS",
+              "bytes": 257,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskCreatePinnedToCore",
+              "type": "PROGBITS",
+              "bytes": 202,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskCreateStaticPinnedToCore.str1.4",
+              "type": "PROGBITS",
+              "bytes": 101,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskCreateStaticPinnedToCore",
+              "type": "PROGBITS",
+              "bytes": 274,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTimerCreateTimerTask",
+              "type": "PROGBITS",
+              "bytes": 4,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vTaskStartScheduler.str1.4",
+              "type": "PROGBITS",
+              "bytes": 26,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vTaskStartScheduler",
+              "type": "PROGBITS",
+              "bytes": 190,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetCoreID",
+              "type": "PROGBITS",
+              "bytes": 4,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.xTaskGetIdleTaskHandleForCore.str1.4",
+              "type": "PROGBITS",
+              "bytes": 190,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.xTaskGetIdleTaskHandleForCore",
+              "type": "PROGBITS",
+              "bytes": 80,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetIdleTaskHandle",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetCurrentTaskHandleForCore",
+              "type": "PROGBITS",
+              "bytes": 52,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.ulTaskGetIdleRunTimeCounterForCore",
+              "type": "PROGBITS",
+              "bytes": 56,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.ulTaskGetIdleRunTimePercentForCore",
+              "type": "PROGBITS",
+              "bytes": 114,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.ulTaskGetIdleRunTimePercent",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetStackStart",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.pxTaskGetStackStart",
+              "type": "PROGBITS",
+              "bytes": 8,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.prvTaskPriorityRaise.str1.4",
+              "type": "PROGBITS",
+              "bytes": 27,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.prvTaskPriorityRaise",
+              "type": "PROGBITS",
+              "bytes": 252,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.prvTaskPriorityRestore",
+              "type": "PROGBITS",
+              "bytes": 234,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskSetThreadLocalStoragePointerAndDelCallback",
+              "type": "PROGBITS",
+              "bytes": 24,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xTaskGetNext",
+              "type": "PROGBITS",
+              "bytes": 214,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vTaskGetSnapshot",
+              "type": "PROGBITS",
+              "bytes": 56,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.uxTaskGetSnapshotAll",
+              "type": "PROGBITS",
+              "bytes": 110,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.pvTaskGetCurrentTCBForCore",
+              "type": "PROGBITS",
+              "bytes": 52,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.__func__.0",
+              "type": "PROGBITS",
+              "bytes": 27,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.1",
+              "type": "PROGBITS",
+              "bytes": 21,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.2",
+              "type": "PROGBITS",
+              "bytes": 35,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.3",
+              "type": "PROGBITS",
+              "bytes": 35,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.4",
+              "type": "PROGBITS",
+              "bytes": 33,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.5",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.6",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.7",
+              "type": "PROGBITS",
+              "bytes": 21,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.8",
+              "type": "PROGBITS",
+              "bytes": 24,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.9",
+              "type": "PROGBITS",
+              "bytes": 29,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.10",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.11",
+              "type": "PROGBITS",
+              "bytes": 26,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.12",
+              "type": "PROGBITS",
+              "bytes": 19,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.13",
+              "type": "PROGBITS",
+              "bytes": 23,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.14",
+              "type": "PROGBITS",
+              "bytes": 24,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.15",
+              "type": "PROGBITS",
+              "bytes": 36,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.16",
+              "type": "PROGBITS",
+              "bytes": 24,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.17",
+              "type": "PROGBITS",
+              "bytes": 34,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.18",
+              "type": "PROGBITS",
+              "bytes": 21,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.19",
+              "type": "PROGBITS",
+              "bytes": 21,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.20",
+              "type": "PROGBITS",
+              "bytes": 34,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.21",
+              "type": "PROGBITS",
+              "bytes": 25,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.22",
+              "type": "PROGBITS",
+              "bytes": 32,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.23",
+              "type": "PROGBITS",
+              "bytes": 31,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.24",
+              "type": "PROGBITS",
+              "bytes": 22,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.25",
+              "type": "PROGBITS",
+              "bytes": 19,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.26",
+              "type": "PROGBITS",
+              "bytes": 19,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.27",
+              "type": "PROGBITS",
+              "bytes": 16,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.28",
+              "type": "PROGBITS",
+              "bytes": 18,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.29",
+              "type": "PROGBITS",
+              "bytes": 22,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.30",
+              "type": "PROGBITS",
+              "bytes": 15,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.31",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.32",
+              "type": "PROGBITS",
+              "bytes": 15,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.33",
+              "type": "PROGBITS",
+              "bytes": 20,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.34",
+              "type": "PROGBITS",
+              "bytes": 19,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.36",
+              "type": "PROGBITS",
+              "bytes": 12,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.37",
+              "type": "PROGBITS",
+              "bytes": 13,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.38",
+              "type": "PROGBITS",
+              "bytes": 17,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.39",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.40",
+              "type": "PROGBITS",
+              "bytes": 11,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.41",
+              "type": "PROGBITS",
+              "bytes": 16,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.42",
+              "type": "PROGBITS",
+              "bytes": 13,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.43",
+              "type": "PROGBITS",
+              "bytes": 12,
+              "flags": "A"
+            },
+            {
+              "name": ".dram1.0",
+              "type": "PROGBITS",
+              "bytes": 16,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.non_ready_task_lists",
+              "type": "PROGBITS",
+              "bytes": 20,
+              "flags": "A"
+            },
+            {
+              "name": ".sbss.ulTotalRunTime",
+              "type": "NOBITS",
+              "bytes": 8,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.ulTaskSwitchedInTime",
+              "type": "NOBITS",
+              "bytes": 8,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.uxSchedulerSuspended",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".srodata.uxTopUsedPriority",
+              "type": "PROGBITS",
+              "bytes": 4,
+              "flags": "A"
+            },
+            {
+              "name": ".sbss.xIdleTaskHandle",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xNextTaskUnblockTime",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.uxTaskNumber",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xNumOfOverflows",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xYieldPending",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xPendedTicks",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xSchedulerRunning",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.uxTopReadyPriority",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xTickCount",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.uxCurrentNumberOfTasks",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.xSuspendedTaskList",
+              "type": "NOBITS",
+              "bytes": 20,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.uxDeletedTasksWaitingCleanUp",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.xTasksWaitingTermination",
+              "type": "NOBITS",
+              "bytes": 20,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.xPendingReadyList",
+              "type": "NOBITS",
+              "bytes": 20,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.pxOverflowDelayedTaskList",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.pxDelayedTaskList",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.xDelayedTaskList2",
+              "type": "NOBITS",
+              "bytes": 20,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.xDelayedTaskList1",
+              "type": "NOBITS",
+              "bytes": 20,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.pxReadyTasksLists",
+              "type": "NOBITS",
+              "bytes": 500,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.pxCurrentTCBs",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            }
+          ],
+          "undefined": "         U __assert_func\n         U __clzsi2\n         U __udivdi3\n         U esp_vApplicationIdleHook\n         U memset\n         U pvPortMalloc\n         U pxPortInitialiseStack\n         U sprintf\n         U strcpy\n         U strlen\n         U uxListRemove\n         U vApplicationGetIdleTaskMemory\n         U vApplicationStackOverflowHook\n         U vListInitialise\n         U vListInitialiseItem\n         U vListInsert\n         U vListInsertEnd\n         U vPortClearInterruptMaskFromISR\n         U vPortEndScheduler\n         U vPortEnterCritical\n         U vPortExitCritical\n         U vPortFree\n         U vPortTCBPreDeleteHook\n         U vPortYield\n         U xPortCheckValidListMem\n         U xPortCheckValidTCBMem\n         U xPortGetRunTimeCounterValue\n         U xPortSetInterruptMaskFromISR\n         U xPortStartScheduler\n         U xPortcheckValidStackMem\n",
+          "selected_symbols": [
+            "   248: 00000000     0 SECTION LOCAL  DEFAULT   73 .rodata.vTaskSwitchContext.str1.4",
+            "   249: 00000000     0 SECTION LOCAL  DEFAULT   74 .text.vTaskSwitchContext",
+            "   254: 00000000     8 OBJECT  LOCAL  DEFAULT  252 ulTotalRunTime",
+            "   255: 00000000     8 OBJECT  LOCAL  DEFAULT  253 ulTaskSwitchedInTime",
+            "   370: 00000000     0 SECTION LOCAL  DEFAULT  116 .text.uxTaskGetSystemState",
+            "   678: 00000000     0 SECTION LOCAL  DEFAULT  252 .sbss.ulTotalRunTime",
+            "   679: 00000000     0 SECTION LOCAL  DEFAULT  253 .sbss.ulTaskSwitchedInTime",
+            "  7055: 00000000   326 FUNC    GLOBAL DEFAULT   74 vTaskSwitchContext",
+            "  7056: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND xPortGetRunTimeCounterValue",
+            "  7074: 00000000   250 FUNC    GLOBAL DEFAULT  116 uxTaskGetSystemState"
+          ]
+        },
+        "port": {
+          "sha256": "4c104de70fa18c97279643aa260a68259892c571801a781e692872ce1fc29918",
+          "command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/u64/build/config -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/freertos -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include/freertos -I/opt/esp/idf/components/freertos/esp_additions -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/esp_timer/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/esp_hal_systimer/include -I/opt/esp/idf/components/esp_hal_systimer/esp32c3/include @\"/project/u64/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/u64=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -o esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/portable/riscv/port.c.obj -c /opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/port.c",
+          "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          66272 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         74\n  Section header string table index: 73\n",
+          "allocated": [
+            {
+              "name": ".text",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "AX"
+            },
+            {
+              "name": ".data",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss",
+              "type": "NOBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".text.unlikely.vPortEndScheduler",
+              "type": "PROGBITS",
+              "bytes": 12,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.pxPortInitialiseStack.str1.4",
+              "type": "PROGBITS",
+              "bytes": 100,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.pxPortInitialiseStack",
+              "type": "PROGBITS",
+              "bytes": 208,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xPortInIsrContext",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vPortAssertIfInISR.str1.4",
+              "type": "PROGBITS",
+              "bytes": 25,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vPortAssertIfInISR",
+              "type": "PROGBITS",
+              "bytes": 52,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xPortInterruptedFromISRContext",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xPortSetInterruptMaskFromISR",
+              "type": "PROGBITS",
+              "bytes": 26,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vPortClearInterruptMaskFromISR",
+              "type": "PROGBITS",
+              "bytes": 16,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vPortEnterCritical",
+              "type": "PROGBITS",
+              "bytes": 50,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vPortExitCritical.str1.4",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vPortExitCritical",
+              "type": "PROGBITS",
+              "bytes": 90,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vPortYieldFromISR",
+              "type": "PROGBITS",
+              "bytes": 20,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vPortYield",
+              "type": "PROGBITS",
+              "bytes": 70,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xPortStartScheduler",
+              "type": "PROGBITS",
+              "bytes": 106,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vPortYieldOtherCore",
+              "type": "PROGBITS",
+              "bytes": 8,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vApplicationStackOverflowHook.str1.4",
+              "type": "PROGBITS",
+              "bytes": 60,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vApplicationStackOverflowHook",
+              "type": "PROGBITS",
+              "bytes": 78,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xPortGetTickRateHz",
+              "type": "PROGBITS",
+              "bytes": 6,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vPortSetStackWatchpoint",
+              "type": "PROGBITS",
+              "bytes": 22,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.vPortTCBPreDeleteHook.str1.4",
+              "type": "PROGBITS",
+              "bytes": 115,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.vPortTCBPreDeleteHook",
+              "type": "PROGBITS",
+              "bytes": 100,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.xPortGetRunTimeCounterValue",
+              "type": "PROGBITS",
+              "bytes": 8,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.__func__.0",
+              "type": "PROGBITS",
+              "bytes": 18,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.1",
+              "type": "PROGBITS",
+              "bytes": 19,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.2",
+              "type": "PROGBITS",
+              "bytes": 22,
+              "flags": "A"
+            },
+            {
+              "name": ".sbss.xIsrStackBottom",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xIsrStackTop",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.xIsrStack",
+              "type": "NOBITS",
+              "bytes": 1536,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.port_uxCoreStartupDone",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.xPortSwitchFlag",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.port_uxOldInterruptState",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.port_uxCriticalNesting",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.port_uxInterruptNesting",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.port_xSchedulerRunning",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            }
+          ],
+          "undefined": "         U __assert_func\n         U __global_pointer$\n         U _thread_local_bss_end\n         U _thread_local_bss_start\n         U _thread_local_data_end\n         U _thread_local_data_start\n         U abort\n         U esp_cpu_set_watchpoint\n         U esp_crosscore_int_send_yield\n         U esp_log_default_level\n         U esp_log_timestamp\n         U esp_ptr_executable\n         U esp_rom_printf\n         U esp_system_abort\n         U esp_timer_get_time\n         U esprv_int_set_threshold\n         U memcpy\n         U memset\n         U strcat\n         U vPortSetupTimer\n",
+          "selected_symbols": [
+            "   102: 00000000     0 SECTION LOCAL  DEFAULT   40 .text.xPortGetRunTimeCounterValue",
+            "  1018: 00000000     8 FUNC    GLOBAL DEFAULT   40 xPortGetRunTimeCounterValue"
+          ]
+        }
+      }
+    ]
+  },
+  "derived": [
+    {
+      "mode": "off",
+      "kernel": {
+        "exec": 10552,
+        "nobits": 660,
+        "otherProgbits": 2734,
+        "other": 0
+      },
+      "port": {
+        "exec": 884,
+        "nobits": 1568,
+        "otherProgbits": 389,
+        "other": 0
+      },
+      "total": {
+        "exec": 11436,
+        "nobits": 2228,
+        "otherProgbits": 3123,
+        "other": 0
+      },
+      "abi": null,
+      "switchBytes": 222,
+      "systemStateBytes": null,
+      "portCounterBytes": null,
+      "counterGlobals": [
+        null,
+        null
+      ]
+    },
+    {
+      "mode": "u32",
+      "kernel": {
+        "exec": 11902,
+        "nobits": 668,
+        "otherProgbits": 2843,
+        "other": 0
+      },
+      "port": {
+        "exec": 902,
+        "nobits": 1568,
+        "otherProgbits": 389,
+        "other": 0
+      },
+      "total": {
+        "exec": 12804,
+        "nobits": 2236,
+        "otherProgbits": 3232,
+        "other": 0
+      },
+      "abi": {
+        "size": 36,
+        "alignment": 4,
+        "counterBytes": 4,
+        "counterOffset": 24
+      },
+      "switchBytes": 278,
+      "systemStateBytes": 246,
+      "portCounterBytes": 18,
+      "counterGlobals": [
+        4,
+        4
+      ]
+    },
+    {
+      "mode": "u64",
+      "kernel": {
+        "exec": 12050,
+        "nobits": 676,
+        "otherProgbits": 2843,
+        "other": 0
+      },
+      "port": {
+        "exec": 892,
+        "nobits": 1568,
+        "otherProgbits": 389,
+        "other": 0
+      },
+      "total": {
+        "exec": 12942,
+        "nobits": 2244,
+        "otherProgbits": 3232,
+        "other": 0
+      },
+      "abi": {
+        "size": 40,
+        "alignment": 8,
+        "counterBytes": 8,
+        "counterOffset": 24
+      },
+      "switchBytes": 326,
+      "systemStateBytes": 250,
+      "portCounterBytes": 8,
+      "counterGlobals": [
+        8,
+        8
+      ]
+    }
+  ],
+  "profileCount": 3,
+  "objectCompiles": 8,
+  "progress": {
+    "completed": 8,
+    "total": 16,
+    "percent": 50
+  },
+  "limits": [
+    "Three real generated configurations, six SDK source objects and two original ABI witness objects. ET_REL only, no final link or runtime.",
+    "Off-profile TaskStatus_t layout intentionally not measured; harness comment about exposure is too broad: pinned task.h declares structure independently of trace facility; system-state API availability is conditional.",
+    "Allocated input section sums exclude final retention, alignment padding, relaxation, linked providers and other components. No total per-task TCB size measured; status record is not TCB.",
+    "Generated source commands recorded; response files not expanded. U64 port width confirmed by ABI and source, not an actual counter wrap execution.",
+    "Stats enablement also selects trace and formatting; not an isolated single-variable kernel code comparison against off. No CPU overhead, stack, heap, energy or Wi-Fi latency measurement.",
+    "No product settings, new OEM decoding, firmware, device execution, deployment or P0 closure."
+  ]
+}
