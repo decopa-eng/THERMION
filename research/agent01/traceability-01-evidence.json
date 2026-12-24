@@ -1,0 +1,358 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "Independent public-source research evidence ledger and draft requirement cross-reference, no production implementation or safety policy.",
+  "audit_ref": "0d23bf9ebaaeb1e52db1a3a191c3140d51ac6247",
+  "write_parent": "6bcdb34bdaaff27de2424f2eb25a37e49e415660",
+  "baseline": {
+    "requirements_blob": "5b2758cc14ea46dc53a17786cd7efc7211c6a7cd",
+    "open_issues_blob": "b324533af59b0c7db7d16caf66e61aad3b907ae9",
+    "workflow_blob": "869011693735897b5ce4915a7b53eeee5e8d4dc4",
+    "ci_blob": "41c954ca7e34f088309c44d884f8a85142266f09"
+  },
+  "audit": {
+    "files": 22,
+    "case_records": 868,
+    "passed_records": 868,
+    "within_file_duplicate_names": 0,
+    "method": "At audit_ref each JSON read and parsed, case count and declared totals compared, all pass fields true, case names unique within each file. Current write parent tree checked for unchanged exact result blobs and workflow list. Not a new execution or cross-suite semantic deduplication.",
+    "by_family": {
+      "auxiliary": 56,
+      "Bambu": 165,
+      "Klipper": 190,
+      "Snapmaker": 333,
+      "Prusa": 124
+    },
+    "records": [
+      {
+        "path": "research/auxiliary-final-tests.json",
+        "blob": "0ac3fd8d5366c909ec2637ade92d1c75e733d368",
+        "total": 56,
+        "passed": 56,
+        "unique_names_within_file": 56,
+        "family": "auxiliary"
+      },
+      {
+        "path": "research/bambulab-01-tests.json",
+        "blob": "4700818a4d4e94ae5b83e8ceabc9eecc34b41b48",
+        "total": 35,
+        "passed": 35,
+        "unique_names_within_file": 35,
+        "family": "Bambu"
+      },
+      {
+        "path": "research/bambulab-02-tests.json",
+        "blob": "5210bee1a749cebc2cdd607e0111a80367bc4c6f",
+        "total": 61,
+        "passed": 61,
+        "unique_names_within_file": 61,
+        "family": "Bambu"
+      },
+      {
+        "path": "research/bambulab-03-tests.json",
+        "blob": "62e307906a71951bfc25e8a6f7da04281d762ef5",
+        "total": 69,
+        "passed": 69,
+        "unique_names_within_file": 69,
+        "family": "Bambu"
+      },
+      {
+        "path": "research/agent01/klipper-01-tests.json",
+        "blob": "0f1ad8e04150c8106d12c0f55c619db34692ab40",
+        "total": 48,
+        "passed": 48,
+        "unique_names_within_file": 48,
+        "family": "Klipper"
+      },
+      {
+        "path": "research/agent01/klipper-02-tests.json",
+        "blob": "9497cb8b5fa4300653aee89d9496b1b9fe7cbc06",
+        "total": 77,
+        "passed": 77,
+        "unique_names_within_file": 77,
+        "family": "Klipper"
+      },
+      {
+        "path": "research/agent01/klipper-03-tests.json",
+        "blob": "195dbc3d14ba18bd05f1829dc2333ed92fbc4989",
+        "total": 31,
+        "passed": 31,
+        "unique_names_within_file": 31,
+        "family": "Klipper"
+      },
+      {
+        "path": "research/agent01/klipper-04-tests.json",
+        "blob": "1cf63f37e9422795cff61fb44e68f1377da11d4b",
+        "total": 34,
+        "passed": 34,
+        "unique_names_within_file": 34,
+        "family": "Klipper"
+      },
+      {
+        "path": "research/agent01/snapmaker-01-tests.json",
+        "blob": "2a014181015e488501e6a8cd9d62d368cf65d3e4",
+        "total": 41,
+        "passed": 41,
+        "unique_names_within_file": 41,
+        "family": "Snapmaker"
+      },
+      {
+        "path": "research/agent01/snapmaker-02-tests.json",
+        "blob": "81e33a0cd309a37b51fcb9df643d78ec486b88d9",
+        "total": 43,
+        "passed": 43,
+        "unique_names_within_file": 43,
+        "family": "Snapmaker"
+      },
+      {
+        "path": "research/agent01/snapmaker-03-tests.json",
+        "blob": "e16d529f7756aca733e04b804d2a4e801890f248",
+        "total": 45,
+        "passed": 45,
+        "unique_names_within_file": 45,
+        "family": "Snapmaker"
+      },
+      {
+        "path": "research/agent01/snapmaker-04-tests.json",
+        "blob": "9ef2da8f17b08adc0ac2d2ab802168d3f9bcb3b8",
+        "total": 38,
+        "passed": 38,
+        "unique_names_within_file": 38,
+        "family": "Snapmaker"
+      },
+      {
+        "path": "research/agent01/snapmaker-05-tests.json",
+        "blob": "a2ab41c8ccd479525169dd9bdd4852add0fb60cd",
+        "total": 42,
+        "passed": 42,
+        "unique_names_within_file": 42,
+        "family": "Snapmaker"
+      },
+      {
+        "path": "research/agent01/snapmaker-06-tests.json",
+        "blob": "1cb66f879b11c72b87a0dfc94e49d38c5bb87df0",
+        "total": 26,
+        "passed": 26,
+        "unique_names_within_file": 26,
+        "family": "Snapmaker"
+      },
+      {
+        "path": "research/agent01/snapmaker-07-tests.json",
+        "blob": "3c647a2aee0402283f8a30e1d762398619796991",
+        "total": 35,
+        "passed": 35,
+        "unique_names_within_file": 35,
+        "family": "Snapmaker"
+      },
+      {
+        "path": "research/agent01/snapmaker-08-tests.json",
+        "blob": "c9030bab040cc945499ca42c336973921c0b0ab8",
+        "total": 34,
+        "passed": 34,
+        "unique_names_within_file": 34,
+        "family": "Snapmaker"
+      },
+      {
+        "path": "research/agent01/snapmaker-09-tests.json",
+        "blob": "2671d67b1c22a0dcaa8a20887cd59d4424706ab0",
+        "total": 29,
+        "passed": 29,
+        "unique_names_within_file": 29,
+        "family": "Snapmaker"
+      },
+      {
+        "path": "research/agent01/prusa-01-tests.json",
+        "blob": "d3245596501350764a047d2875cb4deb734f1165",
+        "total": 31,
+        "passed": 31,
+        "unique_names_within_file": 31,
+        "family": "Prusa"
+      },
+      {
+        "path": "research/agent01/prusa-03-tests.json",
+        "blob": "195aa17e0d7e121db029f162750d4a10ca314b0c",
+        "total": 20,
+        "passed": 20,
+        "unique_names_within_file": 20,
+        "family": "Prusa"
+      },
+      {
+        "path": "research/agent01/prusa-04-tests.json",
+        "blob": "643f144c7268c5ff75f1fd17dfb9383cc603d9d0",
+        "total": 26,
+        "passed": 26,
+        "unique_names_within_file": 26,
+        "family": "Prusa"
+      },
+      {
+        "path": "research/agent01/prusa-05-tests.json",
+        "blob": "e740ba7c992addab91a3b434b9617f9d1f848a3c",
+        "total": 26,
+        "passed": 26,
+        "unique_names_within_file": 26,
+        "family": "Prusa"
+      },
+      {
+        "path": "research/agent01/prusa-06-tests.json",
+        "blob": "4de22007dab61b9faa922e59837ebf221d5bd636",
+        "total": 21,
+        "passed": 21,
+        "unique_names_within_file": 21,
+        "family": "Prusa"
+      }
+    ]
+  },
+  "mappings": [
+    {
+      "topic": "Source and model identity",
+      "draft": [
+        "THM-SAF-007",
+        "THM-SAF-011"
+      ],
+      "open": [
+        "THM-OPEN-008",
+        "THM-OPEN-010"
+      ],
+      "evidence": [
+        "research/bambulab-02.md",
+        "research/agent01/klipper-01.md",
+        "research/agent01/snapmaker-08.md",
+        "research/agent01/prusa-03.md",
+        "research/agent01/prusa-06.md"
+      ],
+      "finding": "Model catalogue, selected tool, server/bridge and actual printer are separate metadata dimensions. Provider-specific identity evidence must be independently reviewed.",
+      "missing": "Authorized device identity and exact installed build, reviewed provider contract.",
+      "disposition": "research_reference_only",
+      "acceptance": "open"
+    },
+    {
+      "topic": "Observation semantics",
+      "draft": [
+        "THM-SAF-007"
+      ],
+      "open": [
+        "THM-OPEN-003",
+        "THM-OPEN-008"
+      ],
+      "evidence": [
+        "research/bambulab-01.md",
+        "research/agent01/klipper-04.md",
+        "research/agent01/snapmaker-03.md",
+        "research/agent01/prusa-04.md"
+      ],
+      "finding": "Receipt time, remote event time, omitted fields, zero and physical sample time are not interchangeable. Cached fields and model capability do not certify current measurement.",
+      "missing": "Read-only actual observations with independently established provenance and age; local metrology remains separate.",
+      "disposition": "research_reference_only",
+      "acceptance": "open"
+    },
+    {
+      "topic": "Temperature source role",
+      "draft": [
+        "THM-SAF-004",
+        "THM-SAF-005",
+        "THM-SAF-007",
+        "THM-SAF-011"
+      ],
+      "open": [
+        "THM-OPEN-003",
+        "THM-OPEN-008"
+      ],
+      "evidence": [
+        "research/bambulab-02.md",
+        "research/agent01/klipper-01.md",
+        "research/agent01/snapmaker-08.md",
+        "research/agent01/prusa-01.md",
+        "research/agent01/prusa-07.md"
+      ],
+      "finding": "Bed, nozzle, board, dryer and optional chamber fields have different roles. Selected PrusaLink renderer lacks chamber field. Remote provider information cannot substitute for calibrated local sensing.",
+      "missing": "Actual model-specific field availability, sensor provenance and independent physical calibration.",
+      "disposition": "research_reference_only",
+      "acceptance": "open"
+    },
+    {
+      "topic": "Status and job metadata",
+      "draft": [
+        "THM-SAF-007",
+        "THM-SAF-011"
+      ],
+      "open": [
+        "THM-OPEN-008"
+      ],
+      "evidence": [
+        "research/bambulab-02.md",
+        "research/agent01/klipper-01.md",
+        "research/agent01/snapmaker-05.md",
+        "research/agent01/prusa-05.md"
+      ],
+      "finding": "Machine, job, displayed state and accessory state are distinct; unknown or incomplete metadata remains unverified.",
+      "missing": "Actual state transition traces and independent review; no status-to-output policy established.",
+      "disposition": "research_reference_only",
+      "acceptance": "open"
+    },
+    {
+      "topic": "Parser and resource evidence",
+      "draft": [
+        "THM-SAF-007",
+        "THM-SAF-011"
+      ],
+      "open": [
+        "THM-OPEN-006",
+        "THM-OPEN-008",
+        "THM-OPEN-009"
+      ],
+      "evidence": [
+        "research/agent01/README.md",
+        "research/agent01/ci-04.json",
+        "research/agent01/klipper-02.md",
+        "research/agent01/snapmaker-04.md",
+        "research/agent01/prusa-09.md"
+      ],
+      "finding": "Host-only bounded projection and synthetic checks are not target timing or allocation evidence. Display-client success and optional endpoint tolerance are not complete observations.",
+      "missing": "Independent configured target build, measured resources and authorized runtime evidence.",
+      "disposition": "research_reference_only",
+      "acceptance": "open"
+    },
+    {
+      "topic": "Physical authority and restart",
+      "draft": [
+        "THM-SAF-001",
+        "THM-SAF-002",
+        "THM-SAF-003",
+        "THM-SAF-004",
+        "THM-SAF-005",
+        "THM-SAF-006",
+        "THM-SAF-008",
+        "THM-SAF-009",
+        "THM-SAF-010",
+        "THM-SAF-011",
+        "THM-SAF-012",
+        "THM-SAF-013",
+        "THM-SAF-014"
+      ],
+      "open": [
+        "THM-OPEN-001",
+        "THM-OPEN-002",
+        "THM-OPEN-003",
+        "THM-OPEN-004",
+        "THM-OPEN-005"
+      ],
+      "evidence": [
+        "spec/requirements.md",
+        "research/open-issues.md",
+        "research/auxiliary-final.md"
+      ],
+      "finding": "External ecosystem research cannot establish board-level physical protection, output behavior, update recovery or sensor calibration.",
+      "missing": "All existing P0 evidence and formal review; no deployment or new safety closure.",
+      "disposition": "research_reference_only",
+      "acceptance": "open"
+    }
+  ],
+  "limitations": [
+    "Traceability mappings are analyst classifications, not new requirements, formal acceptance, or verification of physical behavior.",
+    "No new external source or vendor runtime examined in this turn. No synthetic suite rerun; stored record integrity only.",
+    "All 14 existing draft SAF IDs referenced, not satisfied. All five P0 deployment gates remain open. Other project work outside AJAN 01 is not audited.",
+    "Prusa stage 02 write gap remains open; prior blocked action not retried. No independent physical or target validation.",
+    "No vendor implementation or private comparative source used."
+  ]
+}
