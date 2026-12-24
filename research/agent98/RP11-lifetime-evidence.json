@@ -1,0 +1,15 @@
+{
+  "modelBlob": "512c5885cb7b89b0538e6ac561fc5ec0f9065d04",
+  "execution": "functions.exec JavaScript isolate, equivalent explicit loops; repository script not separately executed",
+  "result": {
+    "cases": 122880,
+    "assertions": 245761,
+    "peakStrict": 98304,
+    "latencyStrict": 98304,
+    "both": 41600,
+    "overlapOnly": 16640,
+    "serialOnly": 7680,
+    "neither": 56960
+  },
+  "limits": "dimensionless single old/new lifetime, no scheduler, network, target memory, timing or product prediction"
+}
