@@ -177,3 +177,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 116 — OTA journal write order](ota-journal-write-order.md): eight primary instruction groups and recorded CI correction/receipt.
 - [Stage 117 — OTA NVS blob transaction](ota-nvs-blob-transaction.md): pinned SDK write-through, versioned BLOB ordering and startup repair; firmware helper mapping remains conditional.
 - Stage 117 geometry refinement: pinned NVS page is 4096 B, 32 B entries, 126 entries; 2288-B blob requires 74 entries at one chunk, plus one metadata entry per additional chunk. See ota-nvs-blob-transaction.md.
+- [Stage 118 — OTA journal helper xrefs](ota-journal-helper-xrefs.md): 25 helper callsites and exact journal/status key arguments; backend identity unresolved.

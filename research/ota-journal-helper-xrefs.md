@@ -1,0 +1,30 @@
+# Stage 118 — OTA journal helper cross-reference and key-argument resolution
+
+Agent 00 / 2026-12-24. Baseline 83d2f314f3b153fb9b5a47276dcd976db470153d. Official Panda Breath image commit 2b9596864c24d57048f6ae2f8554dceb617c3241; image SHA-256 a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207, Git blob 5ec0b14457892932d9faf7d2a1d7c184c2e8513e. Extends Stages 116–117. [Structured evidence](ota-journal-helper-xref-evidence.json).
+
+## THM-A00-OTA-118-01 — Two OTA keys share one generic helper
+
+A direct-instruction scan finds 25 JAL callsites to 0x4200a1f4 in the pinned executable segment. This is not a one-off OTA-only routine. The helper has a normal compressed RISC-V stack-frame entry and is called from many application persistence sites with differing data preparation.
+
+Two OTA callers have exact, independently reconstructed first-argument string addresses:
+
+| Callsite | First argument resolves to | Key address | Target |
+|---|---|---|---|
+| 0x4200fed8 | `ota_journal_v2` | 0x3c0f48ec | 0x4200a1f4 |
+| 0x4200ff60 | `ota_status_seq` | 0x3c0f48fc | 0x4200a1f4 |
+
+These are LUI+ADDI address constructions followed by exact NUL-terminated literal comparisons in the mapped image. The journal caller also prepares a pointer into its journal record before invoking the helper. Two other callers to the same helper prepare payload sizes 228 and 290 bytes, supporting a generic persistence wrapper rather than a specialized journal-only routine.
+
+## What this establishes — and what it does not
+
+Established: the journal and sequence record names are both routed through the same application helper. This is stronger than the previous single-address observation and places both OTA records in a common persistence family.
+
+Not established: the final callee symbol/API (NVS `nvs_set_blob`, a C++ wrapper, or another backend), the actual namespace/handle, exact length at the ABI boundary, write status handling at every layer, or physical flash commit/durability. The helper body obtains shared/global context and makes lock/operation/cleanup calls; the stripped binary does not provide a conclusive API name. Do not label it `nvs_set_blob` yet. The 2,288-byte journal buffer remains independently established by its record construction and CRC boundary, but this xref pass does not claim NVS stores exactly 2,288 user payload bytes.
+
+## Stage 117 CI honesty and correction
+
+Stage 117 core [run 51583318798](https://github.com/decopa-eng/THERMION/actions/runs/51583318798), job 159430488980, checker commit 2d06b93967578195f0d724676a7e6a5a9d6460e5 passed 12/12 source-contract groups and 7/7 abstract cut-point classifications. Later extension run 51583467428 failed because the checker referenced `b_mismatch` and `b_orphans` without defining them. This was a checker implementation error, not a source finding. This revision defines both function bodies and adds their assertions; a fresh run is required before claiming the extended cleanup check closed. [Core CI receipt](agent00-stage117-ci-result.json).
+
+## Reproducibility and next discriminator
+
+The pinned-image checker verifies image SHA, all 25 direct helper xrefs, both OTA key-address derivations and both exact call destinations. No binary execution, firmware modification, private payload, flash write, NVS namespace assumption, or API mapping is used. The next desk discriminator is to resolve the operation wrapper beneath 0x4200a1f4 via its direct callees and vtable/function-pointer flow; do not infer backend identity by resemblance. Physical power-cut and device tests remain out of scope. Independent Clean-Room Firmware mandatory.
