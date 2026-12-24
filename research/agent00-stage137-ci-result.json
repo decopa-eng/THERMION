@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "stage": 137,
+  "agent": "00",
+  "status": "PASS_STATIC_SOURCE_EQUIVALENCE",
+  "workflow": ".github/workflows/agent00-stage137-ota-guard-timer.yml",
+  "verifier": "tools/verify_agent00_ota_guard_timer.py",
+  "github_actions": {
+    "run_id": 51632029303,
+    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51632029303",
+    "commit": "db4bf7c9c32f7e6735d429c78d61b5b1207a7051",
+    "conclusion": "success",
+    "runner": "ubuntu-24.04",
+    "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "idf_commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e"
+  },
+  "findings": [
+    "Only direct JAL caller found at 0x42007682",
+    "Caller sends Boolean helper_return == 1 into previous_result_puback setter",
+    "Setter writes 0x3fc9de2e and creates ota_guard timer",
+    "ota_guard uses ESP_TIMER_TASK, NULL arg, skip_unhandled_events=true",
+    "IRAM target 0x40387e48 is source-equivalent to esp_timer_start_periodic",
+    "Timer period is 0x000F4240 = 1 second",
+    "Callback 0x4200fd52 accesses separate state cluster and has no direct previous_result_puback access"
+  ],
+  "limits": [
+    "Periodic API identity is source-equivalent static matching, not ELF symbol name recovery.",
+    "No live device timer firing, broker PUBACK, or server semantic ACK witnessed."
+  ]
+}
