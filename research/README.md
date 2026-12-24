@@ -132,3 +132,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 73 — Drying session lifetime](drying-session-lifetime.md), [evidence](drying-session-lifetime-evidence.json): selected timebase, duration units, fractional elapsed boundary and completion reporting.
 - [Stage 74 — Cross-version drying](drying-cross-version.md), [evidence](drying-cross-version-evidence.json): five legacy countdowns, terminal/disabled behavior and selected presets.
 - [Stage 75 — Drying material and cancellation](drying-material-cancellation.md), [evidence](drying-material-cancellation-evidence.json): canonical profile mapping, explicit start parameter ownership and stop/reset boundaries.
+- [Stage 76 — Legacy profile attribution](drying-legacy-profile.md), [evidence](drying-legacy-profile-evidence.json): legacy numeric branch mapping and independent time-accounting examples.

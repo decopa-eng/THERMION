@@ -21,3 +21,5 @@ The selected breath_reset_params branch calls the same stop/reload helper and ad
 Host-only verifier checks twelve selected static groups. CI evidence recorded separately.
 
 **CI execution follow-up:** [run 51527263846](https://github.com/decopa-eng/THERMION/actions/runs/51527263846), job 159244881234, exact commit 0f336b522c7a0f044b808832cf2aa407269194e9. Completed successfully; 12/12 selected material and cancellation groups and all prior regression groups passed. [CI result](agent00-stage75-ci-result.json). No runtime or physical product acceptance.
+
+**Stage 76 follow-up:** [THM-MODE-016–018](drying-legacy-profile.md) corroborates five legacy numeric branches and duration ownership; legacy material labels limited to two previously examined UIs. Synthetic time examples are not measured drift.

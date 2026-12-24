@@ -1,0 +1,322 @@
+{
+  "schema": 1,
+  "stage": 76,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Selected five legacy IROM local branch/operand/transfer reread plus independent synthetic time-accounting examples; 04.x linked to Stage 75. No firmware execution.",
+  "images": [
+    {
+      "version": "1.0.1",
+      "key_lui": "0x42009ce0",
+      "key_addi": "0x42009ce4",
+      "key_address": "0x3c0e60fc",
+      "key": "filament_drying_mode",
+      "ordinal_literals": [
+        "0x42009cfc",
+        "0x42009d02",
+        "0x42009d08"
+      ],
+      "branches": [
+        "0x42009cfe",
+        "0x42009d04",
+        "0x42009d0a"
+      ],
+      "profiles": [
+        {
+          "ordinal": 1,
+          "temperature_like": 55,
+          "hours": 12,
+          "entry": "0x42009dfc"
+        },
+        {
+          "ordinal": 2,
+          "temperature_like": 60,
+          "hours": 12,
+          "entry": "0x42009e3e"
+        }
+      ],
+      "custom": {
+        "temperature_load": "0x42009d16",
+        "hours_load": "0x42009d1e",
+        "temperature_store": "0x42009d1a",
+        "hours_store": "0x42009d22",
+        "join": "0x42009d26",
+        "record_temp_offset": 11,
+        "record_hours_offset": 12
+      },
+      "join": "0x42009e0a",
+      "hours_call": "0x42009e0e",
+      "hours_target": "0x4200d108",
+      "temp_gp_offset": -1972,
+      "hours_gp_offset": -1976,
+      "duration_edit_call": "0x42009df0",
+      "restore_call": "0x4200c326"
+    },
+    {
+      "version": "1.0.2",
+      "key_lui": "0x42009ce0",
+      "key_addi": "0x42009ce4",
+      "key_address": "0x3c0e60fc",
+      "key": "filament_drying_mode",
+      "ordinal_literals": [
+        "0x42009cfc",
+        "0x42009d02",
+        "0x42009d08"
+      ],
+      "branches": [
+        "0x42009cfe",
+        "0x42009d04",
+        "0x42009d0a"
+      ],
+      "profiles": [
+        {
+          "ordinal": 1,
+          "temperature_like": 55,
+          "hours": 12,
+          "entry": "0x42009dfc"
+        },
+        {
+          "ordinal": 2,
+          "temperature_like": 60,
+          "hours": 12,
+          "entry": "0x42009e3e"
+        }
+      ],
+      "custom": {
+        "temperature_load": "0x42009d16",
+        "hours_load": "0x42009d1e",
+        "temperature_store": "0x42009d1a",
+        "hours_store": "0x42009d22",
+        "join": "0x42009d26",
+        "record_temp_offset": 11,
+        "record_hours_offset": 12
+      },
+      "join": "0x42009e0a",
+      "hours_call": "0x42009e0e",
+      "hours_target": "0x4200d01e",
+      "temp_gp_offset": -1972,
+      "hours_gp_offset": -1976,
+      "duration_edit_call": "0x42009df0",
+      "restore_call": "0x4200c23c"
+    },
+    {
+      "version": "1.0.3",
+      "key_lui": "0x4200a8fa",
+      "key_addi": "0x4200a8fe",
+      "key_address": "0x3c0e6200",
+      "key": "filament_drying_mode",
+      "ordinal_literals": [
+        "0x4200a916",
+        "0x4200a91c",
+        "0x4200a922"
+      ],
+      "branches": [
+        "0x4200a918",
+        "0x4200a91e",
+        "0x4200a924"
+      ],
+      "profiles": [
+        {
+          "ordinal": 1,
+          "temperature_like": 55,
+          "hours": 12,
+          "entry": "0x4200aa3a"
+        },
+        {
+          "ordinal": 2,
+          "temperature_like": 60,
+          "hours": 12,
+          "entry": "0x4200aa7c"
+        }
+      ],
+      "custom": {
+        "temperature_load": "0x4200a930",
+        "hours_load": "0x4200a938",
+        "temperature_store": "0x4200a934",
+        "hours_store": "0x4200a93c",
+        "join": "0x4200a940",
+        "record_temp_offset": 15,
+        "record_hours_offset": 16
+      },
+      "join": "0x4200aa48",
+      "hours_call": "0x4200aa4c",
+      "hours_target": "0x4200de7a",
+      "temp_gp_offset": -1968,
+      "hours_gp_offset": -1972,
+      "duration_edit_call": "0x4200aa2e",
+      "restore_call": "0x4200d04a"
+    },
+    {
+      "version": "1.0.4",
+      "key_lui": "0x4200a99a",
+      "key_addi": "0x4200a99e",
+      "key_address": "0x3c0e6238",
+      "key": "filament_drying_mode",
+      "ordinal_literals": [
+        "0x4200a9c2",
+        "0x4200a9c8",
+        "0x4200a9ce"
+      ],
+      "branches": [
+        "0x4200a9c4",
+        "0x4200a9ca",
+        "0x4200a9d0"
+      ],
+      "profiles": [
+        {
+          "ordinal": 1,
+          "temperature_like": 55,
+          "hours": 12,
+          "entry": "0x4200aae6"
+        },
+        {
+          "ordinal": 2,
+          "temperature_like": 60,
+          "hours": 12,
+          "entry": "0x4200ab28"
+        }
+      ],
+      "custom": {
+        "temperature_load": "0x4200a9dc",
+        "hours_load": "0x4200a9e4",
+        "temperature_store": "0x4200a9e0",
+        "hours_store": "0x4200a9e8",
+        "join": "0x4200a9ec",
+        "record_temp_offset": 15,
+        "record_hours_offset": 16
+      },
+      "join": "0x4200aaf4",
+      "hours_call": "0x4200aaf8",
+      "hours_target": "0x4200e600",
+      "temp_gp_offset": -1968,
+      "hours_gp_offset": -1972,
+      "duration_edit_call": "0x4200aada",
+      "restore_call": "0x4200d782"
+    },
+    {
+      "version": "1.0.5",
+      "key_lui": "0x4200a9b0",
+      "key_addi": "0x4200a9b4",
+      "key_address": "0x3c0e624c",
+      "key": "filament_drying_mode",
+      "ordinal_literals": [
+        "0x4200a9d8",
+        "0x4200a9de",
+        "0x4200a9e4"
+      ],
+      "branches": [
+        "0x4200a9da",
+        "0x4200a9e0",
+        "0x4200a9e6"
+      ],
+      "profiles": [
+        {
+          "ordinal": 1,
+          "temperature_like": 55,
+          "hours": 12,
+          "entry": "0x4200aafc"
+        },
+        {
+          "ordinal": 2,
+          "temperature_like": 60,
+          "hours": 12,
+          "entry": "0x4200ab3e"
+        }
+      ],
+      "custom": {
+        "temperature_load": "0x4200a9f2",
+        "hours_load": "0x4200a9fa",
+        "temperature_store": "0x4200a9f6",
+        "hours_store": "0x4200a9fe",
+        "join": "0x4200aa02",
+        "record_temp_offset": 15,
+        "record_hours_offset": 16
+      },
+      "join": "0x4200ab0a",
+      "hours_call": "0x4200ab0e",
+      "hours_target": "0x4200e5f0",
+      "temp_gp_offset": -1968,
+      "hours_gp_offset": -1972,
+      "duration_edit_call": "0x4200aaf0",
+      "restore_call": "0x4200d75e"
+    }
+  ],
+  "legacy_ui_labels": {
+    "source": "mode-ota-evidence.json",
+    "versions": [
+      "1.0.3",
+      "1.0.4"
+    ],
+    "ordinal_1": "PLA",
+    "ordinal_2": "PETG",
+    "ordinal_3": "custom"
+  },
+  "schedules": [
+    {
+      "name": "exact-second",
+      "pattern_us": [
+        1000000
+      ],
+      "samples": 100,
+      "elapsed_us": 100000000,
+      "rebased_seconds": 100,
+      "reference_seconds": 100,
+      "deficit_seconds": 0
+    },
+    {
+      "name": "subsecond-divides",
+      "pattern_us": [
+        100000
+      ],
+      "samples": 1000,
+      "elapsed_us": 100000000,
+      "rebased_seconds": 100,
+      "reference_seconds": 100,
+      "deficit_seconds": 0
+    },
+    {
+      "name": "irregular-just-over-second",
+      "pattern_us": [
+        1100000
+      ],
+      "samples": 100,
+      "elapsed_us": 110000000,
+      "rebased_seconds": 100,
+      "reference_seconds": 110,
+      "deficit_seconds": 10
+    },
+    {
+      "name": "nondividing-subsecond",
+      "pattern_us": [
+        333000
+      ],
+      "samples": 1000,
+      "elapsed_us": 333000000,
+      "rebased_seconds": 250,
+      "reference_seconds": 333,
+      "deficit_seconds": 83
+    },
+    {
+      "name": "mixed",
+      "pattern_us": [
+        400000,
+        700000,
+        1900000,
+        50000
+      ],
+      "samples": 400,
+      "elapsed_us": 305000000,
+      "rebased_seconds": 200,
+      "reference_seconds": 305,
+      "deficit_seconds": 105
+    }
+  ],
+  "limits": [
+    "Temperature-like values are vendor observations, not safe operating limits or adopted defaults.",
+    "Material labels from two legacy UI images only; numeric branch behavior verified on all five. Other legacy UI labels not independently decoded in this pass.",
+    "Selected numeric profile paths do not establish all command semantics, bounds or runtime persistence.",
+    "Synthetic schedules use arbitrary sample patterns and a zero baseline, without completion clamping; not measured timing or predicted device behavior.",
+    "No implementation, deployment, device execution or physical P0 closure."
+  ]
+}
