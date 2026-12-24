@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "stage": 134,
+  "agent": "00",
+  "status": "PASS_STATIC_ONLY",
+  "workflow": ".github/workflows/agent00-stage134-mqtt-id-correlation.yml",
+  "verifier": "tools/verify_agent00_mqtt_id_correlation.py",
+  "github_actions": {
+    "run_id": 51626142312,
+    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51626142312",
+    "commit": "2f11977c9a0c2f06de8ef24af22db61b9d4eae5e",
+    "conclusion": "success",
+    "runner": "ubuntu-24.04",
+    "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "esp_mqtt_commit": "cac1552e62b0474c162547b7cce345d7cd1aecfe"
+  },
+  "checks": {
+    "groups": 7,
+    "details": [
+      "Shared OTA worker/client handle slot 0x3fc962e0",
+      "Second MQTT client ANY_ID callback registered on the same slot",
+      "Publish return value preserved and stored as pending ID at gp-1640",
+      "PUBLISHED event ID 5 handler reads event msg_id at offset 32",
+      "Event msg_id compared with the same gp-1640 pending-ID slot",
+      "Matching ID copies staged auxiliary context from 0x3fc9dd80 to 0x3fc9dd7c",
+      "Pinned ESP-MQTT source confirms pending_msg_id return for successful QoS>0"
+    ]
+  },
+  "limits": [
+    "Static only; no live target or broker execution.",
+    "No proof of server-side semantic acknowledgement.",
+    "No direct write/clear of previous_result_puback flag 0x3fc9de2e from the PUBLISHED matching path.",
+    "Cloud vs. Bambu logical client profile remains unidentified."
+  ]
+}
