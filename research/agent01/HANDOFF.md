@@ -39,3 +39,5 @@ Snapmaker 08 CI [715/715](snapmaker-08-ci.json). Stage 09 [release metadata and 
 Prusa 01 CI [775/775](prusa-01-ci.json). Stage 02 write blocked and not committed. Separate stage 03 [model vocabulary and tool identity](prusa-03.md), [evidence](prusa-03-evidence.json), [tests](prusa-03-tests.json). Actual device support remains unverified. CI separate.
 
 Prusa 03 CI [795/795](prusa-03-ci.json). Stage 04 [historical status schema](prusa-04.md), [evidence](prusa-04-evidence.json), [tests](prusa-04-tests.json). Source history only, actual device compatibility open. Stage 02 remains uncommitted. CI separate.
+
+Prusa 04 CI [821/821](prusa-04-ci.json). Stage 05 [bridge and job metadata](prusa-05.md), [evidence](prusa-05-evidence.json), [tests](prusa-05-tests.json). Stage 02 write gap remains open; actual compatibility unverified. CI separate.

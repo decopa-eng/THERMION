@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "scope": "Synthetic read-only job identity, display label and documented model metadata classification. No device or control behavior.",
+  "total": 26,
+  "passed": 26,
+  "cases": [
+    {
+      "name": "label_0",
+      "pass": true
+    },
+    {
+      "name": "label_1",
+      "pass": true
+    },
+    {
+      "name": "label_2",
+      "pass": true
+    },
+    {
+      "name": "label_3",
+      "pass": true
+    },
+    {
+      "name": "label_4",
+      "pass": true
+    },
+    {
+      "name": "label_5",
+      "pass": true
+    },
+    {
+      "name": "label_6",
+      "pass": true
+    },
+    {
+      "name": "label_7",
+      "pass": true
+    },
+    {
+      "name": "zero_id",
+      "pass": true
+    },
+    {
+      "name": "same_context",
+      "pass": true
+    },
+    {
+      "name": "device_separate",
+      "pass": true
+    },
+    {
+      "name": "session_separate",
+      "pass": true
+    },
+    {
+      "name": "id_separate",
+      "pass": true
+    },
+    {
+      "name": "invalid_id_0",
+      "pass": true
+    },
+    {
+      "name": "invalid_id_1",
+      "pass": true
+    },
+    {
+      "name": "invalid_id_2",
+      "pass": true
+    },
+    {
+      "name": "invalid_id_3",
+      "pass": true
+    },
+    {
+      "name": "invalid_id_4",
+      "pass": true
+    },
+    {
+      "name": "bridge_MK2.5",
+      "pass": true
+    },
+    {
+      "name": "bridge_MK2.5S",
+      "pass": true
+    },
+    {
+      "name": "bridge_MK3",
+      "pass": true
+    },
+    {
+      "name": "bridge_MK3S",
+      "pass": true
+    },
+    {
+      "name": "bridge_MK3S+",
+      "pass": true
+    },
+    {
+      "name": "bridge_MK4",
+      "pass": true
+    },
+    {
+      "name": "bridge_XL",
+      "pass": true
+    },
+    {
+      "name": "bridge_future",
+      "pass": true
+    }
+  ]
+}
