@@ -50,6 +50,12 @@ def main():
     def c_li(addr,rd,imm):
         x=u16(addr)
         return x&3==1 and ((x>>13)&7)==2 and ((x>>7)&31)==rd and sx((((x>>12)&1)<<5)|((x>>2)&31),6)==imm
+    def c_sw(addr,rs,base,off):
+        x=u16(addr)
+        if x&3!=0 or ((x>>13)&7)!=6:return False
+        actual_rs=8+((x>>2)&7);actual_base=8+((x>>7)&7)
+        actual_off=(((x>>10)&7)<<3)|(((x>>6)&1)<<2)|(((x>>5)&1)<<6)
+        return (actual_rs,actual_base,actual_off)==(rs,base,off)
     def c_addi(addr,rd,imm):
         x=u16(addr)
         return x&3==1 and ((x>>13)&7)==0 and ((x>>7)&31)==rd and sx((((x>>12)&1)<<5)|((x>>2)&31),6)==imm
@@ -85,7 +91,7 @@ def main():
     assert c_mv(0x4200c388,18,13)
     # An empty Object node is allocated for the envelope root and tagged Object=64.
     assert jal(0x4200c420)==0x420471c6
-    assert object_type_store(0x420471d8)
+    assert c_sw(0x420471d8,15,10,12)  # c.sw a5,12(a0): JSON Object tag 64
     # ver="1.0" and msg_id=<stack-local string object>.
     assert jal(0x4200c460)==0x42047176
     assert cstr(0x3c0f4238)=="1.0"
