@@ -9,7 +9,7 @@
 
 ## Firmware yazma
 1. ADD BIN ile bir veya birden fazla .bin dosyası ekleyin.
-2. Her dosyanın FLASH ADDRESS hücresini firmware'in partition tablosuna göre düzenleyin.
+2. Her dosyanın FLASH ADDRESS hücresine yalnızca ilgili firmware'in gerçek partition tablosu veya üretici flash manifestinde bulunan adresi girin. Alan varsayılan olarak boştur.
 3. Dosya listesi ve adresleri kontrol edin.
 4. FLASH FIRMWARE düğmesine basın ve onay penceresini inceleyin.
 5. İşlem bitene kadar USB kablosunu çıkarmayın.
