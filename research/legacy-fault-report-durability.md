@@ -27,3 +27,5 @@ The common write wrapper has the selected open, set, commit and close candidate 
 Independent acceptance should separate safety inhibition, report projection, transport delivery, durable write result, retry/coalescing, and deliberate fresh authorization. No vendor layout or settings adopted; no production policy selected. Physical P0 and independent analyst/implementer separation remain open. GNU C++23 / ESP-IDF 6.1.1 unchanged.
 
 **CI execution follow-up:** [run 51534469052](https://github.com/decopa-eng/THERMION/actions/runs/51534469052), job 159268335154, exact commit 5413474d4b769a4af2ece168496d96e1a6e566b0. Completed successfully; 25/25 new selected static groups and all prior regression groups passed. [CI result](agent00-stage80-ci-result.json). No actual durable write, transport or physical acceptance.
+
+**Stage 81 follow-up:** [bounded producer inventory](legacy-dirty-producers.md): 158 direct sites, 65 with mode bit 8; indirect coupling and durability unresolved.

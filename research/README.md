@@ -137,3 +137,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 78 — Mode restore and re-arm boundary](mode-restore-rearm.md), [evidence](mode-restore-rearm-evidence.json): six-image record containment, five legacy work gates and 04.x selected normalization.
 - [Stage 79 — Fault work gate and proposed re-arm acceptance](fault-work-gate-acceptance.md), [evidence](fault-work-gate-acceptance-evidence.json): five legacy fault-to-record links and finite independent acceptance model.
 - [Stage 80 — Legacy fault report and durability](legacy-fault-report-durability.md), [evidence](legacy-fault-report-durability-evidence.json): selected flag consumers, reporting priority and separate dirty-word persistence.
+- [Stage 81 — Legacy dirty producers](legacy-dirty-producers.md), [evidence](legacy-dirty-producer-evidence.json): 158 direct sites, 65 mode-bit sites and corrected expiry attribution.

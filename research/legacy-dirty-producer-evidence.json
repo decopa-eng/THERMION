@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "stage": 81,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Bounded mixed-width IROM/IRAM direct-target scan with immediate preceding first-argument literal classification; cross-links Stages 74,79,80.",
+  "images": [
+    {
+      "version": "1.0.1",
+      "histogram": {
+        "1": 5,
+        "2": 3,
+        "4": 1,
+        "8": 11,
+        "16": 1,
+        "32": 1,
+        "64": 1,
+        "128": 3
+      },
+      "total": 26,
+      "mode_sites": [
+        {
+          "site": "0x42009d68",
+          "literal": 8
+        },
+        {
+          "site": "0x42009d7a",
+          "literal": 8
+        },
+        {
+          "site": "0x42009d92",
+          "literal": 8
+        },
+        {
+          "site": "0x42009daa",
+          "literal": 8
+        },
+        {
+          "site": "0x42009dbe",
+          "literal": 8
+        },
+        {
+          "site": "0x42009dd6",
+          "literal": 8
+        },
+        {
+          "site": "0x42009df6",
+          "literal": 8
+        },
+        {
+          "site": "0x4200d2bc",
+          "literal": 8
+        },
+        {
+          "site": "0x4200d2da",
+          "literal": 8
+        },
+        {
+          "site": "0x4200d316",
+          "literal": 8
+        },
+        {
+          "site": "0x4200d350",
+          "literal": 8
+        }
+      ],
+      "expiry_exit": "0x4200d5a6",
+      "expiry_exit_target": "0x4200d3a2"
+    },
+    {
+      "version": "1.0.2",
+      "histogram": {
+        "1": 5,
+        "2": 3,
+        "4": 1,
+        "8": 11,
+        "16": 2,
+        "32": 1,
+        "64": 1,
+        "128": 4
+      },
+      "total": 28,
+      "mode_sites": [
+        {
+          "site": "0x42009d68",
+          "literal": 8
+        },
+        {
+          "site": "0x42009d7a",
+          "literal": 8
+        },
+        {
+          "site": "0x42009d92",
+          "literal": 8
+        },
+        {
+          "site": "0x42009daa",
+          "literal": 8
+        },
+        {
+          "site": "0x42009dbe",
+          "literal": 8
+        },
+        {
+          "site": "0x42009dd6",
+          "literal": 8
+        },
+        {
+          "site": "0x42009df6",
+          "literal": 8
+        },
+        {
+          "site": "0x4200d1d2",
+          "literal": 8
+        },
+        {
+          "site": "0x4200d202",
+          "literal": 8
+        },
+        {
+          "site": "0x4200d23e",
+          "literal": 8
+        },
+        {
+          "site": "0x4200d278",
+          "literal": 8
+        }
+      ],
+      "expiry_exit": "0x4200d4d8",
+      "expiry_exit_target": "0x4200d2ca"
+    },
+    {
+      "version": "1.0.3",
+      "histogram": {
+        "1": 5,
+        "2": 3,
+        "4": 1,
+        "8": 11,
+        "16": 2,
+        "32": 1,
+        "64": 1,
+        "72": 1,
+        "128": 2,
+        "256": 4
+      },
+      "total": 31,
+      "mode_sites": [
+        {
+          "site": "0x4200a982",
+          "literal": 72
+        },
+        {
+          "site": "0x4200a9a6",
+          "literal": 8
+        },
+        {
+          "site": "0x4200a9b8",
+          "literal": 8
+        },
+        {
+          "site": "0x4200a9d0",
+          "literal": 8
+        },
+        {
+          "site": "0x4200a9e8",
+          "literal": 8
+        },
+        {
+          "site": "0x4200a9fc",
+          "literal": 8
+        },
+        {
+          "site": "0x4200aa14",
+          "literal": 8
+        },
+        {
+          "site": "0x4200aa34",
+          "literal": 8
+        },
+        {
+          "site": "0x4200e032",
+          "literal": 8
+        },
+        {
+          "site": "0x4200e062",
+          "literal": 8
+        },
+        {
+          "site": "0x4200e09e",
+          "literal": 8
+        },
+        {
+          "site": "0x4200e0d8",
+          "literal": 8
+        }
+      ],
+      "expiry_exit": "0x4200e3c6",
+      "expiry_exit_target": "0x4200e1a6"
+    },
+    {
+      "version": "1.0.4",
+      "histogram": {
+        "1": 5,
+        "2": 3,
+        "4": 1,
+        "8": 18,
+        "16": 2,
+        "32": 1,
+        "64": 1,
+        "72": 1,
+        "128": 2,
+        "256": 4,
+        "512": 2
+      },
+      "total": 40,
+      "mode_sites": [
+        {
+          "site": "0x4200aa2e",
+          "literal": 72
+        },
+        {
+          "site": "0x4200aa52",
+          "literal": 8
+        },
+        {
+          "site": "0x4200aa64",
+          "literal": 8
+        },
+        {
+          "site": "0x4200aa7c",
+          "literal": 8
+        },
+        {
+          "site": "0x4200aa94",
+          "literal": 8
+        },
+        {
+          "site": "0x4200aaa8",
+          "literal": 8
+        },
+        {
+          "site": "0x4200aac0",
+          "literal": 8
+        },
+        {
+          "site": "0x4200aae0",
+          "literal": 8
+        },
+        {
+          "site": "0x4200e7b8",
+          "literal": 8
+        },
+        {
+          "site": "0x4200e7e8",
+          "literal": 8
+        },
+        {
+          "site": "0x4200e824",
+          "literal": 8
+        },
+        {
+          "site": "0x4200e85e",
+          "literal": 8
+        },
+        {
+          "site": "0x4200ed82",
+          "literal": 8
+        },
+        {
+          "site": "0x4200ede0",
+          "literal": 8
+        },
+        {
+          "site": "0x4200eeb8",
+          "literal": 8
+        },
+        {
+          "site": "0x4200eeda",
+          "literal": 8
+        },
+        {
+          "site": "0x4200eefc",
+          "literal": 8
+        },
+        {
+          "site": "0x4200ef3c",
+          "literal": 8
+        },
+        {
+          "site": "0x4200ef84",
+          "literal": 8
+        }
+      ],
+      "expiry_exit": "0x4200eb4c",
+      "expiry_exit_target": "0x4200e92c"
+    },
+    {
+      "version": "1.0.5",
+      "histogram": {
+        "1": 5,
+        "2": 3,
+        "4": 1,
+        "8": 11,
+        "16": 2,
+        "32": 1,
+        "64": 1,
+        "72": 1,
+        "128": 2,
+        "256": 4,
+        "512": 2
+      },
+      "total": 33,
+      "mode_sites": [
+        {
+          "site": "0x4200aa44",
+          "literal": 72
+        },
+        {
+          "site": "0x4200aa68",
+          "literal": 8
+        },
+        {
+          "site": "0x4200aa7a",
+          "literal": 8
+        },
+        {
+          "site": "0x4200aa92",
+          "literal": 8
+        },
+        {
+          "site": "0x4200aaaa",
+          "literal": 8
+        },
+        {
+          "site": "0x4200aabe",
+          "literal": 8
+        },
+        {
+          "site": "0x4200aad6",
+          "literal": 8
+        },
+        {
+          "site": "0x4200aaf6",
+          "literal": 8
+        },
+        {
+          "site": "0x4200e5b0",
+          "literal": 8
+        },
+        {
+          "site": "0x4200ecce",
+          "literal": 8
+        },
+        {
+          "site": "0x4200ee76",
+          "literal": 8
+        },
+        {
+          "site": "0x4200eebe",
+          "literal": 8
+        }
+      ],
+      "expiry_exit": "0x4200e9c8",
+      "expiry_exit_target": "0x4200e9f8"
+    }
+  ],
+  "total_direct": 158,
+  "total_mode_bit": 65,
+  "limits": [
+    "Static transfer sites, not runtime counts or path-sensitive dataflow.",
+    "Immediate selected fault and expiry reporting helpers are distinct from NVS dirty setter; indirect coupling and durability unresolved.",
+    "No hardware, runtime, deployment or P0 closure."
+  ]
+}

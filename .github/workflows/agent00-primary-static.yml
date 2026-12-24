@@ -30,6 +30,8 @@ on:
       - 'tools/verify_agent00_mode_restore.py'
       - 'tools/verify_agent00_fault_work_gate.py'
       - 'tools/verify_agent00_legacy_report.py'
+      - 'tools/verify_agent00_dirty_producers.py'
+      - 'research/legacy-dirty-producer-evidence.json'
       - 'research/legacy-fault-report-durability-evidence.json'
       - 'research/fault-work-gate-acceptance-evidence.json'
       - 'research/mode-restore-rearm-evidence.json'
@@ -115,3 +117,4 @@ jobs:
           python3 tools/verify_agent00_mode_restore.py "$root"
           python3 tools/verify_agent00_fault_work_gate.py "$root"
           python3 tools/verify_agent00_legacy_report.py "$root"
+          python3 tools/verify_agent00_dirty_producers.py "$root"
