@@ -21,3 +21,5 @@ Distinguish initialization, registration, task start, transport connected, indiv
 Host-only static verification groups are recorded separately from runtime acceptance.
 
 **CI execution follow-up:** [run 51540896765](https://github.com/decopa-eng/THERMION/actions/runs/51540896765), job 159289335055, exact commit c74c2bada2599432822927d86dd531780d9131d9. Success; 12/12 new selected static groups and all 40 prior PASS summary lines verified. [CI result](agent00-stage84-ci-result.json). No actual broker or teardown behavior measured.
+
+**Stage 85 follow-up:** [MQTT reconnect and task exit](mqtt-reconnect-lifetime.md) separates selected disabled SDK auto reconnect, network timeout, manual reconnect admission and worker exit cleanup. No runtime timing or stale-data proof.

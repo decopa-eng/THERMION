@@ -34,6 +34,8 @@ on:
       - 'tools/verify_agent00_websocket_lifetime.py'
       - 'tools/verify_agent00_websocket_shutdown.py'
       - 'tools/verify_agent00_cloud_session.py'
+      - 'tools/verify_agent00_mqtt_reconnect.py'
+      - 'research/mqtt-reconnect-lifetime-evidence.json'
       - 'research/cloud-mqtt-session-lifetime-evidence.json'
       - 'research/legacy-websocket-shutdown-evidence.json'
       - 'research/legacy-websocket-lifetime-evidence.json'
@@ -127,3 +129,4 @@ jobs:
           python3 tools/verify_agent00_websocket_lifetime.py "$root"
           python3 tools/verify_agent00_websocket_shutdown.py "$root"
           python3 tools/verify_agent00_cloud_session.py "$root"
+          python3 tools/verify_agent00_mqtt_reconnect.py "$root"

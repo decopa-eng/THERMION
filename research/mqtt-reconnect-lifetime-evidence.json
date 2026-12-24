@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "stage": 85,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Selected primary local operands and mixed-width IROM direct-transfer inventory; public pinned MQTT SDK contract correlation.",
+  "sdk": {
+    "commit": "cac1552e62b0474c162547b7cce345d7cd1aecfe",
+    "header_blob": "66558aae0082edb9711da2dea936923b94154f7c",
+    "client_blob": "bcd1a74d0c9032bf615b8cbb849ad95431581524",
+    "regions": [
+      "include/mqtt_client.h:310-341",
+      "mqtt_client.c:510-528",
+      "mqtt_client.c:822-834",
+      "mqtt_client.c:1710-1748",
+      "mqtt_client.c:1792-1808"
+    ]
+  },
+  "config": {
+    "base_sp": 32,
+    "keepalive_offset": 124,
+    "network_timeout_offset": 144,
+    "reconnect_offset": 140,
+    "refresh_offset": 148,
+    "disable_auto_offset": 152,
+    "keepalive_s": 30,
+    "network_timeout_ms": 35000,
+    "disable_auto": 1,
+    "selected": [
+      {
+        "role": "Bambu-associated",
+        "zero_size": 192,
+        "zero_literal": "0x4200b264",
+        "zero_call": "0x4200b270",
+        "init": "0x4200b2be",
+        "keepalive_literal": "0x4200b286",
+        "keepalive_store": "0x4200b288",
+        "timeout_upper": "0x4200b28a",
+        "timeout_lower": "0x4200b28c",
+        "timeout_store": "0x4200b290",
+        "disable_literal": "0x4200b2a2",
+        "disable_store": "0x4200b2b8"
+      },
+      {
+        "role": "cloud-associated",
+        "zero_size": 184,
+        "zero_literal": "0x4200ddd6",
+        "zero_call": "0x4200dde2",
+        "init": "0x4200de4e",
+        "keepalive_literal": "0x4200de0e",
+        "keepalive_store": "0x4200de10",
+        "timeout_upper": "0x4200de12",
+        "timeout_lower": "0x4200de14",
+        "timeout_store": "0x4200de18",
+        "disable_literal": "0x4200ddf4",
+        "disable_store": "0x4200de28"
+      }
+    ],
+    "consumer": {
+      "timeout_read": "0x420168c2",
+      "timeout_store": "0x420168d4",
+      "timeout_branch": "0x420168ca",
+      "timeout_default": [
+        "0x420168ce",
+        "0x420168d0"
+      ],
+      "refresh_read": "0x420168d8",
+      "refresh_store": "0x420168de",
+      "disable_read": "0x420168e2",
+      "disable_invert": "0x420168e6",
+      "auto_store": "0x420168ea",
+      "reconnect_read": "0x420168ee",
+      "reconnect_branch": "0x420168f2",
+      "reconnect_default": [
+        "0x420168f4",
+        "0x420168f6"
+      ],
+      "reconnect_store": "0x420168fa",
+      "default_ms": 10000
+    }
+  },
+  "abort": {
+    "entry": "0x420157fc",
+    "close": "0x42015814",
+    "config_timeout_read": "0x4201581a",
+    "wait_store": "0x4201581c",
+    "clock": "0x4201581e",
+    "clock_stores": [
+      "0x42015822",
+      "0x42015826"
+    ],
+    "state_literal": "0x4201582e",
+    "state_store": "0x42015830",
+    "event_literal": "0x42015836",
+    "event_store": "0x42015838",
+    "ping_clear": "0x4201583c",
+    "dispatch": "0x42015840"
+  },
+  "reconnect": {
+    "entry": "0x42016c58",
+    "null_branch": "0x42016c58",
+    "state_read": "0x42016c60",
+    "state_literal": "0x42016c68",
+    "failure_literal": "0x42016c6a",
+    "state_branch": "0x42016c6c",
+    "timeout_clear": "0x42016c78",
+    "bit_literal": "0x42016c7c",
+    "signal": "0x42016c7e",
+    "success": "0x42016c84",
+    "irom_callers": [
+      "0x4200b55e"
+    ],
+    "bambu_null_branch": "0x4200b55c",
+    "bambu_result_branch": "0x4200b562"
+  },
+  "wait": {
+    "auto_read": "0x420163a4",
+    "auto_branch": "0x420163a8",
+    "clock": "0x420163aa",
+    "timestamp_reads": [
+      "0x420163ae",
+      "0x420163b2"
+    ],
+    "timeout_read": "0x420163b8",
+    "elapsed_compare": [
+      "0x420163ca",
+      "0x420163ce",
+      "0x420163d2"
+    ],
+    "automatic_state_clear": "0x42016438",
+    "automatic_clock": "0x42016440",
+    "automatic_clock_stores": [
+      "0x42016444",
+      "0x42016448"
+    ],
+    "manual_event_read": "0x420163fe",
+    "manual_event_clear": "0x4201640c",
+    "manual_state_clear": "0x42016414",
+    "manual_timeout_default": [
+      "0x4201641c",
+      "0x4201641e"
+    ],
+    "manual_timeout_store": "0x42016422",
+    "wait_bit": "0x420163ee",
+    "wait_call": "0x420163f0"
+  },
+  "exit": {
+    "close": "0x42015afe",
+    "outbox_delete_all": "0x42015b06",
+    "stopped_bit": "0x42015b0e",
+    "stopped_signal": "0x42015b10",
+    "state_literal": "0x42015b18",
+    "state_store": "0x42015b1a"
+  },
+  "limits": [
+    "Selected configuration requests only; no proof of all later configuration mutations or measured timeout.",
+    "Reconnect API direct IROM inventory excludes indirect calls and other executable regions.",
+    "No actual broker traffic, old-session data acceptance, task timing, reconnect rate or physical protection proven.",
+    "No vendor implementation or credentials distributed; no physical P0 closure."
+  ]
+}
