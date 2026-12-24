@@ -314,3 +314,5 @@ Stage 90 CI follow-up: free standard runner run 51555525772, job 159337699698, v
 
 ## Stage 91 — Ajan 00
 Five legacy reservation tables and count/copy references resolved; six-image SRAM reservations 92624/92640/114544/118128/118320/130000 B; 1.0.5 tail 8 B beyond selected BSS. 04.x vs1.0.4 static +11872 B despite file -114496 B. Pre-ROM remainder only, no runtime free heap or measured gains. Host checker added; CI separate. Physical P0 OPEN.
+
+Stage 91 CI follow-up: free standard runner run 51556965937, job 159342443244, verified commit d83b3f0320bd64961385459dfa2b47d61b2cacde, completed success. 12 new static groups and prior regressions PASS (6881 counted groups/cases; 466 static, 6409 synthetic/abstract, 6 arithmetic). Next prioritize distinct resource lifetime gaps and consolidation; avoid duplicate static region scans. All physical P0 OPEN.

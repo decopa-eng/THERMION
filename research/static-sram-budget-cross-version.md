@@ -26,3 +26,5 @@ All quantities are bytes. The two shared SRAM reservation intervals are adjacent
 Independent review priorities: compare the actual independent build map against these baselines, separately record flash, static SRAM, capability-specific heap, peak transient residency and task high-water marks. Profile deterministic thermal timing without trading away supervision or cache-off closure. No vendor layout, numerical performance target or resource reduction adopted; actual improvements require a matched independent build and measurement. No target execution, deployment or physical P0 closure. GNU C++23 / ESP-IDF 6.1.1 unchanged.
 
 Host replay checks two selected groups per image. CI evidence recorded separately.
+
+**CI execution follow-up:** [run 51556965937](https://github.com/decopa-eng/THERMION/actions/runs/51556965937), job 159342443244, exact commit d83b3f0320bd64961385459dfa2b47d61b2cacde. Success; 12/12 new selected reservation/interval groups and all 47 prior PASS summary lines verified. [CI result](agent00-stage91-ci-result.json). No runtime heap or performance measurement.
