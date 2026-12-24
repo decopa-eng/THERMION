@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "stage": 142,
+  "agent": "00",
+  "status": "PASS_STATIC_IMAGE_FORMAT_USB_ADDRESS_UNRESOLVED",
+  "firmware_repository": "bigtreetech/Panda_Breath",
+  "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "artifact": "Firmware/1.0.5/panda_breath_v1.0.5.bin",
+  "size": 1176464,
+  "git_blob_sha1": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+  "github_actions": {
+    "run_id": 51659341420,
+    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51659341420",
+    "commit": "d75f16923a370850023df08cef4c5d01ab1f704d",
+    "conclusion": "success",
+    "runner": "ubuntu-24.04"
+  },
+  "findings": [
+    "ESP image header and all six segments validated.",
+    "Standalone application image does not contain the device's absolute app partition offset.",
+    "Official V1.0.5 directory contains only the app BIN and a short version note; no bootloader/partition table/factory manifest.",
+    "Official Panda Breath guide documents web UI OTA and a separate factory reset action."
+  ],
+  "limits": [
+    "No verified USB absolute address.",
+    "No live device flash map/bootloader dump.",
+    "No per-key NVS preservation guarantee from public guide."
+  ]
+}
