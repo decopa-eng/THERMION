@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "Kconfig",
+      "blob_sha": "0ccdeb5cc6ef0aa9b844268467acb4d2de4a9cd3"
+    },
+    {
+      "path": "docs/en/api-guides/performance/size.rst",
+      "blob_sha": "88156f6cbda98a8934279ad167eeed8ecb778098"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob_sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    }
+  ],
+  "compiler_options": {
+    "COMPILER_SAVE_RESTORE_LIBCALLS": {
+      "depends_on": "IDF_TARGET_ARCH_RISCV",
+      "default": false,
+      "compiler_flag": "-msave-restore",
+      "behavior": "replace inline register save/restore prologues/epilogues with library calls",
+      "documented_tradeoff": "smaller overall code, slightly reduced performance"
+    },
+    "COMPILER_ENABLE_RISCV_ZCMP": {
+      "present_in_root_kconfig": true,
+      "depends_on": "SOC_CPU_ZCMP_WORKAROUND",
+      "c3_soc_cap_defined": false,
+      "applicable_to_esp32c3_v6_1_1": false
+    },
+    "COMPILER_LTO": {
+      "v6_1_1_kconfig_options_found": false,
+      "v6_1_1_size_guide_workflow_found": false,
+      "v6_1_1_tools_cmake_lto_file_found": false,
+      "later_sdk_references": "LTO options exist in newer ESP-IDF revisions only; not backported into v6.1.1 conclusions"
+    }
+  },
+  "c3": {
+    "cores": 1,
+    "architecture_condition": "IDF_TARGET_ARCH_RISCV",
+    "soc_zcmp_workaround_defined": false
+  },
+  "acceptance_requirements": [
+    "Clean same-toolchain A/B with only save/restore option changed",
+    "ELF/BIN/map and live size-components comparison",
+    "Disassembly confirms helper calls and helper placement",
+    "Cycle-count/GPIO timing on hardware",
+    "Task stack high-water and guard margin",
+    "Wi-Fi, OTA and thermal-control regression"
+  ],
+  "unresolved": [
+    "Actual generated THERMION sdkconfig/compiler command line",
+    "No C3 ELF/map comparison with save/restore enabled",
+    "No helper-call cycle benchmark",
+    "No critical task stack high-water measurement"
+  ]
+}
