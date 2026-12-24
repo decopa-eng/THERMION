@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "source_blobs": [
+    {
+      "path": "components/esp_rom/esp32c3/esp_rom_caps.h",
+      "sha": "578e0aac53c82f7f5de92f4030462c835b2db7d4",
+      "facts": {
+        "ESP_ROM_HAS_CRC_LE": 1,
+        "ESP_ROM_HAS_CRC_BE": 1,
+        "ESP_ROM_HAS_MBEDTLS_CRYPTO_LIB": false
+      }
+    },
+    {
+      "path": "components/esp_rom/esp32c3/ld/esp32c3.rom.api.ld",
+      "sha": "3c6079d4e6be91a9601fa2aaf3166d1009fcafd6",
+      "aliases": {
+        "esp_rom_crc32_le": "crc32_le",
+        "esp_rom_crc16_le": "crc16_le",
+        "esp_rom_crc8_le": "crc8_le",
+        "esp_rom_crc32_be": "crc32_be",
+        "esp_rom_crc16_be": "crc16_be",
+        "esp_rom_crc8_be": "crc8_be",
+        "esp_rom_md5_init": "MD5Init",
+        "esp_rom_md5_update": "MD5Update",
+        "esp_rom_md5_final": "MD5Final"
+      }
+    },
+    {
+      "path": "components/esp_rom/include/esp_rom_crc.h",
+      "sha": "39787ed14027854f6d27b53d15237e074a3e5183"
+    },
+    {
+      "path": "components/esp_rom/patches/esp_rom_crc.c",
+      "sha": "07d9db2c9c662518e79d2a667121d774c2733dd3",
+      "fallback_condition": "!ESP_ROM_HAS_CRC_LE / !ESP_ROM_HAS_CRC_BE"
+    },
+    {
+      "path": "components/nvs_flash/src/nvs_types.cpp",
+      "sha": "4f619c40dca2d300e5992c7dbcff8dd605302113",
+      "consumer": "esp_rom_crc32_le"
+    },
+    {
+      "path": "components/wear_levelling/crc32.cpp",
+      "sha": "82a382756f49683eeff48c227fcf674ba5ee503a",
+      "consumer": "delegates to esp_rom_crc32_le"
+    },
+    {
+      "path": "components/esp_rom/include/esp_rom_md5.h",
+      "sha": "9ce96049a2d5f28e4e078466a4c9f7ca80cbdd2c"
+    },
+    {
+      "path": "components/esp_http_client/lib/http_auth.c",
+      "sha": "23aee240c114ac193ecd2048126aa1af4e6123fb",
+      "consumer": "HTTP Digest MD5 and SHA-256"
+    },
+    {
+      "path": "components/esp_rom/CMakeLists.txt",
+      "sha": "eed0702b9fb0c2bc993599532c0c0104e08fe10d"
+    }
+  ],
+  "conclusions": {
+    "crc_rom_service": true,
+    "rom_crc_api_count": 6,
+    "sdk_fallback_crc_tables_in_c3": false,
+    "duplicate_project_crc_code_candidate": "only after bit-exact flavor/on-disk compatibility audit",
+    "rom_md5_available": true,
+    "md5_security_role": "legacy protocol compatibility only; not firmware authenticity or MAC",
+    "mbedtls_rom_crypto_for_c3_idf611": false,
+    "direct_spi_flash_rom_replacement": "not recommended; preserve ESP-IDF flash driver path"
+  },
+  "limits": [
+    "No THERMION final ELF/map was inspected in this pass.",
+    "No firmware duplicate CRC implementation was asserted to exist.",
+    "No measured bytes/cycles/throughput savings.",
+    "No checksum format or security setting changed."
+  ]
+}
