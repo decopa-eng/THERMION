@@ -26,6 +26,8 @@ on:
       - 'tools/verify_agent00_drying_cross_version.py'
       - 'tools/verify_agent00_drying_material.py'
       - 'tools/verify_agent00_legacy_profile.py'
+      - 'tools/verify_agent00_mode_recovery.py'
+      - 'research/mode-change-recovery-evidence.json'
       - 'research/drying-legacy-profile-evidence.json'
       - 'research/drying-material-cancellation-evidence.json'
       - 'research/drying-cross-version-evidence.json'
@@ -103,3 +105,4 @@ jobs:
           python3 tools/verify_agent00_drying_cross_version.py "$root"
           python3 tools/verify_agent00_drying_material.py "$root"
           python3 tools/verify_agent00_legacy_profile.py "$root"
+          python3 tools/verify_agent00_mode_recovery.py "$root"

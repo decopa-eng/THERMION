@@ -25,3 +25,5 @@ Stage 57 accidentally reused THM-SENS-005–008 already assigned to Stage 24. It
 **CI execution follow-up:** [run 51504411971](https://github.com/decopa-eng/THERMION/actions/runs/51504411971), job 159170524549, exact commit ac7b820fbf1a344b9084776b1c1eb26c0e6ee0d8. Completed success; 12/12 new static fault-routing checks and all prior regression checks passed. [CI result](agent00-stage58-ci-result.json). No physical safety acceptance.
 
 **Stage 59 follow-up:** [THM-FAULT-005–008](update-admission-lifetime.md) separates update operation count, busy mask/generation and guard acknowledgement from the thermal notification word. Notification consumer and actual fault latch/re-arm remain OPEN.
+
+**Stage 77 follow-up:** [THM-FAULT-015–017 / THM-MODE-019](mode-change-recovery.md) resolves selected setter return/changed-state paths and two distinct reporting flag consumers. The separate thermal notification word consumer and physical re-arm remain unresolved.

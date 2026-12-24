@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "stage": 77,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned image selected operands, branch and direct transfer comparison; distinct state/change flags, no target execution.",
+  "setter": {
+    "entry": "0x42008c50",
+    "max_mode": 3,
+    "bound_literal": "0x42008c5a",
+    "bound_branch": "0x42008c5c",
+    "guard_reads": [
+      "0x42008c74",
+      "0x42008c9c",
+      "0x42008cae"
+    ],
+    "guard_branches": [
+      "0x42008c7c",
+      "0x42008ca4",
+      "0x42008cba"
+    ],
+    "guard_offsets": [
+      -768,
+      -766,
+      -767
+    ],
+    "reject_unlock": "0x42008c82",
+    "reject_return_literal": "0x42008c86",
+    "accept_return_literal": "0x42008d34",
+    "old_mode_load": "0x42008cdc",
+    "old_enable_reads": [
+      "0x42008cea",
+      "0x42008cf2",
+      "0x42008cfa"
+    ],
+    "change_branches": [
+      "0x42008ce6",
+      "0x42008cee",
+      "0x42008cf6",
+      "0x42008cfe"
+    ],
+    "change_flags": [
+      "0x3fc9dce5",
+      "0x3fc9dce4"
+    ],
+    "change_stores": [
+      "0x42008d08",
+      "0x42008d10"
+    ],
+    "mode_store": "0x42008d14",
+    "enable_stores": [
+      "0x42008d16",
+      "0x42008d1a",
+      "0x42008d1e"
+    ],
+    "active_store": "0x42008d26",
+    "change_branch": "0x42008d2a",
+    "wake": "0x42008d62",
+    "wake_target": "0x42008ba8",
+    "direct_transfers": [
+      "0x42008d68",
+      "0x42008d9a",
+      "0x4200e258",
+      "0x4200f0e0",
+      "0x4200f77a"
+    ]
+  },
+  "start": {
+    "entry": "0x4200e250",
+    "enable_literal": "0x4200e252",
+    "setter_call": "0x4200e258",
+    "success_branch": "0x4200e25e",
+    "failure_notification": "0x4200e260",
+    "timer_call": "0x4200e272",
+    "baseline_call": "0x4200e276"
+  },
+  "reporting": {
+    "flag_a": "0x3fc9dce5",
+    "flag_b": "0x3fc9dce4",
+    "state_word": "0x3fc9dcd0",
+    "state_store": "0x420091e6",
+    "state_compare": "0x420091f2",
+    "state_changed_set": "0x420091f8",
+    "flag_a_read": "0x420092ae",
+    "flag_a_clear": "0x420092c8",
+    "state_one_branch": "0x420092c2",
+    "idle_call": "0x42009482",
+    "idle_branch": "0x42009486",
+    "report_call": "0x420092cc",
+    "report_target": "0x4200f3f8",
+    "flag_b_getter": "0x42008d6c",
+    "flag_b_read": "0x42008d70",
+    "flag_b_clear": "0x42008d74",
+    "flag_b_consumer": "0x42014c96",
+    "flag_b_branch": "0x42014cb0",
+    "label_lui": "0x42014ca0",
+    "label_addi": "0x42014ca4",
+    "label_address": "0x3c0f4548",
+    "label": "alarm_change",
+    "other_label_lui": "0x42014cbe",
+    "other_label_addi": "0x42014cc2",
+    "other_label_address": "0x3c0f43b4",
+    "other_label": "dryer_state_change"
+  },
+  "fault": {
+    "disable_call": "0x420152e0",
+    "disable_target": "0x42008d7a",
+    "disable_tail": "0x42008d9a",
+    "local_zero": [
+      "0x42015302",
+      "0x42015304"
+    ],
+    "clear_stores": [
+      "0x4201535e",
+      "0x42015362"
+    ],
+    "notification_word": "0x3fc9dc9c",
+    "persistent_fault_latch_proven": false
+  },
+  "limits": [
+    "Selected mode setter rejects before selected mode/enable stores when guarded; no claim that the guard is a thermal fault latch.",
+    "Flags are local change/report indications; not equivalent to separate thermal notification word or durable acknowledgement.",
+    "State-one reporting path checks logical idle, not physical off; no delivery or latency guarantee.",
+    "Sensor-fault conditional disable return is not checked at selected caller; selected logical request clear separately evidenced. No actual automatic restart or failed disable reproduced.",
+    "No complete CFG, measured runtime, hardware operation, production implementation or physical P0 closure."
+  ]
+}

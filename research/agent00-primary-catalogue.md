@@ -221,3 +221,5 @@ GNU C++23 · ESP-IDF 6.1.1 · Independent Clean-Room Firmware. Research evidence
 **Post-snapshot extension (Stage 75):** [THM-MODE-012–015](drying-material-cancellation.md). Selected material attribution and cancellation/reset evidence; pinned archive counts unchanged.
 
 **Post-snapshot extension (Stage 76):** [THM-MODE-016–018](drying-legacy-profile.md). Numeric profile mapping across five legacy images, selected duration ownership and synthetic arithmetic; pinned archive counts unchanged.
+
+**Post-snapshot extension (Stage 77):** [THM-FAULT-015–017 / THM-MODE-019](mode-change-recovery.md). Selected change flag consumers and guarded return contract; original archive counts unchanged.
