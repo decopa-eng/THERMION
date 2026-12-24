@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/spi_flash/Kconfig",
+      "blob_sha": "e99d071f06f40a8872ae796a3dcb74177eb47ed2"
+    },
+    {
+      "path": "components/spi_flash/flash_ops.c",
+      "blob_sha": "d76ac0eed7b713eb853cf774241251ff3a561c9e"
+    },
+    {
+      "path": "components/spi_flash/esp_flash_api.c",
+      "blob_sha": "9d00ae471f0ca278ed52115331d2f06ee9b0873f"
+    },
+    {
+      "path": "components/nvs_flash/src/nvs_api.cpp",
+      "blob_sha": "18f5229717792da563ebb8c5dc880e1983d75a31"
+    },
+    {
+      "path": "components/nvs_flash/src/nvs_page.cpp",
+      "blob_sha": "2a1226ea8500894cf2c0f6ff3361392ed7df426b"
+    },
+    {
+      "path": "components/nvs_flash/src/nvs_storage.cpp",
+      "blob_sha": "f1080d20b142641abdff67de867f07cf17b3d6fc"
+    },
+    {
+      "path": "components/esp_partition/partition_target.c",
+      "blob_sha": "0bcd97f1aa05cc6c0d25ba9b885f321aa5b67dd2"
+    },
+    {
+      "path": "components/app_update/esp_ota_ops.c",
+      "blob_sha": "4ee7814beaf2c3a00909f69167eed39ea50b7c02"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob_sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    },
+    {
+      "path": "docs/en/api-reference/storage/nvs_flash.rst",
+      "blob_sha": "9f8e041c42c95393e0f8456713727c70f8ab5b1c"
+    },
+    {
+      "path": "docs/en/api-reference/peripherals/spi_flash/spi_flash_concurrency.rst",
+      "blob_sha": "245d326357de3bcd24fbe1a19b78d1aa4aa95f89"
+    }
+  ],
+  "c3_flash": {
+    "cache_disabled_during_spi1_read_write": true,
+    "non_iram_interrupts_disabled": true,
+    "other_tasks_suspended": true,
+    "supports_auto_suspend_capability_defined": false,
+    "auto_suspend_default": false,
+    "erase_yield_during_erase": true,
+    "erase_yield_duration_ms": 20,
+    "erase_yield_ticks": 1,
+    "write_chunk_bytes": 8192,
+    "write_chunk_range_bytes": [
+      256,
+      8192
+    ],
+    "bypass_block_erase_default": false,
+    "sector_size_bytes": 4096,
+    "common_block_erase_bytes": 65536,
+    "verify_write_default": false,
+    "place_functions_in_iram_default": true,
+    "rom_impl_default": false,
+    "brownout_reset_default": true
+  },
+  "nvs": {
+    "sector_page_bytes": 4096,
+    "header_bytes": 32,
+    "entry_bitmap_bytes": 32,
+    "entry_bytes": 32,
+    "entries_per_page": 126,
+    "min_writable_partition_bytes": 12288,
+    "min_readonly_partition_bytes": 4096,
+    "hash_list_ram_per_page_bytes": {
+      "min": 128,
+      "max": 640
+    },
+    "documented_erase_frequency_reduction_factor_for_single_entry_values": 126,
+    "commit_implementation": "no-op placeholder; set operations already reach storage layer",
+    "update_model": "append new entry, mark old entry erased, compact/move live items before sector erase",
+    "erase_purge_extra_flash_cycles": true,
+    "erase_verify_and_retry_available": true
+  },
+  "ota": {
+    "known_image_size_begin": "erase aligned image-size span before returning",
+    "unknown_or_zero_image_size_begin": "erase entire partition",
+    "sequential_writes": "defer erases to esp_ota_write sector boundaries",
+    "flash_encryption_write_alignment_bytes": 16,
+    "partial_tail_buffered_until_full_block": true,
+    "ota_end": "flush partial, verify staged image, optionally copy final partition",
+    "boot_selection": "separate OTA data sector erase/write after image finalize"
+  },
+  "constraints": [
+    "C3 auto-suspend is not capability-backed in inspected soc_caps.h; not available to assume in product design.",
+    "Erase yield only occurs between individual erase commands; one command remains a cache-off interval.",
+    "SPI_FLASH_WRITE_CHUNK_SIZE bounds write chunk, not a guaranteed time duration.",
+    "NVS wear factor 126 is documented for data types fitting one entry; not a universal blob factor.",
+    "NVS commit no-op is source behavior in the pinned v6.1.1 branch.",
+    "No measured THERMION flash blackout/wear/heap/control latency."
+  ],
+  "unresolved": [
+    "Actual flash manufacturer/model and erase timing corners",
+    "Generated SPI_FLASH_* settings and actual partition table geometry",
+    "THERMION NVS key/value write cadence and compaction frequency",
+    "OTA begin mode used by product and whether staging-to-final copy is enabled",
+    "Flash encryption and NVS encryption effective configuration",
+    "Physical cache-off duration and thermal-loop jitter under flash erase/write",
+    "No brownout/power-loss fault-injection results"
+  ]
+}
