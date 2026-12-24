@@ -29,3 +29,5 @@ The selected 1.0.4 path writes a temperature-like value 55 and hours value 12, t
 Host-only checker verifies selected local groups on all five legacy images and two profile anchor groups. No real elapsed time or hardware measured, no deployment, implementation or physical P0 closure. GNU C++23 / ESP-IDF 6.1.1 unchanged.
 
 **CI execution follow-up:** [run 51525415954](https://github.com/decopa-eng/THERMION/actions/runs/51525415954), job 159238873669, exact commit 483369871d1f13c3a7233a3f8466de6af86dfbe9. Completed successfully; 20/20 legacy drying anchor groups, 2/2 selected profile groups and all prior regressions passed. [CI result](agent00-stage74-ci-result.json). No measured timing or physical product acceptance.
+
+**Stage 75 follow-up:** [THM-MODE-012–015](drying-material-cancellation.md) resolves 04.x selected material attribution, explicit parameter override, rounded/exact duration separation and distinct stop/reset paths. No physical off or legacy full profile proof.

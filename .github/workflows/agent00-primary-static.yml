@@ -24,6 +24,8 @@ on:
       - 'tools/verify_agent00_address_provenance.py'
       - 'tools/verify_agent00_drying_session.py'
       - 'tools/verify_agent00_drying_cross_version.py'
+      - 'tools/verify_agent00_drying_material.py'
+      - 'research/drying-material-cancellation-evidence.json'
       - 'research/drying-cross-version-evidence.json'
       - 'research/drying-session-lifetime-evidence.json'
       - 'research/local-action-address-provenance-evidence.json'
@@ -97,3 +99,4 @@ jobs:
           python3 tools/verify_agent00_address_provenance.py "$root"
           python3 tools/verify_agent00_drying_session.py "$root"
           python3 tools/verify_agent00_drying_cross_version.py "$root"
+          python3 tools/verify_agent00_drying_material.py "$root"

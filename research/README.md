@@ -131,3 +131,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 72 — Bounded address provenance](local-action-address-provenance.md), [evidence](local-action-address-provenance-evidence.json): branch-following and call-preserved register screen, explicit negative-evidence limits.
 - [Stage 73 — Drying session lifetime](drying-session-lifetime.md), [evidence](drying-session-lifetime-evidence.json): selected timebase, duration units, fractional elapsed boundary and completion reporting.
 - [Stage 74 — Cross-version drying](drying-cross-version.md), [evidence](drying-cross-version-evidence.json): five legacy countdowns, terminal/disabled behavior and selected presets.
+- [Stage 75 — Drying material and cancellation](drying-material-cancellation.md), [evidence](drying-material-cancellation-evidence.json): canonical profile mapping, explicit start parameter ownership and stop/reset boundaries.

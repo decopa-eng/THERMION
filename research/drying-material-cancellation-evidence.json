@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "stage": 75,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Selected public label, local branch, operand and direct transfer reread; no target execution.",
+  "labels": [
+    [
+      "PLA",
+      "0x3c0f3f74"
+    ],
+    [
+      "PETG_ABS",
+      "0x3c0f3f78"
+    ],
+    [
+      "CUSTOM",
+      "0x3c0f3f84"
+    ],
+    [
+      "pla",
+      "0x3c0f3f8c"
+    ],
+    [
+      "petg",
+      "0x3c0f3f90"
+    ],
+    [
+      "custom",
+      "0x3c0f3f98"
+    ],
+    [
+      "material_type",
+      "0x3c0f46e8"
+    ],
+    [
+      "target_temp_c",
+      "0x3c0f4584"
+    ],
+    [
+      "duration_sec",
+      "0x3c0f45bc"
+    ],
+    [
+      "breath_stop",
+      "0x3c0f472c"
+    ],
+    [
+      "breath_reset_params",
+      "0x3c0f4738"
+    ]
+  ],
+  "profile": {
+    "ordinal_entry": "0x42008de2",
+    "petg_compare": "0x42008dfc",
+    "petg_literal": "0x42008e00",
+    "custom_compare": "0x42008e14",
+    "custom_literal": "0x42008e18",
+    "fallback_literal": "0x42008e1c",
+    "preset_entry": "0x42008e28",
+    "custom_compare_preset": "0x42008e44",
+    "custom_temp_load": "0x42008e52",
+    "custom_hours_load": "0x42008e56",
+    "custom_temp_store": "0x42008e5a",
+    "petg_compare_preset": "0x42008e7e",
+    "petg_temp_literal": "0x42008e84",
+    "temp_store": "0x42008e88",
+    "hours_literal": "0x42008e8c",
+    "pla_copy": "0x42008ea2",
+    "pla_temp_literal": "0x42008ea6",
+    "hours_store": "0x42008e64",
+    "hours_tail": "0x42008e6a",
+    "hours_target": "0x42008db6",
+    "selected_defaults": [
+      {
+        "material": "PLA",
+        "ordinal": 1,
+        "temperature_like": 55,
+        "hours": 12
+      },
+      {
+        "material": "PETG_ABS",
+        "ordinal": 2,
+        "temperature_like": 60,
+        "hours": 12
+      },
+      {
+        "material": "CUSTOM",
+        "ordinal": 3,
+        "temperature_like": null,
+        "hours": null
+      }
+    ],
+    "setter_entry": "0x42008eac",
+    "setter_compares": [
+      "0x42008ec4",
+      "0x42008ed8",
+      "0x42008f14",
+      "0x42008f28",
+      "0x42008f44",
+      "0x42008f58"
+    ],
+    "setter_copy": "0x42008ef0",
+    "setter_preset": "0x42008ef4"
+  },
+  "start": {
+    "parser_compares": [
+      "0x4200eeac",
+      "0x4200eec0",
+      "0x4200eed4"
+    ],
+    "material_set": "0x4200ef38",
+    "ceil_add_upper": "0x4200ef4a",
+    "ceil_add_lower": "0x4200ef4c",
+    "ceil_div_upper": "0x4200ef50",
+    "ceil_div_lower": "0x4200ef58",
+    "ceil_add": "0x4200ef56",
+    "ceil_div": "0x4200ef62",
+    "ceil_addend": 3599,
+    "divisor": 3600,
+    "custom_compare": "0x4200ef6a",
+    "custom_temp_store": "0x4200ef7a",
+    "custom_hours_store": "0x4200ef7e",
+    "dirty_literal": "0x4200ef78",
+    "dirty_call": "0x4200ef82",
+    "working_temp_store": "0x4200ef86",
+    "working_hours_store": "0x4200ef8c",
+    "exact_seconds_call": "0x4200ef90",
+    "exact_seconds_target": "0x42008dd6",
+    "time_call": "0x4200ef98",
+    "baseline_call": "0x4200ef9c",
+    "requested_temp_store": "0x4200efba",
+    "requested_seconds_store": "0x4200efc2"
+  },
+  "stop": {
+    "command_compare": "0x4200f00c",
+    "dispatch_branch": "0x4200f010",
+    "stop_call": "0x4200f068",
+    "helper": "0x4200e27c",
+    "disable_call": "0x4200e280",
+    "disable_helper": "0x42008d7a",
+    "selected_mode_load": "0x42008d82",
+    "enable_getter_call": "0x42008d8a",
+    "disable_literal": "0x42008d96",
+    "disable_tail": "0x42008d9a",
+    "mode_setter": "0x42008c50",
+    "hours_load": "0x4200e284",
+    "reload_call": "0x4200e288",
+    "notify_tail": "0x4200e290",
+    "dirty_call": "0x4200f06e",
+    "reset_compare": "0x4200f082",
+    "reset_stop": "0x4200f0cc",
+    "reset_mode_enable": "0x4200f0d8",
+    "reset_mode_literal": "0x4200f0da",
+    "reset_mode_set": "0x4200f0e0",
+    "reset_profile_set": "0x4200f104",
+    "reset_dirty": "0x4200f10a"
+  },
+  "limits": [
+    "Preset values are vendor observations, not independently validated drying recommendations or THERMION settings.",
+    "Lowercase aliases are observed in the selected internal setter; selected external start parser compares only uppercase canonical tokens.",
+    "The external start path supplies explicit temperature and exact seconds after preset selection. Preset defaults do not prove effective values for every start.",
+    "Rounded hours and exact seconds are separate representations; all persistence, resume and race behavior remains open.",
+    "Stop helper conditionally calls guarded mode setter; no checked success on the local reload path, no claim of accepted disable or physical off.",
+    "No exact legacy material attribution beyond earlier UI ordinal evidence and selected literals; no runtime protocol tests, deployment or P0 closure."
+  ]
+}
