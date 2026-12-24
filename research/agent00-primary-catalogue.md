@@ -269,3 +269,5 @@ For the 36 additional distinct stage reports (71–106), current evidence accoun
 **Post-snapshot extension (Stage 125):** [OTA sequence to JSON status event](ota-sequence-event-trace.md). Resolves the OTA sequence ID as a JSON numeric `sequence` property inside the `ota_device_status` event; the allocator's <2^53 boundary makes the uint64-to-double conversion exact. Original catalogue snapshot counts remain unchanged.
 
 **Post-snapshot extension (Stage 126):** [OTA event JSON field contracts](ota-event-schema-validation.md). Distinguishes ota_upgrade and ota_device_status payload validation, exact JSON node types, and nested components.hw0003 string lookup; original catalogue counts remain unchanged.
+
+**Post-snapshot extension (Stage 127):** [OTA protocol generation delta](ota-generation-delta.md). Compares all archived 1.x binaries with 04.00.00.02, distinguishes legacy pushall sequence_id from the new journal-backed OTA status sequence, and establishes that ota_journal is not present in the archived 1.x snapshots.

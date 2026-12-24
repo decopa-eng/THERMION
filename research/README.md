@@ -202,3 +202,5 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 125 CI receipt](agent00-stage125-ci-result.json): 3/3 allocator output slots, 2/2 string bindings, 1/1 ROM conversion, 7/7 JSON numeric ABI, 5/5 event-builder flow; static-only.
 - [Stage 126 — OTA event JSON field contracts](ota-event-schema-validation.md): strcmp-selected ota_upgrade and ota_device_status schemas, JSON node type tags, and nested components.hw0003 validation.
 - [Stage 126 CI receipt](agent00-stage126-ci-result.json): 8/8 strings, 2/2 event discriminators, 6/6 field lookups, 3/3 type helpers, 4/4 ota_upgrade fields, 2/2 ota_device_status fields, 4/4 nested component checks.
+- [Stage 127 — OTA protocol generation delta](ota-generation-delta.md): compares 1.0.1–1.0.5 with 04.00.00.02; separates generic pushall sequence_id from the new ota_status_seq/ota_device_status mechanism and corrects legacy ota_journal provenance.
+- [Stage 127 CI receipt](agent00-stage127-ci-result.json): 5/5 old marker presence, 5/5 generic pushall, 5/5 old absence of 04.x markers, and new-image positive/negative controls; image SHA-256 inventory included.

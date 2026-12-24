@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "stage": 127,
+  "agent": "00",
+  "repository": "bigtreetech/Panda_Breath",
+  "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "images": [
+    {
+      "version": "1.0.1",
+      "path": "Firmware/1.0.1/panda_breath_v1.0.1.bin",
+      "size": 1123136,
+      "sha256": "300d798202ad8a984eada982b4515780bb7b0d64c58eea0048f026e0771c6a36"
+    },
+    {
+      "version": "1.0.2",
+      "path": "Firmware/1.0.2/panda_breath_v1.0.2.bin",
+      "size": 1122560,
+      "sha256": "04e10fc7560f4384a06ea216112426ecdbf65876f7c2e8dba9ffa275eb5c6a73"
+    },
+    {
+      "version": "1.0.3",
+      "path": "Firmware/1.0.3/panda_breath_v1.0.3.bin",
+      "size": 1318176,
+      "sha256": "dff7b17f1366da40e551246ea4813b050d7d0753bf4688a18e9c0c6db8efd79a"
+    },
+    {
+      "version": "1.0.4",
+      "path": "Firmware/1.0.4/panda_breath_v1.0.4.bin",
+      "size": 1347680,
+      "sha256": "8123e670122723dd5b9596526923dcaa22b881553d1212be8f6d018f692fd694"
+    },
+    {
+      "version": "1.0.5",
+      "path": "Firmware/1.0.5/panda_breath_v1.0.5.bin",
+      "size": 1176464,
+      "sha256": "b9c71703f8033c1eff487cfb95606bad5319d69978fb5fc8e6266d599c137f9a"
+    },
+    {
+      "version": "04.00.00.02",
+      "path": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+      "size": 1233184,
+      "sha256": "a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207"
+    }
+  ],
+  "marker_sets": {
+    "legacy_1x": [
+      "/ota",
+      "ota_fw",
+      "ota_img",
+      "ota_get_img"
+    ],
+    "generic_pushall": [
+      "sequence_id",
+      "pushall"
+    ],
+    "new_04x": [
+      "ota_device_status",
+      "ota_status_seq",
+      "ota_journal",
+      "ota_journal_v2",
+      "ota_upgrade"
+    ]
+  },
+  "observations": {
+    "old_1x_legacy_marker_presence": "5/5",
+    "old_1x_pushall_sequence_presence": "5/5",
+    "old_1x_new_04x_marker_absence": "5/5",
+    "current_04x_new_marker_presence": "1/1",
+    "current_04x_pushall_sequence_presence": "1/1",
+    "current_04x_legacy_image_fetch_marker_absence": "1/1"
+  },
+  "interpretation": {
+    "pushall_sequence_id": "generic push/status path marker; distinct from ota_status_seq NVS BLOB and ota_device_status numeric sequence",
+    "ota_journal_origin": "unknown; absent from all five archived 1.x binaries despite cleanup in 04.00.00.02"
+  },
+  "ci": {
+    "run_id": 51603255869,
+    "job_id": 159497002478,
+    "checker_commit": "72500af5d2b4bbc11a67cbb44724c2ff297b3226",
+    "conclusion": "success",
+    "checks": {
+      "legacy_1x_route_markers": "5/5",
+      "generic_pushall_sequence": "5/5",
+      "old_images_lack_04x_markers": "5/5",
+      "new_image_contains_04x_markers": "1/1",
+      "new_image_retains_pushall_markers": "1/1",
+      "new_image_lacks_1x_route_markers": "1/1"
+    }
+  },
+  "limits": [
+    "String absence does not prove complete behavior absence.",
+    "No archived intermediate 04.x binary was available to establish the origin of ota_journal.",
+    "No server behavior or network endpoint was exercised.",
+    "No physical target or flash test was performed."
+  ]
+}

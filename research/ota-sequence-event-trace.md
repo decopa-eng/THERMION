@@ -49,3 +49,5 @@ That ceiling is significant because this firmware converts the 64-bit ID to an I
 This is pinned-image static disassembly and host CI. It does not exercise a real OTA session or confirm downstream transport delivery. The exact vendor 5.3.3-dirty source tree, physical persistence under power failure, and backend acceptance remain untested. Independent Clean-Room Firmware remains mandatory.
 
 **Stage 126 event schema extension:** the ota_device_status JSON payload's `sequence` field is validated as Number, `release_version` as String, and `components.hw0003` as String. The separate ota_upgrade event uses cmd_id/status/message strings and biz_code number. See [Stage 126](ota-event-schema-validation.md).
+
+**Stage 127 provenance note:** archived 1.0.1–1.0.5 images retain a separate generic sequence_id/pushall marker, but no ota_status_seq or ota_device_status markers. They do not contain the literal ota_journal key either. See [Stage 127](ota-generation-delta.md).

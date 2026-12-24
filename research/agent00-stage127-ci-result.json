@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "stage": 127,
+  "agent": "00",
+  "run_id": 51603255869,
+  "job_id": 159497002478,
+  "checker_commit": "72500af5d2b4bbc11a67cbb44724c2ff297b3226",
+  "conclusion": "success",
+  "checks": {
+    "legacy_1x_route_markers": "5/5",
+    "generic_pushall_sequence": "5/5",
+    "old_images_lack_04x_markers": "5/5",
+    "new_image_contains_04x_markers": "1/1",
+    "new_image_retains_pushall_markers": "1/1",
+    "new_image_lacks_1x_route_markers": "1/1"
+  },
+  "scope": "Pinned repository binary string comparison and SHA-256 inventory; no runtime protocol test."
+}
