@@ -95,14 +95,15 @@
     },
     "start": {
       "handle_load": "0x42011ad2",
-      "second_argument": "0x00f40240",
-      "decimal": 16000576,
+      "second_argument": "0xF4000240",
+      "decimal": 4093641280,
       "callsite": [
         "0x42011ae0",
         "0x42011ae4"
       ],
       "resolved_pc_relative_target": "0x41e89448",
-      "api_identity": "unresolved: start_once vs start_periodic"
+      "api_identity": "unresolved: start_once vs start_periodic",
+      "formula": "LUI x11,0xF4000000 followed by ADDI x11,x11,576"
     },
     "failure_cleanup": {
       "branch": "0x42011ae8",
