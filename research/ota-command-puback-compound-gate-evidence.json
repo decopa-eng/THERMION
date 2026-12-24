@@ -270,5 +270,23 @@
       "nonzero_reason": "ota_busy",
       "semantic_label": "unresolved state byte"
     }
-  ]
+  ],
+  "ci": {
+    "workflow": ".github/workflows/agent00-stage139-command-puback-gate.yml",
+    "verifier": "tools/verify_agent00_command_puback_gate.py",
+    "run_id": 51633965491,
+    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51633965491",
+    "commit": "5946a3e615631b9cb91ea4f9cc7641dd002c8874",
+    "result": "success",
+    "runner": "ubuntu-24.04",
+    "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "checks": [
+      "Compound prerequisites de34, de2c, previous_result_puback de2e and ota_guard handle de18",
+      "Null synchronization/queue object routes to ota_busy",
+      "Four-record table plus alternate fifth entry, 568-byte stride",
+      "Per-record state and four context-key comparisons against context+0x1000",
+      "Command conflict, recorded, task identity, wrong device and OTA reason strings",
+      "No direct previous_result_puback (-466) store in this command-processing routine"
+    ]
+  }
 }
