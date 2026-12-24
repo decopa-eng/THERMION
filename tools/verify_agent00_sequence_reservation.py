@@ -75,8 +75,8 @@ def main():
     x=u32(0x4200ff3e)
     assert x&127==0x33 and ((x>>12)&7)==3 and ((x>>7)&31)==15 and ((x>>15)&31)==13 and ((x>>20)&31)==15
     assert c_add(0x4200ff42,15,14)
-    # Candidate exclusive high-water is rejected at/above 0x20000000.
-    x=u32(0x4200ff48);assert x&127==0x37 and ((x>>7)&31)==14 and (x&0xfffff000)==0x20000000
+    # Candidate exclusive high-water is rejected when high word reaches 0x00200000.
+    x=u32(0x4200ff48);assert x&127==0x37 and ((x>>7)&31)==14 and (x&0xfffff000)==0x00200000
     t,f,r1,r2=branch(0x4200ff50);assert (t,f,r1,r2)==(0x4200ff66,7,15,14)
     # Persistence uses ota_status_seq as an 8-byte BLOB via the common NVS writer.
     assert raw(0x3c0f48fc,15)==b"ota_status_seq\0"
