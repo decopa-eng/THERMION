@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "Kconfig",
+      "blob_sha": "0ccdeb5cc6ef0aa9b844268467acb4d2de4a9cd3"
+    },
+    {
+      "path": "docs/en/api-guides/performance/size.rst",
+      "blob_sha": "88156f6cbda98a8934279ad167eeed8ecb778098"
+    },
+    {
+      "path": "docs/en/api-guides/c.rst",
+      "blob_sha": "a9fa2381f2218a51f5e0ca9dfafddea5ab55cb99"
+    },
+    {
+      "path": "components/log/Kconfig",
+      "blob_sha": "bd04eed4c594f780b65ea563260f06a1a19ded94"
+    },
+    {
+      "path": "components/log/Kconfig.level",
+      "blob_sha": "d3ca12eb9cdc574bb5af2ed244a07dfc484d9339"
+    },
+    {
+      "path": "components/log/Kconfig.level_settings",
+      "blob_sha": "030d444845c1759a21c003797812a254ab52ef69"
+    },
+    {
+      "path": "components/log/Kconfig.format",
+      "blob_sha": "1dd1e02df4c5d9fdc6da120dab5e1c5e975829a6"
+    },
+    {
+      "path": "components/esp_common/Kconfig",
+      "blob_sha": "43a74a454483e4d7bad76440327773ff4346110b"
+    }
+  ],
+  "defaults": {
+    "compiler_optimization": "Debug (-Og)",
+    "assertions": "Enabled",
+    "cxx_exceptions": false,
+    "cxx_rtti": false,
+    "stack_check_mode": "None",
+    "libc": "Picolibc",
+    "log_version": "V1",
+    "log_default_level": "Info",
+    "log_maximum_level": "Same as default",
+    "log_dynamic_level_control": true,
+    "log_tag_level_impl": "Cache + Linked List",
+    "log_mode": "Text",
+    "log_colors": false,
+    "err_to_name_lookup": true
+  },
+  "documented_opportunities": {
+    "picolibc_printf_family_size_reduction_up_to_bytes": 30720,
+    "picolibc_vs_newlib_nano_example": {
+      "picolibc_bytes": 224592,
+      "newlib_nano_bytes": 239888,
+      "relative_smaller_percent": 6
+    },
+    "first_cxx_exception_heap_overhead_bytes_approx": 500,
+    "rtti_binary_increase": "typically tens of kB",
+    "disable_dynamic_log_tag_controls": {
+      "iram_bytes": 260,
+      "dram_bytes": 264,
+      "flash_bytes": 1024,
+      "logging_speed": "faster"
+    },
+    "binary_logging_log_flash_reduction_percent_range": [
+      10,
+      35
+    ],
+    "constrained_logging_safe_api_iram_cost_bytes_approx": 1229,
+    "c3_revision_3_wifi_rom_code_size": "Espressif identifies as a binary-size optimization; no numeric delta published here"
+  },
+  "compiler_semantics": {
+    "size_mode": "-Os with GCC, -Oz with Clang",
+    "performance_mode": "-O2",
+    "debug_mode": "-Og",
+    "silent_assertions": "assertions remain active and abort; dedicated assertion message/source strings removed",
+    "disabled_assertions": "adds -DNDEBUG",
+    "section_gc": "-ffunction-sections -fdata-sections and --gc-sections"
+  },
+  "logging_semantics": {
+    "log_v1": "default; formatting embedded in stored strings; minimal stack/simple",
+    "log_v2": "centralized formatter; user strings stored without added formatting; may increase stack/use CPU",
+    "binary_log": "requires V2; formats placed in NOLOAD, host requires matching ELF for decoding",
+    "dynamic_tag_none": "no per-tag dynamic runtime changes",
+    "log_max": "messages above compiled maximum excluded from binary"
+  },
+  "hard_gates": [
+    "Do not remove safety checks or assertions without safety review.",
+    "Do not raise ESP32C3 minimum revision unless all shipped units meet the floor.",
+    "Do not remove runtime diagnostic logs needed for field fault analysis.",
+    "Do not use binary logging without retaining matching ELF/build identifiers.",
+    "Do not disable constrained-context logging safety unless all ISR/cache-disabled paths are audited."
+  ],
+  "unresolved": [
+    "Actual THERMION sdkconfig and generated compiler flags",
+    "No THERMION ELF/map/size-components baseline examined",
+    "No binary-log/text-log A/B or C3 revision inventory",
+    "No task stack/CPU A/B for -Os or Log V2",
+    "No actual C library dependency/format feature inventory"
+  ]
+}
