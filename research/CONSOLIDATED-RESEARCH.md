@@ -1,11 +1,11 @@
 # THERMION — Unified Research and Evidence Catalogue
 
-**Document:** THM-RESEARCH-MASTER · **Revision:** 02 · **Date:** 2026-12-24  
+**Document:** THM-RESEARCH-MASTER · **Revision:** 03 · **Date:** 2026-12-24  
 **Scope:** Agents 01, 02 and 99 only · **Language:** Technical English  
 **Pinned source snapshot:** [`d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc`](https://github.com/decopa-eng/THERMION/tree/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc)  
-**Status:** TARGETED_DESK_RESEARCH_COMPLETE / COMPARATIVE_RESEARCH_AUTHORIZED / IMPLEMENTATION_AND_ACCEPTANCE_OPEN
+**Status:** TARGETED_DESK_RESEARCH_COMPLETE / COMPARATIVE_RESEARCH_AND_CONDITIONAL_REUSE_AUTHORIZED / IMPLEMENTATION_AND_ACCEPTANCE_OPEN
 
-> Research catalogue, not an approved firmware specification. Owner clarification (2026-12-24): the Agent 99 research quarantine is removed. Independently verified comparative technical findings from EmberCore/EmberBase may inform original THERMION development; verbatim code copying and direct implementation reuse/adaptation remain prohibited. No product acceptance, physical pin assignment, safety setting, or deployment permission is established by this change. Agent 00 primary OEM research remains separately owned.
+ > Research catalogue, not an approved firmware specification. Owner decision (2026-12-24, superseding the earlier no-copy/no-adaptation restrictions): EmberCore and EmberBase may be consulted, researched, reverse-engineered, reused verbatim and directly adapted for THERMION. Reuse is conditional on established rights to use and, where applicable, publish the exact material, compatible licenses, required notices and obligations, confidentiality and documented source provenance. Review and validate each candidate for the THERMION target and safety requirements; authorization to reuse is not acceptance of a component, hardware setting or deployment. Do not publish material without publication rights, secrets or confidential data.Agent 99 quarantine remains removed. No strict clean-room claim for reused implementation; all physical safety and deployment gates remain open. Agent 00 primary OEM research remains separately owned.
 
 ## A. Scope, authoritative sources and consolidation rules
 
@@ -22,7 +22,7 @@
 - Preserve stable identifiers and original reports. Use the existing AC01–AC25 acceptance-domain structure as the primary subject taxonomy; do not invent additional product requirements. Agent 01 provider-specific observations retain their original A01 identifiers and are cross-indexed to relevant AC domains. Editorial associations are not proof of requirement satisfaction.
 - Record common conclusions once by acceptance domain. Keep provider-specific schema differences and independent experiment receipts separate. Historical Agent 02 individual source observations remain available through their exact linked IDs; the current conclusions are reproduced below. Agent 99 comparative findings and independent validation objectives are integrated in section F, with package-to-domain links and per-domain cross-references in section B. Shared conclusions are not counted twice. The source files preserve all original wording and qualifications. Repeated status boilerplate and cross-agent recitations of the same CI runs are not counted as new findings or tests.
 - Treat source, metadata, field reports, candidate defects, original synthetic models, host builds, cross objects, component archives, ET_REL, full link, runtime and qualified physical tests as different evidence levels. No aggregate number of unique defects, unique tests, requirements, or resource savings is inferred from heterogeneous records.
-- Existing [project README](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/README.md), [draft requirements](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/spec/requirements.md) and [open-issues ledger](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/open-issues.md) govern admission and deployment. The owner clarification resolves the earlier comparative-research restriction; see the current [project policy](../README.md) and [draft requirements](../spec/requirements.md). Historical pinned sources retain the policy in force at their respective snapshots. No safety gate is waived. Source-reported public metadata is carried forward without asserting that external sources were re-fetched in this consolidation.
+- Existing [project README](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/README.md), [draft requirements](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/spec/requirements.md) and [open-issues ledger](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/open-issues.md) govern admission and deployment. The latest owner decision supersedes both the earlier consultation restriction and the subsequent no-copy/no-adaptation restrictions; see the current [project policy](../README.md) and [draft requirements](../spec/requirements.md). Historical pinned sources retain the policy in force at their respective snapshots. No safety gate is waived. Source-reported public metadata is carried forward without asserting that external sources were re-fetched in this consolidation.
 
 <a id="shared-findings"></a>
 
@@ -902,7 +902,7 @@ All 14 draft THM-SAF requirements remain draft and all five P0 deployment gates 
 | Target build and runtime (A01-GAP-03, AC19/22/23, THM-OPEN-009) | PARTIAL | Agent 02 R006/R012/R018/R022/R026 isolated evidence exists; full SDK link, runtime and measured resources open |
 | Physical safety (A01-GAP-04, THM-OPEN-001–005) | OPEN-P0 | Qualified board, metrology, protection and recovery evidence; no gate closed |
 | Prusa 0.8.2 provenance (A01-GAP-05) | PUBLIC-CHANNEL-CHECK-COMPLETE / PROVENANCE-UNRESOLVED | Source-reported release/catalogue/package cross-check; actual authorized artifact/build identity missing |
-| Strict clean-room and license admission (A01-GAP-06, AC25, THM-OPEN-010) | OPEN | Owner clarification resolves the written research-policy discrepancy; independent implementation provenance, licensing and clean-room process review remain open |
+| Source-reuse rights and license admission (A01-GAP-06, AC25, THM-OPEN-010) | OPEN | Owner permits verbatim reuse and direct adaptation of EmberCore/EmberBase; material-specific rights, notices, licensing, confidentiality, provenance and independent validation remain open |
 
 #### A01-GAP-01 — GitHub write capability and Prusa 02 archive
 
@@ -912,7 +912,7 @@ All 14 draft THM-SAF requirements remain draft and all five P0 deployment gates 
 
 Authorized Bambu X1C LAN observation; configured Klipper objects; Snapmaker Original serial and other model/dialect validation; Prusa installed provider/firmware. Acceptance requires actual authorized observations and independent assessment. Source research alone is insufficient.
 
-#### A01-GAP-05 and 06 — Release provenance and clean-room acceptance
+#### A01-GAP-05 and 06 — Release provenance and source-reuse acceptance
 
 **A01-GAP-05 — Distribution provenance follow-up (2026-12-24; static metadata, no artifact execution).** This follow-up complements the existing Prusa stage 08 ancestry record and does not reconstruct the missing stage 02.
 
@@ -935,7 +935,7 @@ GitHub asset digest fields were null; the catalog hashes are for the extracted i
 
 **Disposition:** public-channel check complete (three corroborating distribution surfaces; two of two image download-size matches); 0.8.2 provenance remains unresolved. Do not repeat broad searches unless new distribution evidence appears. Do not infer absence of a private prerelease, installed version, or inclusion of the two post-0.8.1 merges. Treat 0.8.2 as an unverified raw version label until an authorized artifact and build identity can be reviewed. No new test count or compatibility certification.
 
-**A01-GAP-06:** Strict clean-room and license acceptance remains governed by THM-OPEN-010. No vendor implementation, UI, firmware, coefficients or calibration table transferred; no deployment.
+**A01-GAP-06:** Source-reuse rights and license acceptance remain governed by THM-OPEN-010. The owner removed the EmberCore/EmberBase no-copy/no-adaptation restrictions on 2026-12-24. No implementation, UI, firmware, coefficients or calibration table is transferred by this policy edit; no deployment. The historical no-transfer observations remain evidence of what was done, not a current blanket prohibition on authorized EmberCore/EmberBase reuse.
 
 ### A01-VER-02 — Deduplication and correction ledger
 
@@ -958,7 +958,7 @@ Source: [research/agent01/traceability-01-evidence.json](https://github.com/deco
 
 ## F. Agent 99 — authorized comparative research and traceability register
 
-**RESEARCH AUTHORIZED / PRODUCT VALIDATION OPEN.** The owner clarification of 2026-12-24 removes the previous research quarantine and permits independently verified technical findings and behavioral concepts to inform original development. Verbatim source copying and direct implementation reuse/adaptation remain prohibited. The [updated Agent 99 master](https://github.com/decopa-eng/THERMION/blob/a6c572a6d9e80c9565f2af508a5cf230a6b30758/research/agent99/RESEARCH-MASTER.md) records the clarified scope; the [pinned historical master](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md) remains the exact source of the 58 comparative clusters below. Agent 99 has been exposed to private materials; independently staffed clean-room status is not attested. The findings are research and validation objectives, not newly approved requirements. Preserve licensing, provenance, confidentiality and all product/physical gates; no raw private implementation is imported.
+**RESEARCH AND CONDITIONAL SOURCE REUSE AUTHORIZED / PRODUCT VALIDATION OPEN.** Owner decision (2026-12-24, superseding the earlier no-copy/no-adaptation restrictions): EmberCore and EmberBase may be consulted, researched, reverse-engineered, reused verbatim and directly adapted for THERMION. Reuse is conditional on established rights to use and, where applicable, publish the exact material, compatible licenses, required notices and obligations, confidentiality and documented source provenance. Review and validate each candidate for the THERMION target and safety requirements; authorization to reuse is not acceptance of a component, hardware setting or deployment. Do not publish material without publication rights, secrets or confidential data. The [current Agent 99 master](agent99/RESEARCH-MASTER.md) records the superseding policy; the [pinned historical master](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md) remains the exact source of the 58 comparative clusters below. Historical objectives retain original wording, not superseding the current policy. No strict clean-room attestation or new requirement acceptance; no source transfer performed in this edit.
 
 ### F.1 Package inventory and existing domain links
 
@@ -1258,6 +1258,6 @@ One archive row per exact path/blob pair, preserving the source-reported pinned 
 - 31/31 Agent 01 provider-specific groups reproduced, all 10 shared principle IDs cross-mapped, all six open-item IDs preserved.
 - 12/12 Agent 99 packages, 58/58 comparative finding summaries and independent verification objectives, 121/121 historical identifiers and all 42 existing package-to-domain links retained. Research quarantine removed; no raw private code or implementation transferred.
 - 120/120 Agent 01, 61/61 Agent 02, 15/15 Agent 99 archived path/blob entries represented; 196 distinct path/blob pairs. Counts refer to the respective source inventories, not new independent verification of all archived payloads.
-- No historical evidence files deleted or overwritten; the current policy and canonical master records were updated; no new test execution, code implementation, device operation, physical safety closure or claim of actual product compatibility; the owner-authorized research policy clarification is recorded.
+- No historical evidence files deleted or overwritten; the current policy and canonical master records were updated; no new test execution, code implementation, device operation, physical safety closure or claim of actual product compatibility; the owner-authorized reuse policy is recorded; earlier no-copy/no-adaptation policy superseded.
 - This is the unified reading and evidence-navigation point for Agents 01, 02 and 99, including authorized comparative findings; the individual canonical files and historical reports remain the authoritative detailed source records. Agent 00 scope is not merged.
 
