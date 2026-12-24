@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  
-**Status:** R001 COMPLETE (STATIC FEASIBILITY + ABSTRACT MODEL) / EMULATOR EXECUTION AND PROCESS ACCEPTANCE OPEN
+**Status:** R002 COMPLETE (PINNED SDK + HOST PROBE + ABSTRACT MODELS) / PRODUCT AND TARGET ACCEPTANCE OPEN
 
 ## 1. Mandate
 
@@ -20,10 +20,10 @@ Baseline tree: 344 entries; no Agent 98 directory. Filename screening for emulat
 | A98-001 | International thermal and electrical safety standards / certification survey. | Historical cross-reference only | EXCLUDED BY OWNER (2026-12-24); no further research |
 | A98-002 | Virtual-target qualification: investigate exact SDK6.1.1 ESP32-C3 QEMU support, virtual-only boot/update/fault scenarios and emulator coverage limitations; avoid duplicate host tests. | AC15/22/23; THM-OPEN-009 | R001: exact SDK-pinned QEMU + ESP-EMU v1.6.0 documented; no emulator execution |
 | A98-003 | Operational clean-room admission: traceable neutral requirement, source exposure, reviewer identity, authorized handoff version and implementer provenance; reject unreviewed material. | AC25; THM-OPEN-010 | R001: abstract receipt model 1024/1024; actual role separation and review remain open |
-| A98-004 | Artifact reproducibility: distinguish pinned inputs, successful compile, final link, bit-identical independent rebuild and runtime assurance. Complement existing AC22/M051 provenance, not duplicate libc or component experiments. | AC22; THM-OPEN-009/010 | Public definition checked; no rebuild |
-| A98-005 | Diagnostic data leakage and crash-path resource budget: assess stack/register dumps, sensitive data handling, bounded crash capture, matching ELF identity and flash-write impacts. | AC19/20/25 | Public SDK documentation reviewed; exact configuration open |
+| A98-004 | Artifact reproducibility: distinguish pinned inputs, successful compile, final link, bit-identical independent rebuild and runtime assurance. Complement existing AC22/M051 provenance, not duplicate libc or component experiments. | AC22; THM-OPEN-009/010 | R002: four host rebuild pairs tested; one matched with path/time controls; full target reproducibility open |
+| A98-005 | Diagnostic data leakage and crash-path resource budget: assess stack/register dumps, sensitive data handling, bounded crash capture, matching ELF identity and flash-write impacts. | AC19/20/25 | R002: pinned SDK core-dump Kconfig, docs and ELF identity reviewed; actual capture/partition/latency open |
 | A98-006 | System-level thermal/environmental interactions: blocked filters/airflow, installation variability, heat transfer into surrounding materials, simultaneous printer heating and cooling; review independent hazard assumptions with qualified evidence. | AC07/10; THM-OPEN-002–004 | Candidate, not new confirmed hazard |
-| A98-007 | Long-duration and cross-domain failure combinations: independently defined failure sequences involving timebase discontinuity, storage, resource pressure and loss of telemetry; measure safety deadline separately from progress. | AC03/06/13/18/19 | Candidate; deduplicate with existing tests before proceeding |
+| A98-007 | Long-duration and cross-domain failure combinations: independently defined failure sequences involving timebase discontinuity, storage, resource pressure and loss of telemetry; measure safety deadline separately from progress. | AC03/06/13/18/19 | R002: 1024 compound evidence tuples, eight omission mutants; real concurrent/physical tests open |
 
 ## 3. Initial public evidence, 2026-12-24
 
@@ -45,3 +45,10 @@ When a conversation is replaced, read this record and subsequent Agent 98 resear
 - [Research report](R001-virtual-target-clean-room.md), [machine-readable evidence](R001-evidence.json). Verified exact SDK6.1.1 recommended QEMU package identity, plus separate ESP-EMU v1.6.0 release and tagged capability documentation. ESP-EMU documents additional C3 ADC/GPIO/Wi-Fi/BLE coverage; actual tool execution and exact SDK compatibility remain open. No virtual or physical image executed; separate no-actuator virtual profile requires scope review.
 - Original abstract handoff classification: 1024 combinations, 1 eligible for further review, 1023 ineligible; 10/10 omitted-predicate mutants distinguished. Not actual approval, security validation, or independent staffing attestation.
 - Next incremental topics: A98-004 reproducibility, A98-005 crash/diagnostic confidentiality and A98-007 cross-domain failure combinations, subject to deduplication. A98-001 permanently excluded per current owner scope. No P0 closure.
+
+## 6. R002 — Reproducibility, crash confidentiality and cross-domain lifetime
+
+- [English report](R002-repro-crash-lifetime.md), [machine-readable evidence](R002-evidence.json), [host reproduction probe](R002-host-repro.py). Seven exact ESP-IDF 6.1.1 text/header source identities verified; one nonexistent Kconfig path excluded. Four paired local host object/ELF comparisons, eight host executables run. Three negative profiles differed; both path and epoch controls yielded identical object and ELF bytes. Initial harness assertion failure corrected and retained as a limitation; no ESP32 target reproducibility claim.
+- Core-dump research: ten candidate review questions (CR01–CR10), including default-disabled configuration, mandatory crashed task stack/register capture when enabled, optional full DRAM data, checksum vs confidentiality, partition and ELF identity, crash stack, retention and diagnostics budget. No actual dump or device access.
+- Original abstract compound lifetime classifier: 1024 tuples, one eligible and 1023 ineligible for the conservative review criterion; all eight single-predicate omission mutants distinguished. Five modular tick ambiguity illustrations. Timer context and in-flight completion are separate from success result and scheduling. Not actual SDK concurrency or physical safety evidence.
+- A98-004/005/007 advanced to documented partial evidence. Next high-value work: A98-006 environment/thermal interactions, independent virtual-only profile feasibility (requires scope review), deeper evidence on reproducible toolchain closure and real bounded target diagnostics as authorized. A98-001 excluded; no standards/certification survey. All safety and clean-room admission gates open.
