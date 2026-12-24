@@ -44,7 +44,7 @@ def main():
   return (addr+sx(imm,9))&0xffffffff
  def c_addi(addr,rd,imm):
   x=u16(addr);return x&3==1 and (x>>13)&7==0 and (x>>7)&31==rd and sx((((x>>12)&1)<<5)|((x>>2)&31),6)==imm
- def load_word_12(addr):
+ def load_byte_12(addr):
   x=u32(addr);return x&127==3 and (x>>12)&7==2 and (x>>7)&31==10 and (x>>15)&31==10 and sx(x>>20,12)==12
  def sltiu_one(addr):
   x=u32(addr);return x&127==0x13 and (x>>12)&7==3 and (x>>7)&31==10 and (x>>15)&31==10 and sx(x>>20,12)==1
