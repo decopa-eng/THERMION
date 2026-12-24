@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "version": "04.00.00.02",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "git_blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "sdk": {
+    "idf": "v5.3.3",
+    "mqtt_submodule": "cac1552e62b0474c162547b7cce345d7cd1aecfe",
+    "header": "include/mqtt_client.h",
+    "enum_lines": [
+      42,
+      75
+    ],
+    "event_struct_lines": [
+      188,
+      213
+    ]
+  },
+  "method": "Pinned primary BIN reread, local RV32IMC operand and branch decode, exact public SDK enum and struct comparison; static only.",
+  "mqtt": {
+    "callback": "0x4200add2",
+    "events": [
+      {
+        "id": 0,
+        "name": "ERROR",
+        "branch": "0x4200adf2",
+        "handler": "0x4200b102",
+        "state_write": "0x4200b11e",
+        "state": 7,
+        "conditional": true
+      },
+      {
+        "id": 1,
+        "name": "CONNECTED",
+        "branch": "0x4200adf8",
+        "handler": "0x4200afd0",
+        "validity_clears": [
+          "0x4200afdc",
+          "0x4200afec"
+        ],
+        "projection_reset": "0x4200b014"
+      },
+      {
+        "id": 2,
+        "name": "DISCONNECTED",
+        "branch": "0x4200adea",
+        "handler": "0x4200b034",
+        "state_write": "0x4200b056",
+        "state": 2,
+        "prior_state": 3,
+        "conditional": true
+      },
+      {
+        "id": 3,
+        "name": "SUBSCRIBED",
+        "branch": "0x4200ae0c",
+        "handler": "0x4200b06a",
+        "state_write": "0x4200b072",
+        "state": 3,
+        "queue_tail": "0x4200b08c"
+      },
+      {
+        "id": 6,
+        "name": "DATA",
+        "branch": "0x4200ae12",
+        "handler": "0x4200ae16",
+        "ingest": "0x4200ae46",
+        "accepted_result_compare": "0x4200ae4e",
+        "timestamp_store": "0x4200ae62"
+      }
+    ]
+  },
+  "rv32_event_fields": [
+    {
+      "name": "data",
+      "offset": 8,
+      "load": "0x4200ae32",
+      "negative_check": null
+    },
+    {
+      "name": "data_len",
+      "offset": 12,
+      "load": "0x4200ae26",
+      "negative_check": "0x4200ae28"
+    },
+    {
+      "name": "total_data_len",
+      "offset": 16,
+      "load": "0x4200ae1e",
+      "negative_check": "0x4200ae22"
+    },
+    {
+      "name": "current_data_offset",
+      "offset": 20,
+      "load": "0x4200ae16",
+      "negative_check": "0x4200ae1a"
+    },
+    {
+      "name": "topic",
+      "offset": 24,
+      "load": "0x4200ae34",
+      "negative_check": null
+    },
+    {
+      "name": "topic_len",
+      "offset": 28,
+      "load": "0x4200ae2c",
+      "negative_check": "0x4200ae2e"
+    }
+  ],
+  "fragment": {
+    "entry": "0x42022326",
+    "topic_length_compare": "0x4202239c",
+    "topic_compare": "0x420223aa",
+    "topic_mismatch": "0x420223ae",
+    "active_store": "0x420223b2",
+    "total_store": "0x420223b6",
+    "continuation_active_check": "0x420223e0",
+    "total_match": "0x420223e6",
+    "offset_match": "0x420223be",
+    "offset_within_total": "0x420223c2",
+    "remaining_length_compare": "0x420223ca",
+    "null_data_nonzero_length_branch": "0x420223d2",
+    "feed": "0x420223f6",
+    "accumulated_store": "0x42022402",
+    "completion_compare": "0x42022408",
+    "active_clear": "0x4202240c",
+    "finalizer": "0x42022296",
+    "finalizer_success_literal": "0x42022300"
+  },
+  "reset": {
+    "base": "0x3fc9592c",
+    "size": 424,
+    "end_exclusive": "0x3fc95ad4",
+    "published_record": "0x3fc95ad8",
+    "gap": 4,
+    "wrapper": "0x4200abae",
+    "memset_entry": "0x42022318",
+    "memset_call": "0x42022322",
+    "connected_selected_other_stores": [
+      1164,
+      1160,
+      1204,
+      1208,
+      1152,
+      1203
+    ],
+    "published_temperature_offsets": [
+      1140,
+      1144
+    ],
+    "temperature_clear_in_this_selected_branch": false
+  },
+  "projection": {
+    "mask_offset": 48,
+    "load": "0x4200ae6a",
+    "fields": [
+      {
+        "field": "nozzle_temper",
+        "bit": 0,
+        "source_offset": 0,
+        "destination_offset": 1136,
+        "store": "0x4200ae80"
+      },
+      {
+        "field": "bed_temper",
+        "bit": 1,
+        "source_offset": 4,
+        "destination_offset": 1140,
+        "store": "0x4200ae8c"
+      },
+      {
+        "field": "bed_target_temper",
+        "bit": 2,
+        "source_offset": 8,
+        "destination_offset": 1144,
+        "store": "0x4200ae9a"
+      },
+      {
+        "field": "ams_status",
+        "bit": 3,
+        "source_offset": 12,
+        "destination_offset": 1148,
+        "store": "0x4200aeae"
+      },
+      {
+        "field": "print_error",
+        "bit": 4,
+        "source_offset": 16,
+        "destination_offset": 1152,
+        "store": "0x4200aeba"
+      },
+      {
+        "field": "mc_percent",
+        "bit": 5,
+        "source_offset": 20,
+        "destination_offset": 1156,
+        "store": "0x4200aec6"
+      },
+      {
+        "field": "layer_num",
+        "bit": 6,
+        "source_offset": 24,
+        "destination_offset": 1160,
+        "store": "0x4200aed2"
+      },
+      {
+        "field": "stg_cur",
+        "bit": 7,
+        "source_offset": 28,
+        "destination_offset": 1164,
+        "store": "0x4200aede"
+      },
+      {
+        "field": "mc_remaining",
+        "bit": 8,
+        "source_offset": 32,
+        "destination_offset": 1168,
+        "store": "0x4200aeea"
+      },
+      {
+        "field": "mc_remaining_time",
+        "bit": 9,
+        "source_offset": 36,
+        "destination_offset": 1168,
+        "store": "0x4200aef6"
+      }
+    ],
+    "extra": [
+      {
+        "bit": 10,
+        "source_offset": 40,
+        "destination_offset": 1172,
+        "width": 1,
+        "store": "0x4200af06",
+        "semantics": "boolean projection; label not resolved"
+      },
+      {
+        "bit": 11,
+        "source_offset": 44,
+        "range_max": 5,
+        "range_branch": "0x4200af16",
+        "mapped_state_store": "0x4200af2a"
+      }
+    ],
+    "alias_bits": [
+      8,
+      9
+    ],
+    "alias_destination": 1168,
+    "alias_last_store_bit": 9
+  },
+  "auto_correction": {
+    "actual_register": 28,
+    "target_register": 13,
+    "actual_loads": [
+      "0x420090a0",
+      "0x42009364"
+    ],
+    "target_loads": [
+      "0x420090a4",
+      "0x42009368"
+    ],
+    "shared_path": "0x420090ae",
+    "first_threshold_load": "0x420090b2",
+    "first_compare": "0x420090bc",
+    "first_compare_operand_register": 13,
+    "second_threshold_load": "0x420090c8",
+    "second_compare": "0x420090d0",
+    "second_compare_operand_register": 13,
+    "actual_snapshot_compare": "0x42009104",
+    "actual_snapshot_store": "0x42009138",
+    "target_snapshot_compare": "0x4200910a",
+    "target_snapshot_store": "0x4200913c",
+    "supersedes": "Stage 19 THM-NET-006 first-threshold actual-temperature interpretation; both examined thresholds use target temperature."
+  },
+  "limitations": [
+    "Static selected paths, not exhaustive CFG or runtime witness.",
+    "Subscription state is not proof of valid fresh temperature or physical output state.",
+    "Message timestamp consumer and per-field TTL unresolved; no stale-data vulnerability claim.",
+    "No physical operation, firmware write, credential interaction, runtime test or P0 closure."
+  ]
+}

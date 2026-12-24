@@ -197,7 +197,6 @@
       "0x420090cc",
       "0x420090ce"
     ],
-    "signed_actual_comparison": "0x420090bc",
     "signed_target_comparison": "0x420090d0",
     "policy_stores": [
       "0x420090c4",
@@ -209,7 +208,14 @@
     ],
     "bridge_call": "0x4200918a",
     "bridge_entry": "0x4201528e",
-    "physical_output_roles_unverified": true
+    "physical_output_roles_unverified": true,
+    "signed_first_target_comparison": "0x420090bc",
+    "operand_correction": {
+      "source": "mqtt-event-projection-evidence.json",
+      "first_and_second_comparison_register": 13,
+      "actual_register": 28,
+      "note": "Stage 21 supersedes previous first-threshold actual-temperature interpretation."
+    }
   },
   "limitations": [
     "Application-level auth correctness, runtime callback ownership and all indirect paths not proven.",

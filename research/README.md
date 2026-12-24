@@ -52,3 +52,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [AJAN 01 — Snapmaker stage 01](agent01/snapmaker-01.md), [evidence](agent01/snapmaker-01-evidence.json), [tests](agent01/snapmaker-01-tests.json). Prusa research deferred by owner.
 - [AJAN 01 — Snapmaker stage 02](agent01/snapmaker-02.md), [evidence](agent01/snapmaker-02-evidence.json), [tests](agent01/snapmaker-02-tests.json).
 - [Stage 20 — AUTO alternate source and network timer separation](auto-source-freshness.md), [structured evidence](auto-source-freshness-evidence.json): Klipper-associated record and retained Moonraker configuration, three distinct timing comparisons, teardown path and unresolved freshness.
+- [Stage 21 — MQTT events, projection lifecycle and AUTO correction](mqtt-event-projection.md), [evidence](mqtt-event-projection-evidence.json): pinned SDK event ABI, fragment checks, reset range, ten numeric mask transfers and corrected threshold operands.

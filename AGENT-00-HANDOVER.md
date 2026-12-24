@@ -31,3 +31,6 @@ Primary 04.x BLE application callback chain and second input bound, distinct TX 
 
 ## Stage 20 — Ajan 00
 Klipper-associated alternate record identified by serialization and adjacent moonraker_info configuration write; runtime Moonraker support and temperature producer OPEN. Three network timer paths distinguished from telemetry expiry; selected session teardown linked to AUTO state gate. See research/auto-source-freshness.md and JSON. Timestamp consumer and field TTL remain OPEN; no P0 closure. Owner requests status-only chat; detailed findings and evidence belong in GitHub.
+
+## Stage 21 — Ajan 00
+Five MQTT events and six event-field offsets matched pinned ESP-MQTT SDK; 424-byte projection reset does not overlap published record; ten numeric mask transfers mapped. Corrected Stage 19 first threshold: BOTH local comparisons consume target temperature x13, actual x28 is snapshot-tracked. See research/mqtt-event-projection.md and JSON. Timestamp expiry reader and per-field TTL still unresolved; no runtime or P0 closure. Status-only chat.
