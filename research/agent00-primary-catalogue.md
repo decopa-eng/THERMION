@@ -227,3 +227,5 @@ GNU C++23 · ESP-IDF 6.1.1 · Independent Clean-Room Firmware. Research evidence
 **Post-snapshot extension (Stage 78):** [THM-BOOT-029 / THM-NVS-020–022](mode-restore-rearm.md). Selected restore and work-gate evidence; original archive counts unchanged.
 
 **Post-snapshot extension (Stage 79):** [THM-FAULT-018–019 / THM-ACCEPT-001](fault-work-gate-acceptance.md). Five legacy live work-gate clears and proposed model; archived counts unchanged.
+
+**Post-snapshot extension (Stage 80):** [THM-FAULT-020–021 / THM-NVS-023](legacy-fault-report-durability.md). Legacy reporting consumers and durability boundary; archived counts unchanged.

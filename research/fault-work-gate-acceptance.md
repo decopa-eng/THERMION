@@ -29,3 +29,5 @@ The finite host-only model explores 65 reachable abstract states and all 1170 st
 GNU C++23 / ESP-IDF 6.1.1 unchanged. No deployment or hardware operation. CI result separately recorded.
 
 **CI execution follow-up:** [run 51533255870](https://github.com/decopa-eng/THERMION/actions/runs/51533255870), job 159264392145, exact commit 8e9f563be4cd2ebd2b3f12046218c39d8660bcfd. Completed successfully; 5/5 selected legacy static groups, 1170/1170 abstract edges, 12/12 explicit traces and all prior regression groups passed. [CI result](agent00-stage79-ci-result.json). No physical acceptance or production policy approval.
+
+**Stage 80 follow-up:** [THM-FAULT-020–021 / THM-NVS-023](legacy-fault-report-durability.md) resolves the two selected legacy reporting flag consumers and separates them from the mode dirty-write worker. No actual durable fault record or physical acceptance.

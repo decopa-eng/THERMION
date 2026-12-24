@@ -1,0 +1,517 @@
+{
+  "schema": 1,
+  "stage": 80,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Selected five legacy local branch/operand and direct transfer reread with public field labels; prior fault/restore anchors cross-linked. No target execution.",
+  "images": [
+    {
+      "version": "1.0.1",
+      "flag_reads": [
+        "0x4200ab3a",
+        "0x4200ab52"
+      ],
+      "flag_branches": [
+        "0x4200ab3e",
+        "0x4200ab56"
+      ],
+      "flag_clears": [
+        "0x4200ac34",
+        "0x4200ac54"
+      ],
+      "projection_calls": [
+        "0x4200ac3a",
+        "0x4200ac5a"
+      ],
+      "projection_targets": [
+        "0x4200a48e",
+        "0x4200a6b8"
+      ],
+      "work_read": "0x4200a4be",
+      "work_record_upper": "0x4200a4b6",
+      "work_label": [
+        "0x4200a4ce",
+        "0x4200a4d2"
+      ],
+      "work_label_address": "0x3c0e60a4",
+      "work_add": "0x4200a4d8",
+      "numeric_add_target": "0x4201395a",
+      "sensor_getter_call": "0x4200a6dc",
+      "sensor_getter_target": "0x4200b99a",
+      "sensor_reads": [
+        "0x4200a6e2",
+        "0x4200a6e8"
+      ],
+      "sensor_branches": [
+        "0x4200a6e6",
+        "0x4200a6ec"
+      ],
+      "sensor_labels": [
+        [
+          "0x4200a726",
+          "0x4200a72a"
+        ],
+        [
+          "0x4200a742",
+          "0x4200a746"
+        ]
+      ],
+      "sensor_label_addresses": [
+        "0x3c0e617c",
+        "0x3c0e6190"
+      ],
+      "sensor_add_calls": [
+        "0x4200a730",
+        "0x4200a74c"
+      ],
+      "sensor_exit_edges": [
+        "0x4200a734",
+        "0x4200a750"
+      ],
+      "sensor_exit": "0x4200a6ee",
+      "dirty_offset": 1868,
+      "dirty_page": "0x3fc96000",
+      "dirty_setter": "0x4200c17a",
+      "dirty_setter_read": "0x4200c17e",
+      "dirty_setter_or": "0x4200c182",
+      "dirty_setter_store": "0x4200c184",
+      "worker_gate": "0x4200c490",
+      "worker_mask": "0x4200c494",
+      "worker_branch": "0x4200c498",
+      "worker_clear": "0x4200c3d0",
+      "worker_clear_store": "0x4200c3d6",
+      "write": "0x4200c3ec",
+      "worker_next": "0x4200c3f0",
+      "delay_literal": "0x4200c456",
+      "delay_target": "0x4200de70",
+      "wrapper": "0x4200c122",
+      "wrapper_calls": [
+        "0x4200c140",
+        "0x4200c160",
+        "0x4200c16a",
+        "0x4200c174"
+      ],
+      "wrapper_targets": [
+        "0x42023602",
+        "0x420233a4",
+        "0x42023370",
+        "0x420234e6"
+      ],
+      "wrapper_branches": [
+        "0x4200c146",
+        "0x4200c166",
+        "0x4200c170"
+      ],
+      "wrapper_error_return": "0x4200c148",
+      "work_record_lower": "0x4200a4ba"
+    },
+    {
+      "version": "1.0.2",
+      "flag_reads": [
+        "0x4200ab3a",
+        "0x4200ab52"
+      ],
+      "flag_branches": [
+        "0x4200ab3e",
+        "0x4200ab56"
+      ],
+      "flag_clears": [
+        "0x4200ac34",
+        "0x4200ac54"
+      ],
+      "projection_calls": [
+        "0x4200ac3a",
+        "0x4200ac5a"
+      ],
+      "projection_targets": [
+        "0x4200a48e",
+        "0x4200a6b8"
+      ],
+      "work_read": "0x4200a4be",
+      "work_record_upper": "0x4200a4b6",
+      "work_label": [
+        "0x4200a4ce",
+        "0x4200a4d2"
+      ],
+      "work_label_address": "0x3c0e60a4",
+      "work_add": "0x4200a4d8",
+      "numeric_add_target": "0x42013894",
+      "sensor_getter_call": "0x4200a6dc",
+      "sensor_getter_target": "0x4200b9d6",
+      "sensor_reads": [
+        "0x4200a6e2",
+        "0x4200a6e8"
+      ],
+      "sensor_branches": [
+        "0x4200a6e6",
+        "0x4200a6ec"
+      ],
+      "sensor_labels": [
+        [
+          "0x4200a726",
+          "0x4200a72a"
+        ],
+        [
+          "0x4200a742",
+          "0x4200a746"
+        ]
+      ],
+      "sensor_label_addresses": [
+        "0x3c0e617c",
+        "0x3c0e6190"
+      ],
+      "sensor_add_calls": [
+        "0x4200a730",
+        "0x4200a74c"
+      ],
+      "sensor_exit_edges": [
+        "0x4200a734",
+        "0x4200a750"
+      ],
+      "sensor_exit": "0x4200a6ee",
+      "dirty_offset": 1884,
+      "dirty_page": "0x3fc96000",
+      "dirty_setter": "0x4200c090",
+      "dirty_setter_read": "0x4200c094",
+      "dirty_setter_or": "0x4200c098",
+      "dirty_setter_store": "0x4200c09a",
+      "worker_gate": "0x4200c3a6",
+      "worker_mask": "0x4200c3aa",
+      "worker_branch": "0x4200c3ae",
+      "worker_clear": "0x4200c2e6",
+      "worker_clear_store": "0x4200c2ec",
+      "write": "0x4200c302",
+      "worker_next": "0x4200c306",
+      "delay_literal": "0x4200c36c",
+      "delay_target": "0x4200ddaa",
+      "wrapper": "0x4200c038",
+      "wrapper_calls": [
+        "0x4200c056",
+        "0x4200c076",
+        "0x4200c080",
+        "0x4200c08a"
+      ],
+      "wrapper_targets": [
+        "0x4202353c",
+        "0x420232de",
+        "0x420232aa",
+        "0x42023420"
+      ],
+      "wrapper_branches": [
+        "0x4200c05c",
+        "0x4200c07c",
+        "0x4200c086"
+      ],
+      "wrapper_error_return": "0x4200c05e",
+      "work_record_lower": "0x4200a4ba"
+    },
+    {
+      "version": "1.0.3",
+      "flag_reads": [
+        "0x4200baae",
+        "0x4200bac6"
+      ],
+      "flag_branches": [
+        "0x4200bab2",
+        "0x4200baca"
+      ],
+      "flag_clears": [
+        "0x4200bbb6",
+        "0x4200bbd6"
+      ],
+      "projection_calls": [
+        "0x4200bbbc",
+        "0x4200bbdc"
+      ],
+      "projection_targets": [
+        "0x4200b3d4",
+        "0x4200b61c"
+      ],
+      "work_read": "0x4200b422",
+      "work_record_upper": "0x4200b3fc",
+      "work_label": [
+        "0x4200b432",
+        "0x4200b436"
+      ],
+      "work_label_address": "0x3c0e61a8",
+      "work_add": "0x4200b43c",
+      "numeric_add_target": "0x420169be",
+      "sensor_getter_call": "0x4200b640",
+      "sensor_getter_target": "0x4200c7cc",
+      "sensor_reads": [
+        "0x4200b646",
+        "0x4200b64c"
+      ],
+      "sensor_branches": [
+        "0x4200b64a",
+        "0x4200b650"
+      ],
+      "sensor_labels": [
+        [
+          "0x4200b68a",
+          "0x4200b68e"
+        ],
+        [
+          "0x4200b6a6",
+          "0x4200b6aa"
+        ]
+      ],
+      "sensor_label_addresses": [
+        "0x3c0e62b8",
+        "0x3c0e62cc"
+      ],
+      "sensor_add_calls": [
+        "0x4200b694",
+        "0x4200b6b0"
+      ],
+      "sensor_exit_edges": [
+        "0x4200b698",
+        "0x4200b6b4"
+      ],
+      "sensor_exit": "0x4200b652",
+      "dirty_offset": -812,
+      "dirty_page": "0x3fc9c000",
+      "dirty_setter": "0x4200ce86",
+      "dirty_setter_read": "0x4200ce8a",
+      "dirty_setter_or": "0x4200ce8e",
+      "dirty_setter_store": "0x4200ce90",
+      "worker_gate": "0x4200d202",
+      "worker_mask": "0x4200d206",
+      "worker_branch": "0x4200d20a",
+      "worker_clear": "0x4200d130",
+      "worker_clear_store": "0x4200d136",
+      "write": "0x4200d14c",
+      "worker_next": "0x4200d150",
+      "delay_literal": "0x4200d1b6",
+      "delay_target": "0x42009384",
+      "wrapper": "0x4200ce2e",
+      "wrapper_calls": [
+        "0x4200ce4c",
+        "0x4200ce6c",
+        "0x4200ce76",
+        "0x4200ce80"
+      ],
+      "wrapper_targets": [
+        "0x42026666",
+        "0x42026408",
+        "0x420263d4",
+        "0x4202654a"
+      ],
+      "wrapper_branches": [
+        "0x4200ce52",
+        "0x4200ce72",
+        "0x4200ce7c"
+      ],
+      "wrapper_error_return": "0x4200ce54",
+      "work_record_lower": "0x4200b400"
+    },
+    {
+      "version": "1.0.4",
+      "flag_reads": [
+        "0x4200c0ce",
+        "0x4200c0e6"
+      ],
+      "flag_branches": [
+        "0x4200c0d2",
+        "0x4200c0ea"
+      ],
+      "flag_clears": [
+        "0x4200c21e",
+        "0x4200c23e"
+      ],
+      "projection_calls": [
+        "0x4200c224",
+        "0x4200c244"
+      ],
+      "projection_targets": [
+        "0x4200b9ee",
+        "0x4200b8ea"
+      ],
+      "work_read": "0x4200ba38",
+      "work_record_upper": "0x4200ba12",
+      "work_label": [
+        "0x4200ba48",
+        "0x4200ba4c"
+      ],
+      "work_label_address": "0x3c0e61e0",
+      "work_add": "0x4200ba52",
+      "numeric_add_target": "0x42018616",
+      "sensor_getter_call": "0x4200b90e",
+      "sensor_getter_target": "0x4200cece",
+      "sensor_reads": [
+        "0x4200b914",
+        "0x4200b91a"
+      ],
+      "sensor_branches": [
+        "0x4200b918",
+        "0x4200b91e"
+      ],
+      "sensor_labels": [
+        [
+          "0x4200b958",
+          "0x4200b95c"
+        ],
+        [
+          "0x4200b974",
+          "0x4200b978"
+        ]
+      ],
+      "sensor_label_addresses": [
+        "0x3c0e6308",
+        "0x3c0e631c"
+      ],
+      "sensor_add_calls": [
+        "0x4200b962",
+        "0x4200b97e"
+      ],
+      "sensor_exit_edges": [
+        "0x4200b966",
+        "0x4200b982"
+      ],
+      "sensor_exit": "0x4200b920",
+      "dirty_offset": -1340,
+      "dirty_page": "0x3fc9d000",
+      "dirty_setter": "0x4200d588",
+      "dirty_setter_read": "0x4200d58c",
+      "dirty_setter_or": "0x4200d590",
+      "dirty_setter_store": "0x4200d592",
+      "worker_gate": "0x4200d970",
+      "worker_mask": "0x4200d974",
+      "worker_branch": "0x4200d978",
+      "worker_clear": "0x4200d88e",
+      "worker_clear_store": "0x4200d894",
+      "write": "0x4200d8aa",
+      "worker_next": "0x4200d8ae",
+      "delay_literal": "0x4200d914",
+      "delay_target": "0x4200940c",
+      "wrapper": "0x4200d530",
+      "wrapper_calls": [
+        "0x4200d54e",
+        "0x4200d56e",
+        "0x4200d578",
+        "0x4200d582"
+      ],
+      "wrapper_targets": [
+        "0x420282be",
+        "0x42028060",
+        "0x4202802c",
+        "0x420281a2"
+      ],
+      "wrapper_branches": [
+        "0x4200d554",
+        "0x4200d574",
+        "0x4200d57e"
+      ],
+      "wrapper_error_return": "0x4200d556",
+      "work_record_lower": "0x4200ba16"
+    },
+    {
+      "version": "1.0.5",
+      "flag_reads": [
+        "0x4200c0dc",
+        "0x4200c0f4"
+      ],
+      "flag_branches": [
+        "0x4200c0e0",
+        "0x4200c0f8"
+      ],
+      "flag_clears": [
+        "0x4200c22c",
+        "0x4200c24c"
+      ],
+      "projection_calls": [
+        "0x4200c232",
+        "0x4200c252"
+      ],
+      "projection_targets": [
+        "0x4200b9fc",
+        "0x4200b8f8"
+      ],
+      "work_read": "0x4200ba46",
+      "work_record_upper": "0x4200ba20",
+      "work_label": [
+        "0x4200ba56",
+        "0x4200ba5a"
+      ],
+      "work_label_address": "0x3c0e61f4",
+      "work_add": "0x4200ba60",
+      "numeric_add_target": "0x420182fe",
+      "sensor_getter_call": "0x4200b91c",
+      "sensor_getter_target": "0x4200cedc",
+      "sensor_reads": [
+        "0x4200b922",
+        "0x4200b928"
+      ],
+      "sensor_branches": [
+        "0x4200b926",
+        "0x4200b92c"
+      ],
+      "sensor_labels": [
+        [
+          "0x4200b966",
+          "0x4200b96a"
+        ],
+        [
+          "0x4200b982",
+          "0x4200b986"
+        ]
+      ],
+      "sensor_label_addresses": [
+        "0x3c0e631c",
+        "0x3c0e6330"
+      ],
+      "sensor_add_calls": [
+        "0x4200b970",
+        "0x4200b98c"
+      ],
+      "sensor_exit_edges": [
+        "0x4200b974",
+        "0x4200b990"
+      ],
+      "sensor_exit": "0x4200b92e",
+      "dirty_offset": -1156,
+      "dirty_page": "0x3fc9d000",
+      "dirty_setter": "0x4200d564",
+      "dirty_setter_read": "0x4200d568",
+      "dirty_setter_or": "0x4200d56c",
+      "dirty_setter_store": "0x4200d56e",
+      "worker_gate": "0x4200d94c",
+      "worker_mask": "0x4200d950",
+      "worker_branch": "0x4200d954",
+      "worker_clear": "0x4200d86a",
+      "worker_clear_store": "0x4200d870",
+      "write": "0x4200d886",
+      "worker_next": "0x4200d88a",
+      "delay_literal": "0x4200d8f0",
+      "delay_target": "0x4200940c",
+      "wrapper": "0x4200d50c",
+      "wrapper_calls": [
+        "0x4200d52a",
+        "0x4200d54a",
+        "0x4200d554",
+        "0x4200d55e"
+      ],
+      "wrapper_targets": [
+        "0x42027fa6",
+        "0x42027d48",
+        "0x42027d14",
+        "0x42027e8a"
+      ],
+      "wrapper_branches": [
+        "0x4200d530",
+        "0x4200d550",
+        "0x4200d55a"
+      ],
+      "wrapper_error_return": "0x4200d532",
+      "work_record_lower": "0x4200ba24"
+    }
+  ],
+  "limits": [
+    "Two selected report flags are consumed before projection, not acknowledged transport events or durable fault latches.",
+    "Sensor report selects offset 3 first, then offset 2 only when offset 3 is zero; no physical sensor mapping inferred.",
+    "Separate dirty bit 8 clear precedes live record write; no direct fault-to-dirty request proven in selected fault path, no proof of absent indirect coupling.",
+    "Selected write wrapper checks open, set and commit candidates; selected error routes skip close candidate. No actual error, handle leak, durable write or retry measured.",
+    "No physical test, deployment or P0 closure."
+  ]
+}
