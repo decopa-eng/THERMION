@@ -29,3 +29,5 @@ For a serialized length L, the selected per-client allocation requests total 16+
 GNU C++23 / ESP-IDF 6.1.1 unchanged. Host-only replay of selected anchors; CI result recorded separately.
 
 **CI execution follow-up:** [run 51537820591](https://github.com/decopa-eng/THERMION/actions/runs/51537820591), job 159279251252, exact commit a653eb8a25a11c1c1d7c0916ead5c16da67a9444. Success; 25/25 new selected static groups and all 38 prior PASS summary lines verified. [CI result](agent00-stage82-ci-result.json). No actual queue or transport behavior measured.
+
+**Stage 83 follow-up:** [allocation failure and shutdown boundary](legacy-websocket-shutdown.md) identifies selected capability mask and conditional null-return path, plus selected stop request/result/wait. Pending-work ownership remains unresolved.

@@ -139,3 +139,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 80 — Legacy fault report and durability](legacy-fault-report-durability.md), [evidence](legacy-fault-report-durability-evidence.json): selected flag consumers, reporting priority and separate dirty-word persistence.
 - [Stage 81 — Legacy dirty producers](legacy-dirty-producers.md), [evidence](legacy-dirty-producer-evidence.json): 158 direct sites, 65 mode-bit sites and corrected expiry attribution.
 - [Stage 82 — Legacy WebSocket ownership](legacy-websocket-lifetime.md), [evidence](legacy-websocket-lifetime-evidence.json): selected report serialization, per-client asynchronous copies and release boundaries.
+- [Stage 83 — Legacy WebSocket allocation and shutdown](legacy-websocket-shutdown.md), [evidence](legacy-websocket-shutdown-evidence.json): selected internal byte-capability allocation, conditional failure hook and stop wait.

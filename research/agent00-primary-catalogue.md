@@ -233,3 +233,5 @@ GNU C++23 · ESP-IDF 6.1.1 · Independent Clean-Room Firmware. Research evidence
 **Post-snapshot extension (Stage 81):** [THM-NVS-024–025 / THM-FAULT-022](legacy-dirty-producers.md). Original archive counts unchanged.
 
 **Post-snapshot extension (Stage 82):** [THM-NET-014A–016A](legacy-websocket-lifetime.md). Selected legacy transport lifetime; original archive counts unchanged.
+
+**Post-snapshot extension (Stage 83):** [THM-RES-025A–026A / THM-NET-017A](legacy-websocket-shutdown.md). Selected allocation failure and stop contracts; original archive counts unchanged.

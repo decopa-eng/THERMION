@@ -32,6 +32,8 @@ on:
       - 'tools/verify_agent00_legacy_report.py'
       - 'tools/verify_agent00_dirty_producers.py'
       - 'tools/verify_agent00_websocket_lifetime.py'
+      - 'tools/verify_agent00_websocket_shutdown.py'
+      - 'research/legacy-websocket-shutdown-evidence.json'
       - 'research/legacy-websocket-lifetime-evidence.json'
       - 'research/legacy-dirty-producer-evidence.json'
       - 'research/legacy-fault-report-durability-evidence.json'
@@ -121,3 +123,4 @@ jobs:
           python3 tools/verify_agent00_legacy_report.py "$root"
           python3 tools/verify_agent00_dirty_producers.py "$root"
           python3 tools/verify_agent00_websocket_lifetime.py "$root"
+          python3 tools/verify_agent00_websocket_shutdown.py "$root"
