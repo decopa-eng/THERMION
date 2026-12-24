@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "stage": 132,
+  "agent": "00",
+  "firmware": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "path": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+    "version": "04.00.00.02",
+    "sha256": "a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207"
+  },
+  "esp_mqtt": {
+    "repository": "espressif/esp-mqtt",
+    "commit": "cac1552e62b0474c162547b7cce345d7cd1aecfe",
+    "header": "include/mqtt_client.h",
+    "source": "mqtt_client.c",
+    "prototype": "int esp_mqtt_client_publish(esp_mqtt_client_handle_t client, const char *topic, const char *data, int len, int qos, int retain)"
+  },
+  "queue_consumer": {
+    "entry_region": "0x4200da94–0x4200dc8a",
+    "fields": [
+      {
+        "field": "pending_count",
+        "address": "0x4200daae",
+        "width": 1,
+        "offset": 866
+      },
+      {
+        "field": "payload_length",
+        "address": "0x4200dab6",
+        "width": 2,
+        "offset": 816
+      },
+      {
+        "field": "channel_index",
+        "address": "0x4200daba",
+        "width": 1,
+        "offset": 818
+      },
+      {
+        "field": "aux_context",
+        "address": "0x4200dabe",
+        "width": 4,
+        "offset": 820
+      }
+    ],
+    "topic_dispatch": [
+      {
+        "channel": 0,
+        "address": "0x3fc9648d",
+        "topic": "device/<serial>/up/state"
+      },
+      {
+        "channel": 1,
+        "address": "0x3fc964ed",
+        "topic": "device/<serial>/up/telemetry"
+      },
+      {
+        "channel": 2,
+        "address": "0x3fc9654d",
+        "topic": "device/<serial>/up/event"
+      },
+      {
+        "channel": 3,
+        "address": "0x3fc965ad",
+        "topic": "device/<serial>/up/ack"
+      }
+    ]
+  },
+  "publish_call": {
+    "callsite": "0x4200db9a",
+    "target": "0x42016f24",
+    "instruction": "jal",
+    "args": {
+      "a0": {
+        "register": "x10",
+        "meaning": "opaque MQTT client-handle argument; logical client identity unresolved"
+      },
+      "a1": {
+        "register": "x11",
+        "meaning": "selected topic pointer x25"
+      },
+      "a2": {
+        "register": "x12",
+        "value": "0x3fc96610",
+        "meaning": "staging payload buffer"
+      },
+      "a3": {
+        "register": "x13",
+        "expression": "payload_length - 1",
+        "meaning": "length excludes trailing NUL"
+      },
+      "a4": {
+        "register": "x14",
+        "value": 1,
+        "meaning": "QoS"
+      },
+      "a5": {
+        "register": "x15",
+        "value": 0,
+        "meaning": "retain"
+      }
+    },
+    "callee_entry": "0x42016f24",
+    "argument_capture": [
+      {
+        "from": "a0",
+        "to": "s0",
+        "address": "0x42016f36"
+      },
+      {
+        "from": "a1",
+        "to": "s2",
+        "address": "0x42016f3c"
+      },
+      {
+        "from": "a3",
+        "to": "s1",
+        "address": "0x42016f3e"
+      },
+      {
+        "from": "a2",
+        "to": "s3",
+        "address": "0x42016f42"
+      },
+      {
+        "from": "a4",
+        "to": "s4",
+        "address": "0x42016f44"
+      },
+      {
+        "from": "a5",
+        "to": "s5",
+        "address": "0x42016f46"
+      }
+    ],
+    "identification": "Strong static identification as ESP-MQTT publish entry from direct call, six-argument ABI, callee argument capture and pinned public API declaration; vendor SDK source equivalence remains unproven."
+  },
+  "ota_chain": {
+    "stage131_run": 51619067401,
+    "queue_channel": 3,
+    "topic": "device/<serial>/up/ack",
+    "qos": 1,
+    "retain": 0
+  },
+  "limits": [
+    "No live device execution or network capture.",
+    "No proof of socket transmission, broker receipt, PUBACK or server processing.",
+    "Opaque client handle does not identify cloud versus Bambu profile.",
+    "No physical safety gate is closed and no resource savings are claimed."
+  ],
+  "ci": {
+    "workflow": ".github/workflows/agent00-stage132-mqtt-consumer.yml",
+    "result": "pending"
+  }
+}
