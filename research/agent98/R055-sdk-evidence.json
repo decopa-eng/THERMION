@@ -1,0 +1,1500 @@
+{
+  "schema": 1,
+  "stage": "R055",
+  "date": "2026-12-24",
+  "ownershipEvidence": {
+    "path": "R055-ownership-evidence.json",
+    "blob": "8d959bba7b854fe72530293daaaf7175b776d1c4"
+  },
+  "sdk": {
+    "run": 51568548710,
+    "job": 159381242453,
+    "head": "833c38678a8c6f0b5142e57ec60bad24cdfdaa5e",
+    "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "containerDigest": "sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+    "conclusion": "success",
+    "harnessBlob": "a8a25df1ac19fd26d4d17bb9966b01f636c6c501",
+    "harnessSHA256": "253b463c9e39eac54b5b15077b0d29b11ffa95429633d26c8bfffb3f2c43c3a8",
+    "workflowBlob": "a2d45f46a2a17300e12ae8b9add6105dbf319a03",
+    "normalizedLogCharacters": 125875,
+    "jsonCharacters": 75081,
+    "rows": [
+      {
+        "mode": "base",
+        "count": 10,
+        "select": "y",
+        "config_sha256": "99a5093e45cf947d455bc197c995ce5028e85800c1313f776b178e50c1aef285",
+        "abi": {
+          "sha256": "ad3eab69de69a5e2002531ec5f206dd472a9e79b0d21dff172cc6bfdb3588233",
+          "command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/base/build/config -I/project/base/main -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/vfs/include @\"/project/base/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/base=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -o esp-idf/main/CMakeFiles/__idf_main.dir/probe.c.obj -c /project/base/main/probe.c",
+          "allocated": [
+            {
+              "name": ".text",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "AX"
+            },
+            {
+              "name": ".data",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss",
+              "type": "NOBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.vfs_ops_bytes",
+              "type": "NOBITS",
+              "bytes": 52,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.socket_count",
+              "type": "NOBITS",
+              "bytes": 10,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.socket_offset",
+              "type": "NOBITS",
+              "bytes": 54,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.max_fds",
+              "type": "NOBITS",
+              "bytes": 64,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.fd_set_size",
+              "type": "NOBITS",
+              "bytes": 64,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.fd_set_bytes",
+              "type": "NOBITS",
+              "bytes": 8,
+              "flags": "WA"
+            }
+          ],
+          "symbols": "\nSymbol table '.symtab' contains 75 entries:\n   Num:    Value  Size Type    Bind   Vis      Ndx Name\n     0: 00000000     0 NOTYPE  LOCAL  DEFAULT  UND \n     1: 00000000     0 FILE    LOCAL  DEFAULT  ABS probe.c\n     2: 00000000     0 SECTION LOCAL  DEFAULT    1 .text\n     3: 00000000     0 SECTION LOCAL  DEFAULT    2 .data\n     4: 00000000     0 SECTION LOCAL  DEFAULT    3 .bss\n     5: 00000000     0 SECTION LOCAL  DEFAULT    4 .bss.vfs_ops_bytes\n     6: 00000000     0 SECTION LOCAL  DEFAULT    5 .bss.socket_count\n     7: 00000000     0 SECTION LOCAL  DEFAULT    6 .bss.socket_offset\n     8: 00000000     0 SECTION LOCAL  DEFAULT    7 .bss.max_fds\n     9: 00000000     0 SECTION LOCAL  DEFAULT    8 .bss.fd_set_size\n    10: 00000000     0 SECTION LOCAL  DEFAULT    9 .sbss.fd_set_bytes\n    11: 00000000     0 SECTION LOCAL  DEFAULT   10 .debug_info\n    12: 00000000     0 SECTION LOCAL  DEFAULT   12 .debug_abbrev\n    13: 00000000     0 SECTION LOCAL  DEFAULT   13 .debug_aranges\n    14: 00000000     0 SECTION LOCAL  DEFAULT   15 .debug_line\n    15: 00000000     0 SECTION LOCAL  DEFAULT   17 .debug_str\n    16: 00000000     0 SECTION LOCAL  DEFAULT   19 .note.GNU-stack\n    17: 00000000     0 NOTYPE  LOCAL  DEFAULT   12 .Ldebug_abbrev0\n    18: 00000145     0 NOTYPE  LOCAL  DEFAULT   17 .LASF42\n    19: 00000044     0 NOTYPE  LOCAL  DEFAULT   17 .LASF43\n    20: 0000005f     0 NOTYPE  LOCAL  DEFAULT   17 .LASF44\n    21: 00000000     0 NOTYPE  LOCAL  DEFAULT   15 .Ldebug_line0\n    22: 0000040d     0 NOTYPE  LOCAL  DEFAULT   17 .LASF0\n    23: 000002b9     0 NOTYPE  LOCAL  DEFAULT   17 .LASF1\n    24: 000002f7     0 NOTYPE  LOCAL  DEFAULT   17 .LASF2\n    25: 00000132     0 NOTYPE  LOCAL  DEFAULT   17 .LASF3\n    26: 000003ec     0 NOTYPE  LOCAL  DEFAULT   17 .LASF4\n    27: 00000120     0 NOTYPE  LOCAL  DEFAULT   17 .LASF5\n    28: 0000038c     0 NOTYPE  LOCAL  DEFAULT   17 .LASF6\n    29: 000000fc     0 NOTYPE  LOCAL  DEFAULT   17 .LASF7\n    30: 0000031c     0 NOTYPE  LOCAL  DEFAULT   17 .LASF8\n    31: 00000401     0 NOTYPE  LOCAL  DEFAULT   17 .LASF9\n    32: 00000329     0 NOTYPE  LOCAL  DEFAULT   17 .LASF10\n    33: 00000421     0 NOTYPE  LOCAL  DEFAULT   17 .LASF11\n    34: 000000cd     0 NOTYPE  LOCAL  DEFAULT   17 .LASF12\n    35: 000003aa     0 NOTYPE  LOCAL  DEFAULT   17 .LASF13\n    36: 00000113     0 NOTYPE  LOCAL  DEFAULT   17 .LASF14\n    37: 000002d4     0 NOTYPE  LOCAL  DEFAULT   17 .LASF15\n    38: 000002c7     0 NOTYPE  LOCAL  DEFAULT   17 .LASF16\n    39: 000003b7     0 NOTYPE  LOCAL  DEFAULT   17 .LASF17\n    40: 00000372     0 NOTYPE  LOCAL  DEFAULT   17 .LASF18\n    41: 00000016     0 NOTYPE  LOCAL  DEFAULT   17 .LASF19\n    42: 0000007d     0 NOTYPE  LOCAL  DEFAULT   17 .LASF20\n    43: 00000448     0 NOTYPE  LOCAL  DEFAULT   17 .LASF21\n    44: 000000af     0 NOTYPE  LOCAL  DEFAULT   17 .LASF22\n    45: 0000039a     0 NOTYPE  LOCAL  DEFAULT   17 .LASF23\n    46: 00000090     0 NOTYPE  LOCAL  DEFAULT   17 .LASF24\n    47: 00000301     0 NOTYPE  LOCAL  DEFAULT   17 .LASF25\n    48: 000002e8     0 NOTYPE  LOCAL  DEFAULT   17 .LASF26\n    49: 0000030c     0 NOTYPE  LOCAL  DEFAULT   17 .LASF27\n    50: 00000073     0 NOTYPE  LOCAL  DEFAULT   17 .LASF28\n    51: 000000be     0 NOTYPE  LOCAL  DEFAULT   17 .LASF29\n    52: 0000000d     0 NOTYPE  LOCAL  DEFAULT   17 .LASF30\n    53: 000003c6     0 NOTYPE  LOCAL  DEFAULT   17 .LASF45\n    54: 00000350     0 NOTYPE  LOCAL  DEFAULT   17 .LASF31\n    55: 00000427     0 NOTYPE  LOCAL  DEFAULT   17 .LASF32\n    56: 0000032e     0 NOTYPE  LOCAL  DEFAULT   17 .LASF33\n    57: 000000da     0 NOTYPE  LOCAL  DEFAULT   17 .LASF34\n    58: 00000023     0 NOTYPE  LOCAL  DEFAULT   17 .LASF35\n    59: 000002ac     0 NOTYPE  LOCAL  DEFAULT   17 .LASF36\n    60: 000003f5     0 NOTYPE  LOCAL  DEFAULT   17 .LASF37\n    61: 00000419     0 NOTYPE  LOCAL  DEFAULT   17 .LASF38\n    62: 0000037e     0 NOTYPE  LOCAL  DEFAULT   17 .LASF39\n    63: 00000000     0 NOTYPE  LOCAL  DEFAULT   17 .LASF40\n    64: 000000a1     0 NOTYPE  LOCAL  DEFAULT   17 .LASF41\n    65: 00000000     0 NOTYPE  LOCAL  DEFAULT   10 .Ldebug_info0\n    66: 00000000     0 NOTYPE  LOCAL  DEFAULT    1 .Letext0\n    67: 00000000     0 SECTION LOCAL  DEFAULT   18 .comment\n    68: 00000000     0 SECTION LOCAL  DEFAULT   20 .riscv.attributes\n    69: 00000000    52 OBJECT  GLOBAL DEFAULT    4 vfs_ops_bytes\n    70: 00000000    10 OBJECT  GLOBAL DEFAULT    5 socket_count\n    71: 00000000    54 OBJECT  GLOBAL DEFAULT    6 socket_offset\n    72: 00000000    64 OBJECT  GLOBAL DEFAULT    7 max_fds\n    73: 00000000    64 OBJECT  GLOBAL DEFAULT    8 fd_set_size\n    74: 00000000     8 OBJECT  GLOBAL DEFAULT    9 fd_set_bytes\n",
+          "undefined": "",
+          "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          4712 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         24\n  Section header string table index: 23\n",
+          "fields": {
+            "vfs_ops_bytes": 52,
+            "socket_count": 10,
+            "socket_offset": 54,
+            "max_fds": 64,
+            "fd_set_size": 64,
+            "fd_set_bytes": 8
+          }
+        },
+        "lwip": {
+          "sha256": "08d4766077319cc009c147cffa75491858b15cd021eccd8daac1d2815f4e2546",
+          "command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_LWIP_COMPONENT_BUILD -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/base/build/config -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/vfs/include @\"/project/base/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/base=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -Wno-address -o esp-idf/lwip/CMakeFiles/__idf_lwip.dir/port/esp32xx/vfs_lwip.c.obj -c /opt/esp/idf/components/lwip/port/esp32xx/vfs_lwip.c",
+          "allocated": [
+            {
+              "name": ".text",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "AX"
+            },
+            {
+              "name": ".data",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss",
+              "type": "NOBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".text.lwip_get_socket_select_semaphore",
+              "type": "PROGBITS",
+              "bytes": 8,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.lwip_stop_socket_select",
+              "type": "PROGBITS",
+              "bytes": 8,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.lwip_ioctl_r_wrapper",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.lwip_fcntl_r_wrapper",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.lwip_close_r_wrapper",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.lwip_read_r_wrapper",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.lwip_write_r_wrapper",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.lwip_stop_socket_select_isr",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.lwip_fstat",
+              "type": "PROGBITS",
+              "bytes": 60,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.esp_vfs_lwip_sockets_register.str1.4",
+              "type": "PROGBITS",
+              "bytes": 169,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.esp_vfs_lwip_sockets_register",
+              "type": "PROGBITS",
+              "bytes": 76,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.s_lwip_select_ops.0",
+              "type": "PROGBITS",
+              "bytes": 24,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.__func__.1",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.s_lwip_vfs.2",
+              "type": "PROGBITS",
+              "bytes": 52,
+              "flags": "A"
+            }
+          ],
+          "undefined": "         U __errno\n         U _esp_error_check_failed\n         U esp_vfs_register_fd_range\n         U lwip_close\n         U lwip_fcntl\n         U lwip_ioctl\n         U lwip_read\n         U lwip_select\n         U lwip_write\n         U memset\n         U sys_sem_signal\n         U sys_sem_signal_isr\n         U sys_thread_sem_get\n",
+          "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          41860 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         50\n  Section header string table index: 49\n",
+          "selected_symbols": [
+            "    54: 00000000     0 SECTION LOCAL  DEFAULT   22 .rodata.esp_vfs_lwip_sockets_register.str1.4",
+            "    55: 00000000     0 SECTION LOCAL  DEFAULT   23 .text.esp_vfs_lwip_sockets_register",
+            "    58: 00000000    52 OBJECT  LOCAL  DEFAULT   28 s_lwip_vfs.2",
+            "    64: 00000000     0 SECTION LOCAL  DEFAULT   25 .rodata.s_lwip_select_ops.0",
+            "    65: 00000000    24 OBJECT  LOCAL  DEFAULT   25 s_lwip_select_ops.0",
+            "    67: 00000000     0 SECTION LOCAL  DEFAULT   28 .rodata.s_lwip_vfs.2",
+            "   585: 00000000    76 FUNC    GLOBAL DEFAULT   23 esp_vfs_lwip_sockets_register"
+          ]
+        },
+        "vfs": {
+          "sha256": "5cd1d2c82ba566394844af8e473ca7f59b177963a68f83428ee3dd142e8e946c",
+          "command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/base/build/config -I/opt/esp/idf/components/vfs/include -I/opt/esp/idf/components/vfs/private_include -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/esp_driver_uart/include -I/opt/esp/idf/components/esp_driver_usb_serial_jtag/include -I/opt/esp/idf/components/esp_usb_cdc_rom_console/include @\"/project/base/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/base=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -o esp-idf/vfs/CMakeFiles/__idf_vfs.dir/vfs.c.obj -c /opt/esp/idf/components/vfs/vfs.c",
+          "allocated": [
+            {
+              "name": ".text",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "AX"
+            },
+            {
+              "name": ".data",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss",
+              "type": "NOBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".text.esp_vfs_free_fs_ops",
+              "type": "PROGBITS",
+              "bytes": 44,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.esp_vfs_register_fs_common.str1.4",
+              "type": "PROGBITS",
+              "bytes": 1,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.esp_vfs_register_fs_common",
+              "type": "PROGBITS",
+              "bytes": 278,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_register_fs",
+              "type": "PROGBITS",
+              "bytes": 310,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_register_common",
+              "type": "PROGBITS",
+              "bytes": 492,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_register",
+              "type": "PROGBITS",
+              "bytes": 44,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_register_with_id",
+              "type": "PROGBITS",
+              "bytes": 34,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_register_fd_range",
+              "type": "PROGBITS",
+              "bytes": 282,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_register_fs_with_id",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_unregister_with_id",
+              "type": "PROGBITS",
+              "bytes": 242,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_unregister",
+              "type": "PROGBITS",
+              "bytes": 120,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_register_fd_with_local_fd",
+              "type": "PROGBITS",
+              "bytes": 174,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_register_fd",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_unregister_fd",
+              "type": "PROGBITS",
+              "bytes": 148,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.esp_vfs_dump_fds.str1.4",
+              "type": "PROGBITS",
+              "bytes": 156,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.esp_vfs_dump_fds",
+              "type": "PROGBITS",
+              "bytes": 226,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.esp_vfs_dump_registered_paths.str1.4",
+              "type": "PROGBITS",
+              "bytes": 70,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.esp_vfs_dump_registered_paths",
+              "type": "PROGBITS",
+              "bytes": 146,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_set_readonly_flag",
+              "type": "PROGBITS",
+              "bytes": 114,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.get_vfs_for_index",
+              "type": "PROGBITS",
+              "bytes": 26,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.register_fd",
+              "type": "PROGBITS",
+              "bytes": 144,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.unregister_fd",
+              "type": "PROGBITS",
+              "bytes": 106,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.get_fd_entry",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.get_vfs_for_fd",
+              "type": "PROGBITS",
+              "bytes": 40,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.get_local_fd",
+              "type": "PROGBITS",
+              "bytes": 34,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.translate_path.str1.4",
+              "type": "PROGBITS",
+              "bytes": 95,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.translate_path",
+              "type": "PROGBITS",
+              "bytes": 104,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.get_vfs_for_path",
+              "type": "PROGBITS",
+              "bytes": 164,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.get_vfs_upper_bound",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.close_pending",
+              "type": "PROGBITS",
+              "bytes": 104,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.start_select",
+              "type": "PROGBITS",
+              "bytes": 144,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.__func__.1",
+              "type": "PROGBITS",
+              "bytes": 15,
+              "flags": "A"
+            },
+            {
+              "name": ".sbss.s_fd_table_lock",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".data.s_fd_table",
+              "type": "PROGBITS",
+              "bytes": 192,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.s_vfs_upper_bound",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.s_vfs",
+              "type": "NOBITS",
+              "bytes": 32,
+              "flags": "WA"
+            }
+          ],
+          "undefined": "         U __assert_func\n         U _lock_acquire\n         U _lock_release\n         U fprintf\n         U fputs\n         U free\n         U heap_caps_malloc\n         U memcmp\n         U memcpy\n         U strlen\n         U strncmp\n",
+          "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          153532 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         87\n  Section header string table index: 86\n",
+          "selected_symbols": [
+            "    53: 00000000   192 OBJECT  LOCAL  DEFAULT   64 s_fd_table",
+            "   175: 00000000     0 SECTION LOCAL  DEFAULT   58 .text.close_pending",
+            "   185: 00000000     0 SECTION LOCAL  DEFAULT   60 .text.start_select",
+            "   195: 00000000     0 SECTION LOCAL  DEFAULT   64 .data.s_fd_table",
+            "  2325: 00000000   104 FUNC    GLOBAL DEFAULT   58 close_pending",
+            "  2326: 00000000   144 FUNC    GLOBAL DEFAULT   60 start_select"
+          ]
+        },
+        "calls": {
+          "sha256": "981f0736983bff4977fe2c6ee6baecaa294c1b7a9f4eb2cd7c883e452a44727e",
+          "command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/base/build/config -I/opt/esp/idf/components/vfs/include -I/opt/esp/idf/components/vfs/private_include -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/esp_driver_uart/include -I/opt/esp/idf/components/esp_driver_usb_serial_jtag/include -I/opt/esp/idf/components/esp_usb_cdc_rom_console/include @\"/project/base/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/base=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -o esp-idf/vfs/CMakeFiles/__idf_vfs.dir/vfs_calls.c.obj -c /opt/esp/idf/components/vfs/vfs_calls.c",
+          "allocated": [
+            {
+              "name": ".text",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "AX"
+            },
+            {
+              "name": ".data",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss",
+              "type": "NOBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".text.esp_vfs_safe_fd_isset",
+              "type": "PROGBITS",
+              "bytes": 40,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.call_end_selects",
+              "type": "PROGBITS",
+              "bytes": 92,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.set_global_fd_sets",
+              "type": "PROGBITS",
+              "bytes": 254,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_open",
+              "type": "PROGBITS",
+              "bytes": 220,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_write",
+              "type": "PROGBITS",
+              "bytes": 124,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_lseek",
+              "type": "PROGBITS",
+              "bytes": 124,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_read",
+              "type": "PROGBITS",
+              "bytes": 124,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_pread",
+              "type": "PROGBITS",
+              "bytes": 142,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_pwrite",
+              "type": "PROGBITS",
+              "bytes": 142,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_close",
+              "type": "PROGBITS",
+              "bytes": 114,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_fstat",
+              "type": "PROGBITS",
+              "bytes": 110,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_fcntl_r",
+              "type": "PROGBITS",
+              "bytes": 124,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_ioctl",
+              "type": "PROGBITS",
+              "bytes": 126,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_fsync",
+              "type": "PROGBITS",
+              "bytes": 102,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_stat",
+              "type": "PROGBITS",
+              "bytes": 114,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_utime",
+              "type": "PROGBITS",
+              "bytes": 124,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_link",
+              "type": "PROGBITS",
+              "bytes": 186,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_unlink",
+              "type": "PROGBITS",
+              "bytes": 122,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_rename",
+              "type": "PROGBITS",
+              "bytes": 192,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_opendir",
+              "type": "PROGBITS",
+              "bytes": 102,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_readdir",
+              "type": "PROGBITS",
+              "bytes": 90,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_readdir_r",
+              "type": "PROGBITS",
+              "bytes": 108,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_telldir",
+              "type": "PROGBITS",
+              "bytes": 90,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_seekdir",
+              "type": "PROGBITS",
+              "bytes": 100,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_rewinddir",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_closedir",
+              "type": "PROGBITS",
+              "bytes": 90,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_mkdir",
+              "type": "PROGBITS",
+              "bytes": 142,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_rmdir",
+              "type": "PROGBITS",
+              "bytes": 120,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_access",
+              "type": "PROGBITS",
+              "bytes": 124,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_truncate",
+              "type": "PROGBITS",
+              "bytes": 142,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_ftruncate",
+              "type": "PROGBITS",
+              "bytes": 138,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_select",
+              "type": "PROGBITS",
+              "bytes": 922,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_select_triggered",
+              "type": "PROGBITS",
+              "bytes": 102,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_select_triggered_isr",
+              "type": "PROGBITS",
+              "bytes": 108,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vfs_include_syscalls_impl",
+              "type": "PROGBITS",
+              "bytes": 2,
+              "flags": "AX"
+            }
+          ],
+          "undefined": "         U __errno\n         U close_pending\n         U free\n         U get_fd_entry\n         U get_local_fd\n         U get_vfs_for_fd\n         U get_vfs_for_index\n         U get_vfs_for_path\n         U get_vfs_upper_bound\n         U heap_caps_calloc\n         U register_fd\n         U start_select\n         U translate_path\n         U unregister_fd\n         U vQueueDelete\n         U xQueueGenericCreate\n         U xQueueGenericSend\n         U xQueueGiveFromISR\n         U xQueueSemaphoreTake\n",
+          "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          235844 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         93\n  Section header string table index: 92\n",
+          "selected_symbols": [
+            "   236: 00000000     0 SECTION LOCAL  DEFAULT   66 .text.esp_vfs_select",
+            "  3831: 00000000   922 FUNC    GLOBAL DEFAULT   66 esp_vfs_select",
+            "  3836: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND start_select",
+            "  3838: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND close_pending",
+            "  3840: 00000000   922 FUNC    GLOBAL DEFAULT   66 select"
+          ]
+        }
+      },
+      {
+        "mode": "socket_only",
+        "count": 10,
+        "select": "n",
+        "config_sha256": "b62d5d1d2d6d20b84890c4cab9e2f34241180bf2c4959b4049d1e424b02ef2ca",
+        "abi": {
+          "sha256": "d966b6811050d546c865a8cf12c9e8d863e830c1b5460a84d022c2ba23d800b2",
+          "command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/socket_only/build/config -I/project/socket_only/main -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/vfs/include @\"/project/socket_only/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/socket_only=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -o esp-idf/main/CMakeFiles/__idf_main.dir/probe.c.obj -c /project/socket_only/main/probe.c",
+          "allocated": [
+            {
+              "name": ".text",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "AX"
+            },
+            {
+              "name": ".data",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss",
+              "type": "NOBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.vfs_ops_bytes",
+              "type": "NOBITS",
+              "bytes": 48,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.socket_count",
+              "type": "NOBITS",
+              "bytes": 10,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.socket_offset",
+              "type": "NOBITS",
+              "bytes": 54,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.max_fds",
+              "type": "NOBITS",
+              "bytes": 64,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.fd_set_size",
+              "type": "NOBITS",
+              "bytes": 64,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.fd_set_bytes",
+              "type": "NOBITS",
+              "bytes": 8,
+              "flags": "WA"
+            }
+          ],
+          "symbols": "\nSymbol table '.symtab' contains 75 entries:\n   Num:    Value  Size Type    Bind   Vis      Ndx Name\n     0: 00000000     0 NOTYPE  LOCAL  DEFAULT  UND \n     1: 00000000     0 FILE    LOCAL  DEFAULT  ABS probe.c\n     2: 00000000     0 SECTION LOCAL  DEFAULT    1 .text\n     3: 00000000     0 SECTION LOCAL  DEFAULT    2 .data\n     4: 00000000     0 SECTION LOCAL  DEFAULT    3 .bss\n     5: 00000000     0 SECTION LOCAL  DEFAULT    4 .bss.vfs_ops_bytes\n     6: 00000000     0 SECTION LOCAL  DEFAULT    5 .bss.socket_count\n     7: 00000000     0 SECTION LOCAL  DEFAULT    6 .bss.socket_offset\n     8: 00000000     0 SECTION LOCAL  DEFAULT    7 .bss.max_fds\n     9: 00000000     0 SECTION LOCAL  DEFAULT    8 .bss.fd_set_size\n    10: 00000000     0 SECTION LOCAL  DEFAULT    9 .sbss.fd_set_bytes\n    11: 00000000     0 SECTION LOCAL  DEFAULT   10 .debug_info\n    12: 00000000     0 SECTION LOCAL  DEFAULT   12 .debug_abbrev\n    13: 00000000     0 SECTION LOCAL  DEFAULT   13 .debug_aranges\n    14: 00000000     0 SECTION LOCAL  DEFAULT   15 .debug_line\n    15: 00000000     0 SECTION LOCAL  DEFAULT   17 .debug_str\n    16: 00000000     0 SECTION LOCAL  DEFAULT   19 .note.GNU-stack\n    17: 00000000     0 NOTYPE  LOCAL  DEFAULT   12 .Ldebug_abbrev0\n    18: 00000138     0 NOTYPE  LOCAL  DEFAULT   17 .LASF42\n    19: 00000116     0 NOTYPE  LOCAL  DEFAULT   17 .LASF43\n    20: 000003aa     0 NOTYPE  LOCAL  DEFAULT   17 .LASF44\n    21: 00000000     0 NOTYPE  LOCAL  DEFAULT   15 .Ldebug_line0\n    22: 0000041b     0 NOTYPE  LOCAL  DEFAULT   17 .LASF0\n    23: 000002ac     0 NOTYPE  LOCAL  DEFAULT   17 .LASF1\n    24: 000002ea     0 NOTYPE  LOCAL  DEFAULT   17 .LASF2\n    25: 00000103     0 NOTYPE  LOCAL  DEFAULT   17 .LASF3\n    26: 000003fa     0 NOTYPE  LOCAL  DEFAULT   17 .LASF4\n    27: 000000f1     0 NOTYPE  LOCAL  DEFAULT   17 .LASF5\n    28: 0000037f     0 NOTYPE  LOCAL  DEFAULT   17 .LASF6\n    29: 000000cd     0 NOTYPE  LOCAL  DEFAULT   17 .LASF7\n    30: 0000030f     0 NOTYPE  LOCAL  DEFAULT   17 .LASF8\n    31: 0000040f     0 NOTYPE  LOCAL  DEFAULT   17 .LASF9\n    32: 0000031c     0 NOTYPE  LOCAL  DEFAULT   17 .LASF10\n    33: 0000042f     0 NOTYPE  LOCAL  DEFAULT   17 .LASF11\n    34: 0000009e     0 NOTYPE  LOCAL  DEFAULT   17 .LASF12\n    35: 0000039d     0 NOTYPE  LOCAL  DEFAULT   17 .LASF13\n    36: 000000e4     0 NOTYPE  LOCAL  DEFAULT   17 .LASF14\n    37: 000002c7     0 NOTYPE  LOCAL  DEFAULT   17 .LASF15\n    38: 000002ba     0 NOTYPE  LOCAL  DEFAULT   17 .LASF16\n    39: 000003c5     0 NOTYPE  LOCAL  DEFAULT   17 .LASF17\n    40: 00000365     0 NOTYPE  LOCAL  DEFAULT   17 .LASF18\n    41: 00000016     0 NOTYPE  LOCAL  DEFAULT   17 .LASF19\n    42: 0000004e     0 NOTYPE  LOCAL  DEFAULT   17 .LASF20\n    43: 00000456     0 NOTYPE  LOCAL  DEFAULT   17 .LASF21\n    44: 00000080     0 NOTYPE  LOCAL  DEFAULT   17 .LASF22\n    45: 0000038d     0 NOTYPE  LOCAL  DEFAULT   17 .LASF23\n    46: 00000061     0 NOTYPE  LOCAL  DEFAULT   17 .LASF24\n    47: 000002f4     0 NOTYPE  LOCAL  DEFAULT   17 .LASF25\n    48: 000002db     0 NOTYPE  LOCAL  DEFAULT   17 .LASF26\n    49: 000002ff     0 NOTYPE  LOCAL  DEFAULT   17 .LASF27\n    50: 00000044     0 NOTYPE  LOCAL  DEFAULT   17 .LASF28\n    51: 0000008f     0 NOTYPE  LOCAL  DEFAULT   17 .LASF29\n    52: 0000000d     0 NOTYPE  LOCAL  DEFAULT   17 .LASF30\n    53: 000003d4     0 NOTYPE  LOCAL  DEFAULT   17 .LASF45\n    54: 00000343     0 NOTYPE  LOCAL  DEFAULT   17 .LASF31\n    55: 00000435     0 NOTYPE  LOCAL  DEFAULT   17 .LASF32\n    56: 00000321     0 NOTYPE  LOCAL  DEFAULT   17 .LASF33\n    57: 000000ab     0 NOTYPE  LOCAL  DEFAULT   17 .LASF34\n    58: 00000023     0 NOTYPE  LOCAL  DEFAULT   17 .LASF35\n    59: 0000029f     0 NOTYPE  LOCAL  DEFAULT   17 .LASF36\n    60: 00000403     0 NOTYPE  LOCAL  DEFAULT   17 .LASF37\n    61: 00000427     0 NOTYPE  LOCAL  DEFAULT   17 .LASF38\n    62: 00000371     0 NOTYPE  LOCAL  DEFAULT   17 .LASF39\n    63: 00000000     0 NOTYPE  LOCAL  DEFAULT   17 .LASF40\n    64: 00000072     0 NOTYPE  LOCAL  DEFAULT   17 .LASF41\n    65: 00000000     0 NOTYPE  LOCAL  DEFAULT   10 .Ldebug_info0\n    66: 00000000     0 NOTYPE  LOCAL  DEFAULT    1 .Letext0\n    67: 00000000     0 SECTION LOCAL  DEFAULT   18 .comment\n    68: 00000000     0 SECTION LOCAL  DEFAULT   20 .riscv.attributes\n    69: 00000000    48 OBJECT  GLOBAL DEFAULT    4 vfs_ops_bytes\n    70: 00000000    10 OBJECT  GLOBAL DEFAULT    5 socket_count\n    71: 00000000    54 OBJECT  GLOBAL DEFAULT    6 socket_offset\n    72: 00000000    64 OBJECT  GLOBAL DEFAULT    7 max_fds\n    73: 00000000    64 OBJECT  GLOBAL DEFAULT    8 fd_set_size\n    74: 00000000     8 OBJECT  GLOBAL DEFAULT    9 fd_set_bytes\n",
+          "undefined": "",
+          "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          4732 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         24\n  Section header string table index: 23\n",
+          "fields": {
+            "vfs_ops_bytes": 48,
+            "socket_count": 10,
+            "socket_offset": 54,
+            "max_fds": 64,
+            "fd_set_size": 64,
+            "fd_set_bytes": 8
+          }
+        },
+        "lwip": {
+          "sha256": "1c79de5bd1f3a0158bcfea66822dcb885a71b6b7cfe5a260c97d0634c0f244a2",
+          "command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_LWIP_COMPONENT_BUILD -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/socket_only/build/config -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/vfs/include @\"/project/socket_only/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/socket_only=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -Wno-address -o esp-idf/lwip/CMakeFiles/__idf_lwip.dir/port/esp32xx/vfs_lwip.c.obj -c /opt/esp/idf/components/lwip/port/esp32xx/vfs_lwip.c",
+          "allocated": [
+            {
+              "name": ".text",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "AX"
+            },
+            {
+              "name": ".data",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss",
+              "type": "NOBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".text.lwip_ioctl_r_wrapper",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.lwip_fcntl_r_wrapper",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.lwip_close_r_wrapper",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.lwip_read_r_wrapper",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.lwip_write_r_wrapper",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.lwip_fstat",
+              "type": "PROGBITS",
+              "bytes": 60,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.select",
+              "type": "PROGBITS",
+              "bytes": 8,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.esp_vfs_lwip_sockets_register.str1.4",
+              "type": "PROGBITS",
+              "bytes": 169,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.esp_vfs_lwip_sockets_register",
+              "type": "PROGBITS",
+              "bytes": 76,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.__func__.0",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "A"
+            },
+            {
+              "name": ".rodata.s_lwip_vfs.1",
+              "type": "PROGBITS",
+              "bytes": 48,
+              "flags": "A"
+            }
+          ],
+          "undefined": "         U __errno\n         U _esp_error_check_failed\n         U esp_vfs_register_fd_range\n         U lwip_close\n         U lwip_fcntl\n         U lwip_ioctl\n         U lwip_read\n         U lwip_select\n         U lwip_write\n         U memset\n",
+          "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          35420 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         44\n  Section header string table index: 43\n",
+          "selected_symbols": [
+            "    37: 00000000     0 SECTION LOCAL  DEFAULT   16 .text.select",
+            "    41: 00000000     0 SECTION LOCAL  DEFAULT   18 .rodata.esp_vfs_lwip_sockets_register.str1.4",
+            "    42: 00000000     0 SECTION LOCAL  DEFAULT   19 .text.esp_vfs_lwip_sockets_register",
+            "    45: 00000000    48 OBJECT  LOCAL  DEFAULT   22 s_lwip_vfs.1",
+            "    52: 00000000     0 SECTION LOCAL  DEFAULT   22 .rodata.s_lwip_vfs.1",
+            "   492: 00000000     8 FUNC    GLOBAL DEFAULT   16 select",
+            "   494: 00000000    76 FUNC    GLOBAL DEFAULT   19 esp_vfs_lwip_sockets_register"
+          ]
+        },
+        "vfs": {
+          "sha256": "58a3d39fcb2b0538a83ebb5b22d3387fae7572209a2c431e78fa8079334827a1",
+          "command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/socket_only/build/config -I/opt/esp/idf/components/vfs/include -I/opt/esp/idf/components/vfs/private_include -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/esp_driver_uart/include -I/opt/esp/idf/components/esp_driver_usb_serial_jtag/include -I/opt/esp/idf/components/esp_usb_cdc_rom_console/include @\"/project/socket_only/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/socket_only=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -o esp-idf/vfs/CMakeFiles/__idf_vfs.dir/vfs.c.obj -c /opt/esp/idf/components/vfs/vfs.c",
+          "allocated": [
+            {
+              "name": ".text",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "AX"
+            },
+            {
+              "name": ".data",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss",
+              "type": "NOBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".text.esp_vfs_free_fs_ops",
+              "type": "PROGBITS",
+              "bytes": 34,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.esp_vfs_register_fs_common.str1.4",
+              "type": "PROGBITS",
+              "bytes": 69,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.esp_vfs_register_fs_common",
+              "type": "PROGBITS",
+              "bytes": 346,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.esp_vfs_register_fs.str1.4",
+              "type": "PROGBITS",
+              "bytes": 38,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.esp_vfs_register_fs",
+              "type": "PROGBITS",
+              "bytes": 314,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.esp_vfs_register_common.str1.4",
+              "type": "PROGBITS",
+              "bytes": 206,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.esp_vfs_register_common",
+              "type": "PROGBITS",
+              "bytes": 498,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_register",
+              "type": "PROGBITS",
+              "bytes": 44,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_register_with_id",
+              "type": "PROGBITS",
+              "bytes": 34,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.esp_vfs_register_fd_range.str1.4",
+              "type": "PROGBITS",
+              "bytes": 76,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.esp_vfs_register_fd_range",
+              "type": "PROGBITS",
+              "bytes": 322,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_register_fs_with_id",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_unregister_with_id",
+              "type": "PROGBITS",
+              "bytes": 242,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_unregister",
+              "type": "PROGBITS",
+              "bytes": 120,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_register_fd_with_local_fd",
+              "type": "PROGBITS",
+              "bytes": 174,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_register_fd",
+              "type": "PROGBITS",
+              "bytes": 14,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_unregister_fd",
+              "type": "PROGBITS",
+              "bytes": 148,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.esp_vfs_dump_fds.str1.4",
+              "type": "PROGBITS",
+              "bytes": 156,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.esp_vfs_dump_fds",
+              "type": "PROGBITS",
+              "bytes": 226,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.esp_vfs_dump_registered_paths.str1.4",
+              "type": "PROGBITS",
+              "bytes": 70,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.esp_vfs_dump_registered_paths",
+              "type": "PROGBITS",
+              "bytes": 146,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_set_readonly_flag",
+              "type": "PROGBITS",
+              "bytes": 114,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.get_vfs_for_index",
+              "type": "PROGBITS",
+              "bytes": 26,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.register_fd",
+              "type": "PROGBITS",
+              "bytes": 144,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.unregister_fd",
+              "type": "PROGBITS",
+              "bytes": 106,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.get_fd_entry",
+              "type": "PROGBITS",
+              "bytes": 30,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.get_vfs_for_fd",
+              "type": "PROGBITS",
+              "bytes": 40,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.get_local_fd",
+              "type": "PROGBITS",
+              "bytes": 34,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.translate_path.str1.4",
+              "type": "PROGBITS",
+              "bytes": 95,
+              "flags": "AMS"
+            },
+            {
+              "name": ".text.translate_path",
+              "type": "PROGBITS",
+              "bytes": 104,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.get_vfs_for_path",
+              "type": "PROGBITS",
+              "bytes": 164,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.get_vfs_upper_bound",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.close_pending",
+              "type": "PROGBITS",
+              "bytes": 104,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.start_select",
+              "type": "PROGBITS",
+              "bytes": 144,
+              "flags": "AX"
+            },
+            {
+              "name": ".rodata.__func__.1",
+              "type": "PROGBITS",
+              "bytes": 15,
+              "flags": "A"
+            },
+            {
+              "name": ".sbss.s_fd_table_lock",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".data.s_fd_table",
+              "type": "PROGBITS",
+              "bytes": 192,
+              "flags": "WA"
+            },
+            {
+              "name": ".sbss.s_vfs_upper_bound",
+              "type": "NOBITS",
+              "bytes": 4,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss.s_vfs",
+              "type": "NOBITS",
+              "bytes": 32,
+              "flags": "WA"
+            }
+          ],
+          "undefined": "         U __assert_func\n         U _lock_acquire\n         U _lock_release\n         U esp_log\n         U esp_log_timestamp\n         U fprintf\n         U fputs\n         U free\n         U heap_caps_malloc\n         U memcmp\n         U memcpy\n         U strlen\n         U strncmp\n",
+          "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          157028 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         90\n  Section header string table index: 89\n",
+          "selected_symbols": [
+            "    57: 00000000   192 OBJECT  LOCAL  DEFAULT   67 s_fd_table",
+            "   179: 00000000     0 SECTION LOCAL  DEFAULT   61 .text.close_pending",
+            "   189: 00000000     0 SECTION LOCAL  DEFAULT   63 .text.start_select",
+            "   199: 00000000     0 SECTION LOCAL  DEFAULT   67 .data.s_fd_table",
+            "  2377: 00000000   104 FUNC    GLOBAL DEFAULT   61 close_pending",
+            "  2378: 00000000   144 FUNC    GLOBAL DEFAULT   63 start_select"
+          ]
+        },
+        "calls": {
+          "sha256": "4a2a5b44e273e2dbf925b328002481740bb215975dcfce5823cc4ed9fb3d1bce",
+          "command": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-gcc -DESP_PLATFORM -DIDF_VER=\\\"v6.1.1\\\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -I/project/socket_only/build/config -I/opt/esp/idf/components/vfs/include -I/opt/esp/idf/components/vfs/private_include -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/esp_driver_uart/include -I/opt/esp/idf/components/esp_driver_usb_serial_jtag/include -I/opt/esp/idf/components/esp_usb_cdc_rom_console/include @\"/project/socket_only/build/toolchain/cflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project/socket_only=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu23 -Wno-old-style-declaration -fzero-init-padding-bits=all -fno-malloc-dce -o esp-idf/vfs/CMakeFiles/__idf_vfs.dir/vfs_calls.c.obj -c /opt/esp/idf/components/vfs/vfs_calls.c",
+          "allocated": [
+            {
+              "name": ".text",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "AX"
+            },
+            {
+              "name": ".data",
+              "type": "PROGBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".bss",
+              "type": "NOBITS",
+              "bytes": 0,
+              "flags": "WA"
+            },
+            {
+              "name": ".text.esp_vfs_open",
+              "type": "PROGBITS",
+              "bytes": 220,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_write",
+              "type": "PROGBITS",
+              "bytes": 124,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_lseek",
+              "type": "PROGBITS",
+              "bytes": 124,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_read",
+              "type": "PROGBITS",
+              "bytes": 124,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_pread",
+              "type": "PROGBITS",
+              "bytes": 142,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_pwrite",
+              "type": "PROGBITS",
+              "bytes": 142,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_close",
+              "type": "PROGBITS",
+              "bytes": 114,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_fstat",
+              "type": "PROGBITS",
+              "bytes": 110,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_fcntl_r",
+              "type": "PROGBITS",
+              "bytes": 124,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_ioctl",
+              "type": "PROGBITS",
+              "bytes": 126,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_fsync",
+              "type": "PROGBITS",
+              "bytes": 102,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_stat",
+              "type": "PROGBITS",
+              "bytes": 114,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_utime",
+              "type": "PROGBITS",
+              "bytes": 124,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_link",
+              "type": "PROGBITS",
+              "bytes": 186,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_unlink",
+              "type": "PROGBITS",
+              "bytes": 122,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_rename",
+              "type": "PROGBITS",
+              "bytes": 192,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_opendir",
+              "type": "PROGBITS",
+              "bytes": 102,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_readdir",
+              "type": "PROGBITS",
+              "bytes": 90,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_readdir_r",
+              "type": "PROGBITS",
+              "bytes": 108,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_telldir",
+              "type": "PROGBITS",
+              "bytes": 90,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_seekdir",
+              "type": "PROGBITS",
+              "bytes": 100,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_rewinddir",
+              "type": "PROGBITS",
+              "bytes": 10,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_closedir",
+              "type": "PROGBITS",
+              "bytes": 90,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_mkdir",
+              "type": "PROGBITS",
+              "bytes": 142,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_rmdir",
+              "type": "PROGBITS",
+              "bytes": 120,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_access",
+              "type": "PROGBITS",
+              "bytes": 124,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_truncate",
+              "type": "PROGBITS",
+              "bytes": 142,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.esp_vfs_ftruncate",
+              "type": "PROGBITS",
+              "bytes": 138,
+              "flags": "AX"
+            },
+            {
+              "name": ".text.vfs_include_syscalls_impl",
+              "type": "PROGBITS",
+              "bytes": 2,
+              "flags": "AX"
+            }
+          ],
+          "undefined": "         U __errno\n         U get_local_fd\n         U get_vfs_for_fd\n         U get_vfs_for_index\n         U get_vfs_for_path\n         U register_fd\n         U translate_path\n         U unregister_fd\n",
+          "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          166496 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         81\n  Section header string table index: 80\n",
+          "selected_symbols": []
+        }
+      }
+    ]
+  },
+  "derived": [
+    {
+      "mode": "base",
+      "components": {
+        "lwip": {
+          "exec": 248,
+          "nobits": 0,
+          "otherAllocated": 275
+        },
+        "vfs": {
+          "exec": 3604,
+          "nobits": 40,
+          "otherAllocated": 529
+        },
+        "calls": {
+          "exec": 4966,
+          "nobits": 0,
+          "otherAllocated": 0
+        }
+      },
+      "totals": {
+        "exec": 8818,
+        "nobits": 40,
+        "otherAllocated": 804
+      },
+      "undefinedNames": [
+        "__assert_func",
+        "__errno",
+        "_esp_error_check_failed",
+        "_lock_acquire",
+        "_lock_release",
+        "close_pending",
+        "esp_vfs_register_fd_range",
+        "fprintf",
+        "fputs",
+        "free",
+        "get_fd_entry",
+        "get_local_fd",
+        "get_vfs_for_fd",
+        "get_vfs_for_index",
+        "get_vfs_for_path",
+        "get_vfs_upper_bound",
+        "heap_caps_calloc",
+        "heap_caps_malloc",
+        "lwip_close",
+        "lwip_fcntl",
+        "lwip_ioctl",
+        "lwip_read",
+        "lwip_select",
+        "lwip_write",
+        "memcmp",
+        "memcpy",
+        "memset",
+        "register_fd",
+        "start_select",
+        "strlen",
+        "strncmp",
+        "sys_sem_signal",
+        "sys_sem_signal_isr",
+        "sys_thread_sem_get",
+        "translate_path",
+        "unregister_fd",
+        "vQueueDelete",
+        "xQueueGenericCreate",
+        "xQueueGenericSend",
+        "xQueueGiveFromISR",
+        "xQueueSemaphoreTake"
+      ],
+      "priorSdkObjectHashesMatched": 2
+    },
+    {
+      "mode": "socket_only",
+      "components": {
+        "lwip": {
+          "exec": 210,
+          "nobits": 0,
+          "otherAllocated": 247
+        },
+        "vfs": {
+          "exec": 3712,
+          "nobits": 40,
+          "otherAllocated": 917
+        },
+        "calls": {
+          "exec": 3448,
+          "nobits": 0,
+          "otherAllocated": 0
+        }
+      },
+      "totals": {
+        "exec": 7370,
+        "nobits": 40,
+        "otherAllocated": 1164
+      },
+      "undefinedNames": [
+        "__assert_func",
+        "__errno",
+        "_esp_error_check_failed",
+        "_lock_acquire",
+        "_lock_release",
+        "esp_log",
+        "esp_log_timestamp",
+        "esp_vfs_register_fd_range",
+        "fprintf",
+        "fputs",
+        "free",
+        "get_local_fd",
+        "get_vfs_for_fd",
+        "get_vfs_for_index",
+        "get_vfs_for_path",
+        "heap_caps_malloc",
+        "lwip_close",
+        "lwip_fcntl",
+        "lwip_ioctl",
+        "lwip_read",
+        "lwip_select",
+        "lwip_write",
+        "memcmp",
+        "memcpy",
+        "memset",
+        "register_fd",
+        "strlen",
+        "strncmp",
+        "translate_path",
+        "unregister_fd"
+      ],
+      "priorSdkObjectHashesMatched": 2
+    }
+  ],
+  "profiles": 2,
+  "objectCompiles": 8,
+  "progress": {
+    "completed": 8,
+    "total": 16,
+    "percent": 50
+  },
+  "limits": [
+    "Six SDK ET_REL objects and two artificial ABI witness objects, no final link. ABI witness objects excluded from SDK sums. Undefined names are per-object symbol references, not unresolved final links; union includes internal providers.",
+    "Mixed select and esp_vfs_select are aliases in the same section in this build; do not sum both symbol sizes. No actual allocator failure, timing, hardware or deployment."
+  ]
+}
