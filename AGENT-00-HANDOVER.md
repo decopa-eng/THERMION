@@ -407,3 +407,8 @@ Stage111 CI closure: run 51577335720/job 159410503037 SUCCESS, 744 schedules/223
 
 ## Stage 112 — Ajan 00
 Pinned heap diagnostic accounting source audit: conditional poison/owner overhead and THM-A00-FIND-112-01 owner deduction aggregation arithmetic. 128 synthetic combinations executed connector-side, no real API/heap defect or measured cost proven. Host replay pending. See research/heap-diagnostic-accounting.md. Primary 7489 unchanged; no physical P0 closure.
+
+Stage 112 CI closure: run 51578329593/job 159413810845 SUCCESS, 128 abstract cases separately tracked. See research/agent00-stage112-ci-result.json.
+
+## Stage 113 — Ajan 00
+Pinned SDK local minimum monitor allocation, repeated-start documentation discrepancy, stop lifecycle and region-head insertion identity concern THM-A00-FIND-113-01. 48 abstract cases executed connector-side; no actual SDK defect, measured heap or patch. Host replay pending. See research/heap-monitor-lifetime.md. Primary 7489 unchanged; no P0 closure.

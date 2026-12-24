@@ -1,0 +1,468 @@
+{
+  "schema": 1,
+  "stage": 113,
+  "agent": "00",
+  "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sources": {
+    "components/heap/heap_caps.c": "b34a9b4408202dcce373c7705d6de6c302325a85",
+    "components/heap/multi_heap.c": "bb58882ec06bec12d5e23257dbbb427777571c88",
+    "components/heap/include/esp_heap_caps.h": "235b02ca9940288373056db21f98b11f4c3d6305",
+    "components/heap/heap_caps_init.c": "f2d0f90eac1bf0062dc85dead3a4f046a5af7e2e",
+    "components/heap/multi_heap_platform.h": "f2d1516b25dd9cf72fd03ec9f7e9a5c32c68e577"
+  },
+  "stats": [
+    {
+      "insert": 0,
+      "cases": 16,
+      "mismatches": 0,
+      "association_mismatch_cases": 0
+    },
+    {
+      "insert": 1,
+      "cases": 16,
+      "mismatches": 14,
+      "association_mismatch_cases": 16
+    },
+    {
+      "insert": 2,
+      "cases": 16,
+      "mismatches": 14,
+      "association_mismatch_cases": 16
+    }
+  ],
+  "cases": [
+    {
+      "n": 2,
+      "insert": 0,
+      "a": 2,
+      "b": 2,
+      "current": 4,
+      "mismatch": false,
+      "misassociated": 0
+    },
+    {
+      "n": 2,
+      "insert": 0,
+      "a": 2,
+      "b": 2,
+      "current": 12,
+      "mismatch": false,
+      "misassociated": 0
+    },
+    {
+      "n": 2,
+      "insert": 0,
+      "a": 2,
+      "b": 8,
+      "current": 4,
+      "mismatch": false,
+      "misassociated": 0
+    },
+    {
+      "n": 2,
+      "insert": 0,
+      "a": 2,
+      "b": 8,
+      "current": 12,
+      "mismatch": false,
+      "misassociated": 0
+    },
+    {
+      "n": 2,
+      "insert": 0,
+      "a": 8,
+      "b": 2,
+      "current": 4,
+      "mismatch": false,
+      "misassociated": 0
+    },
+    {
+      "n": 2,
+      "insert": 0,
+      "a": 8,
+      "b": 2,
+      "current": 12,
+      "mismatch": false,
+      "misassociated": 0
+    },
+    {
+      "n": 2,
+      "insert": 0,
+      "a": 8,
+      "b": 8,
+      "current": 4,
+      "mismatch": false,
+      "misassociated": 0
+    },
+    {
+      "n": 2,
+      "insert": 0,
+      "a": 8,
+      "b": 8,
+      "current": 12,
+      "mismatch": false,
+      "misassociated": 0
+    },
+    {
+      "n": 2,
+      "insert": 1,
+      "a": 2,
+      "b": 2,
+      "current": 4,
+      "mismatch": true,
+      "misassociated": 2
+    },
+    {
+      "n": 2,
+      "insert": 1,
+      "a": 2,
+      "b": 2,
+      "current": 12,
+      "mismatch": true,
+      "misassociated": 2
+    },
+    {
+      "n": 2,
+      "insert": 1,
+      "a": 2,
+      "b": 8,
+      "current": 4,
+      "mismatch": true,
+      "misassociated": 2
+    },
+    {
+      "n": 2,
+      "insert": 1,
+      "a": 2,
+      "b": 8,
+      "current": 12,
+      "mismatch": true,
+      "misassociated": 2
+    },
+    {
+      "n": 2,
+      "insert": 1,
+      "a": 8,
+      "b": 2,
+      "current": 4,
+      "mismatch": true,
+      "misassociated": 2
+    },
+    {
+      "n": 2,
+      "insert": 1,
+      "a": 8,
+      "b": 2,
+      "current": 12,
+      "mismatch": true,
+      "misassociated": 2
+    },
+    {
+      "n": 2,
+      "insert": 1,
+      "a": 8,
+      "b": 8,
+      "current": 4,
+      "mismatch": false,
+      "misassociated": 2
+    },
+    {
+      "n": 2,
+      "insert": 1,
+      "a": 8,
+      "b": 8,
+      "current": 12,
+      "mismatch": true,
+      "misassociated": 2
+    },
+    {
+      "n": 2,
+      "insert": 2,
+      "a": 2,
+      "b": 2,
+      "current": 4,
+      "mismatch": true,
+      "misassociated": 2
+    },
+    {
+      "n": 2,
+      "insert": 2,
+      "a": 2,
+      "b": 2,
+      "current": 12,
+      "mismatch": true,
+      "misassociated": 2
+    },
+    {
+      "n": 2,
+      "insert": 2,
+      "a": 2,
+      "b": 8,
+      "current": 4,
+      "mismatch": true,
+      "misassociated": 2
+    },
+    {
+      "n": 2,
+      "insert": 2,
+      "a": 2,
+      "b": 8,
+      "current": 12,
+      "mismatch": true,
+      "misassociated": 2
+    },
+    {
+      "n": 2,
+      "insert": 2,
+      "a": 8,
+      "b": 2,
+      "current": 4,
+      "mismatch": true,
+      "misassociated": 2
+    },
+    {
+      "n": 2,
+      "insert": 2,
+      "a": 8,
+      "b": 2,
+      "current": 12,
+      "mismatch": true,
+      "misassociated": 2
+    },
+    {
+      "n": 2,
+      "insert": 2,
+      "a": 8,
+      "b": 8,
+      "current": 4,
+      "mismatch": false,
+      "misassociated": 2
+    },
+    {
+      "n": 2,
+      "insert": 2,
+      "a": 8,
+      "b": 8,
+      "current": 12,
+      "mismatch": true,
+      "misassociated": 2
+    },
+    {
+      "n": 3,
+      "insert": 0,
+      "a": 2,
+      "b": 2,
+      "current": 4,
+      "mismatch": false,
+      "misassociated": 0
+    },
+    {
+      "n": 3,
+      "insert": 0,
+      "a": 2,
+      "b": 2,
+      "current": 12,
+      "mismatch": false,
+      "misassociated": 0
+    },
+    {
+      "n": 3,
+      "insert": 0,
+      "a": 2,
+      "b": 8,
+      "current": 4,
+      "mismatch": false,
+      "misassociated": 0
+    },
+    {
+      "n": 3,
+      "insert": 0,
+      "a": 2,
+      "b": 8,
+      "current": 12,
+      "mismatch": false,
+      "misassociated": 0
+    },
+    {
+      "n": 3,
+      "insert": 0,
+      "a": 8,
+      "b": 2,
+      "current": 4,
+      "mismatch": false,
+      "misassociated": 0
+    },
+    {
+      "n": 3,
+      "insert": 0,
+      "a": 8,
+      "b": 2,
+      "current": 12,
+      "mismatch": false,
+      "misassociated": 0
+    },
+    {
+      "n": 3,
+      "insert": 0,
+      "a": 8,
+      "b": 8,
+      "current": 4,
+      "mismatch": false,
+      "misassociated": 0
+    },
+    {
+      "n": 3,
+      "insert": 0,
+      "a": 8,
+      "b": 8,
+      "current": 12,
+      "mismatch": false,
+      "misassociated": 0
+    },
+    {
+      "n": 3,
+      "insert": 1,
+      "a": 2,
+      "b": 2,
+      "current": 4,
+      "mismatch": true,
+      "misassociated": 3
+    },
+    {
+      "n": 3,
+      "insert": 1,
+      "a": 2,
+      "b": 2,
+      "current": 12,
+      "mismatch": true,
+      "misassociated": 3
+    },
+    {
+      "n": 3,
+      "insert": 1,
+      "a": 2,
+      "b": 8,
+      "current": 4,
+      "mismatch": true,
+      "misassociated": 3
+    },
+    {
+      "n": 3,
+      "insert": 1,
+      "a": 2,
+      "b": 8,
+      "current": 12,
+      "mismatch": true,
+      "misassociated": 3
+    },
+    {
+      "n": 3,
+      "insert": 1,
+      "a": 8,
+      "b": 2,
+      "current": 4,
+      "mismatch": true,
+      "misassociated": 3
+    },
+    {
+      "n": 3,
+      "insert": 1,
+      "a": 8,
+      "b": 2,
+      "current": 12,
+      "mismatch": true,
+      "misassociated": 3
+    },
+    {
+      "n": 3,
+      "insert": 1,
+      "a": 8,
+      "b": 8,
+      "current": 4,
+      "mismatch": false,
+      "misassociated": 3
+    },
+    {
+      "n": 3,
+      "insert": 1,
+      "a": 8,
+      "b": 8,
+      "current": 12,
+      "mismatch": true,
+      "misassociated": 3
+    },
+    {
+      "n": 3,
+      "insert": 2,
+      "a": 2,
+      "b": 2,
+      "current": 4,
+      "mismatch": true,
+      "misassociated": 3
+    },
+    {
+      "n": 3,
+      "insert": 2,
+      "a": 2,
+      "b": 2,
+      "current": 12,
+      "mismatch": true,
+      "misassociated": 3
+    },
+    {
+      "n": 3,
+      "insert": 2,
+      "a": 2,
+      "b": 8,
+      "current": 4,
+      "mismatch": true,
+      "misassociated": 3
+    },
+    {
+      "n": 3,
+      "insert": 2,
+      "a": 2,
+      "b": 8,
+      "current": 12,
+      "mismatch": true,
+      "misassociated": 3
+    },
+    {
+      "n": 3,
+      "insert": 2,
+      "a": 8,
+      "b": 2,
+      "current": 4,
+      "mismatch": true,
+      "misassociated": 3
+    },
+    {
+      "n": 3,
+      "insert": 2,
+      "a": 8,
+      "b": 2,
+      "current": 12,
+      "mismatch": true,
+      "misassociated": 3
+    },
+    {
+      "n": 3,
+      "insert": 2,
+      "a": 8,
+      "b": 8,
+      "current": 4,
+      "mismatch": false,
+      "misassociated": 3
+    },
+    {
+      "n": 3,
+      "insert": 2,
+      "a": 8,
+      "b": 8,
+      "current": 12,
+      "mismatch": true,
+      "misassociated": 3
+    }
+  ],
+  "scope": "Abstract ordered region identity/minimum restore model, positive hypothetical values, new region minimum zero, no actual region registration or concurrent SDK calls."
+}

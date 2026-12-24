@@ -169,3 +169,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 110 — Observation publication acceptance](auto-observation-acceptance.md): independent abstract test oracle and Stage109 CI receipt.
 - [Stage 111 — Observation ordering](auto-observation-order.md): partial-field supersession and epoch retirement oracle; Stage 110 CI closure.
 - [Stage 112 — Heap diagnostic accounting](heap-diagnostic-accounting.md): target source contracts and abstract aggregation review; Stage111 CI closure.
+- [Stage 113 — Heap monitor lifetime](heap-monitor-lifetime.md): observer cost, region identity and Stage112 CI closure.

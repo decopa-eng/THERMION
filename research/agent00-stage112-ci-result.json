@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "stage": 112,
+  "agent": "00",
+  "run_id": 51578329593,
+  "job_id": 159413810845,
+  "verified_commit": "3cbdcfaf5dd3445237a54976fe92a2e6e7d6646c",
+  "conclusion": "success",
+  "abstract_cases": 128,
+  "scope": "Independent abstract replay; primary suite remains 7489."
+}
