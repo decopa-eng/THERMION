@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  
-**Status:** R007 COMPLETE (RV32IMC STATIC OBJECT EVIDENCE + SDK CONTRACTS) / OFFICIAL TARGET LINK AND PRODUCT ACCEPTANCE OPEN
+**Status:** R008 COMPLETE (RV32IMC PARTIAL LINK + STATIC DEPENDENCY GRAPH) / OFFICIAL TARGET LINK AND PRODUCT ACCEPTANCE OPEN
 
 ## 1. Mandate
 
@@ -82,3 +82,9 @@ When a conversation is replaced, read this record and subsequent Agent 98 resear
 - [English report](R007-cache-closure.md), [original C++23 probe](R007-rv32-probe.cpp), [machine-readable evidence](R007-evidence.json). Seven pinned SDK6.1.1 source identities; exact recommended Espressif GCC 15.2.0 package identity verified but not downloaded. Local Clang 17 generic RV32IMC backend compiled two real ELF32 RISC-V relocatable objects, not SDK-linked executables. Twenty named function-size observations and two object hashes retained.
 - Static dependency witnesses: 64-bit divide helper; 32/64-bit atomic helper calls and warnings; dynamic local static guard acquire/release; virtual table and read-only lookup references beyond annotated code section; thread-local storage relocations. Alternate no-thread-safe-static compilation changed synchronization semantics, removing guard calls and reducing input code by 12 B in this fixture. Not a recommended production optimization. No final provider or placement closure, target runtime, timing, actual RAM/Flash savings or physical validation.
 - Six independent closure objectives recorded. No new OEM decompilation, firmware execution, source transfer, policy/production flag change or P0 closure. A98-001 excluded. Next incremental work: exact official target compiler access and independent final-link evidence within authorized research scope; avoid redundant generic probes without actionable new gaps.
+
+## 12. R008 — Static relocation graph and indirect-call evidence
+
+- [English report](R008-relocation-graph.md), [root fixtures](R008-roots.cpp), [provider fixtures](R008-providers.cpp), [original scanner](R008-scan.py), [machine-readable evidence](R008-evidence.json). Four actual local Clang 17 RV32IMC input compilations and two LLD relocatable links. ELF32 ET_REL only; no executable or bootable image. Default versus disabled relaxation: 15 versus 8 relocation records, seven versus zero RELAX markers, identical six section-dependency edges. Two object hashes and four input hashes preserved.
+- Twelve fixture classifications across two profiles: six distinct root fixtures, three external witnesses, two unknown and one no-external-edge-observed per profile. A register-indirect call has no outgoing symbolic edge; indirect-call labels were manually derived from actual disassembly, not automatically detected by the scanner. Data pointer traversal reveals an external provider. No external edge observed does not imply safety. Invented section labels are not real physical addresses.
+- Five candidate target-closure objectives. Generic compiler only, no official SDK final link, arbitrary-input parser qualification, general control-flow closure or physical runtime evidence. No new OEM decompilation, code transfer, standards survey or device operation. A98-001 excluded; all clean-room and physical gates preserved. Next: prioritize official toolchain verification or genuinely distinct evidence gaps rather than repeating the six fixture classifications.
