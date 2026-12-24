@@ -103,3 +103,6 @@ Six primary images: 12 identical ECP curve metadata entries, 12-byte stride, zer
 
 ## Stage 44 — Ajan 00
 Six images: matching physical SRAM region descriptors, legacy/new stride 16/20; no file-backed IRAM alias/DRAM overlap. 04.x selected static SRAM reservation 130000 B, not heap size. ROM cache reference screen and 04.x selected suspend/resume helpers. Confirmed conditional IRAM callback calls into IROM; cache-off execution not proven, safety-relevant closure concern remains open. See research/sram-cache-boundary.md and JSON. No operation or P0 closure; status-only chat.
+
+## Stage 45 — Ajan 00
+04.x runtime ROM reservation via pointer slot 0x3ff1fffc, static range subtraction, region merging, 36-byte heap descriptors and deferred null-handle registration in main task before app_main. Static-only arithmetic 263216 B SRAM remainder, 8164 B RTC remainder before runtime ROM/metadata; actual heap and reclaimed bytes OPEN. See research/startup-heap-reclaim.md and JSON. No implementation or P0 closure; status-only chat.

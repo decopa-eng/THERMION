@@ -100,3 +100,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 42 — Capability-aware heap and TLSF](heap-tlsf-resource.md), [evidence](heap-tlsf-resource-evidence.json): checked calloc, priority-based heap selection, selected free/minimum accounting and TLSF linkage.
 - [Stage 43 — TLSF coalescing and realloc](heap-realloc-coalescing.md), [evidence](heap-realloc-coalescing-evidence.json): selected two-sided merge, free-list/bitmap updates, realloc ownership and accounting.
 - [Stage 44 — SRAM aliases and cache boundary](sram-cache-boundary.md), [evidence](sram-cache-boundary-evidence.json): six-image region tables and physical intervals, 04.x reservations and selected cache/IRQ closure concern.
+- [Stage 45 — Startup heap registration and reclaim](startup-heap-reclaim.md), [evidence](startup-heap-reclaim-evidence.json): runtime ROM reservation, selected region subtraction/merging, heap descriptors and deferred registration.
