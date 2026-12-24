@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "stage": 61,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Six pinned BIN entry-window rereads, selected startup LUI/ADDI/SUB and ROM call operands; cross-reference prior request locations. Host-only static verification; no execution.",
+  "sdk": {
+    "startup": "components/esp_system/port/cpu_start.c",
+    "rom": "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib.ld",
+    "versions": [
+      "v5.1.4",
+      "v5.3.3"
+    ]
+  },
+  "images": [
+    {
+      "version": "1.0.1",
+      "blob": "1aa0d3695f1dad183c419ae0d4caf741839779de",
+      "entry": "0x40380438",
+      "bss_start": "0x3fc905b0",
+      "bss_end_exclusive": "0x3fc969d0",
+      "bytes": 25632,
+      "last_dram_segment_end": "0x3fc905a4",
+      "gap_bytes": 12,
+      "requests": [
+        "0x3fc9674a",
+        "0x3fc96749"
+      ],
+      "requests_inside": true,
+      "anchors": {
+        "start_lui": "0x40380472",
+        "start_addi": "0x40380488",
+        "end_lui": "0x4038047a",
+        "end_addi": "0x4038047e",
+        "size_start_addi": "0x40380476",
+        "size_sub": "0x40380482",
+        "zero_arg": "0x40380486",
+        "call": "0x40380490",
+        "target": "0x40000354",
+        "reset_call": "0x4038046c",
+        "reset_target": "0x40000018"
+      }
+    },
+    {
+      "version": "1.0.2",
+      "blob": "fec40a7036563b4271f36333750a12d5d87a779e",
+      "entry": "0x40380438",
+      "bss_start": "0x3fc905b0",
+      "bss_end_exclusive": "0x3fc969e0",
+      "bytes": 25648,
+      "last_dram_segment_end": "0x3fc905a4",
+      "gap_bytes": 12,
+      "requests": [
+        "0x3fc9675a",
+        "0x3fc96759"
+      ],
+      "requests_inside": true,
+      "anchors": {
+        "start_lui": "0x40380472",
+        "start_addi": "0x40380488",
+        "end_lui": "0x4038047a",
+        "end_addi": "0x4038047e",
+        "size_start_addi": "0x40380476",
+        "size_sub": "0x40380482",
+        "zero_arg": "0x40380486",
+        "call": "0x40380490",
+        "target": "0x40000354",
+        "reset_call": "0x4038046c",
+        "reset_target": "0x40000018"
+      }
+    },
+    {
+      "version": "1.0.3",
+      "blob": "7ecca878477126bdd4df0bdb240928211c3ef189",
+      "entry": "0x40380438",
+      "bss_start": "0x3fc905b0",
+      "bss_end_exclusive": "0x3fc9bf70",
+      "bytes": 47552,
+      "last_dram_segment_end": "0x3fc905ac",
+      "gap_bytes": 4,
+      "requests": [
+        "0x3fc9bcd2",
+        "0x3fc9bcd1"
+      ],
+      "requests_inside": true,
+      "anchors": {
+        "start_lui": "0x40380472",
+        "start_addi": "0x40380488",
+        "end_lui": "0x4038047a",
+        "end_addi": "0x4038047e",
+        "size_start_addi": "0x40380476",
+        "size_sub": "0x40380482",
+        "zero_arg": "0x40380486",
+        "call": "0x40380490",
+        "target": "0x40000354",
+        "reset_call": "0x4038046c",
+        "reset_target": "0x40000018"
+      }
+    },
+    {
+      "version": "1.0.4",
+      "blob": "1e4afa90264f64227feebbdbf78a55e99cbde610",
+      "entry": "0x40380438",
+      "bss_start": "0x3fc905d0",
+      "bss_end_exclusive": "0x3fc9cd70",
+      "bytes": 51104,
+      "last_dram_segment_end": "0x3fc905c4",
+      "gap_bytes": 12,
+      "requests": [
+        "0x3fc9cac2",
+        "0x3fc9cac1"
+      ],
+      "requests_inside": true,
+      "anchors": {
+        "start_lui": "0x40380472",
+        "start_addi": "0x40380488",
+        "end_lui": "0x4038047a",
+        "end_addi": "0x4038047e",
+        "size_start_addi": "0x40380476",
+        "size_sub": "0x40380482",
+        "zero_arg": "0x40380486",
+        "call": "0x40380490",
+        "target": "0x40000354",
+        "reset_call": "0x4038046c",
+        "reset_target": "0x40000018"
+      }
+    },
+    {
+      "version": "1.0.5",
+      "blob": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+      "entry": "0x40380438",
+      "bss_start": "0x3fc905d0",
+      "bss_end_exclusive": "0x3fc9ce28",
+      "bytes": 51288,
+      "last_dram_segment_end": "0x3fc905c4",
+      "gap_bytes": 12,
+      "requests": [
+        "0x3fc9cb7a",
+        "0x3fc9cb79"
+      ],
+      "requests_inside": true,
+      "anchors": {
+        "start_lui": "0x40380472",
+        "start_addi": "0x40380488",
+        "end_lui": "0x4038047a",
+        "end_addi": "0x4038047e",
+        "size_start_addi": "0x40380476",
+        "size_sub": "0x40380482",
+        "zero_arg": "0x40380486",
+        "call": "0x40380490",
+        "target": "0x40000354",
+        "reset_call": "0x4038046c",
+        "reset_target": "0x40000018"
+      }
+    },
+    {
+      "version": "04.00.00.02",
+      "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+      "entry": "0x403802d8",
+      "bss_start": "0x3fc938c0",
+      "bss_end_exclusive": "0x3fc9fbd0",
+      "bytes": 49936,
+      "last_dram_segment_end": "0x3fc938c0",
+      "gap_bytes": 0,
+      "requests": [
+        "0x3fc9de84",
+        "0x3fc9de83"
+      ],
+      "requests_inside": true,
+      "anchors": {
+        "start_lui": "0x40380334",
+        "start_addi": "0x40380346",
+        "end_lui": "0x40380330",
+        "end_addi": "0x40380338",
+        "size_start_addi": "0x4038033c",
+        "size_sub": "0x40380340",
+        "zero_arg": "0x40380344",
+        "call": "0x4038034e",
+        "target": "0x40000354",
+        "reset_call": "0x4038032a",
+        "reset_target": "0x40000018"
+      }
+    }
+  ],
+  "new_04": {
+    "rtc": {
+      "reset_code_literal": "0x40380352",
+      "deep_sleep_code": 5,
+      "branch": "0x40380354",
+      "skip_target": "0x4038037a",
+      "start_lui": "0x40380358",
+      "start_addi": "0x4038036e",
+      "end_lui": "0x4038035c",
+      "end_addi": "0x40380364",
+      "size_start_addi": "0x40380360",
+      "size_sub": "0x40380368",
+      "zero_arg": "0x4038036c",
+      "call": "0x40380376",
+      "target": "0x40000354",
+      "start": "0x50000004",
+      "end_exclusive": "0x50000004",
+      "bytes": 0
+    },
+    "additional_objects": [
+      {
+        "role": "intermediate policy requests",
+        "address": "0x3fc9dce7",
+        "bytes": 2
+      },
+      {
+        "role": "sensor publication",
+        "address": "0x3fc9dcbc",
+        "bytes": 4
+      },
+      {
+        "role": "notification word",
+        "address": "0x3fc9dc9c",
+        "bytes": 4
+      },
+      {
+        "role": "update guards",
+        "address": "0x3fc9dd00",
+        "bytes": 4
+      }
+    ]
+  },
+  "limits": [
+    "BSS clear is application startup evidence, not reset/ROM/bootloader GPIO behavior.",
+    "Request locations are cross-linked from earlier static evidence; verifier does not independently reconstruct all IRQ dataflow.",
+    "Zeroed bytes can be subsequently modified; no proof of lifetime safety, startup ordering through all functions or first physical output state.",
+    "04.x selected RTC clear arguments have zero span; not a claim that all retained memory is cleared or preserved. Legacy RTC branch not fully traced.",
+    "No physical P0 closure, hardware operation or firmware implementation."
+  ]
+}

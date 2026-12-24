@@ -11,6 +11,8 @@ on:
       - 'tools/verify_agent00_thermal_fault.py'
       - 'tools/verify_agent00_update_admission.py'
       - 'tools/verify_agent00_notification.py'
+      - 'tools/verify_agent00_startup_requests.py'
+      - 'research/startup-request-initialization-evidence.json'
       - 'research/notification-producer-inventory-evidence.json'
       - 'research/update-admission-lifetime-evidence.json'
       - 'research/thermal-fault-routing-evidence.json'
@@ -58,3 +60,4 @@ jobs:
           python3 tools/verify_agent00_thermal_fault.py "$root"
           python3 tools/verify_agent00_update_admission.py "$root"
           python3 tools/verify_agent00_notification.py "$root"
+          python3 tools/verify_agent00_startup_requests.py "$root"
