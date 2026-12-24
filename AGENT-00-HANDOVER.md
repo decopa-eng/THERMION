@@ -171,3 +171,5 @@ Stage 61 CI follow-up: free standard runner run 51506685175, job 159177981357, v
 
 ## Stage 62 — Ajan 00
 Five legacy registered control entries call IRQ setup before two output config helpers; six matching configuration record pairs. Selected 04.x output setup/initial level checks precede IRQ registration; app success flag distinct from per-channel sample validity. Legacy 1.0.1 registered entry/prologue reconfirmed, full function boundary open. Physical polarity, actual timing, first successful sample ordering and P0 remain OPEN. CI verification added; result separate. No implementation or deployment.
+
+Stage 62 CI follow-up: free standard runner run 51507639954, job 159181112142, verified commit be074046732bc2532687d663df29d2435f925e0c, completed success. Six control startup image groups and prior regressions PASS. Next: examine selected GPIO driver output/interrupt configuration implementation and physical protection evidence limits; prioritize nonduplicative P0 evidence and separate startup, IRQ, valid sample and physical inhibit. No P0 closure.
