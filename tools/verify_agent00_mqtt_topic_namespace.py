@@ -103,7 +103,7 @@ def main():
     import subprocess
     recorded=subprocess.check_output(
         ["git","-C",str(a.idf_root),"ls-tree","HEAD","components/mqtt/esp-mqtt"],text=True).strip()
-    assert recorded.endswith(" "+MQTT_COMMIT),recorded
+    assert recorded.split()[2]==MQTT_COMMIT,recorded
     assert subprocess.check_output(["git","-C",str(a.mqtt_root),"rev-parse","HEAD"],text=True).strip()==MQTT_COMMIT
     mqtt=(a.mqtt_root/"mqtt_client.c").read_text()
     header=(a.mqtt_root/"include/mqtt_client.h").read_text()
