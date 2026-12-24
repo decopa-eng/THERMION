@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned primary BIN reread, mixed-width local instruction operand and control-flow examination, diagnostic string dereference, pinned public SDK and TLSF submodule comparison. No execution.",
+  "sdk": {
+    "idf": "v5.3.3",
+    "tlsf_submodule": "8fc595fe223cd0b3b5d7b29eb86825e4bd38e6e8",
+    "heap_caps": "components/heap/heap_caps.c",
+    "heap_base": "components/heap/heap_caps_base.c",
+    "multi_heap": "components/heap/multi_heap.c",
+    "tlsf": "tlsf.c"
+  },
+  "calloc": {
+    "public_entry": "0x40380940",
+    "base_call": "0x40380952",
+    "base_entry": "0x40380d50",
+    "multiply_high": "0x40380d50",
+    "multiply_low": "0x40380d5e",
+    "overflow_branch": "0x40380d62",
+    "malloc_call": "0x40380d68",
+    "malloc_target": "0x40380bf0",
+    "null_branch": "0x40380d6c",
+    "zero_call": "0x40380d76",
+    "zero_target": "0x40000354",
+    "failure_dispatch": "0x40380968",
+    "diagnostic": {
+      "address": "0x3c0ffcd4",
+      "name": "heap_caps_calloc"
+    }
+  },
+  "region": {
+    "entry": "0x40380a32",
+    "adjust_call": "0x40380a52",
+    "adjust_target": "0x40386c42",
+    "size_limit_literal": "0x40380a58",
+    "size_minus_one": "0x40380a5c",
+    "limit_branch": "0x40380a60",
+    "selected_adjusted_size_max": 409600,
+    "exec_test": "0x40380a66",
+    "incompatible_mask_test": "0x40380a6c",
+    "word_align": "0x40380a7e",
+    "list_pointer": "0x3fc9db74",
+    "list_load": "0x40380a98",
+    "priority_stride": "0x40380a9c",
+    "priority_limit": "0x40380aa4",
+    "priorities": 3,
+    "heap_handle_offset": 28,
+    "next_offset": 32,
+    "handle_read": "0x40380aae",
+    "next_read": "0x40380ab2",
+    "priority_caps_load": "0x40380abc",
+    "all_caps_loads": [
+      "0x40380ac2",
+      "0x40380ac4",
+      "0x40380ac8"
+    ],
+    "all_caps_compare": "0x40380ace",
+    "ordinary_alloc_calls": [
+      "0x40380bde",
+      "0x40380bea"
+    ],
+    "special_alias_alloc_calls": [
+      "0x40380af4",
+      "0x40380b3e"
+    ],
+    "ordinary_alloc_target": "0x4038d2da",
+    "aligned_alloc_target": "0x4038d25c",
+    "no_match_return": "0x40380aaa"
+  },
+  "free": {
+    "entry": "0x403809d4",
+    "null_branch": "0x403809d4",
+    "list_load": "0x403809ee",
+    "region_start_offset": 12,
+    "region_end_offset": 16,
+    "handle_offset": 28,
+    "next_offset": 32,
+    "start_compare": "0x40380a1e",
+    "end_compare": "0x40380a24",
+    "dispatch": "0x40380a2c",
+    "dispatch_target": "0x4038d260",
+    "diagnostic": {
+      "address": "0x3c0fffb8",
+      "name": "heap_caps_free"
+    }
+  },
+  "multi_heap": {
+    "malloc": "0x4038d2da",
+    "size_null_check": "0x4038d2e6",
+    "heap_null_check": "0x4038d2ea",
+    "lock_call": "0x4038d2ec",
+    "lock_target": "0x4038d2ae",
+    "heap_data_load": "0x4038d2f2",
+    "heap_data_offset": 16,
+    "tlsf_call": "0x4038d2f4",
+    "tlsf_target": "0x4038d87a",
+    "block_size_call": "0x4038d2fa",
+    "overhead_call": "0x4038d302",
+    "block_size_target": "0x4038d3bc",
+    "overhead_target": "0x4038d3b8",
+    "overhead_bytes": 4,
+    "free_bytes_offset": 4,
+    "minimum_free_bytes_offset": 8,
+    "free_stores": [
+      "0x4038d300",
+      "0x4038d30a"
+    ],
+    "min_compare": "0x4038d30c",
+    "min_store": "0x4038d310",
+    "unlock_call": "0x4038d314",
+    "unlock_target": "0x4038d2c4",
+    "free": "0x4038d260",
+    "free_lock": "0x4038d278",
+    "free_size_call": "0x4038d27c",
+    "free_size_store": "0x4038d282",
+    "free_overhead_call": "0x4038d284",
+    "free_overhead_store": "0x4038d28e",
+    "tlsf_free_call": "0x4038d290",
+    "tlsf_free_target": "0x4038d3dc",
+    "free_unlock_tail": "0x4038d29c"
+  },
+  "tlsf": {
+    "allocation": "0x4038d87a",
+    "request_align_add": "0x4038d892",
+    "minimum_block_literal": "0x4038d8a2",
+    "minimum_block_bytes": 12,
+    "bitmap_reads": [
+      "0x4038d908",
+      "0x4038d91a"
+    ],
+    "free_list_read": "0x4038d936",
+    "size_header_load": "0x4038d3be",
+    "size_mask": "0x4038d3c2",
+    "free": "0x4038d3dc",
+    "free_flag_test": "0x4038d3f4",
+    "already_free_assert": "0x4038d41c",
+    "diagnostics": [
+      {
+        "address": "0x3c0f2938",
+        "text": "!block_is_free(block) && \"block already marked as free\""
+      },
+      {
+        "address": "0x3c0ffe0c",
+        "text": "tlsf_free"
+      },
+      {
+        "address": "0x3c0f2547",
+        "text": "tlsf.c"
+      }
+    ],
+    "free_flag_store": "0x4038d466",
+    "previous_free_branch": "0x4038d46c",
+    "complete_coalescing_cfg_resolved": false
+  },
+  "measurement": {
+    "total_free_runtime": null,
+    "minimum_free_runtime": null,
+    "largest_free_block_runtime": null,
+    "fragmentation_runtime": null,
+    "largest_free_block_binary_helper_resolved": false
+  },
+  "limits": [
+    "Selected 409600-byte guard is an adjusted request limit, not available RAM or guaranteed maximum allocation.",
+    "Three priority passes are not three heaps; capability masks, registered region sizes and allocation success vary.",
+    "Four-byte TLSF overhead excludes padding, alias/owner metadata, queue objects and application overhead.",
+    "Selected assertion and block flags do not prove poisoning mode, full coalescing CFG, lack of leaks or allocator integrity.",
+    "No runtime heap, fragmentation, CPU, energy, hardware or P0 closure. No firmware changes."
+  ]
+}

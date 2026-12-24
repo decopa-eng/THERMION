@@ -94,3 +94,6 @@ Six-image AES/SHA/RSA/adjacent-region LUI screen; selected 04.x AES DMA and SHA 
 
 ## Stage 41 — Ajan 00
 Six primary images: 12 identical ECP curve metadata entries, 12-byte stride, zero terminator and executable references; 04.x group list and two lookup helpers resolved. Public C3 dedicated ECC/ECDSA capability not defined, actual ECP/MPI path unproven. GDMA direct delete screen only selected failure call, normal release OPEN. Actual negotiated groups, runtime CPU/heap and physical P0 remain OPEN. See research/ecc-curve-resource.md and JSON. Status-only chat.
+
+## Stage 42 — Ajan 00
+04.x capability-aware heap: checked calloc, three priority passes, selected 409600-byte adjusted-size guard (not available RAM), free/minimum counters and four-byte TLSF block overhead; linked TLSF allocation/free paths corroborated. Full coalescing CFG, largest-block helper, runtime fragmentation/CPU/heap/power and physical P0 remain OPEN. See research/heap-tlsf-resource.md and JSON. No implementation or P0 closure; status-only chat.
