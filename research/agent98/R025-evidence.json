@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R025",
+  "baseline": "57c6bab868e2b15374461410e442a967af37f830",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "source": {
+    "path": "R025-progress-model.js",
+    "blob": "39aaf91741644a8685b463702dcc3a6cc53e661b",
+    "commit": "a79a7be80482a49e9bf1b8487d505beac9e51c0e"
+  },
+  "sources": [
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/tasks.c",
+      "blob": "ee5b800eabd136efded02fdcfb179f6a07ef4495",
+      "lines": "5143–5190, 5243–5298"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/semphr.h",
+      "blob": "3228e979fed969c0ea6cbfe97d1e16489eb37240",
+      "lines": "71–72, 635–655"
+    },
+    {
+      "path": "docs/en/api-reference/system/freertos_idf.rst",
+      "blob": "b8231bb07725c8d391c0a8e5673144bc03655991",
+      "lines": "131–151, 184, 264, 287–302"
+    }
+  ],
+  "priorProjectSources": [
+    {
+      "path": "research/scheduler-selection.md",
+      "blob": "713874bbd2468738c3ef1979fcd03e65f779014c"
+    },
+    {
+      "path": "research/mutex-timeout-event-group.md",
+      "blob": "968bae44212f3c9d06dc69f5978c09b5388a5064"
+    },
+    {
+      "path": "research/queue-mutex-resource.md",
+      "blob": "06afd9629a442e8bd4d058df5a18ff890c8350da"
+    },
+    {
+      "path": "research/agent98/R024-snapshot-coherency.md",
+      "blob": "f199906e5f6f582bb7331e50cd9f6e493780e3a0"
+    }
+  ],
+  "execution": "Original JS schedule model executed in tool isolate; independent closed-form aggregate recalculation executed separately. No FreeRTOS runtime or target execution.",
+  "model": {
+    "aggregate": {
+      "spin": {
+        "cases": 4608,
+        "completed": 0,
+        "missed": 4608,
+        "firstMiss": {
+          "hold": 1,
+          "medium": 0,
+          "deadline": 1,
+          "retry": 2,
+          "policy": "spin",
+          "done": null,
+          "attempts": 1,
+          "trace": "H"
+        }
+      },
+      "yield_same_priority": {
+        "cases": 4608,
+        "completed": 0,
+        "missed": 4608,
+        "firstMiss": {
+          "hold": 1,
+          "medium": 0,
+          "deadline": 1,
+          "retry": 2,
+          "policy": "yield_same_priority",
+          "done": null,
+          "attempts": 1,
+          "trace": "H"
+        }
+      },
+      "block_no_inheritance": {
+        "cases": 4608,
+        "completed": 2160,
+        "missed": 2448,
+        "firstMiss": {
+          "hold": 1,
+          "medium": 0,
+          "deadline": 1,
+          "retry": 2,
+          "policy": "block_no_inheritance",
+          "done": null,
+          "attempts": 0,
+          "trace": "L"
+        }
+      },
+      "block_inheritance": {
+        "cases": 4608,
+        "completed": 3312,
+        "missed": 1296,
+        "firstMiss": {
+          "hold": 1,
+          "medium": 0,
+          "deadline": 1,
+          "retry": 2,
+          "policy": "block_inheritance",
+          "done": null,
+          "attempts": 0,
+          "trace": "L"
+        }
+      },
+      "periodic_retry": {
+        "cases": 4608,
+        "completed": 1005,
+        "missed": 3603,
+        "firstMiss": {
+          "hold": 1,
+          "medium": 0,
+          "deadline": 1,
+          "retry": 2,
+          "policy": "periodic_retry",
+          "done": null,
+          "attempts": 1,
+          "trace": "H"
+        }
+      }
+    },
+    "retentionSummary": {
+      "cases": 3072,
+      "additionalMisses": 576,
+      "first": {
+        "held": 2,
+        "residual": 1,
+        "observer": 1,
+        "deadline": 1,
+        "immediate": 1,
+        "retained": 2,
+        "additionalMiss": true
+      }
+    },
+    "rows": 23040,
+    "retentionRows": 3072,
+    "selected": [
+      {
+        "hold": 3,
+        "medium": 5,
+        "deadline": 12,
+        "retry": 3,
+        "policy": "spin",
+        "done": null,
+        "attempts": 12,
+        "trace": "HHHHHHHHHHHH"
+      },
+      {
+        "hold": 3,
+        "medium": 5,
+        "deadline": 12,
+        "retry": 3,
+        "policy": "yield_same_priority",
+        "done": null,
+        "attempts": 12,
+        "trace": "HHHHHHHHHHHH"
+      },
+      {
+        "hold": 3,
+        "medium": 5,
+        "deadline": 12,
+        "retry": 3,
+        "policy": "block_no_inheritance",
+        "done": 9,
+        "attempts": 1,
+        "trace": "MMMMMLLLH"
+      },
+      {
+        "hold": 3,
+        "medium": 5,
+        "deadline": 12,
+        "retry": 3,
+        "policy": "block_inheritance",
+        "done": 4,
+        "attempts": 1,
+        "trace": "LLLH"
+      },
+      {
+        "hold": 3,
+        "medium": 5,
+        "deadline": 12,
+        "retry": 3,
+        "policy": "periodic_retry",
+        "done": null,
+        "attempts": 4,
+        "trace": "HMMHMMHMLHLL"
+      }
+    ]
+  },
+  "independentVerification": {
+    "completedCounts": {
+      "spin": 0,
+      "yield_same_priority": 0,
+      "block_no_inheritance": 2160,
+      "block_inheritance": 3312,
+      "periodic_retry": 1005
+    },
+    "retentionAdditionalMisses": 576,
+    "allAggregateCountsMatch": true
+  },
+  "totalEvaluations": 26112,
+  "limits": [
+    "Dimensionless slots; not device time, probabilities, actual priorities, deadlines or recommended policy.",
+    "Strict fixed-priority single CPU; one initially held lock, all work ready at start, no other high-priority task, no ISR, new arrivals, context-switch overhead or repeated acquisition.",
+    "Ideal immediate priority inheritance model only, not the actual FreeRTOS implementation or full priority inheritance semantics.",
+    "Retention comparison assumes no remaining high-priority waiter, holder ready with residual work, observer lower than retained priority but higher than base priority.",
+    "Repeated parameter combinations across policies and irrelevant retry values counted separately.",
+    "No actual device execution, physical safety validation, production configuration or OEM decompilation."
+  ]
+}
