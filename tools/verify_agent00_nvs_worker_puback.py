@@ -46,7 +46,7 @@ def main():
     def string_at(addr):
         for base,data in seg:
             if base<=addr<base+len(data):
-                off=addr-base; end=data.find(b"\\0",off)
+                off=addr-base; end=data.find(b"\0",off)
                 return data[off:end]
         raise AssertionError(f"unmapped string {addr:#x}")
     def find_abs_pair(target,callsite,window=72):
