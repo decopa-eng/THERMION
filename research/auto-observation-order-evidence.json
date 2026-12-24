@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "stage": 111,
+  "agent": "00",
+  "scope": "Synthetic order-only observation ledger. No vendor sequence field, authentication or protocol assumption. Unique sequence order within epoch, equal sequence same field identical, epoch switch authoritative, no wrap, no real concurrency or device.",
+  "events": [
+    {
+      "id": "A",
+      "epoch": 1,
+      "seq": 1,
+      "fields": [
+        "actual",
+        "target"
+      ]
+    },
+    {
+      "id": "B",
+      "epoch": 1,
+      "seq": 2,
+      "fields": [
+        "actual"
+      ]
+    },
+    {
+      "id": "C",
+      "epoch": 1,
+      "seq": 3,
+      "fields": [
+        "target"
+      ]
+    },
+    {
+      "id": "D",
+      "epoch": 1,
+      "seq": 2,
+      "fields": [
+        "actual"
+      ]
+    },
+    {
+      "id": "E",
+      "epoch": 2,
+      "seq": 1,
+      "fields": [
+        "target"
+      ]
+    },
+    {
+      "id": "X",
+      "switch": 2
+    }
+  ],
+  "groups": [
+    {
+      "name": "same_epoch",
+      "events": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "schedules": 24,
+      "results": {
+        "arrival": {
+          "mismatch_schedules": 14,
+          "regression_schedules": 18,
+          "first_mismatch": {
+            "order": [
+              "B",
+              "C",
+              "A",
+              "D"
+            ],
+            "actual": {
+              "actual": 2,
+              "target": 1
+            },
+            "expected": {
+              "actual": 2,
+              "target": 3
+            }
+          }
+        },
+        "global": {
+          "mismatch_schedules": 8,
+          "regression_schedules": 0,
+          "first_mismatch": {
+            "order": [
+              "A",
+              "C",
+              "B",
+              "D"
+            ],
+            "actual": {
+              "actual": 1,
+              "target": 3
+            },
+            "expected": {
+              "actual": 2,
+              "target": 3
+            }
+          }
+        },
+        "field": {
+          "mismatch_schedules": 0,
+          "regression_schedules": 0,
+          "first_mismatch": null
+        }
+      }
+    },
+    {
+      "name": "epoch_transition",
+      "events": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "X"
+      ],
+      "schedules": 720,
+      "results": {
+        "arrival": {
+          "mismatch_schedules": 0,
+          "regression_schedules": 216,
+          "first_mismatch": null
+        },
+        "global": {
+          "mismatch_schedules": 0,
+          "regression_schedules": 0,
+          "first_mismatch": null
+        },
+        "field": {
+          "mismatch_schedules": 0,
+          "regression_schedules": 0,
+          "first_mismatch": null
+        }
+      }
+    }
+  ],
+  "total_schedules": 744,
+  "policy_evaluations": 2232
+}

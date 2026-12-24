@@ -1,0 +1,21 @@
+name: Agent 00 stage 111 observation order
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent00-stage111-order.yml'
+      - 'tools/verify_agent00_observation_order.py'
+      - 'research/auto-observation-order-evidence.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  abstract-only:
+    if: github.event.repository.private == false && github.repository == 'decopa-eng/THERMION'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 tools/verify_agent00_observation_order.py

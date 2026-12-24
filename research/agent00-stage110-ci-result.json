@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "stage": 110,
+  "agent": "00",
+  "run_id": 51576666298,
+  "job_id": 159408247279,
+  "verified_commit": "ad04b44cea3c390427251bd9b21d20ee29362070",
+  "conclusion": "success",
+  "abstract_groups": {
+    "gate": 256,
+    "field_age_epoch": 10,
+    "publication": 64,
+    "total": 330
+  },
+  "scope": "Independent abstract replay, separate from primary suite 7489."
+}

@@ -167,3 +167,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 108 — MQTT fragment lifecycle](mqtt-fragment-lifecycle.md): selected result/reset/ownership boundaries, replay pending.
 - [Stage 109 — MQTT finalization lifecycle](mqtt-finalization-lifecycle.md): selected reject result, clearing and publication boundary; Stage 108 CI receipt.
 - [Stage 110 — Observation publication acceptance](auto-observation-acceptance.md): independent abstract test oracle and Stage109 CI receipt.
+- [Stage 111 — Observation ordering](auto-observation-order.md): partial-field supersession and epoch retirement oracle; Stage 110 CI closure.

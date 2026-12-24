@@ -397,3 +397,8 @@ Stage109 CI closure: run 51576197693/job 159406693733 SUCCESS; six new static gr
 
 ## Stage 110 — Ajan 00
 Independent proposed observation acceptance oracle: 256 gate combinations, 10 synthetic age/epoch cases, 64 publication combinations executed connector-side; 330 total, hosted replay pending. No new OEM scan, no production policy/timeouts, no actual runtime or P0 closure. See research/auto-observation-acceptance.md. Prior primary 7489 unchanged.
+
+Stage 110 CI closure: run 51576666298/job 159408247279 SUCCESS, 330 abstract cases separately tracked. See research/agent00-stage110-ci-result.json.
+
+## Stage 111 — Ajan 00
+Original order-only partial-field/epoch model, 744 schedules and 2232 policy evaluations connector-side. Avoided Agent98 R024 shared-memory snapshot duplication. Final per-field maximum oracle distinguished arrival/global/field watermarks under synthetic nonwrap assumptions, no production design or protocol sequence assumed. Host replay pending. Primary 7489 unchanged; no physical P0 closure. See research/auto-observation-order.md.
