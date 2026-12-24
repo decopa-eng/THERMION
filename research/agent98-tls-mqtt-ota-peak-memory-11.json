@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "esp_idf": {
+    "version": "v6.1.1",
+    "sources": [
+      {
+        "path": "components/mbedtls/Kconfig",
+        "blob": "069b15c467205e486cfaf9beed1928e7e5ab4798"
+      },
+      {
+        "path": "components/mbedtls/port/esp_mem.c",
+        "blob": "86a7cd01643b10e5fe4eefd3065a7cbbc2953390"
+      },
+      {
+        "path": "components/mbedtls/config/mbedtls_preset_default.conf",
+        "blob": "e9b78ce946941cfae32535eba300934fcdeac51b"
+      },
+      {
+        "path": "components/esp_https_ota/src/esp_https_ota.c",
+        "blob": "477f87b4dc3997af3161adc036c52a4a7c141471"
+      },
+      {
+        "path": "components/esp_https_ota/include/esp_https_ota.h",
+        "blob": "9fec555ba0416d1c65162d567796e1359dd7c93f"
+      },
+      {
+        "path": "components/esp_https_ota/Kconfig",
+        "blob": "4b8d4fde0e36d0e67926c83e1ac9cbab6230fd99"
+      },
+      {
+        "path": "docs/en/api-reference/system/esp_https_ota.rst",
+        "blob": "3993109fb7684ebc6330f95fdfc9cb74ef99ef64"
+      }
+    ],
+    "tls": {
+      "asymmetric": true,
+      "input_bytes": 16384,
+      "output_bytes": 4096,
+      "dynamic_buffer": false,
+      "variable_buffer_length": false
+    }
+  },
+  "ota": {
+    "default_staging_buffer_bytes": 1024,
+    "allocation": "max(http_config.buffer_size, 1024)",
+    "partial_download_example": {
+      "rx_before": 16384,
+      "rx_after": 4096,
+      "documented_saving": 12288
+    },
+    "chunked_transfer_supported": false,
+    "requires_http_range": true
+  },
+  "mqtt": {
+    "repository": "espressif/esp-mqtt",
+    "commit": "a121793a7bad09b6008167ffbfaa0b11ab91f32e",
+    "commit_date": "2026-12-22",
+    "files": [
+      {
+        "path": "lib/mqtt_outbox.c",
+        "blob": "2e90fb24192bebfa7a7af6e2ccc9a7222334aab8"
+      },
+      {
+        "path": "lib/mqtt_msg/mqtt_msg.c",
+        "blob": "78936d99fd68f7ef250391c6c733221590da43b2"
+      },
+      {
+        "path": "lib/mqtt_msg/include/mqtt_msg.h",
+        "blob": "bb3b05709753659144b7858ecc71553a185052d2"
+      },
+      {
+        "path": "mqtt_client.c",
+        "blob": "319157665e57eef1f3944745d9d7310a64e59d80"
+      },
+      {
+        "path": "Kconfig",
+        "blob": "d6866ab00b7b507cbf08c094ba76aa0952da4149"
+      }
+    ],
+    "contracts": {
+      "skip_publish_if_disconnected_default": false,
+      "outbox_expiry_ms": 30000,
+      "retransmit_ms": 1000,
+      "zero_outbox_limit": "unlimited",
+      "accounting": "sum of message.buffer_length only",
+      "metadata_excluded": true,
+      "stored_qos": [
+        1,
+        2
+      ],
+      "qos0_outbox_storage": false,
+      "default_memory": "MALLOC_CAP_DEFAULT",
+      "optional_external_memory": "MALLOC_CAP_SPIRAM"
+    }
+  },
+  "unresolved": [
+    "Exact THERMION esp-mqtt component commit/version not reconciled with inspected upstream snapshot",
+    "Actual outbox limit and disconnected publish setting in THERMION config",
+    "Actual HTTP buffer_size and OTA buffer_caps",
+    "TLS peak heap/lifetime on C3",
+    "No combined OTA+MQTT+Wi-Fi peak measurement",
+    "No production config change"
+  ]
+}
