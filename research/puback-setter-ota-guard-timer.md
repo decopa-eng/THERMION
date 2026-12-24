@@ -41,7 +41,7 @@ The timer callback begins at `0x4200fd52`. Its body reads a separate cluster of 
 - `0x4200fd8e`: word at `-492`;
 - `0x4200fda0`: word at `-504`;
 - `0x4200fdb2`: word at `-496`;
-- `0x4200fdec`: word at `-500`;
+- `0x4200fdf0`: word at `-500`;
 - `0x4200fe08`: word at `-508`;
 - `0x4200fe20`: clears the byte at `-512` on its cleanup branch.
 
