@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "git_blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned official BIN reread; selected RV32IMC instruction and register decode, direct call/tail target and bounded address-materialization scan of IROM/IRAM, aligned pointer scan of file-backed data, pinned SDK source comparison.",
+  "sdk": {
+    "idf": "v5.3.3",
+    "nimble_submodule": "fc098022e7965ddbabb33cfdf38f1f9235b71538",
+    "port_source": "porting/nimble/src/nimble_port.c",
+    "controller_source": "components/bt/controller/esp32c3/bt.c",
+    "source_ranges": {
+      "port_init": [
+        170,
+        222
+      ],
+      "port_deinit": [
+        230,
+        260
+      ],
+      "port_stop": [
+        263,
+        299
+      ],
+      "port_run": [
+        301,
+        315
+      ],
+      "controller_deinit": [
+        1798,
+        1818
+      ],
+      "controller_enable": [
+        1905,
+        1960
+      ],
+      "controller_disable": [
+        2000,
+        2045
+      ]
+    }
+  },
+  "port": {
+    "init": "0x4202c368",
+    "init_call": "0x42022544",
+    "controller_init": {
+      "target": "0x4202361a",
+      "call": "0x4202c386",
+      "config_bytes": 80
+    },
+    "controller_enable": {
+      "target": "0x420239b2",
+      "call": "0x4202c390",
+      "mode_argument": 1
+    },
+    "host_init": {
+      "target": "0x4202c2ea",
+      "call": "0x4202c3a6"
+    },
+    "enable_failure_deinit": "0x4202c398",
+    "host_failure_disable": "0x4202c3ae",
+    "deinit": {
+      "entry": "0x4202c3b4",
+      "host_deinit": {
+        "site": "0x4202c3b8",
+        "target": "0x4202c32e",
+        "result_check": "0x4202c3bc"
+      },
+      "controller_disable": {
+        "site": "0x4202c3be",
+        "target": "0x42023a58",
+        "result_check": "0x4202c3c2"
+      },
+      "controller_deinit": {
+        "site": "0x4202c3c8",
+        "target": "0x42023972",
+        "tail": true
+      }
+    }
+  },
+  "controller": {
+    "state_ram": "0x3fc921b8",
+    "enable_required_state": 1,
+    "enable_check": "0x420239c8",
+    "enabled_state": 2,
+    "enable_store": "0x42023a44",
+    "disable_required_state": 2,
+    "disable_check": "0x42023a6e",
+    "disable_wait_call": "0x42023a78",
+    "disable_wait_branch": "0x42023a7c",
+    "disable_transition": 1,
+    "disable_store": "0x42023aaa",
+    "deinit_required_state": 1,
+    "deinit_check": "0x4202397c",
+    "deinit_invalid_state": 259,
+    "deinit_cleanup_calls": [
+      "0x4202399c",
+      "0x420239a0"
+    ]
+  },
+  "host": {
+    "entry": "0x4202242e",
+    "entry_materialization": "0x42022650",
+    "create_call": "0x42022658",
+    "stack_argument": 4096,
+    "priority_argument": 5,
+    "run_call": "0x42022436",
+    "run_target": "0x40381b26",
+    "event_get_indirect": "0x40381b58",
+    "event_run_indirect": "0x40381b64",
+    "stop_event_compare": "0x40381b66",
+    "stop_event_candidate": "0x3fc9dfdc",
+    "post_run_signal_candidate": "0x4202244a",
+    "task_handle_clear": "0x42022454",
+    "task_handle_ram": "0x3fc9decc",
+    "self_delete_argument": 0,
+    "self_delete_tail": "0x4202245c",
+    "self_delete_candidate": "0x420e75c0"
+  },
+  "application_cleanup": {
+    "entry": "0x42022460",
+    "only_direct_reference": "0x420225f6",
+    "second_resource_clear": "0x420224ce",
+    "port_cleanup_call": "0x420225fa",
+    "port_cleanup_only_direct_reference": true,
+    "cleanup_pointer_hits": 0,
+    "cleanup_materialization_hits": 0,
+    "normal_shutdown_proven": false
+  },
+  "limitations": [
+    "SDK API identification is strong structural inference, not ELF symbol recovery.",
+    "Linear reference scan and bounded constant-materialization scan do not resolve arbitrary computed pointers or all executable boundaries.",
+    "No normal successful setup shutdown established; host run return and task-delete path existence do not establish reachability in normal operation.",
+    "No confirmed memory-release API, actual reclaimed RAM, power or RF measurement; Wi-Fi shared resources not assumed disabled.",
+    "No target operation, deployment or P0 closure."
+  ]
+}

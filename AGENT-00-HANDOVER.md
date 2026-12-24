@@ -34,3 +34,6 @@ Klipper-associated alternate record identified by serialization and adjacent moo
 
 ## Stage 21 — Ajan 00
 Five MQTT events and six event-field offsets matched pinned ESP-MQTT SDK; 424-byte projection reset does not overlap published record; ten numeric mask transfers mapped. Corrected Stage 19 first threshold: BOTH local comparisons consume target temperature x13, actual x28 is snapshot-tracked. See research/mqtt-event-projection.md and JSON. Timestamp expiry reader and per-field TTL still unresolved; no runtime or P0 closure. Status-only chat.
+
+## Stage 22 — Ajan 00
+04.x NimBLE init/deinit wrapper and controller enable/disable/deinit candidates corroborated against pinned public SDK; host task run exit and handle clear traced. Direct cleanup callers remain in selected startup-failure path; normal shutdown and measured memory/power savings OPEN. See research/ble-lifecycle.md and JSON. No P0 closure; status-only chat.
