@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "baseline": "ee6fa728e952d192c1f2d1a45d57be96816b9f37",
+  "date": "2026-12-24",
+  "scope": "Original abstract research-only handoff evidence classifier; no human approval or implementation authorization",
+  "fields": [
+    "neutral",
+    "sourceIdentity",
+    "evidence",
+    "reviewBound",
+    "reviewIndependent",
+    "implementerUnexposed",
+    "license",
+    "noReferenceCode",
+    "noPrivateAssets",
+    "exactPayload"
+  ],
+  "total": 1024,
+  "eligible": 1,
+  "ineligible": 1023,
+  "omittedPredicateMutants": {
+    "neutral": 1,
+    "sourceIdentity": 1,
+    "evidence": 1,
+    "reviewBound": 1,
+    "reviewIndependent": 1,
+    "implementerUnexposed": 1,
+    "license": 1,
+    "noReferenceCode": 1,
+    "noPrivateAssets": 1,
+    "exactPayload": 1
+  },
+  "sourcePins": {
+    "sdk": {
+      "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+      "toolsBlob": "cb3c9af548a60af831b01b6032d7e3e87b5e97bc",
+      "qemu": "esp_develop_9.2.2_20260417",
+      "qemuCommit": "40edccac415693c5130f91c01d84176ae6008566",
+      "linux": {
+        "size": 16842920,
+        "sha256": "547f03e04701a92cbb699f7f7d015adc1f5b5ef93cbb94c0dd9b7107e2d84e77"
+      },
+      "windows": {
+        "size": 38496020,
+        "sha256": "697aa4800a1f52be0b1693b30e22a684f7ea93c46c489e619384cae7b0e9b87b"
+      }
+    },
+    "qemuDocs": {
+      "commit": "cdee381dce7b88b5207ec48c72984ca31d495dd3",
+      "blob": "3f3c25c0033054a0bb745bf99059e9ffe013382b"
+    },
+    "espEmu": {
+      "tag": "v1.6.0",
+      "published": "2026-12-16T14:23:37Z",
+      "linuxSize": 8894280,
+      "registryDigest": "sha256:702c6b3e10eeca2634c4a760cb7f03997a47cbf30c58fc155c95f7b610402dec",
+      "docs": {
+        "features": "b29f9aae1802c47b4e54dd330ca9956102931ae4",
+        "parts": "12892e279742f2ff94da8b0ad5221805b6db8725",
+        "networking": "b0fd17a9119f759b763e6a705c5ca5280c60e61a",
+        "ble": "d872167aea9a50a6b450e0a08227fa9062dc3f7e",
+        "license": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+      }
+    }
+  },
+  "limits": [
+    "No emulator binary downloaded, hash independently calculated, or executed",
+    "No product firmware, physical IO, target build, or safety acceptance",
+    "Boolean coverage is not workflow security, independent staffing or actual reviewer verification",
+    "No standards or certification survey"
+  ]
+}
