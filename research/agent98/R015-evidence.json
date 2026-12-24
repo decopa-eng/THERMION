@@ -1,0 +1,4145 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R015",
+  "run": {
+    "id": 51503868032,
+    "job": 159168724314,
+    "revision": "dbbfc7ddf942336bc4fecbbf07d76c7106c39fa4",
+    "conclusion": "success",
+    "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "workflowBlob": "93226df83ec93904baaebf9ea8198668aed61bf1",
+    "containerDigest": "sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+    "config": [
+      "CONFIG_LIBC_PICOLIBC=y",
+      "CONFIG_COMPILER_FLOAT_LIB_FROM_GCCLIB=y",
+      "CONFIG_FREERTOS_UNICORE=y"
+    ],
+    "sourceIdentities": [
+      {
+        "path": "R014-mask-probe.cpp",
+        "blob": "9de19c12d2aebe8f007db2109955e263e959bae4",
+        "sha256": "ad2a7316ff8512d95dde338abb3e204ee4a858e7b663d8f20cb6da784fa2ce8c"
+      },
+      {
+        "path": "R014-attribution.py",
+        "blob": "d22aaba32cdbf9c0dca4c85bc8c070fd75903860",
+        "sha256": "47dc58de4aa25d3945b59d11e5acefef5405bfb2fd1cfcb7eaa3c3c5d73bcc66"
+      }
+    ],
+    "inputCompiles": 16,
+    "partialLinks": 32,
+    "elfHeaderChecks": 48
+  },
+  "prior": {
+    "blob": "51bb6358145e22cf33d5ba33b5c130f1dcfb3504",
+    "archiveHashesAllMatch": true
+  },
+  "rawRunnerReceipt": {
+    "multilib": "rv32imc_zicsr_zifencei/ilp32/no-rtti",
+    "archives": [
+      {
+        "path": "build/esp-idf/cxx/libcxx.a",
+        "sha256": "509abba90dbc7f6689e9369f4dea1553b1f9f74ad05dc6227b984139809d2892"
+      },
+      {
+        "path": "build/esp-idf/esp_libc/libesp_libc.a",
+        "sha256": "06b60706ba3b118b355d16473253b95eddc1db022a292716372b821bccd6298f"
+      },
+      {
+        "path": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+        "sha256": "576efde2afce3254cc32a2057fa7653e774b2f5bf0010719706b3698e5ea9ef5"
+      },
+      {
+        "path": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+        "sha256": "586c29ebc3968fabe65aec8253db372b016edf3bf79986e8a87ceed61633d07c"
+      }
+    ],
+    "profiles": [
+      {
+        "mask": 0,
+        "features": [],
+        "input": {
+          "text": 6,
+          "data": 0,
+          "bss": 0,
+          "file_bytes": 4320,
+          "sha256": "0bd2c6bc6795190301b6407fc81368ef8a98886430bb438ae8b133c6cc2a2f67"
+        },
+        "input_undefined": [],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 6,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 4320,
+              "sha256": "766095fd9e57595d0db35bc8841477d939e265d4a8dfdd0bc84e37e104141b2e"
+            },
+            "retained_helpers": [],
+            "undefined": [],
+            "archive_members": [],
+            "map_sha256": "68b228c2e3e27daa9dfdc633cf62f88fa7adf79bb83235e6dd1c58899c2ba16f"
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 6,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 4136,
+              "sha256": "0da68277ca1a2421424c725469c593d5e914de3b5315916f35ccf0ef4cea3dfa"
+            },
+            "retained_helpers": [],
+            "undefined": [],
+            "archive_members": [],
+            "map_sha256": "f1fb4ce6ee86f811b82c1327bff14d9ac155b240e8edffe2c50b891c1f148f7b"
+          }
+        }
+      },
+      {
+        "mask": 1,
+        "features": [
+          1
+        ],
+        "input": {
+          "text": 42,
+          "data": 0,
+          "bss": 0,
+          "file_bytes": 5680,
+          "sha256": "fb3b99e80923a35802869aa538d468cc8f30a642ad6209617c0a7f7456d28709"
+        },
+        "input_undefined": [
+          "__udivdi3"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 1116,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 61552,
+              "sha256": "6908b29402038aafa20c2b58d5740f0544b73be51f5dce7a62ec4639312efea7"
+            },
+            "retained_helpers": [
+              "__udivdi3"
+            ],
+            "undefined": [],
+            "archive_members": [
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              }
+            ],
+            "map_sha256": "29a20445bea45bba15f6ec712994bbcfe08557992435d99ccd3df3b700c31344"
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 1116,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 61400,
+              "sha256": "c66078ff517eff1396efbe61f31c15f02476abe889ee24b062bb0c52dbddac7b"
+            },
+            "retained_helpers": [
+              "__udivdi3"
+            ],
+            "undefined": [],
+            "archive_members": [
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              }
+            ],
+            "map_sha256": "9055a65665b087ac4cf3b58b015c3a5c126f08a669cda16fdf5c39cb79c6b451"
+          }
+        }
+      },
+      {
+        "mask": 2,
+        "features": [
+          2
+        ],
+        "input": {
+          "text": 36,
+          "data": 0,
+          "bss": 0,
+          "file_bytes": 5636,
+          "sha256": "c3dcae3fca93f187d49c2da209edd2611c11dbe000e11efd07e943702c28e1fe"
+        },
+        "input_undefined": [
+          "__atomic_fetch_add_4"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 6732,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 342612,
+              "sha256": "ccd0af01514e83d20d42260c91fc8e842d00a00cce3599131224c0da5d37e048"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8"
+            ],
+            "undefined": [
+              "vPortClearInterruptMaskFromISR",
+              "xPortSetInterruptMaskFromISR"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              }
+            ],
+            "map_sha256": "83f689d0c73a7d722d96d1f4cc5f293c43ab6106b6046d28f49753e3a981c349"
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 84,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 131800,
+              "sha256": "ed90a98768b7cf97fdf3ee0efa570a3c4aa080613eca25c06a5deda152847603"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4"
+            ],
+            "undefined": [
+              "vPortClearInterruptMaskFromISR",
+              "xPortSetInterruptMaskFromISR"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              }
+            ],
+            "map_sha256": "ae56663d26ecfb3072d49cf595afe3980aacfa549c26fcb8d1da13591ddfeb67"
+          }
+        }
+      },
+      {
+        "mask": 3,
+        "features": [
+          1,
+          2
+        ],
+        "input": {
+          "text": 76,
+          "data": 0,
+          "bss": 0,
+          "file_bytes": 6320,
+          "sha256": "ac0156bd29a716895a10e816cdaecbdb01d19a2e9ac239bd36af9b8c55b0295a"
+        },
+        "input_undefined": [
+          "__atomic_fetch_add_4",
+          "__udivdi3"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 7846,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 394400,
+              "sha256": "7e2197b05761241ca1318ba3354e52df5005bf413cfa88e9ec07a376299ef0c4"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8",
+              "__udivdi3"
+            ],
+            "undefined": [
+              "vPortClearInterruptMaskFromISR",
+              "xPortSetInterruptMaskFromISR"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              }
+            ],
+            "map_sha256": "72166d91b27048c003012c5e26e80d1eedd6e51ae904770d1bcc7860319dbf4f"
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 1198,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 187144,
+              "sha256": "f031b8a401e0ac79a6c775a7b37cd48dd2fecc165fc0a431061dfaab139ddf6b"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__udivdi3"
+            ],
+            "undefined": [
+              "vPortClearInterruptMaskFromISR",
+              "xPortSetInterruptMaskFromISR"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              }
+            ],
+            "map_sha256": "376981fdfef32ea812bfe86436cb5b54de60006557dda742684159f5e96fa504"
+          }
+        }
+      },
+      {
+        "mask": 4,
+        "features": [
+          4
+        ],
+        "input": {
+          "text": 40,
+          "data": 0,
+          "bss": 0,
+          "file_bytes": 5612,
+          "sha256": "6a363af8894209350f84bfb90a509990b5ff7dec2d4ff3cc778d62782cb3fbee"
+        },
+        "input_undefined": [
+          "__atomic_fetch_add_8"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 6736,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 342588,
+              "sha256": "76280ace5a811029e8e3ada7c38ed6391e7004f830a150567f419f9e8e1ecfd7"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8"
+            ],
+            "undefined": [
+              "vPortClearInterruptMaskFromISR",
+              "xPortSetInterruptMaskFromISR"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              }
+            ],
+            "map_sha256": "88122badc0935b0adec5d3376c191e6774dd46389884dbdce0c7bbd584405071"
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 120,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 131580,
+              "sha256": "ea074c832c61054f304c1e838cca4f0a373122d0439971ad9a4900496f9eb95f"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_8"
+            ],
+            "undefined": [
+              "vPortClearInterruptMaskFromISR",
+              "xPortSetInterruptMaskFromISR"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              }
+            ],
+            "map_sha256": "56f80feb8c26f2f0de5d998e46e8004d632f3e21c94b9a86a1ebb0a62c236db3"
+          }
+        }
+      },
+      {
+        "mask": 5,
+        "features": [
+          1,
+          4
+        ],
+        "input": {
+          "text": 78,
+          "data": 0,
+          "bss": 0,
+          "file_bytes": 6376,
+          "sha256": "491c08faaa52b409c605bf1debceccd8a3c5948b54575b3b90bcc6f5e2cdaaca"
+        },
+        "input_undefined": [
+          "__atomic_fetch_add_8",
+          "__udivdi3"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 7848,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 394448,
+              "sha256": "57484da3a38037a175fbf768364b9bd457f84ea5dc5df2f3d0db7368b77ca7e4"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8",
+              "__udivdi3"
+            ],
+            "undefined": [
+              "vPortClearInterruptMaskFromISR",
+              "xPortSetInterruptMaskFromISR"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              }
+            ],
+            "map_sha256": "e8b3c544f9ab43dd14919f2bbf31bc416200c477470e8a779ab6e4d0e627c832"
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 1232,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 186996,
+              "sha256": "59c196ffb439c9ab6267cd1ef23fb002787e10bf777ee83ec9e724325272ab29"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_8",
+              "__udivdi3"
+            ],
+            "undefined": [
+              "vPortClearInterruptMaskFromISR",
+              "xPortSetInterruptMaskFromISR"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              }
+            ],
+            "map_sha256": "7a9f36423fb2ccccb2fdd6d720b00447704c00573e28f0f3446aec73daf8efbb"
+          }
+        }
+      },
+      {
+        "mask": 6,
+        "features": [
+          2,
+          4
+        ],
+        "input": {
+          "text": 72,
+          "data": 0,
+          "bss": 0,
+          "file_bytes": 6364,
+          "sha256": "44033ed8151d7ddc54b2dfafade1c996e43f92b70a49e2f6f243d345f284c7e1"
+        },
+        "input_undefined": [
+          "__atomic_fetch_add_4",
+          "__atomic_fetch_add_8"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 6768,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 343244,
+              "sha256": "c3bd83518589bab4b0b307eb52f8f583c884dbcbdc08ee2a3f6f38d1fc9bb19c"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8"
+            ],
+            "undefined": [
+              "vPortClearInterruptMaskFromISR",
+              "xPortSetInterruptMaskFromISR"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              }
+            ],
+            "map_sha256": "2ab36a9085dca86b0d861282e2aa61127368dff1446132730abf62c1288bb130"
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 200,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 134052,
+              "sha256": "191344689e11f3836cb23aab67174445894b3d8a8202cf462088bd5485c3519b"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8"
+            ],
+            "undefined": [
+              "vPortClearInterruptMaskFromISR",
+              "xPortSetInterruptMaskFromISR"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              }
+            ],
+            "map_sha256": "fa8a9ed1267d4dec738b72878152f68885f63e308f24bd914ae438235facfbc9"
+          }
+        }
+      },
+      {
+        "mask": 7,
+        "features": [
+          1,
+          2,
+          4
+        ],
+        "input": {
+          "text": 138,
+          "data": 0,
+          "bss": 0,
+          "file_bytes": 6908,
+          "sha256": "bc471db60ef8020fa04be27361652dbf39185a95b75d2d108efddb3a30f31af2"
+        },
+        "input_undefined": [
+          "__atomic_fetch_add_4",
+          "__atomic_fetch_add_8",
+          "__udivdi3"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 7908,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 394920,
+              "sha256": "f6a26acc03165e787e6e965224d408d78228a52dd384fabb06b565dfff8e4215"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8",
+              "__udivdi3"
+            ],
+            "undefined": [
+              "vPortClearInterruptMaskFromISR",
+              "xPortSetInterruptMaskFromISR"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              }
+            ],
+            "map_sha256": "8930377c39b405059cd9bd455c6bb23b4e0fb291f1e2f9574a492afee2df80c0"
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 1340,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 189248,
+              "sha256": "1f1e465feee521160cccb17a58d2b5e0ed624c700d03df2e2f546ad63d2e37b7"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8",
+              "__udivdi3"
+            ],
+            "undefined": [
+              "vPortClearInterruptMaskFromISR",
+              "xPortSetInterruptMaskFromISR"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              }
+            ],
+            "map_sha256": "2ce650f45a510abd5d821cbcf10afae8a6fe8ea94fb6aa6f6ae8a52f34744bf1"
+          }
+        }
+      },
+      {
+        "mask": 8,
+        "features": [
+          8
+        ],
+        "input": {
+          "text": 82,
+          "data": 0,
+          "bss": 12,
+          "file_bytes": 6892,
+          "sha256": "ed0ccb20fe5f81eb6551912e0933a787f93619b42b6f082e191773bad5262c93"
+        },
+        "input_undefined": [
+          "__cxa_guard_acquire",
+          "__cxa_guard_release",
+          "seed"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 2497,
+              "data": 0,
+              "bss": 32,
+              "file_bytes": 108096,
+              "sha256": "b091294c17534ad5e521c601fc559226fbf3287c188d8acb1e24f9460f8f7945"
+            },
+            "retained_helpers": [
+              "__cxa_guard_acquire",
+              "__cxa_guard_release"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "b0a4ab13a596227d450ab2ac1783afbe851fec9a151891e884518412c7116bd2"
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 2086,
+              "data": 0,
+              "bss": 28,
+              "file_bytes": 100360,
+              "sha256": "7249d8cdfc25be46fcf6eb8efd698c9f0de598f285623e763a6980f364e5fb02"
+            },
+            "retained_helpers": [
+              "__cxa_guard_acquire",
+              "__cxa_guard_release"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "a0fcb06d62a2bf836fb0da09314e1429893351a7a519a66350e4510453378885"
+          }
+        }
+      },
+      {
+        "mask": 9,
+        "features": [
+          1,
+          8
+        ],
+        "input": {
+          "text": 122,
+          "data": 0,
+          "bss": 12,
+          "file_bytes": 7616,
+          "sha256": "19b6906d82af8ef82ed47306d447294b5de93a2cea9bc7136a9374e9fe55630f"
+        },
+        "input_undefined": [
+          "__cxa_guard_acquire",
+          "__cxa_guard_release",
+          "__udivdi3",
+          "seed"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 3611,
+              "data": 0,
+              "bss": 32,
+              "file_bytes": 162016,
+              "sha256": "da3a894cf1cff8c58ab0cc0fd1815ee1d5b5f1660b7497afdd58d3244ea78d5f"
+            },
+            "retained_helpers": [
+              "__cxa_guard_acquire",
+              "__cxa_guard_release",
+              "__udivdi3"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "ce71b74760bfcb90fcb35f591f2d7c6c7b96f9ee27e162432c22d3e0d0c196a8"
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 3200,
+              "data": 0,
+              "bss": 28,
+              "file_bytes": 154688,
+              "sha256": "378c91d023040269e11afb17682d25b9654c7a900536d9d6ab592a2747d8e9eb"
+            },
+            "retained_helpers": [
+              "__cxa_guard_acquire",
+              "__cxa_guard_release",
+              "__udivdi3"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "25b9b3c6305fffad13701a6384a84fbb5608bf9c1cbf2a0c053c64e9c0a5dfaf"
+          }
+        }
+      },
+      {
+        "mask": 10,
+        "features": [
+          2,
+          8
+        ],
+        "input": {
+          "text": 108,
+          "data": 0,
+          "bss": 12,
+          "file_bytes": 7388,
+          "sha256": "72aa487f2ac22472f1484060b9dc4201b311d5bfb35f58c14b81e3be8379a306"
+        },
+        "input_undefined": [
+          "__atomic_fetch_add_4",
+          "__cxa_guard_acquire",
+          "__cxa_guard_release",
+          "seed"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 9007,
+              "data": 0,
+              "bss": 32,
+              "file_bytes": 431796,
+              "sha256": "07dc6c68437b0c8ea54eeb981374878b10e89430eec0ae116cd7421cdfac39a1"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8",
+              "__cxa_guard_acquire",
+              "__cxa_guard_release"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortClearInterruptMaskFromISR",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xPortSetInterruptMaskFromISR",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "b649a60186ba40ae73f06ad04dc2ae71a637d5323ef084adb1d6bd262c08c766"
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 2160,
+              "data": 0,
+              "bss": 28,
+              "file_bytes": 225640,
+              "sha256": "267c8430187ca444dcffc63661a9e8fe61c4ba334b1f040d9fe1be52c4cfc0e1"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__cxa_guard_acquire",
+              "__cxa_guard_release"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortClearInterruptMaskFromISR",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xPortSetInterruptMaskFromISR",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "01e2a3344586148476a73521fc52845a511037b4050552a8cb3f674997f37dd1"
+          }
+        }
+      },
+      {
+        "mask": 11,
+        "features": [
+          1,
+          2,
+          8
+        ],
+        "input": {
+          "text": 152,
+          "data": 0,
+          "bss": 12,
+          "file_bytes": 8124,
+          "sha256": "75d2da1a020211a8b49c7280bc5e0ebef0f6560e741be0af7f4ece5807805e46"
+        },
+        "input_undefined": [
+          "__atomic_fetch_add_4",
+          "__cxa_guard_acquire",
+          "__cxa_guard_release",
+          "__udivdi3",
+          "seed"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 10125,
+              "data": 0,
+              "bss": 32,
+              "file_bytes": 483172,
+              "sha256": "92f83c760d192f87943d19b17362ec93c4153a6c47ff4453a557b8c636a0b72c"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8",
+              "__cxa_guard_acquire",
+              "__cxa_guard_release",
+              "__udivdi3"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortClearInterruptMaskFromISR",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xPortSetInterruptMaskFromISR",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "10987bad5c9e85dc5f4516d0e2dc920d1e0889a1bfd094294fe29f9f8d28c5bf"
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 3278,
+              "data": 0,
+              "bss": 28,
+              "file_bytes": 279368,
+              "sha256": "cc528e787c5579f39c80a6f507b34957ef3aa1f64ce502711b2f84d5896f33d3"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__cxa_guard_acquire",
+              "__cxa_guard_release",
+              "__udivdi3"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortClearInterruptMaskFromISR",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xPortSetInterruptMaskFromISR",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "f53b21d99435836db5dc5608020d1b7fe5fb46923ef6177410e36cf14a1b1f99"
+          }
+        }
+      },
+      {
+        "mask": 12,
+        "features": [
+          4,
+          8
+        ],
+        "input": {
+          "text": 122,
+          "data": 0,
+          "bss": 12,
+          "file_bytes": 7748,
+          "sha256": "31c7eb145ce62cf83bec79ca1525a7e8edbee891d1c69c50242221876fe7c14a"
+        },
+        "input_undefined": [
+          "__atomic_fetch_add_8",
+          "__cxa_guard_acquire",
+          "__cxa_guard_release",
+          "seed"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 9021,
+              "data": 0,
+              "bss": 32,
+              "file_bytes": 432112,
+              "sha256": "7d046072bb3c7410d29d75c77c1340a598295c7c14fb4578e86f3cec19fd7908"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8",
+              "__cxa_guard_acquire",
+              "__cxa_guard_release"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortClearInterruptMaskFromISR",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xPortSetInterruptMaskFromISR",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "3fc8ffa821d54ab1cbc1ff30929eb0606ba6060272eee3c3f208bb63c1378d4e"
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 2206,
+              "data": 0,
+              "bss": 28,
+              "file_bytes": 225760,
+              "sha256": "c40e22d561ac75f9980e6c8006dc685469c026074241f704219246043eee02f1"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_8",
+              "__cxa_guard_acquire",
+              "__cxa_guard_release"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortClearInterruptMaskFromISR",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xPortSetInterruptMaskFromISR",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "0c33cd8e674616b19aeb34178990c2b5d9bd2262ca60eda6f45f8bde5ac1bb3f"
+          }
+        }
+      },
+      {
+        "mask": 13,
+        "features": [
+          1,
+          4,
+          8
+        ],
+        "input": {
+          "text": 164,
+          "data": 0,
+          "bss": 12,
+          "file_bytes": 8292,
+          "sha256": "c403c31a35d964608f0b7fceb7b1f2f17834de8eb946fe3047e2f047369cfd02"
+        },
+        "input_undefined": [
+          "__atomic_fetch_add_8",
+          "__cxa_guard_acquire",
+          "__cxa_guard_release",
+          "__udivdi3",
+          "seed"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 10137,
+              "data": 0,
+              "bss": 32,
+              "file_bytes": 483320,
+              "sha256": "daa1d286cfac355b9a3dad2ce1e8fcd288570bd56747c0673297488747870f33"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8",
+              "__cxa_guard_acquire",
+              "__cxa_guard_release",
+              "__udivdi3"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortClearInterruptMaskFromISR",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xPortSetInterruptMaskFromISR",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "81db66c121fdf4df08f7098128363fb0944c3e5bc0d440d42c926e6e6126ce16"
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 3322,
+              "data": 0,
+              "bss": 28,
+              "file_bytes": 279320,
+              "sha256": "ac0542c538e1506e2b25a8eed35daf7924c757c38e8bc33deef7e59c47e4c49e"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_8",
+              "__cxa_guard_acquire",
+              "__cxa_guard_release",
+              "__udivdi3"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortClearInterruptMaskFromISR",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xPortSetInterruptMaskFromISR",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "0daf5f2f613b539fb3440f429a1256f929477e1145f937acc63846b94a930b8b"
+          }
+        }
+      },
+      {
+        "mask": 14,
+        "features": [
+          2,
+          4,
+          8
+        ],
+        "input": {
+          "text": 150,
+          "data": 0,
+          "bss": 12,
+          "file_bytes": 8072,
+          "sha256": "2d99a035d6d30f77b5d71d64ae995f8b8c4f1d25a9546b7f68dfbc613a81551b"
+        },
+        "input_undefined": [
+          "__atomic_fetch_add_4",
+          "__atomic_fetch_add_8",
+          "__cxa_guard_acquire",
+          "__cxa_guard_release",
+          "seed"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 9049,
+              "data": 0,
+              "bss": 32,
+              "file_bytes": 432372,
+              "sha256": "fe9c341e21204312cb3ef029db4c73eba2b0472ec6e7024e90085e51cf712f8d"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8",
+              "__cxa_guard_acquire",
+              "__cxa_guard_release"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortClearInterruptMaskFromISR",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xPortSetInterruptMaskFromISR",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "9c83594bf913f002cae098d4748ec861a33dd3d4914f2378aa0670fd27e59644"
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 2282,
+              "data": 0,
+              "bss": 28,
+              "file_bytes": 227804,
+              "sha256": "7182663cb698966db635f981ed371ffae891c7c4f68d9ffd41ebffaf45c41bfb"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8",
+              "__cxa_guard_acquire",
+              "__cxa_guard_release"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortClearInterruptMaskFromISR",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xPortSetInterruptMaskFromISR",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "589ef08816a0953f950043d9d95a91103de7101fb15e6615f9bc5127ba1009f9"
+          }
+        }
+      },
+      {
+        "mask": 15,
+        "features": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "input": {
+          "text": 196,
+          "data": 0,
+          "bss": 12,
+          "file_bytes": 8800,
+          "sha256": "3d6aa4c8eb218b7e12ed2a0c7a82a46841725cb15b4fac55ebfaf2dbb1372ee2"
+        },
+        "input_undefined": [
+          "__atomic_fetch_add_4",
+          "__atomic_fetch_add_8",
+          "__cxa_guard_acquire",
+          "__cxa_guard_release",
+          "__udivdi3",
+          "seed"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 10169,
+              "data": 0,
+              "bss": 32,
+              "file_bytes": 483744,
+              "sha256": "6caf253f0c958bdd368becaace5f1c2c4c4053f159a2f0c78ed39cda987a1cae"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8",
+              "__cxa_guard_acquire",
+              "__cxa_guard_release",
+              "__udivdi3"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortClearInterruptMaskFromISR",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xPortSetInterruptMaskFromISR",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "6533a5096e009dc7993631816ff0d085eaa6a4e6d8a99a3887b6d390c3adca97"
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 3402,
+              "data": 0,
+              "bss": 28,
+              "file_bytes": 281524,
+              "sha256": "0724a05a53b9059d791defca7e76067e47000123419ad1ea17049ee3cca520f8"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8",
+              "__cxa_guard_acquire",
+              "__cxa_guard_release",
+              "__udivdi3"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortClearInterruptMaskFromISR",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xPortSetInterruptMaskFromISR",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "87e35e4e2715c5a12899f2441bd578c7b20b872daf4094a9b56354d7f5830a71"
+          }
+        }
+      }
+    ],
+    "scope": "ET_REL only; no final SDK link, ROM or physical placement, no execution"
+  },
+  "derived": {
+    "categories": {
+      "extract": {
+        "text": {
+          "baseline": 6,
+          "all": 10169,
+          "marginal": [
+            {
+              "bit": 1,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 1110
+                },
+                {
+                  "mask": 2,
+                  "delta": 1114
+                },
+                {
+                  "mask": 4,
+                  "delta": 1112
+                },
+                {
+                  "mask": 6,
+                  "delta": 1140
+                },
+                {
+                  "mask": 8,
+                  "delta": 1114
+                },
+                {
+                  "mask": 10,
+                  "delta": 1118
+                },
+                {
+                  "mask": 12,
+                  "delta": 1116
+                },
+                {
+                  "mask": 14,
+                  "delta": 1120
+                }
+              ]
+            },
+            {
+              "bit": 2,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 6726
+                },
+                {
+                  "mask": 1,
+                  "delta": 6730
+                },
+                {
+                  "mask": 4,
+                  "delta": 32
+                },
+                {
+                  "mask": 5,
+                  "delta": 60
+                },
+                {
+                  "mask": 8,
+                  "delta": 6510
+                },
+                {
+                  "mask": 9,
+                  "delta": 6514
+                },
+                {
+                  "mask": 12,
+                  "delta": 28
+                },
+                {
+                  "mask": 13,
+                  "delta": 32
+                }
+              ]
+            },
+            {
+              "bit": 4,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 6730
+                },
+                {
+                  "mask": 1,
+                  "delta": 6732
+                },
+                {
+                  "mask": 2,
+                  "delta": 36
+                },
+                {
+                  "mask": 3,
+                  "delta": 62
+                },
+                {
+                  "mask": 8,
+                  "delta": 6524
+                },
+                {
+                  "mask": 9,
+                  "delta": 6526
+                },
+                {
+                  "mask": 10,
+                  "delta": 42
+                },
+                {
+                  "mask": 11,
+                  "delta": 44
+                }
+              ]
+            },
+            {
+              "bit": 8,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 2491
+                },
+                {
+                  "mask": 1,
+                  "delta": 2495
+                },
+                {
+                  "mask": 2,
+                  "delta": 2275
+                },
+                {
+                  "mask": 3,
+                  "delta": 2279
+                },
+                {
+                  "mask": 4,
+                  "delta": 2285
+                },
+                {
+                  "mask": 5,
+                  "delta": 2289
+                },
+                {
+                  "mask": 6,
+                  "delta": 2281
+                },
+                {
+                  "mask": 7,
+                  "delta": 2261
+                }
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "bits": [
+                1,
+                2
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 4
+                },
+                {
+                  "mask": 4,
+                  "delta": 28
+                },
+                {
+                  "mask": 8,
+                  "delta": 4
+                },
+                {
+                  "mask": 12,
+                  "delta": 4
+                }
+              ]
+            },
+            {
+              "bits": [
+                1,
+                4
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 2
+                },
+                {
+                  "mask": 2,
+                  "delta": 26
+                },
+                {
+                  "mask": 8,
+                  "delta": 2
+                },
+                {
+                  "mask": 10,
+                  "delta": 2
+                }
+              ]
+            },
+            {
+              "bits": [
+                1,
+                8
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 4
+                },
+                {
+                  "mask": 2,
+                  "delta": 4
+                },
+                {
+                  "mask": 4,
+                  "delta": 4
+                },
+                {
+                  "mask": 6,
+                  "delta": -20
+                }
+              ]
+            },
+            {
+              "bits": [
+                2,
+                4
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": -6694
+                },
+                {
+                  "mask": 1,
+                  "delta": -6670
+                },
+                {
+                  "mask": 8,
+                  "delta": -6482
+                },
+                {
+                  "mask": 9,
+                  "delta": -6482
+                }
+              ]
+            },
+            {
+              "bits": [
+                2,
+                8
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": -216
+                },
+                {
+                  "mask": 1,
+                  "delta": -216
+                },
+                {
+                  "mask": 4,
+                  "delta": -4
+                },
+                {
+                  "mask": 5,
+                  "delta": -28
+                }
+              ]
+            },
+            {
+              "bits": [
+                4,
+                8
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": -206
+                },
+                {
+                  "mask": 1,
+                  "delta": -206
+                },
+                {
+                  "mask": 2,
+                  "delta": 6
+                },
+                {
+                  "mask": 3,
+                  "delta": -18
+                }
+              ]
+            }
+          ],
+          "allocation": [
+            {
+              "bit": 1,
+              "numerator": 26808,
+              "denominator": 24
+            },
+            {
+              "bit": 2,
+              "numerator": 80296,
+              "denominator": 24
+            },
+            {
+              "bit": 4,
+              "numerator": 80488,
+              "denominator": 24
+            },
+            {
+              "bit": 8,
+              "numerator": 56320,
+              "denominator": 24
+            }
+          ]
+        },
+        "data": {
+          "baseline": 0,
+          "all": 0,
+          "marginal": [
+            {
+              "bit": 1,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 6,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 10,
+                  "delta": 0
+                },
+                {
+                  "mask": 12,
+                  "delta": 0
+                },
+                {
+                  "mask": 14,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bit": 2,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 5,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 9,
+                  "delta": 0
+                },
+                {
+                  "mask": 12,
+                  "delta": 0
+                },
+                {
+                  "mask": 13,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bit": 4,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 3,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 9,
+                  "delta": 0
+                },
+                {
+                  "mask": 10,
+                  "delta": 0
+                },
+                {
+                  "mask": 11,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bit": 8,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 3,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 5,
+                  "delta": 0
+                },
+                {
+                  "mask": 6,
+                  "delta": 0
+                },
+                {
+                  "mask": 7,
+                  "delta": 0
+                }
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "bits": [
+                1,
+                2
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 12,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                1,
+                4
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 10,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                1,
+                8
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 6,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                2,
+                4
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 9,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                2,
+                8
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 5,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                4,
+                8
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 3,
+                  "delta": 0
+                }
+              ]
+            }
+          ],
+          "allocation": [
+            {
+              "bit": 1,
+              "numerator": 0,
+              "denominator": 24
+            },
+            {
+              "bit": 2,
+              "numerator": 0,
+              "denominator": 24
+            },
+            {
+              "bit": 4,
+              "numerator": 0,
+              "denominator": 24
+            },
+            {
+              "bit": 8,
+              "numerator": 0,
+              "denominator": 24
+            }
+          ]
+        },
+        "bss": {
+          "baseline": 0,
+          "all": 32,
+          "marginal": [
+            {
+              "bit": 1,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 6,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 10,
+                  "delta": 0
+                },
+                {
+                  "mask": 12,
+                  "delta": 0
+                },
+                {
+                  "mask": 14,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bit": 2,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 5,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 9,
+                  "delta": 0
+                },
+                {
+                  "mask": 12,
+                  "delta": 0
+                },
+                {
+                  "mask": 13,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bit": 4,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 3,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 9,
+                  "delta": 0
+                },
+                {
+                  "mask": 10,
+                  "delta": 0
+                },
+                {
+                  "mask": 11,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bit": 8,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 32
+                },
+                {
+                  "mask": 1,
+                  "delta": 32
+                },
+                {
+                  "mask": 2,
+                  "delta": 32
+                },
+                {
+                  "mask": 3,
+                  "delta": 32
+                },
+                {
+                  "mask": 4,
+                  "delta": 32
+                },
+                {
+                  "mask": 5,
+                  "delta": 32
+                },
+                {
+                  "mask": 6,
+                  "delta": 32
+                },
+                {
+                  "mask": 7,
+                  "delta": 32
+                }
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "bits": [
+                1,
+                2
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 12,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                1,
+                4
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 10,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                1,
+                8
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 6,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                2,
+                4
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 9,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                2,
+                8
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 5,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                4,
+                8
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 3,
+                  "delta": 0
+                }
+              ]
+            }
+          ],
+          "allocation": [
+            {
+              "bit": 1,
+              "numerator": 0,
+              "denominator": 24
+            },
+            {
+              "bit": 2,
+              "numerator": 0,
+              "denominator": 24
+            },
+            {
+              "bit": 4,
+              "numerator": 0,
+              "denominator": 24
+            },
+            {
+              "bit": 8,
+              "numerator": 768,
+              "denominator": 24
+            }
+          ]
+        }
+      },
+      "root_gc": {
+        "text": {
+          "baseline": 6,
+          "all": 3402,
+          "marginal": [
+            {
+              "bit": 1,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 1110
+                },
+                {
+                  "mask": 2,
+                  "delta": 1114
+                },
+                {
+                  "mask": 4,
+                  "delta": 1112
+                },
+                {
+                  "mask": 6,
+                  "delta": 1140
+                },
+                {
+                  "mask": 8,
+                  "delta": 1114
+                },
+                {
+                  "mask": 10,
+                  "delta": 1118
+                },
+                {
+                  "mask": 12,
+                  "delta": 1116
+                },
+                {
+                  "mask": 14,
+                  "delta": 1120
+                }
+              ]
+            },
+            {
+              "bit": 2,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 78
+                },
+                {
+                  "mask": 1,
+                  "delta": 82
+                },
+                {
+                  "mask": 4,
+                  "delta": 80
+                },
+                {
+                  "mask": 5,
+                  "delta": 108
+                },
+                {
+                  "mask": 8,
+                  "delta": 74
+                },
+                {
+                  "mask": 9,
+                  "delta": 78
+                },
+                {
+                  "mask": 12,
+                  "delta": 76
+                },
+                {
+                  "mask": 13,
+                  "delta": 80
+                }
+              ]
+            },
+            {
+              "bit": 4,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 114
+                },
+                {
+                  "mask": 1,
+                  "delta": 116
+                },
+                {
+                  "mask": 2,
+                  "delta": 116
+                },
+                {
+                  "mask": 3,
+                  "delta": 142
+                },
+                {
+                  "mask": 8,
+                  "delta": 120
+                },
+                {
+                  "mask": 9,
+                  "delta": 122
+                },
+                {
+                  "mask": 10,
+                  "delta": 122
+                },
+                {
+                  "mask": 11,
+                  "delta": 124
+                }
+              ]
+            },
+            {
+              "bit": 8,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 2080
+                },
+                {
+                  "mask": 1,
+                  "delta": 2084
+                },
+                {
+                  "mask": 2,
+                  "delta": 2076
+                },
+                {
+                  "mask": 3,
+                  "delta": 2080
+                },
+                {
+                  "mask": 4,
+                  "delta": 2086
+                },
+                {
+                  "mask": 5,
+                  "delta": 2090
+                },
+                {
+                  "mask": 6,
+                  "delta": 2082
+                },
+                {
+                  "mask": 7,
+                  "delta": 2062
+                }
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "bits": [
+                1,
+                2
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 4
+                },
+                {
+                  "mask": 4,
+                  "delta": 28
+                },
+                {
+                  "mask": 8,
+                  "delta": 4
+                },
+                {
+                  "mask": 12,
+                  "delta": 4
+                }
+              ]
+            },
+            {
+              "bits": [
+                1,
+                4
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 2
+                },
+                {
+                  "mask": 2,
+                  "delta": 26
+                },
+                {
+                  "mask": 8,
+                  "delta": 2
+                },
+                {
+                  "mask": 10,
+                  "delta": 2
+                }
+              ]
+            },
+            {
+              "bits": [
+                1,
+                8
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 4
+                },
+                {
+                  "mask": 2,
+                  "delta": 4
+                },
+                {
+                  "mask": 4,
+                  "delta": 4
+                },
+                {
+                  "mask": 6,
+                  "delta": -20
+                }
+              ]
+            },
+            {
+              "bits": [
+                2,
+                4
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 2
+                },
+                {
+                  "mask": 1,
+                  "delta": 26
+                },
+                {
+                  "mask": 8,
+                  "delta": 2
+                },
+                {
+                  "mask": 9,
+                  "delta": 2
+                }
+              ]
+            },
+            {
+              "bits": [
+                2,
+                8
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": -4
+                },
+                {
+                  "mask": 1,
+                  "delta": -4
+                },
+                {
+                  "mask": 4,
+                  "delta": -4
+                },
+                {
+                  "mask": 5,
+                  "delta": -28
+                }
+              ]
+            },
+            {
+              "bits": [
+                4,
+                8
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 6
+                },
+                {
+                  "mask": 1,
+                  "delta": 6
+                },
+                {
+                  "mask": 2,
+                  "delta": 6
+                },
+                {
+                  "mask": 3,
+                  "delta": -18
+                }
+              ]
+            }
+          ],
+          "allocation": [
+            {
+              "bit": 1,
+              "numerator": 26808,
+              "denominator": 24
+            },
+            {
+              "bit": 2,
+              "numerator": 1944,
+              "denominator": 24
+            },
+            {
+              "bit": 4,
+              "numerator": 2904,
+              "denominator": 24
+            },
+            {
+              "bit": 8,
+              "numerator": 49848,
+              "denominator": 24
+            }
+          ]
+        },
+        "data": {
+          "baseline": 0,
+          "all": 0,
+          "marginal": [
+            {
+              "bit": 1,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 6,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 10,
+                  "delta": 0
+                },
+                {
+                  "mask": 12,
+                  "delta": 0
+                },
+                {
+                  "mask": 14,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bit": 2,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 5,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 9,
+                  "delta": 0
+                },
+                {
+                  "mask": 12,
+                  "delta": 0
+                },
+                {
+                  "mask": 13,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bit": 4,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 3,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 9,
+                  "delta": 0
+                },
+                {
+                  "mask": 10,
+                  "delta": 0
+                },
+                {
+                  "mask": 11,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bit": 8,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 3,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 5,
+                  "delta": 0
+                },
+                {
+                  "mask": 6,
+                  "delta": 0
+                },
+                {
+                  "mask": 7,
+                  "delta": 0
+                }
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "bits": [
+                1,
+                2
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 12,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                1,
+                4
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 10,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                1,
+                8
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 6,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                2,
+                4
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 9,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                2,
+                8
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 5,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                4,
+                8
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 3,
+                  "delta": 0
+                }
+              ]
+            }
+          ],
+          "allocation": [
+            {
+              "bit": 1,
+              "numerator": 0,
+              "denominator": 24
+            },
+            {
+              "bit": 2,
+              "numerator": 0,
+              "denominator": 24
+            },
+            {
+              "bit": 4,
+              "numerator": 0,
+              "denominator": 24
+            },
+            {
+              "bit": 8,
+              "numerator": 0,
+              "denominator": 24
+            }
+          ]
+        },
+        "bss": {
+          "baseline": 0,
+          "all": 28,
+          "marginal": [
+            {
+              "bit": 1,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 6,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 10,
+                  "delta": 0
+                },
+                {
+                  "mask": 12,
+                  "delta": 0
+                },
+                {
+                  "mask": 14,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bit": 2,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 5,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 9,
+                  "delta": 0
+                },
+                {
+                  "mask": 12,
+                  "delta": 0
+                },
+                {
+                  "mask": 13,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bit": 4,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 3,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 9,
+                  "delta": 0
+                },
+                {
+                  "mask": 10,
+                  "delta": 0
+                },
+                {
+                  "mask": 11,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bit": 8,
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 28
+                },
+                {
+                  "mask": 1,
+                  "delta": 28
+                },
+                {
+                  "mask": 2,
+                  "delta": 28
+                },
+                {
+                  "mask": 3,
+                  "delta": 28
+                },
+                {
+                  "mask": 4,
+                  "delta": 28
+                },
+                {
+                  "mask": 5,
+                  "delta": 28
+                },
+                {
+                  "mask": 6,
+                  "delta": 28
+                },
+                {
+                  "mask": 7,
+                  "delta": 28
+                }
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "bits": [
+                1,
+                2
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 12,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                1,
+                4
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 10,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                1,
+                8
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 6,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                2,
+                4
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 8,
+                  "delta": 0
+                },
+                {
+                  "mask": 9,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                2,
+                8
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 4,
+                  "delta": 0
+                },
+                {
+                  "mask": 5,
+                  "delta": 0
+                }
+              ]
+            },
+            {
+              "bits": [
+                4,
+                8
+              ],
+              "contexts": [
+                {
+                  "mask": 0,
+                  "delta": 0
+                },
+                {
+                  "mask": 1,
+                  "delta": 0
+                },
+                {
+                  "mask": 2,
+                  "delta": 0
+                },
+                {
+                  "mask": 3,
+                  "delta": 0
+                }
+              ]
+            }
+          ],
+          "allocation": [
+            {
+              "bit": 1,
+              "numerator": 0,
+              "denominator": 24
+            },
+            {
+              "bit": 2,
+              "numerator": 0,
+              "denominator": 24
+            },
+            {
+              "bit": 4,
+              "numerator": 0,
+              "denominator": 24
+            },
+            {
+              "bit": 8,
+              "numerator": 672,
+              "denominator": 24
+            }
+          ]
+        }
+      }
+    },
+    "extraExtractHelpers": [
+      {
+        "mask": 2,
+        "extra": [
+          "__atomic_fetch_add_8"
+        ]
+      },
+      {
+        "mask": 3,
+        "extra": [
+          "__atomic_fetch_add_8"
+        ]
+      },
+      {
+        "mask": 4,
+        "extra": [
+          "__atomic_fetch_add_4"
+        ]
+      },
+      {
+        "mask": 5,
+        "extra": [
+          "__atomic_fetch_add_4"
+        ]
+      },
+      {
+        "mask": 10,
+        "extra": [
+          "__atomic_fetch_add_8"
+        ]
+      },
+      {
+        "mask": 11,
+        "extra": [
+          "__atomic_fetch_add_8"
+        ]
+      },
+      {
+        "mask": 12,
+        "extra": [
+          "__atomic_fetch_add_4"
+        ]
+      },
+      {
+        "mask": 13,
+        "extra": [
+          "__atomic_fetch_add_4"
+        ]
+      }
+    ],
+    "sameUndefinedAll16": true,
+    "sameExtractionRowsAll16": true,
+    "allTextRemoved": 6767,
+    "allTextReductionPct": 66.5453830268463,
+    "marginalComparisonsPerCategory": 64,
+    "pairComparisonsPerCategory": 48,
+    "allocationSumChecks": 6
+  },
+  "analysisCorrection": "First post-run validation incorrectly required exact requested-helper equality in both modes. Actual extract mode retains extra atomic-width helpers in eight profiles. Corrected to require requested subset for extract and exact equality for root_gc; no runner failure.",
+  "limits": [
+    "CI log hashes not independently rehashed from binaries",
+    "ET_REL only, explicit archive group, no final SDK placement, ROM selection or complete runtime link",
+    "nm symbol presence and extraction rows are not retained relocation reachability",
+    "Marginal sizes include caller changes; equal-order allocation is arithmetic, not intrinsic helper size",
+    "No physical or runtime measurement, new OEM disassembly or production change"
+  ]
+}
