@@ -11,10 +11,10 @@ The function beginning at `0x42011a6e` copies its incoming `a0` to `s3/x19` at `
 In the caller routine:
 - `0x42007628` initializes `x9 = 0`;
 - one conditional path invokes helper `0x420e7cc0` at `0x4200764e`;
-- the helper's `a0` return is copied into `x9` through the `-1, +1` arithmetic pair at `0x42007652/0x42007656`;
+- the helper's `a0` return is normalized into `x9 = (a0 == 1)` by `addi x9,a0,-1` at `0x42007652` followed by `sltiu x9,x9,1` at `0x42007656`;
 - the resulting value is passed to the setter at `0x42007682`.
 
-This closes the missing direct caller edge and shows that the flag is not unconditionally set to 1 at this call site. The setter receives the caller's computed byte-like result (zero on the initialized/early path, otherwise the helper's returned value). The business meaning of helper `0x420e7cc0` and all indirect caller possibilities remain unresolved.
+This closes the missing direct caller edge and shows that the flag is not unconditionally set to 1 at this call site. The setter receives a Boolean: zero on the initialized/early path, otherwise 1 only when helper `0x420e7cc0` returns exactly `1`; all other helper return values normalize to zero. The business meaning of helper `0x420e7cc0` and all indirect caller possibilities remain unresolved.
 
 ## 2. The setter also creates a named ESP timer
 
