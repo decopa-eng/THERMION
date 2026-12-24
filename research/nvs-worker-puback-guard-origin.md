@@ -23,8 +23,22 @@ The helper's internal object/queue implementation remains a vendor-specific laun
 The callback at `0x4200a64a` is separately decoded:
 
 - The callback reads a shared pending/dirty-state word at `0x3fc9dd44` (global base `0x3fc9e000 - 700`).
-- It uses the common NVS blob writer `0x4200a1f4` for multiple key/value payloads.
-- It handles keys including `wifi_info`, `hotspot_ip`, `device_auth`, `ce_auth`, `sign`, `ntc_bit`, `bambu_mqtt_info`, `ha_mqtt_info`, `ui_info`, and `moonraker_info`. Individual values use distinct RAM sources and lengths; the table in the structured evidence preserves the exact key-address, value-address and byte-length triples.
+- It uses the common NVS BLOB writer `0x4200a1f4` for nine direct key/value writes and one additional write through helper `0x4200a266`. Reconstructing the arguments at the writer callsites gives this exact persistence set:
+
+| Key | Key address | Value source | Bytes | Call path |
+|---|---:|---:|---:|---|
+| `wifi_info` | `0x3c0f4054` | `0x3fc946b0` | 228 | direct |
+| `hotspot_ip` | `0x3c0f4060` | `0x3fc9dc8c` | 4 | direct |
+| `bambu_mqtt_info` | `0x3c0f4088` | `0x3fc95fa8` | 169 | direct |
+| `ha_mqtt_info` | `0x3c0f4098` | `0x3fc96104` | 146 | direct |
+| `ui_info` | `0x3c0f40a8` | `0x3fc9dc88` | 4 | direct |
+| `moonraker_info` | `0x3c0f40b0` | `0x3fc94278` | 132 | direct |
+| `device_auth` | `0x3c0f406c` | `0x3fc96198` | 290 | direct |
+| `ntc_bit` | `0x3c0f4080` | `0x3fc9dcb4` | 4 | direct |
+| `sign` | `0x3c0f4078` | stack-local 4-byte value (`0x20261115`) | 4 | direct |
+| `panda_breath` | `0x3c0f4034` | `0x3fc94a44` | 36 | helper `0x4200a266` → writer |
+
+The adjacent string `ce_auth` exists in the image, but it is **not** one of the key arguments passed by this worker's identified write paths; it is intentionally excluded.
 - Its loop invokes a delay/wait helper with literal argument `1000` before revisiting the pending-state word. The unit of this helper argument is not relabelled here without an independently mapped API contract.
 
 The key strings are direct image strings; the writer call target is the same common NVS writer previously identified for the 8-byte `ota_status_seq` BLOB. This makes the callback an NVS persistence/flush worker by observed behavior, not by its name alone.
