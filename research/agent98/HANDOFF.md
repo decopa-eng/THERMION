@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  
-**Status:** R057 COMPLETE (FINAL TRANSITION RECHECK AND SPECIFIC SOURCE FOLLOW-UP) / DESK RESEARCH CLOSED / OPTIMIZATION EVIDENCE COVERAGE 8 OF 16 / PRODUCT LINK AND TARGET ACCEPTANCE OPEN
+**Status:** R058 COMPLETE (CROSS-AGENT ADMISSION BRIDGE) / DESK RESEARCH CLOSED / OPTIMIZATION EVIDENCE COVERAGE 8 OF 16 / PRODUCT LINK AND TARGET ACCEPTANCE OPEN
 
 ## 1. Mandate
 
@@ -369,3 +369,8 @@ Run registration confirmed: [run 51501534422](https://github.com/decopa-eng/THER
 
 - [English transition recheck](R057-transition-recheck.md), [structured evidence](R057-transition-evidence.json). Repository baseline 72af97a691ca18fbc646c18f131e753a1383b9ba, only main returned, nontruncated tree, no independent product build tree or qualifying new runtime receipt established. Three inspected SDK source revisions retain the conditional local semaphore cleanup concern R054-FIND-001; the newer error-return macro was checked and does not clean up. Three pinned upstream test files screened, 24 named cases, no explicit allocator-failure test identified by that bounded screen. No claim of all-version coverage, runtime reproduction or absence of other upstream tests. No SDK patch or public issue submitted.
 - Desk/static phase remains closed 8/8; fixed total optimization evidence coverage 8/16 (50%). FW-03/04, RAM-03/04, CPU-03/04 and WIFI-03/04 require actual admitted product or target receipts. No generic repeated research, unmeasured gains, device operation, deployment or P0 closure. Independent Clean-Room Firmware mandatory.
+
+## 63. R058 — Cross-agent resource evidence admission bridge
+
+- [English cross-agent reconciliation and acceptance map](R058-cross-agent-admission.md), blob 28ccc4423e958a709ce3cf1e88d1b2c3de71170e. Pinned baseline f4a0e2e193a87e984715b559adcd14789d3427bd. Seven Agent 00 ledger source blob identities and eight aggregate arithmetic assertion groups verified; six file and static reservation residuals explicitly separated. Historical OEM requests and nominal rates are not measured product budgets. Agent 02 domain traceability mapped to eight open optimization checkpoints; no existing acceptance or agent test count changed. Agent 00 Stage 99 design not counted as completed; no duplicate TLS experiment.
+- Fixed 8/16 (50%) optimization evidence coverage, desk/static 8/8 closed. No independent product build tree found at pinned baseline; all eight linked/runtime receipts, applicable safety review and authorization remain required. No production config, new OEM decoding, device operation, deployment, measured savings or P0 closure. Independent Clean-Room Firmware mandatory.
