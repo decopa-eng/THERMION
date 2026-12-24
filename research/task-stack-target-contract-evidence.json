@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "agent": "00",
+  "stage": 97,
+  "date": "2026-12-24",
+  "starting_commit": "838eb9b6086cf659f6d30626e84310007a033ff5",
+  "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sdk_tag": "v6.1.1",
+  "sdk_tag_object": "28569fea03f8059256af6cf37d2651b030382c06",
+  "sources": {
+    "components/riscv/include/riscv/rvruntime-frames.h": "29ee7f37f6e925f045c88dd6d4c3d7fcf672a039",
+    "components/freertos/FreeRTOS-Kernel/portable/riscv/port.c": "61c02998fb700d614c0e5cc1b3a5c9acdba8500b",
+    "components/freertos/FreeRTOS-Kernel-SMP/portable/riscv/port.c": "e77a989c3d942de745404969ba4e592418c73770",
+    "components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos/portmacro.h": "462fd852e6dba6f216e12fdf85b4d622b4465956",
+    "components/freertos/FreeRTOS-Kernel-SMP/portable/riscv/include/freertos/portmacro.h": "d63062ca520fc98fbfbb794cae2df2f844ef7bc3",
+    "components/freertos/config/include/freertos/FreeRTOSConfig.h": "4634a2dec086b823e4994e2dad391ead7cc5180e"
+  },
+  "source_checks": 8,
+  "frame": {
+    "fields": 37,
+    "rv32_payload_bytes": 148,
+    "aligned_bytes": 160
+  },
+  "allowances": {
+    "CHECKER": 256,
+    "OPTIMIZATION": 320,
+    "APPTRACE": 1280,
+    "WATCHPOINT": 60
+  },
+  "abstract_profile_cases": 16,
+  "abstract_alignment_cases": 512,
+  "scope": "Public source contracts and arithmetic only; no compiled target, linker map, actual stack sizing, runtime or physical acceptance."
+}

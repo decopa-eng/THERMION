@@ -337,3 +337,8 @@ Stage 95 CI follow-up: initial run 51569021569 failed on checker branch operand.
 
 ## Stage 96 — Ajan 00
 Selected RISC-V port initial context, alignment, four equal TLS symbol addresses, 160-byte frame reservation and 144-byte zero region. Five new connector static groups PASS; CI pending. No target SDK ABI equivalence, measured savings, or P0 closure. See research/task-context-tls-boundary.md.
+
+Stage 96 CI follow-up: run 51569547153, job 159384557467, verified commit 96e8ad68703a6ecf7e784a078e8d007142cab66c success; 6,937 cumulative cases/groups (506 static, 6,425 synthetic/abstract, 6 arithmetic). See research/agent00-stage96-ci-result.json.
+
+## Stage 97 — Ajan 00
+Pinned target SDK source contracts: both RISC-V kernel variants use byte stack units and 16-byte alignment; public frame 148 B/160 B rounded; conditional TLS and configuration allowance arithmetic. 8 source groups, 512 abstract alignment and 16 allowance combinations PASS connector-side; independent runner pending. No target build, measured stack, savings or P0 closure. See research/task-stack-target-contract.md. Prioritize independent target measurement and consolidation rather than repeat scans.
