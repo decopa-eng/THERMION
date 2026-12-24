@@ -1,0 +1,432 @@
+{
+  "result": "PASS",
+  "baseline": 18,
+  "mutants": 5,
+  "executions": 108,
+  "base": [
+    {
+      "name": "single_label",
+      "expected": {
+        "status": "accepted",
+        "state": {
+          "label": "xy",
+          "quota": 3,
+          "rev": 6
+        }
+      },
+      "actual": {
+        "status": "accepted",
+        "state": {
+          "label": "xy",
+          "quota": 3,
+          "rev": 6
+        }
+      },
+      "old_unchanged": true,
+      "pass": true
+    },
+    {
+      "name": "single_quota",
+      "expected": {
+        "status": "accepted",
+        "state": {
+          "label": "ab",
+          "quota": 0,
+          "rev": 6
+        }
+      },
+      "actual": {
+        "status": "accepted",
+        "state": {
+          "label": "ab",
+          "quota": 0,
+          "rev": 6
+        }
+      },
+      "old_unchanged": true,
+      "pass": true
+    },
+    {
+      "name": "full",
+      "expected": {
+        "status": "accepted",
+        "state": {
+          "label": "",
+          "quota": 8,
+          "rev": 6
+        }
+      },
+      "actual": {
+        "status": "accepted",
+        "state": {
+          "label": "",
+          "quota": 8,
+          "rev": 6
+        }
+      },
+      "old_unchanged": true,
+      "pass": true
+    },
+    {
+      "name": "empty",
+      "expected": {
+        "status": "unchanged",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "actual": {
+        "status": "unchanged",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "old_unchanged": true,
+      "pass": true
+    },
+    {
+      "name": "stale",
+      "expected": {
+        "status": "conflict",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "actual": {
+        "status": "conflict",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "old_unchanged": true,
+      "pass": true
+    },
+    {
+      "name": "future_rev",
+      "expected": {
+        "status": "conflict",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "actual": {
+        "status": "conflict",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "old_unchanged": true,
+      "pass": true
+    },
+    {
+      "name": "unknown",
+      "expected": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "actual": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "old_unchanged": true,
+      "pass": true
+    },
+    {
+      "name": "unknown_with_valid",
+      "expected": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "actual": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "old_unchanged": true,
+      "pass": true
+    },
+    {
+      "name": "long_label",
+      "expected": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "actual": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "old_unchanged": true,
+      "pass": true
+    },
+    {
+      "name": "type_label",
+      "expected": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "actual": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "old_unchanged": true,
+      "pass": true
+    },
+    {
+      "name": "negative",
+      "expected": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "actual": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "old_unchanged": true,
+      "pass": true
+    },
+    {
+      "name": "above",
+      "expected": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "actual": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "old_unchanged": true,
+      "pass": true
+    },
+    {
+      "name": "fraction",
+      "expected": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "actual": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "old_unchanged": true,
+      "pass": true
+    },
+    {
+      "name": "nan",
+      "expected": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "actual": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "old_unchanged": true,
+      "pass": true
+    },
+    {
+      "name": "string_number",
+      "expected": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "actual": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "old_unchanged": true,
+      "pass": true
+    },
+    {
+      "name": "atomic_reject",
+      "expected": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "actual": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "old_unchanged": true,
+      "pass": true
+    },
+    {
+      "name": "array",
+      "expected": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "actual": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "old_unchanged": true,
+      "pass": true
+    },
+    {
+      "name": "null",
+      "expected": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "actual": {
+        "status": "invalid",
+        "state": {
+          "label": "ab",
+          "quota": 3,
+          "rev": 5
+        }
+      },
+      "old_unchanged": true,
+      "pass": true
+    }
+  ],
+  "mutation_results": [
+    {
+      "name": "revision",
+      "detected_by": [
+        "stale",
+        "future_rev"
+      ]
+    },
+    {
+      "name": "unknown",
+      "detected_by": [
+        "unknown",
+        "unknown_with_valid"
+      ]
+    },
+    {
+      "name": "replace",
+      "detected_by": [
+        "single_label",
+        "single_quota"
+      ]
+    },
+    {
+      "name": "range",
+      "detected_by": [
+        "negative",
+        "above",
+        "fraction",
+        "nan",
+        "string_number",
+        "atomic_reject"
+      ]
+    },
+    {
+      "name": "partial_commit",
+      "detected_by": [
+        "single_label",
+        "single_quota",
+        "full",
+        "atomic_reject"
+      ]
+    }
+  ],
+  "scope": "synthetic two-field in-memory patch test, not serialization, NVS, real concurrency, product settings or firmware",
+  "model_commit": "99c197b40f7cd9311a0991608aa8423741c27ce0",
+  "execution": "V8 isolate; same function serialized"
+}
