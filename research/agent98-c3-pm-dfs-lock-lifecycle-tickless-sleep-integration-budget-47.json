@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/esp_pm/Kconfig",
+      "blob_sha": "092b36edea46fb44a0f565f2c43239b67593b813"
+    },
+    {
+      "path": "components/esp_pm/pm_impl.c",
+      "blob_sha": "a5fab99f16654e5f39ecfa64f7613815f5bf52d5"
+    },
+    {
+      "path": "components/esp_pm/include/esp_pm.h",
+      "blob_sha": "8ba33b16da70bbe7a6b8bc9856c7f19c541b5cb9"
+    },
+    {
+      "path": "components/esp_system/port/soc/esp32c3/clk.c",
+      "blob_sha": "b35b9e2d2184e35e4c4d90b0a54a0c310c204018"
+    },
+    {
+      "path": "components/esp_hw_support/port/esp32c3/rtc_sleep.c",
+      "blob_sha": "74e279f485067b8adf5b5f3785ce0431fb5d3636"
+    },
+    {
+      "path": "components/esp_hw_support/port/esp32c3/rtc_clk.c",
+      "blob_sha": "86cb39f29df4a0231cadc15558ec4fc1675dfe2d"
+    },
+    {
+      "path": "components/esp_timer/src/esp_timer.c",
+      "blob_sha": "a37485bb361b406f4bd753300efe8d69e1c142c0"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob_sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    },
+    {
+      "path": "docs/en/api-reference/system/power_management.rst",
+      "blob_sha": "f8cb54b3913d2f883eb18955dab3cd66e4a6c343"
+    },
+    {
+      "path": "docs/en/api-reference/system/sleep_modes.rst",
+      "blob_sha": "cad65721d296d0f096340a1e88143c54081c7ef3"
+    }
+  ],
+  "c3_capabilities": {
+    "pm_supported": true,
+    "light_sleep_supported": true,
+    "cpu_cores": 1
+  },
+  "defaults": {
+    "pm_enable": false,
+    "dfs_auto_init": false,
+    "pm_profiling": false,
+    "pm_trace": false,
+    "pm_sleep_func_in_iram": false,
+    "pm_light_sleep_tick_overflow_protection": false,
+    "esp_timer_profiling": false
+  },
+  "lock_modes": {
+    "ESP_PM_CPU_FREQ_MAX": "forces CPU_MAX mode",
+    "ESP_PM_APB_FREQ_MAX": "forces APB_MAX mode",
+    "ESP_PM_NO_LIGHT_SLEEP": "forces APB_MIN active mode; blocks light sleep but permits active-mode DFS",
+    "reference_counted": true,
+    "recursive": true,
+    "mode_bit_set_on": "lock count 0 -> 1",
+    "mode_bit_cleared_on": "lock count 1 -> 0"
+  },
+  "implementation": {
+    "PM_INITIAL_Rtos_lock": "creates and acquires ESP_PM_CPU_FREQ_MAX lock named rtos0 during PM init",
+    "lock_counts_per_mode": true,
+    "frequency_switch_updates_timebase": true,
+    "synchronizes_mspi_before_after_switch": true,
+    "sleep_admission_checks_skip_callbacks": true,
+    "sleep_window_min": "min(expected FreeRTOS idle interval, next ESP Timer alarm time)",
+    "wake_tick_compensation": "elapsed sleep microseconds converted to ticks then vTaskStepTick",
+    "next_esp_timer_alarm_can_limit_sleep": true
+  },
+  "peripheral_lock_lifetimes": [
+    {
+      "peripheral": "I2C master",
+      "lock": "ESP_PM_APB_FREQ_MAX",
+      "lifetime": "transaction when APB source used"
+    },
+    {
+      "peripheral": "SPI master",
+      "lock": "ESP_PM_APB_FREQ_MAX",
+      "lifetime": "transaction"
+    },
+    {
+      "peripheral": "GPTimer",
+      "lock": "ESP_PM_APB_FREQ_MAX",
+      "lifetime": "gptimer_enable to gptimer_disable; stop alone does not end lifetime"
+    },
+    {
+      "peripheral": "Wi-Fi",
+      "lock": "ESP_PM_APB_FREQ_MAX",
+      "lifetime": "esp_wifi_start to esp_wifi_stop; modem-sleep releases during radio-off intervals"
+    },
+    {
+      "peripheral": "SPI slave",
+      "lock": "ESP_PM_APB_FREQ_MAX",
+      "lifetime": "initialize to free"
+    },
+    {
+      "peripheral": "MCPWM",
+      "lock": "ESP_PM_APB_FREQ_MAX",
+      "lifetime": "timer/capture timer enable to disable"
+    }
+  ],
+  "c3_wakeup": {
+    "gpio_sample_min_rtc_slow_cycles": 3,
+    "approximate_min_pulse_rc_slow_136khz_us": 22.1,
+    "approximate_min_pulse_xtal32k_32768hz_us": 91.6,
+    "wake_pulse_duration_is_approximate": true,
+    "light_sleep_supported": true
+  },
+  "configuration_costs": {
+    "pm_enable_kconfig_warns": [
+      "increased interrupt latency",
+      "longer idle entry",
+      "reduced RTOS tick/timer timekeeping accuracy"
+    ],
+    "pm_slp_iram_opt_kconfig_estimate_iram_bytes": 2150,
+    "pm_slp_iram_opt_kconfig_estimate_sleep_extension_us_at_160mhz": 310,
+    "pm_rtos_idle_opt_kconfig_estimate_iram_bytes": 180,
+    "pm_rtos_idle_opt_kconfig_estimate_sleep_extension_us_at_160mhz": 20,
+    "values_are_generic_kconfig_estimates_not_c3_measurements": true
+  },
+  "integration_notes": {
+    "ledc_general_pm_lock": false,
+    "ledc_sleep_behavior_clock_and_channel_mode_dependent": true,
+    "i2c_pm_behavior_requires_runtime_lock_dump": true,
+    "esp_timer_profiling_default": false,
+    "high_frequency_esp_timer_can_shorten_sleep_window": true,
+    "uart_console_sleep_preparation_can_add_entry_latency": true
+  },
+  "constraints": [
+    "No PM/DFS/sleep sdkconfig value changed.",
+    "No actual THERMION esp_pm_dump_locks output captured.",
+    "No CPU/APB frequency, lock hold-time, sleep residency, current or wake latency measured.",
+    "No actual board wake pin assignment or RTC slow-clock source verified.",
+    "Generic IRAM optimization estimates are not C3-specific measured results.",
+    "Do not infer PM behavior from silicon capability alone; final generated sdkconfig is authoritative."
+  ],
+  "unresolved": [
+    "Actual CONFIG_PM_ENABLE, CONFIG_PM_DFS_INIT_AUTO and CONFIG_FREERTOS_USE_TICKLESS_IDLE in THERMION build",
+    "Actual min/max CPU frequency and effective APB frequency",
+    "Runtime PM lock types, owners, acquisition counts and longest hold times",
+    "Skip-light-sleep callback owners and rejection reasons",
+    "ESP Timer armed periodic/one-shot timer inventory and next-alarm distribution",
+    "Actual C3 wake pin mapping, RTC slow-clock source and electrical pulse margin",
+    "Current draw and sleep residency during Wi-Fi modem-sleep/OTA/active heater control",
+    "PWM/sensor behavior across light-sleep and wake"
+  ]
+}
