@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R028",
+  "baseline": "61789327b5ab4cd26d3631f79c81211f6b9a1770",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "source": {
+    "path": "R028-hook-probe.cpp",
+    "blob": "0a15c7fc7903eb8710a85533b20686c8e9997e9d",
+    "sha256": "5a77ca76216494f4e9bc1a079931773c364e592d98323f5d4ca5f69308dd63eb",
+    "commit": "d1f0455a7060ff90c604e73932ce1f2d64fc6dca"
+  },
+  "priorProjectSources": [
+    {
+      "path": "research/agent99/R007-consolidation-diagnostics.md",
+      "blob": "1b5cd902200db5862d36aa234d289167fe410b9b"
+    },
+    {
+      "path": "research/agent98/R004-resource-measurement.md",
+      "blob": "c6a3155f9206b51f8ff6fdb4f8a18bfbb31383ad"
+    },
+    {
+      "path": "research/agent02/resource-r015.md",
+      "blob": "658ad87a183ce98cdb619f82f3aec82f2d9348da"
+    },
+    {
+      "path": "research/agent98/R026-notification-loss.md",
+      "blob": "f65093d7d5646998b756c20b1afea42b842c3c94"
+    },
+    {
+      "path": "research/heap-realloc-coalescing.md",
+      "blob": "ae2a807b5b85c50e845f6d5eb78c87fa3d736cf4"
+    }
+  ],
+  "sources": [
+    {
+      "path": "docs/en/api-reference/system/heap_debug.rst",
+      "blob": "cfe1ea605d96a1d1da6d7e20a5c9476d1a12838a",
+      "lines": "33–40,68–86,211–222"
+    },
+    {
+      "path": "components/heap/include/esp_heap_caps.h",
+      "blob": "235b02ca9940288373056db21f98b11f4c3d6305",
+      "lines": "55–90"
+    },
+    {
+      "path": "components/heap/heap_caps.c",
+      "blob": "b34a9b4408202dcce373c7705d6de6c302325a85",
+      "lines": "25–93"
+    },
+    {
+      "path": "docs/en/api-reference/system/log.rst",
+      "blob": "abf8b0d9cc8f3de11bee6ea80fbb58ac1d6db85c",
+      "lines": "145–156,314"
+    }
+  ],
+  "execution": {
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "host": "x86_64 Linux",
+    "commonFlags": [
+      "-std=c++23",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "profiles": [
+      {
+        "name": "strict",
+        "flags": [
+          "-O0"
+        ],
+        "executableSHA256": "a0126495baf5d21ffc2d998164d9417b36eeec19cd252b2bbe94885b17840738",
+        "exit": 0,
+        "stdout": [
+          "0 200 900 220 680 4750 3850 0 550 8",
+          "1 200 900 220 680 1450 550 550 0 2",
+          "2 200 900 350 550 900 0 0 0 1"
+        ]
+      },
+      {
+        "name": "optimized",
+        "flags": [
+          "-O2"
+        ],
+        "executableSHA256": "227859b55273fccab8db537e585e60cfed893dd088f966b7880f2ad902c4eb62",
+        "exit": 0,
+        "stdout": [
+          "0 200 900 220 680 4750 3850 0 550 8",
+          "1 200 900 220 680 1450 550 550 0 2",
+          "2 200 900 350 550 900 0 0 0 1"
+        ]
+      },
+      {
+        "name": "sanitize",
+        "flags": [
+          "-O1",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all"
+        ],
+        "executableSHA256": "71c361b9bdbde7342832edddde38b3e75bf7f29351cf54532a5edb090d9bb086",
+        "exit": 0,
+        "stdout": [
+          "0 200 900 220 680 4750 3850 0 550 8",
+          "1 200 900 220 680 1450 550 550 0 2",
+          "2 200 900 350 550 900 0 0 0 1"
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "policy": 0,
+        "cases": 200,
+        "roots": 900,
+        "saved": 220,
+        "dropped": 680,
+        "calls": 4750,
+        "nested": 3850,
+        "suppressed": 0,
+        "ceiling": 550,
+        "maxdepth": 8
+      },
+      {
+        "policy": 1,
+        "cases": 200,
+        "roots": 900,
+        "saved": 220,
+        "dropped": 680,
+        "calls": 1450,
+        "nested": 550,
+        "suppressed": 550,
+        "ceiling": 0,
+        "maxdepth": 2
+      },
+      {
+        "policy": 2,
+        "cases": 200,
+        "roots": 900,
+        "saved": 350,
+        "dropped": 550,
+        "calls": 900,
+        "nested": 0,
+        "suppressed": 0,
+        "ceiling": 0,
+        "maxdepth": 1
+      }
+    ],
+    "counts": {
+      "distinctPolicyInputs": 600,
+      "policyExecutionsAcrossProfiles": 1800,
+      "rootNotificationsPerProfile": 2700,
+      "rootNotificationsAllProfiles": 8100,
+      "profileCount": 3
+    }
+  },
+  "independentVerification": {
+    "rootsPerPolicy": 900,
+    "successfulSimulatedAllocations": 350,
+    "capacityLimitedRecords": 350,
+    "bothLimits": 220,
+    "checked": true
+  },
+  "limits": [
+    "Actual C++23 host execution of simulated budget failure, not a real allocator failure, FreeRTOS callback, actual stack exhaustion or target test.",
+    "Depth 8 intentionally stops recursion in the unguarded fixture; does not establish a real recursion limit.",
+    "Single-threaded, no real synchronization, interrupt/cache constraints, hardware or timing. Budget never replenished; no consumer service. Root records only; nested calls counted separately.",
+    "UBSan success is scoped to this execution, not a proof of general memory or concurrency safety.",
+    "No product logging, allocator, configuration or safety change."
+  ]
+}
