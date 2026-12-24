@@ -106,3 +106,6 @@ Six images: matching physical SRAM region descriptors, legacy/new stride 16/20; 
 
 ## Stage 45 — Ajan 00
 04.x runtime ROM reservation via pointer slot 0x3ff1fffc, static range subtraction, region merging, 36-byte heap descriptors and deferred null-handle registration in main task before app_main. Static-only arithmetic 263216 B SRAM remainder, 8164 B RTC remainder before runtime ROM/metadata; actual heap and reclaimed bytes OPEN. See research/startup-heap-reclaim.md and JSON. No implementation or P0 closure; status-only chat.
+
+## Stage 46 — Ajan 00
+04.x selected tick increment/wrap, delayed-list swap, pended tick accumulation; ready bitmap CLZ priority selection and equal-priority time slicing; 16-byte stack sentinel check. Full resume replay and interrupt context linkage unresolved; actual CPU, jitter, stack high-watermarks and physical P0 OPEN. See research/scheduler-selection.md and JSON. No implementation or P0 closure; status-only chat.

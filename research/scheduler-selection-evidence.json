@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned primary BIN reread, exact diagnostic references, selected mixed-width RV32IMC operands and branches, bounded direct target screening; public pinned FreeRTOS kernel and ROM contract comparison. No target execution.",
+  "sdk": {
+    "idf": "v5.3.3",
+    "tasks": "components/freertos/FreeRTOS-Kernel/tasks.c",
+    "stack": "components/freertos/FreeRTOS-Kernel/include/freertos/stack_macros.h",
+    "port": "components/freertos/FreeRTOS-Kernel/portable/riscv/portasm.S",
+    "rom": "components/esp_rom/esp32c3/ld/esp32c3.rom.libgcc.ld"
+  },
+  "state": {
+    "scheduler_suspended": "0x3fc9dba0",
+    "tick": "0x3fc9dbc4",
+    "pended_ticks": "0x3fc9dbb8",
+    "yield_pending": "0x3fc9dbb4",
+    "current_tcb": "0x3fc9dbd8",
+    "ready_bitmap": "0x3fc9dbc0",
+    "ready_list_base": "0x3fc9396c",
+    "next_unblock_tick": "0x3fc9dba8",
+    "delayed_list": "0x3fc9dbd4",
+    "overflow_delayed_list": "0x3fc9dbd0"
+  },
+  "tick": {
+    "entry": "0x4038b162",
+    "suspend_load": "0x4038b166",
+    "suspend_branch": "0x4038b16a",
+    "tick_load": "0x4038b176",
+    "tick_increment": "0x4038b17c",
+    "tick_store": "0x4038b17e",
+    "wrap_branch": "0x4038b182",
+    "wrap_assert_ref": "0x4038b1a2",
+    "wrap_assert_string": "0x3c100300",
+    "list_swap_stores": [
+      "0x4038b1be",
+      "0x4038b1c2"
+    ],
+    "overflow_count_store": "0x4038b1d0",
+    "reset_next_unblock_call": "0x4038b1d4",
+    "next_unblock_load": "0x4038b1dc",
+    "due_compare": "0x4038b1ee",
+    "priority_load": "0x4038b1f8",
+    "ready_stride": 20,
+    "ready_count_load": "0x4038b200",
+    "time_slice_compare": "0x4038b204",
+    "switch_required_literal": "0x4038b208",
+    "pending_yield_load": "0x4038b20e",
+    "pending_yield_branch": "0x4038b212",
+    "suspended_tick_load": "0x4038b2f8",
+    "suspended_increment": "0x4038b2fe",
+    "suspended_store": "0x4038b300",
+    "suspended_return": 0
+  },
+  "switch": {
+    "entry": "0x4038b30a",
+    "suspend_load": "0x4038b30e",
+    "suspend_branch": "0x4038b316",
+    "pending_set": "0x4038b31a",
+    "pending_clear": "0x4038b324",
+    "bitmap_load": "0x4038b368",
+    "clz_call": "0x4038b370",
+    "clz_target": "0x4000079c",
+    "priority_subtract": "0x4038b376",
+    "priority_max_bit_index": 31,
+    "ready_stride": 20,
+    "ready_count_load": "0x4038b38e",
+    "assert_ref": "0x4038b3a4",
+    "assert_string": "0x3c1002ec",
+    "cursor_advance_store": "0x4038b3bc",
+    "sentinel_compare": "0x4038b3c0",
+    "sentinel_skip_store": "0x4038b3c8",
+    "owner_load": "0x4038b3d6",
+    "current_tcb_store": "0x4038b3d8",
+    "bounded_direct_callers": [
+      "0x4038a896",
+      "0x420e7be8"
+    ],
+    "caller_roles_complete": false
+  },
+  "stack": {
+    "current_tcb_load": "0x4038b32c",
+    "stack_base_load": "0x4038b336",
+    "stack_base_offset": 48,
+    "pattern": "0xa5a5a5a5",
+    "word_loads": [
+      "0x4038b33c",
+      "0x4038b342",
+      "0x4038b348",
+      "0x4038b34e"
+    ],
+    "word_offsets": [
+      0,
+      4,
+      8,
+      12
+    ],
+    "checked_bytes": 16,
+    "hook_call": "0x4038b360",
+    "hook_target": "0x4038aa7c",
+    "task_name_offset": 52,
+    "hook_diagnostic_ref": "0x4038aa82",
+    "hook_diagnostic_address": "0x3c0f36b0"
+  },
+  "resume": {
+    "diagnostic_ref": "0x420e8102",
+    "diagnostic_address": "0x3c100324",
+    "entry_candidate": "0x420e80da",
+    "full_resume_flow_resolved": false
+  },
+  "limits": [
+    "Static selected scheduler paths, not measured task switches, ISR latency, CPU utilization or fairness under workload.",
+    "31 minus CLZ is a bitmap bit index, not proof of 32 configured task priorities.",
+    "Four checked words are a selected stack sentinel check, not complete stack safety or high-watermark measurement.",
+    "Suspended tick accumulation observed; full resume catch-up and interrupt-entry/exit call graph not resolved.",
+    "No target execution, firmware modifications, physical operation or P0 closure."
+  ]
+}
