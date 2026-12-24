@@ -6,7 +6,8 @@ from pathlib import Path
 EXPECTED = "a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207"
 
 def sx(v, n):
-    return (v << (32 - n)) >> (32 - n)
+    v &= (1 << n) - 1
+    return v - (1 << n) if v & (1 << (n - 1)) else v
 
 def main():
     ap = argparse.ArgumentParser()
