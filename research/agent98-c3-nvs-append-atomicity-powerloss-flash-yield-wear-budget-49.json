@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/nvs_flash/src/nvs_page.cpp",
+      "blob_sha": "2a1226ea8500894cf2c0f6ff3361392ed7df426b"
+    },
+    {
+      "path": "components/nvs_flash/src/nvs_storage.cpp",
+      "blob_sha": "f1080d20b142641abdff67de867f07cf17b3d6fc"
+    },
+    {
+      "path": "components/nvs_flash/src/nvs_pagemanager.cpp",
+      "blob_sha": "d79f4608a907f665a38ffd05f2627674f13bfe91"
+    },
+    {
+      "path": "components/nvs_flash/src/nvs_partition.cpp",
+      "blob_sha": "c9f13de3376add3dd07d26d045a99578c45e9c55"
+    },
+    {
+      "path": "components/nvs_flash/src/nvs_handle_simple.cpp",
+      "blob_sha": "c849ed7a04a0ac57450061a7cd5abe2cf2e74ae4"
+    },
+    {
+      "path": "components/nvs_flash/src/nvs_api.cpp",
+      "blob_sha": "18f5229717792da563ebb8c5dc880e1983d75a31"
+    },
+    {
+      "path": "components/nvs_flash/Kconfig",
+      "blob_sha": "9c024b3ac51728686132759d5f8ddab6a92b21f8"
+    },
+    {
+      "path": "components/spi_flash/Kconfig",
+      "blob_sha": "e99d071f06f40a8872ae796a3dcb74177eb47ed2"
+    },
+    {
+      "path": "components/spi_flash/flash_ops.c",
+      "blob_sha": "d76ac0eed7b713eb853cf774241251ff3a561c9e"
+    },
+    {
+      "path": "docs/en/api-reference/storage/nvs_flash.rst",
+      "blob_sha": "9f8e041c42c95393e0f8456713727c70f8ab5b1c"
+    },
+    {
+      "path": "docs/en/api-reference/peripherals/spi_flash/index.rst",
+      "blob_sha": "82026efd8ee7f9f1a0f86d671cfc9de7e9e70b0b"
+    }
+  ],
+  "nvs_format": {
+    "page_bytes": 4096,
+    "entry_bytes": 32,
+    "entries_per_page": 126,
+    "entry_state_bits": 2,
+    "states": {
+      "empty": "0b11",
+      "written": "0b10",
+      "erased": "0b00"
+    },
+    "primitive_value_bytes_max": 8,
+    "key_name_max_ascii_chars": 15,
+    "namespace_max": 254,
+    "min_writable_partition_bytes": 12288,
+    "min_readonly_partition_bytes": 4096
+  },
+  "write_atomicity": {
+    "primitive_order": [
+      "append complete new entry",
+      "mark new entry written",
+      "mark previous entry erased"
+    ],
+    "unchanged_value_skipped": true,
+    "nvs_commit_implementation": "no-op in v6.1.1; set/erase APIs write synchronously",
+    "cross_key_transaction_atomic": false,
+    "single_key_power_loss_contract": "old or new valid value; only the value being written at instant of power cut may be lost",
+    "blob_order": [
+      "write new generation chunks",
+      "write new blob index last",
+      "erase old generation"
+    ],
+    "blob_generation": "alternates VER_0_OFFSET / VER_1_OFFSET",
+    "boot_recovery": [
+      "deduplicate old/new duplicate items",
+      "remove mismatched blob indexes",
+      "erase orphan blob data",
+      "complete or roll back FREEING page move"
+    ]
+  },
+  "wear_gc": {
+    "append_only": true,
+    "page_gc": "select most-erased victim; mark FREEING; copy live entries to new page; erase victim; return as free",
+    "power_loss_recovery_for_freeing": true,
+    "documented_primitive_erase_reduction_factor": 126,
+    "factor_scope": "values fitting one entry; not universal for strings/blobs",
+    "unchanged_write_elision": true
+  },
+  "nvs_encryption": {
+    "algorithm": "XTS-AES",
+    "page_headers_encrypted": false,
+    "entry_data_encrypted": true,
+    "key_provisioning": [
+      "keys in flash-encrypted partition",
+      "derive from eFuse HMAC key"
+    ],
+    "encryption_blocks_forged_entries_without_key": true,
+    "erase_tamper_resistance": false,
+    "distinct_from_generic_flash_encryption_flag": true,
+    "no_psram_default_cache_placement": "internal RAM unless NVS_ALLOCATE_CACHE_IN_SPIRAM is enabled and supported"
+  },
+  "nvs_kconfig": {
+    "erase_verify_default": false,
+    "erase_attempts_default_when_enabled": 2,
+    "erase_attempts_range": [
+      1,
+      10
+    ],
+    "cache_in_spiram_default": false,
+    "cache_in_spiram_requires_spiram": true
+  },
+  "spi_flash_defaults": {
+    "yield_during_erase": true,
+    "erase_yield_duration_ms": 20,
+    "erase_yield_ticks": 1,
+    "write_chunk_size_bytes": 8192,
+    "auto_suspend": false,
+    "place_functions_in_iram": true,
+    "dangerous_write_policy": "abort"
+  },
+  "c3_flash_runtime": {
+    "single_core": true,
+    "cache_off_single_core_behavior": "SDK disables interrupts or suspends scheduler during flash access; only correctly IRAM-safe interrupts can run",
+    "overlapping_read_write_atomic": false,
+    "concurrent_overlap_behavior": "read can see mixture of old and new bytes",
+    "flash_yield_granularity": "between erase commands; cannot preempt a single erase command",
+    "twdt_risk": "long erase can starve idle task and trigger TWDT when panic-on-timeout enabled"
+  },
+  "constraints": [
+    "No actual THERMION partition map or NVS key schema examined.",
+    "No power-cut, low-voltage erase or GC interruption test performed.",
+    "The 126x wear statement only applies to one-entry primitive-value scenario documented upstream.",
+    "nvs_commit no-op verified in v6.1.1 source; future IDF versions may add intermediate caching semantics.",
+    "No actual NVS encryption key source or eFuse state inspected.",
+    "No actual internal RAM per-page cache measurement or flash chip erase-time measurement."
+  ],
+  "unresolved": [
+    "Actual product writable NVS partition size/page count",
+    "Separate read-only factory/calibration partition and default data integrity",
+    "Logical multi-key configuration record schema and generation strategy",
+    "Actual NVS encryption and flash encryption configuration/key provisioning",
+    "Actual flash part number, erase timing and cache-off worst-case intervals",
+    "NVS erase-verify choice under unstable rail and page exhaustion policy",
+    "Write amplification for the product's real settings and blob-update profile",
+    "Measured power-cut recovery at append, blob-index, FREEING and sector erase cut points"
+  ]
+}
