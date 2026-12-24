@@ -8,14 +8,14 @@ Windows 10/11 GUI for flashing ESP-family boards over USB serial. The Windows re
 - COM-port discovery using pySerial.
 - ESP32-C3 and other ESP targets supported by bundled esptool.
 - Multiple .bin images in one operation.
-- Address, file existence, size, 4 KiB alignment and overlap validation.
+- Address, file existence, size, 4 KiB alignment and overlap validation; no automatic flash address is prefilled.
 - Uses esptool's normal image checks and post-write verification.
 - No full-chip erase option; selected flash sectors are erased as needed.
 - Explicit confirmation before writing and hard-reset after success.
 
 ## Flash address warning
 
-Offsets are specific to the exact firmware build and partition table. Common ESP-IDF offsets often include bootloader 0x0, partition table 0x8000, OTA data 0xD000, and app slot 0x10000, but these values must not be assumed for every project. Never flash a merged image and component images together.
+Offsets are specific to the exact firmware build and partition table. Common ESP-IDF offsets are examples only. The address field starts empty and must be populated from the exact product firmware partition table or vendor flash manifest. Never guess an offset. Never flash a merged image and component images together.
 
 ## Build locally
 
