@@ -60,9 +60,9 @@ def main():
         return (addr + sx(imm, 21)) & 0xffffffff
 
     # Queue metadata and record fields are read by the dequeue consumer.
-    assert (u32(0x4200daae) & 0x707f) == 0x3003  # lbu x21,866(x9)
-    assert (u32(0x4200dab6) & 0x707f) == 0x2003  # lhu/lh-width load x20,816(x9)
-    assert (u32(0x4200daba) & 0x707f) == 0x3003  # lbu x21,818(x9)
+    assert (u32(0x4200daae) & 0x707f) == 0x4003  # lbu x21,866(x9)
+    assert (u32(0x4200dab6) & 0x707f) == 0x5003  # lhu x20,816(x9)
+    assert (u32(0x4200daba) & 0x707f) == 0x4003  # lbu x21,818(x9)
     assert (u32(0x4200dabe) & 0x707f) == 0x2003  # lw x22,820(x9)
 
     # Four topic pointers are selected from the existing slot table.
@@ -73,7 +73,7 @@ def main():
     assert (u32(0x4200db72) & 0xfffff000) == 0x3fc96000
     assert addi(0x4200db76, 25, 11, 1165)
     # Channel 1 is the fall-through/default supported branch and uses base+1261.
-    assert addi(0x4200dadc, 25, 11, 1261)
+    assert addi(0x4200dae0, 25, 11, 1261)
 
     # Immediately before publish: a2=staging buffer, a3=len-1, a1=selected topic,
     # a4=QoS 1, a5=retain 0. a0 remains the caller's opaque client handle.
