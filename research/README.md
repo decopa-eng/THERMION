@@ -80,3 +80,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [AJAN 01 — Prusa stage 08](agent01/prusa-08.md), [evidence](agent01/prusa-08-evidence.json).
 - [AJAN 01 — Prusa stage 09](agent01/prusa-09.md), [evidence](agent01/prusa-09-evidence.json).
 - [Stage 33 — MQTT memory and lifecycle](mqtt-memory-lifecycle.md), [evidence](mqtt-memory-lifecycle-evidence.json): selected two client buffer/stack/outbox configurations, dynamic task arguments, allocation and teardown paths.
+- [AJAN 01 — Prusa stage 10 and cross-ecosystem evidence index](agent01/prusa-10.md), [evidence](agent01/prusa-10-evidence.json).

@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "Final selected public-source catalogue screening and cross-ecosystem evidence consolidation; no product support certification, code transfer or actual device access.",
+  "input_commit": "03da5b01feac1104ac5c10760ee72005e0048978",
+  "inventory": [
+    {
+      "repo": "prusa3d/Prusa-Firmware-MMU",
+      "ref": "48d4d920be0b5337aa6251489f5073bb5f878f1b",
+      "blobs": 2096,
+      "truncated": false,
+      "path": "README.md",
+      "blob": "e1e858f090c27bb11cd6cfdc5b0896b471537bd3",
+      "lines": "1-26,85-86",
+      "observation": "Separate 8-bit MMU2S/MMU3 accessory firmware, reports accessory states while operations run; not an independent FFF printer or chamber-temperature source. Keep accessory status separate from printer/job observation."
+    },
+    {
+      "repo": "prusa3d/Prusa-Firmware-SL1",
+      "ref": "f793c1ca95fbbf2d8cd8c5a76cc90cfa9a7afa79",
+      "blobs": 342,
+      "truncated": false,
+      "path": "README.md",
+      "blob": "adbc9ada261220b3b73207ec4e5bcf43295431e6",
+      "lines": "1-16,52-63",
+      "observation": "Separate SLA system image and submodule build repository. FFF thermal-observation support cannot be extrapolated to SLA. Screened out of the selected FFF scope; no build, image retrieval or device action."
+    }
+  ],
+  "blob_total": 2438,
+  "source_identity_verified": 2,
+  "ecosystems": [
+    {
+      "ecosystem": "Bambu Lab",
+      "provider": "Bambu Studio documented source behavior / printer LAN telemetry",
+      "sources": [
+        "README.md",
+        "ci-04.json"
+      ],
+      "observations": "Selected legacy and newer status schema, full/delta distinctions, model-specific chamber fields. Host projection experiment covers synthetic complete-buffer ASCII subset only.",
+      "open": "Actual model/firmware LAN observations, authorization, target parser/build, physical compatibility.",
+      "discovery": "targeted_public_source_review",
+      "actual_compatibility": "unverified",
+      "physical_safety": "unverified"
+    },
+    {
+      "ecosystem": "Klipper",
+      "provider": "Klipper host / Moonraker",
+      "sources": [
+        "klipper-01.md",
+        "klipper-02.md",
+        "klipper-03.md",
+        "klipper-04.md"
+      ],
+      "observations": "Object discovery, status, optional sensors, job and controller metadata. Transport acknowledgement, event time and physical sample age are distinct.",
+      "open": "Actual configured objects, authorized connection, target/runtime interoperability.",
+      "discovery": "targeted_public_source_review",
+      "actual_compatibility": "unverified",
+      "physical_safety": "unverified"
+    },
+    {
+      "ecosystem": "Snapmaker",
+      "provider": "Original serial; SM2 legacy; SACP J1/Artisan; U1 Klipper/Moonraker",
+      "sources": [
+        "snapmaker-01.md",
+        "snapmaker-02.md",
+        "snapmaker-03.md",
+        "snapmaker-07.md",
+        "snapmaker-08.md",
+        "snapmaker-09.md"
+      ],
+      "observations": "Distinct dialects and model/toolhead identities, conditional fields and optional sensors. Ray metadata is laser-only; no FFF support inferred.",
+      "open": "Original regression root cause, installed firmware capabilities, physical connectivity.",
+      "discovery": "targeted_public_source_review",
+      "actual_compatibility": "unverified",
+      "physical_safety": "unverified"
+    },
+    {
+      "ecosystem": "Prusa",
+      "provider": "Buddy embedded Link; legacy bridge Link; separate self-hosted Connect",
+      "sources": [
+        "prusa-01.md",
+        "prusa-03.md",
+        "prusa-04.md",
+        "prusa-05.md",
+        "prusa-06.md",
+        "prusa-07.md",
+        "prusa-08.md",
+        "prusa-09.md"
+      ],
+      "observations": "Local status and server metadata are separate. Selected Buddy status renderers lack chamber field; proposed addition remains unmerged at recorded observation. Bridge support list is source documentation, not actual compatibility. Model profiles not live capabilities.",
+      "open": "Stage 02 uncommitted gap, unresolved 0.8.2 release refs, installed firmware/provider capability, authorized device validation.",
+      "discovery": "targeted_public_source_review",
+      "actual_compatibility": "unverified",
+      "physical_safety": "unverified"
+    }
+  ],
+  "ci": {
+    "cumulative_research_models": {
+      "file": "prusa-06-ci.json",
+      "blob": "41c954ca7e34f088309c44d884f8a85142266f09",
+      "commit": "51bdb8c38896adb4891eca38035792a8c6b82015",
+      "run_id": 51480056533,
+      "total": 868,
+      "passed": 868,
+      "warning_lines": 0
+    },
+    "separate_bambu_host_experiment": {
+      "file": "ci-04.json",
+      "blob": "34849dac0d076e2289b6e5dd8f8b0cb97526395d",
+      "commit": "8b84814331915f16ee0e7dd442899d8d0b5925cc",
+      "run_id": 51467644201,
+      "distinct_cases": 288,
+      "sanitized": {
+        "passed": 288,
+        "total": 288
+      },
+      "optimized": {
+        "passed": 288,
+        "total": 288
+      }
+    },
+    "historical_cumulative_checkpoints": [
+      {
+        "file": "klipper-04-ci.json",
+        "blob": "0ce9caa664d7ad77f38a1a48910d23ca9e272abc",
+        "total": 411,
+        "passed": 411
+      },
+      {
+        "file": "snapmaker-09-ci.json",
+        "blob": "e312967455ff0ef88155f63736d122098ee75c74",
+        "total": 744,
+        "passed": 744
+      }
+    ],
+    "qualification": "Cumulative checkpoints overlap; do not sum them. Bambu host cases repeated under two builds, not distinct twice. CI results retrieved from existing evidence files, not rerun."
+  },
+  "limitations": [
+    "Two additional repositories screened via README and pinned tree identity; no full content audit.",
+    "Earlier Prusa stage 02 write remains blocked; not retried, not included as completed evidence.",
+    "Targeted public-source review concluded for the named providers, not exhaustive organization or historical audit; no real printer support claim.",
+    "No additional synthetic tests for consolidation; no native vendor, target or physical tests.",
+    "No change to firmware safety policy, no deployment or device actions."
+  ]
+}
