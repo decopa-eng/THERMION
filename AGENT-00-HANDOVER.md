@@ -186,3 +186,5 @@ Stage 64 CI follow-up: free standard runner run 51509068370, job 159185821169, v
 
 ## Stage 65 — Ajan 00
 04.x selected button timer/list acquisition, integer millisecond timebase and 10 ms window, pending vs published event fields and local dispatch priority; correction: suppression observes update busy generation, not proven mode change. Actual gestures, delivery, partial init failure and physical P0 remain OPEN. Free CI anchor checks added; result separate. No implementation or deployment.
+
+Stage 65 CI follow-up: free standard runner run 51509980327, job 159188798726, verified commit 1dca2fe691f0766b57087f1c3add0a2bb6581f06, completed success. Ten new anchor groups and prior regressions PASS (4212 counted checks/cases/groups). Initial verifier C.LUI width error fixed and preserved in record. Next: unresolved local button action/indicator behavior and implementation-neutral acceptance coverage; actual event delivery, physical mapping and P0 remain OPEN.
