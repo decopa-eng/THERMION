@@ -854,8 +854,31 @@
   },
   "limits": [
     "Tree manifest verifies presence and Git blob identities, not independent replay or full content review of all 73 files. Nine live job completion statuses rechecked, not full historical logs; connector job response omitted head SHA. Recorded head remains prior receipt provenance.",
-    "A first attempt to inspect all 22 JSON receipts in one call exceeded the tool-call limit; the audit was narrowed to the nine SDK receipts and nine selected aggregate receipts in separate successful batches. Remaining receipts are indexed, not newly parsed in this turn.",
+    "An initial batched retrieval exceeded the tool-call limit. Smaller batches then successfully parsed all 22 JSON receipts; selected arithmetic reconciliations cover nine of them, not every field or underlying experiment.",
     "No new benchmark, target execution, final link, physical resource measurement or OEM decoding. Desk closure is a bounded analyst scheduling decision to avoid further redundant experiments; the original fixed 16-checkpoint denominator remains unchanged.",
     "No production optimization setting chosen, no verified savings, no hardware operation, deployment or P0 closure."
-  ]
+  ],
+  "additionalReceiptReadback": [
+    {
+      "path": "R038-envelope-evidence.json",
+      "blob": "9ee57c22e389a019bb36b2eee32f8b65d31301e0",
+      "parsed": true
+    },
+    {
+      "path": "R040-host-evidence.json",
+      "blob": "04ba137984517c9a1f692c7e336f445f4d775653",
+      "parsed": true
+    },
+    {
+      "path": "R042-generic-stack-evidence.json",
+      "blob": "72c0e4e728de7591e299d6fac25920007c46731d",
+      "parsed": true
+    },
+    {
+      "path": "R055-ownership-evidence.json",
+      "blob": "8d959bba7b854fe72530293daaaf7175b776d1c4",
+      "parsed": true
+    }
+  ],
+  "all22EvidenceReceiptsParsed": true
 }
