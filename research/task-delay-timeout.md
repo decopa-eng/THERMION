@@ -1,0 +1,23 @@
+# Stage 53 — Relative task delays and timeout accounting
+
+Ajan 00 / 2026-12-24. Official 04.00.00.02 BIN pinned at 2b9596864c24d57048f6ae2f8554dceb617c3241, blob 5ec0b14457892932d9faf7d2a1d7c184c2e8513e. [Structured evidence](task-delay-timeout-evidence.json). Selected primary static observations and pinned public FreeRTOS comparison. No vendor implementation, disassembly or executable bytes distributed.
+
+## THM-RES-085 — relative delay and direct caller inventory
+
+The selected vTaskDelay entry 0x420e7566 branches on zero delay; zero dispatches to the yield candidate. Nonzero delay checks scheduler suspension, suspends scheduling, invokes the delayed-list helper with indefinite permission zero, resumes and requests a yield if resume did not already yield. The diagnostic at 0x420e7594 and [public vTaskDelay contract](https://github.com/espressif/esp-idf/blob/v5.3.3/components/freertos/FreeRTOS-Kernel/tasks.c#L1556-L1595) corroborate this selected flow.
+
+A bounded mixed-width executable direct-transfer scan identified 23 sites, 20 with selected local literal arguments and 3 unresolved. Literal inventory (ticks): 1, 5, 10, 20, 50, 100, 200, 500, 1000, UINT32_MAX. The UINT32_MAX site at 0x4201e49c is not proof of indefinite blocking: this relative delay wrapper explicitly passes permission zero. The sites do not establish actual invocation rates, task identities, or all indirect callers.
+
+## THM-RES-086 — delayed-list wrap handling
+
+Selected helper 0x420e7134 captures the tick, clears the current TCB delay-aborted byte at +334, removes the current state-list item and clears the ready bitmap bit if the ready list became empty. The maximum-delay sentinel selects the suspended list only when the separate indefinite permission is nonzero. Otherwise the helper adds the delay to the saved tick, stores the wake tick in the state-list item, and selects the overflow list if unsigned addition wrapped; the normal path inserts into the current delayed list and updates next-unblock tick when earlier. These observations match [public delayed-list contract](https://github.com/espressif/esp-idf/blob/v5.3.3/components/freertos/FreeRTOS-Kernel/tasks.c#L6332-L6443) and complement the Stage 46 tick list swap. No complete list invariant or wakeup latency proof.
+
+## THM-RES-087 — timeout accounting and remaining wait
+
+The diagnostic-linked selected xTaskCheckForTimeOut entry 0x420e7bfe checks its input pointers, enters a critical-section candidate, reads current tick and saved entry tick, and checks the delay-aborted byte. An observed aborted-delay path clears the byte and returns true. The ordinary path preserves the maximum-wait sentinel as nonexpired, compares the overflow counter against the saved counter, and recognizes the selected full-wrap timeout condition. Otherwise it subtracts the saved tick from the current tick with 32-bit modular arithmetic; elapsed >= remaining clears the wait and returns true, while elapsed < remaining reduces the remaining value and calls a snapshot-refresh candidate at 0x420e76ec before returning false. The refresh body is not independently traced in this pass. Five direct transfers to the timeout helper were screened. These observations match [public xTaskCheckForTimeOut](https://github.com/espressif/esp-idf/blob/v5.3.3/components/freertos/FreeRTOS-Kernel/tasks.c#L4164-L4245). At the selected nominal 1 kHz tick, a 32-bit counter wraps after 4294967.296 seconds (~49.71 days); this is arithmetic, not observed uptime or clock accuracy.
+
+## THM-RES-088 — thermal/application wait and conditional relative delay
+
+Stage 52's selected event wait at 0x4200900c passes 200 ticks. Reinspection of the previously identified application loop confirms a conditional branch at 0x420092d8 and a separate relative delay at 0x420092de with literal 5, followed by a backward transfer. Using Stage 48's 1000-us nominal tick, the literal delay is nominally 5 ms. Neither the event timeout nor the separate conditional delay establishes a fixed control period, a sum of 205 ms, or a guaranteed shutdown response. Actual path frequency, time spent ready, execution latency and hardware output timing are unmeasured.
+
+Independent acceptance: simulate wrap-boundary waits, repeated early wakeups, abort and sentinel distinctions; measure ready-to-run time, event backlog and end-to-end control deadlines on an isolated independently qualified target. Maintain physical independent protection and preserve Stage 52's scheduler bitmap review concern. No production timing settings selected, implementation, build, deployment or physical operation. No P0 closure. GNU C++23 / ESP-IDF 6.1.1 unchanged.

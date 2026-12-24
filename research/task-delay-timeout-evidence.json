@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned primary BIN reread; mixed-width executable linear direct JAL/C.J/C.JAL and adjacent AUIPC/JALR transfer scan; selected local operand, branch and diagnostic checks; pinned public SDK comparison. No execution.",
+  "sdk": {
+    "idf": "v5.3.3",
+    "tasks": "components/freertos/FreeRTOS-Kernel/tasks.c"
+  },
+  "delay": {
+    "entry": "0x420e7566",
+    "nonzero_branch": "0x420e7566",
+    "zero_yield_tail": "0x420e756c",
+    "yield_target": "0x4038aa3e",
+    "suspended_check": "0x420e757a",
+    "diagnostic_ref": "0x420e7594",
+    "suspend_call": "0x420e75aa",
+    "suspend_target": "0x420e7bee",
+    "indefinite_allowed_argument": 0,
+    "delayed_call": "0x420e75b0",
+    "delayed_target": "0x420e7134",
+    "resume_call": "0x420e75b4",
+    "resume_target": "0x420e80da",
+    "conditional_yield": "0x420e75b8",
+    "direct_transfers": [
+      {
+        "site": "0x40387840",
+        "ticks": 1,
+        "interpretation": "local literal, selected path"
+      },
+      {
+        "site": "0x42000108",
+        "ticks": 1,
+        "interpretation": "local literal, selected path"
+      },
+      {
+        "site": "0x42003fa6",
+        "ticks": null,
+        "interpretation": "local value unresolved"
+      },
+      {
+        "site": "0x42007894",
+        "ticks": null,
+        "interpretation": "local value unresolved"
+      },
+      {
+        "site": "0x42007b2c",
+        "ticks": 100,
+        "interpretation": "local literal, selected path"
+      },
+      {
+        "site": "0x420085e0",
+        "ticks": 10,
+        "interpretation": "local literal, selected path"
+      },
+      {
+        "site": "0x420088de",
+        "ticks": 500,
+        "interpretation": "local literal, selected path"
+      },
+      {
+        "site": "0x420092de",
+        "ticks": 5,
+        "interpretation": "local literal, selected path"
+      },
+      {
+        "site": "0x42009bac",
+        "ticks": 100,
+        "interpretation": "local literal, selected path"
+      },
+      {
+        "site": "0x4200b484",
+        "ticks": 1000,
+        "interpretation": "local literal, selected path"
+      },
+      {
+        "site": "0x4200b77a",
+        "ticks": 50,
+        "interpretation": "local literal, selected path"
+      },
+      {
+        "site": "0x42010298",
+        "ticks": 100,
+        "interpretation": "local literal, selected path"
+      },
+      {
+        "site": "0x42010314",
+        "ticks": 100,
+        "interpretation": "local literal, selected path"
+      },
+      {
+        "site": "0x42010648",
+        "ticks": 100,
+        "interpretation": "local literal, selected path"
+      },
+      {
+        "site": "0x42010bcc",
+        "ticks": 1,
+        "interpretation": "local literal, selected path"
+      },
+      {
+        "site": "0x4201126c",
+        "ticks": 100,
+        "interpretation": "local literal, selected path"
+      },
+      {
+        "site": "0x4201160e",
+        "ticks": 20,
+        "interpretation": "local literal, selected path"
+      },
+      {
+        "site": "0x42012dc0",
+        "ticks": 200,
+        "interpretation": "local literal, selected path"
+      },
+      {
+        "site": "0x4201e48c",
+        "ticks": 500,
+        "interpretation": "local literal, selected path"
+      },
+      {
+        "site": "0x4201e49c",
+        "ticks": 4294967295,
+        "interpretation": "literal UINT32_MAX; not indefinite for vTaskDelay"
+      },
+      {
+        "site": "0x4202ddfc",
+        "ticks": null,
+        "interpretation": "local value unresolved"
+      },
+      {
+        "site": "0x4202e716",
+        "ticks": 1,
+        "interpretation": "local literal, selected path"
+      },
+      {
+        "site": "0x42089f88",
+        "ticks": 100,
+        "interpretation": "local literal, selected path"
+      }
+    ]
+  },
+  "delayed": {
+    "entry": "0x420e7134",
+    "tick_load": "0x420e7146",
+    "tick_address": "0x3fc9dbc4",
+    "abort_flag_offset": 334,
+    "abort_clear": "0x420e7156",
+    "ready_remove_call": "0x420e7162",
+    "ready_remove_target": "0x4038a94e",
+    "ready_bitmap_clear": "0x420e7182",
+    "max_delay_compare": "0x420e7188",
+    "indefinite_permission_check": "0x420e718c",
+    "suspended_list": "0x3fc93908",
+    "suspended_list_count_store": "0x420e71c4",
+    "wake_add": "0x420e71d8",
+    "wake_store": "0x420e71da",
+    "wrap_compare": "0x420e71dc",
+    "overflow_list_load": "0x420e71e4",
+    "overflow_insert_tail": "0x420e71fe",
+    "normal_list_load": "0x420e7206",
+    "normal_insert_call": "0x420e7214",
+    "sorted_insert_target": "0x4038a91e",
+    "next_unblock_load": "0x420e721c",
+    "next_unblock_compare": "0x420e7220",
+    "next_unblock_store": "0x420e7224"
+  },
+  "timeout": {
+    "entry": "0x420e7bfe",
+    "diagnostic_refs": [
+      "0x420e7c14",
+      "0x420e7c3e"
+    ],
+    "critical_enter": "0x420e7c4e",
+    "tick_load": "0x420e7c56",
+    "abort_load": "0x420e7c64",
+    "saved_tick_load": "0x420e7c68",
+    "abort_clear": "0x420e7c70",
+    "abort_return": 1,
+    "remaining_load": "0x420e7c8a",
+    "indefinite_compare": "0x420e7c8e",
+    "overflow_counter_load": "0x420e7c96",
+    "saved_overflow_load": "0x420e7c9a",
+    "overflow_compare": "0x420e7c9c",
+    "wrap_tick_compare": "0x420e7ca0",
+    "expired_clear": "0x420e7ca4",
+    "elapsed_subtract": "0x420e7caa",
+    "remaining_compare": "0x420e7cae",
+    "remaining_update": "0x420e7cb6",
+    "snapshot_call": "0x420e7cb8",
+    "snapshot_target": "0x420e76ec",
+    "snapshot_body_traced": false,
+    "nonexpired_return": "0x420e7cbc",
+    "critical_exit": "0x420e7c7c",
+    "direct_transfers": [
+      "0x4038a520",
+      "0x4038a5f8",
+      "0x420e6c52",
+      "0x420e6e9c",
+      "0x420e7010"
+    ]
+  },
+  "thermal": {
+    "prior_event_wait": "0x4200900c",
+    "nominal_event_timeout_ticks": 200,
+    "conditional_branch": "0x420092d8",
+    "delay_literal": "0x420092dc",
+    "delay_call": "0x420092de",
+    "delay_ticks": 5,
+    "nominal_delay_ms": 5,
+    "back_edge": "0x420092e2",
+    "guaranteed_period": false
+  },
+  "arithmetic": {
+    "tick_width_bits": 32,
+    "nominal_tick_us": 1000,
+    "wrap_ticks": 4294967296,
+    "nominal_wrap_seconds": 4294967.296,
+    "nominal_wrap_days": 49.71026962962963,
+    "measured": false
+  },
+  "limits": [
+    "23 direct transfers are not task counts, runtime frequency or an exhaustive call graph.",
+    "20 locally literal arguments, 3 unresolved; the all-ones literal is a finite relative delay here because the indefinite permission argument is zero.",
+    "Nominal tick arithmetic does not establish wall-clock delays, actual cadence or thermal safety deadlines.",
+    "Snapshot helper target resolved but body not independently traced. Full timeout, delayed-list and task-loop CFG not proven.",
+    "No measured CPU/RAM gain, firmware change, hardware execution, deadlock proof or P0 closure."
+  ]
+}

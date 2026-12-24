@@ -127,3 +127,6 @@ Six primary images one exact SYSTIMER base LUI each. 04.x selected 52-bit snapsh
 
 ## Stage 52 — Ajan 00
 04.x selected mutex timeout max(base, remaining waiter), single-held-mutex gate, former-priority bitmap review concern (not reproduced); Event Group 36-byte request, 24 application bits, wait/set/clear/delete, five bounded wait transfers. Thermal/application selected 200 ticks nominally 200 ms per Stage 48; no deadline proof. Independent scheduler invariant tests, latency/CPU/RAM and physical P0 OPEN. See research/mutex-timeout-event-group.md and JSON. No implementation or P0 closure; status-only chat.
+
+## Stage 53 — Ajan 00
+04.x selected vTaskDelay, 23 direct transfers (20 local literals), wrap-aware delayed-list and timeout accounting; snapshot-refresh body untraced. Selected application-loop conditional 5 ticks distinct from 200-tick event timeout. Actual timing, complete CFG, deadlock analysis, CPU/RAM and physical P0 OPEN. See research/task-delay-timeout.md and JSON. Status-only chat; no implementation or P0 closure.
