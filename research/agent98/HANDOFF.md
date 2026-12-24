@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  
-**Status:** R052 COMPLETE (MEASURED HOST TCP WAIT COST) / OPTIMIZATION EVIDENCE COVERAGE 8 OF 16 / LINK AND RUNTIME OPEN
+**Status:** R053 COMPLETE (DESCRIPTOR BUDGET AND HOST READINESS COST) / OPTIMIZATION EVIDENCE COVERAGE 8 OF 16 / LINK AND RUNTIME OPEN
 
 ## 1. Mandate
 
@@ -345,3 +345,7 @@ Run registration confirmed: [run 51501534422](https://github.com/decopa-eng/THER
 ## 57. R052 — Measured host TCP waiting cost and latency trade-offs
 
 - [English report](R052-tcp-wait-cost.md), [actual host evidence](R052-evidence.json), [original fixture](R052-wait-cost.py). Three pinned SDK references: socket select vs poll, conditional VFS socket-only optimization, lifetime restrictions; no setting changed. Actual local Linux/Python TCP loopback: busy retry, requested 1 ms sleep retry, requested 5 ms select; 20/50 ms producer delay x64/4096 B x5 repeats per mode, 60 sessions, fixed shuffled order. All payload/EOF checks passed, 41,600 B per mode. Measured receiver-thread CPU totals busy/sleep/select 722.076/48.392/22.289 ms; elapsed totals 726.310/737.977/716.753 ms. Select 96.91% less receiver CPU in this host sample, not target savings. Receive calls 430759/629/40; would-block 430719/589/0; select calls160, timeouts120. First observation median 0.080/0.903/0.339 ms measured from producer pre-send timestamp, not network RTT; maxima 0.291/1.868/1.441 ms. Actual local rows and independently reconciled counts retained. No affinity, controlled clock, GIL isolation, target timing, real RF, final linked image, production policy, new OEM decoding, deployment or P0 closure. Fixed optimization index remains 8/16 (50%). Independent Clean-Room Firmware mandatory.
+
+## 58. R053 — Descriptor budget and readiness-query cost
+
+- [English report](R053-descriptor-readiness-cost.md), [actual host evidence](R053-evidence.json), [original C17 fixture](R053-descriptor-cost.c). Six pinned SDK references. VFS mixed peripheral/socket select vs socket-only lwIP, default 10 socket limit, FD_SETSIZE minus configured sockets determines offset; port requires MAX_FDS and FD_SETSIZE >= socket count and offset >=6, stricter than generic help example. Pending-close cleanup loop extent under table lock; no measured target cost or assumption that all select calls invoke it. IDF poll delegates to select, unlike Linux benchmark. Actual local GCC14.2 O2 Linux AF_UNIX socketpair, 4 counts x3 bases x2 ready states x2 methods x5 batches x20000 calls =240 batches, 4,800,000 readiness queries, 2,400,000 positive expected results, all assertions pass. Observed maxfd base+count-1, maximum991. Thread CPU batch medians retain setup, assertion and syscall work; poll lower in 23/24 matched host cells, not target ranking. Raw CSV, source and executable SHA256, 240 exact batch times and independent reconciliation retained. No actual target ABI, config, final link, RF, target CPU/RAM, production policy, new OEM decoding, firmware, deployment or P0 closure. Fixed optimization index remains 8/16 (50%). Independent Clean-Room Firmware mandatory.
