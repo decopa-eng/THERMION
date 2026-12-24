@@ -54,9 +54,9 @@ jobs:
         shell: pwsh
         run: |
           $exe = Resolve-Path "dist/THERMION_USB_Flasher.exe"
-          & $exe --self-test
-          if ($LASTEXITCODE -ne 0) {
-            throw "Packaged executable self-test failed with exit code $LASTEXITCODE"
+          $process = Start-Process -FilePath $exe.Path -ArgumentList "--self-test" -Wait -PassThru -NoNewWindow
+          if ($process.ExitCode -ne 0) {
+            throw "Packaged executable self-test failed with exit code $($process.ExitCode)"
           }
           if ((Get-Item $exe).Length -lt 10MB) {
             throw "Executable is unexpectedly small; dependency collection may have failed."
