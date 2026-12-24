@@ -46,6 +46,20 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: python tools/usb_flasher/thermion_usb_flasher.py --self-test
+      - name: Smoke-test packaged GUI executable
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          & dist/THERMION_USB_Flasher.exe --self-test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Smoke-test bundled esptool child
+        shell: pwsh
+        run: |
+          & dist/THERMION_USB_Flasher.exe --esptool-child --help
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Build standalone executable
         shell: pwsh
         run: |
