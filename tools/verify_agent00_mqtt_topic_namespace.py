@@ -108,7 +108,8 @@ def main():
     mqtt=(a.mqtt_root/"mqtt_client.c").read_text()
     header=(a.mqtt_root/"include/mqtt_client.h").read_text()
     docs=(a.idf_root/"docs/en/api-reference/protocols/mqtt.rst").read_text()
-    assert "ESP_EVENT_DEFINE_BASE(MQTT_EVENTS);" in mqtt\n    assert "\"%.*s?%.*s\"" in mqtt
+    assert "ESP_EVENT_DEFINE_BASE(MQTT_EVENTS);" in mqtt
+    assert '"%.*s?%.*s"' in mqtt
     assert 'xTaskCreatePinnedToCore(esp_mqtt_task, "mqtt_task"' in mqtt
     assert 'xTaskCreate(esp_mqtt_task, "mqtt_task"' in mqtt
     assert "int esp_mqtt_client_publish(" in mqtt
