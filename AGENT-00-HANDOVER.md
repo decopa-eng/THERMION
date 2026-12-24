@@ -347,3 +347,6 @@ Stage 97 CI follow-up: run 51570228640, job 159386853538, commit 685a36bd2b884b8
 
 ## Stage 98 — Ajan 00
 Integrated six-image Flash/SRAM baseline, conditional MQTT/TLS ownership ledger, Wi-Fi/outbox accounting and CPU workload boundaries. Existing evidence reconciled, no new OEM binary anchors or measured savings. See research/primary-resource-ledger.md and evidence JSON. Prioritize independent target build/measurements and distinct gaps; all physical P0 remain open.
+
+## Stage 99 — Ajan 00
+Cross-agent compile evidence reviewed; distinct original C++23 TLS object experiment registered (global, zero, constinit, combined, dynamic/destructor profiles), exact SDK/Picolibc generated commands and ET_REL only. Runner pending; no actual target object result yet. See research/task-cpp23-tls-object-experiment.md. Prior CI 7473 unchanged. All physical P0 open.

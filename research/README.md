@@ -155,3 +155,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 96 — RISC-V context and TLS boundary](task-context-tls-boundary.md): selected alignment, TLS extent candidates, frame reservation, Stage 95 CI correction and new replay.
 - [Stage 97 — Target stack and TLS contract](task-stack-target-contract.md): pinned public SDK source checks, frame and configuration arithmetic; runner pending.
 - [Stage 98 — Integrated primary resource ledger](primary-resource-ledger.md): six-image baseline, conditional task/MQTT/TLS, Wi-Fi/outbox and CPU accounting; no runtime measurement.
+- [Stage 99 — C++23 target TLS object experiment](task-cpp23-tls-object-experiment.md): independent five-profile compiler witness, CI pending.
