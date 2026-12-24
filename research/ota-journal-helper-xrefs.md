@@ -36,3 +36,5 @@ Stage 117 core [run 51583318798](https://github.com/decopa-eng/THERMION/actions/
 ## Reproducibility and next discriminator
 
 The pinned-image checker verifies image SHA, all 25 direct helper xrefs, both OTA key-address derivations and both exact call destinations. No binary execution, firmware modification, private payload, flash write, NVS namespace assumption, or API mapping is used. The next desk discriminator is to resolve the operation wrapper beneath 0x4200a1f4 via its direct callees and vtable/function-pointer flow; do not infer backend identity by resemblance. Physical power-cut and device tests remain out of scope. Independent Clean-Room Firmware mandatory.
+
+**Target SDK alignment:** the actual firmware reports 5.3.3-dirty. [Stage 119](ota-nvs-533-target-contract.md) validates the NVS source-level behavior against signed upstream v5.3.3; it does not prove opaque helper addresses map to the same API symbols or that the dirty tree is identical.

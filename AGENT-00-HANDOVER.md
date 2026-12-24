@@ -451,3 +451,6 @@ Pinned 04.00.00.02 helper 0x4200a1f4 has 25 direct JAL xrefs. Two OTA callsites 
 Stage 117 extension CI closure: run 51585030705/job 159436211682 SUCCESS, 13/13 pinned NVS source-contract groups and 7/7 abstract cut-point classifications. The prior 12/12 core run 51583318798 also passed; run 51583467428 failed on missing checker local block declarations, now fixed. See research/agent00-stage117-extension-ci-result.json.
 
 Stage 118 extension: app_nvs namespace is reconstructed for both read/write wrappers; legacy ota_journal lookup precedes ota_journal_v2 read; both versioned keys share read helper 0x4200fe34. Exact NVS API symbol still unresolved. See research/ota-journal-helper-xrefs.md.
+
+## Stage 119 — target SDK version correction
+Panda Breath 04.00.00.02 manifest reports ESP-IDF 5.3.3-dirty. Pinned signed upstream tag v5.3.3 (verified tag object 93b06e4ddc4fe7654ab53ad901ade1b6ac954051; commit 6db3dc25df7325c1c81b7cd7d4e42babff7a818e) confirms write-through set_blob, no-op commit, versioned BLOB_DATA/BLOB_INDEX replacement, partial chunk cleanup, and best-effort startup repair in the matching release baseline. The dirty build may differ; no exact binary API mapping. See research/ota-nvs-533-target-contract.md.

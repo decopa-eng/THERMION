@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Verify ESP-IDF v5.3.3 NVS source contracts against exact public commit."""
+import json,sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+IDF=Path(sys.argv[1])
+E=json.loads((ROOT/"research/ota-nvs-533-contract-evidence.json").read_text())
+def read(path):
+    p=IDF/path
+    assert p.is_file(),path
+    return p.read_text()
+def block(src,marker):
+    i=src.index(marker);start=src.index("{",i);depth=0
+    for j in range(start,len(src)):
+        if src[j]=="{":depth+=1
+        elif src[j]=="}":
+            depth-=1
+            if depth==0:return src[start+1:j]
+    raise AssertionError("unterminated "+marker)
+api=read("components/nvs_flash/src/nvs_api.cpp")
+simple=read("components/nvs_flash/src/nvs_handle_simple.cpp")
+storage=read("components/nvs_flash/src/nvs_storage.cpp")
+page=read("components/nvs_flash/src/nvs_page.cpp")
+header=read("components/nvs_flash/include/nvs.h")
+page_h=read("components/nvs_flash/src/nvs_page.hpp")
+b_commit=block(api,'extern "C" esp_err_t nvs_commit')
+b_set=block(api,'extern "C" esp_err_t nvs_set_blob')
+b_get=block(api,'extern "C" esp_err_t nvs_get_blob')
+b_get_shared=block(api,'static esp_err_t nvs_get_str_or_blob')
+b_set_simple=block(simple,'esp_err_t NVSHandleSimple::set_blob')
+b_get_simple=block(simple,'esp_err_t NVSHandleSimple::get_blob')
+b_commit_simple=block(simple,'esp_err_t NVSHandleSimple::commit')
+b_multi=block(storage,'esp_err_t Storage::writeMultiPageBlob')
+b_write=block(storage,'esp_err_t Storage::writeItem')
+b_mismatch=block(storage,'void Storage::eraseMismatchedBlobIndexes')
+b_orphan=block(storage,'void Storage::eraseOrphanDataBlobs')
+b_init=block(storage,'esp_err_t Storage::init')
+checks={
+ "commit_api_explicit_noop":"no-op for now" in b_commit and "return handle->commit()" in b_commit,
+ "commit_impl_only_validates_handle":"return ESP_OK;" in b_commit_simple and "mStoragePtr" not in b_commit_simple,
+ "set_blob_c_api_dispatch":"handle->set_blob(key, value, length)" in b_set,
+ "set_blob_writes_through":"mStoragePtr->writeItem(mNsIndex, nvs::ItemType::BLOB, key, blob, len)" in b_set_simple,
+ "get_blob_c_api_shared_reader":"nvs_get_str_or_blob(c_handle, nvs::ItemType::BLOB, key, out_value, length)" in b_get,
+ "get_blob_reads_storage":"mStoragePtr->readItem(mNsIndex, nvs::ItemType::BLOB, key, out_blob, len)" in b_get_simple,
+ "blob_payload_precedes_index":b_multi.index("ItemType::BLOB_DATA")<b_multi.index("ItemType::BLOB_IDX"),
+ "partial_failure_tracks_pages":"UsedPageNode" in b_multi and "eraseItem(nsIndex, ItemType::BLOB_DATA" in b_multi,
+ "new_blob_before_old_erase":b_write.index("writeMultiPageBlob")<b_write.index("eraseMultiPageBlob"),
+ "dual_version_index_toggle":"VER_0_OFFSET" in b_write and "VER_1_OFFSET" in b_write and "nextStart" in b_write,
+ "mismatch_cleanup_void_best_effort":"p.eraseItem(" in b_mismatch and "if(p.eraseItem(" in b_mismatch,
+ "orphan_cleanup_ignores_erase_status":"p.eraseItem(" in b_orphan and "if(p.eraseItem(" not in b_orphan,
+ "startup_cleanup_before_active":b_init.index("eraseMismatchedBlobIndexes")<b_init.index("eraseOrphanDataBlobs")<b_init.index("StorageState::ACTIVE"),
+ "nvs_entry_geometry":"ENTRY_SIZE  = 32" in page_h and "ENTRY_COUNT = 126" in page_h and "CHUNK_MAX_SIZE" in page_h,
+ "api_docs_commit_expectation":"nvs_commit() must be called" in header,
+ "blob_docs_new_then_old":"new value is written first" in header and "previous value is erased afterwards" in header
+}
+for k,v in checks.items():assert v,k
+print(f"PASS {len(checks)}/{len(checks)} ESP-IDF v5.3.3 NVS source-contract groups")

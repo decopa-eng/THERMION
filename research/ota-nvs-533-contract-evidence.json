@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "stage": 119,
+  "agent": "00",
+  "target_reported_idf": "5.3.3-dirty",
+  "upstream_tag": "v5.3.3",
+  "annotated_tag_sha": "93b06e4ddc4fe7654ab53ad901ade1b6ac954051",
+  "tag_signature_verified": true,
+  "tag_commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+  "source_blobs": {
+    "components/nvs_flash/src/nvs_api.cpp": "effed329ddc887dab6a339f1178b678d65b4c002",
+    "components/nvs_flash/src/nvs_handle_simple.cpp": "d6423eb2761be30afff0dc772ee2a8a92ec12927",
+    "components/nvs_flash/src/nvs_storage.cpp": "0cf28149ab8be920117e34bf377c2ce5dd1fa21a",
+    "components/nvs_flash/src/nvs_page.hpp": "4aff32ad012e4ce4738b77eb14ae634bb1e7e3e5",
+    "components/nvs_flash/include/nvs.h": "1f4715d64b6e59457b831099b00fcbae8e30ef20"
+  },
+  "contracts": {
+    "nvs_commit": "API implementation states no-op; simple handle commit checks valid then returns ESP_OK",
+    "set_blob": "C API dispatches to handle.set_blob; handle writes through Storage::writeItem",
+    "get_blob": "C API uses shared string/blob size/typed read helper; handle reads through Storage::readItem",
+    "blob_update": "BLOB_DATA chunks then BLOB_INDEX; old version erased after new version write succeeds; version offset toggles",
+    "partial_write_cleanup": "used-page list tracked; on failure attempts erase of written chunks; erase return values not propagated in cleanup loop",
+    "startup_recovery": "mismatched indexes/orphans cleanup helpers are void; startup calls both before ACTIVE; erase failures not returned by helpers",
+    "geometry": {
+      "page_bytes": 4096,
+      "entry_bytes": 32,
+      "entries_per_page": 126,
+      "max_chunk_payload": 4000
+    }
+  },
+  "caveat": "Firmware reports 5.3.3-dirty. Public signed v5.3.3 tag is a version-matched baseline, not proof the device's dirty local tree is byte-identical. Binary helper address-to-C API mapping remains unresolved."
+}
