@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/esp_event/esp_event.c",
+      "blob_sha": "594679f34387cbcb60545e930ba37747aff98266"
+    },
+    {
+      "path": "components/esp_event/default_event_loop.c",
+      "blob_sha": "3f208ee100812dbe1b04978775fa51b240e188f2"
+    },
+    {
+      "path": "components/esp_event/include/esp_event.h",
+      "blob_sha": "2d0f5ff4be9204934da0b80a3fbd4efc05f96b88"
+    },
+    {
+      "path": "components/esp_event/Kconfig",
+      "blob_sha": "2b66113a2ceca9c2e72e09acf8e6022d244b096e"
+    },
+    {
+      "path": "components/esp_event/private_include/esp_event_internal.h",
+      "blob_sha": "fetched-v6.1.1-content-verified"
+    },
+    {
+      "path": "components/esp_system/Kconfig",
+      "blob_sha": "0804d0d6923a5a03640077d55881996dd93e2a67"
+    },
+    {
+      "path": "components/esp_system/include/esp_task.h",
+      "blob_sha": "8dbbbf73ab94c1eec96fdebed2806dfff2ec82c1"
+    },
+    {
+      "path": "components/esp_wifi/src/wifi_default.c",
+      "blob_sha": "3798a647ac81e4f8c9924bfdd910b02935583199"
+    },
+    {
+      "path": "components/esp_netif/esp_netif_handlers.c",
+      "blob_sha": "c2d437e54b8f4160bc7e845e62f903a67fe4d058"
+    }
+  ],
+  "defaults": {
+    "system_event_queue_size": 32,
+    "system_event_task_stack_base_bytes": 2304,
+    "event_task_name": "sys_evt",
+    "event_task_core": 0,
+    "event_task_priority": "ESP_TASK_PRIO_MAX - 5",
+    "task_extra_stack_bytes": {
+      "newlib_nano": 0,
+      "non_nano": 512
+    },
+    "tcpip_core_locking_extra_stack_bytes": 2048,
+    "post_from_isr": true,
+    "post_from_isr_inline_bytes": 4,
+    "post_from_iram_isr": true,
+    "profiling": false
+  },
+  "contracts": {
+    "normal_task_post": "persistent heap copy of event_data_size bytes",
+    "copy_lifetime": "retained while queued and through matching handlers; freed after dispatch",
+    "queue_full_task": "free payload copy and return ESP_ERR_TIMEOUT",
+    "queue_full_isr": "return ESP_FAIL",
+    "isr_data_max_default_bytes": 4,
+    "handler_execution": "sequential on event-loop task under recursive mutex",
+    "self_post_from_handler": "zero-tick enqueue; can fail immediately if queue full",
+    "profile_metrics": [
+      "events received",
+      "events dropped due to full queue",
+      "handler invocation count",
+      "cumulative handler runtime in microseconds"
+    ]
+  },
+  "calculated_stack_examples": {
+    "nano_no_core_locking": 2304,
+    "non_nano_no_core_locking": 2816,
+    "nano_core_locking": 4352,
+    "non_nano_core_locking": 4864,
+    "note": "Formula outputs only; not asserted as THERMION effective build values or measured high-water."
+  },
+  "limits": [
+    "No THERMION source callsites were found by indexed GitHub searches; bounded search evidence only.",
+    "No event payload histogram or queue high-water measured.",
+    "No THERMION generated sdkconfig, compile_commands or ELF inspected.",
+    "No production queue, stack or callback changed."
+  ]
+}
