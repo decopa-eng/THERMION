@@ -246,5 +246,28 @@
     "The exact business meaning of every journal record field remains bounded.",
     "NVS_NOT_FOUND exception is source-matched to upstream 5.3.3; vendor 5.3.3-dirty equivalence not proven.",
     "No physical flash erase/durability/power-cut claim; 2288-byte zero initialization is RAM buffer behavior."
-  ]
+  ],
+  "ci": {
+    "workflow": ".github/workflows/agent00-stage138-journal-puback-clear.yml",
+    "verifier": "tools/verify_agent00_journal_puback_clear.py",
+    "run_id": 51633020506,
+    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51633020506",
+    "commit": "c9a53187c0cfbb9f36947a71fac73a0fb5f7260b",
+    "result": "success",
+    "runner": "ubuntu-24.04",
+    "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "idf_commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+    "checks": [
+      "Boolean-true setter path enters journal recovery; false path skips",
+      "Four-record table, 568-byte stride and state offset 564",
+      "Invalid state and aggregate clear branches",
+      "State<=7 bounded byte, NUL-span, identity and state-7 validator failure edges",
+      "Four bounded strings at lengths 129/12/64/256 gate clear",
+      "ota_status_seq 8-byte NVS read and NVS_NOT_FOUND 0x1102 exception",
+      "Other read errors or missing sequence with invalid-record marker clear",
+      "2^53 sequence range check and four mirror publication stores"
+    ],
+    "physical_validation": false,
+    "broker_puback_proven": false
+  }
 }
