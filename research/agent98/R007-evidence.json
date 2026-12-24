@@ -153,5 +153,10 @@
     "Research section name is not an IRAM placement guarantee",
     "No target helper provider, memory placement, atomic semantics, timing, stack or physical safety verified",
     "No OEM disassembly, code transfer, physical operation or approved flag change"
-  ]
+  ],
+  "experimentEvidenceDisposition": {
+    "status": "SUPERSEDED_UNVERIFIED_HISTORICAL_EXECUTION",
+    "replacement": "R007-clang-verification.json",
+    "reason": "Historical local execution lacked verified provenance when reported. New actual rerun corroborates both object hashes and numerical profiles. Retain historic fields for audit."
+  }
 }
