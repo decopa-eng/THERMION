@@ -123,7 +123,7 @@ def main():
     assert lui(0x42011efe,11,0x3c0f5000)
     assert addi(0x42011f04,11,11,-196)
     assert addi(0x42011f08,10,8,213)
-    assert addi(0x42011f02,12,0,13)
+    assert c_li(0x42011f02,12,13)
     assert branch(0x42011f14,1,10,0)==0x42011bb6
     assert jal_target(0x42011f5e)==0x4201324c
     assert c_bnez_target(0x42011f62,10)==0x42011efe
