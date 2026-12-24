@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  
-**Status:** INITIAL TRIAGE COMPLETE / RESEARCH QUESTIONS OPEN (A98-001 EXCLUDED BY OWNER)
+**Status:** R001 COMPLETE (STATIC FEASIBILITY + ABSTRACT MODEL) / EMULATOR EXECUTION AND PROCESS ACCEPTANCE OPEN
 
 ## 1. Mandate
 
@@ -18,8 +18,8 @@ Baseline tree: 344 entries; no Agent 98 directory. Filename screening for emulat
 | Candidate | Scope and incremental research objective | Existing link | Status |
 |---|---|---|---|
 | A98-001 | International thermal and electrical safety standards / certification survey. | Historical cross-reference only | EXCLUDED BY OWNER (2026-12-24); no further research |
-| A98-002 | Virtual-target qualification: investigate exact SDK6.1.1 ESP32-C3 QEMU support, virtual-only boot/update/fault scenarios and emulator coverage limitations; avoid duplicate host tests. | AC15/22/23; THM-OPEN-009 | Documented candidate; no emulator execution |
-| A98-003 | Operational clean-room admission: traceable neutral requirement, source exposure, reviewer identity, authorized handoff version and implementer provenance; reject unreviewed material. | AC25; THM-OPEN-010 | Existing policy; proposed concrete audit artifact |
+| A98-002 | Virtual-target qualification: investigate exact SDK6.1.1 ESP32-C3 QEMU support, virtual-only boot/update/fault scenarios and emulator coverage limitations; avoid duplicate host tests. | AC15/22/23; THM-OPEN-009 | R001: exact SDK-pinned QEMU + ESP-EMU v1.6.0 documented; no emulator execution |
+| A98-003 | Operational clean-room admission: traceable neutral requirement, source exposure, reviewer identity, authorized handoff version and implementer provenance; reject unreviewed material. | AC25; THM-OPEN-010 | R001: abstract receipt model 1024/1024; actual role separation and review remain open |
 | A98-004 | Artifact reproducibility: distinguish pinned inputs, successful compile, final link, bit-identical independent rebuild and runtime assurance. Complement existing AC22/M051 provenance, not duplicate libc or component experiments. | AC22; THM-OPEN-009/010 | Public definition checked; no rebuild |
 | A98-005 | Diagnostic data leakage and crash-path resource budget: assess stack/register dumps, sensitive data handling, bounded crash capture, matching ELF identity and flash-write impacts. | AC19/20/25 | Public SDK documentation reviewed; exact configuration open |
 | A98-006 | System-level thermal/environmental interactions: blocked filters/airflow, installation variability, heat transfer into surrounding materials, simultaneous printer heating and cooling; review independent hazard assumptions with qualified evidence. | AC07/10; THM-OPEN-002–004 | Candidate, not new confirmed hazard |
@@ -39,3 +39,9 @@ Owner scope decision (2026-12-24): international thermal and electrical safety s
 Choose research by incremental value, physical risk and actionable uncertainty. Start with A98-002/003; refine each into source-backed, testable questions, identify overlap with other agents, record negative results and limits. Priorities are Agent 98 research proposals, not new owner-approved safety gates. Keep all 14 draft SAF requirements and existing P0 deployment gates unchanged. For any later independent experiment, distinguish static evidence, model, host, emulator, target, qualified physical test and acceptance. Preserve fixed source identities and original files; never include private implementation, reference source or vendor assets in implementation-facing specifications. No code, firmware, device operations, tests or product admission performed in this initial pass.
 
 When a conversation is replaced, read this record and subsequent Agent 98 research entries from the current repository; check concurrent changes before writing. No background execution is implied.
+
+## 5. R001 — Virtual target feasibility and clean-room handoff
+
+- [Research report](R001-virtual-target-clean-room.md), [machine-readable evidence](R001-evidence.json). Verified exact SDK6.1.1 recommended QEMU package identity, plus separate ESP-EMU v1.6.0 release and tagged capability documentation. ESP-EMU documents additional C3 ADC/GPIO/Wi-Fi/BLE coverage; actual tool execution and exact SDK compatibility remain open. No virtual or physical image executed; separate no-actuator virtual profile requires scope review.
+- Original abstract handoff classification: 1024 combinations, 1 eligible for further review, 1023 ineligible; 10/10 omitted-predicate mutants distinguished. Not actual approval, security validation, or independent staffing attestation.
+- Next incremental topics: A98-004 reproducibility, A98-005 crash/diagnostic confidentiality and A98-007 cross-domain failure combinations, subject to deduplication. A98-001 permanently excluded per current owner scope. No P0 closure.
