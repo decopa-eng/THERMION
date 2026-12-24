@@ -96,7 +96,7 @@ def main():
       "nvs_close_writer":(0x4200a260,0x4204c118),
       "nvs_open_wrapper_from_reader":(0x4200fe52,0x4204bdfa),
       "nvs_get_blob_bridge":(0x4200fe64,0x4204c0ee),
-      "nvs_close_reader":(0x4200fe6c,0x4204c118),
+      "nvs_close_reader":(0x4200fe6c,0x4204c118),\n      "legacy_ota_journal_erase":(0x42011b46,0x4204be0c),\n      "legacy_erase_commit":(0x42011b4e,0x4204bf72),\n      "legacy_erase_close":(0x42011b54,0x4204c118),
       "journal_v2_read_helper":(0x42011b6e,0x4200fe34),
       "status_seq_read_helper":(0x42011c20,0x4200fe34),
       "journal_v2_write_helper":(0x4200fed8,0x4200a1f4),
@@ -110,7 +110,7 @@ def main():
     # NVSHandle vtable ABI: set_blob slot +12; commit slot +40.
     assert c_lw(0x4204bfce,15,15,12) and c_jalr(0x4204bfd0,15)
     assert c_lw(0x4204bf8e,15,15,40) and c_jalr(0x4204bf90,15)
-    # nvs_close: find handle id at NVSHandleEntry+12, unlink, then destroy handle at +8.
+    # nvs_erase_key: dispatch erase_item through the NVSHandle vtable at +32.\n    assert c_lw(0x4204be2e,15,15,32) and c_jalr(0x4204be30,15)\n    assert abs_lui_addi(0x42011b3e,0x42011b42,11)==0x3c0f4f30\n    assert raw(0x3c0f4f30,12)==b"ota_journal\\0"\n    assert c_bnez_target(0x42011b4a)==0x42011b52  # skip commit on erase error\n    # nvs_close: find handle id at NVSHandleEntry+12, unlink, then destroy handle at +8.
     assert c_lw(0x4204c134,15,8,12)
     assert jal(0x4204c144)==0x4204c0fc
     assert c_lw(0x4204c148,10,8,8)
