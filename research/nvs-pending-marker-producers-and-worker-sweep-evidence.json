@@ -550,5 +550,26 @@
     "dd40 notification byte and 0x4200059a helper are not semantically named.",
     "Indirect producer calls and other initializers are not excluded.",
     "No MQTT PUBACK/server ACK or physical durability witness."
-  ]
+  ],
+  "ci": {
+    "workflow": ".github/workflows/agent00-stage141-nvs-pending-marker.yml",
+    "verifier": "tools/verify_agent00_nvs_pending_marker_sweep.py",
+    "run_id": 51637896549,
+    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51637896549",
+    "commit": "c8c9a195110473fa72e0768d95c1413c6a25c592",
+    "result": "success",
+    "runner": "ubuntu-24.04",
+    "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "checks": [
+      "Producer helper uses ANDI input mask 0x70 and conditionally sets dd40",
+      "Producer helper ORs incoming marker into shared dd44 pending-state word",
+      "All 19 direct JAL marker producer callsites and values verified",
+      "Worker entry wait helper and 1000-argument path verified",
+      "All eleven worker dirty-bit ANDI tests verified",
+      "All eleven complementary ANDI bit-clear operations verified",
+      "NVS write/helper call targets and marker 32/64 follow-on paths verified"
+    ],
+    "physical_validation": false,
+    "delay_unit_resolved": false
+  }
 }
