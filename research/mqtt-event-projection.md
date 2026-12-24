@@ -16,3 +16,5 @@ Stage 19 incorrectly attributed first comparison 0x420090bc to actual bed temper
 
 ## Remaining boundary
 Timestamp reader and per-field TTL remain unresolved. Stage 20 session timers are not field expiry. Independently require separation of connected/subscribed/valid/fresh states and explicit session epoch invalidation; these are research recommendations only. No physical P0 closed. GNU C++23 / ESP-IDF 6.1.1 unchanged.
+
+**Stage 86 follow-up:** [Source field freshness](source-field-freshness.md) resolves the two selected publication marker setters/clears, accepted-report marker, timestamp-before-mask ordering and local AUTO state predicate. No field TTL or actual stale-data acceptance established.

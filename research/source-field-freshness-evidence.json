@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "stage": 86,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Selected primary IROM instruction-boundary reread, raw signed memory-offset inventory across IROM/IRAM, local operand and parser-marker cross-link; no execution.",
+  "marker": {
+    "label": "push_status",
+    "address": "0x3c0f5830",
+    "upper": "0x420218de",
+    "lower": "0x420218e2",
+    "compare_call": "0x420218e6",
+    "compare_target": "0x42021862",
+    "store": "0x420218ea",
+    "offset": 408,
+    "final_read": "0x420222fc",
+    "success_literal": "0x42022300",
+    "branch": "0x42022302",
+    "success_epilogue": "0x420222a2",
+    "other_result": "0x42022314"
+  },
+  "data": {
+    "ingest": "0x4200ae46",
+    "result_literal": "0x4200ae4a",
+    "result_branch": "0x4200ae4e",
+    "clock": "0x4200ae5a",
+    "timestamp_upper": "0x4200ae5e",
+    "timestamp_store": "0x4200ae62",
+    "timestamp": "0x3fc9dd50",
+    "mask_load": "0x4200ae6a",
+    "actual_mask": "0x4200ae84",
+    "actual_branch": "0x4200ae88",
+    "actual_store": "0x4200ae8c",
+    "target_mask": "0x4200ae90",
+    "target_branch": "0x4200ae94",
+    "target_store": "0x4200ae9a",
+    "target_seen_literal": "0x4200ae98",
+    "target_seen_upper": "0x4200ae9e",
+    "target_seen_store": "0x4200aea2",
+    "target_seen": "0x3fc9dd54",
+    "state_mask_shift": "0x4200af0a",
+    "state_mask_branch": "0x4200af0e",
+    "state_range_literal": "0x4200af14",
+    "state_range_branch": "0x4200af16",
+    "state_store": "0x4200af2a",
+    "state_seen_literal": "0x4200af28",
+    "state_seen_upper": "0x4200af2e",
+    "state_seen_store": "0x4200af32",
+    "state_seen": "0x3fc9dd55"
+  },
+  "connected": {
+    "target_clear_upper": "0x4200afd8",
+    "target_clear": "0x4200afdc",
+    "state_clear_upper": "0x4200afe4",
+    "state_clear": "0x4200afec",
+    "parser_reset": "0x4200b014"
+  },
+  "auto": {
+    "base": "0x3fc95ad8",
+    "upper": "0x42009096",
+    "lower": "0x4200909a",
+    "state_load": "0x4200909e",
+    "actual_load": "0x420090a0",
+    "target_load": "0x420090a4",
+    "state_sub": "0x420090a8",
+    "state_bool": "0x420090aa",
+    "enable_load": "0x420090ae",
+    "first_enable_gate": "0x420090b8",
+    "first_state_gate": "0x420090ba",
+    "second_enable_gate": "0x420090cc",
+    "second_state_gate": "0x420090ce",
+    "first_target_compare": "0x420090bc",
+    "second_target_compare": "0x420090d0",
+    "alternate_state_load": "0x42009362",
+    "alternate_target_load": "0x42009368",
+    "alternate_state_sub": "0x4200936a",
+    "alternate_state_bool": "0x4200936c",
+    "alternate_join": "0x42009370"
+  },
+  "subscriptions": {
+    "bambu_handler": "0x4200b06a",
+    "bambu_state_store": "0x4200b072",
+    "bambu_request_tail": "0x4200b08c",
+    "cloud_handler": "0x4200cf9c",
+    "cloud_counter_read": "0x4200cfa8",
+    "cloud_threshold_read": "0x4200cfac",
+    "cloud_counter_store": "0x4200cfb6",
+    "cloud_threshold_branch": "0x4200cfba",
+    "cloud_ready_store": "0x4200cfbe"
+  },
+  "raw_screen": {
+    "offsets": [
+      -688,
+      -684,
+      -683
+    ],
+    "loads": 0,
+    "stores": [
+      "0x4200ae62",
+      "0x4200aea2",
+      "0x4200af32",
+      "0x4200afdc",
+      "0x4200afec"
+    ],
+    "segments": [
+      "0x40380000",
+      "0x42000020",
+      "0x4038be8c"
+    ]
+  },
+  "limits": [
+    "Selected parser marker is not authentication or complete schema validation.",
+    "Timestamp precedes field-mask application; no per-field freshness or measured timing established.",
+    "Two flags record selected target and mapped-state publication, not proved whole-record validity.",
+    "No local direct flag check in selected AUTO admission window; indirect or upstream checks unresolved.",
+    "Raw immediate scan is not sound alias analysis or full CFG; no stale-heat exploit or physical behavior claimed.",
+    "No network operation, firmware execution, deployment or P0 closure."
+  ]
+}

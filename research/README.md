@@ -142,3 +142,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 83 — Legacy WebSocket allocation and shutdown](legacy-websocket-shutdown.md), [evidence](legacy-websocket-shutdown-evidence.json): selected internal byte-capability allocation, conditional failure hook and stop wait.
 - [Stage 84 — Cloud MQTT session lifetime](cloud-mqtt-session-lifetime.md), [evidence](cloud-mqtt-session-lifetime-evidence.json): selected admission, subscription counter and teardown ownership.
 - [Stage 85 — MQTT reconnect and task exit](mqtt-reconnect-lifetime.md), [evidence](mqtt-reconnect-lifetime-evidence.json): selected configuration, manual/automatic wait and outbox cleanup order.
+- [Stage 86 — Source field freshness](source-field-freshness.md), [evidence](source-field-freshness-evidence.json): selected report marker, publication markers and AUTO admission boundary.
