@@ -263,3 +263,5 @@ For the 36 additional distinct stage reports (71–106), current evidence accoun
 **Post-snapshot extension (Stage 122):** [OTA NVS API ABI binding](ota-nvs-api-abi-binding.md). Resolves NVS BLOB API flow, exact OTA payload sizes, legacy-key erase-before-v2-read semantics, and distinct lock layers; the original catalogue snapshot counts remain unchanged.
 
 **Post-snapshot extension (Stage 123):** [OTA journal schema and CRC integrity](ota-journal-schema-integrity.md). Establishes ESP32-C3 ROM fingerprint, fixed 4-slot schema, magic/version/CRC32-LE checks, and distinct missing-key versus corruption recovery paths; original catalogue counts remain unchanged.
+
+**Post-snapshot extension (Stage 124):** [OTA sequence high-water reservation](ota-sequence-reservation.md). Resolves 64-ID persistent high-water reservation, RAM-only allocation, reboot gaps and 3 OTA coordinator call sites; original catalogue counts remain unchanged.

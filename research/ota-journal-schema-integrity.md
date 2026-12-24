@@ -55,3 +55,5 @@ The sequence key `ota_status_seq` is independently read as an 8-byte BLOB. Its l
 - 8/8 per-slot status, progress and active-state counting checks.
 
 This is static firmware/ROM-map correlation and host CI. It does not execute the OTA loader, reconstruct the exact dirty SDK, inspect a live persisted journal, or test real flash failure/power loss. The final four journal bytes and several per-slot subfields remain unresolved. Independent Clean-Room Firmware remains mandatory.
+
+**Stage 124 sequence extension:** `ota_status_seq` is an 8-byte persisted exclusive high-water boundary. The allocator reserves the next 64 IDs at a time, then increments its RAM cursor for each returned ID. After reboot, the unused portion of the previous block is skipped. The 64-ID block size, carry path, 2^53 exclusive ceiling and three direct OTA caller sites are statically checked; no physical power-cut guarantee. See [Stage 124](ota-sequence-reservation.md).

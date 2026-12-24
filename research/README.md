@@ -189,3 +189,5 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 122 CI receipt](agent00-stage122-ci-result.json): 12/12 call/mode/helper, 5/5 address, 8/8 ABI, 25/25 helper xrefs; static-only.
 - [Stage 123 — OTA journal schema and CRC integrity](ota-journal-schema-integrity.md): ESP32-C3 ROM fingerprint, 4×568-byte journal slots, magic/version/CRC32-LE validation, missing-key vs corruption handling, status/progress admission.
 - [Stage 123 CI receipt](agent00-stage123-ci-result.json): 3/3 ROM, 5/5 cut-points, 6/6 layout/integrity, 3/3 structure, 8/8 slot rules; static-only.
+- [Stage 124 — OTA sequence high-water reservation](ota-sequence-reservation.md): 64-ID persistent block reservation, volatile +1 cursor, 64-bit carry/ceiling, reboot gap/no-reuse behavior, and 3 high-level caller sites.
+- [Stage 124 CI receipt](agent00-stage124-ci-result.json): 4/4 mirrors, 3/3 compare/fallback, 5/5 reserve/carry/ceiling, 7/7 persistence/cursor, 3/3 OTA coordinator callers; static-only.

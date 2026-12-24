@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "stage": 124,
+  "agent": "00",
+  "firmware": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "image": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+    "version": "04.00.00.02",
+    "reported_idf": "5.3.3-dirty"
+  },
+  "allocator": {
+    "entry": "0x4200ff08",
+    "key": "ota_status_seq",
+    "key_address": "0x3c0f48fc",
+    "blob_bytes": 8,
+    "caller_sites": [
+      "0x420123e2",
+      "0x42012422",
+      "0x42012574"
+    ],
+    "callers_scope": "all three direct sites occur in the OTA control/coordinator region; exact business meaning of each call remains unresolved"
+  },
+  "state": {
+    "persisted_high_water_64": {
+      "low_global_offset": -560,
+      "high_global_offset": -556,
+      "base_register": "s2",
+      "description": "exclusive boundary last stored in NVS"
+    },
+    "volatile_next_id_64": {
+      "low_global_offset": -552,
+      "high_global_offset": -548,
+      "base_register": "s0",
+      "description": "next identifier allocated from the current reservation window"
+    },
+    "initialization": "both pairs receive the 8-byte ota_status_seq value; if missing, Stage123 shows local default {low:1,high:0} accepted only if the scan-derived in-flight-state register is zero"
+  },
+  "comparison": {
+    "order": "unsigned high word first; unsigned low word if high words equal",
+    "ram_only_when_current_below_persisted": true,
+    "ram_only_branch": "0x4200ff2a / 0x4200ff36 to 0x4200ff9c",
+    "persist_when_current_reaches_or_exceeds_boundary": true
+  },
+  "reservation": {
+    "increment": 64,
+    "low_word_add_instruction": "0x4200ff3a addi a3,a5,64",
+    "carry_instruction": "0x4200ff3e sltu a5,a3,a5",
+    "high_word_add_instruction": "0x4200ff42 c.add a5,a4",
+    "candidate_high_word_ceiling_exclusive": "0x00200000",
+    "representable_identifier_ceiling_exclusive": "2^53",
+    "nvs_write_call": "0x4200ff60 -> 0x4200a1f4",
+    "persist_mirror_update_on_success": [
+      "0x4200ff94",
+      "0x4200ff98"
+    ],
+    "ram_cursor_increment_after_success": "0x4200ffa6..0x4200ffb4",
+    "return_previous_id_through_output_pointer": [
+      "0x4200ffb8",
+      "0x4200ffba"
+    ],
+    "success_return": 1,
+    "write_failure_or_limit_return": 0
+  },
+  "semantics": {
+    "logical_nvs_set_blob_calls": "one per 64 allocated identifiers after reservation window is consumed",
+    "reduction_vs_per_id_baseline_percent": 98.4375,
+    "reboot_behavior": "load persisted exclusive boundary into current cursor; remaining unused identifiers in previous reservation window are skipped, never intentionally reused",
+    "max_skip_after_reservation_before_first_return": 64,
+    "other_cuts": "up to 63 unused identifiers may be skipped after k identifiers have been returned, equal to 64-k",
+    "physical_durability": "not established by static analysis; depends on successful NVS write reaching durable flash before reset"
+  },
+  "ci": {
+    "run_id": 51599270920,
+    "job_id": 159483694702,
+    "checker_commit": "3ffaf3f8813fab49340283d7be67792210fc9cc2",
+    "conclusion": "success",
+    "checks": {
+      "persisted_and_volatile_pair_initialization": "4/4",
+      "unsigned_high_low_comparison_and_ram_fallback": "3/3",
+      "reserve_plus_64_carry_and_overflow": "5/5",
+      "NVS_write_and_mirror_increment": "7/7",
+      "OTA_coordinator_call_sites": "3/3"
+    }
+  },
+  "limits": [
+    "No physical power interruption or flash erase/program fault injection was run.",
+    "The vendor IDF 5.3.3-dirty tree may differ from signed public v5.3.3.",
+    "The three high-level caller business meanings are not yet recovered.",
+    "A 64x reduction describes logical NVS set_blob call frequency versus a hypothetical per-ID write baseline, not measured physical flash program/erase amplification or wear."
+  ]
+}

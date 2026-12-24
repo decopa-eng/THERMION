@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "stage": 124,
+  "agent": "00",
+  "run_id": 51599270920,
+  "job_id": 159483694702,
+  "checker_commit": "3ffaf3f8813fab49340283d7be67792210fc9cc2",
+  "conclusion": "success",
+  "checks": {
+    "persisted_and_volatile_pair_initialization": "4/4",
+    "unsigned_high_low_comparison_and_ram_fallback": "3/3",
+    "reserve_plus_64_carry_and_overflow": "5/5",
+    "NVS_write_and_mirror_increment": "7/7",
+    "OTA_coordinator_call_sites": "3/3"
+  },
+  "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "scope": "Pinned static binary instruction/control-flow assertions; no physical reset, flash fault, or target execution."
+}

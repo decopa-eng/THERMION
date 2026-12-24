@@ -59,3 +59,5 @@ Separately, NVS API bodies invoke wrappers 0x4204d8a0 and 0x4204d8b0 around NVS 
 - upstream v5.3.3 C API and virtual method ordering corroboration.
 
 This is static binary/source correlation and host CI, not target execution. Exact equivalence to the vendor's 5.3.3-dirty tree is not proven. No device flash, physical power-cut, OTA installation, product acceptance or P0 closure. Independent Clean-Room Firmware remains mandatory.
+
+**Stage 124 sequence semantics:** the previously bound 8-byte `ota_status_seq` BLOB is an exclusive high-water value for a two-mirror 64-bit allocator. The firmware writes the next boundary as current+64 before returning IDs, then uses RAM-only +1 increments until the boundary is consumed. See [Stage 124](ota-sequence-reservation.md). This is logical NVS call frequency, not physical flash wear measurement.
