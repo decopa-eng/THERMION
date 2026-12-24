@@ -77,3 +77,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [AJAN 01 — Prusa stage 06](agent01/prusa-06.md), [evidence](agent01/prusa-06-evidence.json), [tests](agent01/prusa-06-tests.json).
 - [AJAN 01 — Prusa stage 07](agent01/prusa-07.md), [evidence](agent01/prusa-07-evidence.json).
 - [Stage 32 — Task creation and resource inventory](task-resource-inventory.md), [evidence](task-resource-inventory-evidence.json): 44 direct task-create sites, selected stack requests and six-image flash/RAM category deltas.
+- [AJAN 01 — Prusa stage 08](agent01/prusa-08.md), [evidence](agent01/prusa-08-evidence.json).

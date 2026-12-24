@@ -45,3 +45,5 @@ Prusa 04 CI [821/821](prusa-04-ci.json). Stage 05 [bridge and job metadata](prus
 Prusa 05 CI [847/847](prusa-05-ci.json). Stage 06 [server integration metadata](prusa-06.md), [evidence](prusa-06-evidence.json), [tests](prusa-06-tests.json). Stage 02 write gap and real device validation open. CI separate.
 
 Prusa 06 CI [868/868](prusa-06-ci.json). Stage 07 [field reports and release evidence](prusa-07.md), [evidence](prusa-07-evidence.json). Nine issue bodies, six comment threads, three PR metadata records. No new CI suite; real device and stage 02 gaps remain open.
+
+Prusa stage 08 [source provenance and release ancestry](prusa-08.md), [evidence](prusa-08-evidence.json): 59/59 records match pinned trees, both legacy bridge merges outside 0.8.1 history and inside pinned master history. 0.8.2 refs unresolved. Stage 02 write gap and actual device validation remain open. Latest verified synthetic CI 868/868; no new suite for provenance-only task.

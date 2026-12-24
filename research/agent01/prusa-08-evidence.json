@@ -1,0 +1,538 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "Prusa pinned-source identity and release-tag ancestry verification. No vendor code, live device access or physical validation.",
+  "audit": {
+    "input_commit": "8cebaa50b9bdf1747eed9f370f3531777fa834b0",
+    "source_records": 39,
+    "historical_records": 20,
+    "checked": 59,
+    "matched": 59,
+    "unique_pinned_paths": 51,
+    "snapshots": 10,
+    "method": "Earlier in this session all records compared with exact nontruncated recursive Git trees; no mismatch. Listed input records identify the expected blobs. Identity verification only, not semantic or line-range revalidation.",
+    "groups": [
+      {
+        "snapshot": "prusa3d/Prusa-Firmware-Buddy@cf37f497cc034886fbd0d87f95111f624ae99c1c",
+        "checked": 10,
+        "matched": 10
+      },
+      {
+        "snapshot": "prusa3d/Prusa-Link@f9c30a56109688ed5669c430b9dd2a595d57adf9",
+        "checked": 7,
+        "matched": 7
+      },
+      {
+        "snapshot": "prusa3d/Prusa-Link-Web@a67f306bc878009be0e27864a01a1837e5c4cf06",
+        "checked": 4,
+        "matched": 4
+      },
+      {
+        "snapshot": "prusa3d/Prusa-Connect-SDK-Printer@1504104ec2fde39aab1f8c2ef6ed8ee75a3e9662",
+        "checked": 3,
+        "matched": 3
+      },
+      {
+        "snapshot": "prusa3d/prusa-connect@e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+        "checked": 10,
+        "matched": 10
+      },
+      {
+        "snapshot": "prusa3d/Prusa-Firmware-Buddy@0de68b877b7304b770b128e1d8e9c689e4a19492",
+        "checked": 5,
+        "matched": 5
+      },
+      {
+        "snapshot": "prusa3d/Prusa-Firmware-Buddy@7205c4ccdb25250e5ff1cc53fc8cae47f0090069",
+        "checked": 5,
+        "matched": 5
+      },
+      {
+        "snapshot": "prusa3d/Prusa-Firmware-Buddy@b91eeda0c16a9931126ea065f2fa2bcc8a983b8d",
+        "checked": 5,
+        "matched": 5
+      },
+      {
+        "snapshot": "prusa3d/prusa-connect-homeassistant@5b929b0ca26bd03de718caf15474d66171f0ea5b",
+        "checked": 6,
+        "matched": 6
+      },
+      {
+        "snapshot": "prusa3d/Prusa-Firmware-Buddy@18b4c3cea3f9920098b4474ed04d81473d293241",
+        "checked": 4,
+        "matched": 4
+      }
+    ],
+    "rows": [
+      {
+        "stage": 1,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "cf37f497cc034886fbd0d87f95111f624ae99c1c",
+        "path": "lib/WUI/link_content/prusa_link_api_v1.cpp",
+        "blob": "99c6c6a67d25641c0ba22b3ea1a839bcf4c41bac"
+      },
+      {
+        "stage": 1,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "cf37f497cc034886fbd0d87f95111f624ae99c1c",
+        "path": "lib/WUI/nhttp/status_renderer.cpp",
+        "blob": "67ba5608ae54c1cea8bbf83f7038df122f4a5896"
+      },
+      {
+        "stage": 1,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "cf37f497cc034886fbd0d87f95111f624ae99c1c",
+        "path": "lib/WUI/link_content/basic_gets.cpp",
+        "blob": "c0887d1a83e1b0f5b19886d75034d552efea4814"
+      },
+      {
+        "stage": 1,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "cf37f497cc034886fbd0d87f95111f624ae99c1c",
+        "path": "src/connect/marlin_printer.cpp",
+        "blob": "41df074a55975dd29da017d584b7fbccdf6e7f3a"
+      },
+      {
+        "stage": 1,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "cf37f497cc034886fbd0d87f95111f624ae99c1c",
+        "path": "tests/integration/test_prusa_link.py",
+        "blob": "98e4c4d350a1471801b52de81b9e47b11548d7f9"
+      },
+      {
+        "stage": 1,
+        "repo": "prusa3d/Prusa-Link",
+        "ref": "f9c30a56109688ed5669c430b9dd2a595d57adf9",
+        "path": "prusa/link/web/main.py",
+        "blob": "e7438c0180b605eca75e05b9a892cc642cce6de1"
+      },
+      {
+        "stage": 1,
+        "repo": "prusa3d/Prusa-Link",
+        "ref": "f9c30a56109688ed5669c430b9dd2a595d57adf9",
+        "path": "prusa/link/printer_adapter/telemetry_passer.py",
+        "blob": "49b4ab6cf2e44ae23cc134d685432768a21deddd"
+      },
+      {
+        "stage": 1,
+        "repo": "prusa3d/Prusa-Link-Web",
+        "ref": "a67f306bc878009be0e27864a01a1837e5c4cf06",
+        "path": "src/printer/context.js",
+        "blob": "c5ada739e18b372bc4c50c62cba520f9971cc637"
+      },
+      {
+        "stage": 3,
+        "repo": "prusa3d/Prusa-Connect-SDK-Printer",
+        "ref": "1504104ec2fde39aab1f8c2ef6ed8ee75a3e9662",
+        "path": "prusa/connect/printer/const.py",
+        "blob": "a937e824f134575337324edadb124fb38a7a3be1"
+      },
+      {
+        "stage": 3,
+        "repo": "prusa3d/Prusa-Connect-SDK-Printer",
+        "ref": "1504104ec2fde39aab1f8c2ef6ed8ee75a3e9662",
+        "path": "prusa/connect/printer/models.py",
+        "blob": "a84200a528e73750c0398d8bd1dea3961f504fdb"
+      },
+      {
+        "stage": 3,
+        "repo": "prusa3d/Prusa-Connect-SDK-Printer",
+        "ref": "1504104ec2fde39aab1f8c2ef6ed8ee75a3e9662",
+        "path": "tests/test_telemetry.py",
+        "blob": "a903965abbe6148743570647fedb25077d65374c"
+      },
+      {
+        "stage": 3,
+        "repo": "prusa3d/prusa-connect",
+        "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+        "path": "docs/src/content/docs/device-models.md",
+        "blob": "523016e939b47382ce9717d27428c004ec229314"
+      },
+      {
+        "stage": 3,
+        "repo": "prusa3d/prusa-connect",
+        "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+        "path": "docs/vocabularies/device-models.json",
+        "blob": "5ea998428d87d420f0d9e449de6c5d2be5534a1e"
+      },
+      {
+        "stage": 3,
+        "repo": "prusa3d/prusa-connect",
+        "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+        "path": "docs/changes/20261215-105017-xlp-model-alias.md",
+        "blob": "f015f1e80da826333319a79796d8695e1caee607"
+      },
+      {
+        "stage": 3,
+        "repo": "prusa3d/prusa-connect",
+        "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+        "path": "docs/decisions/20261016-qrp-a-driver-declares-the-models-it-reaches.md",
+        "blob": "a765073377cf5d17bcfbffc067d40a9225515e57"
+      },
+      {
+        "stage": 3,
+        "repo": "prusa3d/prusa-connect",
+        "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+        "path": "docs/decisions/20261022-6df-every-printer-reports-its-tools-on-one-model.md",
+        "blob": "af4c5f75d75c90aea6f75706182a45ed4fcf50af"
+      },
+      {
+        "stage": 3,
+        "repo": "prusa3d/prusa-connect",
+        "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+        "path": "docs/decisions/20261023-gna-a-printers-tools-are-a-tree-of-heads-and-feeder-slots.md",
+        "blob": "7c9c4410b3f84a8038c7d81b7faacf0ccd4a6f6d"
+      },
+      {
+        "stage": 3,
+        "repo": "prusa3d/prusa-connect",
+        "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+        "path": "docs/decisions/20261024-34x-each-tool-says-whether-it-is-active.md",
+        "blob": "218529c4290d20a259453428e95d7921587c93b3"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "0de68b877b7304b770b128e1d8e9c689e4a19492",
+        "path": "lib/WUI/nhttp/status_renderer.cpp",
+        "blob": "b28078a28560c7f978fb1847ff7a16e4953109d4"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "7205c4ccdb25250e5ff1cc53fc8cae47f0090069",
+        "path": "lib/WUI/nhttp/status_renderer.cpp",
+        "blob": "5b1c1ee50b498850fd3a45f5e02c03ce02617bf1"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "b91eeda0c16a9931126ea065f2fa2bcc8a983b8d",
+        "path": "lib/WUI/nhttp/status_renderer.cpp",
+        "blob": "36b21b7745cfdde71a9dc5bda615e6bf1fa09e92"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "cf37f497cc034886fbd0d87f95111f624ae99c1c",
+        "path": "lib/WUI/nhttp/status_renderer.cpp",
+        "blob": "67ba5608ae54c1cea8bbf83f7038df122f4a5896"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Link-Web",
+        "ref": "a67f306bc878009be0e27864a01a1837e5c4cf06",
+        "path": "src/printer/components/updateConnectionStatus.js",
+        "blob": "affe85f79d8a77909504a3f63101ba219657a579"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Link-Web",
+        "ref": "a67f306bc878009be0e27864a01a1837e5c4cf06",
+        "path": "src/printer/components/dataFormat.js",
+        "blob": "94e08a7e404c5404f9186c6b3aa953f79f58ddad"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Link-Web",
+        "ref": "a67f306bc878009be0e27864a01a1837e5c4cf06",
+        "path": "src/printer/components/temperature_graph.js",
+        "blob": "8042f90bee86821c1e2fca711fff6df4f205c98f"
+      },
+      {
+        "stage": 5,
+        "repo": "prusa3d/Prusa-Link",
+        "ref": "f9c30a56109688ed5669c430b9dd2a595d57adf9",
+        "path": "README.md",
+        "blob": "c17eea076906d1d7cd8e8b9cad9d11564f2927ab"
+      },
+      {
+        "stage": 5,
+        "repo": "prusa3d/Prusa-Link",
+        "ref": "f9c30a56109688ed5669c430b9dd2a595d57adf9",
+        "path": "prusa/link/printer_adapter/state_manager.py",
+        "blob": "0ab4c6851985b15556d2f725c1dec5a7bd6c88b1"
+      },
+      {
+        "stage": 5,
+        "repo": "prusa3d/Prusa-Link",
+        "ref": "f9c30a56109688ed5669c430b9dd2a595d57adf9",
+        "path": "prusa/link/printer_adapter/job.py",
+        "blob": "802f744715a13ec5618fda3fb6132deac1473fc8"
+      },
+      {
+        "stage": 5,
+        "repo": "prusa3d/Prusa-Link",
+        "ref": "f9c30a56109688ed5669c430b9dd2a595d57adf9",
+        "path": "tests/test_state_manager.py",
+        "blob": "6738f81b42e1e14e7f7e23caf1aa78e2cd8ebf95"
+      },
+      {
+        "stage": 5,
+        "repo": "prusa3d/Prusa-Link",
+        "ref": "f9c30a56109688ed5669c430b9dd2a595d57adf9",
+        "path": "tests/test_job.py",
+        "blob": "2d03ef91ac399bcdb78dea9529dcb716edfa0078"
+      },
+      {
+        "stage": 6,
+        "repo": "prusa3d/prusa-connect-homeassistant",
+        "ref": "5b929b0ca26bd03de718caf15474d66171f0ea5b",
+        "path": "README.md",
+        "blob": "175bfc42981b89358db90f303cd00988c6a06576"
+      },
+      {
+        "stage": 6,
+        "repo": "prusa3d/prusa-connect-homeassistant",
+        "ref": "5b929b0ca26bd03de718caf15474d66171f0ea5b",
+        "path": "custom_components/prusa_connect/coordinator.py",
+        "blob": "bcb2d3d3751ccb820048624e6fc85fabcf08febf"
+      },
+      {
+        "stage": 6,
+        "repo": "prusa3d/prusa-connect-homeassistant",
+        "ref": "5b929b0ca26bd03de718caf15474d66171f0ea5b",
+        "path": "custom_components/prusa_connect/entity.py",
+        "blob": "7bfac4ce9d7e437b1f3c2bfa8f74e5362d24fdab"
+      },
+      {
+        "stage": 6,
+        "repo": "prusa3d/prusa-connect-homeassistant",
+        "ref": "5b929b0ca26bd03de718caf15474d66171f0ea5b",
+        "path": "custom_components/prusa_connect/sensor.py",
+        "blob": "c3665cc84e98dfbf4623847a22ce2f4dd10642a2"
+      },
+      {
+        "stage": 6,
+        "repo": "prusa3d/prusa-connect-homeassistant",
+        "ref": "5b929b0ca26bd03de718caf15474d66171f0ea5b",
+        "path": "lib/src/prusa_connect/models.py",
+        "blob": "75da9c2696ccf6add7b966c859df537768282447"
+      },
+      {
+        "stage": 6,
+        "repo": "prusa3d/prusa-connect-homeassistant",
+        "ref": "5b929b0ca26bd03de718caf15474d66171f0ea5b",
+        "path": "lib/tests/test_models.py",
+        "blob": "2dc7e757edbf6fc862c0f05f763dad95f2b082eb"
+      },
+      {
+        "stage": 6,
+        "repo": "prusa3d/prusa-connect",
+        "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+        "path": "docs/src/content/docs/onboarding/the-model.md",
+        "blob": "813d004d0df6ac0b3536c24a77b1335f3997a7ac"
+      },
+      {
+        "stage": 6,
+        "repo": "prusa3d/prusa-connect",
+        "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+        "path": "internal/printer/profile/alias.go",
+        "blob": "f0b459b1dfe3f9cc0094c0ef2259ec30791237a7"
+      },
+      {
+        "stage": 6,
+        "repo": "prusa3d/prusa-connect",
+        "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+        "path": "internal/printer/profile/version.go",
+        "blob": "42bd4b5a7830c72f573be81b8014c57982e43d52"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "0de68b877b7304b770b128e1d8e9c689e4a19492",
+        "path": "lib/WUI/nhttp/status_renderer.cpp",
+        "blob": "b28078a28560c7f978fb1847ff7a16e4953109d4"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "0de68b877b7304b770b128e1d8e9c689e4a19492",
+        "path": "lib/WUI/link_content/basic_gets.cpp",
+        "blob": "364e2e6b5a8134316df26c4e59684480df73b9b9"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "0de68b877b7304b770b128e1d8e9c689e4a19492",
+        "path": "lib/WUI/link_content/prusa_link_api_v1.cpp",
+        "blob": "eb2c7ea8a8bb2f8610bee564cfa072de60420540"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "0de68b877b7304b770b128e1d8e9c689e4a19492",
+        "path": "src/connect/marlin_printer.cpp",
+        "blob": "242f7bf2a2a22e2bd2d90a96a972517aa2377442"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "7205c4ccdb25250e5ff1cc53fc8cae47f0090069",
+        "path": "lib/WUI/nhttp/status_renderer.cpp",
+        "blob": "5b1c1ee50b498850fd3a45f5e02c03ce02617bf1"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "7205c4ccdb25250e5ff1cc53fc8cae47f0090069",
+        "path": "lib/WUI/link_content/basic_gets.cpp",
+        "blob": "20f4b5c192830148b5ab01e000919fbe411f8634"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "7205c4ccdb25250e5ff1cc53fc8cae47f0090069",
+        "path": "lib/WUI/link_content/prusa_link_api_v1.cpp",
+        "blob": "87ffa94be4752e7c5531817a41fc2269c85e1fbb"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "7205c4ccdb25250e5ff1cc53fc8cae47f0090069",
+        "path": "src/connect/marlin_printer.cpp",
+        "blob": "722a54d2f52ac92a9cb81bde78873baab28785e9"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "18b4c3cea3f9920098b4474ed04d81473d293241",
+        "path": "lib/WUI/nhttp/status_renderer.cpp",
+        "blob": "5b1c1ee50b498850fd3a45f5e02c03ce02617bf1"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "18b4c3cea3f9920098b4474ed04d81473d293241",
+        "path": "lib/WUI/link_content/basic_gets.cpp",
+        "blob": "20f4b5c192830148b5ab01e000919fbe411f8634"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "18b4c3cea3f9920098b4474ed04d81473d293241",
+        "path": "lib/WUI/link_content/prusa_link_api_v1.cpp",
+        "blob": "eb5977f3b704a9f340b75159c8162369ac117b42"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "18b4c3cea3f9920098b4474ed04d81473d293241",
+        "path": "src/connect/marlin_printer.cpp",
+        "blob": "23463ccb00d3381e7aaf307e0536ac127eac4059"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "b91eeda0c16a9931126ea065f2fa2bcc8a983b8d",
+        "path": "lib/WUI/nhttp/status_renderer.cpp",
+        "blob": "36b21b7745cfdde71a9dc5bda615e6bf1fa09e92"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "b91eeda0c16a9931126ea065f2fa2bcc8a983b8d",
+        "path": "lib/WUI/link_content/basic_gets.cpp",
+        "blob": "1d81552262c73dc167b6d700737e75989bc3ff3f"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "b91eeda0c16a9931126ea065f2fa2bcc8a983b8d",
+        "path": "lib/WUI/link_content/prusa_link_api_v1.cpp",
+        "blob": "31b11ebdff49dcf83cbebbe276fe7acfd7eaee0c"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "b91eeda0c16a9931126ea065f2fa2bcc8a983b8d",
+        "path": "src/connect/marlin_printer.cpp",
+        "blob": "199a8f7f5f093f7d43f21dff567690f39d4e0c1f"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "cf37f497cc034886fbd0d87f95111f624ae99c1c",
+        "path": "lib/WUI/nhttp/status_renderer.cpp",
+        "blob": "67ba5608ae54c1cea8bbf83f7038df122f4a5896"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "cf37f497cc034886fbd0d87f95111f624ae99c1c",
+        "path": "lib/WUI/link_content/basic_gets.cpp",
+        "blob": "c0887d1a83e1b0f5b19886d75034d552efea4814"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "cf37f497cc034886fbd0d87f95111f624ae99c1c",
+        "path": "lib/WUI/link_content/prusa_link_api_v1.cpp",
+        "blob": "99c6c6a67d25641c0ba22b3ea1a839bcf4c41bac"
+      },
+      {
+        "stage": 4,
+        "repo": "prusa3d/Prusa-Firmware-Buddy",
+        "ref": "cf37f497cc034886fbd0d87f95111f624ae99c1c",
+        "path": "src/connect/marlin_printer.cpp",
+        "blob": "41df074a55975dd29da017d584b7fbccdf6e7f3a"
+      }
+    ]
+  },
+  "release": {
+    "repo": "prusa3d/Prusa-Link",
+    "tag": "0.8.1",
+    "ref": "31e85687953b7b91c14ba8522293cd135f4c39ba",
+    "commit_date": "2024-06-28T12:56:34Z",
+    "master_ref": "f9c30a56109688ed5669c430b9dd2a595d57adf9",
+    "unresolved_refs": [
+      "v0.8.1",
+      "0.8.2",
+      "v0.8.2"
+    ],
+    "comparison_direction": "base=PR merge commit; head=release tag commit or pinned master. behind with merge base equal to release means the merge commit is not in that release tag history; ahead with merge base equal to PR merge establishes inclusion in master history.",
+    "comparisons": [
+      {
+        "pr": 1009,
+        "merge": "85746ebf2fabf36ce5e3aeef6ff32a42146f89b1",
+        "merged_at": "2026-03-06T07:57:24Z",
+        "release": {
+          "status": "behind",
+          "ahead_by": 0,
+          "behind_by": 7,
+          "merge_base": "31e85687953b7b91c14ba8522293cd135f4c39ba"
+        },
+        "master": {
+          "status": "ahead",
+          "ahead_by": 136,
+          "behind_by": 0,
+          "merge_base": "85746ebf2fabf36ce5e3aeef6ff32a42146f89b1"
+        }
+      },
+      {
+        "pr": 1080,
+        "merge": "44fa5666be3a6ef460a94edf73d5639b1db22ac6",
+        "merged_at": "2026-12-14T13:46:46Z",
+        "release": {
+          "status": "behind",
+          "ahead_by": 0,
+          "behind_by": 137,
+          "merge_base": "31e85687953b7b91c14ba8522293cd135f4c39ba"
+        },
+        "master": {
+          "status": "ahead",
+          "ahead_by": 6,
+          "behind_by": 0,
+          "merge_base": "44fa5666be3a6ef460a94edf73d5639b1db22ac6"
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Tag resolution is not a comprehensive distribution inventory; a missing ref does not prove a release or prerelease does not exist elsewhere.",
+    "Ancestry does not establish that later changes preserve a fix, that a binary was built from the tag or that a device works.",
+    "Stage 02 uncommitted gap remains; no retry of previous blocked action.",
+    "No additional synthetic tests; last verified CI 868/868, unchanged workflow. No real device or physical validation."
+  ]
+}
