@@ -158,3 +158,6 @@ Stage 58 CI follow-up: free standard runner run 51504411971, job 159170524549, v
 04.x selected operation admission increment and guarded decrement, separate busy mask/generation, selected update guard/ack clear and mode-byte clearing. Distinguish from thermal notification/latch. Notification consumer and clear, balanced operation lifetime, actual re-arm and physical P0 OPEN. Free CI anchor checks added; actual result separate. No firmware implementation or deployment.
 
 Stage 59 CI follow-up: free standard runner run 51505079890, job 159172745058, verified commit a5cbebef7ad66d63b288d487f77a39531a123381, completed success. 12/12 new static anchors and prior regressions PASS. Next: notification consumer/clear via wider address dataflow, actual re-arm and persistence, or prioritize unresolved primary P0 static evidence. Physical P0 open.
+
+## Stage 60 — Ajan 00
+04.x seven notification wrappers, 17 direct transfers, selected atomic old-value return; startup GP and bytewise literal screen plus bounded constant propagation corroborate limits of notification address search. Consumer/clear, re-arm, complete CFG and physical P0 remain OPEN. Free CI checks transfer inventory and selected anchors, not complete propagation. No implementation or deployment.

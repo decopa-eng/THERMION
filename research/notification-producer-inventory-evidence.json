@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "stage": 60,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned primary image reread; selected RV32IMC mixed-width direct transfer inventory; bytewise mapped segment literal screen; bounded straight-line register constant propagation; selected atomic helper operand checks. No execution.",
+  "notification": {
+    "address": "0x3fc9dc9c",
+    "wrapper": "0x42007e82",
+    "address_lui": "0x42007e84",
+    "address_addi": "0x42007e8a",
+    "atomic_tail": "0x42007e92",
+    "atomic_target": "0x4038ec2c",
+    "atomic_order_argument": 5,
+    "producers": [
+      {
+        "mask": 1,
+        "entry": "0x42007e96",
+        "tail": "0x42007e98",
+        "callers": [
+          "0x420078e4"
+        ]
+      },
+      {
+        "mask": 2,
+        "entry": "0x42007e9c",
+        "tail": "0x42007e9e",
+        "callers": [
+          "0x4200aa54",
+          "0x4200aaf4"
+        ]
+      },
+      {
+        "mask": 4,
+        "entry": "0x42007ea2",
+        "tail": "0x42007ea4",
+        "callers": [
+          "0x4200ab9e",
+          "0x4200e22e",
+          "0x4200f972"
+        ]
+      },
+      {
+        "mask": 8,
+        "entry": "0x42007ea8",
+        "tail": "0x42007eaa",
+        "callers": [
+          "0x4200944a",
+          "0x4200b5f4",
+          "0x4200e260",
+          "0x4200e290",
+          "0x420151ce",
+          "0x420152e4",
+          "0x420154e4"
+        ]
+      },
+      {
+        "mask": 512,
+        "entry": "0x42007eae",
+        "tail": "0x42007eb2",
+        "callers": [
+          "0x420088d6"
+        ]
+      },
+      {
+        "mask": 1024,
+        "entry": "0x42007eb6",
+        "tail": "0x42007eba",
+        "callers": [
+          "0x420152e8"
+        ]
+      },
+      {
+        "mask": 2048,
+        "entry": "0x42007ebe",
+        "tail": "0x42007ec4",
+        "callers": [
+          "0x420151d2",
+          "0x420154e8"
+        ]
+      }
+    ],
+    "producer_direct_transfer_count": 17,
+    "wrapper_tail_count": 7
+  },
+  "atomic": {
+    "entry": "0x4038ec2c",
+    "critical_enter": "0x4038ec3a",
+    "critical_enter_target": "0x4038a97e",
+    "old_load": "0x4038ec3e",
+    "or": "0x4038ec42",
+    "store": "0x4038ec46",
+    "critical_exit": "0x4038ec48",
+    "critical_exit_target": "0x4038a998",
+    "return_old_move": "0x4038ec52",
+    "direct_transfers": [
+      "0x42007e92"
+    ],
+    "selected_old_value_return": true,
+    "atomic_order_semantics_inferred": false
+  },
+  "screen": {
+    "gp_auipc": "0x4038030c",
+    "gp_addi": "0x40380310",
+    "gp": "0x3fc90a00",
+    "target_minus_gp": 53916,
+    "aligned_literal_hits": [],
+    "bytewise_literal_hits": [],
+    "straight_line_materializations": [
+      "0x42007e8a"
+    ],
+    "straight_line_overlapping_load_store_hits": [],
+    "nearby_access_examples": [
+      {
+        "site": "0x42007ecc",
+        "address": "0x3fc9dca0"
+      },
+      {
+        "site": "0x42007f50",
+        "address": "0x3fc9dc90"
+      },
+      {
+        "site": "0x42007f68",
+        "address": "0x3fc9dc98"
+      },
+      {
+        "site": "0x42007fd2",
+        "address": "0x3fc9dca4"
+      }
+    ],
+    "consumer_resolved": false,
+    "clear_resolved": false,
+    "scope": "Linear RV32IMC scan, register constants reset at transfers and branches, GP held at selected startup value, selected LUI/AUIPC/ADDI/C.LUI/C.ADDI/move/add and load/store forms; no path-sensitive or interprocedural tracking, memory-loaded pointer propagation, or complete decoder."
+  },
+  "limits": [
+    "17 direct transfers to seven specific wrapper entry addresses, not complete runtime producer inventory.",
+    "Literal scan is restricted to bytes mapped in parsed application image segments, not external flash, BSS or live RAM.",
+    "Bounded straight-line screen is an analyst-side observation; CI below independently checks transfer inventory, literal absence and selected local anchors, not the full propagation algorithm.",
+    "No proven consumer, clearing mechanism, notification delivery, fault latch or re-arm policy; absence of evidence is not proof of absence.",
+    "No target execution, physical safety closure or production code."
+  ]
+}
