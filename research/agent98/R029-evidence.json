@@ -1,0 +1,542 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R029",
+  "baseline": "e9e7acc6f78a7675045db36a94e146144fe1bb0e",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sourceIdentities": [
+    {
+      "path": "R029-lifetime.cpp",
+      "blob": "453b0a259ade4b09cbb2510d0302f70027c5fb71",
+      "sha256": "5f5e3a10dcb50029ecd35c9236eaee949325d94a11539b1706c226cb71c7412f"
+    },
+    {
+      "path": "R029-run.py",
+      "blob": "314fae925a279b5c61ce89173cf5188284e933d3",
+      "sha256": "735056981dbd907e5fd526d6122cc10d845a9341ed6db827d46b8ebfd82569e7"
+    }
+  ],
+  "priorProjectSources": [
+    {
+      "path": "research/agent02/ownership-r021.md",
+      "blob": "f6c42eef52b59f3a4677db7daa274798235b478c"
+    },
+    {
+      "path": "research/agent99/R005-network-lifetime.md",
+      "blob": "aa0f0190c3309b96ee3da7d10cef85f69f1033e2"
+    },
+    {
+      "path": "research/agent98/R028-diagnostic-reentry.md",
+      "blob": "06c11b677ec0780f96728cccecf4dfe45ed2f655"
+    },
+    {
+      "path": "research/local-action-record-ownership.md",
+      "blob": "3a7421e06d80807197527cc782bf9557beaa2e5c"
+    }
+  ],
+  "sdkSources": [
+    {
+      "path": "docs/en/api-guides/cplusplus.rst",
+      "blob": "435246da61d1fde262d3f3bdb31108eecb4db0df",
+      "lines": "60–84,209"
+    },
+    {
+      "path": "components/cxx/cxx_exception_stubs.cpp",
+      "blob": "7e794755c0727f034386a298ad4dcf832624a7ef",
+      "lines": "12–99 selected matches"
+    },
+    {
+      "path": "components/cxx/CMakeLists.txt",
+      "blob": "8ce7bb6005a39f5462d817aea30d2ac3562bc483",
+      "lines": "20–51,74–76,101–102"
+    }
+  ],
+  "languageReferences": [
+    "https://timsong-cpp.github.io/cppwp/std23/class.base.init",
+    "https://timsong-cpp.github.io/cppwp/std23/stmt.jump.general",
+    "https://timsong-cpp.github.io/cppwp/std23/support.start.term"
+  ],
+  "execution": "Actual local host container g++ and clang++ compile and Python subprocess executions; exact source Git blob identities independently checked. Raw receipt transcribed from verified identical stdout groups and measured executable hashes. Local receipt SHA256 is an identity of the original local JSON, not of this wrapper.",
+  "localReceiptSHA256": "49e7f47d4aaf6b98228ddcc868f533374ce1fab8b6d9964158c7c72b69028586",
+  "rawRunnerReceipt": {
+    "source_sha256": "5f5e3a10dcb50029ecd35c9236eaee949325d94a11539b1706c226cb71c7412f",
+    "profiles": [
+      {
+        "name": "g++-0-0",
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Os",
+          "-fno-exceptions"
+        ],
+        "sha256": "29f56cfa9279f051390f969c99e9b8dae278a77e97ea13a0214fa1bd6b29e713",
+        "bytes": 16736,
+        "runs": {
+          "cases": {
+            "exit": 0,
+            "stdout": [
+              "explicit 0 1 4 4 1 4321",
+              "explicit 1 0 0 0 1 ",
+              "explicit 2 0 1 1 1 1",
+              "explicit 3 0 2 2 1 21",
+              "explicit 4 0 3 3 1 321",
+              "explicit 5 0 4 4 1 4321"
+            ],
+            "stderr": ""
+          },
+          "return": {
+            "exit": 7,
+            "stdout": [
+              "entered",
+              "automatic-destructor",
+              "atexit-handler"
+            ],
+            "stderr": ""
+          },
+          "exit": {
+            "exit": 7,
+            "stdout": [
+              "entered",
+              "atexit-handler"
+            ],
+            "stderr": ""
+          },
+          "_Exit": {
+            "exit": 7,
+            "stdout": [
+              "entered"
+            ],
+            "stderr": ""
+          }
+        }
+      },
+      {
+        "name": "g++-0-1",
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-fno-exceptions",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all"
+        ],
+        "sha256": "0d77d862956195b323d1231a27e9b93882f1a3dfc581702d829d09dc4cfc6c57",
+        "bytes": 17856,
+        "runs": {
+          "cases": {
+            "exit": 0,
+            "stdout": [
+              "explicit 0 1 4 4 1 4321",
+              "explicit 1 0 0 0 1 ",
+              "explicit 2 0 1 1 1 1",
+              "explicit 3 0 2 2 1 21",
+              "explicit 4 0 3 3 1 321",
+              "explicit 5 0 4 4 1 4321"
+            ],
+            "stderr": ""
+          },
+          "return": {
+            "exit": 7,
+            "stdout": [
+              "entered",
+              "automatic-destructor",
+              "atexit-handler"
+            ],
+            "stderr": ""
+          },
+          "exit": {
+            "exit": 7,
+            "stdout": [
+              "entered",
+              "atexit-handler"
+            ],
+            "stderr": ""
+          },
+          "_Exit": {
+            "exit": 7,
+            "stdout": [
+              "entered"
+            ],
+            "stderr": ""
+          }
+        }
+      },
+      {
+        "name": "g++-1-0",
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Os",
+          "-fexceptions"
+        ],
+        "sha256": "f17229179000e7527f633272604098e15506b9be87866cf1a4079e43ed7e6168",
+        "bytes": 17752,
+        "runs": {
+          "cases": {
+            "exit": 0,
+            "stdout": [
+              "explicit 0 1 4 4 1 4321",
+              "explicit 1 0 0 0 1 ",
+              "explicit 2 0 1 1 1 1",
+              "explicit 3 0 2 2 1 21",
+              "explicit 4 0 3 3 1 321",
+              "explicit 5 0 4 4 1 4321",
+              "throw 0 1 4 4 1 4321",
+              "throw 1 0 0 0 0 ",
+              "throw 2 0 1 1 0 1",
+              "throw 3 0 2 2 0 21",
+              "throw 4 0 3 3 0 321",
+              "throw 5 0 4 4 0 4321"
+            ],
+            "stderr": ""
+          },
+          "return": {
+            "exit": 7,
+            "stdout": [
+              "entered",
+              "automatic-destructor",
+              "atexit-handler"
+            ],
+            "stderr": ""
+          },
+          "exit": {
+            "exit": 7,
+            "stdout": [
+              "entered",
+              "atexit-handler"
+            ],
+            "stderr": ""
+          },
+          "_Exit": {
+            "exit": 7,
+            "stdout": [
+              "entered"
+            ],
+            "stderr": ""
+          }
+        }
+      },
+      {
+        "name": "g++-1-1",
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-fexceptions",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all"
+        ],
+        "sha256": "0a156c9b4b263ede1eea28c93d6eab54e58cab7ed0be3acac3b0f3babb5ff6b4",
+        "bytes": 27600,
+        "runs": {
+          "cases": {
+            "exit": 0,
+            "stdout": [
+              "explicit 0 1 4 4 1 4321",
+              "explicit 1 0 0 0 1 ",
+              "explicit 2 0 1 1 1 1",
+              "explicit 3 0 2 2 1 21",
+              "explicit 4 0 3 3 1 321",
+              "explicit 5 0 4 4 1 4321",
+              "throw 0 1 4 4 1 4321",
+              "throw 1 0 0 0 0 ",
+              "throw 2 0 1 1 0 1",
+              "throw 3 0 2 2 0 21",
+              "throw 4 0 3 3 0 321",
+              "throw 5 0 4 4 0 4321"
+            ],
+            "stderr": ""
+          },
+          "return": {
+            "exit": 7,
+            "stdout": [
+              "entered",
+              "automatic-destructor",
+              "atexit-handler"
+            ],
+            "stderr": ""
+          },
+          "exit": {
+            "exit": 7,
+            "stdout": [
+              "entered",
+              "atexit-handler"
+            ],
+            "stderr": ""
+          },
+          "_Exit": {
+            "exit": 7,
+            "stdout": [
+              "entered"
+            ],
+            "stderr": ""
+          }
+        }
+      },
+      {
+        "name": "clang++-0-0",
+        "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Os",
+          "-fno-exceptions"
+        ],
+        "sha256": "3cb4e487efc9486a6ffa94540e655e3b366aaaaa8bd85a184579bf0efbd280c9",
+        "bytes": 16904,
+        "runs": {
+          "cases": {
+            "exit": 0,
+            "stdout": [
+              "explicit 0 1 4 4 1 4321",
+              "explicit 1 0 0 0 1 ",
+              "explicit 2 0 1 1 1 1",
+              "explicit 3 0 2 2 1 21",
+              "explicit 4 0 3 3 1 321",
+              "explicit 5 0 4 4 1 4321"
+            ],
+            "stderr": ""
+          },
+          "return": {
+            "exit": 7,
+            "stdout": [
+              "entered",
+              "automatic-destructor",
+              "atexit-handler"
+            ],
+            "stderr": ""
+          },
+          "exit": {
+            "exit": 7,
+            "stdout": [
+              "entered",
+              "atexit-handler"
+            ],
+            "stderr": ""
+          },
+          "_Exit": {
+            "exit": 7,
+            "stdout": [
+              "entered"
+            ],
+            "stderr": ""
+          }
+        }
+      },
+      {
+        "name": "clang++-0-1",
+        "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-fno-exceptions",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all"
+        ],
+        "sha256": "c37915cab3a148a5668608a59eba34e757e0060879b7c68544808c419bfb39b2",
+        "bytes": 891432,
+        "runs": {
+          "cases": {
+            "exit": 0,
+            "stdout": [
+              "explicit 0 1 4 4 1 4321",
+              "explicit 1 0 0 0 1 ",
+              "explicit 2 0 1 1 1 1",
+              "explicit 3 0 2 2 1 21",
+              "explicit 4 0 3 3 1 321",
+              "explicit 5 0 4 4 1 4321"
+            ],
+            "stderr": ""
+          },
+          "return": {
+            "exit": 7,
+            "stdout": [
+              "entered",
+              "automatic-destructor",
+              "atexit-handler"
+            ],
+            "stderr": ""
+          },
+          "exit": {
+            "exit": 7,
+            "stdout": [
+              "entered",
+              "atexit-handler"
+            ],
+            "stderr": ""
+          },
+          "_Exit": {
+            "exit": 7,
+            "stdout": [
+              "entered"
+            ],
+            "stderr": ""
+          }
+        }
+      },
+      {
+        "name": "clang++-1-0",
+        "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Os",
+          "-fexceptions"
+        ],
+        "sha256": "90ba8adb4fa9a6ca0aee734105cbc323bfc1d0af0e94b8b7fa354d8f8743d9c5",
+        "bytes": 18008,
+        "runs": {
+          "cases": {
+            "exit": 0,
+            "stdout": [
+              "explicit 0 1 4 4 1 4321",
+              "explicit 1 0 0 0 1 ",
+              "explicit 2 0 1 1 1 1",
+              "explicit 3 0 2 2 1 21",
+              "explicit 4 0 3 3 1 321",
+              "explicit 5 0 4 4 1 4321",
+              "throw 0 1 4 4 1 4321",
+              "throw 1 0 0 0 0 ",
+              "throw 2 0 1 1 0 1",
+              "throw 3 0 2 2 0 21",
+              "throw 4 0 3 3 0 321",
+              "throw 5 0 4 4 0 4321"
+            ],
+            "stderr": ""
+          },
+          "return": {
+            "exit": 7,
+            "stdout": [
+              "entered",
+              "automatic-destructor",
+              "atexit-handler"
+            ],
+            "stderr": ""
+          },
+          "exit": {
+            "exit": 7,
+            "stdout": [
+              "entered",
+              "atexit-handler"
+            ],
+            "stderr": ""
+          },
+          "_Exit": {
+            "exit": 7,
+            "stdout": [
+              "entered"
+            ],
+            "stderr": ""
+          }
+        }
+      },
+      {
+        "name": "clang++-1-1",
+        "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-fexceptions",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all"
+        ],
+        "sha256": "d69efd05fe2a109d764881748f01ddf923708595602a4ab736538797e3de6834",
+        "bytes": 892392,
+        "runs": {
+          "cases": {
+            "exit": 0,
+            "stdout": [
+              "explicit 0 1 4 4 1 4321",
+              "explicit 1 0 0 0 1 ",
+              "explicit 2 0 1 1 1 1",
+              "explicit 3 0 2 2 1 21",
+              "explicit 4 0 3 3 1 321",
+              "explicit 5 0 4 4 1 4321",
+              "throw 0 1 4 4 1 4321",
+              "throw 1 0 0 0 0 ",
+              "throw 2 0 1 1 0 1",
+              "throw 3 0 2 2 0 21",
+              "throw 4 0 3 3 0 321",
+              "throw 5 0 4 4 0 4321"
+            ],
+            "stderr": ""
+          },
+          "return": {
+            "exit": 7,
+            "stdout": [
+              "entered",
+              "automatic-destructor",
+              "atexit-handler"
+            ],
+            "stderr": ""
+          },
+          "exit": {
+            "exit": 7,
+            "stdout": [
+              "entered",
+              "atexit-handler"
+            ],
+            "stderr": ""
+          },
+          "_Exit": {
+            "exit": 7,
+            "stdout": [
+              "entered"
+            ],
+            "stderr": ""
+          }
+        }
+      }
+    ],
+    "checks": {
+      "compiles": 8,
+      "processes": 32,
+      "cases": 72,
+      "termination_cases": 24
+    }
+  },
+  "derived": {
+    "resourceAcquisitions": 168,
+    "resourceReleases": 168,
+    "sessionDestructorCalls": 52,
+    "failedThrowSessionConstructionCases": 20,
+    "explicitCases": 48,
+    "throwCases": 24,
+    "distinctExplicitInputs": 6,
+    "distinctThrowInputs": 6,
+    "ubsanProfiles": 4,
+    "ubsanProcesses": 16,
+    "normalReturnMarkers": 8,
+    "exitAutomaticDestructorMarkers": 0,
+    "immediateExitHandlerMarkers": 0
+  },
+  "limits": [
+    "Real small host malloc/free calls on success; deterministic injected refusal before malloc, not actual host or ESP32 OOM.",
+    "Exception case intentionally throws a custom type; no claim of actual std::bad_alloc or emergency-pool behavior.",
+    "Separate termination processes use only a marker, no resource or device operation; no hardware reset equivalence.",
+    "Exception-enabled binary includes additional fixture code, therefore file size difference does not isolate exception overhead.",
+    "No target compilation, SDK runtime, physical test or production exception-policy decision."
+  ]
+}
