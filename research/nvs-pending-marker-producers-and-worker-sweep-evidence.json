@@ -1,0 +1,384 @@
+{
+  "schema": 1,
+  "stage": 141,
+  "agent": "00",
+  "status": "STATIC_PENDING_STATE_PRODUCER_AND_WORKER_SWEEP",
+  "firmware": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "path": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+    "version": "04.00.00.02",
+    "sha256": "a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207"
+  },
+  "producer": {
+    "entry": "0x4200a3ce",
+    "input_register": "a0/x10",
+    "input_threshold": 112,
+    "threshold_compare": "0x4200a3ce: sltiu x15,x10,112",
+    "skip_notification_branch": "0x4200a3d2",
+    "notification_byte": {
+      "address": "0x3fc9dd40",
+      "width": "byte",
+      "value": 1,
+      "store": "0x4200a3de",
+      "condition": "input < 112"
+    },
+    "pending_word": {
+      "address": "0x3fc9dd44",
+      "width": "word",
+      "load": "0x4200a3ea",
+      "or_instruction": "0x4200a3ee",
+      "or_register": "x10",
+      "store": "0x4200a3f0"
+    },
+    "direct_jal_callers": [
+      {
+        "pc": "0x42009354",
+        "value": 8,
+        "setup": "0x42009352",
+        "kind": "linking"
+      },
+      {
+        "pc": "0x4200a9d2",
+        "value": 2,
+        "setup": "0x4200a9d0",
+        "kind": "linking"
+      },
+      {
+        "pc": "0x4200acfc",
+        "value": 2,
+        "setup": "0x4200acfa",
+        "kind": "linking"
+      },
+      {
+        "pc": "0x4200ad2c",
+        "value": 2,
+        "setup": "0x4200ad2a",
+        "kind": "linking"
+      },
+      {
+        "pc": "0x4200b5fa",
+        "value": 8,
+        "setup": "0x4200b5f8",
+        "kind": "linking"
+      },
+      {
+        "pc": "0x4200b7ae",
+        "value": 16,
+        "setup": "0x4200b7ac",
+        "kind": "linking"
+      },
+      {
+        "pc": "0x4200c296",
+        "value": 64,
+        "setup": "0x4200c292",
+        "kind": "linking"
+      },
+      {
+        "pc": "0x4200d594",
+        "value": 16,
+        "setup": "0x4200d592",
+        "kind": "linking"
+      },
+      {
+        "pc": "0x4200e210",
+        "value": 128,
+        "setup": "0x4200e20c",
+        "kind": "linking"
+      },
+      {
+        "pc": "0x4200edfe",
+        "value": 8,
+        "setup": "0x4200edf8",
+        "kind": "linking"
+      },
+      {
+        "pc": "0x4200ef82",
+        "value": 8,
+        "setup": "0x4200ef78",
+        "kind": "linking"
+      },
+      {
+        "pc": "0x4200efe4",
+        "value": 8,
+        "setup": "0x4200efe2",
+        "kind": "linking"
+      },
+      {
+        "pc": "0x4200f06e",
+        "value": 8,
+        "setup": "0x4200f06c",
+        "kind": "linking"
+      },
+      {
+        "pc": "0x4200f10a",
+        "value": 8,
+        "setup": "0x4200f108",
+        "kind": "linking"
+      },
+      {
+        "pc": "0x4200f784",
+        "value": 8,
+        "setup": "0x4200f782",
+        "kind": "linking"
+      },
+      {
+        "pc": "0x4200f96e",
+        "value": 8,
+        "setup": "0x4200f968",
+        "kind": "linking"
+      },
+      {
+        "pc": "0x42015478",
+        "value": 256,
+        "setup": "0x42015470",
+        "kind": "linking"
+      },
+      {
+        "pc": "0x420154bc",
+        "value": 256,
+        "setup": "0x420154b4",
+        "kind": "linking"
+      },
+      {
+        "pc": "0x4201559e",
+        "value": 1024,
+        "setup": "0x4201559a",
+        "kind": "tail"
+      }
+    ],
+    "direct_jal_count": 19,
+    "direct_jal_values": {
+      "2": 3,
+      "8": 9,
+      "16": 2,
+      "64": 1,
+      "128": 1,
+      "256": 2,
+      "1024": 1
+    },
+    "other_call_mechanisms_not_excluded": true
+  },
+  "worker": {
+    "entry": "0x4200a64a",
+    "wait_1000": {
+      "value": 1000,
+      "setup": "0x4200a67e",
+      "call": "0x4200a682",
+      "target": "0x42007894"
+    },
+    "state_address": "0x3fc9dd44",
+    "sentinel_sweep": [
+      {
+        "n": 1,
+        "test_add": "0x4200a68a",
+        "branch": "0x4200a68e",
+        "equal_target": "0x4200a6b4",
+        "update": {
+          "pc": "0x4200a690",
+          "kind": "C.ANDI",
+          "imm": -2
+        },
+        "store": "0x4200a69e",
+        "writes": [
+          "wifi_info:228",
+          "hotspot_ip:4"
+        ],
+        "writer_calls": [
+          "0x4200a6a2",
+          "0x4200a6b0"
+        ]
+      },
+      {
+        "n": 2,
+        "test_add": "0x4200a6b8",
+        "branch": "0x4200a6bc",
+        "equal_target": "0x4200a6d4",
+        "update": {
+          "pc": "0x4200a6be",
+          "kind": "C.ANDI",
+          "imm": -3
+        },
+        "store": "0x4200a6cc",
+        "writes": [
+          "bambu_mqtt_info:169"
+        ],
+        "writer_calls": [
+          "0x4200a6d0"
+        ]
+      },
+      {
+        "n": 512,
+        "test_add": "0x4200a6d8",
+        "branch": "0x4200a6dc",
+        "equal_target": "0x4200a6fa",
+        "update": {
+          "pc": "0x4200a6e2",
+          "kind": "ADDI",
+          "imm": -513
+        },
+        "store": "0x4200a6f2",
+        "writes": [
+          "ha_mqtt_info:146"
+        ],
+        "writer_calls": [
+          "0x4200a6f6"
+        ]
+      },
+      {
+        "n": 4,
+        "test_add": "0x4200a6fe",
+        "branch": "0x4200a702",
+        "equal_target": "0x4200a720",
+        "update": {
+          "pc": "0x4200a70c",
+          "kind": "C.ANDI",
+          "imm": -5
+        },
+        "store": "0x4200a718",
+        "writes": [
+          "ui_info:4"
+        ],
+        "writer_calls": [
+          "0x4200a71c"
+        ]
+      },
+      {
+        "n": 128,
+        "test_add": "0x4200a724",
+        "branch": "0x4200a728",
+        "equal_target": "0x4200a74a",
+        "update": {
+          "pc": "0x4200a732",
+          "kind": "ADDI",
+          "imm": -129
+        },
+        "store": "0x4200a742",
+        "writes": [
+          "moonraker_info:132"
+        ],
+        "writer_calls": [
+          "0x4200a746"
+        ]
+      },
+      {
+        "n": 8,
+        "test_add": "0x4200a74e",
+        "branch": "0x4200a752",
+        "equal_target": "0x4200a75e",
+        "update": {
+          "pc": "0x4200a754",
+          "kind": "C.ANDI",
+          "imm": -9
+        },
+        "store": "0x4200a756",
+        "writes": [
+          "panda_breath:36"
+        ],
+        "helper": "0x4200a266",
+        "writer_call": "0x4200a292"
+      },
+      {
+        "n": 1024,
+        "test_add": "0x4200a762",
+        "branch": "0x4200a766",
+        "equal_target": "0x4200a788",
+        "update": {
+          "pc": "0x4200a770",
+          "kind": "ADDI",
+          "imm": -1025
+        },
+        "store": "0x4200a780",
+        "writes": [
+          "device_auth:290"
+        ],
+        "writer_calls": [
+          "0x4200a784"
+        ]
+      },
+      {
+        "n": 256,
+        "test_add": "0x4200a78c",
+        "branch": "0x4200a790",
+        "equal_target": "0x4200a7b0",
+        "update": {
+          "pc": "0x4200a79a",
+          "kind": "ADDI",
+          "imm": -257
+        },
+        "store": "0x4200a7a8",
+        "writes": [
+          "ntc_bit:4"
+        ],
+        "writer_calls": [
+          "0x4200a7ac"
+        ]
+      },
+      {
+        "n": 16,
+        "test_add": "0x4200a7b4",
+        "branch": "0x4200a7b8",
+        "equal_target": "0x4200a7e6",
+        "update": {
+          "pc": "0x4200a7ba",
+          "kind": "C.ANDI",
+          "imm": -17
+        },
+        "store": "0x4200a7bc",
+        "writes": [
+          "sign:4"
+        ],
+        "writer_calls": [
+          "0x4200a7d6"
+        ]
+      },
+      {
+        "n": 32,
+        "test_add": "0x4200a7ea",
+        "branch": "0x4200a7ee",
+        "equal_target": "0x4200a808",
+        "update": {
+          "pc": "0x4200a7f0",
+          "kind": "ADDI",
+          "imm": -33
+        },
+        "store": "0x4200a7f4",
+        "followup": {
+          "call": "0x4200a7f8",
+          "target": "0x420150e2",
+          "wait_value": 2000,
+          "wait_target": "0x42007894"
+        }
+      },
+      {
+        "n": 64,
+        "test_add": "0x4200a80c",
+        "branch": "0x4200a810",
+        "equal_target": "0x4200a67e",
+        "update": {
+          "pc": "0x4200a814",
+          "kind": "ADDI",
+          "imm": -65
+        },
+        "store": "0x4200a818",
+        "non_equal_followup": {
+          "call": "0x4200a81c",
+          "target": "0x4200059a"
+        }
+      }
+    ],
+    "direct_blob_writer_target": "0x4200a1f4",
+    "direct_writer_calls": 9,
+    "helper_writer_calls": 1,
+    "total_blob_writes": 10,
+    "equality_semantics": "state == -N",
+    "standard_bitmask_model_proven": false
+  },
+  "limits": [
+    "No live scheduler/task or NVS commit witness.",
+    "Wait argument units are not resolved.",
+    "dd40 notification byte and 0x4200059a helper are not semantically named.",
+    "Indirect producer calls and other initializers are not excluded.",
+    "No MQTT PUBACK/server ACK or physical durability witness."
+  ]
+}
