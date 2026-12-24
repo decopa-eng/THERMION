@@ -121,6 +121,6 @@ The supplied 4 MiB backup and both Panda app slots were re-verified locally:
 
 A guarded, resumable PowerShell recovery script was assembled in the local recovery kit. It validates the original backup and artifacts, repeats chip/eFuse checks, takes a fresh 4 MiB readback at 115200 baud, requires both app slots to remain byte-identical, writes only bootloader at `0x0` and partition table at `0x8000`, erases only NVS + OTA selector at `0x9000` length `0x7000`, and verifies each changed region. It does not invoke full-chip erase or rewrite either app slot.
 
-Local script SHA-256: `4bc2960980bcefed96acfb4790fda647089fad476de6553607562b602a44a6ec`.
+Local recovery kit: `Panda_Breath_V1.0_Recovery_Kit.zip` (SHA-256 `602e8432dfd0c94940a3e32cc4553814078aef025c97bcb447764e5925945224`); PowerShell script SHA-256 `e1b015a009ad93f6bb43e37b691eb40dcf2b3e0bfa08d95587ae8f0f63b6aad7`.
 
 **Execution status:** script passed static invariant checks but has not been run on the physical board. No flash write, erase, or reset action was performed by the assistant. The recovery bootloader is a DragonBreath-built ESP-IDF 5.3.5 candidate, not an OEM BTT bootloader. V1.0 and eFuse preflight facts are now confirmed; the script still requires a fresh readback and explicit local confirmation before any write.
