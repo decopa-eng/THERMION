@@ -121,11 +121,13 @@ def main():
     assert lui(0x42011ad6,11,0x000f4000)
     assert addi(0x42011ada,11,11,576) # 0x000F4240
     assert c_li(0x42011ade,12,0)
-    au=u32(0x42011ae0); jr=u32(0x42011ae4)
+    au=w(0x42011ae0); jr=w(0x42011ae4)
     assert (au&127)==0x17 and ((au>>7)&31)==1
-    upper=sx(au&0xfffff000,32)
+    upper=au&0xfffff000
+    if upper>=0x80000000: upper-=0x100000000
     target=(0x42011ae0+upper+sx(jr>>20,12))&0xffffffff
     assert (jr&127)==0x67 and ((jr>>7)&31)==1 and ((jr>>15)&31)==1 and target==0x41e89448
+    assert (((w(0x42011ad6)&0xfffff000)+576)&0xffffffff)==0x000f4240
     assert c_branch_target(0x42011ae8,"eqz",10)==0x42011af6
     assert jal_target(0x42011aee)==0x4204bace
     assert store(0x42011af2,2,0,8,-488)
