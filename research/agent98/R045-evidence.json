@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "stage": "R045",
+  "date": "2026-12-24",
+  "baseline": "9b4dcae86ea5b41dadcb221b19645f41e4a10bca",
+  "sdkCommit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "priorProjectSources": [
+    {
+      "path": "research/clock-power-saving.md",
+      "blob": "dd0442e54e0f0cbc2e5f438c59a097a1bf90c164"
+    },
+    {
+      "path": "research/esp-timer-dispatch.md",
+      "blob": "7d0dc18bd8211764d6c98532c2e6a8a888e921b1"
+    },
+    {
+      "path": "research/agent98/R038-wifi-resource-baseline.md",
+      "blob": "42b231726efd034e9053e02eb26c1a8b00c8195f"
+    },
+    {
+      "path": "research/agent98/R025-progress-priority.md",
+      "blob": "1610df8a0b71f268233060ce3da295e2ba654eab"
+    }
+  ],
+  "sdkSources": [
+    {
+      "path": "docs/en/api-reference/system/power_management.rst",
+      "blob": "f8cb54b3913d2f883eb18955dab3cd66e4a6c343",
+      "scope": "24–53,65–103,148–177"
+    },
+    {
+      "path": "docs/en/api-reference/system/inc/power_management_esp32c3.rst",
+      "blob": "d67a602aaa29c147538d0795cca7cc3853d5e2db",
+      "scope": "complete frequency table"
+    },
+    {
+      "path": "components/esp_pm/include/esp_pm.h",
+      "blob": "8ba33b16da70bbe7a6b8bc9856c7f19c541b5cb9",
+      "scope": "25–155"
+    },
+    {
+      "path": "components/esp_pm/Kconfig",
+      "blob": "092b36edea46fb44a0f565f2c43239b67593b813",
+      "scope": "selected PM dependencies and sleep options"
+    },
+    {
+      "path": "components/esp_pm/pm_impl.c",
+      "blob": "a5fab99f16654e5f39ecfa64f7613815f5bf52d5",
+      "scope": "74–156,204–208"
+    },
+    {
+      "path": "docs/en/api-reference/system/esp_timer.rst",
+      "blob": "cbbc390a3d8b33e04192d9459b6a47581c48010a",
+      "scope": "142–155,254–284"
+    },
+    {
+      "path": "components/esp_timer/src/esp_timer.c",
+      "blob": "a37485bb361b406f4bd753300efe8d69e1c142c0",
+      "scope": "41,120,511,843–844"
+    },
+    {
+      "path": "components/esp_timer/Kconfig",
+      "blob": "9ffe0f5d1e887b79885348eccc820890f43603d8",
+      "scope": "7,25"
+    }
+  ],
+  "model": {
+    "path": "R045-pm-lock-model.js",
+    "blob": "0f8c755a408c722ecb311790faef2d2dd9d14af4",
+    "execution": "Actual JavaScript isolate execution of published study function; no SDK runtime",
+    "slotCount": 8,
+    "intervalCount": 36,
+    "orderedIntervalPairs": 1296,
+    "radioMasks": 256,
+    "totals": {
+      "histories": 331776,
+      "slots": 2654208,
+      "correctHigh": 1708032,
+      "correctAPBOnly": 473088,
+      "correctFree": 473088,
+      "booleanHigh": 1342464,
+      "booleanAPBOnly": 655872,
+      "booleanFree": 655872,
+      "falseLowSlots": 365568,
+      "falseFreeSlots": 182784,
+      "falseLowHistories": 172032,
+      "falseFreeHistories": 119796,
+      "doubleCountSlots": 503808,
+      "radioOnlyFalseFreeSlots": 854016,
+      "radioOnlyFalseFreeHistories": 312841
+    },
+    "byRadioActiveSlots": [
+      {
+        "active": 0,
+        "histories": 1296,
+        "high": 6672,
+        "apb": 0,
+        "free": 3696
+      },
+      {
+        "active": 1,
+        "histories": 10368,
+        "high": 53376,
+        "apb": 3696,
+        "free": 25872
+      },
+      {
+        "active": 2,
+        "histories": 36288,
+        "high": 186816,
+        "apb": 25872,
+        "free": 77616
+      },
+      {
+        "active": 3,
+        "histories": 72576,
+        "high": 373632,
+        "apb": 77616,
+        "free": 129360
+      },
+      {
+        "active": 4,
+        "histories": 90720,
+        "high": 467040,
+        "apb": 129360,
+        "free": 129360
+      },
+      {
+        "active": 5,
+        "histories": 72576,
+        "high": 373632,
+        "apb": 129360,
+        "free": 77616
+      },
+      {
+        "active": 6,
+        "histories": 36288,
+        "high": 186816,
+        "apb": 77616,
+        "free": 25872
+      },
+      {
+        "active": 7,
+        "histories": 10368,
+        "high": 53376,
+        "apb": 25872,
+        "free": 3696
+      },
+      {
+        "active": 8,
+        "histories": 1296,
+        "high": 6672,
+        "apb": 3696,
+        "free": 0
+      }
+    ],
+    "independentExecutedIntervalArithmetic": {
+      "union": 6672,
+      "overlap": 1968,
+      "falseLow": 1428,
+      "falseLowPairs": 672,
+      "unionTimes256": 1708032,
+      "overlapTimes256": 503808,
+      "falseLowTimes256": 365568,
+      "falseLowTimes128": 182784
+    }
+  },
+  "limits": [
+    "Dimensionless finite model, invented lock intervals and radio masks; not a statistical workload or actual Wi-Fi traces.",
+    "Two balanced acquisitions of one logical CPU-max constraint, sequential releases before acquisitions at boundaries. No concurrent SDK API calls or actual PM policy selected.",
+    "APB-only and unconstrained categories do not prove actual frequency residency or sleep entry. No other tasks, locks, wakeup, transition cost, interrupts, hardware timing, energy, network or thermal behavior modeled.",
+    "Boolean and radio-only variants are intentionally incorrect accounting abstractions, not discovered OEM firmware defects.",
+    "No SDK compile or target execution this round; no firmware, configuration changes, P0 closure or new OEM binary decoding."
+  ]
+}
