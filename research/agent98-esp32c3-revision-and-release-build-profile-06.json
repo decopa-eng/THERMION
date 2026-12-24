@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": {
+    "soc": "ESP32-C3",
+    "idf": "v6.1.1"
+  },
+  "sources": [
+    {
+      "path": "Kconfig",
+      "ref": "v6.1.1",
+      "sha": "0ccdeb5cc6ef0aa9b844268467acb4d2de4a9cd3",
+      "finding": "APP_BUILD_MINIMIZE_BINARY_CHANGES selects COMPILER_NO_MERGE_CONSTANTS for GCC, adds 2/4/8 KB section padding; development reflash optimization, not production size tuning."
+    },
+    {
+      "path": "components/esp_rom/CMakeLists.txt",
+      "ref": "v6.1.1",
+      "finding": "ESP32-C3 ROM linker selection changes to ECO3 when CONFIG_ESP32C3_REV_MIN_FULL >= 3 and ECO7 when >= 101."
+    },
+    {
+      "path": "tools/test_apps/system/cxx_build_test/main/test_cxx_standard.cpp",
+      "ref": "v6.1.1",
+      "sha": "9b0821ebff8b3ef28d2b30da5197fbbf850d97ca",
+      "finding": "Framework test asserts __cplusplus == 202400L and identifies gnu++26 as latest standard in its GCC; not THERMION's target mode."
+    },
+    {
+      "path": "components/bootloader/subproject/CMakeLists_v2.txt",
+      "ref": "v6.1.1",
+      "sha": "b684c8bddbd2fb42f028d8274c98ad26cd9d3028",
+      "finding": "Bootloader explicitly opts out of LTO because linker section placement depends on object file names."
+    }
+  ],
+  "decisions": {
+    "eco3_minimum_revision": "conditional only after full module/lot inventory; affects ROM linker, binary size and Secure Boot v2 capability",
+    "minimize_binary_changes": "development-only; keep disabled in production size profile",
+    "lto": "enable only in matched profiles; preserve NO_LTO exclusions and GCC-compatible archive tools",
+    "cxx_standard": "assert GNU C++23 explicitly; do not inherit the framework C++26 test macro"
+  },
+  "unresolved": [
+    "No board/module revision inventory.",
+    "No actual ROM link-script comparison or measured image-size delta.",
+    "No verified active THERMION toolchain compiler and GNU C++23 macro value.",
+    "No A/B LTO build, stack high-water trace or target validation.",
+    "No eFuse action or production Kconfig change."
+  ]
+}
