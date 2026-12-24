@@ -238,3 +238,6 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 132 — OTA up/ack queue consumer to ESP-MQTT publish](mqtt-publish-queue-consumer.md): traces worker-context client-handle load, channel-3 `up/ack` topic selection, QoS 1 / retain 0 publish ABI, ROM `strlen`/`memmove`, internal publish/outbox/write path, and pinned ESP-MQTT source contract; network delivery remains unproven.
 - [Stage 132 structured evidence](mqtt-publish-queue-consumer-evidence.json): immutable firmware/ESP-IDF/ESP-MQTT inputs, callsite/callee register map, queue/topic addresses, and explicit proof limits.
 - [Stage 132 CI receipt](agent00-stage132-ci-result.json): 31/31 grouped static checks passed on run 51621981483; static-only, no physical or broker-delivery validation.
+- [Stage 133 — Previous OTA result PUBACK admission guard](previous-result-puback-admission-guard.md): traces the `previous_result_puback` rejection branch to a shared global state byte and records all observed set/clear sites; the MQTT callback/message-ID writer relationship remains open.
+- [Stage 133 structured evidence](previous-result-puback-admission-guard-evidence.json): pinned image offsets, instruction-level gate, state writers and evidence limits.
+- [Stage 133 CI receipt](agent00-stage133-ci-result.json): pending final immutable-image runner verification.
