@@ -523,6 +523,11 @@ def run_self_test() -> int:
     assert hasattr(serial, "Serial")
     print(f"{APP_NAME} {APP_VERSION}")
     print(f"PySide6 / esptool {esptool.__version__} / pyserial {importlib.metadata.version('pyserial')}")
+    window = FlasherWindow()
+    window.show()
+    app.processEvents()
+    window.close()
+    print("GUI WINDOW SELF-TEST: PASS")
     print("SELF-TEST: PASS")
     return 0
 
