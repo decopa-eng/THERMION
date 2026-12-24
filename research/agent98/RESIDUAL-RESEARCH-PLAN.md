@@ -53,7 +53,7 @@ An actual unresolved desk question remains OPEN. Do not close it merely because 
 
 | Package | State |
 |---|---|
-| RP01 | OPEN — not yet evaluated under this plan |
+| RP01 | CLOSED-EVIDENCED — [coverage matrix](RP01-flow-coverage.md); underlying primary unknowns preserved |
 | RP02 | OPEN — not yet evaluated under this plan |
 | RP03 | OPEN — not yet evaluated under this plan |
 | RP04 | OPEN — not yet evaluated under this plan |
@@ -66,4 +66,4 @@ An actual unresolved desk question remains OPEN. Do not close it merely because 
 | RP11 | OPEN — not yet evaluated under this plan |
 | RP12 | OPEN — not yet evaluated under this plan |
 
-**New residual research plan:** 0/12 (0%), planning baseline only. Previous completed evidence remains valid; this does not reset past research. Next: RP01. No new experiment or research finding is claimed by creating this plan. Firmware development remains deferred by owner instruction until the research phase is reviewed and completed. Independent Clean-Room Firmware mandatory.
+**Residual research plan:** 1/12 (8.33%). RP01 bounded coverage matrix complete; underlying primary indirect targets remain with Agent 00. Next: RP02. Previous completed evidence remains valid. Firmware development remains deferred by owner instruction until the research phase is reviewed and completed. Independent Clean-Room Firmware mandatory.
