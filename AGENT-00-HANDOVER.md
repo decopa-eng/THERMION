@@ -244,3 +244,5 @@ Stage 76 CI follow-up: free standard runner run 51528749414, job 159249733252, v
 
 ## Stage 77 — Ajan 00
 04.x selected mode setter returns 0 for guard/bound rejection, 1 for acceptance, with distinct change detection and wake. Two change bytes have selected read/clear and reporting consumers, distinct from unresolved thermal notification word. Selected sensor fault caller does not check disable return; logical clear separately traced. No persistent thermal latch, actual automatic restart, physical off or re-arm proof. Host checker added; CI result separate. All physical P0 OPEN.
+
+Stage 77 CI follow-up: free standard runner run 51530241160, job 159254592728, verified commit 966655ff952f059a29d081830feaaf742b5942cc, completed success. Ten new static groups and prior regressions PASS (5503 counted groups/cases; 270 static, 5227 synthetic/abstract, 6 arithmetic). Two selected reporting flag consumers resolved; separate notification word unresolved. Next prioritize distinct application behavior or independent reset/re-arm acceptance requirements, not redundant scans. All physical P0 gates OPEN.
