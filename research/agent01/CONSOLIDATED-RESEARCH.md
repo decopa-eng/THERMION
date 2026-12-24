@@ -1,9 +1,9 @@
 # THERMION — AJAN 01 | Sistematik araştırma ve kanıt kataloğu
 
 **Tarih:** 24/12/2026 · **Kapsam:** BIGTREETECH yardımcı ürünleri, Bambu Lab, Klipper/Moonraker, Snapmaker, Prusa.  
-**Belge:** THM-A01-RESEARCH · **Revizyon:** 02 · **Durum:** Hedefli kaynak keşfi tamamlandı.  
+**Belge:** THM-A01-RESEARCH · **Revizyon:** 03 · **Durum:** Hedefli kaynak keşfi tamamlandı.  
 **Kaynak anlık görüntüsü:** `84f76e57816c180acc6a550666f0fc413a89d5f7` · **Hazırlayan:** AJAN 01.  
-**Güncel durum denetimi:** `c74bcae705151c35646f10e6622163e110883028` · **Önceki sürüm:** [Revizyon 01](https://github.com/decopa-eng/THERMION/blob/d261a886497cc739eaf080c6f12f5bc947462756/research/agent01/CONSOLIDATED-RESEARCH.md).  
+**Güncel durum denetimi:** `dd491d87842664669df505ace09aa6522bf5255f` · **Önceki sürüm:** [Revizyon 01](https://github.com/decopa-eng/THERMION/blob/d261a886497cc739eaf080c6f12f5bc947462756/research/agent01/CONSOLIDATED-RESEARCH.md).  
 Bu dosya AJAN 01'in dağınık araştırma raporlarının kanonik okuma noktasıdır. 36 kaynak raporunun ve 84 ilgili JSON kanıt dosyasının kimliği birleştirme sırasında mevcut ağaçla karşılaştırılmıştır. Birleştirme yeni deney, yeniden tersine mühendislik veya üretici kodu aktarımı değildir. Her özgün raporun ve makine-okunabilir kanıtın sabitlenmiş bağlantısı en sonda korunur; orijinal dosyalar silinmez. AJAN 00/02'nin ayrı çalışma alanlarını devralmaz. İlk yardımcı araştırmalardaki ortak birincil cihaz referansları yalnızca tarihsel bağlam olarak belirtilir.
 
 ## Okuma kılavuzu
@@ -466,7 +466,7 @@ Bu eşleştirme taslakların karşılandığı anlamına gelmez. Tüm 14 taslak 
 | A01-GAP-02 | Gerçek yazıcı uyumluluğu | UNVERIFIED | Yetkili model/firmware/provider gözlemi ve bağımsız inceleme |
 | A01-GAP-03 | ESP32 hedef kanıtı | PARTIAL | AJAN 02 izole build kanıtı mevcut; tam ürün link/runtime ve kaynak ölçümü açık |
 | A01-GAP-04 | Fiziksel güvenlik | OPEN-P0 | Mevcut THM-OPEN-001–005 dağıtım kapıları; fiziksel kanıt ve inceleme |
-| A01-GAP-05 | Prusa 0.8.2 sürüm kökeni | UNRESOLVED | Sürüm ref/dağıtım kanıtı; A01-PRU-04'e bağlı |
+| A01-GAP-05 | Prusa 0.8.2 sürüm kökeni | PUBLIC-CHANNEL-CHECK-COMPLETE / PROVENANCE-UNRESOLVED | Three public distribution surfaces corroborate 0.8.1; 0.8.2 artifact provenance remains unverified. |
 | A01-GAP-06 | Strict clean-room ve lisans kabulü | OPEN | THM-OPEN-010; mevcut proje kabul süreci |
 
 <a id="a01-gap-01"></a>
@@ -481,7 +481,7 @@ Bambu X1C yetkili LAN; Klipper yapılandırılmış nesneler; Snapmaker Original
 
 #### A01-GAP-03 — ESP32
 
-AJAN 02 R006 çapraz nesne ve R018 SDK MQTT bileşen derlemesi kısmi kanıt. R019/R020 libc deneyleri önceki kayıtlarda başarısız; R021 ve daha sonraki çalışmaların güncel sonucu burada bağımsız olarak doğrulanmamıştır. Yetkili kaynak: [AJAN 02 HANDOFF](../agent02/HANDOFF.md). Tam link/runtime veya fiziksel onay iddiası yok.
+Agent 02 R006 and R018 remain valid isolated target evidence. R019/R020 failures remain historical records, but the corrected R021 experiment completed successfully (run 51486524137, head `a2ec882a6baf489d139be006972425d6f730da93`, completion 2026-12-24T01:55:33Z; run metadata independently checked). [R022 report](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/libc-r022.md), blob `e285faf6c55f0a8da5d75513eb535efde8a26441`, documents explicit archive ET_REL results: Picolibc TEXT/DATA/BSS 378/0/4 B vs Newlib 813/0/0 B; unresolved Newlib `__getreent` and no executable mean these are not final application footprint or runtime measurements. [R026 report](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/components-r026.md), blob `e1c1ffec8a88313e04963d7ea6a7957f552ad4ec`, records successful isolated cJSON 1.7.19~2, WebSocket 1.9.0 and mDNS 1.16.0 builds under IDF 6.1.1/Picolibc/GNU C++23. Agent 02 retains ownership of those experiments; this is a status cross-reference, not additional Agent 01 tests. Full SDK application link, runtime, measured resource use and physical validation remain open; status PARTIAL.
 
 #### A01-GAP-04 — Fiziksel güvenlik
 
@@ -489,7 +489,28 @@ PCB/çıktı davranışı, heater/fan koruması, NTC kalibrasyonu, bağımsız f
 
 #### A01-GAP-05 ve 06 — Sürüm kökeni ve clean-room kabulü
 
-Prusa sürüm kanıtı §7 A01-PRU-04 ile; lisans ve bağımsızlık kabulü THM-OPEN-010 ile izlenir. Üretici kaynak kodu, UI, firmware, katsayı veya kalibrasyon tablosu kopyalanmadı; yeni dağıtım yapılmadı.
+**A01-GAP-05 — Distribution provenance follow-up (2026-12-24; static metadata, no artifact execution).** This follow-up complements the existing Prusa stage 08 ancestry record and does not reconstruct the missing stage 02.
+
+| Distribution surface | Observed result |
+|---|---|
+| [Official GitHub releases API](https://api.github.com/repos/prusa3d/Prusa-Link/releases?per_page=100) | Seven release records returned; newest published stable release is 0.8.1 (2024-07-02T06:47:26Z); no 0.8.2 record in this response. |
+| [Official Raspberry Pi Imager catalog](https://prusa3d.github.io/Prusa-Link/prusalink.json) | Both single- and multi-instance image URLs reference 0.8.1, dated 2024-06-28; both compressed download lengths match GitHub asset metadata. |
+| [Official Python package listing](https://pypi.org/project/prusalink/) | Latest listed version 0.8.1, published 2024-06-28; two release files, no provenance attestation displayed. |
+| [Official repository branches API](https://api.github.com/repos/prusa3d/Prusa-Link/branches?per_page=100) | 22 branches returned; master matches previously pinned `f9c30a56109688ed5669c430b9dd2a595d57adf9`. No branch named 0.8.2 in the response. Tags API request not accepted by connector; no independent claim of exhaustive tag inventory. |
+| [Issue 1032](https://github.com/prusa3d/Prusa-Link/issues/1032) | Existing field-report evidence refers to a support-channel 0.8.2 prerelease; this is not public distribution or artifact identity evidence. |
+
+Artifact metadata, not independently calculated hashes:
+
+| Asset | GitHub ID | Compressed bytes | Extracted bytes | Catalog SHA-256 of extracted image |
+|---|---:|---:|---:|---|
+| prusalink-0.8.1.img.xz | 176501769 | 785930128 | 3448222208 | `cb1ce29d3f9c0363512a699fc414087419b187f917186a91d15fdd9a2720517d` |
+| prusalink-multi-instance-0.8.1.img.xz | 176504450 | 789348620 | 3452211712 | `085d5e5f4f57e3878cf6b1b67ab34a782c195243e88169044cae481a8d8db621` |
+
+GitHub asset digest fields were null; the catalog hashes are for the extracted images, not the compressed downloads. PyPI reports SHA-256 `7c27f097df2463cbd22f9a425686c9305061dc7b59f4f00e9f75596b223e32d9` for the 0.8.1 sdist and `49db6774bafbbaf159b56583903256813a15fb080a3c52e591e7faa5bc420659` for the wheel. None of these four payloads was downloaded or executed. Dates describe different publication channels and do not establish a source-to-binary mapping.
+
+**Disposition:** public-channel check complete (three corroborating distribution surfaces; two of two image download-size matches); 0.8.2 provenance remains unresolved. Do not repeat broad searches unless new distribution evidence appears. Do not infer absence of a private prerelease, installed version, or inclusion of the two post-0.8.1 merges. Treat 0.8.2 as an unverified raw version label until an authorized artifact and build identity can be reviewed. No new test count or compatibility certification.
+
+**A01-GAP-06:** Strict clean-room and license acceptance remains governed by THM-OPEN-010. No vendor implementation, UI, firmware, coefficients or calibration table transferred; no deployment.
 
 ### 9.3 Değişiklik kaydı
 
@@ -497,6 +518,7 @@ Prusa sürüm kanıtı §7 A01-PRU-04 ile; lisans ve bağımsızlık kabulü THM
 |---|---|---|
 | 01 | 36 araştırma raporu ve 84 makine-okunabilir kayıt birleştirildi | 120/120 arşiv kimliği, mükerrer arşiv yolu yok |
 | 02 | Sistematik kayıt kimliği, kanıt sınıfı, ortak ilke ve kaynak eşleştirmesi; açık işlerin ayrı durumları; desteklenmeyen model alias'larının kaldırılması | 31 teknik kayıt grubu, 10 ortak ilke, 6 açık iş kimliği, 120 arşiv yolu korunur; yeni deney yok |
+| 03 | Targeted public distribution metadata cross-check; Agent 02 R022/R026 evidence status refresh | Existing A01-GAP-03/05 records updated, no new finding IDs or tests; 120 historical archive entries retained; no P0 closure. |
 
 <a id="a01-section-10"></a>
 
