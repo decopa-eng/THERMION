@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/esp_system/port/soc/esp32c3/reset_reason.c",
+      "blob_sha": "a2a024c8e05604f0ad50a672c22d546912c8e84b"
+    },
+    {
+      "path": "components/esp_system/panic.c",
+      "blob_sha": "92bbd6cfdc9450ae9140d054577815923420d363"
+    },
+    {
+      "path": "components/esp_system/port/panic_handler.c",
+      "blob_sha": "ee28045bbf555d6fe909b88ed6a8c24775433d23"
+    },
+    {
+      "path": "components/esp_system/Kconfig",
+      "blob_sha": "0804d0d6923a5a03640077d55881996dd93e2a67"
+    },
+    {
+      "path": "components/esp_system/esp_system.c",
+      "blob_sha": "b57a2631be78023b09c1eb22b2aa61e33b0103b0"
+    },
+    {
+      "path": "components/esp_system/int_wdt.c",
+      "blob_sha": "96154553a376b64cdb008b7bd8c80be1326e7cd2"
+    },
+    {
+      "path": "components/espcoredump/Kconfig",
+      "blob_sha": "c9770a308bdf50eaf9fab0991c0c0645cb7774a8"
+    },
+    {
+      "path": "components/espcoredump/src/core_dump_common.c",
+      "blob_sha": "3267a277eac710ebafadd7eaaf81f99834317bc3"
+    },
+    {
+      "path": "components/espcoredump/src/core_dump_flash.c",
+      "blob_sha": "eff2abd616d7b5a40226dfe39ab50ed2d4921f1f"
+    },
+    {
+      "path": "components/espcoredump/src/core_dump_uart.c",
+      "blob_sha": "4a481e5ec70990f0122d103ff4b6220914026b26"
+    },
+    {
+      "path": "components/espcoredump/src/core_dump_elf.c",
+      "blob_sha": "98544ea2b437b90bf3b5a4a1408d9ba0bb25da74"
+    },
+    {
+      "path": "components/espcoredump/src/port/riscv/core_dump_port.c",
+      "blob_sha": "704fe4c6e462fc08de25aab66862bc2541ee8d35"
+    },
+    {
+      "path": "docs/en/api-guides/core_dump.rst",
+      "blob_sha": "d53ad69f3fcb633223b80d38273e20664129d7a0"
+    },
+    {
+      "path": "docs/en/api-guides/fatal-errors.rst",
+      "blob_sha": "2b9a3aec6c064415fe52b5cbcdb3aedc06a54f27"
+    },
+    {
+      "path": "docs/en/api-reference/system/misc_system_api.rst",
+      "blob_sha": "b599559ebefae6d60ee0529404495ac5586bdd75"
+    }
+  ],
+  "reset_reason_mapping": {
+    "power_on": "ESP_RST_POWERON",
+    "core_mwdt0": "ESP_RST_TASK_WDT",
+    "core_mwdt1": "ESP_RST_INT_WDT",
+    "core_deep_sleep": "ESP_RST_DEEPSLEEP",
+    "system_brown_out": "ESP_RST_BROWNOUT",
+    "usb_uart_or_jtag": "ESP_RST_USB",
+    "multiple_rtc_or_timg_watchdogs": "ESP_RST_WDT",
+    "cpu_software_reset": "ESP_RST_SW unless validated rtc hint overrides with panic/brownout/task_wdt/int_wdt",
+    "hint_storage": "RTC_RESET_CAUSE_REG redundant halfword encoding + marker bit",
+    "hint_lifecycle": "consumed and cleared in reset-reason constructor"
+  },
+  "defaults": {
+    "panic_policy": "print registers/backtrace and reboot",
+    "panic_handler_iram": false,
+    "brownout_detector_documented_default": true,
+    "coredump_destination": "NONE",
+    "coredump_format_when_enabled": "ELF",
+    "coredump_checksum_when_enabled": "SHA256",
+    "coredump_max_tasks": 64,
+    "capture_dram": false,
+    "coredump_check_boot_flash_default": true,
+    "coredump_flash_no_overwrite": false,
+    "coredump_logs": true,
+    "panic_rtc_wdt_timeout_ms": 10000
+  },
+  "coredump": {
+    "flash_partition_type": "data",
+    "flash_partition_subtype": "coredump",
+    "encryption_required_flag_when_flash_encryption": true,
+    "encrypted_partition_host_direct_decode_supported": false,
+    "esp_side_read_decrypt_export": true,
+    "approximate_partition_min_formula": "20 + max_tasks * (12 + TCB_size + max_task_stack_size), plus complete data, padding and checksum",
+    "capture_dram_additional_partition_recommended_bytes": 131072,
+    "dump_stack_default_bytes_no_psram": 0,
+    "dedicated_dump_stack_recommended_bytes": [
+      1300,
+      1800
+    ],
+    "dedicated_dump_stack_flash_external_task_default_bytes": 1792,
+    "verbose_dump_logging_stack_extra_bytes": 100,
+    "disable_coredump_logs_internal_ram_savings_approx_bytes": 5120,
+    "uart_base64_expansion_example": {
+      "binary_bytes": 65536,
+      "base64_bytes_approx": 87040,
+      "baud": 115200,
+      "time_seconds_more_than": 6
+    },
+    "stack_sanity_checks": true,
+    "invalid_stack_fallback": "synthetic fake RISC-V stack frame"
+  },
+  "panic": {
+    "action_options": [
+      "PRINT_REBOOT",
+      "PRINT_HALT",
+      "SILENT_REBOOT",
+      "GDBSTUB"
+    ],
+    "jtag_debugger_can_halt_instead_of_normal_path": true,
+    "default_cache_off_strategy": "re-enable flash cache before flash-resident panic handler/core dump",
+    "iram_option_cost": "uses scarce internal SRAM/IRAM",
+    "rtc_wdt_reconfigured_for_dump": true,
+    "timer_group_wdts_disabled_during_panic": true
+  },
+  "restart": {
+    "shutdown_handlers": "called in reverse registration order by esp_restart",
+    "scheduler": "suspended or preemption disabled before no-OS restart",
+    "shutdown_handlers_guaranteed_on_brownout_or_hardware_reset": false
+  },
+  "constraints": [
+    "No generated THERMION sdkconfig inspected.",
+    "No real coredump partition or custom partition CSV validated.",
+    "No panic, brownout, WDT or cache-off failure injected on C3 hardware.",
+    "No reset-to-application or dump write/read timing measured.",
+    "No power-stage GPIO/reset bias measurement performed.",
+    "Raw full-RAM coredumps may contain secrets and must never be published to public GitHub."
+  ],
+  "unresolved": [
+    "Actual firmware panic policy and JTAG detect configuration",
+    "Actual CONFIG_ESP_PANIC_HANDLER_IRAM and IRAM availability/map",
+    "Actual brownout threshold selection and rail transient profile",
+    "Actual core dump destination, task count, reserved stack and partition geometry",
+    "Flash-encryption state and coredump partition encrypted flag",
+    "Post-reset output GPIO levels and external inhibit behavior",
+    "Fault-record persistence policy and sequence/CRC design",
+    "Measured coredump size/latency/RTC WDT margin"
+  ]
+}
