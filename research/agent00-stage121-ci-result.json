@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "stage": 121,
+  "agent": "00",
+  "run_id": 51587899156,
+  "job_id": 159445741856,
+  "checker_commit": "9f3a062cd9815b3f7e7e6e2292b525ff4dfb97bc",
+  "conclusion": "success",
+  "checks": {
+    "nvs_source_contract_and_recovery": "29/29",
+    "conditional_one_chunk_page_entry_placement": "53/53",
+    "conditional_fragmentation_metadata": "8/8"
+  },
+  "sdk_tag": "v5.3.3",
+  "sdk_commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+  "scope": "Pinned source checks and conditional arithmetic only; actual OTA helper-to-NVS API and exact length unresolved."
+}

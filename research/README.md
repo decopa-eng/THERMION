@@ -183,3 +183,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 120 — v5.3.3 NVS PageManager recovery](ota-nvs-page-manager-recovery.md): sequence-ordered duplicate resolution, legacy blob fallback and interrupted page compaction recovery; source-only, CI pending.
 - [Stage 120 CI receipt](agent00-stage120-ci-result.json): 24/24 pinned v5.3.3 NVS source-contract and recovery groups; no physical power-cut execution.
 - [Stage 121 — Conditional OTA NVS entry budget](ota-nvs-2288-entry-budget.md): conditional 2,288-byte BLOB entry geometry, partition API write shape and fragmentation arithmetic; actual backend/length binding unresolved.
+- [Stage 121 CI receipt](agent00-stage121-ci-result.json): 29/29 source/recovery, 53/53 one-chunk placement and 8/8 fragmentation checks; conditional payload/API assumptions remain.

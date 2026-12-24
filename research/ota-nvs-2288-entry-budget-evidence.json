@@ -397,5 +397,14 @@
       "total_entries": 81
     }
   ],
-  "scope": "Arithmetic and source-call shape for a hypothetical one-chunk payload in an otherwise empty page. Excludes page activation/header writes, old-value coexistence, page reclaim, flash encryption implementation, lower-level flash program/erase amplification, and unresolved target API/length mapping."
+  "scope": "Arithmetic and source-call shape for a hypothetical one-chunk payload in an otherwise empty page. Excludes page activation/header writes, old-value coexistence, page reclaim, flash encryption implementation, lower-level flash program/erase amplification, and unresolved target API/length mapping.",
+  "ci": {
+    "run_id": 51587899156,
+    "job_id": 159445741856,
+    "commit": "9f3a062cd9815b3f7e7e6e2292b525ff4dfb97bc",
+    "source_contract_groups": "29/29",
+    "one_chunk_layouts": "53/53",
+    "fragmentation_cases": "8/8",
+    "conclusion": "success"
+  }
 }

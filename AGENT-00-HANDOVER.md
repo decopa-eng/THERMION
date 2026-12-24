@@ -474,3 +474,5 @@ v5.3.3 PageManager source explicitly documents power loss after new item write b
 ## Stage 121 — Ajan 00
 
 Conditional one-chunk geometry for a hypothetical 2,288-byte NVS BLOB: 72 payload entries plus BLOB_DATA header and BLOB_INDEX = 74 entries; 52 remain in an empty page. Single-page source-call shape: four partition payload writes / 2,368 B plus 8–9 4-byte raw entry-state writes; total 12–13 abstraction calls / 2,400–2,404 B. These values are strictly conditional on the opaque OTA helper passing exact length 2,288 into NVS; mapping remains unresolved. Includes 53 start-slot and 8 fragmentation model checks. CI pending. See research/ota-nvs-2288-entry-budget.md. No physical flash or P0 closure.
+
+Stage 121 CI closure: [run 51587899156](https://github.com/decopa-eng/THERMION/actions/runs/51587899156), job 159445741856, checker commit 9f3a062cd9815b3f7e7e6e2292b525ff4dfb97bc SUCCESS: 29/29 source/recovery groups, 53/53 conditional one-chunk placement cases and 8/8 fragmentation metadata cases. See research/agent00-stage121-ci-result.json. All entry/write totals remain conditional on an unproven exact 2,288-byte NVS payload mapping.
