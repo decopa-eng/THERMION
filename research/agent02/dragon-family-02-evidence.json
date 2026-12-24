@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "THM-A02-R008",
+  "baseline": "d31b2695060256b777a2f3a0c20b70f351d68a94",
+  "core": {
+    "v0352": "13fb3dba9f9f2ee8edf97e9d92dbafd3b9ee447b",
+    "v0360_tag_object": "dd8282205077013c7c25c7284b974396c27d1a4c",
+    "v0360_commit": "309a2451f53c5f7aa67bda18274625847352b3cc",
+    "mid": "4b24f79e9da316813a1da54388ea16170c2de68b",
+    "head": "cc66dfaccc3b62a1ab08ab130a49c5a3b249cdee",
+    "ahead": 35,
+    "behind": 0,
+    "components": [
+      {
+        "name": "dc_bambu",
+        "tree_0352": "cc8cf646423f5f6ccfa40360e3945e91dab12f3e",
+        "tree_0360": "4f51bdb0eae30c725eff63214c0d8e53ab4bcf69",
+        "tree_dec11": "06601870f85cd2fb7836bd2e8d9ba22d8cebfd0a",
+        "tree_dec23": "b787b98d5cf26a487d11d1b9d12830a823f8118d",
+        "selected_1122": "b787b98d5cf26a487d11d1b9d12830a823f8118d",
+        "changed_since_0360": true
+      },
+      {
+        "name": "dc_breath_link",
+        "tree_0352": "28d998484b6f729b05263ad39533e7a2e2b8c926",
+        "tree_0360": "28d998484b6f729b05263ad39533e7a2e2b8c926",
+        "tree_dec11": "28d998484b6f729b05263ad39533e7a2e2b8c926",
+        "tree_dec23": "28d998484b6f729b05263ad39533e7a2e2b8c926",
+        "selected_1122": null,
+        "changed_since_0360": false
+      },
+      {
+        "name": "dc_evlog",
+        "tree_0352": "a6bb2233ab2b608e7f9f4c0131dd8a847c024b8d",
+        "tree_0360": "f6761e871d29ca6de6aa7eac7a127f2eda77378d",
+        "tree_dec11": "f6761e871d29ca6de6aa7eac7a127f2eda77378d",
+        "tree_dec23": "2b386146e93ef20f4e8018e3ab8e157fbb9851bf",
+        "selected_1122": "f6761e871d29ca6de6aa7eac7a127f2eda77378d",
+        "changed_since_0360": true
+      },
+      {
+        "name": "dc_lighting",
+        "tree_0352": "ab75ed2a2fd7062650f272c108d2012908ea2805",
+        "tree_0360": "deae45be63338408e1153e60ec3040aceb11dd90",
+        "tree_dec11": "deae45be63338408e1153e60ec3040aceb11dd90",
+        "tree_dec23": "deae45be63338408e1153e60ec3040aceb11dd90",
+        "selected_1122": null,
+        "changed_since_0360": false
+      },
+      {
+        "name": "dc_moonraker",
+        "tree_0352": "e7400134183912004dddc2bdb6a6bd17ebef0f9b",
+        "tree_0360": "9f3ab8a5be5fbedda079bebf0238d4b59ceae040",
+        "tree_dec11": "9f3ab8a5be5fbedda079bebf0238d4b59ceae040",
+        "tree_dec23": "9f3ab8a5be5fbedda079bebf0238d4b59ceae040",
+        "selected_1122": "9f3ab8a5be5fbedda079bebf0238d4b59ceae040",
+        "changed_since_0360": false
+      },
+      {
+        "name": "dc_mqtt",
+        "tree_0352": "6149cf4f9fe927f037be7d8b884fe08658e2ccc6",
+        "tree_0360": "89ef633a87b63b454bef220a74d3e57b258fe210",
+        "tree_dec11": "89ef633a87b63b454bef220a74d3e57b258fe210",
+        "tree_dec23": "89ef633a87b63b454bef220a74d3e57b258fe210",
+        "selected_1122": "89ef633a87b63b454bef220a74d3e57b258fe210",
+        "changed_since_0360": false
+      },
+      {
+        "name": "dc_peer",
+        "tree_0352": "5464dc788cb4930a1a399969dd60deed2fc6814d",
+        "tree_0360": "5464dc788cb4930a1a399969dd60deed2fc6814d",
+        "tree_dec11": "5464dc788cb4930a1a399969dd60deed2fc6814d",
+        "tree_dec23": "5464dc788cb4930a1a399969dd60deed2fc6814d",
+        "selected_1122": "5464dc788cb4930a1a399969dd60deed2fc6814d",
+        "changed_since_0360": false
+      },
+      {
+        "name": "dc_pid",
+        "tree_0352": "98881fed5c2ab3b62ea8e7e6b6cf77e955340768",
+        "tree_0360": "98881fed5c2ab3b62ea8e7e6b6cf77e955340768",
+        "tree_dec11": "98881fed5c2ab3b62ea8e7e6b6cf77e955340768",
+        "tree_dec23": "98881fed5c2ab3b62ea8e7e6b6cf77e955340768",
+        "selected_1122": "98881fed5c2ab3b62ea8e7e6b6cf77e955340768",
+        "changed_since_0360": false
+      },
+      {
+        "name": "dc_portal",
+        "tree_0352": "161137885f373db1daa9260396c3cd7bd2e77f75",
+        "tree_0360": "eda0524f952a68b66c4439e7db058b87d2f022ae",
+        "tree_dec11": "eda0524f952a68b66c4439e7db058b87d2f022ae",
+        "tree_dec23": "eda0524f952a68b66c4439e7db058b87d2f022ae",
+        "selected_1122": "eda0524f952a68b66c4439e7db058b87d2f022ae",
+        "changed_since_0360": false
+      },
+      {
+        "name": "dc_prusa",
+        "tree_0352": "cd365b228b2a13a262da931e788b3d2144962f2b",
+        "tree_0360": "c1ec42ba4e0244db4c3f06e924fe3b8e8b92f282",
+        "tree_dec11": "c1ec42ba4e0244db4c3f06e924fe3b8e8b92f282",
+        "tree_dec23": "c1ec42ba4e0244db4c3f06e924fe3b8e8b92f282",
+        "selected_1122": "c1ec42ba4e0244db4c3f06e924fe3b8e8b92f282",
+        "changed_since_0360": false
+      },
+      {
+        "name": "dc_registry",
+        "tree_0352": "529c36c897ba16ee5f69cb11348c6fe7357c815e",
+        "tree_0360": "529c36c897ba16ee5f69cb11348c6fe7357c815e",
+        "tree_dec11": "529c36c897ba16ee5f69cb11348c6fe7357c815e",
+        "tree_dec23": "529c36c897ba16ee5f69cb11348c6fe7357c815e",
+        "selected_1122": null,
+        "changed_since_0360": false
+      },
+      {
+        "name": "dc_source",
+        "tree_0352": "d85bf1283d76d6ac3ae105a776d2964e2414e486",
+        "tree_0360": "c3dcba8a7676cfa2bdd7b0bd5f05502d80476aa0",
+        "tree_dec11": "c3dcba8a7676cfa2bdd7b0bd5f05502d80476aa0",
+        "tree_dec23": "c3dcba8a7676cfa2bdd7b0bd5f05502d80476aa0",
+        "selected_1122": "c3dcba8a7676cfa2bdd7b0bd5f05502d80476aa0",
+        "changed_since_0360": false
+      },
+      {
+        "name": "dc_ui",
+        "tree_0352": "cb9b52e395d374a6164ae4ce245841d62a3aa9b4",
+        "tree_0360": "7aa3ead693d7bcc11a9ffbe2998ba6e443dc0bbd",
+        "tree_dec11": "190b0cb716fbb9417b60ef43b0e0942f712d0904",
+        "tree_dec23": "73c3b1c95bf4ed5452109552f38108acf1e6b121",
+        "selected_1122": "73c3b1c95bf4ed5452109552f38108acf1e6b121",
+        "changed_since_0360": true
+      },
+      {
+        "name": "dc_wifi",
+        "tree_0352": "bcae4efc8d5df3d475eec92a7f8acc60081b6e04",
+        "tree_0360": "17f372057c3310d34a6d6b967c97e22f27b3fc99",
+        "tree_dec11": "17f372057c3310d34a6d6b967c97e22f27b3fc99",
+        "tree_dec23": "17f372057c3310d34a6d6b967c97e22f27b3fc99",
+        "selected_1122": "17f372057c3310d34a6d6b967c97e22f27b3fc99",
+        "changed_since_0360": false
+      }
+    ],
+    "changed_since_0360": [
+      "dc_bambu",
+      "dc_evlog",
+      "dc_ui"
+    ],
+    "selected_1122_head_tree_matches": 10,
+    "selected_1122_older_tree": [
+      "dc_evlog"
+    ],
+    "ci": {
+      "run": 51383870359,
+      "jobs": [
+        {
+          "id": 158760421950,
+          "name": "esp-idf-build",
+          "result": "success"
+        },
+        {
+          "id": 158760422552,
+          "name": "test",
+          "result": "success"
+        }
+      ]
+    }
+  },
+  "breath": {
+    "main": "274acfdf8c6f62ed824bed2ef599a38176dcf3dc",
+    "releases": [
+      {
+        "version": "v1.1.19",
+        "commit": "f311a22c39a3e3aef92d10f0f6c3f2d5d63e02b9",
+        "manifest_blob": "7eafc277c475c4785a4bc71b47d51e6e64d54e3f",
+        "pins": "11 v0.35.2",
+        "run": 35872979136,
+        "log": "HTTP 410",
+        "size": null,
+        "delta_previous": null,
+        "app_partition": null,
+        "free_bytes": null,
+        "used_percent": null
+      },
+      {
+        "version": "v1.1.20",
+        "commit": "40f2d9f8cda35ade95b8fa81d8aeac7eb2a3b7f2",
+        "manifest_blob": "e012c6bbca3d9b407fc056a85ed86b164e244138",
+        "pins": "11 v0.36.0",
+        "run": 41102629152,
+        "job": 124222927166,
+        "size": 1168768,
+        "delta_previous": null,
+        "app_partition": 1966080,
+        "free_bytes": 797312,
+        "used_percent": 59.446614583333336
+      },
+      {
+        "version": "v1.1.21",
+        "commit": "1a3dd048d76492f5db6d35525b307b228f0a0471",
+        "manifest_blob": "4727e8f798c8ab674d82d5bf6acaaaebaa853782",
+        "pins": "9 v0.36.0; Bambu/UI 4b24f79e9da316813a1da54388ea16170c2de68b",
+        "run": 48799156731,
+        "job": 150032205731,
+        "size": 1170512,
+        "delta_previous": 1744,
+        "app_partition": 1966080,
+        "free_bytes": 795568,
+        "used_percent": 59.535319010416664
+      },
+      {
+        "version": "v1.1.22",
+        "commit": "a5d9414a3cbf49f934ad9ec0305f592f07643291",
+        "manifest_blob": "28eeedc00d4cf80e35dfd84d078ab56cbc9c44ce",
+        "pins": "9 v0.36.0; Bambu/UI cc66dfaccc3b62a1ab08ab130a49c5a3b249cdee",
+        "run": 51387252589,
+        "job": 158772224047,
+        "size": 1181056,
+        "delta_previous": 10544,
+        "app_partition": 1966080,
+        "free_bytes": 785024,
+        "used_percent": 60.071614583333336
+      }
+    ],
+    "release_1120_later_publish_failures": [
+      44444354533,
+      44434248858,
+      44412229854
+    ],
+    "release_1122_log_idf": "5.3.5",
+    "release_1122_log_other_deps": [
+      "esp_websocket_client 1.9.0",
+      "mdns 1.16.1"
+    ]
+  },
+  "scope": "source metadata and upstream CI logs; no upstream code/patch/binary imported, no independent firmware build or runtime test; 10/11 selected subtree identities match head, not 10/11 behavioral compatibility proof"
+}
