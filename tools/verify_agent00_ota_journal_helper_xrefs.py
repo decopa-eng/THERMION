@@ -44,10 +44,10 @@ def main():
             i+=width
     assert len(refs)==25,len(refs)
     assert 0x4200fed8 in refs and 0x4200ff60 in refs
-    def key_addr(lui_at,addi_at):
+    def key_addr(lui_at,addi_at,reg=10):
         lui=u32(lui_at);addi=u32(addi_at)
-        assert lui&127==0x37 and (lui>>7&31)==10
-        assert addi&127==0x13 and (addi>>7&31)==10 and (addi>>15&31)==10
+        assert lui&127==0x37 and (lui>>7&31)==reg
+        assert addi&127==0x13 and (addi>>7&31)==reg and (addi>>15&31)==reg
         return ((lui&0xfffff000)+signed(addi>>20,12))&0xffffffff
     for label,la,aa,expected in (
         ("ota_journal_v2",0x4200fec8,0x4200fed4,0x3c0f48ec),
@@ -60,7 +60,7 @@ def main():
     assert raw(0x3c0f402c,8)==bytes((97,112,112,95,110,118,115,0))
     assert jal_target(0x42011b36)==0x4204bdfa
     # Legacy journal lookup precedes the versioned v2 journal read.
-    assert key_addr(0x42011b3e,0x42011b42)==0x3c0f4f30
+    assert key_addr(0x42011b3e,0x42011b42,11)==0x3c0f4f30
     assert raw(0x3c0f4f30,12)==bytes((111,116,97,95,106,111,117,114,110,97,108,0))
     assert jal_target(0x42011b46)==0x4204be0c
     # Both versioned OTA keys use the same read helper.
