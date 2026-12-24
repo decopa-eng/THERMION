@@ -1,5 +1,8 @@
 # THERMION — Agent 98 R009 | Instruction-aware indirect-transfer screening
 
+> **Evidence correction (R020, 2026-12-24):** The historical local-execution claim, first-attempt narrative and local archive/network-access account lacked verified execution evidence when reported. The exact published assembly and scanner have now actually been rerun in the local Clang 17 environment. Both object SHA256 values, lengths, relocation counts, RELAX counts and local-jump encodings match; 30 fixture classifications and three decoder rejections passed. [Verified rerun receipt](R009-clang-verification.json) is authoritative for the new local execution. The earlier historical account remains for audit, not as proof of past execution. The separate R011 official GCC run is unaffected. Its results are recorded in R011; the old status line below is historical.
+
+
 **Date:** 2026-12-24  
 **Baseline:** [7653082a98c2da5548f10a094ee6c57f245bfd77](https://github.com/decopa-eng/THERMION/tree/7653082a98c2da5548f10a094ee6c57f245bfd77)  
 **Status:** REAL RV32IMC OBJECT FIXTURES / 30 CLASSIFICATIONS PASS / OFFICIAL COMPILER RERUN BLOCKED
