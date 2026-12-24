@@ -44,6 +44,9 @@ def main():
     def lui(addr,rd,upper):
         x=w(addr)
         return (x&127)==0x37 and ((x>>7)&31)==rd and (x&0xfffff000)==upper
+    def sltiu(addr,rd,rs,imm):
+        x=w(addr)
+        return (x&127)==0x13 and ((x>>7)&31)==rd and ((x>>15)&31)==rs and ((x>>12)&7)==3 and sx(x>>20,12)==imm
     def sb(addr,src,base,imm):
         x=w(addr); z=sx(((x>>25)<<5)|((x>>7)&31),12)
         return (x&127)==0x23 and ((x>>12)&7)==0 and ((x>>20)&31)==src and ((x>>15)&31)==base and z==imm
@@ -84,11 +87,10 @@ def main():
 
     # Caller propagates the computed byte-like value in x9 into a0.
     assert c_li(0x42007628,9,0)
-    assert addi(0x42007652,9,10,-1) and addi(0x42007656,9,9,1)
+    assert addi(0x42007652,9,10,-1) and sltiu(0x42007656,9,9,1) # x9 = (helper_return == 1)
     x=h(0x42007680)
     assert (x&3)==2 and ((x>>13)&7)==4 and ((x>>12)&1)==0 and ((x>>7)&31)==10 and ((x>>2)&31)==9
     assert jal_target(0x42007682)==0x42011a6e
-    assert (h(0x42011a7a)&0xF07F)==0x8002 # compressed mv x19,x10 (decoded below exact)
     # Caller argument is copied to x19 then stored to previous_result_puback.
     x=h(0x42011a7a)
     assert (x&3)==2 and ((x>>13)&7)==4 and ((x>>12)&1)==0 and ((x>>7)&31)==19 and ((x>>2)&31)==10
