@@ -196,3 +196,5 @@ Stage 66 CI follow-up: free standard runner run 51510910522, job 159191846236, v
 
 ## Stage 67 — Ajan 00
 04.x 11 selected NVS keys, 1021 B sum of requested record payloads, 11 worker mask checks and 19 direct request-setter transfers. Distinct synchronous Wi-Fi-type path; local non-atomic-looking load/OR/store is not reproduced race. No credential values examined. Actual Flash use, durable writes, caller serialization and P0 OPEN. Free CI verifier added; result separate. No implementation or deployment.
+
+Stage 67 CI follow-up: free standard runner run 51511740680, job 159194534712, verified commit 9ce6e6ac06585db6d6ab7501e94c8460da82ced5, completed success. 18 new counted checks/groups and prior regressions PASS (4240 counted checks/cases/groups, not independent hardware tests). Initial branch update failed; reread current head and non-force retry succeeded. Next: compare legacy NVS metadata and migration boundaries, prioritize nonduplicative research and consolidated evidence. Actual persistence, concurrency, physical P0 OPEN.
