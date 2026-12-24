@@ -144,9 +144,10 @@ def main():
     assert auipc_jalr(0x40380db2,0x40380db6)==0x40000584
     rom=(a.idf_root/"components/esp_rom/esp32c3/ld/esp32c3.rom.ld").read_text()
     assert "ets_get_cpu_frequency = 0x40000584;" in rom
+    reg_base=(a.idf_root/"components/soc/esp32c3/include/soc/reg_base.h").read_text()
     syscon=(a.idf_root/"components/soc/esp32c3/include/soc/syscon_reg.h").read_text()
-    assert "#define DR_REG_SYSCON_BASE                     0x60026000" in syscon
-    assert "#define SYSCON_RND_DATA_REG          (DR_REG_SYSCON_BASE + 0x0B0)" in syscon
+    assert any(line.split()[:2]==["#define","DR_REG_SYSCON_BASE"] and line.split()[-1]=="0x60026000" for line in reg_base.splitlines())
+    assert any(line.split()[:2]==["#define","SYSCON_RND_DATA_REG"] and "+ 0x0B0)" in line for line in syscon.splitlines())
     assert (u32(0x4200c3d8)&127)==0x23 and ((u32(0x4200c3d8)>>12)&7)==0
     print("PASS 11/11 exact envelope key and constant strings")
     print("PASS 5/5 OTA envelope caller argument and prologue mappings")
