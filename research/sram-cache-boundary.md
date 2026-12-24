@@ -42,3 +42,5 @@ Stage 28 previously identified a conditional output-update call from the 04.x IR
 Next independent research: trace startup region subtraction, actual registered heap topology and deferred reclaim; assess cache-off closure without physical heater operation; measure CPU and cache costs only on an independently qualified test target. GNU C++23 / ESP-IDF 6.1.1 unchanged.
 
 **Stage 45 follow-up:** [THM-RES-053–056](startup-heap-reclaim.md) identifies the additional runtime ROM reservation, selected heap registration and deferred startup-stack registration before app_main. Static descriptor arithmetic is not actual free heap.
+
+**Stage 91 follow-up:** [Six-image static SRAM budget](static-sram-budget-cross-version.md) resolves five legacy reservation tables and reconciles file-backed/BSS/extra spans. No runtime heap measurement.

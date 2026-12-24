@@ -40,6 +40,8 @@ on:
       - 'tools/verify_agent00_restart_output.py'
       - 'tools/verify_agent00_mqtt_tls.py'
       - 'tools/verify_agent00_ble_parser.py'
+      - 'tools/verify_agent00_sram_budget.py'
+      - 'research/static-sram-budget-cross-version-evidence.json'
       - 'research/ble-parser-admission-evidence.json'
       - 'research/mqtt-tls-verification-evidence.json'
       - 'research/restart-output-admission-evidence.json'
@@ -145,3 +147,4 @@ jobs:
           python3 tools/verify_agent00_restart_output.py "$root"
           python3 tools/verify_agent00_mqtt_tls.py "$root"
           python3 tools/verify_agent00_ble_parser.py "$root"
+          python3 tools/verify_agent00_sram_budget.py "$root"

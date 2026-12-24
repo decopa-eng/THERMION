@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "stage": 91,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Primary aligned reservation table scan, selected count and copy pointer materialization anchors, cross-linked file-backed segments and startup BSS ranges. Host-only interval arithmetic.",
+  "sdk": {
+    "ref": "v5.1.4",
+    "path": "components/heap/port/memory_layout_utils.c",
+    "blob": "b9c6def99e0706698136e7efa6465266dc1a262b",
+    "lines": "33-80"
+  },
+  "images": [
+    {
+      "version": "1.0.1",
+      "table": "0x3c110d18",
+      "table_end": "0x3c110d38",
+      "ranges": [
+        [
+          "0x50001fe8",
+          "0x50002000"
+        ],
+        [
+          "0x50000000",
+          "0x50000014"
+        ],
+        [
+          "0x3fc80000",
+          "0x3fc8da00"
+        ],
+        [
+          "0x3fc8da00",
+          "0x3fc969d0"
+        ]
+      ],
+      "count_start": [
+        "0x420020c8",
+        "0x420020cc"
+      ],
+      "count_end": [
+        "0x420020c0",
+        "0x420020c4"
+      ],
+      "copy_start": [
+        "0x4200210c",
+        "0x42002110"
+      ],
+      "copy_call": "0x4200211a",
+      "file_iram": 55688,
+      "file_dram": 11172,
+      "bss": 25632,
+      "static_sram_reserved": 92624,
+      "file_plus_bss": 92492,
+      "extra_reserved": 132,
+      "tail_after_bss": 0,
+      "sram_remainder_before_rom": 300592,
+      "rtc_remainder_before_runtime": 8148
+    },
+    {
+      "version": "1.0.2",
+      "table": "0x3c110ba0",
+      "table_end": "0x3c110bc0",
+      "ranges": [
+        [
+          "0x50001fe8",
+          "0x50002000"
+        ],
+        [
+          "0x50000000",
+          "0x50000014"
+        ],
+        [
+          "0x3fc80000",
+          "0x3fc8da00"
+        ],
+        [
+          "0x3fc8da00",
+          "0x3fc969e0"
+        ]
+      ],
+      "count_start": [
+        "0x420020c8",
+        "0x420020cc"
+      ],
+      "count_end": [
+        "0x420020c0",
+        "0x420020c4"
+      ],
+      "copy_start": [
+        "0x4200210c",
+        "0x42002110"
+      ],
+      "copy_call": "0x4200211a",
+      "file_iram": 55688,
+      "file_dram": 11172,
+      "bss": 25648,
+      "static_sram_reserved": 92640,
+      "file_plus_bss": 92508,
+      "extra_reserved": 132,
+      "tail_after_bss": 0,
+      "sram_remainder_before_rom": 300576,
+      "rtc_remainder_before_runtime": 8148
+    },
+    {
+      "version": "1.0.3",
+      "table": "0x3c13a0a4",
+      "table_end": "0x3c13a0c4",
+      "ranges": [
+        [
+          "0x50001fe8",
+          "0x50002000"
+        ],
+        [
+          "0x50000000",
+          "0x50000014"
+        ],
+        [
+          "0x3fc80000",
+          "0x3fc8da00"
+        ],
+        [
+          "0x3fc8da00",
+          "0x3fc9bf70"
+        ]
+      ],
+      "count_start": [
+        "0x420020c8",
+        "0x420020cc"
+      ],
+      "count_end": [
+        "0x420020c0",
+        "0x420020c4"
+      ],
+      "copy_start": [
+        "0x4200210c",
+        "0x42002110"
+      ],
+      "copy_call": "0x4200211a",
+      "file_iram": 55756,
+      "file_dram": 11180,
+      "bss": 47552,
+      "static_sram_reserved": 114544,
+      "file_plus_bss": 114488,
+      "extra_reserved": 56,
+      "tail_after_bss": 0,
+      "sram_remainder_before_rom": 278672,
+      "rtc_remainder_before_runtime": 8148
+    },
+    {
+      "version": "1.0.4",
+      "table": "0x3c13f764",
+      "table_end": "0x3c13f784",
+      "ranges": [
+        [
+          "0x50001fe8",
+          "0x50002000"
+        ],
+        [
+          "0x50000000",
+          "0x50000014"
+        ],
+        [
+          "0x3fc80000",
+          "0x3fc8da00"
+        ],
+        [
+          "0x3fc8da00",
+          "0x3fc9cd70"
+        ]
+      ],
+      "count_start": [
+        "0x420020c8",
+        "0x420020cc"
+      ],
+      "count_end": [
+        "0x420020c0",
+        "0x420020c4"
+      ],
+      "copy_start": [
+        "0x4200210c",
+        "0x42002110"
+      ],
+      "copy_call": "0x4200211a",
+      "file_iram": 55756,
+      "file_dram": 11204,
+      "bss": 51104,
+      "static_sram_reserved": 118128,
+      "file_plus_bss": 118064,
+      "extra_reserved": 64,
+      "tail_after_bss": 0,
+      "sram_remainder_before_rom": 275088,
+      "rtc_remainder_before_runtime": 8148
+    },
+    {
+      "version": "1.0.5",
+      "table": "0x3c115dac",
+      "table_end": "0x3c115dcc",
+      "ranges": [
+        [
+          "0x50001fe8",
+          "0x50002000"
+        ],
+        [
+          "0x50000000",
+          "0x50000014"
+        ],
+        [
+          "0x3fc80000",
+          "0x3fc8da00"
+        ],
+        [
+          "0x3fc8da00",
+          "0x3fc9ce30"
+        ]
+      ],
+      "count_start": [
+        "0x420020c8",
+        "0x420020cc"
+      ],
+      "count_end": [
+        "0x420020c0",
+        "0x420020c4"
+      ],
+      "copy_start": [
+        "0x4200210c",
+        "0x42002110"
+      ],
+      "copy_call": "0x4200211a",
+      "file_iram": 55756,
+      "file_dram": 11204,
+      "bss": 51288,
+      "static_sram_reserved": 118320,
+      "file_plus_bss": 118248,
+      "extra_reserved": 72,
+      "tail_after_bss": 8,
+      "sram_remainder_before_rom": 274896,
+      "rtc_remainder_before_runtime": 8148
+    },
+    {
+      "version": "04.00.00.02",
+      "table": "0x3c1209e4",
+      "table_end": "0x3c120a04",
+      "ranges": [
+        [
+          "0x50001fe8",
+          "0x50002000"
+        ],
+        [
+          "0x50000000",
+          "0x50000004"
+        ],
+        [
+          "0x3fc80000",
+          "0x3fc90200"
+        ],
+        [
+          "0x3fc90200",
+          "0x3fc9fbd0"
+        ]
+      ],
+      "count_start": [
+        "0x42001d62",
+        "0x42001d66"
+      ],
+      "count_end": [
+        "0x42001d5e",
+        "0x42001d6a"
+      ],
+      "copy_start": [
+        "0x42001dca",
+        "0x42001df0"
+      ],
+      "copy_call": "0x42001e0e",
+      "file_iram": 65756,
+      "file_dram": 14016,
+      "bss": 49936,
+      "static_sram_reserved": 130000,
+      "file_plus_bss": 129708,
+      "extra_reserved": 292,
+      "tail_after_bss": 0,
+      "sram_remainder_before_rom": 263216,
+      "rtc_remainder_before_runtime": 8164
+    }
+  ],
+  "limits": [
+    "Static reserved interval arithmetic only, not measured free heap, minimum heap or allocatable block.",
+    "Runtime ROM reservation and heap metadata excluded; no coexistence or stack residency inferred.",
+    "1.0.5 eight-byte tail reservation purpose unresolved.",
+    "No independent firmware build, physical execution or P0 closure."
+  ]
+}

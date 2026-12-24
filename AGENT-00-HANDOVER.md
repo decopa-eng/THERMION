@@ -311,3 +311,6 @@ Stage 89 CI follow-up: free standard runner run 51553884084, job 159332240435, v
 04.x BLE application receiver repeats operation-state predicate before parsing and after typed command-field lookup. Selected public cJSON parse/options, object/string type checks, case-sensitive lookup and rejected-object deletion structurally resolved. No authentication, atomic admission, whole-input validation or actual leak proof. Host checker added; CI separate. No credentials, network or physical P0 closure.
 
 Stage 90 CI follow-up: free standard runner run 51555525772, job 159337699698, verified commit 764d8d4a91fd44afb4b9eb946445b76f9e9716ed, completed success. 6 new static groups and prior regressions PASS (6869 counted groups/cases; 454 static, 6409 synthetic/abstract, 6 arithmetic). Next prioritize distinct remaining application gaps or consolidation; no proprietary authentication emulation or repeated parser scans. All physical P0 OPEN.
+
+## Stage 91 — Ajan 00
+Five legacy reservation tables and count/copy references resolved; six-image SRAM reservations 92624/92640/114544/118128/118320/130000 B; 1.0.5 tail 8 B beyond selected BSS. 04.x vs1.0.4 static +11872 B despite file -114496 B. Pre-ROM remainder only, no runtime free heap or measured gains. Host checker added; CI separate. Physical P0 OPEN.

@@ -147,3 +147,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 88 — Restart and output admission](restart-output-admission.md), [evidence](restart-output-admission-evidence.json): restart coordination getter, selected status outcomes and additional GPIO intent.
 - [Stage 89 — MQTT TLS verification](mqtt-tls-verification.md), [evidence](mqtt-tls-verification-evidence.json): selected verification fields, public SDK callback contract and independent acceptance boundary.
 - [Stage 90 — BLE parser admission](ble-parser-admission.md), [evidence](ble-parser-admission-evidence.json): selected repeated operation-state checks, typed lookup and rejection ownership.
+- [Stage 91 — Six-image static SRAM budget](static-sram-budget-cross-version.md), [evidence](static-sram-budget-cross-version-evidence.json): selected legacy reservation tables, BSS and comparable static baseline.
