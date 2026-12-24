@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R018 evidence maintenance",
+  "historicalReceiptBlob": "15387385e9e2e086575d47d03c4aee46d116e7b9",
+  "sourceBlob": "c5ea74c8b259f88a8eae09f9754160d65048a76e",
+  "sourceSHA256": "09c0cb41a690524a2d8c3ea6424ec246a7d1dff62595dd1ed4806811c83e098d",
+  "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+  "args": [
+    "--target=riscv32-unknown-elf",
+    "-march=rv32imc",
+    "-mabi=ilp32",
+    "-std=gnu++23",
+    "-Os",
+    "-ffreestanding",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-c"
+  ],
+  "execution": "Actual container execution; git hash-object, sha256sum, clang++, readelf, llvm-objdump; command exit 0; two compilations, no link or execution.",
+  "profiles": [
+    {
+      "name": "default",
+      "bytes": 2920,
+      "sha256": "4e434235b7c0965ead85fdd7f32396aef033d54fc1430a12d6bff97f0cc780c6",
+      "researchCodeBytes": 190,
+      "relocations": 43,
+      "guardBytes": 8,
+      "undefined": [
+        "__udivdi3",
+        "__cxa_guard_acquire",
+        "seed",
+        "__cxa_guard_release",
+        "__atomic_fetch_add_4",
+        "__atomic_fetch_add_8"
+      ],
+      "functions": {
+        "direct": 6,
+        "wide_div": 18,
+        "dynamic_local": 68,
+        "constant_local": 4,
+        "atomic32": 22,
+        "atomic64": 24,
+        "indirect": 6,
+        "instance": 10,
+        "lookup": 18,
+        "tls": 14
+      }
+    },
+    {
+      "name": "no_guard",
+      "extra": "-fno-threadsafe-statics",
+      "bytes": 2792,
+      "sha256": "ed7453b21af17745ab626210d97b1144945130e880cd75596878da608c920254",
+      "researchCodeBytes": 178,
+      "relocations": 38,
+      "guardBytes": 1,
+      "undefined": [
+        "__udivdi3",
+        "seed",
+        "__atomic_fetch_add_4",
+        "__atomic_fetch_add_8"
+      ],
+      "functions": {
+        "direct": 6,
+        "wide_div": 18,
+        "dynamic_local": 56,
+        "constant_local": 4,
+        "atomic32": 22,
+        "atomic64": 24,
+        "indirect": 6,
+        "instance": 10,
+        "lookup": 18,
+        "tls": 14
+      }
+    }
+  ],
+  "observedBoth": {
+    "vtableBytes": 12,
+    "tableBytes": 32,
+    "threadLocalBytes": 4,
+    "atomicWarnings": [
+      "4 bytes exceeds max lock-free size 0",
+      "8 bytes exceeds max lock-free size 0"
+    ]
+  },
+  "observedDefault": {
+    "elfClass": "ELF32",
+    "type": "REL",
+    "machine": "RISC-V",
+    "flags": "0x1 RVC soft-float ABI",
+    "directDivisionInstruction": "divu",
+    "virtualDispatch": [
+      "lw a1, 0x0(a0)",
+      "lw a5, 0x0(a1)",
+      "jr a5"
+    ],
+    "tlsRelocationTypes": [
+      "R_RISCV_TPREL_HI20",
+      "R_RISCV_TPREL_ADD",
+      "R_RISCV_TPREL_LO12_I"
+    ]
+  },
+  "comparison": {
+    "sourceBlobMatches": true,
+    "sourceSHA256Matches": true,
+    "objectHashesMatch": 2,
+    "functionSizesMatch": 20,
+    "profilesMatch": true
+  },
+  "disposition": "Historical claimed local execution lacked verified execution provenance at reporting time. Actual rerun now corroborates both artifact identities and numerical profiles; this does not retrospectively establish historical execution. R011 official GCC evidence is separate and its numerical comparisons with the Clang profiles remain supported by the new rerun."
+}
