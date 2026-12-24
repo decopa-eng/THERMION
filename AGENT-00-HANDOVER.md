@@ -342,3 +342,8 @@ Stage 96 CI follow-up: run 51569547153, job 159384557467, verified commit 96e8ad
 
 ## Stage 97 — Ajan 00
 Pinned target SDK source contracts: both RISC-V kernel variants use byte stack units and 16-byte alignment; public frame 148 B/160 B rounded; conditional TLS and configuration allowance arithmetic. 8 source groups, 512 abstract alignment and 16 allowance combinations PASS connector-side; independent runner pending. No target build, measured stack, savings or P0 closure. See research/task-stack-target-contract.md. Prioritize independent target measurement and consolidation rather than repeat scans.
+
+Stage 97 CI follow-up: run 51570228640, job 159386853538, commit 685a36bd2b884b8eec98030127ec310c2b42cbbf success. 7473 cumulative groups/cases (506 OEM static, 8 public source, 6953 synthetic/abstract, 6 arithmetic). See research/agent00-stage97-ci-result.json.
+
+## Stage 98 — Ajan 00
+Integrated six-image Flash/SRAM baseline, conditional MQTT/TLS ownership ledger, Wi-Fi/outbox accounting and CPU workload boundaries. Existing evidence reconciled, no new OEM binary anchors or measured savings. See research/primary-resource-ledger.md and evidence JSON. Prioritize independent target build/measurements and distinct gaps; all physical P0 remain open.

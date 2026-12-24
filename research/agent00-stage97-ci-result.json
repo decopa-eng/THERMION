@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "agent": "00",
+  "stage": 97,
+  "verified_commit": "685a36bd2b884b8eec98030127ec310c2b42cbbf",
+  "run_id": 51570228640,
+  "job_id": 159386853538,
+  "conclusion": "success",
+  "source_contract": {
+    "passed": 8,
+    "total": 8
+  },
+  "alignment": {
+    "passed": 512,
+    "total": 512
+  },
+  "allowance": {
+    "passed": 16,
+    "total": 16
+  },
+  "cumulative": {
+    "oem_static": 506,
+    "public_source": 8,
+    "synthetic_abstract": 6953,
+    "arithmetic": 6,
+    "total": 7473
+  }
+}

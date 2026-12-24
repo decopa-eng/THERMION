@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "stage": 98,
+  "agent": "00",
+  "source_snapshot": "72af97a691ca18fbc646c18f131e753a1383b9ba",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "sources": {
+    "task-resource-inventory-evidence.json": "6b52c1d6ffbfddbafc2a6fdeb35ef3246be98704",
+    "static-sram-budget-cross-version-evidence.json": "c9aa8376ccdc758786b640ffff2a147513ea7fa3",
+    "mqtt-memory-lifecycle-evidence.json": "d4284cc358b48b66c172664a034f961ff9e18b38",
+    "wifi-outbox-resource-evidence.json": "55fc077b714791f98d1203e67e575b8e38d5b6a8",
+    "tls-record-allocation-evidence.json": "3280c52a5611e722e0c782192e50cd67f824f1a6",
+    "esp-timer-dispatch-evidence.json": "05e48dd43cec6ef73dcaf93c028115690bff6310",
+    "adc-filter-workload-evidence.json": "253a518a29716196a0a88ed13c2da647eebd8729"
+  },
+  "images": [
+    {
+      "version": "1.0.1",
+      "file": 1123136,
+      "flash": 1056152,
+      "iram": 55688,
+      "dram": 11172,
+      "bss": 25632,
+      "static": 92624,
+      "pre_rom_remainder": 300592
+    },
+    {
+      "version": "1.0.2",
+      "file": 1122560,
+      "flash": 1055576,
+      "iram": 55688,
+      "dram": 11172,
+      "bss": 25648,
+      "static": 92640,
+      "pre_rom_remainder": 300576
+    },
+    {
+      "version": "1.0.3",
+      "file": 1318176,
+      "flash": 1251120,
+      "iram": 55756,
+      "dram": 11180,
+      "bss": 47552,
+      "static": 114544,
+      "pre_rom_remainder": 278672
+    },
+    {
+      "version": "1.0.4",
+      "file": 1347680,
+      "flash": 1280596,
+      "iram": 55756,
+      "dram": 11204,
+      "bss": 51104,
+      "static": 118128,
+      "pre_rom_remainder": 275088
+    },
+    {
+      "version": "1.0.5",
+      "file": 1176464,
+      "flash": 1109380,
+      "iram": 55756,
+      "dram": 11204,
+      "bss": 51288,
+      "static": 118320,
+      "pre_rom_remainder": 274896
+    },
+    {
+      "version": "04.00.00.02",
+      "file": 1233184,
+      "flash": 1153300,
+      "iram": 65756,
+      "dram": 14016,
+      "bss": 49936,
+      "static": 130000,
+      "pre_rom_remainder": 263216
+    }
+  ],
+  "clients": [
+    {
+      "role": "Bambu-associated",
+      "stack": 3072,
+      "tcb": 336,
+      "buffers": 4608,
+      "objects": 432,
+      "record": 21146,
+      "handshake": 964,
+      "selected_sum": 29594
+    },
+    {
+      "role": "cloud-associated",
+      "stack": 4096,
+      "tcb": 336,
+      "buffers": 4096,
+      "objects": 432,
+      "record": 21146,
+      "handshake": 964,
+      "selected_sum": 30106
+    }
+  ],
+  "conditional_two_client_subtotal": 59700,
+  "conditional_two_client_handshake_subtotal": 61628,
+  "wifi_static_buffer_count": 26,
+  "wifi_illustrative_decimal_bytes": 41600,
+  "selected_timer_rates": [
+    {
+      "name": "ota_guard",
+      "period_us": 1000000,
+      "nominal_hz": 1
+    },
+    {
+      "name": "button_irq",
+      "period_us": 1000,
+      "nominal_hz": 1000
+    },
+    {
+      "name": "mdns_timer",
+      "period_us": 100000,
+      "nominal_hz": 10
+    },
+    {
+      "name": "phy-track-pll-timer",
+      "period_us": 1000000,
+      "nominal_hz": 1
+    }
+  ],
+  "selected_timer_nominal_rate_sum": 1012,
+  "outbox_metadata_examples": [
+    {
+      "messages": 1,
+      "payload": 8192,
+      "metadata": 40,
+      "subtotal": 8232
+    },
+    {
+      "messages": 8,
+      "payload": 8192,
+      "metadata": 320,
+      "subtotal": 8512
+    },
+    {
+      "messages": 32,
+      "payload": 8192,
+      "metadata": 1280,
+      "subtotal": 9472
+    },
+    {
+      "messages": 64,
+      "payload": 8192,
+      "metadata": 2560,
+      "subtotal": 10752
+    }
+  ],
+  "scope": "Derived reconciliation of existing evidence; not new OEM instruction observations, simultaneous residency, runtime measurements or savings."
+}
