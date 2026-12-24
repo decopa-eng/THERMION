@@ -263,3 +263,6 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 136 — Two-byte PUBACK guard and re-arm lifecycle](puback-guard-rearm-lifecycle.md): proves the separate `0x3fc9de20` inhibit byte has one read/two writes; reservation failure sets it, successful NVS reservation clears it, and OTA re-arm requires it to be zero before setting `previous_result_puback`.
 - [Stage 136 structured evidence](puback-guard-rearm-lifecycle-evidence.json): exact executable reference inventory and state-transition cut-points.
 - [Stage 136 CI receipt](agent00-stage136-ci-result.json): all six grouped static check families passed on run 51627298191; live broker/PUBACK validation remains open.
+- [Stage 137 — PUBACK setter caller and OTA guard timer](puback-setter-ota-guard-timer.md): traces the setter's direct caller and Boolean normalization, then identifies `ota_guard` as a one-second periodic ESP timer through its IRAM control/data flow.
+- [Stage 137 structured evidence](puback-setter-ota-guard-timer-evidence.json): exact caller, timer structure fields, callback accesses and source-equivalent periodic-start path.
+- [Stage 137 CI receipt](agent00-stage137-ci-result.json): all ten grouped checks passed on run 51632029303; no live timer/PUBACK/device witness.
