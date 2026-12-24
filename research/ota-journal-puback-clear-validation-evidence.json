@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "stage": 138,
+  "agent": "00",
+  "status": "STATIC_JOURNAL_VALIDATION_TO_PUBACK_CLEAR_LINK",
+  "firmware": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "path": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+    "version": "04.00.00.02",
+    "sha256": "a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207"
+  },
+  "sdk": {
+    "repository": "espressif/esp-idf",
+    "commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+    "header": "components/nvs_flash/include/nvs.h",
+    "error_constants": {
+      "ESP_ERR_NVS_BASE": "0x1100",
+      "ESP_ERR_NVS_NOT_FOUND": "0x1102"
+    }
+  },
+  "setter_context": {
+    "entry": "0x42011a6e",
+    "incoming_bool_register": "x19",
+    "journal_scan_entry": "0x42011b26",
+    "skip_when_bool_zero": "0x42011c96",
+    "namespace": "app_nvs",
+    "legacy_key_erase": "0x42011b46",
+    "v2_journal_read": "0x42011b6e",
+    "reader": "0x4200fe34"
+  },
+  "journal_table": {
+    "base": "0x3fc98a60",
+    "base_setup": "0x42011b78",
+    "end_pointer": "0x42011b9a",
+    "span_bytes": 2272,
+    "record_count": 4,
+    "stride_bytes": 568,
+    "state_load": "0x42011baa",
+    "state_offset": 564,
+    "state_zero_skip": {
+      "pc": "0x42011bae",
+      "target": "0x42011bd0"
+    },
+    "state_gt_7_fallthrough_clear": {
+      "branch_pc": "0x42011bb2",
+      "branch_target": "0x42011e98",
+      "comparison": "bgeu 7,state; state > 7 falls through to invalid label"
+    },
+    "invalid_label": "0x42011bb6",
+    "per_record_flag_clear": {
+      "pc": "0x42011bba",
+      "address": "0x3fc9de2e",
+      "instruction": "sb x0,-466(x9)"
+    },
+    "original_boolean_marker": {
+      "pc": "0x42011bc6",
+      "instruction": "c.mv x22,x19"
+    },
+    "invalid_state_count_increment": {
+      "pc": "0x42011bce",
+      "counter": "x20"
+    },
+    "stride_increment": {
+      "pc": "0x42011bd0",
+      "bytes": 568
+    },
+    "loop_branch": {
+      "pc": "0x42011bd4",
+      "target": "0x42011baa"
+    },
+    "aggregate_count_clear": {
+      "pc": "0x42011be2",
+      "address": "0x3fc9de2e",
+      "condition": "x20 > 1"
+    }
+  },
+  "bounded_record_validation": {
+    "branch_entry": "0x42011e98",
+    "record_byte_565": {
+      "load": "0x42011e98",
+      "branch": "0x42011e9c",
+      "limit": 100,
+      "invalid_target": "0x42011bb6",
+      "predicate": "byte > 100"
+    },
+    "nul_spans": [
+      {
+        "buffer_offset": 8,
+        "length": 129,
+        "call": [
+          "0x42011eaa",
+          "0x42011eae"
+        ],
+        "zero_result_branch": "0x42011eb2"
+      },
+      {
+        "buffer_offset": 137,
+        "length": 12,
+        "call": [
+          "0x42011ec0",
+          "0x42011ec4"
+        ],
+        "zero_result_branch": "0x42011ec8"
+      },
+      {
+        "buffer_offset": 149,
+        "length": 64,
+        "call": [
+          "0x42011ed8",
+          "0x42011edc"
+        ],
+        "zero_result_branch": "0x42011ee0"
+      },
+      {
+        "buffer_offset": 229,
+        "length": 256,
+        "call": [
+          "0x42011eee",
+          "0x42011ef2"
+        ],
+        "zero_result_branch": "0x42011ef6"
+      }
+    ],
+    "identity_check": {
+      "skipped_state": 7,
+      "field_offset": 213,
+      "length": 13,
+      "string_address": "0x3c0f4f3c",
+      "string": "PANDA-BREATH",
+      "call": [
+        "0x42011f0c",
+        "0x42011f10"
+      ],
+      "failure_branch": "0x42011f14",
+      "invalid_target": "0x42011bb6"
+    },
+    "special_state_7": {
+      "call": "0x42011f5e",
+      "target": "0x4201324c",
+      "zero_result_jump": "0x42011f64",
+      "invalid_target": "0x42011bb6",
+      "nonzero_result_target": "0x42011efe"
+    },
+    "other_validation": "nonzero word pairs at record offsets 520/524 and 528/532 plus record sequence range check; field semantics not assigned here"
+  },
+  "sequence_bootstrap": {
+    "prior_flag_read": "0x42011bee",
+    "flag_nonzero_branch": {
+      "pc": "0x42011bf6",
+      "target": "0x42011c0c"
+    },
+    "zero_flag_buffer_init": {
+      "call": [
+        "0x42011c04",
+        "0x42011c08"
+      ],
+      "buffer": "0x3fc98a60",
+      "fill": 0,
+      "size": 2288,
+      "classification": "zero-initialization helper; no flash erase claimed"
+    },
+    "key": "ota_status_seq",
+    "key_address": "0x3c0f48fc",
+    "key_materialization": [
+      "0x42011c0c",
+      "0x42011c18"
+    ],
+    "reader_call": "0x42011c20",
+    "reader_target": "0x4200fe34",
+    "blob_size": 8,
+    "success_branch": {
+      "pc": "0x42011c24",
+      "target": "0x42011c40"
+    },
+    "nvs_not_found": {
+      "value": "0x1102",
+      "materialization": [
+        "0x42011c26",
+        "0x42011c28"
+      ],
+      "idf_source": "components/nvs_flash/include/nvs.h",
+      "compare_branch": {
+        "pc": "0x42011c2c",
+        "target": "0x42011c34",
+        "meaning": "other error"
+      },
+      "invalid_record_marker_branch": {
+        "pc": "0x42011c30",
+        "target": "0x42011c40",
+        "meaning": "if x22==0, tolerate key-not-found"
+      },
+      "clear_on_non_not_found_or_invalid_marker": {
+        "pc": "0x42011c38",
+        "address": "0x3fc9de2e"
+      },
+      "marker_source": "x22 initialized 0; set to original x19 after record invalid-label path"
+    },
+    "sequence_range_validation": {
+      "high_word_ceiling": "0x00200000",
+      "ceiling_load": "0x42011c4e",
+      "high_word_branch": {
+        "pc": "0x42011c52",
+        "target": "0x42011c62",
+        "condition": "high >= 0x00200000"
+      },
+      "terminal_high_word": "0x001fffff",
+      "terminal_low_word_check": [
+        "0x42011c56",
+        "0x42011c58",
+        "0x42011c5c",
+        "0x42011c5e"
+      ],
+      "clear_on_invalid_range": {
+        "pc": "0x42011c66",
+        "address": "0x3fc9de2e"
+      },
+      "mirror_copies": [
+        {
+          "pc": "0x42011c76",
+          "offset": -560
+        },
+        {
+          "pc": "0x42011c7a",
+          "offset": -556
+        },
+        {
+          "pc": "0x42011c82",
+          "offset": -552
+        },
+        {
+          "pc": "0x42011c86",
+          "offset": -548
+        }
+      ]
+    }
+  },
+  "clear_sites_added": [
+    "0x42011bba",
+    "0x42011be2",
+    "0x42011c38",
+    "0x42011c66"
+  ],
+  "limits": [
+    "No broker PUBACK witness or live device execution.",
+    "The exact business meaning of every journal record field remains bounded.",
+    "NVS_NOT_FOUND exception is source-matched to upstream 5.3.3; vendor 5.3.3-dirty equivalence not proven.",
+    "No physical flash erase/durability/power-cut claim; 2288-byte zero initialization is RAM buffer behavior."
+  ]
+}
