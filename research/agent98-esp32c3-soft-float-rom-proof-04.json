@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": {
+    "soc": "ESP32-C3",
+    "idf": "v6.1.1",
+    "isa": "RV32IMC",
+    "misa": {
+      "F": 0,
+      "D": 0,
+      "M": 1,
+      "I": 1,
+      "C": 1
+    }
+  },
+  "source_files": [
+    {
+      "path": "components/esp_rom/esp32c3/esp_rom_caps.h",
+      "ref": "v6.1.1",
+      "blob_sha": "578e0aac53c82f7f5de92f4030462c835b2db7d4",
+      "facts": {
+        "ESP_ROM_HAS_SW_FLOAT": 1,
+        "ESP_ROM_HAS_RVFPLIB": false
+      }
+    },
+    {
+      "path": "components/esp_rom/esp32c3/Kconfig.soc_caps.in",
+      "ref": "v6.1.1",
+      "blob_sha": "be2fb4402c62653f5e1405bb8d3da8cd53a9aec9",
+      "facts": {
+        "ESP_ROM_HAS_SW_FLOAT": true,
+        "ESP_ROM_HAS_RVFPLIB": false
+      }
+    },
+    {
+      "path": "components/esp_rom/esp32c3/ld/esp32c3.rom.libgcc.ld",
+      "ref": "v6.1.1",
+      "blob_sha": "bda6a38058041402db60f96cb3047e0f005b6c29"
+    }
+  ],
+  "rom_symbols": [
+    {
+      "address": "0x40000770",
+      "symbol": "__addsf3",
+      "operation": "single-precision addition",
+      "stage54_callsite_confirmed": true
+    },
+    {
+      "address": "0x400007bc",
+      "symbol": "__divsf3",
+      "operation": "single-precision division",
+      "stage54_callsite_confirmed": true
+    },
+    {
+      "address": "0x40000824",
+      "symbol": "__gtsf2",
+      "operation": "single-precision greater-than comparison",
+      "stage54_callsite_confirmed": true
+    },
+    {
+      "address": "0x40000854",
+      "symbol": "__mulsf3",
+      "operation": "single-precision multiplication",
+      "stage54_callsite_confirmed": false
+    },
+    {
+      "address": "0x40000898",
+      "symbol": "__subsf3",
+      "operation": "single-precision subtraction",
+      "stage54_callsite_confirmed": false
+    },
+    {
+      "address": "0x400007e4",
+      "symbol": "__fixsfsi",
+      "operation": "float-to-signed-integer conversion",
+      "stage54_callsite_confirmed": false
+    },
+    {
+      "address": "0x40000800",
+      "symbol": "__floatsisf",
+      "operation": "signed-integer-to-float conversion",
+      "stage54_callsite_confirmed": false
+    }
+  ],
+  "stage54_reconciliation": {
+    "known_helper_targets": [
+      "0x40000770",
+      "0x400007bc",
+      "0x40000824"
+    ],
+    "derived_upper_float_helper_calls_per_sample": 23,
+    "derived_upper_float_helper_calls_per_ten_samples": 230,
+    "post_loop_float_to_integer_conversions": 2,
+    "timing_measured": false
+  },
+  "kconfig": {
+    "option": "CONFIG_COMPILER_FLOAT_LIB_FROM_RVFPLIB",
+    "depends_on": "ESP_ROM_HAS_RVFPLIB",
+    "c3_selectable": false,
+    "default_logic": "RVfplib only when ESP_ROM_HAS_RVFPLIB; otherwise GCC libgcc"
+  },
+  "rvfplib_semantics": {
+    "ieee754_exceptions": [
+      "no floating exception flags",
+      "no signaling NaN support; generated NaNs are quiet",
+      "only RNE rounding mode"
+    ],
+    "c3_decision": "Do not force through unsupported C3 Kconfig dependency or manually bypass it.",
+    "upstream_repository": "https://github.com/pulp-platform/RVfplib",
+    "license_metadata": "GPL-3.0",
+    "copied_into_thermion": false
+  },
+  "limitations": [
+    "ROM symbol mapping does not measure cycle cost.",
+    "Only three Stage 54 helper call targets are directly confirmed by existing structured evidence.",
+    "No callsite claim is made for the additional symbol candidates.",
+    "No THERMION target build or physical measurement was performed.",
+    "No clean-room attestation or P0 closure."
+  ]
+}
