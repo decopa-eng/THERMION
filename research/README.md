@@ -84,3 +84,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 34 — Wi-Fi and MQTT outbox resources](wifi-outbox-resource.md), [evidence](wifi-outbox-resource-evidence.json): six-image initial Wi-Fi buffer configuration, illustrative resource estimate, per-item outbox allocation and expiry.
 - [AJAN 01 — cross-ecosystem traceability 01](agent01/traceability-01.md), [evidence ledger](agent01/traceability-01-evidence.json).
 - [Stage 35 — lwIP core thread and mailbox resources](lwip-mailbox-resource.md), [evidence](lwip-mailbox-resource-evidence.json): six-image TCPIP parameters, 04.x queue allocation/error cleanup, thread wrapper linkage and TLS evidence limits.
+- [AJAN 01 — Moonraker contract cross-check](agent01/moonraker-contract-01.md), [evidence](agent01/moonraker-contract-01-evidence.json).

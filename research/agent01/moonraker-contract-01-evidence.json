@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "Public Moonraker documentation and selected subscription-path comparison; no vendor code transfer, network/device operation, or physical validation.",
+  "sources": [
+    {
+      "repo": "Arksine/moonraker",
+      "ref": "50a2441acf641cc61191a1d91d19be3cce4c7e34",
+      "path": "docs/external_api/printer.md",
+      "blob": "0c5c24f1c43707746ccc431d3ac2e0aa0eb4dac4",
+      "lines": "309-365",
+      "observation": "Query eventtime is defined in the Klippy monotonic domain. Subscription requires a persistent WebSocket or Unix socket; new request replaces existing subscription; empty objects cancels it. The current reference explicitly marks HTTP subscription unavailable."
+    },
+    {
+      "repo": "Arksine/moonraker",
+      "ref": "50a2441acf641cc61191a1d91d19be3cce4c7e34",
+      "path": "docs/external_api/jsonrpc_notifications.md",
+      "blob": "9fa1dccfb19a85d6fba38ddb15b7af1d5fbcaa93",
+      "lines": "60-153",
+      "observation": "Notification carries changed fields and remote send timestamp; distinct ready, shutdown and disconnected lifecycle notifications. Not an individual physical measurement timestamp."
+    },
+    {
+      "repo": "Arksine/moonraker",
+      "ref": "50a2441acf641cc61191a1d91d19be3cce4c7e34",
+      "path": "docs/external_api/server.md",
+      "blob": "9f671398546c5125085954585b602ecdb1e4d4f1",
+      "lines": "53-88",
+      "observation": "Klippy connectivity, state, loaded components, failed components and Moonraker API version are separate metadata. API version example is not the installed printer version."
+    },
+    {
+      "repo": "Arksine/moonraker",
+      "ref": "50a2441acf641cc61191a1d91d19be3cce4c7e34",
+      "path": "docs/api_changes.md",
+      "blob": "ac68f99ceccb28705cdfe9e7deccaa1c869767d9",
+      "lines": "211-220,398-409",
+      "observation": "Historical change log includes HTTP-associated subscription connection ID and diff introduction. Historical notes are not the current API contract; current reference excludes HTTP subscription."
+    },
+    {
+      "repo": "Arksine/moonraker",
+      "ref": "50a2441acf641cc61191a1d91d19be3cce4c7e34",
+      "path": "moonraker/components/klippy_connection.py",
+      "blob": "0ff5c489c672a3ee1c047e866823896d4375d188",
+      "lines": "620-701",
+      "observation": "Selected subscription path aggregates per-client subscription fields, obtains a new upstream result, then prunes the response for the caller. Cache exclusions are removed from cache without removing them from the returned fresh result. An absent field remains absent."
+    },
+    {
+      "repo": "Snapmaker/u1-moonraker",
+      "ref": "5c6acec791005d9d845537ae736d7e688fb51224",
+      "path": "docs/api_changes.md",
+      "blob": "29d6a92b7aa7b59cfd62aa97ac416ad40e158353",
+      "lines": "209-218,396-407",
+      "observation": "Historical per-connection replacement/cancellation and diff-baseline documentation closely matches upstream history. This does not establish current fork transport support or runtime parity."
+    },
+    {
+      "repo": "Snapmaker/u1-moonraker",
+      "ref": "5c6acec791005d9d845537ae736d7e688fb51224",
+      "path": "docs/printer_objects.md",
+      "blob": "645594f7a9f9be8246a5c712f91c4a9c727af9b8",
+      "lines": "230-265,301-333",
+      "observation": "Print statistics require configured virtual SD; total duration includes pause while print duration excludes it. Optional temperature sensors/fans are configuration dependent. Fan normalized speed is not RPM. No configured chamber object established from this documentation."
+    },
+    {
+      "repo": "Snapmaker/u1-moonraker",
+      "ref": "5c6acec791005d9d845537ae736d7e688fb51224",
+      "path": "moonraker/components/klippy_connection.py",
+      "blob": "bb970699716679322d3f86930e517bcb8943e233",
+      "lines": "968-1040",
+      "observation": "Unlike selected upstream path, covered subscriptions may return a cached result directly and attach the last global event time. This corroborates earlier stage 03/06 observations, not a newly reproduced fault. Object existence does not establish every requested field's presence or measurement age."
+    }
+  ],
+  "source_identity_verified": 8,
+  "prior_evidence": [
+    "klipper-02.md",
+    "snapmaker-03.md",
+    "snapmaker-06.md",
+    "traceability-01.md"
+  ],
+  "limitations": [
+    "Both trees previously inventoried; no additional inventory count claimed.",
+    "Historical change logs do not establish current supported methods; no live compatibility test.",
+    "Selected path comparison corroborates prior cache observation rather than adding a duplicate runtime defect.",
+    "No new synthetic tests; latest verified CI 868/868 retained. Prusa stage 02 write gap unchanged.",
+    "No production implementation or requirement changes; all target and physical validation remain open."
+  ]
+}
