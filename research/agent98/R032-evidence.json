@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "stage": "R032",
+  "date": "2026-12-24",
+  "baseline": "b78a533ea27ce752116854e900b1d74bf73f727c",
+  "priorProjectSources": [
+    {
+      "path": "research/adc-calibration-arithmetic.md",
+      "blob": "4de720e874d6a7344e456310f0b2d9fbea246d7e"
+    },
+    {
+      "path": "research/agent98/R019-time-domain-boundaries.md",
+      "blob": "b3d0e70c1955c170f167866ee166ff6302048a57"
+    },
+    {
+      "path": "research/agent98/R021-sdk-result.md",
+      "blob": "cc494d791f4e1d2d25caf5e08dd7b3a0eb18d29a"
+    },
+    {
+      "path": "research/agent98/R015-measured-helper-costs.md",
+      "blob": "c37d724482715970f97285174423207e9316af5c"
+    }
+  ],
+  "publicReferences": [
+    "https://timsong-cpp.github.io/cppwp/std23/conv",
+    "https://gcc.gnu.org/onlinedocs/gcc/Integer-Overflow-Builtins.html",
+    "https://gnu.googlesource.com/gcc/+/refs/tags/releases/gcc-15.2.0/gcc/doc/extend.texi"
+  ],
+  "sourceIdentities": [
+    {
+      "path": "R032-range.cpp",
+      "blob": "332501458b9c8d9d6de05678f716c51b2d563de5",
+      "sha256": "2259b0d8907f37c70877cb3812cb5c774d880c4e48de229716751862a6173a19"
+    },
+    {
+      "path": "R032-host.cpp",
+      "blob": "e7af200fcc6401c502fdaf453185b70c76ee3e04",
+      "sha256": "764968a57b060c03a3154a7029cfb9af0aa55c0c9f066d4f02d2ede2c0add07a"
+    }
+  ],
+  "host": {
+    "architecture": "x86_64 Linux",
+    "compilers": [
+      "GCC 14.2.0 Debian 14.2.0-19",
+      "Clang 17.0.0 10999b6d034fe318f3d56c83bddb6572593a8bb0"
+    ],
+    "commonFlags": [
+      "-std=c++23",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "profiles": [
+      {
+        "compiler": "g++",
+        "mode": "Os",
+        "flags": [
+          "-Os"
+        ],
+        "sha256": "de860edfa148df47ac2e657f3a15850179a79e54dffab5c6e97fc23a3068583d",
+        "exit": 0,
+        "stdout": [
+          "u8 16777216 5592320",
+          "u32 4096 768"
+        ]
+      },
+      {
+        "compiler": "g++",
+        "mode": "ubsan",
+        "flags": [
+          "-O1",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all"
+        ],
+        "sha256": "d3882924cc1b440b0514ae909e76d03f6d522cef5095c40f32a0e896d2b5b192",
+        "exit": 0,
+        "stdout": [
+          "u8 16777216 5592320",
+          "u32 4096 768"
+        ]
+      },
+      {
+        "compiler": "clang++",
+        "mode": "Os",
+        "flags": [
+          "-Os"
+        ],
+        "sha256": "0be12bee2009e00e472118788acd54235ea9502d74faed33c33bcab75358735f",
+        "exit": 0,
+        "stdout": [
+          "u8 16777216 5592320",
+          "u32 4096 768"
+        ]
+      },
+      {
+        "compiler": "clang++",
+        "mode": "ubsan",
+        "flags": [
+          "-O1",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all"
+        ],
+        "sha256": "872592a28c04699b4463767a54c572f4bc7147d90340ad5d438e577510a43851",
+        "exit": 0,
+        "stdout": [
+          "u8 16777216 5592320",
+          "u32 4096 768"
+        ]
+      }
+    ],
+    "u32Values": [
+      0,
+      1,
+      2,
+      127,
+      128,
+      255,
+      256,
+      65535,
+      65536,
+      2147483646,
+      2147483647,
+      2147483648,
+      2147483649,
+      4294967293,
+      4294967294,
+      4294967295
+    ]
+  },
+  "target": {
+    "compiler": "Clang 17.0.0",
+    "flags": [
+      "--target=riscv32-unknown-elf",
+      "-march=rv32imc",
+      "-mabi=ilp32",
+      "-std=gnu++23",
+      "-ffreestanding",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-ffunction-sections",
+      "-fdata-sections"
+    ],
+    "profiles": [
+      {
+        "optimization": "-Os",
+        "sha256": "354d83108cc4a720fdcfa6b94fb7bd86011193617a19c9cfa250677c889fc13d",
+        "header": {
+          "class": "ELF32",
+          "type": "REL",
+          "machine": "RISC-V",
+          "entry": 0,
+          "programHeaders": 0
+        },
+        "undefined": [],
+        "functionSizes": {
+          "narrow8": 16,
+          "promoted8": 12,
+          "wrapped32": 12,
+          "subtract32": 18,
+          "wide32": 18,
+          "builtin32": 18
+        },
+        "instructionEncodings": {
+          "narrow8": [
+            "952e",
+            "0ff57513",
+            "00a63533",
+            "00154513",
+            "8082"
+          ],
+          "promoted8": [
+            "952e",
+            "00a63533",
+            "00154513",
+            "8082"
+          ],
+          "wrapped32": [
+            "952e",
+            "00a63533",
+            "00154513",
+            "8082"
+          ],
+          "subtract32": [
+            "00a636b3",
+            "8e09",
+            "00b63533",
+            "8d55",
+            "00154513",
+            "8082"
+          ],
+          "wide32": [
+            "952e",
+            "00b535b3",
+            "00a63533",
+            "8d4d",
+            "00154513",
+            "8082"
+          ],
+          "builtin32": [
+            "95aa",
+            "00a5b533",
+            "00b635b3",
+            "8d4d",
+            "00154513",
+            "8082"
+          ]
+        }
+      },
+      {
+        "optimization": "-O2",
+        "sha256": "354d83108cc4a720fdcfa6b94fb7bd86011193617a19c9cfa250677c889fc13d",
+        "header": {
+          "class": "ELF32",
+          "type": "REL",
+          "machine": "RISC-V",
+          "entry": 0,
+          "programHeaders": 0
+        },
+        "undefined": [],
+        "functionSizes": {
+          "narrow8": 16,
+          "promoted8": 12,
+          "wrapped32": 12,
+          "subtract32": 18,
+          "wide32": 18,
+          "builtin32": 18
+        },
+        "instructionEncodings": {
+          "narrow8": [
+            "952e",
+            "0ff57513",
+            "00a63533",
+            "00154513",
+            "8082"
+          ],
+          "promoted8": [
+            "952e",
+            "00a63533",
+            "00154513",
+            "8082"
+          ],
+          "wrapped32": [
+            "952e",
+            "00a63533",
+            "00154513",
+            "8082"
+          ],
+          "subtract32": [
+            "00a636b3",
+            "8e09",
+            "00b63533",
+            "8d55",
+            "00154513",
+            "8082"
+          ],
+          "wide32": [
+            "952e",
+            "00b535b3",
+            "00a63533",
+            "8d4d",
+            "00154513",
+            "8082"
+          ],
+          "builtin32": [
+            "95aa",
+            "00a5b533",
+            "00b635b3",
+            "8d4d",
+            "00154513",
+            "8082"
+          ]
+        }
+      }
+    ],
+    "execution": "compile only, readelf, nm and llvm-objdump; no target execution"
+  },
+  "derived": {
+    "hostInputTriplesPerProfile": 16781312,
+    "hostInputTriplesAcrossProfiles": 67125248,
+    "predicateEvaluationsPerProfile": 33570816,
+    "predicateEvaluationsAcrossProfiles": 134283264,
+    "independentCount8": 5592320,
+    "independentCount32": 768,
+    "overflowPairs32": 81,
+    "hostProfiles": 4,
+    "targetObjects": 2,
+    "targetFunctionObservations": 12
+  },
+  "limits": [
+    "8-bit domain exhaustive, 32-bit selected boundary domain only. Repeated profiles are not distinct inputs.",
+    "Defined unsigned wrap/narrowing, not signed overflow execution; no parser, pointer, array access, allocation or device operation.",
+    "UBSan success does not imply mathematical correctness of defined unsigned arithmetic.",
+    "Generic RV32 Clang, not official SDK GCC. No final image, timing or product footprint measurement.",
+    "No product choice or physical gate closure."
+  ]
+}
