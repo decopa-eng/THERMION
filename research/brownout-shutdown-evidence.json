@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned primary BIN reread, bounded RV32IMC operands and branch decoding, direct call target screen, file-backed descriptor/configuration inspection; comparison against public ESP-IDF v5.3.3 source. No target execution.",
+  "sdk": {
+    "ref": "v5.3.3",
+    "startup": "components/esp_system/startup_funcs.c",
+    "brownout": "components/esp_system/port/brownout.c",
+    "hal": "components/hal/brownout_hal.c",
+    "hal_header": "components/hal/include/hal/brownout_hal.h",
+    "ll": "components/hal/esp32c3/include/hal/brownout_ll.h",
+    "registers": "components/soc/esp32c3/include/soc/rtc_cntl_reg.h",
+    "analog_fields": "components/soc/esp32c3/include/soc/regi2c_brownout.h",
+    "restart": "components/esp_system/esp_system.c"
+  },
+  "brownout": {
+    "startup_descriptor": "0x3c120a4c",
+    "descriptor_words": [
+      "0x420005da",
+      "0x00000001"
+    ],
+    "stage": 0,
+    "core_mask": 1,
+    "initializer": "0x420005da",
+    "init_call": "0x420005de",
+    "init_entry": "0x42000698",
+    "configuration_address": "0x3c0ff48c",
+    "configuration_fields": {
+      "threshold_selector": 7,
+      "enabled": true,
+      "reset_enabled": false,
+      "flash_power_down": true,
+      "rf_power_down": true
+    },
+    "config_copy_word": "0x420006a0",
+    "config_copy_byte": "0x420006a2",
+    "hal_call": "0x420006bc",
+    "hal_entry": "0x420018ec",
+    "hal_field_loads": [
+      {
+        "name": "flash_power_down",
+        "site": "0x42001908",
+        "offset": 3
+      },
+      {
+        "name": "rf_power_down",
+        "site": "0x4200191c",
+        "offset": 4
+      },
+      {
+        "name": "reset_enabled",
+        "site": "0x4200194c",
+        "offset": 2
+      },
+      {
+        "name": "threshold_selector",
+        "site": "0x42001974",
+        "offset": 0
+      },
+      {
+        "name": "enabled",
+        "site": "0x4200198a",
+        "offset": 1
+      }
+    ],
+    "hal_register": "0x600080d8",
+    "threshold_call": "0x42001986",
+    "threshold_target": "0x40381232",
+    "analog_bus_block": 97,
+    "analog_register": 5,
+    "interrupt_mask": 512,
+    "clear_register": "0x6000804c",
+    "enable_register": "0x60008040",
+    "init_clear_store": "0x420006cc",
+    "isr_materialization": "0x420006d4",
+    "isr_register_call": "0x420006d8",
+    "isr_register_target": "0x420027ac",
+    "interrupt_enable_store": "0x420006e2",
+    "handler": "0x40380522",
+    "handler_clear": "0x40380536",
+    "hint_argument": 9,
+    "hint_call": "0x40380538",
+    "hint_target": "0x4038054e",
+    "conditional_helper_call": "0x4038053a",
+    "conditional_branch": "0x4038053e",
+    "conditional_followup_call": "0x40380540",
+    "reset_call": "0x40380548",
+    "reset_rom": "0x40000090",
+    "post_reset_loop": "0x4038054c",
+    "measured_voltage": null
+  },
+  "shutdown": {
+    "base": "0x3fc938d4",
+    "slots": 5,
+    "bytes": 20,
+    "register_entry": "0x42000534",
+    "register_match_branch": "0x42000546",
+    "register_empty_branch": "0x4200054a",
+    "register_store": "0x42000550",
+    "register_success": "0x42000552",
+    "register_full_return": 257,
+    "register_full_anchor": "0x4200055e",
+    "register_duplicate_return": 259,
+    "register_duplicate_anchor": "0x42000564",
+    "unregister_entry": "0x4200056a",
+    "unregister_clear": "0x42000584",
+    "unregister_missing_return": 259,
+    "unregister_missing_anchor": "0x42000594",
+    "restart_wrapper": "0x4200059a",
+    "reverse_load": "0x420005ae",
+    "indirect_call": "0x420005b2",
+    "reverse_decrement": "0x420005b4",
+    "direct_register_sites": [
+      {
+        "site": "0x42004674",
+        "handler_candidate": "0x42004146",
+        "argument_anchor": "0x4200466e",
+        "tail": true
+      },
+      {
+        "site": "0x42069500",
+        "handler_candidate": "0x4208d996",
+        "argument_anchor": "0x420694fc",
+        "tail": false
+      }
+    ],
+    "direct_unregister_sites": [
+      {
+        "site": "0x42069438",
+        "handler_candidate": "0x4208d996",
+        "argument_anchor": "0x42069434"
+      }
+    ],
+    "scan_scope": "Linear IROM/IRAM JAL, C.J/C.JAL and adjacent AUIPC/JALR. Indirect or computed calls and runtime slot occupancy not resolved.",
+    "thermal_handler_proven": false
+  },
+  "limits": [
+    "Five configuration fields are initial static values, not measured rail voltage or complete runtime state.",
+    "Reset-enabled false refers to selected brownout HAL configuration field; the interrupt path calls ROM system reset. No claim brownout protection is disabled.",
+    "Conditional flash-related handler candidate identity not fully resolved; no actual flash/RF power-down or durability result.",
+    "Shutdown callbacks are for selected SDK software restart; brownout path is distinct. No exhaustive callback attribution or thermal cutoff dominance.",
+    "No hardware test, power measurement, independent cutoff, P0 closure, implementation or deployment."
+  ]
+}

@@ -58,3 +58,6 @@ All six primary images: initial TWDT config 5000 ms, idle CPU0 mask 1, panic fal
 
 ## Stage 29 — Ajan 00
 04.x RTC watchdog lifecycle: restart inner path and ROM reset/cache calls, distinct panic fallback (nominal 7000 ms), startup disable initializer corroborated by exact CPU0 secondary-stage descriptor. Five direct HAL-init sites screened. Actual brownout configuration, physical bootloader/RTC state, all shutdown handlers, physical safety and event-loss cutoff remain OPEN. See research/rtc-watchdog-lifecycle.md and JSON. Status-only chat; no P0 closure.
+
+## Stage 30 — Ajan 00
+04.x registered brownout initializer, five configuration fields, interrupt-driven reset path and SDK HAL corroborated. Shutdown registry five slots; two direct register and one unregister reference identified. Measured voltage, callback semantics, actual power-down and physical heater isolation OPEN. See research/brownout-shutdown.md and JSON. No runtime or P0 closure; status-only chat.

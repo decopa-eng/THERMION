@@ -71,3 +71,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 29 — RTC watchdog lifecycle and restart/panic boundary](rtc-watchdog-lifecycle.md), [evidence](rtc-watchdog-lifecycle-evidence.json): restart and panic RTC paths, registered startup release initializer, watchdog domains and physical limits.
 - [AJAN 01 — Prusa stage 03 model vocabulary](agent01/prusa-03.md), [evidence](agent01/prusa-03-evidence.json), [tests](agent01/prusa-03-tests.json).
 - [AJAN 01 — Prusa stage 04 historical status](agent01/prusa-04.md), [evidence](agent01/prusa-04-evidence.json), [tests](agent01/prusa-04-tests.json).
+- [Stage 30 — Brownout and shutdown callback lifecycle](brownout-shutdown.md), [evidence](brownout-shutdown-evidence.json): five-field initial BOD configuration, interrupt and reset path, five-slot shutdown registry and bounded caller screen.
