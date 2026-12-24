@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  
-**Status:** R060 COMPLETE (NEW TLS PROVIDER RECEIPT RECONCILED) / DESK RESEARCH CLOSED / OPTIMIZATION EVIDENCE COVERAGE 8 OF 16 / PRODUCT LINK AND TARGET ACCEPTANCE OPEN
+**Status:** R061 COMPLETE (CONSOLIDATED RESEARCH AND FINAL HANDOFF) / DESK RESEARCH CLOSED / OPTIMIZATION EVIDENCE COVERAGE 8 OF 16 / PRODUCT LINK AND TARGET ACCEPTANCE OPEN
 
 ## 1. Mandate
 
@@ -384,3 +384,8 @@ Run registration confirmed: [run 51501534422](https://github.com/decopa-eng/THER
 
 - [English reconciliation](R060-provider-reconciliation.md), blob 24eafe7d95e4c7f20dc322cf87757be542c8105e. Baseline bf6a63bda58babcb19a266d62979c521e032a10f. Agent 00 Stage102 job 159395540529/run 51572855506 rechecked success, Stage99 root hash matches, Stage103/104 records screened. Nine aggregate assertion groups executed and passed. Root/provider/partial executable 118/378/496 B; other allocated PROGBITS 0/296/296 B; NOBITS 5/12/17 B; raw allocated sums 123/686/809 B; TLS is subset. Provider unwind/exception metadata 284 B, final retention unknown. Registration resolved, residual 17 symbols reconcile exactly to six groups. No new build or original test-count duplication.
 - THM-A00-FIND-104-01 remains conditional source/abstract concern, distinct from R054-FIND-001. No reproduced race or runtime proof, product setting, firmware, new OEM decoding, measured savings or safety closure. Fixed desk/static 8/8, overall optimization evidence coverage 8/16 (50%); actual independent product link and authorized target receipts remain required. Independent Clean-Room Firmware mandatory.
+
+## 66. R061 — Consolidated research and final handoff
+
+- [Single consolidated English research record](CONSOLIDATED-RESEARCH.md), blob 7e8084411112d6136be5bf88d5f85fc6a7fb1a7a. Pinned baseline 24b6dbe07467fb4b2dd0bca6235158e87b4624eb; 60 contiguous stages, 215 files (62 Markdown, 69 JSON, 84 other) and 18 workflows indexed at immutable revision. All 102 prior pinned file references match. No fresh replay or full independent content audit implied. Four new aggregate assertion groups rechecked Agent 00 Stage105's stored 24 Cartesian cases and conditional ownership counts; no original test duplication. Stage106 result absent at pinned baseline; direct workflow listing rejected, outcome unverified.
+- All eight bounded desk checkpoints complete; total optimization evidence remains 8/16 (50%). Eight product link/runtime receipts still open, no independent product build tree at pinned root. No production setting, measured savings, new OEM decoding, hardware action, deployment or P0 closure. Further work depends on specific new evidence or admitted independent implementation, not repeated desktop checks. Independent Clean-Room Firmware mandatory.
