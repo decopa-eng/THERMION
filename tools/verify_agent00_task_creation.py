@@ -60,9 +60,9 @@ def main():
     old = {
       "identity": True,
       "stack_request": mv(0x420e7cd8,18,12) and mv(0x420e7d12,10,18) and jal(0x420e7d14)==0x420e62ee,
-      "first_failure": mv(0x420e7d18,9,10) and cb(0x420e7d1a,7,9,0x420e7d34) and ci(0x420e7d1c,2,10,-1),
+      "first_failure": mv(0x420e7d18,9,10) and cb(0x420e7d1a,7,10,0x420e7d34) and ci(0x420e7d1c,2,10,-1),
       "tcb_request": imm(0x420e7d34,0,10,0,336) and jal(0x420e7d38)==0x420e62ee,
-      "second_failure": mv(0x420e7d3c,8,10) and cb(0x420e7d3e,6,8,0x420e7d70),
+      "second_failure": mv(0x420e7d3c,8,10) and cb(0x420e7d3e,6,10,0x420e7d70),
       "zero_init": imm(0x420e7d40,0,12,0,336) and ci(0x420e7d44,2,11,0) and pair(0x420e7d46)==0x40000354,
       "stack_pointer": cw(0x420e7d5c,True,9,8,48),
       "admission": mv(0x420e7d4e,16,8) and pair(0x420e7d5e)==0x4038b05e and mv(0x420e7d66,10,8) and jal(0x420e7d68)==0x420e722a and ci(0x420e7d6c,2,10,1),
