@@ -51,7 +51,7 @@ checks={
  "startup_cleanup_before_active":b_init.index("eraseMismatchedBlobIndexes")<b_init.index("eraseOrphanDataBlobs")<b_init.index("StorageState::ACTIVE"),
  "nvs_entry_geometry":"ENTRY_SIZE  = 32" in page_h and "ENTRY_COUNT = 126" in page_h and "CHUNK_MAX_SIZE" in page_h,
  "api_docs_commit_expectation":"nvs_commit() must be called" in header,
- "blob_docs_describe_update_space":"space occupied by the existing value and 2 overhead entries are returned" in header
+ "blob_docs_describe_update_space":"In case of value update for existing key, space occupied by the existing value and 2 overhead entries" in header
 }
 for k,v in checks.items():assert v,k
 print(f"PASS {len(checks)}/{len(checks)} ESP-IDF v5.3.3 NVS source-contract groups")
