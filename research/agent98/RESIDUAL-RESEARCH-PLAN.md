@@ -60,10 +60,10 @@ An actual unresolved desk question remains OPEN. Do not close it merely because 
 | RP05 | CLOSED-EVIDENCED — [blackout/backlog](RP05-blackout-backlog.md); measured timing open |
 | RP06 | CLOSED-EVIDENCED — [local action and diagnostics](RP06-local-action-diagnostics.md); delivery/physical evidence open |
 | RP07 | CLOSED-EVIDENCED — [network ownership](RP07-network-ownership.md); runtime acceptance open |
-| RP08 | OPEN — not yet evaluated under this plan |
-| RP09 | OPEN — not yet evaluated under this plan |
+| RP08 | CLOSED-EVIDENCED — [persistence and recovery](RP08-persistence-recovery.md); actual boot and recovery open |
+| RP09 | CLOSED-DUPLICATE — [provider boundary](RP09-interoperability-boundary.md); actual compatibility and provenance gaps open |
 | RP10 | OPEN — not yet evaluated under this plan |
 | RP11 | OPEN — not yet evaluated under this plan |
 | RP12 | OPEN — not yet evaluated under this plan |
 
-**Residual research plan:** 7/12 (58.33%) desk dispositions. RP01–RP07 complete within stated desk scope. Physical/primary-analysis dependencies remain open. Next: RP08. Previous completed evidence remains valid. Firmware development remains deferred by owner instruction until the research phase is reviewed and completed. Independent Clean-Room Firmware mandatory.
+**Residual research plan:** 9/12 (75%) desk dispositions. RP01–RP09 complete within stated desk scope. Physical/primary-analysis dependencies remain open. Next: RP10. Previous completed evidence remains valid. Firmware development remains deferred by owner instruction until the research phase is reviewed and completed. Independent Clean-Room Firmware mandatory.
