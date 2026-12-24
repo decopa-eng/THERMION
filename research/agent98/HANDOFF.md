@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  
-**Status:** R006 COMPLETE (LINK REACHABILITY + SEVEN REAL HOST PROFILES) / PRODUCT AND TARGET ACCEPTANCE OPEN
+**Status:** R007 COMPLETE (RV32IMC STATIC OBJECT EVIDENCE + SDK CONTRACTS) / OFFICIAL TARGET LINK AND PRODUCT ACCEPTANCE OPEN
 
 ## 1. Mandate
 
@@ -76,3 +76,9 @@ When a conversation is replaced, read this record and subsequent Agent 98 resear
 - [English report](R006-link-reachability.md), [original host probe](R006-host-link-probe.py), [machine-readable evidence](R006-evidence.json). Six exact SDK6.1.1 build source identities reviewed. Corroborated GNU C++26 chip default, explicit THERMION GNU C++23 selection requirement, default function/data section granularity and WHOLE_ARCHIVE registration behavior. Target-wide LTO compatibility not established.
 - Seven corrected local GCC 14.2.0 / GNU ld 2.44 x86_64 link profiles, 28 translation-unit compilations, seven actual runs with expected outputs. Separate sections alone left ELF byte-identical; GC removed 8224 B of data in the ordinary synthetic profile and 24608 B in whole-archive synthetic profile while preserving the intended constructor marker in the latter. LTO reduced text 75 B and 79 B in the respective matched profiles. Arbitrary arrays deliberately amplify differences; not product savings. Initial symbol-substring assertion failure corrected and full suite rerun; map files not retained. Host ISO C++23 dialect, no cross compiler available locally.
 - Six candidate research objectives on effective flags, semantic parity, roots, dependency/link accounting, compatible target optimization and provenance. No OEM decompilation, firmware, physical or emulator execution, selected production flags or P0 closure. A98-001 remains excluded. Next: cross-check independently available tooling for virtual or static target evidence, and review nonduplicative C++23 resource/lifetime pitfalls; stop redundant abstract experiments unless tied to concrete uncertainty.
+
+## 11. R007 — RV32IMC compiler-generated dependencies and cache-off closure
+
+- [English report](R007-cache-closure.md), [original C++23 probe](R007-rv32-probe.cpp), [machine-readable evidence](R007-evidence.json). Seven pinned SDK6.1.1 source identities; exact recommended Espressif GCC 15.2.0 package identity verified but not downloaded. Local Clang 17 generic RV32IMC backend compiled two real ELF32 RISC-V relocatable objects, not SDK-linked executables. Twenty named function-size observations and two object hashes retained.
+- Static dependency witnesses: 64-bit divide helper; 32/64-bit atomic helper calls and warnings; dynamic local static guard acquire/release; virtual table and read-only lookup references beyond annotated code section; thread-local storage relocations. Alternate no-thread-safe-static compilation changed synchronization semantics, removing guard calls and reducing input code by 12 B in this fixture. Not a recommended production optimization. No final provider or placement closure, target runtime, timing, actual RAM/Flash savings or physical validation.
+- Six independent closure objectives recorded. No new OEM decompilation, firmware execution, source transfer, policy/production flag change or P0 closure. A98-001 excluded. Next incremental work: exact official target compiler access and independent final-link evidence within authorized research scope; avoid redundant generic probes without actionable new gaps.
