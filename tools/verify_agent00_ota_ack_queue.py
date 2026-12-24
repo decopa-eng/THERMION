@@ -68,7 +68,7 @@ def main():
         imm=((x>>25)<<5)|((x>>7)&31)
         return x&127==0x23 and ((x>>12)&7)==funct3 and ((x>>20)&31)==rs2 and ((x>>15)&31)==rs1 and sx(imm,12)==offset
     # OTA worker passes the seventh configured topic-slot address as route key to the queue function.
-    lui_addi(0x4200ccc0,14,0x3fc96000,10)
+    lui_addi(0x4200ccc0,14,0x3fc96000+1453,10)
     x=u32(0x4200ccc4)
     assert x&127==0x13 and ((x>>7)&31)==10 and ((x>>15)&31)==14 and sx(x>>20,12)==1453
     assert c_mv(0x4200ccc8,13,18)       # a3 <- s2
