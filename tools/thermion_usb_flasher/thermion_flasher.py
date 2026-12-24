@@ -413,8 +413,8 @@ class FlasherWindow(QMainWindow):
         for filename in files:
             row = self.table.rowCount()
             self.table.insertRow(row)
-            address = QTableWidgetItem("0x10000" if row == 0 else "")
-            address.setToolTip("Common ESP-IDF app slot offset only. Check your partition table; additional images need their own offsets.")
+            address = QTableWidgetItem("")
+            address.setToolTip("Required: enter the exact flash offset from this firmware's partition table or vendor flash manifest. No address is preselected.")
             self.table.setItem(row, 0, address)
             self.table.setItem(row, 1, QTableWidgetItem(filename))
             self.table.setItem(row, 2, QTableWidgetItem(f"{Path(filename).stat().st_size:,} bytes"))
@@ -430,11 +430,14 @@ class FlasherWindow(QMainWindow):
         self.table.setRowCount(0)
 
     def _image_rows(self) -> list[tuple[str, str]]:
-        return [
-            (self.table.item(row, 0).text(), self.table.item(row, 1).text())
-            for row in range(self.table.rowCount())
-            if self.table.item(row, 0) and self.table.item(row, 1)
-        ]
+        rows: list[tuple[str, str]] = []
+        for row in range(self.table.rowCount()):
+            filename = self.table.item(row, 1)
+            if filename is None:
+                continue
+            address = self.table.item(row, 0)
+            rows.append((address.text() if address is not None else "", filename.text()))
+        return rows
 
     def flash_firmware(self) -> None:
         try:
