@@ -143,7 +143,7 @@ def main():
     assert load(0x4200fd8e,2,15,13,-492)
     assert load(0x4200fda0,2,14,15,-504)
     assert load(0x4200fdb2,2,14,15,-496)
-    assert load(0x4200fdec,2,15,15,-500)
+    assert load(0x4200fdf0,2,15,15,-500)
     assert load(0x4200fe08,2,15,15,-508)
     assert store(0x4200fe20,0,0,14,-512)
     # No direct load/store with the PUBACK byte offset inside callback range.
