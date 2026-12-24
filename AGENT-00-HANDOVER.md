@@ -224,3 +224,5 @@ Stage 72 CI follow-up: free standard runner run 51522157064, job 159228284169, v
 
 ## Stage 73 — Ajan 00
 04.x selected drying seconds setter, hours×3600 path, separate 64-bit baseline and remaining counter. Elapsed whole seconds subtracted and baseline rebased to now (fraction not carried locally); completion clamp/report precedes clear of active, enable and intermediate policy, then mask 8 notification. State 2 projection and reporting labels corroborated. No actual timing drift, physical off, full legacy parity or runtime delivery proof. Host checker added; result separate. Physical P0 OPEN.
+
+Stage 73 CI follow-up: free standard runner run 51523764195, job 159233455287, verified commit b37090e3345087291527f56569d96e862004c6a4, completed success. Twelve new static anchor groups and prior regressions PASS (5434 counted groups/cases; 206 static, 5222 synthetic/abstract, 6 arithmetic). Next: investigate legacy drying countdown behavior and duration profile/stop semantics with distinct evidence, not repetitive scans. Physical P0 OPEN.
