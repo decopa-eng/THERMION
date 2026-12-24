@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "stage": "R041",
+  "date": "2026-12-24",
+  "baseline": "0e0a24c65106e8e4d4b5ff2b83cee3e1e7b48425",
+  "prior": [
+    {
+      "path": "research/wifi-outbox-resource.md",
+      "blob": "be4bdcf5d33e2c8e58291205cd6572304e7975b5"
+    },
+    {
+      "path": "research/queue-mutex-resource.md",
+      "blob": "06afd9629a442e8bd4d058df5a18ff890c8350da"
+    },
+    {
+      "path": "research/agent98/R026-notification-loss.md",
+      "blob": "f65093d7d5646998b356c20b1deafea42b842c3c94"
+    },
+    {
+      "path": "research/agent98/R038-wifi-resource-baseline.md",
+      "blob": "42b231726efd034e9053e02eb26c1a8b00c8195f"
+    }
+  ],
+  "sources": [
+    {
+      "path": "R041-fifo.hpp",
+      "blob": "0315c6f310a5ef1b32e8f76d95c24f4b3a5c325e",
+      "sha256": "550ed7478e0a13ca92a82e8e3c7d05ae943c8ab20db23783f83ae51a481a62f1"
+    },
+    {
+      "path": "R041-host.cpp",
+      "blob": "da2b99560bc54b13532495af4e93bcfafdf70642",
+      "sha256": "3fc9a4503cf7cc35d16be58d2721938b49de54a9a6a75589b3087ab82d024c93"
+    },
+    {
+      "path": "R041-target.cpp",
+      "blob": "c799bbf762d2d733d8175f5e8d91f9284d0b6ad9",
+      "sha256": "4981b6fb058e420533a3a20cc4d710d5347ed845828dd1ab77e6230b7a1db232"
+    }
+  ],
+  "host": {
+    "environment": "x86_64 Linux; GCC 14.2.0 Debian 14.2.0-19 and Clang 17.0.0 10999b6d034fe318f3d56c83bddb6572593a8bb0",
+    "initialGccBuildFailure": "Two initial GCC builds rejected misleading indentation under -Werror; braces and line breaks corrected, all four final profiles rebuilt and executed with identical stdout. No warning suppression.",
+    "profiles": [
+      {
+        "compiler": "g++",
+        "mode": "Os",
+        "sha256": "49e7db9bdc8dc75ae96fc60739065e6a88bd57c7271b00c3baadf13ff1e84115",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Os"
+        ],
+        "exit": 0
+      },
+      {
+        "compiler": "g++",
+        "mode": "UBSan",
+        "sha256": "e455a619cf4be08e7f1810990f99706aa09bf6ec83b7b7ae84304620b3c164a4",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all"
+        ],
+        "exit": 0
+      },
+      {
+        "compiler": "clang++",
+        "mode": "Os",
+        "sha256": "724e4045ee4164fc45f1b79a155ceebb0d1c73e28856e40280e963127b54da4c",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Os"
+        ],
+        "exit": 0
+      },
+      {
+        "compiler": "clang++",
+        "mode": "UBSan",
+        "sha256": "3de11d7c217e1e5c00dbc4cada257b648cda89a60262c6b87e18dbeee2ac3907",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all"
+        ],
+        "exit": 0
+      }
+    ],
+    "rows": [
+      {
+        "name": "fixed",
+        "objectBytes": 1036,
+        "push": 2500000,
+        "accept": 1865120,
+        "reject": 634880,
+        "pop": 1865120,
+        "empty": 126620,
+        "copies": 3730240,
+        "bytes": 432707840,
+        "split": 0,
+        "drain": 1366740
+      },
+      {
+        "name": "arena1024",
+        "objectBytes": 1042,
+        "push": 2500000,
+        "accept": 1865120,
+        "reject": 634880,
+        "pop": 1865120,
+        "empty": 126620,
+        "copies": 3741132,
+        "bytes": 432707840,
+        "split": 10892,
+        "drain": 1366740
+      },
+      {
+        "name": "arena384",
+        "objectBytes": 402,
+        "push": 2500000,
+        "accept": 1619376,
+        "reject": 880624,
+        "pop": 1619376,
+        "empty": 130206,
+        "copies": 3462770,
+        "bytes": 313559072,
+        "split": 224018,
+        "drain": 1124582
+      }
+    ],
+    "historyDomain": {
+      "operations": [
+        "pop",
+        "push16",
+        "push64",
+        "push128",
+        "push256"
+      ],
+      "length": 8,
+      "distinctHistories": 390625,
+      "policies": 3,
+      "profiles": 4
+    },
+    "candidateHistoryExecutions": 4687500,
+    "offeredOperations": 37500000,
+    "terminalDrainAndEmptyProbesExcludedFromOfferedOperations": true,
+    "independentPythonOracle": {
+      "executed": true,
+      "source": "import itertools\nfor cap in (1024,384):\n p=a=r=pop=empty=copies=bytes_=split=drain=0\n for hist in itertools.product((0,16,64,128,256),repeat=8):\n  q=[];used=0;rd=wr=0\n  for n in hist:\n   if n==0:\n    if not q:empty+=1;continue\n    k=q.pop(0);used-=k;pop+=1;bytes_+=k;copies+=1+(rd+k>cap);split+=rd+k>cap;rd=(rd+k)%cap\n   else:\n    p+=1\n    if len(q)==4 or used+n>cap:r+=1;continue\n    a+=1;q.append(n);used+=n;bytes_+=n;copies+=1+(wr+n>cap);split+=wr+n>cap;wr=(wr+n)%cap\n  for k in q:\n   pop+=1;drain+=1;bytes_+=k;copies+=1+(rd+k>cap);split+=rd+k>cap;rd=(rd+k)%cap\n print(cap,p,a,r,pop,empty,copies,bytes_,split,drain)\n",
+      "rows": [
+        {
+          "name": "arena1024",
+          "push": 2500000,
+          "accept": 1865120,
+          "reject": 634880,
+          "pop": 1865120,
+          "empty": 126620,
+          "copies": 3741132,
+          "bytes": 432707840,
+          "split": 10892,
+          "drain": 1366740
+        },
+        {
+          "name": "arena384",
+          "push": 2500000,
+          "accept": 1619376,
+          "reject": 880624,
+          "pop": 1619376,
+          "empty": 130206,
+          "copies": 3462770,
+          "bytes": 313559072,
+          "split": 224018,
+          "drain": 1124582
+        }
+      ],
+      "scope": "Two arena length-and-offset models; fixed shares 1024 admission capacity and has no split copies."
+    }
+  },
+  "target": {
+    "environment": "Clang 17 generic RV32IMC/ILP32; not official SDK",
+    "flags": [
+      "--target=riscv32-unknown-elf",
+      "-march=rv32imc",
+      "-mabi=ilp32",
+      "-std=gnu++23",
+      "-ffreestanding",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-ffunction-sections",
+      "-fdata-sections"
+    ],
+    "profiles": [
+      {
+        "opt": "Os",
+        "sha256": "be11dc6996a822b97f1fee1f7417c77874d2e9e8b41a100449315ad3cf5caca8",
+        "functions": {
+          "fixed": {
+            "wrappers": [
+              26,
+              24
+            ],
+            "methods": [
+              124,
+              116
+            ]
+          },
+          "arena1024": {
+            "wrappers": [
+              26,
+              24
+            ],
+            "methods": [
+              238,
+              212
+            ]
+          },
+          "arena384": {
+            "wrappers": [
+              26,
+              24
+            ],
+            "methods": [
+              256,
+              230
+            ]
+          }
+        },
+        "header": {
+          "class": "ELF32",
+          "machine": "RISC-V",
+          "type": "REL",
+          "entry": 0,
+          "programHeaders": 0
+        },
+        "undefined": [
+          "memcpy"
+        ],
+        "bss": {
+          "fixed": 1036,
+          "arena1024": 1042,
+          "arena384": 402
+        },
+        "functionBytes": {
+          "fixed": 290,
+          "arena1024": 500,
+          "arena384": 536
+        }
+      },
+      {
+        "opt": "O2",
+        "sha256": "ce058c75af91d32df3f55c084d851b4f448bdf3d67ff6f9af500dae51dc8370d",
+        "functions": {
+          "fixed": {
+            "wrappers": [
+              132,
+              108
+            ],
+            "methods": []
+          },
+          "arena1024": {
+            "wrappers": [
+              252,
+              222
+            ],
+            "methods": []
+          },
+          "arena384": {
+            "wrappers": [
+              270,
+              244
+            ],
+            "methods": []
+          }
+        },
+        "header": {
+          "class": "ELF32",
+          "machine": "RISC-V",
+          "type": "REL",
+          "entry": 0,
+          "programHeaders": 0
+        },
+        "undefined": [
+          "memcpy"
+        ],
+        "bss": {
+          "fixed": 1036,
+          "arena1024": 1042,
+          "arena384": 402
+        },
+        "functionBytes": {
+          "fixed": 240,
+          "arena1024": 474,
+          "arena384": 514
+        }
+      }
+    ]
+  },
+  "derived": {
+    "smallerArenaStaticDelta": 634,
+    "smallerArenaStaticReductionPercent": 61.196911196911195,
+    "additionalRejectedPushes": 245744,
+    "baseRejectRate": 0.253952,
+    "smallRejectRate": 0.3522496,
+    "equalCapacityArenaExtraCopyCalls": 10892
+  },
+  "limits": [
+    "Single-threaded invented bounded FIFO only; host reference uses deque, not part of target object size. Object sizes exclude caller buffers and Stats. No allocation failures or arbitrary invalid length tests.",
+    "Payload bytes and copy-call counters are logical instrumentation, not actual machine calls, memory bandwidth, CPU time or network throughput.",
+    "Smaller arena has less capacity and more rejections; do not compare copy totals as equal-work efficiency.",
+    "Generic RISC-V ET_REL object sizes include Stats instrumentation; no final retention/link or memcpy provider cost. No official SDK build, physical device, concurrency or safety acceptance.",
+    "No new OEM decoding or production implementation/configuration adopted."
+  ]
+}
