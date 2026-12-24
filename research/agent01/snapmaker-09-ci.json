@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "commit": "ae64f82aab9dc82f69fa0c958453be3c946b8a34",
+  "run_id": 51476451323,
+  "job_id": 159078197179,
+  "conclusion": "success",
+  "total": 744,
+  "passed": 744,
+  "warning_lines": 0,
+  "scope": "Synthetic model tests only; no device or physical validation"
+}
