@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "scope": "Independent synthetic clock, subscription observation and numeric precondition checks; no physical control, network stack, actual Klipper execution or safety validation.",
+  "total": 77,
+  "passed": 77,
+  "cases": [
+    {
+      "name": "clock_0_0",
+      "pass": true
+    },
+    {
+      "name": "clock_0_1",
+      "pass": true
+    },
+    {
+      "name": "clock_1_0",
+      "pass": true
+    },
+    {
+      "name": "clock_4294967295_0",
+      "pass": true
+    },
+    {
+      "name": "clock_0_4294967295",
+      "pass": true
+    },
+    {
+      "name": "clock_4294967286_10",
+      "pass": true
+    },
+    {
+      "name": "clock_10_4294967286",
+      "pass": true
+    },
+    {
+      "name": "clock_0_2147483648",
+      "pass": true
+    },
+    {
+      "name": "clock_2147483648_0",
+      "pass": true
+    },
+    {
+      "name": "clock_0_2147483647",
+      "pass": true
+    },
+    {
+      "name": "clock_0_2147483649",
+      "pass": true
+    },
+    {
+      "name": "clock_-1_0",
+      "pass": true
+    },
+    {
+      "name": "clock_4294967296_0",
+      "pass": true
+    },
+    {
+      "name": "clock_0_1.5",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_0_1",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_0_5",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_0_99",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_0_100",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_0_1000",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_0_2147483647",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_1_1",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_1_5",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_1_99",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_1_100",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_1_1000",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_1_2147483647",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_4294967295_1",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_4294967295_5",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_4294967295_99",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_4294967295_100",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_4294967295_1000",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_4294967295_2147483647",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_4294967196_1",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_4294967196_5",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_4294967196_99",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_4294967196_100",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_4294967196_1000",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_4294967196_2147483647",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_2147483648_1",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_2147483648_5",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_2147483648_99",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_2147483648_100",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_2147483648_1000",
+      "pass": true
+    },
+    {
+      "name": "wrap_roundtrip_2147483648_2147483647",
+      "pass": true
+    },
+    {
+      "name": "delta_without_base",
+      "pass": true
+    },
+    {
+      "name": "full_zero",
+      "pass": true
+    },
+    {
+      "name": "query_age_not_sample_age",
+      "pass": true
+    },
+    {
+      "name": "omission_retains_timestamp",
+      "pass": true
+    },
+    {
+      "name": "unchanged_expiry",
+      "pass": true
+    },
+    {
+      "name": "explicit_null_removes",
+      "pass": true
+    },
+    {
+      "name": "unknown_not_zero",
+      "pass": true
+    },
+    {
+      "name": "remote_regression",
+      "pass": true
+    },
+    {
+      "name": "local_regression",
+      "pass": true
+    },
+    {
+      "name": "invalid_atomic",
+      "pass": true
+    },
+    {
+      "name": "full_baseline_replacement",
+      "pass": true
+    },
+    {
+      "name": "prior_epoch",
+      "pass": true
+    },
+    {
+      "name": "restart_new_epoch",
+      "pass": true
+    },
+    {
+      "name": "interpolation_0",
+      "pass": true
+    },
+    {
+      "name": "interpolation_0.5",
+      "pass": true
+    },
+    {
+      "name": "interpolation_1",
+      "pass": true
+    },
+    {
+      "name": "interpolation_2",
+      "pass": true
+    },
+    {
+      "name": "interpolation_-1",
+      "pass": true
+    },
+    {
+      "name": "interpolation_3",
+      "pass": true
+    },
+    {
+      "name": "interpolation_NaN",
+      "pass": true
+    },
+    {
+      "name": "invalid_table_0",
+      "pass": true
+    },
+    {
+      "name": "invalid_table_1",
+      "pass": true
+    },
+    {
+      "name": "invalid_table_2",
+      "pass": true
+    },
+    {
+      "name": "invalid_table_3",
+      "pass": true
+    },
+    {
+      "name": "invalid_table_4",
+      "pass": true
+    },
+    {
+      "name": "invalid_table_5",
+      "pass": true
+    },
+    {
+      "name": "estimation_precondition_0",
+      "pass": true
+    },
+    {
+      "name": "estimation_precondition_1",
+      "pass": true
+    },
+    {
+      "name": "estimation_precondition_2",
+      "pass": true
+    },
+    {
+      "name": "estimation_precondition_3",
+      "pass": true
+    },
+    {
+      "name": "estimation_precondition_4",
+      "pass": true
+    },
+    {
+      "name": "estimation_precondition_5",
+      "pass": true
+    },
+    {
+      "name": "estimation_precondition_6",
+      "pass": true
+    }
+  ]
+}

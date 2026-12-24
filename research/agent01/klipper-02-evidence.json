@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "source": {
+    "repo": "Klipper3d/klipper",
+    "ref": "f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19",
+    "base": "bfda326c2403bf96ff909140dcaf26509476fb3c"
+  },
+  "scope": "Selected source review and exact blob comparison to BIGTREETECH fork merge base, no vendor code copied, no device, no bypass, no physical validation.",
+  "sources": [
+    {
+      "path": "src/sched.c",
+      "lines": "275-361",
+      "observation": "Shutdown state separates active, processing and latched; first reason retained, timer list reset before shutdown handlers, notification after handlers. No physical output or reset latency proof.",
+      "base_blob": "51d159bc6e5c59f802cd8b6bc52ef77d2f7bf79a",
+      "blob": "51d159bc6e5c59f802cd8b6bc52ef77d2f7bf79a",
+      "identical": true
+    },
+    {
+      "path": "src/generic/timer_irq.c",
+      "lines": "18-70,106-117",
+      "observation": "32-bit modular ordering; half-range ambiguity, periodic repeat horizon and deferral to tasks. Actual MCU timing depends on board.",
+      "base_blob": "7c2e871bdf36080d04d76b2c3626a379f604fb7e",
+      "blob": "0b54b0dad00b2f147a76a07f759c707e7a7dcbdc",
+      "identical": false
+    },
+    {
+      "path": "src/stm32/watchdog.c",
+      "lines": "16-30",
+      "observation": "Hardware watchdog fed from scheduled task; chip-specific timing. Not a physical independent cutoff.",
+      "base_blob": "47c6b35ce6a1f232cf1a39c9f8745f6b2b21f74f",
+      "blob": "47c6b35ce6a1f232cf1a39c9f8745f6b2b21f74f",
+      "identical": true
+    },
+    {
+      "path": "src/rp2040/watchdog.c",
+      "lines": "13-29",
+      "observation": "Task-based watchdog servicing; board-specific initialization.",
+      "base_blob": "dda7aa55654b4482d2c6383c0e3ef99947d53620",
+      "blob": "dda7aa55654b4482d2c6383c0e3ef99947d53620",
+      "identical": true
+    },
+    {
+      "path": "src/avr/watchdog.c",
+      "lines": "13-59",
+      "observation": "Watchdog task and early initialization; reset and shutdown paths differ by hardware.",
+      "base_blob": "61b5fc5f92c58395771186e04ca5f0548bac426c",
+      "blob": "61b5fc5f92c58395771186e04ca5f0548bac426c",
+      "identical": true
+    },
+    {
+      "path": "src/command.c",
+      "lines": "247-350",
+      "observation": "Message CRC and sequence checks, command dispatch restricted in shutdown to explicitly flagged commands. CRC is error detection, not authentication.",
+      "base_blob": "d2d05aff9378c28aff889c01659044521afa55cc",
+      "blob": "05780a704a7e7642c40d9a9424c525877ff2be76",
+      "identical": false
+    },
+    {
+      "path": "src/basecmd.c",
+      "lines": "239-306,349-358",
+      "observation": "Configuration CRC stored and reported, shutdown-required config reset, uptime high/low fields, separate elapsed-duration arithmetic. Not cryptographic trust or permission to reset.",
+      "base_blob": "6d26884dff84eb645c0cb52bf3c9b90a6e769061",
+      "blob": "d6d6e846503737d8cfe11a9cdd9c5d9b320b0c37",
+      "identical": false
+    },
+    {
+      "path": "klippy/webhooks.py",
+      "lines": "177-313,470-591",
+      "observation": "Native receive chunks 4096 bytes, partial frame retained, outbound buffering and blocked-client countdown; no local explicit byte cap visible in receive/send paths. Query helper schedules nominal 250 ms refresh; emits changed fields only, removed fields as null, no update for unchanged fields. Full query supplies null for absent explicitly requested fields. Message receipt does not prove physical freshness; no live reproduction.",
+      "base_blob": "bccc5aacef7ddb3555c7a4cce94f18b09bb36bd6",
+      "blob": "97d17cd2b30c3caa00685919594a0b9957131973",
+      "identical": false
+    },
+    {
+      "path": "klippy/clocksync.py",
+      "lines": "110-158",
+      "observation": "32-bit forward clock extension, signed nearest-epoch conversion, regression and RTT estimate; pending-query count used for active status. Remote restart and half-range ambiguity require independent session policy.",
+      "base_blob": "80ed9db61f250e0d86fff4420daa79b1eeae5a5d",
+      "blob": "539296417f2715240fa8c76eae6b3d4bb8efc4e8",
+      "identical": false
+    },
+    {
+      "path": "klippy/extras/pid_calibrate.py",
+      "lines": "119-141",
+      "observation": "Peak amplitude and period used for relay-based model estimation, median-period cycle selected. No local guard for zero amplitude/period in isolated calculation; full call preconditions not proven. No tuning coefficients or hardware procedure adopted.",
+      "base_blob": "20641167224d6d63a9fc600cf950cdf20f62d4cd",
+      "blob": "96495956171aaf16276b3ab69c915a5ee66b6bb4",
+      "identical": false
+    },
+    {
+      "path": "klippy/extras/pulse_counter.py",
+      "lines": "40-82",
+      "observation": "Modulo count extension, frequency based on count/time difference; no pulses distinguished from first sample and missing tachometer at higher layer. Reset and wrap must not be conflated.",
+      "base_blob": "a75871873f92f65b67ff1d0c017d0368dfe24d3d",
+      "blob": "2f771fe06ea431ff60813925250d81f30f92ea13",
+      "identical": false
+    },
+    {
+      "path": "klippy/extras/adc_temperature.py",
+      "lines": "10-42,80-119",
+      "observation": "Grouped sampling, range checks, piecewise interpolation and inverse. Reverse calculation divides by slope; flat/nonmonotonic synthetic data require independent validation. No sensor thresholds imported.",
+      "base_blob": "c53ae7056adf55868425e34f4ff4389abeec9494",
+      "blob": "9661e84ef4700535be9188b8852cc4cfb25a0d0f",
+      "identical": false
+    },
+    {
+      "path": "klippy/extras/heaters.py",
+      "lines": "72-154,185-235",
+      "observation": "Previously examined; compare blob only.",
+      "base_blob": "1454354272d2bdf26a0ccaac6d1be4e652ab3685",
+      "blob": "f8ed904ccb63675b54027d39c3ad0599da328f8b",
+      "identical": false
+    },
+    {
+      "path": "klippy/extras/verify_heater.py",
+      "lines": "47-89",
+      "observation": "Previously examined; compare blob only.",
+      "base_blob": "6726e479f8b501eb0340293a77057b869afaa0f8",
+      "blob": "6726e479f8b501eb0340293a77057b869afaa0f8",
+      "identical": true
+    },
+    {
+      "path": "test/klippy/temperature.test",
+      "lines": "1-18",
+      "observation": "Existing temperature test unchanged across compared trees; not executed.",
+      "base_blob": "31acde325dcbb4d0f113bbf51336a74fbf55b2cd",
+      "blob": "31acde325dcbb4d0f113bbf51336a74fbf55b2cd",
+      "identical": true
+    }
+  ],
+  "identical": 6,
+  "changed": 9,
+  "notes": [
+    "Nominal subscription scheduling is not a delivery guarantee or sample timestamp.",
+    "Static resource-bound observation is not a confirmed vulnerability; local socket permissions and full application behavior not evaluated.",
+    "All watchdog and output timing parameters are board-specific and not transferred to THERMION.",
+    "No real PID tuning or heater operation."
+  ]
+}

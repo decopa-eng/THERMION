@@ -9,3 +9,5 @@ Current experiment: bounded ASCII projection prototype, host-only. Real authoriz
 Verified stage 04: [CI evidence](ci-04.json), [run 51467644201](https://github.com/decopa-eng/THERMION/actions/runs/51467644201). 288 unique host tests passed in both builds. Next: real authorized telemetry and target resource measurements; ASCII subset prototype is not a production parser. No new physical tests.
 
 Klipper3D research 01: [report](klipper-01.md), [evidence](klipper-01-evidence.json), [synthetic tests](klipper-01-tests.json). Upstream 797 commits ahead of BIGTREETECH fork. Next: MCU scheduling and protocol subscriptions; no physical verification. Hosted CI status must be checked separately.
+
+Klipper 01 verified [CI](klipper-01-ci.json): 269/269. Stage 02: [report](klipper-02.md), [evidence](klipper-02-evidence.json), [tests](klipper-02-tests.json). Selected source review nearing closure; actual integration and target validation open. Check hosted CI separately.
