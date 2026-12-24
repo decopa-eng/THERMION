@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob_sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    },
+    {
+      "path": "components/bootloader/Kconfig.projbuild",
+      "blob_sha": "f330c6bf424e3e3eecccec09a1bf2935acba7f49"
+    },
+    {
+      "path": "components/bootloader/Kconfig.app_rollback",
+      "blob_sha": "162421f3c6717a10a325c3ee02337686e2fbadf4"
+    },
+    {
+      "path": "components/bootloader_support/src/bootloader_utility.c",
+      "blob_sha": "d526af5bd0484a23de5ff96b011f1a4ae244ddd6"
+    },
+    {
+      "path": "components/bootloader_support/src/bootloader_common.c",
+      "blob_sha": "2327cb78a268757045bcb647abb57fb4ac2fd446"
+    },
+    {
+      "path": "components/bootloader_support/src/esp_image_format.c",
+      "blob_sha": "b7bec4da1f38d82bfffe43972463d74a7f6a1291"
+    },
+    {
+      "path": "components/bootloader_support/src/secure_boot_v2/secure_boot.c",
+      "blob_sha": "3d57cbf62c96e46442c826fa16004d47e2586cee"
+    },
+    {
+      "path": "components/bootloader_support/src/secure_boot_v2/secure_boot_signatures_app.c",
+      "blob_sha": "5f9a5b17fa37837cad91a6250cc28748cb4a65df"
+    },
+    {
+      "path": "components/bootloader_support/src/secure_boot_v2/secure_boot_rsa_signature.c",
+      "blob_sha": "7f815214f67406fde3f77f74f4b5d3bfff0f7110"
+    },
+    {
+      "path": "components/bootloader_support/src/esp32c3/bootloader_esp32c3.c",
+      "blob_sha": "d13a91027514e10ab509ea1aeb68a5fc5b3a07f3"
+    },
+    {
+      "path": "components/app_update/esp_ota_ops.c",
+      "blob_sha": "4ee7814beaf2c3a00909f69167eed39ea50b7c02"
+    },
+    {
+      "path": "docs/en/api-reference/system/ota.rst",
+      "blob_sha": "60dcc04451ce36baade575b6787cc6c14dead20c"
+    },
+    {
+      "path": "docs/en/security/secure-boot-v2.rst",
+      "blob_sha": "74af72ca9ac6cca070b327e5a30336cb8ab0696a"
+    },
+    {
+      "path": "docs/en/security/flash-encryption.rst",
+      "blob_sha": "1ec0bf351ee1779cca226caa862aee1890d2a57f"
+    }
+  ],
+  "c3_security_capabilities": {
+    "secure_boot_supported": true,
+    "secure_boot_v2_min_revision": "ECO3 / v0.3",
+    "secure_boot_v2_rsa": true,
+    "secure_boot_v2_ecdsa_production_recommended": false,
+    "ecdsa_reason": "C3 Kconfig warns ECDSA Secure Boot v2 is not functional for certain input vectors and force-enable requires insecure options",
+    "secure_boot_digest_slots": 3,
+    "key_revocation_supported": true,
+    "rsa_scheme": "RSA-3072 / RSA-PSS / SHA-256",
+    "secure_padding_default_mmu_page_bytes": 65536,
+    "signature_sector_bytes": 4096
+  },
+  "config_defaults": {
+    "secure_boot": false,
+    "secure_boot_build_signed_binaries_when_signed_apps_required": true,
+    "app_rollback": false,
+    "app_anti_rollback": false,
+    "app_secure_version_default": 0,
+    "c3_secure_version_efuse_bits_default": 16,
+    "secure_boot_allow_short_app_partition": false,
+    "allow_unused_digest_slots": false,
+    "aggressive_key_revoke": false
+  },
+  "rollback_states": {
+    "states": [
+      "NEW",
+      "PENDING_VERIFY",
+      "VALID",
+      "INVALID",
+      "ABORTED"
+    ],
+    "boot_transition": "NEW -> PENDING_VERIFY",
+    "application_success": "PENDING_VERIFY -> VALID via esp_ota_mark_app_valid_cancel_rollback",
+    "application_failure": "PENDING_VERIFY -> INVALID via esp_ota_mark_app_invalid_rollback[_and_reboot]",
+    "unconfirmed_reboot": "PENDING_VERIFY -> ABORTED on next boot",
+    "rollback_requires": "a valid alternate OTA image available",
+    "rollback_same_secure_version_only": true
+  },
+  "anti_rollback": {
+    "depends_on_app_rollback": true,
+    "eFuse_encoding": "unary monotonic count of set bits",
+    "c3_default_bits": 16,
+    "maximum_increments_with_default_bits": 16,
+    "supported_partition_layout": [
+      "ota_0",
+      "ota_1"
+    ],
+    "factory_partition_supported": false,
+    "test_partition_supported": false,
+    "lower_secure_version_candidate": "esp_ota_set_boot_partition erases candidate partition and returns ESP_ERR_OTA_SMALL_SEC_VER",
+    "eFuse_floor_update": "after app confirmation/VALID state; irreversible",
+    "critical_policy": "routine updates keep secure_version constant; increment only when prior security generation must be permanently excluded"
+  },
+  "image_layout": {
+    "secure_padding_align_bytes": 65536,
+    "signature_sector_bytes": 4096,
+    "approximate_footprint_formula": "align_up(unsigned_image_size, 65536) + 4096",
+    "short_partition_exception": "SECURE_BOOT_ALLOW_SHORT_APP_PARTITION relaxes 64 KiB alignment/padding and is insecure/legacy only"
+  },
+  "ota_verification": {
+    "esp_ota_end_calls": "esp_image_verify(ESP_IMAGE_VERIFY, ...)",
+    "esp_ota_set_boot_partition_calls": "image_validate(..., ESP_IMAGE_VERIFY)",
+    "secure_boot_hash": "SHA-256 for C3 RSA scheme",
+    "rsa_verifier": "PSA RSA-PSS/SHA-256",
+    "temporary_allocations": [
+      "signature byte buffer",
+      "DER public-key buffer",
+      "big-endian modulus conversion buffer"
+    ],
+    "no_total_peak_heap_measurement": true
+  },
+  "key_rotation": {
+    "digest_slots": 3,
+    "unused_slots_revoked_by_default": true,
+    "aggressive_revoke_default": false,
+    "revocation_irreversible": true,
+    "safe_migration": "new signed bootloader+app validated before old key revoked"
+  },
+  "unresolved": [
+    "Actual silicon ECO/revision inventory across deployed and repair units",
+    "Actual Secure Boot/flash-encryption eFuse enablement and protection state",
+    "No production RSA key custody/provisioning audit",
+    "No actual signed app/bootloader sizes or partition table",
+    "No measured boot/OTA signature verification duration or transient heap peak",
+    "No rollback/anti-rollback power-failure fault injection",
+    "No key rotation or revoked-slot recovery test",
+    "No actual image secure_version release matrix"
+  ]
+}
