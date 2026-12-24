@@ -21,3 +21,5 @@ The selected elapsed-time helper checks the logical request and a separate condi
 ## Evidence registry correction
 
 Stage 57 accidentally reused THM-SENS-005–008 already assigned to Stage 24. Its canonical IDs are now THM-SENS-009–012; Stage 24 retains its original IDs. Historical Git commits and recorded CI results remain unchanged. The static verifier checks selected branches, transfer edges and request stores against the pinned image; CI execution is recorded separately.
+
+**CI execution follow-up:** [run 51504411971](https://github.com/decopa-eng/THERMION/actions/runs/51504411971), job 159170524549, exact commit ac7b820fbf1a344b9084776b1c1eb26c0e6ee0d8. Completed success; 12/12 new static fault-routing checks and all prior regression checks passed. [CI result](agent00-stage58-ci-result.json). No physical safety acceptance.

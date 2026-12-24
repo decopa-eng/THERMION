@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "stage": 58,
+  "agent": "00",
+  "verified_commit": "ac7b820fbf1a344b9084776b1c1eb26c0e6ee0d8",
+  "run_id": 51504411971,
+  "job_id": 159170524549,
+  "status": "completed",
+  "conclusion": "success",
+  "primary_images": {
+    "passed": 6,
+    "total": 6
+  },
+  "static_calibration": {
+    "passed": 12,
+    "total": 12
+  },
+  "synthetic_raw_cases": {
+    "passed": 4096,
+    "total": 4096
+  },
+  "static_publication": {
+    "passed": 12,
+    "total": 12
+  },
+  "abstract_publication": {
+    "passed": 16,
+    "total": 16
+  },
+  "static_fault_routing": {
+    "passed": 12,
+    "total": 12
+  },
+  "scope": "Selected static anchors and independent regression model only; no target execution, fault reproduction, physical safety acceptance or deployment."
+}
