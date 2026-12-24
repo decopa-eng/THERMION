@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Two pinned official BINs reread; bounded RV32IMC operand/branch decoding, direct call reference screening, local absolute RAM access tracking. No runtime.",
+  "images": [
+    {
+      "version": "1.0.4",
+      "blob": "1e4afa90264f64227feebbdbf78a55e99cbde610",
+      "record": "0x3fc9ca80",
+      "getter": "0x4200cece",
+      "classifier": "0x4200ca86",
+      "channels": [
+        {
+          "adc_channel": 0,
+          "read": "0x4200cc70",
+          "read_error_branch": "0x4200cc74",
+          "classify_call": "0x4200cc7a",
+          "status_store": "0x4200cc86",
+          "status_offset": 2,
+          "calibrate_call": "0x4200cc96",
+          "calibrate_error_branch": "0x4200cc9a"
+        },
+        {
+          "adc_channel": 1,
+          "read": "0x4200cdee",
+          "read_error_branch": "0x4200cdf2",
+          "classify_call": "0x4200cdf8",
+          "status_store": "0x4200ce04",
+          "status_offset": 3,
+          "calibrate_call": "0x4200ce14",
+          "calibrate_error_branch": "0x4200ce18"
+        }
+      ],
+      "consumer": {
+        "reads": [
+          "0x4200d442",
+          "0x4200d448"
+        ],
+        "fault_branch": "0x4200d44e",
+        "calls": [
+          "0x4200d456",
+          "0x4200d45a"
+        ],
+        "local_argument_zero": [
+          "0x4200d474",
+          "0x4200d476"
+        ]
+      },
+      "status_mapping_note": "Direct channel-status writes established; temperature placement has separate state-dependent paths."
+    },
+    {
+      "version": "04.00.00.02",
+      "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+      "record": "0x3fc9dcbc",
+      "getter": "0x42008472",
+      "channels": [
+        {
+          "adc_channel": 0,
+          "read": "0x42008652",
+          "classify": [
+            "0x4200867e",
+            "0x42008680",
+            "0x42008684"
+          ],
+          "calibrate": "0x4200868e",
+          "sample_count": 5,
+          "filter_call": "0x420086f8",
+          "temperature_status_pairs": [
+            {
+              "temperature_store": "0x42008722",
+              "status_store": "0x42008736",
+              "temperature_offset": 1,
+              "status_offset": 3
+            },
+            {
+              "temperature_store": "0x4200876a",
+              "status_store": "0x4200877e",
+              "temperature_offset": 0,
+              "status_offset": 2
+            }
+          ]
+        },
+        {
+          "adc_channel": 1,
+          "read": "0x420087a2",
+          "classify": [
+            "0x420087c0",
+            "0x420087c2",
+            "0x420087c6"
+          ],
+          "calibrate": "0x420087d0",
+          "sample_count": 5,
+          "filter_call": "0x4200883c",
+          "temperature_status_pairs": [
+            {
+              "temperature_store": "0x42008866",
+              "status_store": "0x4200887a",
+              "temperature_offset": 0,
+              "status_offset": 2
+            },
+            {
+              "temperature_store": "0x420088f0",
+              "status_store": "0x42008904",
+              "temperature_offset": 1,
+              "status_offset": 3
+            }
+          ]
+        }
+      ],
+      "routing": {
+        "state_ram": "0x3fc9dcb4",
+        "compare_value": 1,
+        "channel0_branch": "0x42008716",
+        "channel1_branch": "0x4200885a",
+        "state1_channel0_status_offset": 3,
+        "state1_channel1_status_offset": 2,
+        "other_channel0_status_offset": 2,
+        "other_channel1_status_offset": 3
+      },
+      "consumer": {
+        "reads": [
+          "0x420152ce",
+          "0x420152da"
+        ],
+        "fault_branch": "0x420152e0",
+        "calls": [
+          "0x420152e0",
+          "0x420152e4",
+          "0x420152e8"
+        ],
+        "local_argument_zero": [
+          "0x42015302",
+          "0x42015304"
+        ],
+        "request_clear_store": "0x42015362"
+      },
+      "timestamp": {
+        "ram": "0x3fc9dcac",
+        "store": "0x4200889c",
+        "read": "0x42008578",
+        "predicate": "0x4200856a",
+        "zero_reject": "0x42008582",
+        "timer_call": "0x42008588",
+        "divide_argument": 1000,
+        "divide_call": "0x42008596",
+        "elapsed_subtract": "0x4200859a",
+        "unsigned_less_than": 2000,
+        "comparison": "0x4200859c",
+        "consumer": "0x42008ade",
+        "predicate_call": "0x42008b12",
+        "predicate_reject": "0x42008b16",
+        "other_timestamp_ram": "0x3fc9dcf0",
+        "other_timestamp_read": "0x42008aec",
+        "other_timestamp_nonzero": "0x42008b18",
+        "other_age_subtract": "0x42008b30",
+        "other_age_limit": 1999,
+        "other_age_reject": "0x42008b36",
+        "output_idle_call": "0x42008b3a",
+        "output_idle_entry": "0x420150ea",
+        "idle_reads": [
+          "0x420150ee",
+          "0x420150fa",
+          "0x42015104",
+          "0x4201510e"
+        ],
+        "idle_ram": [
+          "0x3fc9de84",
+          "0x3fc9de83",
+          "0x3fc9de82",
+          "0x3fc9de81"
+        ],
+        "direct_readiness_callers": [
+          "0x4200928e",
+          "0x420101f0"
+        ],
+        "app_ready_flag_store": "0x4200929e",
+        "network_timestamp_distinct": "0x3fc9dd50"
+      }
+    }
+  ],
+  "limits": [
+    "Only selected paths in two firmware families; no all-path control or physical shutdown proof.",
+    "Raw classification and nominal time constants not approved production limits.",
+    "04.x completion timestamp alone does not establish successful acquisition/calibration of both sensors or per-channel freshness.",
+    "Readiness predicate not established as continuous heating interlock; other timestamp writer and readiness flag semantics incomplete.",
+    "Network telemetry expiry remains open; no live hardware, firmware write, or P0 closure."
+  ]
+}

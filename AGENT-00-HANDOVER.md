@@ -37,3 +37,6 @@ Five MQTT events and six event-field offsets matched pinned ESP-MQTT SDK; 424-by
 
 ## Stage 22 — Ajan 00
 04.x NimBLE init/deinit wrapper and controller enable/disable/deinit candidates corroborated against pinned public SDK; host task run exit and handle clear traced. Direct cleanup callers remain in selected startup-failure path; normal shutdown and measured memory/power savings OPEN. See research/ble-lifecycle.md and JSON. No P0 closure; status-only chat.
+
+## Stage 23 — Ajan 00
+Direct sensor status stores and control consumers in 1.0.4/04.x; state-dependent 04.x channel publication; local acquisition-loop timestamp reader and nominal 2-second readiness checks resolved. Not continuous thermal cutoff proof; per-channel success age and second timestamp writer remain open. MQTT expiry remains separate and unresolved. See research/sensor-status-freshness.md and JSON. No physical P0 closure. Status-only chat.

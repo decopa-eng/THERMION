@@ -57,3 +57,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 22 — BLE host/controller lifecycle](ble-lifecycle.md), [evidence](ble-lifecycle-evidence.json): SDK wrapper matching, controller state transitions, host exit and bounded cleanup-reference search.
 - [AJAN 01 — Snapmaker stage 04](agent01/snapmaker-04.md), [evidence](agent01/snapmaker-04-evidence.json), [tests](agent01/snapmaker-04-tests.json).
 - [AJAN 01 — Snapmaker stage 05](agent01/snapmaker-05.md), [evidence](agent01/snapmaker-05-evidence.json), [tests](agent01/snapmaker-05-tests.json).
+- [Stage 23 — Sensor status and sample-age readiness](sensor-status-freshness.md), [evidence](sensor-status-freshness-evidence.json): direct status dataflow in two families, state-dependent publication, local timestamp consumer and idle readiness boundary.
