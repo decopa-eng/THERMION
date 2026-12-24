@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "stage": 126,
+  "agent": "00",
+  "firmware": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "image": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+    "version": "04.00.00.02"
+  },
+  "sdk": {
+    "repository": "espressif/esp-idf",
+    "tag": "v5.3.3",
+    "commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+    "strcmp_rom": "0x4000036c",
+    "strcmp_map": "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib.ld"
+  },
+  "validator": {
+    "entry": "0x4200c9f2",
+    "event_name_register": "s1",
+    "payload_object_register": "s0",
+    "discriminators": [
+      {
+        "call": "0x4200ca40",
+        "rom_target": "0x4000036c",
+        "compared_string": "ota_upgrade",
+        "string_address": "0x3c0f4278",
+        "alternate_branch": "0x4200caa6"
+      },
+      {
+        "call": "0x4200cac4",
+        "rom_target": "0x4000036c",
+        "compared_string": "ota_device_status",
+        "string_address": "0x3c0f429c",
+        "alternate_branch": "0x4200cafa"
+      }
+    ],
+    "json_type_helpers": {
+      "number": {
+        "entry": "0x42047214",
+        "type_byte_offset": 12,
+        "expected": 8
+      },
+      "string": {
+        "entry": "0x42047226",
+        "type_byte_offset": 12,
+        "expected": 16
+      },
+      "object": {
+        "entry": "0x42047238",
+        "type_byte_offset": 12,
+        "expected": 64
+      },
+      "load_width": "unsigned byte"
+    },
+    "field_contracts": {
+      "ota_upgrade": {
+        "cmd_id": {
+          "address": "0x3c0f5314",
+          "type": "String",
+          "type_id": 16
+        },
+        "status": {
+          "address": "0x3c0f5890",
+          "type": "String",
+          "type_id": 16
+        },
+        "biz_code": {
+          "address": "0x3c0f4284",
+          "type": "Number",
+          "type_id": 8
+        },
+        "message": {
+          "address": "0x3c0fb7f0",
+          "type": "String",
+          "type_id": 16
+        }
+      },
+      "ota_device_status": {
+        "sequence": {
+          "address": "0x3c0f4290",
+          "type": "Number",
+          "type_id": 8
+        },
+        "release_version": {
+          "address": "0x3c0f42b0",
+          "type": "String",
+          "type_id": 16
+        },
+        "components": {
+          "address": "0x3c0f431c",
+          "access": "top-level object lookup"
+        },
+        "components_hw0003": {
+          "address": "0x3c0f4308",
+          "parent": "components",
+          "type": "String",
+          "type_id": 16
+        }
+      }
+    },
+    "unresolved_branch_fields": [
+      "stage",
+      "task_id",
+      "progress",
+      "error_code",
+      "message"
+    ]
+  },
+  "ci": {
+    "run_id": 51603047999,
+    "job_id": 159496300733,
+    "checker_commit": "d80f527219e4254a15d725306aab366494dfc78b",
+    "conclusion": "success",
+    "checks": {
+      "event_field_strings": "8/8",
+      "strcmp_discriminators": "2/2",
+      "field_lookups": "6/6",
+      "JSON_type_helpers": "3/3",
+      "ota_upgrade_contract": "4/4",
+      "ota_device_status_contract": "2/2",
+      "components_hw0003_nested_lookup": "4/4"
+    }
+  },
+  "limits": [
+    "The full components map is not recovered.",
+    "The third event branch identity/schema remains unresolved.",
+    "No backend schema, MQTT/HTTP transport or runtime session was captured.",
+    "The vendor-reported IDF 5.3.3-dirty source tree may differ from signed upstream 5.3.3."
+  ]
+}

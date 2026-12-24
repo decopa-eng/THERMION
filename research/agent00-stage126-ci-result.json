@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "stage": 126,
+  "agent": "00",
+  "run_id": 51603047999,
+  "job_id": 159496300733,
+  "checker_commit": "d80f527219e4254a15d725306aab366494dfc78b",
+  "conclusion": "success",
+  "checks": {
+    "event_field_strings": "8/8",
+    "strcmp_discriminators": "2/2",
+    "field_lookups": "6/6",
+    "JSON_type_helpers": "3/3",
+    "ota_upgrade_contract": "4/4",
+    "ota_device_status_contract": "2/2",
+    "components_hw0003_nested_lookup": "4/4"
+  },
+  "scope": "Pinned-image static disassembly and host CI; no server/transport or device runtime test."
+}

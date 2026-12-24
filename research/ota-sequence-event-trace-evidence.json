@@ -76,5 +76,22 @@
     "No confirmation of MQTT versus HTTP or server-side event schema.",
     "The reported vendor ESP-IDF 5.3.3-dirty tree is not byte-for-byte proven equal to signed upstream v5.3.3.",
     "No power-cut or flash-fault test."
-  ]
+  ],
+  "stage126": {
+    "report": "ota-event-schema-validation.md",
+    "ota_upgrade": {
+      "cmd_id": "String",
+      "status": "String",
+      "biz_code": "Number",
+      "message": "String"
+    },
+    "ota_device_status": {
+      "sequence": "Number",
+      "release_version": "String",
+      "components": {
+        "hw0003": "String"
+      }
+    },
+    "checker_ci": "51603047999"
+  }
 }
