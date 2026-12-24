@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "stage": 116,
+  "agent": "00",
+  "version": "04.00.00.02",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "anchors": {
+    "writer": "0x4200fe8c",
+    "magic_store": "0x4200fea6",
+    "version_store": "0x4200feb4",
+    "crc_call": "0x4200feb6",
+    "crc_store": "0x4200fec2",
+    "blob_write_candidate_call": "0x4200fed8",
+    "sequence_update": "0x42012220",
+    "sequence_low_store": "0x4201222c",
+    "sequence_high_store": "0x4201222e",
+    "sequence_persist_call": "0x4201224e",
+    "read_crc_call": "0x42011e8e",
+    "read_invalid_clear": "0x42011e50"
+  },
+  "groups": 8,
+  "scope": "Selected local stores and calls only; exact NVS API identity, provider commit semantics, crash atomicity and all callers unresolved."
+}

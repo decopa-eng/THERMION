@@ -26,3 +26,5 @@ Sources: [ESP-IDF v5.3.3 OTA operations](https://github.com/espressif/esp-idf/bl
 Propose an independently specified versioned bounded journal, corruption rejection and safe initialization, with explicit interruption tests before and after persistence, boot selection and app confirmation. Require verified physical thermal safety, authenticated firmware and metadata, actual partition layout, bootloader/eFuse configuration and isolated recovery tests. No vendor schema or numeric limits approved as production settings. No physical P0 gate closed. No target operation. GNU C++23/ESP-IDF 6.1.1 unchanged.
 
 **Stage 27 follow-up:** [THM-OTA-010](reset-recovery.md) now locates the selected false-wrapper application call at 0x420123ae. Physical fallback/rollback success remains unproven.
+
+**Stage 116 follow-up:** [OTA journal write order](ota-journal-write-order.md) refines sequence-vs-journal ordering and identifies remaining persistent-commit boundary; no flash operation or atomicity claim.

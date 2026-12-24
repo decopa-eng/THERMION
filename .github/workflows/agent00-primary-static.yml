@@ -46,6 +46,8 @@ on:
       - 'tools/verify_agent00_task_creation.py'
       - 'tools/verify_agent00_target_stack.py'
       - 'tools/verify_agent00_mqtt_fragment_lifecycle.py'
+      - 'tools/verify_agent00_ota_journal_order.py'
+      - 'research/ota-journal-order-evidence.json'
       - 'research/mqtt-fragment-lifecycle-evidence.json'
       - 'research/task-stack-target-contract-evidence.json'
       - 'research/task-termination-reclaim-evidence.json'
@@ -162,3 +164,4 @@ jobs:
           python3 tools/verify_agent00_task_creation.py "$root"
           python3 tools/verify_agent00_target_stack.py
           python3 tools/verify_agent00_mqtt_fragment_lifecycle.py "$root"
+          python3 tools/verify_agent00_ota_journal_order.py "$root"
