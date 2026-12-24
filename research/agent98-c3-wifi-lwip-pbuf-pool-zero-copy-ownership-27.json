@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "pinned_submodule": {
+    "path": "components/lwip/lwip",
+    "repository": "espressif/esp-lwip",
+    "commit": "c6f2f878e7b0f86033214b85547d579be43351e3"
+  },
+  "sources": [
+    {
+      "repo": "espressif/esp-idf",
+      "ref": "v6.1.1",
+      "path": "components/lwip/port/include/lwipopts.h",
+      "blob_sha": "85e7b6037c241da57b7beb98d861919bface0df4"
+    },
+    {
+      "repo": "espressif/esp-idf",
+      "ref": "v6.1.1",
+      "path": "components/esp_wifi/src/wifi_netif.c",
+      "blob_sha": "418b249479dc5e23468aba1f0fab0ebd8d8e2131"
+    },
+    {
+      "repo": "espressif/esp-idf",
+      "ref": "v6.1.1",
+      "path": "components/esp_netif/lwip/esp_netif_lwip.c",
+      "blob_sha": "e264965ecff7b98ee9ebff3bfe4f4e585f277141"
+    },
+    {
+      "repo": "espressif/esp-idf",
+      "ref": "v6.1.1",
+      "path": "components/esp_wifi/include/esp_private/wifi.h",
+      "blob_sha": "6047ad67a1f54a561199e81e0a63eef2ae98e0db"
+    },
+    {
+      "repo": "espressif/esp-idf",
+      "ref": "v6.1.1",
+      "path": "components/esp_wifi/include/esp_private/wifi_os_adapter.h",
+      "blob_sha": "0495a83c5c2a28516e4997a69b9f596de9a86a0c"
+    },
+    {
+      "repo": "espressif/esp-lwip",
+      "ref": "c6f2f878e7b0f86033214b85547d579be43351e3",
+      "path": "src/include/lwip/opt.h",
+      "blob_sha": "bea0f4cc576d491426a118f5aa19ea914d93ac0e"
+    },
+    {
+      "repo": "espressif/esp-lwip",
+      "ref": "c6f2f878e7b0f86033214b85547d579be43351e3",
+      "path": "src/include/lwip/pbuf.h",
+      "blob_sha": "5a4fc88b37da8e89497dc0b8450bed25ddc8fdfe"
+    },
+    {
+      "repo": "espressif/esp-lwip",
+      "ref": "c6f2f878e7b0f86033214b85547d579be43351e3",
+      "path": "src/core/pbuf.c",
+      "blob_sha": "1fb64d411511d19fa4da61a4310ba88cb533c8a1"
+    },
+    {
+      "repo": "espressif/esp-lwip",
+      "ref": "c6f2f878e7b0f86033214b85547d579be43351e3",
+      "path": "src/core/ipv4/ip4_frag.c",
+      "blob_sha": "7923f8d7fff37bb00cece50bbc265c5e07f43be7"
+    },
+    {
+      "repo": "espressif/esp-lwip",
+      "ref": "c6f2f878e7b0f86033214b85547d579be43351e3",
+      "path": "src/core/ipv4/etharp.c",
+      "blob_sha": "367b7c130f83071fbd06ca235f5db0142cbd22ce"
+    }
+  ],
+  "defaults": {
+    "pbuf_pool_size": 16,
+    "pbuf_pool_bufsize": "LWIP_MEM_ALIGN_SIZE(TCP_MSS + PBUF_IP_HLEN + PBUF_TRANSPORT_HLEN + PBUF_LINK_ENCAPSULATION_HLEN + PBUF_LINK_HLEN)",
+    "ip_reass_max_pbufs": 10,
+    "arp_queueing": true,
+    "arp_queue_len_per_unresolved_neighbor": 3,
+    "memp_num_arp_queue_global": 30,
+    "lwip_netif_tx_single_pbuf": true
+  },
+  "derivations": {
+    "ipv4_reassembly_requirement": "PBUF_POOL_SIZE > IP_REASS_MAX_PBUFS; 16 > 10",
+    "dual_ipv4_ipv6_reassembly_requirement": "PBUF_POOL_SIZE > 2 * IP_REASS_MAX_PBUFS; 16 > 20 is false",
+    "reassembly_default": "IPv4 and IPv6 reassembly default disabled in ESP-IDF v6.1.1",
+    "arp_queues": "max 3 packets per unresolved peer, bounded by 30 global queue entries",
+    "pbuf_alloc": "PBUF_POOL allocates chained MEMP_PBUF_POOL objects; partial chain is freed if later object allocation fails"
+  },
+  "ownership": {
+    "arp_queue": "PBUF_NEEDS_COPY true -> pbuf_clone(PBUF_LINK,PBUF_RAM,...); otherwise pbuf_ref()",
+    "wifi_rx": "wifi netif callback -> esp_netif_receive -> configured lwip_input_fn; driver_free callback returns original frame via esp_wifi_internal_free_rx_buffer",
+    "wifi_tx_copy": "esp_wifi_internal_tx makes a copy",
+    "wifi_tx_reference": "esp_wifi_internal_tx_by_ref increments network-stack buffer ref; driver releases after processing",
+    "wifi_netif_tx_branch": "tx_by_ref selected only for CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP && !CONFIG_SPIRAM_IGNORE_NOTFOUND; else copy path",
+    "single_pbuf": "LWIP_NETIF_TX_SINGLE_PBUF tries single pbuf but can memcpy; driver must still check actual contiguity"
+  },
+  "unresolved": [
+    "Generated THERMION PBUF_POOL_SIZE/PBUF_POOL_BUFSIZE and all preprocessor overrides",
+    "Effective TCP_MSS, ETH_PAD_SIZE, IP version and memory alignment in product build",
+    "Actual configured lwip_input_fn and RX-buffer free timing in THERMION",
+    "Whether C3 build enables PSRAM-preferred Wi-Fi/LwIP allocation",
+    "No runtime pbuf occupancy, clone count, queue pressure or copied-byte measurement"
+  ]
+}
