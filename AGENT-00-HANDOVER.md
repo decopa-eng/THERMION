@@ -370,3 +370,6 @@ Stage 102 closure: run 51572855506/job 159395540529, exact commit 0e754c527c8b00
 
 ## Stage 103 — Ajan 00
 Pinned target linker TLS adjacency, initialized vs NOLOAD zero storage, Picolibc compatibility stub 16/4 B and conditional getreent ABI limitation reviewed. Eight illustrative alignment examples, not added to historic test count. Stage 102 actual receipt recorded. No production settings, measured savings or physical P0 closure. See research/task-tls-placement-compatibility.md.
+
+## Stage 104 — Ajan 00
+Stage 102 residual 17 symbols classified exactly once; target guards, conditional unwind wrappers, pthread key/once, GCC allocation candidates, unresolved atexit and fixture callbacks. THM-A00-FIND-104-01: selected pthread_once source publication order; independent abstract 10 interleavings, six first-claim cases, three early-return and one early-use witness. No reproduced race, runtime or product patch. See research/task-tls-residual-dependencies.md and evidence JSON. Prior CI counts unchanged; all physical P0 open.

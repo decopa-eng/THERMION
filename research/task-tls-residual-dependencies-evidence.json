@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "agent": "00",
+  "stage": 104,
+  "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "gcc_commit": "0dbf584943ac179894690b389f3a37926bb4cd33",
+  "stage102_receipt_blob": "352a93c952e558812cf8c53ff36c61c7421e673d",
+  "groups": {
+    "sdk_guard_and_dso": [
+      "__cxa_guard_abort",
+      "__cxa_guard_acquire",
+      "__cxa_guard_release",
+      "__dso_handle"
+    ],
+    "sdk_conditional_unwind_wrappers": [
+      "_Unwind_Resume",
+      "__gxx_personality_v0"
+    ],
+    "sdk_pthread": [
+      "pthread_getspecific",
+      "pthread_key_create",
+      "pthread_key_delete",
+      "pthread_once",
+      "pthread_setspecific"
+    ],
+    "gcc_cpp_allocation_candidates": [
+      "_ZSt7nothrow",
+      "_ZdlPvj",
+      "_ZnwjRKSt9nothrow_t"
+    ],
+    "libc_exit_candidate": [
+      "atexit"
+    ],
+    "fixture_callbacks": [
+      "witness_seed",
+      "witness_sink"
+    ]
+  },
+  "source_blobs": {
+    "components/cxx/cxx_guards.cpp": "e4f9f905a66e345967da6af49a6d9c44af8cf405",
+    "components/cxx/cxx_exception_stubs.cpp": "7e794755c0727f034386a298ad4dcf832624a7ef",
+    "components/cxx/CMakeLists.txt": "8ce7bb6005a39f5462d817aea30d2ac3562bc483",
+    "components/pthread/pthread.c": "69f0c440f0d6371d70921aad8696509857ad603e",
+    "components/pthread/pthread_local_storage.c": "a9e17a7a6806d1548df0a544226f0fe6bcd06d56",
+    "components/pthread/test_apps/pthread_unity_tests/main/test_pthread.c": "1f2232c3badb6aab236e7063dba9d733735eb512",
+    "libstdc++-v3/libsupc++/new_opnt.cc": "236f659d032b8f7bc93bdb31b4189d40c7e800d5",
+    "libstdc++-v3/libsupc++/del_ops.cc": "d56a8a2c0486b6acda8bd89ee5ec2cf1e399c69b",
+    "libstdc++-v3/libsupc++/new_handler.cc": "7cd3e5a69fde6cab6077933a188290ddd2d3569d",
+    "libstdc++-v3/libsupc++/new_op.cc": "a45408b349ab3eabc905e1575586ab59af7de3f8",
+    "libstdc++-v3/libsupc++/del_op.cc": "2431b15ee1ec9c1c9ef531fc08355e3609435d5e"
+  },
+  "abstract_model": {
+    "all_order_preserving_interleavings": 10,
+    "eligible_first_caller_claims": 6,
+    "early_returns": 3,
+    "early_uses": 1,
+    "cases": [
+      {
+        "order": [
+          "claim",
+          "init",
+          "return",
+          "observe",
+          "use"
+        ],
+        "early_return": false,
+        "early_use": false
+      },
+      {
+        "order": [
+          "claim",
+          "init",
+          "observe",
+          "return",
+          "use"
+        ],
+        "early_return": false,
+        "early_use": false
+      },
+      {
+        "order": [
+          "claim",
+          "init",
+          "observe",
+          "use",
+          "return"
+        ],
+        "early_return": false,
+        "early_use": false
+      },
+      {
+        "order": [
+          "claim",
+          "observe",
+          "init",
+          "return",
+          "use"
+        ],
+        "early_return": true,
+        "early_use": false
+      },
+      {
+        "order": [
+          "claim",
+          "observe",
+          "init",
+          "use",
+          "return"
+        ],
+        "early_return": true,
+        "early_use": false
+      },
+      {
+        "order": [
+          "claim",
+          "observe",
+          "use",
+          "init",
+          "return"
+        ],
+        "early_return": true,
+        "early_use": true
+      }
+    ]
+  },
+  "scope": "Source attribution candidates and executed abstract event model only. No target scheduling, reproduced failure, final link, or resource measurement."
+}
