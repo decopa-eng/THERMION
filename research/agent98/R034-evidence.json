@@ -1,0 +1,801 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R034",
+  "baseline": "367c548ac74e2f6e0a64be98436791fd17b0c80f",
+  "reference": {
+    "path": "R033-evidence.json",
+    "blob": "78503d03c8a576f92a3eed4c2ffbeb406cf33343",
+    "sourceBlob": "a9e3d7710e4142e4f5123c69733d525cdb8e614f",
+    "localRetainedSourceSHA256": "deef795fe231f83ccda062b579f7c8f50d9f2c12a61aae011b72f3c03aa1cf21",
+    "localRetainedGenericObjectSHA256": "a65b8f04b2c4a3c0c7bae1ad9cce0984a82bf58828dbe3821f7c70c05ac9bf69"
+  },
+  "sdk": {
+    "run": 51534109805,
+    "job": 159267167380,
+    "head": "c4bcd336166e63b1dc1beb8bba4996c8db6e3c48",
+    "conclusion": "success",
+    "normalizedLogCharacters": 91713,
+    "jsonCharacters": 45609,
+    "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "containerDigest": "sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+    "compiler": "COMPILER=riscv32-esp-elf-g++ (crosstool-NG esp-15.2.0_20251204) 15.2.0",
+    "objdump": "OBJDUMP=GNU objdump (crosstool-NG esp-15.2.0_20251204) 2.45",
+    "generatedCommand": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-g++ -DESP_PLATFORM -DESP_PSA_ITS_AVAILABLE -DIDF_VER=\\\"v6.1.1\\\" -DMBEDTLS_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\" -DMBEDTLS_MAJOR_VERSION=4 -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -DTF_PSA_CRYPTO_USER_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\" -DUNITY_INCLUDE_CONFIG_H -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -D__STDC_WANT_LIB_EXT1__=0 -I/project/build/config -I/project/main -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/esp_hal_gpspi/include -I/opt/esp/idf/components/esp_hal_gpspi/esp32c3/include -I/opt/esp/idf/components/esp_hal_clock/include -I/opt/esp/idf/components/esp_hal_clock/esp32c3/include -I/opt/esp/idf/components/esp_hal_mspi/include -I/opt/esp/idf/components/esp_hal_mspi/esp32c3/include -I/opt/esp/idf/components/esp_blockdev/include -I/opt/esp/idf/components/esp_hal_security/esp32c3/include -I/opt/esp/idf/components/esp_hal_security/include -I/opt/esp/idf/components/esp_app_format/include -I/opt/esp/idf/components/esp_bootloader_format/include -I/opt/esp/idf/components/app_update/include -I/opt/esp/idf/components/bootloader_support/include -I/opt/esp/idf/components/bootloader_support/bootloader_flash/include -I/opt/esp/idf/components/esp_partition/include -I/opt/esp/idf/components/efuse/include -I/opt/esp/idf/components/efuse/esp32c3/include -I/opt/esp/idf/components/esp_security/include -I/opt/esp/idf/components/esp_driver_gpio/include -I/opt/esp/idf/components/esp_pm/include -I/opt/esp/idf/components/esp_mm/include -I/opt/esp/idf/components/esp_driver_dma/include -I/opt/esp/idf/components/mbedtls/port/include -I/opt/esp/idf/components/mbedtls/mbedtls/include -I/opt/esp/idf/components/mbedtls/mbedtls/library -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/core -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/extras -I/opt/esp/idf/components/mbedtls/esp_crt_bundle/include -I/opt/esp/idf/components/mbedtls/port/psa_driver/include -I/opt/esp/idf/components/mbedtls/port/psa_crypto_storage/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/include -I/project/build/esp-idf/mbedtls/mbedtls/tf-psa-crypto/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/everest/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/p256-m/p256-m -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/pqcp/include -I/opt/esp/idf/components/esp_hal_timg/include -I/opt/esp/idf/components/esp_hal_timg/esp32c3/include -I/opt/esp/idf/components/esp_hal_wdt/include -I/opt/esp/idf/components/esp_hal_wdt/esp32c3/include -I/opt/esp/idf/components/esp_hal_rtc_timer/include -I/opt/esp/idf/components/esp_hal_rtc_timer/esp32c3/include -I/opt/esp/idf/components/spi_flash/include -I/opt/esp/idf/components/esp_usb_cdc_rom_console/include -I/opt/esp/idf/components/esp_hal_systimer/include -I/opt/esp/idf/components/esp_hal_systimer/esp32c3/include -I/opt/esp/idf/components/esp_hal_touch_sens/include -I/opt/esp/idf/components/pthread/include -I/opt/esp/idf/components/esp_timer/include -I/opt/esp/idf/components/esp_ringbuf/include -I/opt/esp/idf/components/esp_psram/include -I/opt/esp/idf/components/esp_psram/device/include -I/opt/esp/idf/components/esp_driver_uart/include -I/opt/esp/idf/components/vfs/include -I/opt/esp/idf/components/esp_driver_gptimer/include -I/opt/esp/idf/components/app_trace/include -I/opt/esp/idf/components/esp_event/include -I/opt/esp/idf/components/nvs_sec_provider/include -I/opt/esp/idf/components/nvs_flash/include -I/opt/esp/idf/components/esp_phy/include -I/opt/esp/idf/components/esp_phy/esp32c3/include -I/opt/esp/idf/components/esp_driver_usb_serial_jtag/include -I/opt/esp/idf/components/esp_netif/include -I/opt/esp/idf/components/wpa_supplicant/include -I/opt/esp/idf/components/wpa_supplicant/port/include -I/opt/esp/idf/components/wpa_supplicant/esp_supplicant/include -I/opt/esp/idf/components/esp_coex/include -I/opt/esp/idf/components/esp_wifi/include -I/opt/esp/idf/components/esp_wifi/include/local -I/opt/esp/idf/components/esp_wifi/wifi_apps/include -I/opt/esp/idf/components/esp_wifi/wifi_apps/nan_app/include -I/opt/esp/idf/components/esp_wifi/remote/include -I/opt/esp/idf/components/esp_driver_spi/include -I/opt/esp/idf/components/esp_gdbstub/include -I/opt/esp/idf/components/unity/include -I/opt/esp/idf/components/unity/unity/src -I/opt/esp/idf/components/cmock/CMock/src -I/opt/esp/idf/components/console -I/opt/esp/idf/components/esp_hal_i2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_i2c/include -I/opt/esp/idf/components/esp_hal_twai/include -I/opt/esp/idf/components/esp_hal_twai/esp32c3/include -I/opt/esp/idf/components/driver/i2c/include -I/opt/esp/idf/components/driver/touch_sensor/include -I/opt/esp/idf/components/driver/twai/include -I/opt/esp/idf/components/http_parser -I/opt/esp/idf/components/esp-tls -I/opt/esp/idf/components/esp-tls/esp-tls-crypto -I/opt/esp/idf/components/esp_adc/include -I/opt/esp/idf/components/esp_adc/interface -I/opt/esp/idf/components/esp_adc/esp32c3/include -I/opt/esp/idf/components/esp_hal_asrc/include -I/opt/esp/idf/components/esp_asrc_adapter/include -I/opt/esp/idf/components/esp_blockdev_util/include -I/opt/esp/idf/components/esp_hal_ana_cmpr/include -I/opt/esp/idf/components/esp_driver_ana_cmpr/include -I/opt/esp/idf/components/esp_driver_bitscrambler/include -I/opt/esp/idf/components/esp_hal_cam/include -I/opt/esp/idf/components/esp_driver_isp/include -I/opt/esp/idf/components/esp_driver_cam/include -I/opt/esp/idf/components/esp_driver_cam/interface -I/opt/esp/idf/components/esp_hal_cordic/include -I/opt/esp/idf/components/esp_driver_cordic/include -I/opt/esp/idf/components/esp_driver_dac/include -I/opt/esp/idf/components/esp_driver_i2c/include -I/opt/esp/idf/components/esp_hal_i2s/include -I/opt/esp/idf/components/esp_hal_i2s/esp32c3/include -I/opt/esp/idf/components/esp_driver_i2s/include -I/opt/esp/idf/components/esp_hal_i3c/include -I/opt/esp/idf/components/esp_driver_i3c/include -I/opt/esp/idf/components/esp_hal_jpeg/include -I/opt/esp/idf/components/esp_driver_jpeg/include -I/opt/esp/idf/components/esp_hal_ledc/include -I/opt/esp/idf/components/esp_hal_ledc/esp32c3/include -I/opt/esp/idf/components/esp_driver_ledc/include -I/opt/esp/idf/components/esp_hal_mcpwm/include -I/opt/esp/idf/components/esp_driver_mcpwm/include -I/opt/esp/idf/components/esp_hal_parlio/include -I/opt/esp/idf/components/esp_driver_parlio/include -I/opt/esp/idf/components/esp_hal_pcnt/include -I/opt/esp/idf/components/esp_driver_pcnt/include -I/opt/esp/idf/components/esp_hal_ppa/include -I/opt/esp/idf/components/esp_driver_ppa/include -I/opt/esp/idf/components/esp_hal_rmt/include -I/opt/esp/idf/components/esp_hal_rmt/esp32c3/include -I/opt/esp/idf/components/esp_driver_rmt/include -I/opt/esp/idf/components/esp_hal_sd/include -I/opt/esp/idf/components/sdmmc/include -I/opt/esp/idf/components/esp_driver_sd_intf/include -I/opt/esp/idf/components/esp_driver_sdio/include -I/opt/esp/idf/components/esp_driver_sdm/include -I/opt/esp/idf/components/esp_driver_sdmmc/include -I/opt/esp/idf/components/esp_driver_sdmmc/legacy/include -I/opt/esp/idf/components/esp_driver_sdspi/include -I/opt/esp/idf/components/esp_driver_tsens/include -I/opt/esp/idf/components/esp_driver_twai/include -I/opt/esp/idf/components/esp_hal_emac/include -I/opt/esp/idf/components/esp_eth/include -I/opt/esp/idf/components/esp_hal_ieee802154/include -I/opt/esp/idf/components/esp_hal_lcd/include -I/opt/esp/idf/components/esp_hid/include -I/opt/esp/idf/components/tcp_transport/include -I/opt/esp/idf/components/esp_http_client/include -I/opt/esp/idf/components/esp_http_server/include -I/opt/esp/idf/components/esp_https_ota/include -I/opt/esp/idf/components/esp_https_server/include -I/opt/esp/idf/components/esp_lcd/include -I/opt/esp/idf/components/esp_lcd/interface -I/opt/esp/idf/components/protobuf-c/protobuf-c -I/opt/esp/idf/components/protocomm/include/common -I/opt/esp/idf/components/protocomm/include/security -I/opt/esp/idf/components/protocomm/include/transports -I/opt/esp/idf/components/protocomm/include/crypto/srp6a -I/opt/esp/idf/components/protocomm/proto-c -I/opt/esp/idf/components/esp_local_ctrl/include -I/opt/esp/idf/components/esp_trace/include -I/opt/esp/idf/components/wear_levelling/include -I/opt/esp/idf/components/fatfs/diskio -I/opt/esp/idf/components/fatfs/src -I/opt/esp/idf/components/fatfs/vfs -I/opt/esp/idf/components/ieee802154/include -I/opt/esp/idf/components/rt/include -I/opt/esp/idf/components/spiffs/include @\"/project/build/toolchain/cxxflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu++26 -fno-exceptions -fuse-cxa-atexit -std=gnu++23 -o esp-idf/main/CMakeFiles/__idf_main.dir/probe.cpp.obj -c /project/main/probe.cpp",
+    "outerCommandOnly": true,
+    "config": [
+      "CONFIG_LIBC_PICOLIBC=y",
+      "CONFIG_COMPILER_FLOAT_LIB_FROM_GCCLIB=y",
+      "CONFIG_FREERTOS_UNICORE=y"
+    ],
+    "workflowBlob": "53c89c8598e87e9a5fdb4b365ebf38c7bde14d7e",
+    "harnessBlob": "abd066e086de56df2fa8170810a454d8ddc35f22",
+    "harnessSHA256": "5835643e90bc3d51c3be1f8f8ee57c885cf5fb9f67ae71d03c62318abd32faf8",
+    "rawRows": [
+      {
+        "mode": "base",
+        "extra": [],
+        "sha256": "398b239322bb5e499720a6ea1ccf113ea86a37f6ab33b5438fcebefbaf44f687",
+        "file_bytes": 10636,
+        "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          9436 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         30\n  Section header string table index: 29\n",
+        "function_sizes": {
+          "trunc_q": 6,
+          "floor_q": 16,
+          "nearest_away_q": 40,
+          "nearest_even_q": 52
+        },
+        "disassembly": "\n/project/research-output/base.o:     file format elf32-littleriscv\n\n\nDisassembly of section .text.trunc_q:\n\n00000000 <trunc_q>:\n   0:\t02b54533          \tdiv\ta0,a0,a1\n\n00000004 <.LM4>:\n   4:\t8082                \tret\n\nDisassembly of section .text.floor_q:\n\n00000000 <floor_q>:\n   0:\t02b547b3          \tdiv\ta5,a0,a1\n\n00000004 <.LM9>:\n   4:\t02b56533          \trem\ta0,a0,a1\n\n00000008 <.LM10>:\n   8:\t817d                \tsrli\ta0,a0,0x1f\n\n0000000a <.LM11>:\n   a:\t40a78533          \tsub\ta0,a5,a0\n   e:\t8082                \tret\n\nDisassembly of section .text.nearest_away_q:\n\n00000000 <nearest_away_q>:\n   0:\t02b567b3          \trem\ta5,a0,a1\n\n00000004 <.LM15>:\n   4:\t41f7d713          \tsrai\ta4,a5,0x1f\n   8:\t8fb9                \txor\ta5,a5,a4\n   a:\t8f99                \tsub\ta5,a5,a4\n\n0000000c <.LM16>:\n   c:\t02b546b3          \tdiv\ta3,a0,a1\n\n00000010 <.LM17>:\n  10:\t8d9d                \tsub\ta1,a1,a5\n\n00000012 <.LM20>:\n  12:\t00b7c963          \tblt\ta5,a1,24 <.L5>\n\t\t\t12: R_RISCV_BRANCH\t.L5\n\n00000016 <.LM21>:\n  16:\tfff54513          \tnot\ta0,a0\n\n0000001a <.LM22>:\n  1a:\t857d                \tsrai\ta0,a0,0x1f\n\n0000001c <.LM23>:\n  1c:\t8909                \tandi\ta0,a0,2\n  1e:\t157d                \taddi\ta0,a0,-1\n\n00000020 <.L4>:\n  20:\t9536                \tadd\ta0,a0,a3\n  22:\t8082                \tret\n\n00000024 <.L5>:\n  24:\t4501                \tli\ta0,0\n\n00000026 <.LM26>:\n  26:\tbfed                \tj\t20 <.L4>\n\t\t\t26: R_RISCV_RVC_JUMP\t.L4\n\nDisassembly of section .text.nearest_even_q:\n\n00000000 <nearest_even_q>:\n   0:\t02b56733          \trem\ta4,a0,a1\n\n00000004 <.LM30>:\n   4:\t41f75793          \tsrai\ta5,a4,0x1f\n   8:\t8f3d                \txor\ta4,a4,a5\n   a:\t8f1d                \tsub\ta4,a4,a5\n\n0000000c <.LM31>:\n   c:\t02b546b3          \tdiv\ta3,a0,a1\n\n00000010 <.LM32>:\n  10:\t8d99                \tsub\ta1,a1,a4\n\n00000012 <.LM35>:\n  12:\t00e5c863          \tblt\ta1,a4,22 <.L8>\n\t\t\t12: R_RISCV_BRANCH\t.L8\n\n00000016 <.LM36>:\n  16:\t4781                \tli\ta5,0\n\n00000018 <.LM37>:\n  18:\t00e59b63          \tbne\ta1,a4,2e <.L9>\n\t\t\t18: R_RISCV_BRANCH\t.L9\n  1c:\t0016f793          \tandi\ta5,a3,1\n\n00000020 <.LM38>:\n  20:\tc799                \tbeqz\ta5,2e <.L9>\n\t\t\t20: R_RISCV_RVC_BRANCH\t.L9\n\n00000022 <.L8>:\n  22:\tfff54513          \tnot\ta0,a0\n\n00000026 <.LM40>:\n  26:\t41f55793          \tsrai\ta5,a0,0x1f\n  2a:\t8b89                \tandi\ta5,a5,2\n  2c:\t17fd                \taddi\ta5,a5,-1\n\n0000002e <.L9>:\n  2e:\t00d78533          \tadd\ta0,a5,a3\n  32:\t8082                \tret\n",
+        "undefined": "",
+        "relocations": "\nRelocation section '.rela.text.nearest_away_q' at offset 0x181c contains 2 entries:\n Offset     Info    Type                Sym. Value  Symbol's Name + Addend\n00000012  00001e10 R_RISCV_BRANCH         00000024   .L5 + 0\n00000026  00001f2d R_RISCV_RVC_JUMP       00000020   .L4 + 0\n\nRelocation section '.rela.text.nearest_even_q' at offset 0x1834 contains 3 entries:\n Offset     Info    Type                Sym. Value  Symbol's Name + Addend\n00000012  00002010 R_RISCV_BRANCH         00000022   .L8 + 0\n00000018  00002110 R_RISCV_BRANCH         0000002e   .L9 + 0\n00000020  0000212c R_RISCV_RVC_BRANCH     0000002e   .L9 + 0\n\nRelocation section '.rela.debug_info' at offset 0x1858 contains 53 entries:\n Offset     Info    Type                Sym. Value  Symbol's Name + Addend\n00000006  00002201 R_RISCV_32             00000000   .Ldebug_abbrev0 + 0\n0000000c  00002301 R_RISCV_32             0000003b   .LASF6 + 0\n00000011  00002401 R_RISCV_32             000001fe   .LASF7 + 0\n00000015  00002501 R_RISCV_32             00000000   .LASF8 + 0\n00000019  00002601 R_RISCV_32             00000000   .Ldebug_ranges0 + 0\n00000021  00002701 R_RISCV_32             00000000   .Ldebug_line0 + 0\n00000028  00002801 R_RISCV_32             000001e7   .LASF0 + 0\n0000002f  00002901 R_RISCV_32             00000017   .LASF1 + 0\n00000049  00002a01 R_RISCV_32             00000225   .LASF2 + 0\n0000004e  00002b01 R_RISCV_32             00000024   .LASF3 + 0\n00000059  00002c01 R_RISCV_32             00000000   .LFB3 + 0\n0000005d  00002d23 R_RISCV_ADD32          00000034   .LFE3 + 0\n0000005d  00002c27 R_RISCV_SUB32          00000000   .LFB3 + 0\n00000071  00002e01 R_RISCV_32             00000006   .LLST9 + 0\n00000075  00002f01 R_RISCV_32             00000000   .LVUS9 + 0\n00000083  00003001 R_RISCV_32             0000003f   .LLST10 + 0\n00000087  00003101 R_RISCV_32             0000003b   .LVUS10 + 0\n00000095  00003201 R_RISCV_32             00000068   .LLST11 + 0\n00000099  00003301 R_RISCV_32             00000066   .LVUS11 + 0\n000000a7  00003401 R_RISCV_32             00000083   .LLST12 + 0\n000000ab  00003501 R_RISCV_32             0000007b   .LVUS12 + 0\n000000bb  00003601 R_RISCV_32             000000fa   .LLST13 + 0\n000000bf  00003701 R_RISCV_32             000000f8   .LVUS13 + 0\n000000c5  00003801 R_RISCV_32             00000216   .LASF4 + 0\n000000d0  00003901 R_RISCV_32             00000000   .LFB2 + 0\n000000d4  00003a23 R_RISCV_ADD32          00000028   .LFE2 + 0\n000000d4  00003927 R_RISCV_SUB32          00000000   .LFB2 + 0\n000000e8  00003b01 R_RISCV_32             00000117   .LLST4 + 0\n000000ec  00003c01 R_RISCV_32             0000010d   .LVUS4 + 0\n000000fa  00003d01 R_RISCV_32             0000016f   .LLST5 + 0\n000000fe  00003e01 R_RISCV_32             0000016b   .LVUS5 + 0\n0000010c  00003f01 R_RISCV_32             00000198   .LLST6 + 0\n00000110  00004001 R_RISCV_32             00000196   .LVUS6 + 0\n0000011e  00004101 R_RISCV_32             000001b7   .LLST7 + 0\n00000122  00004201 R_RISCV_32             000001ab   .LVUS7 + 0\n00000132  00004301 R_RISCV_32             0000026b   .LLST8 + 0\n00000136  00004401 R_RISCV_32             00000269   .LVUS8 + 0\n0000013c  00004501 R_RISCV_32             00000033   .LASF5 + 0\n00000147  00004601 R_RISCV_32             00000000   .LFB1 + 0\n0000014b  00004723 R_RISCV_ADD32          00000010   .LFE1 + 0\n0000014b  00004627 R_RISCV_SUB32          00000000   .LFB1 + 0\n0000015f  00004801 R_RISCV_32             00000282   .LLST1 + 0\n00000163  00004901 R_RISCV_32             0000027e   .LVUS1 + 0\n0000017d  00004a01 R_RISCV_32             000002ad   .LLST2 + 0\n00000181  00004b01 R_RISCV_32             000002a9   .LVUS2 + 0\n0000018f  00004c01 R_RISCV_32             000002d6   .LLST3 + 0\n00000193  00004d01 R_RISCV_32             000002d0   .LVUS3 + 0\n00000199  00004e01 R_RISCV_32             0000000f   .LASF9 + 0\n000001a4  00004f01 R_RISCV_32             00000000   .LFB0 + 0\n000001a8  00005023 R_RISCV_ADD32          00000006   .LFE0 + 0\n000001a8  00004f27 R_RISCV_SUB32          00000000   .LFB0 + 0\n000001b8  00005101 R_RISCV_32             0000031c   .LLST0 + 0\n000001bc  00005201 R_RISCV_32             00000318   .LVUS0 + 0\n\nRelocation section '.rela.debug_loc' at offset 0x1ad4 contains 70 entries:\n Offset     Info    Type                Sym. Value  Symbol's Name + Addend\n00000006  00005301 R_RISCV_32             00000000   .LVL13 + 0\n0000000a  00005401 R_RISCV_32             00000026   .LVL16 + 0\n00000011  00005401 R_RISCV_32             00000026   .LVL16 + 0\n00000015  00005501 R_RISCV_32             0000002e   .LVL17 + 0\n0000001f  00005501 R_RISCV_32             0000002e   .LVL17 + 0\n00000023  00002d01 R_RISCV_32             00000034   .LFE3 + 0\n0000003f  00005301 R_RISCV_32             00000000   .LVL13 + 0\n00000043  00005601 R_RISCV_32             00000012   .LVL15 + 0\n0000004a  00005601 R_RISCV_32             00000012   .LVL15 + 0\n0000004e  00002d01 R_RISCV_32             00000034   .LFE3 + 0\n00000068  00005701 R_RISCV_32             00000010   .LVL14 + 0\n0000006c  00002d01 R_RISCV_32             00000034   .LFE3 + 0\n00000083  00005701 R_RISCV_32             00000010   .LVL14 + 0\n00000087  00005601 R_RISCV_32             00000012   .LVL15 + 0\n00000097  00005601 R_RISCV_32             00000012   .LVL15 + 0\n0000009b  00005401 R_RISCV_32             00000026   .LVL16 + 0\n000000b2  00005401 R_RISCV_32             00000026   .LVL16 + 0\n000000b6  00005501 R_RISCV_32             0000002e   .LVL17 + 0\n000000ce  00005501 R_RISCV_32             0000002e   .LVL17 + 0\n000000d2  00002d01 R_RISCV_32             00000034   .LFE3 + 0\n000000fa  00005701 R_RISCV_32             00000010   .LVL14 + 0\n000000fe  00002d01 R_RISCV_32             00000034   .LFE3 + 0\n00000117  00005801 R_RISCV_32             00000000   .LVL6 + 0\n0000011b  00005901 R_RISCV_32             0000001a   .LVL9 + 0\n00000122  00005901 R_RISCV_32             0000001a   .LVL9 + 0\n00000126  00005a01 R_RISCV_32             0000001c   .LVL10 + 0\n00000130  00005a01 R_RISCV_32             0000001c   .LVL10 + 0\n00000134  00005b01 R_RISCV_32             00000024   .LVL11 + 0\n00000144  00005b01 R_RISCV_32             00000024   .LVL11 + 0\n00000148  00005c01 R_RISCV_32             00000026   .LVL12 + 0\n0000014f  00005c01 R_RISCV_32             00000026   .LVL12 + 0\n00000153  00003a01 R_RISCV_32             00000028   .LFE2 + 0\n0000016f  00005801 R_RISCV_32             00000000   .LVL6 + 0\n00000173  00005d01 R_RISCV_32             00000012   .LVL8 + 0\n0000017a  00005d01 R_RISCV_32             00000012   .LVL8 + 0\n0000017e  00003a01 R_RISCV_32             00000028   .LFE2 + 0\n00000198  00005e01 R_RISCV_32             00000010   .LVL7 + 0\n0000019c  00003a01 R_RISCV_32             00000028   .LFE2 + 0\n000001b7  00005e01 R_RISCV_32             00000010   .LVL7 + 0\n000001bb  00005d01 R_RISCV_32             00000012   .LVL8 + 0\n000001cb  00005d01 R_RISCV_32             00000012   .LVL8 + 0\n000001cf  00005901 R_RISCV_32             0000001a   .LVL9 + 0\n000001e6  00005901 R_RISCV_32             0000001a   .LVL9 + 0\n000001ea  00005a01 R_RISCV_32             0000001c   .LVL10 + 0\n00000202  00005a01 R_RISCV_32             0000001c   .LVL10 + 0\n00000206  00005b01 R_RISCV_32             00000024   .LVL11 + 0\n00000224  00005b01 R_RISCV_32             00000024   .LVL11 + 0\n00000228  00005c01 R_RISCV_32             00000026   .LVL12 + 0\n0000023f  00005c01 R_RISCV_32             00000026   .LVL12 + 0\n00000243  00003a01 R_RISCV_32             00000028   .LFE2 + 0\n0000026b  00005e01 R_RISCV_32             00000010   .LVL7 + 0\n0000026f  00003a01 R_RISCV_32             00000028   .LFE2 + 0\n00000282  00005f01 R_RISCV_32             00000000   .LVL2 + 0\n00000286  00006001 R_RISCV_32             00000008   .LVL4 + 0\n0000028d  00006001 R_RISCV_32             00000008   .LVL4 + 0\n00000291  00004701 R_RISCV_32             00000010   .LFE1 + 0\n000002ad  00005f01 R_RISCV_32             00000000   .LVL2 + 0\n000002b1  00006101 R_RISCV_32             00000004   .LVL3 + 0\n000002bd  00006101 R_RISCV_32             00000004   .LVL3 + 0\n000002c1  00004701 R_RISCV_32             00000010   .LFE1 + 0\n000002d6  00005f01 R_RISCV_32             00000000   .LVL2 + 0\n000002da  00006001 R_RISCV_32             00000008   .LVL4 + 0\n000002ea  00006001 R_RISCV_32             00000008   .LVL4 + 0\n000002ee  00006201 R_RISCV_32             0000000a   .LVL5 + 0\n000002f5  00006201 R_RISCV_32             0000000a   .LVL5 + 0\n000002f9  00004701 R_RISCV_32             00000010   .LFE1 + 0\n0000031c  00006301 R_RISCV_32             00000000   .LVL0 + 0\n00000320  00006401 R_RISCV_32             00000004   .LVL1 + 0\n00000327  00006401 R_RISCV_32             00000004   .LVL1 + 0\n0000032b  00005001 R_RISCV_32             00000006   .LFE0 + 0\n\nRelocation section '.rela.debug_aranges' at offset 0x1e1c contains 13 entries:\n Offset     Info    Type                Sym. Value  Symbol's Name + Addend\n00000006  00006501 R_RISCV_32             00000000   .Ldebug_info0 + 0\n00000010  00004f01 R_RISCV_32             00000000   .LFB0 + 0\n00000014  00005023 R_RISCV_ADD32          00000006   .LFE0 + 0\n00000014  00004f27 R_RISCV_SUB32          00000000   .LFB0 + 0\n00000018  00004601 R_RISCV_32             00000000   .LFB1 + 0\n0000001c  00004723 R_RISCV_ADD32          00000010   .LFE1 + 0\n0000001c  00004627 R_RISCV_SUB32          00000000   .LFB1 + 0\n00000020  00003901 R_RISCV_32             00000000   .LFB2 + 0\n00000024  00003a23 R_RISCV_ADD32          00000028   .LFE2 + 0\n00000024  00003927 R_RISCV_SUB32          00000000   .LFB2 + 0\n00000028  00002c01 R_RISCV_32             00000000   .LFB3 + 0\n0000002c  00002d23 R_RISCV_ADD32          00000034   .LFE3 + 0\n0000002c  00002c27 R_RISCV_SUB32          00000000   .LFB3 + 0\n\nRelocation section '.rela.debug_ranges' at offset 0x1eb8 contains 8 entries:\n Offset     Info    Type                Sym. Value  Symbol's Name + Addend\n00000000  00004f01 R_RISCV_32             00000000   .LFB0 + 0\n00000004  00005001 R_RISCV_32             00000006   .LFE0 + 0\n00000008  00004601 R_RISCV_32             00000000   .LFB1 + 0\n0000000c  00004701 R_RISCV_32             00000010   .LFE1 + 0\n00000010  00003901 R_RISCV_32             00000000   .LFB2 + 0\n00000014  00003a01 R_RISCV_32             00000028   .LFE2 + 0\n00000018  00002c01 R_RISCV_32             00000000   .LFB3 + 0\n0000001c  00002d01 R_RISCV_32             00000034   .LFE3 + 0\n\nRelocation section '.rela.debug_line' at offset 0x1f18 contains 82 entries:\n Offset     Info    Type                Sym. Value  Symbol's Name + Addend\n0000003c  00006601 R_RISCV_32             00000000   .LM1 + 0\n00000044  00006722 R_RISCV_ADD16          00000000   .LM2 + 0\n00000044  00006626 R_RISCV_SUB16          00000000   .LM1 + 0\n0000004a  00006822 R_RISCV_ADD16          00000000   .LM3 + 0\n0000004a  00006726 R_RISCV_SUB16          00000000   .LM2 + 0\n00000051  00006922 R_RISCV_ADD16          00000004   .LM4 + 0\n00000051  00006826 R_RISCV_SUB16          00000000   .LM3 + 0\n00000059  00005001 R_RISCV_32             00000006   .LFE0 + 0\n00000063  00006a01 R_RISCV_32             00000000   .LM5 + 0\n0000006b  00006b22 R_RISCV_ADD16          00000000   .LM6 + 0\n0000006b  00006a26 R_RISCV_SUB16          00000000   .LM5 + 0\n00000071  00006c22 R_RISCV_ADD16          00000000   .LM7 + 0\n00000071  00006b26 R_RISCV_SUB16          00000000   .LM6 + 0\n00000077  00006d22 R_RISCV_ADD16          00000000   .LM8 + 0\n00000077  00006c26 R_RISCV_SUB16          00000000   .LM7 + 0\n0000007e  00006e22 R_RISCV_ADD16          00000004   .LM9 + 0\n0000007e  00006d26 R_RISCV_SUB16          00000000   .LM8 + 0\n00000084  00006f22 R_RISCV_ADD16          00000008   .LM10 + 0\n00000084  00006e26 R_RISCV_SUB16          00000004   .LM9 + 0\n0000008a  00007022 R_RISCV_ADD16          0000000a   .LM11 + 0\n0000008a  00006f26 R_RISCV_SUB16          00000008   .LM10 + 0\n00000092  00004701 R_RISCV_32             00000010   .LFE1 + 0\n0000009c  00007101 R_RISCV_32             00000000   .LM12 + 0\n000000a4  00007222 R_RISCV_ADD16          00000000   .LM13 + 0\n000000a4  00007126 R_RISCV_SUB16          00000000   .LM12 + 0\n000000aa  00007322 R_RISCV_ADD16          00000000   .LM14 + 0\n000000aa  00007226 R_RISCV_SUB16          00000000   .LM13 + 0\n000000b1  00007422 R_RISCV_ADD16          00000004   .LM15 + 0\n000000b1  00007326 R_RISCV_SUB16          00000000   .LM14 + 0\n000000b7  00007522 R_RISCV_ADD16          0000000c   .LM16 + 0\n000000b7  00007426 R_RISCV_SUB16          00000004   .LM15 + 0\n000000bd  00007622 R_RISCV_ADD16          00000010   .LM17 + 0\n000000bd  00007526 R_RISCV_SUB16          0000000c   .LM16 + 0\n000000c4  00007722 R_RISCV_ADD16          00000010   .LM18 + 0\n000000c4  00007626 R_RISCV_SUB16          00000010   .LM17 + 0\n000000ca  00007822 R_RISCV_ADD16          00000010   .LM19 + 0\n000000ca  00007726 R_RISCV_SUB16          00000010   .LM18 + 0\n000000d1  00007922 R_RISCV_ADD16          00000012   .LM20 + 0\n000000d1  00007826 R_RISCV_SUB16          00000010   .LM19 + 0\n000000d7  00007a22 R_RISCV_ADD16          00000016   .LM21 + 0\n000000d7  00007926 R_RISCV_SUB16          00000012   .LM20 + 0\n000000e1  00007b22 R_RISCV_ADD16          0000001a   .LM22 + 0\n000000e1  00007a26 R_RISCV_SUB16          00000016   .LM21 + 0\n000000e7  00007c22 R_RISCV_ADD16          0000001c   .LM23 + 0\n000000e7  00007b26 R_RISCV_SUB16          0000001a   .LM22 + 0\n000000ed  00007d22 R_RISCV_ADD16          00000020   .LM24 + 0\n000000ed  00007c26 R_RISCV_SUB16          0000001c   .LM23 + 0\n000000f7  00007e22 R_RISCV_ADD16          00000024   .LM25 + 0\n000000f7  00007d26 R_RISCV_SUB16          00000020   .LM24 + 0\n00000101  00007f22 R_RISCV_ADD16          00000026   .LM26 + 0\n00000101  00007e26 R_RISCV_SUB16          00000024   .LM25 + 0\n00000109  00003a01 R_RISCV_32             00000028   .LFE2 + 0\n00000113  00008001 R_RISCV_32             00000000   .LM27 + 0\n0000011b  00008122 R_RISCV_ADD16          00000000   .LM28 + 0\n0000011b  00008026 R_RISCV_SUB16          00000000   .LM27 + 0\n00000121  00008222 R_RISCV_ADD16          00000000   .LM29 + 0\n00000121  00008126 R_RISCV_SUB16          00000000   .LM28 + 0\n00000128  00008322 R_RISCV_ADD16          00000004   .LM30 + 0\n00000128  00008226 R_RISCV_SUB16          00000000   .LM29 + 0\n0000012e  00008422 R_RISCV_ADD16          0000000c   .LM31 + 0\n0000012e  00008326 R_RISCV_SUB16          00000004   .LM30 + 0\n00000134  00008522 R_RISCV_ADD16          00000010   .LM32 + 0\n00000134  00008426 R_RISCV_SUB16          0000000c   .LM31 + 0\n0000013b  00008622 R_RISCV_ADD16          00000010   .LM33 + 0\n0000013b  00008526 R_RISCV_SUB16          00000010   .LM32 + 0\n00000141  00008722 R_RISCV_ADD16          00000010   .LM34 + 0\n00000141  00008626 R_RISCV_SUB16          00000010   .LM33 + 0\n00000148  00008822 R_RISCV_ADD16          00000012   .LM35 + 0\n00000148  00008726 R_RISCV_SUB16          00000010   .LM34 + 0\n0000014e  00008922 R_RISCV_ADD16          00000016   .LM36 + 0\n0000014e  00008826 R_RISCV_SUB16          00000012   .LM35 + 0\n00000158  00008a22 R_RISCV_ADD16          00000018   .LM37 + 0\n00000158  00008926 R_RISCV_SUB16          00000016   .LM36 + 0\n00000162  00008b22 R_RISCV_ADD16          00000020   .LM38 + 0\n00000162  00008a26 R_RISCV_SUB16          00000018   .LM37 + 0\n0000016c  00008c22 R_RISCV_ADD16          00000022   .LM39 + 0\n0000016c  00008b26 R_RISCV_SUB16          00000020   .LM38 + 0\n00000176  00008d22 R_RISCV_ADD16          00000026   .LM40 + 0\n00000176  00008c26 R_RISCV_SUB16          00000022   .LM39 + 0\n0000017c  00008e22 R_RISCV_ADD16          0000002e   .LM41 + 0\n0000017c  00008d26 R_RISCV_SUB16          00000026   .LM40 + 0\n00000189  00002d01 R_RISCV_32             00000034   .LFE3 + 0\n\nRelocation section '.rela.debug_frame' at offset 0x22f0 contains 16 entries:\n Offset     Info    Type                Sym. Value  Symbol's Name + Addend\n00000014  00001d01 R_RISCV_32             00000000   .L0  + 0\n00000018  00000701 R_RISCV_32             00000000   .L0  + 0\n0000001c  00000823 R_RISCV_ADD32          00000006   .L0  + 0\n0000001c  00000727 R_RISCV_SUB32          00000000   .L0  + 0\n00000024  00001d01 R_RISCV_32             00000000   .L0  + 0\n00000028  00000b01 R_RISCV_32             00000000   .L0  + 0\n0000002c  00000c23 R_RISCV_ADD32          00000010   .L0  + 0\n0000002c  00000b27 R_RISCV_SUB32          00000000   .L0  + 0\n00000034  00001d01 R_RISCV_32             00000000   .L0  + 0\n00000038  00000f01 R_RISCV_32             00000000   .L0  + 0\n0000003c  00001023 R_RISCV_ADD32          00000028   .L0  + 0\n0000003c  00000f27 R_RISCV_SUB32          00000000   .L0  + 0\n00000044  00001d01 R_RISCV_32             00000000   .L0  + 0\n00000048  00001301 R_RISCV_32             00000000   .L0  + 0\n0000004c  00001423 R_RISCV_ADD32          00000034   .L0  + 0\n0000004c  00001327 R_RISCV_SUB32          00000000   .L0  + 0\n"
+      },
+      {
+        "mode": "O2",
+        "extra": [
+          "-O2"
+        ],
+        "sha256": "a4aa99cce78ee92f4337f5288120fa1f6885035a73c98f7edc24e59f07d42a11",
+        "file_bytes": 12400,
+        "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          11200 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         30\n  Section header string table index: 29\n",
+        "function_sizes": {
+          "trunc_q": 6,
+          "floor_q": 14,
+          "nearest_away_q": 40,
+          "nearest_even_q": 54
+        },
+        "disassembly": "\n/project/research-output/O2.o:     file format elf32-littleriscv\n\n\nDisassembly of section .text.trunc_q:\n\n00000000 <trunc_q>:\n   0:\t02b54533          \tdiv\ta0,a0,a1\n\n00000004 <.LM4>:\n   4:\t8082                \tret\n\nDisassembly of section .text.floor_q:\n\n00000000 <floor_q>:\n   0:\t02b567b3          \trem\ta5,a0,a1\n\n00000004 <.LM9>:\n   4:\t02b54533          \tdiv\ta0,a0,a1\n\n00000008 <.LM10>:\n   8:\t83fd                \tsrli\ta5,a5,0x1f\n\n0000000a <.LM11>:\n   a:\t8d1d                \tsub\ta0,a0,a5\n\n0000000c <.LM12>:\n   c:\t8082                \tret\n\nDisassembly of section .text.nearest_away_q:\n\n00000000 <nearest_away_q>:\n   0:\t02b567b3          \trem\ta5,a0,a1\n\n00000004 <.LM16>:\n   4:\t41f7d713          \tsrai\ta4,a5,0x1f\n   8:\t8fb9                \txor\ta5,a5,a4\n   a:\t8f99                \tsub\ta5,a5,a4\n\n0000000c <.LM17>:\n   c:\t40f58733          \tsub\ta4,a1,a5\n\n00000010 <.LM18>:\n  10:\t02b545b3          \tdiv\ta1,a0,a1\n\n00000014 <.LM19>:\n  14:\t00e7c563          \tblt\ta5,a4,1e <.L4>\n\t\t\t14: R_RISCV_BRANCH\t.L4\n\n00000018 <.LM22>:\n  18:\t00054563          \tbltz\ta0,22 <.L7>\n\t\t\t18: R_RISCV_BRANCH\t.L7\n\n0000001c <.LM23>:\n  1c:\t0585                \taddi\ta1,a1,1\n\n0000001e <.L4>:\n  1e:\t852e                \tmv\ta0,a1\n\n00000020 <.LM25>:\n  20:\t8082                \tret\n\n00000022 <.L7>:\n  22:\t15fd                \taddi\ta1,a1,-1\n\n00000024 <.LM27>:\n  24:\t852e                \tmv\ta0,a1\n\n00000026 <.LM28>:\n  26:\t8082                \tret\n\nDisassembly of section .text.nearest_even_q:\n\n00000000 <nearest_even_q>:\n   0:\t02b567b3          \trem\ta5,a0,a1\n\n00000004 <.LM32>:\n   4:\t41f7d713          \tsrai\ta4,a5,0x1f\n   8:\t8fb9                \txor\ta5,a5,a4\n   a:\t8f99                \tsub\ta5,a5,a4\n\n0000000c <.LM33>:\n   c:\t40f58733          \tsub\ta4,a1,a5\n\n00000010 <.LM34>:\n  10:\t02b545b3          \tdiv\ta1,a0,a1\n\n00000014 <.LM35>:\n  14:\t00f74963          \tblt\ta4,a5,26 <.L9>\n\t\t\t14: R_RISCV_BRANCH\t.L9\n\n00000018 <.LM38>:\n  18:\t00f70463          \tbeq\ta4,a5,20 <.L15>\n\t\t\t18: R_RISCV_BRANCH\t.L15\n\n0000001c <.L8>:\n  1c:\t852e                \tmv\ta0,a1\n\n0000001e <.LM40>:\n  1e:\t8082                \tret\n\n00000020 <.L15>:\n  20:\t0015f793          \tandi\ta5,a1,1\n\n00000024 <.LM42>:\n  24:\tdfe5                \tbeqz\ta5,1c <.L8>\n\t\t\t24: R_RISCV_RVC_BRANCH\t.L8\n\n00000026 <.L9>:\n  26:\t00054563          \tbltz\ta0,30 <.L16>\n\t\t\t26: R_RISCV_BRANCH\t.L16\n\n0000002a <.LM44>:\n  2a:\t0585                \taddi\ta1,a1,1\n\n0000002c <.LM45>:\n  2c:\t852e                \tmv\ta0,a1\n\n0000002e <.LM46>:\n  2e:\t8082                \tret\n\n00000030 <.L16>:\n  30:\t15fd                \taddi\ta1,a1,-1\n\n00000032 <.LM48>:\n  32:\t852e                \tmv\ta0,a1\n\n00000034 <.LM49>:\n  34:\t8082                \tret\n",
+        "undefined": "",
+        "relocations": "\nRelocation section '.rela.text.nearest_away_q' at offset 0x1c9c contains 2 entries:\n Offset     Info    Type                Sym. Value  Symbol's Name + Addend\n00000014  00001e10 R_RISCV_BRANCH         0000001e   .L4 + 0\n00000018  00001f10 R_RISCV_BRANCH         00000022   .L7 + 0\n\nRelocation section '.rela.text.nearest_even_q' at offset 0x1cb4 contains 4 entries:\n Offset     Info    Type                Sym. Value  Symbol's Name + Addend\n00000014  00002010 R_RISCV_BRANCH         00000026   .L9 + 0\n00000018  00002110 R_RISCV_BRANCH         00000020   .L15 + 0\n00000024  0000222c R_RISCV_RVC_BRANCH     0000001c   .L8 + 0\n00000026  00002310 R_RISCV_BRANCH         00000030   .L16 + 0\n\nRelocation section '.rela.debug_info' at offset 0x1ce4 contains 53 entries:\n Offset     Info    Type                Sym. Value  Symbol's Name + Addend\n00000006  00002401 R_RISCV_32             00000000   .Ldebug_abbrev0 + 0\n0000000c  00002501 R_RISCV_32             00000052   .LASF6 + 0\n00000011  00002601 R_RISCV_32             00000202   .LASF7 + 0\n00000015  00002701 R_RISCV_32             00000000   .LASF8 + 0\n00000019  00002801 R_RISCV_32             00000000   .Ldebug_ranges0 + 0\n00000021  00002901 R_RISCV_32             00000000   .Ldebug_line0 + 0\n00000028  00002a01 R_RISCV_32             0000003b   .LASF0 + 0\n0000002f  00002b01 R_RISCV_32             00000017   .LASF1 + 0\n00000049  00002c01 R_RISCV_32             00000229   .LASF2 + 0\n0000004e  00002d01 R_RISCV_32             00000024   .LASF3 + 0\n00000059  00002e01 R_RISCV_32             00000000   .LFB3 + 0\n0000005d  00002f23 R_RISCV_ADD32          00000036   .LFE3 + 0\n0000005d  00002e27 R_RISCV_SUB32          00000000   .LFB3 + 0\n00000071  00003001 R_RISCV_32             0000000c   .LLST9 + 0\n00000075  00003101 R_RISCV_32             00000000   .LVUS9 + 0\n00000083  00003201 R_RISCV_32             00000075   .LLST10 + 0\n00000087  00003301 R_RISCV_32             00000071   .LVUS10 + 0\n00000095  00003401 R_RISCV_32             000000a4   .LLST11 + 0\n00000099  00003501 R_RISCV_32             0000009c   .LVUS11 + 0\n000000a7  00003601 R_RISCV_32             000000e8   .LLST12 + 0\n000000ab  00003701 R_RISCV_32             000000dc   .LVUS12 + 0\n000000bb  00003801 R_RISCV_32             000001b7   .LLST13 + 0\n000000bf  00003901 R_RISCV_32             000001a7   .LVUS13 + 0\n000000c5  00003a01 R_RISCV_32             0000021a   .LASF4 + 0\n000000d0  00003b01 R_RISCV_32             00000000   .LFB2 + 0\n000000d4  00003c23 R_RISCV_ADD32          00000028   .LFE2 + 0\n000000d4  00003b27 R_RISCV_SUB32          00000000   .LFB2 + 0\n000000e8  00003d01 R_RISCV_32             000003a2   .LLST4 + 0\n000000ec  00003e01 R_RISCV_32             0000039a   .LVUS4 + 0\n000000fa  00003f01 R_RISCV_32             000003ec   .LLST5 + 0\n000000fe  00004001 R_RISCV_32             000003e8   .LVUS5 + 0\n0000010c  00004101 R_RISCV_32             0000041d   .LLST6 + 0\n00000110  00004201 R_RISCV_32             00000413   .LVUS6 + 0\n0000011e  00004301 R_RISCV_32             00000485   .LLST7 + 0\n00000122  00004401 R_RISCV_32             0000047d   .LVUS7 + 0\n00000132  00004501 R_RISCV_32             00000509   .LLST8 + 0\n00000136  00004601 R_RISCV_32             00000507   .LVUS8 + 0\n0000013c  00004701 R_RISCV_32             00000033   .LASF5 + 0\n00000147  00004801 R_RISCV_32             00000000   .LFB1 + 0\n0000014b  00004923 R_RISCV_ADD32          0000000e   .LFE1 + 0\n0000014b  00004827 R_RISCV_SUB32          00000000   .LFB1 + 0\n0000015f  00004a01 R_RISCV_32             00000520   .LLST1 + 0\n00000163  00004b01 R_RISCV_32             0000051c   .LVUS1 + 0\n0000017d  00004c01 R_RISCV_32             0000054d   .LLST2 + 0\n00000181  00004d01 R_RISCV_32             00000547   .LVUS2 + 0\n0000018f  00004e01 R_RISCV_32             0000058d   .LLST3 + 0\n00000193  00004f01 R_RISCV_32             00000587   .LVUS3 + 0\n00000199  00005001 R_RISCV_32             0000000f   .LASF9 + 0\n000001a4  00005101 R_RISCV_32             00000000   .LFB0 + 0\n000001a8  00005223 R_RISCV_ADD32          00000006   .LFE0 + 0\n000001a8  00005127 R_RISCV_SUB32          00000000   .LFB0 + 0\n000001b8  00005301 R_RISCV_32             000005d3   .LLST0 + 0\n000001bc  00005401 R_RISCV_32             000005cf   .LVUS0 + 0\n\nRelocation section '.rela.debug_loc' at offset 0x1f60 contains 104 entries:\n Offset     Info    Type                Sym. Value  Symbol's Name + Addend\n0000000c  00005501 R_RISCV_32             00000000   .LVL14 + 0\n00000010  00005601 R_RISCV_32             0000001e   .LVL17 + 0\n00000017  00005601 R_RISCV_32             0000001e   .LVL17 + 0\n0000001b  00005701 R_RISCV_32             00000020   .LVL18 + 0\n0000002b  00005701 R_RISCV_32             00000020   .LVL18 + 0\n0000002f  00005801 R_RISCV_32             0000002e   .LVL21 + 0\n00000036  00005801 R_RISCV_32             0000002e   .LVL21 + 0\n0000003a  00005901 R_RISCV_32             00000030   .LVL22 + 0\n0000004a  00005901 R_RISCV_32             00000030   .LVL22 + 0\n0000004e  00005a01 R_RISCV_32             00000034   .LVL24 + 0\n00000055  00005a01 R_RISCV_32             00000034   .LVL24 + 0\n00000059  00002f01 R_RISCV_32             00000036   .LFE3 + 0\n00000075  00005501 R_RISCV_32             00000000   .LVL14 + 0\n00000079  00005b01 R_RISCV_32             00000014   .LVL15 + 0\n00000080  00005b01 R_RISCV_32             00000014   .LVL15 + 0\n00000084  00002f01 R_RISCV_32             00000036   .LFE3 + 0\n000000a4  00005b01 R_RISCV_32             00000014   .LVL15 + 0\n000000a8  00005c01 R_RISCV_32             0000002c   .LVL20 + 0\n000000af  00005c01 R_RISCV_32             0000002c   .LVL20 + 0\n000000b3  00005901 R_RISCV_32             00000030   .LVL22 + 0\n000000bc  00005901 R_RISCV_32             00000030   .LVL22 + 0\n000000c0  00005d01 R_RISCV_32             00000032   .LVL23 + 0\n000000c7  00005d01 R_RISCV_32             00000032   .LVL23 + 0\n000000cb  00002f01 R_RISCV_32             00000036   .LFE3 + 0\n000000e8  00005b01 R_RISCV_32             00000014   .LVL15 + 0\n000000ec  00005601 R_RISCV_32             0000001e   .LVL17 + 0\n00000103  00005601 R_RISCV_32             0000001e   .LVL17 + 0\n00000107  00005701 R_RISCV_32             00000020   .LVL18 + 0\n00000125  00005701 R_RISCV_32             00000020   .LVL18 + 0\n00000129  00005801 R_RISCV_32             0000002e   .LVL21 + 0\n00000140  00005801 R_RISCV_32             0000002e   .LVL21 + 0\n00000144  00005901 R_RISCV_32             00000030   .LVL22 + 0\n00000162  00005901 R_RISCV_32             00000030   .LVL22 + 0\n00000166  00005a01 R_RISCV_32             00000034   .LVL24 + 0\n0000017d  00005a01 R_RISCV_32             00000034   .LVL24 + 0\n00000181  00002f01 R_RISCV_32             00000036   .LFE3 + 0\n000001b7  00005b01 R_RISCV_32             00000014   .LVL15 + 0\n000001bb  00005e01 R_RISCV_32             0000001c   .LVL16 + 0\n000001c2  00005e01 R_RISCV_32             0000001c   .LVL16 + 0\n000001c6  00005601 R_RISCV_32             0000001e   .LVL17 + 0\n00000203  00005601 R_RISCV_32             0000001e   .LVL17 + 0\n00000207  00005701 R_RISCV_32             00000020   .LVL18 + 0\n00000259  00005701 R_RISCV_32             00000020   .LVL18 + 0\n0000025d  00005f01 R_RISCV_32             00000024   .LVL19 + 0\n00000264  00005f01 R_RISCV_32             00000024   .LVL19 + 0\n00000268  00005801 R_RISCV_32             0000002e   .LVL21 + 0\n000002a5  00005801 R_RISCV_32             0000002e   .LVL21 + 0\n000002a9  00005901 R_RISCV_32             00000030   .LVL22 + 0\n000002fb  00005901 R_RISCV_32             00000030   .LVL22 + 0\n000002ff  00005a01 R_RISCV_32             00000034   .LVL24 + 0\n0000033c  00005a01 R_RISCV_32             00000034   .LVL24 + 0\n00000340  00002f01 R_RISCV_32             00000036   .LFE3 + 0\n000003a2  00006001 R_RISCV_32             00000000   .LVL7 + 0\n000003a6  00006101 R_RISCV_32             00000020   .LVL10 + 0\n000003ad  00006101 R_RISCV_32             00000020   .LVL10 + 0\n000003b1  00006201 R_RISCV_32             00000022   .LVL11 + 0\n000003c1  00006201 R_RISCV_32             00000022   .LVL11 + 0\n000003c5  00006301 R_RISCV_32             00000026   .LVL13 + 0\n000003cc  00006301 R_RISCV_32             00000026   .LVL13 + 0\n000003d0  00003c01 R_RISCV_32             00000028   .LFE2 + 0\n000003ec  00006001 R_RISCV_32             00000000   .LVL7 + 0\n000003f0  00006401 R_RISCV_32             00000014   .LVL8 + 0\n000003f7  00006401 R_RISCV_32             00000014   .LVL8 + 0\n000003fb  00003c01 R_RISCV_32             00000028   .LFE2 + 0\n0000041d  00006401 R_RISCV_32             00000014   .LVL8 + 0\n00000421  00006501 R_RISCV_32             0000001e   .LVL9 + 0\n00000428  00006501 R_RISCV_32             0000001e   .LVL9 + 0\n0000042c  00006101 R_RISCV_32             00000020   .LVL10 + 0\n0000043f  00006101 R_RISCV_32             00000020   .LVL10 + 0\n00000443  00006201 R_RISCV_32             00000022   .LVL11 + 0\n0000045d  00006201 R_RISCV_32             00000022   .LVL11 + 0\n00000461  00006601 R_RISCV_32             00000024   .LVL12 + 0\n00000468  00006601 R_RISCV_32             00000024   .LVL12 + 0\n0000046c  00003c01 R_RISCV_32             00000028   .LFE2 + 0\n00000485  00006401 R_RISCV_32             00000014   .LVL8 + 0\n00000489  00006101 R_RISCV_32             00000020   .LVL10 + 0\n000004a0  00006101 R_RISCV_32             00000020   .LVL10 + 0\n000004a4  00006201 R_RISCV_32             00000022   .LVL11 + 0\n000004c2  00006201 R_RISCV_32             00000022   .LVL11 + 0\n000004c6  00006301 R_RISCV_32             00000026   .LVL13 + 0\n000004dd  00006301 R_RISCV_32             00000026   .LVL13 + 0\n000004e1  00003c01 R_RISCV_32             00000028   .LFE2 + 0\n00000509  00006401 R_RISCV_32             00000014   .LVL8 + 0\n0000050d  00003c01 R_RISCV_32             00000028   .LFE2 + 0\n00000520  00006701 R_RISCV_32             00000000   .LVL2 + 0\n00000524  00006801 R_RISCV_32             00000008   .LVL4 + 0\n0000052b  00006801 R_RISCV_32             00000008   .LVL4 + 0\n0000052f  00004901 R_RISCV_32             0000000e   .LFE1 + 0\n0000054d  00006701 R_RISCV_32             00000000   .LVL2 + 0\n00000551  00006801 R_RISCV_32             00000008   .LVL4 + 0\n0000055d  00006801 R_RISCV_32             00000008   .LVL4 + 0\n00000561  00006901 R_RISCV_32             0000000c   .LVL6 + 0\n00000568  00006901 R_RISCV_32             0000000c   .LVL6 + 0\n0000056c  00004901 R_RISCV_32             0000000e   .LFE1 + 0\n0000058d  00006701 R_RISCV_32             00000000   .LVL2 + 0\n00000591  00006a01 R_RISCV_32             00000004   .LVL3 + 0\n000005a1  00006a01 R_RISCV_32             00000004   .LVL3 + 0\n000005a5  00006b01 R_RISCV_32             0000000a   .LVL5 + 0\n000005ac  00006b01 R_RISCV_32             0000000a   .LVL5 + 0\n000005b0  00004901 R_RISCV_32             0000000e   .LFE1 + 0\n000005d3  00006c01 R_RISCV_32             00000000   .LVL0 + 0\n000005d7  00006d01 R_RISCV_32             00000004   .LVL1 + 0\n000005de  00006d01 R_RISCV_32             00000004   .LVL1 + 0\n000005e2  00005201 R_RISCV_32             00000006   .LFE0 + 0\n\nRelocation section '.rela.debug_aranges' at offset 0x2440 contains 13 entries:\n Offset     Info    Type                Sym. Value  Symbol's Name + Addend\n00000006  00006e01 R_RISCV_32             00000000   .Ldebug_info0 + 0\n00000010  00005101 R_RISCV_32             00000000   .LFB0 + 0\n00000014  00005223 R_RISCV_ADD32          00000006   .LFE0 + 0\n00000014  00005127 R_RISCV_SUB32          00000000   .LFB0 + 0\n00000018  00004801 R_RISCV_32             00000000   .LFB1 + 0\n0000001c  00004923 R_RISCV_ADD32          0000000e   .LFE1 + 0\n0000001c  00004827 R_RISCV_SUB32          00000000   .LFB1 + 0\n00000020  00003b01 R_RISCV_32             00000000   .LFB2 + 0\n00000024  00003c23 R_RISCV_ADD32          00000028   .LFE2 + 0\n00000024  00003b27 R_RISCV_SUB32          00000000   .LFB2 + 0\n00000028  00002e01 R_RISCV_32             00000000   .LFB3 + 0\n0000002c  00002f23 R_RISCV_ADD32          00000036   .LFE3 + 0\n0000002c  00002e27 R_RISCV_SUB32          00000000   .LFB3 + 0\n\nRelocation section '.rela.debug_ranges' at offset 0x24dc contains 8 entries:\n Offset     Info    Type                Sym. Value  Symbol's Name + Addend\n00000000  00005101 R_RISCV_32             00000000   .LFB0 + 0\n00000004  00005201 R_RISCV_32             00000006   .LFE0 + 0\n00000008  00004801 R_RISCV_32             00000000   .LFB1 + 0\n0000000c  00004901 R_RISCV_32             0000000e   .LFE1 + 0\n00000010  00003b01 R_RISCV_32             00000000   .LFB2 + 0\n00000014  00003c01 R_RISCV_32             00000028   .LFE2 + 0\n00000018  00002e01 R_RISCV_32             00000000   .LFB3 + 0\n0000001c  00002f01 R_RISCV_32             00000036   .LFE3 + 0\n\nRelocation section '.rela.debug_line' at offset 0x253c contains 98 entries:\n Offset     Info    Type                Sym. Value  Symbol's Name + Addend\n0000003c  00006f01 R_RISCV_32             00000000   .LM1 + 0\n00000044  00007022 R_RISCV_ADD16          00000000   .LM2 + 0\n00000044  00006f26 R_RISCV_SUB16          00000000   .LM1 + 0\n0000004a  00007122 R_RISCV_ADD16          00000000   .LM3 + 0\n0000004a  00007026 R_RISCV_SUB16          00000000   .LM2 + 0\n00000051  00007222 R_RISCV_ADD16          00000004   .LM4 + 0\n00000051  00007126 R_RISCV_SUB16          00000000   .LM3 + 0\n00000059  00005201 R_RISCV_32             00000006   .LFE0 + 0\n00000063  00007301 R_RISCV_32             00000000   .LM5 + 0\n0000006b  00007422 R_RISCV_ADD16          00000000   .LM6 + 0\n0000006b  00007326 R_RISCV_SUB16          00000000   .LM5 + 0\n00000071  00007522 R_RISCV_ADD16          00000000   .LM7 + 0\n00000071  00007426 R_RISCV_SUB16          00000000   .LM6 + 0\n00000077  00007622 R_RISCV_ADD16          00000000   .LM8 + 0\n00000077  00007526 R_RISCV_SUB16          00000000   .LM7 + 0\n0000007e  00007722 R_RISCV_ADD16          00000004   .LM9 + 0\n0000007e  00007626 R_RISCV_SUB16          00000000   .LM8 + 0\n00000084  00007822 R_RISCV_ADD16          00000008   .LM10 + 0\n00000084  00007726 R_RISCV_SUB16          00000004   .LM9 + 0\n0000008a  00007922 R_RISCV_ADD16          0000000a   .LM11 + 0\n0000008a  00007826 R_RISCV_SUB16          00000008   .LM10 + 0\n00000090  00007a22 R_RISCV_ADD16          0000000c   .LM12 + 0\n00000090  00007926 R_RISCV_SUB16          0000000a   .LM11 + 0\n00000098  00004901 R_RISCV_32             0000000e   .LFE1 + 0\n000000a2  00007b01 R_RISCV_32             00000000   .LM13 + 0\n000000aa  00007c22 R_RISCV_ADD16          00000000   .LM14 + 0\n000000aa  00007b26 R_RISCV_SUB16          00000000   .LM13 + 0\n000000b0  00007d22 R_RISCV_ADD16          00000000   .LM15 + 0\n000000b0  00007c26 R_RISCV_SUB16          00000000   .LM14 + 0\n000000b7  00007e22 R_RISCV_ADD16          00000004   .LM16 + 0\n000000b7  00007d26 R_RISCV_SUB16          00000000   .LM15 + 0\n000000bd  00007f22 R_RISCV_ADD16          0000000c   .LM17 + 0\n000000bd  00007e26 R_RISCV_SUB16          00000004   .LM16 + 0\n000000c3  00008022 R_RISCV_ADD16          00000010   .LM18 + 0\n000000c3  00007f26 R_RISCV_SUB16          0000000c   .LM17 + 0\n000000c9  00008122 R_RISCV_ADD16          00000014   .LM19 + 0\n000000c9  00008026 R_RISCV_SUB16          00000010   .LM18 + 0\n000000d0  00008222 R_RISCV_ADD16          00000014   .LM20 + 0\n000000d0  00008126 R_RISCV_SUB16          00000014   .LM19 + 0\n000000d6  00008322 R_RISCV_ADD16          00000014   .LM21 + 0\n000000d6  00008226 R_RISCV_SUB16          00000014   .LM20 + 0\n000000dd  00008422 R_RISCV_ADD16          00000018   .LM22 + 0\n000000dd  00008326 R_RISCV_SUB16          00000014   .LM21 + 0\n000000e7  00008522 R_RISCV_ADD16          0000001c   .LM23 + 0\n000000e7  00008426 R_RISCV_SUB16          00000018   .LM22 + 0\n000000f1  00008622 R_RISCV_ADD16          0000001e   .LM24 + 0\n000000f1  00008526 R_RISCV_SUB16          0000001c   .LM23 + 0\n000000fb  00008722 R_RISCV_ADD16          00000020   .LM25 + 0\n000000fb  00008626 R_RISCV_SUB16          0000001e   .LM24 + 0\n00000101  00008822 R_RISCV_ADD16          00000022   .LM26 + 0\n00000101  00008726 R_RISCV_SUB16          00000020   .LM25 + 0\n0000010b  00008922 R_RISCV_ADD16          00000024   .LM27 + 0\n0000010b  00008826 R_RISCV_SUB16          00000022   .LM26 + 0\n00000115  00008a22 R_RISCV_ADD16          00000026   .LM28 + 0\n00000115  00008926 R_RISCV_SUB16          00000024   .LM27 + 0\n0000011d  00003c01 R_RISCV_32             00000028   .LFE2 + 0\n00000127  00008b01 R_RISCV_32             00000000   .LM29 + 0\n0000012f  00008c22 R_RISCV_ADD16          00000000   .LM30 + 0\n0000012f  00008b26 R_RISCV_SUB16          00000000   .LM29 + 0\n00000135  00008d22 R_RISCV_ADD16          00000000   .LM31 + 0\n00000135  00008c26 R_RISCV_SUB16          00000000   .LM30 + 0\n0000013c  00008e22 R_RISCV_ADD16          00000004   .LM32 + 0\n0000013c  00008d26 R_RISCV_SUB16          00000000   .LM31 + 0\n00000142  00008f22 R_RISCV_ADD16          0000000c   .LM33 + 0\n00000142  00008e26 R_RISCV_SUB16          00000004   .LM32 + 0\n00000148  00009022 R_RISCV_ADD16          00000010   .LM34 + 0\n00000148  00008f26 R_RISCV_SUB16          0000000c   .LM33 + 0\n0000014e  00009122 R_RISCV_ADD16          00000014   .LM35 + 0\n0000014e  00009026 R_RISCV_SUB16          00000010   .LM34 + 0\n00000155  00009222 R_RISCV_ADD16          00000014   .LM36 + 0\n00000155  00009126 R_RISCV_SUB16          00000014   .LM35 + 0\n0000015b  00009322 R_RISCV_ADD16          00000014   .LM37 + 0\n0000015b  00009226 R_RISCV_SUB16          00000014   .LM36 + 0\n00000162  00009422 R_RISCV_ADD16          00000018   .LM38 + 0\n00000162  00009326 R_RISCV_SUB16          00000014   .LM37 + 0\n0000016c  00009522 R_RISCV_ADD16          0000001c   .LM39 + 0\n0000016c  00009426 R_RISCV_SUB16          00000018   .LM38 + 0\n00000177  00009622 R_RISCV_ADD16          0000001e   .LM40 + 0\n00000177  00009526 R_RISCV_SUB16          0000001c   .LM39 + 0\n0000017e  00009722 R_RISCV_ADD16          00000020   .LM41 + 0\n0000017e  00009626 R_RISCV_SUB16          0000001e   .LM40 + 0\n00000188  00009822 R_RISCV_ADD16          00000024   .LM42 + 0\n00000188  00009726 R_RISCV_SUB16          00000020   .LM41 + 0\n0000018e  00009922 R_RISCV_ADD16          00000026   .LM43 + 0\n0000018e  00009826 R_RISCV_SUB16          00000024   .LM42 + 0\n00000198  00009a22 R_RISCV_ADD16          0000002a   .LM44 + 0\n00000198  00009926 R_RISCV_SUB16          00000026   .LM43 + 0\n000001a2  00009b22 R_RISCV_ADD16          0000002c   .LM45 + 0\n000001a2  00009a26 R_RISCV_SUB16          0000002a   .LM44 + 0\n000001ad  00009c22 R_RISCV_ADD16          0000002e   .LM46 + 0\n000001ad  00009b26 R_RISCV_SUB16          0000002c   .LM45 + 0\n000001b4  00009d22 R_RISCV_ADD16          00000030   .LM47 + 0\n000001b4  00009c26 R_RISCV_SUB16          0000002e   .LM46 + 0\n000001be  00009e22 R_RISCV_ADD16          00000032   .LM48 + 0\n000001be  00009d26 R_RISCV_SUB16          00000030   .LM47 + 0\n000001c9  00009f22 R_RISCV_ADD16          00000034   .LM49 + 0\n000001c9  00009e26 R_RISCV_SUB16          00000032   .LM48 + 0\n000001d2  00002f01 R_RISCV_32             00000036   .LFE3 + 0\n\nRelocation section '.rela.debug_frame' at offset 0x29d4 contains 16 entries:\n Offset     Info    Type                Sym. Value  Symbol's Name + Addend\n00000014  00001d01 R_RISCV_32             00000000   .L0  + 0\n00000018  00000701 R_RISCV_32             00000000   .L0  + 0\n0000001c  00000823 R_RISCV_ADD32          00000006   .L0  + 0\n0000001c  00000727 R_RISCV_SUB32          00000000   .L0  + 0\n00000024  00001d01 R_RISCV_32             00000000   .L0  + 0\n00000028  00000b01 R_RISCV_32             00000000   .L0  + 0\n0000002c  00000c23 R_RISCV_ADD32          0000000e   .L0  + 0\n0000002c  00000b27 R_RISCV_SUB32          00000000   .L0  + 0\n00000034  00001d01 R_RISCV_32             00000000   .L0  + 0\n00000038  00000f01 R_RISCV_32             00000000   .L0  + 0\n0000003c  00001023 R_RISCV_ADD32          00000028   .L0  + 0\n0000003c  00000f27 R_RISCV_SUB32          00000000   .L0  + 0\n00000044  00001d01 R_RISCV_32             00000000   .L0  + 0\n00000048  00001301 R_RISCV_32             00000000   .L0  + 0\n0000004c  00001423 R_RISCV_ADD32          00000036   .L0  + 0\n0000004c  00001327 R_RISCV_SUB32          00000000   .L0  + 0\n"
+      }
+    ],
+    "derived": [
+      {
+        "mode": "base",
+        "functions": {
+          "trunc_q": {
+            "bytes": 6,
+            "instructions": 2,
+            "div": 1,
+            "rem": 0,
+            "mul": 0,
+            "instructionRecords": [
+              {
+                "offset": 0,
+                "encoding": "02b54533",
+                "op": "div"
+              },
+              {
+                "offset": 4,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "floor_q": {
+            "bytes": 16,
+            "instructions": 5,
+            "div": 1,
+            "rem": 1,
+            "mul": 0,
+            "instructionRecords": [
+              {
+                "offset": 0,
+                "encoding": "02b547b3",
+                "op": "div"
+              },
+              {
+                "offset": 4,
+                "encoding": "02b56533",
+                "op": "rem"
+              },
+              {
+                "offset": 8,
+                "encoding": "817d",
+                "op": "srli"
+              },
+              {
+                "offset": 10,
+                "encoding": "40a78533",
+                "op": "sub"
+              },
+              {
+                "offset": 14,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "nearest_away_q": {
+            "bytes": 40,
+            "instructions": 15,
+            "div": 1,
+            "rem": 1,
+            "mul": 0,
+            "instructionRecords": [
+              {
+                "offset": 0,
+                "encoding": "02b567b3",
+                "op": "rem"
+              },
+              {
+                "offset": 4,
+                "encoding": "41f7d713",
+                "op": "srai"
+              },
+              {
+                "offset": 8,
+                "encoding": "8fb9",
+                "op": "xor"
+              },
+              {
+                "offset": 10,
+                "encoding": "8f99",
+                "op": "sub"
+              },
+              {
+                "offset": 12,
+                "encoding": "02b546b3",
+                "op": "div"
+              },
+              {
+                "offset": 16,
+                "encoding": "8d9d",
+                "op": "sub"
+              },
+              {
+                "offset": 18,
+                "encoding": "00b7c963",
+                "op": "blt"
+              },
+              {
+                "offset": 22,
+                "encoding": "fff54513",
+                "op": "not"
+              },
+              {
+                "offset": 26,
+                "encoding": "857d",
+                "op": "srai"
+              },
+              {
+                "offset": 28,
+                "encoding": "8909",
+                "op": "andi"
+              },
+              {
+                "offset": 30,
+                "encoding": "157d",
+                "op": "addi"
+              },
+              {
+                "offset": 32,
+                "encoding": "9536",
+                "op": "add"
+              },
+              {
+                "offset": 34,
+                "encoding": "8082",
+                "op": "ret"
+              },
+              {
+                "offset": 36,
+                "encoding": "4501",
+                "op": "li"
+              },
+              {
+                "offset": 38,
+                "encoding": "bfed",
+                "op": "j"
+              }
+            ]
+          },
+          "nearest_even_q": {
+            "bytes": 52,
+            "instructions": 17,
+            "div": 1,
+            "rem": 1,
+            "mul": 0,
+            "instructionRecords": [
+              {
+                "offset": 0,
+                "encoding": "02b56733",
+                "op": "rem"
+              },
+              {
+                "offset": 4,
+                "encoding": "41f75793",
+                "op": "srai"
+              },
+              {
+                "offset": 8,
+                "encoding": "8f3d",
+                "op": "xor"
+              },
+              {
+                "offset": 10,
+                "encoding": "8f1d",
+                "op": "sub"
+              },
+              {
+                "offset": 12,
+                "encoding": "02b546b3",
+                "op": "div"
+              },
+              {
+                "offset": 16,
+                "encoding": "8d99",
+                "op": "sub"
+              },
+              {
+                "offset": 18,
+                "encoding": "00e5c863",
+                "op": "blt"
+              },
+              {
+                "offset": 22,
+                "encoding": "4781",
+                "op": "li"
+              },
+              {
+                "offset": 24,
+                "encoding": "00e59b63",
+                "op": "bne"
+              },
+              {
+                "offset": 28,
+                "encoding": "0016f793",
+                "op": "andi"
+              },
+              {
+                "offset": 32,
+                "encoding": "c799",
+                "op": "beqz"
+              },
+              {
+                "offset": 34,
+                "encoding": "fff54513",
+                "op": "not"
+              },
+              {
+                "offset": 38,
+                "encoding": "41f55793",
+                "op": "srai"
+              },
+              {
+                "offset": 42,
+                "encoding": "8b89",
+                "op": "andi"
+              },
+              {
+                "offset": 44,
+                "encoding": "17fd",
+                "op": "addi"
+              },
+              {
+                "offset": 46,
+                "encoding": "00d78533",
+                "op": "add"
+              },
+              {
+                "offset": 50,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "mode": "O2",
+        "functions": {
+          "trunc_q": {
+            "bytes": 6,
+            "instructions": 2,
+            "div": 1,
+            "rem": 0,
+            "mul": 0,
+            "instructionRecords": [
+              {
+                "offset": 0,
+                "encoding": "02b54533",
+                "op": "div"
+              },
+              {
+                "offset": 4,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "floor_q": {
+            "bytes": 14,
+            "instructions": 5,
+            "div": 1,
+            "rem": 1,
+            "mul": 0,
+            "instructionRecords": [
+              {
+                "offset": 0,
+                "encoding": "02b567b3",
+                "op": "rem"
+              },
+              {
+                "offset": 4,
+                "encoding": "02b54533",
+                "op": "div"
+              },
+              {
+                "offset": 8,
+                "encoding": "83fd",
+                "op": "srli"
+              },
+              {
+                "offset": 10,
+                "encoding": "8d1d",
+                "op": "sub"
+              },
+              {
+                "offset": 12,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "nearest_away_q": {
+            "bytes": 40,
+            "instructions": 14,
+            "div": 1,
+            "rem": 1,
+            "mul": 0,
+            "instructionRecords": [
+              {
+                "offset": 0,
+                "encoding": "02b567b3",
+                "op": "rem"
+              },
+              {
+                "offset": 4,
+                "encoding": "41f7d713",
+                "op": "srai"
+              },
+              {
+                "offset": 8,
+                "encoding": "8fb9",
+                "op": "xor"
+              },
+              {
+                "offset": 10,
+                "encoding": "8f99",
+                "op": "sub"
+              },
+              {
+                "offset": 12,
+                "encoding": "40f58733",
+                "op": "sub"
+              },
+              {
+                "offset": 16,
+                "encoding": "02b545b3",
+                "op": "div"
+              },
+              {
+                "offset": 20,
+                "encoding": "00e7c563",
+                "op": "blt"
+              },
+              {
+                "offset": 24,
+                "encoding": "00054563",
+                "op": "bltz"
+              },
+              {
+                "offset": 28,
+                "encoding": "0585",
+                "op": "addi"
+              },
+              {
+                "offset": 30,
+                "encoding": "852e",
+                "op": "mv"
+              },
+              {
+                "offset": 32,
+                "encoding": "8082",
+                "op": "ret"
+              },
+              {
+                "offset": 34,
+                "encoding": "15fd",
+                "op": "addi"
+              },
+              {
+                "offset": 36,
+                "encoding": "852e",
+                "op": "mv"
+              },
+              {
+                "offset": 38,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "nearest_even_q": {
+            "bytes": 54,
+            "instructions": 19,
+            "div": 1,
+            "rem": 1,
+            "mul": 0,
+            "instructionRecords": [
+              {
+                "offset": 0,
+                "encoding": "02b567b3",
+                "op": "rem"
+              },
+              {
+                "offset": 4,
+                "encoding": "41f7d713",
+                "op": "srai"
+              },
+              {
+                "offset": 8,
+                "encoding": "8fb9",
+                "op": "xor"
+              },
+              {
+                "offset": 10,
+                "encoding": "8f99",
+                "op": "sub"
+              },
+              {
+                "offset": 12,
+                "encoding": "40f58733",
+                "op": "sub"
+              },
+              {
+                "offset": 16,
+                "encoding": "02b545b3",
+                "op": "div"
+              },
+              {
+                "offset": 20,
+                "encoding": "00f74963",
+                "op": "blt"
+              },
+              {
+                "offset": 24,
+                "encoding": "00f70463",
+                "op": "beq"
+              },
+              {
+                "offset": 28,
+                "encoding": "852e",
+                "op": "mv"
+              },
+              {
+                "offset": 30,
+                "encoding": "8082",
+                "op": "ret"
+              },
+              {
+                "offset": 32,
+                "encoding": "0015f793",
+                "op": "andi"
+              },
+              {
+                "offset": 36,
+                "encoding": "dfe5",
+                "op": "beqz"
+              },
+              {
+                "offset": 38,
+                "encoding": "00054563",
+                "op": "bltz"
+              },
+              {
+                "offset": 42,
+                "encoding": "0585",
+                "op": "addi"
+              },
+              {
+                "offset": 44,
+                "encoding": "852e",
+                "op": "mv"
+              },
+              {
+                "offset": 46,
+                "encoding": "8082",
+                "op": "ret"
+              },
+              {
+                "offset": 48,
+                "encoding": "15fd",
+                "op": "addi"
+              },
+              {
+                "offset": 50,
+                "encoding": "852e",
+                "op": "mv"
+              },
+              {
+                "offset": 52,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "localConstant": {
+    "sources": [
+      {
+        "path": "R034-constant.cpp",
+        "blob": "f6d19df0daf666a4a00e96846baaa469a7bd32b2",
+        "sha256": "ce070a7bb9641cbd7e1a741c7bb333b157be4decd120c74c55a22eff6107c93e"
+      },
+      {
+        "path": "R034-constant-host.cpp",
+        "blob": "6dd63f3a4eb0f83fad035dcb8520db3ccfd8ad01",
+        "sha256": "66f89b3c29b02547eca96a3affa2bbc0987c753262aed59947f1715bd2bd183d"
+      }
+    ],
+    "hostProfiles": [
+      {
+        "compiler": "clang++",
+        "mode": "Os",
+        "sha256": "dfe8eeab03a3d0d1a3cb5881e75f1343e3bba2bf2b2bdf0595d5b10b09ef17f9",
+        "exit": 0,
+        "stdout": [
+          "2 65540",
+          "3 65540",
+          "8 65540",
+          "10 65540",
+          "256 65540"
+        ]
+      },
+      {
+        "compiler": "clang++",
+        "mode": "ubsan",
+        "sha256": "66173994ac47373b8178a8ef2a30f60bbca1665c026183d01efefdf9ba32729c",
+        "exit": 0,
+        "stdout": [
+          "2 65540",
+          "3 65540",
+          "8 65540",
+          "10 65540",
+          "256 65540"
+        ]
+      },
+      {
+        "compiler": "g++",
+        "mode": "Os",
+        "sha256": "725c98d0cdc77ea38dddcadd4690fe600e70286e699f01043ea761efeeccc27c",
+        "exit": 0,
+        "stdout": [
+          "2 65540",
+          "3 65540",
+          "8 65540",
+          "10 65540",
+          "256 65540"
+        ]
+      },
+      {
+        "compiler": "g++",
+        "mode": "ubsan",
+        "sha256": "4b7035c3a33689efbdece8d92cbab923a97650dbc0a42944ef0db55328849e51",
+        "exit": 0,
+        "stdout": [
+          "2 65540",
+          "3 65540",
+          "8 65540",
+          "10 65540",
+          "256 65540"
+        ]
+      }
+    ],
+    "inputEvaluations": 1310800,
+    "predicateComparisons": 5243200,
+    "domain": {
+      "numerators": [
+        -32768,
+        32767
+      ],
+      "extra": [
+        -2147483648,
+        -2147483647,
+        2147483646,
+        2147483647
+      ],
+      "divisors": [
+        2,
+        3,
+        8,
+        10,
+        256
+      ]
+    },
+    "targetProfiles": [
+      {
+        "mode": "Os",
+        "sha256": "42f079c0e70a9cb3e1e242204b70feb7c8aa160c0b47564a5c072f8bb10eff32",
+        "undefined": [],
+        "functions": {
+          "trunc_q": {
+            "bytes": 6,
+            "instructions": 2,
+            "divRem": 1
+          },
+          "floor_q": {
+            "bytes": 16,
+            "instructions": 6,
+            "divRem": 1
+          },
+          "nearest_away_q": {
+            "bytes": 40,
+            "instructions": 14,
+            "divRem": 1
+          },
+          "nearest_even_q": {
+            "bytes": 52,
+            "instructions": 16,
+            "divRem": 1
+          },
+          "trunc_d2": {
+            "bytes": 10,
+            "instructions": 4,
+            "divRem": 0
+          },
+          "even_d2": {
+            "bytes": 44,
+            "instructions": 16,
+            "divRem": 0
+          },
+          "trunc_d3": {
+            "bytes": 20,
+            "instructions": 6,
+            "divRem": 0
+          },
+          "even_d3": {
+            "bytes": 60,
+            "instructions": 20,
+            "divRem": 0
+          },
+          "trunc_d8": {
+            "bytes": 12,
+            "instructions": 5,
+            "divRem": 0
+          },
+          "even_d8": {
+            "bytes": 60,
+            "instructions": 19,
+            "divRem": 0
+          },
+          "trunc_d10": {
+            "bytes": 22,
+            "instructions": 7,
+            "divRem": 0
+          },
+          "even_d10": {
+            "bytes": 70,
+            "instructions": 22,
+            "divRem": 0
+          },
+          "trunc_d256": {
+            "bytes": 12,
+            "instructions": 5,
+            "divRem": 0
+          },
+          "even_d256": {
+            "bytes": 62,
+            "instructions": 19,
+            "divRem": 0
+          }
+        }
+      },
+      {
+        "mode": "O2",
+        "sha256": "42f079c0e70a9cb3e1e242204b70feb7c8aa160c0b47564a5c072f8bb10eff32",
+        "undefined": [],
+        "functions": {
+          "trunc_q": {
+            "bytes": 6,
+            "instructions": 2,
+            "divRem": 1
+          },
+          "floor_q": {
+            "bytes": 16,
+            "instructions": 6,
+            "divRem": 1
+          },
+          "nearest_away_q": {
+            "bytes": 40,
+            "instructions": 14,
+            "divRem": 1
+          },
+          "nearest_even_q": {
+            "bytes": 52,
+            "instructions": 16,
+            "divRem": 1
+          },
+          "trunc_d2": {
+            "bytes": 10,
+            "instructions": 4,
+            "divRem": 0
+          },
+          "even_d2": {
+            "bytes": 44,
+            "instructions": 16,
+            "divRem": 0
+          },
+          "trunc_d3": {
+            "bytes": 20,
+            "instructions": 6,
+            "divRem": 0
+          },
+          "even_d3": {
+            "bytes": 60,
+            "instructions": 20,
+            "divRem": 0
+          },
+          "trunc_d8": {
+            "bytes": 12,
+            "instructions": 5,
+            "divRem": 0
+          },
+          "even_d8": {
+            "bytes": 60,
+            "instructions": 19,
+            "divRem": 0
+          },
+          "trunc_d10": {
+            "bytes": 22,
+            "instructions": 7,
+            "divRem": 0
+          },
+          "even_d10": {
+            "bytes": 70,
+            "instructions": 22,
+            "divRem": 0
+          },
+          "trunc_d256": {
+            "bytes": 12,
+            "instructions": 5,
+            "divRem": 0
+          },
+          "even_d256": {
+            "bytes": 62,
+            "instructions": 19,
+            "divRem": 0
+          }
+        }
+      }
+    ]
+  },
+  "limits": [
+    "Official SDK results compile-only, no linked image or execution. Constant specialization results generic Clang only, not official SDK constant specialization.",
+    "Host selected domain only; repeats across profiles. No invalid denominator or nonrepresentable division.",
+    "Outer generated command inspected; response files not expanded. Comparison does not isolate compiler alone.",
+    "Static bytes/instruction counts do not imply latency, energy, Flash or product optimization. No physical safety or implementation choice."
+  ]
+}
