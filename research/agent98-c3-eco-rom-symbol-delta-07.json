@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "idf": "v6.1.1",
+  "target": "ESP32-C3",
+  "source_files": [
+    {
+      "path": "components/esp_rom/esp32c3/ld/esp32c3.rom.ld",
+      "sha": "f615f3ac3a5125837c74636463bec92b6db2465b",
+      "active_assignments": 864
+    },
+    {
+      "path": "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld",
+      "sha": "edad2237dc73b143e81ec34adb74446419916a81",
+      "active_assignments": 59
+    },
+    {
+      "path": "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3_bt_funcs.ld",
+      "sha": "15f347f2dab1b6a60e0415da4be259805a6ebe46",
+      "active_assignments": 29
+    },
+    {
+      "path": "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld",
+      "sha": "e49badf07e08522066679d04793c252bc5ed5962",
+      "active_assignments": 74
+    },
+    {
+      "path": "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7_bt_funcs.ld",
+      "sha": "d746b0846bdc9846e849bb16a4757f5fd429dace",
+      "active_assignments": 109
+    },
+    {
+      "path": "components/esp_rom/CMakeLists.txt",
+      "sha": "eed0702b9fb0c2bc993599532c0c0104e08fe10d"
+    }
+  ],
+  "eco3_group_counts": {
+    "rom_phy": 16,
+    "eco3_wifi": 3,
+    "eco3_phy": 36,
+    "eco3_esp_flash": 3,
+    "ungrouped": 1,
+    "total": 59
+  },
+  "eco3_wifi_symbols": [
+    "wdev_is_data_in_rxlist",
+    "ppProcTxCallback",
+    "ieee80211_gettid"
+  ],
+  "eco3_flash_symbols": [
+    "esp_flash_read_chip_id",
+    "detect_spi_flash_chip",
+    "esp_rom_spiflash_write_disable"
+  ],
+  "eco3_bt_count": 29,
+  "eco7_group_counts": {
+    "ungrouped": 58,
+    "eco7_uart": 1,
+    "eco7_phy": 15,
+    "total": 74
+  },
+  "eco7_bt_count": 109,
+  "eco7_same_name_eco3_overlaps": [
+    "wDevCheckBlockError",
+    "rom_index_to_txbbgain",
+    "rom_pbus_xpd_tx_on",
+    "rom_set_tx_dig_gain",
+    "rom_set_txcap_reg",
+    "rom_txbbgain_to_index",
+    "rom_agc_reg_init",
+    "rom_bb_reg_init",
+    "rom_phy_xpd_rf",
+    "rom_write_txrate_power_offset",
+    "rom_open_i2c_xpd",
+    "rom_tsens_code_read",
+    "rom_tsens_dac_cal",
+    "rom_pll_vol_cal"
+  ],
+  "linker_conditions": {
+    "eco3": "CONFIG_ESP32C3_REV_MIN_FULL >= 3",
+    "eco3_bt": "same ECO3 condition and CONFIG_BT_CTRL_RUN_IN_FLASH_ONLY is false",
+    "eco7": "CONFIG_ESP32C3_REV_MIN_FULL >= 101",
+    "eco7_bt": "same ECO7 condition and CONFIG_BT_CTRL_RUN_IN_FLASH_ONLY is false"
+  },
+  "limits": [
+    "Symbol assignment counts are not code size or byte savings.",
+    "No target silicon revision inventory was collected.",
+    "No firmware build/linker-map A/B was run.",
+    "No firmware feature or security setting was changed.",
+    "No eFuse action, physical test or P0 closure."
+  ]
+}
