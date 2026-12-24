@@ -27,9 +27,9 @@ def main():
     def addi(addr,rd,rs,imm):
         x=w(addr)
         return (x&127)==0x13 and ((x>>7)&31)==rd and ((x>>15)&31)==rs and ((x>>12)&7)==0 and sx(x>>20,12)==imm
-    def sltiu(addr,rd,rs,imm):
+    def andi(addr,rd,rs,imm):
         x=w(addr)
-        return (x&127)==0x13 and ((x>>7)&31)==rd and ((x>>15)&31)==rs and ((x>>12)&7)==3 and sx(x>>20,12)==imm
+        return (x&127)==0x13 and ((x>>7)&31)==rd and ((x>>15)&31)==rs and ((x>>12)&7)==7 and sx(x>>20,12)==imm
     def lui(addr,rd,upper):
         x=w(addr)
         return (x&127)==0x37 and ((x>>7)&31)==rd and (x&0xfffff000)==upper
@@ -68,7 +68,7 @@ def main():
         return addi(pc,10,0,value)
 
     # Pending marker producer: threshold-gated notification byte plus unconditional OR into state word.
-    assert sltiu(0x4200a3ce,15,10,112)
+    assert andi(0x4200a3ce,15,10,112)
     assert c_beqz_target(0x4200a3d2,15)==0x4200a3e6
     assert lui(0x4200a3d8,15,0x3fc9e000)
     assert c_li(0x4200a3dc,14,1)
