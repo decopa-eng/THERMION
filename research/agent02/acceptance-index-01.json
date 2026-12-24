@@ -1,0 +1,1519 @@
+{
+  "schema": 1,
+  "stage": "THM-A02-R014",
+  "baseline": "226d284222a5b71800867d2cb45541e3537bdb51",
+  "source_manifest": [
+    {
+      "file": "dragonbreath-01.md",
+      "blob": "e6da60476a17737641de7c8a317f97f47809b079",
+      "count": 17
+    },
+    {
+      "file": "dragonbreath-02.md",
+      "blob": "5ab549cde3596982b2766c5899ee941792ca156e",
+      "count": 12
+    },
+    {
+      "file": "dragonbreath-03.md",
+      "blob": "7bbbd73a7965fd926291193e874a481972d6fc29",
+      "count": 12
+    },
+    {
+      "file": "pin-audit-01.md",
+      "blob": "f20872c849710e4e735c4178a6ce8303636dea21",
+      "count": 12
+    },
+    {
+      "file": "pin-audit-02.md",
+      "blob": "11fc992bf0798b65445a789324f2aee06cbabc7d",
+      "count": 10
+    },
+    {
+      "file": "sdk-r006.md",
+      "blob": "02a72f0dc565ae70335c017aab70a0662bafb399",
+      "count": 8
+    },
+    {
+      "file": "dragoncore-01.md",
+      "blob": "685a9b056f6ffa192525ed030f5311e03bb1bf38",
+      "count": 18
+    },
+    {
+      "file": "dragon-family-02.md",
+      "blob": "d7b395aa6730e8d3ee4fa80fd15d57561003b6d5",
+      "count": 12
+    },
+    {
+      "file": "dragon-family-03.md",
+      "blob": "48204dd84ccecb1c3e6e620113cbe7e1ff701613",
+      "count": 12
+    },
+    {
+      "file": "dragon-family-04.md",
+      "blob": "471e55b2fa60fdff670a54b8e839b6d39360b0f8",
+      "count": 10
+    },
+    {
+      "file": "dragon-family-05.md",
+      "blob": "6a907c481934b5b9e1f37fa9dcec8307a0f0afbc",
+      "count": 10
+    },
+    {
+      "file": "sdk-r012.md",
+      "blob": "99e05e1baf902d9acbbf37eea9caa55a1c1d1bf2",
+      "count": 8
+    },
+    {
+      "file": "sdk-r013.md",
+      "blob": "e0edb82017f163b31fd64a838cdf1897e1775008",
+      "count": 10
+    }
+  ],
+  "records": [
+    {
+      "id": "DB01-01",
+      "priority": "P0",
+      "file": "dragonbreath-01.md",
+      "line": 12
+    },
+    {
+      "id": "DB01-02",
+      "priority": "P0",
+      "file": "dragonbreath-01.md",
+      "line": 13
+    },
+    {
+      "id": "DB01-03",
+      "priority": "P0",
+      "file": "dragonbreath-01.md",
+      "line": 14
+    },
+    {
+      "id": "DB01-04",
+      "priority": "P0",
+      "file": "dragonbreath-01.md",
+      "line": 15
+    },
+    {
+      "id": "DB01-05",
+      "priority": "P0",
+      "file": "dragonbreath-01.md",
+      "line": 16
+    },
+    {
+      "id": "DB01-06",
+      "priority": "P0",
+      "file": "dragonbreath-01.md",
+      "line": 17
+    },
+    {
+      "id": "DB01-07",
+      "priority": "P1",
+      "file": "dragonbreath-01.md",
+      "line": 18
+    },
+    {
+      "id": "DB01-08",
+      "priority": "P0",
+      "file": "dragonbreath-01.md",
+      "line": 19
+    },
+    {
+      "id": "DB01-09",
+      "priority": "P0",
+      "file": "dragonbreath-01.md",
+      "line": 20
+    },
+    {
+      "id": "DB01-10",
+      "priority": "P0",
+      "file": "dragonbreath-01.md",
+      "line": 21
+    },
+    {
+      "id": "DB01-11",
+      "priority": "P0",
+      "file": "dragonbreath-01.md",
+      "line": 22
+    },
+    {
+      "id": "DB01-12",
+      "priority": "P0",
+      "file": "dragonbreath-01.md",
+      "line": 23
+    },
+    {
+      "id": "DB01-13",
+      "priority": "P0",
+      "file": "dragonbreath-01.md",
+      "line": 24
+    },
+    {
+      "id": "DB01-14",
+      "priority": "P0",
+      "file": "dragonbreath-01.md",
+      "line": 25
+    },
+    {
+      "id": "DB01-15",
+      "priority": "P1",
+      "file": "dragonbreath-01.md",
+      "line": 26
+    },
+    {
+      "id": "DB01-16",
+      "priority": "P1",
+      "file": "dragonbreath-01.md",
+      "line": 27
+    },
+    {
+      "id": "DB01-17",
+      "priority": "P1",
+      "file": "dragonbreath-01.md",
+      "line": 28
+    },
+    {
+      "id": "DB02-01",
+      "priority": "P0",
+      "file": "dragonbreath-02.md",
+      "line": 29
+    },
+    {
+      "id": "DB02-02",
+      "priority": "P0",
+      "file": "dragonbreath-02.md",
+      "line": 30
+    },
+    {
+      "id": "DB02-03",
+      "priority": "P0",
+      "file": "dragonbreath-02.md",
+      "line": 31
+    },
+    {
+      "id": "DB02-04",
+      "priority": "P0",
+      "file": "dragonbreath-02.md",
+      "line": 32
+    },
+    {
+      "id": "DB02-05",
+      "priority": "P0",
+      "file": "dragonbreath-02.md",
+      "line": 33
+    },
+    {
+      "id": "DB02-06",
+      "priority": "P1",
+      "file": "dragonbreath-02.md",
+      "line": 34
+    },
+    {
+      "id": "DB02-07",
+      "priority": "P1",
+      "file": "dragonbreath-02.md",
+      "line": 35
+    },
+    {
+      "id": "DB02-08",
+      "priority": "P0",
+      "file": "dragonbreath-02.md",
+      "line": 36
+    },
+    {
+      "id": "DB02-09",
+      "priority": "P1",
+      "file": "dragonbreath-02.md",
+      "line": 37
+    },
+    {
+      "id": "DB02-10",
+      "priority": "P0",
+      "file": "dragonbreath-02.md",
+      "line": 38
+    },
+    {
+      "id": "DB02-11",
+      "priority": "P0",
+      "file": "dragonbreath-02.md",
+      "line": 39
+    },
+    {
+      "id": "DB02-12",
+      "priority": "P0",
+      "file": "dragonbreath-02.md",
+      "line": 40
+    },
+    {
+      "id": "DB03-01",
+      "priority": "P0",
+      "file": "dragonbreath-03.md",
+      "line": 12
+    },
+    {
+      "id": "DB03-02",
+      "priority": "P0",
+      "file": "dragonbreath-03.md",
+      "line": 13
+    },
+    {
+      "id": "DB03-03",
+      "priority": "P0",
+      "file": "dragonbreath-03.md",
+      "line": 14
+    },
+    {
+      "id": "DB03-04",
+      "priority": "P0",
+      "file": "dragonbreath-03.md",
+      "line": 15
+    },
+    {
+      "id": "DB03-05",
+      "priority": "P1",
+      "file": "dragonbreath-03.md",
+      "line": 16
+    },
+    {
+      "id": "DB03-06",
+      "priority": "P1",
+      "file": "dragonbreath-03.md",
+      "line": 17
+    },
+    {
+      "id": "DB03-07",
+      "priority": "P1",
+      "file": "dragonbreath-03.md",
+      "line": 18
+    },
+    {
+      "id": "DB03-08",
+      "priority": "P0",
+      "file": "dragonbreath-03.md",
+      "line": 19
+    },
+    {
+      "id": "DB03-09",
+      "priority": "P1",
+      "file": "dragonbreath-03.md",
+      "line": 20
+    },
+    {
+      "id": "DB03-10",
+      "priority": "P0",
+      "file": "dragonbreath-03.md",
+      "line": 21
+    },
+    {
+      "id": "DB03-11",
+      "priority": "P1",
+      "file": "dragonbreath-03.md",
+      "line": 22
+    },
+    {
+      "id": "DB03-12",
+      "priority": "P0",
+      "file": "dragonbreath-03.md",
+      "line": 23
+    },
+    {
+      "id": "PIN-01",
+      "priority": "P0",
+      "file": "pin-audit-01.md",
+      "line": 56
+    },
+    {
+      "id": "PIN-02",
+      "priority": "P0",
+      "file": "pin-audit-01.md",
+      "line": 57
+    },
+    {
+      "id": "PIN-03",
+      "priority": "P0",
+      "file": "pin-audit-01.md",
+      "line": 58
+    },
+    {
+      "id": "PIN-04",
+      "priority": "P0",
+      "file": "pin-audit-01.md",
+      "line": 59
+    },
+    {
+      "id": "PIN-05",
+      "priority": "P0",
+      "file": "pin-audit-01.md",
+      "line": 60
+    },
+    {
+      "id": "PIN-06",
+      "priority": "P0",
+      "file": "pin-audit-01.md",
+      "line": 61
+    },
+    {
+      "id": "PIN-07",
+      "priority": "P0",
+      "file": "pin-audit-01.md",
+      "line": 62
+    },
+    {
+      "id": "PIN-08",
+      "priority": "P0",
+      "file": "pin-audit-01.md",
+      "line": 63
+    },
+    {
+      "id": "PIN-09",
+      "priority": "P1",
+      "file": "pin-audit-01.md",
+      "line": 64
+    },
+    {
+      "id": "PIN-10",
+      "priority": "P1",
+      "file": "pin-audit-01.md",
+      "line": 65
+    },
+    {
+      "id": "PIN-11",
+      "priority": "P0",
+      "file": "pin-audit-01.md",
+      "line": 66
+    },
+    {
+      "id": "PIN-12",
+      "priority": "P0",
+      "file": "pin-audit-01.md",
+      "line": 67
+    },
+    {
+      "id": "PAD-01",
+      "priority": "P0",
+      "file": "pin-audit-02.md",
+      "line": 43
+    },
+    {
+      "id": "PAD-02",
+      "priority": "P0",
+      "file": "pin-audit-02.md",
+      "line": 44
+    },
+    {
+      "id": "PAD-03",
+      "priority": "P0",
+      "file": "pin-audit-02.md",
+      "line": 45
+    },
+    {
+      "id": "PAD-04",
+      "priority": "P0",
+      "file": "pin-audit-02.md",
+      "line": 46
+    },
+    {
+      "id": "PAD-05",
+      "priority": "P0",
+      "file": "pin-audit-02.md",
+      "line": 47
+    },
+    {
+      "id": "PAD-06",
+      "priority": "P0",
+      "file": "pin-audit-02.md",
+      "line": 48
+    },
+    {
+      "id": "PAD-07",
+      "priority": "P0",
+      "file": "pin-audit-02.md",
+      "line": 49
+    },
+    {
+      "id": "PAD-08",
+      "priority": "P0",
+      "file": "pin-audit-02.md",
+      "line": 50
+    },
+    {
+      "id": "PAD-09",
+      "priority": "P0",
+      "file": "pin-audit-02.md",
+      "line": 51
+    },
+    {
+      "id": "PAD-10",
+      "priority": "P0",
+      "file": "pin-audit-02.md",
+      "line": 52
+    },
+    {
+      "id": "SDK-01",
+      "priority": "P1",
+      "file": "sdk-r006.md",
+      "line": 20
+    },
+    {
+      "id": "SDK-02",
+      "priority": "P1",
+      "file": "sdk-r006.md",
+      "line": 21
+    },
+    {
+      "id": "SDK-03",
+      "priority": "P1",
+      "file": "sdk-r006.md",
+      "line": 22
+    },
+    {
+      "id": "SDK-04",
+      "priority": "P1",
+      "file": "sdk-r006.md",
+      "line": 23
+    },
+    {
+      "id": "SDK-05",
+      "priority": "P0",
+      "file": "sdk-r006.md",
+      "line": 24
+    },
+    {
+      "id": "SDK-06",
+      "priority": "P0",
+      "file": "sdk-r006.md",
+      "line": 25
+    },
+    {
+      "id": "SDK-07",
+      "priority": "P0",
+      "file": "sdk-r006.md",
+      "line": 26
+    },
+    {
+      "id": "SDK-08",
+      "priority": "P1",
+      "file": "sdk-r006.md",
+      "line": 27
+    },
+    {
+      "id": "DC01-01",
+      "priority": "P0",
+      "file": "dragoncore-01.md",
+      "line": 30
+    },
+    {
+      "id": "DC01-02",
+      "priority": "P1",
+      "file": "dragoncore-01.md",
+      "line": 31
+    },
+    {
+      "id": "DC01-03",
+      "priority": "P1",
+      "file": "dragoncore-01.md",
+      "line": 32
+    },
+    {
+      "id": "DC01-04",
+      "priority": "P1",
+      "file": "dragoncore-01.md",
+      "line": 33
+    },
+    {
+      "id": "DC01-05",
+      "priority": "P1",
+      "file": "dragoncore-01.md",
+      "line": 34
+    },
+    {
+      "id": "DC01-06",
+      "priority": "P0",
+      "file": "dragoncore-01.md",
+      "line": 35
+    },
+    {
+      "id": "DC01-07",
+      "priority": "P0",
+      "file": "dragoncore-01.md",
+      "line": 36
+    },
+    {
+      "id": "DC01-08",
+      "priority": "P0",
+      "file": "dragoncore-01.md",
+      "line": 37
+    },
+    {
+      "id": "DC01-09",
+      "priority": "P0",
+      "file": "dragoncore-01.md",
+      "line": 38
+    },
+    {
+      "id": "DC01-10",
+      "priority": "P0",
+      "file": "dragoncore-01.md",
+      "line": 39
+    },
+    {
+      "id": "DC01-11",
+      "priority": "P0",
+      "file": "dragoncore-01.md",
+      "line": 40
+    },
+    {
+      "id": "DC01-12",
+      "priority": "P1",
+      "file": "dragoncore-01.md",
+      "line": 41
+    },
+    {
+      "id": "DC01-13",
+      "priority": "P0",
+      "file": "dragoncore-01.md",
+      "line": 42
+    },
+    {
+      "id": "DC01-14",
+      "priority": "P0",
+      "file": "dragoncore-01.md",
+      "line": 43
+    },
+    {
+      "id": "DC01-15",
+      "priority": "P0",
+      "file": "dragoncore-01.md",
+      "line": 44
+    },
+    {
+      "id": "DC01-16",
+      "priority": "P0",
+      "file": "dragoncore-01.md",
+      "line": 45
+    },
+    {
+      "id": "DC01-17",
+      "priority": "P0",
+      "file": "dragoncore-01.md",
+      "line": 46
+    },
+    {
+      "id": "DC01-18",
+      "priority": "P1",
+      "file": "dragoncore-01.md",
+      "line": 47
+    },
+    {
+      "id": "DF02-01",
+      "priority": "P1",
+      "file": "dragon-family-02.md",
+      "line": 53
+    },
+    {
+      "id": "DF02-02",
+      "priority": "P1",
+      "file": "dragon-family-02.md",
+      "line": 54
+    },
+    {
+      "id": "DF02-03",
+      "priority": "P1",
+      "file": "dragon-family-02.md",
+      "line": 55
+    },
+    {
+      "id": "DF02-04",
+      "priority": "P1",
+      "file": "dragon-family-02.md",
+      "line": 56
+    },
+    {
+      "id": "DF02-05",
+      "priority": "P0",
+      "file": "dragon-family-02.md",
+      "line": 57
+    },
+    {
+      "id": "DF02-06",
+      "priority": "P0",
+      "file": "dragon-family-02.md",
+      "line": 58
+    },
+    {
+      "id": "DF02-07",
+      "priority": "P1",
+      "file": "dragon-family-02.md",
+      "line": 59
+    },
+    {
+      "id": "DF02-08",
+      "priority": "P1",
+      "file": "dragon-family-02.md",
+      "line": 60
+    },
+    {
+      "id": "DF02-09",
+      "priority": "P1",
+      "file": "dragon-family-02.md",
+      "line": 61
+    },
+    {
+      "id": "DF02-10",
+      "priority": "P0",
+      "file": "dragon-family-02.md",
+      "line": 62
+    },
+    {
+      "id": "DF02-11",
+      "priority": "P0",
+      "file": "dragon-family-02.md",
+      "line": 63
+    },
+    {
+      "id": "DF02-12",
+      "priority": "P1",
+      "file": "dragon-family-02.md",
+      "line": 64
+    },
+    {
+      "id": "DF03-01",
+      "priority": "P1",
+      "file": "dragon-family-03.md",
+      "line": 23
+    },
+    {
+      "id": "DF03-02",
+      "priority": "P1",
+      "file": "dragon-family-03.md",
+      "line": 24
+    },
+    {
+      "id": "DF03-03",
+      "priority": "P1",
+      "file": "dragon-family-03.md",
+      "line": 25
+    },
+    {
+      "id": "DF03-04",
+      "priority": "P1",
+      "file": "dragon-family-03.md",
+      "line": 26
+    },
+    {
+      "id": "DF03-05",
+      "priority": "P0",
+      "file": "dragon-family-03.md",
+      "line": 27
+    },
+    {
+      "id": "DF03-06",
+      "priority": "P0",
+      "file": "dragon-family-03.md",
+      "line": 28
+    },
+    {
+      "id": "DF03-07",
+      "priority": "P1",
+      "file": "dragon-family-03.md",
+      "line": 29
+    },
+    {
+      "id": "DF03-08",
+      "priority": "P1",
+      "file": "dragon-family-03.md",
+      "line": 30
+    },
+    {
+      "id": "DF03-09",
+      "priority": "P0",
+      "file": "dragon-family-03.md",
+      "line": 31
+    },
+    {
+      "id": "DF03-10",
+      "priority": "P0",
+      "file": "dragon-family-03.md",
+      "line": 32
+    },
+    {
+      "id": "DF03-11",
+      "priority": "P0",
+      "file": "dragon-family-03.md",
+      "line": 33
+    },
+    {
+      "id": "DF03-12",
+      "priority": "P0",
+      "file": "dragon-family-03.md",
+      "line": 34
+    },
+    {
+      "id": "DF04-01",
+      "priority": "P1",
+      "file": "dragon-family-04.md",
+      "line": 35
+    },
+    {
+      "id": "DF04-02",
+      "priority": "P1",
+      "file": "dragon-family-04.md",
+      "line": 36
+    },
+    {
+      "id": "DF04-03",
+      "priority": "P1",
+      "file": "dragon-family-04.md",
+      "line": 37
+    },
+    {
+      "id": "DF04-04",
+      "priority": "P1",
+      "file": "dragon-family-04.md",
+      "line": 38
+    },
+    {
+      "id": "DF04-05",
+      "priority": "P0",
+      "file": "dragon-family-04.md",
+      "line": 39
+    },
+    {
+      "id": "DF04-06",
+      "priority": "P1",
+      "file": "dragon-family-04.md",
+      "line": 40
+    },
+    {
+      "id": "DF04-07",
+      "priority": "P0",
+      "file": "dragon-family-04.md",
+      "line": 41
+    },
+    {
+      "id": "DF04-08",
+      "priority": "P0",
+      "file": "dragon-family-04.md",
+      "line": 42
+    },
+    {
+      "id": "DF04-09",
+      "priority": "P1",
+      "file": "dragon-family-04.md",
+      "line": 43
+    },
+    {
+      "id": "DF04-10",
+      "priority": "P1",
+      "file": "dragon-family-04.md",
+      "line": 44
+    },
+    {
+      "id": "DF05-01",
+      "priority": "P0",
+      "file": "dragon-family-05.md",
+      "line": 20
+    },
+    {
+      "id": "DF05-02",
+      "priority": "P0",
+      "file": "dragon-family-05.md",
+      "line": 21
+    },
+    {
+      "id": "DF05-03",
+      "priority": "P1",
+      "file": "dragon-family-05.md",
+      "line": 22
+    },
+    {
+      "id": "DF05-04",
+      "priority": "P0",
+      "file": "dragon-family-05.md",
+      "line": 23
+    },
+    {
+      "id": "DF05-05",
+      "priority": "P0",
+      "file": "dragon-family-05.md",
+      "line": 24
+    },
+    {
+      "id": "DF05-06",
+      "priority": "P0",
+      "file": "dragon-family-05.md",
+      "line": 25
+    },
+    {
+      "id": "DF05-07",
+      "priority": "P1",
+      "file": "dragon-family-05.md",
+      "line": 26
+    },
+    {
+      "id": "DF05-08",
+      "priority": "P0",
+      "file": "dragon-family-05.md",
+      "line": 27
+    },
+    {
+      "id": "DF05-09",
+      "priority": "P1",
+      "file": "dragon-family-05.md",
+      "line": 28
+    },
+    {
+      "id": "DF05-10",
+      "priority": "P1",
+      "file": "dragon-family-05.md",
+      "line": 29
+    },
+    {
+      "id": "SDK12-01",
+      "priority": "P1",
+      "file": "sdk-r012.md",
+      "line": 34
+    },
+    {
+      "id": "SDK12-02",
+      "priority": "P1",
+      "file": "sdk-r012.md",
+      "line": 35
+    },
+    {
+      "id": "SDK12-03",
+      "priority": "P1",
+      "file": "sdk-r012.md",
+      "line": 36
+    },
+    {
+      "id": "SDK12-04",
+      "priority": "P1",
+      "file": "sdk-r012.md",
+      "line": 37
+    },
+    {
+      "id": "SDK12-05",
+      "priority": "P0",
+      "file": "sdk-r012.md",
+      "line": 38
+    },
+    {
+      "id": "SDK12-06",
+      "priority": "P0",
+      "file": "sdk-r012.md",
+      "line": 39
+    },
+    {
+      "id": "SDK12-07",
+      "priority": "P0",
+      "file": "sdk-r012.md",
+      "line": 40
+    },
+    {
+      "id": "SDK12-08",
+      "priority": "P1",
+      "file": "sdk-r012.md",
+      "line": 41
+    },
+    {
+      "id": "SDK13-01",
+      "priority": "P1",
+      "file": "sdk-r013.md",
+      "line": 23
+    },
+    {
+      "id": "SDK13-02",
+      "priority": "P1",
+      "file": "sdk-r013.md",
+      "line": 24
+    },
+    {
+      "id": "SDK13-03",
+      "priority": "P0",
+      "file": "sdk-r013.md",
+      "line": 25
+    },
+    {
+      "id": "SDK13-04",
+      "priority": "P0",
+      "file": "sdk-r013.md",
+      "line": 26
+    },
+    {
+      "id": "SDK13-05",
+      "priority": "P0",
+      "file": "sdk-r013.md",
+      "line": 27
+    },
+    {
+      "id": "SDK13-06",
+      "priority": "P1",
+      "file": "sdk-r013.md",
+      "line": 28
+    },
+    {
+      "id": "SDK13-07",
+      "priority": "P0",
+      "file": "sdk-r013.md",
+      "line": 29
+    },
+    {
+      "id": "SDK13-08",
+      "priority": "P0",
+      "file": "sdk-r013.md",
+      "line": 30
+    },
+    {
+      "id": "SDK13-09",
+      "priority": "P1",
+      "file": "sdk-r013.md",
+      "line": 31
+    },
+    {
+      "id": "SDK13-10",
+      "priority": "P0",
+      "file": "sdk-r013.md",
+      "line": 32
+    }
+  ],
+  "groups": [
+    {
+      "id": "AC01",
+      "title": "Physical board identity, pad/strap and pin ownership",
+      "gates": [
+        "THM-OPEN-001",
+        "THM-OPEN-007"
+      ],
+      "requirements": [
+        "THM-SAF-001"
+      ],
+      "records": [
+        "DB01-01",
+        "PIN-02",
+        "PIN-03",
+        "PIN-09",
+        "PIN-10",
+        "PIN-11",
+        "PIN-12",
+        "PAD-01",
+        "PAD-02",
+        "PAD-03",
+        "PAD-04",
+        "PAD-05",
+        "SDK-05"
+      ]
+    },
+    {
+      "id": "AC02",
+      "title": "Reset, partial power and physical isolation",
+      "gates": [
+        "THM-OPEN-001",
+        "THM-OPEN-004"
+      ],
+      "requirements": [
+        "THM-SAF-001",
+        "THM-SAF-008",
+        "THM-SAF-009",
+        "THM-SAF-013",
+        "THM-SAF-014"
+      ],
+      "records": [
+        "PIN-01",
+        "PIN-04",
+        "PAD-06",
+        "SDK13-10"
+      ]
+    },
+    {
+      "id": "AC03",
+      "title": "External event loss, interrupt and deadline independence",
+      "gates": [
+        "THM-OPEN-001",
+        "THM-OPEN-002",
+        "THM-OPEN-006"
+      ],
+      "requirements": [
+        "THM-SAF-001",
+        "THM-SAF-008",
+        "THM-SAF-010",
+        "THM-SAF-011"
+      ],
+      "records": [
+        "PIN-05",
+        "PIN-06",
+        "PAD-10",
+        "DF03-11",
+        "DF04-08",
+        "SDK12-07"
+      ]
+    },
+    {
+      "id": "AC04",
+      "title": "Sensor identity and common-mode bias",
+      "gates": [
+        "THM-OPEN-001",
+        "THM-OPEN-003"
+      ],
+      "requirements": [
+        "THM-SAF-002",
+        "THM-SAF-003",
+        "THM-SAF-007"
+      ],
+      "records": [
+        "DB01-04",
+        "DB02-05",
+        "DB03-01",
+        "PIN-07",
+        "PIN-08"
+      ]
+    },
+    {
+      "id": "AC05",
+      "title": "Calibration and independent protection uncertainty",
+      "gates": [
+        "THM-OPEN-003"
+      ],
+      "requirements": [
+        "THM-SAF-004",
+        "THM-SAF-005",
+        "THM-SAF-007"
+      ],
+      "records": [
+        "DB01-02",
+        "DB01-03",
+        "DB02-01",
+        "PAD-08"
+      ]
+    },
+    {
+      "id": "AC06",
+      "title": "Per-channel sample validity, age and epoch",
+      "gates": [
+        "THM-OPEN-003",
+        "THM-OPEN-006"
+      ],
+      "requirements": [
+        "THM-SAF-002",
+        "THM-SAF-003",
+        "THM-SAF-007"
+      ],
+      "records": [
+        "PAD-07",
+        "PAD-09",
+        "SDK-07",
+        "DF02-11"
+      ]
+    },
+    {
+      "id": "AC07",
+      "title": "Residual heat, outliers and physical protection",
+      "gates": [
+        "THM-OPEN-002",
+        "THM-OPEN-003",
+        "THM-OPEN-004"
+      ],
+      "requirements": [
+        "THM-SAF-004",
+        "THM-SAF-005",
+        "THM-SAF-006",
+        "THM-SAF-010",
+        "THM-SAF-013",
+        "THM-SAF-014"
+      ],
+      "records": [
+        "DB01-05",
+        "DB01-06",
+        "DB01-11",
+        "DB01-12",
+        "DB02-02",
+        "DB02-03",
+        "DB02-04",
+        "DB03-04",
+        "DF03-12"
+      ]
+    },
+    {
+      "id": "AC08",
+      "title": "Independent supervision and regulation boundary",
+      "gates": [
+        "THM-OPEN-002",
+        "THM-OPEN-004"
+      ],
+      "requirements": [
+        "THM-SAF-004",
+        "THM-SAF-005",
+        "THM-SAF-006",
+        "THM-SAF-010",
+        "THM-SAF-011",
+        "THM-SAF-013",
+        "THM-SAF-014"
+      ],
+      "records": [
+        "DB03-03",
+        "DC01-01",
+        "DF02-10",
+        "DF03-09"
+      ]
+    },
+    {
+      "id": "AC09",
+      "title": "Regulation numerics and state integrity",
+      "gates": [
+        "THM-OPEN-002",
+        "THM-OPEN-003"
+      ],
+      "requirements": [
+        "THM-SAF-006",
+        "THM-SAF-007",
+        "THM-SAF-011"
+      ],
+      "records": [
+        "DC01-02",
+        "DF03-02",
+        "DF03-03",
+        "DF03-04",
+        "DF03-05",
+        "DF03-06"
+      ]
+    },
+    {
+      "id": "AC10",
+      "title": "Matched plant response and comparative performance",
+      "gates": [
+        "THM-OPEN-002",
+        "THM-OPEN-003",
+        "THM-OPEN-006"
+      ],
+      "requirements": [
+        "THM-SAF-006",
+        "THM-SAF-010",
+        "THM-SAF-011"
+      ],
+      "records": [
+        "DB01-07",
+        "DB02-06",
+        "DB02-07",
+        "DF02-07",
+        "DF03-01",
+        "DF03-07",
+        "DF03-08",
+        "DF05-09"
+      ]
+    },
+    {
+      "id": "AC11",
+      "title": "Exclusive authority, handoff, stop and re-arm",
+      "gates": [
+        "THM-OPEN-002",
+        "THM-OPEN-008"
+      ],
+      "requirements": [
+        "THM-SAF-008",
+        "THM-SAF-009",
+        "THM-SAF-011"
+      ],
+      "records": [
+        "DB01-08",
+        "DB02-08",
+        "DB03-10",
+        "DC01-16",
+        "DF02-05",
+        "DF03-10",
+        "DF05-05"
+      ]
+    },
+    {
+      "id": "AC12",
+      "title": "Coherent source observations, unknown/explicit off",
+      "gates": [
+        "THM-OPEN-002",
+        "THM-OPEN-008"
+      ],
+      "requirements": [
+        "THM-SAF-007",
+        "THM-SAF-011"
+      ],
+      "records": [
+        "DB01-09",
+        "DB02-12",
+        "DC01-11",
+        "DF02-06",
+        "DF05-04"
+      ]
+    },
+    {
+      "id": "AC13",
+      "title": "Fault persistence versus runtime intent",
+      "gates": [
+        "THM-OPEN-002",
+        "THM-OPEN-005",
+        "THM-OPEN-008"
+      ],
+      "requirements": [
+        "THM-SAF-008",
+        "THM-SAF-009",
+        "THM-SAF-012"
+      ],
+      "records": [
+        "DB01-10",
+        "SDK-06",
+        "SDK13-03",
+        "SDK13-04"
+      ]
+    },
+    {
+      "id": "AC14",
+      "title": "Non-destructive configuration lifecycle",
+      "gates": [
+        "THM-OPEN-005",
+        "THM-OPEN-008"
+      ],
+      "requirements": [
+        "THM-SAF-009",
+        "THM-SAF-012"
+      ],
+      "records": [
+        "DB03-09",
+        "DC01-07",
+        "SDK13-05"
+      ]
+    },
+    {
+      "id": "AC15",
+      "title": "Authenticated maintenance and image/boot evidence",
+      "gates": [
+        "THM-OPEN-005",
+        "THM-OPEN-008"
+      ],
+      "requirements": [
+        "THM-SAF-001",
+        "THM-SAF-009",
+        "THM-SAF-012"
+      ],
+      "records": [
+        "DB01-13",
+        "DB02-10",
+        "DC01-15",
+        "SDK13-07",
+        "SDK13-08",
+        "SDK13-09"
+      ]
+    },
+    {
+      "id": "AC16",
+      "title": "Transport trust, advisory plane and provisioning",
+      "gates": [
+        "THM-OPEN-008"
+      ],
+      "requirements": [
+        "THM-SAF-011",
+        "THM-SAF-012"
+      ],
+      "records": [
+        "DC01-09",
+        "DC01-13",
+        "DC01-14",
+        "DF05-01",
+        "DF05-02"
+      ]
+    },
+    {
+      "id": "AC17",
+      "title": "Reconnect readiness and measured radio profile",
+      "gates": [
+        "THM-OPEN-006",
+        "THM-OPEN-008"
+      ],
+      "requirements": [
+        "THM-SAF-007",
+        "THM-SAF-011"
+      ],
+      "records": [
+        "DB01-16",
+        "DB02-09",
+        "DC01-10",
+        "DC01-12",
+        "DF04-07",
+        "DF05-03"
+      ]
+    },
+    {
+      "id": "AC18",
+      "title": "Network resource lifetime and teardown",
+      "gates": [
+        "THM-OPEN-006",
+        "THM-OPEN-008"
+      ],
+      "requirements": [
+        "THM-SAF-008",
+        "THM-SAF-011"
+      ],
+      "records": [
+        "DB03-05",
+        "DB03-06",
+        "DC01-06",
+        "DF04-05",
+        "SDK12-04",
+        "SDK12-05",
+        "SDK12-06",
+        "SDK13-06"
+      ]
+    },
+    {
+      "id": "AC19",
+      "title": "RAM/stack/queue budgets and workload measurement",
+      "gates": [
+        "THM-OPEN-006",
+        "THM-OPEN-008",
+        "THM-OPEN-009"
+      ],
+      "requirements": [
+        "THM-SAF-008",
+        "THM-SAF-011"
+      ],
+      "records": [
+        "DC01-03",
+        "DC01-04",
+        "DF04-01",
+        "DF04-02",
+        "DF04-03",
+        "SDK-08",
+        "DF02-08",
+        "SDK12-03"
+      ]
+    },
+    {
+      "id": "AC20",
+      "title": "Bounded passive diagnostics and data loss",
+      "gates": [
+        "THM-OPEN-003",
+        "THM-OPEN-006",
+        "THM-OPEN-008"
+      ],
+      "requirements": [
+        "THM-SAF-007",
+        "THM-SAF-011"
+      ],
+      "records": [
+        "DC01-05",
+        "DF02-03",
+        "DF02-04",
+        "DF04-04",
+        "DF04-09",
+        "DF05-07"
+      ]
+    },
+    {
+      "id": "AC21",
+      "title": "UI truthfulness, capability and cache",
+      "gates": [
+        "THM-OPEN-007",
+        "THM-OPEN-008"
+      ],
+      "requirements": [
+        "THM-SAF-007",
+        "THM-SAF-011",
+        "THM-SAF-012"
+      ],
+      "records": [
+        "DB01-15",
+        "DB03-02",
+        "DC01-17",
+        "DF04-06",
+        "DF05-06",
+        "SDK12-08"
+      ]
+    },
+    {
+      "id": "AC22",
+      "title": "Exact build, dependency and artifact provenance",
+      "gates": [
+        "THM-OPEN-009",
+        "THM-OPEN-010"
+      ],
+      "requirements": [
+        "THM-SAF-012"
+      ],
+      "records": [
+        "DB02-11",
+        "SDK-01",
+        "SDK-02",
+        "SDK-03",
+        "SDK-04",
+        "DF02-01",
+        "DF02-02",
+        "DF02-09",
+        "DF02-12",
+        "DF05-10",
+        "SDK12-01",
+        "SDK12-02"
+      ]
+    },
+    {
+      "id": "AC23",
+      "title": "Test separation and no-actuator research profiles",
+      "gates": [
+        "THM-OPEN-001",
+        "THM-OPEN-005",
+        "THM-OPEN-009",
+        "THM-OPEN-010"
+      ],
+      "requirements": [
+        "THM-SAF-001",
+        "THM-SAF-011",
+        "THM-SAF-012"
+      ],
+      "records": [
+        "DB01-14",
+        "DB03-07",
+        "DF05-08"
+      ]
+    },
+    {
+      "id": "AC24",
+      "title": "Scope discipline and unverified feature requests",
+      "gates": [
+        "THM-OPEN-001",
+        "THM-OPEN-002",
+        "THM-OPEN-007"
+      ],
+      "requirements": [
+        "THM-SAF-010",
+        "THM-SAF-011"
+      ],
+      "records": [
+        "DB03-11",
+        "DB03-12",
+        "DF04-10"
+      ]
+    },
+    {
+      "id": "AC25",
+      "title": "Independent provenance, privacy and claim correction",
+      "gates": [
+        "THM-OPEN-010",
+        "THM-OPEN-008"
+      ],
+      "requirements": [
+        "THM-SAF-012"
+      ],
+      "records": [
+        "DB01-17",
+        "DC01-08",
+        "DC01-18",
+        "DB03-08",
+        "SDK13-01",
+        "SDK13-02"
+      ]
+    }
+  ],
+  "coverage": {
+    "records": 151,
+    "groups": 25,
+    "unassigned": 0,
+    "multiply_assigned": 0,
+    "unknown": 0
+  },
+  "limitations": "One primary editorial grouping per record, not semantic proof, not unique confirmed defects, not approved product requirements or completed acceptance tests. Priorities retained at source. Corrected incident records are historical and not current defects."
+}
