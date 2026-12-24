@@ -109,3 +109,6 @@ Six images: matching physical SRAM region descriptors, legacy/new stride 16/20; 
 
 ## Stage 46 — Ajan 00
 04.x selected tick increment/wrap, delayed-list swap, pended tick accumulation; ready bitmap CLZ priority selection and equal-priority time slicing; 16-byte stack sentinel check. Full resume replay and interrupt context linkage unresolved; actual CPU, jitter, stack high-watermarks and physical P0 OPEN. See research/scheduler-selection.md and JSON. No implementation or P0 closure; status-only chat.
+
+## Stage 47 — Ajan 00
+04.x selected IRAM interrupt enter/exit, nesting counter, ISR stack transition, switch flag and assist-debug stack bounds; nested scheduler suspension and resume pending-ready/tick replay corroborated. Full trap frame, guard violation handling, measured latency/CPU and physical P0 remain OPEN. See research/interrupt-context-resume.md and JSON. No implementation or P0 closure; status-only chat.
