@@ -176,3 +176,5 @@ Stage 62 CI follow-up: free standard runner run 51507639954, job 159181112142, v
 
 ## Stage 63 — Ajan 00
 04.x selected GPIO peripheral pointer and level/enable register distinction; 22 x 8 B ISR table request, allocation/rollback, per-pin registration and conditional pending clear around callback. No physical output feedback or event delivery proof. Free CI anchor verifier added; result separate. Physical P0 and implementation remain OPEN.
+
+Stage 63 CI follow-up: free standard runner run 51508409026, job 159183659044, verified commit 7d0a886fcff4740f358e3d65992d9538024e2066, completed success. Ten GPIO service anchor groups and prior regressions PASS (4196 counted checks/cases/groups, not 4196 independent hardware tests). Next prioritize independent physical protection evidence from official hardware documentation and unresolved P0 partition/bootloader boundaries; avoid treating further generic SDK tracing as physical evidence. No P0 closure.

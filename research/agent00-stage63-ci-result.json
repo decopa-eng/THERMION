@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "stage": 63,
+  "agent": "00",
+  "verified_commit": "7d0a886fcff4740f358e3d65992d9538024e2066",
+  "run_id": 51508409026,
+  "job_id": 159183659044,
+  "status": "completed",
+  "conclusion": "success",
+  "primary_images": {
+    "passed": 6,
+    "total": 6
+  },
+  "static_calibration": {
+    "passed": 12,
+    "total": 12
+  },
+  "synthetic_raw_cases": {
+    "passed": 4096,
+    "total": 4096
+  },
+  "static_publication": {
+    "passed": 12,
+    "total": 12
+  },
+  "abstract_publication": {
+    "passed": 16,
+    "total": 16
+  },
+  "static_fault_routing": {
+    "passed": 12,
+    "total": 12
+  },
+  "static_update_admission": {
+    "passed": 12,
+    "total": 12
+  },
+  "notification_producer_inventory": {
+    "passed": 8,
+    "total": 8
+  },
+  "startup_request_initialization": {
+    "passed": 6,
+    "total": 6
+  },
+  "control_startup_order": {
+    "passed": 6,
+    "total": 6
+  },
+  "gpio_driver_service": {
+    "passed": 10,
+    "total": 10
+  },
+  "scope": "Selected static anchor groups and independent regression models only; no physical reset, GPIO timing, interrupt delivery or output safety verification."
+}
