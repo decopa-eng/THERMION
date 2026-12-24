@@ -1,0 +1,337 @@
+{
+  "schema": 1,
+  "stage": 74,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Five legacy primary BIN local mixed-width operand and transfer comparison; 04.x Stage 73 cross-link and selected profile anchors. No target execution.",
+  "hours_factor": 3600,
+  "elapsed_threshold_us": 1000000,
+  "division_target": "0x400007b4",
+  "images": [
+    {
+      "version": "1.0.1",
+      "page": "0x3fc96000",
+      "baseline_low": "0x3fc96758",
+      "baseline_high": "0x3fc9675c",
+      "enable_candidate": "0x3fc96760",
+      "remaining": "0x3fc96764",
+      "active_candidate": "0x3fc96768",
+      "offset": 1880,
+      "hours_entry": "0x4200d108",
+      "hours_low": "0x4200d10a",
+      "hours_multiply": "0x4200d10e",
+      "hours_store": "0x4200d116",
+      "baseline_setter": "0x4200d0fa",
+      "baseline_setter_stores": [
+        "0x4200d0fe",
+        "0x4200d102"
+      ],
+      "remaining_getter": "0x4200d11c",
+      "remaining_getter_load": "0x4200d120",
+      "timer_call": "0x4200d4fe",
+      "timer_target": "0x40381dc6",
+      "baseline_reads": [
+        "0x4200d50a",
+        "0x4200d50e"
+      ],
+      "elapsed_subtractions": [
+        "0x4200d512",
+        "0x4200d516",
+        "0x4200d51a"
+      ],
+      "threshold_upper": "0x4200d544",
+      "threshold_lower": "0x4200d548",
+      "threshold_branch": "0x4200d54c",
+      "division_upper": "0x4200d550",
+      "division_lower": "0x4200d554",
+      "division_call": "0x4200d562",
+      "remaining_load": "0x4200d56a",
+      "remaining_sub": "0x4200d56e",
+      "remaining_store": "0x4200d572",
+      "rebase_stores": [
+        "0x4200d57a",
+        "0x4200d57e"
+      ],
+      "positive_branch": "0x4200d582",
+      "clamp": "0x4200d586",
+      "clear_active": "0x4200d58e",
+      "level_zero_literal": "0x4200d592",
+      "level_call": "0x4200d596",
+      "level_target": "0x4200d146",
+      "clear_enable": "0x4200d59e",
+      "dirty_call": "0x4200d5a2",
+      "dirty_target": "0x4200ad2c",
+      "disabled_path": "0x4200d5a8",
+      "disabled_reload": "0x4200d5ba",
+      "disabled_clear_active": "0x4200d5c2",
+      "other_reset_path": "0x4200d5d8"
+    },
+    {
+      "version": "1.0.2",
+      "page": "0x3fc96000",
+      "baseline_low": "0x3fc96768",
+      "baseline_high": "0x3fc9676c",
+      "enable_candidate": "0x3fc96770",
+      "remaining": "0x3fc96774",
+      "active_candidate": "0x3fc96778",
+      "offset": 1896,
+      "hours_entry": "0x4200d01e",
+      "hours_low": "0x4200d020",
+      "hours_multiply": "0x4200d024",
+      "hours_store": "0x4200d02c",
+      "baseline_setter": "0x4200d010",
+      "baseline_setter_stores": [
+        "0x4200d014",
+        "0x4200d018"
+      ],
+      "remaining_getter": "0x4200d032",
+      "remaining_getter_load": "0x4200d036",
+      "timer_call": "0x4200d430",
+      "timer_target": "0x40381dc6",
+      "baseline_reads": [
+        "0x4200d43c",
+        "0x4200d440"
+      ],
+      "elapsed_subtractions": [
+        "0x4200d444",
+        "0x4200d448",
+        "0x4200d44c"
+      ],
+      "threshold_upper": "0x4200d476",
+      "threshold_lower": "0x4200d47a",
+      "threshold_branch": "0x4200d47e",
+      "division_upper": "0x4200d482",
+      "division_lower": "0x4200d486",
+      "division_call": "0x4200d494",
+      "remaining_load": "0x4200d49c",
+      "remaining_sub": "0x4200d4a0",
+      "remaining_store": "0x4200d4a4",
+      "rebase_stores": [
+        "0x4200d4ac",
+        "0x4200d4b0"
+      ],
+      "positive_branch": "0x4200d4b4",
+      "clamp": "0x4200d4b8",
+      "clear_active": "0x4200d4c0",
+      "level_zero_literal": "0x4200d4c4",
+      "level_call": "0x4200d4c8",
+      "level_target": "0x4200d05c",
+      "clear_enable": "0x4200d4d0",
+      "dirty_call": "0x4200d4d4",
+      "dirty_target": "0x4200ad2c",
+      "disabled_path": "0x4200d4da",
+      "disabled_reload": "0x4200d4ec",
+      "disabled_clear_active": "0x4200d4f4",
+      "other_reset_path": "0x4200d512"
+    },
+    {
+      "version": "1.0.3",
+      "page": "0x3fc9c000",
+      "baseline_low": "0x3fc9bce0",
+      "baseline_high": "0x3fc9bce4",
+      "enable_candidate": "0x3fc9bce8",
+      "remaining": "0x3fc9bcec",
+      "active_candidate": "0x3fc9bcf0",
+      "offset": -800,
+      "hours_entry": "0x4200de7a",
+      "hours_low": "0x4200de7c",
+      "hours_multiply": "0x4200de80",
+      "hours_store": "0x4200de88",
+      "baseline_setter": "0x4200de6c",
+      "baseline_setter_stores": [
+        "0x4200de70",
+        "0x4200de74"
+      ],
+      "remaining_getter": "0x4200de8e",
+      "remaining_getter_load": "0x4200de92",
+      "timer_call": "0x4200e31e",
+      "timer_target": "0x40381e36",
+      "baseline_reads": [
+        "0x4200e32a",
+        "0x4200e32e"
+      ],
+      "elapsed_subtractions": [
+        "0x4200e332",
+        "0x4200e336",
+        "0x4200e33a"
+      ],
+      "threshold_upper": "0x4200e364",
+      "threshold_lower": "0x4200e368",
+      "threshold_branch": "0x4200e36c",
+      "division_upper": "0x4200e370",
+      "division_lower": "0x4200e374",
+      "division_call": "0x4200e382",
+      "remaining_load": "0x4200e38a",
+      "remaining_sub": "0x4200e38e",
+      "remaining_store": "0x4200e392",
+      "rebase_stores": [
+        "0x4200e39a",
+        "0x4200e39e"
+      ],
+      "positive_branch": "0x4200e3a2",
+      "clamp": "0x4200e3a6",
+      "clear_active": "0x4200e3ae",
+      "level_zero_literal": "0x4200e3b2",
+      "level_call": "0x4200e3b6",
+      "level_target": "0x4200deb8",
+      "clear_enable": "0x4200e3be",
+      "dirty_call": "0x4200e3c2",
+      "dirty_target": "0x4200bcae",
+      "disabled_path": "0x4200e3c8",
+      "disabled_reload": "0x4200e3da",
+      "disabled_clear_active": "0x4200e3e2",
+      "other_reset_path": "0x4200e3f8"
+    },
+    {
+      "version": "1.0.4",
+      "page": "0x3fc9d000",
+      "baseline_low": "0x3fc9cad0",
+      "baseline_high": "0x3fc9cad4",
+      "enable_candidate": "0x3fc9cad8",
+      "remaining": "0x3fc9cadc",
+      "active_candidate": "0x3fc9cae0",
+      "offset": -1328,
+      "hours_entry": "0x4200e600",
+      "hours_low": "0x4200e602",
+      "hours_multiply": "0x4200e606",
+      "hours_store": "0x4200e60e",
+      "baseline_setter": "0x4200e5f2",
+      "baseline_setter_stores": [
+        "0x4200e5f6",
+        "0x4200e5fa"
+      ],
+      "remaining_getter": "0x4200e614",
+      "remaining_getter_load": "0x4200e618",
+      "timer_call": "0x4200eaa4",
+      "timer_target": "0x40381e36",
+      "baseline_reads": [
+        "0x4200eab0",
+        "0x4200eab4"
+      ],
+      "elapsed_subtractions": [
+        "0x4200eab8",
+        "0x4200eabc",
+        "0x4200eac0"
+      ],
+      "threshold_upper": "0x4200eaea",
+      "threshold_lower": "0x4200eaee",
+      "threshold_branch": "0x4200eaf2",
+      "division_upper": "0x4200eaf6",
+      "division_lower": "0x4200eafa",
+      "division_call": "0x4200eb08",
+      "remaining_load": "0x4200eb10",
+      "remaining_sub": "0x4200eb14",
+      "remaining_store": "0x4200eb18",
+      "rebase_stores": [
+        "0x4200eb20",
+        "0x4200eb24"
+      ],
+      "positive_branch": "0x4200eb28",
+      "clamp": "0x4200eb2c",
+      "clear_active": "0x4200eb34",
+      "level_zero_literal": "0x4200eb38",
+      "level_call": "0x4200eb3c",
+      "level_target": "0x4200e63e",
+      "clear_enable": "0x4200eb44",
+      "dirty_call": "0x4200eb48",
+      "dirty_target": "0x4200c374",
+      "disabled_path": "0x4200eb4e",
+      "disabled_reload": "0x4200eb60",
+      "disabled_clear_active": "0x4200eb68",
+      "other_reset_path": "0x4200eb7e"
+    },
+    {
+      "version": "1.0.5",
+      "page": "0x3fc9d000",
+      "baseline_low": "0x3fc9cb88",
+      "baseline_high": "0x3fc9cb8c",
+      "enable_candidate": "0x3fc9cb90",
+      "remaining": "0x3fc9cb94",
+      "active_candidate": "0x3fc9cb98",
+      "offset": -1144,
+      "hours_entry": "0x4200e5f0",
+      "hours_low": "0x4200e5f2",
+      "hours_multiply": "0x4200e5f6",
+      "hours_store": "0x4200e5fe",
+      "baseline_setter": "0x4200e5e2",
+      "baseline_setter_stores": [
+        "0x4200e5e6",
+        "0x4200e5ea"
+      ],
+      "remaining_getter": "0x4200e604",
+      "remaining_getter_load": "0x4200e608",
+      "timer_call": "0x4200e922",
+      "timer_target": "0x40381e36",
+      "baseline_reads": [
+        "0x4200e92e",
+        "0x4200e932"
+      ],
+      "elapsed_subtractions": [
+        "0x4200e936",
+        "0x4200e93a",
+        "0x4200e93e"
+      ],
+      "threshold_upper": "0x4200e966",
+      "threshold_lower": "0x4200e96a",
+      "threshold_branch": "0x4200e96e",
+      "division_upper": "0x4200e972",
+      "division_lower": "0x4200e976",
+      "division_call": "0x4200e984",
+      "remaining_load": "0x4200e98c",
+      "remaining_sub": "0x4200e990",
+      "remaining_store": "0x4200e994",
+      "rebase_stores": [
+        "0x4200e99c",
+        "0x4200e9a0"
+      ],
+      "positive_branch": "0x4200e9a4",
+      "clamp": "0x4200e9a8",
+      "clear_active": "0x4200e9b0",
+      "level_zero_literal": "0x4200e9b4",
+      "level_call": "0x4200e9b8",
+      "level_target": "0x4200e62e",
+      "clear_enable": "0x4200e9c0",
+      "dirty_call": "0x4200e9c4",
+      "dirty_target": "0x4200c382",
+      "disabled_path": "0x4200e9ca",
+      "disabled_reload": "0x4200e9dc",
+      "disabled_clear_active": "0x4200e9e4",
+      "other_reset_path": null
+    }
+  ],
+  "profiles": {
+    "legacy104": {
+      "version": "1.0.4",
+      "temperature_literal": "0x4200aae6",
+      "hours_literal": "0x4200aaee",
+      "temperature": 55,
+      "hours": 12,
+      "hours_call": "0x4200aaf8",
+      "hours_target": "0x4200e600"
+    },
+    "new04": {
+      "version": "04.00.00.02",
+      "temperature_literals": [
+        "0x42008e84",
+        "0x42008ea6"
+      ],
+      "temperatures": [
+        60,
+        55
+      ],
+      "hours_literal": "0x42008e8c",
+      "hours": 12,
+      "shared_store": "0x42008e88",
+      "hours_transfer": "0x42008e6a",
+      "hours_target": "0x42008db6"
+    }
+  },
+  "limits": [
+    "Selected local paths only; no full task reachability, exact material mapping in legacy paths or complete command coverage.",
+    "Legacy expiration clears local active state and invokes a level-zero wrapper before clearing enable and calling another routine; no physical output proof.",
+    "Disabled path reloads configured hours into live counter; this is not proof of all pause/cancel or restart semantics.",
+    "All six selected decrement paths rebase to current time and discard fractional elapsed remainder locally; no measured drift.",
+    "Profile literals are observations, not approved thermal limits or copied production settings. No hardware, deployment or P0 closure."
+  ]
+}

@@ -215,3 +215,5 @@ GNU C++23 · ESP-IDF 6.1.1 · Independent Clean-Room Firmware. Research evidence
 **Post-snapshot extension (Stage 72):** [THM-UI-016–017 / THM-FAULT-014](local-action-address-provenance.md). Method validation, not additional consumer behavior. Original archived counts unchanged.
 
 **Post-snapshot extension (Stage 73):** [THM-MODE-004–007](drying-session-lifetime.md). Selected drying timebase and terminal request/report boundary; original archive counts unchanged.
+
+**Post-snapshot extension (Stage 74):** [THM-MODE-008–011](drying-cross-version.md). Legacy countdown comparison and selected preset evidence; original archive counts unchanged.

@@ -130,3 +130,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 71 — Local action record ownership](local-action-record-ownership.md), [evidence](local-action-record-ownership-evidence.json): bounded producer, static ring span, adjacent word distinction and negative-evidence limits.
 - [Stage 72 — Bounded address provenance](local-action-address-provenance.md), [evidence](local-action-address-provenance-evidence.json): branch-following and call-preserved register screen, explicit negative-evidence limits.
 - [Stage 73 — Drying session lifetime](drying-session-lifetime.md), [evidence](drying-session-lifetime-evidence.json): selected timebase, duration units, fractional elapsed boundary and completion reporting.
+- [Stage 74 — Cross-version drying](drying-cross-version.md), [evidence](drying-cross-version-evidence.json): five legacy countdowns, terminal/disabled behavior and selected presets.
