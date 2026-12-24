@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  
-**Status:** R046 COMPLETE (SCAN ADMISSION AND RESULT OWNERSHIP MODEL) / OPTIMIZATION EVIDENCE COVERAGE 8 OF 16 / LINK AND RUNTIME OPEN
+**Status:** R047 COMPLETE (CPU RUNTIME MEASUREMENT ACCOUNTING) / OPTIMIZATION EVIDENCE COVERAGE 8 OF 16 / LINK AND RUNTIME OPEN
 
 ## 1. Mandate
 
@@ -319,3 +319,8 @@ Run registration confirmed: [run 51501534422](https://github.com/decopa-eng/THER
 
 - [English report](R046-wifi-scan-ownership.md), [evidence](R046-evidence.json), [executed original model](R046-scan-model.js). Three pinned SDK source contracts, four prior project records. Connection priority, concurrent scan restriction, blocked/internal scan event distinction, default scan parameter coupling, result-list ownership and explicit cleanup status. Two guessed guide paths absent, actual station-scenarios guide found. Actual JS 576 hypothetical busy/gap profiles (288 feasible, 288 no opportunity); 561 single-generation record ownership cases, 528 residual cases and 5984 record units without successful cleanup. 2289 checks. First oracle failed for L>horizon, corrected and rerun; not a product defect. No actual Wi-Fi, heap, latency or CPU measurements, product settings, OEM decoding or physical action.
 - [Optimization progress baseline](OPTIMIZATION-PROGRESS.md), blob 97f16f2ed0f184f6d4c1ea17c1b6395c8605c1fb: provisional analyst-defined fixed 16 equal-count evidence checkpoints across OPT-FW/RAM/CPU/WIFI; 8/16 (50%) evidenced, two bounded source/static checkpoints per lane. Complete links/runtime/acceptance open. Not whole project completion, measured savings, work-time estimate or owner-approved schedule. Denominator frozen absent documented scope change; no safety waiver. Independent Clean-Room Firmware mandatory.
+
+## 52. R047 — CPU runtime measurement validity and accounting boundaries
+
+- [English report](R047-runtime-measurement.md), [evidence](R047-evidence.json), [executed model](R047-runtime-accounting.js). Seven pinned SDK references and five prior records screened. Runtime stats default off, trace/format dependencies, U32/U64 type; generic Kconfig clock help differs in scope from examined RISC-V port's cast to configured type. Effective C3 width/clock and compile remain unverified. Kernel strict increasing guard with no overflow protection, TCB committed counters, separately read total and system-state critical/suspend traversal, zero rows if insufficient array. No measured overhead or new OEM decoding.
+- Actual JS 2632 finite counter pairs (moduli 8/16/32); short guard mismatches 28/120/496, short modulo zero, long modulo ambiguity 64/256/1024. 256 invented two-task schedules x36 windows =9216; 8230 per-task mismatches, aggregate under/equal/over 5102/2598/1516. 256 elapsed-vs-cycle share arithmetic cases, maximum difference 17.1569 percentage points in selected grid. No actual kernel execution, CPU or RF measurement. Initial GitHub write conflict refreshed, exact model reran identically and committed. Fixed optimization index remains 8/16 (50%); strengthens CPU-01/02 without closing new checkpoint. No production configuration, firmware, hardware, deployment, or P0 closure. Independent Clean-Room Firmware mandatory.
