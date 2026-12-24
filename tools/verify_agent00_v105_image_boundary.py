@@ -24,7 +24,7 @@ def main():
     note=d/"readme.txt"
     data=image.read_bytes()
     assert len(data)==EXPECTED_SIZE,len(data)
-    blob=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\\0"+data).hexdigest()
+    blob=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
     assert blob==EXPECTED_GIT_BLOB,blob
     assert data[0]==0xE9
     assert data[1]==6
