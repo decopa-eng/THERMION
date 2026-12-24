@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "scope": "Independent offline shape and representation tests. Synthetic caps, sentinel numbers not physically valid temperatures. No actual checksum, network, printer, firmware or safety testing.",
+  "total": 41,
+  "passed": 41,
+  "cases": [
+    {
+      "name": "scaled_integer_0",
+      "pass": true
+    },
+    {
+      "name": "scaled_integer_1",
+      "pass": true
+    },
+    {
+      "name": "scaled_integer_2",
+      "pass": true
+    },
+    {
+      "name": "scaled_integer_3",
+      "pass": true
+    },
+    {
+      "name": "scaled_integer_4",
+      "pass": true
+    },
+    {
+      "name": "scaled_integer_5",
+      "pass": true
+    },
+    {
+      "name": "unsigned_target",
+      "pass": true
+    },
+    {
+      "name": "signed_target",
+      "pass": true
+    },
+    {
+      "name": "distinct_zone_identity",
+      "pass": true
+    },
+    {
+      "name": "duplicate_zone",
+      "pass": true
+    },
+    {
+      "name": "empty_explicit_zone_list",
+      "pass": true
+    },
+    {
+      "name": "truncation_0",
+      "pass": true
+    },
+    {
+      "name": "truncation_1",
+      "pass": true
+    },
+    {
+      "name": "truncation_2",
+      "pass": true
+    },
+    {
+      "name": "truncation_3",
+      "pass": true
+    },
+    {
+      "name": "truncation_4",
+      "pass": true
+    },
+    {
+      "name": "truncation_5",
+      "pass": true
+    },
+    {
+      "name": "truncation_6",
+      "pass": true
+    },
+    {
+      "name": "truncation_7",
+      "pass": true
+    },
+    {
+      "name": "truncation_8",
+      "pass": true
+    },
+    {
+      "name": "truncation_9",
+      "pass": true
+    },
+    {
+      "name": "truncation_10",
+      "pass": true
+    },
+    {
+      "name": "truncation_11",
+      "pass": true
+    },
+    {
+      "name": "truncation_12",
+      "pass": true
+    },
+    {
+      "name": "truncation_13",
+      "pass": true
+    },
+    {
+      "name": "truncation_14",
+      "pass": true
+    },
+    {
+      "name": "truncation_15",
+      "pass": true
+    },
+    {
+      "name": "extra_byte",
+      "pass": true
+    },
+    {
+      "name": "count_cap",
+      "pass": true
+    },
+    {
+      "name": "enclosure_zero_tests",
+      "pass": true
+    },
+    {
+      "name": "enclosure_variable_tests",
+      "pass": true
+    },
+    {
+      "name": "enclosure_invalid_door",
+      "pass": true
+    },
+    {
+      "name": "enclosure_truncated",
+      "pass": true
+    },
+    {
+      "name": "length_0",
+      "pass": true
+    },
+    {
+      "name": "length_7",
+      "pass": true
+    },
+    {
+      "name": "length_8",
+      "pass": true
+    },
+    {
+      "name": "length_9",
+      "pass": true
+    },
+    {
+      "name": "length_1024",
+      "pass": true
+    },
+    {
+      "name": "length_1025",
+      "pass": true
+    },
+    {
+      "name": "length_65535",
+      "pass": true
+    },
+    {
+      "name": "length_1.5",
+      "pass": true
+    }
+  ]
+}

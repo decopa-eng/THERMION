@@ -1,0 +1,443 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "Snapmaker official public repository inventory, selected SACP and Luban source behavior, U1 discovery. Owner requires Bambu Lab, Klipper, Snapmaker and Prusa interoperability; Prusa research explicitly deferred until owner instruction. No production implementation or vendor code import.",
+  "catalog": [
+    {
+      "repo": "Snapmaker/Luban",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/OrcaSlicer",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/Snapmaker2-Controller",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/u1-klipper",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/snapmaker_cnc_post_process",
+      "branch": "master",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/Snapmaker2-Modules",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/SnapmakerController-IDEX",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/SnapmakerCuraPlugin",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/u1-moonraker",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/u1-fluidd",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/LunarSlicer",
+      "branch": "maintain-4.8",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/Documentation",
+      "branch": "master",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-3D-Printing-Profiles",
+      "branch": "master",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-English-Writing-Style-Guide",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/Orca_Presets",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SM2-Screen-App",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/snapmaker-profiles",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-J1-Screen-App",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-Artisan-Firmware-Issues",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/snapmaker_control",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-Artisan-Screen-App",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/SnapmakerJ1-Firmware-Issues",
+      "branch": "main",
+      "archived": true
+    },
+    {
+      "repo": "Snapmaker/eslint-config-snapmaker",
+      "branch": "master",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-Chinese-Writing-Style-Guide",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/copenhagen_theme",
+      "branch": "master",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/LunarMP",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/server-api-test",
+      "branch": "master",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/RayController",
+      "branch": "dev",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/snapmaker-version-center",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/Artisan-Controller",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/luban-print-settings",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/luban-case-library",
+      "branch": "master",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/3mf-engine",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/OrcaSlicer-FullSpectrum-test",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/luban-print-settings-docs",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/Snapmaker2-Firmware-Issues",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/snapmaker-react-icon",
+      "branch": "master",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/Luban-test",
+      "branch": "main",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/3mf-standards-wiki",
+      "branch": "feature_V1",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/snapmaker-monitor-directr2",
+      "branch": "master",
+      "archived": false
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-Orca-Experiment",
+      "branch": "main",
+      "archived": false
+    }
+  ],
+  "screened": [
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "blobs": 1633,
+      "truncated": false,
+      "scope": "desktop transport and telemetry"
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "blobs": 77,
+      "truncated": false,
+      "scope": "packet and model schema"
+    },
+    {
+      "repo": "Snapmaker/u1-moonraker",
+      "ref": "5c6acec791005d9d845537ae736d7e688fb51224",
+      "blobs": 156,
+      "truncated": false,
+      "scope": "U1 gateway; README read, detailed fork review pending"
+    },
+    {
+      "repo": "Snapmaker/u1-klipper",
+      "ref": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
+      "blobs": 2455,
+      "truncated": false,
+      "scope": "U1 firmware; README read, detailed fork review pending"
+    },
+    {
+      "repo": "Snapmaker/Snapmaker2-Controller",
+      "ref": "314c167b0a1ce331d867b10abd32e00908e4aa9c",
+      "blobs": 1495,
+      "truncated": false,
+      "scope": "Marlin-derived controller; tree only"
+    },
+    {
+      "repo": "Snapmaker/SnapmakerController-IDEX",
+      "ref": "14f1d3d529a663cd2fc968ba15ad47b6e22c47e4",
+      "blobs": 2721,
+      "truncated": false,
+      "scope": "IDEX/J1 controller candidate; tree only; bootloader file listed, not read"
+    },
+    {
+      "repo": "Snapmaker/Artisan-Controller",
+      "ref": "f5af621ef909b0f2a22c839f8779dabc647bac0a",
+      "blobs": 2719,
+      "truncated": false,
+      "scope": "Artisan controller; tree only"
+    }
+  ],
+  "sources": [
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "docs/Packet.md",
+      "blob": "cbf50409c2a97d65a464d20120e16b53e8dcdd68",
+      "observation": "13 byte header, length field, header CRC8, 16-bit sequence and trailing checksum. Documentation length wording ambiguous; Dispatcher explicitly uses payload + 8."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "docs/System-Commands.md",
+      "blob": "e032036e1332626dcb4ee032d45fda8151df013f",
+      "observation": "Model ID 0 A150, 1 A250, 2 A350, 3 Artisan, 4 J1, 5 Ray. Not an exhaustive list; U1 separate; Ray not assumed to be FDM. Module and machine metadata distinct."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "src/communication/Header.ts",
+      "blob": "601993e13827d21a9897720b93ecf2df4a65e389",
+      "observation": "Header fields encoded and parsed separately; SOF exception to little-endian integer helpers."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "src/communication/Packet.ts",
+      "blob": "1c29ef19689d6a392dd5d1ff35c2cc902e708ca7",
+      "observation": "Header/payload/trailer separation; checksum spans sender onward. Local fromBuffer alone does not establish integrity validation; full receive path pending."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "src/communication/Dispatcher.ts",
+      "blob": "d5cf18d8e4d12dabddeb09667e6d1030973982ec",
+      "observation": "Length = payload + 8, request correlation includes business ID and sequence. Explicit zero sequence is falsy in send selection, static candidate; complete ACK path needs review."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "src/helper.ts",
+      "blob": "eadb28312f866816399816792436afce6f9eba9d",
+      "observation": "readFloat is signed int32 LE / 1000, not IEEE754; signed/unsigned 16/32 little endian; string length prefix and checksum helpers. No actual printer packet tested."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "src/models/BedInfo.ts",
+      "blob": "7d496165d2e7d14d079c7bb73feeb2cc1d0c9b60",
+      "observation": "Module key/count then 7-byte zones, uses ZoneInfo. Local array append; reuse handling unverified."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "src/models/ZoneInfo.ts",
+      "blob": "eba143be2858a2a5b0b53dccacbf1db9cabdab85",
+      "observation": "Zone identity, scaled int32 current, unsigned 16 target."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "src/models/GetHotBed.ts",
+      "blob": "cc7622bcd400cd236eee04d362fdfac3f68acc42",
+      "observation": "Alternative 7-byte zone uses signed 16 target. Distinct source paths; do not assume bit patterns always mean same value."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "src/models/ExtruderInfo.ts",
+      "blob": "2ae3c37a59aa45995629d179db328d2d21110ac3",
+      "observation": "17-byte extruder record with index, status/type, scaled diameter/current/target. Multiple identities not collapsed."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "src/models/EnclosureInfo.ts",
+      "blob": "c0c46a8c7d0f973053d34f0fa45c86cc60618b4e",
+      "observation": "Module status, LED, variable test-status pairs, door and fan level; no chamber temperature in this specific structure. Fan level not physical RPM."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "src/models/DryBoxInfo.ts",
+      "blob": "068bec8a9968a6cb3f3c17a33ead159da348e203",
+      "observation": "Two-byte module prefix plus 25-byte drybox status, signed 16 temperatures, unsigned humidity and times, lid/power; units not established for all fields. Dryer sensor separate from printer chamber."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "src/models/MotherBoardTemperatureInfo.ts",
+      "blob": "b0a6d7af991a0720d2b9ff27afc90b407d86620b",
+      "observation": "Count plus 5-byte records; local array reused for each push, static shared-reference candidate. Board temperature distinct."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "src/models/ModuleInfo.ts",
+      "blob": "94c7e3ad519fc6ef685062e28f0852acb3ae2acc",
+      "observation": "Module key, type/index, state, firmware version, variable length records. Do not store serials in public research."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "path": "src/server/services/machine/channels/SacpChannel.ts",
+      "blob": "7a95fd3b65b524bdcd14cd3696539b311006f02e",
+      "observation": "Heartbeat subscribed at 2s, 10s timeout armed in callback, before workflow status decode. Reset print job data on transition to running. These desktop timings are not safety limits."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "path": "src/server/services/machine/channels/SacpTcpChannel.ts",
+      "blob": "1cc11c7da69fd2bf5f1bef395e85de2a9cbb7c5d",
+      "observation": "TCP transport, separate module info and temperature status; shutdown/unsubscribe path requires additional review."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "path": "src/server/services/machine/sacp/SacpClient.ts",
+      "blob": "80cdd8ee83eb1866b9580760d065855ffefc42bb",
+      "observation": "Separate subscriptions for heartbeat, nozzle, bed, enclosure, purifier, print progress/time. No write/control integration selected."
+    },
+    {
+      "repo": "Snapmaker/u1-klipper",
+      "ref": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
+      "path": "README.md",
+      "blob": "c15100c18b9490f9ebfd13aec9d64756cda7c3b8",
+      "observation": "Explicit U1-specific Klipper derivative, ARM64 host and MCU build architecture. No deployment procedure adopted."
+    },
+    {
+      "repo": "Snapmaker/u1-moonraker",
+      "ref": "5c6acec791005d9d845537ae736d7e688fb51224",
+      "path": "README.md",
+      "blob": "28c82672c0b09a3772cd594bba776aeadc060e97",
+      "observation": "Explicit U1-specific Moonraker derivative. Actual authorized API availability pending."
+    }
+  ],
+  "counts": {
+    "repositories": 42,
+    "trees": 7,
+    "blobs": 11256,
+    "source_records": 19
+  },
+  "model_ids": [
+    [
+      "0",
+      "A150"
+    ],
+    [
+      "1",
+      "A250"
+    ],
+    [
+      "2",
+      "A350"
+    ],
+    [
+      "3",
+      "Artisan"
+    ],
+    [
+      "4",
+      "J1"
+    ],
+    [
+      "5",
+      "Ray"
+    ]
+  ],
+  "limitations": [
+    "Search returned fewer than 100 repositories, one page; not all branches or releases.",
+    "First wide tool batch exceeded call limit; seven successful tree reads recorded separately.",
+    "No closed firmware binary extraction; no physical device or actual packets; no authorization bypass or control commands.",
+    "SACP tree lacks a root LICENSE file; do not import source without license verification. U1 source licenses require review.",
+    "Model/firmware capability matrix, actual discovery/access, receive checks and controller-side cross-verification remain open."
+  ]
+}

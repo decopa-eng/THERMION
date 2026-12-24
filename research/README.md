@@ -49,3 +49,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [AJAN 01 — Klipper stage 03 targeted closure](agent01/klipper-03.md), [evidence](agent01/klipper-03-evidence.json), [tests](agent01/klipper-03-tests.json).
 - [AJAN 01 — Klipper final evidence audit](agent01/klipper-04.md), [evidence](agent01/klipper-04-evidence.json), [tests](agent01/klipper-04-tests.json).
 - [Stage 19 — BLE application handoff and AUTO telemetry bridge](ble-app-auto-cross-version.md), [structured evidence](ble-app-auto-evidence.json): callback registration, two TX staging regions, selected cleanup paths, masked field transfer and AUTO consumer.
+- [AJAN 01 — Snapmaker stage 01](agent01/snapmaker-01.md), [evidence](agent01/snapmaker-01-evidence.json), [tests](agent01/snapmaker-01-tests.json). Prusa research deferred by owner.
