@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "baseline": "828e3ad9516c8bca41c9ef4281b3013c98ef7492",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sourceRegister": [
+    {
+      "path": "components/cxx/CMakeLists.txt",
+      "blob": "8ce7bb6005a39f5462d817aea30d2ac3562bc483",
+      "lines": "7–16, 61–99"
+    },
+    {
+      "path": "components/cxx/cxx_guards.cpp",
+      "blob": "e4f9f905a66e345967da6af49a6d9c44af8cf405",
+      "lines": "20–54, 66–95, 113–176"
+    },
+    {
+      "path": "components/esp_libc/CMakeLists.txt",
+      "blob": "ce2529d143c31fdaa0f697f090b59352721f9db0",
+      "lines": "27, 71–117"
+    },
+    {
+      "path": "components/esp_libc/src/stdatomic.c",
+      "blob": "428a800eca518e00b17ead979b2c7acef5aa9633",
+      "lines": "16–34, 61–88"
+    },
+    {
+      "path": "components/esp_libc/priv_include/esp_stdatomic.h",
+      "blob": "a988075a6ffd3022b6be10e5c0d038467ec2b41c",
+      "lines": "26–48, 145–158, 274–282"
+    },
+    {
+      "path": "components/esp_rom/esp32c3/ld/esp32c3.rom.libgcc.ld",
+      "blob": "bda6a38058041402db60f96cb3047e0f005b6c29",
+      "lines": "98"
+    },
+    {
+      "path": "components/esp_rom/CMakeLists.txt",
+      "blob": "eed0702b9fb0c2bc993599532c0c0104e08fe10d",
+      "lines": "85–111"
+    },
+    {
+      "path": "components/esp_libc/src/esp_libc.lf",
+      "blob": "401418ee7a070e9da884925df582548caa82f291",
+      "lines": "21–25"
+    },
+    {
+      "path": "components/esp_libc/src/system_libs.lf",
+      "blob": "9c22bbfd4754000ca02d97feb143ff3920f2498e",
+      "lines": "1–17"
+    },
+    {
+      "path": "components/esp_libc/src/picolibc/libc.lf",
+      "blob": "f2a97b4cc9bb2d5e7d251592002272e962d02387",
+      "lines": "9–40"
+    },
+    {
+      "path": "components/esp_libc/Kconfig",
+      "blob": "4ebdf757a4be31f867593d51ed4002d32b1decfe",
+      "lines": "4–54"
+    },
+    {
+      "path": "Kconfig",
+      "blob": "0ccdeb5cc6ef0aa9b844268467acb4d2de4a9cd3",
+      "lines": "509–527, 731–752"
+    }
+  ],
+  "priorEvidence": {
+    "agent02R022": {
+      "run": 51486524137,
+      "receiptBlob": "3390b0cda227a1dce8f16190f2423fa5d6797e22",
+      "scope": "historical strlen/strtoul archive comparison, not repeated"
+    },
+    "agent98R011": {
+      "run": 51501534422,
+      "receiptBlob": "9cd8f2c0de2502549ce937dd0c8c6868aecee248",
+      "scope": "historical generic freestanding official compiler probe"
+    }
+  },
+  "providerCandidates": [
+    {
+      "symbol": "__udivdi3",
+      "candidate": "compiler runtime archive or selected SDK ROM libgcc script",
+      "status": "conditional, final selection unknown"
+    },
+    {
+      "symbol": "__atomic_fetch_add_4",
+      "candidate": "esp_libc stdatomic compilation",
+      "status": "conditional source evidence"
+    },
+    {
+      "symbol": "__atomic_fetch_add_8",
+      "candidate": "esp_libc stdatomic compilation",
+      "status": "conditional source evidence"
+    },
+    {
+      "symbol": "__cxa_guard_acquire",
+      "candidate": "cxx guards compilation",
+      "status": "source evidence"
+    },
+    {
+      "symbol": "__cxa_guard_release",
+      "candidate": "cxx guards compilation",
+      "status": "source evidence"
+    },
+    {
+      "symbol": "seed",
+      "candidate": "deliberate external original fixture input",
+      "status": "intentionally unresolved, no stub supplied"
+    }
+  ],
+  "workflow": {
+    "path": ".github/workflows/agent98-r012-sdk-providers.yml",
+    "commit": "ff3105ca12a714fba61d038fa5852c663b28cca0",
+    "blob": "0aefdb929c1cec166b2d88401a432738d282e6bb",
+    "run": 51502743343,
+    "job": 159165055021,
+    "status": "in_progress",
+    "conclusion": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Prepare original nondeployable probe",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Exact SDK provider archives and partial link only",
+        "status": "in_progress",
+        "conclusion": null,
+        "number": 4
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "pending",
+        "conclusion": null,
+        "number": 8
+      }
+    ]
+  },
+  "limits": [
+    "Source-level analysis only unless a separate completed-run receipt is added",
+    "Explicit partial link does not apply final ROM scripts, wrapping, linker placement or all SDK providers",
+    "No new OEM binary decoding, application firmware, runtime, physical testing or deployment",
+    "No product flag change, dependency admission or clean-room attestation"
+  ]
+}
