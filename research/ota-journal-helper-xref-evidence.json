@@ -40,5 +40,31 @@
       "a0_context_adjustment": 108
     }
   ],
-  "scope": "25 direct JAL xrefs, two exact OTA key-address derivations and helper destinations. This proves shared helper usage and key arguments, not final API/provider identity or flash durability."
+  "scope": "25 direct JAL xrefs, two exact OTA key-address derivations and helper destinations. This proves shared helper usage and key arguments, not final API/provider identity or flash durability.",
+  "namespace": {
+    "name": "app_nvs",
+    "address": "0x3c0f402c",
+    "write_open_call": "0x4200a226",
+    "read_open_call": "0x4200fe52",
+    "ota_bootstrap_open_call": "0x42011b36"
+  },
+  "read_calls": [
+    {
+      "call": "0x42011b6e",
+      "key": "ota_journal_v2",
+      "target": "0x4200fe34"
+    },
+    {
+      "call": "0x42011c20",
+      "key": "ota_status_seq",
+      "target": "0x4200fe34"
+    }
+  ],
+  "legacy_compatibility_read": {
+    "call": "0x42011b46",
+    "key": "ota_journal",
+    "key_address": "0x3c0f4f30",
+    "before_v2_read": true,
+    "source_interpretation": "legacy journal lookup precedes versioned v2 journal read; exact migration-success conditions not established"
+  }
 }

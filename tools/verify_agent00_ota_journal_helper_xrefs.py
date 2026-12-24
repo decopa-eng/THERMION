@@ -55,6 +55,20 @@ def main():
         address=key_addr(la,aa);assert address==expected,(label,hex(address))
         assert raw(address,len(label)+1)==label.encode()+b"\0"
     assert jal_target(0x4200fed8)==0x4200a1f4 and jal_target(0x4200ff60)==0x4200a1f4
+    # Both read and write wrappers open the same app_nvs namespace.
+    assert key_addr(0x42011b2a,0x42011b32)==0x3c0f402c
+    assert raw(0x3c0f402c,8)==b"app_nvs\\0"
+    assert jal_target(0x42011b36)==0x4204bdfa
+    # Legacy journal lookup precedes the versioned v2 journal read.
+    assert key_addr(0x42011b3e,0x42011b42)==0x3c0f4f30
+    assert raw(0x3c0f4f30,11)==b"ota_journal\\0"
+    assert jal_target(0x42011b46)==0x4204be0c
+    # Both versioned OTA keys use the same read helper.
+    assert jal_target(0x42011b6e)==0x4200fe34
+    assert jal_target(0x42011c20)==0x4200fe34
+    assert jal_target(0x4200fe52)==0x4204bdfa
+    assert jal_target(0x4200fe64)==0x4204c0ee
+    assert jal_target(0x4200fe6c)==0x4204c118
     assert u16(0x4200a1f4)==0x7139
     print("PASS 25/25 direct helper xrefs")
     print("PASS 2/2 OTA key literal relocations and helper calls")

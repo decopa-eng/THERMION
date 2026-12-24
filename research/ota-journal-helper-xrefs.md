@@ -15,6 +15,14 @@ Two OTA callers have exact, independently reconstructed first-argument string ad
 
 These are LUI+ADDI address constructions followed by exact NUL-terminated literal comparisons in the mapped image. The journal caller also prepares a pointer into its journal record before invoking the helper. Two other callers to the same helper prepare payload sizes 228 and 290 bytes, supporting a generic persistence wrapper rather than a specialized journal-only routine.
 
+## Read-path and namespace refinement
+
+The same public image reconstructs the namespace string app_nvs at 0x3c0f402c. The writer helper prepares this string at 0x4200a222 and calls the opaque open/handle wrapper at 0x4200a226. The read helper at 0x4200fe34 independently prepares the same string at 0x4200fe4a and calls the same opaque wrapper at 0x4200fe52.
+
+The OTA load path at 0x42011b36 also opens app_nvs. Before reading the versioned key, it passes the separate legacy key ota_journal (literal 0x3c0f4f30) to an operation wrapper at 0x4204be0c. The versioned ota_journal_v2 key is then passed to the shared read helper at 0x4200fe34 (callsite 0x42011b6e). The ota_status_seq key is also passed to that same read helper at 0x42011c20. This establishes a legacy-key lookup preceding the v2 journal read, consistent with a compatibility path. The exact result predicate, migration commit, and whether legacy data is rewritten or only read are not established by this local slice.
+
+The read helper calls opaque wrappers at 0x4204bdfa, 0x4204c0ee and 0x4204c118. Their exact API identities are not named in the stripped image. The static call sequence is consistent with namespace open, value read, and handle cleanup, but these labels remain interpretations, not proven symbols.
+
 ## What this establishes — and what it does not
 
 Established: the journal and sequence record names are both routed through the same application helper. This is stronger than the previous single-address observation and places both OTA records in a common persistence family.

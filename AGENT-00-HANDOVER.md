@@ -447,3 +447,7 @@ Stage 117 CI status at handoff: first run 51583043545 failed on the checker sele
 
 ## Stage 118 — Ajan 00
 Pinned 04.00.00.02 helper 0x4200a1f4 has 25 direct JAL xrefs. Two OTA callsites pass exact first-argument key strings ota_journal_v2 (0x3c0f48ec) and ota_status_seq (0x3c0f48fc) to the same helper; distinct other callers use payload lengths 228/290. Shared persistence wrapper is established; final API/provider identity unresolved. Stage117 core CI 51583318798 passed 12/12 + 7/7; later extension 51583467428 failed due missing checker block declarations, now defined. Stage118 pinned-image replay pending. See research/ota-journal-helper-xrefs.md. No flash/power test or P0 closure.
+
+Stage 117 extension CI closure: run 51585030705/job 159436211682 SUCCESS, 13/13 pinned NVS source-contract groups and 7/7 abstract cut-point classifications. The prior 12/12 core run 51583318798 also passed; run 51583467428 failed on missing checker local block declarations, now fixed. See research/agent00-stage117-extension-ci-result.json.
+
+Stage 118 extension: app_nvs namespace is reconstructed for both read/write wrappers; legacy ota_journal lookup precedes ota_journal_v2 read; both versioned keys share read helper 0x4200fe34. Exact NVS API symbol still unresolved. See research/ota-journal-helper-xrefs.md.

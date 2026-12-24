@@ -178,3 +178,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 117 — OTA NVS blob transaction](ota-nvs-blob-transaction.md): pinned SDK write-through, versioned BLOB ordering and startup repair; firmware helper mapping remains conditional.
 - Stage 117 geometry refinement: pinned NVS page is 4096 B, 32 B entries, 126 entries; 2288-B blob requires 74 entries at one chunk, plus one metadata entry per additional chunk. See ota-nvs-blob-transaction.md.
 - [Stage 118 — OTA journal helper xrefs](ota-journal-helper-xrefs.md): 25 helper callsites and exact journal/status key arguments; backend identity unresolved.
+- Stage 118 read-path refinement: app_nvs namespace and legacy ota_journal-before-ota_journal_v2 lookup path, with exact shared read-helper evidence. See ota-journal-helper-xrefs.md.

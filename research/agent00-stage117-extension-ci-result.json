@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "stage": 117,
+  "agent": "00",
+  "run_id": 51585030705,
+  "job_id": 159436211682,
+  "commit": "40a230d7d4c47369d869111a5b87f09928cc5a1a",
+  "conclusion": "success",
+  "source_contract_groups": "13/13",
+  "cut_point_classifications": "7/7",
+  "scope": "Pinned SDK source-pattern checks and abstract cut-point classifications, not target power-fail execution."
+}
