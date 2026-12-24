@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "scope": "synthetic research only; no hardware or target execution",
+  "authority": {
+    "rows": 4096,
+    "admissible": 1,
+    "omission_counterexamples": {
+      "explicitOffAbsent": 2047,
+      "coherentSnapshot": 3071,
+      "epochMatches": 3583,
+      "authorityCurrent": 3839,
+      "intentPresent": 3967,
+      "faultFree": 4031,
+      "actuatorConsistent": 4063,
+      "sensorSafe": 4079,
+      "sensorFresh": 4087,
+      "sensorValid": 4091,
+      "identityKnown": 4093,
+      "bootReady": 4094
+    }
+  },
+  "residual_energy": {
+    "combinations": 198,
+    "positive": 96,
+    "nonpositive": 102,
+    "first": {
+      "hot": 1,
+      "cold": 0,
+      "ambient": 0,
+      "k": 0.1,
+      "loss": 0.1,
+      "slope": 0.1
+    }
+  },
+  "common_mode": {
+    "pairs": 20,
+    "hidden": 8
+  },
+  "checks": 3,
+  "result": "PASS",
+  "executed": "2026-12-24",
+  "runtime": "functions ECMAScript V8 isolate; same run function serialized to model.js",
+  "model_commit": "6841bec9f4210f23d84852479d0048d25ec73ef9"
+}
