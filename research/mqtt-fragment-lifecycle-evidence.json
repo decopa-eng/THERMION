@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "stage": 108,
+  "agent": "00",
+  "version": "04.00.00.02",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "prior": "research/mqtt-event-projection-evidence.json",
+  "groups": [
+    "reset_and_reject_tail",
+    "direct_rejection",
+    "active_and_total",
+    "bounds_rejection",
+    "feed_result",
+    "completion"
+  ],
+  "connector_static_pass": 6,
+  "scope": "Selected local semantic groups, partly rechecking earlier anchors while refining rejection/result lifetime; no network interaction, payload, runtime or full CFG."
+}

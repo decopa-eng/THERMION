@@ -384,3 +384,6 @@ Reread actual Stage 99/102 relocation logs: TLS guard/store and initializer regi
 Editorial reconciliation of stages 71–106: 36 distinct stage reports indexed by snapshot blob, supplements Stage70's 68 reports (104 report files total). Stage106 run 51574677122 last observed in progress. No new scan or test counts, all acceptance gates preserved. See research/agent00-primary-supplement.md; prioritize distinct evidence rather than equivalent scans.
 
 Stage 106 CI closure: run 51574677122/job 159401622076, exact head 24b6dbe07467fb4b2dd0bca6235158e87b4624eb SUCCESS. 24/24 independent abstract replay; both provider members byte-identical, three immediate return-register overwrite observations. See research/agent00-stage106-ci-result.json. Bounded TLS desk scope closed; actual runtime/final link and all physical P0 remain open. Primary suite 7477 unchanged; separate replay and archive observations not double counted.
+
+## Stage 108 — Ajan 00
+Selected 04.x MQTT fragment reset-and-tail vs direct result-2 rejection, feed return-3 branch, progress/completion and active clear before finalization. Six connector static groups PASS, partly corroborate Stage21; pinned-input CI replay pending. See research/mqtt-fragment-lifecycle.md. No private payloads, runtime, measured savings, or P0 closure. Historical counts unchanged.

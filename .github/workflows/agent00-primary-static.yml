@@ -45,6 +45,8 @@ on:
       - 'tools/verify_agent00_task_reclaim.py'
       - 'tools/verify_agent00_task_creation.py'
       - 'tools/verify_agent00_target_stack.py'
+      - 'tools/verify_agent00_mqtt_fragment_lifecycle.py'
+      - 'research/mqtt-fragment-lifecycle-evidence.json'
       - 'research/task-stack-target-contract-evidence.json'
       - 'research/task-termination-reclaim-evidence.json'
       - 'research/heap-telemetry-largest-fit-evidence.json'
@@ -159,3 +161,4 @@ jobs:
           python3 tools/verify_agent00_task_reclaim.py "$root"
           python3 tools/verify_agent00_task_creation.py "$root"
           python3 tools/verify_agent00_target_stack.py
+          python3 tools/verify_agent00_mqtt_fragment_lifecycle.py "$root"
