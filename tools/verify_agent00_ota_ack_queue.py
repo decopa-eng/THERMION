@@ -67,6 +67,10 @@ def main():
         x=u32(pc)
         imm=((x>>25)<<5)|((x>>7)&31)
         return x&127==0x23 and ((x>>12)&7)==funct3 and ((x>>20)&31)==rs2 and ((x>>15)&31)==rs1 and sx(imm,12)==offset
+    def c_swsp(pc,rs2,offset):
+        x=u16(pc)
+        imm=(((x>>9)&15)<<2)|(((x>>7)&3)<<6)
+        return x&3==2 and ((x>>13)&7)==6 and ((x>>2)&31)==rs2 and imm==offset
     # OTA worker passes the seventh configured topic-slot address as route key to the queue function.
     lui_addi(0x4200ccc0,14,0x3fc96000+1453,10)
     x=u32(0x4200ccc4)
@@ -78,24 +82,18 @@ def main():
     # Topic table: seven destination slots are laid out in ascending 8-byte descriptor order.
     # The topic formatter's seven calls are independently fixed by Stage 130.
     slots=[
-      (0x4200ddb6,0x4200dda4,877),
-      (0x4200dd7c,0x4200dd74,973),
-      (0x4200dd86,0x4200dd7e,1069),
-      (0x4200dd90,0x4200dd88,1165),
-      (0x4200dd9a,0x4200dd92,1261),
-      (0x4200ddac,0x4200dd9c,1357),
-      (0x4200ddce,0x4200ddae,1453),
+      (0x4200ddb6,0x4200dda4,877,32),
+      (0x4200dd7c,0x4200dd74,973,40),
+      (0x4200dd86,0x4200dd7e,1069,48),
+      (0x4200dd90,0x4200dd88,1165,56),
+      (0x4200dd9a,0x4200dd92,1261,64),
+      (0x4200ddac,0x4200dd9c,1357,72),
+      (0x4200ddce,0x4200ddae,1453,80),
     ]
-    for store_pc,lui_pc,offset in slots:
+    for store_pc,lui_pc,offset,stack_off in slots:
         x=u32(lui_pc);rd=(x>>7)&31
         lui_addi(lui_pc,rd,0x3fc96000+offset)
-        # The destination pointer is stored into the 7-element stack descriptor vector.
-        if store_pc==0x4200ddb6:
-            y=u16(store_pc)
-            assert y&3==2 and ((y>>13)&7)==6 and ((y>>2)&31)==rd
-        else:
-            y=u16(store_pc)
-            assert y&3==2 and ((y>>13)&7)==6 and ((y>>2)&31)==rd
+        assert c_swsp(store_pc,rd,stack_off),(hex(store_pc),rd,stack_off)
     # Channel constructor order: down/cmd, down/config, down/reply, up/state,
     # up/telemetry, up/event, up/ack. Therefore slot 6 / offset 1453 is up/ack.
     assert jal(0x4200ddd2)==0x42045530
@@ -123,6 +121,9 @@ def main():
     assert branch(0x4200c6ec,6,15,8,0x4200c722)  # BLTU size check
     # Bounded staging buffer: max 0x1800 (6144); append copies into fixed buffer.
     assert c_lui(0x4200c744,23,0x2000) and c_addi(0x4200c748,23,-2048)
+    assert c_li(0x4200c746,25,4)  # no more than four pending staging records
+    assert branch(0x4200c76e,7,15,25,0x4200c7c4)  # reject once four records are pending
+    assert branch(0x4200c77a,6,23,15,0x4200c7c4)  # reject if aggregate buffer extent exceeds 0x1800
     lui_addi(0x4200c77e,15,0x3fc96000+1552)
     assert c_mv(0x4200c784,12,8)   # a2 <- payload length including NUL
     # c.add a0,a5
@@ -143,7 +144,7 @@ def main():
     print("PASS 7/7 topic-slot address assignments and seven-entry descriptor order")
     print("PASS 4/4 outbound route-slot comparisons and channel-index selection")
     print("PASS 4/4 payload strlen, NUL accounting, 2048-byte maximum and reject branch")
-    print("PASS 4/4 bounded staging buffer base, 6144-byte bound, memcpy and metadata fields")
+    print("PASS 7/7 bounded staging buffer, four-record limit, 6144-byte extent, memcpy and metadata fields")
     print("PASS 2/2 ESP32-C3 ROM strlen/memcpy symbol bindings")
     print("RESULT: OTA status is staged on the final configured outbound topic slot (up/ack by Stage 130 topic order); broker publish is not proven.")
 if __name__=="__main__":main()
