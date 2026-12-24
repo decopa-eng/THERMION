@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "agent": "00",
+  "stage": 55,
+  "verified_commit": "71cf1f0891218d5d7a983606cb254992a3646390",
+  "run_id": 51502243446,
+  "job_id": 159163407332,
+  "runner_image": "ubuntu-24.04",
+  "status": "completed",
+  "conclusion": "success",
+  "observed_passed_images": [
+    "1.0.1",
+    "1.0.2",
+    "1.0.3",
+    "1.0.4",
+    "1.0.5",
+    "04.00.00.02"
+  ],
+  "passed": 6,
+  "total": 6,
+  "metadata_readback_passed": 11,
+  "metadata_readback_total": 11,
+  "scope": "Pinned input hash, table metadata and bounded references only; no vendor execution, target build, runtime or P0 closure."
+}

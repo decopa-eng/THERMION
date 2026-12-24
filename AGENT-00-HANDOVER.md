@@ -136,3 +136,5 @@ Six primary images one exact SYSTIMER base LUI each. 04.x selected 52-bit snapsh
 
 ## Stage 55 — Ajan 00
 Six primary tables finite/descending and exact common-prefix words; 1.0.4 rolling mean body now traced (selected stride 60 vs 04.x 28), selected 04.x channel configuration 12-bit/attenuation enum3, curve fitting constructor candidate with two gates. Owner authorizes free standard hosted runners; read-only primary table verifier prepared, execution status separate. Physical P0, runtime performance and calibration internals OPEN. See research/adc-calibration-cross-version.md and JSON. Status-only chat.
+
+Stage 55 CI follow-up: free standard Ubuntu job 159163407332, run 51502243446, verified commit 71cf1f0891218d5d7a983606cb254992a3646390, completed success; six image checks PASS in job logs. See research/agent00-stage55-ci-result.json. No target execution.
