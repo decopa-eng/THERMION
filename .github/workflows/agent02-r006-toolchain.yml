@@ -1,0 +1,52 @@
+name: Ajan 02 R006 C++23 compile-only research
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent02-r006-toolchain.yml'
+      - 'research/agent02/sdk-r006-contract.cpp'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: agent02-r006-toolchain
+  cancel-in-progress: true
+jobs:
+  compiler-research:
+    if: github.event.repository.private == false && github.repository == 'decopa-eng/THERMION'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Host C++23 checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ --version
+          g++ -std=gnu++23 -O2 -Wall -Wextra -Wconversion -Wshadow -Werror -fno-exceptions -fno-rtti -fsanitize=undefined -fno-sanitize-recover=all research/agent02/sdk-r006-contract.cpp -o "$RUNNER_TEMP/thm-r006-host"
+          "$RUNNER_TEMP/thm-r006-host"
+      - name: Pinned Espressif toolchain object only (no firmware image)
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/thm-r006-cross"
+          mkdir -p "$work"
+          cd "$work"
+          curl --fail --location --retry 2 --max-time 240 --output toolchain.tar.xz https://github.com/espressif/crosstool-NG/releases/download/esp-15.2.0_20251204/riscv32-esp-elf-15.2.0_20251204-x86_64-linux-gnu.tar.xz
+          printf '%s  %s\n' 'ace5aae6afe98f754947be043d40173e2e22ace57754b11a394b7238eefa01cf' toolchain.tar.xz | sha256sum -c -
+          tar -xJf toolchain.tar.xz
+          cxx="$(find "$work" -path '*/bin/riscv32-esp-elf-g++' -print -quit)"
+          test -n "$cxx"
+          bin="$(dirname "$cxx")"
+          "$cxx" --version
+          "$cxx" -std=gnu++23 -march=rv32imc -mabi=ilp32 -Os -Wall -Wextra -Wconversion -Wshadow -Werror -fno-exceptions -fno-rtti -DTHM_OBJECT_ONLY -c "$GITHUB_WORKSPACE/research/agent02/sdk-r006-contract.cpp" -o probe.o
+          "$bin/riscv32-esp-elf-readelf" -h probe.o | tee elf-header.txt
+          grep -Eq 'Class:.*ELF32' elf-header.txt
+          grep -Eq 'Type:.*REL' elf-header.txt
+          grep -Eq 'Machine:.*RISC-V' elf-header.txt
+          "$bin/riscv32-esp-elf-size" probe.o
+          "$bin/riscv32-esp-elf-nm" -u probe.o
+          test -z "$("$bin/riscv32-esp-elf-nm" -u probe.o)"
+          echo "PASS: relocatable RISC-V object; no undefined symbols; no IDF app link, image, flash or hardware execution"
