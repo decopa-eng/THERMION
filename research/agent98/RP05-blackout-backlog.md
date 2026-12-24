@@ -1,0 +1,18 @@
+# THERMION — Agent 98 RP05 | Cross-context blackout and serialized callback backlog
+
+**Date:** 2026-12-24
+**Baseline:** e030d3657503d8bb53ec3c56508bda152ba5572b
+**Disposition:** CLOSED-EVIDENCED for bounded interaction; actual scheduling and physical deadlines remain open.
+
+R025 covers priority inversion, R026 notification loss, R045 power management, Agent 00 Stages 47/49 interrupt and timer dispatch. The distinct question is combined service blackout and older serialized callback work, rather than each delay in isolation.
+
+Pinned SDK:
+- [docs/en/api-reference/peripherals/spi_flash/spi_flash_concurrency.rst](https://github.com/espressif/esp-idf/blob/051e4c4eb20346e043cdd47bc388fde75ff8af63/docs/en/api-reference/peripherals/spi_flash/spi_flash_concurrency.rst) — 245d326357de3bcd24fbe1a19b78d1aa4aa95f89, lines 8–12,37–58,79–107
+- [docs/en/api-reference/system/esp_timer.rst](https://github.com/espressif/esp-idf/blob/051e4c4eb20346e043cdd47bc388fde75ff8af63/docs/en/api-reference/system/esp_timer.rst) — cbbc390a3d8b33e04192d9459b6a47581c48010a, lines 57–85,110–116,142–155
+- [docs/en/api-reference/system/wdts.rst](https://github.com/espressif/esp-idf/blob/051e4c4eb20346e043cdd47bc388fde75ff8af63/docs/en/api-reference/system/wdts.rst) — 43ec703e428ec19bdb1d3245ed213b1a180f4e5f, lines 54–65,97–126,138–150,196
+
+The flash concurrency guide distinguishes default cache-disabled operations from optional flash-dependent auto-suspend or other supported features. Under the documented single-core cache-disabled path, non-IRAM-safe interrupts and other tasks are suspended. IRAM flags alone are insufficient without internal code and data closure. The timer guide explicitly describes serialized task callbacks, higher-priority delay, prohibition of blocking/yielding in callbacks, and overdue callbacks after light sleep. An earliest timer request is not a deadline. Watchdog contracts distinguish tick ISR progress, idle/task subscription and arbitrary user feeds. Debugging via OpenOCD can disable the hardware interrupt/task watchdogs at breakpoints without re-enabling them on resume; a debug-session test is not evidence of ordinary watchdog coverage. No configuration or watchdog timeout change.
+
+[Original model](RP05-blackout-model.js), [evidence](RP05-blackout-evidence.json) blob 2c586fac37dba6209aa16bc191a358bbe2917fb0. Invented blackout B=1..16 slots, period p=1..8, noncritical cost w=1..4, critical observation due d=1..B. Earlier periodic releases at 0,p,... strictly below d are serviced before the critical observation after the blackout; no later arrivals, preemption or overhead. Full catch-up has ceil(d/p) earlier jobs, coalesced abstraction one. Independent explicit enumeration matches latency formulas B+ceil(d/p)*w-d and B+w-d in all 4352 profiles. At invented deadline 4 slots: full catch-up late 3800, coalesced late 3152; max delays 64/19 slots. Coalescing is not an equivalent-service assumption; 10488 versus 4352 prior jobs are serviced. It does not solve the blackout itself, and must not discard required safety observations. No probability, real latency, timer setting or scheduler recommendation inferred.
+
+Acceptance must distinguish availability of ISR, code/data accessibility, actual event multiplicity, oldest pending work, queue/notification ownership, task progress, watchdog configuration and independent measured protective response across flash, network, diagnostics, sleep and recovery. Include normal non-debug target verification and observer overhead. No target run, firmware implementation, physical timing or P0 closure. Independent Clean-Room Firmware mandatory.
