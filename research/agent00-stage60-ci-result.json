@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "stage": 60,
+  "agent": "00",
+  "verified_commit": "4742fb562d655d7bf810b0a802d5a4f02345e737",
+  "run_id": 51505811354,
+  "job_id": 159175121607,
+  "status": "completed",
+  "conclusion": "success",
+  "primary_images": {
+    "passed": 6,
+    "total": 6
+  },
+  "static_calibration": {
+    "passed": 12,
+    "total": 12
+  },
+  "synthetic_raw_cases": {
+    "passed": 4096,
+    "total": 4096
+  },
+  "static_publication": {
+    "passed": 12,
+    "total": 12
+  },
+  "abstract_publication": {
+    "passed": 16,
+    "total": 16
+  },
+  "static_fault_routing": {
+    "passed": 12,
+    "total": 12
+  },
+  "static_update_admission": {
+    "passed": 12,
+    "total": 12
+  },
+  "notification_producer_inventory": {
+    "passed": 8,
+    "total": 8
+  },
+  "scope": "Selected static anchors and independent regression models only; bounded analyst-side propagation not independently rerun, no target execution, physical safety acceptance or deployment."
+}
