@@ -1,0 +1,2380 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R017",
+  "run": {
+    "id": 51506176310,
+    "job": 159176309999,
+    "revision": "4be4275274ed002b28c68fb716f264fcb55000db",
+    "conclusion": "success",
+    "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "workflowBlob": "fcbdd3d1a5d559b7d71e598bbb0d80adfece1154",
+    "sourceIdentities": [
+      {
+        "path": "R016-reloc.py",
+        "blob": "f7f46762d46b3824c41fdd7e40d8424855dea6f7",
+        "sha256": "df3e688992cda8ae12ba34bc24b36eb7668df920a857e54fadbc41c1b4b5b119"
+      },
+      {
+        "path": "R016-harness.py",
+        "blob": "0de64059313e2b98d031392d2d337146e5963703",
+        "sha256": "dbc41a105439cb972338e76de2e84688de9a36110246d2ef3327c87883516da6"
+      },
+      {
+        "path": "R014-mask-probe.cpp",
+        "blob": "9de19c12d2aebe8f007db2109955e263e959bae4",
+        "sha256": "ad2a7316ff8512d95dde338abb3e204ee4a858e7b663d8f20cb6da784fa2ce8c"
+      }
+    ],
+    "config": [
+      "CONFIG_LIBC_PICOLIBC=y",
+      "CONFIG_COMPILER_FLOAT_LIB_FROM_GCCLIB=y",
+      "CONFIG_FREERTOS_UNICORE=y"
+    ],
+    "inputCompiles": 7,
+    "partialLinks": 14,
+    "headerChecks": 21,
+    "inventories": 14
+  },
+  "prior": {
+    "blob": "7c3f073df525b9dd8c48f18f8f56ebd668d8a308",
+    "archiveHashesMatch": 4,
+    "inputHashesMatch": 7,
+    "partialHashesMatch": 14,
+    "mapHashesMatch": 14
+  },
+  "rawRunnerReceipt": {
+    "multilib": "rv32imc_zicsr_zifencei/ilp32/no-rtti",
+    "archives": [
+      {
+        "path": "build/esp-idf/cxx/libcxx.a",
+        "sha256": "509abba90dbc7f6689e9369f4dea1553b1f9f74ad05dc6227b984139809d2892"
+      },
+      {
+        "path": "build/esp-idf/esp_libc/libesp_libc.a",
+        "sha256": "06b60706ba3b118b355d16473253b95eddc1db022a292716372b821bccd6298f"
+      },
+      {
+        "path": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+        "sha256": "576efde2afce3254cc32a2057fa7653e774b2f5bf0010719706b3698e5ea9ef5"
+      },
+      {
+        "path": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+        "sha256": "586c29ebc3968fabe65aec8253db372b016edf3bf79986e8a87ceed61633d07c"
+      }
+    ],
+    "profiles": [
+      {
+        "mask": 0,
+        "features": [],
+        "input": {
+          "text": 6,
+          "data": 0,
+          "bss": 0,
+          "file_bytes": 4320,
+          "sha256": "0bd2c6bc6795190301b6407fc81368ef8a98886430bb438ae8b133c6cc2a2f67"
+        },
+        "input_undefined": [],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 6,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 4320,
+              "sha256": "766095fd9e57595d0db35bc8841477d939e265d4a8dfdd0bc84e37e104141b2e"
+            },
+            "retained_helpers": [],
+            "undefined": [],
+            "archive_members": [],
+            "map_sha256": "68b228c2e3e27daa9dfdc633cf62f88fa7adf79bb83235e6dd1c58899c2ba16f",
+            "relocation_inventory": {
+              "undefined": [],
+              "alloc_referenced": [],
+              "nonalloc_only": [],
+              "no_nonmarker_reference": [],
+              "counts": {
+                "raw": 51,
+                "nonalloc": 51
+              },
+              "references": {
+                "alloc": {},
+                "nonalloc": {}
+              }
+            }
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 6,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 4136,
+              "sha256": "0da68277ca1a2421424c725469c593d5e914de3b5315916f35ccf0ef4cea3dfa"
+            },
+            "retained_helpers": [],
+            "undefined": [],
+            "archive_members": [],
+            "map_sha256": "f1fb4ce6ee86f811b82c1327bff14d9ac155b240e8edffe2c50b891c1f148f7b",
+            "relocation_inventory": {
+              "undefined": [],
+              "alloc_referenced": [],
+              "nonalloc_only": [],
+              "no_nonmarker_reference": [],
+              "counts": {
+                "raw": 51,
+                "nonalloc": 51
+              },
+              "references": {
+                "alloc": {},
+                "nonalloc": {}
+              }
+            }
+          }
+        }
+      },
+      {
+        "mask": 1,
+        "features": [
+          1
+        ],
+        "input": {
+          "text": 42,
+          "data": 0,
+          "bss": 0,
+          "file_bytes": 5680,
+          "sha256": "fb3b99e80923a35802869aa538d468cc8f30a642ad6209617c0a7f7456d28709"
+        },
+        "input_undefined": [
+          "__udivdi3"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 1116,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 61552,
+              "sha256": "6908b29402038aafa20c2b58d5740f0544b73be51f5dce7a62ec4639312efea7"
+            },
+            "retained_helpers": [
+              "__udivdi3"
+            ],
+            "undefined": [],
+            "archive_members": [
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              }
+            ],
+            "map_sha256": "29a20445bea45bba15f6ec712994bbcfe08557992435d99ccd3df3b700c31344",
+            "relocation_inventory": {
+              "undefined": [],
+              "alloc_referenced": [],
+              "nonalloc_only": [],
+              "no_nonmarker_reference": [],
+              "counts": {
+                "raw": 2194,
+                "alloc": 66,
+                "relax": 5,
+                "nonalloc": 2128
+              },
+              "references": {
+                "alloc": {},
+                "nonalloc": {}
+              }
+            }
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 1116,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 61400,
+              "sha256": "c66078ff517eff1396efbe61f31c15f02476abe889ee24b062bb0c52dbddac7b"
+            },
+            "retained_helpers": [
+              "__udivdi3"
+            ],
+            "undefined": [],
+            "archive_members": [
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              }
+            ],
+            "map_sha256": "9055a65665b087ac4cf3b58b015c3a5c126f08a669cda16fdf5c39cb79c6b451",
+            "relocation_inventory": {
+              "undefined": [],
+              "alloc_referenced": [],
+              "nonalloc_only": [],
+              "no_nonmarker_reference": [],
+              "counts": {
+                "raw": 2193,
+                "alloc": 66,
+                "relax": 5,
+                "nonalloc": 2127
+              },
+              "references": {
+                "alloc": {},
+                "nonalloc": {}
+              }
+            }
+          }
+        }
+      },
+      {
+        "mask": 2,
+        "features": [
+          2
+        ],
+        "input": {
+          "text": 36,
+          "data": 0,
+          "bss": 0,
+          "file_bytes": 5636,
+          "sha256": "c3dcae3fca93f187d49c2da209edd2611c11dbe000e11efd07e943702c28e1fe"
+        },
+        "input_undefined": [
+          "__atomic_fetch_add_4"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 6732,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 342612,
+              "sha256": "ccd0af01514e83d20d42260c91fc8e842d00a00cce3599131224c0da5d37e048"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8"
+            ],
+            "undefined": [
+              "vPortClearInterruptMaskFromISR",
+              "xPortSetInterruptMaskFromISR"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              }
+            ],
+            "map_sha256": "83f689d0c73a7d722d96d1f4cc5f293c43ab6106b6046d28f49753e3a981c349",
+            "relocation_inventory": {
+              "undefined": [
+                "vPortClearInterruptMaskFromISR",
+                "xPortSetInterruptMaskFromISR"
+              ],
+              "alloc_referenced": [
+                "vPortClearInterruptMaskFromISR",
+                "xPortSetInterruptMaskFromISR"
+              ],
+              "nonalloc_only": [],
+              "no_nonmarker_reference": [],
+              "counts": {
+                "raw": 10392,
+                "alloc": 509,
+                "relax": 232,
+                "nonalloc": 9883
+              },
+              "references": {
+                "alloc": {
+                  "vPortClearInterruptMaskFromISR": {
+                    "10:.text.__atomic_add_fetch_1:type19": 1,
+                    "124:.text.__sync_bool_compare_and_swap_2:type19": 1,
+                    "126:.text.__sync_val_compare_and_swap_2:type19": 1,
+                    "128:.text.__sync_lock_test_and_set_2:type19": 1,
+                    "12:.text.__atomic_fetch_sub_1:type19": 1,
+                    "130:.text.__sync_lock_release_2:type19": 1,
+                    "132:.text.__atomic_exchange_4:type19": 1,
+                    "134:.text.__atomic_compare_exchange_4:type19": 1,
+                    "136:.text.__atomic_fetch_add_4:type19": 1,
+                    "138:.text.__atomic_add_fetch_4:type19": 1,
+                    "140:.text.__atomic_fetch_sub_4:type19": 1,
+                    "142:.text.__atomic_sub_fetch_4:type19": 1,
+                    "144:.text.__atomic_fetch_and_4:type19": 1,
+                    "146:.text.__atomic_and_fetch_4:type19": 1,
+                    "148:.text.__atomic_fetch_or_4:type19": 1,
+                    "14:.text.__atomic_sub_fetch_1:type19": 1,
+                    "150:.text.__atomic_or_fetch_4:type19": 1,
+                    "152:.text.__atomic_fetch_xor_4:type19": 1,
+                    "154:.text.__atomic_xor_fetch_4:type19": 1,
+                    "156:.text.__atomic_fetch_nand_4:type19": 1,
+                    "158:.text.__atomic_nand_fetch_4:type19": 1,
+                    "160:.text.__atomic_load_4:type19": 1,
+                    "162:.text.__atomic_store_4:type19": 1,
+                    "16:.text.__atomic_fetch_and_1:type19": 1,
+                    "188:.text.__sync_bool_compare_and_swap_4:type19": 1,
+                    "18:.text.__atomic_and_fetch_1:type19": 1,
+                    "190:.text.__sync_val_compare_and_swap_4:type19": 1,
+                    "192:.text.__sync_lock_test_and_set_4:type19": 1,
+                    "194:.text.__sync_lock_release_4:type19": 1,
+                    "196:.text.__atomic_test_and_set:type19": 1,
+                    "198:.text.__atomic_exchange_8:type19": 1,
+                    "200:.text.__atomic_compare_exchange_8:type19": 1,
+                    "202:.text.__atomic_fetch_add_8:type19": 1,
+                    "204:.text.__atomic_add_fetch_8:type19": 1,
+                    "206:.text.__atomic_fetch_sub_8:type19": 1,
+                    "208:.text.__atomic_sub_fetch_8:type19": 1,
+                    "20:.text.__atomic_fetch_or_1:type19": 1,
+                    "210:.text.__atomic_fetch_and_8:type19": 1,
+                    "212:.text.__atomic_and_fetch_8:type19": 1,
+                    "214:.text.__atomic_fetch_or_8:type19": 1,
+                    "216:.text.__atomic_or_fetch_8:type19": 1,
+                    "218:.text.__atomic_fetch_xor_8:type19": 1,
+                    "220:.text.__atomic_xor_fetch_8:type19": 1,
+                    "222:.text.__atomic_fetch_nand_8:type19": 1,
+                    "224:.text.__atomic_nand_fetch_8:type19": 1,
+                    "226:.text.__atomic_load_8:type19": 1,
+                    "228:.text.__atomic_store_8:type19": 1,
+                    "22:.text.__atomic_or_fetch_1:type19": 1,
+                    "230:.text.__sync_fetch_and_add_8:type19": 1,
+                    "232:.text.__sync_add_and_fetch_8:type19": 1,
+                    "234:.text.__sync_fetch_and_sub_8:type19": 1,
+                    "236:.text.__sync_sub_and_fetch_8:type19": 1,
+                    "238:.text.__sync_fetch_and_and_8:type19": 1,
+                    "240:.text.__sync_and_and_fetch_8:type19": 1,
+                    "242:.text.__sync_fetch_and_or_8:type19": 1,
+                    "244:.text.__sync_or_and_fetch_8:type19": 1,
+                    "246:.text.__sync_fetch_and_xor_8:type19": 1,
+                    "248:.text.__sync_xor_and_fetch_8:type19": 1,
+                    "24:.text.__atomic_fetch_xor_1:type19": 1,
+                    "254:.text.__sync_bool_compare_and_swap_8:type19": 1,
+                    "256:.text.__sync_val_compare_and_swap_8:type19": 1,
+                    "258:.text.__sync_lock_test_and_set_8:type19": 1,
+                    "260:.text.__sync_lock_release_8:type19": 1,
+                    "262:.text.__atomic_load:type19": 1,
+                    "264:.text.__atomic_store:type19": 1,
+                    "266:.text.__atomic_compare_exchange:type19": 1,
+                    "26:.text.__atomic_xor_fetch_1:type19": 1,
+                    "28:.text.__atomic_fetch_nand_1:type19": 1,
+                    "30:.text.__atomic_nand_fetch_1:type19": 1,
+                    "32:.text.__atomic_load_1:type19": 1,
+                    "34:.text.__atomic_store_1:type19": 1,
+                    "4:.text.__atomic_exchange_1:type19": 1,
+                    "60:.text.__sync_bool_compare_and_swap_1:type19": 1,
+                    "62:.text.__sync_val_compare_and_swap_1:type19": 1,
+                    "64:.text.__sync_lock_test_and_set_1:type19": 1,
+                    "66:.text.__sync_lock_release_1:type19": 1,
+                    "68:.text.__atomic_exchange_2:type19": 1,
+                    "6:.text.__atomic_compare_exchange_1:type19": 1,
+                    "70:.text.__atomic_compare_exchange_2:type19": 1,
+                    "72:.text.__atomic_fetch_add_2:type19": 1,
+                    "74:.text.__atomic_add_fetch_2:type19": 1,
+                    "76:.text.__atomic_fetch_sub_2:type19": 1,
+                    "78:.text.__atomic_sub_fetch_2:type19": 1,
+                    "80:.text.__atomic_fetch_and_2:type19": 1,
+                    "82:.text.__atomic_and_fetch_2:type19": 1,
+                    "84:.text.__atomic_fetch_or_2:type19": 1,
+                    "86:.text.__atomic_or_fetch_2:type19": 1,
+                    "88:.text.__atomic_fetch_xor_2:type19": 1,
+                    "8:.text.__atomic_fetch_add_1:type19": 1,
+                    "90:.text.__atomic_xor_fetch_2:type19": 1,
+                    "92:.text.__atomic_fetch_nand_2:type19": 1,
+                    "94:.text.__atomic_nand_fetch_2:type19": 1,
+                    "96:.text.__atomic_load_2:type19": 1,
+                    "98:.text.__atomic_store_2:type19": 1
+                  },
+                  "xPortSetInterruptMaskFromISR": {
+                    "10:.text.__atomic_add_fetch_1:type19": 1,
+                    "124:.text.__sync_bool_compare_and_swap_2:type19": 1,
+                    "126:.text.__sync_val_compare_and_swap_2:type19": 1,
+                    "128:.text.__sync_lock_test_and_set_2:type19": 1,
+                    "12:.text.__atomic_fetch_sub_1:type19": 1,
+                    "130:.text.__sync_lock_release_2:type19": 1,
+                    "132:.text.__atomic_exchange_4:type19": 1,
+                    "134:.text.__atomic_compare_exchange_4:type19": 1,
+                    "136:.text.__atomic_fetch_add_4:type19": 1,
+                    "138:.text.__atomic_add_fetch_4:type19": 1,
+                    "140:.text.__atomic_fetch_sub_4:type19": 1,
+                    "142:.text.__atomic_sub_fetch_4:type19": 1,
+                    "144:.text.__atomic_fetch_and_4:type19": 1,
+                    "146:.text.__atomic_and_fetch_4:type19": 1,
+                    "148:.text.__atomic_fetch_or_4:type19": 1,
+                    "14:.text.__atomic_sub_fetch_1:type19": 1,
+                    "150:.text.__atomic_or_fetch_4:type19": 1,
+                    "152:.text.__atomic_fetch_xor_4:type19": 1,
+                    "154:.text.__atomic_xor_fetch_4:type19": 1,
+                    "156:.text.__atomic_fetch_nand_4:type19": 1,
+                    "158:.text.__atomic_nand_fetch_4:type19": 1,
+                    "160:.text.__atomic_load_4:type19": 1,
+                    "162:.text.__atomic_store_4:type19": 1,
+                    "16:.text.__atomic_fetch_and_1:type19": 1,
+                    "188:.text.__sync_bool_compare_and_swap_4:type19": 1,
+                    "18:.text.__atomic_and_fetch_1:type19": 1,
+                    "190:.text.__sync_val_compare_and_swap_4:type19": 1,
+                    "192:.text.__sync_lock_test_and_set_4:type19": 1,
+                    "194:.text.__sync_lock_release_4:type19": 1,
+                    "196:.text.__atomic_test_and_set:type19": 1,
+                    "198:.text.__atomic_exchange_8:type19": 1,
+                    "200:.text.__atomic_compare_exchange_8:type19": 1,
+                    "202:.text.__atomic_fetch_add_8:type19": 1,
+                    "204:.text.__atomic_add_fetch_8:type19": 1,
+                    "206:.text.__atomic_fetch_sub_8:type19": 1,
+                    "208:.text.__atomic_sub_fetch_8:type19": 1,
+                    "20:.text.__atomic_fetch_or_1:type19": 1,
+                    "210:.text.__atomic_fetch_and_8:type19": 1,
+                    "212:.text.__atomic_and_fetch_8:type19": 1,
+                    "214:.text.__atomic_fetch_or_8:type19": 1,
+                    "216:.text.__atomic_or_fetch_8:type19": 1,
+                    "218:.text.__atomic_fetch_xor_8:type19": 1,
+                    "220:.text.__atomic_xor_fetch_8:type19": 1,
+                    "222:.text.__atomic_fetch_nand_8:type19": 1,
+                    "224:.text.__atomic_nand_fetch_8:type19": 1,
+                    "226:.text.__atomic_load_8:type19": 1,
+                    "228:.text.__atomic_store_8:type19": 1,
+                    "22:.text.__atomic_or_fetch_1:type19": 1,
+                    "230:.text.__sync_fetch_and_add_8:type19": 1,
+                    "232:.text.__sync_add_and_fetch_8:type19": 1,
+                    "234:.text.__sync_fetch_and_sub_8:type19": 1,
+                    "236:.text.__sync_sub_and_fetch_8:type19": 1,
+                    "238:.text.__sync_fetch_and_and_8:type19": 1,
+                    "240:.text.__sync_and_and_fetch_8:type19": 1,
+                    "242:.text.__sync_fetch_and_or_8:type19": 1,
+                    "244:.text.__sync_or_and_fetch_8:type19": 1,
+                    "246:.text.__sync_fetch_and_xor_8:type19": 1,
+                    "248:.text.__sync_xor_and_fetch_8:type19": 1,
+                    "24:.text.__atomic_fetch_xor_1:type19": 1,
+                    "254:.text.__sync_bool_compare_and_swap_8:type19": 1,
+                    "256:.text.__sync_val_compare_and_swap_8:type19": 1,
+                    "258:.text.__sync_lock_test_and_set_8:type19": 1,
+                    "260:.text.__sync_lock_release_8:type19": 1,
+                    "262:.text.__atomic_load:type19": 1,
+                    "264:.text.__atomic_store:type19": 1,
+                    "266:.text.__atomic_compare_exchange:type19": 1,
+                    "26:.text.__atomic_xor_fetch_1:type19": 1,
+                    "28:.text.__atomic_fetch_nand_1:type19": 1,
+                    "30:.text.__atomic_nand_fetch_1:type19": 1,
+                    "32:.text.__atomic_load_1:type19": 1,
+                    "34:.text.__atomic_store_1:type19": 1,
+                    "4:.text.__atomic_exchange_1:type19": 1,
+                    "60:.text.__sync_bool_compare_and_swap_1:type19": 1,
+                    "62:.text.__sync_val_compare_and_swap_1:type19": 1,
+                    "64:.text.__sync_lock_test_and_set_1:type19": 1,
+                    "66:.text.__sync_lock_release_1:type19": 1,
+                    "68:.text.__atomic_exchange_2:type19": 1,
+                    "6:.text.__atomic_compare_exchange_1:type19": 1,
+                    "70:.text.__atomic_compare_exchange_2:type19": 1,
+                    "72:.text.__atomic_fetch_add_2:type19": 1,
+                    "74:.text.__atomic_add_fetch_2:type19": 1,
+                    "76:.text.__atomic_fetch_sub_2:type19": 1,
+                    "78:.text.__atomic_sub_fetch_2:type19": 1,
+                    "80:.text.__atomic_fetch_and_2:type19": 1,
+                    "82:.text.__atomic_and_fetch_2:type19": 1,
+                    "84:.text.__atomic_fetch_or_2:type19": 1,
+                    "86:.text.__atomic_or_fetch_2:type19": 1,
+                    "88:.text.__atomic_fetch_xor_2:type19": 1,
+                    "8:.text.__atomic_fetch_add_1:type19": 1,
+                    "90:.text.__atomic_xor_fetch_2:type19": 1,
+                    "92:.text.__atomic_fetch_nand_2:type19": 1,
+                    "94:.text.__atomic_nand_fetch_2:type19": 1,
+                    "96:.text.__atomic_load_2:type19": 1,
+                    "98:.text.__atomic_store_2:type19": 1
+                  }
+                },
+                "nonalloc": {}
+              }
+            }
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 84,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 131800,
+              "sha256": "ed90a98768b7cf97fdf3ee0efa570a3c4aa080613eca25c06a5deda152847603"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4"
+            ],
+            "undefined": [
+              "vPortClearInterruptMaskFromISR",
+              "xPortSetInterruptMaskFromISR"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              }
+            ],
+            "map_sha256": "ae56663d26ecfb3072d49cf595afe3980aacfa549c26fcb8d1da13591ddfeb67",
+            "relocation_inventory": {
+              "undefined": [
+                "vPortClearInterruptMaskFromISR",
+                "xPortSetInterruptMaskFromISR"
+              ],
+              "alloc_referenced": [
+                "vPortClearInterruptMaskFromISR",
+                "xPortSetInterruptMaskFromISR"
+              ],
+              "nonalloc_only": [],
+              "no_nonmarker_reference": [],
+              "counts": {
+                "raw": 1986,
+                "alloc": 6,
+                "relax": 3,
+                "nonalloc": 1980
+              },
+              "references": {
+                "alloc": {
+                  "vPortClearInterruptMaskFromISR": {
+                    "3:.text.__atomic_fetch_add_4:type19": 1
+                  },
+                  "xPortSetInterruptMaskFromISR": {
+                    "3:.text.__atomic_fetch_add_4:type19": 1
+                  }
+                },
+                "nonalloc": {}
+              }
+            }
+          }
+        }
+      },
+      {
+        "mask": 4,
+        "features": [
+          4
+        ],
+        "input": {
+          "text": 40,
+          "data": 0,
+          "bss": 0,
+          "file_bytes": 5612,
+          "sha256": "6a363af8894209350f84bfb90a509990b5ff7dec2d4ff3cc778d62782cb3fbee"
+        },
+        "input_undefined": [
+          "__atomic_fetch_add_8"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 6736,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 342588,
+              "sha256": "76280ace5a811029e8e3ada7c38ed6391e7004f830a150567f419f9e8e1ecfd7"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8"
+            ],
+            "undefined": [
+              "vPortClearInterruptMaskFromISR",
+              "xPortSetInterruptMaskFromISR"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              }
+            ],
+            "map_sha256": "88122badc0935b0adec5d3376c191e6774dd46389884dbdce0c7bbd584405071",
+            "relocation_inventory": {
+              "undefined": [
+                "vPortClearInterruptMaskFromISR",
+                "xPortSetInterruptMaskFromISR"
+              ],
+              "alloc_referenced": [
+                "vPortClearInterruptMaskFromISR",
+                "xPortSetInterruptMaskFromISR"
+              ],
+              "nonalloc_only": [],
+              "no_nonmarker_reference": [],
+              "counts": {
+                "raw": 10390,
+                "alloc": 509,
+                "relax": 232,
+                "nonalloc": 9881
+              },
+              "references": {
+                "alloc": {
+                  "vPortClearInterruptMaskFromISR": {
+                    "10:.text.__atomic_add_fetch_1:type19": 1,
+                    "124:.text.__sync_bool_compare_and_swap_2:type19": 1,
+                    "126:.text.__sync_val_compare_and_swap_2:type19": 1,
+                    "128:.text.__sync_lock_test_and_set_2:type19": 1,
+                    "12:.text.__atomic_fetch_sub_1:type19": 1,
+                    "130:.text.__sync_lock_release_2:type19": 1,
+                    "132:.text.__atomic_exchange_4:type19": 1,
+                    "134:.text.__atomic_compare_exchange_4:type19": 1,
+                    "136:.text.__atomic_fetch_add_4:type19": 1,
+                    "138:.text.__atomic_add_fetch_4:type19": 1,
+                    "140:.text.__atomic_fetch_sub_4:type19": 1,
+                    "142:.text.__atomic_sub_fetch_4:type19": 1,
+                    "144:.text.__atomic_fetch_and_4:type19": 1,
+                    "146:.text.__atomic_and_fetch_4:type19": 1,
+                    "148:.text.__atomic_fetch_or_4:type19": 1,
+                    "14:.text.__atomic_sub_fetch_1:type19": 1,
+                    "150:.text.__atomic_or_fetch_4:type19": 1,
+                    "152:.text.__atomic_fetch_xor_4:type19": 1,
+                    "154:.text.__atomic_xor_fetch_4:type19": 1,
+                    "156:.text.__atomic_fetch_nand_4:type19": 1,
+                    "158:.text.__atomic_nand_fetch_4:type19": 1,
+                    "160:.text.__atomic_load_4:type19": 1,
+                    "162:.text.__atomic_store_4:type19": 1,
+                    "16:.text.__atomic_fetch_and_1:type19": 1,
+                    "188:.text.__sync_bool_compare_and_swap_4:type19": 1,
+                    "18:.text.__atomic_and_fetch_1:type19": 1,
+                    "190:.text.__sync_val_compare_and_swap_4:type19": 1,
+                    "192:.text.__sync_lock_test_and_set_4:type19": 1,
+                    "194:.text.__sync_lock_release_4:type19": 1,
+                    "196:.text.__atomic_test_and_set:type19": 1,
+                    "198:.text.__atomic_exchange_8:type19": 1,
+                    "200:.text.__atomic_compare_exchange_8:type19": 1,
+                    "202:.text.__atomic_fetch_add_8:type19": 1,
+                    "204:.text.__atomic_add_fetch_8:type19": 1,
+                    "206:.text.__atomic_fetch_sub_8:type19": 1,
+                    "208:.text.__atomic_sub_fetch_8:type19": 1,
+                    "20:.text.__atomic_fetch_or_1:type19": 1,
+                    "210:.text.__atomic_fetch_and_8:type19": 1,
+                    "212:.text.__atomic_and_fetch_8:type19": 1,
+                    "214:.text.__atomic_fetch_or_8:type19": 1,
+                    "216:.text.__atomic_or_fetch_8:type19": 1,
+                    "218:.text.__atomic_fetch_xor_8:type19": 1,
+                    "220:.text.__atomic_xor_fetch_8:type19": 1,
+                    "222:.text.__atomic_fetch_nand_8:type19": 1,
+                    "224:.text.__atomic_nand_fetch_8:type19": 1,
+                    "226:.text.__atomic_load_8:type19": 1,
+                    "228:.text.__atomic_store_8:type19": 1,
+                    "22:.text.__atomic_or_fetch_1:type19": 1,
+                    "230:.text.__sync_fetch_and_add_8:type19": 1,
+                    "232:.text.__sync_add_and_fetch_8:type19": 1,
+                    "234:.text.__sync_fetch_and_sub_8:type19": 1,
+                    "236:.text.__sync_sub_and_fetch_8:type19": 1,
+                    "238:.text.__sync_fetch_and_and_8:type19": 1,
+                    "240:.text.__sync_and_and_fetch_8:type19": 1,
+                    "242:.text.__sync_fetch_and_or_8:type19": 1,
+                    "244:.text.__sync_or_and_fetch_8:type19": 1,
+                    "246:.text.__sync_fetch_and_xor_8:type19": 1,
+                    "248:.text.__sync_xor_and_fetch_8:type19": 1,
+                    "24:.text.__atomic_fetch_xor_1:type19": 1,
+                    "254:.text.__sync_bool_compare_and_swap_8:type19": 1,
+                    "256:.text.__sync_val_compare_and_swap_8:type19": 1,
+                    "258:.text.__sync_lock_test_and_set_8:type19": 1,
+                    "260:.text.__sync_lock_release_8:type19": 1,
+                    "262:.text.__atomic_load:type19": 1,
+                    "264:.text.__atomic_store:type19": 1,
+                    "266:.text.__atomic_compare_exchange:type19": 1,
+                    "26:.text.__atomic_xor_fetch_1:type19": 1,
+                    "28:.text.__atomic_fetch_nand_1:type19": 1,
+                    "30:.text.__atomic_nand_fetch_1:type19": 1,
+                    "32:.text.__atomic_load_1:type19": 1,
+                    "34:.text.__atomic_store_1:type19": 1,
+                    "4:.text.__atomic_exchange_1:type19": 1,
+                    "60:.text.__sync_bool_compare_and_swap_1:type19": 1,
+                    "62:.text.__sync_val_compare_and_swap_1:type19": 1,
+                    "64:.text.__sync_lock_test_and_set_1:type19": 1,
+                    "66:.text.__sync_lock_release_1:type19": 1,
+                    "68:.text.__atomic_exchange_2:type19": 1,
+                    "6:.text.__atomic_compare_exchange_1:type19": 1,
+                    "70:.text.__atomic_compare_exchange_2:type19": 1,
+                    "72:.text.__atomic_fetch_add_2:type19": 1,
+                    "74:.text.__atomic_add_fetch_2:type19": 1,
+                    "76:.text.__atomic_fetch_sub_2:type19": 1,
+                    "78:.text.__atomic_sub_fetch_2:type19": 1,
+                    "80:.text.__atomic_fetch_and_2:type19": 1,
+                    "82:.text.__atomic_and_fetch_2:type19": 1,
+                    "84:.text.__atomic_fetch_or_2:type19": 1,
+                    "86:.text.__atomic_or_fetch_2:type19": 1,
+                    "88:.text.__atomic_fetch_xor_2:type19": 1,
+                    "8:.text.__atomic_fetch_add_1:type19": 1,
+                    "90:.text.__atomic_xor_fetch_2:type19": 1,
+                    "92:.text.__atomic_fetch_nand_2:type19": 1,
+                    "94:.text.__atomic_nand_fetch_2:type19": 1,
+                    "96:.text.__atomic_load_2:type19": 1,
+                    "98:.text.__atomic_store_2:type19": 1
+                  },
+                  "xPortSetInterruptMaskFromISR": {
+                    "10:.text.__atomic_add_fetch_1:type19": 1,
+                    "124:.text.__sync_bool_compare_and_swap_2:type19": 1,
+                    "126:.text.__sync_val_compare_and_swap_2:type19": 1,
+                    "128:.text.__sync_lock_test_and_set_2:type19": 1,
+                    "12:.text.__atomic_fetch_sub_1:type19": 1,
+                    "130:.text.__sync_lock_release_2:type19": 1,
+                    "132:.text.__atomic_exchange_4:type19": 1,
+                    "134:.text.__atomic_compare_exchange_4:type19": 1,
+                    "136:.text.__atomic_fetch_add_4:type19": 1,
+                    "138:.text.__atomic_add_fetch_4:type19": 1,
+                    "140:.text.__atomic_fetch_sub_4:type19": 1,
+                    "142:.text.__atomic_sub_fetch_4:type19": 1,
+                    "144:.text.__atomic_fetch_and_4:type19": 1,
+                    "146:.text.__atomic_and_fetch_4:type19": 1,
+                    "148:.text.__atomic_fetch_or_4:type19": 1,
+                    "14:.text.__atomic_sub_fetch_1:type19": 1,
+                    "150:.text.__atomic_or_fetch_4:type19": 1,
+                    "152:.text.__atomic_fetch_xor_4:type19": 1,
+                    "154:.text.__atomic_xor_fetch_4:type19": 1,
+                    "156:.text.__atomic_fetch_nand_4:type19": 1,
+                    "158:.text.__atomic_nand_fetch_4:type19": 1,
+                    "160:.text.__atomic_load_4:type19": 1,
+                    "162:.text.__atomic_store_4:type19": 1,
+                    "16:.text.__atomic_fetch_and_1:type19": 1,
+                    "188:.text.__sync_bool_compare_and_swap_4:type19": 1,
+                    "18:.text.__atomic_and_fetch_1:type19": 1,
+                    "190:.text.__sync_val_compare_and_swap_4:type19": 1,
+                    "192:.text.__sync_lock_test_and_set_4:type19": 1,
+                    "194:.text.__sync_lock_release_4:type19": 1,
+                    "196:.text.__atomic_test_and_set:type19": 1,
+                    "198:.text.__atomic_exchange_8:type19": 1,
+                    "200:.text.__atomic_compare_exchange_8:type19": 1,
+                    "202:.text.__atomic_fetch_add_8:type19": 1,
+                    "204:.text.__atomic_add_fetch_8:type19": 1,
+                    "206:.text.__atomic_fetch_sub_8:type19": 1,
+                    "208:.text.__atomic_sub_fetch_8:type19": 1,
+                    "20:.text.__atomic_fetch_or_1:type19": 1,
+                    "210:.text.__atomic_fetch_and_8:type19": 1,
+                    "212:.text.__atomic_and_fetch_8:type19": 1,
+                    "214:.text.__atomic_fetch_or_8:type19": 1,
+                    "216:.text.__atomic_or_fetch_8:type19": 1,
+                    "218:.text.__atomic_fetch_xor_8:type19": 1,
+                    "220:.text.__atomic_xor_fetch_8:type19": 1,
+                    "222:.text.__atomic_fetch_nand_8:type19": 1,
+                    "224:.text.__atomic_nand_fetch_8:type19": 1,
+                    "226:.text.__atomic_load_8:type19": 1,
+                    "228:.text.__atomic_store_8:type19": 1,
+                    "22:.text.__atomic_or_fetch_1:type19": 1,
+                    "230:.text.__sync_fetch_and_add_8:type19": 1,
+                    "232:.text.__sync_add_and_fetch_8:type19": 1,
+                    "234:.text.__sync_fetch_and_sub_8:type19": 1,
+                    "236:.text.__sync_sub_and_fetch_8:type19": 1,
+                    "238:.text.__sync_fetch_and_and_8:type19": 1,
+                    "240:.text.__sync_and_and_fetch_8:type19": 1,
+                    "242:.text.__sync_fetch_and_or_8:type19": 1,
+                    "244:.text.__sync_or_and_fetch_8:type19": 1,
+                    "246:.text.__sync_fetch_and_xor_8:type19": 1,
+                    "248:.text.__sync_xor_and_fetch_8:type19": 1,
+                    "24:.text.__atomic_fetch_xor_1:type19": 1,
+                    "254:.text.__sync_bool_compare_and_swap_8:type19": 1,
+                    "256:.text.__sync_val_compare_and_swap_8:type19": 1,
+                    "258:.text.__sync_lock_test_and_set_8:type19": 1,
+                    "260:.text.__sync_lock_release_8:type19": 1,
+                    "262:.text.__atomic_load:type19": 1,
+                    "264:.text.__atomic_store:type19": 1,
+                    "266:.text.__atomic_compare_exchange:type19": 1,
+                    "26:.text.__atomic_xor_fetch_1:type19": 1,
+                    "28:.text.__atomic_fetch_nand_1:type19": 1,
+                    "30:.text.__atomic_nand_fetch_1:type19": 1,
+                    "32:.text.__atomic_load_1:type19": 1,
+                    "34:.text.__atomic_store_1:type19": 1,
+                    "4:.text.__atomic_exchange_1:type19": 1,
+                    "60:.text.__sync_bool_compare_and_swap_1:type19": 1,
+                    "62:.text.__sync_val_compare_and_swap_1:type19": 1,
+                    "64:.text.__sync_lock_test_and_set_1:type19": 1,
+                    "66:.text.__sync_lock_release_1:type19": 1,
+                    "68:.text.__atomic_exchange_2:type19": 1,
+                    "6:.text.__atomic_compare_exchange_1:type19": 1,
+                    "70:.text.__atomic_compare_exchange_2:type19": 1,
+                    "72:.text.__atomic_fetch_add_2:type19": 1,
+                    "74:.text.__atomic_add_fetch_2:type19": 1,
+                    "76:.text.__atomic_fetch_sub_2:type19": 1,
+                    "78:.text.__atomic_sub_fetch_2:type19": 1,
+                    "80:.text.__atomic_fetch_and_2:type19": 1,
+                    "82:.text.__atomic_and_fetch_2:type19": 1,
+                    "84:.text.__atomic_fetch_or_2:type19": 1,
+                    "86:.text.__atomic_or_fetch_2:type19": 1,
+                    "88:.text.__atomic_fetch_xor_2:type19": 1,
+                    "8:.text.__atomic_fetch_add_1:type19": 1,
+                    "90:.text.__atomic_xor_fetch_2:type19": 1,
+                    "92:.text.__atomic_fetch_nand_2:type19": 1,
+                    "94:.text.__atomic_nand_fetch_2:type19": 1,
+                    "96:.text.__atomic_load_2:type19": 1,
+                    "98:.text.__atomic_store_2:type19": 1
+                  }
+                },
+                "nonalloc": {}
+              }
+            }
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 120,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 131580,
+              "sha256": "ea074c832c61054f304c1e838cca4f0a373122d0439971ad9a4900496f9eb95f"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_8"
+            ],
+            "undefined": [
+              "vPortClearInterruptMaskFromISR",
+              "xPortSetInterruptMaskFromISR"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              }
+            ],
+            "map_sha256": "56f80feb8c26f2f0de5d998e46e8004d632f3e21c94b9a86a1ebb0a62c236db3",
+            "relocation_inventory": {
+              "undefined": [
+                "vPortClearInterruptMaskFromISR",
+                "xPortSetInterruptMaskFromISR"
+              ],
+              "alloc_referenced": [
+                "vPortClearInterruptMaskFromISR",
+                "xPortSetInterruptMaskFromISR"
+              ],
+              "nonalloc_only": [],
+              "no_nonmarker_reference": [],
+              "counts": {
+                "raw": 1970,
+                "alloc": 6,
+                "relax": 3,
+                "nonalloc": 1964
+              },
+              "references": {
+                "alloc": {
+                  "vPortClearInterruptMaskFromISR": {
+                    "3:.text.__atomic_fetch_add_8:type19": 1
+                  },
+                  "xPortSetInterruptMaskFromISR": {
+                    "3:.text.__atomic_fetch_add_8:type19": 1
+                  }
+                },
+                "nonalloc": {}
+              }
+            }
+          }
+        }
+      },
+      {
+        "mask": 6,
+        "features": [
+          2,
+          4
+        ],
+        "input": {
+          "text": 72,
+          "data": 0,
+          "bss": 0,
+          "file_bytes": 6364,
+          "sha256": "44033ed8151d7ddc54b2dfafade1c996e43f92b70a49e2f6f243d345f284c7e1"
+        },
+        "input_undefined": [
+          "__atomic_fetch_add_4",
+          "__atomic_fetch_add_8"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 6768,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 343244,
+              "sha256": "c3bd83518589bab4b0b307eb52f8f583c884dbcbdc08ee2a3f6f38d1fc9bb19c"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8"
+            ],
+            "undefined": [
+              "vPortClearInterruptMaskFromISR",
+              "xPortSetInterruptMaskFromISR"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              }
+            ],
+            "map_sha256": "2ab36a9085dca86b0d861282e2aa61127368dff1446132730abf62c1288bb130",
+            "relocation_inventory": {
+              "undefined": [
+                "vPortClearInterruptMaskFromISR",
+                "xPortSetInterruptMaskFromISR"
+              ],
+              "alloc_referenced": [
+                "vPortClearInterruptMaskFromISR",
+                "xPortSetInterruptMaskFromISR"
+              ],
+              "nonalloc_only": [],
+              "no_nonmarker_reference": [],
+              "counts": {
+                "raw": 10411,
+                "alloc": 511,
+                "relax": 233,
+                "nonalloc": 9900
+              },
+              "references": {
+                "alloc": {
+                  "vPortClearInterruptMaskFromISR": {
+                    "10:.text.__atomic_add_fetch_1:type19": 1,
+                    "124:.text.__sync_bool_compare_and_swap_2:type19": 1,
+                    "126:.text.__sync_val_compare_and_swap_2:type19": 1,
+                    "128:.text.__sync_lock_test_and_set_2:type19": 1,
+                    "12:.text.__atomic_fetch_sub_1:type19": 1,
+                    "130:.text.__sync_lock_release_2:type19": 1,
+                    "132:.text.__atomic_exchange_4:type19": 1,
+                    "134:.text.__atomic_compare_exchange_4:type19": 1,
+                    "136:.text.__atomic_fetch_add_4:type19": 1,
+                    "138:.text.__atomic_add_fetch_4:type19": 1,
+                    "140:.text.__atomic_fetch_sub_4:type19": 1,
+                    "142:.text.__atomic_sub_fetch_4:type19": 1,
+                    "144:.text.__atomic_fetch_and_4:type19": 1,
+                    "146:.text.__atomic_and_fetch_4:type19": 1,
+                    "148:.text.__atomic_fetch_or_4:type19": 1,
+                    "14:.text.__atomic_sub_fetch_1:type19": 1,
+                    "150:.text.__atomic_or_fetch_4:type19": 1,
+                    "152:.text.__atomic_fetch_xor_4:type19": 1,
+                    "154:.text.__atomic_xor_fetch_4:type19": 1,
+                    "156:.text.__atomic_fetch_nand_4:type19": 1,
+                    "158:.text.__atomic_nand_fetch_4:type19": 1,
+                    "160:.text.__atomic_load_4:type19": 1,
+                    "162:.text.__atomic_store_4:type19": 1,
+                    "16:.text.__atomic_fetch_and_1:type19": 1,
+                    "188:.text.__sync_bool_compare_and_swap_4:type19": 1,
+                    "18:.text.__atomic_and_fetch_1:type19": 1,
+                    "190:.text.__sync_val_compare_and_swap_4:type19": 1,
+                    "192:.text.__sync_lock_test_and_set_4:type19": 1,
+                    "194:.text.__sync_lock_release_4:type19": 1,
+                    "196:.text.__atomic_test_and_set:type19": 1,
+                    "198:.text.__atomic_exchange_8:type19": 1,
+                    "200:.text.__atomic_compare_exchange_8:type19": 1,
+                    "202:.text.__atomic_fetch_add_8:type19": 1,
+                    "204:.text.__atomic_add_fetch_8:type19": 1,
+                    "206:.text.__atomic_fetch_sub_8:type19": 1,
+                    "208:.text.__atomic_sub_fetch_8:type19": 1,
+                    "20:.text.__atomic_fetch_or_1:type19": 1,
+                    "210:.text.__atomic_fetch_and_8:type19": 1,
+                    "212:.text.__atomic_and_fetch_8:type19": 1,
+                    "214:.text.__atomic_fetch_or_8:type19": 1,
+                    "216:.text.__atomic_or_fetch_8:type19": 1,
+                    "218:.text.__atomic_fetch_xor_8:type19": 1,
+                    "220:.text.__atomic_xor_fetch_8:type19": 1,
+                    "222:.text.__atomic_fetch_nand_8:type19": 1,
+                    "224:.text.__atomic_nand_fetch_8:type19": 1,
+                    "226:.text.__atomic_load_8:type19": 1,
+                    "228:.text.__atomic_store_8:type19": 1,
+                    "22:.text.__atomic_or_fetch_1:type19": 1,
+                    "230:.text.__sync_fetch_and_add_8:type19": 1,
+                    "232:.text.__sync_add_and_fetch_8:type19": 1,
+                    "234:.text.__sync_fetch_and_sub_8:type19": 1,
+                    "236:.text.__sync_sub_and_fetch_8:type19": 1,
+                    "238:.text.__sync_fetch_and_and_8:type19": 1,
+                    "240:.text.__sync_and_and_fetch_8:type19": 1,
+                    "242:.text.__sync_fetch_and_or_8:type19": 1,
+                    "244:.text.__sync_or_and_fetch_8:type19": 1,
+                    "246:.text.__sync_fetch_and_xor_8:type19": 1,
+                    "248:.text.__sync_xor_and_fetch_8:type19": 1,
+                    "24:.text.__atomic_fetch_xor_1:type19": 1,
+                    "254:.text.__sync_bool_compare_and_swap_8:type19": 1,
+                    "256:.text.__sync_val_compare_and_swap_8:type19": 1,
+                    "258:.text.__sync_lock_test_and_set_8:type19": 1,
+                    "260:.text.__sync_lock_release_8:type19": 1,
+                    "262:.text.__atomic_load:type19": 1,
+                    "264:.text.__atomic_store:type19": 1,
+                    "266:.text.__atomic_compare_exchange:type19": 1,
+                    "26:.text.__atomic_xor_fetch_1:type19": 1,
+                    "28:.text.__atomic_fetch_nand_1:type19": 1,
+                    "30:.text.__atomic_nand_fetch_1:type19": 1,
+                    "32:.text.__atomic_load_1:type19": 1,
+                    "34:.text.__atomic_store_1:type19": 1,
+                    "4:.text.__atomic_exchange_1:type19": 1,
+                    "60:.text.__sync_bool_compare_and_swap_1:type19": 1,
+                    "62:.text.__sync_val_compare_and_swap_1:type19": 1,
+                    "64:.text.__sync_lock_test_and_set_1:type19": 1,
+                    "66:.text.__sync_lock_release_1:type19": 1,
+                    "68:.text.__atomic_exchange_2:type19": 1,
+                    "6:.text.__atomic_compare_exchange_1:type19": 1,
+                    "70:.text.__atomic_compare_exchange_2:type19": 1,
+                    "72:.text.__atomic_fetch_add_2:type19": 1,
+                    "74:.text.__atomic_add_fetch_2:type19": 1,
+                    "76:.text.__atomic_fetch_sub_2:type19": 1,
+                    "78:.text.__atomic_sub_fetch_2:type19": 1,
+                    "80:.text.__atomic_fetch_and_2:type19": 1,
+                    "82:.text.__atomic_and_fetch_2:type19": 1,
+                    "84:.text.__atomic_fetch_or_2:type19": 1,
+                    "86:.text.__atomic_or_fetch_2:type19": 1,
+                    "88:.text.__atomic_fetch_xor_2:type19": 1,
+                    "8:.text.__atomic_fetch_add_1:type19": 1,
+                    "90:.text.__atomic_xor_fetch_2:type19": 1,
+                    "92:.text.__atomic_fetch_nand_2:type19": 1,
+                    "94:.text.__atomic_nand_fetch_2:type19": 1,
+                    "96:.text.__atomic_load_2:type19": 1,
+                    "98:.text.__atomic_store_2:type19": 1
+                  },
+                  "xPortSetInterruptMaskFromISR": {
+                    "10:.text.__atomic_add_fetch_1:type19": 1,
+                    "124:.text.__sync_bool_compare_and_swap_2:type19": 1,
+                    "126:.text.__sync_val_compare_and_swap_2:type19": 1,
+                    "128:.text.__sync_lock_test_and_set_2:type19": 1,
+                    "12:.text.__atomic_fetch_sub_1:type19": 1,
+                    "130:.text.__sync_lock_release_2:type19": 1,
+                    "132:.text.__atomic_exchange_4:type19": 1,
+                    "134:.text.__atomic_compare_exchange_4:type19": 1,
+                    "136:.text.__atomic_fetch_add_4:type19": 1,
+                    "138:.text.__atomic_add_fetch_4:type19": 1,
+                    "140:.text.__atomic_fetch_sub_4:type19": 1,
+                    "142:.text.__atomic_sub_fetch_4:type19": 1,
+                    "144:.text.__atomic_fetch_and_4:type19": 1,
+                    "146:.text.__atomic_and_fetch_4:type19": 1,
+                    "148:.text.__atomic_fetch_or_4:type19": 1,
+                    "14:.text.__atomic_sub_fetch_1:type19": 1,
+                    "150:.text.__atomic_or_fetch_4:type19": 1,
+                    "152:.text.__atomic_fetch_xor_4:type19": 1,
+                    "154:.text.__atomic_xor_fetch_4:type19": 1,
+                    "156:.text.__atomic_fetch_nand_4:type19": 1,
+                    "158:.text.__atomic_nand_fetch_4:type19": 1,
+                    "160:.text.__atomic_load_4:type19": 1,
+                    "162:.text.__atomic_store_4:type19": 1,
+                    "16:.text.__atomic_fetch_and_1:type19": 1,
+                    "188:.text.__sync_bool_compare_and_swap_4:type19": 1,
+                    "18:.text.__atomic_and_fetch_1:type19": 1,
+                    "190:.text.__sync_val_compare_and_swap_4:type19": 1,
+                    "192:.text.__sync_lock_test_and_set_4:type19": 1,
+                    "194:.text.__sync_lock_release_4:type19": 1,
+                    "196:.text.__atomic_test_and_set:type19": 1,
+                    "198:.text.__atomic_exchange_8:type19": 1,
+                    "200:.text.__atomic_compare_exchange_8:type19": 1,
+                    "202:.text.__atomic_fetch_add_8:type19": 1,
+                    "204:.text.__atomic_add_fetch_8:type19": 1,
+                    "206:.text.__atomic_fetch_sub_8:type19": 1,
+                    "208:.text.__atomic_sub_fetch_8:type19": 1,
+                    "20:.text.__atomic_fetch_or_1:type19": 1,
+                    "210:.text.__atomic_fetch_and_8:type19": 1,
+                    "212:.text.__atomic_and_fetch_8:type19": 1,
+                    "214:.text.__atomic_fetch_or_8:type19": 1,
+                    "216:.text.__atomic_or_fetch_8:type19": 1,
+                    "218:.text.__atomic_fetch_xor_8:type19": 1,
+                    "220:.text.__atomic_xor_fetch_8:type19": 1,
+                    "222:.text.__atomic_fetch_nand_8:type19": 1,
+                    "224:.text.__atomic_nand_fetch_8:type19": 1,
+                    "226:.text.__atomic_load_8:type19": 1,
+                    "228:.text.__atomic_store_8:type19": 1,
+                    "22:.text.__atomic_or_fetch_1:type19": 1,
+                    "230:.text.__sync_fetch_and_add_8:type19": 1,
+                    "232:.text.__sync_add_and_fetch_8:type19": 1,
+                    "234:.text.__sync_fetch_and_sub_8:type19": 1,
+                    "236:.text.__sync_sub_and_fetch_8:type19": 1,
+                    "238:.text.__sync_fetch_and_and_8:type19": 1,
+                    "240:.text.__sync_and_and_fetch_8:type19": 1,
+                    "242:.text.__sync_fetch_and_or_8:type19": 1,
+                    "244:.text.__sync_or_and_fetch_8:type19": 1,
+                    "246:.text.__sync_fetch_and_xor_8:type19": 1,
+                    "248:.text.__sync_xor_and_fetch_8:type19": 1,
+                    "24:.text.__atomic_fetch_xor_1:type19": 1,
+                    "254:.text.__sync_bool_compare_and_swap_8:type19": 1,
+                    "256:.text.__sync_val_compare_and_swap_8:type19": 1,
+                    "258:.text.__sync_lock_test_and_set_8:type19": 1,
+                    "260:.text.__sync_lock_release_8:type19": 1,
+                    "262:.text.__atomic_load:type19": 1,
+                    "264:.text.__atomic_store:type19": 1,
+                    "266:.text.__atomic_compare_exchange:type19": 1,
+                    "26:.text.__atomic_xor_fetch_1:type19": 1,
+                    "28:.text.__atomic_fetch_nand_1:type19": 1,
+                    "30:.text.__atomic_nand_fetch_1:type19": 1,
+                    "32:.text.__atomic_load_1:type19": 1,
+                    "34:.text.__atomic_store_1:type19": 1,
+                    "4:.text.__atomic_exchange_1:type19": 1,
+                    "60:.text.__sync_bool_compare_and_swap_1:type19": 1,
+                    "62:.text.__sync_val_compare_and_swap_1:type19": 1,
+                    "64:.text.__sync_lock_test_and_set_1:type19": 1,
+                    "66:.text.__sync_lock_release_1:type19": 1,
+                    "68:.text.__atomic_exchange_2:type19": 1,
+                    "6:.text.__atomic_compare_exchange_1:type19": 1,
+                    "70:.text.__atomic_compare_exchange_2:type19": 1,
+                    "72:.text.__atomic_fetch_add_2:type19": 1,
+                    "74:.text.__atomic_add_fetch_2:type19": 1,
+                    "76:.text.__atomic_fetch_sub_2:type19": 1,
+                    "78:.text.__atomic_sub_fetch_2:type19": 1,
+                    "80:.text.__atomic_fetch_and_2:type19": 1,
+                    "82:.text.__atomic_and_fetch_2:type19": 1,
+                    "84:.text.__atomic_fetch_or_2:type19": 1,
+                    "86:.text.__atomic_or_fetch_2:type19": 1,
+                    "88:.text.__atomic_fetch_xor_2:type19": 1,
+                    "8:.text.__atomic_fetch_add_1:type19": 1,
+                    "90:.text.__atomic_xor_fetch_2:type19": 1,
+                    "92:.text.__atomic_fetch_nand_2:type19": 1,
+                    "94:.text.__atomic_nand_fetch_2:type19": 1,
+                    "96:.text.__atomic_load_2:type19": 1,
+                    "98:.text.__atomic_store_2:type19": 1
+                  }
+                },
+                "nonalloc": {}
+              }
+            }
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 200,
+              "data": 0,
+              "bss": 0,
+              "file_bytes": 134052,
+              "sha256": "191344689e11f3836cb23aab67174445894b3d8a8202cf462088bd5485c3519b"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8"
+            ],
+            "undefined": [
+              "vPortClearInterruptMaskFromISR",
+              "xPortSetInterruptMaskFromISR"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              }
+            ],
+            "map_sha256": "fa8a9ed1267d4dec738b72878152f68885f63e308f24bd914ae438235facfbc9",
+            "relocation_inventory": {
+              "undefined": [
+                "vPortClearInterruptMaskFromISR",
+                "xPortSetInterruptMaskFromISR"
+              ],
+              "alloc_referenced": [
+                "vPortClearInterruptMaskFromISR",
+                "xPortSetInterruptMaskFromISR"
+              ],
+              "nonalloc_only": [],
+              "no_nonmarker_reference": [],
+              "counts": {
+                "raw": 2068,
+                "alloc": 12,
+                "relax": 6,
+                "nonalloc": 2056
+              },
+              "references": {
+                "alloc": {
+                  "vPortClearInterruptMaskFromISR": {
+                    "3:.text.__atomic_fetch_add_4:type19": 1,
+                    "5:.text.__atomic_fetch_add_8:type19": 1
+                  },
+                  "xPortSetInterruptMaskFromISR": {
+                    "3:.text.__atomic_fetch_add_4:type19": 1,
+                    "5:.text.__atomic_fetch_add_8:type19": 1
+                  }
+                },
+                "nonalloc": {}
+              }
+            }
+          }
+        }
+      },
+      {
+        "mask": 8,
+        "features": [
+          8
+        ],
+        "input": {
+          "text": 82,
+          "data": 0,
+          "bss": 12,
+          "file_bytes": 6892,
+          "sha256": "ed0ccb20fe5f81eb6551912e0933a787f93619b42b6f082e191773bad5262c93"
+        },
+        "input_undefined": [
+          "__cxa_guard_acquire",
+          "__cxa_guard_release",
+          "seed"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 2497,
+              "data": 0,
+              "bss": 32,
+              "file_bytes": 108096,
+              "sha256": "b091294c17534ad5e521c601fc559226fbf3287c188d8acb1e24f9460f8f7945"
+            },
+            "retained_helpers": [
+              "__cxa_guard_acquire",
+              "__cxa_guard_release"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "b0a4ab13a596227d450ab2ac1783afbe851fec9a151891e884518412c7116bd2",
+            "relocation_inventory": {
+              "undefined": [
+                "esp_system_abort",
+                "seed",
+                "spi_flash_cache_enabled",
+                "vPortEnterCritical",
+                "vPortExitCritical",
+                "xQueueCreateCountingSemaphore",
+                "xQueueCreateMutex",
+                "xQueueGenericSend",
+                "xQueueSemaphoreTake",
+                "xTaskGetSchedulerState"
+              ],
+              "alloc_referenced": [
+                "esp_system_abort",
+                "seed",
+                "spi_flash_cache_enabled",
+                "vPortEnterCritical",
+                "vPortExitCritical",
+                "xQueueCreateCountingSemaphore",
+                "xQueueCreateMutex",
+                "xQueueGenericSend",
+                "xQueueSemaphoreTake",
+                "xTaskGetSchedulerState"
+              ],
+              "nonalloc_only": [],
+              "no_nonmarker_reference": [],
+              "counts": {
+                "raw": 2984,
+                "alloc": 391,
+                "relax": 158,
+                "nonalloc": 2593
+              },
+              "references": {
+                "alloc": {
+                  "esp_system_abort": {
+                    "13:.text.unlikely.abort:type19": 1,
+                    "15:.text.__assert_func:type19": 1
+                  },
+                  "seed": {
+                    "2:.text.research_root:type19": 1
+                  },
+                  "spi_flash_cache_enabled": {
+                    "15:.text.__assert_func:type19": 1
+                  },
+                  "vPortEnterCritical": {
+                    "6:.text.__cxa_guard_acquire:type19": 1
+                  },
+                  "vPortExitCritical": {
+                    "6:.text.__cxa_guard_acquire:type19": 1
+                  },
+                  "xQueueCreateCountingSemaphore": {
+                    "6:.text.__cxa_guard_acquire:type19": 1
+                  },
+                  "xQueueCreateMutex": {
+                    "6:.text.__cxa_guard_acquire:type19": 1
+                  },
+                  "xQueueGenericSend": {
+                    "10:.text.__cxa_guard_abort:type19": 1,
+                    "4:.text._ZL20signal_waiting_tasksv:type19": 1,
+                    "6:.text.__cxa_guard_acquire:type19": 2,
+                    "8:.text.__cxa_guard_release:type19": 1
+                  },
+                  "xQueueSemaphoreTake": {
+                    "10:.text.__cxa_guard_abort:type19": 1,
+                    "6:.text.__cxa_guard_acquire:type19": 3,
+                    "8:.text.__cxa_guard_release:type19": 1
+                  },
+                  "xTaskGetSchedulerState": {
+                    "10:.text.__cxa_guard_abort:type19": 1,
+                    "6:.text.__cxa_guard_acquire:type19": 1,
+                    "8:.text.__cxa_guard_release:type19": 1
+                  }
+                },
+                "nonalloc": {}
+              }
+            }
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 2086,
+              "data": 0,
+              "bss": 28,
+              "file_bytes": 100360,
+              "sha256": "7249d8cdfc25be46fcf6eb8efd698c9f0de598f285623e763a6980f364e5fb02"
+            },
+            "retained_helpers": [
+              "__cxa_guard_acquire",
+              "__cxa_guard_release"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "a0fcb06d62a2bf836fb0da09314e1429893351a7a519a66350e4510453378885",
+            "relocation_inventory": {
+              "undefined": [
+                "esp_system_abort",
+                "seed",
+                "spi_flash_cache_enabled",
+                "vPortEnterCritical",
+                "vPortExitCritical",
+                "xQueueCreateCountingSemaphore",
+                "xQueueCreateMutex",
+                "xQueueGenericSend",
+                "xQueueSemaphoreTake",
+                "xTaskGetSchedulerState"
+              ],
+              "alloc_referenced": [
+                "esp_system_abort",
+                "seed",
+                "spi_flash_cache_enabled",
+                "vPortEnterCritical",
+                "vPortExitCritical",
+                "xQueueCreateCountingSemaphore",
+                "xQueueCreateMutex",
+                "xQueueGenericSend",
+                "xQueueSemaphoreTake",
+                "xTaskGetSchedulerState"
+              ],
+              "nonalloc_only": [],
+              "no_nonmarker_reference": [],
+              "counts": {
+                "raw": 2666,
+                "alloc": 324,
+                "relax": 129,
+                "nonalloc": 2342
+              },
+              "references": {
+                "alloc": {
+                  "esp_system_abort": {
+                    "11:.text.__assert_func:type19": 1,
+                    "9:.text.unlikely.abort:type19": 1
+                  },
+                  "seed": {
+                    "1:.text.research_root:type19": 1
+                  },
+                  "spi_flash_cache_enabled": {
+                    "11:.text.__assert_func:type19": 1
+                  },
+                  "vPortEnterCritical": {
+                    "5:.text.__cxa_guard_acquire:type19": 1
+                  },
+                  "vPortExitCritical": {
+                    "5:.text.__cxa_guard_acquire:type19": 1
+                  },
+                  "xQueueCreateCountingSemaphore": {
+                    "5:.text.__cxa_guard_acquire:type19": 1
+                  },
+                  "xQueueCreateMutex": {
+                    "5:.text.__cxa_guard_acquire:type19": 1
+                  },
+                  "xQueueGenericSend": {
+                    "3:.text._ZL20signal_waiting_tasksv:type19": 1,
+                    "5:.text.__cxa_guard_acquire:type19": 2,
+                    "7:.text.__cxa_guard_release:type19": 1
+                  },
+                  "xQueueSemaphoreTake": {
+                    "5:.text.__cxa_guard_acquire:type19": 3,
+                    "7:.text.__cxa_guard_release:type19": 1
+                  },
+                  "xTaskGetSchedulerState": {
+                    "5:.text.__cxa_guard_acquire:type19": 1,
+                    "7:.text.__cxa_guard_release:type19": 1
+                  }
+                },
+                "nonalloc": {}
+              }
+            }
+          }
+        }
+      },
+      {
+        "mask": 15,
+        "features": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "input": {
+          "text": 196,
+          "data": 0,
+          "bss": 12,
+          "file_bytes": 8800,
+          "sha256": "3d6aa4c8eb218b7e12ed2a0c7a82a46841725cb15b4fac55ebfaf2dbb1372ee2"
+        },
+        "input_undefined": [
+          "__atomic_fetch_add_4",
+          "__atomic_fetch_add_8",
+          "__cxa_guard_acquire",
+          "__cxa_guard_release",
+          "__udivdi3",
+          "seed"
+        ],
+        "links": {
+          "extract": {
+            "metrics": {
+              "text": 10169,
+              "data": 0,
+              "bss": 32,
+              "file_bytes": 483744,
+              "sha256": "6caf253f0c958bdd368becaace5f1c2c4c4053f159a2f0c78ed39cda987a1cae"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8",
+              "__cxa_guard_acquire",
+              "__cxa_guard_release",
+              "__udivdi3"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortClearInterruptMaskFromISR",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xPortSetInterruptMaskFromISR",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "6533a5096e009dc7993631816ff0d085eaa6a4e6d8a99a3887b6d390c3adca97",
+            "relocation_inventory": {
+              "undefined": [
+                "esp_system_abort",
+                "seed",
+                "spi_flash_cache_enabled",
+                "vPortClearInterruptMaskFromISR",
+                "vPortEnterCritical",
+                "vPortExitCritical",
+                "xPortSetInterruptMaskFromISR",
+                "xQueueCreateCountingSemaphore",
+                "xQueueCreateMutex",
+                "xQueueGenericSend",
+                "xQueueSemaphoreTake",
+                "xTaskGetSchedulerState"
+              ],
+              "alloc_referenced": [
+                "esp_system_abort",
+                "seed",
+                "spi_flash_cache_enabled",
+                "vPortClearInterruptMaskFromISR",
+                "vPortEnterCritical",
+                "vPortExitCritical",
+                "xPortSetInterruptMaskFromISR",
+                "xQueueCreateCountingSemaphore",
+                "xQueueCreateMutex",
+                "xQueueGenericSend",
+                "xQueueSemaphoreTake",
+                "xTaskGetSchedulerState"
+              ],
+              "nonalloc_only": [],
+              "no_nonmarker_reference": [],
+              "counts": {
+                "raw": 15128,
+                "alloc": 955,
+                "relax": 396,
+                "nonalloc": 14173
+              },
+              "references": {
+                "alloc": {
+                  "esp_system_abort": {
+                    "14:.text.unlikely.abort:type19": 1,
+                    "16:.text.__assert_func:type19": 1
+                  },
+                  "seed": {
+                    "3:.text.research_root:type19": 1
+                  },
+                  "spi_flash_cache_enabled": {
+                    "16:.text.__assert_func:type19": 1
+                  },
+                  "vPortClearInterruptMaskFromISR": {
+                    "101:.text.__atomic_fetch_or_2:type19": 1,
+                    "103:.text.__atomic_or_fetch_2:type19": 1,
+                    "105:.text.__atomic_fetch_xor_2:type19": 1,
+                    "107:.text.__atomic_xor_fetch_2:type19": 1,
+                    "109:.text.__atomic_fetch_nand_2:type19": 1,
+                    "111:.text.__atomic_nand_fetch_2:type19": 1,
+                    "113:.text.__atomic_load_2:type19": 1,
+                    "115:.text.__atomic_store_2:type19": 1,
+                    "141:.text.__sync_bool_compare_and_swap_2:type19": 1,
+                    "143:.text.__sync_val_compare_and_swap_2:type19": 1,
+                    "145:.text.__sync_lock_test_and_set_2:type19": 1,
+                    "147:.text.__sync_lock_release_2:type19": 1,
+                    "149:.text.__atomic_exchange_4:type19": 1,
+                    "151:.text.__atomic_compare_exchange_4:type19": 1,
+                    "153:.text.__atomic_fetch_add_4:type19": 1,
+                    "155:.text.__atomic_add_fetch_4:type19": 1,
+                    "157:.text.__atomic_fetch_sub_4:type19": 1,
+                    "159:.text.__atomic_sub_fetch_4:type19": 1,
+                    "161:.text.__atomic_fetch_and_4:type19": 1,
+                    "163:.text.__atomic_and_fetch_4:type19": 1,
+                    "165:.text.__atomic_fetch_or_4:type19": 1,
+                    "167:.text.__atomic_or_fetch_4:type19": 1,
+                    "169:.text.__atomic_fetch_xor_4:type19": 1,
+                    "171:.text.__atomic_xor_fetch_4:type19": 1,
+                    "173:.text.__atomic_fetch_nand_4:type19": 1,
+                    "175:.text.__atomic_nand_fetch_4:type19": 1,
+                    "177:.text.__atomic_load_4:type19": 1,
+                    "179:.text.__atomic_store_4:type19": 1,
+                    "205:.text.__sync_bool_compare_and_swap_4:type19": 1,
+                    "207:.text.__sync_val_compare_and_swap_4:type19": 1,
+                    "209:.text.__sync_lock_test_and_set_4:type19": 1,
+                    "211:.text.__sync_lock_release_4:type19": 1,
+                    "213:.text.__atomic_test_and_set:type19": 1,
+                    "215:.text.__atomic_exchange_8:type19": 1,
+                    "217:.text.__atomic_compare_exchange_8:type19": 1,
+                    "219:.text.__atomic_fetch_add_8:type19": 1,
+                    "21:.text.__atomic_exchange_1:type19": 1,
+                    "221:.text.__atomic_add_fetch_8:type19": 1,
+                    "223:.text.__atomic_fetch_sub_8:type19": 1,
+                    "225:.text.__atomic_sub_fetch_8:type19": 1,
+                    "227:.text.__atomic_fetch_and_8:type19": 1,
+                    "229:.text.__atomic_and_fetch_8:type19": 1,
+                    "231:.text.__atomic_fetch_or_8:type19": 1,
+                    "233:.text.__atomic_or_fetch_8:type19": 1,
+                    "235:.text.__atomic_fetch_xor_8:type19": 1,
+                    "237:.text.__atomic_xor_fetch_8:type19": 1,
+                    "239:.text.__atomic_fetch_nand_8:type19": 1,
+                    "23:.text.__atomic_compare_exchange_1:type19": 1,
+                    "241:.text.__atomic_nand_fetch_8:type19": 1,
+                    "243:.text.__atomic_load_8:type19": 1,
+                    "245:.text.__atomic_store_8:type19": 1,
+                    "247:.text.__sync_fetch_and_add_8:type19": 1,
+                    "249:.text.__sync_add_and_fetch_8:type19": 1,
+                    "251:.text.__sync_fetch_and_sub_8:type19": 1,
+                    "253:.text.__sync_sub_and_fetch_8:type19": 1,
+                    "255:.text.__sync_fetch_and_and_8:type19": 1,
+                    "257:.text.__sync_and_and_fetch_8:type19": 1,
+                    "259:.text.__sync_fetch_and_or_8:type19": 1,
+                    "25:.text.__atomic_fetch_add_1:type19": 1,
+                    "261:.text.__sync_or_and_fetch_8:type19": 1,
+                    "263:.text.__sync_fetch_and_xor_8:type19": 1,
+                    "265:.text.__sync_xor_and_fetch_8:type19": 1,
+                    "271:.text.__sync_bool_compare_and_swap_8:type19": 1,
+                    "273:.text.__sync_val_compare_and_swap_8:type19": 1,
+                    "275:.text.__sync_lock_test_and_set_8:type19": 1,
+                    "277:.text.__sync_lock_release_8:type19": 1,
+                    "279:.text.__atomic_load:type19": 1,
+                    "27:.text.__atomic_add_fetch_1:type19": 1,
+                    "281:.text.__atomic_store:type19": 1,
+                    "283:.text.__atomic_compare_exchange:type19": 1,
+                    "29:.text.__atomic_fetch_sub_1:type19": 1,
+                    "31:.text.__atomic_sub_fetch_1:type19": 1,
+                    "33:.text.__atomic_fetch_and_1:type19": 1,
+                    "35:.text.__atomic_and_fetch_1:type19": 1,
+                    "37:.text.__atomic_fetch_or_1:type19": 1,
+                    "39:.text.__atomic_or_fetch_1:type19": 1,
+                    "41:.text.__atomic_fetch_xor_1:type19": 1,
+                    "43:.text.__atomic_xor_fetch_1:type19": 1,
+                    "45:.text.__atomic_fetch_nand_1:type19": 1,
+                    "47:.text.__atomic_nand_fetch_1:type19": 1,
+                    "49:.text.__atomic_load_1:type19": 1,
+                    "51:.text.__atomic_store_1:type19": 1,
+                    "77:.text.__sync_bool_compare_and_swap_1:type19": 1,
+                    "79:.text.__sync_val_compare_and_swap_1:type19": 1,
+                    "81:.text.__sync_lock_test_and_set_1:type19": 1,
+                    "83:.text.__sync_lock_release_1:type19": 1,
+                    "85:.text.__atomic_exchange_2:type19": 1,
+                    "87:.text.__atomic_compare_exchange_2:type19": 1,
+                    "89:.text.__atomic_fetch_add_2:type19": 1,
+                    "91:.text.__atomic_add_fetch_2:type19": 1,
+                    "93:.text.__atomic_fetch_sub_2:type19": 1,
+                    "95:.text.__atomic_sub_fetch_2:type19": 1,
+                    "97:.text.__atomic_fetch_and_2:type19": 1,
+                    "99:.text.__atomic_and_fetch_2:type19": 1
+                  },
+                  "vPortEnterCritical": {
+                    "7:.text.__cxa_guard_acquire:type19": 1
+                  },
+                  "vPortExitCritical": {
+                    "7:.text.__cxa_guard_acquire:type19": 1
+                  },
+                  "xPortSetInterruptMaskFromISR": {
+                    "101:.text.__atomic_fetch_or_2:type19": 1,
+                    "103:.text.__atomic_or_fetch_2:type19": 1,
+                    "105:.text.__atomic_fetch_xor_2:type19": 1,
+                    "107:.text.__atomic_xor_fetch_2:type19": 1,
+                    "109:.text.__atomic_fetch_nand_2:type19": 1,
+                    "111:.text.__atomic_nand_fetch_2:type19": 1,
+                    "113:.text.__atomic_load_2:type19": 1,
+                    "115:.text.__atomic_store_2:type19": 1,
+                    "141:.text.__sync_bool_compare_and_swap_2:type19": 1,
+                    "143:.text.__sync_val_compare_and_swap_2:type19": 1,
+                    "145:.text.__sync_lock_test_and_set_2:type19": 1,
+                    "147:.text.__sync_lock_release_2:type19": 1,
+                    "149:.text.__atomic_exchange_4:type19": 1,
+                    "151:.text.__atomic_compare_exchange_4:type19": 1,
+                    "153:.text.__atomic_fetch_add_4:type19": 1,
+                    "155:.text.__atomic_add_fetch_4:type19": 1,
+                    "157:.text.__atomic_fetch_sub_4:type19": 1,
+                    "159:.text.__atomic_sub_fetch_4:type19": 1,
+                    "161:.text.__atomic_fetch_and_4:type19": 1,
+                    "163:.text.__atomic_and_fetch_4:type19": 1,
+                    "165:.text.__atomic_fetch_or_4:type19": 1,
+                    "167:.text.__atomic_or_fetch_4:type19": 1,
+                    "169:.text.__atomic_fetch_xor_4:type19": 1,
+                    "171:.text.__atomic_xor_fetch_4:type19": 1,
+                    "173:.text.__atomic_fetch_nand_4:type19": 1,
+                    "175:.text.__atomic_nand_fetch_4:type19": 1,
+                    "177:.text.__atomic_load_4:type19": 1,
+                    "179:.text.__atomic_store_4:type19": 1,
+                    "205:.text.__sync_bool_compare_and_swap_4:type19": 1,
+                    "207:.text.__sync_val_compare_and_swap_4:type19": 1,
+                    "209:.text.__sync_lock_test_and_set_4:type19": 1,
+                    "211:.text.__sync_lock_release_4:type19": 1,
+                    "213:.text.__atomic_test_and_set:type19": 1,
+                    "215:.text.__atomic_exchange_8:type19": 1,
+                    "217:.text.__atomic_compare_exchange_8:type19": 1,
+                    "219:.text.__atomic_fetch_add_8:type19": 1,
+                    "21:.text.__atomic_exchange_1:type19": 1,
+                    "221:.text.__atomic_add_fetch_8:type19": 1,
+                    "223:.text.__atomic_fetch_sub_8:type19": 1,
+                    "225:.text.__atomic_sub_fetch_8:type19": 1,
+                    "227:.text.__atomic_fetch_and_8:type19": 1,
+                    "229:.text.__atomic_and_fetch_8:type19": 1,
+                    "231:.text.__atomic_fetch_or_8:type19": 1,
+                    "233:.text.__atomic_or_fetch_8:type19": 1,
+                    "235:.text.__atomic_fetch_xor_8:type19": 1,
+                    "237:.text.__atomic_xor_fetch_8:type19": 1,
+                    "239:.text.__atomic_fetch_nand_8:type19": 1,
+                    "23:.text.__atomic_compare_exchange_1:type19": 1,
+                    "241:.text.__atomic_nand_fetch_8:type19": 1,
+                    "243:.text.__atomic_load_8:type19": 1,
+                    "245:.text.__atomic_store_8:type19": 1,
+                    "247:.text.__sync_fetch_and_add_8:type19": 1,
+                    "249:.text.__sync_add_and_fetch_8:type19": 1,
+                    "251:.text.__sync_fetch_and_sub_8:type19": 1,
+                    "253:.text.__sync_sub_and_fetch_8:type19": 1,
+                    "255:.text.__sync_fetch_and_and_8:type19": 1,
+                    "257:.text.__sync_and_and_fetch_8:type19": 1,
+                    "259:.text.__sync_fetch_and_or_8:type19": 1,
+                    "25:.text.__atomic_fetch_add_1:type19": 1,
+                    "261:.text.__sync_or_and_fetch_8:type19": 1,
+                    "263:.text.__sync_fetch_and_xor_8:type19": 1,
+                    "265:.text.__sync_xor_and_fetch_8:type19": 1,
+                    "271:.text.__sync_bool_compare_and_swap_8:type19": 1,
+                    "273:.text.__sync_val_compare_and_swap_8:type19": 1,
+                    "275:.text.__sync_lock_test_and_set_8:type19": 1,
+                    "277:.text.__sync_lock_release_8:type19": 1,
+                    "279:.text.__atomic_load:type19": 1,
+                    "27:.text.__atomic_add_fetch_1:type19": 1,
+                    "281:.text.__atomic_store:type19": 1,
+                    "283:.text.__atomic_compare_exchange:type19": 1,
+                    "29:.text.__atomic_fetch_sub_1:type19": 1,
+                    "31:.text.__atomic_sub_fetch_1:type19": 1,
+                    "33:.text.__atomic_fetch_and_1:type19": 1,
+                    "35:.text.__atomic_and_fetch_1:type19": 1,
+                    "37:.text.__atomic_fetch_or_1:type19": 1,
+                    "39:.text.__atomic_or_fetch_1:type19": 1,
+                    "41:.text.__atomic_fetch_xor_1:type19": 1,
+                    "43:.text.__atomic_xor_fetch_1:type19": 1,
+                    "45:.text.__atomic_fetch_nand_1:type19": 1,
+                    "47:.text.__atomic_nand_fetch_1:type19": 1,
+                    "49:.text.__atomic_load_1:type19": 1,
+                    "51:.text.__atomic_store_1:type19": 1,
+                    "77:.text.__sync_bool_compare_and_swap_1:type19": 1,
+                    "79:.text.__sync_val_compare_and_swap_1:type19": 1,
+                    "81:.text.__sync_lock_test_and_set_1:type19": 1,
+                    "83:.text.__sync_lock_release_1:type19": 1,
+                    "85:.text.__atomic_exchange_2:type19": 1,
+                    "87:.text.__atomic_compare_exchange_2:type19": 1,
+                    "89:.text.__atomic_fetch_add_2:type19": 1,
+                    "91:.text.__atomic_add_fetch_2:type19": 1,
+                    "93:.text.__atomic_fetch_sub_2:type19": 1,
+                    "95:.text.__atomic_sub_fetch_2:type19": 1,
+                    "97:.text.__atomic_fetch_and_2:type19": 1,
+                    "99:.text.__atomic_and_fetch_2:type19": 1
+                  },
+                  "xQueueCreateCountingSemaphore": {
+                    "7:.text.__cxa_guard_acquire:type19": 1
+                  },
+                  "xQueueCreateMutex": {
+                    "7:.text.__cxa_guard_acquire:type19": 1
+                  },
+                  "xQueueGenericSend": {
+                    "11:.text.__cxa_guard_abort:type19": 1,
+                    "5:.text._ZL20signal_waiting_tasksv:type19": 1,
+                    "7:.text.__cxa_guard_acquire:type19": 2,
+                    "9:.text.__cxa_guard_release:type19": 1
+                  },
+                  "xQueueSemaphoreTake": {
+                    "11:.text.__cxa_guard_abort:type19": 1,
+                    "7:.text.__cxa_guard_acquire:type19": 3,
+                    "9:.text.__cxa_guard_release:type19": 1
+                  },
+                  "xTaskGetSchedulerState": {
+                    "11:.text.__cxa_guard_abort:type19": 1,
+                    "7:.text.__cxa_guard_acquire:type19": 1,
+                    "9:.text.__cxa_guard_release:type19": 1
+                  }
+                },
+                "nonalloc": {}
+              }
+            }
+          },
+          "root_gc": {
+            "metrics": {
+              "text": 3402,
+              "data": 0,
+              "bss": 28,
+              "file_bytes": 281524,
+              "sha256": "0724a05a53b9059d791defca7e76067e47000123419ad1ea17049ee3cca520f8"
+            },
+            "retained_helpers": [
+              "__atomic_fetch_add_4",
+              "__atomic_fetch_add_8",
+              "__cxa_guard_acquire",
+              "__cxa_guard_release",
+              "__udivdi3"
+            ],
+            "undefined": [
+              "esp_system_abort",
+              "seed",
+              "spi_flash_cache_enabled",
+              "vPortClearInterruptMaskFromISR",
+              "vPortEnterCritical",
+              "vPortExitCritical",
+              "xPortSetInterruptMaskFromISR",
+              "xQueueCreateCountingSemaphore",
+              "xQueueCreateMutex",
+              "xQueueGenericSend",
+              "xQueueSemaphoreTake",
+              "xTaskGetSchedulerState"
+            ],
+            "archive_members": [
+              {
+                "archive": "build/esp-idf/cxx/libcxx.a",
+                "member": "cxx_guards.cpp.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "abort.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "assert.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "stdatomic.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcpy.c.obj"
+              },
+              {
+                "archive": "build/esp-idf/esp_libc/libesp_libc.a",
+                "member": "memcmp.c.obj"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_udivdi3.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/rv32imc_zicsr_zifencei/ilp32/no-rtti/libgcc.a",
+                "member": "_clz.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "memset.S.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "strlen.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_itoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_stdlib_utoa.c.o"
+              },
+              {
+                "archive": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+                "member": "libc_string_strcat.c.o"
+              }
+            ],
+            "map_sha256": "87e35e4e2715c5a12899f2441bd578c7b20b872daf4094a9b56354d7f5830a71",
+            "relocation_inventory": {
+              "undefined": [
+                "esp_system_abort",
+                "seed",
+                "spi_flash_cache_enabled",
+                "vPortClearInterruptMaskFromISR",
+                "vPortEnterCritical",
+                "vPortExitCritical",
+                "xPortSetInterruptMaskFromISR",
+                "xQueueCreateCountingSemaphore",
+                "xQueueCreateMutex",
+                "xQueueGenericSend",
+                "xQueueSemaphoreTake",
+                "xTaskGetSchedulerState"
+              ],
+              "alloc_referenced": [
+                "esp_system_abort",
+                "seed",
+                "spi_flash_cache_enabled",
+                "vPortClearInterruptMaskFromISR",
+                "vPortEnterCritical",
+                "vPortExitCritical",
+                "xPortSetInterruptMaskFromISR",
+                "xQueueCreateCountingSemaphore",
+                "xQueueCreateMutex",
+                "xQueueGenericSend",
+                "xQueueSemaphoreTake",
+                "xTaskGetSchedulerState"
+              ],
+              "nonalloc_only": [],
+              "no_nonmarker_reference": [],
+              "counts": {
+                "raw": 6775,
+                "alloc": 402,
+                "relax": 140,
+                "nonalloc": 6373
+              },
+              "references": {
+                "alloc": {
+                  "esp_system_abort": {
+                    "11:.text.unlikely.abort:type19": 1,
+                    "13:.text.__assert_func:type19": 1
+                  },
+                  "seed": {
+                    "3:.text.research_root:type19": 1
+                  },
+                  "spi_flash_cache_enabled": {
+                    "13:.text.__assert_func:type19": 1
+                  },
+                  "vPortClearInterruptMaskFromISR": {
+                    "15:.text.__atomic_fetch_add_4:type19": 1,
+                    "17:.text.__atomic_fetch_add_8:type19": 1
+                  },
+                  "vPortEnterCritical": {
+                    "7:.text.__cxa_guard_acquire:type19": 1
+                  },
+                  "vPortExitCritical": {
+                    "7:.text.__cxa_guard_acquire:type19": 1
+                  },
+                  "xPortSetInterruptMaskFromISR": {
+                    "15:.text.__atomic_fetch_add_4:type19": 1,
+                    "17:.text.__atomic_fetch_add_8:type19": 1
+                  },
+                  "xQueueCreateCountingSemaphore": {
+                    "7:.text.__cxa_guard_acquire:type19": 1
+                  },
+                  "xQueueCreateMutex": {
+                    "7:.text.__cxa_guard_acquire:type19": 1
+                  },
+                  "xQueueGenericSend": {
+                    "5:.text._ZL20signal_waiting_tasksv:type19": 1,
+                    "7:.text.__cxa_guard_acquire:type19": 2,
+                    "9:.text.__cxa_guard_release:type19": 1
+                  },
+                  "xQueueSemaphoreTake": {
+                    "7:.text.__cxa_guard_acquire:type19": 3,
+                    "9:.text.__cxa_guard_release:type19": 1
+                  },
+                  "xTaskGetSchedulerState": {
+                    "7:.text.__cxa_guard_acquire:type19": 1,
+                    "9:.text.__cxa_guard_release:type19": 1
+                  }
+                },
+                "nonalloc": {}
+              }
+            }
+          }
+        }
+      }
+    ],
+    "scope": "ET_REL only; no final SDK link, ROM or physical placement, no execution"
+  },
+  "derived": {
+    "rows": [
+      {
+        "mask": 0,
+        "inputHashMatches": true,
+        "modes": {
+          "extract": {
+            "raw": 51,
+            "alloc": 0,
+            "nonalloc": 51,
+            "relax": 0,
+            "none": 0,
+            "null": 0,
+            "names": 0,
+            "refs": 0,
+            "bySymbol": {},
+            "sameObjectMetricsAndHash": true,
+            "sameMapHash": true
+          },
+          "root_gc": {
+            "raw": 51,
+            "alloc": 0,
+            "nonalloc": 51,
+            "relax": 0,
+            "none": 0,
+            "null": 0,
+            "names": 0,
+            "refs": 0,
+            "bySymbol": {},
+            "sameObjectMetricsAndHash": true,
+            "sameMapHash": true
+          }
+        }
+      },
+      {
+        "mask": 1,
+        "inputHashMatches": true,
+        "modes": {
+          "extract": {
+            "raw": 2194,
+            "alloc": 66,
+            "nonalloc": 2128,
+            "relax": 5,
+            "none": 0,
+            "null": 0,
+            "names": 0,
+            "refs": 0,
+            "bySymbol": {},
+            "sameObjectMetricsAndHash": true,
+            "sameMapHash": true
+          },
+          "root_gc": {
+            "raw": 2193,
+            "alloc": 66,
+            "nonalloc": 2127,
+            "relax": 5,
+            "none": 0,
+            "null": 0,
+            "names": 0,
+            "refs": 0,
+            "bySymbol": {},
+            "sameObjectMetricsAndHash": true,
+            "sameMapHash": true
+          }
+        }
+      },
+      {
+        "mask": 2,
+        "inputHashMatches": true,
+        "modes": {
+          "extract": {
+            "raw": 10392,
+            "alloc": 509,
+            "nonalloc": 9883,
+            "relax": 232,
+            "none": 0,
+            "null": 0,
+            "names": 2,
+            "refs": 188,
+            "bySymbol": {
+              "vPortClearInterruptMaskFromISR": 94,
+              "xPortSetInterruptMaskFromISR": 94
+            },
+            "sameObjectMetricsAndHash": true,
+            "sameMapHash": true
+          },
+          "root_gc": {
+            "raw": 1986,
+            "alloc": 6,
+            "nonalloc": 1980,
+            "relax": 3,
+            "none": 0,
+            "null": 0,
+            "names": 2,
+            "refs": 2,
+            "bySymbol": {
+              "vPortClearInterruptMaskFromISR": 1,
+              "xPortSetInterruptMaskFromISR": 1
+            },
+            "sameObjectMetricsAndHash": true,
+            "sameMapHash": true
+          }
+        }
+      },
+      {
+        "mask": 4,
+        "inputHashMatches": true,
+        "modes": {
+          "extract": {
+            "raw": 10390,
+            "alloc": 509,
+            "nonalloc": 9881,
+            "relax": 232,
+            "none": 0,
+            "null": 0,
+            "names": 2,
+            "refs": 188,
+            "bySymbol": {
+              "vPortClearInterruptMaskFromISR": 94,
+              "xPortSetInterruptMaskFromISR": 94
+            },
+            "sameObjectMetricsAndHash": true,
+            "sameMapHash": true
+          },
+          "root_gc": {
+            "raw": 1970,
+            "alloc": 6,
+            "nonalloc": 1964,
+            "relax": 3,
+            "none": 0,
+            "null": 0,
+            "names": 2,
+            "refs": 2,
+            "bySymbol": {
+              "vPortClearInterruptMaskFromISR": 1,
+              "xPortSetInterruptMaskFromISR": 1
+            },
+            "sameObjectMetricsAndHash": true,
+            "sameMapHash": true
+          }
+        }
+      },
+      {
+        "mask": 6,
+        "inputHashMatches": true,
+        "modes": {
+          "extract": {
+            "raw": 10411,
+            "alloc": 511,
+            "nonalloc": 9900,
+            "relax": 233,
+            "none": 0,
+            "null": 0,
+            "names": 2,
+            "refs": 188,
+            "bySymbol": {
+              "vPortClearInterruptMaskFromISR": 94,
+              "xPortSetInterruptMaskFromISR": 94
+            },
+            "sameObjectMetricsAndHash": true,
+            "sameMapHash": true
+          },
+          "root_gc": {
+            "raw": 2068,
+            "alloc": 12,
+            "nonalloc": 2056,
+            "relax": 6,
+            "none": 0,
+            "null": 0,
+            "names": 2,
+            "refs": 4,
+            "bySymbol": {
+              "vPortClearInterruptMaskFromISR": 2,
+              "xPortSetInterruptMaskFromISR": 2
+            },
+            "sameObjectMetricsAndHash": true,
+            "sameMapHash": true
+          }
+        }
+      },
+      {
+        "mask": 8,
+        "inputHashMatches": true,
+        "modes": {
+          "extract": {
+            "raw": 2984,
+            "alloc": 391,
+            "nonalloc": 2593,
+            "relax": 158,
+            "none": 0,
+            "null": 0,
+            "names": 10,
+            "refs": 21,
+            "bySymbol": {
+              "esp_system_abort": 2,
+              "seed": 1,
+              "spi_flash_cache_enabled": 1,
+              "vPortEnterCritical": 1,
+              "vPortExitCritical": 1,
+              "xQueueCreateCountingSemaphore": 1,
+              "xQueueCreateMutex": 1,
+              "xQueueGenericSend": 5,
+              "xQueueSemaphoreTake": 5,
+              "xTaskGetSchedulerState": 3
+            },
+            "sameObjectMetricsAndHash": true,
+            "sameMapHash": true
+          },
+          "root_gc": {
+            "raw": 2666,
+            "alloc": 324,
+            "nonalloc": 2342,
+            "relax": 129,
+            "none": 0,
+            "null": 0,
+            "names": 10,
+            "refs": 18,
+            "bySymbol": {
+              "esp_system_abort": 2,
+              "seed": 1,
+              "spi_flash_cache_enabled": 1,
+              "vPortEnterCritical": 1,
+              "vPortExitCritical": 1,
+              "xQueueCreateCountingSemaphore": 1,
+              "xQueueCreateMutex": 1,
+              "xQueueGenericSend": 4,
+              "xQueueSemaphoreTake": 4,
+              "xTaskGetSchedulerState": 2
+            },
+            "sameObjectMetricsAndHash": true,
+            "sameMapHash": true
+          }
+        }
+      },
+      {
+        "mask": 15,
+        "inputHashMatches": true,
+        "modes": {
+          "extract": {
+            "raw": 15128,
+            "alloc": 955,
+            "nonalloc": 14173,
+            "relax": 396,
+            "none": 0,
+            "null": 0,
+            "names": 12,
+            "refs": 209,
+            "bySymbol": {
+              "esp_system_abort": 2,
+              "seed": 1,
+              "spi_flash_cache_enabled": 1,
+              "vPortClearInterruptMaskFromISR": 94,
+              "vPortEnterCritical": 1,
+              "vPortExitCritical": 1,
+              "xPortSetInterruptMaskFromISR": 94,
+              "xQueueCreateCountingSemaphore": 1,
+              "xQueueCreateMutex": 1,
+              "xQueueGenericSend": 5,
+              "xQueueSemaphoreTake": 5,
+              "xTaskGetSchedulerState": 3
+            },
+            "sameObjectMetricsAndHash": true,
+            "sameMapHash": true
+          },
+          "root_gc": {
+            "raw": 6775,
+            "alloc": 402,
+            "nonalloc": 6373,
+            "relax": 140,
+            "none": 0,
+            "null": 0,
+            "names": 12,
+            "refs": 22,
+            "bySymbol": {
+              "esp_system_abort": 2,
+              "seed": 1,
+              "spi_flash_cache_enabled": 1,
+              "vPortClearInterruptMaskFromISR": 2,
+              "vPortEnterCritical": 1,
+              "vPortExitCritical": 1,
+              "xPortSetInterruptMaskFromISR": 2,
+              "xQueueCreateCountingSemaphore": 1,
+              "xQueueCreateMutex": 1,
+              "xQueueGenericSend": 4,
+              "xQueueSemaphoreTake": 4,
+              "xTaskGetSchedulerState": 2
+            },
+            "sameObjectMetricsAndHash": true,
+            "sameMapHash": true
+          }
+        }
+      }
+    ],
+    "total": {
+      "raw": 69259,
+      "alloc": 3757,
+      "nonalloc": 65502,
+      "relax": 1542,
+      "refs": 842
+    },
+    "allUndefinedHaveAllocReferences": true,
+    "allFeatureReferenceReduction": 187,
+    "atomic32ReferenceReduction": 186
+  },
+  "limits": [
+    "Log-reported digests compared, not independently downloaded binary hashes",
+    "SHF_ALLOC does not establish final placement or execution reachability",
+    "Relocation records not unique calls or runtime invocation counts",
+    "No final link, physical timing, firmware, OEM decoding or product changes"
+  ]
+}
