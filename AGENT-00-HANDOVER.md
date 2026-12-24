@@ -466,3 +466,11 @@ v5.3.3 PageManager source explicitly documents power loss after new item write b
 ## Stage 120 CI closure
 
 [Run 51587085855](https://github.com/decopa-eng/THERMION/actions/runs/51587085855), job 159443060637, checker commit 8ba4103ace921004dc7bab7ad4b9593ce0540a06 SUCCESS: 24/24 ESP-IDF v5.3.3 NVS source-contract and power-recovery groups. [Receipt](research/agent00-stage120-ci-result.json). These are pinned public-source checks, not physical power-cut tests or proof of the dirty SDK tree.
+
+## Stage 120 CI closure
+
+[Run 51587085855](https://github.com/decopa-eng/THERMION/actions/runs/51587085855), job 159443060637, checker commit 8ba4103ace921004dc7bab7ad4b9593ce0540a06 SUCCESS: 24/24 ESP-IDF v5.3.3 NVS source-contract and power-recovery groups. Receipt: research/agent00-stage120-ci-result.json.
+
+## Stage 121 — Ajan 00
+
+Conditional one-chunk geometry for a hypothetical 2,288-byte NVS BLOB: 72 payload entries plus BLOB_DATA header and BLOB_INDEX = 74 entries; 52 remain in an empty page. Single-page source-call shape: four partition payload writes / 2,368 B plus 8–9 4-byte raw entry-state writes; total 12–13 abstraction calls / 2,400–2,404 B. These values are strictly conditional on the opaque OTA helper passing exact length 2,288 into NVS; mapping remains unresolved. Includes 53 start-slot and 8 fragmentation model checks. CI pending. See research/ota-nvs-2288-entry-budget.md. No physical flash or P0 closure.

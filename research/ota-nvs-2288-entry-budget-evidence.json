@@ -1,0 +1,401 @@
+{
+  "schema": 1,
+  "stage": 121,
+  "agent": "00",
+  "sdk_commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+  "page": {
+    "bytes": 4096,
+    "entry_bytes": 32,
+    "entries": 126,
+    "max_chunk_payload": 4000,
+    "state_entry_bits": 2,
+    "entries_per_state_word": 16
+  },
+  "conditional_input": {
+    "payload_bytes": 2288,
+    "assumption": "only if the OTA helper ultimately calls NVS set_blob with exact length 2288; this mapping is unresolved"
+  },
+  "derived": {
+    "payload_entries_ceil": 72,
+    "payload_capacity_bytes": 2304,
+    "tail_padding_bytes": 16,
+    "bulk_write_bytes": 2272,
+    "tail_write_bytes": 16,
+    "one_chunk_metadata_entries": 2,
+    "total_entries_one_chunk": 74,
+    "free_entries_on_empty_page": 52,
+    "entry_write_calls": 4,
+    "entry_write_payload_bytes": 2368,
+    "entry_state_raw_write_calls_range": [
+      8,
+      9
+    ],
+    "entry_state_raw_bytes_range": [
+      32,
+      36
+    ],
+    "total_partition_api_write_calls_range": [
+      12,
+      13
+    ],
+    "total_partition_api_write_bytes_range": [
+      2400,
+      2404
+    ]
+  },
+  "page_start_cases": [
+    {
+      "start_slot": 0,
+      "last_slot": 73,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 1,
+      "last_slot": 74,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 2,
+      "last_slot": 75,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 3,
+      "last_slot": 76,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 4,
+      "last_slot": 77,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 5,
+      "last_slot": 78,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 6,
+      "last_slot": 79,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 7,
+      "last_slot": 80,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 8,
+      "last_slot": 81,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 9,
+      "last_slot": 82,
+      "bulk_state_words": 6,
+      "state_raw_writes": 9
+    },
+    {
+      "start_slot": 10,
+      "last_slot": 83,
+      "bulk_state_words": 6,
+      "state_raw_writes": 9
+    },
+    {
+      "start_slot": 11,
+      "last_slot": 84,
+      "bulk_state_words": 6,
+      "state_raw_writes": 9
+    },
+    {
+      "start_slot": 12,
+      "last_slot": 85,
+      "bulk_state_words": 6,
+      "state_raw_writes": 9
+    },
+    {
+      "start_slot": 13,
+      "last_slot": 86,
+      "bulk_state_words": 6,
+      "state_raw_writes": 9
+    },
+    {
+      "start_slot": 14,
+      "last_slot": 87,
+      "bulk_state_words": 6,
+      "state_raw_writes": 9
+    },
+    {
+      "start_slot": 15,
+      "last_slot": 88,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 16,
+      "last_slot": 89,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 17,
+      "last_slot": 90,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 18,
+      "last_slot": 91,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 19,
+      "last_slot": 92,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 20,
+      "last_slot": 93,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 21,
+      "last_slot": 94,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 22,
+      "last_slot": 95,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 23,
+      "last_slot": 96,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 24,
+      "last_slot": 97,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 25,
+      "last_slot": 98,
+      "bulk_state_words": 6,
+      "state_raw_writes": 9
+    },
+    {
+      "start_slot": 26,
+      "last_slot": 99,
+      "bulk_state_words": 6,
+      "state_raw_writes": 9
+    },
+    {
+      "start_slot": 27,
+      "last_slot": 100,
+      "bulk_state_words": 6,
+      "state_raw_writes": 9
+    },
+    {
+      "start_slot": 28,
+      "last_slot": 101,
+      "bulk_state_words": 6,
+      "state_raw_writes": 9
+    },
+    {
+      "start_slot": 29,
+      "last_slot": 102,
+      "bulk_state_words": 6,
+      "state_raw_writes": 9
+    },
+    {
+      "start_slot": 30,
+      "last_slot": 103,
+      "bulk_state_words": 6,
+      "state_raw_writes": 9
+    },
+    {
+      "start_slot": 31,
+      "last_slot": 104,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 32,
+      "last_slot": 105,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 33,
+      "last_slot": 106,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 34,
+      "last_slot": 107,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 35,
+      "last_slot": 108,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 36,
+      "last_slot": 109,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 37,
+      "last_slot": 110,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 38,
+      "last_slot": 111,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 39,
+      "last_slot": 112,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 40,
+      "last_slot": 113,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 41,
+      "last_slot": 114,
+      "bulk_state_words": 6,
+      "state_raw_writes": 9
+    },
+    {
+      "start_slot": 42,
+      "last_slot": 115,
+      "bulk_state_words": 6,
+      "state_raw_writes": 9
+    },
+    {
+      "start_slot": 43,
+      "last_slot": 116,
+      "bulk_state_words": 6,
+      "state_raw_writes": 9
+    },
+    {
+      "start_slot": 44,
+      "last_slot": 117,
+      "bulk_state_words": 6,
+      "state_raw_writes": 9
+    },
+    {
+      "start_slot": 45,
+      "last_slot": 118,
+      "bulk_state_words": 6,
+      "state_raw_writes": 9
+    },
+    {
+      "start_slot": 46,
+      "last_slot": 119,
+      "bulk_state_words": 6,
+      "state_raw_writes": 9
+    },
+    {
+      "start_slot": 47,
+      "last_slot": 120,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 48,
+      "last_slot": 121,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 49,
+      "last_slot": 122,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 50,
+      "last_slot": 123,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 51,
+      "last_slot": 124,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    },
+    {
+      "start_slot": 52,
+      "last_slot": 125,
+      "bulk_state_words": 5,
+      "state_raw_writes": 8
+    }
+  ],
+  "fragmentation": [
+    {
+      "data_chunks": 1,
+      "total_entries": 74
+    },
+    {
+      "data_chunks": 2,
+      "total_entries": 75
+    },
+    {
+      "data_chunks": 3,
+      "total_entries": 76
+    },
+    {
+      "data_chunks": 4,
+      "total_entries": 77
+    },
+    {
+      "data_chunks": 5,
+      "total_entries": 78
+    },
+    {
+      "data_chunks": 6,
+      "total_entries": 79
+    },
+    {
+      "data_chunks": 7,
+      "total_entries": 80
+    },
+    {
+      "data_chunks": 8,
+      "total_entries": 81
+    }
+  ],
+  "scope": "Arithmetic and source-call shape for a hypothetical one-chunk payload in an otherwise empty page. Excludes page activation/header writes, old-value coexistence, page reclaim, flash encryption implementation, lower-level flash program/erase amplification, and unresolved target API/length mapping."
+}
