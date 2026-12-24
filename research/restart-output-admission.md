@@ -19,3 +19,5 @@ The selected update status branch reads another availability-like byte before th
 Independent review criteria: keep logical intent, driver acceptance, physical confirmation, persistent-state availability and restart coordination separate. Validate all required outputs independently before disruptive operations, and require a reviewed physical inhibit and deliberate re-arm contract. No vendor settings or implementation adopted. No measured timing, runtime failure, hardware operation, deployment or physical P0 closure. GNU C++23 / ESP-IDF 6.1.1 unchanged.
 
 Host-only replay verifies eight selected groups; CI result recorded separately.
+
+**CI execution follow-up:** [run 51552509647](https://github.com/decopa-eng/THERMION/actions/runs/51552509647), job 159327751159, exact commit 9dc6e58f18c13109eb02bc6f9175426d9097512f. Success; 8/8 new selected static groups and all 44 prior PASS summary lines verified. [CI result](agent00-stage88-ci-result.json). No actual physical output or OTA behavior measured.

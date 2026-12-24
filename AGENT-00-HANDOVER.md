@@ -299,3 +299,5 @@ Stage 87 CI follow-up: free standard runner run 51547550018, job 159311320761, v
 
 ## Stage 88 — Ajan 00
 04.x additional GPIO21 intent word written before driver, reread for change notification; four-byte logical idle does not include that word in selected region. Restart coordination byte 0x3fc9dd40 from dirty mask112, four direct getter callers; selected OTA status labels nvs_unavailable/restart_requested/device_not_safe. Stage24 timestamp attribution preserved. No physical state, actual restart or complete admission coverage. Host checker added; CI separate. All physical P0 OPEN.
+
+Stage 88 CI follow-up: free standard runner run 51552509647, job 159327751159, verified commit 9dc6e58f18c13109eb02bc6f9175426d9097512f, completed success. 8 new static groups and prior regressions PASS (6858 counted groups/cases; 443 static, 6409 synthetic/abstract, 6 arithmetic). Next prioritize distinct remaining application gaps or authentication boundary, avoiding repeated guard scans. All physical P0 OPEN.
