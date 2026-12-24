@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "stage": 64,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Official repository tree inventory, manufacturer documentation review, six pinned application image bytewise partition marker screen and header reread; public SDK format comparison. No hardware access.",
+  "documentation": {
+    "url": "https://btt.dev.biquwiki.com/en/docs/panda-series/module/panda-breath",
+    "access_date": "2026-12-24",
+    "source_kind": "manufacturer documentation, mutable page",
+    "revision_dates": [
+      "2025-12-12",
+      "2026-05-30"
+    ],
+    "hardware_versions": [
+      "V1.0",
+      "V1.1"
+    ],
+    "dimensions_mm": [
+      [
+        175.5,
+        74.93,
+        273
+      ],
+      [
+        175.5,
+        44,
+        278
+      ]
+    ],
+    "input_ac_v": [
+      110,
+      220
+    ],
+    "ptc_rated_w": 300,
+    "operating_rated_w": 350,
+    "standby_rated_w": 0.45,
+    "logic_v": 3.3,
+    "fan_count": 2,
+    "ptc_documented_limit_c": 105,
+    "chamber_documented_max_c": 60,
+    "ambient_documented_min_c": 15,
+    "software_monitor_warning": true,
+    "manual_power_switch_documented": true,
+    "thermal_insulation_installation_documented": true,
+    "independent_cutoff_identified": false,
+    "pcb_revision_electrical_mapping_proven": false,
+    "source_sections": [
+      "Important firmware update",
+      "Revision Log",
+      "Key Features",
+      "Technical Specifications",
+      "Installation Guide"
+    ],
+    "pinned_readme": "https://github.com/bigtreetech/Panda_Breath/blob/2b9596864c24d57048f6ae2f8554dceb617c3241/readme.md"
+  },
+  "inventory": {
+    "firmware_bin_count": 6,
+    "release_note_count": 2,
+    "standalone_bootloader_file_identified": false,
+    "standalone_partition_table_file_identified": false,
+    "pcb_schematic_identified": false,
+    "source_tree_scope": "Pinned recursive official repository tree; no assertion about undisclosed files or physical units."
+  },
+  "header": {
+    "magic": 233,
+    "segments": 6,
+    "flash_mode": 2,
+    "flash_size_code": 2,
+    "nominal_header_capacity_bytes": 4194304,
+    "flash_speed_code": 15,
+    "flash_clock_divisor": 1,
+    "chip": 5,
+    "app_descriptor": "0xabcd5432",
+    "secure_version": 0,
+    "hash_appended": 1,
+    "tail_bytes": 32
+  },
+  "images": [
+    {
+      "version": "1.0.1",
+      "blob": "1aa0d3695f1dad183c419ae0d4caf741839779de",
+      "bytes": 1123136,
+      "partition_magic_hits": 0,
+      "plausible_standard_entries": 0,
+      "adjacent_candidates": 0,
+      "md5_marker_hits": 0
+    },
+    {
+      "version": "1.0.2",
+      "blob": "fec40a7036563b4271f36333750a12d5d87a779e",
+      "bytes": 1122560,
+      "partition_magic_hits": 0,
+      "plausible_standard_entries": 0,
+      "adjacent_candidates": 0,
+      "md5_marker_hits": 0
+    },
+    {
+      "version": "1.0.3",
+      "blob": "7ecca878477126bdd4df0bdb240928211c3ef189",
+      "bytes": 1318176,
+      "partition_magic_hits": 0,
+      "plausible_standard_entries": 0,
+      "adjacent_candidates": 0,
+      "md5_marker_hits": 0
+    },
+    {
+      "version": "1.0.4",
+      "blob": "1e4afa90264f64227feebbdbf78a55e99cbde610",
+      "bytes": 1347680,
+      "partition_magic_hits": 0,
+      "plausible_standard_entries": 0,
+      "adjacent_candidates": 0,
+      "md5_marker_hits": 0
+    },
+    {
+      "version": "1.0.5",
+      "blob": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+      "bytes": 1176464,
+      "partition_magic_hits": 2,
+      "plausible_standard_entries": 0,
+      "adjacent_candidates": 0,
+      "md5_marker_hits": 0
+    },
+    {
+      "version": "04.00.00.02",
+      "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+      "bytes": 1233184,
+      "partition_magic_hits": 1,
+      "plausible_standard_entries": 0,
+      "adjacent_candidates": 0,
+      "md5_marker_hits": 0
+    }
+  ],
+  "screen": {
+    "alignment_bytes": 1,
+    "entry_bytes": 32,
+    "types": [
+      0,
+      1
+    ],
+    "positive_offset_and_size": true,
+    "offset_alignment": 4096,
+    "size_alignment": 4096,
+    "app_offset_alignment": 65536,
+    "end_limit_bytes": 16777216,
+    "md5_marker": "0xebeb plus fourteen 0xff bytes",
+    "scope": "All full 32-byte windows in the distributed application files; bounded standard app/data record plausibility only, not custom/encrypted/encoded tables or other flash regions."
+  },
+  "limits": [
+    "Manufacturer specifications are not independently verified safety limits; hardware revision of owned unit unverified.",
+    "No part identification, circuit, cutoff rating, independence, switch stuck-on behavior, protective earth or physical reset proof.",
+    "Header flash size and clock division fields do not establish installed flash capacity or actual frequency.",
+    "Application secure_version and simple SHA-256 tail do not prove actual eFuse, encryption, secure boot, rollback or bootloader configuration.",
+    "No deployment, device read/write, physical tests, independent staffing attestation or P0 closure."
+  ]
+}

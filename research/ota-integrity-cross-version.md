@@ -18,3 +18,5 @@ Recovery paths materialize download_interrupted, preparation_interrupted, instal
 
 ## Independent acceptance plan (proposed; not executed)
 Define signed/authenticated update metadata, exact bounded size, target compatibility, digest verification, deterministic cleanup, old-version recovery and independent safe thermal state. On a host or isolated load-safe bench, test wrong target, invalid/truncated image, mismatch, failed NVS commit, network loss, reset before/after write and boot selection, boot failure, missing confirmation, repeated request and lost journal. Test safe output state independently of update software acknowledgment. No vendor constants, format, partition or policy adopted for THERMION. No target write or eFuse operation authorized/performed. GNU C++23 and ESP-IDF 6.1.1 unchanged.
+
+**Stage 64 follow-up:** [THM-OTA-011–012](hardware-protection-partition-boundary.md) extends the partition scan to every complete 32-byte file window and interprets header codes; actual partition, bootloader and eFuse state remain OPEN.
