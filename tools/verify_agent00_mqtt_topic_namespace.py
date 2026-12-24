@@ -71,7 +71,7 @@ def main():
       0x3c0f4148:"device/%s/report",0x3c0f415c:"device/%s/request",
       0x3c0f3c9c:"cloud_mqtt",0x3c0f3cdc:"bambu_mqtt",
       0x3c0f4088:"bambu_mqtt_info",0x3c0f4098:"ha_mqtt_info",
-      0x3c0f4230:"mqtt",0x3c0f5640:"MQTT_EVENTS",0x3c0f5678:"mqtt_task"
+      0x3c0f4230:"mqtt",0x3c0f5640:"MQTT_EVENTS",0x3c0f566c:"%.*s?%.*s",0x3c0f5678:"mqtt_task"
     }
     for addr,value in strings.items():assert cstr(addr)==value,(hex(addr),cstr(addr),value)
     # Formatting helper at 0x420454fc uses the common device/<serial>/<direction>/<channel> template.
@@ -108,7 +108,7 @@ def main():
     mqtt=(a.mqtt_root/"mqtt_client.c").read_text()
     header=(a.mqtt_root/"include/mqtt_client.h").read_text()
     docs=(a.idf_root/"docs/en/api-reference/protocols/mqtt.rst").read_text()
-    assert "ESP_EVENT_DEFINE_BASE(MQTT_EVENTS);" in mqtt
+    assert "ESP_EVENT_DEFINE_BASE(MQTT_EVENTS);" in mqtt\n    assert "\"%.*s?%.*s\"" in mqtt
     assert 'xTaskCreatePinnedToCore(esp_mqtt_task, "mqtt_task"' in mqtt
     assert 'xTaskCreate(esp_mqtt_task, "mqtt_task"' in mqtt
     assert "int esp_mqtt_client_publish(" in mqtt
@@ -118,7 +118,7 @@ def main():
     assert "esp_mqtt_client_publish" in header and "esp_mqtt_client_enqueue" in header
     assert "Messages with QoS 0 is sent only once" in docs
     assert "A transmission retry for unacknowledged messages" in docs
-    print("PASS 19/19 exact firmware topic, channel, client and MQTT marker strings")
+    print("PASS 20/20 exact firmware topic, channel, client and MQTT marker strings")
     print("PASS 1/1 shared three-segment topic formatting helper")
     print("PASS 7/7 channel topic callsites and exact direction/channel addresses")
     print("PASS 2/2 legacy report/request topic literals kept separate")
