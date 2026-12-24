@@ -28,6 +28,17 @@ def main():
   return x&3==1 and (x>>13)&7==2 and (x>>7)&31==rd and v==imm
  def c_mv(addr,rd,rs):
   x=h(addr);return x&3==2 and (x>>13)&7==4 and (x>>12)&1==0 and (x>>7)&31==rd and (x>>2)&31==rs
+ def c_lw(addr,rd,base,off):
+  x=h(addr)
+  if x&3!=0 or (x>>13)&7!=2:return False
+  actual_rd=8+((x>>2)&7);actual_base=8+((x>>7)&7)
+  actual_off=(((x>>10)&7)<<3)|(((x>>6)&1)<<2)|(((x>>5)&1)<<6)
+  return (actual_rd,actual_base,actual_off)==(rd,base,off)
+ def c_beqz(addr,rd,target):
+  x=h(addr)
+  if x&3!=1 or (x>>13)&7!=6 or 8+((x>>7)&7)!=rd:return False
+  z=(((x>>12)&1)<<8)|(((x>>10)&3)<<3)|(((x>>5)&3)<<6)|(((x>>3)&3)<<1)|(((x>>2)&1)<<5)
+  return (addr+sx(z,9))&0xffffffff==target
  def c_sw(addr,rs,base,off):
   x=h(addr)
   if x&3!=0 or (x>>13)&7!=6:return False
@@ -46,7 +57,7 @@ def main():
   return (addr+sx(x&0xfffff000,32)+sx(y>>20,12))&0xffffffff
  # Firmware wrapper shape matches esp_mqtt_client_register_event(client,event,handler,arg).
  assert c_mv(0x42017074,14,13) # a4=handler argument
- assert h(0x42017076)&0xe003==0x8001 # compact conditional branch on null client
+ assert c_beqz(0x42017076,10,0x4201708c) # null client guard
  assert c_mv(0x4201707a,13,12) # a3=callback
  assert c_mv(0x4201707c,12,11) # a2=event ID
  assert c_lw(addr=0x4201707e,rd=10,base=15,off=0)
@@ -66,9 +77,9 @@ def main():
  assert c_mv(0x4200cd84,9,12) and c_mv(0x4200cd86,8,13)
  # It branches explicitly on event id 5 (MQTT_EVENT_PUBLISHED) to its PUBACK path.
  assert c_li(0x4200cdd4,15,5)
- x=h(0x4200cdd6);assert x&3==1 and (x>>13)&7==6 # c.beqz / event-id compare compressed form
+ assert branch(0x4200cdd6,0,9,15,0x4200cf26) # event_id == 5 -> PUBLISHED handler
  # Event payload's msg_id is read at byte offset 32 and compared with a global pending ID.
- assert (w(0x4200d050)&127)==3 and ((w(0x4200d050)>>7)&31)==13 and ((w(0x4200d050)>>15)&31)==8 and sx(w(0x4200d050)>>20,12)==32
+ assert c_lw(0x4200d050,13,8,32)
  assert (w(0x4200d060)&127)==3 and ((w(0x4200d060)>>7)&31)==15 and ((w(0x4200d060)>>15)&31)==3
  assert branch(0x4200d064,1,13,15,0x4200d078) # nonmatching message ID diverts
  # Pinned API enum and struct field layout.
