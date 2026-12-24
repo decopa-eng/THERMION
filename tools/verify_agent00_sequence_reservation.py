@@ -93,6 +93,10 @@ def main():
     assert c_add(0x4200ffae,14,13)
     assert store_off(0x4200ffb0)==(12,8,-552)
     assert store_off(0x4200ffb4)==(14,8,-548)
+    # Three direct OTA coordinator call sites use this allocator.
+    assert jal(0x420123e2)==0x4200ff08
+    assert jal(0x42012422)==0x4200ff08
+    assert jal(0x42012574)==0x4200ff08
     # Return the pre-increment 64-bit ID through the output pointer.
     assert c_sw(0x4200ffb8,15,9,0)
     assert c_sw(0x4200ffba,13,9,4)
@@ -106,5 +110,6 @@ def main():
     print("PASS 5/5 +64 reservation arithmetic, carry and high-word ceiling")
     print("PASS 7/7 NVS write, high-water publication and per-ID +1 output stores")
     print("PASS 64-ID reservation window is structurally supported")
+    print("PASS 3/3 OTA coordinator allocator callsites")
     print("LIMIT: actual power-cut timing and higher-level ID consumer semantics are untested")
 if __name__=="__main__":main()
