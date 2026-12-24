@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/mbedtls/Kconfig",
+      "blob_sha": "069b15c467205e486cfaf9beed1928e7e5ab4798"
+    },
+    {
+      "path": "components/esp-tls/esp_tls.c",
+      "blob_sha": "b879e73d8bf851445b3053b8750551ff8b51d17e"
+    },
+    {
+      "path": "components/esp-tls/esp_tls_mbedtls.c",
+      "blob_sha": "cd839b8cb526d76d423480441aac21ab080a8d57"
+    },
+    {
+      "path": "components/esp-tls/esp_tls.h",
+      "blob_sha": "5f84f10813b77f7a59952934b6a7cbb904e6d9ea"
+    },
+    {
+      "path": "components/esp-tls/Kconfig",
+      "blob_sha": "185c158e6c8bca69d5e04bd3f13a645c99fb4f1a"
+    },
+    {
+      "path": "components/mbedtls/CMakeLists.txt",
+      "blob_sha": "fd23858f12192db6d30101667285cf5935f8e1f6"
+    },
+    {
+      "path": "components/mbedtls/esp_crt_bundle/esp_crt_bundle.c",
+      "blob_sha": "94a07a8ef7f49c8ab21ffa434b2c177c2e6dcfad"
+    },
+    {
+      "path": "components/esp_https_ota/Kconfig",
+      "blob_sha": "4b8d4fde0e36d0e67926c83e1ac9cbab6230fd99"
+    },
+    {
+      "path": "components/esp_https_ota/src/esp_https_ota.c",
+      "blob_sha": "477f87b4dc3997af3161adc036c52a4a7c141471"
+    },
+    {
+      "path": "components/esp_https_ota/include/esp_https_ota.h",
+      "blob_sha": "9fec555ba0416d1c65162d567796e1359dd7c93f"
+    },
+    {
+      "path": "docs/en/api-reference/protocols/esp_tls.rst",
+      "blob_sha": "6b5500f062954cf6043355d26f5308a23474545a"
+    },
+    {
+      "path": "docs/en/api-reference/system/esp_https_ota.rst",
+      "blob_sha": "3993109fb7684ebc6330f95fdfc9cb74ef99ef64"
+    }
+  ],
+  "defaults": {
+    "asymmetric_content_length": true,
+    "ssl_in_content_len_bytes": 16384,
+    "ssl_out_content_len_bytes": 4096,
+    "dynamic_buffer": false,
+    "dynamic_free_config_data": false,
+    "ssl_keep_peer_certificate": false,
+    "tls12": true,
+    "tls13": false,
+    "alpn": true,
+    "ssl_session_cache": true,
+    "certificate_bundle": true,
+    "certificate_bundle_choice": "FULL",
+    "https_ota_partial_download": false,
+    "ota_default_request_size_bytes": 65536,
+    "ota_buffer_min_bytes": 1024
+  },
+  "documented_opportunities": {
+    "asymmetric_tls_buffer_saving_per_connection_bytes": 12288,
+    "partial_https_ota_rx_buffer_saving_bytes": 12288,
+    "common_certificate_bundle_flash_size_reduction_percent": 50,
+    "common_certificate_bundle_coverage_percent_approx": 99,
+    "peer_certificate_not_retained_heap_saving_bytes_approx": 4096,
+    "note": "Espressif documented estimates, not THERMION measurements."
+  },
+  "contracts": {
+    "dynamic_buffer": "allocate TX/RX on demand, free after data sent/consumed",
+    "dynamic_free_config": "frees private-key/certificate/DHM config data after handshake; re-register before a subsequent handshake on same SSL object",
+    "tls13": "selects KEEP_PEER_CERTIFICATE",
+    "certificate_bundle": "compiled into firmware; FULL default; COMMON filters trust roots",
+    "partial_download": "HTTP Range/Content-Range; chunked transfer unsupported; zero request size defaults to 64 KiB",
+    "ota_upgrade_buffer": "max(http_config.buffer_size, 1024 bytes), separate from TLS record buffers",
+    "ota_resume": "HTTP range using application-provided ota_image_bytes_written; example checkpoints progress in NVS",
+    "hostname_verification": "skip_common_name disables both CN/SAN hostname validation and SNI"
+  },
+  "security_guards": [
+    "Never disable server certificate verification for production optimization.",
+    "Never disable hostname matching/SNI for production optimization.",
+    "Keep HTTPS OTA pinned to HTTPS with verified server identity.",
+    "COMMON trust bundle is not equivalent to FULL; verify all production endpoint chains."
+  ],
+  "unresolved": [
+    "Actual THERMION TLS callsites and maximum simultaneous TLS connections",
+    "Generated sdkconfig for buffer sizes, TLS version and dynamic buffers",
+    "Production endpoint trust inventory and CA chain coverage",
+    "Actual certificate-bundle bytes in THERMION ELF/map",
+    "No measured handshake peak heap or CPU time",
+    "No partial-download server compatibility or OTA hardware test"
+  ]
+}
