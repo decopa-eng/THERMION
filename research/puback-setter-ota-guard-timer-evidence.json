@@ -103,9 +103,25 @@
         "0x42011ae4"
       ],
       "resolved_pc_relative_target": "0x41e89448",
-      "api_identity": "unresolved: start_once vs start_periodic",
+      "api_identity": "esp_timer_start_periodic (static source-equivalence identification)",
       "formula": "LUI x11,0x000F4000 followed by ADDI x11,x11,576",
-      "unit_note": "Both documented ESP-IDF start_once/start_periodic APIs take a microsecond-valued uint64 parameter; raw value is one second. Exact target API identity remains unresolved."
+      "unit_note": "Both documented ESP-IDF start_once/start_periodic APIs take a microsecond-valued uint64 parameter; raw value is one second. Exact target API identity remains unresolved.",
+      "raw_target": "0x40387e48",
+      "period_us": 1000000,
+      "periodic_evidence": {
+        "minimum_period_helper_calls": [
+          "0x40387e6c",
+          "0x40387e7c"
+        ],
+        "minimum_period_helper_target": "0x403817b8",
+        "current_time_call": "0x40387e84",
+        "current_time_target": "0x40381710",
+        "period_low_store": "0x40387ebc",
+        "adjacent_start_once_entry": "0x40387dca",
+        "adjacent_start_once_period_zero_store": "0x40387e1c",
+        "adjacent_start_once_current_time_call": "0x40387dee",
+        "source_contract": "esp_timer_start_periodic clamps period to esp_timer_impl_get_min_period_us(), computes alarm from esp_timer_get_time(), stores period_us; esp_timer_start_once sets timer->period=0"
+      }
     },
     "failure_cleanup": {
       "branch": "0x42011ae8",
@@ -167,8 +183,8 @@
   },
   "limits": [
     "The return meaning of 0x420e7cc0 is unresolved.",
-    "Linked start target 0x41e89448 not mapped to start_once vs start_periodic without vendor ELF/map.",
     "Direct JAL scan does not exclude indirect function-pointer calls.",
-    "No physical timer, broker PUBACK or server acceptance test."
+    "No physical timer, broker PUBACK or server acceptance test.",
+    "Periodic API identity is a static source-equivalence match in loaded IRAM, not ELF symbol recovery or live timer execution."
   ]
 }
