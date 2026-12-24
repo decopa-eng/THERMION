@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/esp_driver_i2c/Kconfig",
+      "blob_sha": "2dbf9a4186975da647c2487f6b9d77019ec0a0b1"
+    },
+    {
+      "path": "components/esp_driver_i2c/i2c_master.c",
+      "blob_sha": "8c6c56b76978df5ad2fbc5292c279075f6434149"
+    },
+    {
+      "path": "components/esp_driver_i2c/i2c_common.c",
+      "blob_sha": "79da1df1c2a9225e19b7fd031e98c8e38c23da01"
+    },
+    {
+      "path": "components/esp_driver_i2c/i2c_private.h",
+      "blob_sha": "a024f57c57af634c6c7cce9c0f1da23ea51fe9f3"
+    },
+    {
+      "path": "components/esp_driver_i2c/include/driver/i2c_master.h",
+      "blob_sha": "b16ea51602596cc9fa74b982558a1696f3ab5bec"
+    },
+    {
+      "path": "components/esp_driver_i2c/include/driver/i2c_types.h",
+      "blob_sha": "5e70853a8d8fe53b69cc7a2d14a3fc7139a7452a"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob_sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/clk_tree_defs.h",
+      "blob_sha": "baf0e6abbe062474b1e1ff9b14b31fc038a1b932"
+    },
+    {
+      "path": "docs/en/api-reference/peripherals/i2c.rst",
+      "blob_sha": "cc88e94e274be1e9bfa79f3e8f03c7d179c38af4"
+    }
+  ],
+  "c3_capabilities": {
+    "i2c_controller_count": 1,
+    "hp_i2c_controller_count": 1,
+    "master": true,
+    "slave": true,
+    "addr_10bit": true,
+    "clock_sources": [
+      "XTAL",
+      "RC_FAST"
+    ],
+    "default_clock_source": "XTAL",
+    "supports_apb_clock_macro": false,
+    "hardware_fsm_reset_macro_defined": false,
+    "sleep_retention_macro_defined": false
+  },
+  "config_defaults": {
+    "i2c_master_isr_handler_in_iram": true,
+    "i2c_isr_iram_safe": false,
+    "i2c_debug_log": false,
+    "default_glitch_ignore_count_typical": 7,
+    "async_enabled_when_trans_queue_depth_nonzero": true
+  },
+  "allocation": {
+    "bus_object": "MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT (always, contains atomics)",
+    "other_driver_objects_when_iram_safe_false": "MALLOC_CAP_DEFAULT",
+    "other_driver_objects_when_iram_safe_true": "MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT",
+    "per_bus_semaphore_count": 2,
+    "per_bus_event_queue_items": 1,
+    "device_add_allocations": [
+      "device handle",
+      "device list node"
+    ],
+    "transaction_pool_slots_reserved_in_bus_object": 20,
+    "sync_payload_per_transaction": "caller-owned buffers; no per-transfer DMA payload pool",
+    "sync_operation_descriptors": "fixed descriptor array embedded in bus; temporary operation list on caller stack"
+  },
+  "synchronous_contract": {
+    "fifo_isr_driven": true,
+    "dma_used_by_master": false,
+    "task_waits_on_command_semaphore": true,
+    "bus_operation_serialized_by_binary_semaphore": true,
+    "error_returns": [
+      "ESP_ERR_INVALID_RESPONSE for NACK",
+      "ESP_ERR_TIMEOUT for busy/hardware timeout"
+    ],
+    "timeout_minus_one": "wait forever",
+    "error_path_resets_hardware_fsm": true
+  },
+  "asynchronous_contract": {
+    "experimental": true,
+    "same_bus_async_device_limit": 1,
+    "compatible_with_probe": false,
+    "documentation_warns_large_async_transactions_memory_problem": true,
+    "queues": [
+      "READY",
+      "PROGRESS",
+      "COMPLETE"
+    ],
+    "queue_count": 3,
+    "queue_depth_each": "trans_queue_depth",
+    "operation_array_slots": "trans_queue_depth * I2C_STATIC_OPERATION_ARRAY_MAX",
+    "operation_payload_pointers_copied_not_payload_bytes": true,
+    "buffers_must_remain_valid_until_completion": true,
+    "completion_callback_context": "ISR",
+    "callback_error_semantics": "callback invoked inside trans_done success branch; NACK/timeout not equivalent to successful completion callback",
+    "bus_errors_available_via_standard_async_return": false,
+    "memory_formula": "3*D*sizeof(i2c_transaction_t) + D*I2C_STATIC_OPERATION_ARRAY_MAX*sizeof(i2c_operation_t) + queue/metadata overhead"
+  },
+  "cache_pm": {
+    "isr_in_iram_default": true,
+    "cache_off_isr_default": false,
+    "cache_off_mode": "CONFIG_I2C_ISR_IRAM_SAFE",
+    "callback_must_be_iram_when_cache_safe": true,
+    "callback_context_internal_ram_when_cache_safe": true,
+    "read_destination_internal_ram_when_cache_safe": true,
+    "clock_default_xtal": true,
+    "pm_lock_source_observation": "generic i2c_common.c initializes lock type to ESP_PM_NO_LIGHT_SLEEP, changes to ESP_PM_APB_FREQ_MAX for APB, and transaction start acquires/release lock; documentation describes XTAL as not requiring APB frequency lock",
+    "pm_behavior_requires_runtime_verification": true
+  },
+  "electrical_recovery": {
+    "internal_pullup": "available but documented too weak for high-speed bus; external pullups recommended",
+    "glitch_filter_typical_cycles": 7,
+    "scl_wait": "hardware-limited and driver clamps excessive request",
+    "software_bus_clear_fallback": "open-drain GPIO, up to 9 SCL pulses while SDA low, then synthesize STOP and restore peripheral routing",
+    "physical_short_recoverable": false,
+    "probe_timeout_note": "usually inspect pull-ups and SDA/SCL waveform; NACK is normal absent-device response"
+  },
+  "constraints": [
+    "No actual THERMION I2C bus electrical measurements or sensor roster.",
+    "No generated sdkconfig or compiled PM lock trace checked.",
+    "Async transaction memory warning is explicit upstream documentation.",
+    "No C3 I2C DMA descriptor/payload pool exists in inspected master driver path; FIFO interrupt handling is used.",
+    "Actual C3 hardware reset/bus-clear LL capabilities should be confirmed from the exact target HAL build if hardware recovery path is relied on.",
+    "No physical stuck-SDA/SCL recovery test performed."
+  ],
+  "unresolved": [
+    "Exact target I2C FIFO depth and hardware command-register count in compiled C3 HAL",
+    "Actual bus pins, external pull-up values, capacitance, rise/fall times and maximum clock",
+    "Actual PM lock type/lifetime on C3 with the final sdkconfig and clock selection",
+    "Actual sensor device addresses, transaction lengths, repeated-start behavior and SCL stretch maxima",
+    "Runtime bus lock wait and transaction p99/max latency under Wi-Fi/flash load",
+    "Measured bus-clear success/failure against real stuck devices",
+    "Actual async queue allocation delta if async mode is considered"
+  ]
+}
