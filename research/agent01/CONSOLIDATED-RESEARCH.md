@@ -1,8 +1,29 @@
-# THERMION — AJAN 01 | Birleşik araştırma ve bağımsız teknik kanıtlar
+# THERMION — AJAN 01 | Sistematik araştırma ve kanıt kataloğu
 
 **Tarih:** 24/12/2026 · **Kapsam:** BIGTREETECH yardımcı ürünleri, Bambu Lab, Klipper/Moonraker, Snapmaker, Prusa.  
+**Belge:** THM-A01-RESEARCH · **Revizyon:** 02 · **Durum:** Hedefli kaynak keşfi tamamlandı.  
 **Kaynak anlık görüntüsü:** `84f76e57816c180acc6a550666f0fc413a89d5f7` · **Hazırlayan:** AJAN 01.  
+**Güncel durum denetimi:** `c74bcae705151c35646f10e6622163e110883028` · **Önceki sürüm:** [Revizyon 01](https://github.com/decopa-eng/THERMION/blob/d261a886497cc739eaf080c6f12f5bc947462756/research/agent01/CONSOLIDATED-RESEARCH.md).  
 Bu dosya AJAN 01'in dağınık araştırma raporlarının kanonik okuma noktasıdır. 36 kaynak raporunun ve 84 ilgili JSON kanıt dosyasının kimliği birleştirme sırasında mevcut ağaçla karşılaştırılmıştır. Birleştirme yeni deney, yeniden tersine mühendislik veya üretici kodu aktarımı değildir. Her özgün raporun ve makine-okunabilir kanıtın sabitlenmiş bağlantısı en sonda korunur; orijinal dosyalar silinmez. AJAN 00/02'nin ayrı çalışma alanlarını devralmaz. İlk yardımcı araştırmalardaki ortak birincil cihaz referansları yalnızca tarihsel bağlam olarak belirtilir.
+
+## Okuma kılavuzu
+
+| Bölüm | İçerik | Kayıt ailesi |
+|---|---|---|
+| [1](#a01-section-1) | Durum, kapsam ve kanıt sınıfları | A01-STATUS |
+| [2](#a01-section-2) | Ortak ve tekilleştirilmiş ilkeler | A01-ORTAK |
+| [3](#a01-section-3) | BIGTREETECH yardımcı araştırmaları | A01-BTT |
+| [4](#a01-section-4) | Bambu Lab | A01-BBL |
+| [5](#a01-section-5) | Klipper / upstream Moonraker | A01-KLP |
+| [6](#a01-section-6) | Snapmaker / U1 | A01-SMK |
+| [7](#a01-section-7) | Prusa | A01-PRU |
+| [8](#a01-section-8) | Test defteri ve çakışma çözümü | A01-VER |
+| [9](#a01-section-9) | Gereksinim izi ve açık iş defteri | A01-GAP |
+| [10](#a01-section-10) | Değişmeyen kaynak arşivi | A01-ARCH |
+
+**Kayıt şablonu:** kalıcı kimlik · konu · kanıt sınıfı · ilişkili ortak ilke · birincil araştırma kaydı · bulgu ve sınır. Bir kayıt birden fazla ilgili gözlemi aynı teknik başlık altında gruplar; kayıt sayısı benzersiz hata sayısı değildir. Yeni kayıt eklenirse mevcut kimlikler yeniden numaralandırılmaz. Test sayıları yalnız §8'de kanonik toplam olarak değerlendirilir. Açık işlerin güncel sınıflandırması yalnız §9'dadır; tarihsel belgeler o tarihteki durumu korur.
+
+<a id="a01-section-1"></a>
 
 ## 1. Son durum ve kanıt sınıfları
 
@@ -12,11 +33,13 @@ Bu dosya AJAN 01'in dağınık araştırma raporlarının kanonik okuma noktası
 | Bambu Lab | Tamamlandı | Doğrulanmadı |
 | Klipper/Moonraker | Tamamlandı | Doğrulanmadı |
 | Snapmaker | Tamamlandı | Doğrulanmadı |
-| Prusa | Tamamlandı (aşama 02 arşiv boşluğu hariç) | Doğrulanmadı |
+| Prusa | Tamamlandı (hedefli kaynak kapsamı) | Doğrulanmadı |
 
 Kanıt türleri: **STATİK** = sabitlenmiş kaynak/metadata veya dosya kimliğinden gözlenen olgu; **SENTETİK** = bağımsız model/host deney sonucu; **BİLDİRİM** = üçüncü taraf hata kaydı; **ADAY** = kaynakta görülen ancak gerçek uygulamada yeniden üretilememiş hata olasılığı; **AÇIK** = eksik doğrulama. Depo adı, blob sayısı, hash eşleşmesi, sürüm etiketi, birleştirilmiş PR ve başarılı sentetik test birbirinden farklı kanıtlardır. Hiçbiri tek başına gerçek yazıcı desteği veya fiziksel güvenlik onayı değildir.
 
-**Güncel doğrulanmış kayıt:** 22 sentetik model dosyasında 868/868 başarılı kayıt; ayrı Bambu host deneyinde 288 farklı vaka iki yapılandırmada da başarılı. Ara toplamlar üst üste toplanmaz. Ayrıntı §8. Mevcut işlerin başlıca açık noktaları §9.
+**Güncel doğrulanmış kayıt:** 22 sentetik model dosyasında 868/868 başarılı kayıt; ayrı Bambu host deneyinde 288 farklı vaka iki yapılandırmada da başarılı. Ara toplamlar üst üste toplanmaz. Ayrıntı §8. Mevcut işlerin başlıca açık noktaları §9. **GitHub yazma yeteneği çalışıyor; geçmiş Prusa 02 arşiv eksikliği ayrı kayıt olarak izlenir (A01-GAP-01).**
+
+<a id="a01-section-2"></a>
 
 ## 2. Tekilleştirilmiş ortak teknik bulgular
 
@@ -37,22 +60,60 @@ Bu bölümde farklı ekosistemlerde tekrarlanan ilkeler bir kez yazılmıştır.
 
 Kaynak ve gereksinim izi: [research/agent01/traceability-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/traceability-01.md) · [research/agent01/moonraker-contract-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/moonraker-contract-01.md) · [research/agent01/provider-metadata-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/provider-metadata-01.md) · [research/auxiliary-final.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/auxiliary-final.md). Resmî taslak gereksinim ve P0 durumları değiştirilmemiştir.
 
+<a id="a01-section-3"></a>
+
 ## 3. BIGTREETECH yardımcı ekosistemi
 
 ### 3.1 Arşiv, bütünlük ve kaynak kökeni
 
+<a id="a01-btt-01"></a>
+
+#### A01-BTT-01 — Organizasyon kapsamı
+
+**Kanıt:** STATİK · **Ortak ilke:** A01-ORTAK-10 · **Başvuru:** [research/related-products.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/related-products.md).
+
 - Organizasyon kataloğu 195 farklı ad; bu sayı dosya düzeyi kapsam değildir. Ek tarama 38 seçili ağaç isteği (37 tamamlanmış ağaç, bir boş depo) ve ayrı KNOMI firmware dalı içerir.
+<a id="a01-btt-02"></a>
+
+#### A01-BTT-02 — İmaj bütünlüğü ve arşiv istisnası
+
+**Kanıt:** STATİK / AÇIK · **Ortak ilke:** A01-ORTAK-10 · **Başvuru:** [research/related-integrity/README.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/related-integrity/README.md).
+
 - İlk 36 yardımcı uygulama imajı 53.160.624 bayttı; eksik 30 SHA-256 hesabı sonradan tamamlandı. 15 ek imajla ortak tarihsel arşiv 57 benzersiz uygulama ve 87.146.896 bayta ulaştı: 51 yardımcı, 6 birincil. XOR ve gömülü SHA-256 eşleşmesi 57/57, katı imaj bitiş sınırı 56/57. Altı birincil imaj AJAN 00 kapsamına aittir; toplamda tekrar sayılmaz.
 - PandaSensePro 01.00.00.00 sonundaki 5.840 bayt açıklanmamış ek veri ayrı istisnadır. Önek digest eşleşir; dosya imza/yayıncı kimliği veya ek verinin amacı doğrulanmış değildir.
 - İki birleşik kurtarma kapsayıcısı toplam 3.176.800 bayt; gömülü uygulamalar önceki arşivdeki uygulama veya doğrulanmış önekle eşleşir. Yeni uygulama sayılmaz. Bölüm tablosu fiziksel flash/rollback kanıtı değildir. Altı release-only paket metadata düzeyinde kalmıştır.
+<a id="a01-btt-03"></a>
+
+#### A01-BTT-03 — Yardımcı kod örtüşmesi
+
+**Kanıt:** STATİK / çıkarım sınırı · **Ortak ilke:** A01-ORTAK-09, A01-ORTAK-10 · **Başvuru:** [research/expansion-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/expansion-02.md).
+
 - 64 baytlık yönlü örneklem karşılaştırması SDK kodunu da içerir: 13.855 uygun bloktan beş yardımcı referanstan herhangi biriyle 5.548 (%40,04), hiçbiriyle 8.307 (%59,96), beşinin tamamıyla 791 (%5,71) eşleşir. Son çoklu aday algoritması RGB 5.526, Jetpack 4.570, Lux 4.564, Lungs 1.285, Alarm 866 eşleşmesini verir; eski RGB 5.525/Jetpack 4.569 değerlerinin yerine geçer. Bu oranlar fonksiyon eşitliği veya üreticiye ait uygulama kodu oranı değildir.
 - Aynı C3/IDF5.1.4 RGB Controller en güçlü gözlenen referans; Jetpack V2 ve Lux RGB onu izler. Cooler ve Aura varyantları daha düşük örtüşme gösterir. Bu sonuçlardan PCB eşlemesi ya da termal kontrol yetkisi çıkarılmaz.
 
 ### 3.2 Yararlı kaynaklar ve ayrımlar
 
+<a id="a01-btt-04"></a>
+
+#### A01-BTT-04 — Yardımcı ürünlerin işlevsel ayrımı
+
+**Kanıt:** STATİK · **Ortak ilke:** A01-ORTAK-01, A01-ORTAK-05, A01-ORTAK-09 · **Başvuru:** [research/related-products.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/related-products.md).
+
 Vent, Lungs, Status ve Knomi ağ/OTA/UDP/MQTT izleri; Vent kılavuzunda UDP/SSDP keşfi. PandaPWR belgelerinde komut kimliği, tam/kısmi durum ve bütünlük bilgisi. Bifrost broker izleri broker zorunluluğu değildir. SensePro şema ve Moonraker sensör eşlemesi Breath donanımını kanıtlamaz. PandaTouch IDF/PlatformIO ekran geliştirme şablonları tam ticari firmware değildir. KNOMI Arduino firmware dalı gerçek açık kaynak olmakla birlikte güncel PandaKnomi imajlarının kaynağı olduğu doğrulanmamıştır; ayrı Moonraker, Wi-Fi, mDNS, OTA, EEPROM ve SHT4x işlevleri incelendi. Marlin/Klipper termal denetim, AsyncElegantOTA hata durumları ve Pop Station Mini yapılandırma tutarlılığı kavramsal referans; farklı donanım/otomatik yeniden başlatma davranışları taşınmaz.
 
+<a id="a01-btt-05"></a>
+
+#### A01-BTT-05 — Varlık sıkıştırması ve kaynak maliyeti
+
+**Kanıt:** STATİK · **Ortak ilke:** A01-ORTAK-07 · **Başvuru:** [research/related-products.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/related-products.md).
+
 GZIP arayüzlerinin tarihsel hesapları: Status 283.033 B düz HTML ve 62.952 B sıkıştırılmış kaynak farkı 220.081 B; net imaj farkı 205.440 B. Birincil Breath 1.0.4→1.0.5 için 170.635 B kaynak farkı / 171.216 B imaj farkı (%99,66), yalnızca tarihsel bağlam. Akışlı önceden sıkıştırılmış bağımsız varlık yaklaşımı araştırılmıştır; ölçülen hedef heap/CPU değildir.
+
+<a id="a01-btt-06"></a>
+
+#### A01-BTT-06 — Upstream karşılaştırması
+
+**Kanıt:** STATİK · **Ortak ilke:** A01-ORTAK-07, A01-ORTAK-09, A01-ORTAK-10 · **Başvuru:** [research/auxiliary-final.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/auxiliary-final.md).
 
 | Çatal (gözlem anı) | İleri | Geri | Araştırma sonucu |
 |---|---:|---:|---|
@@ -61,15 +122,35 @@ GZIP arayüzlerinin tarihsel hesapları: Status 283.033 B düz HTML ve 62.952 B 
 | ESP-Protocols | 1 | 673 | Eski kapanış hatası yaması; daha yeni upstream düzeltmeleriyle problem alanı karşılaştırması, çalışma zamanı eşitliği yok |
 | FluidNC | 0 | 914 | Akışlı varlık ve görev mimarisi; C3 kaynak ölçümü değil |
 
+<a id="a01-btt-07"></a>
+
+#### A01-BTT-07 — Saha bildirimleri ve bağımsız test modeli
+
+**Kanıt:** BİLDİRİM / SENTETİK · **Ortak ilke:** A01-ORTAK-02, A01-ORTAK-03, A01-ORTAK-04, A01-ORTAK-07 · **Başvuru:** [research/expansion-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/expansion-02.md).
+
 Hata kayıtları: #31'de 1536 B çalışırken 1792 B başarısız olduğu bildiriliyor; kesin sınır doğrulanmadı. #32'de AP yeniden bağlantısı çalışmış bildirimi; #39 destek üzerinden geri alma bilgisi, gerçek paket/prosedür yok. 12 eşdeğer anlamlı 316–8192 B ASCII JSON test girdisi; 56/56 bağımsız model vakası. Gerçek WebSocket, cihaz ya da donanım testi yok.
+
+<a id="a01-btt-08"></a>
+
+#### A01-BTT-08 — Birincil protokol araştırmasının sınırı
+
+**Kanıt:** STATİK / AÇIK · **Ortak ilke:** A01-ORTAK-05, A01-ORTAK-06, A01-ORTAK-09 · **Başvuru:** [research/protocol-observations.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/protocol-observations.md).
 
 Birincil protokol tarihsel referansı: önceki 1.x MQTT, HA entity ve Moonraker alan envanteri ile 04.x BLE/BIQU Hub farkları, fiziksel fault davranışını kanıtlamaz. Önceden önerilen S01–S20 doğrulama senaryoları çalıştırılmadı; bu 20 maddeyi test toplamına ekleme.
 
 Kanıtlar: [research/related-products.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/related-products.md) · [research/related-integrity/README.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/related-integrity/README.md) · [research/expansion-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/expansion-01.md) · [research/expansion-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/expansion-02.md) · [research/auxiliary-final.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/auxiliary-final.md) · [research/protocol-observations.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/protocol-observations.md).
 
+<a id="a01-section-4"></a>
+
 ## 4. Bambu Lab
 
 ### 4.1 Kapsam ve yetenek matrisi
+
+<a id="a01-bbl-01"></a>
+
+#### A01-BBL-01 — Katalog ve model yetenekleri
+
+**Kanıt:** STATİK · **Ortak ilke:** A01-ORTAK-01, A01-ORTAK-10 · **Başvuru:** [research/bambulab-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-02.md).
 
 11 depo metadata, üç ağaç 13.327 blob (Studio 12.478, wiki 847, Handy 2). Wiki uygulama altyapısı ve Handy ağacının sınırları kaydedildi. Studio AGPL-3.0; kapalı isteğe bağlı ağ modülü incelenmedi. 18 model ID, 42 sürüm anahtarlı kayıt; taban yapılandırma 00.00.00.00. 13 kabin, 12 görüntüleme, 8 düzenleme bayrağı, N8 bilinmiyor. İki H2C kimliği ayrı.
 
@@ -98,76 +179,196 @@ E/H/? yalnızca seçili masaüstü kaynak metadata bayraklarıdır; pazar mevcud
 
 ### 4.2 Telemetri ve sürüm farkları
 
+<a id="a01-bbl-02"></a>
+
+#### A01-BBL-02 — Telemetri kaynakları ve durum şeması
+
+**Kanıt:** STATİK / SENTETİK · **Ortak ilke:** A01-ORTAK-02, A01-ORTAK-05, A01-ORTAK-06 · **Başvuru:** [research/bambulab-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-02.md).
+
 - Legacy kabin alanları ve yeni packed chamber/bed kaynakları birlikte incelendi; yeni alanların masaüstü uygulamasında önceliği gözlendi. Çelişkili aynı-frame ölçüm bağımsız modelde kabul edilmez. Nozül kimliği, kabin, yatak, fan gear/airduct, dryer ayrı. Fan gear fiziksel RPM değildir. HMS dört parçalı attr ve kod/seviye bilgisi ayrı ad alanı; bilinmeyen seviye bilinmiyor.
+<a id="a01-bbl-03"></a>
+
+#### A01-BBL-03 — Tam durum, delta ve oturum
+
+**Kanıt:** STATİK / SENTETİK · **Ortak ilke:** A01-ORTAK-02, A01-ORTAK-03, A01-ORTAK-04 · **Başvuru:** [research/bambulab-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-01.md).
+
 - push_status tam/delta başlangıç ve geri yükleme ayrımı; eksik alan eski snapshot'tan gelebilir. Geri yükleme hatası sayacı ve yeniden eşitleme davranışı kaynakta görülür; gerçek taşıma sıra garantisi varsayılmaz. Durum 0–11 ve eski metin etiketleri farklı; bitirme, hata, durdurma ve geçişler ayrı.
+<a id="a01-bbl-04"></a>
+
+#### A01-BBL-04 — Readiness ve alım zamanı
+
+**Kanıt:** ADAY / izole aritmetik · **Ortak ilke:** A01-ORTAK-02, A01-ORTAK-03, A01-ORTAK-04 · **Başvuru:** [research/bambulab-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-03.md).
+
 - **ADAY:** v01.10.02.64, v02.00.00.95 ve sabitlenmiş Studio kaynağında is_info_ready geçen süre farkı yönü ve mikro-saniye/mili-saniye karşılaştırması tutarsız; izole aritmetik doğrulandı, bütün uygulama kusuru yeniden üretilmedi. parse_json alım zamanını veri doğrulamasından önce güncelleyebilir. Ortak ilkeler 02–04 ile birleştirildi.
+<a id="a01-bbl-05"></a>
+
+#### A01-BBL-05 — Bağlantı ve yetkilendirme
+
+**Kanıt:** STATİK / BİLDİRİM · **Ortak ilke:** A01-ORTAK-04, A01-ORTAK-08 · **Başvuru:** [research/bambulab-02-field-reports.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-02-field-reports.json).
+
 - Tarihsel 30/15/3/5 saniye masaüstü bağlantı zamanlamaları fiziksel güvenlik süresi değildir; desteklenen normal izleme erişimi ve üretici izinleri korunur. Beş saha bildirimi aşama 02'de; keşif, yetkili bağlantı, veri başlangıcı ve video yeteneği ayrımı korunur.
+<a id="a01-bbl-06"></a>
+
+#### A01-BBL-06 — HMS kaynak envanteri
+
+**Kanıt:** STATİK · **Ortak ilke:** A01-ORTAK-07 · **Başvuru:** [research/bambulab-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-03.md).
+
 - HMS kaynak envanteri 378 dosya / 214.358.669 B (149 JSON, 228 PNG, 1 JPG); üç JSON şekil/metadata için okundu, sözlük içeriği alınmadı. Türkçe sözlük dahil masaüstü lokalizasyon kaynakları gömülü hedefe taşınmaz.
 
 ### 4.3 Host prototip
+
+<a id="a01-bbl-07"></a>
+
+#### A01-BBL-07 — C++23 host projeksiyon deneyi
+
+**Kanıt:** SENTETİK / HOST · **Ortak ilke:** A01-ORTAK-02, A01-ORTAK-07 · **Başvuru:** [research/agent01/ci-04.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/ci-04.json).
 
 Bağımsız C++23 sınırlı ASCII tam tampon projeksiyonu; cJSON ve jsmn lisans/allocator/token kaynakları kavramsal incelendi, bağımlılık seçilmedi. Araştırma sınırları 32 KiB girdi, derinlik 12; genel JSON, Unicode, bilinmeyen mükerrer anahtar reddi, akışlı parser, packed yeni alan, MQTT/TLS veya güncellik uygulaması değildir. 288 ayrı vaka ASan/UBSan ve optimize GCC13.3 yapılarda 288/288; 6×10.000 host deneyi. Çıktı 24 B, parser 48 B, derleyici stack tahminleri 96/240/32/96 B farklı fonksiyonlar içindir; giriş tamponu/çağrı yığını dahil değildir. Hedef kaynak kazancı iddiası yok.
 
 Kanıtlar: [research/bambulab-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-01.md) · [research/bambulab-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-02.md) · [research/bambulab-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-03.md) · [research/agent01/README.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/README.md) · [research/agent01/ci-04.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/ci-04.json).
 
+<a id="a01-section-5"></a>
+
 ## 5. Klipper ve Moonraker (upstream)
 
 ### 5.1 Kaynaklar ve sıcaklık mimarisi
 
+<a id="a01-klp-01"></a>
+
+#### A01-KLP-01 — Kaynak kökeni ve termal katmanlar
+
+**Kanıt:** STATİK · **Ortak ilke:** A01-ORTAK-05, A01-ORTAK-09, A01-ORTAK-10 · **Başvuru:** [research/agent01/klipper-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-01.md).
+
 İki depo 7.987 listelenmiş blob; BIGTREETECH Klipper çatalı seçili karşılaştırmada upstream'e göre 797 geri, 0 ileri. 41 kaynak referansı / 36 ayrı yol pinned ağaçla doğrulandı; bütün içerik/semantik denetim değil. Host düzenleme, ısı yükselme/error gözetimi, MCU aralık kontrolü ve zamanlanmış çıkış davranışı ayrı katmanlardır. PID türev/entegral sınırlaması, Steinhart-Hart/beta ve ADC interpolasyonu kavramsal incelendi, fiziksel kalibrasyon veya katsayı taşınmadı. Watchdog görevi donanımsal termal kesici değildir.
+
+<a id="a01-klp-02"></a>
+
+#### A01-KLP-02 — Gözlem ve sayısal önkoşul adayları
+
+**Kanıt:** ADAY · **Ortak ilke:** A01-ORTAK-02, A01-ORTAK-03, A01-ORTAK-05, A01-ORTAK-07 · **Başvuru:** [research/agent01/klipper-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-03.md).
 
 **Statik adaylar, tekilleştirilmiş:** (a) stale get_temp sıfır verirken get_status cached değeri sunabilir; heater_fan bu ayrımdan etkilenebilir; (b) truthiness tam sıfır agregasını atlayabilir; (c) ADC referans farkı/kalibrasyon eğimi sıfır bölme önkoşulu; (d) host temperature exception cached sıfır ve timer durması; (e) controller_fan callback sayısı ile geçen zaman farklı; (f) pulse/tachometer ve scheduled output kuyruğu yerel sınır/yaş belirsizliği; (g) PID kalibrasyonunun izole genlik/periyot aritmetik önkoşulları. Bunlar bütün uygulamada yeniden üretilmiş arızalar değildir. Referans: klipper-01–04.
 
 ### 5.2 Protokol ve zaman
 
+<a id="a01-klp-03"></a>
+
+#### A01-KLP-03 — Native API ve Moonraker aboneliği
+
+**Kanıt:** STATİK / SENTETİK · **Ortak ilke:** A01-ORTAK-01, A01-ORTAK-03, A01-ORTAK-04 · **Başvuru:** [research/agent01/moonraker-contract-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/moonraker-contract-01.md).
+
 Native Klipper Unix socket ETX JSON çerçevesi, Moonraker WebSocket/HTTP nesne sorgusu ayrı. Request ID yanıtlar sıra dışı gelebilir; status değişiklik alanları, açık null ve tam sorgu farklı; olay zamanı remote monotonic, fiziksel örnek zamanı değildir. Güncel Moonraker belgesi persistent WebSocket/Unix subscription, yenisinin önceki aboneliği değiştirmesi ve boş nesne ile iptal davranışını belirtir; tarihsel HTTP-associated bağlantı notları güncel HTTP abonelik desteği değildir. Upstream seçili subscription path yeni sorgu alıp caller'a filtreler; cache exclusions caller sonucunu silmez. U1 farkı §6.3'te tek kez.
+
+<a id="a01-klp-04"></a>
+
+#### A01-KLP-04 — MCU zaman, örnek ve iş metadata
+
+**Kanıt:** STATİK / SENTETİK · **Ortak ilke:** A01-ORTAK-02, A01-ORTAK-03, A01-ORTAK-05, A01-ORTAK-06, A01-ORTAK-09 · **Başvuru:** [research/agent01/klipper-04.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-04.md).
 
 MCU scheduling/shutdown ve 32-bit clock/sequence wrap; half-range belirsizliği, reset ve rollover ayrımı. ADC batched sample time, count ve overflow, bulk queue session reset; komut ACK'si ters yöndeki kayıp örneği garanti etmez. Native regresyon harness sözlük/platform araçları gerektirir, çalıştırılmadı. Print_stats virtual_sdcard yapılandırmasına bağlı; idle_timeout çalışma durumu baskı işi değildir, layer alanları optional. Sensor extrema host başlangıcından itibaren, zaman penceresi değil. Normalized fan speed ve tachometer RPM ayrı, tachometer yoksa null. 190/190 sentetik kayıt; gerçek ağ/target testi yok.
 
 Kanıtlar: [research/agent01/klipper-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-01.md) · [research/agent01/klipper-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-02.md) · [research/agent01/klipper-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-03.md) · [research/agent01/klipper-04.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-04.md) · [research/agent01/moonraker-contract-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/moonraker-contract-01.md) · [research/agent01/provider-metadata-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/provider-metadata-01.md).
 
+<a id="a01-section-6"></a>
+
 ## 6. Snapmaker
 
 ### 6.1 Model ve arayüz aileleri
+
+<a id="a01-smk-01"></a>
+
+#### A01-SMK-01 — Envanter ve model aileleri
+
+**Kanıt:** STATİK · **Ortak ilke:** A01-ORTAK-01, A01-ORTAK-06, A01-ORTAK-10 · **Başvuru:** [research/agent01/snapmaker-08.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-08.md).
 
 42 depo katalog; stage01 7 ağaç 11.256 blob; stage04 6 ek ağaç 8.602; stage05 U1 Fluidd 815; stage09 5 ek ağaç 2.335. Bunlar aşama envanterleri, benzersiz dosya içerik toplamı değildir. 65/65 önceki kaynak kaydı 63 ayrı sabitlenmiş yol / 14 snapshot ile eşleşti.
 
 | Aile | Kaynakta görülen yol / başlık | Önemli ayrım |
 |---|---|---|
 | Original / Original extended Z | Legacy metin seri, tek nozül; lazer/CNC seçenekleri | Yetkili fiziksel erişim ve Original LAN desteği kanıtlanmadı |
-| A150/A250/A350 (T/F alias'ları dahil) | SM2 legacy ve modüle göre SACP | Tek/çift nozzle, lazer/CNC aktif başlığı ayrı |
-| Artisan/A400 | SACP TCP/serial, dual zone, farklı çift nozül modülleri | Yatak ikinci bölge kabin havası değildir |
-| J1/J1s | SACP IDEX | İki nozzle ayrı; seçili enclosure fan/door alanı desteklenmiyor |
+| A150/A250/A350 | SM2 legacy ve modüle göre SACP | Tek/çift nozzle, lazer/CNC aktif başlığı ayrı |
+| Artisan | SACP TCP/serial, dual zone, farklı çift nozül modülleri | Yatak ikinci bölge kabin havası değildir |
+| J1 | SACP IDEX | İki nozzle ayrı; seçili enclosure fan/door alanı desteklenmiyor |
 | U1 | Kendi Klipper/Moonraker/Fluidd türevleri | Upstream ile API adı aynı olsa da cache/alan davranışı farklı |
 | Ray | Lazer kaynak metadata | FFF kapsamı değil |
 
 ### 6.2 SACP/SSTP ve modül gözlemleri
 
+<a id="a01-smk-02"></a>
+
+#### A01-SMK-02 — Protokol ve sıcaklık kaynağı ayrımı
+
+**Kanıt:** STATİK · **Ortak ilke:** A01-ORTAK-01, A01-ORTAK-05, A01-ORTAK-08 · **Başvuru:** [research/agent01/snapmaker-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-02.md).
+
 SACP belge ve TS/Java alıcıları, J1/Artisan controller kayıtları karşılaştırıldı. 13 bayt SACP header ile eski 8 bayt SSTP header farklı; length/checksum ve bütünlük kontratları ayrı. SACP scaled integer sıcaklık ile signed/unsigned target farklılıkları ve zone/extruder kimlikleri kaynakta sabitlendi; gerçek paket/ABI doğrulaması yok. Internal SM2 bus yüksek bayt önce, tenths ölçüm; LAN protokolü değildir. J1 tek bed zone signed target, Artisan koşullu ikinci zone unsigned target ve mode suffix; J1 hotend aboneliğinde her nozzle ayrı kayıt. Enclosure ölçüm desteği yoksa placeholder sıfır ölçüm değildir. Drybox ve motherboard sıcaklığı farklı kaynaklardır.
 
+<a id="a01-smk-03"></a>
+
+#### A01-SMK-03 — Çerçeveleme ve sonuç işleme adayları
+
+**Kanıt:** ADAY · **Ortak ilke:** A01-ORTAK-02, A01-ORTAK-04, A01-ORTAK-07, A01-ORTAK-08 · **Başvuru:** [research/agent01/snapmaker-09.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-09.md).
+
 **ADAY grupları:** TS/Java request sıra sınırı ve zero ID seçimi farklı; result gate öncesi decode, unmatched ACK, sınırlı süre/kapasite kanıtı ve pending temizliği belirsizlikleri. Java ekran alıcısında eksik minimum length guard adayı; Cura eklentisinde integrity kontrolü ve parçalı okuma, duplicate dispatch koşulu adayları. Bunlar test edilmemiş kaynak olasılıklarıdır, çalışır protokol kusuru veya güvenlik açığı iddiası değil. CRC yetkilendirme değildir. Ayrıntılı kaynak tanımlayıcıları ve veri biçimleri stage01/02/04/09 kanıtlarına bağlıdır.
+
+<a id="a01-smk-04"></a>
+
+#### A01-SMK-04 — Legacy modül ve ekran durumları
+
+**Kanıt:** STATİK / ADAY · **Ortak ilke:** A01-ORTAK-01, A01-ORTAK-02, A01-ORTAK-05, A01-ORTAK-06 · **Başvuru:** [research/agent01/snapmaker-05.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-05.md).
 
 SM2 screen coarse status 0 birçok durumu birleştirir, 3/4 work/pause bağlamı; upgrade sırasında yanıt bastırılabilir. İkinci nozzle alanı koşullu yazım adayı. Luban varsayılan extruder/IDEX ve ilk bed-zone seçimi, eksik sağ nozzle'ı sıfıra dönüştürme, module key/index karışımı ve tekrar eden modül dizileri statik adaylar. Ortak ID13 ve revizyon heuristiği cihaz yeteneği kanıtı değil. MotherBoardTemperatureInfo tekrar parse/ortak mutable referans adayı. Fan ve door ayrı; modül geri beslemesi/sentinel ve asimetrik door validation aralıkları incelendi, üretici fiziksel ayarları alınmadı.
 
 ### 6.3 U1 farkları (upstream ile birleşik)
 
+<a id="a01-smk-05"></a>
+
+#### A01-SMK-05 — U1 türevlerinin kapsamı
+
+**Kanıt:** STATİK · **Ortak ilke:** A01-ORTAK-01, A01-ORTAK-05, A01-ORTAK-06, A01-ORTAK-10 · **Başvuru:** [research/agent01/snapmaker-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-03.md).
+
 161 seçili Klipper Python yolu: 24 aynı, 103 farklı blob, 34 karşılaştırma ağacında yok. 39 Moonraker yolu: 8 aynı, 26 farklı, 5 karşılaştırma ağacında yok. GitHub fork metadata false; soy ilişkisi ispatlanmadı. U1 machine_state 15 ayrı numeric durum, job/maintenance/action ayrımı; purifier preheat/cooling/hot-chamber ve optional external sensor/RPM ayrı; ADC current None/kalibrasyon metadata fiziksel güç doğrulaması değil. Stale sıcaklık/zero davranışı ortak ilke 02–03 altında, Klipper ile tekrar sayılmaz.
+
+<a id="a01-smk-06"></a>
+
+#### A01-SMK-06 — U1 cache ve eksik alan
+
+**Kanıt:** STATİK / BİLDİRİM / ADAY · **Ortak ilke:** A01-ORTAK-02, A01-ORTAK-03, A01-ORTAK-04 · **Başvuru:** [research/agent01/snapmaker-06.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-06.md).
 
 **Birleştirilmiş tek cache bulgusu:** U1 covered subscription, cache'deki eski alanı son genel eventtime ile döndürebilir; config/settings exclusions alan eksikliğine yol açabilir. Upstream seçili kod yeni query alır. U1 #5 saha bildirimi koşullu mekanizmayı destekler, gerçek arıza yeniden üretilmedi. Stage03, stage06, moonraker-contract aynı bulgunun çapraz kanıtıdır. Job disconnect→error dönüşümü ve string identity karşılaştırması aday; exception system/motion namespace ayrı. Fluidd ordinary update coalescing yeni mesaj gelmezse son pending update'i bekletebilir; chart/default/monotonic ve wall-clock ayrımı. U1 docs RPM alanının olmaması çalışma zamanında RPM yokluğu değildir.
 
 ### 6.4 Original, saha ve sürüm metadata
 
+<a id="a01-smk-07"></a>
+
+#### A01-SMK-07 — Original bağlantı yolu ve saha kanıtı
+
+**Kanıt:** STATİK / BİLDİRİM / ADAY · **Ortak ilke:** A01-ORTAK-01, A01-ORTAK-04, A01-ORTAK-08, A01-ORTAK-10 · **Başvuru:** [research/agent01/snapmaker-07.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-07.md).
+
 Luban 4.8.2→4.9.0 detector-path değişimi kesin; timeout binary fallback, kısa marker ve completion static adayları; #2435 regresyonunun nedenselliği kanıtlanmadı. Port open, protocol hint ve hazır uygulama farklı. Marlin text parser'da sayısal doğrulama adayı; startup/close komut dizileri taşınmadı. DHCP/ad ve model ilanı mutlak kimlik değil; 10 saha kaydı (#1824, #2382, #2435, #2467, #2189, J1 #1, Artisan #1, U1 Moonraker #5, U1 Klipper #15/#18). Preview ve live, ETA eksik ve sıfır, izin reddi ve geçici bağlantı hatası ayrımı. U1 control binary/PIN normal yetkilendirmesi korunur.
+
+<a id="a01-smk-08"></a>
+
+#### A01-SMK-08 — Release metadata ve belge sınırları
+
+**Kanıt:** STATİK · **Ortak ilke:** A01-ORTAK-01, A01-ORTAK-10 · **Başvuru:** [research/agent01/snapmaker-09.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-09.md).
 
 EN/CN metadata eşleşmesi: Artisan V2.8.1_20260626, SM2 V1.21.0_20260213, J1 V2.8.0_20251217. Yayın metadata, binary veya minimum destek kanıtı değil. Toolhead ve firmware metadata belgeleri, conditional temperature reporting incelendi. Luban-test 26 seçili yol, 9 aynı/17 farklı/0 yalnız. 333/333 sentetik model kaydı; gerçek ağ, serial, ABI ve cihaz doğrulaması yok.
 
 Kanıtlar: [research/agent01/snapmaker-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-01.md) · [research/agent01/snapmaker-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-02.md) · [research/agent01/snapmaker-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-03.md) · [research/agent01/snapmaker-04.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-04.md) · [research/agent01/snapmaker-05.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-05.md) · [research/agent01/snapmaker-06.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-06.md) · [research/agent01/snapmaker-07.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-07.md) · [research/agent01/snapmaker-08.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-08.md) · [research/agent01/snapmaker-09.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-09.md) · [research/agent01/moonraker-contract-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/moonraker-contract-01.md) · [research/agent01/provider-metadata-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/provider-metadata-01.md).
 
+<a id="a01-section-7"></a>
+
 ## 7. Prusa
 
 ### 7.1 Sağlayıcı ayrımı ve kapsam
 
-86 depo adı tek katalog sayfasında; 5 öncelikli tree 22.082 blob, SDK/Connect 2 ağaç 7.533 blob, Slicer/FFF 2 ağaç 7.023 blob, MMU/SL1 2 ağaç 2.438 blob. Seçili kaynak kapsamı tamamlandı; bütün 86 depo içeriği audit edilmedi. Aşama 02 arşivi bulunmuyor; yalnızca kabul edilmiş diğer aşamalar konsolide edildi.
+<a id="a01-pru-01"></a>
+
+#### A01-PRU-01 — Katalog ve sağlayıcı ayrımı
+
+**Kanıt:** STATİK · **Ortak ilke:** A01-ORTAK-01, A01-ORTAK-05, A01-ORTAK-10 · **Başvuru:** [research/agent01/prusa-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-01.md).
+
+86 depo adı tek katalog sayfasında; 5 öncelikli tree 22.082 blob, SDK/Connect 2 ağaç 7.533 blob, Slicer/FFF 2 ağaç 7.023 blob, MMU/SL1 2 ağaç 2.438 blob. Seçili kaynak kapsamı tamamlandı; bütün 86 depo içeriği audit edilmedi. Arşiv kapsamı ve tarihsel eksiklik A01-GAP-01 kaydında ayrı yönetilir.
 
 | Sağlayıcı | Gözlenen bilgi | Sınır |
 |---|---|---|
@@ -180,17 +381,39 @@ Kanıtlar: [research/agent01/snapmaker-01.md](https://github.com/decopa-eng/THER
 
 ### 7.2 API, kimlik ve iş durumu
 
+<a id="a01-pru-02"></a>
+
+#### A01-PRU-02 — Yerel API, sıcaklık ve sürüm semantiği
+
+**Kanıt:** STATİK · **Ortak ilke:** A01-ORTAK-01, A01-ORTAK-02, A01-ORTAK-03, A01-ORTAK-05 · **Başvuru:** [research/agent01/prusa-04.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-04.md).
+
 v6.0.0, v6.2.0, v6.3.0, v6.4.0 ve pinned Buddy master: 20 path/blob kaydı, 18 ayrı path/blob çift; v6.2/v6.3 status renderer ve basic_gets aynı. Dört ayrı renderer'da temel alanlar korunur, flow kaynağı master'da seçili virtual tool, önceki sürümlerde active hotend. Optional job/time, geçersiz kalan süre alanı atlanır. Job yok 204 olabilir, hata yanıtı job yok değildir. Legacy tool0 fiziksel nozzle 0 iken status aktif nozzle; çoklu nozzle farklılığı doğaldır. Storage shape Buddy object vs bridge list. **Version server alanı** Buddy'de lwIP/network stack, Python bridge'de paket sürümü; aynı anahtar aynı semantik değil. Connect internal parametreleri (bazı chamber/filtration dahil) yerel Link erişimi anlamına gelmez; seçili path missing chamber değerini zero fallback ile sunabilir. Prusa-Link cache ve adaptive cadence, omitted values merge; alım zamanı fiziksel yaş değildir.
+
+<a id="a01-pru-03"></a>
+
+#### A01-PRU-03 — İş, tool ve server gözlem kimliği
+
+**Kanıt:** STATİK / SENTETİK · **Ortak ilke:** A01-ORTAK-01, A01-ORTAK-02, A01-ORTAK-03, A01-ORTAK-06 · **Başvuru:** [research/agent01/prusa-06.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-06.md).
 
 Köprüde base/print/override state ve dışa verilen durum, iş kimliği başlangıç/recovery/ending ayrı; dış etiket her iç durumu göstermez. Firmware model sözcüğü, normalize profil ve alias ayrı; XLP/3.1.1→XL+ kaynak metadata. Eski flat tool modeli kısmen yerini head/feeder ağacına bırakmış; selected head ve loaded slot farklı. Connect SDK timestamp envelope fiziksel örnek zamanı değil. Home Assistant null patch path'i kaldırabilir, head-zero fallback fiziksel seçim değil. Telemetry notification replay offset içermez; durable state cursor ölçüm tamlığı değil. Printer status, job, accessory, optional storage ve UI fallback ayrı.
 
 ### 7.3 Saha ve sürüm kanıtı
 
+<a id="a01-pru-04"></a>
+
+#### A01-PRU-04 — Saha, release ve profil metadata
+
+**Kanıt:** STATİK / BİLDİRİM · **Ortak ilke:** A01-ORTAK-01, A01-ORTAK-05, A01-ORTAK-10 · **Başvuru:** [research/agent01/prusa-08.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-08.md).
+
 Buddy #4459/#5313 kabin/filtration telemetrisi talebi; #5570 INDX per-tool identity bildirimi, #5555/#5193 uygulama bağlantısı kaybı. Link #1044 yönlendirilerek kapalı, #1032 gecikme/BUSY, #1024 eksik sıcaklık, #1036 aksesuar. 9 issue gövdesi, 6 thread'de 43 yorum döndü, seçili yorumlar incelendi. PR #5194 kabin status önerisi inceleme anında birleşmemiş. Link PR #1009 ve #1080 merge commit'leri pinned master geçmişinde fakat 0.8.1 etiket geçmişinde değil; 0.8.2/v0.8.2 çözülmedi. Merge, release, yüklü sürüm ve gerçek cihaz sonucu ayrılır. Prusa stage08: 59/59 önceki path/blob kaydı, 51 ayrı yol / 10 snapshot eşleşmesi. Stage09 yedi kaynak doğrulandı; preset index 413 sürüm satırı, 2.5.20 ilk listelenen profil, slicer min 2.9.6; firmware API min sürüm değildir. Slicer optional storage HTTP hata toleransı ve server list success, gözlem başarısı değildir. 124/124 sentetik model kaydı; cihaz yok.
 
 Kanıtlar: [research/agent01/prusa-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-01.md) · [research/agent01/prusa-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-03.md) · [research/agent01/prusa-04.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-04.md) · [research/agent01/prusa-05.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-05.md) · [research/agent01/prusa-06.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-06.md) · [research/agent01/prusa-07.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-07.md) · [research/agent01/prusa-08.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-08.md) · [research/agent01/prusa-09.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-09.md) · [research/agent01/prusa-10.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-10.md) · [research/agent01/provider-metadata-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/provider-metadata-01.md).
 
+<a id="a01-section-8"></a>
+
 ## 8. Doğrulama ve mükerrer kayıtların düzeltilmesi
+
+### A01-VER-01 — Test sonuç defteri
 
 | Alan | Test dosyası | Başarılı sentetik kayıt |
 |---|---:|---:|
@@ -203,6 +426,8 @@ Kanıtlar: [research/agent01/prusa-01.md](https://github.com/decopa-eng/THERMION
 
 Son doğrulanmış birikimli CI: [51480056533](https://github.com/decopa-eng/THERMION/actions/runs/51480056533), 0 uyarı satırı. Stage04 Bambu ayrı host CI: [51467644201](https://github.com/decopa-eng/THERMION/actions/runs/51467644201), 288 farklı vaka iki yapılandırmada PASS. 288+288 olarak farklı vaka sayılmaz; 868 ile kapsam eşdeğerliği/dedup kanıtı olmadığından tek benzersiz test toplamı hesaplanmaz. Önceki 411/744/775/... ara CI sayıları kümülatiftir. Son ledger 22 dosyada test adı tekrarı olmadığını doğrular; farklı suite'ler arasında semantik benzersizlik iddiası yok.
 
+### A01-VER-02 — Tekilleştirme ve düzeltme defteri
+
 | Düzeltilen tekrar/çelişki | Birleşik karar |
 |---|---|
 | Yardımcı 36/42/57 imaj sayıları | Son corpus 57; ara toplamlar tarihsel, iki kurtarma kapsayıcısı yeni app değil |
@@ -211,28 +436,71 @@ Son doğrulanmış birikimli CI: [51480056533](https://github.com/decopa-eng/THE
 | U1 cache/eksik alan #5 | Tek bulgu; stage03/06 ve Moonraker kontrat çapraz kanıt |
 | Provider identity ve alias, firmware/minimum/profile | Ortak A01-ORTAK-01/10; model listeleri runtime destek tablosu değil |
 | Fan isteği ve RPM, ikinci bed/dryer/board/kabin | A01-ORTAK-05; isim benzerliği fiziksel ölçüm değil |
-| Eski “Prusa'ya başlanmadı” / sonraki kapanış kayıtları | Tarihsel scope sınırı kaldırılmıştı; bugünkü hedefli Prusa keşfi tamamlandı, 02 arşiv boşluğu hariç |
+| Eski “Prusa'ya başlanmadı” / sonraki kapanış kayıtları | Önceki kapsam kısıtı kaldırıldı; hedefli kaynak keşfi tamamlandı. Arşiv eksikliği, araştırma kapanışından ayrı (A01-GAP-01). |
 | ESP32 “hiç doğrulanmadı” | Önceki izole cross object ve MQTT component build kanıtları var, tam hedef uygulama/runtime yok |
 | Kaynak kimlik sayıları | Klipper 41, Snapmaker 65, Prusa 59 gibi audit sayıları ayrı kapsamlar; sonraki çapraz kayıtlar ve aynı yol farklı ref çiftleri topluca benzersiz kaynak sayılmaz |
 
 Kaynak: [research/agent01/traceability-01-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/traceability-01-evidence.json) · [research/agent01/prusa-06-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-06-ci.json) · [research/agent01/ci-04.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/ci-04.json) · [research/agent01/prusa-10-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-10-evidence.json). Bu birleştirme sırasında testler yeniden çalıştırılmadı.
 
+<a id="a01-section-9"></a>
+
 ## 9. Açık işler ve gereksinim izleri
 
-| Konu | İlgili taslak kimlik | Durum |
+### 9.1 Gereksinim izlenebilirliği
+
+| Ortak kayıtlar | Taslak gereksinim / backlog | Kabul durumu |
 |---|---|---|
-| Provider/kimlik | THM-SAF-007/011; THM-OPEN-008/010 | Yetkili gerçek cihaz ve yüklü build kanıtı yok |
-| Örnek tazeliği / ölçüm kaynağı | THM-SAF-004/005/007/011; THM-OPEN-003/008 | Kalibre yerel algılama ve gerçek kaynak doğrulaması açık |
-| Durum/iş metadata | THM-SAF-007/011; THM-OPEN-008 | Gerçek geçişler ve bağımsız inceleme açık |
-| Ayrıştırma/kaynak | THM-OPEN-006/008/009 | Tam ESP32 hedef uygulaması, çalışma zamanı ve ölçülen kaynaklar açık |
-| Fiziksel güvenlik | THM-SAF-001–014; THM-OPEN-001–005 | Beş P0 kapısı açık, deploy yok |
+| A01-ORTAK-01, 08, 10 | THM-SAF-007/011; THM-OPEN-008/010 | Açık: kimlik, sağlayıcı, yüklü build ve yetkili gerçek bağlantı |
+| A01-ORTAK-02, 03, 05 | THM-SAF-004/005/007/011; THM-OPEN-003/008 | Açık: ölçüm kaynağı, kalibrasyon, örnek yaşı |
+| A01-ORTAK-04, 06 | THM-SAF-007/011; THM-OPEN-008 | Açık: gerçek oturum ve durum geçişleri |
+| A01-ORTAK-07 | THM-SAF-007/011; THM-OPEN-006/008/009 | Açık: hedef build, parser, kaynak ve çalışma zamanı ölçümü |
+| A01-ORTAK-09 | THM-SAF-001–014; THM-OPEN-001–005 | Açık: fiziksel güvenlik, bağımsız koruma ve resmi inceleme |
 
-- **Prusa 02:** önceki güvenlik kontrolü nedeniyle kaydedilememiş ve kanonik depoda yok. İçeriği yeniden oluşturulmadı, test olarak sayılmadı, engel aşılmış gibi gösterilmedi. Bu dosya mevcut kabul edilmiş araştırmayı birleştirir; eksik aşamanın izinli arşiv kurtarması ayrı açık iştir.
-- **Gerçek yazıcı desteği:** Bambu X1C yetkili LAN; Klipper yapılandırılmış gerçek nesneler; Snapmaker Original seri ve diğer model/dialect doğrulamaları; Prusa yüklü sağlayıcı ve firmware. Hepsi açık.
-- **ESP32:** AJAN 02'nin R006 çapraz nesne ve R018 SDK MQTT bileşen derlemesi kısmi kanıt sağlar. R019 ve R020 libc deneyleri başarısız olarak kayıtlı; sonraki AJAN 02 deneyi bu dosyada yeniden doğrulanmadı. Son durum için [AJAN 02 HANDOFF](../agent02/HANDOFF.md). Tam link/runtime veya fiziksel onay iddiası yok.
-- **P0:** PCB/çıktı davranışı, heater/fan koruması, NTC kalibrasyonu, bağımsız fiziksel koruma ve güvenli güncelleme/kurtarma kanıtı gerekiyor. [Kanonik açık kapılar](../open-issues.md) ve [taslak gereksinimler](../../spec/requirements.md) yetkili kayıttır. Hiçbir güvenlik kapısı kapatılmadı. Strict clean-room separation/lisans kabulü açık. No vendor source, UI, firmware, coefficients or calibration tables copied; no deployment.
+Bu eşleştirme taslakların karşılandığı anlamına gelmez. Tüm 14 taslak SAF kimliği ve ilgili backlog kalemleri önceki [izlenebilirlik kanıtında](traceability-01-evidence.json) ayrıntılıdır.
 
-## 10. Sabitlenmiş arşiv ve kaynak kanıt indeksi
+### 9.2 Açık işlerin tekil durum defteri
+
+| Kimlik | Konu | Durum | İş türü / bağımlılık |
+|---|---|---|---|
+| A01-GAP-01 | Prusa 02 tarihsel arşiv eksikliği | ARCHIVE-INCOMPLETE | Belge/kanıt bütünlüğü; yeni araştırmanın veya genel GitHub yazma yeteneğinin engeli olarak değerlendirilmez |
+| A01-GAP-02 | Gerçek yazıcı uyumluluğu | UNVERIFIED | Yetkili model/firmware/provider gözlemi ve bağımsız inceleme |
+| A01-GAP-03 | ESP32 hedef kanıtı | PARTIAL | AJAN 02 izole build kanıtı mevcut; tam ürün link/runtime ve kaynak ölçümü açık |
+| A01-GAP-04 | Fiziksel güvenlik | OPEN-P0 | Mevcut THM-OPEN-001–005 dağıtım kapıları; fiziksel kanıt ve inceleme |
+| A01-GAP-05 | Prusa 0.8.2 sürüm kökeni | UNRESOLVED | Sürüm ref/dağıtım kanıtı; A01-PRU-04'e bağlı |
+| A01-GAP-06 | Strict clean-room ve lisans kabulü | OPEN | THM-OPEN-010; mevcut proje kabul süreci |
+
+<a id="a01-gap-01"></a>
+
+#### A01-GAP-01 — GitHub yazma yeteneği ve Prusa 02 arşivi
+
+**Ayrım:** Sonraki yazma hataları çözülmüş, yeni Prusa ve birleşik araştırma kayıtları GitHub'a başarıyla işlenmiştir. Bu nedenle aktif ve genel bir GitHub yazma engeli **yoktur**. Ancak tarihsel aşama 02'nin ilk yazma işlemi tamamlanmamıştır; `c74bcae705151c35646f10e6622163e110883028` ağacında ilgili `prusa-02` dosyası bulunmadı. Önceki [triage kaydı](blocker-triage-01-evidence.json) da aynı eksikliği belgelemektedir. Bu kayıt, yeni entegrasyon çalışmasının zorunlu önkoşulu olarak tanımlanmamıştır; arşivdeki tarihsel boşluk olarak korunur. Aşama 02'nin arşiv kurtarması ancak izinli, doğrulanmış kanıtla kapatılır. Engellenen içerik yeniden üretilmedi, güvenlik kontrolü aşılmadı, test sayısına eklenmedi. Hedefli Prusa kaynak keşfi tamamlanmış durumdadır.
+
+#### A01-GAP-02 — Gerçek yazıcı desteği
+
+Bambu X1C yetkili LAN; Klipper yapılandırılmış nesneler; Snapmaker Original seri ve diğer model/dialect doğrulamaları; Prusa yüklü sağlayıcı/firmware. Kabul kanıtı: gerçek, yetkili gözlemler ve bağımsız değerlendirme. Kaynak araştırması tek başına yeterli değil.
+
+#### A01-GAP-03 — ESP32
+
+AJAN 02 R006 çapraz nesne ve R018 SDK MQTT bileşen derlemesi kısmi kanıt. R019/R020 libc deneyleri önceki kayıtlarda başarısız; R021 ve daha sonraki çalışmaların güncel sonucu burada bağımsız olarak doğrulanmamıştır. Yetkili kaynak: [AJAN 02 HANDOFF](../agent02/HANDOFF.md). Tam link/runtime veya fiziksel onay iddiası yok.
+
+#### A01-GAP-04 — Fiziksel güvenlik
+
+PCB/çıktı davranışı, heater/fan koruması, NTC kalibrasyonu, bağımsız fiziksel koruma ve güvenli güncelleme/kurtarma. [Kanonik açık kapılar](../open-issues.md) ve [taslak gereksinimler](../../spec/requirements.md) yetkili kayıttır. P0 kapıları offline araştırmanın genel engeli değil, dağıtım engelidir. Hiçbir güvenlik kapısı kapatılmadı.
+
+#### A01-GAP-05 ve 06 — Sürüm kökeni ve clean-room kabulü
+
+Prusa sürüm kanıtı §7 A01-PRU-04 ile; lisans ve bağımsızlık kabulü THM-OPEN-010 ile izlenir. Üretici kaynak kodu, UI, firmware, katsayı veya kalibrasyon tablosu kopyalanmadı; yeni dağıtım yapılmadı.
+
+### 9.3 Değişiklik kaydı
+
+| Revizyon | İşlem | Doğrulama |
+|---|---|---|
+| 01 | 36 araştırma raporu ve 84 makine-okunabilir kayıt birleştirildi | 120/120 arşiv kimliği, mükerrer arşiv yolu yok |
+| 02 | Sistematik kayıt kimliği, kanıt sınıfı, ortak ilke ve kaynak eşleştirmesi; açık işlerin ayrı durumları; desteklenmeyen model alias'larının kaldırılması | 31 teknik kayıt grubu, 10 ortak ilke, 6 açık iş kimliği, 120 arşiv yolu korunur; yeni deney yok |
+
+<a id="a01-section-10"></a>
+
+## 10. Sabitlenmiş arşiv ve kaynak kanıt indeksi (A01-ARCH)
 
 Aşağıdaki arşiv bağlantıları eski araştırma dosyalarını korur. Her satırdaki Git blob kimliği, birleştirme için kullanılan sabitlenmiş kaynağı tanımlar; içerik ve semantik tekrar denetimi iddiası değildir. Bu belge tek birleşik okuma noktasıdır; makine-okunabilir sonuçlar ve geçmiş kanıtlar arşiv olarak kalır.
 
