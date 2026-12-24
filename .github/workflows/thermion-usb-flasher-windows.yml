@@ -74,7 +74,6 @@ jobs:
           Compress-Archive -Path release/* -DestinationPath THERMION_USB_Flasher_Windows_x64.zip -Force
           Get-FileHash THERMION_USB_Flasher_Windows_x64.zip -Algorithm SHA256 |
             Format-List | Out-String | Set-Content release/SHA256.txt
-          Copy-Item release/SHA256.txt release/
 
       - name: Upload standalone executable and ZIP
         uses: actions/upload-artifact@v4
