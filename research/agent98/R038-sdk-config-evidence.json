@@ -1,0 +1,428 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R038",
+  "baseline": "677eb7fdc6bd280614637a34c5650f74bfc0724a",
+  "sdk": {
+    "run": 51539539757,
+    "job": 159284850983,
+    "head": "caef2d537d01bc07419be23c4f9ccefcfe8e9043",
+    "conclusion": "success",
+    "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "containerDigest": "sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+    "harnessBlob": "88c44eba2c8821e4c58c88ce50bfe2b7139635a0",
+    "harnessSHA256": "239ffdd9d99cabbfa7924fe451d1e0f43b8b922c21bd4e3857350447ac153f6f",
+    "workflowBlob": "7492ef11e8c6117004f8e778dc7e4dd1236a885a",
+    "normalizedLogCharacters": 114042,
+    "jsonCharacters": 6674,
+    "rawRows": [
+      {
+        "name": "base",
+        "requested": {},
+        "sha256": "941e61afeeffdeb2bd90d26f698492d69186c41dedd0d807d0b7fddbadaacada",
+        "selected": {
+          "CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM": "10",
+          "CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM": "32",
+          "CONFIG_ESP_WIFI_TX_BUFFER_TYPE": "1",
+          "CONFIG_ESP_WIFI_STATIC_TX_BUFFER_NUM": null,
+          "CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM": "32",
+          "CONFIG_ESP_WIFI_RX_BA_WIN": "6",
+          "CONFIG_ESP_WIFI_TX_BA_WIN": "6",
+          "CONFIG_ESP_WIFI_AMPDU_RX_ENABLED": "y",
+          "CONFIG_ESP_WIFI_AMPDU_TX_ENABLED": "y",
+          "CONFIG_ESP_WIFI_IRAM_OPT": "y",
+          "CONFIG_ESP_WIFI_RX_IRAM_OPT": "y",
+          "CONFIG_LWIP_IRAM_OPTIMIZATION": "n",
+          "CONFIG_LWIP_TCP_SND_BUF_DEFAULT": "5760",
+          "CONFIG_LWIP_TCP_WND_DEFAULT": "5760",
+          "CONFIG_LWIP_TCP_RECVMBOX_SIZE": "6",
+          "CONFIG_LWIP_MAX_SOCKETS": "10",
+          "CONFIG_LWIP_TCP_MSS": "1440",
+          "CONFIG_ESP_WIFI_ENABLE_WPA3_SAE": "y",
+          "CONFIG_ESP_WIFI_MBEDTLS_CRYPTO": "y"
+        },
+        "delta_from_base": {}
+      },
+      {
+        "name": "bounded",
+        "requested": {
+          "CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM": "6",
+          "CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM": "12",
+          "CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM": "12",
+          "CONFIG_LWIP_TCP_SND_BUF_DEFAULT": "2880",
+          "CONFIG_LWIP_TCP_WND_DEFAULT": "2880"
+        },
+        "sha256": "9ec12e0652b11037bbd392427327aa2c9fb977644f77c23d1c09dffb3686276d",
+        "selected": {
+          "CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM": "6",
+          "CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM": "12",
+          "CONFIG_ESP_WIFI_TX_BUFFER_TYPE": "1",
+          "CONFIG_ESP_WIFI_STATIC_TX_BUFFER_NUM": null,
+          "CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM": "12",
+          "CONFIG_ESP_WIFI_RX_BA_WIN": "6",
+          "CONFIG_ESP_WIFI_TX_BA_WIN": "6",
+          "CONFIG_ESP_WIFI_AMPDU_RX_ENABLED": "y",
+          "CONFIG_ESP_WIFI_AMPDU_TX_ENABLED": "y",
+          "CONFIG_ESP_WIFI_IRAM_OPT": "y",
+          "CONFIG_ESP_WIFI_RX_IRAM_OPT": "y",
+          "CONFIG_LWIP_IRAM_OPTIMIZATION": "n",
+          "CONFIG_LWIP_TCP_SND_BUF_DEFAULT": "2880",
+          "CONFIG_LWIP_TCP_WND_DEFAULT": "2880",
+          "CONFIG_LWIP_TCP_RECVMBOX_SIZE": "6",
+          "CONFIG_LWIP_MAX_SOCKETS": "10",
+          "CONFIG_LWIP_TCP_MSS": "1440",
+          "CONFIG_ESP_WIFI_ENABLE_WPA3_SAE": "y",
+          "CONFIG_ESP_WIFI_MBEDTLS_CRYPTO": "y"
+        },
+        "delta_from_base": {
+          "CONFIG_ESP32_WIFI_DYNAMIC_RX_BUFFER_NUM": [
+            "32",
+            "12"
+          ],
+          "CONFIG_ESP32_WIFI_DYNAMIC_TX_BUFFER_NUM": [
+            "32",
+            "12"
+          ],
+          "CONFIG_ESP32_WIFI_STATIC_RX_BUFFER_NUM": [
+            "10",
+            "6"
+          ],
+          "CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM": [
+            "32",
+            "12"
+          ],
+          "CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM": [
+            "32",
+            "12"
+          ],
+          "CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM": [
+            "10",
+            "6"
+          ],
+          "CONFIG_LWIP_TCP_SND_BUF_DEFAULT": [
+            "5760",
+            "2880"
+          ],
+          "CONFIG_LWIP_TCP_WND_DEFAULT": [
+            "5760",
+            "2880"
+          ],
+          "CONFIG_TCP_SND_BUF_DEFAULT": [
+            "5760",
+            "2880"
+          ],
+          "CONFIG_TCP_WND_DEFAULT": [
+            "5760",
+            "2880"
+          ]
+        }
+      },
+      {
+        "name": "static_tx",
+        "requested": {
+          "CONFIG_ESP_WIFI_STATIC_TX_BUFFER": "y",
+          "CONFIG_ESP_WIFI_STATIC_TX_BUFFER_NUM": "16"
+        },
+        "sha256": "3fe248a1e5ce6cb6c3c6fb203de5c358631dd32f1ae5228a0fd8c5fdf94a8b68",
+        "selected": {
+          "CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM": "10",
+          "CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM": "32",
+          "CONFIG_ESP_WIFI_TX_BUFFER_TYPE": "0",
+          "CONFIG_ESP_WIFI_STATIC_TX_BUFFER_NUM": "16",
+          "CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM": null,
+          "CONFIG_ESP_WIFI_RX_BA_WIN": "6",
+          "CONFIG_ESP_WIFI_TX_BA_WIN": "6",
+          "CONFIG_ESP_WIFI_AMPDU_RX_ENABLED": "y",
+          "CONFIG_ESP_WIFI_AMPDU_TX_ENABLED": "y",
+          "CONFIG_ESP_WIFI_IRAM_OPT": "y",
+          "CONFIG_ESP_WIFI_RX_IRAM_OPT": "y",
+          "CONFIG_LWIP_IRAM_OPTIMIZATION": "n",
+          "CONFIG_LWIP_TCP_SND_BUF_DEFAULT": "5760",
+          "CONFIG_LWIP_TCP_WND_DEFAULT": "5760",
+          "CONFIG_LWIP_TCP_RECVMBOX_SIZE": "6",
+          "CONFIG_LWIP_MAX_SOCKETS": "10",
+          "CONFIG_LWIP_TCP_MSS": "1440",
+          "CONFIG_ESP_WIFI_ENABLE_WPA3_SAE": "y",
+          "CONFIG_ESP_WIFI_MBEDTLS_CRYPTO": "y"
+        },
+        "delta_from_base": {
+          "CONFIG_ESP32_WIFI_DYNAMIC_TX_BUFFER": [
+            "y",
+            "n"
+          ],
+          "CONFIG_ESP32_WIFI_DYNAMIC_TX_BUFFER_NUM": [
+            "32",
+            null
+          ],
+          "CONFIG_ESP32_WIFI_STATIC_TX_BUFFER": [
+            "n",
+            "y"
+          ],
+          "CONFIG_ESP32_WIFI_STATIC_TX_BUFFER_NUM": [
+            null,
+            "16"
+          ],
+          "CONFIG_ESP32_WIFI_TX_BUFFER_TYPE": [
+            "1",
+            "0"
+          ],
+          "CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER": [
+            "y",
+            "n"
+          ],
+          "CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM": [
+            "32",
+            null
+          ],
+          "CONFIG_ESP_WIFI_STATIC_TX_BUFFER": [
+            "n",
+            "y"
+          ],
+          "CONFIG_ESP_WIFI_STATIC_TX_BUFFER_NUM": [
+            null,
+            "16"
+          ],
+          "CONFIG_ESP_WIFI_TX_BUFFER_TYPE": [
+            "1",
+            "0"
+          ]
+        }
+      },
+      {
+        "name": "iram_off",
+        "requested": {
+          "CONFIG_ESP_WIFI_IRAM_OPT": "n",
+          "CONFIG_ESP_WIFI_RX_IRAM_OPT": "n"
+        },
+        "sha256": "1dadb28d394c1f06013830ae5b8af6d16f71616b55b1c4c54636ae9005bc7cf7",
+        "selected": {
+          "CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM": "10",
+          "CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM": "32",
+          "CONFIG_ESP_WIFI_TX_BUFFER_TYPE": "1",
+          "CONFIG_ESP_WIFI_STATIC_TX_BUFFER_NUM": null,
+          "CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM": "32",
+          "CONFIG_ESP_WIFI_RX_BA_WIN": "6",
+          "CONFIG_ESP_WIFI_TX_BA_WIN": "6",
+          "CONFIG_ESP_WIFI_AMPDU_RX_ENABLED": "y",
+          "CONFIG_ESP_WIFI_AMPDU_TX_ENABLED": "y",
+          "CONFIG_ESP_WIFI_IRAM_OPT": "n",
+          "CONFIG_ESP_WIFI_RX_IRAM_OPT": "n",
+          "CONFIG_LWIP_IRAM_OPTIMIZATION": "n",
+          "CONFIG_LWIP_TCP_SND_BUF_DEFAULT": "5760",
+          "CONFIG_LWIP_TCP_WND_DEFAULT": "5760",
+          "CONFIG_LWIP_TCP_RECVMBOX_SIZE": "6",
+          "CONFIG_LWIP_MAX_SOCKETS": "10",
+          "CONFIG_LWIP_TCP_MSS": "1440",
+          "CONFIG_ESP_WIFI_ENABLE_WPA3_SAE": "y",
+          "CONFIG_ESP_WIFI_MBEDTLS_CRYPTO": "y"
+        },
+        "delta_from_base": {
+          "CONFIG_ESP32_WIFI_IRAM_OPT": [
+            "y",
+            "n"
+          ],
+          "CONFIG_ESP32_WIFI_RX_IRAM_OPT": [
+            "y",
+            "n"
+          ],
+          "CONFIG_ESP_WIFI_IRAM_OPT": [
+            "y",
+            "n"
+          ],
+          "CONFIG_ESP_WIFI_RX_IRAM_OPT": [
+            "y",
+            "n"
+          ]
+        }
+      },
+      {
+        "name": "combined",
+        "requested": {
+          "CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM": "6",
+          "CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM": "12",
+          "CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM": "12",
+          "CONFIG_LWIP_TCP_SND_BUF_DEFAULT": "2880",
+          "CONFIG_LWIP_TCP_WND_DEFAULT": "2880",
+          "CONFIG_ESP_WIFI_IRAM_OPT": "n",
+          "CONFIG_ESP_WIFI_RX_IRAM_OPT": "n"
+        },
+        "sha256": "35a2c60274adf4eda60ebeb89fa0f3e70af700ec70534672a03cf3c3de260a1a",
+        "selected": {
+          "CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM": "6",
+          "CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM": "12",
+          "CONFIG_ESP_WIFI_TX_BUFFER_TYPE": "1",
+          "CONFIG_ESP_WIFI_STATIC_TX_BUFFER_NUM": null,
+          "CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM": "12",
+          "CONFIG_ESP_WIFI_RX_BA_WIN": "6",
+          "CONFIG_ESP_WIFI_TX_BA_WIN": "6",
+          "CONFIG_ESP_WIFI_AMPDU_RX_ENABLED": "y",
+          "CONFIG_ESP_WIFI_AMPDU_TX_ENABLED": "y",
+          "CONFIG_ESP_WIFI_IRAM_OPT": "n",
+          "CONFIG_ESP_WIFI_RX_IRAM_OPT": "n",
+          "CONFIG_LWIP_IRAM_OPTIMIZATION": "n",
+          "CONFIG_LWIP_TCP_SND_BUF_DEFAULT": "2880",
+          "CONFIG_LWIP_TCP_WND_DEFAULT": "2880",
+          "CONFIG_LWIP_TCP_RECVMBOX_SIZE": "6",
+          "CONFIG_LWIP_MAX_SOCKETS": "10",
+          "CONFIG_LWIP_TCP_MSS": "1440",
+          "CONFIG_ESP_WIFI_ENABLE_WPA3_SAE": "y",
+          "CONFIG_ESP_WIFI_MBEDTLS_CRYPTO": "y"
+        },
+        "delta_from_base": {
+          "CONFIG_ESP32_WIFI_DYNAMIC_RX_BUFFER_NUM": [
+            "32",
+            "12"
+          ],
+          "CONFIG_ESP32_WIFI_DYNAMIC_TX_BUFFER_NUM": [
+            "32",
+            "12"
+          ],
+          "CONFIG_ESP32_WIFI_IRAM_OPT": [
+            "y",
+            "n"
+          ],
+          "CONFIG_ESP32_WIFI_RX_IRAM_OPT": [
+            "y",
+            "n"
+          ],
+          "CONFIG_ESP32_WIFI_STATIC_RX_BUFFER_NUM": [
+            "10",
+            "6"
+          ],
+          "CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM": [
+            "32",
+            "12"
+          ],
+          "CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM": [
+            "32",
+            "12"
+          ],
+          "CONFIG_ESP_WIFI_IRAM_OPT": [
+            "y",
+            "n"
+          ],
+          "CONFIG_ESP_WIFI_RX_IRAM_OPT": [
+            "y",
+            "n"
+          ],
+          "CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM": [
+            "10",
+            "6"
+          ],
+          "CONFIG_LWIP_TCP_SND_BUF_DEFAULT": [
+            "5760",
+            "2880"
+          ],
+          "CONFIG_LWIP_TCP_WND_DEFAULT": [
+            "5760",
+            "2880"
+          ],
+          "CONFIG_TCP_SND_BUF_DEFAULT": [
+            "5760",
+            "2880"
+          ],
+          "CONFIG_TCP_WND_DEFAULT": [
+            "5760",
+            "2880"
+          ]
+        }
+      }
+    ],
+    "derived": [
+      {
+        "name": "base",
+        "generatedChangedKeys": 0,
+        "activeStaticRx": 10,
+        "activeDynamicRx": 32,
+        "activeStaticTx": 0,
+        "activeDynamicTx": 32,
+        "tcpSend": 5760,
+        "tcpReceive": 5760,
+        "iram": "y",
+        "rxIram": "y",
+        "rxBA": 6,
+        "txBA": 6,
+        "staticRXMeetsBA": true,
+        "dynamicRXMeetsStatic": true
+      },
+      {
+        "name": "bounded",
+        "generatedChangedKeys": 10,
+        "activeStaticRx": 6,
+        "activeDynamicRx": 12,
+        "activeStaticTx": 0,
+        "activeDynamicTx": 12,
+        "tcpSend": 2880,
+        "tcpReceive": 2880,
+        "iram": "y",
+        "rxIram": "y",
+        "rxBA": 6,
+        "txBA": 6,
+        "staticRXMeetsBA": true,
+        "dynamicRXMeetsStatic": true
+      },
+      {
+        "name": "static_tx",
+        "generatedChangedKeys": 10,
+        "activeStaticRx": 10,
+        "activeDynamicRx": 32,
+        "activeStaticTx": 16,
+        "activeDynamicTx": 0,
+        "tcpSend": 5760,
+        "tcpReceive": 5760,
+        "iram": "y",
+        "rxIram": "y",
+        "rxBA": 6,
+        "txBA": 6,
+        "staticRXMeetsBA": true,
+        "dynamicRXMeetsStatic": true
+      },
+      {
+        "name": "iram_off",
+        "generatedChangedKeys": 4,
+        "activeStaticRx": 10,
+        "activeDynamicRx": 32,
+        "activeStaticTx": 0,
+        "activeDynamicTx": 32,
+        "tcpSend": 5760,
+        "tcpReceive": 5760,
+        "iram": "n",
+        "rxIram": "n",
+        "rxBA": 6,
+        "txBA": 6,
+        "staticRXMeetsBA": true,
+        "dynamicRXMeetsStatic": true
+      },
+      {
+        "name": "combined",
+        "generatedChangedKeys": 14,
+        "activeStaticRx": 6,
+        "activeDynamicRx": 12,
+        "activeStaticTx": 0,
+        "activeDynamicTx": 12,
+        "tcpSend": 2880,
+        "tcpReceive": 2880,
+        "iram": "n",
+        "rxIram": "n",
+        "rxBA": 6,
+        "txBA": 6,
+        "staticRXMeetsBA": true,
+        "dynamicRXMeetsStatic": true
+      }
+    ],
+    "profileCount": 5,
+    "configurationOnly": true,
+    "securityCheck": "Harness checks all base configuration keys containing WPA, PMF, SAE, MBEDTLS, TLS, SECURE or FLASH_ENCRYPT for unchanged values; selected WPA3 SAE and WiFi MbedTLS crypto additionally checked in readback. Not a full security equivalence or runtime test."
+  },
+  "envelope": {
+    "path": "R038-envelope-evidence.json",
+    "blob": "9ee57c22e389a019bb36b2eee32f8b65d31301e0",
+    "allFiveProfilesMatchGeneratedCounts": true
+  },
+  "limitations": [
+    "Five actual SDK reconfigurations, not five firmware builds. No final map, linked image, actual allocation or Wi-Fi driver execution.",
+    "Absent inactive TX count is interpreted as zero only on the corresponding modeled buffer type axis, not a proof of zero driver allocations.",
+    "Generated aliases can duplicate changes; do not count them as separate independent settings.",
+    "Security config comparisons do not establish actual security behavior or feature equivalence. No production config selected."
+  ]
+}
