@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "stage": 138,
+  "agent": "00",
+  "status": "PASS_STATIC_ONLY",
+  "workflow": ".github/workflows/agent00-stage138-journal-puback-clear.yml",
+  "verifier": "tools/verify_agent00_journal_puback_clear.py",
+  "github_actions": {
+    "run_id": 51633020506,
+    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51633020506",
+    "commit": "c9a53187c0cfbb9f36947a71fac73a0fb5f7260b",
+    "conclusion": "success",
+    "runner": "ubuntu-24.04",
+    "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "idf_commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e"
+  },
+  "findings": [
+    "Boolean-true setter path enters a four-record 568-byte-stride ota_journal_v2 validation scan",
+    "Record state >7 and bounded field/string/identity validation failure paths clear previous_result_puback",
+    "More than one state>7 record causes an aggregate clear",
+    "ota_status_seq is read as an 8-byte NVS BLOB",
+    "NVS_NOT_FOUND 0x1102 is tolerated only when the invalid-record marker x22 is zero",
+    "Other read errors and missing key with invalid-record marker clear the flag",
+    "Stored sequence is rechecked against the 2^53 ceiling before mirror publication"
+  ],
+  "limits": [
+    "Static only; no live broker PUBACK, device execution or flash durability witness.",
+    "No server semantic acknowledgement is established.",
+    "The vendor 5.3.3-dirty source tree is not proven identical to signed upstream v5.3.3.",
+    "No security/authentication guarantee is inferred from record validation or strings."
+  ]
+}
