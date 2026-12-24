@@ -105,3 +105,22 @@ No device write, erase, or reset was executed during this audit. No assumption i
 - DragonBreath CI artifact run: https://github.com/plastikman/DragonBreath/actions/runs/51385763495
 - dragon-core: https://github.com/justinh-rahb/dragon-core
 - ESP-IDF v5.3.5 bootloader OTA selection: https://github.com/espressif/esp-idf/blob/v5.3.5/components/bootloader_support/src/bootloader_utility.c
+
+
+## 7. Follow-up: owner-confirmed V1.0 board and eFuse preflight
+
+The owner confirmed the physical Panda PCB revision is **V1.0**. The user's read-only `espefuse v5.7.0 summary` reports `SECURE_BOOT_EN=False`, `SPI_BOOT_CRYPT_CNT=Disable (0b000)`, `DIS_DOWNLOAD_MODE=False` (download mode is not disabled), `FLASH_CAP=4M`, and `FLASH_VENDOR=XMC`. The MAC address is intentionally omitted from this public research record.
+
+DragonBreath `docs/HARDWARE.md` explicitly covers Panda PCB V1.0 and V1.0.1. It states that V1.0 differs by its 33 kΩ thermistor reference resistor versus 82 kΩ on V1.0.1, auto-detected via GPIO19. It warns that front-panel Power/Auto/Dry buttons are strap pins during reset; do not hold them during normal power-up.
+
+The supplied 4 MiB backup and both Panda app slots were re-verified locally:
+- Backup: 4,194,304 bytes; SHA-256 unchanged.
+- App0 at `0x10000`: exact official Panda 1.0.5 hash.
+- App1 at `0x1F0000`: exact official Panda 1.0.4 hash.
+- Recovery bootloader and partition table hashes unchanged.
+
+A guarded, resumable PowerShell recovery script was assembled in the local recovery kit. It validates the original backup and artifacts, repeats chip/eFuse checks, takes a fresh 4 MiB readback at 115200 baud, requires both app slots to remain byte-identical, writes only bootloader at `0x0` and partition table at `0x8000`, erases only NVS + OTA selector at `0x9000` length `0x7000`, and verifies each changed region. It does not invoke full-chip erase or rewrite either app slot.
+
+Local script SHA-256: `4bc2960980bcefed96acfb4790fda647089fad476de6553607562b602a44a6ec`.
+
+**Execution status:** script passed static invariant checks but has not been run on the physical board. No flash write, erase, or reset action was performed by the assistant. The recovery bootloader is a DragonBreath-built ESP-IDF 5.3.5 candidate, not an OEM BTT bootloader. V1.0 and eFuse preflight facts are now confirmed; the script still requires a fresh readback and explicit local confirmation before any write.
