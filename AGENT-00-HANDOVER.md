@@ -284,3 +284,5 @@ Stage 84 CI follow-up: free standard runner run 51540896765, job 159289335055, v
 
 ## Stage 85 — Ajan 00
 04.x both selected MQTT configs keepalive30s, network timeout35000ms, disable SDK auto reconnect1, no selected reconnect/refresh override; consumer defaults10000ms. Abort timestamp/state3/event2; manual reconnect state3 -> clear timeout and bit2; one bounded IROM direct caller Bambu. Task exit closes, deletes outbox, signals stopped bit1 then sets state1. No measured reconnect timing, epoch freshness, delivery or physical P0 closure. Host checker added; CI separate. Next target source freshness and subscription-result correlation or distinct remaining application gaps.
+
+Stage 85 CI follow-up: free standard runner run 51544292747, job 159300525040, verified commit a3396e02f0d438d73ecf3e806eedec40619f7761, completed success. 10 new static groups and prior regressions PASS (6826 counted groups/cases; 411 static, 6409 synthetic/abstract, 6 arithmetic). Next target source freshness and subscription result correlation or distinct remaining application gaps. All physical P0 OPEN.

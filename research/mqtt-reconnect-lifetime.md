@@ -29,3 +29,5 @@ The selected MQTT worker exit closes transport, invokes the already established 
 Independent acceptance proposals: distinct session epochs, correlation of subscription results, reject stale or invalid source data independently of transport readiness, bounded reconnect/cancellation policy, explicit queue ownership and teardown completion. These are review criteria only, not an adopted implementation or safety limit. No network interaction, hardware operation, deployment or physical P0 closure. GNU C++23 / ESP-IDF 6.1.1 unchanged.
 
 Host-only replay verifies ten selected groups. CI evidence recorded separately.
+
+**CI execution follow-up:** [run 51544292747](https://github.com/decopa-eng/THERMION/actions/runs/51544292747), job 159300525040, exact commit a3396e02f0d438d73ecf3e806eedec40619f7761. Success; 10/10 new selected static groups and all 41 prior PASS summary lines verified. [CI result](agent00-stage85-ci-result.json). No actual reconnect timing or broker behavior measured.
