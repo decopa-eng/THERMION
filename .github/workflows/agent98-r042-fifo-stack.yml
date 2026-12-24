@@ -1,0 +1,68 @@
+name: Agent 98 R042 FIFO stack and code size
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent98-r042-fifo-stack.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: agent98-r042-fifo-stack
+  cancel-in-progress: true
+jobs:
+  fifo-compile-only:
+    if: github.event.repository.private == false && github.repository == 'decopa-eng/THERMION'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Prepare original nondeployable probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/r042"
+          mkdir -p "$work/main"
+          cp "$GITHUB_WORKSPACE/research/agent98/R041-fifo.hpp" "$work/main/R041-fifo.hpp"
+          cp "$GITHUB_WORKSPACE/research/agent98/R041-target.cpp" "$work/main/probe.cpp"
+          git hash-object "$work/main/R041-fifo.hpp"
+          sha256sum "$work/main/R041-fifo.hpp"
+          cp "$GITHUB_WORKSPACE/research/agent98/R042-sdk-stack.py" "$work/attribution.py"
+          git hash-object "$work/attribution.py"
+          sha256sum "$work/attribution.py"
+          git hash-object "$work/main/probe.cpp"
+          sha256sum "$work/main/probe.cpp"
+          cd "$work"
+          cat > CMakeLists.txt <<'EOF'
+          cmake_minimum_required(VERSION 3.22)
+          include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+          project(thm_r042_research)
+          EOF
+          cat > main/CMakeLists.txt <<'EOF'
+          idf_component_register(SRCS "probe.cpp" INCLUDE_DIRS ".")
+          target_compile_options(${COMPONENT_LIB} PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-std=gnu++23>)
+          EOF
+          cat > sdkconfig.defaults <<'EOF'
+          CONFIG_LIBC_PICOLIBC=y
+          CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+          EOF
+      - name: Exact SDK C++23 generated commands, two compile-only FIFO stack profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91"
+          docker pull "$image"
+          docker run --rm -v "$RUNNER_TEMP/r042:/project" -w /project "$image" bash -ec '
+            set -euo pipefail
+            git config --global --add safe.directory "$IDF_PATH"
+            actual="$(git -C "$IDF_PATH" rev-parse HEAD)"
+            echo "SDK_COMMIT=$actual"
+            test "$actual" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
+            idf.py --version
+            idf.py -DIDF_TARGET=esp32c3 reconfigure
+            grep "^CONFIG_LIBC_PICOLIBC=y$" sdkconfig
+            grep -E "^CONFIG_(COMPILER_FLOAT_LIB_FROM_GCCLIB|COMPILER_FLOAT_LIB_FROM_RVFPLIB|FREERTOS_SMP|FREERTOS_UNICORE)=" sdkconfig || true
+            python3 attribution.py
+          '
