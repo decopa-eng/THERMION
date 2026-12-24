@@ -172,3 +172,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 113 — Heap monitor lifetime](heap-monitor-lifetime.md): observer cost, region identity and Stage112 CI closure.
 - [Stage 114 — Heap aggregate accounting](heap-aggregate-accounting.md): multi-region largest-fit and summed free/minimum metrics; Stage113 CI closure.
 - [Stage 115 — Heap API cross-metric semantics](heap-api-cross-metric.md): conditional get_free_size vs info total_free accounting and Stage114 checker correction.
+- [Stage 114 CI result](agent00-stage114-ci-result.json): two checker-only failures and corrected 726+12 successful replay receipt.

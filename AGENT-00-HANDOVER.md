@@ -422,3 +422,5 @@ Stage 114 initial CI run 51579991463/job 159419398240 FAILED solely at generated
 
 ## Stage 115 — Ajan 00
 Conditional free metric semantics: heap_caps_get_free_size sums raw multi_heap_free_size, while heap_caps_get_info.total_free_bytes deducts owner size once per matching region. With task tracking and RV32 owner width 4 B, illustrative difference 4N. API intent may differ; not proven defect. See research/heap-api-cross-metric.md. Stage114 checker ordering corrected, rerun pending. No target measurement or P0 closure.
+
+**Stage 114 CI closure:** initial row-order mismatch and subsequent escaped-line-ending SyntaxError are retained in [receipt](agent00-stage114-ci-result.json). Corrected [run 51580943461](https://github.com/decopa-eng/THERMION/actions/runs/51580943461), job 159422554947, commit 3a7e052de98808e66977256559b619b49c34fe13 SUCCESS: 726/726 largest-free combinations and 12/12 summed-metric cases. Findings and source evidence unchanged; historical primary 7,489 unchanged.

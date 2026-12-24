@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "stage": 114,
+  "agent": "00",
+  "runs": [
+    {
+      "id": 51579991463,
+      "head": "4c19ea17a13d03b7d8872ed063dab58755908467",
+      "job": 159419398240,
+      "conclusion": "failure",
+      "reason": "evidence/checker enumeration order mismatch"
+    },
+    {
+      "id": 51580847869,
+      "head": "d679dc908fa12bc1c708b75f2058c7ac70773ffc",
+      "job": 159422236184,
+      "conclusion": "failure",
+      "reason": "literal escaped line endings caused Python SyntaxError"
+    },
+    {
+      "id": 51580943461,
+      "head": "3a7e052de98808e66977256559b619b49c34fe13",
+      "job": 159422554947,
+      "conclusion": "success",
+      "groups": {
+        "largest_free": 726,
+        "summed_metrics": 12
+      }
+    }
+  ],
+  "scope": "Deterministic replay after two checker-only defects were fixed; no source formula/evidence change."
+}
