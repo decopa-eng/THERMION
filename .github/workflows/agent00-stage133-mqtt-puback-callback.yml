@@ -1,0 +1,42 @@
+name: Agent 00 stage 133 MQTT PUBLISHED callback and message-ID correlation
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent00-stage133-mqtt-puback-callback.yml'
+      - 'tools/verify_agent00_mqtt_puback_callback.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pinned-firmware-and-mqtt:
+    if: github.event.repository.private == false && github.repository == 'decopa-eng/THERMION'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Fetch pinned Panda Breath firmware
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/panda"
+          git -C "$RUNNER_TEMP/panda" remote add origin https://github.com/bigtreetech/Panda_Breath.git
+          git -C "$RUNNER_TEMP/panda" fetch --depth 1 origin 2b9596864c24d57048f6ae2f8554dceb617c3241
+          git -C "$RUNNER_TEMP/panda" checkout --detach FETCH_HEAD
+      - name: Fetch pinned ESP-IDF
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/esp-idf"
+          git -C "$RUNNER_TEMP/esp-idf" remote add origin https://github.com/espressif/esp-idf.git
+          git -C "$RUNNER_TEMP/esp-idf" fetch --depth 1 origin 6db3dc25df7325c1c81b7cd7d4e42babff7a818e
+          git -C "$RUNNER_TEMP/esp-idf" checkout --detach FETCH_HEAD
+      - name: Fetch pinned ESP-MQTT
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/esp-mqtt"
+          git -C "$RUNNER_TEMP/esp-mqtt" remote add origin https://github.com/espressif/esp-mqtt.git
+          git -C "$RUNNER_TEMP/esp-mqtt" fetch --depth 1 origin cac1552e62b0474c162547b7cce345d7cd1aecfe
+          git -C "$RUNNER_TEMP/esp-mqtt" checkout --detach FETCH_HEAD
+      - name: Verify callback registration and PUBLISHED message ID correlation
+        run: python3 tools/verify_agent00_mqtt_puback_callback.py "$RUNNER_TEMP/panda" "$RUNNER_TEMP/esp-idf" "$RUNNER_TEMP/esp-mqtt"
