@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "stage": 84,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Selected local operands, mixed-width direct transfers and public SDK contract correlation; no runtime or credentials.",
+  "sdk": {
+    "commit": "cac1552e62b0474c162547b7cce345d7cd1aecfe",
+    "file": "mqtt_client.c",
+    "blob": "bcd1a74d0c9032bf615b8cbb849ad95431581524",
+    "regions": [
+      "896-918",
+      "1751-1780",
+      "1833-1868",
+      "2226-2238"
+    ]
+  },
+  "cloud": {
+    "init": "0x4200de4e",
+    "init_store": "0x4200de52",
+    "null_branch": "0x4200de54",
+    "register": "0x4200de62",
+    "register_event_literal": "0x4200de60",
+    "callback_upper": "0x4200de56",
+    "callback_lower": "0x4200de5c",
+    "callback": "0x4200cd6e",
+    "register_branch": "0x4200de6a",
+    "start": "0x4200de8e",
+    "start_branch": "0x4200de92",
+    "failure_destroy": "0x4200de6c",
+    "failure_clear": "0x4200de70",
+    "failure_state_literal": "0x4200de74",
+    "failure_state_store": "0x4200de76"
+  },
+  "events": {
+    "gate": "0x4200cd94",
+    "gate_branch": "0x4200cd9c",
+    "connected_branch": "0x4200cdae",
+    "disconnected_branch": "0x4200cdb4",
+    "subscribed_branch": "0x4200cda4",
+    "connected": "0x4200cf26",
+    "disconnected": "0x4200cf74",
+    "subscribed": "0x4200cf9c",
+    "counter_init_literal": "0x4200cf38",
+    "counter_init_store": "0x4200cf46",
+    "subscribe_literals": [
+      "0x4200cf3c",
+      "0x4200cf68"
+    ],
+    "subscribe_calls": [
+      "0x4200cf4a",
+      "0x4200cf70"
+    ],
+    "subscribe_target": "0x42016f0e",
+    "counter_read": "0x4200cfa8",
+    "threshold_read": "0x4200cfac",
+    "increment": "0x4200cfb0",
+    "mask": "0x4200cfb2",
+    "counter_store": "0x4200cfb6",
+    "threshold_branch": "0x4200cfba",
+    "ready_store": "0x4200cfbe",
+    "disconnect_state_store": "0x4200cf7e",
+    "disconnect_clear": "0x4200cf82",
+    "disconnect_reset": "0x4200cf86"
+  },
+  "teardown": {
+    "helper": "0x4200c5e6",
+    "stop": "0x4200c5fc",
+    "stop_branch": "0x4200c600",
+    "failure_literal": "0x4200c602",
+    "destroy": "0x4200c60e",
+    "destroy_branch": "0x4200c612",
+    "handle_clear": "0x4200c614",
+    "state_clear": "0x4200c61a",
+    "parser_reset": "0x4200c628",
+    "loop_stop": "0x4200d8b4",
+    "loop_stop_branch": "0x4200d8ba",
+    "loop_destroy": "0x4200d8be",
+    "loop_destroy_branch": "0x4200d8c2",
+    "loop_clear": "0x4200d8c4"
+  },
+  "sdk_stop": {
+    "entry": "0x42016c92",
+    "running_read": "0x42016ca8",
+    "task_call": "0x42016cb2",
+    "task_handle_read": "0x42016cb6",
+    "same_task_branch": "0x42016cba",
+    "failure_literal": "0x42016cc6",
+    "run_clear": "0x42016d00",
+    "disconnected_literal": "0x42016d08",
+    "state_store": "0x42016d0a",
+    "wait_args": [
+      "0x42016d1c",
+      "0x42016d1e",
+      "0x42016d20",
+      "0x42016d22"
+    ],
+    "wait_call": "0x42016d24",
+    "wait_target": "0x420e61a0",
+    "success_literal": "0x42016d28",
+    "stop_direct_callers": [
+      "0x4200c5fc",
+      "0x4200d8b4",
+      "0x42016d42"
+    ]
+  },
+  "limits": [
+    "The subscription count is a selected local readiness criterion, not proof of distinct successful SUBACKs or fresh telemetry.",
+    "No claim that all callbacks, teardown routes or concurrent operations are covered.",
+    "The maximum wait argument is a software contract, not measured time or bounded shutdown latency.",
+    "No production code, physical tests, deployment or P0 closure."
+  ]
+}

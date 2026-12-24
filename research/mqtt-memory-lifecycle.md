@@ -24,3 +24,5 @@ The init failure path at 0x42016e3c reaches destroy candidate 0x42016d32. Select
 
 ## THM-RES-008 — independent optimization targets
 Keep bounded outbox policy, control-plane telemetry freshness and heap usage separate. Measure input fragmentation, output publish fragmentation, reconnect bursts, queue occupancy, heap minimum/largest block, dynamic task stack watermark and allocation failure recovery in an independent host/device test plan. Avoid interpreting one configured limit as total network memory; TLS and Wi-Fi buffers are unquantified. No vendor sizing values adopted, no firmware build, physical operation or P0 closure. GNU C++23 / ESP-IDF 6.1.1 unchanged.
+
+**Stage 84 follow-up:** [cloud MQTT session lifetime](cloud-mqtt-session-lifetime.md) resolves selected cloud admission, subscription count and teardown contracts. No actual broker acknowledgement or physical acceptance.
