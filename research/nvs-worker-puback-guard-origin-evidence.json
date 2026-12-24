@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "stage": 140,
+  "agent": "00",
+  "status": "STATIC_NVS_WORKER_TO_PUBACK_BOOLEAN_LINK",
+  "firmware": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "path": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+    "version": "04.00.00.02",
+    "sha256": "a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207"
+  },
+  "parent_call": {
+    "launcher_call": "0x4200764e",
+    "launcher_target": "0x420e7cc0",
+    "callback_entry": "0x4200a64a",
+    "callback_pointer_materialized": true,
+    "worker_name": "nvs",
+    "worker_name_address": "0x3c0f4030",
+    "launch_args_raw": {
+      "callback_a0": "0x4200a64a",
+      "name_a1": "0x3c0f4030",
+      "size_like_a2": "0x00000800",
+      "a3": "0",
+      "priority_like_a4": "1",
+      "a5": "0",
+      "sentinel_a6": "0x7fffffff"
+    },
+    "result_normalization": {
+      "subtract_one": "0x42007652",
+      "sltiu": "0x42007656",
+      "formula": "x9 = (launcher_return == 1)"
+    },
+    "boolean_transfer": "0x42007680",
+    "setter_call": "0x42007682",
+    "setter_entry": "0x42011a6e",
+    "flag_store": "0x42011afe",
+    "flag_address": "0x3fc9de2e"
+  },
+  "nvs_worker": {
+    "entry": "0x4200a64a",
+    "dirty_state_word": {
+      "address": "0x3fc9dd44",
+      "global_base": "0x3fc9e000",
+      "offset": -700,
+      "load_pc": "0x4200a68a"
+    },
+    "delay_helper": "0x42007894",
+    "delay_argument": 1000,
+    "nvs_blob_writer": "0x4200a1f4",
+    "writer_direct_calls_minimum": 5,
+    "keys": [
+      {
+        "key": "wifi_info",
+        "address": "0x3c0f4054",
+        "value_address": "0x3fc946b0",
+        "bytes": 228
+      },
+      {
+        "key": "hotspot_ip",
+        "address": "0x3c0f4060",
+        "value_address": "0x3fc9dc8c",
+        "bytes": 4
+      },
+      {
+        "key": "bambu_mqtt_info",
+        "address": "0x3c0f4088",
+        "value_address": "0x3fc95fa8",
+        "bytes": 169
+      },
+      {
+        "key": "ha_mqtt_info",
+        "address": "0x3c0f4098",
+        "value_address": "0x3fc96104",
+        "bytes": 146
+      },
+      {
+        "key": "ui_info",
+        "address": "0x3c0f40a8",
+        "value_address": "0x3fc9dc88",
+        "bytes": 4
+      },
+      {
+        "key": "moonraker_info",
+        "address": "0x3c0f40b0",
+        "value_address": "0x3fc94278",
+        "bytes": 132
+      },
+      {
+        "key": "device_auth",
+        "address": "0x3c0f406c",
+        "value_address": "0x3fc96498",
+        "bytes": 290
+      },
+      {
+        "key": "ntc_bit",
+        "address": "0x3c0f4080",
+        "value_address": "0x3fc9dcb4",
+        "bytes": 4
+      },
+      {
+        "key": "sign",
+        "address": "0x3c0f4078",
+        "value_address": "stack-local",
+        "bytes": 4
+      },
+      {
+        "key": "ce_auth",
+        "address": "0x3c0f4070",
+        "value_address": "RAM-backed",
+        "bytes": "variable"
+      }
+    ],
+    "direct_previous_result_puback_access_in_callback": false
+  },
+  "interpretation": {
+    "flag_initial_input_source": "generic NVS worker launcher return exactly 1",
+    "this_is_not": "an observation of MQTT_EVENT_PUBLISHED or broker PUBACK",
+    "related_independent_states": [
+      "0x3fc9dd7c MQTT completion token",
+      "0x3fc9de18 ota_guard timer handle",
+      "0x3fc9de2e previous_result_puback admission byte"
+    ]
+  },
+  "limits": [
+    "Generic launcher name is vendor-specific and not mapped to standard xTaskCreate API.",
+    "Delay argument 1000 unit not assigned.",
+    "No live broker/device/NVS physical durability test."
+  ]
+}
