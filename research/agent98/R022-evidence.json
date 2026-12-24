@@ -1,0 +1,602 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R022",
+  "baseline": "99b6959150a43dda268980b81028c6d873275e81",
+  "sourceIdentities": [
+    {
+      "path": "R022-layout.cpp",
+      "blob": "0b9cbd6d660d7d129507d764362e96e026981012",
+      "sha256": "f29f816f80b64cbe0db5b60050f1108770497ed1da363d9839aea46e81c19920"
+    },
+    {
+      "path": "R022-run.py",
+      "blob": "637ec4572b8519832a2b75d84a4ea178ea4be602",
+      "sha256": "f00e3682f3dc5d388c9ac0ea1ebceda279a8d0c399e85705e34a8d25a9b0e738"
+    }
+  ],
+  "priorProjectSources": [
+    {
+      "path": "research/protocol-observations.md",
+      "blob": "9bfd5a28adeaf5cbfd31362decfafb010cdc4689"
+    },
+    {
+      "path": "research/agent98/R018-versioned-persistence.md",
+      "blob": "130c143f687ca6067007a12b978bdfaa40d54c77"
+    },
+    {
+      "path": "research/agent01/traceability-01.md",
+      "blob": "961d444fd11ef09c36c08d3116b2c95d2374ba8f"
+    },
+    {
+      "path": "research/agent99/R006-persistence-ota.md",
+      "blob": "630235a089aa4e217c0d80f36ec1c20c1dda5ad2"
+    }
+  ],
+  "publicReferences": [
+    "https://docs.riscv.org/reference/abi/riscv-cc-c-cpp-type-details.html",
+    "https://timsong-cpp.github.io/cppwp/std23/basic"
+  ],
+  "execution": {
+    "environment": "Actual local container, GCC 14.2.0 Debian and Clang 17.0.0 10999b6d034fe318f3d56c83bddb6572593a8bb0",
+    "command": "python3 R022-run.py",
+    "result": "exit 0",
+    "profiles": [
+      {
+        "profile": "host_gcc_default",
+        "file_bytes": 1864,
+        "sha256": "55ac6395bad9310b2629cf8275061d590c44e09a42f86b3da06b744316f102ce",
+        "widths": {
+          "pointer": 8,
+          "long": 8,
+          "enum": 4,
+          "boolean": 1
+        },
+        "layouts": {
+          "native": {
+            "size": 40,
+            "align": 8,
+            "tag": 0,
+            "count": 8,
+            "mode": 16,
+            "valid": 20,
+            "stamp": 24,
+            "code": 32
+          },
+          "fixed": {
+            "size": 32,
+            "align": 8,
+            "tag": 0,
+            "count": 4,
+            "mode": 8,
+            "valid": 9,
+            "stamp": 16,
+            "code": 24
+          },
+          "reordered": {
+            "size": 32,
+            "align": 8,
+            "tag": 0,
+            "count": 4,
+            "mode": 9,
+            "valid": 8,
+            "stamp": 16,
+            "code": 24
+          }
+        },
+        "bytes": {
+          "native": "12000000000000009a785634000000000200000001000000efcdab89674523016824000000000000",
+          "fixed": "120000009a7856340201000000000000efcdab89674523016824000000000000",
+          "reordered": "120000009a7856340102000000000000efcdab89674523016824000000000000"
+        },
+        "wrongEqualLengthRawFields": {
+          "mode": 1,
+          "valid": 2
+        },
+        "readStamp": {
+          "instructions": 2,
+          "codeBytes": 5,
+          "loadInstructions": 1
+        }
+      },
+      {
+        "profile": "host_gcc_short_enum",
+        "file_bytes": 1864,
+        "sha256": "82dd4aad40c30c116a0f048ab911143d0ba15128bed5d2bca1425abeedfcd137",
+        "widths": {
+          "pointer": 8,
+          "long": 8,
+          "enum": 1,
+          "boolean": 1
+        },
+        "layouts": {
+          "native": {
+            "size": 40,
+            "align": 8,
+            "tag": 0,
+            "count": 8,
+            "mode": 16,
+            "valid": 17,
+            "stamp": 24,
+            "code": 32
+          },
+          "fixed": {
+            "size": 32,
+            "align": 8,
+            "tag": 0,
+            "count": 4,
+            "mode": 8,
+            "valid": 9,
+            "stamp": 16,
+            "code": 24
+          },
+          "reordered": {
+            "size": 32,
+            "align": 8,
+            "tag": 0,
+            "count": 4,
+            "mode": 9,
+            "valid": 8,
+            "stamp": 16,
+            "code": 24
+          }
+        },
+        "bytes": {
+          "native": "12000000000000009a785634000000000201000000000000efcdab89674523016824000000000000",
+          "fixed": "120000009a7856340201000000000000efcdab89674523016824000000000000",
+          "reordered": "120000009a7856340102000000000000efcdab89674523016824000000000000"
+        },
+        "wrongEqualLengthRawFields": {
+          "mode": 1,
+          "valid": 2
+        },
+        "readStamp": {
+          "instructions": 2,
+          "codeBytes": 5,
+          "loadInstructions": 1
+        }
+      },
+      {
+        "profile": "host_gcc_packed",
+        "file_bytes": 1832,
+        "sha256": "14fc93d7f18f658cc9a8027744d4ef6737e54af77e3d408daee3f8293e9ada86",
+        "widths": {
+          "pointer": 8,
+          "long": 8,
+          "enum": 4,
+          "boolean": 1
+        },
+        "layouts": {
+          "native": {
+            "size": 24,
+            "align": 1,
+            "tag": 0,
+            "count": 1,
+            "mode": 9,
+            "valid": 13,
+            "stamp": 14,
+            "code": 22
+          },
+          "fixed": {
+            "size": 17,
+            "align": 1,
+            "tag": 0,
+            "count": 1,
+            "mode": 5,
+            "valid": 6,
+            "stamp": 7,
+            "code": 15
+          },
+          "reordered": {
+            "size": 17,
+            "align": 1,
+            "tag": 0,
+            "count": 1,
+            "mode": 6,
+            "valid": 5,
+            "stamp": 7,
+            "code": 15
+          }
+        },
+        "bytes": {
+          "native": "129a785634000000000200000001efcdab89674523016824",
+          "fixed": "129a7856340201efcdab89674523016824",
+          "reordered": "129a7856340102efcdab89674523016824"
+        },
+        "wrongEqualLengthRawFields": {
+          "mode": 1,
+          "valid": 2
+        },
+        "readStamp": {
+          "instructions": 2,
+          "codeBytes": 5,
+          "loadInstructions": 1
+        }
+      },
+      {
+        "profile": "host_clang_default",
+        "file_bytes": 1640,
+        "sha256": "37daaaa1d0bb9f113afcecf3a614b539a38da9105d1ef7a3c8cbd8c92927f104",
+        "widths": {
+          "pointer": 8,
+          "long": 8,
+          "enum": 4,
+          "boolean": 1
+        },
+        "layouts": {
+          "native": {
+            "size": 40,
+            "align": 8,
+            "tag": 0,
+            "count": 8,
+            "mode": 16,
+            "valid": 20,
+            "stamp": 24,
+            "code": 32
+          },
+          "fixed": {
+            "size": 32,
+            "align": 8,
+            "tag": 0,
+            "count": 4,
+            "mode": 8,
+            "valid": 9,
+            "stamp": 16,
+            "code": 24
+          },
+          "reordered": {
+            "size": 32,
+            "align": 8,
+            "tag": 0,
+            "count": 4,
+            "mode": 9,
+            "valid": 8,
+            "stamp": 16,
+            "code": 24
+          }
+        },
+        "bytes": {
+          "native": "12000000000000009a785634000000000200000001000000efcdab89674523016824000000000000",
+          "fixed": "120000009a7856340201000000000000efcdab89674523016824000000000000",
+          "reordered": "120000009a7856340102000000000000efcdab89674523016824000000000000"
+        },
+        "wrongEqualLengthRawFields": {
+          "mode": 1,
+          "valid": 2
+        },
+        "readStamp": {
+          "instructions": 2,
+          "codeBytes": 5,
+          "loadInstructions": 1
+        }
+      },
+      {
+        "profile": "host_clang_short_enum",
+        "file_bytes": 1640,
+        "sha256": "7c902f0189dde10837326ede16c500ccaa74d889ed8f45d96123c3b8f88ff164",
+        "widths": {
+          "pointer": 8,
+          "long": 8,
+          "enum": 1,
+          "boolean": 1
+        },
+        "layouts": {
+          "native": {
+            "size": 40,
+            "align": 8,
+            "tag": 0,
+            "count": 8,
+            "mode": 16,
+            "valid": 17,
+            "stamp": 24,
+            "code": 32
+          },
+          "fixed": {
+            "size": 32,
+            "align": 8,
+            "tag": 0,
+            "count": 4,
+            "mode": 8,
+            "valid": 9,
+            "stamp": 16,
+            "code": 24
+          },
+          "reordered": {
+            "size": 32,
+            "align": 8,
+            "tag": 0,
+            "count": 4,
+            "mode": 9,
+            "valid": 8,
+            "stamp": 16,
+            "code": 24
+          }
+        },
+        "bytes": {
+          "native": "12000000000000009a785634000000000201000000000000efcdab89674523016824000000000000",
+          "fixed": "120000009a7856340201000000000000efcdab89674523016824000000000000",
+          "reordered": "120000009a7856340102000000000000efcdab89674523016824000000000000"
+        },
+        "wrongEqualLengthRawFields": {
+          "mode": 1,
+          "valid": 2
+        },
+        "readStamp": {
+          "instructions": 2,
+          "codeBytes": 5,
+          "loadInstructions": 1
+        }
+      },
+      {
+        "profile": "host_clang_packed",
+        "file_bytes": 1600,
+        "sha256": "3205b3fc2dbc8745cf1b747b19943b0aeb5835d725df9cfb9e2497f67bc66b87",
+        "widths": {
+          "pointer": 8,
+          "long": 8,
+          "enum": 4,
+          "boolean": 1
+        },
+        "layouts": {
+          "native": {
+            "size": 24,
+            "align": 1,
+            "tag": 0,
+            "count": 1,
+            "mode": 9,
+            "valid": 13,
+            "stamp": 14,
+            "code": 22
+          },
+          "fixed": {
+            "size": 17,
+            "align": 1,
+            "tag": 0,
+            "count": 1,
+            "mode": 5,
+            "valid": 6,
+            "stamp": 7,
+            "code": 15
+          },
+          "reordered": {
+            "size": 17,
+            "align": 1,
+            "tag": 0,
+            "count": 1,
+            "mode": 6,
+            "valid": 5,
+            "stamp": 7,
+            "code": 15
+          }
+        },
+        "bytes": {
+          "native": "129a785634000000000200000001efcdab89674523016824",
+          "fixed": "129a7856340201efcdab89674523016824",
+          "reordered": "129a7856340102efcdab89674523016824"
+        },
+        "wrongEqualLengthRawFields": {
+          "mode": 1,
+          "valid": 2
+        },
+        "readStamp": {
+          "instructions": 2,
+          "codeBytes": 5,
+          "loadInstructions": 1
+        }
+      },
+      {
+        "profile": "rv32_clang_default",
+        "file_bytes": 1472,
+        "sha256": "581d6d9b48927d829b5deb5a469828909c5f1fd421b5c589e9876d32df45eb74",
+        "widths": {
+          "pointer": 4,
+          "long": 4,
+          "enum": 4,
+          "boolean": 1
+        },
+        "layouts": {
+          "native": {
+            "size": 32,
+            "align": 8,
+            "tag": 0,
+            "count": 4,
+            "mode": 8,
+            "valid": 12,
+            "stamp": 16,
+            "code": 24
+          },
+          "fixed": {
+            "size": 32,
+            "align": 8,
+            "tag": 0,
+            "count": 4,
+            "mode": 8,
+            "valid": 9,
+            "stamp": 16,
+            "code": 24
+          },
+          "reordered": {
+            "size": 32,
+            "align": 8,
+            "tag": 0,
+            "count": 4,
+            "mode": 9,
+            "valid": 8,
+            "stamp": 16,
+            "code": 24
+          }
+        },
+        "bytes": {
+          "native": "120000009a7856340200000001000000efcdab89674523016824000000000000",
+          "fixed": "120000009a7856340201000000000000efcdab89674523016824000000000000",
+          "reordered": "120000009a7856340102000000000000efcdab89674523016824000000000000"
+        },
+        "wrongEqualLengthRawFields": {
+          "mode": 1,
+          "valid": 2
+        },
+        "readStamp": {
+          "instructions": 4,
+          "codeBytes": 8,
+          "loadInstructions": 2
+        }
+      },
+      {
+        "profile": "rv32_clang_short_enum",
+        "file_bytes": 1472,
+        "sha256": "93c2cddcf7c05cf0e398f8befc1fe5f7405a2ac1f9a08c2327c92efd2deac41d",
+        "widths": {
+          "pointer": 4,
+          "long": 4,
+          "enum": 1,
+          "boolean": 1
+        },
+        "layouts": {
+          "native": {
+            "size": 32,
+            "align": 8,
+            "tag": 0,
+            "count": 4,
+            "mode": 8,
+            "valid": 9,
+            "stamp": 16,
+            "code": 24
+          },
+          "fixed": {
+            "size": 32,
+            "align": 8,
+            "tag": 0,
+            "count": 4,
+            "mode": 8,
+            "valid": 9,
+            "stamp": 16,
+            "code": 24
+          },
+          "reordered": {
+            "size": 32,
+            "align": 8,
+            "tag": 0,
+            "count": 4,
+            "mode": 9,
+            "valid": 8,
+            "stamp": 16,
+            "code": 24
+          }
+        },
+        "bytes": {
+          "native": "120000009a7856340201000000000000efcdab89674523016824000000000000",
+          "fixed": "120000009a7856340201000000000000efcdab89674523016824000000000000",
+          "reordered": "120000009a7856340102000000000000efcdab89674523016824000000000000"
+        },
+        "wrongEqualLengthRawFields": {
+          "mode": 1,
+          "valid": 2
+        },
+        "readStamp": {
+          "instructions": 4,
+          "codeBytes": 8,
+          "loadInstructions": 2
+        }
+      },
+      {
+        "profile": "rv32_clang_packed",
+        "file_bytes": 1480,
+        "sha256": "d1548a713314611a055615546164d6606192793eb1f07a3365d5039811d9b265",
+        "widths": {
+          "pointer": 4,
+          "long": 4,
+          "enum": 4,
+          "boolean": 1
+        },
+        "layouts": {
+          "native": {
+            "size": 20,
+            "align": 1,
+            "tag": 0,
+            "count": 1,
+            "mode": 5,
+            "valid": 9,
+            "stamp": 10,
+            "code": 18
+          },
+          "fixed": {
+            "size": 17,
+            "align": 1,
+            "tag": 0,
+            "count": 1,
+            "mode": 5,
+            "valid": 6,
+            "stamp": 7,
+            "code": 15
+          },
+          "reordered": {
+            "size": 17,
+            "align": 1,
+            "tag": 0,
+            "count": 1,
+            "mode": 6,
+            "valid": 5,
+            "stamp": 7,
+            "code": 15
+          }
+        },
+        "bytes": {
+          "native": "129a7856340200000001efcdab89674523016824",
+          "fixed": "129a7856340201efcdab89674523016824",
+          "reordered": "129a7856340102efcdab89674523016824"
+        },
+        "wrongEqualLengthRawFields": {
+          "mode": 1,
+          "valid": 2
+        },
+        "readStamp": {
+          "instructions": 22,
+          "codeBytes": 62,
+          "loadInstructions": 8
+        }
+      }
+    ],
+    "checks": {
+      "objects": 9,
+      "memberValues": 162,
+      "equalLengthWitnesses": 9,
+      "sectionDumps": 36
+    }
+  },
+  "derivedMatrix": {
+    "pairs": 729,
+    "lengthRejected": 476,
+    "lengthAccepted": 253,
+    "allFieldsMatch": 117,
+    "wrongFields": 136,
+    "identicalProfileRecordPairs": 27,
+    "firstWrong": {
+      "writer": "host_gcc_default/native",
+      "reader": "host_gcc_short_enum/native",
+      "rawFields": [
+        "12",
+        "3456789a",
+        "2",
+        "0",
+        "123456789abcdef",
+        "2468"
+      ]
+    },
+    "wrongByField": {
+      "tag": 0,
+      "count": 0,
+      "mode": 125,
+      "valid": 136,
+      "stamp": 0,
+      "code": 0
+    },
+    "method": "JS executed on measured static byte strings; little-endian raw integer field extraction only, no invalid typed reads. All 27 self-pairs verified. Equal-length same-record pairs included; repeated layouts not independent observations."
+  },
+  "limits": [
+    "Generic Clang RV32IMC ILP32, not official ESP GCC or actual SDK",
+    "Static initializer bytes, padding observations not guaranteed for arbitrary runtime objects",
+    "No actual persistence, wire traffic, target execution or product layout decision",
+    "Instruction counts are static disassembly, not cycles or final linked size",
+    "Derived pair counts depend on repeated profiles and invented fields/values, not product failure rates"
+  ]
+}
