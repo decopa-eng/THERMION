@@ -55,3 +55,6 @@ All six primary images: initial TWDT config 5000 ms, idle CPU0 mask 1, panic fal
 
 ## Stage 28 — Ajan 00
 04.x IWDT startup and tick-hook stages structurally matched public SDK; nominal initial 5000/5000 ms and tick-hook 300/600 ms stage values, not measured deadlines. GPIO7 previous-event timestamp bounded reference screen and output mirror/cache stores traced. No independent event-loss cutoff proven; RTC watchdog configuration and physical safety OPEN. See research/interrupt-watchdog-event.md and JSON. Status-only chat, no P0 closure.
+
+## Stage 29 — Ajan 00
+04.x RTC watchdog lifecycle: restart inner path and ROM reset/cache calls, distinct panic fallback (nominal 7000 ms), startup disable initializer corroborated by exact CPU0 secondary-stage descriptor. Five direct HAL-init sites screened. Actual brownout configuration, physical bootloader/RTC state, all shutdown handlers, physical safety and event-loss cutoff remain OPEN. See research/rtc-watchdog-lifecycle.md and JSON. Status-only chat; no P0 closure.

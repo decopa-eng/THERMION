@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned primary BIN reread; bounded RV32IMC operands, direct HAL call screen and aligned data pointer search; public ESP-IDF v5.3.3 source and ROM symbols compared. No runtime.",
+  "sdk": {
+    "ref": "v5.3.3",
+    "restart": "components/esp_system/port/soc/esp32c3/system_internal.c",
+    "wrapper": "components/esp_system/esp_system.c",
+    "panic": "components/esp_system/panic.c",
+    "startup": "components/esp_system/startup_funcs.c",
+    "startup_table": "components/esp_system/include/esp_private/startup_internal.h",
+    "dispatcher": "components/esp_system/startup.c",
+    "wdt_enum": "components/hal/include/hal/wdt_types.h",
+    "rom": "components/esp_rom/esp32c3/ld/esp32c3.rom.ld"
+  },
+  "hal": {
+    "init": "0x4038cdb4",
+    "stage": "0x4038cf80",
+    "protect_disable": "0x4038d0b0",
+    "protect_enable": "0x4038d0c8",
+    "disable": "0x4038d106",
+    "enable": "0x4038d0da",
+    "is_enabled": "0x4038d1a4",
+    "flashboot_candidate": "0x4038d16e",
+    "slow_clock_candidate": "0x403898f8",
+    "direct_init_sites": [
+      "0x4038063a",
+      "0x42000d86",
+      "0x42000f68",
+      "0x4204a3e2",
+      "0x4204aa4c"
+    ]
+  },
+  "restart": {
+    "wrapper": "0x4200059a",
+    "indirect_handler_call": "0x420005b2",
+    "scheduler_candidate_call": "0x420005ba",
+    "inner_call": "0x420005c2",
+    "inner": "0x40380628",
+    "rtc_init": "0x4038063a",
+    "rtc_instance": 0,
+    "clock_call": "0x4038063e",
+    "stages": [
+      {
+        "stage": 0,
+        "action": 3,
+        "call": "0x40380652"
+      },
+      {
+        "stage": 1,
+        "action": 4,
+        "call": "0x4038065e"
+      }
+    ],
+    "same_clock_count": true,
+    "nominal_ms": 1000,
+    "flashboot_call": "0x40380666",
+    "flashboot_argument": 1,
+    "other_watchdog_disables": [
+      {
+        "instance": 1,
+        "call": "0x40380686"
+      },
+      {
+        "instance": 2,
+        "call": "0x403806a6"
+      }
+    ],
+    "cache_disable_call": "0x403806b4",
+    "cache_disable_rom": "0x4000051c",
+    "reset_call": "0x40380704",
+    "reset_rom": "0x40000094",
+    "reset_cpu_argument": 0,
+    "post_reset_loop": "0x40380708",
+    "ota_prior_call": "0x420487fe"
+  },
+  "panic": {
+    "existing_enabled_call": "0x42000f54",
+    "enabled_branch": "0x42000f58",
+    "rtc_init": "0x42000f68",
+    "clock_call": "0x42000f70",
+    "nominal_ms": 7000,
+    "literal_anchor": "0x42000f84",
+    "divisor": 1000,
+    "division_call": "0x42000f9a",
+    "stage": 0,
+    "action": 3,
+    "stage_call": "0x42000fac",
+    "enable_call": "0x42000fb8",
+    "protect_call": "0x42000fc4",
+    "later_disable_call": "0x42001014",
+    "context_gp_offset": -1696
+  },
+  "startup": {
+    "disable_candidate": "0x4200061e",
+    "context_instance": 0,
+    "context_mmio": "0x60008000",
+    "protect_disable_call": "0x42000634",
+    "disable_call": "0x4200063e",
+    "protect_enable_call": "0x42000648",
+    "return_zero": "0x4200064e",
+    "descriptor": "0x3c120ab4",
+    "descriptor_words": [
+      "0x4200061e",
+      "0x00010001"
+    ],
+    "core_mask": 1,
+    "stage": 1,
+    "previous_descriptor": "0x3c120aac",
+    "previous_words": [
+      "0x42005d34",
+      "0x00010001"
+    ],
+    "sdk_init_priority": 999,
+    "descriptor_traversal_runtime_proven": false
+  },
+  "limits": [
+    "RTC startup disable is a structurally matched registered SDK initializer; execution and actual bootloader watchdog state not observed.",
+    "Restart and panic watchdog paths are distinct from normal thermal supervision, and nominal intervals are not measured reset or physical shutdown deadlines.",
+    "Shutdown callback table exists; no complete application callback registration or thermal safety dominance established.",
+    "Actual brownout configuration and threshold not resolved; no physical reset, partial power, bootloader, eFuse, load or independent cutoff evidence.",
+    "No P0 closure, implementation, firmware write or target operation."
+  ]
+}

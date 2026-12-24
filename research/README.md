@@ -68,3 +68,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 27 — Reset reason and OTA rollback invocation](reset-recovery.md), [evidence](reset-recovery-evidence.json): normalized reset classifier, recovery diagnostic dataflow, selected rollback call and distinct boot timer comparisons.
 - [AJAN 01 — Prusa stage 01](agent01/prusa-01.md), [evidence](agent01/prusa-01-evidence.json), [tests](agent01/prusa-01-tests.json).
 - [Stage 28 — Interrupt watchdog and external event observation](interrupt-watchdog-event.md), [evidence](interrupt-watchdog-event-evidence.json): IWDT startup/tick-hook stages, bounded timestamp reference screen, request/cache/mirror distinction.
+- [Stage 29 — RTC watchdog lifecycle and restart/panic boundary](rtc-watchdog-lifecycle.md), [evidence](rtc-watchdog-lifecycle-evidence.json): restart and panic RTC paths, registered startup release initializer, watchdog domains and physical limits.
