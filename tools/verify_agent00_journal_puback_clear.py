@@ -108,16 +108,16 @@ def main():
     assert branch(0x42011e9c,6,24,15)==0x42011bb6 # byte > 100 => invalid
     assert addi(0x42011ea0,12,0,129) and addi(0x42011ea6,10,8,8)
     assert c_li(0x42011ea4,11,0)
-    assert c_beqz_target(0x42011eb2,10)==0x42011bb6
+    assert branch(0x42011eb2,0,10,0)==0x42011bb6
     assert addi(0x42011eb6,22,8,137) and c_li(0x42011eba,12,12)
     assert c_li(0x42011ebc,11,0) and c_mv(0x42011ebe,10,22)
-    assert c_beqz_target(0x42011ec8,10)==0x42011bb6
+    assert branch(0x42011ec8,0,10,0)==0x42011bb6
     assert addi(0x42011ecc,27,8,149) and addi(0x42011ed0,12,0,64)
     assert c_li(0x42011ed4,11,0) and c_mv(0x42011ed6,10,27)
-    assert c_beqz_target(0x42011ee0,10)==0x42011bb6
+    assert branch(0x42011ee0,0,10,0)==0x42011bb6
     assert addi(0x42011ee4,12,0,256) and c_li(0x42011ee8,11,0)
     assert addi(0x42011eea,10,8,229)
-    assert c_beqz_target(0x42011ef6,10)==0x42011bb6
+    assert branch(0x42011ef6,0,10,0)==0x42011bb6
     # Exact product identity and special-state-7 validator.
     assert branch(0x42011efa,0,26,23)==0x42011f5c
     assert lui(0x42011efe,11,0x3c0f5000)
