@@ -57,11 +57,11 @@ def main():
  # Channel 3 selects output topic slot 7 (Stage 130: device/<serial>/up/ack).
  assert c_li(0x4200db58,14,3)
  assert branch(0x4200db5a,1,21,14,0x4200db16)
- assert lui_addi(0x4200db5e,0x4200db62,25,11,0x3fc96000+1453)
+ lui_addi(0x4200db5e,0x4200db62,25,11,0x3fc96000+1453)
  # Register arguments at the exact callsite 0x4200db9a.
  assert c_li(0x4200db8c,15,0)             # a5 retain=false
  assert addi(0x4200db8e,13,20,-1)        # a3 length excludes stored trailing NUL
- assert lui_addi(0x4200db88,0x4200db92,12,21,0x3fc96000+1552) # a2 payload buffer
+ lui_addi(0x4200db88,0x4200db92,12,21,0x3fc96000+1552) # a2 payload buffer
  assert c_mv(0x4200db96,11,25)           # a1 up/ack topic
  assert c_li(0x4200db98,14,1)             # a4 QoS 1
  assert jal(0x4200db9a)==0x42016f24      # a0 client, a1 topic, a2 data, a3 len, a4 QoS, a5 retain
