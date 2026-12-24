@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "stage": "R047",
+  "date": "2026-12-24",
+  "baseline": "bfe5a30ef41b6f83793e4e26604cba2749dadc31",
+  "sdkCommit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sdkSources": [
+    {
+      "path": "components/freertos/Kconfig",
+      "blob": "7df72816bff068275caf7593f3f2afaf35789462",
+      "lines": "289–317,512–540"
+    },
+    {
+      "path": "components/freertos/config/include/freertos/FreeRTOSConfig.h",
+      "blob": "4634a2dec086b823e4994e2dad391ead7cc5180e",
+      "lines": "160–177"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/tasks.c",
+      "blob": "ee5b800eabd136efded02fdcfb179f6a07ef4495",
+      "lines": "2970–3045,3669–3697,4680–4697"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/task.h",
+      "blob": "a52179fccd3abb2515e13a7e5e153239a7d1a181",
+      "lines": "162–172,1654–1686"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos/portmacro.h",
+      "blob": "462fd852e6dba6f216e12fdf85b4d622b4465956",
+      "lines": "604"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/portable/riscv/port.c",
+      "blob": "61c02998fb700d614c0e5cc1b3a5c9acdba8500b",
+      "lines": "946–957"
+    },
+    {
+      "path": "docs/en/api-guides/performance/speed.rst",
+      "blob": "e632a3f4d3f4a224b2d1f276bed33beb6bc5fa6a",
+      "lines": "71"
+    }
+  ],
+  "priorProjectSources": [
+    {
+      "path": "R004-resource-measurement.md",
+      "blob": "c6a3155f9206b51f8ff6fdb4f8a18bfbb31383ad",
+      "selected": [
+        "# THERMION — Agent 98 R004 | Resource measurement blind spots and bounded diagnostic evidence",
+        "**Status:** PINNED SDK CONTRACTS / ORIGINAL ABSTRACT ENUMERATIONS PASS / ACTUAL TARGET MEASUREMENT OPEN",
+        "Agent 00 Stages 42–45 already trace selected OEM heap/TLSF allocation, coalescing and startup region accounting. Agent 02 R015/R018 investigate resource contracts and synthetic allocation failure. Agent 98 R002 covers crash capture and lifetime, R003 covers periodic sample aliasing. This round addresses interpretation of aggregate measurements, noncoincident regional minima, finite telemetry loss "
+      ]
+    },
+    {
+      "path": "R019-time-domain-boundaries.md",
+      "blob": "b3d0e70c1955c170f167866ee166ff6302048a57",
+      "selected": []
+    },
+    {
+      "path": "R025-progress-priority.md",
+      "blob": "1610df8a0b71f268233060ce3da295e2ba654eab",
+      "selected": []
+    },
+    {
+      "path": "R045-pm-lock-residency.md",
+      "blob": "c3735cd81fa734780a03efdc5967b0d9f7f19d42",
+      "selected": [
+        "# THERMION — Agent 98 R045 | CPU and Wi-Fi PM lock residency accounting",
+        "**Status:** PINNED CONTRACT AND EXECUTED ABSTRACT MODEL COMPLETE / ACTUAL RESIDENCY AND PERFORMANCE OPEN",
+        "The owner prioritizes firmware size, RAM, CPU and Wi-Fi optimization. R038 established actual Wi-Fi configuration profiles; R039–R044 measured static archive, storage, stack and memory-provider evidence. This round addresses a different CPU/Wi-Fi coupling: overlapping power-management constraints and the validity of residency accounting. Agent 00 already screened OEM clock and power-save reference"
+      ]
+    },
+    {
+      "path": "OPTIMIZATION-PROGRESS.md",
+      "blob": "97f16f2ed0f184f6d4c1ea17c1b6395c8605c1fb",
+      "selected": [
+        "The owner requests a total progress percentage. R037 did not establish a denominator. To avoid inventing an unbounded completion percentage, Agent 98 establishes a provisional, explicitly bounded 16-checkpoint evidence coverage index: four equally counted checkpoints per lane. This is an analyst-defined reporting decision, not owner-approved project schedule, estimate of remaining effort, or new a",
+        "**Current coverage: 8/16 = 50%.**",
+        "| RAM-03 | Matched capability heap, largest block and task high-water measurements | OPEN | No qualifying receipt |"
+      ]
+    }
+  ],
+  "model": {
+    "path": "R047-runtime-accounting.js",
+    "blob": "466a2f079b696c4e1f5f10449883fc96e5583282",
+    "execution": "Actual JS isolate execution twice; first publication conflicted with a concurrent repository update, final source reran and was committed with exact readback. Both outputs identical.",
+    "wraps": [
+      {
+        "modulus": 8,
+        "pairs": 120,
+        "guardMismatch": 92,
+        "modularMismatch": 64,
+        "shortGuardMismatch": 28,
+        "shortModularMismatch": 0,
+        "longPairs": 64
+      },
+      {
+        "modulus": 16,
+        "pairs": 496,
+        "guardMismatch": 376,
+        "modularMismatch": 256,
+        "shortGuardMismatch": 120,
+        "shortModularMismatch": 0,
+        "longPairs": 256
+      },
+      {
+        "modulus": 32,
+        "pairs": 2016,
+        "guardMismatch": 1520,
+        "modularMismatch": 1024,
+        "shortGuardMismatch": 496,
+        "shortModularMismatch": 0,
+        "longPairs": 1024
+      }
+    ],
+    "snapshots": {
+      "schedules": 256,
+      "windows": 9216,
+      "exactBoth": 986,
+      "mismatchEither": 8230,
+      "sumUnder": 5102,
+      "sumEqual": 2598,
+      "sumOver": 1516,
+      "maxAbsTaskError": 8,
+      "maxAbsSumError": 8
+    },
+    "frequency": {
+      "cases": 256,
+      "different": 128,
+      "maxShareError": 0.17156862745098045
+    },
+    "realU32WrapSeconds": {
+      "espTimer1MHz": 4294.967296,
+      "cpu80MHz": 53.6870912,
+      "cpu160MHz": 26.8435456
+    }
+  },
+  "progress": {
+    "denominator": 16,
+    "completed": 8,
+    "percent": 50,
+    "changed": false,
+    "reason": "Additional source and abstract accounting evidence supports existing CPU-01/02; no qualifying linked/runtime acceptance checkpoint closed."
+  },
+  "limits": [
+    "Small finite moduli, invented schedules and frequency pair arithmetic; no actual kernel execution, device counter, or CPU measurement.",
+    "Snapshot model assumes switches only on task identity change and snapshots before switch at each boundary. Real scheduler can also switch-account to the same task, handle interrupts, create/delete tasks, sleep, or execute instrumentation; do not interpret model counts as field error rates.",
+    "Source Kconfig help describes 32-bit clocks, while selected RISC-V ESP timer port casts to configured counter type. Effective C3 configuration and compiled U64 path not verified in R047; no claim that changing width fixes all accounting.",
+    "Frequency example is arithmetic, not a selectable C3 runtime stats clock or measured time.",
+    "No production counter width, stats configuration, CPU clock, hardware, firmware, deployment, new OEM decoding or P0 closure."
+  ]
+}
