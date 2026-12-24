@@ -1,0 +1,640 @@
+{
+  "result": "PASS",
+  "baseline_cases": 14,
+  "mutants": 5,
+  "executions": 84,
+  "base": [
+    {
+      "name": "single",
+      "expected": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          0,
+          0,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          0,
+          0,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "retained",
+      "expected": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          1,
+          2,
+          0
+        ],
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          0,
+          0,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          1,
+          2,
+          0
+        ],
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          0,
+          0,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "reverse_release",
+      "expected": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          1,
+          2,
+          0
+        ],
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          0,
+          0,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          1,
+          2,
+          0
+        ],
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          0,
+          0,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "transfer",
+      "expected": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "missing",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          0,
+          0,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "missing",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          0,
+          0,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "duplicate_release",
+      "expected": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          0,
+          0,
+          1
+        ],
+        [
+          "missing",
+          0,
+          0,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          0,
+          0,
+          1
+        ],
+        [
+          "missing",
+          0,
+          0,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "custom",
+      "expected": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          0,
+          0,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          0,
+          0,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "allocation_failure",
+      "expected": [
+        [
+          "failed",
+          0,
+          0,
+          0
+        ],
+        [
+          "missing",
+          0,
+          0,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          "failed",
+          0,
+          0,
+          0
+        ],
+        [
+          "missing",
+          0,
+          0,
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "duplicate_token",
+      "expected": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "invalid",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          0,
+          0,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "invalid",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          0,
+          0,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "duplicate_object",
+      "expected": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "invalid",
+          1,
+          1,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "invalid",
+          1,
+          1,
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "unknown_retain",
+      "expected": [
+        [
+          "invalid",
+          0,
+          0,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          "invalid",
+          0,
+          0,
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "unknown_transfer",
+      "expected": [
+        [
+          "invalid",
+          0,
+          0,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          "invalid",
+          0,
+          0,
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "destination_conflict",
+      "expected": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          2,
+          2,
+          0
+        ],
+        [
+          "invalid",
+          2,
+          2,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          2,
+          2,
+          0
+        ],
+        [
+          "invalid",
+          2,
+          2,
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "independent_objects",
+      "expected": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          2,
+          2,
+          0
+        ],
+        [
+          "invalid",
+          2,
+          2,
+          0
+        ],
+        [
+          "ok",
+          1,
+          1,
+          1
+        ],
+        [
+          "ok",
+          0,
+          0,
+          2
+        ]
+      ],
+      "actual": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          2,
+          2,
+          0
+        ],
+        [
+          "invalid",
+          2,
+          2,
+          0
+        ],
+        [
+          "ok",
+          1,
+          1,
+          1
+        ],
+        [
+          "ok",
+          0,
+          0,
+          2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "multiple_transfers",
+      "expected": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          0,
+          0,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "ok",
+          0,
+          0,
+          1
+        ]
+      ],
+      "pass": true
+    }
+  ],
+  "mutation_results": [
+    {
+      "name": "transfer_retains",
+      "detected_by": [
+        "transfer",
+        "multiple_transfers"
+      ]
+    },
+    {
+      "name": "retain_moves",
+      "detected_by": [
+        "retained",
+        "reverse_release"
+      ]
+    },
+    {
+      "name": "duplicate_cleanup",
+      "detected_by": [
+        "transfer",
+        "duplicate_release",
+        "allocation_failure"
+      ]
+    },
+    {
+      "name": "premature_cleanup",
+      "detected_by": [
+        "retained",
+        "reverse_release"
+      ]
+    },
+    {
+      "name": "skip_custom",
+      "detected_by": [
+        "custom"
+      ]
+    }
+  ],
+  "scope": "synthetic token accounting, not allocator, packet chain, lwIP, concurrency or product implementation",
+  "model_commit": "48a4576d18eabdb5169ac273f680a2b94823c74b",
+  "execution": "V8 isolate; same function serialized"
+}
