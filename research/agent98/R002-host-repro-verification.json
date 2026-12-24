@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R017 evidence maintenance",
+  "originalReceiptBlob": "1c48dc643c59997e83d20e55d13d89ebef5284be",
+  "originalScriptBlob": "9a7d1f41d5ed1c29c86c40f3d15bc3a9f12d78d3",
+  "scriptSHA256": "e1948812609af425bc8a5847266a20c48d2d402eba6eed34e4e110f198d9e53e",
+  "status": "Actual new local execution exit 0; supersedes unverified historical host execution claim.",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "target": "x86_64-linux-gnu",
+  "source_sha256": "2a012d313980607a6b668ff470e267ec7e0b81b903a82adeb0b36d12d67bb7f1",
+  "results": {
+    "baseline": {
+      "builds": [
+        {
+          "source_epoch": 946684800,
+          "hashes": {
+            "o": {
+              "sha256": "f8f2da1acc0c628ed5e70dcb11e5b29ad09889e79c587a34dcf584e222eeac6b",
+              "size": 9016
+            },
+            "elf": {
+              "sha256": "d349cbd7be9a5039dd1c34f0683352cc67582239105913b2dbca9792203bc9a6",
+              "size": 20024
+            }
+          },
+          "stdout": "[CHECKOUT_0]/probe.cpp|Jan  1 2000|00:00:00",
+          "original_path_bytes_in_elf": true
+        },
+        {
+          "source_epoch": 946771200,
+          "hashes": {
+            "o": {
+              "sha256": "ca379d561f724419c0bb5f33ac4803ed16b94188e9e12286696ececf44a07edb",
+              "size": 9064
+            },
+            "elf": {
+              "sha256": "e95da9370d190fae5c478f859a470f031708e072941ab534253c8c693ecd6414",
+              "size": 20040
+            }
+          },
+          "stdout": "[CHECKOUT_1]/probe.cpp|Jan  2 2000|00:00:00",
+          "original_path_bytes_in_elf": true
+        }
+      ],
+      "same_object": false,
+      "same_elf": false
+    },
+    "path_only": {
+      "builds": [
+        {
+          "source_epoch": 946684800,
+          "hashes": {
+            "o": {
+              "sha256": "c4ae276f5435d971f13723dd0cca92e8971735bc73d60ac1834d800f49c68bd3",
+              "size": 8896
+            },
+            "elf": {
+              "sha256": "6934aff09f862326e3d0205af81a0f7c49a7403086ea49e91cea641c4f57c555",
+              "size": 19976
+            }
+          },
+          "stdout": "/RESEARCH/probe.cpp|Jan  1 2000|00:00:00",
+          "original_path_bytes_in_elf": false
+        },
+        {
+          "source_epoch": 946771200,
+          "hashes": {
+            "o": {
+              "sha256": "01392ec0dd7b13bd86e84b8ce17f0afbbfb0a410885597adf84670c03506d0bc",
+              "size": 8896
+            },
+            "elf": {
+              "sha256": "03b08a47cf6d2300b9796f072d997c72cc4cd7e4170deea008ea8091049ee06b",
+              "size": 19976
+            }
+          },
+          "stdout": "/RESEARCH/probe.cpp|Jan  2 2000|00:00:00",
+          "original_path_bytes_in_elf": false
+        }
+      ],
+      "same_object": false,
+      "same_elf": false
+    },
+    "epoch_only": {
+      "builds": [
+        {
+          "source_epoch": 946684800,
+          "hashes": {
+            "o": {
+              "sha256": "f8f2da1acc0c628ed5e70dcb11e5b29ad09889e79c587a34dcf584e222eeac6b",
+              "size": 9016
+            },
+            "elf": {
+              "sha256": "d349cbd7be9a5039dd1c34f0683352cc67582239105913b2dbca9792203bc9a6",
+              "size": 20024
+            }
+          },
+          "stdout": "[CHECKOUT_0]/probe.cpp|Jan  1 2000|00:00:00",
+          "original_path_bytes_in_elf": true
+        },
+        {
+          "source_epoch": 946684800,
+          "hashes": {
+            "o": {
+              "sha256": "f4b3d3c7d109b9000b62ac3e9a60f8013d941094ee4931afec6b74ea82a9df28",
+              "size": 9064
+            },
+            "elf": {
+              "sha256": "37d010e40958190fc8409cb635d0d58473e3325d0a10edbaab82e9cac2d4bf69",
+              "size": 20040
+            }
+          },
+          "stdout": "[CHECKOUT_1]/probe.cpp|Jan  1 2000|00:00:00",
+          "original_path_bytes_in_elf": true
+        }
+      ],
+      "same_object": false,
+      "same_elf": false
+    },
+    "both": {
+      "builds": [
+        {
+          "source_epoch": 946684800,
+          "hashes": {
+            "o": {
+              "sha256": "c4ae276f5435d971f13723dd0cca92e8971735bc73d60ac1834d800f49c68bd3",
+              "size": 8896
+            },
+            "elf": {
+              "sha256": "6934aff09f862326e3d0205af81a0f7c49a7403086ea49e91cea641c4f57c555",
+              "size": 19976
+            }
+          },
+          "stdout": "/RESEARCH/probe.cpp|Jan  1 2000|00:00:00",
+          "original_path_bytes_in_elf": false
+        },
+        {
+          "source_epoch": 946684800,
+          "hashes": {
+            "o": {
+              "sha256": "c4ae276f5435d971f13723dd0cca92e8971735bc73d60ac1834d800f49c68bd3",
+              "size": 8896
+            },
+            "elf": {
+              "sha256": "6934aff09f862326e3d0205af81a0f7c49a7403086ea49e91cea641c4f57c555",
+              "size": 19976
+            }
+          },
+          "stdout": "/RESEARCH/probe.cpp|Jan  1 2000|00:00:00",
+          "original_path_bytes_in_elf": false
+        }
+      ],
+      "same_object": true,
+      "same_elf": true
+    }
+  },
+  "comparison": {
+    "historicalHashMatches": 8,
+    "historicalSizeMatches": 16,
+    "totalArtifacts": 16,
+    "allProfileEqualityOutcomesMatch": true,
+    "explanation": "Path-containing outputs differ from earlier reported hashes. Path-mapped outputs match. Temporary checkout path varies; this does not retrospectively verify the historical execution or first-attempt account."
+  },
+  "limits": [
+    "Actual host-only execution, not SDK or hardware",
+    "Temporary artifacts removed by original script; output transcribed from actual tool result",
+    "Earlier host receipt execution provenance was not verified when reported; use this new receipt instead. Prior abstract model is separate."
+  ]
+}
