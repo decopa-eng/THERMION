@@ -1,0 +1,92 @@
+{
+  "stage": "R037",
+  "scope": "R022 exact independent local rerun; historical execution date not asserted",
+  "sourceIdentities": [
+    {
+      "path": "R022-layout.cpp",
+      "blob": "0b9cbd6d660d7d129507d764362e96e026981012",
+      "sha256": "f29f816f80b64cbe0db5b60050f1108770497ed1da363d9839aea46e81c19920"
+    },
+    {
+      "path": "R022-run.py",
+      "blob": "637ec4572b8519832a2b75d84a4ea178ea4be602",
+      "sha256": "f00e3682f3dc5d388c9ac0ea1ebceda279a8d0c399e85705e34a8d25a9b0e738"
+    }
+  ],
+  "actualCommand": "python3 R022-run.py > R022-rerun.json",
+  "exit": 0,
+  "localReceiptSHA256": "9149c7a3f958f1e881e219edb01a1826fcc4d487f6d65034007830bcf7bc6b60",
+  "historicalReceiptBlob": "a94cab280b86f30e4c1190b37f92aacfd7ea9fae",
+  "checks": {
+    "objects": 9,
+    "member_values": 162,
+    "equal_length_witnesses": 9,
+    "matchingObjectHashes": 9
+  },
+  "profiles": [
+    {
+      "profile": "host_gcc_default",
+      "rerunSHA256": "55ac6395bad9310b2629cf8275061d590c44e09a42f86b3da06b744316f102ce",
+      "priorSHA256": "55ac6395bad9310b2629cf8275061d590c44e09a42f86b3da06b744316f102ce",
+      "match": true,
+      "file_bytes": 1864
+    },
+    {
+      "profile": "host_gcc_short_enum",
+      "rerunSHA256": "82dd4aad40c30c116a0f048ab911143d0ba15128bed5d2bca1425abeedfcd137",
+      "priorSHA256": "82dd4aad40c30c116a0f048ab911143d0ba15128bed5d2bca1425abeedfcd137",
+      "match": true,
+      "file_bytes": 1864
+    },
+    {
+      "profile": "host_gcc_packed",
+      "rerunSHA256": "14fc93d7f18f658cc9a8027744d4ef6737e54af77e3d408daee3f8293e9ada86",
+      "priorSHA256": "14fc93d7f18f658cc9a8027744d4ef6737e54af77e3d408daee3f8293e9ada86",
+      "match": true,
+      "file_bytes": 1832
+    },
+    {
+      "profile": "host_clang_default",
+      "rerunSHA256": "37daaaa1d0bb9f113afcecf3a614b539a38da9105d1ef7a3c8cbd8c92927f104",
+      "priorSHA256": "37daaaa1d0bb9f113afcecf3a614b539a38da9105d1ef7a3c8cbd8c92927f104",
+      "match": true,
+      "file_bytes": 1640
+    },
+    {
+      "profile": "host_clang_short_enum",
+      "rerunSHA256": "7c902f0189dde10837326ede16c500ccaa74d889ed8f45d96123c3b8f88ff164",
+      "priorSHA256": "7c902f0189dde10837326ede16c500ccaa74d889ed8f45d96123c3b8f88ff164",
+      "match": true,
+      "file_bytes": 1640
+    },
+    {
+      "profile": "host_clang_packed",
+      "rerunSHA256": "3205b3fc2dbc8745cf1b747b19943b0aeb5835d725df9cfb9e2497f67bc66b87",
+      "priorSHA256": "3205b3fc2dbc8745cf1b747b19943b0aeb5835d725df9cfb9e2497f67bc66b87",
+      "match": true,
+      "file_bytes": 1600
+    },
+    {
+      "profile": "rv32_clang_default",
+      "rerunSHA256": "581d6d9b48927d829b5deb5a469828909c5f1fd421b5c589e9876d32df45eb74",
+      "priorSHA256": "581d6d9b48927d829b5deb5a469828909c5f1fd421b5c589e9876d32df45eb74",
+      "match": true,
+      "file_bytes": 1472
+    },
+    {
+      "profile": "rv32_clang_short_enum",
+      "rerunSHA256": "93c2cddcf7c05cf0e398f8befc1fe5f7405a2ac1f9a08c2327c92efd2deac41d",
+      "priorSHA256": "93c2cddcf7c05cf0e398f8befc1fe5f7405a2ac1f9a08c2327c92efd2deac41d",
+      "match": true,
+      "file_bytes": 1472
+    },
+    {
+      "profile": "rv32_clang_packed",
+      "rerunSHA256": "d1548a713314611a055615546164d6606192793eb1f07a3365d5039811d9b265",
+      "priorSHA256": "d1548a713314611a055615546164d6606192793eb1f07a3365d5039811d9b265",
+      "match": true,
+      "file_bytes": 1480
+    }
+  ],
+  "limits": "Compile-only actual rerun, not original execution-time verification or target hardware test. No new layout policy or implementation selected."
+}
