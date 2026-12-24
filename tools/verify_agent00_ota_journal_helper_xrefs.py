@@ -57,11 +57,11 @@ def main():
     assert jal_target(0x4200fed8)==0x4200a1f4 and jal_target(0x4200ff60)==0x4200a1f4
     # Both read and write wrappers open the same app_nvs namespace.
     assert key_addr(0x42011b2a,0x42011b32)==0x3c0f402c
-    assert raw(0x3c0f402c,8)==b"app_nvs\\0"
+    assert raw(0x3c0f402c,8)==bytes((97,112,112,95,110,118,115,0))
     assert jal_target(0x42011b36)==0x4204bdfa
     # Legacy journal lookup precedes the versioned v2 journal read.
     assert key_addr(0x42011b3e,0x42011b42)==0x3c0f4f30
-    assert raw(0x3c0f4f30,11)==b"ota_journal\\0"
+    assert raw(0x3c0f4f30,12)==bytes((111,116,97,95,106,111,117,114,110,97,108,0))
     assert jal_target(0x42011b46)==0x4204be0c
     # Both versioned OTA keys use the same read helper.
     assert jal_target(0x42011b6e)==0x4200fe34
