@@ -254,3 +254,5 @@ Stage 78 CI follow-up: free standard runner run 51531846397, job 159259796988, v
 
 ## Stage 79 — Ajan 00
 Five legacy sensor-status branches clear byte zero of the same live persistent mode record used by the selected work gate; each calls two separate literal-one flag helpers. No durable commit, full fault latch, physical off or automatic restart proof. Independent proposed abstract acceptance model 65 reachable states / 1170 edges / 12 named traces; no production policy approval. Host verifier added; CI result separate. All physical P0 OPEN.
+
+Stage 79 CI follow-up: free standard runner run 51533255870, job 159264392145, verified commit 8e9f563be4cd2ebd2b3f12046218c39d8660bcfd, completed success. 5 static groups, 1170 abstract edges and 12 explicit traces newly PASS, prior regressions PASS (6714 counted groups/cases; 299 static, 6409 synthetic/abstract, 6 arithmetic). Proposed acceptance relation only; no production policy approval. Next prioritize unresolved legacy flag consumers/durability and distinct remaining application gaps; all physical P0 OPEN.
