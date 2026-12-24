@@ -193,3 +193,6 @@ Stage 65 CI follow-up: free standard runner run 51509980327, job 159188798726, v
 04.x selected long-event dirty mask 16 -> marker mismatch -> deferred delay/restart chain, 8 x 76 B bounded record producer, logical previous/current mode output transitions and separate GPIO21 path. Complete reset semantics, event consumer, actual delivery, physical LED roles and P0 remain OPEN. Static CI verifier added; result separate. No implementation or deployment.
 
 Stage 66 CI follow-up: free standard runner run 51510910522, job 159191846236, verified commit 3f983015c20f97170060c613c4263695e9aa8b87, completed success. Ten new anchor groups and prior regressions PASS (4222 counted checks/cases/groups). Next: remaining NVS schema and deferred-write ownership, or local action record consumer if independently resolvable. Actual reset scope, persistence durability, indicator physical behavior and P0 remain OPEN.
+
+## Stage 67 — Ajan 00
+04.x 11 selected NVS keys, 1021 B sum of requested record payloads, 11 worker mask checks and 19 direct request-setter transfers. Distinct synchronous Wi-Fi-type path; local non-atomic-looking load/OR/store is not reproduced race. No credential values examined. Actual Flash use, durable writes, caller serialization and P0 OPEN. Free CI verifier added; result separate. No implementation or deployment.

@@ -1,0 +1,383 @@
+{
+  "schema": 1,
+  "stage": 67,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned primary image key-name and local argument/edge inventory; no stored value extraction, device access or execution.",
+  "keys": [
+    {
+      "key": "sign",
+      "key_address": "0x3c0f4078",
+      "bytes": 4,
+      "default_write": {
+        "site": "0x4200a498",
+        "length_site": "0x4200a492",
+        "key_offset_site": "0x4200a48e"
+      },
+      "restore": {
+        "site": "0x4200a440",
+        "length_site": "0x4200a436",
+        "key_offset_site": "0x4200a43a"
+      },
+      "dirty_mask": 16
+    },
+    {
+      "key": "ntc_bit",
+      "key_address": "0x3c0f4080",
+      "bytes": 4,
+      "default_write": {
+        "site": "0x4200a4a6",
+        "length_site": "0x4200a49c",
+        "key_offset_site": "0x4200a4a2"
+      },
+      "restore": {
+        "site": "0x4200a56c",
+        "length_site": "0x4200a562",
+        "key_offset_site": "0x4200a568"
+      },
+      "dirty_mask": 256
+    },
+    {
+      "key": "wifi_info",
+      "key_address": "0x3c0f4054",
+      "bytes": 228,
+      "default_write": {
+        "site": "0x4200a4be",
+        "length_site": "0x4200a4ba",
+        "key_offset_site": "0x4200a4b6"
+      },
+      "restore": {
+        "site": "0x4200a55e",
+        "length_site": "0x4200a55a",
+        "key_offset_site": "0x4200a556"
+      },
+      "dirty_mask": 1
+    },
+    {
+      "key": "bambu_mqtt_info",
+      "key_address": "0x3c0f4088",
+      "bytes": 169,
+      "default_write": {
+        "site": "0x4200a4ce",
+        "length_site": "0x4200a4c2",
+        "key_offset_site": "0x4200a4ca"
+      },
+      "restore": {
+        "site": "0x4200a57c",
+        "length_site": "0x4200a570",
+        "key_offset_site": "0x4200a578"
+      },
+      "dirty_mask": 2
+    },
+    {
+      "key": "ha_mqtt_info",
+      "key_address": "0x3c0f4098",
+      "bytes": 146,
+      "default_write": {
+        "site": "0x4200a4de",
+        "length_site": "0x4200a4d2",
+        "key_offset_site": "0x4200a4da"
+      },
+      "restore": {
+        "site": "0x4200a58c",
+        "length_site": "0x4200a580",
+        "key_offset_site": "0x4200a588"
+      },
+      "dirty_mask": 512
+    },
+    {
+      "key": "hotspot_ip",
+      "key_address": "0x3c0f4060",
+      "bytes": 4,
+      "default_write": {
+        "site": "0x4200a4ec",
+        "length_site": "0x4200a4e2",
+        "key_offset_site": "0x4200a4e8"
+      },
+      "restore": {
+        "site": "0x4200a5a8",
+        "length_site": "0x4200a59e",
+        "key_offset_site": "0x4200a5a4"
+      },
+      "dirty_mask": 1
+    },
+    {
+      "key": "ui_info",
+      "key_address": "0x3c0f40a8",
+      "bytes": 4,
+      "default_write": {
+        "site": "0x4200a4fa",
+        "length_site": "0x4200a4f0",
+        "key_offset_site": "0x4200a4f6"
+      },
+      "restore": {
+        "site": "0x4200a59a",
+        "length_site": "0x4200a590",
+        "key_offset_site": "0x4200a596"
+      },
+      "dirty_mask": 4
+    },
+    {
+      "key": "panda_breath",
+      "key_address": "0x3c0f4034",
+      "bytes": 36,
+      "default_write": {
+        "site": "0x4200a292",
+        "length_site": "0x4200a286",
+        "key_offset_site": "0x4200a28a"
+      },
+      "restore": {
+        "site": "0x4200a5c0",
+        "length_site": "0x4200a5b8",
+        "key_offset_site": "0x4200a5bc"
+      },
+      "dirty_mask": 8
+    },
+    {
+      "key": "moonraker_info",
+      "key_address": "0x3c0f40b0",
+      "bytes": 132,
+      "default_write": {
+        "site": "0x4200a50e",
+        "length_site": "0x4200a502",
+        "key_offset_site": "0x4200a50a"
+      },
+      "restore": {
+        "site": "0x4200a606",
+        "length_site": "0x4200a5fa",
+        "key_offset_site": "0x4200a602"
+      },
+      "dirty_mask": 128
+    },
+    {
+      "key": "device_auth",
+      "key_address": "0x3c0f406c",
+      "bytes": 290,
+      "default_write": {
+        "site": "0x4200a526",
+        "length_site": "0x4200a51e",
+        "key_offset_site": "0x4200a522"
+      },
+      "restore": {
+        "site": "0x4200a61e",
+        "length_site": "0x4200a616",
+        "key_offset_site": "0x4200a61a"
+      },
+      "dirty_mask": 1024
+    },
+    {
+      "key": "dev_wifi_type",
+      "key_address": "0x3c0f4044",
+      "bytes": 4,
+      "default_write": {
+        "site": "0x4200a2d0",
+        "length_site": "0x4200a2c8",
+        "key_offset_site": "0x4200a2cc"
+      },
+      "restore": {
+        "site": "0x4200a634",
+        "length_site": "0x4200a62a",
+        "key_offset_site": "0x4200a630"
+      },
+      "dirty_mask": null
+    }
+  ],
+  "total_selected_payload_bytes": 1021,
+  "default_indirect_helpers": [
+    {
+      "site": "0x4200a4fe",
+      "target": "0x4200a266"
+    },
+    {
+      "site": "0x4200a52c",
+      "target": "0x4200a2b8"
+    }
+  ],
+  "read_wrapper": "0x4200a1ae",
+  "write_wrapper": "0x4200a1f4",
+  "worker": {
+    "entry": "0x4200a64a",
+    "delay_literal": "0x4200a67e",
+    "delay_call": "0x4200a682",
+    "delay_argument": 1000,
+    "delay_target": "0x42007894",
+    "dirty_word": "0x3fc9dd44",
+    "order": [
+      {
+        "mask": 1,
+        "test": "0x4200a68a",
+        "clear": "0x4200a69e",
+        "calls": [
+          "0x4200a6a2",
+          "0x4200a6b0"
+        ],
+        "keys": [
+          "wifi_info",
+          "hotspot_ip"
+        ]
+      },
+      {
+        "mask": 2,
+        "test": "0x4200a6b8",
+        "clear": "0x4200a6cc",
+        "calls": [
+          "0x4200a6d0"
+        ],
+        "keys": [
+          "bambu_mqtt_info"
+        ]
+      },
+      {
+        "mask": 512,
+        "test": "0x4200a6d8",
+        "clear": "0x4200a6f2",
+        "calls": [
+          "0x4200a6f6"
+        ],
+        "keys": [
+          "ha_mqtt_info"
+        ]
+      },
+      {
+        "mask": 4,
+        "test": "0x4200a6fe",
+        "clear": "0x4200a718",
+        "calls": [
+          "0x4200a71c"
+        ],
+        "keys": [
+          "ui_info"
+        ]
+      },
+      {
+        "mask": 128,
+        "test": "0x4200a724",
+        "clear": "0x4200a742",
+        "calls": [
+          "0x4200a746"
+        ],
+        "keys": [
+          "moonraker_info"
+        ]
+      },
+      {
+        "mask": 8,
+        "test": "0x4200a74e",
+        "clear": "0x4200a756",
+        "calls": [
+          "0x4200a75a"
+        ],
+        "keys": [
+          "panda_breath"
+        ]
+      },
+      {
+        "mask": 1024,
+        "test": "0x4200a762",
+        "clear": "0x4200a780",
+        "calls": [
+          "0x4200a784"
+        ],
+        "keys": [
+          "device_auth"
+        ]
+      },
+      {
+        "mask": 256,
+        "test": "0x4200a78c",
+        "clear": "0x4200a7a8",
+        "calls": [
+          "0x4200a7ac"
+        ],
+        "keys": [
+          "ntc_bit"
+        ]
+      },
+      {
+        "mask": 16,
+        "test": "0x4200a7b4",
+        "clear": "0x4200a7bc",
+        "calls": [
+          "0x4200a7d6"
+        ],
+        "keys": [
+          "sign"
+        ]
+      },
+      {
+        "mask": 32,
+        "test": "0x4200a7ea",
+        "clear": "0x4200a7f4",
+        "calls": [
+          "0x4200a7f8"
+        ],
+        "keys": []
+      },
+      {
+        "mask": 64,
+        "test": "0x4200a80c",
+        "clear": "0x4200a818",
+        "calls": [
+          "0x4200a81c"
+        ],
+        "keys": []
+      }
+    ],
+    "mode_write_target": "0x4200a266",
+    "delay2_target": "0x420150e2",
+    "restart_target": "0x4200059a",
+    "all_immediate_write_result_checks": false
+  },
+  "setter": {
+    "entry": "0x4200a3ce",
+    "restart_mask_test": "0x4200a3ce",
+    "restart_mask": 112,
+    "busy_byte_store": "0x4200a3de",
+    "load": "0x4200a3ea",
+    "or": "0x4200a3ee",
+    "store": "0x4200a3f0",
+    "direct_transfers": [
+      "0x42009354",
+      "0x4200a9d2",
+      "0x4200acfc",
+      "0x4200ad2c",
+      "0x4200b5fa",
+      "0x4200b7ae",
+      "0x4200c296",
+      "0x4200d594",
+      "0x4200e210",
+      "0x4200edfe",
+      "0x4200ef82",
+      "0x4200efe4",
+      "0x4200f06e",
+      "0x4200f10a",
+      "0x4200f784",
+      "0x4200f96e",
+      "0x42015478",
+      "0x420154bc",
+      "0x4201559e"
+    ],
+    "atomic_update_proven": false
+  },
+  "wifi_type": {
+    "setter": "0x4200a2b8",
+    "bound_literal": "0x4200a2be",
+    "upper_bound": 2,
+    "write": "0x4200a2d0",
+    "ram_store": "0x4200a2dc",
+    "restore": "0x4200a634",
+    "restore_bound": "0x4200a63e",
+    "restore_clear": "0x4200a644",
+    "ram": "0x3fc9dd3c"
+  },
+  "limits": [
+    "Key names and requested lengths only; no credential values extracted or disclosed.",
+    "Sum excludes NVS metadata, page overhead, garbage collection, duplicates and actual flash allocation.",
+    "Worker checks are selected linear local paths, not proof of all writes, retries, scheduling or durability.",
+    "Separate read-OR-store has no local atomic primitive; external caller serialization and actual lost updates are not established.",
+    "No production schema selected, device execution, deployment or physical P0 closure."
+  ]
+}
