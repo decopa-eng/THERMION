@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "stage": 52,
+  "target": {
+    "chip": "ESP32-C3 AZ QFN32 revision 1.1",
+    "flash_bytes": 4194304,
+    "port": "COM5"
+  },
+  "backup": {
+    "bytes": 4194304,
+    "sha256": "8ec48436299eb57da34083f54b85e931fd39a89cff91fbb26f4e12d5d5b15b2f"
+  },
+  "images": [
+    {
+      "name": "EmberCore 0.1.96",
+      "bytes": 1475568,
+      "sha256": "05aef9ff49ac4289dbcc17d456f4ed4f8ef31d7da01fbc927463bdda95b17bd1",
+      "written_offset": "0x0",
+      "still_present_ranges": [
+        "0x0-0xFFFF",
+        "0x130000-0x1683EF"
+      ]
+    },
+    {
+      "name": "Panda Breath 1.0.5",
+      "bytes": 1176464,
+      "sha256": "b9c71703f8033c1eff487cfb95606bad5319d69978fb5fc8e6266d599c137f9a",
+      "offset": "0x10000",
+      "exact_backup_match": true
+    },
+    {
+      "name": "Panda Breath 1.0.4",
+      "bytes": 1347680,
+      "sha256": "8123e670122723dd5b9596526923dcaa22b881553d1212be8f6d018f692fd694",
+      "offset": "0x1F0000",
+      "exact_backup_match": true
+    }
+  ],
+  "partition_table": {
+    "sha256": "44a9e7571711282ceae73a5210ca53483080bab41e0229ad3b0c467e93254a92",
+    "bytes": 3072,
+    "md5_valid": true,
+    "entries": [
+      [
+        "nvs",
+        "0x9000",
+        "0x5000"
+      ],
+      [
+        "otadata",
+        "0xE000",
+        "0x2000"
+      ],
+      [
+        "app0",
+        "0x10000",
+        "0x1E0000"
+      ],
+      [
+        "app1",
+        "0x1F0000",
+        "0x1E0000"
+      ],
+      [
+        "spiffs",
+        "0x3D0000",
+        "0x2F000"
+      ],
+      [
+        "coredump",
+        "0x3FF000",
+        "0x1000"
+      ]
+    ]
+  },
+  "candidate_bootloader": {
+    "sha256": "d8a2a5d95766ddccdf0ea42d02dc11ab90c5f4cd557ce3d8fbc94e7d03e8acea",
+    "bytes": 21536,
+    "idf": "v5.3.5",
+    "source_repo": "plastikman/DragonBreath",
+    "source_commit": "0cbd6748c81d3bab80b8db3b296cb67dc2d6b032",
+    "workflow_run_id": 51385763495,
+    "artifact_id": 17686036619,
+    "not_oem_btt": true
+  },
+  "dragon_core": {
+    "purpose": "board-neutral shared services; no bootloader or Panda partition layout"
+  },
+  "recovery_constraints": {
+    "must_read_efuses": [
+      "SECURE_BOOT_EN",
+      "SPI_BOOT_CRYPT_CNT",
+      "DIS_DOWNLOAD_MODE"
+    ],
+    "must_confirm_board_revision": [
+      "V1.0",
+      "V1.0.1"
+    ],
+    "must_refresh_full_backup": true,
+    "bootloader_is_unsigned_non_oem": true,
+    "device_write_performed": false
+  },
+  "source_blobs": {
+    "DragonBreath/partitions.csv": "0bddb47edba9758a1c96d5a0e455dde64ce2cc69",
+    "DragonBreath/tools/flash.py": "ef7e17a39427577995ec6346cbc0b4589f3674ec",
+    "DragonBreath/sdkconfig.defaults": "99dc998ac2baf9afa0197ffcfaf2e56e5daa5832",
+    "DragonBreath/main/idf_component.yml": "28eeedc00d4cf80e35dfd84d078ab56cbc9c44ce",
+    "dragon-core/README.md": "b42fba6c17c30b5dd7e8513455269ce43e37c0aa",
+    "ESP-IDF v5.3.5 bootloader_utility.c": "b28aa656aa9c0c9ec207466bb1badbe5eebf7830"
+  }
+}
