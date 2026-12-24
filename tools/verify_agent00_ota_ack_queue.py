@@ -59,6 +59,9 @@ def main():
         x=u16(pc)
         value=sx((((x>>12)&1)<<5)|((x>>2)&31),6)<<12
         return x&3==1 and ((x>>13)&7)==3 and ((x>>7)&31)==rd and value==imm
+    def addi(pc,rd,rs,imm):
+        x=u32(pc)
+        return x&127==0x13 and ((x>>7)&31)==rd and ((x>>15)&31)==rs and ((x>>12)&7)==0 and sx(x>>20,12)==imm
     def branch(pc,funct3,rs1,rs2,target):
         x=u32(pc);assert x&127==0x63
         off=((x>>31)<<12)|(((x>>7)&1)<<11)|(((x>>25)&63)<<5)|(((x>>8)&15)<<1)
@@ -117,10 +120,10 @@ def main():
     assert auipc_jalr(0x4200c6da)==0x40000374  # ESP32-C3 ROM strlen
     assert c_mv(0x4200c6d8,10,22)
     assert (u32(0x4200c6e4)&127)==0x13 and ((u32(0x4200c6e4)>>7)&31)==8 and ((u32(0x4200c6e4)>>15)&31)==10 and sx(u32(0x4200c6e4)>>20,12)==1
-    assert c_lui(0x4200c6e8,15,0x1000) and c_addi(0x4200c6ea,15,-2048)
+    assert c_lui(0x4200c6e2,15,0x1000) and addi(0x4200c6e8,15,15,-2048)
     assert branch(0x4200c6ec,6,15,8,0x4200c722)  # BLTU size check
     # Bounded staging buffer: max 0x1800 (6144); append copies into fixed buffer.
-    assert c_lui(0x4200c744,23,0x2000) and c_addi(0x4200c748,23,-2048)
+    assert c_lui(0x4200c744,23,0x2000) and addi(0x4200c748,23,23,-2048)
     assert c_li(0x4200c746,25,4)  # no more than four pending staging records
     assert branch(0x4200c76e,7,15,25,0x4200c7c4)  # reject once four records are pending
     assert branch(0x4200c77a,6,23,15,0x4200c7c4)  # reject if aggregate buffer extent exceeds 0x1800
