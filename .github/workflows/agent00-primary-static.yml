@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/agent00-primary-static.yml'
       - 'tools/verify_agent00_adc_tables.py'
+      - 'tools/verify_agent00_adc_arithmetic.py'
+      - 'research/adc-calibration-arithmetic-evidence.json'
       - 'research/adc-calibration-cross-version-evidence.json'
 permissions:
   contents: read
@@ -43,3 +45,4 @@ jobs:
               path.write_bytes(data)
           PY
           python3 tools/verify_agent00_adc_tables.py "$root"
+          python3 tools/verify_agent00_adc_arithmetic.py "$root"

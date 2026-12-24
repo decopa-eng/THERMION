@@ -17,3 +17,5 @@ Owner authorized free standard GitHub-hosted runners on 2026-12-24. Public repos
 Independent acceptance: prove calibrated error, sample age, filter response and fault propagation using safe isolated inputs. Do not infer physical sensor mapping or adopt vendor lookup values as production requirements. GNU C++23 / ESP-IDF 6.1.1 unchanged.
 
 **CI execution follow-up:** [run 51502243446](https://github.com/decopa-eng/THERMION/actions/runs/51502243446), job 159163407332, exact input commit 71cf1f0891218d5d7a983606cb254992a3646390. Completed successfully; job logs report Ubuntu 24.04 and all six image checks PASS. [CI result](agent00-stage55-ci-result.json). No target execution or runtime validation.
+
+**Stage 56 follow-up:** [THM-RES-097–100](adc-calibration-arithmetic.md) resolves selected constructor and callback, allocation sizes and derived term workload; no physical calibration accuracy or runtime timing proved.
