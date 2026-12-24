@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-24  
 **Baseline:** 24b9d5b1a8fd4ca3c675d903226214a2c1f81d07  
-**Status:** PINNED SOURCE AUDIT COMPLETE / COMPILE-ONLY EXPERIMENT STARTED, RESULT RECORDED SEPARATELY
+**Status:** PINNED SOURCE AUDIT AND FOUR SDK COMPILE-ONLY PROFILES COMPLETE / RUNTIME ACCEPTANCE OPEN
 
 R053 demonstrated host readiness-query cost dependence on watched count and descriptor extent. R054 examines the actual SDK descriptor partition, conditional VFS dispatch, allocation lifecycle and input object inventory. No production policy or configuration selected.
 
@@ -28,6 +28,17 @@ R053 demonstrated host readiness-query cost dependence on watched count and desc
 
 ## Experiment and limits
 
-[Original configuration/compile-only harness](R054-descriptor-abi.py) and [workflow](../../.github/workflows/agent98-r054-descriptor-abi.yml) compare four requested C3 Picolibc profiles: socket count 10/4 and VFS select enabled/disabled, preserving VFS I/O. The harness encodes header values as symbol sizes and compiles vfs.c and vfs_lwip.c using generated commands. It excludes vfs_calls.c, therefore cannot quantify the complete mixed-select implementation or all allocation costs. The main implementation is covered by source review above. No final link or executable. The [actual CI run](https://github.com/decopa-eng/THERMION/actions/runs/51565463207) was observed in progress; no pass or measured ABI values are asserted here. The run receipt must be checked before any result claim.
+[Original configuration/compile-only harness](R054-descriptor-abi.py) and [workflow](../../.github/workflows/agent98-r054-descriptor-abi.yml) compare four requested C3 Picolibc profiles: socket count 10/4 and VFS select enabled/disabled, preserving VFS I/O. The harness encodes header values as symbol sizes and compiles vfs.c and vfs_lwip.c using generated commands. It excludes vfs_calls.c, therefore cannot quantify the complete mixed-select implementation or all allocation costs. The main implementation is covered by source review above. No final link or executable. The [actual CI run](https://github.com/decopa-eng/THERMION/actions/runs/51565463207), job 159370867638, completed successfully. Twelve ET_REL object compiles and four generated configurations verified from the normalized 202,800-character log; harness and completion markers matched. [Measured structured receipt](R054-evidence.json), blob 0eb0dca72f82abbcd4af09197601598df3bf7013.
 
 Physical CPU, heap, Wi-Fi and linked-image acceptance remain open. No production configuration, new OEM decoding, device execution, deployment, safety waiver or P0 closure. Fixed [optimization progress index](OPTIMIZATION-PROGRESS.md) remains 8/16 (50%). Independent Clean-Room Firmware mandatory.
+
+## Measured SDK input object and ABI results
+
+| Profile | Socket count | Socket offset | FD_SETSIZE / MAX_FDS | fd_set B | VFS ops B | lwIP VFS executable input B | VFS executable input B | Combined NOBITS B | Combined other allocated B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| base | 10 | 54 | 64 | 8 | 52 | 248 | 3604 | 40 | 804 |
+| socket_only | 10 | 54 | 64 | 8 | 48 | 210 | 3712 | 40 | 1164 |
+| bounded | 4 | 60 | 64 | 8 | 52 | 248 | 3604 | 40 | 804 |
+| combined | 4 | 60 | 64 | 8 | 48 | 210 | 3712 | 40 | 1164 |
+
+Actual C3 Picolibc FD_SETSIZE and MAX_FDS are 64 in these four configurations, fd_set is 8 B. Reducing requested sockets 10 to 4 moves the offset 54 to 60, without changing fd_set, the observed 192-byte VFS table symbol, or these two objects' allocated section totals. Disabling mixed select changes the public VFS ops structure 52 to 48 B; the emitted socket-only select wrapper is 8 B. Mixed mode has a 24 B callback object. The combined observed executable input increases 3852 to 3922 B and other allocated bytes increase 804 to 1164 B, NOBITS remains 40 B. This counterintuitive input result is **not** a final feature cost: the principal vfs_calls.c implementation is excluded, and retention, provider closure and placement are unknown. No actual linked Flash or heap delta is established. All twelve outputs are ELF32 RISC-V ET_REL with entry/program headers zero; the four artificial ABI witness objects are excluded from resource sums. The evidence receipt preserves raw generated commands (response files not expanded), hashes, selected symbols, undefined names and section sizes. The conditional cleanup concern remains source-only, not fault-injected. No configuration or safety decision.
