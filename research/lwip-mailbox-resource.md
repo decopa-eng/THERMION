@@ -23,3 +23,5 @@ Independent measurement targets: per-connection TLS handshake and steady-state h
 **Stage 36 follow-up:** [THM-RES-017](netconn-pbuf-resource.md) attributes the selected six-slot call to netconn receive-mailbox allocation. Listening accept queue capacity remains unresolved.
 
 **Stage 38 follow-up:** [THM-RES-025](tls-record-allocation.md) corroborates selected 16717/4429-byte record-buffer allocation arguments in all six BINs. Actual TLS peak and runtime buffer lifecycle remain unmeasured.
+
+**Stage 51 follow-up:** [THM-RES-077–078](queue-mutex-resource.md) corroborates the selected 84-byte queue control structure. The core mailbox wrapper + queue requests sum to 220 B (six-slot per-netconn receive mailbox: 116 B), excluding allocator overhead and payloads. The earlier 136 B subtotal omitted queue control bytes; no runtime heap measured.

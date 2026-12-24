@@ -121,3 +121,6 @@ Six primary images one exact SYSTIMER base LUI each. 04.x selected 52-bit snapsh
 
 ## Stage 50 — Ajan 00
 04.x selected index-zero notification take/give, TCB +328 count/+332 state, ready/pending routing and yield, one bounded direct caller each (ESP Timer task/ISR), selected stack fill scan. Actual notification latency, queue performance, stack watermark, other notification API callers and physical P0 OPEN. See research/task-notification-resource.md and JSON. No implementation or P0 closure; status-only chat.
+
+## Stage 51 — Ajan 00
+04.x selected 84-byte queue control structure, 18 bounded direct dynamic creation transfers, revised core/per-netconn mailbox requests 220/116 B excluding overhead/payloads; selected semaphore/mutex take/give and priority inheritance/restoration. Timeout adjustment body, measured contention, CPU/heap, deadlock analysis and physical P0 OPEN. See research/queue-mutex-resource.md and JSON. No implementation or P0 closure; status-only chat.
