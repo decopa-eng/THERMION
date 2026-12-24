@@ -120,18 +120,18 @@ def main():
     for addr,value in keys.items(): assert string_at(addr)==value,(hex(addr),string_at(addr))
     # Exact key/value/length argument tuples at each NVS BLOB writer call.
     tuples=[
-      (0x4200a696,9,1712,0x4200a69a,18,84,0x4200a692,228,0x4200a6a2),
-      (0x4200a6a8,19,-884,0x4200a6ac,20,96,0x4200a6a6,4,0x4200a6b0),
-      (0x4200a6c4,21,-88,0x4200a6c8,22,136,0x4200a6c0,169,0x4200a6d0),
-      (0x4200a6ea,23,260,0x4200a6ee,10,152,0x4200a6e6,146,0x4200a6f6),
-      (0x4200a710,11,-888,0x4200a714,10,168,0x4200a70e,4,0x4200a71c),
-      (0x4200a73a,11,632,0x4200a73e,10,176,0x4200a736,132,0x4200a746),
-      (0x4200a778,23,408,0x4200a77c,22,108,0x4200a774,290,0x4200a784),
-      (0x4200a7a0,11,-844,0x4200a7a4,10,128,0x4200a79e,4,0x4200a7ac)
+      (0x4200a696,11,9,1712,0x4200a69a,10,18,84,0x4200a692,228,0x4200a6a2),
+      (0x4200a6a8,11,19,-884,0x4200a6ac,10,20,96,0x4200a6a6,4,0x4200a6b0),
+      (0x4200a6c4,11,21,-88,0x4200a6c8,10,22,136,0x4200a6c0,169,0x4200a6d0),
+      (0x4200a6ea,11,23,260,0x4200a6ee,10,10,152,0x4200a6e6,146,0x4200a6f6),
+      (0x4200a710,11,11,-888,0x4200a714,10,10,168,0x4200a70e,4,0x4200a71c),
+      (0x4200a73a,11,11,632,0x4200a73e,10,10,176,0x4200a736,132,0x4200a746),
+      (0x4200a778,11,23,408,0x4200a77c,10,22,108,0x4200a774,290,0x4200a784),
+      (0x4200a7a0,11,11,-844,0x4200a7a4,10,10,128,0x4200a79e,4,0x4200a7ac)
     ]
-    for vpc,vr,vi,kpc,kr,ki,lpc,length,callpc in tuples:
-        assert addi(vpc,vr,vr,vi)
-        assert addi(kpc,kr,kr,ki)
+    for vpc,vrd,vrs,vi,kpc,krd,krs,ki,lpc,length,callpc in tuples:
+        assert addi(vpc,vrd,vrs,vi)
+        assert addi(kpc,krd,krs,ki)
         assert addi(lpc,12,0,length) or c_li(lpc,12,length)
         assert jal_target(callpc)==0x4200a1f4
     # Sign key: the 4-byte value is stored in a stack-local slot and passed by pointer.
