@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "scope": "Synthetic display metadata and optional status field classification; no vendor parser, live API or device control.",
+  "total": 26,
+  "passed": 26,
+  "cases": [
+    {
+      "name": "field_0",
+      "pass": true
+    },
+    {
+      "name": "field_1",
+      "pass": true
+    },
+    {
+      "name": "field_2",
+      "pass": true
+    },
+    {
+      "name": "field_3",
+      "pass": true
+    },
+    {
+      "name": "field_4",
+      "pass": true
+    },
+    {
+      "name": "field_5",
+      "pass": true
+    },
+    {
+      "name": "field_6",
+      "pass": true
+    },
+    {
+      "name": "field_7",
+      "pass": true
+    },
+    {
+      "name": "progress_0",
+      "pass": true
+    },
+    {
+      "name": "progress_1",
+      "pass": true
+    },
+    {
+      "name": "progress_2",
+      "pass": true
+    },
+    {
+      "name": "progress_3",
+      "pass": true
+    },
+    {
+      "name": "progress_4",
+      "pass": true
+    },
+    {
+      "name": "progress_5",
+      "pass": true
+    },
+    {
+      "name": "progress_6",
+      "pass": true
+    },
+    {
+      "name": "flow_v6.0.0",
+      "pass": true
+    },
+    {
+      "name": "flow_v6.2.0",
+      "pass": true
+    },
+    {
+      "name": "flow_v6.3.0",
+      "pass": true
+    },
+    {
+      "name": "flow_v6.4.0",
+      "pass": true
+    },
+    {
+      "name": "flow_master pinned",
+      "pass": true
+    },
+    {
+      "name": "flow_v9.0.0",
+      "pass": true
+    },
+    {
+      "name": "connection_0",
+      "pass": true
+    },
+    {
+      "name": "connection_1",
+      "pass": true
+    },
+    {
+      "name": "connection_2",
+      "pass": true
+    },
+    {
+      "name": "connection_3",
+      "pass": true
+    },
+    {
+      "name": "connection_4",
+      "pass": true
+    }
+  ]
+}

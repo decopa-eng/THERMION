@@ -45,6 +45,8 @@ on:
       - 'research/agent01/prusa-01-tests.json'
       - 'tools/test_prusa_metadata_model.cjs'
       - 'research/agent01/prusa-03-tests.json'
+      - 'tools/test_prusa_version_metadata.cjs'
+      - 'research/agent01/prusa-04-tests.json'
       - 'research/fixtures/moonraker-response-lengths.json'
 permissions:
   contents: read
@@ -61,7 +63,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Execute and compare all nineteen independent research models
+      - name: Execute and compare all twenty independent research models
         shell: bash
         run: |
           set -euo pipefail
@@ -85,6 +87,7 @@ jobs:
           node tools/test_snapmaker_release_model.cjs > "$RUNNER_TEMP/snapmaker09.json"
           node tools/test_prusa_status_model.cjs > "$RUNNER_TEMP/prusa01.json"
           node tools/test_prusa_metadata_model.cjs > "$RUNNER_TEMP/prusa03.json"
+          node tools/test_prusa_version_metadata.cjs > "$RUNNER_TEMP/prusa04.json"
           python3 - <<'PY'
           import json, os
           from pathlib import Path
@@ -108,6 +111,7 @@ jobs:
               ("snapmaker09.json", "research/agent01/snapmaker-09-tests.json"),
               ("prusa01.json", "research/agent01/prusa-01-tests.json"),
               ("prusa03.json", "research/agent01/prusa-03-tests.json"),
+              ("prusa04.json", "research/agent01/prusa-04-tests.json"),
           ]
           total = 0
           for actual, expected in jobs:
