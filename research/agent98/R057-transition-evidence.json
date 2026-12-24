@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "stage": "R057",
+  "date": "2026-12-24",
+  "baseline": "72af97a691ca18fbc646c18f131e753a1383b9ba",
+  "prior": {
+    "closeoutBlob": "276347824d2e662e2de2c11821a39115784c438a",
+    "progressBlob": "97f16f2ed0f184f6d4c1ea17c1b6395c8605c1fb"
+  },
+  "repoReadback": {
+    "branches": [
+      {
+        "name": "main",
+        "sha": "72af97a691ca18fbc646c18f131e753a1383b9ba"
+      }
+    ],
+    "treeTruncated": false,
+    "roots": [
+      ".github",
+      ".gitignore",
+      "AGENT-00-HANDOVER.md",
+      "README.md",
+      "research",
+      "spec",
+      "tools"
+    ],
+    "independentProductBuildTreeFound": false,
+    "qualifyingNewProductReceiptsFound": false
+  },
+  "specificFollowup": {
+    "id": "R054-FIND-001",
+    "sourcePath": "components/vfs/vfs_calls.c",
+    "sourceComparisons": [
+      {
+        "ref": "4814f062833a8fbb7e290f319e7410a9f6dd6be6",
+        "date": "2025-12-16",
+        "blob": "2c50e1eb5002057b2e0f76d1eeeb12147d853023",
+        "localCreateLine": 622,
+        "allocationLine": 630,
+        "failureLines": "632–637",
+        "returnLine": 636,
+        "localDeleteLines": [
+          667,
+          722
+        ],
+        "returnKind": "direct"
+      },
+      {
+        "ref": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+        "date": null,
+        "blob": "a8c4695426a7154f93ee5a898181e06f78ec5383",
+        "localCreateLine": 638,
+        "allocationLine": 646,
+        "failureLines": "648–653",
+        "returnLine": 652,
+        "localDeleteLines": [
+          688,
+          743
+        ],
+        "returnKind": "direct"
+      },
+      {
+        "ref": "12b3828f266f2795727cac57ddfeb5e142ebd4ce",
+        "date": "2026-12-16",
+        "blob": "37748c089abb47665c685df488f2300d27994cd3",
+        "localCreateLine": 633,
+        "allocationLine": 640,
+        "failureLines": "642–646",
+        "returnLine": 645,
+        "localDeleteLines": [
+          681,
+          735
+        ],
+        "returnKind": "VFS_RETURN_ERR"
+      }
+    ],
+    "sourceBranchesWithNoExplicitLocalRelease": 3,
+    "upstreamPathHistory": {
+      "entriesReturned": 9,
+      "latestPathCommit": "12b3828f266f2795727cac57ddfeb5e142ebd4ce",
+      "latestDate": "2026-12-16",
+      "scope": "Most recent path-specific commit returned by GitHub default-branch history, not a claim about latest SDK release."
+    },
+    "macro": {
+      "ref": "12b3828f266f2795727cac57ddfeb5e142ebd4ce",
+      "path": "components/vfs/private_include/esp_vfs_utils.h",
+      "blob": "10f8366fea51b291ba084d07d1ebc246b0becdc5",
+      "lines": "12–16",
+      "semantics": "set errno and return; no resource cleanup"
+    },
+    "screenedTests": [
+      {
+        "path": "components/vfs/test_apps/main/test_vfs_select.c",
+        "blob": "e54d91547b58182a6a401777ab89876c8a40db81",
+        "caseLines": [
+          244,
+          319,
+          387,
+          489,
+          551,
+          612,
+          639,
+          682,
+          726,
+          778,
+          809
+        ]
+      },
+      {
+        "path": "components/vfs/test_apps/main/test_vfs_lwip.c",
+        "blob": "d496648d83b3bc615b833761e4b2d825b3446cc1",
+        "caseLines": [
+          15
+        ]
+      },
+      {
+        "path": "components/vfs/test_apps/main/test_vfs_eventfd.c",
+        "blob": "7ff417cf3cc4bd3d54947a43412a73efc3e8da9a",
+        "caseLines": [
+          15,
+          29,
+          44,
+          62,
+          77,
+          92,
+          114,
+          167,
+          222,
+          278,
+          326,
+          378
+        ]
+      }
+    ],
+    "namedCasesScreened": 24,
+    "matchingExplicitAllocationFailureCaseFound": false,
+    "searchScope": "Three pinned source files; names and allocation-failure keyword screen only; no assertion about all upstream tests, issues or fixes.",
+    "status": "STATIC_CONCERN_PERSISTS_IN_THREE_INSPECTED_SOURCE_REVISIONS; RUNTIME_UNVERIFIED"
+  },
+  "remaining": {
+    "closed": 8,
+    "total": 16,
+    "percent": 50,
+    "deskClosed": 8,
+    "deskTotal": 8,
+    "open": [
+      "FW-03",
+      "FW-04",
+      "RAM-03",
+      "RAM-04",
+      "CPU-03",
+      "CPU-04",
+      "WIFI-03",
+      "WIFI-04"
+    ]
+  },
+  "limits": [
+    "Three source snapshots inspected, not actual execution or fault injection. No claim that all versions are affected or latest SDK release identified. No issue submitted or SDK patch.",
+    "The initial line finder matched direct return syntax only; the later macro return location was corrected from full source and macro definition before recording.",
+    "No named allocation-failure case found in the three screened files; this does not prove absence of coverage elsewhere or under other names.",
+    "No new product build or admitted runtime profile, hardware access, deployment, measured savings or safety waiver."
+  ]
+}
