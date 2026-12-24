@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "commit": "42b16dce597dca7ccde7f49e0d589ed386fd538b",
+  "run_id": 51469389286,
+  "job_id": 159054418771,
+  "conclusion": "success",
+  "total": 346,
+  "passed": 346,
+  "warning_lines": 0,
+  "scope": "Synthetic model tests and exact evidence comparison only; no real network, device or safety verification"
+}
