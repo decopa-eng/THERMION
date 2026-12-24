@@ -79,3 +79,6 @@ Six primary images: selected TCPIP mailbox 32 slots, stack 3584 B, priority 18. 
 
 ## Stage 36 — Ajan 00
 04.x six-slot mailbox call attributed to netconn receive queue; selected pbuf free/ref pair, byte ref +14, custom callback and allocation-domain cleanup matched public SDK. Narrow TCP default-literal search yielded no match; actual TCP windows, TLS sizes, fragmentation, runtime heap/CPU and P0 remain OPEN. See research/netconn-pbuf-resource.md and JSON. Status-only chat.
+
+## Stage 37 — Ajan 00
+04.x selected TCP PCB initialization: 208-byte object, 5760-byte initial send/receive/advertised windows, MSS 536; 18 memp descriptor sizes; pbuf header 16 B, pool element 1532 B and partial-chain cleanup. Corrected Stage 36 C.LUI omission; 8 literal matches across six images, legacy initial window sizes not proven. Actual TCP/TLS, heap/CPU, physical safety OPEN. See research/tcp-pbuf-allocation.md and JSON. No P0 closure; status-only chat.

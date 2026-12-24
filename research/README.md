@@ -88,3 +88,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 36 — netconn and pbuf ownership](netconn-pbuf-resource.md), [evidence](netconn-pbuf-resource-evidence.json): six-slot receive queue attribution, reference-counted free/ref pairing and bounded TCP literal screen.
 - [AJAN 01 — provider metadata contracts 01](agent01/provider-metadata-01.md), [evidence](agent01/provider-metadata-01-evidence.json).
 - [AJAN 01 — outstanding verification triage](agent01/blocker-triage-01.md), [evidence](agent01/blocker-triage-01-evidence.json).
+- [Stage 37 — TCP PCB and pbuf allocation](tcp-pbuf-allocation.md), [evidence](tcp-pbuf-allocation-evidence.json): corrected mixed-width screen, selected 04.x initial TCP fields, 18 descriptor sizes and pbuf allocation cleanup.

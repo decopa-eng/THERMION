@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Six pinned BIN rereads; corrected whole-IROM adjacent LUI/C.LUI + ADDI literal screen, targeted allocator, pbuf and TCP initialization operand analysis; public pinned lwIP source corroboration. No runtime.",
+  "sdk": {
+    "idf": "v5.3.3",
+    "lwip_submodule": "392707e5c3a5d8e2531461db77843b9759cd5a43",
+    "tcp": "src/core/tcp.c",
+    "tcp_header": "src/include/lwip/tcp.h",
+    "pbuf": "src/core/pbuf.c",
+    "memp": "src/core/memp.c",
+    "memp_private": "src/include/lwip/priv/memp_priv.h"
+  },
+  "tcp": {
+    "entry": "0x42055928",
+    "pool_index": 2,
+    "retry_calls": [
+      "0x42055932",
+      "0x42055964",
+      "0x42055974",
+      "0x42055984",
+      "0x42055994",
+      "0x420559a4",
+      "0x420559bc"
+    ],
+    "initialization": "0x420559c4",
+    "zero_size": 208,
+    "zero_size_literal": "0x420559c6",
+    "zero_call": "0x420559d0",
+    "send_bytes": 5760,
+    "send_literal": [
+      "0x420559d4",
+      "0x420559d6"
+    ],
+    "send_store": "0x420559da",
+    "send_offset": 144,
+    "receive_bytes": 5760,
+    "advertised_receive_bytes": 5760,
+    "packed_receive_word": "0x16801680",
+    "receive_store": "0x420559e6",
+    "receive_offsets": [
+      84,
+      86
+    ],
+    "ttl": 64,
+    "ttl_store": "0x420559ec",
+    "initial_timer_fields": 3,
+    "timer_stores": [
+      "0x420559f2",
+      "0x420559f6"
+    ],
+    "initial_mss": 536,
+    "packed_rtime_mss": "0x0218ffff",
+    "packed_store": "0x42055a00",
+    "cwnd": 1,
+    "ssthresh": 5760,
+    "packed_congestion_word": "0x16800001",
+    "congestion_store": "0x42055a2c",
+    "keep_idle_ms": 7200000,
+    "keep_interval_ms": 75000,
+    "keep_count": 9,
+    "keep_stores": [
+      "0x42055a3c",
+      "0x42055a44",
+      "0x42055a48"
+    ],
+    "runtime_windows_measured": false
+  },
+  "literal_screen": {
+    "previous_limitation": "Stage 36 searched only 32-bit LUI; missed compressed C.LUI. New scan explicitly covers both widths.",
+    "matches": [
+      {
+        "version": "1.0.1",
+        "sites": [
+          "0x42031ae8"
+        ]
+      },
+      {
+        "version": "1.0.2",
+        "sites": [
+          "0x42031a22"
+        ]
+      },
+      {
+        "version": "1.0.3",
+        "sites": [
+          "0x42034dc4"
+        ]
+      },
+      {
+        "version": "1.0.4",
+        "sites": [
+          "0x42036a1c"
+        ]
+      },
+      {
+        "version": "1.0.5",
+        "sites": [
+          "0x42036704"
+        ]
+      },
+      {
+        "version": "04.00.00.02",
+        "sites": [
+          "0x420559d4",
+          "0x42055d2a",
+          "0x420582a6"
+        ]
+      }
+    ],
+    "legacy_initial_windows_proven": false,
+    "packed_word_screen_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "memp": {
+    "selector": "0x42052a70",
+    "max_index": 17,
+    "table": "0x3c114250",
+    "table_pointer_load": "0x42052a82",
+    "allocation_tail": "0x42052a84",
+    "descriptor_allocator": "0x42052974",
+    "size_load": "0x4205299a",
+    "alignment_add": "0x4205299e",
+    "allocation_call": "0x420529a2",
+    "allocation_target": "0x420528c4",
+    "descriptors": [
+      {
+        "index": 0,
+        "address": "0x3c1142dc",
+        "bytes": 72
+      },
+      {
+        "index": 1,
+        "address": "0x3c1142d8",
+        "bytes": 80
+      },
+      {
+        "index": 2,
+        "address": "0x3c1142d4",
+        "bytes": 208
+      },
+      {
+        "index": 3,
+        "address": "0x3c1142d0",
+        "bytes": 76
+      },
+      {
+        "index": 4,
+        "address": "0x3c1142cc",
+        "bytes": 16
+      },
+      {
+        "index": 5,
+        "address": "0x3c1142c8",
+        "bytes": 24
+      },
+      {
+        "index": 6,
+        "address": "0x3c1142c4",
+        "bytes": 36
+      },
+      {
+        "index": 7,
+        "address": "0x3c1142c0",
+        "bytes": 52
+      },
+      {
+        "index": 8,
+        "address": "0x3c1142bc",
+        "bytes": 16
+      },
+      {
+        "index": 9,
+        "address": "0x3c1142b8",
+        "bytes": 16
+      },
+      {
+        "index": 10,
+        "address": "0x3c1142b4",
+        "bytes": 8
+      },
+      {
+        "index": 11,
+        "address": "0x3c1142b0",
+        "bytes": 16
+      },
+      {
+        "index": 12,
+        "address": "0x3c1142ac",
+        "bytes": 16
+      },
+      {
+        "index": 13,
+        "address": "0x3c1142a8",
+        "bytes": 320
+      },
+      {
+        "index": 14,
+        "address": "0x3c1142a4",
+        "bytes": 8
+      },
+      {
+        "index": 15,
+        "address": "0x3c1142a0",
+        "bytes": 32
+      },
+      {
+        "index": 16,
+        "address": "0x3c11429c",
+        "bytes": 16
+      },
+      {
+        "index": 17,
+        "address": "0x3c114298",
+        "bytes": 1532
+      }
+    ],
+    "selected_domains": [
+      {
+        "index": 2,
+        "role": "TCP PCB",
+        "bytes": 208
+      },
+      {
+        "index": 7,
+        "role": "netconn",
+        "bytes": 52
+      },
+      {
+        "index": 16,
+        "role": "pbuf reference header",
+        "bytes": 16
+      },
+      {
+        "index": 17,
+        "role": "pbuf pool element",
+        "bytes": 1532
+      }
+    ]
+  },
+  "pbuf": {
+    "entry": "0x42053b44",
+    "pool_type": 386,
+    "ram_type": 640,
+    "pool_type_branch": "0x42053b5c",
+    "ram_type_branch": "0x42053b8a",
+    "pool_payload_before_headroom": 1516,
+    "pool_payload_literal": "0x42053bb0",
+    "pool_alloc": "0x42053bc0",
+    "pool_index": 17,
+    "pool_failure_branch": "0x42053bc4",
+    "partial_chain_free": "0x42053c04",
+    "partial_chain_free_target": "0x42053a56",
+    "pool_payload_store": "0x42053c46",
+    "pool_tot_len_store": "0x42053c48",
+    "pool_len_store": "0x42053c4c",
+    "chain_link": "0x42053c82",
+    "remaining_branch": "0x42053c94",
+    "ram_entry": "0x42053c9e",
+    "header_bytes": 16,
+    "alignment": 4,
+    "ram_header_add": "0x42053cae",
+    "ram_alloc": "0x42053cb4",
+    "ram_null_branch": "0x42053cba",
+    "ram_payload_store": "0x42053ccc",
+    "ram_total_len_store": "0x42053cce",
+    "ram_len_store": "0x42053cd2"
+  },
+  "limits": [
+    "04.x initial PCB fields are static values; no negotiated or runtime TCP window, throughput or timer behavior measured.",
+    "Legacy 5760 comparison literal does not establish legacy initial send/receive sizes.",
+    "Descriptor element sizes and selected allocator request paths are not simultaneous pool capacity, heap reservation, fragmentation or total memory use.",
+    "No leak-free, OOM recovery or physical safety proof; TLS sizes and CPU load remain unknown. No target execution or P0 closure."
+  ]
+}
