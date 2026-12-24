@@ -20,3 +20,7 @@ Independent Clean-Room Firmware research and development for the BIGTREETECH / B
 Research only. No target firmware built, flashed, run or accepted. Hardware mappings, thermal protection, boot/reset behavior and independent thermal cutoff remain open. Do not use research observations as deployable GPIO or safety settings.
 
 See `research/` for evidence and `spec/` for independent requirements as these are added.
+
+## Windows USB firmware flasher
+
+A standalone Windows x64 desktop utility is available at [tools/thermion_usb_flasher](tools/thermion_usb_flasher/README.md). It uses Qt (no Tkinter/Python runtime required), discovers USB serial ports, supports multiple BIN images with explicit offsets, checks alignment/overlap, and does not expose a full-chip erase action. The Windows EXE is built and smoke-tested by the free `windows-latest` GitHub Actions job: [latest validated build](https://github.com/decopa-eng/THERMION/actions/runs/51658859112). Physical ESP32-C3 USB/flash validation remains separate.
