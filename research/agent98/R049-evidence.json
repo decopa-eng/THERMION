@@ -1,0 +1,322 @@
+{
+  "stage": "R049",
+  "date": "2026-12-24",
+  "baseline": "8d0731b899992c9f7346ae359f65badd2c3a2077",
+  "prior": {
+    "path": "R048-runtime-stats-cost.md",
+    "blob": "9da34f1f62160f1c5fdfe5dcecb5d98812fc3a3d"
+  },
+  "sdk": {
+    "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "sources": [
+      {
+        "path": "components/freertos/FreeRTOS-Kernel/tasks.c",
+        "blob": "ee5b800eabd136efded02fdcfb179f6a07ef4495",
+        "lines": "5552–5663"
+      },
+      {
+        "path": "components/esp_libc/Kconfig",
+        "blob": "4ebdf757a4be31f867593d51ed4002d32b1decfe",
+        "lines": "107–131"
+      },
+      {
+        "path": "docs/en/api-guides/performance/size.rst",
+        "blob": "88156f6cbda98a8934279ad167eeed8ecb778098",
+        "lines": "163–191"
+      }
+    ]
+  },
+  "source": {
+    "path": "R049-counter-format.cpp",
+    "blob": "10a02f2cc02d24d2862844eb91f6b55b59358a4a",
+    "sha256": "5a252c4a11aaabd5ef44ef76e42f2dccc471f078ec4884ac65edd9b4bf927616"
+  },
+  "host": {
+    "architecture": "x86_64 Linux",
+    "profiles": [
+      {
+        "compiler": "g++",
+        "version": "14.2.0 Debian 14.2.0-19",
+        "mode": "Os",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Os"
+        ],
+        "sha256": "0b9a9a554b9d8bea22cf0ebf47a4b20f653b4532feb1d53909c12ce958f3e846",
+        "exit": 0,
+        "stdoutSHA256": "e7fb08f0911c0b95f5a06445bc95a0363d71c08f8ae4389e4b3e90fed62bde15"
+      },
+      {
+        "compiler": "g++",
+        "version": "14.2.0 Debian 14.2.0-19",
+        "mode": "ubsan",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all"
+        ],
+        "sha256": "9aa6f9415afa9e3804fb42157928251ebe7cfcd7857b70da082fda20186b5fb5",
+        "exit": 0,
+        "stdoutSHA256": "e7fb08f0911c0b95f5a06445bc95a0363d71c08f8ae4389e4b3e90fed62bde15"
+      },
+      {
+        "compiler": "clang++",
+        "version": "17.0.0 10999b6d034fe318f3d56c83bddb6572593a8bb0",
+        "mode": "Os",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Os"
+        ],
+        "sha256": "41e3a556172cf10670a23155c68772a569be250815117b7343db936c0119ed79",
+        "exit": 0,
+        "stdoutSHA256": "e7fb08f0911c0b95f5a06445bc95a0363d71c08f8ae4389e4b3e90fed62bde15"
+      },
+      {
+        "compiler": "clang++",
+        "version": "17.0.0 10999b6d034fe318f3d56c83bddb6572593a8bb0",
+        "mode": "ubsan",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all"
+        ],
+        "sha256": "daefecc856c248f1986fe96ff94d80503570e7f2f1b0a35ae0cb5dae5ad1f71b",
+        "exit": 0,
+        "stdoutSHA256": "e7fb08f0911c0b95f5a06445bc95a0363d71c08f8ae4389e4b3e90fed62bde15"
+      }
+    ],
+    "stdout": [
+      "values 75784 wide 10127 digits 513120 narrow 10127",
+      "0 0 0",
+      "1 0 20",
+      "2 20 122",
+      "3 122 1034",
+      "4 1034 10049",
+      "5 10049 65597",
+      "6 65597 65609",
+      "7 65609 65624",
+      "8 65624 65636",
+      "9 65636 65648",
+      "10 65648 65663",
+      "11 65663 65675",
+      "12 65675 65687",
+      "13 65687 65702",
+      "14 65702 65714",
+      "15 65714 65727",
+      "16 65727 65746",
+      "17 65746 65813",
+      "18 65813 66294",
+      "19 66294 71200",
+      "20 71200 75784",
+      "21 75784 75784"
+    ],
+    "libraryCaveat": "Host libc and C++ standard library, not Picolibc. Both compiler profiles do not establish independent library implementations."
+  },
+  "independentBigInt": {
+    "executed": true,
+    "groups": {
+      "small": {
+        "values": 65536,
+        "distinct": 65536,
+        "digits": 316570,
+        "wide": 0
+      },
+      "power2": {
+        "values": 189,
+        "distinct": 188,
+        "digits": 1917,
+        "wide": 95
+      },
+      "power10": {
+        "values": 57,
+        "distinct": 57,
+        "digits": 608,
+        "wide": 30
+      },
+      "max": {
+        "values": 2,
+        "distinct": 2,
+        "digits": 40,
+        "wide": 2
+      },
+      "generated": {
+        "values": 10000,
+        "distinct": 10000,
+        "digits": 193985,
+        "wide": 10000
+      }
+    },
+    "uniqueValues": 75726,
+    "digitHistogram": [
+      0,
+      20,
+      102,
+      912,
+      9015,
+      55548,
+      12,
+      15,
+      12,
+      12,
+      15,
+      12,
+      12,
+      15,
+      12,
+      13,
+      19,
+      67,
+      481,
+      4906,
+      4584
+    ],
+    "capacityCounts": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        20
+      ],
+      [
+        2,
+        20,
+        122
+      ],
+      [
+        3,
+        122,
+        1034
+      ],
+      [
+        4,
+        1034,
+        10049
+      ],
+      [
+        5,
+        10049,
+        65597
+      ],
+      [
+        6,
+        65597,
+        65609
+      ],
+      [
+        7,
+        65609,
+        65624
+      ],
+      [
+        8,
+        65624,
+        65636
+      ],
+      [
+        9,
+        65636,
+        65648
+      ],
+      [
+        10,
+        65648,
+        65663
+      ],
+      [
+        11,
+        65663,
+        65675
+      ],
+      [
+        12,
+        65675,
+        65687
+      ],
+      [
+        13,
+        65687,
+        65702
+      ],
+      [
+        14,
+        65702,
+        65714
+      ],
+      [
+        15,
+        65714,
+        65727
+      ],
+      [
+        16,
+        65727,
+        65746
+      ],
+      [
+        17,
+        65746,
+        65813
+      ],
+      [
+        18,
+        65813,
+        66294
+      ],
+      [
+        19,
+        66294,
+        71200
+      ],
+      [
+        20,
+        71200,
+        75784
+      ],
+      [
+        21,
+        75784,
+        75784
+      ]
+    ]
+  },
+  "derived": {
+    "valuesPerProfile": 75784,
+    "wideValuesPerProfile": 10127,
+    "capacityPairsAllProfiles": 6668992,
+    "formatCallsAllProfiles": 13337984,
+    "decimalDigits": 513120,
+    "decimalWithOneSeparator": 588904,
+    "fixedEightBytePayload": 606272,
+    "generatedOnlyDecimalWithOneSeparator": 203985,
+    "generatedOnlyFixedEightBytePayload": 80000
+  },
+  "progress": {
+    "completed": 8,
+    "total": 16,
+    "percent": 50
+  },
+  "limits": [
+    "Host formatting and parsing checks only; no target compile, linked image, execution timing, allocation cost, Wi-Fi traffic or Picolibc verification.",
+    "Input values repeat; generated deterministic sequence is not product telemetry distribution. Binary eight-byte arithmetic is not a wire format; excludes framing, schema, escaping and transport overhead.",
+    "to_chars failure may modify output within capacity; no assertion about unchanged destination. Caller must handle result and termination separately.",
+    "No production format or configuration chosen, new OEM decoding, firmware, deployment or safety acceptance."
+  ]
+}
