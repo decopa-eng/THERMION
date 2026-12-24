@@ -69,8 +69,8 @@ def main():
   assert jal(call)==getter,(hex(call),hex(jal(call)))
  # JSON type-check helpers compare the node type at +12 against Number=8, String=16, Object=64.
  assert load_byte_12(0x42047216) and c_addi(0x4204721a,10,-8) and sltiu_one(0x4204721c)
- assert load_word_12(0x42047228) and c_addi(0x4204722c,10,-16) and sltiu_one(0x4204722e)
- assert load_word_12(0x4204723a) and addi(0x4204723e,10,10,-64) and sltiu_one(0x42047242)
+ assert load_byte_12(0x42047228) and c_addi(0x4204722c,10,-16) and sltiu_one(0x4204722e)
+ assert load_byte_12(0x4204723a) and addi(0x4204723e,10,10,-64) and sltiu_one(0x42047242)
  # ota_upgrade branch: cmd_id and status are strings; biz_code is numeric; message is a string.
  assert lui(0x4200ca4a,11,0x3c0f5000) and addi(0x4200ca4e,11,11,788)
  assert jal(0x4200ca58)==0x42047226
