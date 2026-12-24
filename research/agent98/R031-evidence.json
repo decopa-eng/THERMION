@@ -1,0 +1,479 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R031",
+  "baseline": "6c4a9fa2f89b60aa005ef04495e514d695d9f89f",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sourceIdentities": [
+    {
+      "path": "R031-member.cpp",
+      "blob": "fee8d0bad666507184984d1acffc91edaa4d31d7",
+      "sha256": "41b8d40ddf7ef57e9014101c8f3b29bfd0be48d337755d67ec8c9e14f40b9be0"
+    },
+    {
+      "path": "R031-order.ld",
+      "blob": "3b486de99860380daa3aa5fca3c4837472e4e4a3",
+      "sha256": "506f710e60c28b27a2466939851fe8619e03d5a7f1c33556a8efdc4c7c7fad4a"
+    },
+    {
+      "path": "R031-root.cpp",
+      "blob": "f34a03b6185cc37576cd81829532c275cdff8f81",
+      "sha256": "9833eb489075358ef8f03603fff2617759ced3aaf3efc5baab1f78b3350ce7fa"
+    },
+    {
+      "path": "R031-run.py",
+      "blob": "4de4f38e60c36fab08a77cdeca0e627e95d5191c",
+      "sha256": "da6df6ab477e2579bd8d5f7af315f348a3ff9dd764b3f34e2e50b241a2a73bd2"
+    }
+  ],
+  "priorProjectSources": [
+    {
+      "path": "research/agent98/R006-link-reachability.md",
+      "blob": "f312c43407666aaebac5c86f0e01fc80d1c8e0ab"
+    },
+    {
+      "path": "research/agent98/R030-startup-order.md",
+      "blob": "16d9bdc6b3da9f447a7f931e50e2ec0dbdb7003e"
+    },
+    {
+      "path": "research/agent98/R017-measured-relocations.md",
+      "blob": "30a5295ba7c4f8d17818612c5e823b9a75f3c6c8"
+    }
+  ],
+  "sdkSources": [
+    {
+      "path": "components/esp_system/ld/esp32c3/sections.ld.in",
+      "blob": "7e9194b284e4b57619d6544769241d01c1e9f7e3",
+      "scope": "full small template; includes ld.flash.sections"
+    },
+    {
+      "path": "components/esp_system/ld/ld.flash.sections",
+      "blob": "22cc9e2ae47a55f5ff3d9c13da6c72fc88ae752b",
+      "scope": "111–130,139"
+    },
+    {
+      "path": "components/esp_system/ld/ld.common",
+      "blob": "a4a19c54fe174790c75d0762ece80aab35aeccdd",
+      "scope": "screened, no matching constructor terms"
+    },
+    {
+      "path": "components/esp_libc/src/picolibc/picolibc_init.c",
+      "blob": "2e6731b5bf3d00a710befeea060a9d1d33725c46",
+      "scope": "screened, no matching constructor terms"
+    },
+    {
+      "path": "components/esp_libc/src/init.c",
+      "blob": "38f73e840201b03ffe54b96c7bdabffd37339d16",
+      "scope": "screened, no matching constructor terms"
+    }
+  ],
+  "execution": "Actual local container compile, llvm-ar, ld.lld -r, readelf and nm runs. Exploratory 12 links and 2 sorted links completed, followed by exact published harness rerun: 3 compiles, 2 archives, 14 links and 14 ELF checks. Counts below are only the reproducible harness run, not cumulative exploratory operations. Source blobs verified against actual local git hash-object. Receipt rows reconstructed from actual local JSON output; original JSON SHA256 retained separately.",
+  "localReceiptSHA256": "4a3c529a79c4e487a2deb8614a991e4c7978aeed9454a7ec03605db15c3a4c5e",
+  "rawRunnerReceipt": {
+    "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+    "linker": "LLD 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0) (compatible with GNU linkers)",
+    "flags": [
+      "--target=riscv32-unknown-elf",
+      "-march=rv32imc",
+      "-mabi=ilp32",
+      "-std=gnu++23",
+      "-Os",
+      "-ffreestanding",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-ffunction-sections",
+      "-fdata-sections"
+    ],
+    "source_sha256": {
+      "R031-member.cpp": "41b8d40ddf7ef57e9014101c8f3b29bfd0be48d337755d67ec8c9e14f40b9be0",
+      "R031-order.ld": "506f710e60c28b27a2466939851fe8619e03d5a7f1c33556a8efdc4c7c7fad4a",
+      "R031-root.cpp": "9833eb489075358ef8f03603fff2617759ced3aaf3efc5baab1f78b3350ce7fa",
+      "R031-run.py": "da6df6ab477e2579bd8d5f7af315f348a3ff9dd764b3f34e2e50b241a2a73bd2"
+    },
+    "inputs": {
+      "a.o": "60596edd9d11b320f0e8a7218cd29a4506b06b28b7c4d5530af3095b34fb820f",
+      "b.o": "57e0bb2e0f3ecab7a2e12c3fc911e358a233c1b4ee3aefe358e0561df72fff63",
+      "libab.a": "1c4aa8f61501de7e4c16a1a8e921353982ea5ada3ae7da853007dfd451eea115",
+      "libba.a": "a0ee4bb8ad2a7be9e1d062a18b2af432478f4546a00e946307fcdb495c552291",
+      "root.o": "43854b244df34270d14ad0d906716a7a8a70f2ada4e79d2b65e17862e5fb0c90"
+    },
+    "rows": [
+      {
+        "order": "ab",
+        "mode": "ordinary",
+        "gc": false,
+        "sorted": false,
+        "arrays": [],
+        "targets": {},
+        "retained": [],
+        "undefined": [],
+        "bytes": 996,
+        "sha256": "0a43432f0ef0bd8d8f6648ed66235103bfcdbce9e5ca3d94421da30c73af79df"
+      },
+      {
+        "order": "ab",
+        "mode": "ordinary",
+        "gc": true,
+        "sorted": false,
+        "arrays": [],
+        "targets": {},
+        "retained": [],
+        "undefined": [],
+        "bytes": 936,
+        "sha256": "f28db52f2c6cd9cfad8467aef944b101826c823ef9501e82c38cc4e77073cc91"
+      },
+      {
+        "order": "ab",
+        "mode": "anchor",
+        "gc": false,
+        "sorted": false,
+        "arrays": [
+          ".init_array.300"
+        ],
+        "targets": {
+          ".init_array.300": [
+            [
+              0,
+              "init_a"
+            ]
+          ]
+        },
+        "retained": [
+          "anchor_a",
+          "init_a",
+          "unused_a"
+        ],
+        "undefined": [
+          "research_observe"
+        ],
+        "bytes": 1720,
+        "sha256": "459773fc56ba2c72201597df21a8fb7713a0185229a28074c505dd45fdf347bc"
+      },
+      {
+        "order": "ab",
+        "mode": "anchor",
+        "gc": true,
+        "sorted": false,
+        "arrays": [
+          ".init_array.300"
+        ],
+        "targets": {
+          ".init_array.300": [
+            [
+              0,
+              "init_a"
+            ]
+          ]
+        },
+        "retained": [
+          "anchor_a",
+          "init_a"
+        ],
+        "undefined": [
+          "research_observe"
+        ],
+        "bytes": 1540,
+        "sha256": "bd3c4682938d5fe5708c7a55942c6dfd9a9e5f6ec876cf9f455ff0c529cf5b47"
+      },
+      {
+        "order": "ab",
+        "mode": "whole",
+        "gc": false,
+        "sorted": false,
+        "arrays": [
+          ".init_array.300",
+          ".init_array.200"
+        ],
+        "targets": {
+          ".init_array.300": [
+            [
+              0,
+              "init_a"
+            ]
+          ],
+          ".init_array.200": [
+            [
+              0,
+              "init_b"
+            ]
+          ]
+        },
+        "retained": [
+          "anchor_a",
+          "anchor_b",
+          "init_a",
+          "init_b",
+          "unused_a",
+          "unused_b"
+        ],
+        "undefined": [
+          "research_observe"
+        ],
+        "bytes": 2408,
+        "sha256": "d5fcf42ee260ea297e25f4f774603f12f159871a91a7febfc7e10cb400d3bae2"
+      },
+      {
+        "order": "ab",
+        "mode": "whole",
+        "gc": true,
+        "sorted": false,
+        "arrays": [
+          ".init_array.300",
+          ".init_array.200"
+        ],
+        "targets": {
+          ".init_array.300": [
+            [
+              0,
+              "init_a"
+            ]
+          ],
+          ".init_array.200": [
+            [
+              0,
+              "init_b"
+            ]
+          ]
+        },
+        "retained": [
+          "init_a",
+          "init_b"
+        ],
+        "undefined": [
+          "research_observe"
+        ],
+        "bytes": 1864,
+        "sha256": "d048b95e0d02557e0cd79a0c9025acd5b3e65916379c5d84ccae1cffc0ade046"
+      },
+      {
+        "order": "ab",
+        "mode": "whole",
+        "gc": true,
+        "sorted": true,
+        "arrays": [
+          ".research_init"
+        ],
+        "targets": {
+          ".research_init": [
+            [
+              0,
+              "init_b"
+            ],
+            [
+              4,
+              "init_a"
+            ]
+          ]
+        },
+        "retained": [
+          "init_a",
+          "init_b"
+        ],
+        "undefined": [
+          "research_observe"
+        ],
+        "bytes": 1728,
+        "sha256": "2611c5ef66187b8d7a0d3d8d826246f0519b1be2b99b550da36c8d4f2b15e7aa"
+      },
+      {
+        "order": "ba",
+        "mode": "ordinary",
+        "gc": false,
+        "sorted": false,
+        "arrays": [],
+        "targets": {},
+        "retained": [],
+        "undefined": [],
+        "bytes": 996,
+        "sha256": "0a43432f0ef0bd8d8f6648ed66235103bfcdbce9e5ca3d94421da30c73af79df"
+      },
+      {
+        "order": "ba",
+        "mode": "ordinary",
+        "gc": true,
+        "sorted": false,
+        "arrays": [],
+        "targets": {},
+        "retained": [],
+        "undefined": [],
+        "bytes": 936,
+        "sha256": "f28db52f2c6cd9cfad8467aef944b101826c823ef9501e82c38cc4e77073cc91"
+      },
+      {
+        "order": "ba",
+        "mode": "anchor",
+        "gc": false,
+        "sorted": false,
+        "arrays": [
+          ".init_array.300"
+        ],
+        "targets": {
+          ".init_array.300": [
+            [
+              0,
+              "init_a"
+            ]
+          ]
+        },
+        "retained": [
+          "anchor_a",
+          "init_a",
+          "unused_a"
+        ],
+        "undefined": [
+          "research_observe"
+        ],
+        "bytes": 1720,
+        "sha256": "459773fc56ba2c72201597df21a8fb7713a0185229a28074c505dd45fdf347bc"
+      },
+      {
+        "order": "ba",
+        "mode": "anchor",
+        "gc": true,
+        "sorted": false,
+        "arrays": [
+          ".init_array.300"
+        ],
+        "targets": {
+          ".init_array.300": [
+            [
+              0,
+              "init_a"
+            ]
+          ]
+        },
+        "retained": [
+          "anchor_a",
+          "init_a"
+        ],
+        "undefined": [
+          "research_observe"
+        ],
+        "bytes": 1540,
+        "sha256": "bd3c4682938d5fe5708c7a55942c6dfd9a9e5f6ec876cf9f455ff0c529cf5b47"
+      },
+      {
+        "order": "ba",
+        "mode": "whole",
+        "gc": false,
+        "sorted": false,
+        "arrays": [
+          ".init_array.200",
+          ".init_array.300"
+        ],
+        "targets": {
+          ".init_array.200": [
+            [
+              0,
+              "init_b"
+            ]
+          ],
+          ".init_array.300": [
+            [
+              0,
+              "init_a"
+            ]
+          ]
+        },
+        "retained": [
+          "anchor_a",
+          "anchor_b",
+          "init_a",
+          "init_b",
+          "unused_a",
+          "unused_b"
+        ],
+        "undefined": [
+          "research_observe"
+        ],
+        "bytes": 2408,
+        "sha256": "82c8cc3ae0989d9726df6e319e52518ad095ae6fc85ea7bdd292a768f3ba19ef"
+      },
+      {
+        "order": "ba",
+        "mode": "whole",
+        "gc": true,
+        "sorted": false,
+        "arrays": [
+          ".init_array.200",
+          ".init_array.300"
+        ],
+        "targets": {
+          ".init_array.200": [
+            [
+              0,
+              "init_b"
+            ]
+          ],
+          ".init_array.300": [
+            [
+              0,
+              "init_a"
+            ]
+          ]
+        },
+        "retained": [
+          "init_a",
+          "init_b"
+        ],
+        "undefined": [
+          "research_observe"
+        ],
+        "bytes": 1864,
+        "sha256": "62bada3c00c5b577368eaab4cb28029c797bed178055b88ec62579962da3ce03"
+      },
+      {
+        "order": "ba",
+        "mode": "whole",
+        "gc": true,
+        "sorted": true,
+        "arrays": [
+          ".research_init"
+        ],
+        "targets": {
+          ".research_init": [
+            [
+              0,
+              "init_b"
+            ],
+            [
+              4,
+              "init_a"
+            ]
+          ]
+        },
+        "retained": [
+          "init_a",
+          "init_b"
+        ],
+        "undefined": [
+          "research_observe"
+        ],
+        "bytes": 1728,
+        "sha256": "dfa12795955e8f1601def24b85e584ffaad4b1d371426a1d2549cff79a1403b5"
+      }
+    ],
+    "counts": {
+      "compiles": 3,
+      "archives": 2,
+      "links": 14,
+      "header_checks": 14
+    }
+  },
+  "derived": {
+    "ordinaryNoInitializer": 4,
+    "anchorOneInitializer": 4,
+    "wholeTwoInitializers": 6,
+    "sortedOffsetWitnesses": 2,
+    "distinctOutputHashes": 10,
+    "initializerRelocations": 16
+  },
+  "limits": [
+    "Generic Clang/LLD RV32IMC ET_REL, not actual Espressif GCC final link or runtime.",
+    "The research linker script is independently authored and only demonstrates a public linker directive; not a product script or a full SDK linker template.",
+    "No final addresses, function pointer values, executable, app_main, firmware, device operation or physical safety claim.",
+    "Section order in ET_REL alone is not execution order; sorted relocation offsets represent table layout only.",
+    "External research_observe remains deliberately undefined in extracted-member profiles; no final closure claimed.",
+    "ELF file sizes are metadata-inclusive, not Flash/RAM savings."
+  ]
+}
