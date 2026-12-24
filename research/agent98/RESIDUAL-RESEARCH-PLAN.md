@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-24
 **Pinned planning baseline:** d292d8d2a0973e0ba2377cbd6f59954a8a7f1a08
-**Status:** OWNER REQUESTED RESEARCH-FIRST; PROPOSED RESEARCH PACKAGES NOT YET EXECUTED
+**Status:** BOUNDED DESK PLAN CLOSED; EXTERNAL AND INDEPENDENT ACCEPTANCE OPEN
 
 ## 1. Mandate and boundaries
 
@@ -64,6 +64,6 @@ An actual unresolved desk question remains OPEN. Do not close it merely because 
 | RP09 | CLOSED-DUPLICATE — [provider boundary](RP09-interoperability-boundary.md); actual compatibility and provenance gaps open |
 | RP10 | CLOSED-EVIDENCED — [SDK integration](RP10-sdk-integration.md); final build/runtime open |
 | RP11 | CLOSED-EVIDENCED — [coupled optimization](RP11-coupled-optimization.md); measured product optimization open |
-| RP12 | OPEN — not yet evaluated under this plan |
+| RP12 | CLOSED-EVIDENCED — [final closure](RP12-final-research-closure.md); independent acceptance open |
 
-**Residual research plan:** 11/12 (91.67%) desk dispositions. RP01–RP11 complete within stated desk scope. Physical/primary-analysis dependencies remain open. Next: RP12. Previous completed evidence remains valid. Firmware development remains deferred by owner instruction until the research phase is reviewed and completed. Independent Clean-Room Firmware mandatory.
+**Residual research plan:** 12/12 (100%) desk dispositions. RP01–RP12 complete within stated desk scope. Physical, primary-analysis, product and independent acceptance dependencies remain open. See RP12 for the verified handoff. Previous completed evidence remains valid. Firmware development remains deferred by owner instruction until the research phase is reviewed and completed. Independent Clean-Room Firmware mandatory.
