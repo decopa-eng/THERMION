@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/esp_driver_ledc/Kconfig",
+      "blob_sha": "940f4db5331c9104cd1103503cc820a88c0dc4fb"
+    },
+    {
+      "path": "components/esp_driver_ledc/src/ledc.c",
+      "blob_sha": "0da6e8d936976928e011317841744fe844f289f7"
+    },
+    {
+      "path": "components/esp_driver_ledc/include/driver/ledc.h",
+      "blob_sha": "31b02fa18d9cb96936f09b2b42d361a2a045619b"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob_sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/clk_tree_defs.h",
+      "blob_sha": "baf0e6abbe062474b1e1ff9b14b31fc038a1b932"
+    },
+    {
+      "path": "docs/en/api-reference/peripherals/ledc.rst",
+      "blob_sha": "20a044572a407c040f1e85f2e48ff4c408d27bf3"
+    }
+  ],
+  "c3_hardware": {
+    "ledc_supported": true,
+    "timers": 4,
+    "channels": 6,
+    "timer_bit_width": 14,
+    "speed_mode": "LOW_SPEED_ONLY",
+    "timer_specific_clock_mux": false,
+    "common_clock_source_across_all_timers": true,
+    "clock_sources_documented": [
+      {
+        "name": "APB",
+        "frequency_hz": 80000000,
+        "dfs_compatible": false,
+        "light_sleep_compatible": false
+      },
+      {
+        "name": "RC_FAST",
+        "frequency_hz_approx": 20000000,
+        "dfs_compatible": true,
+        "light_sleep_compatible": true,
+        "calibrated_by_driver": true
+      },
+      {
+        "name": "XTAL",
+        "frequency_hz": 40000000,
+        "dfs_compatible": true,
+        "light_sleep_compatible": false
+      }
+    ],
+    "fade_stop_supported": true,
+    "sleep_retention_supported": false
+  },
+  "defaults": {
+    "ledc_ctrl_func_in_iram": false,
+    "channel_sleep_mode": "LEDC_SLEEP_MODE_NO_ALIVE_NO_PD",
+    "light_sleep_signal_default": "NO_OUTPUT",
+    "light_sleep_power_domain_default": "NOT_POWERED_DOWN"
+  },
+  "behavior": {
+    "duty_frequency_relation": "PWM_frequency approximately source_clock / (divider * 2^duty_resolution)",
+    "timer_config_before_channel_config": true,
+    "low_speed_update": "software-triggered; driver applies on following PWM cycle",
+    "duty_set_plus_update_thread_safe": false,
+    "set_duty_and_update_thread_safe": true,
+    "max_duty_edge_at_max_resolution": "2^resolution is unsupported due to hardware duty-counter overflow; use max valid duty",
+    "ledc_stop": "sets idle_level, disables signal output, triggers update",
+    "ledc_driver_pm_lock": false,
+    "keep_alive": "requires light-sleep-compatible source; C3 RC_FAST",
+    "no_alive_allow_pd": "rejected without SOC_LEDC_SUPPORT_SLEEP_RETENTION",
+    "fade_stop": "supported for nonblocking fade; fixed duty within at most one PWM cycle after return",
+    "blocking_fade_stop": "ledc_fade_stop cannot abort fade started with LEDC_FADE_WAIT_DONE",
+    "fade_duration_accuracy": "desired duration may vary by up to factor 2 due to integer rounding",
+    "fade_callback": "ISR context; callback IRAM and user context internal memory expected"
+  },
+  "constraints": [
+    "14-bit timer width is a hardware ceiling, not a guarantee at every frequency.",
+    "C3 timer-source global sharing prohibits different source clocks per timer.",
+    "APB and XTAL are not documented light-sleep-compatible on C3 LEDC; RC_FAST is.",
+    "LEDC_CTRL_FUNC_IN_IRAM only affects ledc_update_duty and ledc_stop; it does not make all LEDC APIs cache-safe.",
+    "LEDC peripheral output generation is hardware-driven after configuration; no per-edge CPU work is required.",
+    "No THERMION waveform, switching, thermal-loop stability, current or sleep measurement made."
+  ],
+  "unresolved": [
+    "Actual heater actuator/power stage and whether DC PWM, burst control or zero-cross switching is used",
+    "Actual C3 board GPIO mapping and reset/boot idle levels",
+    "Generated LEDC config and selected source/frequency/resolution",
+    "Scope measurements of frequency, jitter, duty linearity and update-to-effect latency",
+    "Actual light-sleep policy and whether output must remain active",
+    "External hardware inhibit and independent thermal cutoff behavior under reset/fault",
+    "No C3 cache-off / LEDC waveform test on target hardware"
+  ]
+}
