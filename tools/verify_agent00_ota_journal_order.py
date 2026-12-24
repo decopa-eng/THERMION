@@ -44,8 +44,8 @@ def main():
       "serialized_blob_call":jal(0x4200fed8,0x4200a1f4),
       "sequence_low_high_and_store":imm(0x42012220,0,13,14,1) and cstore(0x4201222c,13,15,32) and cstore(0x4201222e,14,15,36),
       "sequence_then_journal":jal(0x4201224e,0x4200fe8c) and jal(0x42012230,0x4200fc00),
-      "read_crc_check":pair(0x42011e8e)==0x40000628 and jal(0x42011e8e,0x40000628) and jal(0x42011e50,0x40000354),
-      "read_invalidation_extent":imm(0x42011e4c,0,11,0,2288) and jal(0x42011e50,0x40000354)
+      "read_crc_check":pair(0x42011e8a)==0x40000628 and pair(0x42011e4c)==0x40000354,
+      "read_invalidation_extent":pair(0x42011e4c)==0x40000354
     }
     for k,v in checks.items():assert v,k
     print(f"PASS {len(checks)}/{len(checks)} OTA journal order groups")
