@@ -1,0 +1,538 @@
+{
+  "schema": 1,
+  "stage": "R051",
+  "date": "2026-12-24",
+  "baseline": "4168558eaa59e21b04853fe7984297df8f595dfe",
+  "prior": {
+    "path": "R050-evidence.json",
+    "blob": "d54f1e0a2dd4c1f6bccc577ab7fc0b7dccca8f93"
+  },
+  "sources": [
+    {
+      "path": "R051-readiness.py",
+      "blob": "84d28208924fdfce7c99b7b8ace6dc9bb1c53774",
+      "sha256": "349b02434208ab7f381ba4820613c8cb30dae0c6ed1745be29d9c94754ddea56"
+    },
+    {
+      "path": "R051-connect.py",
+      "blob": "c9842f61c72e806df919792e8ca8da460db3a487",
+      "sha256": "d4a59a3facd3c6be83b3bc04445ba5bb2a5ded1767864b25a04af085484d026e"
+    }
+  ],
+  "sdk": {
+    "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "references": [
+      {
+        "path": "docs/en/api-guides/lwip.rst",
+        "blob": "22a4d1c0019847de6f7e121937fb396b33163159",
+        "lines": "106–114,137–191,309–320,415–417,544"
+      },
+      {
+        "path": "examples/protocols/sockets/non_blocking/main/non_blocking_socket_example.c",
+        "blob": "afcaf2ea5b3142a871bc9f2ec6910ca0b90ed424",
+        "lines": "32,67–100,146–180,200,340–372"
+      }
+    ]
+  },
+  "execution": {
+    "actual": true,
+    "environment": {
+      "kernel": "6.18.64",
+      "python": "3.13.5",
+      "network": "IPv4 127.0.0.1 only"
+    },
+    "readiness": {
+      "rawReceiptSHA256": "fe81a5aa85dbb807260130ad44b0b4c21de01bc53423af4febb1fab9f5dee4c6",
+      "rows": [
+        {
+          "snd": 4096,
+          "effective": 8192,
+          "chunk": 16384,
+          "pre": 32768,
+          "pre_waits": 1,
+          "write_timeouts": 1,
+          "send_calls": 65,
+          "partial": 0,
+          "blocked": 1,
+          "read_calls": 129,
+          "read_block": 0,
+          "select_calls": 179,
+          "writable_events": 62,
+          "readable_events": 129,
+          "received": 1048576,
+          "reverse_bytes": 23,
+          "rep": 0,
+          "eof": true,
+          "sha256": "97d291b520f686221455c6d64cbd86f25f2dfe9fc4c50832d3003dd669346c66"
+        },
+        {
+          "snd": 4096,
+          "effective": 8192,
+          "chunk": 16384,
+          "pre": 32768,
+          "pre_waits": 1,
+          "write_timeouts": 1,
+          "send_calls": 65,
+          "partial": 0,
+          "blocked": 1,
+          "read_calls": 129,
+          "read_block": 0,
+          "select_calls": 179,
+          "writable_events": 62,
+          "readable_events": 129,
+          "received": 1048576,
+          "reverse_bytes": 23,
+          "rep": 1,
+          "eof": true,
+          "sha256": "97d291b520f686221455c6d64cbd86f25f2dfe9fc4c50832d3003dd669346c66"
+        },
+        {
+          "snd": 4096,
+          "effective": 8192,
+          "chunk": 16384,
+          "pre": 32768,
+          "pre_waits": 1,
+          "write_timeouts": 1,
+          "send_calls": 65,
+          "partial": 0,
+          "blocked": 1,
+          "read_calls": 129,
+          "read_block": 0,
+          "select_calls": 179,
+          "writable_events": 62,
+          "readable_events": 129,
+          "received": 1048576,
+          "reverse_bytes": 23,
+          "rep": 2,
+          "eof": true,
+          "sha256": "97d291b520f686221455c6d64cbd86f25f2dfe9fc4c50832d3003dd669346c66"
+        },
+        {
+          "snd": 4096,
+          "effective": 8192,
+          "chunk": 65536,
+          "pre": 80357,
+          "pre_waits": 1,
+          "write_timeouts": 1,
+          "send_calls": 19,
+          "partial": 17,
+          "blocked": 1,
+          "read_calls": 131,
+          "read_block": 0,
+          "select_calls": 139,
+          "writable_events": 16,
+          "readable_events": 131,
+          "received": 1048576,
+          "reverse_bytes": 23,
+          "rep": 0,
+          "eof": true,
+          "sha256": "97d291b520f686221455c6d64cbd86f25f2dfe9fc4c50832d3003dd669346c66"
+        },
+        {
+          "snd": 4096,
+          "effective": 8192,
+          "chunk": 65536,
+          "pre": 80357,
+          "pre_waits": 1,
+          "write_timeouts": 1,
+          "send_calls": 19,
+          "partial": 17,
+          "blocked": 1,
+          "read_calls": 131,
+          "read_block": 0,
+          "select_calls": 139,
+          "writable_events": 16,
+          "readable_events": 131,
+          "received": 1048576,
+          "reverse_bytes": 23,
+          "rep": 1,
+          "eof": true,
+          "sha256": "97d291b520f686221455c6d64cbd86f25f2dfe9fc4c50832d3003dd669346c66"
+        },
+        {
+          "snd": 4096,
+          "effective": 8192,
+          "chunk": 65536,
+          "pre": 80357,
+          "pre_waits": 1,
+          "write_timeouts": 1,
+          "send_calls": 19,
+          "partial": 17,
+          "blocked": 1,
+          "read_calls": 131,
+          "read_block": 0,
+          "select_calls": 139,
+          "writable_events": 16,
+          "readable_events": 131,
+          "received": 1048576,
+          "reverse_bytes": 23,
+          "rep": 2,
+          "eof": true,
+          "sha256": "97d291b520f686221455c6d64cbd86f25f2dfe9fc4c50832d3003dd669346c66"
+        },
+        {
+          "snd": 16384,
+          "effective": 32768,
+          "chunk": 16384,
+          "pre": 87040,
+          "pre_waits": 1,
+          "write_timeouts": 1,
+          "send_calls": 66,
+          "partial": 1,
+          "blocked": 1,
+          "read_calls": 130,
+          "read_block": 0,
+          "select_calls": 130,
+          "writable_events": 59,
+          "readable_events": 130,
+          "received": 1048576,
+          "reverse_bytes": 23,
+          "rep": 0,
+          "eof": true,
+          "sha256": "97d291b520f686221455c6d64cbd86f25f2dfe9fc4c50832d3003dd669346c66"
+        },
+        {
+          "snd": 16384,
+          "effective": 32768,
+          "chunk": 16384,
+          "pre": 87040,
+          "pre_waits": 1,
+          "write_timeouts": 1,
+          "send_calls": 66,
+          "partial": 1,
+          "blocked": 1,
+          "read_calls": 130,
+          "read_block": 0,
+          "select_calls": 130,
+          "writable_events": 59,
+          "readable_events": 130,
+          "received": 1048576,
+          "reverse_bytes": 23,
+          "rep": 1,
+          "eof": true,
+          "sha256": "97d291b520f686221455c6d64cbd86f25f2dfe9fc4c50832d3003dd669346c66"
+        },
+        {
+          "snd": 16384,
+          "effective": 32768,
+          "chunk": 16384,
+          "pre": 87040,
+          "pre_waits": 1,
+          "write_timeouts": 1,
+          "send_calls": 66,
+          "partial": 1,
+          "blocked": 1,
+          "read_calls": 130,
+          "read_block": 0,
+          "select_calls": 130,
+          "writable_events": 59,
+          "readable_events": 130,
+          "received": 1048576,
+          "reverse_bytes": 23,
+          "rep": 2,
+          "eof": true,
+          "sha256": "97d291b520f686221455c6d64cbd86f25f2dfe9fc4c50832d3003dd669346c66"
+        },
+        {
+          "snd": 16384,
+          "effective": 32768,
+          "chunk": 65536,
+          "pre": 80357,
+          "pre_waits": 1,
+          "write_timeouts": 1,
+          "send_calls": 19,
+          "partial": 17,
+          "blocked": 1,
+          "read_calls": 131,
+          "read_block": 0,
+          "select_calls": 139,
+          "writable_events": 16,
+          "readable_events": 131,
+          "received": 1048576,
+          "reverse_bytes": 23,
+          "rep": 0,
+          "eof": true,
+          "sha256": "97d291b520f686221455c6d64cbd86f25f2dfe9fc4c50832d3003dd669346c66"
+        },
+        {
+          "snd": 16384,
+          "effective": 32768,
+          "chunk": 65536,
+          "pre": 80357,
+          "pre_waits": 1,
+          "write_timeouts": 1,
+          "send_calls": 19,
+          "partial": 17,
+          "blocked": 1,
+          "read_calls": 131,
+          "read_block": 0,
+          "select_calls": 139,
+          "writable_events": 16,
+          "readable_events": 131,
+          "received": 1048576,
+          "reverse_bytes": 23,
+          "rep": 1,
+          "eof": true,
+          "sha256": "97d291b520f686221455c6d64cbd86f25f2dfe9fc4c50832d3003dd669346c66"
+        },
+        {
+          "snd": 16384,
+          "effective": 32768,
+          "chunk": 65536,
+          "pre": 80357,
+          "pre_waits": 1,
+          "write_timeouts": 1,
+          "send_calls": 19,
+          "partial": 17,
+          "blocked": 1,
+          "read_calls": 131,
+          "read_block": 0,
+          "select_calls": 139,
+          "writable_events": 16,
+          "readable_events": 131,
+          "received": 1048576,
+          "reverse_bytes": 23,
+          "rep": 2,
+          "eof": true,
+          "sha256": "97d291b520f686221455c6d64cbd86f25f2dfe9fc4c50832d3003dd669346c66"
+        }
+      ],
+      "initialWouldBlock": 12,
+      "initialReadTimeouts": 12,
+      "allHashesMatched": true,
+      "sums": {
+        "pre": 841566,
+        "pre_waits": 12,
+        "write_timeouts": 12,
+        "send_calls": 507,
+        "partial": 105,
+        "blocked": 12,
+        "read_calls": 1563,
+        "read_block": 0,
+        "select_calls": 1761,
+        "writable_events": 459,
+        "readable_events": 1563,
+        "received": 12582912,
+        "reverse_bytes": 276
+      }
+    },
+    "connect": {
+      "rawReceiptSHA256": "9fd64a5ed6d681678f4213e611a3d28d8a5d0c5b60648cb2925dd6bf9602f96c",
+      "rows": [
+        {
+          "listen": false,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 111,
+          "second": 0
+        },
+        {
+          "listen": false,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 111,
+          "second": 0
+        },
+        {
+          "listen": false,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 111,
+          "second": 0
+        },
+        {
+          "listen": false,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 111,
+          "second": 0
+        },
+        {
+          "listen": false,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 111,
+          "second": 0
+        },
+        {
+          "listen": false,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 111,
+          "second": 0
+        },
+        {
+          "listen": false,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 111,
+          "second": 0
+        },
+        {
+          "listen": false,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 111,
+          "second": 0
+        },
+        {
+          "listen": false,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 111,
+          "second": 0
+        },
+        {
+          "listen": false,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 111,
+          "second": 0
+        },
+        {
+          "listen": false,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 111,
+          "second": 0
+        },
+        {
+          "listen": false,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 111,
+          "second": 0
+        },
+        {
+          "listen": true,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 0,
+          "second": 0
+        },
+        {
+          "listen": true,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 0,
+          "second": 0
+        },
+        {
+          "listen": true,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 0,
+          "second": 0
+        },
+        {
+          "listen": true,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 0,
+          "second": 0
+        },
+        {
+          "listen": true,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 0,
+          "second": 0
+        },
+        {
+          "listen": true,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 0,
+          "second": 0
+        },
+        {
+          "listen": true,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 0,
+          "second": 0
+        },
+        {
+          "listen": true,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 0,
+          "second": 0
+        },
+        {
+          "listen": true,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 0,
+          "second": 0
+        },
+        {
+          "listen": true,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 0,
+          "second": 0
+        },
+        {
+          "listen": true,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 0,
+          "second": 0
+        },
+        {
+          "listen": true,
+          "initial": 115,
+          "writable": true,
+          "exceptional": false,
+          "status": 0,
+          "second": 0
+        }
+      ],
+      "success": 12,
+      "refused": 12,
+      "allWritable": true,
+      "allSecondSOErrorZero": true,
+      "linuxErrno": {
+        "EINPROGRESS": 115,
+        "ECONNREFUSED": 111
+      }
+    },
+    "receiptNote": "Numeric observations transcribed from actual local JSON and independently reconciled in the tool isolate. Exact source Git blobs match local files."
+  },
+  "progress": {
+    "completed": 8,
+    "total": 16,
+    "percent": 50
+  },
+  "limits": [
+    "Linux loopback only; not actual lwIP, RF, CPU time, heap, energy, performance or target deadline evidence.",
+    "Timeout values are fixture choices, not measured durations or proposed production settings. Counts are observed, not guaranteed reproducible across hosts.",
+    "Initial no-data would-block and orderly EOF covered; no reset, real reconnect, TLS, concurrent task deletion, actual network outage or exceptional descriptor event covered.",
+    "SO_ERROR read consumption observed on this host; do not transfer Linux errno numbers or clearing details to target without verification.",
+    "No production implementation, firmware, new OEM decoding, deployment or physical safety closure."
+  ]
+}
