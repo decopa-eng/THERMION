@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "stage": 132,
+  "agent": "00",
+  "status": "PASS_STATIC_ONLY",
+  "workflow": ".github/workflows/agent00-stage132-mqtt-publish.yml",
+  "verifier": "tools/verify_agent00_ota_mqtt_publish.py",
+  "github_actions": {
+    "run_id": 51621981483,
+    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51621981483",
+    "commit": "ef730e6b067c5449c854647d26f11244cca00bdd",
+    "conclusion": "success",
+    "runner": "ubuntu-24.04",
+    "scope": "public standard GitHub-hosted runner"
+  },
+  "checks": {
+    "outbound_record_metadata": "3/3",
+    "worker_context_client_handle_up_ack_route": "4/4",
+    "publish_call_abi": "6/6",
+    "callee_argument_preservation_and_strlen_path": "6/6",
+    "publish_enqueue_store_flag_and_internal_packet_helper": "3/3",
+    "esp32c3_rom_strlen_memmove_bindings": "2/2",
+    "pinned_esp_mqtt_source_contracts": "7/7",
+    "total": "31/31 grouped static checks"
+  },
+  "pinned_inputs": {
+    "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "esp_idf_commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+    "esp_mqtt_commit": "cac1552e62b0474c162547b7cce345d7cd1aecfe"
+  },
+  "limits": [
+    "Static analysis only; no device or physical test.",
+    "No packet capture or proof of broker acceptance/PUBACK receipt/server processing.",
+    "Client profile (cloud vs Bambu) remains unidentified.",
+    "No firmware resource savings measured; no physical safety gate closed."
+  ]
+}
