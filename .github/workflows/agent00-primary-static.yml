@@ -7,6 +7,8 @@ on:
       - '.github/workflows/agent00-primary-static.yml'
       - 'tools/verify_agent00_adc_tables.py'
       - 'tools/verify_agent00_adc_arithmetic.py'
+      - 'tools/verify_agent00_sensor_publication.py'
+      - 'research/sensor-publication-coherency-evidence.json'
       - 'research/adc-calibration-arithmetic-evidence.json'
       - 'research/adc-calibration-cross-version-evidence.json'
 permissions:
@@ -46,3 +48,4 @@ jobs:
           PY
           python3 tools/verify_agent00_adc_tables.py "$root"
           python3 tools/verify_agent00_adc_arithmetic.py "$root"
+          python3 tools/verify_agent00_sensor_publication.py "$root"
