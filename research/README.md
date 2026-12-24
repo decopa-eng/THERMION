@@ -1,5 +1,7 @@
 # Research index (2026-12-24)
 
+**[Agent 98 — Unified research findings](AGENT98-CONSOLIDATED-RESEARCH.md)**: single thematic register of all 51 indexed Agent 98 findings, with product-level open gates and links to every original detailed report. Original Markdown and JSON evidence remain authoritative and unchanged.
+
 **[Agent 00 — Primary research catalogue](agent00-primary-catalogue.md)**: 68 primary reports organized into 12 domains, canonical identifier registry, supersession ledger and residual gates; [structured archive](agent00-primary-catalogue-evidence.json). Distinct from the cross-agent master below.
 
 **[Unified research and evidence catalogue — Agents 01, 02 and 99](CONSOLIDATED-RESEARCH.md)**: canonical English cross-agent reading point with 25 acceptance domains, 31 provider-specific records, 58 Agent 99 comparative finding groups and 196 pinned archive entries. The latest owner decision (2026-12-24) makes Independent Clean-Room Firmware mandatory; no reference firmware copying or direct adaptation. Agent 99 remains an analyst research lane; independently reviewed implementation-neutral handoff only. Original reports and Agent 00 research preserved. No safety gate closure or independently staffed clean-room attestation.
