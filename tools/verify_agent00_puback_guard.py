@@ -58,6 +58,12 @@ def main():
         return ((x & 3) == 2 and ((x >> 13) & 7) == 4 and
                 ((x >> 12) & 1) == 0 and ((x >> 7) & 31) == rd and
                 ((x >> 2) & 31) == rs and rs != 0)
+    def c_j_target(addr):
+        x = h16(addr)
+        assert (x & 3) == 1 and ((x >> 13) & 7) == 5
+        imm = (((x >> 12) & 1) << 11) | (((x >> 11) & 1) << 4) | (((x >> 9) & 3) << 8) | (((x >> 8) & 1) << 10) | (((x >> 7) & 1) << 6) | (((x >> 6) & 1) << 7) | (((x >> 3) & 7) << 1) | (((x >> 2) & 1) << 5)
+        return (addr + sx(imm, 12)) & 0xffffffff
+
     def c_bnez_target(addr):
         x = h16(addr)
         assert (x & 3) == 1 and ((x >> 13) & 7) == 7
@@ -70,7 +76,7 @@ def main():
     assert c_bnez_target(0x42012d9a) == 0x42012db0
     assert (w(0x42012db0) & 0xfffff000) == 0x3c0f5000
     assert addi(0x42012db4, 10, 10, 28)
-    assert (w(0x42012db8) & 0xffff) == 0xa011  # C.J encoding
+    assert c_j_target(0x42012db8) == 0x42012b28
     # Global byte writes: store-byte funct3=0, state offset -466.
     writes = [
         (0x4200fee6, 0, 15, 0),
