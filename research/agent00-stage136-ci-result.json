@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "stage": 136,
+  "agent": "00",
+  "status": "PASS_STATIC_ONLY",
+  "workflow": ".github/workflows/agent00-stage136-puback-state.yml",
+  "verifier": "tools/verify_agent00_puback_state.py",
+  "github_actions": {
+    "run_id": 51627298191,
+    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51627298191",
+    "commit": "698b77542787174b45e1006f4215eaf2acbf1e93",
+    "conclusion": "success",
+    "runner": "ubuntu-24.04",
+    "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241"
+  },
+  "checks": [
+    "previous_result_puback read and nonzero re-arm skip",
+    "0x3fc9de20 has exactly one executable load and two stores",
+    "allocator failure sets inhibit byte to 1",
+    "successful NVS reservation clears inhibit byte to 0",
+    "re-arm requires inhibit zero before setting previous_result_puback",
+    "ota_result_pending reason string offset"
+  ],
+  "limits": [
+    "Static only; no live MQTT PUBACK or broker validation.",
+    "The inhibit byte has no recovered semantic string label.",
+    "The boolean writer caller at 0x42011afe remains unresolved."
+  ]
+}
