@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/esp_system/ld/esp32c3/memory.ld.in",
+      "blob_sha": "46242b5800604e3c5bf602b2c14b43873128d283"
+    },
+    {
+      "path": "components/esp_system/ld/esp32c3/sections.ld.in",
+      "blob_sha": "7e9194b284e4b57619d6544769241d01c1e9f7e3"
+    },
+    {
+      "path": "docs/en/api-guides/performance/ram-usage.rst",
+      "blob_sha": "142ccdf864971c51004323ebddab3032b0a5db3a"
+    },
+    {
+      "path": "docs/en/api-guides/performance/size.rst",
+      "blob_sha": "88156f6cbda98a8934279ad167eeed8ecb778098"
+    },
+    {
+      "path": "docs/en/security/secure-boot-v2.rst",
+      "blob_sha": ""
+    },
+    {
+      "path": "tools/ldgen/ldgen.py",
+      "blob_sha": "bd58ceeb8cf56d00643341236be20c967d1d302d"
+    },
+    {
+      "path": "tools/cmakev2/component.cmake",
+      "blob_sha": "021dd9d357c1f8f1449b0ee1ca35cef28e7d08f7"
+    },
+    {
+      "path": "components/esp_system/Kconfig",
+      "blob_sha": "0804d0d6923a5a03640077d55881996dd93e2a67"
+    }
+  ],
+  "c3_memory": {
+    "instruction_cache_bytes": 16384,
+    "rtc_fast_total_bytes": 8192,
+    "iram_dram_aliasing": true,
+    "static_iram_reduces_runtime_dram_heap": true,
+    "note": "Do not sum IRAM and DRAM aliases as independent physical RAM capacities."
+  },
+  "documented_placement_defaults": {
+    "freertos_functions_in_flash": true,
+    "ringbuf_functions_in_flash": true,
+    "wifi_iram_opt_default": "enabled (from stage 25 Kconfig audit)",
+    "wifi_rx_iram_opt_default": "enabled (from stage 25 Kconfig audit)",
+    "spi_flash_rom_impl": "not assumed enabled",
+    "heap_functions_flash_safety_requires": "SPI master ISR-in-IRAM disabled and heap not called from ISR"
+  },
+  "revision_gate": {
+    "size_optimization": "C3 min revision 3 can reduce Wi-Fi binary size because some functions moved to ROM",
+    "secure_boot_v2_min_revision": "v0.3 ECO3",
+    "fleet_requirement": "all supported boards/modules/factory and repair stock must meet selected min revision"
+  },
+  "lto_constraints": [
+    "LTO may merge translation units and remove archive/object identity used by linker fragments.",
+    "Exact pinned tag LTO opt-in/default was not conclusively resolved in this pass.",
+    "Check component-specific exclusions, final map, stack high-water and debugging before any LTO experiment."
+  ],
+  "unresolved": [
+    "Actual THERMION linker map/ELF/BIN and IRAM/DRAM placement",
+    "Physical C3 silicon revision inventory",
+    "Actual cache-disabled ISR/call graph",
+    "Generated sdkconfig for ROM flash implementation, Wi-Fi IRAM and SPI ISR placement",
+    "No runtime heap gain or performance regression measured",
+    "No LTO setting or component-specific exclusion matrix inspected"
+  ]
+}
