@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/esp_wifi/Kconfig",
+      "blob": "c8803d747f5f3c51242ad2145b843585b0928ce2"
+    },
+    {
+      "path": "components/esp_wifi/include/esp_wifi.h",
+      "blob": "d37c9da0e6e1c111f3b564fb677e27defbeea7a7"
+    },
+    {
+      "path": "components/esp_wifi/include/esp_wifi_types_generic.h",
+      "blob": "29c57e5f656cdd2a6361e3323dde334de116bc24"
+    },
+    {
+      "path": "components/esp_wifi/esp32c3/esp_adapter.c",
+      "blob": "1e66c48b210cce7cbabf81c9b0d1faffaa7783a4"
+    },
+    {
+      "path": "components/esp_wifi/src/wifi_init.c",
+      "blob": "7209805dbe560af4b456cf41d184c16671e5efff"
+    },
+    {
+      "path": "components/lwip/port/include/lwipopts.h",
+      "blob": "85e7b6037c241da57b7beb98d861919bface0df4"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    }
+  ],
+  "defaults": {
+    "power_save": "WIFI_PS_MIN_MODEM",
+    "min_active_time_ms": 50,
+    "max_keepalive_seconds": 10,
+    "listen_interval_if_zero": 3,
+    "static_rx_count": 10,
+    "static_rx_buffer_kb_approx": 1.6,
+    "static_rx_persistent_kb_approx": 16,
+    "ampdu_rx_enabled": true,
+    "rx_ba_window": 6,
+    "dynamic_rx_count": 32,
+    "dynamic_rx_zero": "unlimited",
+    "dynamic_tx_mode": "dynamic",
+    "dynamic_tx_count": 32,
+    "wifi_iram_opt": true,
+    "wifi_rx_iram_opt": true,
+    "wifi_slp_iram_opt": "default y only if SOC_WIFI_HE_SUPPORT; do not assume active on C3"
+  },
+  "candidate_static_rx": {
+    "baseline": 10,
+    "candidate": 6,
+    "ba_window": 6,
+    "theoretical_reduction_kb_approx": 6.4,
+    "production_accepted": false
+  },
+  "interaction_rules": {
+    "dynamic_rx_minimum": "at least static RX buffer count",
+    "static_rx_recommendation": "at least RX BA window while AMPDU RX enabled",
+    "ooseq": "positive per-PCB limit; 0 means unlimited by count, not disabled",
+    "ooseq_upper_bound": "dynamic_rx_buffer_num / (MAX_TCP_NUMBER + 1)",
+    "dma": "MALLOC_CAP_8BIT | MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL for specific internal Wi-Fi callbacks"
+  },
+  "unresolved": [
+    "Effective MAX_TCP_NUMBER definition and product binding",
+    "Actual station/AP topology and AP DTIM/beacon settings",
+    "Actual THERMION power-save mode and listen_interval",
+    "Runtime RX/TX high-water and pbuf lifetime traces",
+    "No RF/throughput/current tests",
+    "No production Kconfig changes"
+  ]
+}
