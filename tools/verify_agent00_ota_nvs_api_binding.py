@@ -96,7 +96,10 @@ def main():
       "nvs_close_writer":(0x4200a260,0x4204c118),
       "nvs_open_wrapper_from_reader":(0x4200fe52,0x4204bdfa),
       "nvs_get_blob_bridge":(0x4200fe64,0x4204c0ee),
-      "nvs_close_reader":(0x4200fe6c,0x4204c118),\n      "legacy_ota_journal_erase":(0x42011b46,0x4204be0c),\n      "legacy_erase_commit":(0x42011b4e,0x4204bf72),\n      "legacy_erase_close":(0x42011b54,0x4204c118),
+      "nvs_close_reader":(0x4200fe6c,0x4204c118),
+      "legacy_ota_journal_erase":(0x42011b46,0x4204be0c),
+      "legacy_erase_commit":(0x42011b4e,0x4204bf72),
+      "legacy_erase_close":(0x42011b54,0x4204c118),
       "journal_v2_read_helper":(0x42011b6e,0x4200fe34),
       "status_seq_read_helper":(0x42011c20,0x4200fe34),
       "journal_v2_write_helper":(0x4200fed8,0x4200a1f4),
@@ -104,7 +107,8 @@ def main():
     }
     for name,(site,target) in calls.items(): assert jal(site)==target,(name,hex(jal(site)))
     # nvs_open(namespace, mode, out_handle) wrapper supplies default partition "nvs".
-    assert c_li(0x4200a220,11,1)  # NVS_READWRITE\n    assert c_mv(0x4204bdfa,13,12) and c_mv(0x4204bdfc,12,11) and c_mv(0x4204bdfe,11,10)
+    assert c_li(0x4200a220,11,1)  # NVS_READWRITE
+    assert c_mv(0x4204bdfa,13,12) and c_mv(0x4204bdfc,12,11) and c_mv(0x4204bdfe,11,10)
     assert lui(0x4204be00,10,0x3c0f4000) and addi(0x4204be04,10,10,48)
     assert jal(0x4204be08)==0x4204bd4e
     # NVSHandle vtable ABI: set_blob slot +12; commit slot +40.
