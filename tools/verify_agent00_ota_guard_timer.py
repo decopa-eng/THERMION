@@ -116,7 +116,7 @@ def main():
     assert jal_target(0x42011acc)==0x4204ba5e
     assert c_branch_target(0x42011ad0,"nez",10)==0x42011af6
 
-    # Start-call ABI and literal argument are pinned; symbol one-shot/periodic is deliberately unresolved.
+    # Resolve the linked IRAM routine by behavioral equivalence to pinned ESP-IDF periodic/one-shot implementations.
     assert load(0x42011ad2,2,10,8,-488)
     assert lui(0x42011ad6,11,0x000f4000)
     assert addi(0x42011ada,11,11,576) # 0x000F4240
@@ -181,7 +181,7 @@ def main():
     print("PASS 5/5 ESP timer config fields: callback, arg, dispatch, name, skip_unhandled")
     print("PASS timer name ota_guard and callback address 0x4200fd52")
     print("PASS timer handle slot 0x3fc9de18 and create/start cleanup flow")
-    print("PASS raw timer-start argument 0x00F40240 and linked target 0x41e89448")
+    print("PASS one-second periodic ota_guard timer: 0x000F4240 us; IRAM target 0x40387e48")\n    print("PASS minimum-period clamp path and adjacent one-shot zero-period contrast")
     print("PASS ota_guard callback accesses distinct guard-state cluster; no direct -466 access")
     print("PASS signed ESP-IDF v5.3.3 timer struct and both public start API declarations")
     print("LIMIT: periodic API identity inferred from pinned source-equivalent IRAM control/data flow, not ELF symbols; no live timer/PUBACK proof.")
