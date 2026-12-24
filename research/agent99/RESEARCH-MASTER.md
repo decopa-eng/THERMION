@@ -6,7 +6,7 @@
 **Source baseline:** [dd491d87842664669df505ace09aa6522bf5255f](https://github.com/decopa-eng/THERMION/tree/dd491d87842664669df505ace09aa6522bf5255f)  
 **Scope:** Agent 99, R001–R015. English canonical editorial consolidation; historical reports remain immutable audit records.
 
-> This document is a quarantined comparative research record, not a normative product specification. It must not be used as an implementation input until independent review and the existing written-policy discrepancy have been resolved. All original safety and deployment gates remain open.
+> **Owner clarification (2026-12-24): comparative research authorized; research quarantine removed.** The technical findings may inform independently authored THERMION development after independent verification. This is not a normative product specification, an approval to copy or adapt implementation code, or physical qualification. All original safety and deployment gates remain open.
 
 ## 1. Executive disposition and how to use this record
 
@@ -26,7 +26,7 @@ The bounded desk-research scope is complete (12/12 packages reviewed). Further w
 
 ## 2. Scope, confidentiality and provenance
 
-Agent 99 was assigned targeted comparative research of EmberCore and EmberBase. The existing THERMION README and draft requirements prohibit consulting or incorporating those inputs; the earlier agent interpreted the assignment as a narrow analyst-only exception. That written-policy discrepancy remains unresolved. Agent 99 has been exposed to private materials and cannot attest to unexposed implementer status. Retain this entire record in analyst quarantine. An independent reviewer must establish admissible requirements directly from official Panda Breath evidence, public hardware/protocol/SDK contracts or original independent tests. No private code, algorithms, schemas, pin mappings, numeric limits, credentials, test corpus or private file paths may be transferred. The public record deliberately does not contain a reproducible private-source receipt.
+Agent 99 was assigned targeted comparative research of EmberCore and EmberBase. The earlier README and draft requirements prohibited consultation, creating a historical written-policy discrepancy. On 2026-12-24 the owner clarified that the intended prohibition was verbatim code copying, not comparative research; the quarantine is removed and the current project policy supersedes the earlier restriction. Independently verified behavioral findings and technical concepts may inform original development. Direct implementation reuse/adaptation is excluded. Agent 99 has been exposed to private materials and cannot attest to unexposed implementer status. Verify proposed requirements against official Panda Breath evidence, public hardware/protocol/SDK contracts or original independent tests; maintain confidentiality and licensing. Do not publish private source code, credentials, raw private artifacts or private implementation details. The public record deliberately does not contain a reproducible private-source receipt.
 
 The two private reference trees had 478 and 1713 entries (including directories, untruncated); these are inventory sizes, not examined-file counts. Exact original snapshot identifiers are retained in [R001](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent99/R001-intake.md) and fixed-revision review in [R002](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent99/R002-pinned-evidence.md). Initial reads in R001 were not all pinned; subsequent selected reads were at fixed revisions. Coverage is bounded, not exhaustive.
 
@@ -47,7 +47,7 @@ Counts across rounds describe activities, not unique private files. Historical h
 
 ## 3. Consolidated finding register
 
-Every row is OPEN / analyst-quarantined. The M identifiers are editorial cluster labels, not new A99 findings or approved requirements. Original source references in the last two columns are retained so each individual nuance can be traced to its initial round. SAF and OPEN abbreviate the existing THM-SAF and THM-OPEN draft identifiers; original P0/P1 labels are analyst priorities, not newly imposed project gates.
+Every row is OPEN / RESEARCH AUTHORIZED; independent validation is required before product acceptance. The M identifiers are editorial cluster labels, not new A99 findings or approved requirements. Original source references in the last two columns are retained so each individual nuance can be traced to its initial round. SAF and OPEN abbreviate the existing THM-SAF and THM-OPEN draft identifiers; original P0/P1 labels are analyst priorities, not newly imposed project gates.
 
 | Packet | Subject | Historical IDs | Consolidated clusters | Existing AC cross-links |
 |---|---|---:|---:|---|
@@ -644,10 +644,10 @@ Use the first independently admitted, feature-equivalent reproducible candidate 
 - THM-OPEN-001–005 remain P0: board/GPIO/reset/brownout, heater/fan control and latency, sensor topology/calibration, independent cutoff and physical isolation, flash/boot/OTA recovery. No deployment or energization authorization.
 - THM-OPEN-006/007/008 remain open: actual timing/control-flow, button/LED identity, storage/network behavior and authentication. Printer interoperability remains unverified. The button/LED and logo issues remain in their existing lanes rather than being invented Agent 99 packages.
 - THM-OPEN-009: official SDK, C++23/Picolibc isolated evidence established; exact product link/runtime and measured resources remain unverified.
-- THM-OPEN-010: written baseline reconciliation, licensing and independent analyst/implementer admission remain open. This master is not an approval.
+- THM-OPEN-010: the owner has resolved the written research-policy discrepancy and removed the research quarantine. Licensing, independent implementation provenance and clean-room process review remain open. This master is not product acceptance.
 - THM-OPEN-011 remains the existing visual-asset issue. Refer to [official backlog](../open-issues.md) and [draft requirements](../../spec/requirements.md); all 14 SAF requirements remain draft.
 
-Existing agents retain ownership of primary firmware research (Agent 00), printer ecosystems (Agent 01) and independent SDK/Dragon-family study (Agent 02). No concurrent work overwritten. No further private-source review or duplicate CI without a specific authorized question and clarified admission boundary. Preserve all original evidence, including failed and blocked attempts.
+Existing agents retain ownership of primary firmware research (Agent 00), printer ecosystems (Agent 01) and independent SDK/Dragon-family study (Agent 02). No concurrent work overwritten. Further authorized comparative research should address a specific new evidence gap; avoid duplicate CI. Follow the clarified independent-implementation and confidentiality boundary. Preserve all original evidence, including failed and blocked attempts.
 
 ## 8. Source register and integrity checks
 
