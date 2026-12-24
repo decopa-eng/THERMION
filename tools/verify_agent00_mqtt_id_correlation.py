@@ -89,7 +89,7 @@ def main():
 
     # Registered second callback takes MQTT_EVENT_PUBLISHED (ID 5).
     assert c_li(0x4200cdd4, 15, 5)
-    assert branch_target(0x4200cdd6, 0, 8, 15) == 0x4200d036
+    assert branch_target(0x4200cdd6, 0, 9, 15) == 0x4200d036
     assert c_lw(0x4200d050, 13, 8, 32)     # esp_mqtt_event_t.msg_id at offset 32
     assert load(0x4200d060, 2, 15, 3, -1640) # same gp-relative pending-ID slot
     assert branch_target(0x4200d064, 1, 13, 15) == 0x4200d078 # nonmatch exits
