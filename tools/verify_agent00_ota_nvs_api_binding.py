@@ -104,7 +104,7 @@ def main():
     }
     for name,(site,target) in calls.items(): assert jal(site)==target,(name,hex(jal(site)))
     # nvs_open(namespace, mode, out_handle) wrapper supplies default partition "nvs".
-    assert c_mv(0x4204bdfa,13,12) and c_mv(0x4204bdfc,12,11) and c_mv(0x4204bdfe,11,10)
+    assert c_li(0x4200a220,11,1)  # NVS_READWRITE\n    assert c_mv(0x4204bdfa,13,12) and c_mv(0x4204bdfc,12,11) and c_mv(0x4204bdfe,11,10)
     assert lui(0x4204be00,10,0x3c0f4000) and addi(0x4204be04,10,10,48)
     assert jal(0x4204be08)==0x4204bd4e
     # NVSHandle vtable ABI: set_blob slot +12; commit slot +40.
@@ -165,7 +165,7 @@ def main():
     assert (order.index("get_typed_item")+2)*4==52
     assert "return mStoragePtr->writeItem(mNsIndex, nvs::ItemType::BLOB, key, blob, len);" in simple
     assert "esp_err_t NVSHandleSimple::commit()" in simple
-    print("PASS 11/11 firmware API call destinations and helper callsites")
+    print("PASS 12/12 firmware API call destinations, modes and helper callsites")
     print("PASS 5/5 namespace, partition and OTA key-address bindings")
     print("PASS 8/8 NVS open/set/commit/close/get vtable ABI checks")
     print("PASS exact OTA payload lengths: journal=2288 bytes; status sequence=8 bytes")
