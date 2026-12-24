@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  
-**Status:** R050 COMPLETE (ACTUAL HOST TCP BACKPRESSURE) / OPTIMIZATION EVIDENCE COVERAGE 8 OF 16 / LINK AND RUNTIME OPEN
+**Status:** R051 COMPLETE (ACTUAL HOST SOCKET READINESS AND COMPLETION) / OPTIMIZATION EVIDENCE COVERAGE 8 OF 16 / LINK AND RUNTIME OPEN
 
 ## 1. Mandate
 
@@ -337,3 +337,7 @@ Run registration confirmed: [run 51501534422](https://github.com/decopa-eng/THER
 ## 55. R050 — TCP partial writes and bounded service accounting
 
 - [English report](R050-tcp-backpressure.md), [actual host evidence](R050-evidence.json), [original fixture](R050-loopback.py). Pinned SDK lwIP guide and three prior project records screened. Actual Linux IPv4 loopback, 24 combinations x2 repeats, 48 sessions, 262144 B each, 12,582,912 accepted and received bytes with exact payload hashes. Requested Linux SO_SNDBUF 4096/16384/65536 B, readbacks 8192/32768/131072 B, offer caps 16384/65536 B, TCP_NODELAY off/on and send budgets 1/8. Total 1258 send calls, 538 positive (108 partial), 720 would-block, 34 partial sessions and 42 would-block sessions. Exact cursor, payload, EOF and conservation checks pass. 43,992,714 offered bytes include repeated attempts, not transmitted bytes. 1/8 budgets equal delivered payload and aggregate turns814 each, send calls530/728 and would-block264/456; not timing or CPU measurements. Maximum logical accepted-minus-read 253952 B, not actual heap. Readiness-wait path not exercised (zero select waits). No real RF, target lwIP, concurrent control, reconnect, actual CPU/RAM, product settings, OEM decoding, firmware or deployment. Fixed optimization evidence coverage 8/16 (50%) unchanged. Independent Clean-Room Firmware mandatory.
+
+## 56. R051 — Socket readiness, connection completion and orderly half-close
+
+- [English report](R051-socket-readiness.md), [actual host evidence](R051-evidence.json), [readiness fixture](R051-readiness.py), [connect fixture](R051-connect.py). Two pinned SDK public source references. Actual Linux loopback, four profiles x3 repeats, twelve 1 MiB sessions; 12 initial receive would-block and read timeouts, 12 send saturation would-block and writable timeouts, 1761 recovery select calls, 507 total send calls including 105 partial and 12 blocked, 12,582,912 received bytes with exact hashes, orderly forward EOF and reverse 276 bytes/EOF. Pre-drain admitted bytes not heap; no CPU timing. Separate 24 nonblocking connections: all EINPROGRESS then writable, 12 success and 12 ECONNREFUSED via SO_ERROR, second SO_ERROR zero in all. Host-only clearing/errno observation, not target proof. R050 readiness coverage gap closed locally. No reset, exceptional descriptor, TLS, concurrent teardown, real reconnect, RF or physical measurements. Fixed 8/16 (50%) optimization index unchanged. No production settings, new OEM decoding, firmware, deployment or P0 closure. Independent Clean-Room Firmware mandatory.
