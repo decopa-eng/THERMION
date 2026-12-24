@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "stage": 123,
+  "agent": "00",
+  "run_id": 51597394655,
+  "job_id": 159477418159,
+  "checker_commit": "0228e0265058d684996d4dd59e39ac14efcc8eed",
+  "conclusion": "success",
+  "checks": {
+    "ESP32_C3_ROM_fingerprints": "3/3",
+    "missing_key_read_error_CRC_cutpoints": "5/5",
+    "magic_version_CRC_range_slot_layout": "6/6",
+    "fixed_slot_and_sequence_structure": "3/3",
+    "slot_status_progress_active_state_counting": "8/8"
+  },
+  "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "idf_tag": "v5.3.3",
+  "idf_commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+  "scope": "Static binary/source correlation and host assertions only; no target, flash, or power-cut test."
+}

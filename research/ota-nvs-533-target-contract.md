@@ -40,3 +40,5 @@ The v5.3.3 source-contract checker is a host-only, pinned-source replay. It does
 **Stage 119 CI closure:** [run 51586624038](https://github.com/decopa-eng/THERMION/actions/runs/51586624038), job 159441514552, exact checker commit 804abfc64e409bff04f2e131b94058d0c0683653, SUCCESS: 16/16 ESP-IDF v5.3.3 NVS source-contract groups. [Receipt](agent00-stage119-ci-result.json). Public release tag is version-matched baseline; the vendor dirty local tree is not proven identical.
 
 Stage 120 PageManager power-recovery source audit passed 24/24 in run 51587085855. Stage 121 conditionally models a 2,288-byte NVS BLOB as 74 entries and 12–13 partition-abstraction write calls in an empty single-page scenario; exact binary API/length binding remains unresolved. See ota-nvs-2288-entry-budget.md.
+
+**Stage 123 SoC alignment:** two firmware call targets match ESP32-C3 ROM maps: memset 0x40000354 and crc32_le 0x40000628. This strongly identifies the target as ESP32-C3. The v5.3.3 public C3 ROM linker maps are pinned in [Stage 123](ota-journal-schema-integrity.md); the dirty SDK equivalence caveat remains.

@@ -187,3 +187,5 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 
 - [Stage 122 — OTA NVS API ABI binding](ota-nvs-api-abi-binding.md): strong binary/source correlation for NVS open/set_blob/get_blob/erase_key/commit/close, exact 2,288-byte and 8-byte BLOB lengths, separate application and NVS internal lock scopes.
 - [Stage 122 CI receipt](agent00-stage122-ci-result.json): 12/12 call/mode/helper, 5/5 address, 8/8 ABI, 25/25 helper xrefs; static-only.
+- [Stage 123 — OTA journal schema and CRC integrity](ota-journal-schema-integrity.md): ESP32-C3 ROM fingerprint, 4×568-byte journal slots, magic/version/CRC32-LE validation, missing-key vs corruption handling, status/progress admission.
+- [Stage 123 CI receipt](agent00-stage123-ci-result.json): 3/3 ROM, 5/5 cut-points, 6/6 layout/integrity, 3/3 structure, 8/8 slot rules; static-only.
