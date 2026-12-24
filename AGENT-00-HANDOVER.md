@@ -46,3 +46,6 @@ Confirmed routing-associated state values 1/2 feed deferred ntc_bit persistence 
 
 ## Stage 25 — Ajan 00
 04.x ntc_bit read-back at 0x4200a56c resolved. Generic NVS wrappers compared against strict OTA reader; selected old error paths bypass close, 04.x closes after get/set/commit error where open succeeded. Dirty write lacks immediate result check; mode record +6 normalization observed on selected restore/write. See research/nvs-restore-error.md and JSON. All-mode restart, failure retry, runtime durability and physical P0 remain OPEN. Status-only chat.
+
+## Stage 26 — Ajan 00
+All six primary images: initial TWDT config 5000 ms, idle CPU0 mask 1, panic false. 04.x direct-call screening and startup/GPIO initialization ordering refined; two output-only records decoded against SDK. No continuous thermal interlock, complete watchdog coverage, reset/ROM/brownout physical safety or runtime proof. See research/startup-watchdog.md and JSON. Status-only chat; P0 open.

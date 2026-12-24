@@ -63,3 +63,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 25 — NVS restore and restart boundary](nvs-restore-error.md), [evidence](nvs-restore-error-evidence.json): 04.x ntc_bit restore, cross-family error cleanup, deferred-write result and strict OTA read distinction, selected mode normalization.
 - [AJAN 01 — Snapmaker stage 07](agent01/snapmaker-07.md), [evidence](agent01/snapmaker-07-evidence.json), [tests](agent01/snapmaker-07-tests.json).
 - [AJAN 01 — Snapmaker stage 08](agent01/snapmaker-08.md), [evidence](agent01/snapmaker-08-evidence.json), [tests](agent01/snapmaker-08-tests.json).
+- [Stage 26 — Startup watchdog and output initialization](startup-watchdog.md), [evidence](startup-watchdog-evidence.json): six-image initial TWDT configuration, reference scope, startup calls and checked GPIO init ordering.

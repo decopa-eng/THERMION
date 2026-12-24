@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Pinned six official BIN rereads; DROM assertion cross references and bounded RV32IMC operand/branch decode; public SDK struct and startup source comparison; direct-call screening, no runtime.",
+  "watchdog": [
+    {
+      "version": "1.0.1",
+      "blob": "1aa0d3695f1dad183c419ae0d4caf741839779de",
+      "zero_start": "0x420cfc5c",
+      "panic_zero": "0x420cfc60",
+      "timeout_literal": "0x420cfc64",
+      "timeout_store": "0x420cfc68",
+      "idle_mask_store": "0x420cfc6c",
+      "init_call": "0x420cfc70",
+      "init_target": "0x42021802",
+      "assert_ref": "0x420cfcdc",
+      "idle_assert_ref": "0x42021784",
+      "timeout_diagnostic_ref": "0x42021a4c",
+      "app_main_call": "0x420cfc9e",
+      "app_main_target": "0x42008566",
+      "timeout_ms": 5000,
+      "idle_core_mask": 1,
+      "trigger_panic": false,
+      "config_sp_offset": 4
+    },
+    {
+      "version": "1.0.2",
+      "blob": "fec40a7036563b4271f36333750a12d5d87a779e",
+      "zero_start": "0x420cfb96",
+      "panic_zero": "0x420cfb9a",
+      "timeout_literal": "0x420cfb9e",
+      "timeout_store": "0x420cfba2",
+      "idle_mask_store": "0x420cfba6",
+      "init_call": "0x420cfbaa",
+      "init_target": "0x4202173c",
+      "assert_ref": "0x420cfc16",
+      "idle_assert_ref": "0x420216be",
+      "timeout_diagnostic_ref": "0x42021986",
+      "app_main_call": "0x420cfbd8",
+      "app_main_target": "0x42008566",
+      "timeout_ms": 5000,
+      "idle_core_mask": 1,
+      "trigger_panic": false,
+      "config_sp_offset": 4
+    },
+    {
+      "version": "1.0.3",
+      "blob": "7ecca878477126bdd4df0bdb240928211c3ef189",
+      "zero_start": "0x420d6266",
+      "panic_zero": "0x420d626a",
+      "timeout_literal": "0x420d626e",
+      "timeout_store": "0x420d6272",
+      "idle_mask_store": "0x420d6276",
+      "init_call": "0x420d627a",
+      "init_target": "0x42024866",
+      "assert_ref": "0x420d62e6",
+      "idle_assert_ref": "0x420247e8",
+      "timeout_diagnostic_ref": "0x42024ab0",
+      "app_main_call": "0x420d62a8",
+      "app_main_target": "0x42008566",
+      "timeout_ms": 5000,
+      "idle_core_mask": 1,
+      "trigger_panic": false,
+      "config_sp_offset": 4
+    },
+    {
+      "version": "1.0.4",
+      "blob": "1e4afa90264f64227feebbdbf78a55e99cbde610",
+      "zero_start": "0x420d7eca",
+      "panic_zero": "0x420d7ece",
+      "timeout_literal": "0x420d7ed2",
+      "timeout_store": "0x420d7ed6",
+      "idle_mask_store": "0x420d7eda",
+      "init_call": "0x420d7ede",
+      "init_target": "0x420264be",
+      "assert_ref": "0x420d7f4a",
+      "idle_assert_ref": "0x42026440",
+      "timeout_diagnostic_ref": "0x42026708",
+      "app_main_call": "0x420d7f0c",
+      "app_main_target": "0x42008566",
+      "timeout_ms": 5000,
+      "idle_core_mask": 1,
+      "trigger_panic": false,
+      "config_sp_offset": 4
+    },
+    {
+      "version": "1.0.5",
+      "blob": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+      "zero_start": "0x420d7bb2",
+      "panic_zero": "0x420d7bb6",
+      "timeout_literal": "0x420d7bba",
+      "timeout_store": "0x420d7bbe",
+      "idle_mask_store": "0x420d7bc2",
+      "init_call": "0x420d7bc6",
+      "init_target": "0x420261a6",
+      "assert_ref": "0x420d7c32",
+      "idle_assert_ref": "0x42026128",
+      "timeout_diagnostic_ref": "0x420263f0",
+      "app_main_call": "0x420d7bf4",
+      "app_main_target": "0x42008566",
+      "timeout_ms": 5000,
+      "idle_core_mask": 1,
+      "trigger_panic": false,
+      "config_sp_offset": 4
+    },
+    {
+      "version": "04.00.00.02",
+      "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+      "zero_start": null,
+      "panic_zero": "0x420e5f04",
+      "timeout_literal": "0x420e5efa",
+      "timeout_store": "0x420e5efe",
+      "idle_mask_store": "0x420e5f06",
+      "init_call": "0x420e5f08",
+      "init_target": "0x4204a720",
+      "assert_ref": "0x420e5f1a",
+      "idle_assert_ref": "0x4204a6dc",
+      "timeout_diagnostic_ref": "0x4204a860",
+      "app_main_call": "0x420e5f32",
+      "app_main_target": "0x420075f8",
+      "timeout_ms": 5000,
+      "idle_core_mask": 1,
+      "trigger_panic": false,
+      "config_sp_offset": 4
+    }
+  ],
+  "sdk": {
+    "refs": [
+      "v5.1.4",
+      "v5.3.3"
+    ],
+    "header": "components/esp_system/include/esp_task_wdt.h",
+    "startup": "components/freertos/app_startup.c",
+    "gpio_header": "components/esp_driver_gpio/include/driver/gpio.h",
+    "gpio_types": "components/hal/include/hal/gpio_types.h"
+  },
+  "direct_screen_04": {
+    "init_target": "0x4204a720",
+    "init_sites": [
+      "0x420e5f08"
+    ],
+    "add_candidate": "0x4204a64c",
+    "add_sites": [
+      "0x4204a6ce"
+    ],
+    "scope": "Linear IROM/IRAM JAL/C.J/C.JAL and adjacent AUIPC/JALR; indirect/computed targets and other task/user APIs not excluded."
+  },
+  "startup_04": {
+    "entry": "0x420075f8",
+    "nvs_init_restore_call": "0x42007624",
+    "nvs_result_branch": "0x4200762a",
+    "network_candidate_call": "0x4200765e",
+    "early_return_branch": "0x42007662",
+    "tasks": [
+      {
+        "name": "button_task",
+        "call": "0x42007706",
+        "entry": "0x4200b662",
+        "stack": 2048,
+        "priority": 9
+      },
+      {
+        "name": "temp_task",
+        "call": "0x42007788",
+        "entry": "0x420085a8",
+        "stack": 3072,
+        "priority": 9
+      },
+      {
+        "name": "app_task",
+        "call": "0x420077ac",
+        "entry": "0x42008f6e",
+        "stack": 3072,
+        "priority": 9
+      },
+      {
+        "name": "ota_manager",
+        "call": "0x420077d8",
+        "entry": "0x4201206c",
+        "stack": 4096,
+        "priority": 3
+      }
+    ],
+    "app_task": {
+      "event_create": "0x42008f8e",
+      "event_handle_store": "0x42008f92",
+      "event_create_failure_branch": "0x42008f96",
+      "gpio_init_call": "0x42008fba",
+      "gpio_init_failure_branch": "0x42008fbe",
+      "failure_tail": "0x42008fb6",
+      "init_success_flag": "0x42008fca",
+      "control_bridge_call": "0x4200918a"
+    },
+    "gpio": {
+      "entry": "0x420151dc",
+      "table": "0x3c100db8",
+      "records": [
+        {
+          "address": "0x3c100db8",
+          "pin": 3,
+          "words": [
+            8,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "config_call": "0x420151fc",
+          "config_result_branch": "0x42015200",
+          "set_level_call": "0x42015228",
+          "set_level_argument": 0,
+          "set_result_branch": "0x4201522c"
+        },
+        {
+          "address": "0x3c100dd0",
+          "pin": 18,
+          "words": [
+            262144,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "config_call": "0x4201521e",
+          "config_result_branch": "0x42015222",
+          "set_level_call": "0x42015232",
+          "set_level_argument": 0,
+          "set_result_branch": "0x42015236"
+        }
+      ],
+      "mirror_clears": [
+        "0x4201523c",
+        "0x42015244"
+      ],
+      "irq_config_call": "0x4201525e",
+      "irq_install_call": "0x42015266",
+      "irq_registration_call": "0x42015282",
+      "return_boolean": "0x42015288"
+    }
+  },
+  "limitations": [
+    "Initial TWDT configuration is not proof of all runtime watchdog settings or task/user registration.",
+    "Panic false is not proof that no other watchdog/reset path exists.",
+    "Task creation call order is not task execution order, and selected software output initialization is not reset/ROM/partial-power physical behavior.",
+    "No full CFG, bench test, actual load-off, brownout or power-loss recovery proof. All physical P0 gates open."
+  ]
+}
