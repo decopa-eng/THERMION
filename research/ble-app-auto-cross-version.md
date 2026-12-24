@@ -32,3 +32,5 @@ Use explicit session lifecycle, bounded buffers and input validation; independen
 
 
 **Stage 21 correction:** [THM-NET-013](mqtt-event-projection.md) re-decoded both temperature operand paths. The first threshold at 0x420090bc uses target x13, not actual x28. Historical prior revision remains in Git history.
+
+**Stage 90 follow-up:** [BLE parser admission](ble-parser-admission.md) resolves the selected repeated state checks, public parser wrapper/type contracts and rejected-object cleanup. No actual authorization or full-input validation proof.

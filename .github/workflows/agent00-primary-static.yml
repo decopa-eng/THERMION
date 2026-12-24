@@ -39,6 +39,8 @@ on:
       - 'tools/verify_agent00_gpio_mirror.py'
       - 'tools/verify_agent00_restart_output.py'
       - 'tools/verify_agent00_mqtt_tls.py'
+      - 'tools/verify_agent00_ble_parser.py'
+      - 'research/ble-parser-admission-evidence.json'
       - 'research/mqtt-tls-verification-evidence.json'
       - 'research/restart-output-admission-evidence.json'
       - 'research/gpio-request-mirror-evidence.json'
@@ -142,3 +144,4 @@ jobs:
           python3 tools/verify_agent00_gpio_mirror.py "$root"
           python3 tools/verify_agent00_restart_output.py "$root"
           python3 tools/verify_agent00_mqtt_tls.py "$root"
+          python3 tools/verify_agent00_ble_parser.py "$root"

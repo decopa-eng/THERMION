@@ -146,3 +146,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 87 — GPIO request mirror provenance](gpio-request-mirror.md), [evidence](gpio-request-mirror-evidence.json): six-image post-call reload and 04.x logical idle mirror origins.
 - [Stage 88 — Restart and output admission](restart-output-admission.md), [evidence](restart-output-admission-evidence.json): restart coordination getter, selected status outcomes and additional GPIO intent.
 - [Stage 89 — MQTT TLS verification](mqtt-tls-verification.md), [evidence](mqtt-tls-verification-evidence.json): selected verification fields, public SDK callback contract and independent acceptance boundary.
+- [Stage 90 — BLE parser admission](ble-parser-admission.md), [evidence](ble-parser-admission-evidence.json): selected repeated operation-state checks, typed lookup and rejection ownership.

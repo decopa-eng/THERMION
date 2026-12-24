@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "stage": 90,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Selected primary static local operand and mixed-width direct edge checks; pinned SDK cJSON structure correlation. No credential extraction or network interaction.",
+  "sdk": {
+    "idf": "v5.3.3",
+    "cjson_commit": "acc76239bee01d8e9c858ae2cab296704e52d916",
+    "cjson_blob": "61483d903c6e77c2e66446532947bad555433de3",
+    "regions": [
+      "cJSON.c:253-276",
+      "cJSON.c:1184-1187",
+      "cJSON.c:1935-1938",
+      "cJSON.c:2969-2997"
+    ]
+  },
+  "admission": {
+    "entry": "0x42009580",
+    "first_call": "0x420095b4",
+    "first_branch": "0x420095b8",
+    "second_call": "0x42009688",
+    "second_branch": "0x4200968e",
+    "gate": "0x4200a110",
+    "gate_reads": [
+      "0x4200a118",
+      "0x4200a128"
+    ],
+    "gate_fences": [
+      "0x4200a110",
+      "0x4200a11c",
+      "0x4200a120",
+      "0x4200a12c"
+    ],
+    "return_default": "0x4200a132",
+    "return": "0x4200a13e",
+    "exit": "0x42009644",
+    "second_reject_delete": "0x42009692",
+    "second_reject_exit": "0x42009696",
+    "direct_callers": [
+      "0x420095b4",
+      "0x42009688"
+    ]
+  },
+  "parse": {
+    "call": "0x42009624",
+    "entry": "0x42046fc0",
+    "opts_args": [
+      "0x42046fc0",
+      "0x42046fc2"
+    ],
+    "opts_tail": "0x42046fc4",
+    "opts_target": "0x42046f88",
+    "length_increment": "0x42046fa0",
+    "length_tail": "0x42046fb2",
+    "length_target": "0x42046e82",
+    "object_call": "0x4200962a",
+    "object_branch": "0x4200962e",
+    "object_target": "0x42047238",
+    "object_null": "0x42047238",
+    "object_type_load": "0x4204723a",
+    "object_type_sub": "0x4204723e",
+    "object_bool": "0x42047242",
+    "object_null_result": "0x42047248"
+  },
+  "lookup": {
+    "call": "0x42009680",
+    "entry": "0x420094f6",
+    "null_branch": "0x42009686",
+    "get_call": "0x420094fc",
+    "get_target": "0x42046fd6",
+    "case_literal": "0x42046fd6",
+    "get_tail": "0x42046fd8",
+    "get_inner": "0x42046310",
+    "string_call": "0x42009502",
+    "string_target": "0x42047226",
+    "string_branch": "0x42009506",
+    "value_read": "0x42009508",
+    "no_value": "0x42009512",
+    "string_null": "0x42047226",
+    "string_type_load": "0x42047228",
+    "string_type_sub": "0x4204722c",
+    "string_bool": "0x4204722e",
+    "string_null_result": "0x42047234"
+  },
+  "cleanup": {
+    "delete_target": "0x420469e4",
+    "invalid_object_delete": "0x42009632",
+    "invalid_reply_call": "0x42009640",
+    "reply_target": "0x42009526",
+    "delete_type_load": "0x42046a02",
+    "delete_reference_mask": "0x42046a08",
+    "delete_string_constant_mask": "0x42046a1a"
+  },
+  "limits": [
+    "Selected input bounds previously verified in Stage 19; not a complete application schema or all command handlers.",
+    "Two local state checks are not authentication, an atomic admission lease, or complete exclusion of concurrent state changes.",
+    "Public parser wrapper options do not establish whole-message consumption or actual malformed-input acceptance.",
+    "Only selected rejection cleanup observed; no actual leak, authorization bypass, command execution or runtime behavior demonstrated.",
+    "No credential values, authentication reconstruction, physical tests or P0 closure."
+  ]
+}
