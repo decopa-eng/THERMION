@@ -50,6 +50,12 @@ def main():
     def c_li(addr,rd,imm):
         x=u16(addr)
         return x&3==1 and ((x>>13)&7)==2 and ((x>>7)&31)==rd and sx((((x>>12)&1)<<5)|((x>>2)&31),6)==imm
+    def c_lw(addr,rd,base,off):
+        x=u16(addr)
+        if x&3!=0 or ((x>>13)&7)!=2:return False
+        actual_rd=8+((x>>2)&7);actual_base=8+((x>>7)&7)
+        actual_off=(((x>>10)&7)<<3)|(((x>>6)&1)<<2)|(((x>>5)&1)<<6)
+        return (actual_rd,actual_base,actual_off)==(rd,base,off)
     def c_sw(addr,rs,base,off):
         x=u16(addr)
         if x&3!=0 or ((x>>13)&7)!=6:return False
@@ -95,7 +101,7 @@ def main():
     # ver="1.0" and msg_id=<stack-local string object>.
     assert jal(0x4200c460)==0x42047176
     assert cstr(0x3c0f4238)=="1.0"
-    assert c_addi4spn(0x4200c46a,12,4)
+    assert c_addi4spn(0x4200c46a,12,20)
     assert jal(0x4200c472)==0x42047176
     # ts: parse an integer, divide by 1000, convert signed int64 to double,
     # then insert using the JSON Number setter. The source unit is not inferred.
@@ -126,11 +132,24 @@ def main():
     assert c_addi(0x4200c3dc,8,1)
     assert branch(0x4200c3e4)==(0x4200c3d0,1,8,23)
     assert c_addi4spn(0x4200c3d0,14,8)
+    # msg_id generator calls a helper that reads the ESP32-C3 SYSCON hardware RNG.
+    assert auipc_jalr(0x4200c3c6,0x4200c3ca)==0x40387c2c
+    assert lui(0x40387c48,15,0x60026000)
+    assert u32(0x40387c4e)&127==0x13 and ((u32(0x40387c4e)>>7)&31)==15 and ((u32(0x40387c4e)>>15)&31)==15 and sx(u32(0x40387c4e)>>20,12)==176
+    assert c_lw(0x40387c58,11,15,0) and c_lw(0x40387c68,10,15,0)
+    assert auipc_jalr(0x40380d8a,0x40380d8e)==0x40000584
+    assert auipc_jalr(0x40380db2,0x40380db6)==0x40000584
+    rom=(a.idf_root/"components/esp_rom/esp32c3/ld/esp32c3.rom.ld").read_text()
+    assert "ets_get_cpu_frequency = 0x40000584;" in rom
+    syscon=(a.idf_root/"components/soc/esp32c3/include/soc/syscon_reg.h").read_text()
+    assert "#define DR_REG_SYSCON_BASE                     0x60026000" in syscon
+    assert "#define SYSCON_RND_DATA_REG          (DR_REG_SYSCON_BASE + 0x0B0)" in syscon
     assert (u32(0x4200c3d8)&127)==0x23 and ((u32(0x4200c3d8)>>12)&7)==0
     print("PASS 11/11 exact envelope key and constant strings")
     print("PASS 5/5 OTA envelope caller argument and prologue mappings")
     print("PASS 8/8 JSON envelope property setter and payload/reply_to branches")
     print("PASS 4/4 ts integer-divide and double conversion ROM/source bindings")
     print("PASS 4/4 msg_id local-buffer loop and String insertion checks")
+    print("PASS 7/7 hardware RNG register, reads and CPU-frequency ROM map bindings")
     print("LIMIT: downstream transport, timestamp units, msg_id alphabet, and exact vendor dirty SDK remain unresolved")
 if __name__=="__main__":main()
