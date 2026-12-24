@@ -97,7 +97,7 @@ def main():
     assert (u16(0x42011e96)&0xe003)==0xa001  # compressed unconditional jump
     # Four 568-byte fixed slots, state/status field at byte offset 564.
     assert c_lui(0x42011b94,15,1) and addi(0x42011b96,15,15,-1824)
-    assert (u32(0x42011b9a)&127)==0x33 and ((u32(0x42011b9a)>>7)&31)==23
+    assert (u32(0x42011b9a)&127)==0x33 and ((u32(0x42011b9a)>>7)&31)==21
     assert c_lui(0x42011b94,15,1)
     w=u32(0x42011baa);assert (w&127)==3 and ((w>>7)&31)==26 and ((w>>15)&31)==8 and sx(w>>20,12)==564
     assert addi(0x42011bd0,8,8,568)
