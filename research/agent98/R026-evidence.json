@@ -1,0 +1,783 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R026",
+  "baseline": "14941e7763716db1e73d858deeebd32c235eb0ef",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "source": {
+    "path": "R026-notification-model.js",
+    "blob": "652f375ec841ea0189e06152c7ddf48e60873459",
+    "commit": "6500ada69356ca7dd56a2163350cf488bfe7c0c3"
+  },
+  "priorProjectSources": [
+    {
+      "path": "research/thermal-fault-routing.md",
+      "blob": "62cad0c1df47658bd523a1a5ad14a1a5fe416dbe"
+    },
+    {
+      "path": "research/task-notification-resource.md",
+      "blob": "da9421a6eef8903cb175fa0ce7bf9fb42ca056f2"
+    },
+    {
+      "path": "research/agent02/resource-r018.md",
+      "blob": "cd58cb6ff8e383e2688c59ec4fb5e46f3e5e4a3e"
+    },
+    {
+      "path": "research/agent98/R004-resource-measurement.md",
+      "blob": "c6a3155f9206b51f8ff6fdb4f8a18bfbb31383ad"
+    }
+  ],
+  "sources": [
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/task.h",
+      "blob": "a52179fccd3abb2515e13a7e5e153239a7d1a181",
+      "lines": "116–119,1955–1969,2239–2244"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/queue.h",
+      "blob": "2b131bc2f9b4578e1b219fbf101aaa09789aa5fe",
+      "lines": "267–270,344,417–420,568–575,891,954"
+    },
+    {
+      "path": "components/esp_event/include/esp_event.h",
+      "blob": "2d0f5ff4be9204934da0b80a3fbd4efc05f96b88",
+      "lines": "93,358,386"
+    }
+  ],
+  "execution": "Original JavaScript traffic and acknowledgement functions executed in tool isolate. Acknowledgement aggregate rows independently recalculated by counting generation differences; traffic totals transcribed from actual output and checked for conservation.",
+  "traffic": {
+    "shared_drop_new": {
+      "histories": 6561,
+      "faultHistories": 6305,
+      "faultLossHistories": 4720,
+      "faultPendingHistories": 3204,
+      "faultGenerated": 17496,
+      "faultDelivered": 6516,
+      "faultDropped": 7776,
+      "faultPending": 3204,
+      "normalDropped": 7776,
+      "firstFaultLoss": {
+        "arrivals": [
+          "normal",
+          "normal",
+          "fault",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "generated": [
+          {
+            "id": 0,
+            "k": "normal"
+          },
+          {
+            "id": 1,
+            "k": "normal"
+          },
+          {
+            "id": 2,
+            "k": "fault"
+          }
+        ],
+        "delivered": [
+          {
+            "id": 0,
+            "k": "normal"
+          },
+          {
+            "id": 1,
+            "k": "normal"
+          }
+        ],
+        "dropped": [
+          {
+            "id": 2,
+            "k": "fault"
+          }
+        ],
+        "pending": []
+      }
+    },
+    "shared_overwrite_oldest": {
+      "histories": 6561,
+      "faultHistories": 6305,
+      "faultLossHistories": 4720,
+      "faultPendingHistories": 3204,
+      "faultGenerated": 17496,
+      "faultDelivered": 6516,
+      "faultDropped": 7776,
+      "faultPending": 3204,
+      "normalDropped": 7776,
+      "firstFaultLoss": {
+        "arrivals": [
+          "fault",
+          "normal",
+          "normal",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "generated": [
+          {
+            "id": 0,
+            "k": "fault"
+          },
+          {
+            "id": 1,
+            "k": "normal"
+          },
+          {
+            "id": 2,
+            "k": "normal"
+          }
+        ],
+        "delivered": [
+          {
+            "id": 1,
+            "k": "normal"
+          },
+          {
+            "id": 2,
+            "k": "normal"
+          }
+        ],
+        "dropped": [
+          {
+            "id": 0,
+            "k": "fault"
+          }
+        ],
+        "pending": []
+      }
+    },
+    "reserved_fault_priority": {
+      "histories": 6561,
+      "faultHistories": 6305,
+      "faultLossHistories": 1953,
+      "faultPendingHistories": 3729,
+      "faultGenerated": 17496,
+      "faultDelivered": 11058,
+      "faultDropped": 2709,
+      "faultPending": 3729,
+      "normalDropped": 13582,
+      "firstFaultLoss": {
+        "arrivals": [
+          "fault",
+          "fault",
+          "fault",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "generated": [
+          {
+            "id": 0,
+            "k": "fault"
+          },
+          {
+            "id": 1,
+            "k": "fault"
+          },
+          {
+            "id": 2,
+            "k": "fault"
+          }
+        ],
+        "delivered": [
+          {
+            "id": 0,
+            "k": "fault"
+          },
+          {
+            "id": 1,
+            "k": "fault"
+          }
+        ],
+        "dropped": [
+          {
+            "id": 2,
+            "k": "fault"
+          }
+        ],
+        "pending": []
+      }
+    }
+  },
+  "acknowledgement": {
+    "rows": [
+      {
+        "n": 1,
+        "modulus": 0,
+        "policy": "unconditional",
+        "total": 3,
+        "clearedNewer": 0,
+        "clearedSame": 1,
+        "noClear": 2
+      },
+      {
+        "n": 1,
+        "modulus": 0,
+        "policy": "token_equal",
+        "total": 3,
+        "clearedNewer": 0,
+        "clearedSame": 1,
+        "noClear": 2
+      },
+      {
+        "n": 1,
+        "modulus": 0,
+        "policy": "identity_equal",
+        "total": 3,
+        "clearedNewer": 0,
+        "clearedSame": 1,
+        "noClear": 2
+      },
+      {
+        "n": 1,
+        "modulus": 2,
+        "policy": "unconditional",
+        "total": 3,
+        "clearedNewer": 0,
+        "clearedSame": 1,
+        "noClear": 2
+      },
+      {
+        "n": 1,
+        "modulus": 2,
+        "policy": "token_equal",
+        "total": 3,
+        "clearedNewer": 0,
+        "clearedSame": 1,
+        "noClear": 2
+      },
+      {
+        "n": 1,
+        "modulus": 2,
+        "policy": "identity_equal",
+        "total": 3,
+        "clearedNewer": 0,
+        "clearedSame": 1,
+        "noClear": 2
+      },
+      {
+        "n": 1,
+        "modulus": 4,
+        "policy": "unconditional",
+        "total": 3,
+        "clearedNewer": 0,
+        "clearedSame": 1,
+        "noClear": 2
+      },
+      {
+        "n": 1,
+        "modulus": 4,
+        "policy": "token_equal",
+        "total": 3,
+        "clearedNewer": 0,
+        "clearedSame": 1,
+        "noClear": 2
+      },
+      {
+        "n": 1,
+        "modulus": 4,
+        "policy": "identity_equal",
+        "total": 3,
+        "clearedNewer": 0,
+        "clearedSame": 1,
+        "noClear": 2
+      },
+      {
+        "n": 1,
+        "modulus": 8,
+        "policy": "unconditional",
+        "total": 3,
+        "clearedNewer": 0,
+        "clearedSame": 1,
+        "noClear": 2
+      },
+      {
+        "n": 1,
+        "modulus": 8,
+        "policy": "token_equal",
+        "total": 3,
+        "clearedNewer": 0,
+        "clearedSame": 1,
+        "noClear": 2
+      },
+      {
+        "n": 1,
+        "modulus": 8,
+        "policy": "identity_equal",
+        "total": 3,
+        "clearedNewer": 0,
+        "clearedSame": 1,
+        "noClear": 2
+      },
+      {
+        "n": 2,
+        "modulus": 0,
+        "policy": "unconditional",
+        "total": 6,
+        "clearedNewer": 1,
+        "clearedSame": 2,
+        "noClear": 3
+      },
+      {
+        "n": 2,
+        "modulus": 0,
+        "policy": "token_equal",
+        "total": 6,
+        "clearedNewer": 0,
+        "clearedSame": 2,
+        "noClear": 4
+      },
+      {
+        "n": 2,
+        "modulus": 0,
+        "policy": "identity_equal",
+        "total": 6,
+        "clearedNewer": 0,
+        "clearedSame": 2,
+        "noClear": 4
+      },
+      {
+        "n": 2,
+        "modulus": 2,
+        "policy": "unconditional",
+        "total": 6,
+        "clearedNewer": 1,
+        "clearedSame": 2,
+        "noClear": 3
+      },
+      {
+        "n": 2,
+        "modulus": 2,
+        "policy": "token_equal",
+        "total": 6,
+        "clearedNewer": 0,
+        "clearedSame": 2,
+        "noClear": 4
+      },
+      {
+        "n": 2,
+        "modulus": 2,
+        "policy": "identity_equal",
+        "total": 6,
+        "clearedNewer": 0,
+        "clearedSame": 2,
+        "noClear": 4
+      },
+      {
+        "n": 2,
+        "modulus": 4,
+        "policy": "unconditional",
+        "total": 6,
+        "clearedNewer": 1,
+        "clearedSame": 2,
+        "noClear": 3
+      },
+      {
+        "n": 2,
+        "modulus": 4,
+        "policy": "token_equal",
+        "total": 6,
+        "clearedNewer": 0,
+        "clearedSame": 2,
+        "noClear": 4
+      },
+      {
+        "n": 2,
+        "modulus": 4,
+        "policy": "identity_equal",
+        "total": 6,
+        "clearedNewer": 0,
+        "clearedSame": 2,
+        "noClear": 4
+      },
+      {
+        "n": 2,
+        "modulus": 8,
+        "policy": "unconditional",
+        "total": 6,
+        "clearedNewer": 1,
+        "clearedSame": 2,
+        "noClear": 3
+      },
+      {
+        "n": 2,
+        "modulus": 8,
+        "policy": "token_equal",
+        "total": 6,
+        "clearedNewer": 0,
+        "clearedSame": 2,
+        "noClear": 4
+      },
+      {
+        "n": 2,
+        "modulus": 8,
+        "policy": "identity_equal",
+        "total": 6,
+        "clearedNewer": 0,
+        "clearedSame": 2,
+        "noClear": 4
+      },
+      {
+        "n": 3,
+        "modulus": 0,
+        "policy": "unconditional",
+        "total": 10,
+        "clearedNewer": 3,
+        "clearedSame": 3,
+        "noClear": 4
+      },
+      {
+        "n": 3,
+        "modulus": 0,
+        "policy": "token_equal",
+        "total": 10,
+        "clearedNewer": 0,
+        "clearedSame": 3,
+        "noClear": 7
+      },
+      {
+        "n": 3,
+        "modulus": 0,
+        "policy": "identity_equal",
+        "total": 10,
+        "clearedNewer": 0,
+        "clearedSame": 3,
+        "noClear": 7
+      },
+      {
+        "n": 3,
+        "modulus": 2,
+        "policy": "unconditional",
+        "total": 10,
+        "clearedNewer": 3,
+        "clearedSame": 3,
+        "noClear": 4
+      },
+      {
+        "n": 3,
+        "modulus": 2,
+        "policy": "token_equal",
+        "total": 10,
+        "clearedNewer": 1,
+        "clearedSame": 3,
+        "noClear": 6
+      },
+      {
+        "n": 3,
+        "modulus": 2,
+        "policy": "identity_equal",
+        "total": 10,
+        "clearedNewer": 0,
+        "clearedSame": 3,
+        "noClear": 7
+      },
+      {
+        "n": 3,
+        "modulus": 4,
+        "policy": "unconditional",
+        "total": 10,
+        "clearedNewer": 3,
+        "clearedSame": 3,
+        "noClear": 4
+      },
+      {
+        "n": 3,
+        "modulus": 4,
+        "policy": "token_equal",
+        "total": 10,
+        "clearedNewer": 0,
+        "clearedSame": 3,
+        "noClear": 7
+      },
+      {
+        "n": 3,
+        "modulus": 4,
+        "policy": "identity_equal",
+        "total": 10,
+        "clearedNewer": 0,
+        "clearedSame": 3,
+        "noClear": 7
+      },
+      {
+        "n": 3,
+        "modulus": 8,
+        "policy": "unconditional",
+        "total": 10,
+        "clearedNewer": 3,
+        "clearedSame": 3,
+        "noClear": 4
+      },
+      {
+        "n": 3,
+        "modulus": 8,
+        "policy": "token_equal",
+        "total": 10,
+        "clearedNewer": 0,
+        "clearedSame": 3,
+        "noClear": 7
+      },
+      {
+        "n": 3,
+        "modulus": 8,
+        "policy": "identity_equal",
+        "total": 10,
+        "clearedNewer": 0,
+        "clearedSame": 3,
+        "noClear": 7
+      },
+      {
+        "n": 4,
+        "modulus": 0,
+        "policy": "unconditional",
+        "total": 15,
+        "clearedNewer": 6,
+        "clearedSame": 4,
+        "noClear": 5
+      },
+      {
+        "n": 4,
+        "modulus": 0,
+        "policy": "token_equal",
+        "total": 15,
+        "clearedNewer": 0,
+        "clearedSame": 4,
+        "noClear": 11
+      },
+      {
+        "n": 4,
+        "modulus": 0,
+        "policy": "identity_equal",
+        "total": 15,
+        "clearedNewer": 0,
+        "clearedSame": 4,
+        "noClear": 11
+      },
+      {
+        "n": 4,
+        "modulus": 2,
+        "policy": "unconditional",
+        "total": 15,
+        "clearedNewer": 6,
+        "clearedSame": 4,
+        "noClear": 5
+      },
+      {
+        "n": 4,
+        "modulus": 2,
+        "policy": "token_equal",
+        "total": 15,
+        "clearedNewer": 2,
+        "clearedSame": 4,
+        "noClear": 9
+      },
+      {
+        "n": 4,
+        "modulus": 2,
+        "policy": "identity_equal",
+        "total": 15,
+        "clearedNewer": 0,
+        "clearedSame": 4,
+        "noClear": 11
+      },
+      {
+        "n": 4,
+        "modulus": 4,
+        "policy": "unconditional",
+        "total": 15,
+        "clearedNewer": 6,
+        "clearedSame": 4,
+        "noClear": 5
+      },
+      {
+        "n": 4,
+        "modulus": 4,
+        "policy": "token_equal",
+        "total": 15,
+        "clearedNewer": 0,
+        "clearedSame": 4,
+        "noClear": 11
+      },
+      {
+        "n": 4,
+        "modulus": 4,
+        "policy": "identity_equal",
+        "total": 15,
+        "clearedNewer": 0,
+        "clearedSame": 4,
+        "noClear": 11
+      },
+      {
+        "n": 4,
+        "modulus": 8,
+        "policy": "unconditional",
+        "total": 15,
+        "clearedNewer": 6,
+        "clearedSame": 4,
+        "noClear": 5
+      },
+      {
+        "n": 4,
+        "modulus": 8,
+        "policy": "token_equal",
+        "total": 15,
+        "clearedNewer": 0,
+        "clearedSame": 4,
+        "noClear": 11
+      },
+      {
+        "n": 4,
+        "modulus": 8,
+        "policy": "identity_equal",
+        "total": 15,
+        "clearedNewer": 0,
+        "clearedSame": 4,
+        "noClear": 11
+      },
+      {
+        "n": 5,
+        "modulus": 0,
+        "policy": "unconditional",
+        "total": 21,
+        "clearedNewer": 10,
+        "clearedSame": 5,
+        "noClear": 6
+      },
+      {
+        "n": 5,
+        "modulus": 0,
+        "policy": "token_equal",
+        "total": 21,
+        "clearedNewer": 0,
+        "clearedSame": 5,
+        "noClear": 16
+      },
+      {
+        "n": 5,
+        "modulus": 0,
+        "policy": "identity_equal",
+        "total": 21,
+        "clearedNewer": 0,
+        "clearedSame": 5,
+        "noClear": 16
+      },
+      {
+        "n": 5,
+        "modulus": 2,
+        "policy": "unconditional",
+        "total": 21,
+        "clearedNewer": 10,
+        "clearedSame": 5,
+        "noClear": 6
+      },
+      {
+        "n": 5,
+        "modulus": 2,
+        "policy": "token_equal",
+        "total": 21,
+        "clearedNewer": 4,
+        "clearedSame": 5,
+        "noClear": 12
+      },
+      {
+        "n": 5,
+        "modulus": 2,
+        "policy": "identity_equal",
+        "total": 21,
+        "clearedNewer": 0,
+        "clearedSame": 5,
+        "noClear": 16
+      },
+      {
+        "n": 5,
+        "modulus": 4,
+        "policy": "unconditional",
+        "total": 21,
+        "clearedNewer": 10,
+        "clearedSame": 5,
+        "noClear": 6
+      },
+      {
+        "n": 5,
+        "modulus": 4,
+        "policy": "token_equal",
+        "total": 21,
+        "clearedNewer": 1,
+        "clearedSame": 5,
+        "noClear": 15
+      },
+      {
+        "n": 5,
+        "modulus": 4,
+        "policy": "identity_equal",
+        "total": 21,
+        "clearedNewer": 0,
+        "clearedSame": 5,
+        "noClear": 16
+      },
+      {
+        "n": 5,
+        "modulus": 8,
+        "policy": "unconditional",
+        "total": 21,
+        "clearedNewer": 10,
+        "clearedSame": 5,
+        "noClear": 6
+      },
+      {
+        "n": 5,
+        "modulus": 8,
+        "policy": "token_equal",
+        "total": 21,
+        "clearedNewer": 0,
+        "clearedSame": 5,
+        "noClear": 16
+      },
+      {
+        "n": 5,
+        "modulus": 8,
+        "policy": "identity_equal",
+        "total": 21,
+        "clearedNewer": 0,
+        "clearedSame": 5,
+        "noClear": 16
+      }
+    ],
+    "total": 660,
+    "resetWitness": {
+      "observed": {
+        "epoch": 0,
+        "generation": 1
+      },
+      "pending": {
+        "epoch": 1,
+        "generation": 1
+      },
+      "tokenOnlyClears": true,
+      "epochAndIdentityClears": false
+    }
+  },
+  "counts": {
+    "trafficEvaluations": 19683,
+    "trafficConservationChecks": 78732,
+    "ackEvaluations": 660,
+    "total": 20343,
+    "resetWitnesses": 1
+  },
+  "limits": [
+    "Bounded artificial arrivals, capacity and service; no actual event loop, allocator, queue implementation or runtime",
+    "Priority policy is illustrative, not selected; normal event loss increases",
+    "An acknowledged notification is not a cleared physical fault, safety latch, authorization or re-arm",
+    "Identity comparison assumes unique identity and indivisible compare/clear; actual synchronization and lifecycle not established",
+    "No OEM decoding, physical tests, target build or P0 closure"
+  ]
+}
