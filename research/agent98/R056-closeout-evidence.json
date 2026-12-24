@@ -1,0 +1,861 @@
+{
+  "schema": 1,
+  "stage": "R056",
+  "date": "2026-12-24",
+  "baseline": "943003a4247fcebed7c4761e05b0902af04fb661",
+  "scope": "Bounded desk-research consolidation and evidence admission audit; not exhaustive research or product acceptance",
+  "manifest": {
+    "stages": [
+      {
+        "stage": "R038",
+        "files": [
+          {
+            "path": "research/agent98/R038-config.py",
+            "blob": "88c44eba2c8821e4c58c88ce50bfe2b7139635a0",
+            "bytes": 3342,
+            "kind": "reproducer"
+          },
+          {
+            "path": "research/agent98/R038-envelope-evidence.json",
+            "blob": "9ee57c22e389a019bb36b2eee32f8b65d31301e0",
+            "bytes": 18027,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R038-resource-envelope.js",
+            "blob": "1053cf62401683af9761672642bf6c37478c9304",
+            "bytes": 1693,
+            "kind": "reproducer"
+          },
+          {
+            "path": "research/agent98/R038-sdk-config-evidence.json",
+            "blob": "4264360d6a8a3b452a90ac3d270d306d71900273",
+            "bytes": 14126,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R038-wifi-resource-baseline.md",
+            "blob": "42b231726efd034e9053e02eb26c1a8b00c8195f",
+            "bytes": 14020,
+            "kind": "report"
+          }
+        ]
+      },
+      {
+        "stage": "R039",
+        "files": [
+          {
+            "path": "research/agent98/R039-archive.py",
+            "blob": "3290d4cdc662f3ed0343f689fdbc94557cd23a83",
+            "bytes": 2581,
+            "kind": "reproducer"
+          },
+          {
+            "path": "research/agent98/R039-evidence.json",
+            "blob": "45bfce0ed95ad1ccf3abced13efade2c5ee70816",
+            "bytes": 23824,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R039-wifi-archive-placement.md",
+            "blob": "24b04b4bd74d4b92db4357a1b0cab7f0ee2ff6b5",
+            "bytes": 11747,
+            "kind": "report"
+          }
+        ]
+      },
+      {
+        "stage": "R040",
+        "files": [
+          {
+            "path": "research/agent98/R040-dependencies.py",
+            "blob": "1ffbe456233dac157f0a3e696e3a98bb0467c6c5",
+            "bytes": 2992,
+            "kind": "reproducer"
+          },
+          {
+            "path": "research/agent98/R040-evidence.json",
+            "blob": "f34ee1f6324a1b9134e0138b01fcbaf277a2dec6",
+            "bytes": 12752,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R040-host-evidence.json",
+            "blob": "04ba137984517c9a1f692c7e336f445f4d775653",
+            "bytes": 2500,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R040-host-repro.sh",
+            "blob": "4475eddd3b38330bf14956b9fcb7ed61faa72744",
+            "bytes": 1249,
+            "kind": "reproducer"
+          },
+          {
+            "path": "research/agent98/R040-wifi-dependency-inventory.md",
+            "blob": "d59412a721fca0f1cd6457610065e0fbc8e9db45",
+            "bytes": 7334,
+            "kind": "report"
+          }
+        ]
+      },
+      {
+        "stage": "R041",
+        "files": [
+          {
+            "path": "research/agent98/R041-bounded-payload-storage.md",
+            "blob": "1068a32d06cebd7ee73f6f357fc5220063230359",
+            "bytes": 6327,
+            "kind": "report"
+          },
+          {
+            "path": "research/agent98/R041-evidence.json",
+            "blob": "de32b273e525f55308b03dc32d891eea80a4815e",
+            "bytes": 9342,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R041-fifo.hpp",
+            "blob": "0315c6f310a5ef1b32e8f76d95c24f4b3a5c325e",
+            "bytes": 1398,
+            "kind": "reproducer"
+          },
+          {
+            "path": "research/agent98/R041-host.cpp",
+            "blob": "da2b99560bc54b13532495af4e93bcfafdf70642",
+            "bytes": 1818,
+            "kind": "reproducer"
+          },
+          {
+            "path": "research/agent98/R041-target.cpp",
+            "blob": "c799bbf762d2d733d8175f5e8d91f9284d0b6ad9",
+            "bytes": 443,
+            "kind": "reproducer"
+          }
+        ]
+      },
+      {
+        "stage": "R042",
+        "files": [
+          {
+            "path": "research/agent98/R042-fifo-stack-codegen.md",
+            "blob": "4b81a09f80605fe4ea29fe6b7d9870fd5fd4f966",
+            "bytes": 6342,
+            "kind": "report"
+          },
+          {
+            "path": "research/agent98/R042-generic-stack-evidence.json",
+            "blob": "72c0e4e728de7591e299d6fac25920007c46731d",
+            "bytes": 7339,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R042-sdk-stack-evidence.json",
+            "blob": "ce01af86ede7b4c9d61a3fc1ee9ad0c4ed74c23c",
+            "bytes": 90751,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R042-sdk-stack.py",
+            "blob": "9c414283fb11dc1fc3d4542523da2f76718dc0a5",
+            "bytes": 2658,
+            "kind": "reproducer"
+          }
+        ]
+      },
+      {
+        "stage": "R043",
+        "files": [
+          {
+            "path": "research/agent98/R043-evidence.json",
+            "blob": "e6b9cd7eb8f0a45bd194d4f4002ef033e0693b3d",
+            "bytes": 14666,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R043-memcpy-provider.md",
+            "blob": "806f2d7cee886e3b33ad77bd83f2e451565f3973",
+            "bytes": 7678,
+            "kind": "report"
+          },
+          {
+            "path": "research/agent98/R043-provider.py",
+            "blob": "5b34bfec042ab92ea230bbbca8077a63294043ae",
+            "bytes": 3619,
+            "kind": "reproducer"
+          }
+        ]
+      },
+      {
+        "stage": "R044",
+        "files": [
+          {
+            "path": "research/agent98/R044-evidence.json",
+            "blob": "af260c9249d325519d3a8807de9f7a24224338eb",
+            "bytes": 61842,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R044-group.py",
+            "blob": "c64c720cda5f2f5932a9ad9b501cf3901b4a81f8",
+            "bytes": 4094,
+            "kind": "reproducer"
+          },
+          {
+            "path": "research/agent98/R044-memory-group-inventory.md",
+            "blob": "2f83f70897d26f8d2f84145c70de618ef688aeb5",
+            "bytes": 9401,
+            "kind": "report"
+          }
+        ]
+      },
+      {
+        "stage": "R045",
+        "files": [
+          {
+            "path": "research/agent98/R045-evidence.json",
+            "blob": "b1658a1f0a3b763ecbd1a37479ece73b25308ea3",
+            "bytes": 5185,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R045-pm-lock-model.js",
+            "blob": "0f8c755a408c722ecb311790faef2d2dd9d14af4",
+            "bytes": 2504,
+            "kind": "reproducer"
+          },
+          {
+            "path": "research/agent98/R045-pm-lock-residency.md",
+            "blob": "c3735cd81fa734780a03efdc5967b0d9f7f19d42",
+            "bytes": 8574,
+            "kind": "report"
+          }
+        ]
+      },
+      {
+        "stage": "R046",
+        "files": [
+          {
+            "path": "research/agent98/R046-evidence.json",
+            "blob": "6284dfd0fd9faa29359541d8960591381dba6eb9",
+            "bytes": 6191,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R046-scan-model.js",
+            "blob": "ac51b6de594bf704269f202f6ce8b7de0207e70c",
+            "bytes": 1806,
+            "kind": "reproducer"
+          },
+          {
+            "path": "research/agent98/R046-wifi-scan-ownership.md",
+            "blob": "3825036f434b80a9a1a9e858a78bc197b7483fee",
+            "bytes": 5440,
+            "kind": "report"
+          }
+        ]
+      },
+      {
+        "stage": "R047",
+        "files": [
+          {
+            "path": "research/agent98/R047-evidence.json",
+            "blob": "9aede85368acf73659e565f9b539647104f2ba2b",
+            "bytes": 6661,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R047-runtime-accounting.js",
+            "blob": "466a2f079b696c4e1f5f10449883fc96e5583282",
+            "bytes": 2790,
+            "kind": "reproducer"
+          },
+          {
+            "path": "research/agent98/R047-runtime-measurement.md",
+            "blob": "33cfadb0fa0ad3f2395f42dba5f289ba11b01823",
+            "bytes": 8735,
+            "kind": "report"
+          }
+        ]
+      },
+      {
+        "stage": "R048",
+        "files": [
+          {
+            "path": "research/agent98/R048-evidence.json",
+            "blob": "7cffad9e0a6786979f1a96b20049b9cc98ebbe23",
+            "bytes": 185348,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R048-runtime-stats-cost.md",
+            "blob": "9da34f1f62160f1c5fdfe5dcecb5d98812fc3a3d",
+            "bytes": 8113,
+            "kind": "report"
+          },
+          {
+            "path": "research/agent98/R048-runtime-stats.py",
+            "blob": "afb33ace6863e8e1e4ce97cdae0d871104f188e3",
+            "bytes": 4959,
+            "kind": "reproducer"
+          }
+        ]
+      },
+      {
+        "stage": "R049",
+        "files": [
+          {
+            "path": "research/agent98/R049-counter-format.cpp",
+            "blob": "10a02f2cc02d24d2862844eb91f6b55b59358a4a",
+            "bytes": 2184,
+            "kind": "reproducer"
+          },
+          {
+            "path": "research/agent98/R049-counter-formatting.md",
+            "blob": "f8966f1b1bbe24293596937c5ace5e374653e61f",
+            "bytes": 5471,
+            "kind": "report"
+          },
+          {
+            "path": "research/agent98/R049-evidence.json",
+            "blob": "b6c7ac323833639b0bd9b3ce89ab7adf360345e1",
+            "bytes": 7084,
+            "kind": "evidence"
+          }
+        ]
+      },
+      {
+        "stage": "R050",
+        "files": [
+          {
+            "path": "research/agent98/R050-evidence.json",
+            "blob": "d54f1e0a2dd4c1f6bccc577ab7fc0b7dccca8f93",
+            "bytes": 17267,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R050-loopback.py",
+            "blob": "0a88b0ef0b308a387ae5b839debdb53845b7892f",
+            "bytes": 3795,
+            "kind": "reproducer"
+          },
+          {
+            "path": "research/agent98/R050-tcp-backpressure.md",
+            "blob": "06e07c24d0f958c53b5b645ab5f0069c606a1d29",
+            "bytes": 6020,
+            "kind": "report"
+          }
+        ]
+      },
+      {
+        "stage": "R051",
+        "files": [
+          {
+            "path": "research/agent98/R051-connect.py",
+            "blob": "c9842f61c72e806df919792e8ca8da460db3a487",
+            "bytes": 1268,
+            "kind": "reproducer"
+          },
+          {
+            "path": "research/agent98/R051-evidence.json",
+            "blob": "1d65a78399a42833657cb56773f980c6ccaca9a9",
+            "bytes": 14768,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R051-readiness.py",
+            "blob": "84d28208924fdfce7c99b7b8ace6dc9bb1c53774",
+            "bytes": 3735,
+            "kind": "reproducer"
+          },
+          {
+            "path": "research/agent98/R051-socket-readiness.md",
+            "blob": "4138e203e300a1f9b7db1f7838843c5e9405edba",
+            "bytes": 5618,
+            "kind": "report"
+          }
+        ]
+      },
+      {
+        "stage": "R052",
+        "files": [
+          {
+            "path": "research/agent98/R052-evidence.json",
+            "blob": "6eb1e595b04997769d7d92cbd4d6113a18a0765d",
+            "bytes": 20756,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R052-tcp-wait-cost.md",
+            "blob": "b5f9681d64c4adaa12d9cd2556e96426b5f956eb",
+            "bytes": 6317,
+            "kind": "report"
+          },
+          {
+            "path": "research/agent98/R052-wait-cost.py",
+            "blob": "e33208050c8372866276e304e3091ab1f3643bd6",
+            "bytes": 3289,
+            "kind": "reproducer"
+          }
+        ]
+      },
+      {
+        "stage": "R053",
+        "files": [
+          {
+            "path": "research/agent98/R053-descriptor-cost.c",
+            "blob": "2a0d556b41c97aff95b7ece3d1390ad4a18506f6",
+            "bytes": 1987,
+            "kind": "reproducer"
+          },
+          {
+            "path": "research/agent98/R053-descriptor-readiness-cost.md",
+            "blob": "671729a42e634cb02229f3768fd4ab1184627033",
+            "bytes": 8378,
+            "kind": "report"
+          },
+          {
+            "path": "research/agent98/R053-evidence.json",
+            "blob": "dcffb9442c4bcbbd4d0317084395ade39ac1b259",
+            "bytes": 24694,
+            "kind": "evidence"
+          }
+        ]
+      },
+      {
+        "stage": "R054",
+        "files": [
+          {
+            "path": "research/agent98/R054-descriptor-abi.py",
+            "blob": "11988c103767a318d9c975d34fc048a8a67dec1f",
+            "bytes": 4243,
+            "kind": "reproducer"
+          },
+          {
+            "path": "research/agent98/R054-evidence.json",
+            "blob": "0eb0dca72f82abbcd4af09197601598df3bf7013",
+            "bytes": 143642,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R054-vfs-source-audit.md",
+            "blob": "f6fc17fc1f415188e9b85dd1b99376d306d843fe",
+            "bytes": 8175,
+            "kind": "report"
+          }
+        ]
+      },
+      {
+        "stage": "R055",
+        "files": [
+          {
+            "path": "research/agent98/R055-ownership-evidence.json",
+            "blob": "8d959bba7b854fe72530293daaaf7175b776d1c4",
+            "bytes": 1918,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R055-ownership-model.js",
+            "blob": "92d0fe5109237ce6dc950d6dce42195f0cf5b761",
+            "bytes": 1944,
+            "kind": "reproducer"
+          },
+          {
+            "path": "research/agent98/R055-sdk-evidence.json",
+            "blob": "f029885a277cc935bef1d8d44240e5e9732eb26e",
+            "bytes": 98887,
+            "kind": "evidence"
+          },
+          {
+            "path": "research/agent98/R055-vfs-dispatch-ownership.md",
+            "blob": "97e9dad7da951c0fe232151ce259fecb964c4467",
+            "bytes": 5721,
+            "kind": "report"
+          },
+          {
+            "path": "research/agent98/R055-vfs-dispatch.py",
+            "blob": "a8a25df1ac19fd26d4d17bb9966b01f636c6c501",
+            "bytes": 4310,
+            "kind": "reproducer"
+          }
+        ]
+      }
+    ],
+    "workflows": [
+      {
+        "path": ".github/workflows/agent98-r038-wifi-config.yml",
+        "blob": "7492ef11e8c6117004f8e778dc7e4dd1236a885a",
+        "bytes": 1471
+      },
+      {
+        "path": ".github/workflows/agent98-r039-wifi-archive.yml",
+        "blob": "8792485b3e115993e8dad594b69572932e7c2ccb",
+        "bytes": 1512
+      },
+      {
+        "path": ".github/workflows/agent98-r040-wifi-dependencies.yml",
+        "blob": "e2fce6db2009e894720390e88c95883a295ddfef",
+        "bytes": 1530
+      },
+      {
+        "path": ".github/workflows/agent98-r042-fifo-stack.yml",
+        "blob": "8c319187ec6ad96f846cce22bac9baa480b9c272",
+        "bytes": 2852
+      },
+      {
+        "path": ".github/workflows/agent98-r043-memcpy-provider.yml",
+        "blob": "2a5dbcf2f3c1113e4a1f8605956394746fb179d6",
+        "bytes": 1508
+      },
+      {
+        "path": ".github/workflows/agent98-r044-memory-group.yml",
+        "blob": "4ea82f92ed81c148080b32e54a186d2fb30772df",
+        "bytes": 1496
+      },
+      {
+        "path": ".github/workflows/agent98-r048-runtime-stats.yml",
+        "blob": "13e63220fbce4fd12a591a1156c53c91d273db85",
+        "bytes": 1518
+      },
+      {
+        "path": ".github/workflows/agent98-r054-descriptor-abi.yml",
+        "blob": "193142b3237a9d1650cf97f2925c4c4af6c75f7e",
+        "bytes": 1505
+      },
+      {
+        "path": ".github/workflows/agent98-r055-vfs-dispatch.yml",
+        "blob": "a2d45f46a2a17300e12ae8b9add6105dbf319a03",
+        "bytes": 1509
+      }
+    ],
+    "reportCount": 18,
+    "evidenceCount": 22,
+    "reproducerCount": 24,
+    "stageFileCount": 64,
+    "workflowCount": 9,
+    "treeTruncated": false
+  },
+  "ciJobStatusRechecks": [
+    {
+      "stage": "R038",
+      "run": 51539539757,
+      "job": 159284850983,
+      "headRecordedInPriorReceipt": "caef2d537d01bc07419be23c4f9ccefcfe8e9043",
+      "workflowBlob": "7492ef11e8c6117004f8e778dc7e4dd1236a885a",
+      "harnessBlob": "88c44eba2c8821e4c58c88ce50bfe2b7139635a0",
+      "liveJobStatus": "completed",
+      "liveJobConclusion": "success",
+      "liveJobHeadReturned": null
+    },
+    {
+      "stage": "R039",
+      "run": 51543359912,
+      "job": 159297424548,
+      "headRecordedInPriorReceipt": "4106dad68391a902a328d9b2d24e8842320c96cf",
+      "workflowBlob": "8792485b3e115993e8dad594b69572932e7c2ccb",
+      "harnessBlob": "3290d4cdc662f3ed0343f689fdbc94557cd23a83",
+      "liveJobStatus": "completed",
+      "liveJobConclusion": "success",
+      "liveJobHeadReturned": null
+    },
+    {
+      "stage": "R040",
+      "run": 51544855701,
+      "job": 159302370972,
+      "headRecordedInPriorReceipt": "42bc9ad3b1d46ed7c07ed495c2dcfe09ac7a50ce",
+      "workflowBlob": "e2fce6db2009e894720390e88c95883a295ddfef",
+      "harnessBlob": "1ffbe456233dac157f0a3e696e3a98bb0467c6c5",
+      "liveJobStatus": "completed",
+      "liveJobConclusion": "success",
+      "liveJobHeadReturned": null
+    },
+    {
+      "stage": "R042",
+      "run": 51547023734,
+      "job": 159309578496,
+      "headRecordedInPriorReceipt": "3a879d501d5f3c2e97cf25071ad97655c60486de",
+      "workflowBlob": "8c319187ec6ad96f846cce22bac9baa480b9c272",
+      "harnessBlob": "9c414283fb11dc1fc3d4542523da2f76718dc0a5",
+      "liveJobStatus": "completed",
+      "liveJobConclusion": "success",
+      "liveJobHeadReturned": null
+    },
+    {
+      "stage": "R043",
+      "run": 51551667030,
+      "job": 159324974912,
+      "headRecordedInPriorReceipt": "eebfbd6fbd0d135e2ca9d4586111171c114119e8",
+      "workflowBlob": "2a5dbcf2f3c1113e4a1f8605956394746fb179d6",
+      "harnessBlob": "5b34bfec042ab92ea230bbbca8077a63294043ae",
+      "liveJobStatus": "completed",
+      "liveJobConclusion": "success",
+      "liveJobHeadReturned": null
+    },
+    {
+      "stage": "R044",
+      "run": 51552840722,
+      "job": 159328829998,
+      "headRecordedInPriorReceipt": "6b33f3055a782fde009fe2c4ef6bee6172e48556",
+      "workflowBlob": "4ea82f92ed81c148080b32e54a186d2fb30772df",
+      "harnessBlob": "c64c720cda5f2f5932a9ad9b501cf3901b4a81f8",
+      "liveJobStatus": "completed",
+      "liveJobConclusion": "success",
+      "liveJobHeadReturned": null
+    },
+    {
+      "stage": "R048",
+      "run": 51556572805,
+      "job": 159341134609,
+      "headRecordedInPriorReceipt": "a84bbd416a06b42975abfece2fa73de532ef2b58",
+      "workflowBlob": "13e63220fbce4fd12a591a1156c53c91d273db85",
+      "harnessBlob": "afb33ace6863e8e1e4ce97cdae0d871104f188e3",
+      "liveJobStatus": "completed",
+      "liveJobConclusion": "success",
+      "liveJobHeadReturned": null
+    },
+    {
+      "stage": "R054",
+      "run": 51565463207,
+      "job": 159370867638,
+      "headRecordedInPriorReceipt": "16bbf35ae52da990269b19f73e890905845191ac",
+      "workflowBlob": "193142b3237a9d1650cf97f2925c4c4af6c75f7e",
+      "harnessBlob": "11988c103767a318d9c975d34fc048a8a67dec1f",
+      "liveJobStatus": "completed",
+      "liveJobConclusion": "success",
+      "liveJobHeadReturned": null
+    },
+    {
+      "stage": "R055",
+      "run": 51568548710,
+      "job": 159381242453,
+      "headRecordedInPriorReceipt": "833c38678a8c6f0b5142e57ec60bad24cdfdaa5e",
+      "workflowBlob": "a2d45f46a2a17300e12ae8b9add6105dbf319a03",
+      "harnessBlob": "a8a25df1ac19fd26d4d17bb9966b01f636c6c501",
+      "liveJobStatus": "completed",
+      "liveJobConclusion": "success",
+      "liveJobHeadReturned": null
+    }
+  ],
+  "aggregateReconciliation": {
+    "executedThisTurn": true,
+    "checks": [
+      {
+        "stage": "R041",
+        "checks": [
+          {
+            "name": "historyCount",
+            "pass": true
+          },
+          {
+            "name": "rows",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "stage": "R045",
+        "checks": [
+          {
+            "name": "partition",
+            "pass": true
+          },
+          {
+            "name": "booleanPartition",
+            "pass": true
+          },
+          {
+            "name": "overlap",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "stage": "R046",
+        "checks": [
+          {
+            "name": "profiles",
+            "pass": true
+          },
+          {
+            "name": "checks",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "stage": "R047",
+        "checks": [
+          {
+            "name": "window",
+            "pass": true
+          },
+          {
+            "name": "partition",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "stage": "R049",
+        "checks": [
+          {
+            "name": "calls",
+            "pass": true
+          },
+          {
+            "name": "bytes",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "stage": "R050",
+        "checks": [
+          {
+            "name": "rows",
+            "pass": true
+          },
+          {
+            "name": "total",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "stage": "R051",
+        "checks": [
+          {
+            "name": "rows",
+            "pass": true
+          },
+          {
+            "name": "connections",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "stage": "R052",
+        "checks": [
+          {
+            "name": "rows",
+            "pass": true
+          },
+          {
+            "name": "totals",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "stage": "R053",
+        "checks": [
+          {
+            "name": "count",
+            "pass": true
+          },
+          {
+            "name": "rank",
+            "pass": true
+          }
+        ]
+      }
+    ],
+    "groups": 9,
+    "assertionGroups": 19,
+    "limits": "Recomputed selected aggregates from nine stored receipts; not replay of underlying experiments."
+  },
+  "progress": {
+    "denominator": 16,
+    "completed": 8,
+    "percent": 50,
+    "deskCheckpointsCompleted": 8,
+    "deskCheckpointsTotal": 8,
+    "open": [
+      {
+        "id": "FW-03",
+        "objective": "Matched complete product link and map",
+        "requiredReceipt": "Independent implementation and reviewed reproducible baseline; exact feature/flag manifests, linker map, ELF/BIN SHA256 and partition/boot context; change one dimension, attribute retained section and provider deltas.",
+        "status": "OPEN",
+        "qualifiedReceipt": null
+      },
+      {
+        "id": "FW-04",
+        "objective": "Feature-equivalent image acceptance and reproducibility",
+        "requiredReceipt": "Repeat admitted builds; compare semantic/functional tests, image identity and signed/OTA fit as applicable; no regression or unexplained dependency/placement change.",
+        "status": "OPEN",
+        "qualifiedReceipt": null
+      },
+      {
+        "id": "RAM-03",
+        "objective": "Matched capability heap, largest block and stack high water",
+        "requiredReceipt": "Authorized instrumented target; capture capability-specific total/free/min/largest block and per-task stack bytes; synchronized workload/phase identity, instrumented/off comparison.",
+        "status": "OPEN",
+        "qualifiedReceipt": null
+      },
+      {
+        "id": "RAM-04",
+        "objective": "Peak residency and allocation failure acceptance",
+        "requiredReceipt": "Startup, idle, traffic burst, reconnect, storage/update and faults; track simultaneous peak and exact failure/cleanup outcomes including R054-FIND-001 where reachable; preserve control deadlines.",
+        "status": "OPEN",
+        "qualifiedReceipt": null
+      },
+      {
+        "id": "CPU-03",
+        "objective": "Matched target cycles, utilization and latency",
+        "requiredReceipt": "Validated timebase/width, task identity, PM residency and measurement overhead; measured cycles and wall times, counts and distributions under paired equivalent workloads.",
+        "status": "OPEN",
+        "qualifiedReceipt": null
+      },
+      {
+        "id": "CPU-04",
+        "objective": "Deadline, jitter and regression acceptance",
+        "requiredReceipt": "Approved control deadlines and independent safety requirements; stress and adverse load, report misses, tails and fault response; no unapproved threshold or clock changes.",
+        "status": "OPEN",
+        "qualifiedReceipt": null
+      },
+      {
+        "id": "WIFI-03",
+        "objective": "Matched RF, throughput, loss, RTT and reconnect",
+        "requiredReceipt": "Authorized target and controlled AP/channel/RSSI, security and offered workload; payload/ack distinction, useful throughput, reconnect latency, delivery/loss, CPU/RAM cost.",
+        "status": "OPEN",
+        "qualifiedReceipt": null
+      },
+      {
+        "id": "WIFI-04",
+        "objective": "Adverse network and local-control isolation",
+        "requiredReceipt": "Loss, interruption, recovery, stale commands and pressure; generation/ownership correctness, bounded resources and independent local safety/control continuity.",
+        "status": "OPEN",
+        "qualifiedReceipt": null
+      }
+    ]
+  },
+  "governance": {
+    "requirementsBlob": "d61d4888be0675be96f0f6cd45b8d0635c8597b9",
+    "openIssuesBlob": "930b8a34398fa278dad442b1351d976de7852d0a",
+    "readmeBlob": "61486db735606907a13895bdfdf6919fad53c26e",
+    "progressBlob": "97f16f2ed0f184f6d4c1ea17c1b6395c8605c1fb",
+    "rootPaths": [
+      ".github",
+      ".gitignore",
+      "AGENT-00-HANDOVER.md",
+      "README.md",
+      "research",
+      "spec",
+      "tools"
+    ],
+    "productBaseline": "README states research only; no product main/components/firmware build tree at pinned root; no independently admitted product build or physical authorization established."
+  },
+  "openFinding": {
+    "id": "R054-FIND-001",
+    "status": "STATIC_SOURCE_AND_ABSTRACT_OWNERSHIP_WITNESS_ONLY",
+    "next": "Actual controlled allocator failure injection and descriptor/semaphore ownership checks if the admitted target uses this path.",
+    "noProductionPatch": true
+  },
+  "limits": [
+    "Tree manifest verifies presence and Git blob identities, not independent replay or full content review of all 73 files. Nine live job completion statuses rechecked, not full historical logs; connector job response omitted head SHA. Recorded head remains prior receipt provenance.",
+    "A first attempt to inspect all 22 JSON receipts in one call exceeded the tool-call limit; the audit was narrowed to the nine SDK receipts and nine selected aggregate receipts in separate successful batches. Remaining receipts are indexed, not newly parsed in this turn.",
+    "No new benchmark, target execution, final link, physical resource measurement or OEM decoding. Desk closure is a bounded analyst scheduling decision to avoid further redundant experiments; the original fixed 16-checkpoint denominator remains unchanged.",
+    "No production optimization setting chosen, no verified savings, no hardware operation, deployment or P0 closure."
+  ]
+}
