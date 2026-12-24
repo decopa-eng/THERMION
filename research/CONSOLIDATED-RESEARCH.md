@@ -1,6 +1,6 @@
 # THERMION — Unified Research and Evidence Catalogue
 
-**Document:** THM-RESEARCH-MASTER · **Revision:** 04 · **Date:** 2026-12-24  
+**Document:** THM-RESEARCH-MASTER · **Revision:** 05 · **Date:** 2026-12-24  
 **Scope:** Agents 00, 01, 02, 98 and 99 · **Language:** Technical English  
 **Pinned source snapshot:** [`d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc`](https://github.com/decopa-eng/THERMION/tree/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc)  
 **Status:** TARGETED_DESK_RESEARCH_COMPLETE / INDEPENDENT_CLEAN_ROOM_MANDATORY / IMPLEMENTATION_AND_ACCEPTANCE_OPEN
@@ -17,7 +17,7 @@
 | 99 | [Research Master, R001–R015 — historical snapshot](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md) | `fc429c29d2a052449d54cd63c2b1944ace2c9dcc` | 12 work packages, 58 editorial clusters, 121 historical identifiers; research authorized, product acceptance OPEN |
 | 98 | [Agent 98 Unified Research Findings](AGENT98-CONSOLIDATED-RESEARCH.md) | `5095161139e45d58aca4e2410621774665b5dda6` | 51 indexed ESP32-C3 / ESP-IDF v6.1.1 research stages across toolchain/ROM, Wi-Fi/TCP/IP/TLS, runtime/peripherals, flash/NVS/security/OTA; source-contract research only, product measurements OPEN |
 
-**Navigation:** [B. Shared findings](#shared-findings) · [C. Printer and auxiliary evidence](#provider-evidence) · [D. Quantitative evidence and tests](#quantitative-evidence) · [E. Open gates and corrections](#open-gates) · [F. Agent 99 comparative findings](#agent99-comparative-findings) · [G. Agent 98 ESP32-C3 / ESP-IDF research](#agent98-research) · [J. Agent 00 OTA/MQTT/NVS reverse engineering](#agent00-ota-mqtt-nvs) · [H. Unified archive](#unified-archive) · [I. Editorial integrity](#editorial-integrity).
+**Navigation:** [B. Shared findings](#shared-findings) · [C. Printer and auxiliary evidence](#provider-evidence) · [D. Quantitative evidence and tests](#quantitative-evidence) · [E. Open gates and corrections](#open-gates) · [F. Agent 99 comparative findings](#agent99-comparative-findings) · [G. Agent 98 ESP32-C3 / ESP-IDF research](#agent98-research) · [H. Unified archive](#unified-archive) · [I. Agent 00 OTA/MQTT/NVS reverse engineering](#agent00-ota-mqtt-nvs) · [J. Editorial integrity](#editorial-integrity).
 
 ### Evidence and deduplication policy
 
@@ -1246,136 +1246,6 @@ Diagnostic builds and production timing builds must be reported separately. Stat
 This master was assembled from the canonical research index summaries, not from an exhaustive byte-for-byte import of all 51 report bodies. It preserves every indexed Agent 98 finding summary and links the full original report for detailed evidence. The original reports and JSON evidence are the authority for exact source excerpts, values and uncertainty. This consolidation is not a new test run, product audit, build result, physical validation, safety acceptance or declaration that research is complete.
 
 
-## J. Agent 00 — primary Panda Breath OTA, MQTT and NVS reverse engineering
-
-### J.1 Scope and immutable source identity
-
-This section integrates the Agent 00 post-catalogue OTA/MQTT/NVS investigation, Stages 134–141, into the unified reading point. It supplements, but does not replace, the [Agent 00 primary catalogue](agent00-primary-catalogue.md), original stage reports, structured evidence, verifier scripts or CI receipts. The earlier THM-* identifier corpus and its archival accounting remain governed by that catalogue.
-
-All eight stages analyze the same pinned firmware:
-
-- Repository: https://github.com/bigtreetech/Panda_Breath
-- Commit: 2b9596864c24d57048f6ae2f8554dceb617c3241
-- Image: Firmware/04.00.00.02/panda_breath_04.00.00.02.bin
-- SHA-256: a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207
-- Public SDK/API comparison baseline where used: ESP-IDF v5.3.3 commit 6db3dc25df7325c1c81b7cd7d4e42babff7a818e. This is a contract comparator, not proof of the vendor firmware's exact build configuration.
-
-The evidence level is static image inspection, cross-reference recovery, call-flow reconstruction and immutable-image GitHub Actions verification. A passing checker verifies encoded static assertions only; it is not runtime execution, live MQTT observation, flash durability, power-cut recovery, board qualification or product acceptance.
-
-### J.2 Stages 134–139 — OTA publish correlation and admission-state lifecycle
-
-| Stage | Consolidated finding | Boundary / remaining limit | Detailed record |
-|---:|---|---|---|
-| 134 | The OTA queue worker and the second MQTT callback share client-handle slot 0x3fc962e0. The worker passes that handle to esp_mqtt_client_publish; the callback-registration path stores the created client handle in the same slot. The publish-return ID is retained and compared with MQTT_EVENT_PUBLISHED.msg_id; the matching path copies a completion-context token to 0x3fc9dd7c. | Local publish/event-ID correlation does not prove broker receipt, server-side semantic acceptance, durable remote processing or a physical update. The logical identity of the second client is not assigned solely from this slot. | [Report](ota-worker-puback-id-correlation.md) · [evidence](ota-worker-puback-id-correlation-evidence.json) · [CI](agent00-stage134-ci-result.json) |
-| 135 | The OTA coordinator reads previous_result_puback at 0x3fc9de2e and, when nonzero, enters the 64-ID ota_status_seq allocator at 0x4200ff08. Allocator failure, including the exclusive 2^53 representability ceiling or NVS reservation-write failure, clears the flag and sets a separate marker. | The allocator result and admission byte are distinct from the Stage 134 pending MQTT message-ID token. The flag is not itself a packet capture or broker witness. | [Report](puback-guard-sequence-reservation-link.md) · [evidence](puback-guard-sequence-reservation-link-evidence.json) · [CI](agent00-stage135-ci-result.json) |
-| 136 | The separate inhibit byte 0x3fc9de20 has two observed stores and one observed load: it is set on sequence-reservation failure, cleared after successful NVS reservation, and read by the OTA control loop. Re-arm of previous_result_puback is gated by this inhibit byte plus other state. | 0x3fc9de20 and 0x3fc9de2e are distinct variables with different transitions. Auxiliary bytes retain neutral descriptions unless their meaning is independently resolved. | [Report](puback-guard-rearm-lifecycle.md) · [evidence](puback-guard-rearm-lifecycle-evidence.json) · [CI](agent00-stage136-ci-result.json) |
-| 137 | The Boolean setter 0x42011a6e has one direct JAL caller found, at 0x42007682. That caller normalizes helper 0x420e7cc0's return as (return == 1) before passing it to the setter. The setter writes the Boolean to 0x3fc9de2e and creates/starts the named periodic ota_guard timer, statically reconstructed as one second. | The launcher's internal implementation and possible indirect callsites remain open. At this caller, the Boolean comes from the launch helper's exact-success result, not from MQTT_EVENT_PUBLISHED. No live timer execution is claimed. | [Report](puback-setter-ota-guard-timer.md) · [evidence](puback-setter-ota-guard-timer-evidence.json) · [CI](agent00-stage137-ci-result.json) |
-| 138 | On the setter's nonzero path, firmware opens app_nvs, erases the legacy ota_journal key (erase, not value migration), commits that erase when successful, and reads ota_journal_v2. It scans four 568-byte records (2,272 bytes) within a 2,288-byte BLOB. Invalid state/fields, selected NVS sequence-read errors or out-of-range sequences clear previous_result_puback; NVS_NOT_FOUND is a narrow exception when no invalid-record marker is set. | Journal validation, key absence, NVS errors and physical flash durability are separate. No power-cut recovery or flash-wear claim is inferred. | [Report](ota-journal-puback-clear-validation.md) · [evidence](ota-journal-puback-clear-validation-evidence.json) · [CI](agent00-stage138-ci-result.json) |
-| 139 | A second OTA command/reconciliation routine requires a compound gate: auxiliary state at 0x3fc9de34, synchronization object at 0x3fc9de40, helper-state byte at 0x3fc9de2c, previous_result_puback at 0x3fc9de2e and non-null ota_guard handle at 0x3fc9de18. It distinguishes ota_unavailable from ota_busy and performs a four-plus-one journal reconciliation flow. | This routine consumes but does not set/clear the flag in its decoded body. Auxiliary state and synchronization-object semantics remain neutral where not independently resolved. | [Report](ota-command-puback-compound-gate.md) · [evidence](ota-command-puback-compound-gate-evidence.json) · [CI](agent00-stage139-ci-result.json) |
-
-#### J.2.1 Critical semantic distinction: previous_result_puback is not a broker-PUBACK witness
-
-The strongest supported interpretation is narrower than the variable name:
-
-1. Stage 134 identifies a local MQTT publish-return / MQTT_EVENT_PUBLISHED.msg_id correlation path and a separate completion-context token.
-2. Stages 135–139 show previous_result_puback used as an OTA admission/state byte, cleared by sequence or journal failures, re-armed under other state gates, and consumed by another command gate.
-3. Stage 137 traces the unique direct setter caller to a generic worker launcher invoked with callback 0x4200a64a and worker name nvs. Its return is normalized to true only when exactly 1.
-4. Stage 140 decodes that callback as an NVS persistence worker.
-
-Therefore the Boolean supplied to the setter on the unique direct caller path is an NVS-worker launch-success result, not proof that the broker sent a PUBACK. The MQTT event-ID correlation path remains a separate statically demonstrated mechanism. These stages do not equate the worker-launch Boolean, event msg_id, local completion token, an MQTT PUBACK packet, server semantic acceptance and durable remote processing.
-
-### J.3 Stage 140 — NVS worker launch origin and exact persisted payload inventory
-
-The callback begins at 0x4200a64a; its exact image string is nvs at 0x3c0f4030. The parent path calls generic helper 0x420e7cc0 with that callback/name and raw launch metadata. The return is normalized as (return == 1) at 0x42007652–0x42007656, then passed to setter 0x42011a6e, which stores it at 0x3fc9de2e.
-
-The worker invokes common NVS BLOB writer 0x4200a1f4 for nine direct writer calls and one helper-mediated call. Exact key/value/length arguments reconstructed at the callsites:
-
-| NVS key | Key address | Value source | Length | Path |
-|---|---:|---:|---:|---|
-| wifi_info | 0x3c0f4054 | 0x3fc946b0 | 228 B | direct |
-| hotspot_ip | 0x3c0f4060 | 0x3fc9dc8c | 4 B | direct |
-| bambu_mqtt_info | 0x3c0f4088 | 0x3fc95fa8 | 169 B | direct |
-| ha_mqtt_info | 0x3c0f4098 | 0x3fc96104 | 146 B | direct |
-| ui_info | 0x3c0f40a8 | 0x3fc9dc88 | 4 B | direct |
-| moonraker_info | 0x3c0f40b0 | 0x3fc94278 | 132 B | direct |
-| device_auth | 0x3c0f406c | 0x3fc96198 | 290 B | direct |
-| ntc_bit | 0x3c0f4080 | 0x3fc9dcb4 | 4 B | direct |
-| sign | 0x3c0f4078 | stack-local 4-byte value 0x20261115 | 4 B | direct |
-| panda_breath | 0x3c0f4034 | 0x3fc94a44 | 36 B | helper 0x4200a266 → writer |
-
-The adjacent image string ce_auth at 0x3c0f4070 is not observed as a key argument in these ten writer paths and is intentionally excluded. The writer target is the same common BLOB writer independently used by the 8-byte ota_status_seq record. The callback revisits its pending state after calling wait helper 0x42007894 with literal argument 1000. Neither the worker name nor this static write inventory assigns unproven semantics to raw payloads.
-
-Canonical detailed record: [Stage 140 report](nvs-worker-puback-guard-origin.md) · [structured evidence](nvs-worker-puback-guard-origin-evidence.json) · [verifier](../tools/verify_agent00_nvs_worker_puback.py) · [workflow](../.github/workflows/agent00-stage140-nvs-worker-puback.yml) · [successful CI receipt](agent00-stage140-ci-result.json).
-
-### J.4 Stage 141 — pending-state producer and dirty-bit consumer
-
-The shared NVS pending word is at 0x3fc9dd44; the adjacent notification byte is at 0x3fc9dd40. Producer helper 0x4200a3ce performs two distinct operations:
-
-- ANDI x15,x10,0x70 tests incoming marker bits 16, 32 and 64. If any is present, it writes byte value 1 to 0x3fc9dd40. This is a mask test, not a numeric threshold.
-- It loads the current pending word, executes compressed C.OR, and stores the result back. In neutral behavioral notation: pending |= incoming_marker.
-
-A whole executable-segment direct-JAL scan finds 19 direct producer callsites (18 linking JALs and one tail JAL):
-
-| Marker value | Count | Direct callsites |
-|---:|---:|---|
-| 2 | 3 | 0x4200a9d2, 0x4200acfc, 0x4200ad2c |
-| 8 | 9 | 0x42009354, 0x4200b5fa, 0x4200edfe, 0x4200ef82, 0x4200efe4, 0x4200f06e, 0x4200f10a, 0x4200f784, 0x4200f96e |
-| 16 | 2 | 0x4200b7ae, 0x4200d594 |
-| 64 | 1 | 0x4200c296 |
-| 128 | 1 | 0x4200e210 |
-| 256 | 2 | 0x42015478, 0x420154bc |
-| 1024 | 1 | 0x4201559e (tail JAL, rd=x0) |
-
-The worker at 0x4200a64a consumes eleven masks in this exact order. For each bit, it tests (pending & mask) != 0; after the corresponding work it clears that bit with pending &= ~mask, then stores the updated word:
-
-| Mask | Persistence/follow-on action | Clear expression |
-|---:|---|---|
-| 1 | wifi_info (228 B) and hotspot_ip (4 B) BLOB writes | pending &= ~1 |
-| 2 | bambu_mqtt_info (169 B) BLOB write | pending &= ~2 |
-| 512 | ha_mqtt_info (146 B) BLOB write | pending &= ~512 |
-| 4 | ui_info (4 B) BLOB write | pending &= ~4 |
-| 128 | moonraker_info (132 B) BLOB write | pending &= ~128 |
-| 8 | helper 0x4200a266 writes panda_breath (36 B) | pending &= ~8 |
-| 1024 | device_auth (290 B) BLOB write | pending &= ~1024 |
-| 256 | ntc_bit (4 B) BLOB write | pending &= ~256 |
-| 16 | sign (4 B) BLOB write | pending &= ~16 |
-| 32 | follows helper 0x420150e2, which reaches wait helper 0x42007894 with literal argument 2000 | pending &= ~32 |
-| 64 | if the bit is set, clears it and calls helper 0x4200059a; if clear, returns to the 1000 wait point | pending &= ~64 |
-
-This confirms a producer/consumer dirty-bit state machine at machine-code level. The direct producer values observed (2, 8, 16, 64, 128, 256, 1024) do not include all worker-consumed masks (1, 4, 32, 512). This is an evidence-coverage gap, not proof that these other values are impossible: indirect calls or other initializers may exist. The business meaning of 0x3fc9dd40 and helper 0x4200059a remains unresolved.
-
-Canonical detailed record: [Stage 141 report](nvs-pending-marker-producers-and-worker-sweep.md) · [structured evidence](nvs-pending-marker-producers-and-worker-sweep-evidence.json) · [verifier](../tools/verify_agent00_nvs_pending_marker_sweep.py) · [workflow](../.github/workflows/agent00-stage141-nvs-pending-marker.yml) · [successful CI receipt](agent00-stage141-ci-result.json).
-
-### J.5 Wait-path and timing limits
-
-The NVS worker's outer pass supplies literal 1000 to wait helper 0x42007894. The mask-32 follow-on supplies literal 2000 through wrapper 0x420150e2. The helper path includes an internal veneer/dispatch through 0x420e7566 and IRAM address 0x4038aa3e. Static disassembly shows separate zero/nonzero branches and internal state/polling paths, but the available evidence does not establish a public vTaskDelay, xQueueReceive, esp_timer, millisecond, FreeRTOS-tick or microsecond contract for these exact vendor callsites. Therefore these values remain raw integers; no polling interval, latency budget, CPU duty cycle or energy estimate is inferred. Helper 0x4200059a is also not assigned a task-delete, worker-stop or cleanup API name.
-
-### J.6 Unified interpretation, clean-room boundary and open questions
-
-Supported, implementation-neutral observations for independent review:
-
-1. The OTA queue worker uses a shared MQTT client-handle slot; local publish IDs are compared with published-event IDs before a completion-context token is updated.
-2. The previous_result_puback admission byte is set by a Boolean derived from the exact-success return of a generic worker launcher on the unique direct caller path found. That launcher receives the nvs callback/name tuple.
-3. The NVS callback writes the ten exact BLOB key/value/length tuples listed above through a common writer and one helper-mediated path.
-4. The pending-state word is OR-updated by marker producers and consumed by eleven ordered ANDI tests. Processed bits are cleared using complementary masks.
-5. The adjacent notification byte is set only when an incoming marker intersects 0x70; its business meaning remains unresolved.
-6. Journal validation and sequence reservation failures can clear the PUBACK-named admission byte; a separate inhibit byte gates re-arm.
-7. A second OTA command path requires a compound group of state bytes/handles and performs a five-entry reconciliation flow.
-
-Open questions remain explicit:
-
-- Is there an indirect producer or initializer for masks 1, 4, 32 or 512?
-- What are the full semantics and consumer set of 0x3fc9dd40?
-- What is the real API contract and time unit for 0x42007894 and its 1000/2000 arguments?
-- What does helper 0x4200059a do on the mask-64 path?
-- What internal object, queue or scheduler primitive does generic launcher 0x420e7cc0 use? No standard xTaskCreate signature is asserted.
-- Under what runtime conditions does the launcher return exactly 1, and can that result change after launch?
-- Does a real device emit a broker-visible PUBACK for the correlated publish ID, and does a remote application/server acknowledge semantic processing?
-- How does the NVS BLOB writer report, retry or recover write/commit failures under contention, reset or power interruption?
-- How do concurrent producers interact with the worker's bit clear/store sequence? No race-freedom or lost-update guarantee is inferred from static code.
-
-This is reverse-engineering evidence, not an approved THERMION implementation specification. Any future handoff must be independently authored, implementation-neutral and reviewed under the mandatory Independent Clean-Room Firmware policy, with all hardware, safety, security, provenance, privacy and acceptance gates preserved.
-
 ## H. Unified pinned source inventory
 
 One archive row per exact path/blob pair, preserving the source-reported pinned archive inventories. Original evidence files and per-agent handoffs remain unchanged. A path/blob count is not proof of semantic uniqueness or exhaustive file-content review. Agent 99 source links are authorized comparative research references; private artifacts remain confidential.
@@ -1579,7 +1449,137 @@ One archive row per exact path/blob pair, preserving the source-reported pinned 
 | [research/related-products.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/related-products.json) | `afe9a160240a96a4f931f357faa3a818e5c3e662` | 01 |
 | [research/related-products.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/related-products.md) | `8720f17b5bf827d35ef4523c8e6ecf0f9c1da010` | 01 |
 
-## I. Editorial integrity and completion
+## I. Agent 00 — primary Panda Breath OTA, MQTT and NVS reverse engineering
+
+### J.1 Scope and immutable source identity
+
+This section integrates the Agent 00 post-catalogue OTA/MQTT/NVS investigation, Stages 134–141, into the unified reading point. It supplements, but does not replace, the [Agent 00 primary catalogue](agent00-primary-catalogue.md), original stage reports, structured evidence, verifier scripts or CI receipts. The earlier THM-* identifier corpus and its archival accounting remain governed by that catalogue.
+
+All eight stages analyze the same pinned firmware:
+
+- Repository: https://github.com/bigtreetech/Panda_Breath
+- Commit: 2b9596864c24d57048f6ae2f8554dceb617c3241
+- Image: Firmware/04.00.00.02/panda_breath_04.00.00.02.bin
+- SHA-256: a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207
+- Public SDK/API comparison baseline where used: ESP-IDF v5.3.3 commit 6db3dc25df7325c1c81b7cd7d4e42babff7a818e. This is a contract comparator, not proof of the vendor firmware's exact build configuration.
+
+The evidence level is static image inspection, cross-reference recovery, call-flow reconstruction and immutable-image GitHub Actions verification. A passing checker verifies encoded static assertions only; it is not runtime execution, live MQTT observation, flash durability, power-cut recovery, board qualification or product acceptance.
+
+### J.2 Stages 134–139 — OTA publish correlation and admission-state lifecycle
+
+| Stage | Consolidated finding | Boundary / remaining limit | Detailed record |
+|---:|---|---|---|
+| 134 | The OTA queue worker and the second MQTT callback share client-handle slot 0x3fc962e0. The worker passes that handle to esp_mqtt_client_publish; the callback-registration path stores the created client handle in the same slot. The publish-return ID is retained and compared with MQTT_EVENT_PUBLISHED.msg_id; the matching path copies a completion-context token to 0x3fc9dd7c. | Local publish/event-ID correlation does not prove broker receipt, server-side semantic acceptance, durable remote processing or a physical update. The logical identity of the second client is not assigned solely from this slot. | [Report](ota-worker-puback-id-correlation.md) · [evidence](ota-worker-puback-id-correlation-evidence.json) · [CI](agent00-stage134-ci-result.json) |
+| 135 | The OTA coordinator reads previous_result_puback at 0x3fc9de2e and, when nonzero, enters the 64-ID ota_status_seq allocator at 0x4200ff08. Allocator failure, including the exclusive 2^53 representability ceiling or NVS reservation-write failure, clears the flag and sets a separate marker. | The allocator result and admission byte are distinct from the Stage 134 pending MQTT message-ID token. The flag is not itself a packet capture or broker witness. | [Report](puback-guard-sequence-reservation-link.md) · [evidence](puback-guard-sequence-reservation-link-evidence.json) · [CI](agent00-stage135-ci-result.json) |
+| 136 | The separate inhibit byte 0x3fc9de20 has two observed stores and one observed load: it is set on sequence-reservation failure, cleared after successful NVS reservation, and read by the OTA control loop. Re-arm of previous_result_puback is gated by this inhibit byte plus other state. | 0x3fc9de20 and 0x3fc9de2e are distinct variables with different transitions. Auxiliary bytes retain neutral descriptions unless their meaning is independently resolved. | [Report](puback-guard-rearm-lifecycle.md) · [evidence](puback-guard-rearm-lifecycle-evidence.json) · [CI](agent00-stage136-ci-result.json) |
+| 137 | The Boolean setter 0x42011a6e has one direct JAL caller found, at 0x42007682. That caller normalizes helper 0x420e7cc0's return as (return == 1) before passing it to the setter. The setter writes the Boolean to 0x3fc9de2e and creates/starts the named periodic ota_guard timer, statically reconstructed as one second. | The launcher's internal implementation and possible indirect callsites remain open. At this caller, the Boolean comes from the launch helper's exact-success result, not from MQTT_EVENT_PUBLISHED. No live timer execution is claimed. | [Report](puback-setter-ota-guard-timer.md) · [evidence](puback-setter-ota-guard-timer-evidence.json) · [CI](agent00-stage137-ci-result.json) |
+| 138 | On the setter's nonzero path, firmware opens app_nvs, erases the legacy ota_journal key (erase, not value migration), commits that erase when successful, and reads ota_journal_v2. It scans four 568-byte records (2,272 bytes) within a 2,288-byte BLOB. Invalid state/fields, selected NVS sequence-read errors or out-of-range sequences clear previous_result_puback; NVS_NOT_FOUND is a narrow exception when no invalid-record marker is set. | Journal validation, key absence, NVS errors and physical flash durability are separate. No power-cut recovery or flash-wear claim is inferred. | [Report](ota-journal-puback-clear-validation.md) · [evidence](ota-journal-puback-clear-validation-evidence.json) · [CI](agent00-stage138-ci-result.json) |
+| 139 | A second OTA command/reconciliation routine requires a compound gate: auxiliary state at 0x3fc9de34, synchronization object at 0x3fc9de40, helper-state byte at 0x3fc9de2c, previous_result_puback at 0x3fc9de2e and non-null ota_guard handle at 0x3fc9de18. It distinguishes ota_unavailable from ota_busy and performs a four-plus-one journal reconciliation flow. | This routine consumes but does not set/clear the flag in its decoded body. Auxiliary state and synchronization-object semantics remain neutral where not independently resolved. | [Report](ota-command-puback-compound-gate.md) · [evidence](ota-command-puback-compound-gate-evidence.json) · [CI](agent00-stage139-ci-result.json) |
+
+#### J.2.1 Critical semantic distinction: previous_result_puback is not a broker-PUBACK witness
+
+The strongest supported interpretation is narrower than the variable name:
+
+1. Stage 134 identifies a local MQTT publish-return / MQTT_EVENT_PUBLISHED.msg_id correlation path and a separate completion-context token.
+2. Stages 135–139 show previous_result_puback used as an OTA admission/state byte, cleared by sequence or journal failures, re-armed under other state gates, and consumed by another command gate.
+3. Stage 137 traces the unique direct setter caller to a generic worker launcher invoked with callback 0x4200a64a and worker name nvs. Its return is normalized to true only when exactly 1.
+4. Stage 140 decodes that callback as an NVS persistence worker.
+
+Therefore the Boolean supplied to the setter on the unique direct caller path is an NVS-worker launch-success result, not proof that the broker sent a PUBACK. The MQTT event-ID correlation path remains a separate statically demonstrated mechanism. These stages do not equate the worker-launch Boolean, event msg_id, local completion token, an MQTT PUBACK packet, server semantic acceptance and durable remote processing.
+
+### J.3 Stage 140 — NVS worker launch origin and exact persisted payload inventory
+
+The callback begins at 0x4200a64a; its exact image string is nvs at 0x3c0f4030. The parent path calls generic helper 0x420e7cc0 with that callback/name and raw launch metadata. The return is normalized as (return == 1) at 0x42007652–0x42007656, then passed to setter 0x42011a6e, which stores it at 0x3fc9de2e.
+
+The worker invokes common NVS BLOB writer 0x4200a1f4 for nine direct writer calls and one helper-mediated call. Exact key/value/length arguments reconstructed at the callsites:
+
+| NVS key | Key address | Value source | Length | Path |
+|---|---:|---:|---:|---|
+| wifi_info | 0x3c0f4054 | 0x3fc946b0 | 228 B | direct |
+| hotspot_ip | 0x3c0f4060 | 0x3fc9dc8c | 4 B | direct |
+| bambu_mqtt_info | 0x3c0f4088 | 0x3fc95fa8 | 169 B | direct |
+| ha_mqtt_info | 0x3c0f4098 | 0x3fc96104 | 146 B | direct |
+| ui_info | 0x3c0f40a8 | 0x3fc9dc88 | 4 B | direct |
+| moonraker_info | 0x3c0f40b0 | 0x3fc94278 | 132 B | direct |
+| device_auth | 0x3c0f406c | 0x3fc96198 | 290 B | direct |
+| ntc_bit | 0x3c0f4080 | 0x3fc9dcb4 | 4 B | direct |
+| sign | 0x3c0f4078 | stack-local 4-byte value 0x20261115 | 4 B | direct |
+| panda_breath | 0x3c0f4034 | 0x3fc94a44 | 36 B | helper 0x4200a266 → writer |
+
+The adjacent image string ce_auth at 0x3c0f4070 is not observed as a key argument in these ten writer paths and is intentionally excluded. The writer target is the same common BLOB writer independently used by the 8-byte ota_status_seq record. The callback revisits its pending state after calling wait helper 0x42007894 with literal argument 1000. Neither the worker name nor this static write inventory assigns unproven semantics to raw payloads.
+
+Canonical detailed record: [Stage 140 report](nvs-worker-puback-guard-origin.md) · [structured evidence](nvs-worker-puback-guard-origin-evidence.json) · [verifier](../tools/verify_agent00_nvs_worker_puback.py) · [workflow](../.github/workflows/agent00-stage140-nvs-worker-puback.yml) · [successful CI receipt](agent00-stage140-ci-result.json).
+
+### J.4 Stage 141 — pending-state producer and dirty-bit consumer
+
+The shared NVS pending word is at 0x3fc9dd44; the adjacent notification byte is at 0x3fc9dd40. Producer helper 0x4200a3ce performs two distinct operations:
+
+- ANDI x15,x10,0x70 tests incoming marker bits 16, 32 and 64. If any is present, it writes byte value 1 to 0x3fc9dd40. This is a mask test, not a numeric threshold.
+- It loads the current pending word, executes compressed C.OR, and stores the result back. In neutral behavioral notation: pending |= incoming_marker.
+
+A whole executable-segment direct-JAL scan finds 19 direct producer callsites (18 linking JALs and one tail JAL):
+
+| Marker value | Count | Direct callsites |
+|---:|---:|---|
+| 2 | 3 | 0x4200a9d2, 0x4200acfc, 0x4200ad2c |
+| 8 | 9 | 0x42009354, 0x4200b5fa, 0x4200edfe, 0x4200ef82, 0x4200efe4, 0x4200f06e, 0x4200f10a, 0x4200f784, 0x4200f96e |
+| 16 | 2 | 0x4200b7ae, 0x4200d594 |
+| 64 | 1 | 0x4200c296 |
+| 128 | 1 | 0x4200e210 |
+| 256 | 2 | 0x42015478, 0x420154bc |
+| 1024 | 1 | 0x4201559e (tail JAL, rd=x0) |
+
+The worker at 0x4200a64a consumes eleven masks in this exact order. For each bit, it tests (pending & mask) != 0; after the corresponding work it clears that bit with pending &= ~mask, then stores the updated word:
+
+| Mask | Persistence/follow-on action | Clear expression |
+|---:|---|---|
+| 1 | wifi_info (228 B) and hotspot_ip (4 B) BLOB writes | pending &= ~1 |
+| 2 | bambu_mqtt_info (169 B) BLOB write | pending &= ~2 |
+| 512 | ha_mqtt_info (146 B) BLOB write | pending &= ~512 |
+| 4 | ui_info (4 B) BLOB write | pending &= ~4 |
+| 128 | moonraker_info (132 B) BLOB write | pending &= ~128 |
+| 8 | helper 0x4200a266 writes panda_breath (36 B) | pending &= ~8 |
+| 1024 | device_auth (290 B) BLOB write | pending &= ~1024 |
+| 256 | ntc_bit (4 B) BLOB write | pending &= ~256 |
+| 16 | sign (4 B) BLOB write | pending &= ~16 |
+| 32 | follows helper 0x420150e2, which reaches wait helper 0x42007894 with literal argument 2000 | pending &= ~32 |
+| 64 | if the bit is set, clears it and calls helper 0x4200059a; if clear, returns to the 1000 wait point | pending &= ~64 |
+
+This confirms a producer/consumer dirty-bit state machine at machine-code level. The direct producer values observed (2, 8, 16, 64, 128, 256, 1024) do not include all worker-consumed masks (1, 4, 32, 512). This is an evidence-coverage gap, not proof that these other values are impossible: indirect calls or other initializers may exist. The business meaning of 0x3fc9dd40 and helper 0x4200059a remains unresolved.
+
+Canonical detailed record: [Stage 141 report](nvs-pending-marker-producers-and-worker-sweep.md) · [structured evidence](nvs-pending-marker-producers-and-worker-sweep-evidence.json) · [verifier](../tools/verify_agent00_nvs_pending_marker_sweep.py) · [workflow](../.github/workflows/agent00-stage141-nvs-pending-marker.yml) · [successful CI receipt](agent00-stage141-ci-result.json).
+
+### J.5 Wait-path and timing limits
+
+The NVS worker's outer pass supplies literal 1000 to wait helper 0x42007894. The mask-32 follow-on supplies literal 2000 through wrapper 0x420150e2. The helper path includes an internal veneer/dispatch through 0x420e7566 and IRAM address 0x4038aa3e. Static disassembly shows separate zero/nonzero branches and internal state/polling paths, but the available evidence does not establish a public vTaskDelay, xQueueReceive, esp_timer, millisecond, FreeRTOS-tick or microsecond contract for these exact vendor callsites. Therefore these values remain raw integers; no polling interval, latency budget, CPU duty cycle or energy estimate is inferred. Helper 0x4200059a is also not assigned a task-delete, worker-stop or cleanup API name.
+
+### J.6 Unified interpretation, clean-room boundary and open questions
+
+Supported, implementation-neutral observations for independent review:
+
+1. The OTA queue worker uses a shared MQTT client-handle slot; local publish IDs are compared with published-event IDs before a completion-context token is updated.
+2. The previous_result_puback admission byte is set by a Boolean derived from the exact-success return of a generic worker launcher on the unique direct caller path found. That launcher receives the nvs callback/name tuple.
+3. The NVS callback writes the ten exact BLOB key/value/length tuples listed above through a common writer and one helper-mediated path.
+4. The pending-state word is OR-updated by marker producers and consumed by eleven ordered ANDI tests. Processed bits are cleared using complementary masks.
+5. The adjacent notification byte is set only when an incoming marker intersects 0x70; its business meaning remains unresolved.
+6. Journal validation and sequence reservation failures can clear the PUBACK-named admission byte; a separate inhibit byte gates re-arm.
+7. A second OTA command path requires a compound group of state bytes/handles and performs a five-entry reconciliation flow.
+
+Open questions remain explicit:
+
+- Is there an indirect producer or initializer for masks 1, 4, 32 or 512?
+- What are the full semantics and consumer set of 0x3fc9dd40?
+- What is the real API contract and time unit for 0x42007894 and its 1000/2000 arguments?
+- What does helper 0x4200059a do on the mask-64 path?
+- What internal object, queue or scheduler primitive does generic launcher 0x420e7cc0 use? No standard xTaskCreate signature is asserted.
+- Under what runtime conditions does the launcher return exactly 1, and can that result change after launch?
+- Does a real device emit a broker-visible PUBACK for the correlated publish ID, and does a remote application/server acknowledge semantic processing?
+- How does the NVS BLOB writer report, retry or recover write/commit failures under contention, reset or power interruption?
+- How do concurrent producers interact with the worker's bit clear/store sequence? No race-freedom or lost-update guarantee is inferred from static code.
+
+This is reverse-engineering evidence, not an approved THERMION implementation specification. Any future handoff must be independently authored, implementation-neutral and reviewed under the mandatory Independent Clean-Room Firmware policy, with all hardware, safety, security, provenance, privacy and acceptance gates preserved.
+
+## J. Editorial integrity and completion
 
 - 3/3 canonical master sources retrieved at the same pinned snapshot; exact source blob identities verified.
 - 25/25 AC domains with one primary synthesis each; 151/151 Agent 02 historical identifiers present once in their primary domain source-link list.
