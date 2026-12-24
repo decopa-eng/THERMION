@@ -1,0 +1,61 @@
+{
+  "stage": "R055",
+  "date": "2026-12-24",
+  "prior": {
+    "path": "R054-evidence.json",
+    "blob": "0eb0dca72f82abbcd4af09197601598df3bf7013"
+  },
+  "sdkCommit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sources": [
+    {
+      "path": "components/vfs/vfs_calls.c",
+      "blob": "a8c4695426a7154f93ee5a898181e06f78ec5383",
+      "lines": "481–500,562–657,675–759"
+    },
+    {
+      "path": "components/vfs/vfs.c",
+      "blob": "e0ffc7c4dbb6e73c03f321e0b3eb735ea0a685e7",
+      "lines": "760–800,878–902"
+    },
+    {
+      "path": "components/vfs/private_include/esp_vfs_private.h",
+      "blob": "3a796776e70a36a64c124b5c154bd91161e36da8",
+      "lines": "7–52"
+    }
+  ],
+  "model": {
+    "path": "R055-ownership-model.js",
+    "blob": "92d0fe5109237ce6dc950d6dce42195f0cf5b761",
+    "execution": "Actual JS isolate execution of published original function",
+    "ownerPaths": 9,
+    "policyVariants": 2,
+    "rows": 18,
+    "resourceConservationChecks": 18,
+    "observedResidualPaths": 1,
+    "alternativeResidualPaths": 0,
+    "residualWitness": {
+      "owner": "local",
+      "path": "second_allocation_failure",
+      "acquired": [
+        "descriptor_array",
+        "owned_semaphore"
+      ],
+      "released": [
+        "descriptor_array"
+      ],
+      "residual": [
+        "owned_semaphore"
+      ]
+    }
+  },
+  "limits": [
+    "Abstract explicit ownership accounting only. No actual SDK function execution, allocator failure, semaphore allocation, pending descriptor race or leak measurement. Alternative policy is an abstract invariant, not a patch.",
+    "Borrowed semaphore excluded from owned resources, callbacks abstracted, concurrent state and all driver-specific side effects excluded.",
+    "No production policy or target configuration selected. No hardware, deployment or P0 closure."
+  ],
+  "progress": {
+    "completed": 8,
+    "total": 16,
+    "percent": 50
+  }
+}
