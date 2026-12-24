@@ -27,7 +27,7 @@
     },
     {
       "path": "components/bootloader_support/include/esp_flash_partitions.h",
-      "blob_sha": ""
+      "blob_sha": "d50fd48f246d5cfbae88c4e041e565fb711b4738"
     },
     {
       "path": "components/efuse/esp32c3/esp_efuse_table.csv",
