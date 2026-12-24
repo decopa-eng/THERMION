@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R019",
+  "baseline": "2e46c1a0cdcc3b3e0212f77d2b795b27b54ef330",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sources": [
+    {
+      "path": "docs/en/api-reference/system/system_time.rst",
+      "blob": "4be74d3f8a910d94bc2151485dfb1c2edb1bc15a",
+      "lines": "93–95, 127–153, 181–195"
+    },
+    {
+      "path": "docs/en/api-reference/system/esp_timer.rst",
+      "blob": "cbbc390a3d8b33e04192d9459b6a47581c48010a",
+      "lines": "97, 149–155, 259–264"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/projdefs.h",
+      "blob": "2ec338490583778cf0ebfdb221481b38191ae25d",
+      "lines": "45–46"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/task.h",
+      "blob": "a52179fccd3abb2515e13a7e5e153239a7d1a181",
+      "lines": "2653–2740"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos/portmacro.h",
+      "blob": "462fd852e6dba6f216e12fdf85b4d622b4465956",
+      "lines": "102–107, 122"
+    },
+    {
+      "path": "components/freertos/config/include/freertos/FreeRTOSConfig.h",
+      "blob": "4634a2dec086b823e4994e2dad391ead7cc5180e",
+      "lines": "92–95"
+    },
+    {
+      "path": "components/freertos/Kconfig",
+      "blob": "7df72816bff068275caf7593f3f2afaf35789462",
+      "lines": "33–39"
+    }
+  ],
+  "priorProjectSources": [
+    {
+      "path": "research/task-delay-timeout.md",
+      "blob": "4e4dac415935b983206dfa73ba9ae80006de31ee"
+    },
+    {
+      "path": "research/auto-source-freshness.md",
+      "blob": "6337be58aee9d1fc39ad8ab0e22250b8c3cb4111"
+    },
+    {
+      "path": "research/systimer-tick.md",
+      "blob": "90da78878ff1e35b42b177e69487fcb554dcb713"
+    },
+    {
+      "path": "research/agent98/R002-repro-crash-lifetime.md",
+      "blob": "f3d4ba60553406920da489379582f67fe19b9ecf"
+    }
+  ],
+  "host": {
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "target": "x86_64-linux-gnu",
+    "args": [
+      "-std=c++23",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "sourceBlob": "22c98528acac157bf2762b6e0d43cf40d73c6f10",
+    "sourceSHA256": "3acbb1374bb0d334f36b91b4e952843aac9df9076f53be7990fd455547ffda31",
+    "executableSHA256": "1ef8633e4a229f27c143193074f08345a1ed0346950ed99a01862ec376223b6f",
+    "exit": 0,
+    "checks": 8000,
+    "mismatches": 1998,
+    "overflow_cases": 1998,
+    "zero_positive": 1999,
+    "selectedRows": [
+      [
+        100,
+        1,
+        0,
+        0
+      ],
+      [
+        100,
+        42949672,
+        4294967,
+        4294967
+      ],
+      [
+        100,
+        42949673,
+        0,
+        4294967
+      ],
+      [
+        1000,
+        1,
+        1,
+        1
+      ],
+      [
+        1000,
+        4294967,
+        4294967,
+        4294967
+      ],
+      [
+        1000,
+        4294968,
+        0,
+        4294968
+      ]
+    ]
+  },
+  "abstractClockModel": {
+    "ttl": 3,
+    "total": 4050,
+    "eligible": 250,
+    "results": {
+      "wall_delta": {
+        "falseAccept": 264,
+        "falseReject": 210,
+        "firstFalseAccept": {
+          "sameEpoch": true,
+          "delivery": 0,
+          "residence": 4,
+          "wallStep": -4,
+          "trueAge": 4,
+          "wallAge": 0,
+          "expected": false,
+          "actual": true
+        },
+        "firstFalseReject": {
+          "sameEpoch": true,
+          "delivery": 0,
+          "residence": 0,
+          "wallStep": -12,
+          "trueAge": 0,
+          "wallAge": -12,
+          "expected": true,
+          "actual": false
+        }
+      },
+      "receipt_age": {
+        "falseAccept": 650,
+        "falseReject": 0,
+        "firstFalseAccept": {
+          "sameEpoch": true,
+          "delivery": 1,
+          "residence": 3,
+          "wallStep": -12,
+          "trueAge": 4,
+          "wallAge": -8,
+          "expected": false,
+          "actual": true
+        },
+        "firstFalseReject": null
+      },
+      "ignore_epoch": {
+        "falseAccept": 250,
+        "falseReject": 0,
+        "firstFalseAccept": {
+          "sameEpoch": false,
+          "delivery": 0,
+          "residence": 0,
+          "wallStep": -12,
+          "trueAge": 0,
+          "wallAge": -12,
+          "expected": false,
+          "actual": true
+        },
+        "firstFalseReject": null
+      },
+      "clamp_negative_wall": {
+        "falseAccept": 508,
+        "falseReject": 110,
+        "firstFalseAccept": {
+          "sameEpoch": true,
+          "delivery": 0,
+          "residence": 4,
+          "wallStep": -12,
+          "trueAge": 4,
+          "wallAge": -8,
+          "expected": false,
+          "actual": true
+        },
+        "firstFalseReject": {
+          "sameEpoch": true,
+          "delivery": 0,
+          "residence": 0,
+          "wallStep": 4,
+          "trueAge": 0,
+          "wallAge": 4,
+          "expected": true,
+          "actual": false
+        }
+      }
+    }
+  },
+  "limits": [
+    "Host arithmetic equivalent for uint32_t operands, not actual SDK macro expansion, effective target flags or timer execution",
+    "8000 boundary observations may repeat, not exhaustive duration domain",
+    "Model is synthetic bounded local-clock arithmetic, not network, clock sync, production TTL or safety policy",
+    "No new OEM decoding, target image, device or production change"
+  ]
+}
