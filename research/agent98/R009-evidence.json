@@ -439,5 +439,10 @@
     "SYMBOLIC_PAIR_DEFINED, compressed direct jump and legacy CALL paths in decoder not exercised by current fixtures",
     "Assertions assume trusted objects and normal Python execution, not a hardened arbitrary-input parser",
     "No official compiler rerun, new CI, OEM disassembly, application code, target execution or device operation"
-  ]
+  ],
+  "executionEvidenceDisposition": {
+    "status": "SUPERSEDED_UNVERIFIED_HISTORICAL_EXECUTION",
+    "replacement": "R009-clang-verification.json",
+    "reason": "Actual rerun matches both object identities and scanner summary; original local execution/first attempt/network-access narrative not verified when reported. Preserve history for audit; separate R011 official GCC evidence."
+  }
 }
