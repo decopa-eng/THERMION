@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "baseline": "3ddf7bcb5fa65b1d793c1dde92780647957a4911",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sources": [
+    {
+      "path": "components/heap/include/esp_heap_caps.h",
+      "blob": "235b02ca9940288373056db21f98b11f4c3d6305"
+    },
+    {
+      "path": "docs/en/api-reference/system/heap_debug.rst",
+      "blob": "cfe1ea605d96a1d1da6d7e20a5c9476d1a12838a"
+    },
+    {
+      "path": "docs/en/api-reference/system/mem_alloc.rst",
+      "blob": "0f8bb1ab5ef603c9f9d4b1f0eabc779da2292cfe"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/include/freertos/task.h",
+      "blob": "a52179fccd3abb2515e13a7e5e153239a7d1a181"
+    },
+    {
+      "path": "docs/en/api-reference/system/freertos_idf.rst",
+      "blob": "b8231bb07725c8d391c0a8e5673144bc03655991"
+    }
+  ],
+  "model": {
+    "fragmentation": {
+      "layouts": 4096,
+      "comparisons": 24576,
+      "falseFreeTotal": 10432,
+      "falseCrossBoundary": 884,
+      "byRequest": [
+        {
+          "req": 1,
+          "layouts": 4096,
+          "falseFreeTotal": 0,
+          "falseCrossBoundary": 0
+        },
+        {
+          "req": 2,
+          "layouts": 4096,
+          "falseFreeTotal": 428,
+          "falseCrossBoundary": 64
+        },
+        {
+          "req": 3,
+          "layouts": 4096,
+          "falseFreeTotal": 1857,
+          "falseCrossBoundary": 231
+        },
+        {
+          "req": 4,
+          "layouts": 4096,
+          "falseFreeTotal": 2837,
+          "falseCrossBoundary": 264
+        },
+        {
+          "req": 5,
+          "layouts": 4096,
+          "falseFreeTotal": 2927,
+          "falseCrossBoundary": 196
+        },
+        {
+          "req": 6,
+          "layouts": 4096,
+          "falseFreeTotal": 2383,
+          "falseCrossBoundary": 129
+        }
+      ],
+      "example": {
+        "cells": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "free": 4,
+        "largest": 3,
+        "request": 4
+      }
+    },
+    "low": {
+      "histories": 4096,
+      "strictUnder": 1680,
+      "equal": 2416,
+      "maxGap": 3,
+      "example": {
+        "a": [
+          0,
+          3,
+          3
+        ],
+        "b": [
+          3,
+          0,
+          0
+        ],
+        "sumMin": 0,
+        "joint": 3
+      }
+    },
+    "queue": {
+      "arrivalHistories": 4096,
+      "capacityRuns": 12288,
+      "intervals": 73728,
+      "overflowRuns": 10028,
+      "fullyDrainedLossRuns": 5180,
+      "byCapacity": [
+        {
+          "cap": 1,
+          "overflowRuns": 4032,
+          "fullyDrainedLossRuns": 4032,
+          "maxDropped": 12
+        },
+        {
+          "cap": 2,
+          "overflowRuns": 3719,
+          "fullyDrainedLossRuns": 1133,
+          "maxDropped": 11
+        },
+        {
+          "cap": 4,
+          "overflowRuns": 2277,
+          "fullyDrainedLossRuns": 15,
+          "maxDropped": 9
+        }
+      ],
+      "example": {
+        "cap": 1,
+        "arrivals": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "generated": 2,
+        "served": 1,
+        "dropped": 1,
+        "pending": 0
+      }
+    },
+    "overlap": {
+      "regions": [
+        {
+          "id": "A",
+          "free": 8,
+          "caps": [
+            "byte",
+            "dma"
+          ]
+        },
+        {
+          "id": "B",
+          "free": 6,
+          "caps": [
+            "byte"
+          ]
+        },
+        {
+          "id": "C",
+          "free": 4,
+          "caps": [
+            "exec"
+          ]
+        }
+      ],
+      "queries": {
+        "byte": 14,
+        "dma": 8,
+        "exec": 4
+      },
+      "distinctFree": 18,
+      "naiveSum": 26
+    }
+  },
+  "execution": "Connector JavaScript, original abstract model",
+  "limitations": [
+    "No target allocation, SDK runtime, OEM disassembly or firmware execution",
+    "Invented cells, event units and regions; no production budgets",
+    "Finite enumeration is not field failure probability or proof of a concurrent implementation",
+    "No actual resource improvement or physical gate closure"
+  ]
+}
