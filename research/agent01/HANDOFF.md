@@ -21,3 +21,5 @@ Klipper 03 CI [377/377 verified](klipper-03-ci.json). Final requested additional
 Snapmaker 01 CI verified 452/452 ([evidence](snapmaker-01-ci.json)). Stage 02 [controller cross-check](snapmaker-02.md), [evidence](snapmaker-02-evidence.json), [tests](snapmaker-02-tests.json). Next U1 forks and remaining relevant Snapmaker sources. No Prusa until owner command. CI separately verified.
 
 Snapmaker 02 CI verified 495/495 ([evidence](snapmaker-02-ci.json)). Stage 03 [U1 source comparison](snapmaker-03.md), [evidence](snapmaker-03-evidence.json), [tests](snapmaker-03-tests.json). Next screen/module firmware and legacy discovery. Prusa deferred. CI verification separate.
+
+Snapmaker 03 CI verified 540/540 ([evidence](snapmaker-03-ci.json)). Stage 04 [screen/module review](snapmaker-04.md), [evidence](snapmaker-04-evidence.json), [tests](snapmaker-04-tests.json). Next U1 Fluidd and targeted legacy status/issue evidence. Prusa deferred; CI separate.

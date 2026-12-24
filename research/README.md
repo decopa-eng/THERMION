@@ -55,3 +55,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 21 — MQTT events, projection lifecycle and AUTO correction](mqtt-event-projection.md), [evidence](mqtt-event-projection-evidence.json): pinned SDK event ABI, fragment checks, reset range, ten numeric mask transfers and corrected threshold operands.
 - [AJAN 01 — Snapmaker U1 stage 03](agent01/snapmaker-03.md), [evidence](agent01/snapmaker-03-evidence.json), [tests](agent01/snapmaker-03-tests.json).
 - [Stage 22 — BLE host/controller lifecycle](ble-lifecycle.md), [evidence](ble-lifecycle-evidence.json): SDK wrapper matching, controller state transitions, host exit and bounded cleanup-reference search.
+- [AJAN 01 — Snapmaker stage 04](agent01/snapmaker-04.md), [evidence](agent01/snapmaker-04-evidence.json), [tests](agent01/snapmaker-04-tests.json).

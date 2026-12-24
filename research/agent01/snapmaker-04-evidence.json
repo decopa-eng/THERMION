@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "Selected screen, legacy discovery, module and distribution documentation review. No vendor code, thermistor values, command sequences, binary bytes or hardware actions imported. Prusa deferred.",
+  "inventory": [
+    {
+      "repo": "Snapmaker/Snapmaker-SM2-Screen-App",
+      "ref": "b9c47648d165ab343b2c4d9d1b52960093e7b7fa",
+      "blobs": 1392,
+      "truncated": false
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-J1-Screen-App",
+      "ref": "58703911ffd1bd5831325eecd664f2bb5870eaa6",
+      "blobs": 3059,
+      "truncated": false
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-Artisan-Screen-App",
+      "ref": "7f75f6fc6ae5ae63e94b7db2b2b4aba356db7628",
+      "blobs": 3063,
+      "truncated": false
+    },
+    {
+      "repo": "Snapmaker/Snapmaker2-Modules",
+      "ref": "a2fefd5c127ecf9e4158c594ab6ff1e874c32a07",
+      "blobs": 1069,
+      "truncated": false
+    },
+    {
+      "repo": "Snapmaker/snapmaker_control",
+      "ref": "5c6f23d4d1890cf562e3d0fbc3f33ebacf6f5468",
+      "blobs": 5,
+      "truncated": false
+    },
+    {
+      "repo": "Snapmaker/snapmaker-monitor-directr2",
+      "ref": "a874556c83453f37a97c605b2bd5f9f1d605e7ae",
+      "blobs": 14,
+      "truncated": false
+    }
+  ],
+  "blobs": 8602,
+  "sources": [
+    {
+      "repo": "Snapmaker/Snapmaker-J1-Screen-App",
+      "ref": "58703911ffd1bd5831325eecd664f2bb5870eaa6",
+      "path": "platform/base/src/main/java/fabscreen/platform/base/legacy/connection/fabpacket/sacp/SACPPacketInputStream.java",
+      "blob": "9194e39d28a605e47a6ec1eecb5c74384898c8cb",
+      "lines": "17-115",
+      "observation": "Marker search, partial fill, minimum packet availability, header CRC8, length and trailing checksum; minimum advertised length validation not explicit in inspected path. No malformed input experiment against vendor implementation. Identical file blob also in Artisan screen tree."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-Artisan-Screen-App",
+      "ref": "7f75f6fc6ae5ae63e94b7db2b2b4aba356db7628",
+      "path": "platform/base/src/main/java/fabscreen/platform/base/service/machine/protocol/SACPProtocol.java",
+      "blob": "d333c385bf6dc01b1393049c9c973f7d3cfd7bf2",
+      "lines": "234-298",
+      "observation": "Heartbeat uses monotonic elapsed time and separate loss callback; after long gap first heartbeat may update timestamp without positive callback. Request counter includes 65535, unlike TypeScript modulo 65535. Synthetic push sequence namespace beyond 65535 is internal dispatch identity, not wire sequence. No device runtime reproduction."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SM2-Screen-App",
+      "ref": "b9c47648d165ab343b2c4d9d1b52960093e7b7fa",
+      "path": "libraries/fabscreen-legacy/src/main/java/fabscreen/libraries/legacy/server/socket/DiscoverServer.java",
+      "blob": "52055f81455f646a96a72d6dfe558ec21d136a6c",
+      "lines": "49-63,87-97",
+      "observation": "Legacy UDP discovery returns advertised name/address/model/status. Discovery metadata is only a candidate identity, not authenticated session or fresh thermal telemetry."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "path": "src/server/services/machine/network-discover/BroadcastMachineFinder.ts",
+      "blob": "aa12ac962d87509517b364ddcd10512523e1b142",
+      "lines": "29-64",
+      "observation": "Client splits advertised text, stores address from payload and selects dialect based on SACP attribute; records wall-clock receipt. Treat discovery metadata as untrusted hints; independently verify peer and authorized transport. No live discovery, spoofing, or network tests."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker2-Modules",
+      "ref": "a2fefd5c127ecf9e4158c594ab6ff1e874c32a07",
+      "path": "Marlin/src/device/temperature.cpp",
+      "blob": "1c712038a4ec3ba89a798879a8eb2246a7e312c5",
+      "lines": "74-86,108-155",
+      "observation": "Internal module report packs signed 16-bit measured temperature times ten and signed integer target, high byte first. ADC-ready and prefetched update paths distinct; report uses cached reading. This internal bus is not a demonstrated LAN protocol. No NTC values or controller settings copied."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker2-Modules",
+      "ref": "a2fefd5c127ecf9e4158c594ab6ff1e874c32a07",
+      "path": "Marlin/src/device/fan_fb.cpp",
+      "blob": "92b84e2df55c4b02a6abac7194777fb620b7bfcc",
+      "lines": "39-95",
+      "observation": "Fan command and pulse feedback separate; startup sentinel and timer update age distinguished; fault result can remain false until a new command. Timer callback activity alone does not prove fan rotation. No physical fault or timing proof; no vendor intervals adopted."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker2-Modules",
+      "ref": "a2fefd5c127ecf9e4158c594ab6ff1e874c32a07",
+      "path": "Marlin/src/module/enclosure_a400.cpp",
+      "blob": "9d29eb08365af9a2c102b45d4bf2f9dc8d6b3efa",
+      "lines": "101-113,196-270",
+      "observation": "Door states individually reported and combined; opening and closing have different validation intervals; periodic report and state-change report. No transfer of debounce intervals, interlocks or GPIO mapping."
+    },
+    {
+      "repo": "Snapmaker/snapmaker_control",
+      "ref": "5c6f23d4d1890cf562e3d0fbc3f33ebacf6f5468",
+      "path": "README.md",
+      "blob": "300fe5a08fe2bdad9c86c922a13da049e3b3d5de",
+      "lines": "1-44",
+      "observation": "Official binary distribution only, describes PIN binding for local U1 access. Not open source transport implementation; preserve normal authorization, no binary access or bypass attempted."
+    },
+    {
+      "repo": "Snapmaker/snapmaker-monitor-directr2",
+      "ref": "a874556c83453f37a97c605b2bd5f9f1d605e7ae",
+      "path": "README.md",
+      "blob": "ef858b73ca63cc49450c5af3f4700f7f60e0ab83",
+      "lines": "1-26",
+      "observation": "Browser analytics storage pipeline, unrelated to printer thermal telemetry. Excluded."
+    }
+  ],
+  "limitations": [
+    "One additional u1-fluidd inventory attempt exceeded tool call limit; not counted.",
+    "No full tree contents audit, no Android build, no module target build, no actual protocol or physical tests.",
+    "No local U1 PIN workflow or authorized access verified on device."
+  ]
+}

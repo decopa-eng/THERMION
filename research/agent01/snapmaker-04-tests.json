@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "scope": "Synthetic internal report shape, arithmetic, identity and observation checks. Not vendor parser, command, bus, network, control policy, physical validation or actual temperature range. Clock units synthetic.",
+  "total": 38,
+  "passed": 38,
+  "cases": [
+    {
+      "name": "internal_report_0",
+      "pass": true
+    },
+    {
+      "name": "internal_report_1",
+      "pass": true
+    },
+    {
+      "name": "internal_report_2",
+      "pass": true
+    },
+    {
+      "name": "internal_report_3",
+      "pass": true
+    },
+    {
+      "name": "internal_report_4",
+      "pass": true
+    },
+    {
+      "name": "invalid_report_0",
+      "pass": true
+    },
+    {
+      "name": "invalid_report_1",
+      "pass": true
+    },
+    {
+      "name": "invalid_report_2",
+      "pass": true
+    },
+    {
+      "name": "invalid_report_3",
+      "pass": true
+    },
+    {
+      "name": "invalid_report_4",
+      "pass": true
+    },
+    {
+      "name": "invalid_report_5",
+      "pass": true
+    },
+    {
+      "name": "invalid_report_6",
+      "pass": true
+    },
+    {
+      "name": "sequence_comparison_0",
+      "pass": true
+    },
+    {
+      "name": "sequence_comparison_1",
+      "pass": true
+    },
+    {
+      "name": "sequence_comparison_2",
+      "pass": true
+    },
+    {
+      "name": "java_last_wrap",
+      "pass": true
+    },
+    {
+      "name": "discovery_0",
+      "pass": true
+    },
+    {
+      "name": "discovery_1",
+      "pass": true
+    },
+    {
+      "name": "discovery_2",
+      "pass": true
+    },
+    {
+      "name": "discovery_3",
+      "pass": true
+    },
+    {
+      "name": "discovery_4",
+      "pass": true
+    },
+    {
+      "name": "discovery_5",
+      "pass": true
+    },
+    {
+      "name": "door_0",
+      "pass": true
+    },
+    {
+      "name": "door_1",
+      "pass": true
+    },
+    {
+      "name": "door_2",
+      "pass": true
+    },
+    {
+      "name": "door_3",
+      "pass": true
+    },
+    {
+      "name": "door_4",
+      "pass": true
+    },
+    {
+      "name": "door_5",
+      "pass": true
+    },
+    {
+      "name": "door_6",
+      "pass": true
+    },
+    {
+      "name": "door_7",
+      "pass": true
+    },
+    {
+      "name": "door_8",
+      "pass": true
+    },
+    {
+      "name": "fan_0",
+      "pass": true
+    },
+    {
+      "name": "fan_1",
+      "pass": true
+    },
+    {
+      "name": "fan_2",
+      "pass": true
+    },
+    {
+      "name": "fan_3",
+      "pass": true
+    },
+    {
+      "name": "fan_4",
+      "pass": true
+    },
+    {
+      "name": "fan_5",
+      "pass": true
+    },
+    {
+      "name": "fan_6",
+      "pass": true
+    }
+  ]
+}
