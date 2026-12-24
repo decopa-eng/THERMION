@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "stage": "R046",
+  "date": "2026-12-24",
+  "baseline": "3cce1ec237bd8b1ffc83a1e86c279e8fb6fd0afe",
+  "sdkCommit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sdkSources": [
+    {
+      "path": "components/esp_wifi/include/esp_wifi.h",
+      "blob": "d37c9da0e6e1c111f3b564fb677e27defbeea7a7",
+      "lines": "498–515,556–607,634–706"
+    },
+    {
+      "path": "components/esp_wifi/include/esp_wifi_types_generic.h",
+      "blob": "29c57e5f656cdd2a6361e3323dde334de116bc24",
+      "lines": "193–202,215–230,255–270,572–587"
+    },
+    {
+      "path": "docs/en/api-guides/wifi-driver/station-scenarios.rst",
+      "blob": "8063481c337a2c87672a5ee9d0d8580d8c78d048",
+      "lines": "248–270,307,350–386,443–444,887"
+    }
+  ],
+  "priorProjectSources": [
+    {
+      "path": "research/mqtt-reconnect-lifetime.md",
+      "blob": "2220aeda2d1e09021fe491b9cbfcc18b6fd01ab4",
+      "selected": [
+        "# Stage 85 — MQTT reconnect configuration, event wait and task exit",
+        "Agent 00 / 2026-12-24. Pinned official 04.00.00.02 image 2b9596864c24d57048f6ae2f8554dceb617c3241. [Structured evidence](mqtt-reconnect-lifetime-evidence.json). Extends Stages 20, 21, 33, 34 and 84 without repeating their inventories. Public SDK reference: [esp-mqtt pinned source](https://github.com/espressif/esp-mqtt/tree/cac1552e62b0474c162547b7cce345d7cd1aecfe). No vendor implementation, executable bytes, credentials or private topic contents ",
+        "| Disable SDK automatic reconnect | 1 | 1 |"
+      ]
+    },
+    {
+      "path": "research/agent99/R005-network-lifetime.md",
+      "blob": "aa0f0190c3309b96ee3da7d10cef85f69f1033e2",
+      "selected": [
+        "# Ajan 99 — R005: network lifetime, observation ownership and resource accounting",
+        "- [ESP-IDF 6.1.1 ESP32-C3 Wi-Fi API](https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32c3/api-reference/network/esp_wifi.html), scan API: driver-owned result memory requires explicit documented retrieval/cleanup. Resource ownership, notification and result readiness need separate accounting. No real scan performed.",
+        "| A99-083 | Initial connection failure differs from loss of established service | Independently define reconnect and user recovery outcomes, including bounded attempts and cancellation. No retry constant adopted. | OPEN-008 |"
+      ]
+    },
+    {
+      "path": "research/agent98/R038-wifi-resource-baseline.md",
+      "blob": "42b231726efd034e9053e02eb26c1a8b00c8195f",
+      "selected": [
+        "- Static Wi-Fi RX and selected static TX buffers are allocated from heap at initialization and released at deinitialization. The documented approximately 1.6 kB per buffer is not an exact C3 allocation receipt. Dynamic buffers depend on frame size and residency. An RX dynamic limit of zero denotes unlimited allocation subject to available RAM, not zero memory use.",
+        "- In non-PSRAM configurations the SDK favors dynamic TX utilization; static TX trades initialization residency for a different availability constraint. The selected legacy/04.x OEM counts 10 RX and 16 static TX differ from the generated SDK default of 10 static RX and 32 dynamic TX. Matching the OEM counts is a comparative scenario, not equivalent behavior.",
+        "Relative to base, bounded has 6400 B less approximate static buffer demand, 40 fewer configured dynamic slots (60000 B less hypothetical payload-slot capacity at 1500 B each), and 5760 B less nominal combined window capacity per TCP connection (17280 B for three). Static-TX comparison has approximately 25600 B additional static buffer demand relative to dynamic-TX base; that is not a measured heap loss or proof of lower peak in the dynamic varian"
+      ]
+    },
+    {
+      "path": "research/agent98/R045-pm-lock-residency.md",
+      "blob": "c3735cd81fa734780a03efdc5967b0d9f7f19d42",
+      "selected": [
+        "# THERMION — Agent 98 R045 | CPU and Wi-Fi PM lock residency accounting",
+        "**Status:** PINNED CONTRACT AND EXECUTED ABSTRACT MODEL COMPLETE / ACTUAL RESIDENCY AND PERFORMANCE OPEN",
+        "The owner prioritizes firmware size, RAM, CPU and Wi-Fi optimization. R038 established actual Wi-Fi configuration profiles; R039–R044 measured static archive, storage, stack and memory-provider evidence. This round addresses a different CPU/Wi-Fi coupling: overlapping power-management constraints and the validity of residency accounting. Agent 00 already screened OEM clock and power-save references and timer dispatch. R045 does not repeat OEM dec"
+      ]
+    }
+  ],
+  "sourcePathCorrection": "Two guessed old document paths returned NOT_FOUND. Located the current split station-scenarios.rst via pinned tree.",
+  "model": {
+    "path": "R046-scan-model.js",
+    "blob": "ac51b6de594bf704269f202f6ce8b7de0207e70c",
+    "execution": "Actual JS isolate execution of final published study function",
+    "initialOracleCorrection": "First run failed a horizon arithmetic assertion when L exceeded the entire horizon. Corrected the count to max(0,H-L+1), reran successfully; no driver or firmware defect implied.",
+    "scheduleProfiles": 576,
+    "feasibleProfiles": 288,
+    "noOpportunityProfiles": 288,
+    "zeroGapProfiles": 64,
+    "checks": 2289,
+    "cleanup": {
+      "cases": 561,
+      "partialReadOnlyResidual": 5984,
+      "partialReadOnlyCases": 528,
+      "clearSuccessResidual": 0,
+      "clearSuccessCases": 561,
+      "clearFailureUnresolvedCases": 528,
+      "clearFailureUnresolvedRecords": 5984
+    }
+  },
+  "limitations": [
+    "Dimensionless repeating busy/gap model; no actual scans, reconnections, RF, scheduler, heap, latency or power measurements.",
+    "Opportunity count assumes nonpreempted contiguous idle interval, deterministic repeating occupancy, no scan start overhead. Not real scan duration or probability.",
+    "Single scan generation only; no assumptions about automatic cleanup on subsequent scans, retry/cancellation races or failed cleanup side effects. Unresolved residual is conservative model bookkeeping, not measured leaked bytes.",
+    "No product retry settings, scan duration, firmware, deployment, safety policy or new OEM decoding."
+  ]
+}
