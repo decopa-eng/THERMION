@@ -1,0 +1,490 @@
+{
+  "schema": 1,
+  "stage": 68,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Five legacy pinned BIN rereads, selected three call-site operand sets per record, marker branch reread; 04.x cross-linked to Stage 67/66 and independently rechecked marker materialization. No stored value extraction or execution.",
+  "legacy": [
+    {
+      "version": "1.0.1",
+      "blob": "1aa0d3695f1dad183c419ae0d4caf741839779de",
+      "read_wrapper": "0x4200c0d8",
+      "write_wrapper": "0x4200c122",
+      "marker": {
+        "expected": "0x20260116",
+        "compare_lui": "0x4200c1d6",
+        "compare_addi": "0x4200c1da",
+        "branch": "0x4200c1de",
+        "match_target": "0x4200c288",
+        "default_lui": "0x4200c1e2",
+        "default_addi": "0x4200c1e6",
+        "immediate_read_status_check": false
+      },
+      "records": [
+        {
+          "key": "sign",
+          "key_address": "0x3c0e6998",
+          "bytes": 4,
+          "read": "0x4200c1d0",
+          "default_write": "0x4200c1f8",
+          "deferred_write": "0x4200c436"
+        },
+        {
+          "key": "ntc_bit",
+          "key_address": "0x3c0e69a0",
+          "bytes": 4,
+          "read": "0x4200c2b2",
+          "default_write": "0x4200c20e",
+          "deferred_write": "0x4200c410"
+        },
+        {
+          "key": "wifi_info",
+          "key_address": "0x3c0e69a8",
+          "bytes": 228,
+          "read": "0x4200c29c",
+          "default_write": "0x4200c226",
+          "deferred_write": "0x4200c36e"
+        },
+        {
+          "key": "bambu_mqtt_info",
+          "key_address": "0x3c0e69b4",
+          "bytes": 169,
+          "read": "0x4200c2ca",
+          "default_write": "0x4200c23e",
+          "deferred_write": "0x4200c3a8"
+        },
+        {
+          "key": "hotspot_ip",
+          "key_address": "0x3c0e61f0",
+          "bytes": 4,
+          "read": "0x4200c2f6",
+          "default_write": "0x4200c254",
+          "deferred_write": "0x4200c384"
+        },
+        {
+          "key": "ui_info",
+          "key_address": "0x3c0e69c4",
+          "bytes": 4,
+          "read": "0x4200c2e0",
+          "default_write": "0x4200c26a",
+          "deferred_write": "0x4200c3ca"
+        },
+        {
+          "key": "panda_breath",
+          "key_address": "0x3c0e69cc",
+          "bytes": 16,
+          "read": "0x4200c30c",
+          "default_write": "0x4200c280",
+          "deferred_write": "0x4200c3ec"
+        }
+      ],
+      "selected_payload_bytes": 429
+    },
+    {
+      "version": "1.0.2",
+      "blob": "fec40a7036563b4271f36333750a12d5d87a779e",
+      "read_wrapper": "0x4200bfee",
+      "write_wrapper": "0x4200c038",
+      "marker": {
+        "expected": "0x20260127",
+        "compare_lui": "0x4200c0ec",
+        "compare_addi": "0x4200c0f0",
+        "branch": "0x4200c0f4",
+        "match_target": "0x4200c19e",
+        "default_lui": "0x4200c0f8",
+        "default_addi": "0x4200c0fc",
+        "immediate_read_status_check": false
+      },
+      "records": [
+        {
+          "key": "sign",
+          "key_address": "0x3c0e67a8",
+          "bytes": 4,
+          "read": "0x4200c0e6",
+          "default_write": "0x4200c10e",
+          "deferred_write": "0x4200c34c"
+        },
+        {
+          "key": "ntc_bit",
+          "key_address": "0x3c0e67b0",
+          "bytes": 4,
+          "read": "0x4200c1c8",
+          "default_write": "0x4200c124",
+          "deferred_write": "0x4200c326"
+        },
+        {
+          "key": "wifi_info",
+          "key_address": "0x3c0e67b8",
+          "bytes": 228,
+          "read": "0x4200c1b2",
+          "default_write": "0x4200c13c",
+          "deferred_write": "0x4200c284"
+        },
+        {
+          "key": "bambu_mqtt_info",
+          "key_address": "0x3c0e67c4",
+          "bytes": 169,
+          "read": "0x4200c1e0",
+          "default_write": "0x4200c154",
+          "deferred_write": "0x4200c2be"
+        },
+        {
+          "key": "hotspot_ip",
+          "key_address": "0x3c0e61f0",
+          "bytes": 4,
+          "read": "0x4200c20c",
+          "default_write": "0x4200c16a",
+          "deferred_write": "0x4200c29a"
+        },
+        {
+          "key": "ui_info",
+          "key_address": "0x3c0e67d4",
+          "bytes": 4,
+          "read": "0x4200c1f6",
+          "default_write": "0x4200c180",
+          "deferred_write": "0x4200c2e0"
+        },
+        {
+          "key": "panda_breath",
+          "key_address": "0x3c0e67dc",
+          "bytes": 16,
+          "read": "0x4200c222",
+          "default_write": "0x4200c196",
+          "deferred_write": "0x4200c302"
+        }
+      ],
+      "selected_payload_bytes": 429
+    },
+    {
+      "version": "1.0.3",
+      "blob": "7ecca878477126bdd4df0bdb240928211c3ef189",
+      "read_wrapper": "0x4200cde4",
+      "write_wrapper": "0x4200ce2e",
+      "marker": {
+        "expected": "0x20260122",
+        "compare_lui": "0x4200cee2",
+        "compare_addi": "0x4200cee6",
+        "branch": "0x4200ceea",
+        "match_target": "0x4200cfac",
+        "default_lui": "0x4200ceee",
+        "default_addi": "0x4200cef2",
+        "immediate_read_status_check": false
+      },
+      "records": [
+        {
+          "key": "sign",
+          "key_address": "0x3c0e6820",
+          "bytes": 4,
+          "read": "0x4200cedc",
+          "default_write": "0x4200cf04",
+          "deferred_write": "0x4200d196"
+        },
+        {
+          "key": "ntc_bit",
+          "key_address": "0x3c0e6828",
+          "bytes": 4,
+          "read": "0x4200cfd6",
+          "default_write": "0x4200cf1a",
+          "deferred_write": "0x4200d170"
+        },
+        {
+          "key": "wifi_info",
+          "key_address": "0x3c0e6830",
+          "bytes": 228,
+          "read": "0x4200cfc0",
+          "default_write": "0x4200cf32",
+          "deferred_write": "0x4200d0a8"
+        },
+        {
+          "key": "bambu_mqtt_info",
+          "key_address": "0x3c0e683c",
+          "bytes": 169,
+          "read": "0x4200cfee",
+          "default_write": "0x4200cf4a",
+          "deferred_write": "0x4200d0e2"
+        },
+        {
+          "key": "hotspot_ip",
+          "key_address": "0x3c0e632c",
+          "bytes": 4,
+          "read": "0x4200d01a",
+          "default_write": "0x4200cf60",
+          "deferred_write": "0x4200d0be"
+        },
+        {
+          "key": "ui_info",
+          "key_address": "0x3c0e684c",
+          "bytes": 4,
+          "read": "0x4200d004",
+          "default_write": "0x4200cf76",
+          "deferred_write": "0x4200d104"
+        },
+        {
+          "key": "panda_breath",
+          "key_address": "0x3c0e6854",
+          "bytes": 20,
+          "read": "0x4200d030",
+          "default_write": "0x4200cf8c",
+          "deferred_write": "0x4200d14c"
+        },
+        {
+          "key": "moonraker_info",
+          "key_address": "0x3c0e6864",
+          "bytes": 132,
+          "read": "0x4200d064",
+          "default_write": "0x4200cfa4",
+          "deferred_write": "0x4200d12a"
+        }
+      ],
+      "selected_payload_bytes": 565
+    },
+    {
+      "version": "1.0.4",
+      "blob": "1e4afa90264f64227feebbdbf78a55e99cbde610",
+      "read_wrapper": "0x4200d4e6",
+      "write_wrapper": "0x4200d530",
+      "marker": {
+        "expected": "0x20260421",
+        "compare_lui": "0x4200d5e4",
+        "compare_addi": "0x4200d5e8",
+        "branch": "0x4200d5ec",
+        "match_target": "0x4200d6c6",
+        "default_lui": "0x4200d5f0",
+        "default_addi": "0x4200d5f4",
+        "immediate_read_status_check": false
+      },
+      "records": [
+        {
+          "key": "sign",
+          "key_address": "0x3c0e6870",
+          "bytes": 4,
+          "read": "0x4200d5de",
+          "default_write": "0x4200d606",
+          "deferred_write": "0x4200d8f4"
+        },
+        {
+          "key": "ntc_bit",
+          "key_address": "0x3c0e6878",
+          "bytes": 4,
+          "read": "0x4200d6f0",
+          "default_write": "0x4200d61c",
+          "deferred_write": "0x4200d8ce"
+        },
+        {
+          "key": "wifi_info",
+          "key_address": "0x3c0e6880",
+          "bytes": 228,
+          "read": "0x4200d6da",
+          "default_write": "0x4200d634",
+          "deferred_write": "0x4200d7e0"
+        },
+        {
+          "key": "bambu_mqtt_info",
+          "key_address": "0x3c0e688c",
+          "bytes": 169,
+          "read": "0x4200d708",
+          "default_write": "0x4200d64c",
+          "deferred_write": "0x4200d81a"
+        },
+        {
+          "key": "hotspot_ip",
+          "key_address": "0x3c0e637c",
+          "bytes": 4,
+          "read": "0x4200d74c",
+          "default_write": "0x4200d67a",
+          "deferred_write": "0x4200d7f6"
+        },
+        {
+          "key": "ui_info",
+          "key_address": "0x3c0e68ac",
+          "bytes": 4,
+          "read": "0x4200d736",
+          "default_write": "0x4200d690",
+          "deferred_write": "0x4200d862"
+        },
+        {
+          "key": "panda_breath",
+          "key_address": "0x3c0e68b4",
+          "bytes": 20,
+          "read": "0x4200d762",
+          "default_write": "0x4200d6a6",
+          "deferred_write": "0x4200d8aa"
+        },
+        {
+          "key": "moonraker_info",
+          "key_address": "0x3c0e68c4",
+          "bytes": 132,
+          "read": "0x4200d79c",
+          "default_write": "0x4200d6be",
+          "deferred_write": "0x4200d888"
+        },
+        {
+          "key": "ha_mqtt_info",
+          "key_address": "0x3c0e689c",
+          "bytes": 146,
+          "read": "0x4200d720",
+          "default_write": "0x4200d664",
+          "deferred_write": "0x4200d840"
+        }
+      ],
+      "selected_payload_bytes": 711
+    },
+    {
+      "version": "1.0.5",
+      "blob": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+      "read_wrapper": "0x4200d4c2",
+      "write_wrapper": "0x4200d50c",
+      "marker": {
+        "expected": "0x20261212",
+        "compare_lui": "0x4200d5c0",
+        "compare_addi": "0x4200d5c4",
+        "branch": "0x4200d5c8",
+        "match_target": "0x4200d6a2",
+        "default_lui": "0x4200d5cc",
+        "default_addi": "0x4200d5d0",
+        "immediate_read_status_check": false
+      },
+      "records": [
+        {
+          "key": "sign",
+          "key_address": "0x3c0e6888",
+          "bytes": 4,
+          "read": "0x4200d5ba",
+          "default_write": "0x4200d5e2",
+          "deferred_write": "0x4200d8d0"
+        },
+        {
+          "key": "ntc_bit",
+          "key_address": "0x3c0e6890",
+          "bytes": 4,
+          "read": "0x4200d6cc",
+          "default_write": "0x4200d5f8",
+          "deferred_write": "0x4200d8aa"
+        },
+        {
+          "key": "wifi_info",
+          "key_address": "0x3c0e6898",
+          "bytes": 228,
+          "read": "0x4200d6b6",
+          "default_write": "0x4200d610",
+          "deferred_write": "0x4200d7bc"
+        },
+        {
+          "key": "bambu_mqtt_info",
+          "key_address": "0x3c0e68a4",
+          "bytes": 177,
+          "read": "0x4200d6e4",
+          "default_write": "0x4200d628",
+          "deferred_write": "0x4200d7f6"
+        },
+        {
+          "key": "hotspot_ip",
+          "key_address": "0x3c0e6390",
+          "bytes": 4,
+          "read": "0x4200d728",
+          "default_write": "0x4200d656",
+          "deferred_write": "0x4200d7d2"
+        },
+        {
+          "key": "ui_info",
+          "key_address": "0x3c0e68c4",
+          "bytes": 4,
+          "read": "0x4200d712",
+          "default_write": "0x4200d66c",
+          "deferred_write": "0x4200d83e"
+        },
+        {
+          "key": "panda_breath",
+          "key_address": "0x3c0e68cc",
+          "bytes": 20,
+          "read": "0x4200d73e",
+          "default_write": "0x4200d682",
+          "deferred_write": "0x4200d886"
+        },
+        {
+          "key": "moonraker_info",
+          "key_address": "0x3c0e68dc",
+          "bytes": 132,
+          "read": "0x4200d778",
+          "default_write": "0x4200d69a",
+          "deferred_write": "0x4200d864"
+        },
+        {
+          "key": "ha_mqtt_info",
+          "key_address": "0x3c0e68b4",
+          "bytes": 146,
+          "read": "0x4200d6fc",
+          "default_write": "0x4200d640",
+          "deferred_write": "0x4200d81c"
+        }
+      ],
+      "selected_payload_bytes": 719
+    }
+  ],
+  "new_04": {
+    "version": "04.00.00.02",
+    "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+    "marker": {
+      "expected": "0x20261114",
+      "compare_lui": "0x4200a446",
+      "compare_addi": "0x4200a44a",
+      "branch": "0x4200a486",
+      "match_target": "0x4200a552"
+    },
+    "records": [
+      {
+        "key": "sign",
+        "bytes": 4
+      },
+      {
+        "key": "ntc_bit",
+        "bytes": 4
+      },
+      {
+        "key": "wifi_info",
+        "bytes": 228
+      },
+      {
+        "key": "bambu_mqtt_info",
+        "bytes": 169
+      },
+      {
+        "key": "ha_mqtt_info",
+        "bytes": 146
+      },
+      {
+        "key": "hotspot_ip",
+        "bytes": 4
+      },
+      {
+        "key": "ui_info",
+        "bytes": 4
+      },
+      {
+        "key": "panda_breath",
+        "bytes": 36
+      },
+      {
+        "key": "moonraker_info",
+        "bytes": 132
+      },
+      {
+        "key": "device_auth",
+        "bytes": 290
+      },
+      {
+        "key": "dev_wifi_type",
+        "bytes": 4
+      }
+    ],
+    "selected_payload_bytes": 1021
+  },
+  "limits": [
+    "All sizes are requested blob lengths; matching names and lengths do not prove field layout or semantics.",
+    "Marker values are opaque version-associated constants, not authenticated version metadata or dates.",
+    "Selected equality branch does not prove cross-version migration, full defaults, successful writes, rollback behavior or data loss.",
+    "Legacy selected sign read result is not immediately tested before marker comparison; this does not establish the actual stack value under read failure.",
+    "No credential contents, actual NVS pages, flash usage, physical hardware or production migration implementation."
+  ]
+}
