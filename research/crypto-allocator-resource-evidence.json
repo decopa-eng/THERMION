@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Six pinned primary binary rereads; mixed-width linear executable instruction screen for exact LUI upper immediates, selected local operand/control-flow checks, 04.x file-backed DRAM pointer inspection; pinned public SDK comparison. No target operation.",
+  "sdk": {
+    "refs": [
+      "v5.1.4",
+      "v5.3.3"
+    ],
+    "registers": "components/soc/esp32c3/include/soc/hwcrypto_reg.h",
+    "bases": "components/soc/esp32c3/include/soc/reg_base.h",
+    "aes_hal": "components/hal/aes_hal.c",
+    "sha_hal": "components/hal/sha_hal.c",
+    "allocator": "components/mbedtls/port/esp_mem.c",
+    "heap": "components/heap/include/esp_heap_caps.h"
+  },
+  "literal_screen": {
+    "bases": [
+      "0x6003a000",
+      "0x6003b000",
+      "0x6003c000",
+      "0x6003d000"
+    ],
+    "images": [
+      {
+        "version": "1.0.1",
+        "blob": "1aa0d3695f1dad183c419ae0d4caf741839779de",
+        "counts": [
+          8,
+          7,
+          5,
+          10
+        ],
+        "first_anchors": [
+          "0x4206ba14",
+          "0x4209bb2a",
+          "0x4206ca0c",
+          "0x4206c99c"
+        ]
+      },
+      {
+        "version": "1.0.2",
+        "blob": "fec40a7036563b4271f36333750a12d5d87a779e",
+        "counts": [
+          8,
+          7,
+          5,
+          10
+        ],
+        "first_anchors": [
+          "0x4206b94e",
+          "0x4209ba64",
+          "0x4206c946",
+          "0x4206c8d6"
+        ]
+      },
+      {
+        "version": "1.0.3",
+        "blob": "7ecca878477126bdd4df0bdb240928211c3ef189",
+        "counts": [
+          8,
+          7,
+          0,
+          0
+        ],
+        "first_anchors": [
+          "0x42071ed8",
+          "0x420a1cc4",
+          null,
+          null
+        ]
+      },
+      {
+        "version": "1.0.4",
+        "blob": "1e4afa90264f64227feebbdbf78a55e99cbde610",
+        "counts": [
+          8,
+          7,
+          0,
+          0
+        ],
+        "first_anchors": [
+          "0x42073b30",
+          "0x420a3928",
+          null,
+          null
+        ]
+      },
+      {
+        "version": "1.0.5",
+        "blob": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+        "counts": [
+          8,
+          7,
+          0,
+          0
+        ],
+        "first_anchors": [
+          "0x42073818",
+          "0x420a3610",
+          null,
+          null
+        ]
+      },
+      {
+        "version": "04.00.00.02",
+        "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+        "counts": [
+          15,
+          8,
+          0,
+          4
+        ],
+        "first_anchors": [
+          "0x42089c72",
+          "0x420b4626",
+          null,
+          "0x420c3208"
+        ]
+      }
+    ],
+    "counts_are_access_counts": false
+  },
+  "new_04": {
+    "aes": {
+      "dma_start": "0x420b47d2",
+      "enable_store": "0x420b47dc",
+      "block_count_store": "0x420b47e6",
+      "trigger_store": "0x420b47ec",
+      "wait_entry": "0x420b48b0",
+      "state_read": "0x420b48ba",
+      "state_expected": 2,
+      "wait_branch": "0x420b48bc",
+      "finish_entry": "0x420b47f0",
+      "exit_store": "0x420b47f8",
+      "disable_store": "0x420b4804",
+      "mode_entry": "0x420b480a",
+      "mode_store": "0x420b4812",
+      "mode_compare": 3,
+      "inc_store": "0x420b4822",
+      "selected_call_chain": [
+        "0x42089caa",
+        "0x42089cae",
+        "0x42089cb8"
+      ]
+    },
+    "sha": {
+      "wait_entry": "0x420b4626",
+      "busy_read": "0x420b462c",
+      "wait_branch": "0x420b462e",
+      "block_entry": "0x420b4632",
+      "block_wait_call": "0x420b4646",
+      "text_store": "0x420b4682",
+      "mode_store": "0x420b465e",
+      "first_store": "0x420b4666",
+      "continue_store": "0x420b4686",
+      "dma_entry": "0x420b468a",
+      "dma_wait_call": "0x420b469a",
+      "dma_count_store": "0x420b46a6",
+      "dma_mode_store": "0x420b46aa",
+      "dma_first_store": "0x420b46b4",
+      "dma_continue_store": "0x420b46c2",
+      "block_callers": [
+        "0x42089db8",
+        "0x42089dca"
+      ],
+      "dma_caller": "0x42089f24",
+      "post_dma_wait": "0x42089f28"
+    },
+    "allocator": {
+      "gp": "0x3fc90a00",
+      "calloc_slot": "0x3fc9045c",
+      "free_slot": "0x3fc90458",
+      "calloc_initial_pointer": "0x420841ae",
+      "free_initial_pointer": "0x420841bc",
+      "calloc_capability": 2052,
+      "capability_lui": "0x420841ae",
+      "capability_addi": "0x420841b0",
+      "calloc_tail": "0x420841b8",
+      "calloc_target": "0x40380940",
+      "free_tail": "0x420841c0",
+      "free_target": "0x403809d4",
+      "capability_names": [
+        "MALLOC_CAP_INTERNAL",
+        "MALLOC_CAP_8BIT"
+      ],
+      "bounded_resolved_slot_store_count": 0,
+      "runtime_binding_proven": false
+    },
+    "adjacent_base_example": {
+      "base": "0x6003d000",
+      "stores": [
+        "0x420c3210",
+        "0x420c321c",
+        "0x420c3228",
+        "0x420c3234"
+      ],
+      "offsets": [
+        1584,
+        1588,
+        1592,
+        1596
+      ],
+      "role": "DS-region address writes; no complete operation attribution"
+    }
+  },
+  "legacy_rsa": {
+    "version": "1.0.1",
+    "clean_read": "0x4206c9a0",
+    "clean_address": "0x6003c808",
+    "interrupt_config_store": "0x4206c9ae",
+    "interrupt_address": "0x6003c82c",
+    "length_store": "0x4206ca4e",
+    "length_address": "0x6003c804",
+    "start_store": "0x4206ca9e",
+    "start_address": "0x6003c80c",
+    "result_wait_read": "0x4206c9f8",
+    "result_wait_address": "0x6003c818",
+    "result_base_materialization": "0x4206ca10",
+    "result_base": "0x6003c200"
+  },
+  "limits": [
+    "Literal materializations are neither access counts nor complete coverage; signed offsets from the adjacent DS base can address RSA registers.",
+    "Selected 04.x AES/SHA HAL calls demonstrate executable hardware-facing paths, not runtime execution of a specific TLS ciphersuite.",
+    "04.x initialized allocator pointer bindings and capability argument do not prove later runtime binding or allocation success; indirect/aliased writes are not excluded.",
+    "No ECC acceleration, crypto CPU load, hardware utilization, dynamic TLS buffer setting or measured power/heap claim.",
+    "No changes to crypto policy, firmware implementation, deployment, physical tests or P0 closure."
+  ]
+}

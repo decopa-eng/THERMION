@@ -85,3 +85,6 @@ Six primary images: selected TCPIP mailbox 32 slots, stack 3584 B, priority 18. 
 
 ## Stage 38 — Ajan 00
 Six primary images: selected TLS setup requests 16717/4429 B, matching normal zeroize/free sizes; 04.x conditional handshake requests 220/152/592 B, allocator indirection. Actual TLS peak, compiled resizing options, dispatch target, negotiated crypto and CPU remain OPEN. See research/tls-record-allocation.md and JSON. No P0 closure; status-only chat.
+
+## Stage 39 — Ajan 00
+Six-image AES/SHA/RSA/adjacent-region LUI screen; selected 04.x AES DMA and SHA block/DMA calls; 1.0.1 RSA register path; 04.x TLS initial DRAM pointer binding and 2052 internal/8-bit allocation capability. Runtime rebinding, ECC, active cipher, dynamic buffers, measured CPU/heap/power and physical P0 remain OPEN. See research/crypto-allocator-resource.md and JSON. Status-only chat; no implementation or P0 closure.

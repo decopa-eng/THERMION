@@ -92,3 +92,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 38 — TLS record and handshake allocation](tls-record-allocation.md), [evidence](tls-record-allocation-evidence.json): six-image record allocation sizes and cleanup, 04.x handshake requests and allocator dispatch.
 
 - **[AJAN 01 — Birleşik kanonik araştırma](agent01/CONSOLIDATED-RESEARCH.md)**: konu bazında tekilleştirilmiş BIGTREETECH, Bambu Lab, Klipper, Snapmaker ve Prusa araştırması; sabitlenmiş kaynak/kanıt indeksi ve açık doğrulama kapıları. Eski raporlar arşivdir.
+- [Stage 39 — Crypto hardware and initial allocator binding](crypto-allocator-resource.md), [evidence](crypto-allocator-resource-evidence.json): six-image register-base screen, selected AES/SHA hardware paths, legacy RSA register evidence and TLS initial capability binding.
