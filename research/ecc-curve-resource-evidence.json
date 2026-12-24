@@ -1,0 +1,738 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Six pinned primary BIN rereads; aligned data screen matching exact public group/TLS ID/size/name tuple, adjacent 12-byte stride and zero terminator, bounded executable address-materialization screen; targeted 04.x operands and GDMA delete/slot-store screen. No target execution.",
+  "sdk": {
+    "idf": "v5.3.3",
+    "mbedtls_submodules": [
+      "09bba150d0d822aad2e58d71723f5407da5c21e0",
+      "98fcfd6d2cea90d306e8fde8e5bffd6087c9cda8"
+    ],
+    "ecp": "library/ecp.c",
+    "header": "include/mbedtls/ecp.h",
+    "soc": "components/soc/esp32c3/include/soc/soc_caps.h",
+    "kconfig": "components/mbedtls/Kconfig",
+    "gdma": "components/mbedtls/port/crypto_shared_gdma/esp_crypto_shared_gdma.c"
+  },
+  "images": [
+    {
+      "version": "1.0.1",
+      "blob": "1aa0d3695f1dad183c419ae0d4caf741839779de",
+      "base": "0x3c0fe6b4",
+      "terminator": "0x3c0fe744",
+      "stride": 12,
+      "record_bytes": 156,
+      "refs": [
+        "0x42061c30"
+      ],
+      "curves": [
+        {
+          "group": 5,
+          "tls_id": 25,
+          "bit_size": 521,
+          "name": "secp521r1",
+          "address": "0x3c0fe6b4",
+          "name_pointer": "0x3c0fe5cc"
+        },
+        {
+          "group": 8,
+          "tls_id": 28,
+          "bit_size": 512,
+          "name": "brainpoolP512r1",
+          "address": "0x3c0fe6c0",
+          "name_pointer": "0x3c0fe5d8"
+        },
+        {
+          "group": 4,
+          "tls_id": 24,
+          "bit_size": 384,
+          "name": "secp384r1",
+          "address": "0x3c0fe6cc",
+          "name_pointer": "0x3c0fe5e8"
+        },
+        {
+          "group": 7,
+          "tls_id": 27,
+          "bit_size": 384,
+          "name": "brainpoolP384r1",
+          "address": "0x3c0fe6d8",
+          "name_pointer": "0x3c0fe5f4"
+        },
+        {
+          "group": 3,
+          "tls_id": 23,
+          "bit_size": 256,
+          "name": "secp256r1",
+          "address": "0x3c0fe6e4",
+          "name_pointer": "0x3c0fe604"
+        },
+        {
+          "group": 12,
+          "tls_id": 22,
+          "bit_size": 256,
+          "name": "secp256k1",
+          "address": "0x3c0fe6f0",
+          "name_pointer": "0x3c0fe610"
+        },
+        {
+          "group": 6,
+          "tls_id": 26,
+          "bit_size": 256,
+          "name": "brainpoolP256r1",
+          "address": "0x3c0fe6fc",
+          "name_pointer": "0x3c0fe61c"
+        },
+        {
+          "group": 2,
+          "tls_id": 21,
+          "bit_size": 224,
+          "name": "secp224r1",
+          "address": "0x3c0fe708",
+          "name_pointer": "0x3c0fe62c"
+        },
+        {
+          "group": 11,
+          "tls_id": 20,
+          "bit_size": 224,
+          "name": "secp224k1",
+          "address": "0x3c0fe714",
+          "name_pointer": "0x3c0fe638"
+        },
+        {
+          "group": 1,
+          "tls_id": 19,
+          "bit_size": 192,
+          "name": "secp192r1",
+          "address": "0x3c0fe720",
+          "name_pointer": "0x3c0fe644"
+        },
+        {
+          "group": 10,
+          "tls_id": 18,
+          "bit_size": 192,
+          "name": "secp192k1",
+          "address": "0x3c0fe72c",
+          "name_pointer": "0x3c0fe650"
+        },
+        {
+          "group": 9,
+          "tls_id": 29,
+          "bit_size": 256,
+          "name": "x25519",
+          "address": "0x3c0fe738",
+          "name_pointer": "0x3c0fe65c"
+        }
+      ]
+    },
+    {
+      "version": "1.0.2",
+      "blob": "fec40a7036563b4271f36333750a12d5d87a779e",
+      "base": "0x3c0fe53c",
+      "terminator": "0x3c0fe5cc",
+      "stride": 12,
+      "record_bytes": 156,
+      "refs": [
+        "0x42061b6a"
+      ],
+      "curves": [
+        {
+          "group": 5,
+          "tls_id": 25,
+          "bit_size": 521,
+          "name": "secp521r1",
+          "address": "0x3c0fe53c",
+          "name_pointer": "0x3c0fe454"
+        },
+        {
+          "group": 8,
+          "tls_id": 28,
+          "bit_size": 512,
+          "name": "brainpoolP512r1",
+          "address": "0x3c0fe548",
+          "name_pointer": "0x3c0fe460"
+        },
+        {
+          "group": 4,
+          "tls_id": 24,
+          "bit_size": 384,
+          "name": "secp384r1",
+          "address": "0x3c0fe554",
+          "name_pointer": "0x3c0fe470"
+        },
+        {
+          "group": 7,
+          "tls_id": 27,
+          "bit_size": 384,
+          "name": "brainpoolP384r1",
+          "address": "0x3c0fe560",
+          "name_pointer": "0x3c0fe47c"
+        },
+        {
+          "group": 3,
+          "tls_id": 23,
+          "bit_size": 256,
+          "name": "secp256r1",
+          "address": "0x3c0fe56c",
+          "name_pointer": "0x3c0fe48c"
+        },
+        {
+          "group": 12,
+          "tls_id": 22,
+          "bit_size": 256,
+          "name": "secp256k1",
+          "address": "0x3c0fe578",
+          "name_pointer": "0x3c0fe498"
+        },
+        {
+          "group": 6,
+          "tls_id": 26,
+          "bit_size": 256,
+          "name": "brainpoolP256r1",
+          "address": "0x3c0fe584",
+          "name_pointer": "0x3c0fe4a4"
+        },
+        {
+          "group": 2,
+          "tls_id": 21,
+          "bit_size": 224,
+          "name": "secp224r1",
+          "address": "0x3c0fe590",
+          "name_pointer": "0x3c0fe4b4"
+        },
+        {
+          "group": 11,
+          "tls_id": 20,
+          "bit_size": 224,
+          "name": "secp224k1",
+          "address": "0x3c0fe59c",
+          "name_pointer": "0x3c0fe4c0"
+        },
+        {
+          "group": 1,
+          "tls_id": 19,
+          "bit_size": 192,
+          "name": "secp192r1",
+          "address": "0x3c0fe5a8",
+          "name_pointer": "0x3c0fe4cc"
+        },
+        {
+          "group": 10,
+          "tls_id": 18,
+          "bit_size": 192,
+          "name": "secp192k1",
+          "address": "0x3c0fe5b4",
+          "name_pointer": "0x3c0fe4d8"
+        },
+        {
+          "group": 9,
+          "tls_id": 29,
+          "bit_size": 256,
+          "name": "x25519",
+          "address": "0x3c0fe5c0",
+          "name_pointer": "0x3c0fe4e4"
+        }
+      ]
+    },
+    {
+      "version": "1.0.3",
+      "blob": "7ecca878477126bdd4df0bdb240928211c3ef189",
+      "base": "0x3c12794c",
+      "terminator": "0x3c1279dc",
+      "stride": 12,
+      "record_bytes": 156,
+      "refs": [
+        "0x42067eca"
+      ],
+      "curves": [
+        {
+          "group": 5,
+          "tls_id": 25,
+          "bit_size": 521,
+          "name": "secp521r1",
+          "address": "0x3c12794c",
+          "name_pointer": "0x3c127864"
+        },
+        {
+          "group": 8,
+          "tls_id": 28,
+          "bit_size": 512,
+          "name": "brainpoolP512r1",
+          "address": "0x3c127958",
+          "name_pointer": "0x3c127870"
+        },
+        {
+          "group": 4,
+          "tls_id": 24,
+          "bit_size": 384,
+          "name": "secp384r1",
+          "address": "0x3c127964",
+          "name_pointer": "0x3c127880"
+        },
+        {
+          "group": 7,
+          "tls_id": 27,
+          "bit_size": 384,
+          "name": "brainpoolP384r1",
+          "address": "0x3c127970",
+          "name_pointer": "0x3c12788c"
+        },
+        {
+          "group": 3,
+          "tls_id": 23,
+          "bit_size": 256,
+          "name": "secp256r1",
+          "address": "0x3c12797c",
+          "name_pointer": "0x3c12789c"
+        },
+        {
+          "group": 12,
+          "tls_id": 22,
+          "bit_size": 256,
+          "name": "secp256k1",
+          "address": "0x3c127988",
+          "name_pointer": "0x3c1278a8"
+        },
+        {
+          "group": 6,
+          "tls_id": 26,
+          "bit_size": 256,
+          "name": "brainpoolP256r1",
+          "address": "0x3c127994",
+          "name_pointer": "0x3c1278b4"
+        },
+        {
+          "group": 2,
+          "tls_id": 21,
+          "bit_size": 224,
+          "name": "secp224r1",
+          "address": "0x3c1279a0",
+          "name_pointer": "0x3c1278c4"
+        },
+        {
+          "group": 11,
+          "tls_id": 20,
+          "bit_size": 224,
+          "name": "secp224k1",
+          "address": "0x3c1279ac",
+          "name_pointer": "0x3c1278d0"
+        },
+        {
+          "group": 1,
+          "tls_id": 19,
+          "bit_size": 192,
+          "name": "secp192r1",
+          "address": "0x3c1279b8",
+          "name_pointer": "0x3c1278dc"
+        },
+        {
+          "group": 10,
+          "tls_id": 18,
+          "bit_size": 192,
+          "name": "secp192k1",
+          "address": "0x3c1279c4",
+          "name_pointer": "0x3c1278e8"
+        },
+        {
+          "group": 9,
+          "tls_id": 29,
+          "bit_size": 256,
+          "name": "x25519",
+          "address": "0x3c1279d0",
+          "name_pointer": "0x3c1278f4"
+        }
+      ]
+    },
+    {
+      "version": "1.0.4",
+      "blob": "1e4afa90264f64227feebbdbf78a55e99cbde610",
+      "base": "0x3c12d008",
+      "terminator": "0x3c12d098",
+      "stride": 12,
+      "record_bytes": 156,
+      "refs": [
+        "0x42069b22"
+      ],
+      "curves": [
+        {
+          "group": 5,
+          "tls_id": 25,
+          "bit_size": 521,
+          "name": "secp521r1",
+          "address": "0x3c12d008",
+          "name_pointer": "0x3c12cf20"
+        },
+        {
+          "group": 8,
+          "tls_id": 28,
+          "bit_size": 512,
+          "name": "brainpoolP512r1",
+          "address": "0x3c12d014",
+          "name_pointer": "0x3c12cf2c"
+        },
+        {
+          "group": 4,
+          "tls_id": 24,
+          "bit_size": 384,
+          "name": "secp384r1",
+          "address": "0x3c12d020",
+          "name_pointer": "0x3c12cf3c"
+        },
+        {
+          "group": 7,
+          "tls_id": 27,
+          "bit_size": 384,
+          "name": "brainpoolP384r1",
+          "address": "0x3c12d02c",
+          "name_pointer": "0x3c12cf48"
+        },
+        {
+          "group": 3,
+          "tls_id": 23,
+          "bit_size": 256,
+          "name": "secp256r1",
+          "address": "0x3c12d038",
+          "name_pointer": "0x3c12cf58"
+        },
+        {
+          "group": 12,
+          "tls_id": 22,
+          "bit_size": 256,
+          "name": "secp256k1",
+          "address": "0x3c12d044",
+          "name_pointer": "0x3c12cf64"
+        },
+        {
+          "group": 6,
+          "tls_id": 26,
+          "bit_size": 256,
+          "name": "brainpoolP256r1",
+          "address": "0x3c12d050",
+          "name_pointer": "0x3c12cf70"
+        },
+        {
+          "group": 2,
+          "tls_id": 21,
+          "bit_size": 224,
+          "name": "secp224r1",
+          "address": "0x3c12d05c",
+          "name_pointer": "0x3c12cf80"
+        },
+        {
+          "group": 11,
+          "tls_id": 20,
+          "bit_size": 224,
+          "name": "secp224k1",
+          "address": "0x3c12d068",
+          "name_pointer": "0x3c12cf8c"
+        },
+        {
+          "group": 1,
+          "tls_id": 19,
+          "bit_size": 192,
+          "name": "secp192r1",
+          "address": "0x3c12d074",
+          "name_pointer": "0x3c12cf98"
+        },
+        {
+          "group": 10,
+          "tls_id": 18,
+          "bit_size": 192,
+          "name": "secp192k1",
+          "address": "0x3c12d080",
+          "name_pointer": "0x3c12cfa4"
+        },
+        {
+          "group": 9,
+          "tls_id": 29,
+          "bit_size": 256,
+          "name": "x25519",
+          "address": "0x3c12d08c",
+          "name_pointer": "0x3c12cfb0"
+        }
+      ]
+    },
+    {
+      "version": "1.0.5",
+      "blob": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+      "base": "0x3c103650",
+      "terminator": "0x3c1036e0",
+      "stride": 12,
+      "record_bytes": 156,
+      "refs": [
+        "0x4206980a"
+      ],
+      "curves": [
+        {
+          "group": 5,
+          "tls_id": 25,
+          "bit_size": 521,
+          "name": "secp521r1",
+          "address": "0x3c103650",
+          "name_pointer": "0x3c103568"
+        },
+        {
+          "group": 8,
+          "tls_id": 28,
+          "bit_size": 512,
+          "name": "brainpoolP512r1",
+          "address": "0x3c10365c",
+          "name_pointer": "0x3c103574"
+        },
+        {
+          "group": 4,
+          "tls_id": 24,
+          "bit_size": 384,
+          "name": "secp384r1",
+          "address": "0x3c103668",
+          "name_pointer": "0x3c103584"
+        },
+        {
+          "group": 7,
+          "tls_id": 27,
+          "bit_size": 384,
+          "name": "brainpoolP384r1",
+          "address": "0x3c103674",
+          "name_pointer": "0x3c103590"
+        },
+        {
+          "group": 3,
+          "tls_id": 23,
+          "bit_size": 256,
+          "name": "secp256r1",
+          "address": "0x3c103680",
+          "name_pointer": "0x3c1035a0"
+        },
+        {
+          "group": 12,
+          "tls_id": 22,
+          "bit_size": 256,
+          "name": "secp256k1",
+          "address": "0x3c10368c",
+          "name_pointer": "0x3c1035ac"
+        },
+        {
+          "group": 6,
+          "tls_id": 26,
+          "bit_size": 256,
+          "name": "brainpoolP256r1",
+          "address": "0x3c103698",
+          "name_pointer": "0x3c1035b8"
+        },
+        {
+          "group": 2,
+          "tls_id": 21,
+          "bit_size": 224,
+          "name": "secp224r1",
+          "address": "0x3c1036a4",
+          "name_pointer": "0x3c1035c8"
+        },
+        {
+          "group": 11,
+          "tls_id": 20,
+          "bit_size": 224,
+          "name": "secp224k1",
+          "address": "0x3c1036b0",
+          "name_pointer": "0x3c1035d4"
+        },
+        {
+          "group": 1,
+          "tls_id": 19,
+          "bit_size": 192,
+          "name": "secp192r1",
+          "address": "0x3c1036bc",
+          "name_pointer": "0x3c1035e0"
+        },
+        {
+          "group": 10,
+          "tls_id": 18,
+          "bit_size": 192,
+          "name": "secp192k1",
+          "address": "0x3c1036c8",
+          "name_pointer": "0x3c1035ec"
+        },
+        {
+          "group": 9,
+          "tls_id": 29,
+          "bit_size": 256,
+          "name": "x25519",
+          "address": "0x3c1036d4",
+          "name_pointer": "0x3c1035f8"
+        }
+      ]
+    },
+    {
+      "version": "04.00.00.02",
+      "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+      "base": "0x3c1161ec",
+      "terminator": "0x3c11627c",
+      "stride": 12,
+      "record_bytes": 156,
+      "refs": [
+        "0x4207bf5e",
+        "0x4207bf94",
+        "0x4207bfae"
+      ],
+      "curves": [
+        {
+          "group": 5,
+          "tls_id": 25,
+          "bit_size": 521,
+          "name": "secp521r1",
+          "address": "0x3c1161ec",
+          "name_pointer": "0x3c0fcfe0"
+        },
+        {
+          "group": 8,
+          "tls_id": 28,
+          "bit_size": 512,
+          "name": "brainpoolP512r1",
+          "address": "0x3c1161f8",
+          "name_pointer": "0x3c0fcfec"
+        },
+        {
+          "group": 4,
+          "tls_id": 24,
+          "bit_size": 384,
+          "name": "secp384r1",
+          "address": "0x3c116204",
+          "name_pointer": "0x3c0fcffc"
+        },
+        {
+          "group": 7,
+          "tls_id": 27,
+          "bit_size": 384,
+          "name": "brainpoolP384r1",
+          "address": "0x3c116210",
+          "name_pointer": "0x3c0fd008"
+        },
+        {
+          "group": 3,
+          "tls_id": 23,
+          "bit_size": 256,
+          "name": "secp256r1",
+          "address": "0x3c11621c",
+          "name_pointer": "0x3c0fd018"
+        },
+        {
+          "group": 12,
+          "tls_id": 22,
+          "bit_size": 256,
+          "name": "secp256k1",
+          "address": "0x3c116228",
+          "name_pointer": "0x3c0fd024"
+        },
+        {
+          "group": 6,
+          "tls_id": 26,
+          "bit_size": 256,
+          "name": "brainpoolP256r1",
+          "address": "0x3c116234",
+          "name_pointer": "0x3c0fd030"
+        },
+        {
+          "group": 2,
+          "tls_id": 21,
+          "bit_size": 224,
+          "name": "secp224r1",
+          "address": "0x3c116240",
+          "name_pointer": "0x3c0fd040"
+        },
+        {
+          "group": 11,
+          "tls_id": 20,
+          "bit_size": 224,
+          "name": "secp224k1",
+          "address": "0x3c11624c",
+          "name_pointer": "0x3c0fd04c"
+        },
+        {
+          "group": 1,
+          "tls_id": 19,
+          "bit_size": 192,
+          "name": "secp192r1",
+          "address": "0x3c116258",
+          "name_pointer": "0x3c0fd058"
+        },
+        {
+          "group": 10,
+          "tls_id": 18,
+          "bit_size": 192,
+          "name": "secp192k1",
+          "address": "0x3c116264",
+          "name_pointer": "0x3c0fd064"
+        },
+        {
+          "group": 9,
+          "tls_id": 29,
+          "bit_size": 256,
+          "name": "x25519",
+          "address": "0x3c116270",
+          "name_pointer": "0x3c0fd070"
+        }
+      ]
+    }
+  ],
+  "new_04": {
+    "group_list": {
+      "table_ref": "0x4207bf5e",
+      "destination": "0x3fc9b0c8",
+      "group_load": "0x4207bf66",
+      "group_store": "0x4207bf82",
+      "table_stride": "0x4207bf88",
+      "destination_stride": "0x4207bf8a",
+      "terminator_store": "0x4207bf72",
+      "initialized_flag_store": "0x4207bf78",
+      "selected_destination_bytes": 52
+    },
+    "group_lookup": {
+      "entry": "0x4207bf8e",
+      "table_ref": "0x4207bf94",
+      "group_load": "0x4207bf98",
+      "compare": "0x4207bfa0",
+      "stride": "0x4207bfa4",
+      "null_return": "0x4207bf9c"
+    },
+    "tls_lookup": {
+      "entry": "0x4207bfa8",
+      "table_ref": "0x4207bfae",
+      "group_load": "0x4207bfb2",
+      "tls_id_load": "0x4207bfba",
+      "compare": "0x4207bfbe",
+      "stride": "0x4207bfc2",
+      "null_return": "0x4207bfb6"
+    }
+  },
+  "hardware": {
+    "sdk_mpi_supported": true,
+    "sdk_rsa_max_bits": 3072,
+    "sdk_dedicated_ecc_capability_defined": false,
+    "sdk_dedicated_ecdsa_capability_defined": false,
+    "actual_mpi_ecc_path_resolved": false,
+    "ecdsa_sign_verify_path_resolved": false
+  },
+  "gdma_followup": {
+    "delete_target": "0x420e5694",
+    "bounded_direct_refs": [
+      "0x42089fd2"
+    ],
+    "raw_word_store_offset_candidates": [
+      528,
+      532
+    ],
+    "raw_store_sites": 22,
+    "confirmed_slot_zero_stores": [
+      "0x42089fd6",
+      "0x42089fda"
+    ],
+    "normal_release_resolved": false,
+    "limitations": "Direct JAL/C.J/C.JAL and adjacent AUIPC/JALR plus exact 32-bit store offsets only. Indirect calls, other address forms and aliasing excluded."
+  },
+  "limits": [
+    "Table records establish compiled curve metadata and selected lookup paths, not actual TLS negotiation, ECDSA signing, certificate acceptance, or group policy.",
+    "Curve448 missing from selected table only; no broad absence proof.",
+    "No dedicated ECC/ECDSA SoC capability in pinned C3 header; MPI acceleration remains a separate possibility, not confirmed for these ECP operations.",
+    "No production curve policy or security downgrade; no runtime heap, speed, energy or P0 closure."
+  ]
+}
