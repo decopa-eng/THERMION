@@ -21,3 +21,5 @@ The selected AUTO Bambu path reads session state +4 and published bed actual/tar
 Independent requirements proposed for review: separate subscription acknowledgement, current session epoch, authenticated source identity, individual field receipt/validity, field age, coherent snapshot and local supervisory permission. A message-level timestamp or session state must not substitute for an individually fresh required field. No production policy, timeout or vendor layout adopted. Physical P0 and independent analyst/implementer attestation remain open. GNU C++23 / ESP-IDF 6.1.1 unchanged.
 
 Host-only checker verifies selected operands and bounded inventory; CI result recorded separately.
+
+**CI execution follow-up:** [run 51545739099](https://github.com/decopa-eng/THERMION/actions/runs/51545739099), job 159305322212, exact commit 0e0a24c65106e8e4d4b5ff2b83cee3e1e7b48425. Success; 10/10 new selected static groups and all 42 prior PASS summary lines verified. [CI result](agent00-stage86-ci-result.json). No actual field freshness, broker or physical behavior measured.
