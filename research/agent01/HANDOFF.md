@@ -47,3 +47,5 @@ Prusa 05 CI [847/847](prusa-05-ci.json). Stage 06 [server integration metadata](
 Prusa 06 CI [868/868](prusa-06-ci.json). Stage 07 [field reports and release evidence](prusa-07.md), [evidence](prusa-07-evidence.json). Nine issue bodies, six comment threads, three PR metadata records. No new CI suite; real device and stage 02 gaps remain open.
 
 Prusa stage 08 [source provenance and release ancestry](prusa-08.md), [evidence](prusa-08-evidence.json): 59/59 records match pinned trees, both legacy bridge merges outside 0.8.1 history and inside pinned master history. 0.8.2 refs unresolved. Stage 02 write gap and actual device validation remain open. Latest verified synthetic CI 868/868; no new suite for provenance-only task.
+
+Prusa stage 09 [slicer and profile catalogue](prusa-09.md), [evidence](prusa-09-evidence.json): 2 additional pinned trees, 7023 blobs, 7/7 source identity matches. Targeted source discovery substantially complete; stage 02 uncommitted gap and actual device/physical verification remain open. No new synthetic suite; latest verified 868/868.

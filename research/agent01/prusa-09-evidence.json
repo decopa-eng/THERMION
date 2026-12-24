@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "Public slicer-client and preset catalogue metadata only; no vendor implementation, G-code, thermal profile settings, device access or physical operations.",
+  "inventory": [
+    {
+      "repo": "prusa3d/PrusaSlicer",
+      "ref": "e45e1e9d08781ef3aac1bfaed6af4be1e14b23fb",
+      "blobs": 6847,
+      "truncated": false
+    },
+    {
+      "repo": "prusa3d/PrusaSlicer-settings-prusa-fff",
+      "ref": "c2fb1ad2f3af1c7eccdf10fd8906434690d2e250",
+      "blobs": 176,
+      "truncated": false,
+      "extensions": {
+        "ini": 95,
+        "png": 51,
+        "svg": 20,
+        "stl": 9,
+        "idx": 1
+      }
+    }
+  ],
+  "blob_total": 7023,
+  "sources": [
+    {
+      "repo": "prusa3d/PrusaSlicer",
+      "ref": "e45e1e9d08781ef3aac1bfaed6af4be1e14b23fb",
+      "path": "src/slic3r-shared/src/Slic3r/Biz/PrintHost/PrintHostFactory.cpp",
+      "blob": "df2a1a706131e04c28f6b910ebf3a484fa154ab6",
+      "lines": "25-67",
+      "observation": "Factory distinguishes PrusaLink, its storage client, Moonraker, OctoPrint and other host types; Connect upload API selects separately defined clients. Naming alone is not runtime compatibility evidence."
+    },
+    {
+      "repo": "prusa3d/PrusaSlicer",
+      "ref": "e45e1e9d08781ef3aac1bfaed6af4be1e14b23fb",
+      "path": "src/slic3r-shared/src/Slic3r/Biz/PrintHost/PrintHostPrusaLink.cpp",
+      "blob": "292a22ef911f8f931dabf1af106895ea428255c6",
+      "lines": "23-29,154-207",
+      "observation": "Read-only version-response check requires an API string and recognized text prefix, accepts PrusaLink or OctoPrint. This is a client compatibility heuristic, not authenticated physical printer identity, measurement freshness or model capability."
+    },
+    {
+      "repo": "prusa3d/PrusaSlicer",
+      "ref": "e45e1e9d08781ef3aac1bfaed6af4be1e14b23fb",
+      "path": "src/slic3r-shared/src/Slic3r/Biz/PrintHost/PrintHostPrusaLinkStorage.cpp",
+      "blob": "3019ba51c7585378902a35bb1cbbcba1e7273479",
+      "lines": "32-89",
+      "observation": "Optional storage endpoint. Selected client treats nonzero HTTP error status as tolerated and a transport failure separately, then checks storage_list presence on successful parsed body. Tolerance is a desktop UX choice, not proof of available storage, successful authorization or valid telemetry."
+    },
+    {
+      "repo": "prusa3d/PrusaSlicer",
+      "ref": "e45e1e9d08781ef3aac1bfaed6af4be1e14b23fb",
+      "path": "src/slic3r-shared/src/Slic3r/Biz/PrintHost/PrintHostPrusaConnectLocal.cpp",
+      "blob": "4b52f2898925586a78335041f3a4b3d94bb3331a",
+      "lines": "44-74",
+      "observation": "Printer-list test distinguishes error callback and HTTP completion; selected completion callback does not validate individual device observations. Server access does not establish printer data availability."
+    },
+    {
+      "repo": "prusa3d/PrusaSlicer",
+      "ref": "e45e1e9d08781ef3aac1bfaed6af4be1e14b23fb",
+      "path": "src/slic3r-shared/test/Slic3r/Biz/PrintHost/PrintHostPrusaConnectLocalTests.cpp",
+      "blob": "92f7ad618a22445c684cdcd10a1f1b3edf6c22a9",
+      "lines": "156-234",
+      "observation": "Seven named tests concern upload, request prerequisites, error response, cancellation and host selection. Tests read only; no telemetry or physical compatibility evidence obtained."
+    },
+    {
+      "repo": "prusa3d/PrusaSlicer",
+      "ref": "e45e1e9d08781ef3aac1bfaed6af4be1e14b23fb",
+      "path": "resources/presets/RepositoryManifest.json",
+      "blob": "95896ccb2ba8b8ecff3e924ba226e97d8da9c37a",
+      "lines": "1-17",
+      "observation": "Separate FFF and SLA preset repository metadata. Selected manifest uses local development URLs; not production service availability or a printer protocol contract."
+    },
+    {
+      "repo": "prusa3d/PrusaSlicer-settings-prusa-fff",
+      "ref": "c2fb1ad2f3af1c7eccdf10fd8906434690d2e250",
+      "path": "PrusaResearch/index.idx",
+      "blob": "7bfdfcc0ba01f06abb6df1696277ef5f56d23f50",
+      "lines": "1-20,452-463",
+      "observation": "Profile index has 413 version-prefixed entries. Selected entries document CORE One L INDX, XL+ and HT hotend profile additions; version 2.5.20 is first listed, minimum slicer version 2.9.6 at head. These are slicer preset metadata, not minimum Link API or installed firmware evidence. No G-code, profiles or thermal settings imported."
+    }
+  ],
+  "source_identity_verified": 7,
+  "limitations": [
+    "Tree inventory is not a full file-content audit; 95 preset INI files catalogued, not read or copied.",
+    "Seven selected test names read, not executed. No native client, device, or physical validation.",
+    "Profile presence and client connection-test success do not certify installed firmware/API capabilities.",
+    "Earlier stage 02 remains an explicit uncommitted gap; previous blocked action not retried.",
+    "No new synthetic suite for this metadata-only pass; previous verified baseline 868/868."
+  ]
+}
