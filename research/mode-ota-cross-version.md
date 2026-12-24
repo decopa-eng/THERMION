@@ -35,3 +35,5 @@ THM-OTA-002 — busy admission example. The unbind handler calls 0x4200890a at 0
 ## Independent THERMION acceptance implications
 
 Keep mode selection separate from permission to heat, maintain an independently validated safety supervisor, reject conflicting requests during update, and verify actual safe actuator state before disruptive operations. Use hardware-safe isolated test methods to evaluate event loss, stale state, failed update and reboot. No numeric vendor thresholds adopted as design defaults. No physical P0 gate closed; no runtime protocol replay, firmware deployment, full CFG or physical measurements. C++23 remains selected. Existing research records preserved.
+
+**Stage 73 follow-up:** [THM-MODE-004–007](drying-session-lifetime.md) resolves selected drying seconds/hours setters, 64-bit elapsed decrement and rebase, local completion ordering and reporting. No measured timing or physical off proof.

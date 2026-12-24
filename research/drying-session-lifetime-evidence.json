@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "stage": 73,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned primary BIN local mixed-width operand and control transfer reread. No target execution.",
+  "clock": {
+    "timer_target": "0x40381710",
+    "division_target": "0x400007b4",
+    "baseline_lo": "0x3fc9dcd8",
+    "baseline_hi": "0x3fc9dcdc",
+    "remaining": "0x3fc9dce0",
+    "active": "0x3fc9dce6",
+    "seconds_divisor": 1000000
+  },
+  "start": {
+    "direct_seconds_store": "0x42008dda",
+    "direct_seconds_entry": "0x42008dd6",
+    "hours_entry": "0x42008db6",
+    "hours_upper": "0x42008db6",
+    "hours_lower": "0x42008db8",
+    "hours_multiply": "0x42008dbc",
+    "hours_factor": 3600,
+    "hours_store": "0x42008dc4",
+    "parser_seconds_call": "0x4200ef90",
+    "parser_time_call": "0x4200ef98",
+    "parser_baseline_call": "0x4200ef9c",
+    "baseline_entry": "0x42008da6",
+    "baseline_stores": [
+      "0x42008daa",
+      "0x42008dae"
+    ],
+    "baseline_notify": "0x42008db2",
+    "mode_enable_time_call": "0x42008d4a",
+    "mode_baseline_stores": [
+      "0x42008d52",
+      "0x42008d56"
+    ],
+    "active_store": "0x42008d26",
+    "mode_call": "0x4200ee04",
+    "mode_literal": "0x4200efd0"
+  },
+  "loop": {
+    "mode_branch": "0x42009080",
+    "mode_enable_load": "0x42009398",
+    "time_call": "0x420093b4",
+    "baseline_reads": [
+      "0x420093b8",
+      "0x420093bc"
+    ],
+    "zero_baseline_stores": [
+      "0x420093c8",
+      "0x420093cc"
+    ],
+    "difference_sites": [
+      "0x420093d8",
+      "0x420093dc",
+      "0x420093e0",
+      "0x420093e4"
+    ],
+    "threshold_upper": "0x420093f0",
+    "threshold_lower": "0x420093f4",
+    "threshold_us_minus_one": 999999,
+    "threshold_branch": "0x420093f8",
+    "division_upper": "0x420093fc",
+    "division_lower": "0x42009400",
+    "division_call": "0x4200940e",
+    "remaining_load": "0x42009416",
+    "remaining_sub": "0x4200941e",
+    "remaining_store": "0x42009422",
+    "baseline_update": [
+      "0x42009426",
+      "0x4200942a"
+    ],
+    "positive_branch": "0x4200942e",
+    "clamp_store": "0x42009432",
+    "completion_call": "0x42009436",
+    "completion_target": "0x4200f3be",
+    "clear_active": "0x4200943a",
+    "clear_enable": "0x4200943e",
+    "clear_policy": [
+      "0x42009442",
+      "0x42009446"
+    ],
+    "notification_call": "0x4200944a",
+    "notification_target": "0x42007ea8"
+  },
+  "reporting": {
+    "completion_arg": "0x4200f3c8",
+    "completion_value": 2,
+    "completion_tail": "0x4200f3cc",
+    "state_wrapper": "0x4200ec64",
+    "state_store": "0x4200ec6e",
+    "event_call": "0x4200ec88",
+    "event_target": "0x4200ec04",
+    "event_string": "dryer_state_change",
+    "event_string_address": "0x3c0f43b4",
+    "domain_string": "dryer",
+    "domain_string_address": "0x3c0f43ac",
+    "state_compare": "0x4200ec90",
+    "state_clear": "0x4200ec94",
+    "notification_mask_site": "0x42007ea8",
+    "notification_mask": 8,
+    "remaining_getter": "0x42008dcc",
+    "remaining_getter_load": "0x42008dd0",
+    "projection_call": "0x4200e88a",
+    "projection_state_compare": "0x4200e8a2",
+    "projection_zero": "0x4200e8a6"
+  },
+  "limits": [
+    "Selected 04.x local path only. No runtime clock drift, task latency or actual completion time measured.",
+    "The elapsed quotient is truncated and baseline updated to now; subsecond remainder is not carried by this local path. Other paths may update baseline.",
+    "Completion reporting is called before selected enable/policy clears; no proof of physical shutdown or reporting latency.",
+    "Numeric state 2 and notification mask 8 are observations, not guaranteed delivery, safety permission or fault code.",
+    "No production time limits, thermal policy, vendor source transfer, deployment or P0 closure."
+  ]
+}
