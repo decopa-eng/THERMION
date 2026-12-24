@@ -126,7 +126,7 @@ class MainWindow(QMainWindow):
         name,_=QFileDialog.getOpenFileName(self,"Select firmware BIN","","Firmware (*.bin)")
         if not name: return
         box=QMessageBox(self); box.setWindowTitle("Flash offset required"); box.setText(f"Exact offset for {Path(name).name}")
-        edit=QLineEdit("0x10000"); edit.setMinimumWidth(260); box.layout().addWidget(edit,1,0,1,box.layout().columnCount())
+        edit=QLineEdit(""); edit.setPlaceholderText("Required: exact vendor/partition-table offset"); edit.setMinimumWidth(340); box.layout().addWidget(edit,1,0,1,box.layout().columnCount())
         box.setStandardButtons(QMessageBox.Ok|QMessageBox.Cancel)
         if box.exec()!=QMessageBox.Ok: return
         try: parse_address(edit.text()); self.images.append((name,edit.text().strip())); self.rebuild()
