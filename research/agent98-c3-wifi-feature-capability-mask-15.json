@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "source_files": [
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob_sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    },
+    {
+      "path": "components/esp_wifi/Kconfig",
+      "blob_sha": "c8803d747f5f3c51242ad2145b843585b0928ce2"
+    },
+    {
+      "path": "components/esp_wifi/include/esp_wifi.h",
+      "blob_sha": "d37c9da0e6e1c111f3b564fb677e27defbeea7a7"
+    }
+  ],
+  "soc_capabilities": {
+    "wifi": true,
+    "ftm": true,
+    "gcmp": true,
+    "hardware_tsf": true,
+    "he_support": false
+  },
+  "default_kconfig": {
+    "ESP_WIFI_ENABLE_WPA3_SAE": true,
+    "ESP_WIFI_CACHE_TX_BUFFER_NUM": "unset; header fallback 0",
+    "ESP_WIFI_FTM_ENABLE": false,
+    "ESP_WIFI_FTM_INITIATOR_SUPPORT": "child default y but parent disabled; effective false",
+    "ESP_WIFI_FTM_RESPONDER_SUPPORT": "child default y but parent disabled; effective false",
+    "ESP_WIFI_GCMP_SUPPORT": false,
+    "ESP_WIFI_GMAC_SUPPORT": true,
+    "ESP_WIFI_11R_SUPPORT": false,
+    "ESP_WIFI_ENTERPRISE_SUPPORT": true,
+    "ESP_WIFI_BSS_MAX_IDLE_SUPPORT": "false; default y only for HE or WNM; C3 HE absent and 11KV parent default n",
+    "ESP_WIFI_PASSIVE_HIDDEN_AP_SUPPORT": false,
+    "ESP_WIFI_ENABLE_WPA3_OWE_SOFTAP": true,
+    "ESP_WIFI_ENABLE_WPA3_OWE_STA": true
+  },
+  "effective_default_feature_bits": {
+    "enabled": [
+      0,
+      5,
+      7,
+      10,
+      11
+    ],
+    "disabled": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      9
+    ],
+    "hex": "0x0CA1",
+    "decimal": 3233
+  },
+  "limitations": [
+    "Derived from pristine v6.1.1 defaults, not THERMION sdkconfig.",
+    "Application may override wifi_init_config_t.feature_caps.",
+    "No final ELF/map or per-feature byte A/B.",
+    "Zero-result code search is bounded and not proof of absence."
+  ]
+}
