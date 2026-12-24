@@ -37,10 +37,11 @@ def main():
         assert x&127==0x17,(hex(pc),hex(x))
         assert y&127==0x67 and ((y>>15)&31)==((x>>7)&31),(hex(pc+4),hex(y))
         return ((pc+(x&0xfffff000)+sx(y>>20,12))&0xfffffffe)
-    def lui_addi(pc,rd,expected):
+    def lui_addi(pc,base_rd,expected,out_rd=None):
         x=u32(pc);y=u32(pc+4)
-        assert x&127==0x37 and ((x>>7)&31)==rd,(hex(pc),hex(x))
-        assert y&127==0x13 and ((y>>7)&31)==rd and ((y>>15)&31)==rd and ((y>>12)&7)==0,(hex(pc+4),hex(y))
+        if out_rd is None:out_rd=base_rd
+        assert x&127==0x37 and ((x>>7)&31)==base_rd,(hex(pc),hex(x))
+        assert y&127==0x13 and ((y>>7)&31)==out_rd and ((y>>15)&31)==base_rd and ((y>>12)&7)==0,(hex(pc+4),hex(y))
         value=((x&0xfffff000)+sx(y>>20,12))&0xffffffff
         assert value==expected,(hex(pc),hex(value),hex(expected))
     def c_mv(pc,rd,rs):
@@ -67,7 +68,7 @@ def main():
         imm=((x>>25)<<5)|((x>>7)&31)
         return x&127==0x23 and ((x>>12)&7)==funct3 and ((x>>20)&31)==rs2 and ((x>>15)&31)==rs1 and sx(imm,12)==offset
     # OTA worker passes the seventh configured topic-slot address as route key to the queue function.
-    lui_addi(0x4200ccc0,14,0x3fc96000)
+    lui_addi(0x4200ccc0,14,0x3fc96000,10)
     x=u32(0x4200ccc4)
     assert x&127==0x13 and ((x>>7)&31)==10 and ((x>>15)&31)==14 and sx(x>>20,12)==1453
     assert c_mv(0x4200ccc8,13,18)       # a3 <- s2
