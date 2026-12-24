@@ -156,10 +156,10 @@ def main():
     assert "extern \"C\" esp_err_t nvs_get_blob" in api and "nvs::ItemType::BLOB, key, out_value, length" in api
     assert "extern \"C\" esp_err_t nvs_commit" in api and "return handle->commit();" in api and "no-op for now" in api
     order=["set_string","set_blob","get_string","get_blob","get_item_size","find_key","erase_item","erase_all","commit","get_used_entry_count","set_typed_item","get_typed_item"]
-    pos=[handle_h.index("virtual esp_err_t "+name) for name in order]
+    pos=[handle_h.index(name+"(") for name in order]
     assert pos==sorted(pos)
     assert handle_h.index("virtual ~NVSHandle")<pos[0]
-    assert (order.index("set_blob")+3)*4==12
+    assert (order.index("set_blob")+2)*4==12
     assert (order.index("commit")+2)*4==40
     assert (order.index("get_item_size")+2)*4==24
     assert (order.index("get_typed_item")+2)*4==52
