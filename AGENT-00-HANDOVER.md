@@ -329,3 +329,6 @@ Stage 93 CI follow-up: free standard runner run 51559912176, job 159352286535, v
 
 ## Stage 94 — Ajan 00
 04.x selected dynamic task creation: stack request passed directly, separate 336 B TCB request, second-failure rollback, zero-init candidate and stack pointer +48 before initialization/ready publication. Conditional site-sum arithmetic only (64,256 B including 16 TCBs), not runtime demand. New pinned-image connector checks 9/9 and independent abstract accounting cases 16/16 PASS; no GitHub Actions result or rerunnable checker for this stage yet. See research/task-creation-rollback-ownership.md. Stage 93 CI total remains 6,897. Next verify distinct helper/target SDK contracts; no target execution, savings or P0 closure.
+
+## Stage 95 — Ajan 00
+04.x selected full stack fill, aligned high pointer, 16-byte name bound, priority/list ownership, optional handle publication before ready admission, first-task ready lists and selected strict higher-priority yield. Ten new connector static groups PASS. Stage 94 replay tool now registered in existing free runner workflow together with Stage 95 groups; runner receipt pending. No measured runtime/resource savings, target execution or physical P0 closure. See research/task-initialization-admission.md.
