@@ -143,3 +143,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 84 — Cloud MQTT session lifetime](cloud-mqtt-session-lifetime.md), [evidence](cloud-mqtt-session-lifetime-evidence.json): selected admission, subscription counter and teardown ownership.
 - [Stage 85 — MQTT reconnect and task exit](mqtt-reconnect-lifetime.md), [evidence](mqtt-reconnect-lifetime-evidence.json): selected configuration, manual/automatic wait and outbox cleanup order.
 - [Stage 86 — Source field freshness](source-field-freshness.md), [evidence](source-field-freshness-evidence.json): selected report marker, publication markers and AUTO admission boundary.
+- [Stage 87 — GPIO request mirror provenance](gpio-request-mirror.md), [evidence](gpio-request-mirror-evidence.json): six-image post-call reload and 04.x logical idle mirror origins.

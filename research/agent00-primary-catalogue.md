@@ -241,3 +241,5 @@ GNU C++23 · ESP-IDF 6.1.1 · Independent Clean-Room Firmware. Research evidence
 **Post-snapshot extension (Stage 85):** [THM-NET-021A–023A](mqtt-reconnect-lifetime.md). Selected reconnect configuration and task exit; original archive counts unchanged.
 
 **Post-snapshot extension (Stage 86):** [THM-NET-024A–026A](source-field-freshness.md). Selected projection and local AUTO admission; original archive counts unchanged.
+
+**Post-snapshot extension (Stage 87):** [THM-CTL-005–007](gpio-request-mirror.md). Selected callback mirror provenance; original archive counts unchanged.

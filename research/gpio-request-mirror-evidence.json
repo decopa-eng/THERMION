@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "stage": 87,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Six pinned primary image callback and local wrapper operand/edge reread, cross-linked to prior GPIO and logical readiness evidence.",
+  "legacy": [
+    {
+      "version": "1.0.1",
+      "page": "0x3fc96000",
+      "paths": [
+        {
+          "gpio": 18,
+          "request": "0x3fc9674a",
+          "cache": "0x3fc9672d",
+          "request_offset": 1866,
+          "cache_offset": 1837,
+          "cache_read": "0x40381f0c",
+          "request_read": "0x40381f14",
+          "branch": "0x40381f18",
+          "call": "0x40381f6e",
+          "wrapper": "0x4200bb52",
+          "reload": "0x40381f76",
+          "cache_store": "0x40381f7e",
+          "rejoin": "0x40381f82",
+          "rejoin_target": "0x40381f1c",
+          "wrapper_pin": "0x4200bb58",
+          "wrapper_level_call": "0x4200bb5a"
+        },
+        {
+          "gpio": 3,
+          "request": "0x3fc96749",
+          "cache": "0x3fc9672c",
+          "request_offset": 1865,
+          "cache_offset": 1836,
+          "cache_read": "0x40381f20",
+          "request_read": "0x40381f28",
+          "branch": "0x40381f2c",
+          "call": "0x40381f88",
+          "wrapper": "0x4200bb64",
+          "reload": "0x40381f90",
+          "cache_store": "0x40381f98",
+          "rejoin": "0x40381f9c",
+          "rejoin_target": "0x40381f30",
+          "wrapper_pin": "0x4200bb6a",
+          "wrapper_level_call": "0x4200bb6c"
+        }
+      ]
+    },
+    {
+      "version": "1.0.2",
+      "page": "0x3fc96000",
+      "paths": [
+        {
+          "gpio": 18,
+          "request": "0x3fc9675a",
+          "cache": "0x3fc9672d",
+          "request_offset": 1882,
+          "cache_offset": 1837,
+          "cache_read": "0x40381f0c",
+          "request_read": "0x40381f14",
+          "branch": "0x40381f18",
+          "call": "0x40381f6e",
+          "wrapper": "0x4200bb8e",
+          "reload": "0x40381f76",
+          "cache_store": "0x40381f7e",
+          "rejoin": "0x40381f82",
+          "rejoin_target": "0x40381f1c",
+          "wrapper_pin": "0x4200bb94",
+          "wrapper_level_call": "0x4200bb96"
+        },
+        {
+          "gpio": 3,
+          "request": "0x3fc96759",
+          "cache": "0x3fc9672c",
+          "request_offset": 1881,
+          "cache_offset": 1836,
+          "cache_read": "0x40381f20",
+          "request_read": "0x40381f28",
+          "branch": "0x40381f2c",
+          "call": "0x40381f88",
+          "wrapper": "0x4200bba0",
+          "reload": "0x40381f90",
+          "cache_store": "0x40381f98",
+          "rejoin": "0x40381f9c",
+          "rejoin_target": "0x40381f30",
+          "wrapper_pin": "0x4200bba6",
+          "wrapper_level_call": "0x4200bba8"
+        }
+      ]
+    },
+    {
+      "version": "1.0.3",
+      "page": "0x3fc9c000",
+      "paths": [
+        {
+          "gpio": 18,
+          "request": "0x3fc9bcd2",
+          "cache": "0x3fc9bca1",
+          "request_offset": -814,
+          "cache_offset": -863,
+          "cache_read": "0x40381f7c",
+          "request_read": "0x40381f84",
+          "branch": "0x40381f88",
+          "call": "0x40381fde",
+          "wrapper": "0x4200c984",
+          "reload": "0x40381fe6",
+          "cache_store": "0x40381fee",
+          "rejoin": "0x40381ff2",
+          "rejoin_target": "0x40381f8c",
+          "wrapper_pin": "0x4200c98a",
+          "wrapper_level_call": "0x4200c98c"
+        },
+        {
+          "gpio": 3,
+          "request": "0x3fc9bcd1",
+          "cache": "0x3fc9bca0",
+          "request_offset": -815,
+          "cache_offset": -864,
+          "cache_read": "0x40381f90",
+          "request_read": "0x40381f98",
+          "branch": "0x40381f9c",
+          "call": "0x40381ff8",
+          "wrapper": "0x4200c996",
+          "reload": "0x40382000",
+          "cache_store": "0x40382008",
+          "rejoin": "0x4038200c",
+          "rejoin_target": "0x40381fa0",
+          "wrapper_pin": "0x4200c99c",
+          "wrapper_level_call": "0x4200c99e"
+        }
+      ]
+    },
+    {
+      "version": "1.0.4",
+      "page": "0x3fc9d000",
+      "paths": [
+        {
+          "gpio": 18,
+          "request": "0x3fc9cac2",
+          "cache": "0x3fc9ca95",
+          "request_offset": -1342,
+          "cache_offset": -1387,
+          "cache_read": "0x40381f7c",
+          "request_read": "0x40381f84",
+          "branch": "0x40381f88",
+          "call": "0x40381fde",
+          "wrapper": "0x4200d086",
+          "reload": "0x40381fe6",
+          "cache_store": "0x40381fee",
+          "rejoin": "0x40381ff2",
+          "rejoin_target": "0x40381f8c",
+          "wrapper_pin": "0x4200d08c",
+          "wrapper_level_call": "0x4200d08e"
+        },
+        {
+          "gpio": 3,
+          "request": "0x3fc9cac1",
+          "cache": "0x3fc9ca94",
+          "request_offset": -1343,
+          "cache_offset": -1388,
+          "cache_read": "0x40381f90",
+          "request_read": "0x40381f98",
+          "branch": "0x40381f9c",
+          "call": "0x40381ff8",
+          "wrapper": "0x4200d098",
+          "reload": "0x40382000",
+          "cache_store": "0x40382008",
+          "rejoin": "0x4038200c",
+          "rejoin_target": "0x40381fa0",
+          "wrapper_pin": "0x4200d09e",
+          "wrapper_level_call": "0x4200d0a0"
+        }
+      ]
+    },
+    {
+      "version": "1.0.5",
+      "page": "0x3fc9d000",
+      "paths": [
+        {
+          "gpio": 18,
+          "request": "0x3fc9cb7a",
+          "cache": "0x3fc9cb4d",
+          "request_offset": -1158,
+          "cache_offset": -1203,
+          "cache_read": "0x40381f7c",
+          "request_read": "0x40381f84",
+          "branch": "0x40381f88",
+          "call": "0x40381fde",
+          "wrapper": "0x4200d094",
+          "reload": "0x40381fe6",
+          "cache_store": "0x40381fee",
+          "rejoin": "0x40381ff2",
+          "rejoin_target": "0x40381f8c",
+          "wrapper_pin": "0x4200d09a",
+          "wrapper_level_call": "0x4200d09c"
+        },
+        {
+          "gpio": 3,
+          "request": "0x3fc9cb79",
+          "cache": "0x3fc9cb4c",
+          "request_offset": -1159,
+          "cache_offset": -1204,
+          "cache_read": "0x40381f90",
+          "request_read": "0x40381f98",
+          "branch": "0x40381f9c",
+          "call": "0x40381ff8",
+          "wrapper": "0x4200d0a6",
+          "reload": "0x40382000",
+          "cache_store": "0x40382008",
+          "rejoin": "0x4038200c",
+          "rejoin_target": "0x40381fa0",
+          "wrapper_pin": "0x4200d0ac",
+          "wrapper_level_call": "0x4200d0ae"
+        }
+      ]
+    }
+  ],
+  "new04": {
+    "version": "04.00.00.02",
+    "page": "0x3fc9e000",
+    "driver": "0x42047918",
+    "paths": [
+      {
+        "gpio": 18,
+        "request_offset": -380,
+        "private_cache_offset": -426,
+        "public_mirror_offset": -382,
+        "request_read": "0x403818f6",
+        "cache_read": "0x403818f2",
+        "compare": "0x403818fe",
+        "pin_literal": "0x40381902",
+        "call": "0x40381908",
+        "reload": "0x4038190c",
+        "public_store": "0x40381914",
+        "cache_store": "0x40381918",
+        "skip": "0x4038191c"
+      },
+      {
+        "gpio": 3,
+        "request_offset": -381,
+        "private_cache_offset": -427,
+        "public_mirror_offset": -383,
+        "request_read": "0x40381924",
+        "cache_read": "0x40381928",
+        "compare": "0x4038192c",
+        "pin_literal": "0x40381930",
+        "call": "0x40381936",
+        "reload": "0x4038193a",
+        "public_store": "0x40381942",
+        "cache_store": "0x40381946",
+        "skip": "0x4038194a"
+      }
+    ],
+    "idle": {
+      "entry": "0x420150ea",
+      "reads": [
+        "0x420150ee",
+        "0x420150fa",
+        "0x42015104",
+        "0x4201510e"
+      ],
+      "offsets": [
+        -380,
+        -381,
+        -382,
+        -383
+      ],
+      "zero_literal": "0x420150f2",
+      "nonzero_branches": [
+        "0x420150f4",
+        "0x420150fe",
+        "0x42015108"
+      ],
+      "invert": "0x42015112",
+      "mask": "0x42015116",
+      "return": "0x42015118"
+    },
+    "init": {
+      "calls": [
+        "0x42015228",
+        "0x42015232"
+      ],
+      "branches": [
+        "0x4201522c",
+        "0x42015236"
+      ],
+      "public_clears": [
+        "0x4201523c",
+        "0x42015244"
+      ]
+    }
+  },
+  "limits": [
+    "Selected mirror writes use post-call reload of request, not independent pad feedback or checked driver result.",
+    "No actual concurrent mutation, failed GPIO operation, missed event, stale mirror, unsafe heating or physical off proven.",
+    "Idle helper examines requests/public mirrors, not independent current or voltage. No full caller or runtime dominance.",
+    "No hardware execution, production settings or P0 closure."
+  ]
+}
