@@ -371,7 +371,7 @@ class FlasherWindow(QMainWindow):
 
     def _append_log(self, text: str) -> None:
         self.log.appendPlainText(text)
-        match = re.search(r"(\\d{1,3})%", text)
+        match = re.search(r"([0-9]{1,3})%", text)
         if match:
             self.progress.setRange(0, 100)
             self.progress.setValue(max(0, min(100, int(match.group(1)))))
