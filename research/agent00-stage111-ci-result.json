@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "stage": 111,
+  "agent": "00",
+  "run_id": 51577335720,
+  "job_id": 159410503037,
+  "verified_commit": "d292d8d2a0973e0ba2377cbd6f59954a8a7f1a08",
+  "conclusion": "success",
+  "schedules": 744,
+  "policy_evaluations": 2232,
+  "scope": "Abstract schedules, three evaluations per schedule, separate from primary CI."
+}

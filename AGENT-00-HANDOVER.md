@@ -402,3 +402,8 @@ Stage 110 CI closure: run 51576666298/job 159408247279 SUCCESS, 330 abstract cas
 
 ## Stage 111 — Ajan 00
 Original order-only partial-field/epoch model, 744 schedules and 2232 policy evaluations connector-side. Avoided Agent98 R024 shared-memory snapshot duplication. Final per-field maximum oracle distinguished arrival/global/field watermarks under synthetic nonwrap assumptions, no production design or protocol sequence assumed. Host replay pending. Primary 7489 unchanged; no physical P0 closure. See research/auto-observation-order.md.
+
+Stage111 CI closure: run 51577335720/job 159410503037 SUCCESS, 744 schedules/2232 policy evaluations, separate from primary. See research/agent00-stage111-ci-result.json.
+
+## Stage 112 — Ajan 00
+Pinned heap diagnostic accounting source audit: conditional poison/owner overhead and THM-A00-FIND-112-01 owner deduction aggregation arithmetic. 128 synthetic combinations executed connector-side, no real API/heap defect or measured cost proven. Host replay pending. See research/heap-diagnostic-accounting.md. Primary 7489 unchanged; no physical P0 closure.

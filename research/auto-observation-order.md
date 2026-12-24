@@ -26,3 +26,5 @@ Executed connector-side 744 unique within-family schedules, 2232 policy evaluati
 ## Remaining contract
 
 A real source may lack an authenticated monotonic sequence, reuse identifiers, wrap, deliver conflicting equal-sequence values or change source identity. None is assumed resolved. If required fields must derive from one coherent observation, independent per-field maxima alone are insufficient. Coherence, actual sample age, ordering, source authority and local safety must each have reviewed contracts. No vendor sequence field or timeout inferred, no production selection, no runtime defect or performance gain claimed. [Replay](../tools/verify_agent00_observation_order.py) and [standard free runner](../.github/workflows/agent00-stage111-order.yml) registered; result pending. No physical tests or P0 closure. Independent Clean-Room Firmware mandatory.
+
+**Stage 111 CI closure:** run 51577335720 SUCCESS, 744/744 schedules and 2232 policy evaluations. [Receipt](agent00-stage111-ci-result.json).
