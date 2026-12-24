@@ -1,6 +1,6 @@
 # THERMION — Unified Research and Evidence Catalogue
 
-**Document:** THM-RESEARCH-MASTER · **Revision:** 05 · **Date:** 2026-12-24  
+**Document:** THM-RESEARCH-MASTER · **Revision:** 06 · **Date:** 2026-12-24  
 **Scope:** Agents 00, 01, 02, 98 and 99 · **Language:** Technical English  
 **Pinned source snapshot:** [`d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc`](https://github.com/decopa-eng/THERMION/tree/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc)  
 **Status:** TARGETED_DESK_RESEARCH_COMPLETE / INDEPENDENT_CLEAN_ROOM_MANDATORY / IMPLEMENTATION_AND_ACCEPTANCE_OPEN
@@ -11,7 +11,7 @@
 
 | Agent | Canonical source at the pinned snapshot | Source blob | Coverage and evidence boundary |
 |---|---|---|---|
-| 00 | [Agent 00 primary research catalogue](agent00-primary-catalogue.md) | `8862802a07540c663a5d20fc7abe680b913f794d` | Primary Panda Breath reverse-engineering lane; post-catalogue OTA/MQTT/NVS evidence through Stages 134–141 is synthesized in section J; detailed reports and CI receipts remain linked |
+| 00 | [Agent 00 primary research catalogue](agent00-primary-catalogue.md) | `8862802a07540c663a5d20fc7abe680b913f794d` | Primary Panda Breath reverse-engineering lane; post-catalogue OTA/MQTT/NVS evidence through Stages 134–142 are synthesized in section I; detailed reports and CI receipts remain linked |
 | 01 | [Consolidated Research, Rev 04](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent01/CONSOLIDATED-RESEARCH.md) | `1b8a72fea3a12e5f84c1b5754f20873147c664c8` | 31 technical record groups, 10 common principles, six open items, 120 archival references; auxiliary products and four printer ecosystems |
 | 02 | [Consolidated Research, R001–R026](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md) | `8dcadac2a434e9a3cd51cb2cf7a98ed651a14807` | 25 acceptance domains, 151 historical records, 61 archived artifacts; independent desk research and partial SDK experiments |
 | 99 | [Research Master, R001–R015 — historical snapshot](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md) | `fc429c29d2a052449d54cd63c2b1944ace2c9dcc` | 12 work packages, 58 editorial clusters, 121 historical identifiers; research authorized, product acceptance OPEN |
@@ -1451,7 +1451,7 @@ One archive row per exact path/blob pair, preserving the source-reported pinned 
 
 ## I. Agent 00 — primary Panda Breath OTA, MQTT and NVS reverse engineering
 
-### J.1 Scope and immutable source identity
+### I.1 Scope and immutable source identity
 
 This section integrates the Agent 00 post-catalogue OTA/MQTT/NVS investigation, Stages 134–141, into the unified reading point. It supplements, but does not replace, the [Agent 00 primary catalogue](agent00-primary-catalogue.md), original stage reports, structured evidence, verifier scripts or CI receipts. The earlier THM-* identifier corpus and its archival accounting remain governed by that catalogue.
 
@@ -1465,7 +1465,7 @@ All eight stages analyze the same pinned firmware:
 
 The evidence level is static image inspection, cross-reference recovery, call-flow reconstruction and immutable-image GitHub Actions verification. A passing checker verifies encoded static assertions only; it is not runtime execution, live MQTT observation, flash durability, power-cut recovery, board qualification or product acceptance.
 
-### J.2 Stages 134–139 — OTA publish correlation and admission-state lifecycle
+### I.2 Stages 134–139 — OTA publish correlation and admission-state lifecycle
 
 | Stage | Consolidated finding | Boundary / remaining limit | Detailed record |
 |---:|---|---|---|
@@ -1476,7 +1476,7 @@ The evidence level is static image inspection, cross-reference recovery, call-fl
 | 138 | On the setter's nonzero path, firmware opens app_nvs, erases the legacy ota_journal key (erase, not value migration), commits that erase when successful, and reads ota_journal_v2. It scans four 568-byte records (2,272 bytes) within a 2,288-byte BLOB. Invalid state/fields, selected NVS sequence-read errors or out-of-range sequences clear previous_result_puback; NVS_NOT_FOUND is a narrow exception when no invalid-record marker is set. | Journal validation, key absence, NVS errors and physical flash durability are separate. No power-cut recovery or flash-wear claim is inferred. | [Report](ota-journal-puback-clear-validation.md) · [evidence](ota-journal-puback-clear-validation-evidence.json) · [CI](agent00-stage138-ci-result.json) |
 | 139 | A second OTA command/reconciliation routine requires a compound gate: auxiliary state at 0x3fc9de34, synchronization object at 0x3fc9de40, helper-state byte at 0x3fc9de2c, previous_result_puback at 0x3fc9de2e and non-null ota_guard handle at 0x3fc9de18. It distinguishes ota_unavailable from ota_busy and performs a four-plus-one journal reconciliation flow. | This routine consumes but does not set/clear the flag in its decoded body. Auxiliary state and synchronization-object semantics remain neutral where not independently resolved. | [Report](ota-command-puback-compound-gate.md) · [evidence](ota-command-puback-compound-gate-evidence.json) · [CI](agent00-stage139-ci-result.json) |
 
-#### J.2.1 Critical semantic distinction: previous_result_puback is not a broker-PUBACK witness
+#### I.2.1 Critical semantic distinction: previous_result_puback is not a broker-PUBACK witness
 
 The strongest supported interpretation is narrower than the variable name:
 
@@ -1487,7 +1487,7 @@ The strongest supported interpretation is narrower than the variable name:
 
 Therefore the Boolean supplied to the setter on the unique direct caller path is an NVS-worker launch-success result, not proof that the broker sent a PUBACK. The MQTT event-ID correlation path remains a separate statically demonstrated mechanism. These stages do not equate the worker-launch Boolean, event msg_id, local completion token, an MQTT PUBACK packet, server semantic acceptance and durable remote processing.
 
-### J.3 Stage 140 — NVS worker launch origin and exact persisted payload inventory
+### I.3 Stage 140 — NVS worker launch origin and exact persisted payload inventory
 
 The callback begins at 0x4200a64a; its exact image string is nvs at 0x3c0f4030. The parent path calls generic helper 0x420e7cc0 with that callback/name and raw launch metadata. The return is normalized as (return == 1) at 0x42007652–0x42007656, then passed to setter 0x42011a6e, which stores it at 0x3fc9de2e.
 
@@ -1510,7 +1510,7 @@ The adjacent image string ce_auth at 0x3c0f4070 is not observed as a key argumen
 
 Canonical detailed record: [Stage 140 report](nvs-worker-puback-guard-origin.md) · [structured evidence](nvs-worker-puback-guard-origin-evidence.json) · [verifier](../tools/verify_agent00_nvs_worker_puback.py) · [workflow](../.github/workflows/agent00-stage140-nvs-worker-puback.yml) · [successful CI receipt](agent00-stage140-ci-result.json).
 
-### J.4 Stage 141 — pending-state producer and dirty-bit consumer
+### I.4 Stage 141 — pending-state producer and dirty-bit consumer
 
 The shared NVS pending word is at 0x3fc9dd44; the adjacent notification byte is at 0x3fc9dd40. Producer helper 0x4200a3ce performs two distinct operations:
 
@@ -1549,11 +1549,11 @@ This confirms a producer/consumer dirty-bit state machine at machine-code level.
 
 Canonical detailed record: [Stage 141 report](nvs-pending-marker-producers-and-worker-sweep.md) · [structured evidence](nvs-pending-marker-producers-and-worker-sweep-evidence.json) · [verifier](../tools/verify_agent00_nvs_pending_marker_sweep.py) · [workflow](../.github/workflows/agent00-stage141-nvs-pending-marker.yml) · [successful CI receipt](agent00-stage141-ci-result.json).
 
-### J.5 Wait-path and timing limits
+### I.5 Wait-path and timing limits
 
 The NVS worker's outer pass supplies literal 1000 to wait helper 0x42007894. The mask-32 follow-on supplies literal 2000 through wrapper 0x420150e2. The helper path includes an internal veneer/dispatch through 0x420e7566 and IRAM address 0x4038aa3e. Static disassembly shows separate zero/nonzero branches and internal state/polling paths, but the available evidence does not establish a public vTaskDelay, xQueueReceive, esp_timer, millisecond, FreeRTOS-tick or microsecond contract for these exact vendor callsites. Therefore these values remain raw integers; no polling interval, latency budget, CPU duty cycle or energy estimate is inferred. Helper 0x4200059a is also not assigned a task-delete, worker-stop or cleanup API name.
 
-### J.6 Unified interpretation, clean-room boundary and open questions
+### I.6 Unified interpretation, clean-room boundary and open questions
 
 Supported, implementation-neutral observations for independent review:
 
@@ -1578,6 +1578,29 @@ Open questions remain explicit:
 - How do concurrent producers interact with the worker's bit clear/store sequence? No race-freedom or lost-update guarantee is inferred from static code.
 
 This is reverse-engineering evidence, not an approved THERMION implementation specification. Any future handoff must be independently authored, implementation-neutral and reviewed under the mandatory Independent Clean-Room Firmware policy, with all hardware, safety, security, provenance, privacy and acceptance gates preserved.
+
+### I.7 Stage 142 — official V1.0.5 image format, OTA route and unresolved USB placement
+
+The official Panda Breath repository contains a V1.0.5 directory with exactly two files: \`panda_breath_v1.0.5.bin\` (1,176,464 bytes; Git blob SHA-1 \`80483ad1f35841b8c7c95ceea85f2ceb532d6612\`) and a 73-byte version note stating that the release adds P3C binding support based on V1.0.4 functionality. The inspected official Releases endpoint is empty; no V1.0.5 bootloader, partition-table binary, merged factory image or USB flash manifest appears in that directory.
+
+The BIN parses as an ESP image:
+- Magic \`0xE9\`, six segments, DIO mode byte \`0x02\`, entry point \`0x40380438\`, chip-ID field \`5\` (ESP32-C3).
+- Segment load addresses/lengths: \`0x3c0e0020/222632\`, \`0x3fc8da00/11204\`, \`0x40380000/28284\`, \`0x42000020/886748\`, \`0x40386e7c/27472\`, and \`0x50000010/4\`.
+- Successful immutable-image verification: [Stage 142 CI](agent00-stage142-ci-result.json).
+
+The file offset \`0x8000\` within this standalone application image is not the absolute flash offset \`0x8000\`. The ESP-IDF partition table is a separate flash-layout artifact; its absence from an application-only BIN is not evidence that the image is corrupt. Equally, the application's own header and load addresses do not reveal which absolute app/OTA partition offset is active on a particular device.
+
+BIGTREETECH's [official Panda Breath guide](https://bttwiki.com/Panda_Breath.html) documents the V1.0.x web-UI update flow: Settings → Firmware OTA Update → select the \`.bin\` file → wait for completion and automatic restart. Restore Factory Settings is a separate UI action. The inspected guide does not provide a USB serial flash offset. Thus the evidence-supported method for a compatible V1.0.x device is the product's own OTA updater; USB/esptool placement remains unresolved without a vendor flash map, factory bundle or read-only target partition-table evidence.
+
+The recommended default is preserve settings: do not invoke Restore Factory Settings, NVS erase or global flash erase as part of an ordinary upgrade. The public guide does not guarantee preservation of every individual NVS key/schema, so no stronger claim is made. Before using OTA, read the current firmware version from Settings and verify the device is on the compatible V1.0.x track. Do not downgrade or cross from a distinct 04.00.00.02 firmware family without explicit vendor compatibility evidence.
+
+#### I.7.1 THERMION USB Flasher safeguard correction
+
+Review of both THERMION USB Flasher generations found an unsafe convenience default: the first BIN's address field was prefilled with \`0x10000\`. Both interfaces have now been changed to start with a blank address. The newer UI's image-row collection also preserves rows with a missing address so that validation rejects the plan rather than silently dropping that BIN. Regression tests explicitly reject a missing address. The tool still supports explicit user-supplied multi-image plans; it does not infer a product's flash map. Windows runner verification is recorded in the subsequent build runs; physical USB flashing remains untested.
+
+Detailed evidence: [Stage 142 report](panda-breath-v1-0-5-image-and-usb-flash-boundary.md) · [structured evidence](panda-breath-v1-0-5-image-and-usb-flash-boundary-evidence.json) · [verifier](../tools/verify_agent00_v105_image_boundary.py) · [workflow](../.github/workflows/agent00-stage142-v105-image-boundary.yml) · [successful CI receipt](agent00-stage142-ci-result.json).
+
+Open USB requirements remain: vendor-provided V1.0.5 absolute flash manifest, complete matching factory package, or a safe read-only dump of the actual device partition table and bootloader metadata with recovery plan. Until then no USB address is authorized by evidence.
 
 ## J. Editorial integrity and completion
 
