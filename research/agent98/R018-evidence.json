@@ -1,0 +1,2869 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R018",
+  "baseline": "e255a18a1dff72c88230e2eaf9bde29775935dd8",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sources": [
+    {
+      "path": "docs/en/api-reference/system/ota.rst",
+      "blob": "60dcc04451ce36baade575b6787cc6c14dead20c",
+      "lines": "38–45, 94–120, 149–170"
+    },
+    {
+      "path": "components/app_update/include/esp_ota_ops.h",
+      "blob": "4d99d7ae8f04645879b5b74df3e0b3c22de00d93",
+      "lines": "60–65, 333–382, 405–423"
+    },
+    {
+      "path": "docs/en/api-reference/storage/nvs_flash.rst",
+      "blob": "9f8e041c42c95393e0f8456713727c70f8ab5b1c",
+      "lines": "184, 350–375"
+    },
+    {
+      "path": "components/nvs_flash/include/nvs.h",
+      "blob": "c6c50f61a05dc4ba7b994ac60a32d7496d3b5dda",
+      "lines": "18–63"
+    },
+    {
+      "path": "components/nvs_flash/include/nvs_flash.h",
+      "blob": "5dba3797a4d60b375efaa20f5e16f97e3e068744",
+      "lines": "20–100, 169–220"
+    }
+  ],
+  "priorProjectSources": [
+    {
+      "path": "research/agent99/R006-persistence-ota.md",
+      "blob": "630235a089aa4e217c0d80f36ec1c20c1dda5ad2"
+    },
+    {
+      "path": "research/irq-persistence-cross-version.md",
+      "blob": "fb33f818d7a6875a5cf07cfd040aecc7218be7f7"
+    },
+    {
+      "path": "research/thermal-state-persistence.md",
+      "blob": "6e26fb660171f85c4fa3500d622f97b9f81cdc5f"
+    },
+    {
+      "path": "spec/requirements.md",
+      "blob": "d61d4888be0675be96f0f6cd45b8d0635c8597b9"
+    }
+  ],
+  "execution": "Exact original model function executed in connector JS",
+  "model": {
+    "cases": [
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "absent",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "damaged",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "stale",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "current",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "absent",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "damaged",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "stale",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "current",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "absent",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "damaged",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "stale",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "current",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "absent",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "damaged",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "stale",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "current",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "absent",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "damaged",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "stale",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "current",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "absent",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "damaged",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "stale",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "current",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "absent",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "damaged",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "stale",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "current",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "absent",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "damaged",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "stale",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "current",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "absent",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "damaged",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "stale",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "current",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "absent",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "damaged",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "stale",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "current",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "absent",
+        "result": "stale_read_only"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "damaged",
+        "result": "stale_read_only"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "stale",
+        "result": "stale_read_only"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "current",
+        "result": "stale_read_only"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "absent",
+        "result": "review_old"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "damaged",
+        "result": "review_old"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "stale",
+        "result": "review_old"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "current",
+        "result": "review_old"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "absent",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "damaged",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "stale",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "current",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "absent",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "damaged",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "stale",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "current",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "absent",
+        "result": "stale_read_only"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "damaged",
+        "result": "stale_read_only"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "stale",
+        "result": "stale_read_only"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "current",
+        "result": "stale_read_only"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "absent",
+        "result": "review_old"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "damaged",
+        "result": "review_old"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "stale",
+        "result": "review_old"
+      },
+      {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "current",
+        "result": "review_old"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "absent",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "damaged",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "stale",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "current",
+        "result": "blocked_image"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "absent",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "damaged",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "stale",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "current",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "absent",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "damaged",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "stale",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "current",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "absent",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "damaged",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "stale",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "current",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "absent",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "damaged",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "stale",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "current",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "absent",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "damaged",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "stale",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "current",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "absent",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "damaged",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "stale",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "current",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "absent",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "damaged",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "stale",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "current",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "absent",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "damaged",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "stale",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "current",
+        "result": "blocked_backend"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "absent",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "damaged",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "stale",
+        "result": "stale_read_only"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "current",
+        "result": "review_new"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "absent",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "damaged",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "stale",
+        "result": "stale_read_only"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "current",
+        "result": "review_new"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "absent",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "damaged",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "stale",
+        "result": "stale_read_only"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "current",
+        "result": "review_new"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "absent",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "damaged",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "stale",
+        "result": "stale_read_only"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "current",
+        "result": "review_new"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "absent",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "damaged",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "stale",
+        "result": "stale_read_only"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "absent",
+        "new": "current",
+        "result": "review_new"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "absent",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "damaged",
+        "result": "blocked_record"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "stale",
+        "result": "stale_read_only"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "damaged",
+        "new": "current",
+        "result": "review_new"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "absent",
+        "result": "stale_read_only"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "damaged",
+        "result": "stale_read_only"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "stale",
+        "result": "stale_read_only"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "stale",
+        "new": "current",
+        "result": "review_new"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "absent",
+        "result": "review_old"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "damaged",
+        "result": "review_old"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "stale",
+        "result": "review_old"
+      },
+      {
+        "reader": 2,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": true,
+        "old": "current",
+        "new": "current",
+        "result": "review_new"
+      }
+    ],
+    "totals": {
+      "blocked_image": 128,
+      "blocked_backend": 64,
+      "blocked_record": 28,
+      "stale_read_only": 17,
+      "review_old": 11,
+      "review_new": 8
+    },
+    "mutants": {
+      "ignoreImage": 19,
+      "ignoreBackend": 19,
+      "ignoreIntegrity": 17,
+      "ignoreFreshness": 17,
+      "ignoreSchema": 9
+    },
+    "witnesses": {
+      "ignoreImage": {
+        "reader": 1,
+        "imageEligible": false,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "absent",
+        "baseline": "blocked_image",
+        "mutant": "review_old"
+      },
+      "ignoreBackend": {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": false,
+        "legacyDecode": false,
+        "old": "current",
+        "new": "absent",
+        "baseline": "blocked_backend",
+        "mutant": "review_old"
+      },
+      "ignoreSchema": {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "absent",
+        "new": "current",
+        "baseline": "blocked_record",
+        "mutant": "review_new"
+      },
+      "ignoreIntegrity": {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "damaged",
+        "new": "absent",
+        "baseline": "blocked_record",
+        "mutant": "review_old"
+      },
+      "ignoreFreshness": {
+        "reader": 1,
+        "imageEligible": true,
+        "backendReadable": true,
+        "legacyDecode": false,
+        "old": "stale",
+        "new": "absent",
+        "baseline": "stale_read_only",
+        "mutant": "review_old"
+      }
+    },
+    "traces": [
+      {
+        "layout": "overwrite",
+        "backendUpgrade": false,
+        "phase": "before_update",
+        "old": "current",
+        "new": "absent",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "review_old",
+        "modern": "review_old"
+      },
+      {
+        "layout": "overwrite",
+        "backendUpgrade": false,
+        "phase": "new_record_staged",
+        "old": "absent",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "blocked_record",
+        "modern": "review_new"
+      },
+      {
+        "layout": "overwrite",
+        "backendUpgrade": false,
+        "phase": "backend_format_changed_if_requested",
+        "old": "absent",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "blocked_record",
+        "modern": "review_new"
+      },
+      {
+        "layout": "overwrite",
+        "backendUpgrade": false,
+        "phase": "new_image_confirmed",
+        "old": "absent",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "blocked_record",
+        "modern": "review_new"
+      },
+      {
+        "layout": "overwrite",
+        "backendUpgrade": false,
+        "phase": "new_semantic_generation",
+        "old": "absent",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "blocked_record",
+        "modern": "review_new"
+      },
+      {
+        "layout": "overwrite",
+        "backendUpgrade": false,
+        "phase": "old_image_retirement_explicitly_observed",
+        "old": "absent",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": false,
+        "legacy": "blocked_image",
+        "modern": "review_new"
+      },
+      {
+        "layout": "overwrite",
+        "backendUpgrade": true,
+        "phase": "before_update",
+        "old": "current",
+        "new": "absent",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "review_old",
+        "modern": "review_old"
+      },
+      {
+        "layout": "overwrite",
+        "backendUpgrade": true,
+        "phase": "new_record_staged",
+        "old": "absent",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "blocked_record",
+        "modern": "review_new"
+      },
+      {
+        "layout": "overwrite",
+        "backendUpgrade": true,
+        "phase": "backend_format_changed_if_requested",
+        "old": "absent",
+        "new": "current",
+        "oldBackend": false,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "blocked_backend",
+        "modern": "review_new"
+      },
+      {
+        "layout": "overwrite",
+        "backendUpgrade": true,
+        "phase": "new_image_confirmed",
+        "old": "absent",
+        "new": "current",
+        "oldBackend": false,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "blocked_backend",
+        "modern": "review_new"
+      },
+      {
+        "layout": "overwrite",
+        "backendUpgrade": true,
+        "phase": "new_semantic_generation",
+        "old": "absent",
+        "new": "current",
+        "oldBackend": false,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "blocked_backend",
+        "modern": "review_new"
+      },
+      {
+        "layout": "overwrite",
+        "backendUpgrade": true,
+        "phase": "old_image_retirement_explicitly_observed",
+        "old": "absent",
+        "new": "current",
+        "oldBackend": false,
+        "newBackend": true,
+        "oldImage": false,
+        "legacy": "blocked_image",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_shared_backend",
+        "backendUpgrade": false,
+        "phase": "before_update",
+        "old": "current",
+        "new": "absent",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "review_old",
+        "modern": "review_old"
+      },
+      {
+        "layout": "two_copies_shared_backend",
+        "backendUpgrade": false,
+        "phase": "new_record_staged",
+        "old": "current",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "review_old",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_shared_backend",
+        "backendUpgrade": false,
+        "phase": "backend_format_changed_if_requested",
+        "old": "current",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "review_old",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_shared_backend",
+        "backendUpgrade": false,
+        "phase": "new_image_confirmed",
+        "old": "current",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "review_old",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_shared_backend",
+        "backendUpgrade": false,
+        "phase": "new_semantic_generation",
+        "old": "stale",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "stale_read_only",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_shared_backend",
+        "backendUpgrade": false,
+        "phase": "old_image_retirement_explicitly_observed",
+        "old": "absent",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": false,
+        "legacy": "blocked_image",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_shared_backend",
+        "backendUpgrade": true,
+        "phase": "before_update",
+        "old": "current",
+        "new": "absent",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "review_old",
+        "modern": "review_old"
+      },
+      {
+        "layout": "two_copies_shared_backend",
+        "backendUpgrade": true,
+        "phase": "new_record_staged",
+        "old": "current",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "review_old",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_shared_backend",
+        "backendUpgrade": true,
+        "phase": "backend_format_changed_if_requested",
+        "old": "current",
+        "new": "current",
+        "oldBackend": false,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "blocked_backend",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_shared_backend",
+        "backendUpgrade": true,
+        "phase": "new_image_confirmed",
+        "old": "current",
+        "new": "current",
+        "oldBackend": false,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "blocked_backend",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_shared_backend",
+        "backendUpgrade": true,
+        "phase": "new_semantic_generation",
+        "old": "stale",
+        "new": "current",
+        "oldBackend": false,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "blocked_backend",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_shared_backend",
+        "backendUpgrade": true,
+        "phase": "old_image_retirement_explicitly_observed",
+        "old": "absent",
+        "new": "current",
+        "oldBackend": false,
+        "newBackend": true,
+        "oldImage": false,
+        "legacy": "blocked_image",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_separate_legacy_backend",
+        "backendUpgrade": false,
+        "phase": "before_update",
+        "old": "current",
+        "new": "absent",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "review_old",
+        "modern": "review_old"
+      },
+      {
+        "layout": "two_copies_separate_legacy_backend",
+        "backendUpgrade": false,
+        "phase": "new_record_staged",
+        "old": "current",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "review_old",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_separate_legacy_backend",
+        "backendUpgrade": false,
+        "phase": "backend_format_changed_if_requested",
+        "old": "current",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "review_old",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_separate_legacy_backend",
+        "backendUpgrade": false,
+        "phase": "new_image_confirmed",
+        "old": "current",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "review_old",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_separate_legacy_backend",
+        "backendUpgrade": false,
+        "phase": "new_semantic_generation",
+        "old": "stale",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "stale_read_only",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_separate_legacy_backend",
+        "backendUpgrade": false,
+        "phase": "old_image_retirement_explicitly_observed",
+        "old": "absent",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": false,
+        "legacy": "blocked_image",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_separate_legacy_backend",
+        "backendUpgrade": true,
+        "phase": "before_update",
+        "old": "current",
+        "new": "absent",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "review_old",
+        "modern": "review_old"
+      },
+      {
+        "layout": "two_copies_separate_legacy_backend",
+        "backendUpgrade": true,
+        "phase": "new_record_staged",
+        "old": "current",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "review_old",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_separate_legacy_backend",
+        "backendUpgrade": true,
+        "phase": "backend_format_changed_if_requested",
+        "old": "current",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "review_old",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_separate_legacy_backend",
+        "backendUpgrade": true,
+        "phase": "new_image_confirmed",
+        "old": "current",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "review_old",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_separate_legacy_backend",
+        "backendUpgrade": true,
+        "phase": "new_semantic_generation",
+        "old": "stale",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": true,
+        "legacy": "stale_read_only",
+        "modern": "review_new"
+      },
+      {
+        "layout": "two_copies_separate_legacy_backend",
+        "backendUpgrade": true,
+        "phase": "old_image_retirement_explicitly_observed",
+        "old": "absent",
+        "new": "current",
+        "oldBackend": true,
+        "newBackend": true,
+        "oldImage": false,
+        "legacy": "blocked_image",
+        "modern": "review_new"
+      }
+    ]
+  },
+  "limits": [
+    "Abstract states and snapshots only; no real NVS, OTA, schema, serialization, integrity algorithm, firmware or hardware",
+    "Current/stale and image/backend status are assumed oracle inputs, not measured",
+    "Two-copy layouts are illustrative alternatives, not product design or authorization",
+    "Review eligibility is not boot admission or actuator permission",
+    "No automatic erase, downgrade, eFuse changes or safety gate closure"
+  ]
+}
