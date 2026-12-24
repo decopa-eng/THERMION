@@ -110,11 +110,10 @@ class FlashWorker(QObject):
 
     def run(self) -> None:
         try:
-            import esptool
-
             stream = CaptureStream(self.log.emit)
             self.log.emit("$ esptool " + " ".join(self.args))
             with contextlib.redirect_stdout(stream), contextlib.redirect_stderr(stream):
+                import esptool
                 esptool.main(self.args)
             stream.flush()
             self.finished.emit(True, "Operation completed successfully.")
