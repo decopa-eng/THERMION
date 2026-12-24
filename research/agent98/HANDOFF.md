@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  
-**Status:** R002 COMPLETE (PINNED SDK + HOST PROBE + ABSTRACT MODELS) / PRODUCT AND TARGET ACCEPTANCE OPEN
+**Status:** R003 COMPLETE (THERMAL OBSERVABILITY + SAMPLING MODEL) / PRODUCT AND TARGET ACCEPTANCE OPEN
 
 ## 1. Mandate
 
@@ -52,3 +52,9 @@ When a conversation is replaced, read this record and subsequent Agent 98 resear
 - Core-dump research: ten candidate review questions (CR01–CR10), including default-disabled configuration, mandatory crashed task stack/register capture when enabled, optional full DRAM data, checksum vs confidentiality, partition and ELF identity, crash stack, retention and diagnostics budget. No actual dump or device access.
 - Original abstract compound lifetime classifier: 1024 tuples, one eligible and 1023 ineligible for the conservative review criterion; all eight single-predicate omission mutants distinguished. Five modular tick ambiguity illustrations. Timer context and in-flight completion are separate from success result and scheduling. Not actual SDK concurrency or physical safety evidence.
 - A98-004/005/007 advanced to documented partial evidence. Next high-value work: A98-006 environment/thermal interactions, independent virtual-only profile feasibility (requires scope review), deeper evidence on reproducible toolchain closure and real bounded target diagnostics as authorized. A98-001 excluded; no standards/certification survey. All safety and clean-room admission gates open.
+
+## 7. R003 — Thermal observability and diagnostic sampling blind spots
+
+- [English research report](R003-thermal-observability.md), [original executable model](R003-observation-model.js), [machine-readable evidence](R003-evidence.json). Five exact equilibrium counterexamples show that identical two observed states and primary heat input can coexist with different unobserved thermal states when coupling and secondary heat input differ. 243 dimensionless transient cases, 1,119,744 integration steps over two resolutions, maximum discrete energy residual 1.137e-13; 206 selected cases exhibited a positive air increment with primary heater input zero, 108 had hidden-node peak above both other node peaks. No calibrated device parameters or probability inferred.
+- 128 exact periodic event phase/width combinations: 92 misses at the selected fixed sample phase. Independent event counting versus sparse samples, reset and data-loss semantics require distinct evidence. No measured field failure rate or actual deadline proof.
+- Seven research objectives recorded as A98-R003-01–07, not approved product requirements. A98-006 gains original model evidence; A98-007 gains a distinct sampling witness. Agent 02 AC04–AC10 and Agent 00 Stage 48 screened to avoid duplicate OEM/PID investigations. No OEM decompilation in R003, device operation, firmware build or physical acceptance. A98-001 remains excluded. Next: investigate bounded diagnostic evidence and practical target-level qualification gaps with independently verified sources, preserving the clean-room and no-actuator boundaries.
