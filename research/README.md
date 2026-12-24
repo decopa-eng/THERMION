@@ -73,3 +73,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [AJAN 01 — Prusa stage 04 historical status](agent01/prusa-04.md), [evidence](agent01/prusa-04-evidence.json), [tests](agent01/prusa-04-tests.json).
 - [Stage 30 — Brownout and shutdown callback lifecycle](brownout-shutdown.md), [evidence](brownout-shutdown-evidence.json): five-field initial BOD configuration, interrupt and reset path, five-slot shutdown registry and bounded caller screen.
 - [AJAN 01 — Prusa stage 05](agent01/prusa-05.md), [evidence](agent01/prusa-05-evidence.json), [tests](agent01/prusa-05-tests.json).
+- [Stage 31 — CPU clock and Wi-Fi power saving](clock-power-saving.md), [evidence](clock-power-saving-evidence.json): six-image ROM clock query, APB distinction, two-family update references and five legacy power-save diagnostic references.

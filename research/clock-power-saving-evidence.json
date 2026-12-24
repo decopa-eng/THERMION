@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Six pinned primary BIN rereads, bounded RV32IMC operand and direct-call screen, exact diagnostic substring and bounded address-materialization scan, public SDK comparison. No target execution.",
+  "sdk": {
+    "refs": [
+      "v5.1.4",
+      "v5.3.3"
+    ],
+    "rom": "components/esp_rom/esp32c3/ld/esp32c3.rom.ld",
+    "clock": "components/esp_hw_support/esp_clk.c",
+    "wifi_legacy_enum": "components/esp_wifi/include/esp_wifi_types.h",
+    "wifi_new_enum": "components/esp_wifi/include/esp_wifi_types_generic.h",
+    "wifi_api": "components/esp_wifi/include/esp_wifi.h",
+    "pm": "components/esp_pm/pm_impl.c",
+    "startup": "components/esp_system/startup_funcs.c"
+  },
+  "images": [
+    {
+      "version": "1.0.1",
+      "blob": "1aa0d3695f1dad183c419ae0d4caf741839779de",
+      "clock": {
+        "rom_call": "0x40380f70",
+        "scale_lui": "0x40380f74",
+        "scale_addi": "0x40380f78",
+        "multiply": "0x40380f7c",
+        "scale": 1000000,
+        "rom_direct_reference_count": 4
+      },
+      "ps": {
+        "diagnostic": "0x3c10fa2c",
+        "xref": "0x42094c52"
+      },
+      "screen": {
+        "pm_configure_string": false,
+        "pm_lock_string": false,
+        "light_sleep_string": false
+      }
+    },
+    {
+      "version": "1.0.2",
+      "blob": "fec40a7036563b4271f36333750a12d5d87a779e",
+      "clock": {
+        "rom_call": "0x40380f70",
+        "scale_lui": "0x40380f74",
+        "scale_addi": "0x40380f78",
+        "multiply": "0x40380f7c",
+        "scale": 1000000,
+        "rom_direct_reference_count": 4
+      },
+      "ps": {
+        "diagnostic": "0x3c10f8b4",
+        "xref": "0x42094b8c"
+      },
+      "screen": {
+        "pm_configure_string": false,
+        "pm_lock_string": false,
+        "light_sleep_string": false
+      }
+    },
+    {
+      "version": "1.0.3",
+      "blob": "7ecca878477126bdd4df0bdb240928211c3ef189",
+      "clock": {
+        "rom_call": "0x40380fde",
+        "scale_lui": "0x40380fe2",
+        "scale_addi": "0x40380fe6",
+        "multiply": "0x40380fea",
+        "scale": 1000000,
+        "rom_direct_reference_count": 4
+      },
+      "ps": {
+        "diagnostic": "0x3c138db4",
+        "xref": "0x4209adec"
+      },
+      "screen": {
+        "pm_configure_string": false,
+        "pm_lock_string": false,
+        "light_sleep_string": false
+      }
+    },
+    {
+      "version": "1.0.4",
+      "blob": "1e4afa90264f64227feebbdbf78a55e99cbde610",
+      "clock": {
+        "rom_call": "0x40380fde",
+        "scale_lui": "0x40380fe2",
+        "scale_addi": "0x40380fe6",
+        "multiply": "0x40380fea",
+        "scale": 1000000,
+        "rom_direct_reference_count": 4
+      },
+      "ps": {
+        "diagnostic": "0x3c13e474",
+        "xref": "0x4209ca44"
+      },
+      "screen": {
+        "pm_configure_string": false,
+        "pm_lock_string": false,
+        "light_sleep_string": false
+      }
+    },
+    {
+      "version": "1.0.5",
+      "blob": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+      "clock": {
+        "rom_call": "0x40380fde",
+        "scale_lui": "0x40380fe2",
+        "scale_addi": "0x40380fe6",
+        "multiply": "0x40380fea",
+        "scale": 1000000,
+        "rom_direct_reference_count": 4
+      },
+      "ps": {
+        "diagnostic": "0x3c114abc",
+        "xref": "0x4209c72c"
+      },
+      "screen": {
+        "pm_configure_string": false,
+        "pm_lock_string": false,
+        "light_sleep_string": false
+      }
+    },
+    {
+      "version": "04.00.00.02",
+      "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+      "clock": {
+        "rom_call": "0x40380d8e",
+        "scale_lui": "0x40380d94",
+        "scale_addi": "0x40380d98",
+        "multiply": "0x40380d9c",
+        "scale": 1000000,
+        "rom_direct_reference_count": 4
+      },
+      "ps": {
+        "diagnostic": null,
+        "xref": null
+      },
+      "screen": {
+        "pm_configure_string": false,
+        "pm_lock_string": false,
+        "light_sleep_string": false
+      }
+    }
+  ],
+  "clock": {
+    "rom_get": "0x40000584",
+    "rom_update": "0x40000588",
+    "legacy_104": {
+      "getter": "0x40380fd6",
+      "apb_candidate": "0x40380ff4",
+      "apb_comparison": "0x40381014",
+      "apb_cap": 80000000,
+      "cap_materialization": "0x4038101c",
+      "update_sites": [
+        "0x40385420",
+        "0x403854fa",
+        "0x4038552c"
+      ],
+      "literal20": "0x40385526"
+    },
+    "new_04": {
+      "getter": "0x40380d86",
+      "apb_candidate": "0x40380da4",
+      "apb_comparison": "0x40380dc6",
+      "apb_cap": 80000000,
+      "cap_materialization": "0x40380de2",
+      "startup_call": "0x420005ce",
+      "startup_descriptor": "0x3c120a0c",
+      "update_sites": [
+        "0x4038974e",
+        "0x40389ad8",
+        "0x40389d34"
+      ],
+      "literal20": "0x40389d2e"
+    },
+    "actual_frequency_mhz": null,
+    "dfs_enabled": null
+  },
+  "wifi": {
+    "sdk_modes": [
+      {
+        "value": 0,
+        "name": "NONE"
+      },
+      {
+        "value": 1,
+        "name": "MIN_MODEM"
+      },
+      {
+        "value": 2,
+        "name": "MAX_MODEM"
+      }
+    ],
+    "sdk_default": 1,
+    "legacy_104": {
+      "candidate": "0x4209ca20",
+      "diagnostic_ref": "0x4209ca44",
+      "argument_save": "0x4209ca38",
+      "coexist_query": "0x4209ca3a",
+      "direct_call": "0x4208812a",
+      "caller_argument_load": "0x42088126",
+      "caller_argument_offset": 8,
+      "caller_argument_width": 1,
+      "argument_zero_branch": "0x4209ca52",
+      "context": "0x3fc9c010",
+      "context_mode_read": "0x4209ca84",
+      "context_flag_store": "0x4209ca8c"
+    },
+    "active_mode": null,
+    "new_family_candidate_resolved": false
+  },
+  "limits": [
+    "ROM clock getter and update references establish available paths, not fixed CPU frequency, measured duty cycle or active DFS policy.",
+    "The 80 MHz cap is an APB getter candidate, not the CPU frequency or a power-management configuration.",
+    "Wi-Fi PS diagnostic reference establishes a local candidate, not public API identity or actual requested mode; caller argument is dynamic.",
+    "Absent exact diagnostic strings do not prove absent power saving, PM locks or light sleep; symbol stripping/log level and indirect calls limit coverage.",
+    "No energy, latency, heap or timing measurements, no production changes or P0 closure."
+  ]
+}
