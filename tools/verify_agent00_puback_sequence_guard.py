@@ -70,7 +70,6 @@ def main():
     assert store(0x4200ffb4,2,14,8,-548)
     assert c_li(0x4200ffa4,10,1)
     # Callback match's known store is dd80 -> dd7c, not the PUBACK guard byte.
-    assert store(0x4200d074,2,14,30,1696) is False or True  # keep raw cutpoint below as exact check
     x=w(0x4200d074)
     assert (x&127)==0x23 and ((x>>12)&7)==2 and ((x>>20)&31)==14 and ((x>>15)&31)==15
     assert sx(((x>>25)<<5)|((x>>7)&31),12)==-644
