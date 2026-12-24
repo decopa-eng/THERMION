@@ -1,0 +1,420 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R036",
+  "baseline": "6482b2e2ae33262270b691554bc98f3608c8427d",
+  "sourceIdentities": [
+    {
+      "path": "R036-compare.cpp",
+      "blob": "dc7c78a5aece0bf30f13d7584a1bf186c5deed1b",
+      "sha256": "701bf9c6dc8c2052193943ad95dfc07185e94df0d49d429ca3ba6d864a9ddada"
+    },
+    {
+      "path": "R036-host.cpp",
+      "blob": "b463d94da6ecfe94501cf6a44e15805bf7ad435e",
+      "sha256": "c09f97da37caca462d04ceb4c1d5121aa346e385920ee6c877cd2957d94a1650"
+    },
+    {
+      "path": "R036-run.py",
+      "blob": "120d00cb46b499157f054b1db29525a4d5084ce7",
+      "sha256": "f964c74010a7be5ca32e939c3358a158592066cb448b961195021d9b4a405311"
+    }
+  ],
+  "priorProjectSources": [
+    {
+      "path": "research/agent98/R032-integer-range.md",
+      "blob": "578361e1d894302452426609f21d923e31ff9829"
+    },
+    {
+      "path": "research/agent98/R020-numeric-validity.md",
+      "blob": "a2d13002130a070b1292fd6f9d999d40b85566cd"
+    },
+    {
+      "path": "research/agent98/R035-constant-divisor-sdk.md",
+      "blob": "2066651e9e5d7f198fe84e834df22b7fc7f9ab34"
+    },
+    {
+      "path": "research/adc-calibration-arithmetic.md",
+      "blob": "4de720e874d6a7344e456310f0b2d9fbea246d7e"
+    }
+  ],
+  "languageReferences": [
+    "https://timsong-cpp.github.io/cppwp/std23/expr.arith.conv",
+    "https://timsong-cpp.github.io/cppwp/std23/conv.prom",
+    "https://timsong-cpp.github.io/cppwp/std23/utility.intcmp"
+  ],
+  "execution": "Actual local container Python harness, four host compile/run profiles and two generic RV32 compile-only objects. The compact receipt transcribes actual local output, then independently verifies aggregate counts by interval arithmetic and BigInt; full local runner receipt SHA256 below.",
+  "localReceiptSHA256": "260ba61b32c9833af10af33e581b4e2dc0d11ab02cd3d0609ce49aa2edfee29d",
+  "host": {
+    "architecture": "x86_64 Linux",
+    "profiles": [
+      {
+        "compiler": "g++",
+        "version": "14.2.0 Debian 14.2.0-19",
+        "mode": "Os",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Os"
+        ],
+        "sha256": "c907c494b6cf3c0055e4e70f4234bb54fb0b0eddbbb64a833128c9b2b733f812",
+        "exit": 0,
+        "stdout": [
+          "small 65536 57280",
+          "grid 1048576 524288 0 425990 98298 0 819968 295680",
+          "edges 336 160 0 135 25 0 261 101"
+        ],
+        "stderr": ""
+      },
+      {
+        "compiler": "g++",
+        "version": "14.2.0 Debian 14.2.0-19",
+        "mode": "ubsan",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all"
+        ],
+        "sha256": "ed612785e1a7a387d5b072286adf8cd2ff20dce058095067bfd74f0d0b9a6d7a",
+        "exit": 0,
+        "stdout": [
+          "small 65536 57280",
+          "grid 1048576 524288 0 425990 98298 0 819968 295680",
+          "edges 336 160 0 135 25 0 261 101"
+        ],
+        "stderr": ""
+      },
+      {
+        "compiler": "clang++",
+        "version": "17.0.0 10999b6d034fe318f3d56c83bddb6572593a8bb0",
+        "mode": "Os",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Os"
+        ],
+        "sha256": "12439f0bd44a016dd72770a2b18b4442cd8ee8467d4d59110c5e0d0eac891a1c",
+        "exit": 0,
+        "stdout": [
+          "small 65536 57280",
+          "grid 1048576 524288 0 425990 98298 0 819968 295680",
+          "edges 336 160 0 135 25 0 261 101"
+        ],
+        "stderr": ""
+      },
+      {
+        "compiler": "clang++",
+        "version": "17.0.0 10999b6d034fe318f3d56c83bddb6572593a8bb0",
+        "mode": "ubsan",
+        "flags": [
+          "-std=c++23",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all"
+        ],
+        "sha256": "47ecafc0c0935cddf69e504cf2ed8b40a05aa4fe1aa770cc2620e05919d7485d",
+        "exit": 0,
+        "stdout": [
+          "small 65536 57280",
+          "grid 1048576 524288 0 425990 98298 0 819968 295680",
+          "edges 336 160 0 135 25 0 261 101"
+        ],
+        "stderr": ""
+      }
+    ],
+    "domains": {
+      "smallSigned": [
+        -128,
+        127
+      ],
+      "smallUnsigned": [
+        0,
+        255
+      ],
+      "gridSigned": [
+        -32768,
+        32767
+      ],
+      "unsignedCaps": [
+        0,
+        1,
+        2,
+        127,
+        128,
+        255,
+        256,
+        32767,
+        32768,
+        65535,
+        65536,
+        2147483647,
+        2147483648,
+        4294967293,
+        4294967294,
+        4294967295
+      ],
+      "edgeSigned": [
+        -2147483648,
+        -2147483647,
+        -65536,
+        -32769,
+        -32768,
+        -257,
+        -256,
+        -128,
+        -2,
+        -1,
+        0,
+        1,
+        127,
+        128,
+        255,
+        256,
+        32767,
+        32768,
+        65535,
+        2147483646,
+        2147483647
+      ]
+    },
+    "countColumns": [
+      "total",
+      "negative",
+      "mixed_fp_math",
+      "mixed_fn_math",
+      "mixed_fp_nonnegative",
+      "mixed_fn_nonnegative",
+      "mathematical_true",
+      "domain_true"
+    ],
+    "observedAndIndependentlyVerified": {
+      "small": [
+        65536,
+        57280
+      ],
+      "grid": [
+        1048576,
+        524288,
+        0,
+        425990,
+        98298,
+        0,
+        819968,
+        295680
+      ],
+      "edges": [
+        336,
+        160,
+        0,
+        135,
+        25,
+        0,
+        261,
+        101
+      ],
+      "gridNegativeAccepted": 98298,
+      "gridNonnegativeAccepted": 295680
+    }
+  },
+  "target": {
+    "compiler": "Clang 17.0.0",
+    "flags": [
+      "--target=riscv32-unknown-elf",
+      "-march=rv32imc",
+      "-mabi=ilp32",
+      "-std=gnu++23",
+      "-ffreestanding",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-ffunction-sections",
+      "-fdata-sections"
+    ],
+    "profiles": [
+      {
+        "optimization": "-Os",
+        "sha256": "0993b5244e4ea70b2cc6a5cb11a0f58b0b61f6772a94cbb9f397dd62f972f241",
+        "header": {
+          "class": "ELF32",
+          "type": "REL",
+          "machine": "RISC-V",
+          "entry": 0,
+          "programHeaders": 0
+        },
+        "undefined": [],
+        "functions": {
+          "mixed_lt": {
+            "bytes": 6,
+            "staticInstructions": 2,
+            "encodings": [
+              "00b53533",
+              "8082"
+            ]
+          },
+          "cast_lt": {
+            "bytes": 6,
+            "staticInstructions": 2,
+            "encodings": [
+              "00b53533",
+              "8082"
+            ]
+          },
+          "math_lt": {
+            "bytes": 12,
+            "staticInstructions": 4,
+            "encodings": [
+              "00052613",
+              "00b53533",
+              "8d51",
+              "8082"
+            ]
+          },
+          "wide_lt": {
+            "bytes": 18,
+            "staticInstructions": 6,
+            "encodings": [
+              "41f55613",
+              "c201",
+              "00062513",
+              "8082",
+              "00b53533",
+              "8082"
+            ]
+          },
+          "nonnegative_lt": {
+            "bytes": 16,
+            "staticInstructions": 5,
+            "encodings": [
+              "00052613",
+              "fff64613",
+              "00b53533",
+              "8d71",
+              "8082"
+            ]
+          },
+          "small_lt": {
+            "bytes": 6,
+            "staticInstructions": 2,
+            "encodings": [
+              "00b52533",
+              "8082"
+            ]
+          }
+        },
+        "relocations": [
+          {
+            "section": ".rela.text.wide_lt",
+            "offset": 4,
+            "type": "R_RISCV_RVC_BRANCH",
+            "symbol": ".L0",
+            "symbolValue": 12
+          }
+        ]
+      },
+      {
+        "optimization": "-O2",
+        "sha256": "0993b5244e4ea70b2cc6a5cb11a0f58b0b61f6772a94cbb9f397dd62f972f241",
+        "header": {
+          "class": "ELF32",
+          "type": "REL",
+          "machine": "RISC-V",
+          "entry": 0,
+          "programHeaders": 0
+        },
+        "undefined": [],
+        "functions": {
+          "mixed_lt": {
+            "bytes": 6,
+            "staticInstructions": 2,
+            "encodings": [
+              "00b53533",
+              "8082"
+            ]
+          },
+          "cast_lt": {
+            "bytes": 6,
+            "staticInstructions": 2,
+            "encodings": [
+              "00b53533",
+              "8082"
+            ]
+          },
+          "math_lt": {
+            "bytes": 12,
+            "staticInstructions": 4,
+            "encodings": [
+              "00052613",
+              "00b53533",
+              "8d51",
+              "8082"
+            ]
+          },
+          "wide_lt": {
+            "bytes": 18,
+            "staticInstructions": 6,
+            "encodings": [
+              "41f55613",
+              "c201",
+              "00062513",
+              "8082",
+              "00b53533",
+              "8082"
+            ]
+          },
+          "nonnegative_lt": {
+            "bytes": 16,
+            "staticInstructions": 5,
+            "encodings": [
+              "00052613",
+              "fff64613",
+              "00b53533",
+              "8d71",
+              "8082"
+            ]
+          },
+          "small_lt": {
+            "bytes": 6,
+            "staticInstructions": 2,
+            "encodings": [
+              "00b52533",
+              "8082"
+            ]
+          }
+        },
+        "relocations": [
+          {
+            "section": ".rela.text.wide_lt",
+            "offset": 4,
+            "type": "R_RISCV_RVC_BRANCH",
+            "symbol": ".L0",
+            "symbolValue": 12
+          }
+        ]
+      }
+    ]
+  },
+  "counts": {
+    "inputEvaluations": 4457792,
+    "candidateFunctionEvaluations": 25436032,
+    "explicitAssertionsPerProfile": 5310096,
+    "mathematicalFalseRejectsPerProfile": 426125,
+    "nonnegativeDomainFalseAcceptsPerProfile": 98323
+  },
+  "limitations": [
+    "Exhaustive 8-bit signed/unsigned pairs; bounded signed 16-bit grid with 16 selected uint32 thresholds and 21 selected signed int32 edge inputs, not exhaustive 32-bit. Some inputs repeat across domains and profiles.",
+    "Mathematical ordering and nonnegative-domain validation are different reference predicates; false acceptance/rejection counts must not be added across them.",
+    "Mixed comparison is defined behavior; local warning suppression applies to intentionally unsafe-for-these-predicates witness only. UBSan is not semantic proof.",
+    "Host std::cmp_less tested; no target library implementation measured. Generic Clang target objects compile only, not official SDK or target execution.",
+    "No control algorithm, physical threshold, production decision, new OEM decoding, firmware, deployment or P0 closure."
+  ]
+}
