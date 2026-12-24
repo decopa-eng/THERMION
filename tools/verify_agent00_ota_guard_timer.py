@@ -126,7 +126,13 @@ def main():
     upper=au&0xfffff000
     if upper>=0x80000000: upper-=0x100000000
     target=(0x42011ae0+upper+sx(jr>>20,12))&0xffffffff
-    assert (jr&127)==0x67 and ((jr>>7)&31)==1 and ((jr>>15)&31)==1 and target==0x41e89448
+    assert (jr&127)==0x67 and ((jr>>7)&31)==1 and ((jr>>15)&31)==1 and target==0x40387e48
+    assert jal_target(0x40387e6c)==0x403817b8
+    assert jal_target(0x40387e7c)==0x403817b8
+    assert jal_target(0x40387e84)==0x40381710
+    assert store(0x40387ebc,2,18,9,8) # periodic function stores supplied period low word
+    assert store(0x40387e1c,2,0,8,8)   # adjacent one-shot function sets period low word to zero
+    assert jal_target(0x40387dee)==0x40381710 # one-shot path gets current time without min-period clamp
     assert (((w(0x42011ad6)&0xfffff000)+576)&0xffffffff)==0x000f4240
     assert c_branch_target(0x42011ae8,"eqz",10)==0x42011af6
     assert jal_target(0x42011aee)==0x4204bace
@@ -178,6 +184,6 @@ def main():
     print("PASS raw timer-start argument 0x00F40240 and linked target 0x41e89448")
     print("PASS ota_guard callback accesses distinct guard-state cluster; no direct -466 access")
     print("PASS signed ESP-IDF v5.3.3 timer struct and both public start API declarations")
-    print("LIMIT: linked start target symbol unresolved (start_once vs start_periodic); no live timer/PUBACK proof.")
+    print("LIMIT: periodic API identity inferred from pinned source-equivalent IRAM control/data flow, not ELF symbols; no live timer/PUBACK proof.")
 
 if __name__=="__main__": main()
