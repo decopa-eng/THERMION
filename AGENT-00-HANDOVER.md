@@ -28,3 +28,6 @@ BLE 04.x service/characteristic table, local RX/TX bounds, GAP lifecycle and hos
 
 ## Stage 19 — Ajan 00
 Primary 04.x BLE application callback chain and second input bound, distinct TX staging regions and selected initialization-failure cleanup; Bambu mask bits 1/2 directly linked to AUTO temperature inputs. See research/ble-app-auto-cross-version.md and JSON. Timestamp writer found; expiry reader, normal BLE shutdown, alternate telemetry source identity and physical safety remain OPEN. Continue with these gaps, preserve concurrent work. No device operation or P0 closure.
+
+## Stage 20 — Ajan 00
+Klipper-associated alternate record identified by serialization and adjacent moonraker_info configuration write; runtime Moonraker support and temperature producer OPEN. Three network timer paths distinguished from telemetry expiry; selected session teardown linked to AUTO state gate. See research/auto-source-freshness.md and JSON. Timestamp consumer and field TTL remain OPEN; no P0 closure. Owner requests status-only chat; detailed findings and evidence belong in GitHub.

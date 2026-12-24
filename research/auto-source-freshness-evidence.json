@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "version": "04.00.00.02",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "git_blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned primary BIN reread, bounded RV32IMC decode and RAM-address cross references; static only.",
+  "alternate": {
+    "base": "0x3fc94240",
+    "file_backed": false,
+    "auto_selector": "0x42009092",
+    "auto_state_load": "0x42009362",
+    "auto_state_offset": 4,
+    "auto_actual_load": "0x42009364",
+    "auto_actual_offset": 32,
+    "auto_target_load": "0x42009368",
+    "auto_target_offset": 36,
+    "reachable_getter": "0x4200784c",
+    "reachable_compare": "0x42007856",
+    "reachable_call": "0x4200ea5a",
+    "model_key": "0x3c0f5534",
+    "model_value": "0x3c0f460c",
+    "model_value_text": "Klipper",
+    "model_value_materialization": "0x4200ea4c",
+    "model_serialization_call": "0x4200ea56",
+    "state_record_materialization": "0x4200ea6e",
+    "state_serialization_load": "0x4200ea72",
+    "state_serialization_offset": 20,
+    "configuration_key": "moonraker_info",
+    "configuration_key_address": "0x3c0f40b0",
+    "configuration_key_materialization": "0x4200a73e",
+    "configuration_ram": "0x3fc94278",
+    "configuration_length": 132,
+    "configuration_save_candidate_call": "0x4200a746",
+    "configuration_zero_helper": "0x4200785e",
+    "configuration_zero_call": "0x42007870",
+    "interpretation": "Klipper-associated status/configuration path, not established operational Moonraker implementation; temperature producer not located."
+  },
+  "timers": {
+    "clock_helper": "0x42007874",
+    "discovery": {
+      "start_call": "0x4200aab4",
+      "refresh_call": "0x4200ab6e",
+      "now_call": "0x4200aacc",
+      "subtraction": "0x4200aad2",
+      "literal": "0x4200aad6",
+      "bound": 29999,
+      "branch": "0x4200aada"
+    },
+    "request_retry": {
+      "entry": "0x4200b342",
+      "failure_branch": "0x4200b382",
+      "start_call": "0x4200b38c",
+      "start_store": "0x4200b390",
+      "now_call": "0x4200b396",
+      "start_read": "0x4200b39a",
+      "subtraction_candidate": "0x4200b39e",
+      "literal": "0x4200b3a2",
+      "bound": 2999,
+      "branch": "0x4200b3a6"
+    },
+    "session": {
+      "entry": "0x4200b3d0",
+      "delay_arg": 10,
+      "delay_call": "0x4200b456",
+      "start_calls": [
+        "0x4200b4b4",
+        "0x4200b59c",
+        "0x4200b5b6"
+      ],
+      "now_call": "0x4200b502",
+      "subtraction": "0x4200b506",
+      "bound_literal": "0x4200b450",
+      "bound": 10000,
+      "comparison": "0x4200b50a",
+      "inversion": "0x4200b50e",
+      "state_gate": "0x4200b522",
+      "status_query_candidate": "0x4200b55e",
+      "reconnect_cleanup_call": "0x4200b57e"
+    },
+    "cleanup": {
+      "entry": "0x4200b302",
+      "session_state_store": "0x4200b312",
+      "transport_stop_candidate": "0x4200b314",
+      "transport_destroy_candidate": "0x4200b31a",
+      "handle_clear": "0x4200b31e",
+      "projection_reset_call": "0x4200b322",
+      "projection_reset_entry": "0x4200abae",
+      "projection_reset_tail": "0x4200abb6",
+      "final_state_store": "0x4200b336",
+      "explicit_zero_state_call": "0x4200b4d2"
+    }
+  },
+  "freshness": {
+    "timestamp": "0x3fc9dd50",
+    "timestamp_store": "0x4200ae62",
+    "gp_initialization": [
+      "0x4038030c",
+      "0x40380310"
+    ],
+    "gp": "0x3fc90a00",
+    "gp_direct_offset_representable": false,
+    "raw_load_offsets_screened": [
+      -688,
+      -684,
+      -683
+    ],
+    "raw_matching_loads_in_linear_scan": 0,
+    "expiry_reader_resolved": false,
+    "per_field_expiry_proven": false,
+    "notes": "Direct LUI/ADDI address propagation and immediate-load screening do not prove absence; pointer aliases, indirect calls and alternate base values may hide references. Session retry timers do not prove temperature freshness."
+  },
+  "limitations": [
+    "Static linear decode and bounded register tracking, not full control flow or sound alias analysis.",
+    "No target execution, physical test, traffic replay or credential collection.",
+    "No functional Klipper support, automatic disconnect deadline, stale-heat vulnerability or BLE normal shutdown claim.",
+    "All physical P0 gates open."
+  ]
+}

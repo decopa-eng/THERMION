@@ -1,0 +1,21 @@
+# Stage 20 — AUTO alternate-source attribution and network timer separation
+
+Ajan 00 / 2026-12-24. Primary 04.00.00.02 only, pinned official Panda_Breath 2b9596864c24d57048f6ae2f8554dceb617c3241. [Evidence](auto-source-freshness-evidence.json). No other firmware implementation or private credentials consulted. This refines Stage 19, not a new deployment or production policy.
+
+## THM-NET-007 — alternate record is Klipper-associated
+
+The alternate AUTO branch at 0x4200935e materializes RAM 0x3fc94240, reads state at +4 and two temperature candidates at +32/+36. The same base is materialized by telemetry serialization at 0x4200ea6e. Immediately preceding serialization, model key at 0x3c0f5534 and value at 0x3c0f460c decode to model and Klipper; call at 0x4200ea56. A subsequent reachability getter at 0x4200ea5a reads state +4 and tests equality to 3. Another read of +20 at 0x4200ea72 dispatches a separate state field for serialization. Thus the alternate record can be strongly attributed to the Klipper-associated reporting path, but not to an operational Moonraker connection. The selected release's public support statement and absence of a located producer require that distinction.
+
+A separate configuration area starts at 0x3fc94278 (base +56). Initialization helper 0x4200785e zeros 132 bytes there. A dirty-bit selected write path materializes NVS key moonraker_info at 0x4200a73e, buffer 0x3fc94278, length 132, and calls previously identified generic write candidate 0x4200a1f4 at 0x4200a746. This is concrete association with retained Moonraker configuration, not a read-back or interoperability test. The record is outside file-backed image segments, so no initial runtime values inferred. Do not claim a particular physical printer, endpoint or valid live temperature from these addresses. Temperature writer remains open.
+
+## THM-NET-008 — distinct timing mechanisms
+
+Three time comparisons were localized around the same nominal millisecond helper 0x42007874. Discovery-like receive loop: difference of current and saved value, unsigned bound 29999 (0x7000+1327), refresh at 0x4200ab6e. Request-send retry: failure sets pending and timestamp, elapsed comparison to 2999 (0x1000-1097), retry when greater; separate per-record timer +1224. Connection-management loop: unsigned elapsed comparison to 10000 (0x2000+1808), inverted result is used with session state, status query and reconnect branches. Their approximate 30 s, 3 s and 10 s interpretations follow the earlier nominal timebase result. No timing measurement, hard real-time guarantee or per-field TTL inferred. In particular, these timers are NOT evidence that stale temperature automatically expires at any of those values.
+
+## THM-NET-009 — teardown and remaining freshness gap
+
+Selected teardown candidate 0x4200b302 writes supplied session state at +4, invokes transport stop/destroy candidates when handle nonzero, clears handle, calls projection-reset wrapper 0x4200abae -> 0x42022318 and writes final session state. Selected nonmatching network-state path calls teardown with 0 at 0x4200b4d2. The prior AUTO consumer tests session state == 3, so this is a concrete state-mediated request suppression path, not proof of immediate physical off or stale-data rejection while the session still reports 3. The previous timestamp at 0x3fc9dd50 has a confirmed store. Extended local xref scan did not resolve a read: boot gp setup gives 0x3fc90a00, so a direct signed 12-bit gp-relative access cannot reach that address; linear IROM/IRAM immediate-load screen for offsets -688/-684/-683 returned zero. This negative screen is limited, cannot exclude aliases or indirect references, and does not assert that no expiry mechanism exists. No attack, replay, network operation or safety bypass attempted.
+
+## Next verification target
+
+Prioritize exact field producer/consumer and epoch-aware invalidation, then independent draft tests that distinguish connected, valid, fresh and disconnected. Do not copy vendor constants into production safety limits. For THERMION, independently require current authorized observations before AUTO requests, and retain local supervisory authority regardless of connection state. All P0 gates remain open, strict independent-team clean-room attestation and target implementation not established. GNU C++23 / ESP-IDF 6.1.1 unchanged.
