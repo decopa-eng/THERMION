@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R027",
+  "baseline": "c38daa669e9ff9c04bb9cb2fde1483015b603bb1",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "source": {
+    "path": "R027-boot-identity-model.js",
+    "blob": "cb35c55761907c7588c137d65608ec5168fe2a56",
+    "commit": "b9b738719dc6a6245fe688d5f7169ab6b78fc902"
+  },
+  "priorProjectSources": [
+    {
+      "path": "research/reset-recovery.md",
+      "blob": "bf7a9b670904fc43637cc1d58bd2819eade921f1"
+    },
+    {
+      "path": "research/brownout-shutdown.md",
+      "blob": "12cf6d52b633b0a0834d2d121e9afa4840550735"
+    },
+    {
+      "path": "research/agent98/R018-versioned-persistence.md",
+      "blob": "130c143f687ca6067007a12b978bdfaa40d54c77"
+    },
+    {
+      "path": "research/agent98/R026-notification-loss.md",
+      "blob": "f65093d7d5646998b756c20b1afea42b842c3c94"
+    },
+    {
+      "path": "spec/requirements.md",
+      "blob": "d61d4888be0675be96f0f6cd45b8d0635c8597b9"
+    }
+  ],
+  "sources": [
+    {
+      "path": "components/esp_system/include/esp_system.h",
+      "blob": "c1c90362e45f941c7b3a12f9731d903771b0619c",
+      "lines": "22–39,49–79"
+    },
+    {
+      "path": "components/esp_common/include/esp_attr.h",
+      "blob": "5c799e533d9ecd258826331e6f9a3c3c115976f7",
+      "lines": "94–104,152–163"
+    },
+    {
+      "path": "docs/en/api-guides/memory-types.rst",
+      "blob": "844c33c479e2c13fc44857a5783f721b83e2311b",
+      "lines": "40–51,153–161"
+    },
+    {
+      "path": "docs/en/api-reference/system/random.rst",
+      "blob": "a03df57eb7f38ff51f7129135c9428dfaed1c3f1",
+      "lines": "41–51,72–96,105"
+    },
+    {
+      "path": "components/nvs_flash/include/nvs.h",
+      "blob": "c6c50f61a05dc4ba7b994ac60a32d7496d3b5dda",
+      "lines": "230–250"
+    }
+  ],
+  "execution": "Original JS model executed in tool isolate, aggregate results independently recalculated by candidate membership and combinatorial counts in separate execution. No actual SDK, NVS, RNG, device or concurrent operations.",
+  "bootIdentity": {
+    "cases": 720,
+    "aggregate": {
+      "status_only": {
+        "cases": 240,
+        "exposed": 120,
+        "reusedExposed": 84,
+        "unverifiedExposed": 80,
+        "unsafeEvidence": 108
+      },
+      "readback_only": {
+        "cases": 240,
+        "exposed": 80,
+        "reusedExposed": 56,
+        "unverifiedExposed": 0,
+        "unsafeEvidence": 56
+      },
+      "checked_readback_and_history": {
+        "cases": 240,
+        "exposed": 12,
+        "reusedExposed": 0,
+        "unverifiedExposed": 0,
+        "unsafeEvidence": 0
+      }
+    },
+    "byModulus": [
+      {
+        "modulus": 2,
+        "pairs": 10,
+        "reused": 9,
+        "newIdentity": 1
+      },
+      {
+        "modulus": 4,
+        "pairs": 10,
+        "reused": 7,
+        "newIdentity": 3
+      },
+      {
+        "modulus": 8,
+        "pairs": 10,
+        "reused": 6,
+        "newIdentity": 4
+      },
+      {
+        "modulus": 0,
+        "pairs": 10,
+        "reused": 6,
+        "newIdentity": 4
+      }
+    ],
+    "firstWitnesses": {
+      "status_only": {
+        "modulus": 2,
+        "durable": 0,
+        "high": 0,
+        "candidate": 1,
+        "status": "ok",
+        "readback": "old"
+      },
+      "readback_only": {
+        "modulus": 2,
+        "durable": 0,
+        "high": 1,
+        "candidate": 1,
+        "status": "ok",
+        "readback": "new"
+      }
+    }
+  },
+  "retainedEvidence": {
+    "cases": 108,
+    "policyEvaluations": 432,
+    "aggregate": {
+      "retention_only": {
+        "eligible": 36,
+        "falseEligible": 35
+      },
+      "integrity_only": {
+        "eligible": 12,
+        "falseEligible": 11
+      },
+      "ignore_epoch": {
+        "eligible": 3,
+        "falseEligible": 2
+      },
+      "all_evidence": {
+        "eligible": 1,
+        "falseEligible": 0
+      }
+    }
+  },
+  "independentVerification": {
+    "pairs": 40,
+    "reused": 28,
+    "allAggregateCountsMatch": true
+  },
+  "counts": {
+    "identityPolicyEvaluations": 720,
+    "retainedInputCombinations": 108,
+    "retainedPolicyEvaluations": 432,
+    "totalPolicyEvaluations": 1152
+  },
+  "limits": [
+    "Externally exposed identity history is an assumed oracle, not an implemented persistent log or available production state.",
+    "Readback 'new' is an abstract observed candidate, not a durable write or real API sequence; inconsistent status/readback combinations deliberately included.",
+    "History is an invented prefix of generations, not exhaustive recovery histories; small moduli and unbounded model are not production counter settings.",
+    "Eligibility is only for further independent review, never re-arm or actuator permission.",
+    "No random samples, entropy qualification, storage writes, actual resets, new OEM decoding or physical acceptance."
+  ]
+}
