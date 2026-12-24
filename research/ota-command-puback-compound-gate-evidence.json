@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "stage": 139,
+  "agent": "00",
+  "status": "STATIC_COMPOUND_GATE_AND_RECORD_RECONCILIATION",
+  "firmware": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "path": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+    "version": "04.00.00.02",
+    "sha256": "a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207"
+  },
+  "routine": {
+    "entry": "0x4201171c",
+    "range": [
+      "0x4201171c",
+      "0x42011a6e"
+    ],
+    "launch_caller_scan": {
+      "direct_jal": [],
+      "compressed_cjal": [],
+      "absolute_lui_addi": [],
+      "pc_relative_auipc_addi": []
+    }
+  },
+  "gates": [
+    {
+      "pc": "0x4201173e",
+      "address": "0x3fc9de34",
+      "base_offset": -460,
+      "width": "byte",
+      "branch_pc": "0x42011746",
+      "nonzero_target": "0x42011778",
+      "zero_reason": "ota_unavailable",
+      "reason_address": "0x3c0f4e7c",
+      "semantic_label": "unresolved auxiliary state byte"
+    },
+    {
+      "pc": "0x4201177c",
+      "address": "0x3fc9de40",
+      "base_offset": -448,
+      "width": "word",
+      "branch_pc": "0x42011780",
+      "nonzero_target": "0x42011790",
+      "zero_reason": "ota_busy",
+      "reason_address": "0x3c0f4364",
+      "semantic_label": "global synchronization/queue handle; exact type unresolved"
+    },
+    {
+      "pc": "0x420117aa",
+      "address": "0x3fc9de2c",
+      "base_offset": -468,
+      "width": "byte",
+      "branch_pc": "0x420117ae",
+      "nonzero_path": "continue",
+      "zero_target": "0x42011a30",
+      "zero_reason": "ota_unavailable",
+      "semantic_label": "helper-state byte; value written elsewhere from helper return"
+    },
+    {
+      "pc": "0x420117ba",
+      "address": "0x3fc9de2e",
+      "base_offset": -466,
+      "width": "byte",
+      "branch_pc": "0x420117c2",
+      "nonzero_path": "continue",
+      "zero_target": "0x42011a30",
+      "zero_reason": "ota_unavailable",
+      "semantic_label": "previous_result_puback"
+    },
+    {
+      "pc": "0x420117ca",
+      "address": "0x3fc9de18",
+      "base_offset": -488,
+      "width": "word",
+      "branch_pc": "0x420117ce",
+      "nonzero_path": "continue",
+      "zero_target": "0x42011a30",
+      "zero_reason": "ota_unavailable",
+      "semantic_label": "ota_guard timer handle"
+    }
+  ],
+  "record_loop": {
+    "first_four_base": "0x3fc98a68",
+    "fifth_alternate_base": "0x3fc98828",
+    "index_register": "x22",
+    "index_start": 0,
+    "entry_count": 5,
+    "first_four_count": 4,
+    "alternate_index": 4,
+    "bound_register": "x24",
+    "bound_value": 5,
+    "first_table_stride_bytes": 568,
+    "record_state_offset": 556,
+    "state_load": "0x42011816",
+    "zero_state_skip": "0x4201181a -> 0x420118e8",
+    "loop_index_increment": "0x420118e8",
+    "first_table_pointer_increment": "0x420118ea",
+    "loop_branch": "0x420118ee -> 0x4201180e",
+    "context_pointer": "input context + 0x1000",
+    "compared_pairs": [
+      {
+        "record_offset": 512,
+        "context_offset": 624,
+        "load_pcs": [
+          "0x42011848",
+          "0x4201184c"
+        ],
+        "branch_pc": "0x42011850",
+        "target": "0x42011878"
+      },
+      {
+        "record_offset": 516,
+        "context_offset": 628,
+        "load_pcs": [
+          "0x42011854",
+          "0x42011858"
+        ],
+        "branch_pc": "0x4201185c",
+        "target": "0x42011878"
+      },
+      {
+        "record_offset": 520,
+        "context_offset": 632,
+        "load_pcs": [
+          "0x42011860",
+          "0x42011864"
+        ],
+        "branch_pc": "0x42011868",
+        "target": "0x42011878"
+      },
+      {
+        "record_offset": 524,
+        "context_offset": 636,
+        "load_pcs": [
+          "0x4201186c",
+          "0x42011870"
+        ],
+        "branch_pc": "0x42011874",
+        "equal_target": "0x420118ae"
+      }
+    ]
+  },
+  "reason_strings": [
+    {
+      "address": "0x3c0f4e7c",
+      "value": "ota_unavailable",
+      "materialization": [
+        "0x42011a30",
+        "0x42011a34"
+      ]
+    },
+    {
+      "address": "0x3c0f4364",
+      "value": "ota_busy",
+      "materialization": [
+        "0x42011782",
+        "0x42011786"
+      ]
+    },
+    {
+      "address": "0x3c0f4e6c",
+      "value": "wrong_device",
+      "materialization": [
+        "0x42011a3a",
+        "0x42011a3e"
+      ]
+    },
+    {
+      "address": "0x3c0f4dd8",
+      "value": "command_conflict",
+      "materialization": [
+        "0x42011878",
+        "0x4201187e"
+      ]
+    },
+    {
+      "address": "0x3c0f4dcc",
+      "value": "recorded",
+      "materialization": [
+        "0x420118ae",
+        "0x420118b2"
+      ],
+      "substring_of": "already_recorded"
+    },
+    {
+      "address": "0x3c0f4dec",
+      "value": "task_identity_conflict",
+      "materialization": [
+        "0x42011950",
+        "0x42011954"
+      ]
+    },
+    {
+      "address": "0x3c0f4e10",
+      "value": "ota_result_pending",
+      "materialization": [
+        "0x42011a44",
+        "0x42011a48"
+      ]
+    },
+    {
+      "address": "0x3c0f4e50",
+      "value": "invalid_or_expired_command",
+      "materialization": [
+        "0x42011a4e",
+        "0x42011a52"
+      ]
+    },
+    {
+      "address": "0x3c0f4e38",
+      "value": "downgrade_not_allowed",
+      "materialization": [
+        "0x42011a58",
+        "0x42011a5c"
+      ]
+    },
+    {
+      "address": "0x3c0f4e24",
+      "value": "ota_history_full",
+      "materialization": [
+        "0x42011a62",
+        "0x42011a66"
+      ]
+    }
+  ],
+  "writes_to_previous_result_puback_in_range": 0,
+  "limits": [
+    "No direct setter/clear store for previous_result_puback in this function range.",
+    "Function launch mechanism unresolved; no direct JAL/C.JAL reference found.",
+    "No MQTT broker/PUBACK/semantic acknowledgement witness.",
+    "Auxiliary status bytes and queue/sync handle types remain unresolved."
+  ]
+}
