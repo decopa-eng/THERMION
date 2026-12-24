@@ -141,3 +141,5 @@ Stage 55 CI follow-up: free standard Ubuntu job 159163407332, run 51502243446, v
 
 ## Stage 56 — Ajan 00
 04.x selected curve constructor and callback identity resolved, version gate 1, 8+32 B requests per channel, 5 terms for attenuation3, derived 160 B local frame and 50 unsigned divide calls on selected ten-call nonzero batch. Independent host anchor and raw-count envelope tests added to free CI; actual result recorded separately. Physical accuracy, CPU/stack measurements, P0 remain OPEN. No firmware implementation or deployment.
+
+Stage 56 CI follow-up: free standard Ubuntu run 51502931509, job 159165664041, commit 9272b9b6f9bdc4b195073391d19f62fa27ff8bcf, completed success. 6/6 primary images, 12/12 static calibration anchors, 4096/4096 synthetic raw-count cases (not temperature equivalence). See research/agent00-stage56-ci-result.json. Next: sample publication coherency and calibration failure handling, then prioritize remaining project-specific safety evidence over generic SDK review.

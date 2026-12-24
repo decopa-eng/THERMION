@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "stage": 56,
+  "agent": "00",
+  "verified_commit": "9272b9b6f9bdc4b195073391d19f62fa27ff8bcf",
+  "run_id": 51502931509,
+  "job_id": 159165664041,
+  "runner_image": "ubuntu-24.04",
+  "status": "completed",
+  "conclusion": "success",
+  "primary_images": {
+    "passed": 6,
+    "total": 6
+  },
+  "static_calibration_anchors": {
+    "passed": 12,
+    "total": 12
+  },
+  "synthetic_raw_count_cases": {
+    "passed": 4096,
+    "total": 4096
+  },
+  "scope": "Pinned static checks and independent raw integer sum envelope; no temperature equivalence, target execution, performance measurement, hardware or P0 closure."
+}
