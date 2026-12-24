@@ -1,0 +1,1212 @@
+# THERMION — Unified Research and Evidence Catalogue
+
+**Document:** THM-RESEARCH-MASTER · **Revision:** 01 · **Date:** 2026-12-24  
+**Scope:** Agents 01, 02 and 99 only · **Language:** Technical English  
+**Pinned source snapshot:** [`d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc`](https://github.com/decopa-eng/THERMION/tree/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc)  
+**Status:** TARGETED_DESK_RESEARCH_COMPLETE / IMPLEMENTATION_AND_ACCEPTANCE_OPEN
+
+> Research catalogue, not an approved firmware specification. No product code, safety settings, physical pin assignments, deployment permission or clean-room admission are established by this editorial consolidation. Agent 99 is an analyst-quarantined workstream; its substantive comparative conclusions remain in the quarantined source record, not in the implementation-facing synthesis. See section F. Agent 00 primary OEM research remains separately owned and is only referenced where already cross-audited.
+
+## A. Scope, authoritative sources and consolidation rules
+
+| Agent | Canonical source at the pinned snapshot | Source blob | Coverage and evidence boundary |
+|---|---|---|---|
+| 01 | [Consolidated Research, Rev 04](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent01/CONSOLIDATED-RESEARCH.md) | `1b8a72fea3a12e5f84c1b5754f20873147c664c8` | 31 technical record groups, 10 common principles, six open items, 120 archival references; auxiliary products and four printer ecosystems |
+| 02 | [Consolidated Research, R001–R026](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md) | `8dcadac2a434e9a3cd51cb2cf7a98ed651a14807` | 25 acceptance domains, 151 historical records, 61 archived artifacts; independent desk research and partial SDK experiments |
+| 99 | [Research Master, R001–R015 — QUARANTINED](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md) | `fc429c29d2a052449d54cd63c2b1944ace2c9dcc` | 12 work packages, 58 editorial clusters, 121 historical identifiers; all OPEN, not admitted implementation inputs |
+
+**Navigation:** [B. Shared findings](#shared-findings) · [C. Printer and auxiliary evidence](#provider-evidence) · [D. Quantitative evidence and tests](#quantitative-evidence) · [E. Open gates and corrections](#open-gates) · [F. Quarantined Agent 99 index](#quarantined-agent-99) · [G. Unified archive](#unified-archive).
+
+### Evidence and deduplication policy
+
+- Preserve stable identifiers and original reports. Use the existing AC01–AC25 acceptance-domain structure as the primary subject taxonomy; do not invent additional product requirements. Agent 01 provider-specific observations retain their original A01 identifiers and are cross-indexed to relevant AC domains. Editorial associations are not proof of requirement satisfaction.
+- Record common conclusions once by acceptance domain. Keep provider-specific schema differences and independent experiment receipts separate. Historical Agent 02 individual source observations remain available through their exact linked IDs; the current conclusions are reproduced below. The source files preserve all original wording and qualifications. Repeated status boilerplate and cross-agent recitations of the same CI runs are not counted as new findings or tests.
+- Treat source, metadata, field reports, candidate defects, original synthetic models, host builds, cross objects, component archives, ET_REL, full link, runtime and qualified physical tests as different evidence levels. No aggregate number of unique defects, unique tests, requirements, or resource savings is inferred from heterogeneous records.
+- Existing [project README](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/README.md), [draft requirements](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/spec/requirements.md) and [open-issues ledger](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/open-issues.md) govern admission and deployment. No policies changed. The source documents are preserved, including their historical caveats. Source-reported public metadata is carried forward without asserting that external sources were re-fetched in this consolidation.
+
+<a id="shared-findings"></a>
+
+## B. Shared findings and acceptance domains
+
+The Agent 02 canonical conclusions below are the single domain-level synthesis, augmented with an editorial cross-index to complementary Agent 01 observations. These are research conclusions and validation questions, not admitted requirements. All 25 acceptance domains remain OPEN. The 151 historical source links remain assigned to their original primary domains.
+
+### B.1 Common-principle crosswalk
+
+| Existing Agent 01 principle | Related acceptance domains (editorial, not new requirements) |
+|---|---|
+| [A01-ORTAK-01](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent01/CONSOLIDATED-RESEARCH.md#a01-section-2) | AC01, AC12, AC21, AC22, AC25 |
+| [A01-ORTAK-02](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent01/CONSOLIDATED-RESEARCH.md#a01-section-2) | AC04, AC06, AC12, AC21 |
+| [A01-ORTAK-03](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent01/CONSOLIDATED-RESEARCH.md#a01-section-2) | AC03, AC06, AC17 |
+| [A01-ORTAK-04](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent01/CONSOLIDATED-RESEARCH.md#a01-section-2) | AC12, AC17, AC18 |
+| [A01-ORTAK-05](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent01/CONSOLIDATED-RESEARCH.md#a01-section-2) | AC04, AC05, AC07, AC12 |
+| [A01-ORTAK-06](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent01/CONSOLIDATED-RESEARCH.md#a01-section-2) | AC11, AC12, AC13, AC21 |
+| [A01-ORTAK-07](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent01/CONSOLIDATED-RESEARCH.md#a01-section-2) | AC18, AC19, AC20, AC22 |
+| [A01-ORTAK-08](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent01/CONSOLIDATED-RESEARCH.md#a01-section-2) | AC15, AC16, AC25 |
+| [A01-ORTAK-09](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent01/CONSOLIDATED-RESEARCH.md#a01-section-2) | AC02, AC07, AC08, AC11, AC23 |
+| [A01-ORTAK-10](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent01/CONSOLIDATED-RESEARCH.md#a01-section-2) | AC22, AC23, AC25 |
+
+### B.2 Domain register
+
+<a id="ac01"></a>
+
+### AC01 — Physical board identity, pad/strap and pin ownership
+
+**Current conclusion.** Maintain distinct silicon GPIO and module-pad namespaces. Resolve board revision, actual nets, peripheral conflicts and electrical polarity independently before adopting a pin assignment. The candidate ESP32-C3-MINI-1 mapping is public module evidence, not proof of the installed module. Six-image static edge/call evidence supports GPIO3/18 load candidates, GPIO7 event input, GPIO0/1 ADC channels, inputs 2/8/9/10, outputs 4/5/6/21 and GPIO19 reference-selection candidate. The physical roles and routing remain conditional. GPIO11 unresolved; GPIO12–17 reserved in the silicon inventory. USB18/19, JTAG4–7, UART20/21 and strap2/8/9 conflict checks remain mandatory. The module exposes 15 GPIOs among 53 pads (22 ground, 14 NC, one power, one enable); GPIO-to-pad pairs: 0:12, 1:13, 2:5, 3:6, 4:18, 5:19, 6:20, 7:21, 8:22, 9:23, 10:16, 18:26, 19:27, 20:30, 21:31. None of these pairs share the same numeric identifier. No definitive production pin map or electrical schematic established.
+
+**Traceability:** THM-SAF-001; THM-OPEN-001, THM-OPEN-007. **Acceptance:** OPEN. **Next evidence:** Typed pad vs GPIO, board revision and peripheral conflict fixtures; qualified isolated net and startup ownership evidence.
+
+**Agent 01 corroborating or complementary records:** None assigned; retain Agent 02 source scope.
+
+**Historical Agent 02 source identifiers (13):** [DB01-01 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-01.md#L12) · [PIN-02 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-01.md#L57) · [PIN-03 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-01.md#L58) · [PIN-09 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-01.md#L64) · [PIN-10 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-01.md#L65) · [PIN-11 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-01.md#L66) · [PIN-12 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-01.md#L67) · [PAD-01 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-02.md#L43) · [PAD-02 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-02.md#L44) · [PAD-03 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-02.md#L45) · [PAD-04 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-02.md#L46) · [PAD-05 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-02.md#L47) · [SDK-05 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r006.md#L24). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac01-physical-board-identity-padstrap-and-pin-ownership).
+
+<a id="ac02"></a>
+
+### AC02 — Reset, partial power and physical isolation
+
+**Current conclusion.** Reset, ROM, brownout, partial power and software restart are distinct. The GPIO18 typical startup pulse is a pre-application concern, not a guaranteed maximum duration or evidence of switch conduction. Straps: GPIO9 high selects SPI boot, GPIO9 low with GPIO8 high supports joint download; GPIO2 recommended high, not the mode selector. Unknown combinations, eFuse state, external pulls and sampling time matter. Firmware cannot demonstrate physical isolation from its output mirror. Preserve independent hardware protection and qualify actual electrical state with an appropriate isolated setup. No physical gate passed.
+
+**Traceability:** THM-SAF-001, THM-SAF-008, THM-SAF-009, THM-SAF-013, THM-SAF-014; THM-OPEN-001, THM-OPEN-004. **Acceptance:** OPEN. **Next evidence:** Cold/warm reset, partial power, brownout and independent isolation evidence; no software off-state surrogate.
+
+**Agent 01 corroborating or complementary records:** None assigned; retain Agent 02 source scope.
+
+**Historical Agent 02 source identifiers (4):** [PIN-01 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-01.md#L56) · [PIN-04 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-01.md#L59) · [PAD-06 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-02.md#L48) · [SDK13-10 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r013.md#L32). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac02-reset-partial-power-and-physical-isolation).
+
+<a id="ac03"></a>
+
+### AC03 — External event loss, interrupt and deadline independence
+
+**Current conclusion.** Event source, edge polarity, pulse cadence, missed events, ISR cache accessibility, scheduler latency and independent safe response are separate. GPIO7 rising-edge candidate is not proof of a zero-cross source or full-cycle timing. IRAM safety requires code and data across the call chain; ordinary ADC reads have context constraints. R015: timer stop disarms future events but does not necessarily end an executing callback; blocking-stop result and context matter. GPTimer enable/disable and start/stop are distinct. xTaskDelayUntil expresses scheduled wake, not actual acquisition or completion. Use independent time/epoch evidence and measured workload timing before accepting any deadlines. R014 PM locks distinguish CPU/APB/no-light-sleep constraints; lock creation and concurrent use have limitations.
+
+**Traceability:** THM-SAF-001, THM-SAF-008, THM-SAF-010, THM-SAF-011; THM-OPEN-001, THM-OPEN-002, THM-OPEN-006. **Acceptance:** OPEN. **Next evidence:** Missing/extra/late event and scheduling failure cases; independent safe shutdown path and measured response under flash/network load.
+
+**Agent 01 corroborating or complementary records:** [A01-KLP-04](#a01-klp-04)
+
+**Historical Agent 02 source identifiers (6):** [PIN-05 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-01.md#L60) · [PIN-06 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-01.md#L61) · [PAD-10 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-02.md#L52) · [DF03-11 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-03.md#L33) · [DF04-08 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-04.md#L42) · [SDK12-07 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r012.md#L40). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac03-external-event-loss-interrupt-and-deadline-independence).
+
+<a id="ac04"></a>
+
+### AC04 — Sensor identity and common-mode bias
+
+**Current conclusion.** Channel identity cannot be inferred solely from matching temperatures. Upstream warm reboot bias and reported sensor-swap cases make common-mode error and board-routing uncertainty distinct verification targets. Public ADC1 channel mapping is not physical sensor assignment. Preserve raw channel identity, calibration state, reset/remap epoch and known-reference verification; no copied resistor table or conversion curve.
+
+**Traceability:** THM-SAF-002, THM-SAF-003, THM-SAF-007; THM-OPEN-001, THM-OPEN-003. **Acceptance:** OPEN. **Next evidence:** Swapped/equal/stuck channels, reference ambiguity; independently establish channel identity and common-mode error.
+
+**Agent 01 corroborating or complementary records:** None assigned; retain Agent 02 source scope.
+
+**Historical Agent 02 source identifiers (5):** [DB01-04 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-01.md#L15) · [DB02-05 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-02.md#L33) · [DB03-01 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-03.md#L12) · [PIN-07 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-01.md#L62) · [PIN-08 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-01.md#L63). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac04-sensor-identity-and-common-mode-bias).
+
+<a id="ac05"></a>
+
+### AC05 — Calibration and independent protection uncertainty
+
+**Current conclusion.** Independent calibration requires traceable resistance and temperature evidence across the relevant range, both channels and error conditions, including endpoints and protection uncertainty. ADC calibration is not thermistor conversion. Reported two-degree shift and equal readings do not establish absolute accuracy or protector rating. No upstream calibration constant, trip limit, or physical protection assumption admitted.
+
+**Traceability:** THM-SAF-004, THM-SAF-005, THM-SAF-007; THM-OPEN-003. **Acceptance:** OPEN. **Next evidence:** Calibrated reference sweep, conversion uncertainty and physical protection evidence; no copied curves.
+
+**Agent 01 corroborating or complementary records:** [A01-KLP-01](#a01-klp-01)
+
+**Historical Agent 02 source identifiers (4):** [DB01-02 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-01.md#L13) · [DB01-03 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-01.md#L14) · [DB02-01 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-02.md#L29) · [PAD-08 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-02.md#L50). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac05-calibration-and-independent-protection-uncertainty).
+
+<a id="ac06"></a>
+
+### AC06 — Per-channel sample validity, age and epoch
+
+**Current conclusion.** Per-channel successful acquisition, sample time, calibration validity, age, sequence, mapping epoch and pair coherence must not be replaced by a heartbeat. SDK ADC timeout makes a reading invalid. R016 original observation fixtures passed 23/23; seven chosen weakened variants detected, 184 executions. R017 fragment completeness is not semantic validity or freshness. These are synthetic oracles, not actual acquisition timing, concurrent atomicity or production limits.
+
+**Traceability:** THM-SAF-002, THM-SAF-003, THM-SAF-007; THM-OPEN-003, THM-OPEN-006. **Acceptance:** OPEN. **Next evidence:** Per-channel status, acquisition and mapping epoch, time wrap and clock uncertainty; real acquisition and deadline evidence required.
+
+**Agent 01 corroborating or complementary records:** [A01-BBL-02](#a01-bbl-02), [A01-BBL-03](#a01-bbl-03), [A01-BBL-04](#a01-bbl-04), [A01-KLP-02](#a01-klp-02), [A01-KLP-03](#a01-klp-03), [A01-KLP-04](#a01-klp-04), [A01-SMK-02](#a01-smk-02), [A01-SMK-06](#a01-smk-06), [A01-PRU-02](#a01-pru-02), [A01-PRU-03](#a01-pru-03)
+
+**Historical Agent 02 source identifiers (4):** [PAD-07 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-02.md#L49) · [PAD-09 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-02.md#L51) · [SDK-07 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r006.md#L26) · [DF02-11 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-02.md#L63). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac06-per-channel-sample-validity-age-and-epoch).
+
+<a id="ac07"></a>
+
+### AC07 — Residual heat, outliers and physical protection
+
+**Current conclusion.** Residual stored heat can produce temperature rise after demand stops. Upstream reported overshoot, inferred outlier and rounded/asynchronous UI observations are not raw controller traces. Physical cutoff, stuck-switch, airflow and protective response remain separately unresolved. No filtering, delay, threshold relaxation or regulator tuning justified by these records. Synthetic thermal witnesses show only that residual rise is possible.
+
+**Traceability:** THM-SAF-004, THM-SAF-005, THM-SAF-006, THM-SAF-010, THM-SAF-013, THM-SAF-014; THM-OPEN-002, THM-OPEN-003, THM-OPEN-004. **Acceptance:** OPEN. **Next evidence:** Raw vs displayed observations, sensor ambiguity and residual thermal behavior; physical independent protection and airflow evidence.
+
+**Agent 01 corroborating or complementary records:** [A01-KLP-02](#a01-klp-02)
+
+**Historical Agent 02 source identifiers (9):** [DB01-05 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-01.md#L16) · [DB01-06 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-01.md#L17) · [DB01-11 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-01.md#L22) · [DB01-12 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-01.md#L23) · [DB02-02 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-02.md#L30) · [DB02-03 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-02.md#L31) · [DB02-04 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-02.md#L32) · [DB03-04 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-03.md#L15) · [DF03-12 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-03.md#L34). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac07-residual-heat-outliers-and-physical-protection).
+
+<a id="ac08"></a>
+
+### AC08 — Independent supervision and regulation boundary
+
+**Current conclusion.** Regulation calculates demand; independent safety supervision owns permission and fault precedence. External printer/advisory observations do not confer physical authority. Verify actual independent implementation and hardware isolation before acceptance; no third-party PID implementation or policy imported.
+
+**Traceability:** THM-SAF-004, THM-SAF-005, THM-SAF-006, THM-SAF-010, THM-SAF-011, THM-SAF-013, THM-SAF-014; THM-OPEN-002, THM-OPEN-004. **Acceptance:** OPEN. **Next evidence:** Demand versus authority, fault precedence and external observation isolation; verify actual independent supervisor and physical isolation.
+
+**Agent 01 corroborating or complementary records:** [A01-BTT-06](#a01-btt-06), [A01-KLP-01](#a01-klp-01)
+
+**Historical Agent 02 source identifiers (4):** [DB03-03 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-03.md#L14) · [DC01-01 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01.md#L30) · [DF02-10 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-02.md#L62) · [DF03-09 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-03.md#L31). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac08-independent-supervision-and-regulation-boundary).
+
+<a id="ac09"></a>
+
+### AC09 — Regulation numerics and state integrity
+
+**Current conclusion.** Finite inputs, bounds, state validity, error rejection, derivative configuration, cadence and saturation effects need original implementation tests. Historical review distinguishes disabling derivative from masking its output and the possible effect on anti-windup. Per-step filter coefficients are cadence-dependent. Reject invalid configuration transactionally and distinguish corrupted restored state. No upstream gains, constants or implementation copied.
+
+**Traceability:** THM-SAF-006, THM-SAF-007, THM-SAF-011; THM-OPEN-002, THM-OPEN-003. **Acceptance:** OPEN. **Next evidence:** Finite/nonfinite, state commit on failure, changing bounds and variable cadence; original implementation regression not yet available.
+
+**Agent 01 corroborating or complementary records:** [A01-KLP-01](#a01-klp-01), [A01-KLP-02](#a01-klp-02)
+
+**Historical Agent 02 source identifiers (6):** [DC01-02 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01.md#L31) · [DF03-02 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-03.md#L24) · [DF03-03 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-03.md#L25) · [DF03-04 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-03.md#L26) · [DF03-05 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-03.md#L27) · [DF03-06 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-03.md#L28). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac09-regulation-numerics-and-state-integrity).
+
+<a id="ac10"></a>
+
+### AC10 — Matched plant response and comparative performance
+
+**Current conclusion.** Do not infer superior regulation from unmatched plants or software tags. Historical #95: reported PID trial at 55 C had final-five-minute mean 52.64 C, peak-to-peak 4.6 C, 24% within 1 C; later on/off report mean 54.7 C and 92% within 1 C over a different duration/setup. Not a controlled comparison. Five PID subtree identities were unchanged across inspected later snapshots. Require matched plant, disturbances, measurement and workload. R009 dimensionless model: 576 plant cases plus nine filter cases, 294912 simulation steps, not a controller benchmark.
+
+**Traceability:** THM-SAF-006, THM-SAF-010, THM-SAF-011; THM-OPEN-002, THM-OPEN-003, THM-OPEN-006. **Acceptance:** OPEN. **Next evidence:** Matched plant, disturbances, measurement setup and metrics; no winner until controlled comparison.
+
+**Agent 01 corroborating or complementary records:** None assigned; retain Agent 02 source scope.
+
+**Historical Agent 02 source identifiers (8):** [DB01-07 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-01.md#L18) · [DB02-06 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-02.md#L34) · [DB02-07 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-02.md#L35) · [DF02-07 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-02.md#L59) · [DF03-01 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-03.md#L23) · [DF03-07 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-03.md#L29) · [DF03-08 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-03.md#L30) · [DF05-09 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-05.md#L28). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac10-matched-plant-response-and-comparative-performance).
+
+<a id="ac11"></a>
+
+### AC11 — Exclusive authority, handoff, stop and re-arm
+
+**Current conclusion.** Maintain exclusive authority, clear source generation, stop intent and explicit re-arm boundaries. Stale session, source changes, restored intent and mutable stop interpretation must not silently restore authority. Advisory inputs and completed print state cannot substitute for a new authorized decision. Abstract witnesses do not establish implementation correctness.
+
+**Traceability:** THM-SAF-008, THM-SAF-009, THM-SAF-011; THM-OPEN-002, THM-OPEN-008. **Acceptance:** OPEN. **Next evidence:** Competing owners, stale session, stop/re-arm identity and fault transitions; independently test actual implementation.
+
+**Agent 01 corroborating or complementary records:** None assigned; retain Agent 02 source scope.
+
+**Historical Agent 02 source identifiers (7):** [DB01-08 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-01.md#L19) · [DB02-08 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-02.md#L36) · [DB03-10 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-03.md#L21) · [DC01-16 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01.md#L45) · [DF02-05 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-02.md#L57) · [DF03-10 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-03.md#L32) · [DF05-05 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-05.md#L24). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac11-exclusive-authority-handoff-stop-and-re-arm).
+
+<a id="ac12"></a>
+
+### AC12 — Coherent source observations, unknown/explicit off
+
+**Current conclusion.** Missing, incomplete, stale, unknown and explicitly disabled source observations are distinct. Retain provenance, coherence and source epoch. A complete byte message or transport keepalive is not authoritative application state. R017 28/28 synthetic fragment fixtures, seven mutants detected and 255 ordered partitions/1024 fragment comparisons; no actual MQTT parser or provider test. Agent01 owns printer-specific provider semantics.
+
+**Traceability:** THM-SAF-007, THM-SAF-011; THM-OPEN-002, THM-OPEN-008. **Acceptance:** OPEN. **Next evidence:** Missing/incomplete/explicit-off and old/new observations; actual source integration evidence owned by Agent 01.
+
+**Agent 01 corroborating or complementary records:** [A01-BTT-04](#a01-btt-04), [A01-BTT-08](#a01-btt-08), [A01-BBL-01](#a01-bbl-01), [A01-BBL-02](#a01-bbl-02), [A01-BBL-03](#a01-bbl-03), [A01-KLP-03](#a01-klp-03), [A01-KLP-04](#a01-klp-04), [A01-SMK-01](#a01-smk-01), [A01-SMK-02](#a01-smk-02), [A01-SMK-04](#a01-smk-04), [A01-SMK-05](#a01-smk-05), [A01-SMK-06](#a01-smk-06), [A01-SMK-07](#a01-smk-07), [A01-PRU-01](#a01-pru-01), [A01-PRU-02](#a01-pru-02), [A01-PRU-03](#a01-pru-03)
+
+**Historical Agent 02 source identifiers (5):** [DB01-09 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-01.md#L20) · [DB02-12 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-02.md#L40) · [DC01-11 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01.md#L40) · [DF02-06 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-02.md#L58) · [DF05-04 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-05.md#L23). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac12-coherent-source-observations-unknownexplicit-off).
+
+<a id="ac13"></a>
+
+### AC13 — Fault persistence versus runtime intent
+
+**Current conclusion.** Separate persisted configuration and fault history from live runtime intent; recovery must preserve coherent generation and safe physical startup. NVS individual-key commit/read and close are distinct; no documented multi-key transaction guarantee. R013 16 symbolic storage outcomes show mixed and invalid possibilities, not actual interruption results. R019 18/18 in-memory configuration fixtures, five mutants detected, 108 executions; no actual NVS/concurrency proof.
+
+**Traceability:** THM-SAF-008, THM-SAF-009, THM-SAF-012; THM-OPEN-002, THM-OPEN-005, THM-OPEN-008. **Acceptance:** OPEN. **Next evidence:** Failed commit, old/mixed generation, readback and reset; real persistence interruption evidence and safe physical startup.
+
+**Agent 01 corroborating or complementary records:** None assigned; retain Agent 02 source scope.
+
+**Historical Agent 02 source identifiers (4):** [DB01-10 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-01.md#L21) · [SDK-06 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r006.md#L25) · [SDK13-03 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r013.md#L25) · [SDK13-04 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r013.md#L26). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac13-fault-persistence-versus-runtime-intent).
+
+<a id="ac14"></a>
+
+### AC14 — Non-destructive configuration lifecycle
+
+**Current conclusion.** Validate schema, length, version and whole proposed change before commit; preserve untouched fields and existing valid state on rejection. Non-destructive recovery for storage errors; no automatic erase authorization. Core #6 is invalidated, not a confirmed Wi-Fi migration defect. R019 original patch oracles provide research evidence only; no product schema or recovery operation performed.
+
+**Traceability:** THM-SAF-009, THM-SAF-012; THM-OPEN-005, THM-OPEN-008. **Acceptance:** OPEN. **Next evidence:** Missing/short/corrupt/versioned data and pre-start editing; non-destructive recovery evidence.
+
+**Agent 01 corroborating or complementary records:** None assigned; retain Agent 02 source scope.
+
+**Historical Agent 02 source identifiers (3):** [DB03-09 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-03.md#L20) · [DC01-07 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01.md#L36) · [SDK13-05 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r013.md#L27). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac14-non-destructive-configuration-lifecycle).
+
+<a id="ac15"></a>
+
+### AC15 — Authenticated maintenance and image/boot evidence
+
+**Current conclusion.** Separate authenticated maintenance, transfer completion, validation, selected boot partition, running image identity, confirmation and rollback eligibility. OTA end consumes its handle even on failure; progress alone is not proof of activation. Breath #106 reportedly succeeded using another browser; no proven firmware lockout or rollback defect. Preserve actual recovery and boot evidence; no flash, eFuse, OTA or physical operation conducted.
+
+**Traceability:** THM-SAF-001, THM-SAF-009, THM-SAF-012; THM-OPEN-005, THM-OPEN-008. **Acceptance:** OPEN. **Next evidence:** Transfer, validation, authentication, boot selection, running identity and confirmation; actual fallback eligibility and recovery evidence.
+
+**Agent 01 corroborating or complementary records:** [A01-BTT-02](#a01-btt-02), [A01-BTT-08](#a01-btt-08)
+
+**Historical Agent 02 source identifiers (6):** [DB01-13 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-01.md#L24) · [DB02-10 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-02.md#L38) · [DC01-15 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01.md#L44) · [SDK13-07 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r013.md#L29) · [SDK13-08 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r013.md#L30) · [SDK13-09 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r013.md#L31). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac15-authenticated-maintenance-and-imageboot-evidence).
+
+<a id="ac16"></a>
+
+### AC16 — Transport trust, advisory plane and provisioning
+
+**Current conclusion.** Transport establishment, discovery, provisioning and authorization are separate; advisory and management surfaces require independent trust decisions. mDNS is discovery, not authentication. Do not adopt insecure TLS options. R022/R024/R025 TLS configuration and allocation evidence does not justify reduced authentication or encryption. Official component candidates are not security-certified or admitted product dependencies.
+
+**Traceability:** THM-SAF-011, THM-SAF-012; THM-OPEN-008. **Acceptance:** OPEN. **Next evidence:** Authorization across surfaces, recovery privilege, advisory observations; independent endpoint and transport trust verification.
+
+**Agent 01 corroborating or complementary records:** [A01-BTT-04](#a01-btt-04), [A01-BBL-05](#a01-bbl-05), [A01-SMK-02](#a01-smk-02), [A01-SMK-07](#a01-smk-07)
+
+**Historical Agent 02 source identifiers (5):** [DC01-09 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01.md#L38) · [DC01-13 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01.md#L42) · [DC01-14 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01.md#L43) · [DF05-01 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-05.md#L20) · [DF05-02 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-05.md#L21). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac16-transport-trust-advisory-plane-and-provisioning).
+
+<a id="ac17"></a>
+
+### AC17 — Reconnect readiness and measured radio profile
+
+**Current conclusion.** Association, IP readiness, connection, application data freshness and source authority must be distinguished. Radio-profile regressions and mesh reports are upstream observations, not a universal policy. PM/default minimum modem sleep do not establish active power mode. Reconnect behavior, deadline impact, actual CPU/APB frequency and power must be measured under matched loads; no energy saving claimed.
+
+**Traceability:** THM-SAF-007, THM-SAF-011; THM-OPEN-006, THM-OPEN-008. **Acceptance:** OPEN. **Next evidence:** Link/service/freshness distinction, repeated loss and bounded resources; measured radio/clock/latency envelope.
+
+**Agent 01 corroborating or complementary records:** [A01-BBL-03](#a01-bbl-03), [A01-BBL-04](#a01-bbl-04), [A01-BBL-05](#a01-bbl-05), [A01-KLP-03](#a01-klp-03), [A01-SMK-06](#a01-smk-06), [A01-SMK-07](#a01-smk-07), [A01-PRU-04](#a01-pru-04)
+
+**Historical Agent 02 source identifiers (6):** [DB01-16 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-01.md#L27) · [DB02-09 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-02.md#L37) · [DC01-10 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01.md#L39) · [DC01-12 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01.md#L41) · [DF04-07 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-04.md#L41) · [DF05-03 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-05.md#L22). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac17-reconnect-readiness-and-measured-radio-profile).
+
+<a id="ac18"></a>
+
+### AC18 — Network resource lifetime and teardown
+
+**Current conclusion.** Retire resource ownership independently from notification success; async HTTP completion can free a handle before returning notification failure. Do not retry a retired handle. MQTT callback restrictions and enqueue/acknowledgement, fragmentation, expiry and teardown are distinct. lwIP pbuf transfer/retain and chain reclamation differ. TLS destroy can free context despite socket-close error; error retrieval clears tracker state. R012 16807 abstract sequences/84035 transitions; R018 17 diagnostic queue fixtures/6 mutants; R021 14 ownership fixtures/5 mutants. These do not test actual allocation, callback routing, scheduling or concurrency. Require real lifecycle and fault-injection evidence.
+
+**Traceability:** THM-SAF-008, THM-SAF-011; THM-OPEN-006, THM-OPEN-008. **Acceptance:** OPEN. **Next evidence:** Partial allocations, lifetime retirement vs notification and stale callbacks; actual SDK concurrency and teardown regression.
+
+**Agent 01 corroborating or complementary records:** [A01-BTT-06](#a01-btt-06), [A01-BTT-07](#a01-btt-07), [A01-BBL-07](#a01-bbl-07), [A01-SMK-03](#a01-smk-03)
+
+**Historical Agent 02 source identifiers (8):** [DB03-05 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-03.md#L16) · [DB03-06 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-03.md#L17) · [DC01-06 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01.md#L35) · [DF04-05 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-04.md#L39) · [SDK12-04 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r012.md#L37) · [SDK12-05 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r012.md#L38) · [SDK12-06 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r012.md#L39) · [SDK13-06 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r013.md#L28). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac18-network-resource-lifetime-and-teardown).
+
+<a id="ac19"></a>
+
+### AC19 — RAM/stack/queue budgets and workload measurement
+
+**Current conclusion.** Compare resource categories, not binary file size alone. R015 six OEM image accounting and 44 direct task creation sites (30 literal stack requests resolved, 14 unknown) do not measure concurrent RAM. R016–R025 refine selected MQTT, Wi-Fi, lwIP, TCP, pbuf, TLS and crypto allocation evidence; see consolidated quantitative tables below. Distinguish queue item count, payload bytes, capability-specific heap, largest free block, minimum free heap, actual task stack high-water mark, scheduler latency and workload. No historical budget or hardware acceleration setting adopted. No actual product RAM/Flash/CPU/power gain claimed.
+
+**Traceability:** THM-SAF-008, THM-SAF-011; THM-OPEN-006, THM-OPEN-008, THM-OPEN-009. **Acceptance:** OPEN. **Next evidence:** Matched build and workload, capability-specific heap, contiguous block, stack and CPU timing; actual product measurements.
+
+**Agent 01 corroborating or complementary records:** [A01-BTT-05](#a01-btt-05), [A01-BBL-06](#a01-bbl-06), [A01-BBL-07](#a01-bbl-07)
+
+**Historical Agent 02 source identifiers (8):** [DC01-03 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01.md#L32) · [DC01-04 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01.md#L33) · [DF04-01 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-04.md#L35) · [DF04-02 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-04.md#L36) · [DF04-03 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-04.md#L37) · [SDK-08 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r006.md#L27) · [DF02-08 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-02.md#L60) · [SDK12-03 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r012.md#L36). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac19-ramstackqueue-budgets-and-workload-measurement).
+
+<a id="ac20"></a>
+
+### AC20 — Bounded passive diagnostics and data loss
+
+**Current conclusion.** Diagnostics must be passive, bounded, coherent and explicit about loss, age and ownership. Upstream logging/HTTP failures and resource pressures identify research targets; polling and observation overhead must be measured. Do not present a queue accounting fixture as allocator instrumentation or real leak test. Redact sensitive identifiers and retain provenance.
+
+**Traceability:** THM-SAF-007, THM-SAF-011; THM-OPEN-003, THM-OPEN-006, THM-OPEN-008. **Acceptance:** OPEN. **Next evidence:** Coherent bounded capture, explicit loss and read-only operation; measure probe overhead and concurrency.
+
+**Agent 01 corroborating or complementary records:** [A01-BTT-07](#a01-btt-07), [A01-SMK-03](#a01-smk-03)
+
+**Historical Agent 02 source identifiers (6):** [DC01-05 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01.md#L34) · [DF02-03 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-02.md#L55) · [DF02-04 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-02.md#L56) · [DF04-04 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-04.md#L38) · [DF04-09 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-04.md#L43) · [DF05-07 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-05.md#L26). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac20-bounded-passive-diagnostics-and-data-loss).
+
+<a id="ac21"></a>
+
+### AC21 — UI truthfulness, capability and cache
+
+**Current conclusion.** Separate UI intent, admitted request, measured state, physical output and capability. Avoid cache/boot mismatch, incorrect stop semantics and stale controls. Incomplete or unsupported data must not be displayed as a verified state. R013 browser outcome corrects prior incident classification; UI retry is not proof of firmware failure or success. Actual independent UI tests remain open.
+
+**Traceability:** THM-SAF-007, THM-SAF-011, THM-SAF-012; THM-OPEN-007, THM-OPEN-008. **Acceptance:** OPEN. **Next evidence:** Unknown product and measured/command distinctions; stable intent, cache and boot identity; actual independent UI regression.
+
+**Agent 01 corroborating or complementary records:** [A01-BBL-01](#a01-bbl-01), [A01-BBL-02](#a01-bbl-02), [A01-BBL-06](#a01-bbl-06), [A01-SMK-01](#a01-smk-01), [A01-SMK-04](#a01-smk-04), [A01-SMK-05](#a01-smk-05), [A01-SMK-06](#a01-smk-06), [A01-PRU-01](#a01-pru-01), [A01-PRU-02](#a01-pru-02), [A01-PRU-03](#a01-pru-03)
+
+**Historical Agent 02 source identifiers (6):** [DB01-15 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-01.md#L26) · [DB03-02 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-03.md#L13) · [DC01-17 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01.md#L46) · [DF04-06 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-04.md#L40) · [DF05-06 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-05.md#L25) · [SDK12-08 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r012.md#L41). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac21-ui-truthfulness-capability-and-cache).
+
+<a id="ac22"></a>
+
+### AC22 — Exact build, dependency and artifact provenance
+
+**Current conclusion.** Pin exact SDK, image, compiler, library archive/lock and generated flags. SDK defaults to GNU C++26 in inspected environment; explicitly verify effective GNU C++23 for original probes. R006 standalone cross-object, R012 SDK archive, R018 MQTT archive, R022 explicit Picolibc/Newlib ET_REL, R026 cJSON/WebSocket/mDNS archives are real partial evidence; none is a full product link. Historical upstream CI uses older SDKs and can regenerate locks. See build and dependency evidence below. No replacement implementation or dependency admitted.
+
+**Traceability:** THM-SAF-012; THM-OPEN-009, THM-OPEN-010. **Acceptance:** OPEN. **Next evidence:** Exact SDK/toolchain/image and per-component flag verification; full product link, libc evidence and reproducible artifact provenance open.
+
+**Agent 01 corroborating or complementary records:** [A01-BTT-02](#a01-btt-02), [A01-BTT-03](#a01-btt-03), [A01-BTT-06](#a01-btt-06), [A01-SMK-08](#a01-smk-08), [A01-PRU-04](#a01-pru-04)
+
+**Historical Agent 02 source identifiers (12):** [DB02-11 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-02.md#L39) · [SDK-01 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r006.md#L20) · [SDK-02 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r006.md#L21) · [SDK-03 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r006.md#L22) · [SDK-04 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r006.md#L23) · [DF02-01 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-02.md#L53) · [DF02-02 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-02.md#L54) · [DF02-09 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-02.md#L61) · [DF02-12 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-02.md#L64) · [DF05-10 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-05.md#L29) · [SDK12-01 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r012.md#L34) · [SDK12-02 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r012.md#L35). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac22-exact-build-dependency-and-artifact-provenance).
+
+<a id="ac23"></a>
+
+### AC23 — Test separation and no-actuator research profiles
+
+**Current conclusion.** Maintain research-only probes without app_main, executable application images, actuation or target operations. Original host and symbolic model checks differ from cross-compile, component archive, relocatable linkage, actual implementation, runtime, and qualified physical testing. Never sum unlike case counts or interpret these as firmware safety acceptance. Explicitly review eventual test profiles and scope boundaries.
+
+**Traceability:** THM-SAF-001, THM-SAF-011, THM-SAF-012; THM-OPEN-001, THM-OPEN-005, THM-OPEN-009, THM-OPEN-010. **Acceptance:** OPEN. **Next evidence:** Keep no-actuator experiment separate; independently verify eventual profile exclusions and actual test tiers.
+
+**Agent 01 corroborating or complementary records:** [A01-BBL-07](#a01-bbl-07)
+
+**Historical Agent 02 source identifiers (3):** [DB01-14 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-01.md#L25) · [DB03-07 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-03.md#L18) · [DF05-08 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-05.md#L27). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac23-test-separation-and-no-actuator-research-profiles).
+
+<a id="ac24"></a>
+
+### AC24 — Scope discipline and unverified feature requests
+
+**Current conclusion.** Do not import feature requests or unnecessary modules from the replacement ecosystem. Post-print heat, unverified fan modulation, shared lighting and other unapproved scope remain excluded until explicit owner decision and independent evidence. No adoption of external hardware settings or implementation.
+
+**Traceability:** THM-SAF-010, THM-SAF-011; THM-OPEN-001, THM-OPEN-002, THM-OPEN-007. **Acceptance:** OPEN. **Next evidence:** Unverified fan or post-print features remain excluded pending owner approval and physical capability evidence.
+
+**Agent 01 corroborating or complementary records:** [A01-BTT-04](#a01-btt-04), [A01-SMK-01](#a01-smk-01), [A01-PRU-01](#a01-pru-01)
+
+**Historical Agent 02 source identifiers (3):** [DB03-11 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-03.md#L22) · [DB03-12 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-03.md#L23) · [DF04-10 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-04.md#L44). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac24-scope-discipline-and-unverified-feature-requests).
+
+<a id="ac25"></a>
+
+### AC25 — Independent provenance, privacy and claim correction
+
+**Current conclusion.** Historical evidence is retained, but superseded classifications are not active defects. Core #6 closed invalid; Breath #106 browser report resolved; R005 expected pad mismatch corrected 14 to 15; R009 equality boundary added; R019/R020 failed comparison methods superseded only by R022 explicit archive extraction; R024 pending superseded by R026 successful compile. R020's narrow TCP literal screen superseded for selected 04.x by Agent00 stage37. Preserve source identity, licensing, privacy and independent original work; do not claim independently staffed clean-room attestation.
+
+**Traceability:** THM-SAF-012; THM-OPEN-010, THM-OPEN-008. **Acceptance:** OPEN. **Next evidence:** Corrected incidents, licensing and independent analyst/implementer review; keep raw third-party implementation and identifiers out of product inputs.
+
+**Agent 01 corroborating or complementary records:** [A01-BTT-01](#a01-btt-01), [A01-BTT-03](#a01-btt-03), [A01-SMK-05](#a01-smk-05), [A01-SMK-08](#a01-smk-08), [A01-PRU-04](#a01-pru-04)
+
+**Historical Agent 02 source identifiers (6):** [DB01-17 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-01.md#L28) · [DC01-08 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01.md#L37) · [DC01-18 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01.md#L47) · [DB03-08 (P0)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-03.md#L19) · [SDK13-01 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r013.md#L23) · [SDK13-02 (P1)](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r013.md#L24). Full individual observations and qualifications: [Agent 02 domain register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/CONSOLIDATED-RESEARCH.md#ac25-independent-provenance-privacy-and-claim-correction).
+
+<a id="provider-evidence"></a>
+
+## C. Provider and auxiliary evidence — Agent 01
+
+The following preserves all 31 provider-specific technical groups and source links from the canonical Agent 01 research file. References to original numbered sections refer to [Agent 01 Revision 04](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent01/CONSOLIDATED-RESEARCH.md); all host tests remain non-deployment evidence. Cross-domain associations appear in section B rather than re-stating common conclusions.
+
+### Provider 3 — BIGTREETECH auxiliary ecosystem
+
+#### 3.1 Archive, integrity and provenance
+
+<a id="a01-btt-01"></a>
+
+##### A01-BTT-01 — Organization scope
+
+**Evidence:** STATIC · **Shared principle:** A01-ORTAK-10 · **Reference:** [research/related-products.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/related-products.md).
+
+- The organization catalogue contains 195 distinct names, not file-level coverage. Additional screening includes 38 selected tree requests (37 completed trees and one empty repository) and a separate KNOMI firmware branch.
+<a id="a01-btt-02"></a>
+
+##### A01-BTT-02 — Image integrity and archive exception
+
+**Evidence:** STATIC / OPEN · **Shared principle:** A01-ORTAK-10 · **Reference:** [research/related-integrity/README.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/related-integrity/README.md).
+
+- The initial 36 auxiliary application images totaled 53,160,624 bytes; the 30 missing SHA-256 calculations were subsequently completed. Fifteen additional images brought the shared historical archive to 57 distinct applications and 87,146,896 bytes: 51 auxiliary and six primary. XOR and embedded SHA-256 matched 57/57, strict image-end boundaries 56/57. The six primary images belong to AGENT 00 and are not counted again.
+- The unexplained 5,840 trailing bytes in PandaSensePro 01.00.00.00 form a separate exception. Prefix digest matches; file signature, publisher identity and purpose of the trailing data remain unverified.
+- Two combined recovery containers total 3,176,800 bytes; embedded applications match earlier archived applications or verified prefixes and are not new applications. A partition table does not verify physical flashing or rollback. Six release-only packages remain metadata-only.
+<a id="a01-btt-03"></a>
+
+##### A01-BTT-03 — Auxiliary code overlap
+
+**Evidence:** STATIC / inference limitation · **Shared principle:** A01-ORTAK-09, A01-ORTAK-10 · **Reference:** [research/expansion-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/expansion-02.md).
+
+- Directional 64-byte sampling includes SDK code: of 13,855 eligible blocks, 5,548 (40.04%) matched any of five auxiliary references, 8,307 (59.96%) matched none and 791 (5.71%) matched all five. Final multi-candidate algorithm: RGB 5,526, Jetpack 4,570, Lux 4,564, Lungs 1,285, Alarm 866 matches; supersedes RGB 5,525/Jetpack 4,569. These percentages are neither functional equivalence nor the manufacturer-specific application-code proportion.
+- RGB Controller on the same C3/IDF5.1.4 combination is the strongest observed reference, followed by Jetpack V2 and Lux RGB. Cooler and Aura variants show lower overlap. No PCB mapping or thermal-control authority follows from this.
+
+#### 3.2 Relevant sources and distinctions
+
+<a id="a01-btt-04"></a>
+
+##### A01-BTT-04 — Functional boundaries of auxiliary products
+
+**Evidence:** STATIC · **Shared principle:** A01-ORTAK-01, A01-ORTAK-05, A01-ORTAK-09 · **Reference:** [research/related-products.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/related-products.md).
+
+Vent, Lungs, Status and Knomi network/OTA/UDP/MQTT traces were examined; Vent documentation describes UDP/SSDP discovery. PandaPWR documentation describes command identity, full/partial state and integrity metadata. Bifrost broker traces do not establish a mandatory broker. SensePro schematics and Moonraker sensor mappings do not establish Breath hardware. PandaTouch IDF/PlatformIO display templates are not complete commercial firmware. The KNOMI Arduino firmware branch is open source, but correspondence to current PandaKnomi images remains unverified; separate Moonraker, Wi-Fi, mDNS, OTA, EEPROM and SHT4x functions were examined. Marlin/Klipper thermal supervision, AsyncElegantOTA error states and Pop Station Mini configuration consistency are conceptual references; hardware-specific and automatic-restart behavior is not transferred.
+
+<a id="a01-btt-05"></a>
+
+##### A01-BTT-05 — Asset compression and resource cost
+
+**Evidence:** STATIC · **Shared principle:** A01-ORTAK-07 · **Reference:** [research/related-products.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/related-products.md).
+
+Historical GZIP UI calculations: Status plain HTML 283,033 B versus compressed asset 62,952 B, difference 220,081 B; net image difference 205,440 B. Primary Breath 1.0.4→1.0.5 asset difference 170,635 B / image difference 171,216 B (99.66%), historical context only. Independent precompressed streaming assets were studied conceptually; no target heap/CPU measurement.
+
+<a id="a01-btt-06"></a>
+
+##### A01-BTT-06 — Upstream comparison
+
+**Evidence:** STATIC · **Shared principle:** A01-ORTAK-07, A01-ORTAK-09, A01-ORTAK-10 · **Reference:** [research/auxiliary-final.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/auxiliary-final.md).
+
+| Fork (at observation) | Ahead | Behind | Research result |
+|---|---:|---:|---|
+| RepRapFirmware | 1 | 5379 | Selected heater-modeling and independent-supervision concepts |
+| Moonraker | 0 | 953 | Protocol behavior; no fork implementation transferred |
+| ESP-Protocols | 1 | 673 | Older close-error patch; comparison with later upstream fixes, not runtime equivalence |
+| FluidNC | 0 | 914 | Streaming assets and task architecture, not C3 resource measurement |
+
+<a id="a01-btt-07"></a>
+
+##### A01-BTT-07 — Field reports and independent test model
+
+**Evidence:** FIELD REPORT / SYNTHETIC · **Shared principle:** A01-ORTAK-02, A01-ORTAK-03, A01-ORTAK-04, A01-ORTAK-07 · **Reference:** [research/expansion-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/expansion-02.md).
+
+Issue #31 reports success at 1536 B and failure at 1792 B; exact boundary unverified. #32 reports successful AP reconnection; #39 mentions support-assisted rollback without a verified package/procedure. Twelve semantically equivalent 316–8192 B ASCII JSON inputs; 56/56 independent model cases. No actual WebSocket, device or hardware test.
+
+<a id="a01-btt-08"></a>
+
+##### A01-BTT-08 — Boundary of primary protocol research
+
+**Evidence:** STATIC / OPEN · **Shared principle:** A01-ORTAK-05, A01-ORTAK-06, A01-ORTAK-09 · **Reference:** [research/protocol-observations.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/protocol-observations.md).
+
+Historical primary-protocol reference: earlier 1.x MQTT, HA entity and Moonraker field inventory and 04.x BLE/BIQU Hub differences do not establish physical fault behavior. Proposed S01–S20 verification scenarios were not executed and must not be added to the test total.
+
+Evidence: [research/related-products.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/related-products.md) · [research/related-integrity/README.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/related-integrity/README.md) · [research/expansion-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/expansion-01.md) · [research/expansion-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/expansion-02.md) · [research/auxiliary-final.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/auxiliary-final.md) · [research/protocol-observations.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/protocol-observations.md).
+
+<a id="a01-section-4"></a>
+
+### Provider 4 — Bambu Lab
+
+#### 4.1 Scope and capability matrix
+
+<a id="a01-bbl-01"></a>
+
+##### A01-BBL-01 — Catalogue and model capabilities
+
+**Evidence:** STATIC · **Shared principle:** A01-ORTAK-01, A01-ORTAK-10 · **Reference:** [research/bambulab-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-02.md).
+
+Metadata for 11 repositories; three trees containing 13,327 blobs (Studio 12,478, wiki 847, Handy 2). Wiki infrastructure and Handy tree limitations were recorded. Studio is AGPL-3.0; closed optional networking module not examined. Eighteen model IDs, 42 version-keyed records, base configuration 00.00.00.00. Thirteen chamber, 12 display and eight edit flags; N8 unknown. Two H2C identities remain distinct.
+
+| Model ID | Label | Chamber | Display | Edit | Chamber/Aux fan |
+|---|---|---|---|---|---|
+| BL-P001 | X1 Carbon | E | E | H | E/E |
+| BL-P002 | X1 | E | E | H | E/E |
+| C11 | P1P | H | H | H | E/E |
+| C12 | P1S | E | H | H | E/E |
+| C13 | X1E | E | E | E | E/E |
+| N1 | A1 mini | H | H | H | H/H |
+| N10 | H3C | E | E | E | E/E |
+| N11 | P3C | E | E | H | E/E |
+| N2S | A1 | H | H | H | H/H |
+| N6 | X2D | E | E | E | E/E |
+| N7 | P2S | E | E | H | E/E |
+| N8 | N8 | ? | ? | ? | ?/? |
+| N9 | A2L | H | H | H | H/H |
+| O1C | H2C | E | E | E | E/E |
+| O1C2 | H2C | E | E | E | E/E |
+| O1D | H2D | E | E | E | E/E |
+| O1E | H2D Pro | E | E | E | E/E |
+| O1S | H2S | E | E | E | E/E |
+
+E/H/? retain the original presentation codes (E = yes, H = no, ? = unknown). They are selected desktop-source metadata flags only, not market availability, minimum firmware or physical capability. Version-dependent MQTT/AMS flags for X1/X1C, P1 and A-series were examined separately in stage 02/03 evidence. Actual authorized X1 Carbon LAN observation remains unavailable.
+
+#### 4.2 Telemetry and version differences
+
+<a id="a01-bbl-02"></a>
+
+##### A01-BBL-02 — Telemetry sources and state schema
+
+**Evidence:** STATIC / SYNTHETIC · **Shared principle:** A01-ORTAK-02, A01-ORTAK-05, A01-ORTAK-06 · **Reference:** [research/bambulab-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-02.md).
+
+- Legacy chamber and newer packed chamber/bed fields were examined together; desktop application prioritizes newer fields. The independent model rejects conflicting same-frame observations. Nozzle identity, chamber, bed, fan gear/airduct and dryer are distinct. Fan gear is not physical RPM. HMS four-part attr and code/severity use separate namespaces; unknown severity remains unknown.
+<a id="a01-bbl-03"></a>
+
+##### A01-BBL-03 — Full state, delta and session
+
+**Evidence:** STATIC / SYNTHETIC · **Shared principle:** A01-ORTAK-02, A01-ORTAK-03, A01-ORTAK-04 · **Reference:** [research/bambulab-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-01.md).
+
+- push_status full/delta baseline and recovery paths differ; missing fields may be inherited from an older snapshot. Recovery-failure counter and resynchronization are visible in source; actual transport ordering guarantees are not assumed. Numeric states 0–11 differ from legacy text labels; completion, error, stop and transitions are distinct.
+<a id="a01-bbl-04"></a>
+
+##### A01-BBL-04 — Readiness and receipt time
+
+**Evidence:** CANDIDATE / isolated arithmetic · **Shared principle:** A01-ORTAK-02, A01-ORTAK-03, A01-ORTAK-04 · **Reference:** [research/bambulab-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-03.md).
+
+- **CANDIDATE:** v01.10.02.64, v02.00.00.95 and pinned Studio source contain inconsistent elapsed-time subtraction direction and microsecond/millisecond comparison in is_info_ready. Isolated arithmetic was verified, not a reproduced full-application fault. parse_json may update receipt time before data validation. Consolidated under shared principles 02–04.
+<a id="a01-bbl-05"></a>
+
+##### A01-BBL-05 — Connection and authorization
+
+**Evidence:** STATIC / FIELD REPORT · **Shared principle:** A01-ORTAK-04, A01-ORTAK-08 · **Reference:** [research/bambulab-02-field-reports.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-02-field-reports.json).
+
+- Historical desktop connection intervals of 30/15/3/5 seconds are not physical safety time limits. Supported monitoring and manufacturer permissions remain intact. Five field reports in stage 02 distinguish discovery, authorized connection, data baseline and video capability.
+<a id="a01-bbl-06"></a>
+
+##### A01-BBL-06 — HMS resource inventory
+
+**Evidence:** STATIC · **Shared principle:** A01-ORTAK-07 · **Reference:** [research/bambulab-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-03.md).
+
+- HMS inventory: 378 files / 214,358,669 B (149 JSON, 228 PNG, one JPG). Three JSON files were read for shape/metadata; dictionary contents were not imported. Desktop localization assets, including the Turkish dictionary, are not transferred to the embedded target.
+
+#### 4.3 Host prototype
+
+<a id="a01-bbl-07"></a>
+
+##### A01-BBL-07 — C++23 host projection experiment
+
+**Evidence:** SYNTHETIC / HOST · **Shared principle:** A01-ORTAK-02, A01-ORTAK-07 · **Reference:** [research/agent01/ci-04.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/ci-04.json).
+
+Independent C++23 limited-ASCII complete-buffer projection; cJSON and jsmn licensing, allocator and token sources reviewed conceptually without dependency selection. Research bounds: 32 KiB input, depth 12. Not general JSON, Unicode, unknown duplicate-key rejection, streaming parsing, new packed fields, MQTT/TLS or freshness implementation. 288 distinct cases passed in both ASan/UBSan and optimized GCC13.3 builds; 6×10,000 host experiments. Output 24 B, parser 48 B; compiler stack estimates 96/240/32/96 B for separate functions, excluding input buffer and full call stack. No target resource-saving claim.
+
+Evidence: [research/bambulab-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-01.md) · [research/bambulab-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-02.md) · [research/bambulab-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-03.md) · [research/agent01/README.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/README.md) · [research/agent01/ci-04.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/ci-04.json).
+
+<a id="a01-section-5"></a>
+
+### Provider 5 — Klipper and Moonraker (upstream)
+
+#### 5.1 Sources and thermal architecture
+
+<a id="a01-klp-01"></a>
+
+##### A01-KLP-01 — Source provenance and thermal layers
+
+**Evidence:** STATIC · **Shared principle:** A01-ORTAK-05, A01-ORTAK-09, A01-ORTAK-10 · **Reference:** [research/agent01/klipper-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-01.md).
+
+Two repositories with 7,987 listed blobs; BIGTREETECH Klipper fork 797 behind, zero ahead in selected upstream comparison. Forty-one source references / 36 distinct paths matched pinned trees, not a full content/semantic audit. Host regulation, heat-rise/error supervision, MCU interval control and scheduled outputs are separate layers. PID derivative/integral limiting, Steinhart-Hart/beta and ADC interpolation reviewed conceptually without transferring calibration or coefficients. A watchdog task is not an independent hardware thermal cutout.
+
+<a id="a01-klp-02"></a>
+
+##### A01-KLP-02 — Observation and numerical-precondition candidates
+
+**Evidence:** CANDIDATE · **Shared principle:** A01-ORTAK-02, A01-ORTAK-03, A01-ORTAK-05, A01-ORTAK-07 · **Reference:** [research/agent01/klipper-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-03.md).
+
+**Deduplicated static candidates:** (a) stale get_temp may return zero while get_status exposes cached values, potentially affecting heater_fan; (b) truthiness may omit an exact-zero aggregate; (c) ADC reference difference/calibration slope has a nonzero-divisor precondition; (d) host-temperature exceptions may leave cached zero and stop the timer; (e) controller_fan callback count differs from elapsed time; (f) pulse/tachometer and scheduled-output queue bounds/age remain uncertain; (g) isolated amplitude/period arithmetic preconditions in PID calibration. Not reproduced full-application faults. References: klipper-01–04.
+
+#### 5.2 Protocol and time
+
+<a id="a01-klp-03"></a>
+
+##### A01-KLP-03 — Native API and Moonraker subscription
+
+**Evidence:** STATIC / SYNTHETIC · **Shared principle:** A01-ORTAK-01, A01-ORTAK-03, A01-ORTAK-04 · **Reference:** [research/agent01/moonraker-contract-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/moonraker-contract-01.md).
+
+Native Klipper Unix-socket ETX JSON framing differs from Moonraker WebSocket/HTTP object queries. Request-ID responses may arrive out of order; changed fields, explicit null and full queries differ. Event time is remote monotonic, not physical sample time. Current Moonraker reference describes persistent WebSocket/Unix subscriptions, replacement of previous subscription and cancellation with an empty object; historical HTTP-associated connection notes do not establish current HTTP subscription support. Selected upstream path obtains a new query and filters for the caller; cache exclusions do not erase the caller result. U1 difference recorded once in Section 6.3.
+
+<a id="a01-klp-04"></a>
+
+##### A01-KLP-04 — MCU time, samples and job metadata
+
+**Evidence:** STATIC / SYNTHETIC · **Shared principle:** A01-ORTAK-02, A01-ORTAK-03, A01-ORTAK-05, A01-ORTAK-06, A01-ORTAK-09 · **Reference:** [research/agent01/klipper-04.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-04.md).
+
+MCU scheduling/shutdown and 32-bit clock/sequence wrap distinguish half-range ambiguity, reset and rollover. ADC batched sample time, count, overflow and bulk-queue session reset are separate; command acknowledgment does not guarantee reverse-direction sample delivery. Native regression harness requires dictionary/platform tooling and was not executed. Print_stats depends on virtual_sdcard configuration; idle_timeout activity is not a print job, and layer fields are optional. Sensor extrema are since host start, not a time-window statistic. Normalized fan speed and tachometer RPM differ; RPM is null without configured tachometer. 190/190 synthetic records; no actual network/target test.
+
+Evidence: [research/agent01/klipper-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-01.md) · [research/agent01/klipper-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-02.md) · [research/agent01/klipper-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-03.md) · [research/agent01/klipper-04.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-04.md) · [research/agent01/moonraker-contract-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/moonraker-contract-01.md) · [research/agent01/provider-metadata-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/provider-metadata-01.md).
+
+<a id="a01-section-6"></a>
+
+### Provider 6 — Snapmaker
+
+#### 6.1 Model and interface families
+
+<a id="a01-smk-01"></a>
+
+##### A01-SMK-01 — Inventory and model families
+
+**Evidence:** STATIC · **Shared principle:** A01-ORTAK-01, A01-ORTAK-06, A01-ORTAK-10 · **Reference:** [research/agent01/snapmaker-08.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-08.md).
+
+Catalogue of 42 repositories; stage 01 seven trees with 11,256 blobs; stage 04 six additional trees with 8,602; stage 05 U1 Fluidd 815; stage 09 five additional trees with 2,335. Stage inventories, not a unique-content total. All 65/65 prior source records matched 63 distinct pinned paths / 14 snapshots.
+
+| Family | Source-observed path / toolhead | Important distinction |
+|---|---|---|
+| Original / Original extended Z | Legacy text serial, single nozzle; laser/CNC options | Authorized physical access and Original LAN support unverified |
+| A150/A250/A350 | SM2 legacy and module-dependent SACP | Distinct single/dual nozzles and active laser/CNC toolhead |
+| Artisan | SACP TCP/serial, dual zone, different dual-nozzle modules | Second bed zone is not chamber air |
+| J1 | SACP IDEX | Separate nozzles; selected enclosure fan/door fields unsupported |
+| U1 | Own Klipper/Moonraker/Fluidd variants | Same API naming as upstream, different cache/field behavior |
+| Ray | Laser source metadata | Outside FFF scope |
+
+#### 6.2 SACP/SSTP and module observations
+
+<a id="a01-smk-02"></a>
+
+##### A01-SMK-02 — Protocol and temperature-source distinction
+
+**Evidence:** STATIC · **Shared principle:** A01-ORTAK-01, A01-ORTAK-05, A01-ORTAK-08 · **Reference:** [research/agent01/snapmaker-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-02.md).
+
+SACP documentation and TS/Java receivers compared with J1/Artisan controller records. The 13-byte SACP header differs from older 8-byte SSTP header; length/checksum/integrity contracts are separate. Scaled-integer temperatures, signed/unsigned target differences and zone/extruder identities pinned in source; no actual packet/ABI validation. Internal SM2 bus uses high-byte-first and tenths-scale measurement; not LAN protocol. J1 has one bed zone with signed target; Artisan conditional second zone, unsigned target and mode suffix. J1 hotend subscription reports each nozzle separately. Placeholder zero without enclosure measurement support is not a measurement. Drybox and motherboard temperatures are distinct sources.
+
+<a id="a01-smk-03"></a>
+
+##### A01-SMK-03 — Framing and result-processing candidates
+
+**Evidence:** CANDIDATE · **Shared principle:** A01-ORTAK-02, A01-ORTAK-04, A01-ORTAK-07, A01-ORTAK-08 · **Reference:** [research/agent01/snapmaker-09.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-09.md).
+
+**CANDIDATE groups:** TS/Java request sequence bounds and zero-ID selection differ; decoding before result gate, unmatched ACKs, bounded time/capacity evidence and pending cleanup remain uncertain. Potential missing minimum-length guard in Java screen receiver; Cura plugin candidates concern integrity checking, fragmented reads and duplicate dispatch conditions. Untested source-level possibilities, not reproduced protocol faults or vulnerability claims. CRC is not authorization. Detailed source identities/data formats are in stage 01/02/04/09 evidence.
+
+<a id="a01-smk-04"></a>
+
+##### A01-SMK-04 — Legacy module and screen states
+
+**Evidence:** STATIC / CANDIDATE · **Shared principle:** A01-ORTAK-01, A01-ORTAK-02, A01-ORTAK-05, A01-ORTAK-06 · **Reference:** [research/agent01/snapmaker-05.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-05.md).
+
+SM2 screen coarse status 0 folds multiple states together; 3/4 supply work/pause context; responses may be suppressed during upgrades. Conditional second-nozzle field writing is a candidate. Luban defaults to extruder/IDEX and first bed zone; missing right nozzle converted to zero, module key/index confusion and repeated module arrays are static candidates. Shared ID13/revision heuristics are not device-capability proof. MotherBoardTemperatureInfo reparse/shared mutable reference is a candidate. Fan and door are separate; feedback/sentinels and asymmetric door-validation ranges examined without adopting manufacturer physical settings.
+
+#### 6.3 U1 differences (combined with upstream evidence)
+
+<a id="a01-smk-05"></a>
+
+##### A01-SMK-05 — Scope of U1 variants
+
+**Evidence:** STATIC · **Shared principle:** A01-ORTAK-01, A01-ORTAK-05, A01-ORTAK-06, A01-ORTAK-10 · **Reference:** [research/agent01/snapmaker-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-03.md).
+
+Among 161 selected Klipper Python paths, 24 matched, 103 had different blobs, 34 absent from comparison tree. Among 39 Moonraker paths, eight matched, 26 differed, five absent. GitHub fork metadata false; ancestry unproven. U1 machine_state has 15 distinct numeric states, separating job/maintenance/action; purifier preheat/cooling/hot-chamber and optional external sensor/RPM distinct. ADC current None and calibration metadata do not verify physical power. Stale-temperature/zero behavior is covered by shared principles 02–03, not counted again against Klipper.
+
+<a id="a01-smk-06"></a>
+
+##### A01-SMK-06 — U1 cache and missing fields
+
+**Evidence:** STATIC / FIELD REPORT / CANDIDATE · **Shared principle:** A01-ORTAK-02, A01-ORTAK-03, A01-ORTAK-04 · **Reference:** [research/agent01/snapmaker-06.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-06.md).
+
+**Single consolidated cache finding:** covered U1 subscription may return older cached fields with latest global eventtime; config/settings exclusions may cause missing fields. Selected upstream path obtains a new query. U1 issue #5 supports the conditional mechanism as a field report, not reproduced failure. Stage 03, stage 06 and Moonraker contract review corroborate the same finding. Job disconnect→error and string-identity comparison are candidates; system/motion exception namespaces distinct. Fluidd ordinary-update coalescing may leave final pending update waiting without new messages; chart/default, monotonic and wall-clock semantics differ. Missing RPM documentation does not establish runtime RPM absence.
+
+#### 6.4 Original, field reports and release metadata
+
+<a id="a01-smk-07"></a>
+
+##### A01-SMK-07 — Original connection path and field evidence
+
+**Evidence:** STATIC / FIELD REPORT / CANDIDATE · **Shared principle:** A01-ORTAK-01, A01-ORTAK-04, A01-ORTAK-08, A01-ORTAK-10 · **Reference:** [research/agent01/snapmaker-07.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-07.md).
+
+Luban 4.8.2→4.9.0 detector-path change established; timeout binary fallback, short markers and completion are static candidates. Causality of regression #2435 unproven. Port opening, protocol hint and application readiness differ. Numerical validation in Marlin text parser is a candidate; startup/close command sequences not transferred. DHCP/name and model advertisement are not definitive identity. Ten field reports (#1824, #2382, #2435, #2467, #2189, J1 #1, Artisan #1, U1 Moonraker #5, U1 Klipper #15/#18). Preview/live, missing/zero ETA, permission denial/transient connection errors remain distinct. Normal U1 control-binary/PIN authorization preserved.
+
+<a id="a01-smk-08"></a>
+
+##### A01-SMK-08 — Release metadata and documentation limits
+
+**Evidence:** STATIC · **Shared principle:** A01-ORTAK-01, A01-ORTAK-10 · **Reference:** [research/agent01/snapmaker-09.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-09.md).
+
+EN/CN metadata agreement: Artisan V2.8.1_20260626, SM2 V1.21.0_20260213, J1 V2.8.0_20251217. Release metadata is neither binary nor minimum-support proof. Toolhead/firmware metadata and conditional temperature reporting examined. Luban-test: 26 selected paths, nine identical, 17 different, zero unique. 333/333 synthetic model records; no actual network, serial, ABI or device validation.
+
+Evidence: [research/agent01/snapmaker-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-01.md) · [research/agent01/snapmaker-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-02.md) · [research/agent01/snapmaker-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-03.md) · [research/agent01/snapmaker-04.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-04.md) · [research/agent01/snapmaker-05.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-05.md) · [research/agent01/snapmaker-06.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-06.md) · [research/agent01/snapmaker-07.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-07.md) · [research/agent01/snapmaker-08.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-08.md) · [research/agent01/snapmaker-09.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-09.md) · [research/agent01/moonraker-contract-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/moonraker-contract-01.md) · [research/agent01/provider-metadata-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/provider-metadata-01.md).
+
+<a id="a01-section-7"></a>
+
+### Provider 7 — Prusa
+
+#### 7.1 Provider distinctions and scope
+
+<a id="a01-pru-01"></a>
+
+##### A01-PRU-01 — Catalogue and provider distinctions
+
+**Evidence:** STATIC · **Shared principle:** A01-ORTAK-01, A01-ORTAK-05, A01-ORTAK-10 · **Reference:** [research/agent01/prusa-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-01.md).
+
+Eighty-six repository names in one catalogue page; five priority trees with 22,082 blobs, two SDK/Connect trees with 7,533, two Slicer/FFF trees with 7,023, two MMU/SL1 trees with 2,438. Selected source scope complete, not full content audit of all 86 repositories. Archive coverage and historical gap managed separately under A01-GAP-01.
+
+| Provider | Observed information | Limitation |
+|---|---|---|
+| Buddy firmware embedded PrusaLink | Local HTTP status/info/job/storage, active nozzle/bed/fan RPM | Selected status renderer has no chamber or physical sample-age field |
+| Python Prusa-Link | MK2.5/MK2.5S/MK3/MK3S/MK3S+; pinned README minimum firmware 3.14.0 | Bridge-specific documentation; not generalizable to modern embedded Link |
+| Self-hosted Prusa Connect | Server/driver/device/tool metadata, state/events | Separate provider; not merged with embedded Link |
+| Home Assistant | Connect server integration, per-head sensors/state | One printer may appear in two integrations; UI entity is not measurement |
+| PrusaSlicer / FFF presets | Host selection and profile catalogue | Presets and connection tests do not establish actual API/firmware support |
+| MMU / SL1 | Separate accessory firmware / SLA system image | Not an FFF chamber-data provider |
+
+#### 7.2 API, identity and job state
+
+<a id="a01-pru-02"></a>
+
+##### A01-PRU-02 — Local API, temperature and version semantics
+
+**Evidence:** STATIC · **Shared principle:** A01-ORTAK-01, A01-ORTAK-02, A01-ORTAK-03, A01-ORTAK-05 · **Reference:** [research/agent01/prusa-04.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-04.md).
+
+v6.0.0, v6.2.0, v6.3.0, v6.4.0 and pinned Buddy master: 20 path/blob records, 18 distinct pairs; v6.2/v6.3 status renderer and basic_gets identical. Four distinct renderers retain basic fields; flow originates from selected virtual tool in master, active hotend in earlier versions. Optional job/time; invalid remaining time omitted. No job may return HTTP 204; error response is not evidence of no job. Legacy tool0 is physical nozzle zero, status reports active nozzle; multi-nozzle differences may be legitimate. Storage shape Buddy object vs bridge list. **Version server field:** lwIP/network stack in Buddy, package version in Python bridge; same key, different semantics. Connect internal parameters (including some chamber/filtration) do not establish local Link exposure; selected path may substitute zero for missing chamber value. Prusa-Link cache/adaptive cadence merge omitted values; receipt time is not physical sample age.
+
+<a id="a01-pru-03"></a>
+
+##### A01-PRU-03 — Job, tool and server observation identity
+
+**Evidence:** STATIC / SYNTHETIC · **Shared principle:** A01-ORTAK-01, A01-ORTAK-02, A01-ORTAK-03, A01-ORTAK-06 · **Reference:** [research/agent01/prusa-06.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-06.md).
+
+Bridge separates base/print/override states and reported state, plus initial/recovery/ending job identity; external labels do not expose every internal state. Firmware model spelling, normalized profile and aliases distinct; XLP/3.1.1→XL+ source metadata. Historical flat tool model partially superseded by head/feeder tree; selected head differs from loaded slot. Connect SDK timestamp envelope is not physical sample time. Home Assistant null patch may remove path; head-zero fallback is not physical selection proof. Telemetry notifications have no replay offset; durable state cursor does not establish measurement completeness. Printer status, job, accessory, optional storage and UI fallback separate.
+
+#### 7.3 Field and release evidence
+
+<a id="a01-pru-04"></a>
+
+##### A01-PRU-04 — Field reports, releases and profile metadata
+
+**Evidence:** STATIC / FIELD REPORT · **Shared principle:** A01-ORTAK-01, A01-ORTAK-05, A01-ORTAK-10 · **Reference:** [research/agent01/prusa-08.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-08.md).
+
+Buddy #4459/#5313 request chamber/filtration telemetry; #5570 reports INDX per-tool identity limitation, #5555/#5193 application connectivity loss. Link #1044 closed by redirection; #1032 delays/BUSY, #1024 missing temperatures, #1036 accessory support. Nine issue bodies and 43 comments returned across six threads; selected comments reviewed. PR #5194 chamber-status proposal unmerged at observation. Link PR #1009/#1080 merge commits in pinned master ancestry but not 0.8.1 tag ancestry; 0.8.2/v0.8.2 refs did not resolve. Merge, release, installed version and actual device result remain distinct. Prusa stage 08: 59/59 earlier path/blob records matched, 51 distinct paths / 10 snapshots. Stage 09 verified seven sources; preset index 413 version lines, first listed profile 2.5.20, minimum slicer 2.9.6, not firmware API minimum. Slicer optional-storage HTTP error tolerance and server-list success do not establish observation success. 124/124 synthetic model records; no device test.
+
+Evidence: [research/agent01/prusa-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-01.md) · [research/agent01/prusa-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-03.md) · [research/agent01/prusa-04.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-04.md) · [research/agent01/prusa-05.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-05.md) · [research/agent01/prusa-06.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-06.md) · [research/agent01/prusa-07.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-07.md) · [research/agent01/prusa-08.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-08.md) · [research/agent01/prusa-09.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-09.md) · [research/agent01/prusa-10.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-10.md) · [research/agent01/provider-metadata-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/provider-metadata-01.md).
+
+<a id="quantitative-evidence"></a>
+
+## D. Quantitative evidence, tests and corrected historical measurements
+
+### D.1 Agent 01 test ledger
+
+#### A01-VER-01 — Test result ledger
+
+| Area | Test files | Passing synthetic records |
+|---|---:|---:|
+| BIGTREETECH auxiliary | 1 | 56 |
+| Bambu Lab | 3 | 165 |
+| Klipper | 4 | 190 |
+| Snapmaker | 9 | 333 |
+| Prusa | 5 | 124 |
+| **Total** | **22** | **868/868** |
+
+Latest verified cumulative CI: [51480056533](https://github.com/decopa-eng/THERMION/actions/runs/51480056533), zero warning lines. Separate stage 04 Bambu host CI: [51467644201](https://github.com/decopa-eng/THERMION/actions/runs/51467644201), 288 distinct cases passed in both configurations. Not 288+288 distinct cases; no combined unique-test total without cross-suite equivalence/deduplication evidence against the 868 records. Earlier 411/744/775/... checkpoints are cumulative. Latest ledger verifies no duplicate test names within each of the 22 files, not semantic uniqueness across suites.
+
+### Agent 02 quantitative and provenance evidence — Quantitative and provenance evidence (consolidated)
+
+#### 1. Upstream identity and dependency lineage
+
+| Source | Pinned identity / result |
+|---|---|
+| DragonBreath main | `274acfdf8c6f62ed824bed2ef599a38176dcf3dc`, tree `b48964c1f32e00e0c0520e376295302f3f087eb9` |
+| DragonCore main | `cc66dfaccc3b62a1ab08ab130a49c5a3b249cdee`, tree `39b6aa9e96dcec03254cd94ca4a36b998092671e` |
+| Primary OEM repository | bigtreetech/Panda_Breath, `2b9596864c24d57048f6ae2f8554dceb617c3241` (Agent 00) |
+| Core v0.35.2 / v0.36.0 | `13fb3dba9f9f2ee8edf97e9d92dbafd3b9ee447b` / `309a2451f53c5f7aa67bda18274625847352b3cc` |
+| Core intermediate commit | `4b24f79e9da316813a1da54388ea16170c2de68b` |
+| Core PID subtree | `98881fed5c2ab3b62ea8e7e6b6cf77e955340768`; absent at v0.28.0/v0.28.2, unchanged in inspected later snapshots |
+| Core head manifest inventory | 14 components; 14/14 declare MIT and IDF >=5.3; nine version 0.35.3, four 0.1.0, one 0.1.2 |
+| Breath head manifest | 11 Core component references, nine v0.36.0 tag and two head commit refs; no exact dependencies.lock filename found in complete tree |
+| Core test lock | IDF5.3.1, websocket1.8.0, LED strip2.5.5, mDNS1.11.3; CI regenerated format 2.0.0 to 1.0.0, same resolved versions, regenerated hashes not verified |
+| Breath v1.1.22 release CI | IDF5.3.5, websocket1.9.0, mDNS1.16.1; LED strip version not established |
+
+R001 public research: 11 documents and 10 issues. R002 inventory: 61 releases, 137 issue/PR records. R007 Core inventory: 151 tree entries, 14 component directories, 79 issues/PRs, zero releases at that snapshot. These overlapping inventories are not additive counts. Shared OpenVent/DragonBreath/DragonCore lineage is not independent corroboration. R008 exact component and release evidence: [JSON](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/dragon-family-02-evidence.json); R023 [manifest/lock audit](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/dependencies-r023.md). Four Breath releases inspected: v1.1.19 `f311a22c39a3e3aef92d10f0f6c3f2d5d63e02b9`, v1.1.20 `40f2d9f8cda35ade95b8fa81d8aeac7eb2a3b7f2`, v1.1.21 `1a3dd048d76492f5db6d35525b307b228f0a0471`, v1.1.22 `a5d9414a3cbf49f934ad9ec0305f592f07643291`. Three measured upstream app sizes 1168768, 1170512, 1181056 B; partition 1966080 B; free 797312, 795568, 785024 B. Bootloader 21536 B. These upstream image sizes are not a THERMION build or live RAM measurement.
+
+#### 2. Official SDK and reproducible build evidence
+
+SDK6.1.1 pin `051e4c4eb20346e043cdd47bc388fde75ff8af63`; GCC15.2.0 Espressif esp-15.2.0_20251204, toolchain archive SHA256 `ace5aae6afe98f754947be043d40173e2e22ace57754b11a394b7238eefa01cf`; Docker image digest `sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91`. Picolibc manifest version 1.8.10. SDK default GNU C++26; actual probes assert C++23 macro 202302 and effective final flag. Target SDK lwIP gitlink `c6f2f878e7b0f86033214b85547d579be43351e3`, mbedTLS `ce3f3485a121c100f58f36d700cb35b060f6e866`. Official JSON and MQTT moved to managed components in IDF6.0.
+
+| Experiment | Actual outcome | Limitation |
+|---|---|---|
+| R006 run [51475767351](https://github.com/decopa-eng/THERMION/actions/runs/51475767351) | Host GCC14.2 O0/O2/Os, UBSan no finding; target cross object TEXT32/DATA0/BSS0, no undefined symbols | Standalone cross, not SDK component link. First run 51475704721 failed exact macro with GCC13.3. |
+| R012 run [51478734960](https://github.com/decopa-eng/THERMION/actions/runs/51478734960) | 835 Ninja steps; SDK component archive, probe TEXT16/DATA0/BSS0, no undefined symbols | Picolibc configuration only, no final link. |
+| R018 run [51483108018](https://github.com/decopa-eng/THERMION/actions/runs/51483108018) | MQTT1.2.0 resolved and built; 1011 actions, probe TEXT6 | Main MQTT archive TEXT19516, excludes separate message/outbox archives. |
+| R022 run [51486524137](https://github.com/decopa-eng/THERMION/actions/runs/51486524137) | Distinct explicit Picolibc and Newlib ET_REL objects, map/hash evidence | Not full SDK default linker, no runtime. |
+| R026 run [51488389919](https://github.com/decopa-eng/THERMION/actions/runs/51488389919) | cJSON, WebSocket, mDNS exact resolved versions; 1022 actions, probe TEXT6 | Component compile only; no actual product dependencies admitted. |
+
+R019 run 51485127033 failed because default archive lookup selected identical libc; R020 run 51485615813 failed because an executable linker script was injected into the relocatable link. R022 corrected both by explicit archive resolution and ET_REL extraction. Both initial failures remain recorded, not SDK defects.
+
+| R022 explicit partial object | TEXT B | DATA B | BSS B | Sum B |
+|---|---:|---:|---:|---:|
+| Picolibc | 378 | 0 | 4 | 382 |
+| Newlib | 813 | 0 | 0 | 813 |
+
+Same 100 B original probe; 435 B / 53.51% lower TEXT for this two-function experiment only, BSS +4. Newlib retains unresolved __getreent; Picolibc no undefined symbols printed. Picolibc archive SHA256 `586c29ebc3968fabe65aec8253db372b016edf3bf79986e8a87ceed61633d07c`; Newlib `233ba870ed9e95f1f665541be24e4492ace40d41c0f263eaf91adb996d574442`. Map evidence and member identities in [R022 evidence](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent02/libc-r022-evidence.json). No full firmware Flash or RAM saving claim.
+
+| Official managed candidate | Exact resolved version | Archive TEXT | DATA | BSS | Result |
+|---|---|---:|---:|---:|---|
+| MQTT | 1.2.0 | 19516 | 0 | 0 | R018 PASS (main archive only) |
+| cJSON | 1.7.19~2 | 14171 | 12 | 23 | R026 PASS |
+| ESP WebSocket Client | 1.9.0 | 12472 | 0 | 0 | R026 PASS |
+| mDNS | 1.16.0 | 88869 | 48 | 4150 | R026 PASS |
+
+Observed component lock hashes: MQTT `ffe3c2866ca7c7db72b93ce6103026036ad21f6fa6efe03ae68d054f2cc4e18d`; cJSON `e788323270d90738662d66fffa910bfe1fba019bba087f01557e70c40485b469`; WebSocket `5a1afd42ebf82269a50245fcc163c69e1b71b3c9d920836d8ddcc47cbadac398`; mDNS `b45092fd24df8389889e42e2c23aa9490bd4edf763cf912f3db8a4047733da4d`. Registry lock evidence, not independent package digests. mDNS1.16.1 metadata not retrieved/tested; 1.16.0 selected for experiment, not product. cJSON duplicate keys, first-match lookup, default trailing input handling, unsupported embedded NUL, global allocator hooks require an independent acceptance layer. Archive section sums include members possibly discarded in final link; no runtime budget inferred.
+
+#### 3. Historical OEM resource reconciliation (Agent 00 evidence, Agent 02 cross-audit)
+
+| Version | File B | Mapped flash B | File-backed internal RAM B |
+|---|---:|---:|---:|
+| 1.0.1 | 1123136 | 1056152 | 66860 |
+| 1.0.2 | 1122560 | 1055576 | 66860 |
+| 1.0.3 | 1318176 | 1251120 | 66936 |
+| 1.0.4 | 1347680 | 1280596 | 66960 |
+| 1.0.5 | 1176464 | 1109380 | 66960 |
+| 04.00.00.02 | 1233184 | 1153300 | 79772 |
+
+R015: other 4 B each, overhead 120/120/116/120/120/108 B; 6/6 reconcile. 1.0.4→04.x file -114496, flash -127296, internal file-backed RAM +12812. 1.0.4→1.0.5 file -171216, DROM -170424, IROM -792. UI plaintext 212139 vs gzip41504 B correlated (not causal proof). 22 direct task-create sites per selected family, 14/16 known stack requests sum47616/58880 B; 8/6 unknown, no simultaneous stack RAM inference. Nine exact-name matches, four stack changes, NVS priority change, no measured starvation.
+
+| Resource area | Latest selected evidence | Boundary |
+|---|---|---|
+| MQTT R016 | Historical Bambu/cloud stack+buffer requests 7680/8192 B, buffer sums 4608/4096 B; selected literal objects 432 B; outbox limits 0/8192 | Configuration requests, zero not a finite budget; no peak heap. |
+| Wi-Fi R018 | Six images selected static RX10/TX16, dynamic RX32, BA6; illustrative 26×1600=41600 B | Approximate historical requests; no active power mode or actual driver memory. |
+| Outbox R018 | 40 B metadata per selected item plus payload, nominal expiry30000 ms | No measured reclamation deadline, not inbound freshness. |
+| lwIP R019–R021 | TCPIP mailbox32, stack3584, priority18; selected mailbox storage128+8=136 B; six-slot per-netconn receive mailbox | Excludes control block, allocator, pointed-to objects; no extra task count. |
+| TCP R021 | 04.x PCB208 B, selected initial send/receive/advertised receive5760, initial MSS536 | Legacy window initialization and negotiated runtime unresolved. |
+| Pbuf R021 | 18 descriptor sizes, four roles corroborated; pool1532=16+1516 B, selected partial-chain cleanup | Not pool counts, reserved memory or leak-free execution. |
+| TLS R024 | Six images selected input16717/output4429 B, sum21146; 04.x handshake220+152+592=964, five requests22110 B | Not simultaneous allocation, peak heap or exact cipher/config; conditional reuse. |
+| Crypto R025 | Six-image literal totals AES55/SHA43/RSA10/DS24; 04.x linked hardware paths; initial allocator mask2052 = internal+8-bit | Counts not utilization; runtime binding, ECC, actual allocation and CPU/power unknown. |
+
+Official target SDK lwIP defaults (R020) sockets10, TCPIP mailbox32, send/receive5760, TCP RX/accept/UDP RX mailbox6, TCPIP stack3072: defaults only. Target TLS default asymmetric content lengths16384/4096, dynamic buffers disabled, conditional release of certificate/config data requires re-registration before later handshake. Historical selected record overhead333 is compatible with reference arithmetic but exact compiled macros unknown. TLS context retirement and error tracker read/clear, cryptographic DMA and capability allocations need runtime verification. No authentication weakening or historical configuration adopted. R014/R015 PM/timer contracts distinguish actual clock, lock, sleep and callback ownership from requested policy. Evidence files are pinned in section 6.
+
+#### 4. Original research tests and coverage units
+
+All rows are distinct evidence tiers and may overlap conceptually. Do not add unlike coverage units or count reruns as unique firmware tests.
+
+| Stage | Actual research checks | Result / limitation |
+|---|---|---|
+| R003 | 4096 authority combinations, 198 residual-energy combinations, 20 bias pairs | 3 checks PASS; 96 positive post-off slope witnesses, 8 hidden bias cases |
+| R004 | 22 pin IDs, 8 strap combinations, 301 abstract cases | 5 checks PASS; no physical mapping |
+| R005 | 4096 histories, 7 divider points, 15 pad pairs | 5 checks PASS; expected mismatch count corrected from 14 to 15 |
+| R006 | 32768 event sequences, 163840 transition evaluations per host run; 256 pad inputs and 64 predicates | Host/cross PASS, no hardware |
+| R007 | 632 symbolic authority/history/UI cases | 3 checks PASS |
+| R009 | 585 thermal/filter cases, 294912 simulation steps | 2 checks PASS; dimensionless, equality grid expanded |
+| R010 | 49152 occupancy cases, 270 queue scenarios, 8640 steps | 2 checks PASS; not real allocator/scheduler |
+| R012 | 16807 sequences, 84035 transitions | PASS; 5898 retirements, 1966 notify failures, 30117 unowned retire attempts blocked by construction |
+| R013 | 16 storage classifications, 64 OTA flag combinations | 2 checks PASS; symbolic only |
+| R016 | 23 explicit observation fixtures, 7 selected mutations | 23/23 and 7/7 PASS; 184 executions |
+| R017 | 28 explicit byte fragment fixtures, 7 selected mutations | 28/28 and 7/7 PASS; 224 executions; 255 partitions/1024 fragment checks |
+| R018 | 17 diagnostic queue fixtures, 6 selected mutations | 17/17 and 6/6 PASS; 119 executions |
+| R019 | 18 configuration fixtures, 5 selected mutations | 18/18 and 5/5 PASS; 108 executions |
+| R021 | 14 ownership-token fixtures, 5 selected mutations | 14/14 and 5/5 PASS; 84 executions |
+
+R014/R015/R020/R021/R024/R025 arithmetic/traceability reconciliation is not a new firmware test suite. R018/R021 simulated allocation failures are not real allocator fault injection. R021 custom cleanup count does not verify actual domain routing or ABA/reused identities. Mutation detection limited to chosen variants. No production safety claim.
+
+### Agent 02 corrected or superseded records — Corrected or superseded records
+
+| Historical item | Current interpretation |
+|---|---|
+| Core issue #6 | Closed invalid, comparison artifact; not confirmed Wi-Fi migration defect. |
+| Breath issue #106 | Reported successful with another browser; no demonstrated firmware lockout or rollback defect. |
+| Upstream PID vs on/off comparison | Unmatched configuration/plant/duration; no winner established. |
+| R005 pad mismatch expected 14 | Corrected to 15 and rerun PASS. |
+| R009 earlier odd-only grid | Expanded to include exact equality. |
+| R014 physical evidence label | Upstream/physical evidence category, not independent THERMION physical validation. |
+| R020 unresolved TCP literal screen | Agent00 stage37 included compressed C.LUI; selected 04.x initial values supported, legacy values unresolved. |
+| R019/R020 libc experiments | Both FAIL by method; R022 actual distinct explicit archive extraction PASS, not full link. |
+| R022 TLS allocation uncertainty | R024 cross-audit six selected record requests, not measured peak; R025 resolves initial allocator binding, not runtime. |
+| R024 pending official components | R026 actual log verifies three candidate archives PASS. |
+| Prior handoff file | Historical at R021 after blocked update; R022–R026 and this consolidated file provide continuity. No retry of blocked write. |
+
+### Shared CI evidence reconciliation
+
+Agent 02 owns the SDK experiment receipts. Agent 99's existing record also references runs 51478734960, 51483108018, 51485127033, 51485615813, 51486524137 and 51488389919. These are the same run identities, not six additional experiments; the failed R019/R020 methods remain recorded. The independent Agent 99 experimental register is linked under quarantine in section F, not summed with these results. No tests, builds, device operations or physical measurements were executed by this editorial consolidation.
+
+<a id="open-gates"></a>
+
+## E. Open gates, corrections and evidence responsibilities
+
+### E.1 Canonical safety and acceptance disposition
+
+All 14 draft THM-SAF requirements remain draft and all five P0 deployment gates THM-OPEN-001–005 remain open. THM-OPEN-006–010 remain evidence/admission work; THM-OPEN-011 is outside this research merge. See the authoritative [backlog](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/open-issues.md). Neither the targeted research-complete labels nor the actual isolated compilation results close a product acceptance domain.
+
+| Consolidated open item | Status | Canonical evidence / next responsible evidence |
+|---|---|---|
+| Historical Prusa stage 02 archive (A01-GAP-01) | ARCHIVE-INCOMPLETE, not a general GitHub write blocker | Authorized verified recovery only; no reconstruction of blocked material |
+| Real printer interoperability (A01-GAP-02) | UNVERIFIED | Authorized provider-specific observations and independent review; Agent 01 |
+| Target build and runtime (A01-GAP-03, AC19/22/23, THM-OPEN-009) | PARTIAL | Agent 02 R006/R012/R018/R022/R026 isolated evidence exists; full SDK link, runtime and measured resources open |
+| Physical safety (A01-GAP-04, THM-OPEN-001–005) | OPEN-P0 | Qualified board, metrology, protection and recovery evidence; no gate closed |
+| Prusa 0.8.2 provenance (A01-GAP-05) | PUBLIC-CHANNEL-CHECK-COMPLETE / PROVENANCE-UNRESOLVED | Source-reported release/catalogue/package cross-check; actual authorized artifact/build identity missing |
+| Strict clean-room and license admission (A01-GAP-06, AC25, THM-OPEN-010) | OPEN | Independent review, including explicit resolution of the Agent 99 written-policy discrepancy; no admission by consolidation |
+
+#### A01-GAP-01 — GitHub write capability and Prusa 02 archive
+
+**Distinction:** Later write failures were resolved and subsequent Prusa/consolidated research records committed successfully. No active general GitHub write blocker remains. The original stage 02 write did not complete; no corresponding `prusa-02` file was found in tree `c74bcae705151c35646f10e6622163e110883028`. Earlier [triage record](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent01/blocker-triage-01-evidence.json) documents the same gap. It is not a mandatory prerequisite for new integration work; retained as a historical archival gap. Stage 02 archival recovery requires authorized, verified evidence. Blocked material was not reconstructed, security controls not bypassed, no tests added. Targeted Prusa discovery remains complete.
+
+#### A01-GAP-02 — Actual printer support
+
+Authorized Bambu X1C LAN observation; configured Klipper objects; Snapmaker Original serial and other model/dialect validation; Prusa installed provider/firmware. Acceptance requires actual authorized observations and independent assessment. Source research alone is insufficient.
+
+#### A01-GAP-05 and 06 — Release provenance and clean-room acceptance
+
+**A01-GAP-05 — Distribution provenance follow-up (2026-12-24; static metadata, no artifact execution).** This follow-up complements the existing Prusa stage 08 ancestry record and does not reconstruct the missing stage 02.
+
+| Distribution surface | Observed result |
+|---|---|
+| [Official GitHub releases API](https://api.github.com/repos/prusa3d/Prusa-Link/releases?per_page=100) | Seven release records returned; newest published stable release is 0.8.1 (2024-07-02T06:47:26Z); no 0.8.2 record in this response. |
+| [Official Raspberry Pi Imager catalog](https://prusa3d.github.io/Prusa-Link/prusalink.json) | Both single- and multi-instance image URLs reference 0.8.1, dated 2024-06-28; both compressed download lengths match GitHub asset metadata. |
+| [Official Python package listing](https://pypi.org/project/prusalink/) | Latest listed version 0.8.1, published 2024-06-28; two release files, no provenance attestation displayed. |
+| [Official repository branches API](https://api.github.com/repos/prusa3d/Prusa-Link/branches?per_page=100) | 22 branches returned; master matches previously pinned `f9c30a56109688ed5669c430b9dd2a595d57adf9`. No branch named 0.8.2 in the response. Tags API request not accepted by connector; no independent claim of exhaustive tag inventory. |
+| [Issue 1032](https://github.com/prusa3d/Prusa-Link/issues/1032) | Existing field-report evidence refers to a support-channel 0.8.2 prerelease; this is not public distribution or artifact identity evidence. |
+
+Artifact metadata, not independently calculated hashes:
+
+| Asset | GitHub ID | Compressed bytes | Extracted bytes | Catalog SHA-256 of extracted image |
+|---|---:|---:|---:|---|
+| prusalink-0.8.1.img.xz | 176501769 | 785930128 | 3448222208 | `cb1ce29d3f9c0363512a699fc414087419b187f917186a91d15fdd9a2720517d` |
+| prusalink-multi-instance-0.8.1.img.xz | 176504450 | 789348620 | 3452211712 | `085d5e5f4f57e3878cf6b1b67ab34a782c195243e88169044cae481a8d8db621` |
+
+GitHub asset digest fields were null; the catalog hashes are for the extracted images, not the compressed downloads. PyPI reports SHA-256 `7c27f097df2463cbd22f9a425686c9305061dc7b59f4f00e9f75596b223e32d9` for the 0.8.1 sdist and `49db6774bafbbaf159b56583903256813a15fb080a3c52e591e7faa5bc420659` for the wheel. None of these four payloads was downloaded or executed. Dates describe different publication channels and do not establish a source-to-binary mapping.
+
+**Disposition:** public-channel check complete (three corroborating distribution surfaces; two of two image download-size matches); 0.8.2 provenance remains unresolved. Do not repeat broad searches unless new distribution evidence appears. Do not infer absence of a private prerelease, installed version, or inclusion of the two post-0.8.1 merges. Treat 0.8.2 as an unverified raw version label until an authorized artifact and build identity can be reviewed. No new test count or compatibility certification.
+
+**A01-GAP-06:** Strict clean-room and license acceptance remains governed by THM-OPEN-010. No vendor implementation, UI, firmware, coefficients or calibration table transferred; no deployment.
+
+### A01-VER-02 — Deduplication and correction ledger
+
+| Reconciled duplicate/conflict | Consolidated decision |
+|---|---|
+| Auxiliary image counts 36/42/57 | Final corpus 57; intermediate counts historical, two recovery containers not new applications |
+| Earlier RGB/Jetpack sample counts | Final exact multi-reference counts in Section 3.1; earlier single-candidate calculation not necessarily invalid, but latest method takes precedence |
+| Bambu freshness/readiness, Klipper/U1 stale zero, Prusa cache | Shared A01-ORTAK-02/03; provider-specific examples separate |
+| U1 cache/missing-field #5 | One finding corroborated by stages 03/06 and Moonraker contract review |
+| Provider identity/alias, firmware/minimum/profile | Shared A01-ORTAK-01/10; model lists not runtime support tables |
+| Fan request/RPM, second bed zone/dryer/board/chamber | A01-ORTAK-05; naming similarity does not establish physical measurement |
+| Earlier "Prusa research not started" and subsequent closure | Previous scope restriction lifted; targeted discovery complete. Archive gap separate from research closure (A01-GAP-01). |
+| ESP32 "not verified at all" | Prior isolated cross-object and MQTT component-build evidence exists; full application/runtime remains unverified |
+| Source-identity counts | Klipper 41, Snapmaker 65, Prusa 59 are separate audit scopes; cross-references and same paths at different refs do not constitute combined unique-source count |
+
+Source: [research/agent01/traceability-01-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/traceability-01-evidence.json) · [research/agent01/prusa-06-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-06-ci.json) · [research/agent01/ci-04.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/ci-04.json) · [research/agent01/prusa-10-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-10-evidence.json). Tests were not rerun during consolidation.
+
+<a id="quarantined-agent-99"></a>
+
+## F. Agent 99 — analyst-quarantined provenance and traceability register
+
+**QUARANTINED / NOT ADMITTED AS IMPLEMENTATION INPUT.** The [Agent 99 canonical master](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md) explicitly records exposure to private EmberCore/EmberBase materials, a written-policy discrepancy and absence of unexposed-implementer attestation. The current THERMION README prohibits consulting or incorporating those inputs. Accordingly this section merges catalogue metadata, original record IDs, package-level cross-links and pinned references only. The substantive comparative clusters, objectives and private-derived content are not replicated into sections B–E or a new product specification. The existing source record is left intact, including its independent-public-contract and experiment annexes. This editorial operation is not a policy override or acceptance decision. An independent reviewer must re-establish any proposed requirement from admissible sources before use.
+
+### F.1 Package inventory and existing domain links
+
+The following are the original Agent 99 editorial labels and cross-links, not new AC findings or endorsement. The 42 package-to-domain links and all 25 distinct domains remain traceable to the original source.
+
+| Package | Original subject label | Historical IDs | Clusters | Existing AC links |
+|---|---|---:|---:|---|
+| W01 | Physical identity, isolation and actuator feedback | 6 | 4 | AC01, AC02, AC03, AC07, AC08 |
+| W02 | Sensor metrology, validity and coherent observations | 11 | 6 | AC04, AC05, AC06, AC07 |
+| W03 | Control authority, regulation and fault response | 14 | 6 | AC03, AC08, AC09, AC10, AC11 |
+| W04 | Persistence, configuration and interrupted recovery | 18 | 8 | AC13, AC14, AC15 |
+| W05 | Image, boot-chain and update evidence | 5 | 2 | AC02, AC15 |
+| W06 | Network observations, readiness and semantic validity | 14 | 6 | AC06, AC12, AC17, AC21 |
+| W07 | Trust, authority and privacy | 9 | 4 | AC11, AC15, AC16, AC25 |
+| W08 | Asynchronous resource ownership and retirement | 17 | 6 | AC03, AC17, AC18, AC19 |
+| W09 | Diagnostic capture and evidence identity | 5 | 4 | AC20, AC21 |
+| W10 | Matched resource and performance evidence | 7 | 4 | AC10, AC19, AC20 |
+| W11 | Configured build, dependency and ABI provenance | 6 | 4 | AC22, AC23 |
+| W12 | Evidence admission, independence and acceptance | 9 | 4 | AC22, AC23, AC24, AC25 |
+
+### F.2 Complete quarantined record index
+
+| Package | Cluster (pinned source row) | Historical identifiers | Disposition |
+|---|---|---|---|
+| W01 | [M001](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L72) | A99-001, A99-042, A99-043 | OPEN / QUARANTINED |
+| W01 | [M002](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L73) | A99-052 | OPEN / QUARANTINED |
+| W01 | [M003](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L74) | A99-056 | OPEN / QUARANTINED |
+| W01 | [M004](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L75) | A99-067 | OPEN / QUARANTINED |
+| W02 | [M005](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L81) | A99-002, A99-069 | OPEN / QUARANTINED |
+| W02 | [M006](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L82) | A99-003, A99-049 | OPEN / QUARANTINED |
+| W02 | [M007](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L83) | A99-029, A99-063 | OPEN / QUARANTINED |
+| W02 | [M008](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L84) | A99-065, A99-066 | OPEN / QUARANTINED |
+| W02 | [M009](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L85) | A99-068 | OPEN / QUARANTINED |
+| W02 | [M010](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L86) | A99-070, A99-071 | OPEN / QUARANTINED |
+| W03 | [M011](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L92) | A99-004, A99-051, A99-060 | OPEN / QUARANTINED |
+| W03 | [M012](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L93) | A99-035, A99-046, A99-055, A99-110 | OPEN / QUARANTINED |
+| W03 | [M013](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L94) | A99-044 | OPEN / QUARANTINED |
+| W03 | [M014](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L95) | A99-047, A99-048, A99-073 | OPEN / QUARANTINED |
+| W03 | [M015](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L96) | A99-050, A99-054 | OPEN / QUARANTINED |
+| W03 | [M016](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L97) | A99-053 | OPEN / QUARANTINED |
+| W04 | [M017](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L103) | A99-007, A99-045, A99-057, A99-072 | OPEN / QUARANTINED |
+| W04 | [M018](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L104) | A99-008, A99-105, A99-108 | OPEN / QUARANTINED |
+| W04 | [M019](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L105) | A99-102, A99-103, A99-107 | OPEN / QUARANTINED |
+| W04 | [M020](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L106) | A99-104 | OPEN / QUARANTINED |
+| W04 | [M021](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L107) | A99-109, A99-115 | OPEN / QUARANTINED |
+| W04 | [M022](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L108) | A99-111, A99-112 | OPEN / QUARANTINED |
+| W04 | [M023](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L109) | A99-113, A99-114 | OPEN / QUARANTINED |
+| W04 | [M024](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L110) | A99-120 | OPEN / QUARANTINED |
+| W05 | [M025](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L116) | A99-005, A99-034, A99-117, A99-118 | OPEN / QUARANTINED |
+| W05 | [M026](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L117) | A99-119 | OPEN / QUARANTINED |
+| W06 | [M027](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L123) | A99-006, A99-094 | OPEN / QUARANTINED |
+| W06 | [M028](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L124) | A99-010, A99-097, A99-098 | OPEN / QUARANTINED |
+| W06 | [M029](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L125) | A99-011, A99-082, A99-083 | OPEN / QUARANTINED |
+| W06 | [M030](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L126) | A99-015, A99-086 | OPEN / QUARANTINED |
+| W06 | [M031](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L127) | A99-058, A99-087, A99-092 | OPEN / QUARANTINED |
+| W06 | [M032](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L128) | A99-099 | OPEN / QUARANTINED |
+| W07 | [M033](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L134) | A99-009, A99-017, A99-033 | OPEN / QUARANTINED |
+| W07 | [M034](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L135) | A99-012, A99-027, A99-106 | OPEN / QUARANTINED |
+| W07 | [M035](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L136) | A99-016 | OPEN / QUARANTINED |
+| W07 | [M036](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L137) | A99-026, A99-116 | OPEN / QUARANTINED |
+| W08 | [M037](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L143) | A99-013, A99-036, A99-093 | OPEN / QUARANTINED |
+| W08 | [M038](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L144) | A99-014, A99-038, A99-085, A99-090, A99-096 | OPEN / QUARANTINED |
+| W08 | [M039](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L145) | A99-037, A99-084 | OPEN / QUARANTINED |
+| W08 | [M040](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L146) | A99-062, A99-088, A99-089 | OPEN / QUARANTINED |
+| W08 | [M041](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L147) | A99-064, A99-091 | OPEN / QUARANTINED |
+| W08 | [M042](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L148) | A99-095, A99-100 | OPEN / QUARANTINED |
+| W09 | [M043](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L154) | A99-018 | OPEN / QUARANTINED |
+| W09 | [M044](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L155) | A99-019, A99-030 | OPEN / QUARANTINED |
+| W09 | [M045](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L156) | A99-024 | OPEN / QUARANTINED |
+| W09 | [M046](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L157) | A99-076 | OPEN / QUARANTINED |
+| W10 | [M047](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L163) | A99-023, A99-040, A99-081 | OPEN / QUARANTINED |
+| W10 | [M048](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L164) | A99-074, A99-075 | OPEN / QUARANTINED |
+| W10 | [M049](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L165) | A99-077 | OPEN / QUARANTINED |
+| W10 | [M050](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L166) | A99-121 | OPEN / QUARANTINED |
+| W11 | [M051](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L172) | A99-021, A99-078, A99-079 | OPEN / QUARANTINED |
+| W11 | [M052](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L173) | A99-039 | OPEN / QUARANTINED |
+| W11 | [M053](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L174) | A99-061 | OPEN / QUARANTINED |
+| W11 | [M054](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L175) | A99-101 | OPEN / QUARANTINED |
+| W12 | [M055](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L181) | A99-020, A99-031, A99-080 | OPEN / QUARANTINED |
+| W12 | [M056](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L182) | A99-022, A99-028, A99-032, A99-041 | OPEN / QUARANTINED |
+| W12 | [M057](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L183) | A99-025 | OPEN / QUARANTINED |
+| W12 | [M058](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#L184) | A99-059 | OPEN / QUARANTINED |
+
+### F.3 Evidence access and limits
+
+[Independent/public contracts and experiment register](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#4-independent-evidence-and-public-contracts) · [Existing CI cross-audit](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#5-actual-ci-and-corrected-findings) · [Independent experiment evidence](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#6-independent-experiment-evidence) · [Acceptance handoff](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/agent99/RESEARCH-MASTER.md#7-measurement-and-acceptance-handoff). Preserve separate provenance. No private source, code, algorithm, schema, pin map, numeric limit, credential, corpus or private file path is imported by this consolidation. All 121 historical questions remain OPEN. The original 12/12 desk-research package review is not implementation admission or physical qualification.
+
+<a id="unified-archive"></a>
+
+## G. Unified pinned source inventory
+
+One archive row per exact path/blob pair, preserving the source-reported pinned archive inventories. Original evidence files and per-agent handoffs remain unchanged. A path/blob count is not proof of semantic uniqueness or exhaustive file-content review. Agent 99 source links remain quarantined.
+
+| Original pinned source | Git blob | Agent inventory |
+|---|---|---|
+| [research/agent01/blocker-triage-01-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/blocker-triage-01-evidence.json) | `577ace00a13f02b0da43d859dbac1f1d28ae2c1c` | 01 |
+| [research/agent01/blocker-triage-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/blocker-triage-01.md) | `9339c62ac5e1e7feef12224c01e179d0cd2c3844` | 01 |
+| [research/agent01/ci-04.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/ci-04.json) | `34849dac0d076e2289b6e5dd8f8b0cb97526395d` | 01 |
+| [research/agent01/klipper-01-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-01-ci.json) | `14baf677ba223d98e9f221d362ef3c1d69f90bbb` | 01 |
+| [research/agent01/klipper-01-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-01-evidence.json) | `069962f079c447dd1f44578eb7728195b39f4559` | 01 |
+| [research/agent01/klipper-01-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-01-tests.json) | `0f1ad8e04150c8106d12c0f55c619db34692ab40` | 01 |
+| [research/agent01/klipper-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-01.md) | `7d15aac5fb1d5c8d1654e2ea997c7a0e6c4d4299` | 01 |
+| [research/agent01/klipper-02-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-02-ci.json) | `6c955314d7c86d56991d5509a40924b697ae14c8` | 01 |
+| [research/agent01/klipper-02-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-02-evidence.json) | `8d6f917762712fe917e5149b6bf2dc2ef30b4b31` | 01 |
+| [research/agent01/klipper-02-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-02-tests.json) | `9497cb8b5fa4300653aee89d9496b1b9fe7cbc06` | 01 |
+| [research/agent01/klipper-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-02.md) | `84a21cab4a0a61b75c413560b7647c88efbd3cf8` | 01 |
+| [research/agent01/klipper-03-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-03-ci.json) | `792bf2397da997d60c1bcfec8672a45342f02277` | 01 |
+| [research/agent01/klipper-03-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-03-evidence.json) | `c4d8839c33388cf9c9a6b3b148fe9133d7170a44` | 01 |
+| [research/agent01/klipper-03-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-03-tests.json) | `195dbc3d14ba18bd05f1829dc2333ed92fbc4989` | 01 |
+| [research/agent01/klipper-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-03.md) | `a8e9ff4ad63b105b6b8673327db45f9d9dfaea68` | 01 |
+| [research/agent01/klipper-04-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-04-ci.json) | `0ce9caa664d7ad77f38a1a48910d23ca9e272abc` | 01 |
+| [research/agent01/klipper-04-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-04-evidence.json) | `981effa1f6b29c87b1c5dc72acda0acb7d09577e` | 01 |
+| [research/agent01/klipper-04-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-04-tests.json) | `1cf63f37e9422795cff61fb44e68f1377da11d4b` | 01 |
+| [research/agent01/klipper-04.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/klipper-04.md) | `d8e27eecb69789f9ffd7dab1326f24d94072a45d` | 01 |
+| [research/agent01/moonraker-contract-01-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/moonraker-contract-01-evidence.json) | `8de298cde197f3bae60059698ec567583f367584` | 01 |
+| [research/agent01/moonraker-contract-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/moonraker-contract-01.md) | `72fe68e4a0adba37d252c574b0b3058cd86b8bf2` | 01 |
+| [research/agent01/provider-metadata-01-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/provider-metadata-01-evidence.json) | `96a8d1ed59464df7ef0499660e5042314999dd14` | 01 |
+| [research/agent01/provider-metadata-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/provider-metadata-01.md) | `4be9360f87996cc0c77c8644b59eb61a1e74d1ea` | 01 |
+| [research/agent01/prusa-01-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-01-ci.json) | `5fd76306a46a3293aee36c5adb9ec03b410fa173` | 01 |
+| [research/agent01/prusa-01-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-01-evidence.json) | `f7272a831e29ebd65e30c64fbe15b3756de26801` | 01 |
+| [research/agent01/prusa-01-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-01-tests.json) | `d3245596501350764a047d2875cb4deb734f1165` | 01 |
+| [research/agent01/prusa-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-01.md) | `ed0d30d002d09a6eb7e94d49d09f9d83794d3805` | 01 |
+| [research/agent01/prusa-03-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-03-ci.json) | `6f22c6faf53c67099b0bb55fa185b851d5c9226e` | 01 |
+| [research/agent01/prusa-03-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-03-evidence.json) | `0ccd507a904a4e3c757d7ddd5976680d6868fa95` | 01 |
+| [research/agent01/prusa-03-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-03-tests.json) | `195aa17e0d7e121db029f162750d4a10ca314b0c` | 01 |
+| [research/agent01/prusa-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-03.md) | `d8ecddc9d400c4f533d2b4ae36112dc746810630` | 01 |
+| [research/agent01/prusa-04-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-04-ci.json) | `1babcceda73b30a55d7f937b93360fca2687eb89` | 01 |
+| [research/agent01/prusa-04-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-04-evidence.json) | `37e4e1868e282592704209403c29adccf73dcd8c` | 01 |
+| [research/agent01/prusa-04-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-04-tests.json) | `643f144c7268c5ff75f1fd17dfb9383cc603d9d0` | 01 |
+| [research/agent01/prusa-04.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-04.md) | `23556b9ede5e5e69ebbd481c7c4eb32c4860cc29` | 01 |
+| [research/agent01/prusa-05-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-05-ci.json) | `a0fd193d3555cbb4ecd5b22b0a1849eb8e486b45` | 01 |
+| [research/agent01/prusa-05-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-05-evidence.json) | `38c5eed930edbabf23a2575c6cf36ae76aec15ac` | 01 |
+| [research/agent01/prusa-05-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-05-tests.json) | `e740ba7c992addab91a3b434b9617f9d1f848a3c` | 01 |
+| [research/agent01/prusa-05.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-05.md) | `b69e42a473d7f4ee791c43583b8b77067d4f2f2b` | 01 |
+| [research/agent01/prusa-06-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-06-ci.json) | `41c954ca7e34f088309c44d884f8a85142266f09` | 01 |
+| [research/agent01/prusa-06-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-06-evidence.json) | `aa415fe9f68b70be53d1bfb608bd83a8696fa5ce` | 01 |
+| [research/agent01/prusa-06-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-06-tests.json) | `4de22007dab61b9faa922e59837ebf221d5bd636` | 01 |
+| [research/agent01/prusa-06.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-06.md) | `bd36589098f780e2bebf50c7a27c4dded72d3281` | 01 |
+| [research/agent01/prusa-07-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-07-evidence.json) | `caf24d0b8f5353a9af6306e7df103ae75ddedd70` | 01 |
+| [research/agent01/prusa-07.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-07.md) | `572ea2eed562bbfd07fbbf435e942a9636c4bcb8` | 01 |
+| [research/agent01/prusa-08-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-08-evidence.json) | `9db6222ff969ebbfccc109329e3a962a36c8d7c1` | 01 |
+| [research/agent01/prusa-08.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-08.md) | `8cb3d2fdb76f63b3e65fedef3841d1da2fa8d2e1` | 01 |
+| [research/agent01/prusa-09-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-09-evidence.json) | `45ab924152cfa74cc76e0804c53568322ab7a0af` | 01 |
+| [research/agent01/prusa-09.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-09.md) | `d5e046de0fc93ff4c3fe953e90bd655aa78d7af0` | 01 |
+| [research/agent01/prusa-10-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-10-evidence.json) | `c34137cbfe605978ca6a80745201a514a874ec15` | 01 |
+| [research/agent01/prusa-10.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/prusa-10.md) | `e68ff5ba0b5b42438510caa63d4ad2ead2e79d81` | 01 |
+| [research/agent01/README.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/README.md) | `5a0d14e66ad0eebc9c1152a9fcdde510544b82fc` | 01 |
+| [research/agent01/snapmaker-01-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-01-ci.json) | `27ea875a1139ad3866f6779bd0da62567f7053aa` | 01 |
+| [research/agent01/snapmaker-01-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-01-evidence.json) | `a3fbd7292dcec68ef15d7230947dabedbd149320` | 01 |
+| [research/agent01/snapmaker-01-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-01-tests.json) | `2a014181015e488501e6a8cd9d62d368cf65d3e4` | 01 |
+| [research/agent01/snapmaker-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-01.md) | `e27149e46bb64fce50ec95d24d14543b4058f5e4` | 01 |
+| [research/agent01/snapmaker-02-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-02-ci.json) | `67dde3a6334672e14dde9572c1fbe7f4c3a653c1` | 01 |
+| [research/agent01/snapmaker-02-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-02-evidence.json) | `dd3f383afd852fd5947e5627ac1464f04fd0bac7` | 01 |
+| [research/agent01/snapmaker-02-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-02-tests.json) | `81e33a0cd309a37b51fcb9df643d78ec486b88d9` | 01 |
+| [research/agent01/snapmaker-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-02.md) | `a137cfd86e2b398b774ac401b97a3ecbd741fc36` | 01 |
+| [research/agent01/snapmaker-03-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-03-ci.json) | `a9ed115d6874dbeff334b5c03fa3e83555edb0bf` | 01 |
+| [research/agent01/snapmaker-03-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-03-evidence.json) | `ec5795bc198925ef6c878c45cc8aa68a3c9bb0ae` | 01 |
+| [research/agent01/snapmaker-03-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-03-tests.json) | `e16d529f7756aca733e04b804d2a4e801890f248` | 01 |
+| [research/agent01/snapmaker-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-03.md) | `1023f8f0a72736a627fc109b90faa5d6302c3ed3` | 01 |
+| [research/agent01/snapmaker-04-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-04-ci.json) | `8c58706bcb8e72307e1ab5a2306798b30e7de830` | 01 |
+| [research/agent01/snapmaker-04-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-04-evidence.json) | `a0acde10dc504227163809272569f6cfa784cc1e` | 01 |
+| [research/agent01/snapmaker-04-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-04-tests.json) | `9ef2da8f17b08adc0ac2d2ab802168d3f9bcb3b8` | 01 |
+| [research/agent01/snapmaker-04.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-04.md) | `a94c8f3607c12ca14de56f86dea3676f9c43aee0` | 01 |
+| [research/agent01/snapmaker-05-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-05-ci.json) | `e9fd24ace099ff8476c3fbe3c2eea5a6e112fd96` | 01 |
+| [research/agent01/snapmaker-05-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-05-evidence.json) | `0f7e8c2b709d0ee88336148540fc1d485f0ca85f` | 01 |
+| [research/agent01/snapmaker-05-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-05-tests.json) | `a2ab41c8ccd479525169dd9bdd4852add0fb60cd` | 01 |
+| [research/agent01/snapmaker-05.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-05.md) | `1872e22f321bce2069b0b7c9b4290e3eff6d3ef6` | 01 |
+| [research/agent01/snapmaker-06-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-06-ci.json) | `f385d57be6ec62c7afe8069698a81fdfa8ab5079` | 01 |
+| [research/agent01/snapmaker-06-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-06-evidence.json) | `12fdf0a3ff1c60f65762b87107e40bf9f6500a4e` | 01 |
+| [research/agent01/snapmaker-06-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-06-tests.json) | `1cb66f879b11c72b87a0dfc94e49d38c5bb87df0` | 01 |
+| [research/agent01/snapmaker-06.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-06.md) | `3fb7efd5b9193ac0cf0ca776c31655bb71f19dc2` | 01 |
+| [research/agent01/snapmaker-07-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-07-ci.json) | `c50e053e60215556780119461299d02f6120cc61` | 01 |
+| [research/agent01/snapmaker-07-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-07-evidence.json) | `e153da0c4e8255554fb425844f4f1d88b6dff9d7` | 01 |
+| [research/agent01/snapmaker-07-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-07-tests.json) | `3c647a2aee0402283f8a30e1d762398619796991` | 01 |
+| [research/agent01/snapmaker-07.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-07.md) | `47e28eada88f86cf656c44036a612f8af2c2b4b8` | 01 |
+| [research/agent01/snapmaker-08-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-08-ci.json) | `1c9df70428e69c243d72de9c5fb5d9bd31e3bdbc` | 01 |
+| [research/agent01/snapmaker-08-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-08-evidence.json) | `5054b724fe7997495a1116459f5ec37a6085968a` | 01 |
+| [research/agent01/snapmaker-08-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-08-tests.json) | `c9030bab040cc945499ca42c336973921c0b0ab8` | 01 |
+| [research/agent01/snapmaker-08.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-08.md) | `47cc139a289e3bfb96a88e177e2961d37e877f90` | 01 |
+| [research/agent01/snapmaker-09-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-09-ci.json) | `e312967455ff0ef88155f63736d122098ee75c74` | 01 |
+| [research/agent01/snapmaker-09-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-09-evidence.json) | `2cf9ce401fb3da94cd44453d19f166099c29b9cf` | 01 |
+| [research/agent01/snapmaker-09-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-09-tests.json) | `2671d67b1c22a0dcaa8a20887cd59d4424706ab0` | 01 |
+| [research/agent01/snapmaker-09.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/snapmaker-09.md) | `9502c8879a768c50b68e0b2193484b3b792d3e07` | 01 |
+| [research/agent01/traceability-01-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/traceability-01-evidence.json) | `34988fe54338c590281e2457b25c2dda05f9cfa4` | 01 |
+| [research/agent01/traceability-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/agent01/traceability-01.md) | `961d444fd11ef09c36c08d3116b2c95d2374ba8f` | 01 |
+| [research/agent02/acceptance-index-01.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/acceptance-index-01.json) | `1ada49ed7b4bc8e32bdd702cfccc2634f566ef40` | 02 |
+| [research/agent02/acceptance-matrix-01.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/acceptance-matrix-01.md) | `3684083f1c89a7d4f0542427e015e1a4f745b5b9` | 02 |
+| [research/agent02/components-r024-evidence.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/components-r024-evidence.json) | `f4d49016fca444e0eff5709744e2c9b0ae6fb160` | 02 |
+| [research/agent02/components-r024.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/components-r024.md) | `fbc7bc0b0281504f6b506e89ed80bb74d94d5abf` | 02 |
+| [research/agent02/components-r026-evidence.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/components-r026-evidence.json) | `724fb140066de7356497af568b81388c88ce3a61` | 02 |
+| [research/agent02/components-r026.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/components-r026.md) | `e1c1ffec8a88313e04963d7ea6a7957f552ad4ec` | 02 |
+| [research/agent02/config-r019-model.js](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/config-r019-model.js) | `00f6789ff01d1b2f5d503b1136cbcc0fb44d90cb` | 02 |
+| [research/agent02/config-r019-results.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/config-r019-results.json) | `b5391ad71fe190262f9e9ae9afea9c9f4c2fd928` | 02 |
+| [research/agent02/config-r019.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/config-r019.md) | `4a209de3c94bd01b5f2f5596d1a067c29a734f22` | 02 |
+| [research/agent02/crypto-r025.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/crypto-r025.md) | `a1ce9a67eb9ab5502a2587b98dffcd0e44776b71` | 02 |
+| [research/agent02/dependencies-r023.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dependencies-r023.md) | `d7238ef9c3ad4b1d86a1d7a2b7e4bcd078cefaff` | 02 |
+| [research/agent02/dragon-family-02-evidence.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-02-evidence.json) | `5da5210d54c2f68700e9c0a79dd341a77ee656c1` | 02 |
+| [research/agent02/dragon-family-02.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-02.md) | `d7b395aa6730e8d3ee4fa80fd15d57561003b6d5` | 02 |
+| [research/agent02/dragon-family-03-model.js](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-03-model.js) | `ec843cdb0824dff51db5e96aec8cf2c9f4de4368` | 02 |
+| [research/agent02/dragon-family-03-results.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-03-results.json) | `c5bfa638bfddfb23db2a0740e15b97b5fb592e95` | 02 |
+| [research/agent02/dragon-family-03.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-03.md) | `48204dd84ccecb1c3e6e620113cbe7e1ff701613` | 02 |
+| [research/agent02/dragon-family-04-model.js](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-04-model.js) | `62435b5f5ffca4fc4a8a909f44ddbd84c5c90df3` | 02 |
+| [research/agent02/dragon-family-04-results.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-04-results.json) | `cf0b7fa2a3258414cdb92680d84053b36d871534` | 02 |
+| [research/agent02/dragon-family-04.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-04.md) | `471e55b2fa60fdff670a54b8e839b6d39360b0f8` | 02 |
+| [research/agent02/dragon-family-05.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragon-family-05.md) | `6a907c481934b5b9e1f37fa9dcec8307a0f0afbc` | 02 |
+| [research/agent02/dragonbreath-01.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-01.md) | `e6da60476a17737641de7c8a317f97f47809b079` | 02 |
+| [research/agent02/dragonbreath-02.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-02.md) | `5ab549cde3596982b2766c5899ee941792ca156e` | 02 |
+| [research/agent02/dragonbreath-03-model.js](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-03-model.js) | `205475d5cadf1d4049c37f32b37b5f9886833a1d` | 02 |
+| [research/agent02/dragonbreath-03-results.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-03-results.json) | `a5327f0758027901d4a84365487a2b63e70d1737` | 02 |
+| [research/agent02/dragonbreath-03.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragonbreath-03.md) | `7bbbd73a7965fd926291193e874a481972d6fc29` | 02 |
+| [research/agent02/dragoncore-01-model.js](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01-model.js) | `203a584fb0f00a593f9b7339fe33e754ca5aa55b` | 02 |
+| [research/agent02/dragoncore-01-results.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01-results.json) | `a411cd05138af08e42ebcec7d69828df1f9c660c` | 02 |
+| [research/agent02/dragoncore-01.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/dragoncore-01.md) | `685a9b056f6ffa192525ed030f5311e03bb1bf38` | 02 |
+| [research/agent02/fragment-r017-model.js](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/fragment-r017-model.js) | `6b5279f0e4be0ed1988228ef7690455ae91ddb12` | 02 |
+| [research/agent02/fragment-r017-results.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/fragment-r017-results.json) | `6a06093b09c7a77aebd15820dbce6c5d4d9f0b3b` | 02 |
+| [research/agent02/fragment-r017.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/fragment-r017.md) | `b3d4b7e21bf0698dd4185889ab92f3aca214a6de` | 02 |
+| [research/agent02/HANDOFF.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/HANDOFF.md) | `ae59728af30bf03fb2b7d7867ec6f87af272e8fb` | 02 |
+| [research/agent02/libc-r020.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/libc-r020.md) | `d87f642f89ab57f4132c1d9d04c1e7e8c5670fe1` | 02 |
+| [research/agent02/libc-r022-evidence.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/libc-r022-evidence.json) | `3390b0cda227a1dce8f16190f2423fa5d6797e22` | 02 |
+| [research/agent02/libc-r022.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/libc-r022.md) | `e285faf6c55f0a8da5d75513eb535efde8a26441` | 02 |
+| [research/agent02/observation-r016-model.js](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/observation-r016-model.js) | `54cea6260ab67d585ac67eb593077b43fa70b658` | 02 |
+| [research/agent02/observation-r016-results.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/observation-r016-results.json) | `9435bb72096920c5596e8a731bd5351b64f471b7` | 02 |
+| [research/agent02/observation-r016.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/observation-r016.md) | `b3cd0c64cec01c2c59023d4f492c7d7d30d1a312` | 02 |
+| [research/agent02/ownership-r021-model.js](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/ownership-r021-model.js) | `01af3ccf810df1162ed1f4967e71400496d0f210` | 02 |
+| [research/agent02/ownership-r021-results.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/ownership-r021-results.json) | `5d1ed365a27ac1fbcd4841b964f12a141f17a15d` | 02 |
+| [research/agent02/ownership-r021.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/ownership-r021.md) | `f6c42eef52b59f3a4677db7daa274798235b478c` | 02 |
+| [research/agent02/pin-audit-01.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-01.md) | `f20872c849710e4e735c4178a6ce8303636dea21` | 02 |
+| [research/agent02/pin-audit-02-model.js](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-02-model.js) | `8615e5c6d6d9cf4b59f308d0b416281ece4c81e0` | 02 |
+| [research/agent02/pin-audit-02-results.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-02-results.json) | `ad6ac2941512c414fcc24f1f3d98e31a5f8926f3` | 02 |
+| [research/agent02/pin-audit-02.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-02.md) | `11fc992bf0798b65445a789324f2aee06cbabc7d` | 02 |
+| [research/agent02/pin-audit-model.js](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-model.js) | `eea0812723af6a0def8eed3669e617033296d85c` | 02 |
+| [research/agent02/pin-audit-results.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/pin-audit-results.json) | `05a13c95102e1b1774618e205dc731211e280790` | 02 |
+| [research/agent02/resource-r015-evidence.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/resource-r015-evidence.json) | `8512569b4d3792010c5b60c2c65d5aeb24aa0f5e` | 02 |
+| [research/agent02/resource-r015.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/resource-r015.md) | `658ad87a183ce98cdb619f82f3aec82f2d9348da` | 02 |
+| [research/agent02/resource-r018-evidence.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/resource-r018-evidence.json) | `27c33bd42702609e0b7c34fa70b032b2bc30eff3` | 02 |
+| [research/agent02/resource-r018-model.js](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/resource-r018-model.js) | `66c77a26bc35b1a801f9e2a6f5ec216e4fadd966` | 02 |
+| [research/agent02/resource-r018.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/resource-r018.md) | `cd58cb6ff8e383e2688c59ec4fb5e46f3e5e4a3e` | 02 |
+| [research/agent02/sdk-r006-ci.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r006-ci.json) | `43d8cec15210984493e7ecc52b76747902709a17` | 02 |
+| [research/agent02/sdk-r006-contract.cpp](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r006-contract.cpp) | `a18171d1eb4841dda86547a54344134edc590506` | 02 |
+| [research/agent02/sdk-r006.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r006.md) | `02a72f0dc565ae70335c017aab70a0662bafb399` | 02 |
+| [research/agent02/sdk-r012-evidence.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r012-evidence.json) | `65fb00650769e82bab508c88995d5247613b8749` | 02 |
+| [research/agent02/sdk-r012-lifecycle-model.js](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r012-lifecycle-model.js) | `1dc9f425295d5b60287e67251ba6a7785f4ab7df` | 02 |
+| [research/agent02/sdk-r012.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r012.md) | `99e05e1baf902d9acbbf37eea9caa55a1c1d1bf2` | 02 |
+| [research/agent02/sdk-r013-evidence-model.js](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r013-evidence-model.js) | `0f033e7b348868e176464577ed01da74487d9e79` | 02 |
+| [research/agent02/sdk-r013-results.json](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r013-results.json) | `f5818fcd51526bb6d5e6d2601fb9fe475122f01c` | 02 |
+| [research/agent02/sdk-r013.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent02/sdk-r013.md) | `e0edb82017f163b31fd64a838cdf1897e1775008` | 02 |
+| [research/agent99/R001-intake.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent99/R001-intake.md) | `fd8f5a5096e8e9e3a14f4e7524798b90f1e86f79` | 99 |
+| [research/agent99/R002-pinned-evidence.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent99/R002-pinned-evidence.md) | `fcdf71f217e0d71ffbd15f65727f933b78e8f8f7` | 99 |
+| [research/agent99/R003-thermal-authority.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent99/R003-thermal-authority.md) | `5c771aaf10c270280d6e4ea814ec886226623e7a` | 99 |
+| [research/agent99/R004-measurement-resources.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent99/R004-measurement-resources.md) | `d475a645ba9fc9b833c00fd43b2c8c06e79b70b7` | 99 |
+| [research/agent99/R005-network-lifetime.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent99/R005-network-lifetime.md) | `aa0f0190c3309b96ee3da7d10cef85f69f1033e2` | 99 |
+| [research/agent99/R006-persistence-ota.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent99/R006-persistence-ota.md) | `630235a089aa4e217c0d80f36ec1c20c1dda5ad2` | 99 |
+| [research/agent99/R007-consolidation-diagnostics.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent99/R007-consolidation-diagnostics.md) | `1b5cd902200db5862d36aa234d289167fe410b9b` | 99 |
+| [research/agent99/R008-admission-performance.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent99/R008-admission-performance.md) | `9352bd208a4ffaa4933ff9226af8c31ef53fe6bd` | 99 |
+| [research/agent99/R009-provenance-measurement.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent99/R009-provenance-measurement.md) | `983c6dae7c32543398fbb22fa6ccaada43564539` | 99 |
+| [research/agent99/R010-link-evidence.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent99/R010-link-evidence.md) | `01d91b7f4d007ca1d39b8c701714d3a9e1020a8e` | 99 |
+| [research/agent99/R011-libc-provider-evidence.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent99/R011-libc-provider-evidence.md) | `3aa9c464b893e4202fcaf742c0f3c6dfbf49a0db` | 99 |
+| [research/agent99/R012-linker-script-isolation.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent99/R012-linker-script-isolation.md) | `14586592d2193f0b2d80abb094ef441234e06de7` | 99 |
+| [research/agent99/R013-riscv-symbol-evidence.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent99/R013-riscv-symbol-evidence.md) | `b3c92cb536809256d80ad84e22d1e8cb2cb26b98` | 99 |
+| [research/agent99/R014-research-closure.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent99/R014-research-closure.md) | `8ff588b9b5730bebd93b9d4e10afbf76f29a6033` | 99 |
+| [research/agent99/R015-closure-delta.md](https://github.com/decopa-eng/THERMION/blob/dd491d87842664669df505ace09aa6522bf5255f/research/agent99/R015-closure-delta.md) | `24004ccd753c5dc1e89caf822085fbf9634d83c6` | 99 |
+| [research/auxiliary-final-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/auxiliary-final-evidence.json) | `85cf8ad5e3e5b6bb21f3a8a93523e4a9196a7e84` | 01 |
+| [research/auxiliary-final-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/auxiliary-final-tests.json) | `0ac3fd8d5366c909ec2637ade92d1c75e733d368` | 01 |
+| [research/auxiliary-final.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/auxiliary-final.md) | `cf630cedc316d06d84b5ae0c265b7ea1a015ffef` | 01 |
+| [research/bambulab-01-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-01-evidence.json) | `8d3d0338827a8d2697dc4635a125666528ea3753` | 01 |
+| [research/bambulab-01-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-01-tests.json) | `4700818a4d4e94ae5b83e8ceabc9eecc34b41b48` | 01 |
+| [research/bambulab-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-01.md) | `3f72ed85c58c10f6ea3a9e8c2abe338ada6705de` | 01 |
+| [research/bambulab-02-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-02-ci.json) | `0c82cc814e5e678a0463d332987202841cd81801` | 01 |
+| [research/bambulab-02-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-02-evidence.json) | `6d4e7554473e4451ee0a3d5714b33aae48365d18` | 01 |
+| [research/bambulab-02-field-reports.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-02-field-reports.json) | `6969d85b54f5b26c8ba44d9df1158f8dfdfd670b` | 01 |
+| [research/bambulab-02-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-02-tests.json) | `5210bee1a749cebc2cdd607e0111a80367bc4c6f` | 01 |
+| [research/bambulab-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-02.md) | `c44c422cfe70e8d59c0f02b2815449573b082238` | 01 |
+| [research/bambulab-03-ci.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-03-ci.json) | `80f5bfcf16b479feff199d43c3d57801d616f170` | 01 |
+| [research/bambulab-03-evidence.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-03-evidence.json) | `f504c410a08f0aeaca057063edfa7da672ad2ca5` | 01 |
+| [research/bambulab-03-tests.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-03-tests.json) | `62e307906a71951bfc25e8a6f7da04281d762ef5` | 01 |
+| [research/bambulab-03.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bambulab-03.md) | `50d6e9296098b40db53ed025e5ba66851aefa48a` | 01 |
+| [research/bigtreetech-catalog.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/bigtreetech-catalog.json) | `ecc56df974c9370fa9593b4b786a85f43687d4fd` | 01 |
+| [research/expansion-01-c3-comparison.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/expansion-01-c3-comparison.json) | `13ce1e3e13032a71a40972452ca2bb99ccb53c3b` | 01 |
+| [research/expansion-01-images.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/expansion-01-images.json) | `a0bf26e481071f3b0c066ed13ed2b6b978ca12c0` | 01 |
+| [research/expansion-01-screening.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/expansion-01-screening.json) | `f0227e5d0bb011c51cda094c9c5159ef2ec3a693` | 01 |
+| [research/expansion-01.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/expansion-01.md) | `8192cbfc172503e53c0378d7946dab7ea999068d` | 01 |
+| [research/expansion-02-code-overlap.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/expansion-02-code-overlap.json) | `d1f7f3f82b3523082f7b03c0cefc6b927bf32cbf` | 01 |
+| [research/expansion-02-issues.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/expansion-02-issues.json) | `3ebb58275d6e8454342e1b276ed7cad690793459` | 01 |
+| [research/expansion-02-recovery.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/expansion-02-recovery.json) | `b310d3c7c007b2cfa34de10be616b4ed6717766a` | 01 |
+| [research/expansion-02.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/expansion-02.md) | `36052fc26423e0f1fbe79dbc7fd45c8dbc5f5526` | 01 |
+| [research/fixtures/moonraker-response-lengths.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/fixtures/moonraker-response-lengths.json) | `c41ae221da228fbdd703ccaddbd61ca4dd191787` | 01 |
+| [research/protocol-observations.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/protocol-observations.md) | `9bfd5a28adeaf5cbfd31362decfafb010cdc4689` | 01 |
+| [research/related-integrity/manifest.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/related-integrity/manifest.json) | `49bdfa998ae33060db1c902b6a97fe65afef6202` | 01 |
+| [research/related-integrity/README.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/related-integrity/README.md) | `a6d52ea8cba43b93248df5478cda3f963fcfe686` | 01 |
+| [research/related-products.json](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/related-products.json) | `afe9a160240a96a4f931f357faa3a818e5c3e662` | 01 |
+| [research/related-products.md](https://github.com/decopa-eng/THERMION/blob/84f76e57816c180acc6a550666f0fc413a89d5f7/research/related-products.md) | `8720f17b5bf827d35ef4523c8e6ecf0f9c1da010` | 01 |
+
+## H. Editorial integrity and completion
+
+- 3/3 canonical master sources retrieved at the same pinned snapshot; exact source blob identities verified.
+- 25/25 AC domains with one primary synthesis each; 151/151 Agent 02 historical identifiers present once in their primary domain source-link list.
+- 31/31 Agent 01 provider-specific groups reproduced, all 10 shared principle IDs cross-mapped, all six open-item IDs preserved.
+- 12/12 Agent 99 packages, 58/58 quarantined cluster links and 121/121 historical identifiers in the quarantined index; no substantive private-derived material admitted.
+- 120/120 Agent 01, 61/61 Agent 02, 15/15 Agent 99 archived path/blob entries represented; 196 distinct path/blob pairs. Counts refer to the respective source inventories, not new independent verification of all archived payloads.
+- No source files deleted or replaced; no new test execution, code implementation, device operation, physical safety closure, policy amendment or claim of actual product compatibility.
+- This is the unified reading and evidence-navigation point for Agents 01, 02 and 99; the individual canonical files and historical reports remain the authoritative detailed source records. Agent 00 scope is not merged.
+
