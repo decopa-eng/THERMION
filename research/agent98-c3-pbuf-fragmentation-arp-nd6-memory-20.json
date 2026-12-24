@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/lwip/Kconfig",
+      "blob_sha": "9500ed266b2e1026a59e9dae1f4e6cacd3ab3809"
+    },
+    {
+      "path": "components/lwip/port/include/lwipopts.h",
+      "blob_sha": "85e7b6037c241da57b7beb98d861919bface0df4"
+    },
+    {
+      "path": "components/lwip/CMakeLists.txt",
+      "blob_sha": "160e89a020f6d403133ebacc16962136b43508a8"
+    }
+  ],
+  "defaults": {
+    "mem_libc_malloc": true,
+    "memp_mem_malloc": true,
+    "mem_alignment": 4,
+    "ip4_fragmentation": true,
+    "ip6_fragmentation": "true if IPv6 enabled",
+    "ip4_reassembly": false,
+    "ip6_reassembly": false,
+    "ip_reass_max_pbufs": 10,
+    "ip_reass_max_age": 3,
+    "arp_queueing": true,
+    "ipv6_nd6_queue": 3,
+    "ipv6_neighbor_cache_entries": 5,
+    "loopback_max_pbufs": 8,
+    "max_sockets": 10
+  },
+  "contracts": {
+    "reassembly_cap": "Only applies when reassembly enabled; not a static pbuf allocation",
+    "pbuf_pool_requirement": "PBUF_POOL_SIZE must be greater than IP_REASS_MAX_PBUFS per port source comment; effective PBUF_POOL_SIZE unresolved",
+    "arp_queueing": "Multiple outgoing packets can be queued per unresolved IP; exact inherited queue length unresolved",
+    "nd6_queue": "Separate IPv6 neighbor resolution queue; mapped to MEMP_NUM_ND6_QUEUE",
+    "allocator": "MEMP objects use mem_malloc/mem_free; C library malloc/free/realloc enabled"
+  },
+  "unresolved": [
+    "Effective PBUF_POOL_SIZE and PBUF_POOL_BUFSIZE from vendored LwIP headers/build",
+    "Exact ARP queue length in selected LwIP source version",
+    "Whether IPv6 is enabled in THERMION sdkconfig",
+    "Actual reassembly/fragmentation settings and use of raw/UDP oversized datagrams",
+    "No runtime pbuf/ARP/ND6 high-water traces"
+  ]
+}
