@@ -47,6 +47,14 @@ def main():
         h=read(site,2)
         assert h&3==1 and h>>13==2
         return sx((h>>2&31)|((h>>12&1)<<5),6)
+    def upper(site):
+        h=read(site,2)
+        if h&3!=3:
+            assert h&3==1 and h>>13==3 and (h>>7&31)!=2
+            return sx((h>>2&31)|((h>>12&1)<<5),6)<<12
+        w=read(site)
+        assert w&127==0x37
+        return w&0xfffff000
     def store(site,off,kind):
         w=read(site)
         return w&127==0x23 and (w>>12&7)==kind and sx((w>>25<<5)|(w>>7&31),12)==off
@@ -62,8 +70,8 @@ def main():
       "millisecond_timebase":edge(b["time_call"])==b["time_target"] and edge(b["division_call"])==b["division_target"] and imm(b["divisor_literal"])==b["divisor"] and edge(b["sample_call"])==b["entry"],
       "sample_window":cli(b["window_literal"])==b["window_ms"] and edge(b["gpio_read"])==b["gpio_target"] and store(b["accumulator_clear"],8,2) and store(b["majority_result_store"],12,0),
       "event_fields":store(v["pending_store"],v["pending_offset"],1) and store(v["publish_store"],v["published_offset"],1) and load(v["read"],v["published_offset"],5) and store(v["clear"],v["published_offset"],1),
-      "pending_literals":all(imm(x["site"])==x["value"] for x in v["events"][:3]) and (read("0x42014ef8")&0xfffff000)+imm(v["events"][3]["site"])==v["events"][3]["value"],
-      "repeat_release_literals":(read("0x42014ee6")&0xfffff000)+imm("0x42014ee8")==v["hold_ms"] and [imm(a) for a in v["release_compare_literals"]]==v["release_candidate_ms"] and imm("0x42014f30")+imm("0x42014f34")==v["repeat_min_ms"],
+      "pending_literals":all(imm(x["site"])==x["value"] for x in v["events"][:3]) and upper("0x42014ef8")+imm(v["events"][3]["site"])==v["events"][3]["value"],
+      "repeat_release_literals":upper("0x42014ee6")+imm("0x42014ee8")==v["hold_ms"] and [imm(a) for a in v["release_compare_literals"]]==v["release_candidate_ms"] and imm("0x42014f30")+imm("0x42014f34")==v["repeat_min_ms"],
       "generation_and_busy":edge(d["generation_read"])==d["generation_target"]==prev["busy"]["getter"] and edge(d["busy_predicate"])==d["busy_target"]==prev["busy"]["predicate"],
       "suppression_and_admission":all(edge(a)==b["gpio_target"] for a in d["raw_pin_reads"]) and edge(d["release_tick_read"])==edge(d["elapsed_tick_read"])==d["tick_target"] and imm(d["threshold_literal"])==d["threshold_ticks"] and edge(d["admit_call"])==prev["admission"]["other_entry"] and edge(d["release_call"])==prev["admission"]["release_entry"],
     }
