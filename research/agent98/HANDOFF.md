@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  
-**Status:** R008 COMPLETE (RV32IMC PARTIAL LINK + STATIC DEPENDENCY GRAPH) / OFFICIAL TARGET LINK AND PRODUCT ACCEPTANCE OPEN
+**Status:** R009 COMPLETE (AUTOMATED INSTRUCTION PATTERN EVIDENCE) / OFFICIAL TARGET RERUN AND PRODUCT ACCEPTANCE OPEN
 
 ## 1. Mandate
 
@@ -88,3 +88,9 @@ When a conversation is replaced, read this record and subsequent Agent 98 resear
 - [English report](R008-relocation-graph.md), [root fixtures](R008-roots.cpp), [provider fixtures](R008-providers.cpp), [original scanner](R008-scan.py), [machine-readable evidence](R008-evidence.json). Four actual local Clang 17 RV32IMC input compilations and two LLD relocatable links. ELF32 ET_REL only; no executable or bootable image. Default versus disabled relaxation: 15 versus 8 relocation records, seven versus zero RELAX markers, identical six section-dependency edges. Two object hashes and four input hashes preserved.
 - Twelve fixture classifications across two profiles: six distinct root fixtures, three external witnesses, two unknown and one no-external-edge-observed per profile. A register-indirect call has no outgoing symbolic edge; indirect-call labels were manually derived from actual disassembly, not automatically detected by the scanner. Data pointer traversal reveals an external provider. No external edge observed does not imply safety. Invented section labels are not real physical addresses.
 - Five candidate target-closure objectives. Generic compiler only, no official SDK final link, arbitrary-input parser qualification, general control-flow closure or physical runtime evidence. No new OEM decompilation, code transfer, standards survey or device operation. A98-001 excluded; all clean-room and physical gates preserved. Next: prioritize official toolchain verification or genuinely distinct evidence gaps rather than repeating the six fixture classifications.
+
+## 13. R009 — Instruction-aware indirect-transfer screening
+
+- [English report](R009-indirect-transfer.md), [original assembly fixtures](R009-branches.S), [original decoder](R009-scan.py), [machine-readable evidence](R009-evidence.json). Two actual local RV32IMC ET_REL objects, 15 distinct fixtures and 30 correct classifications across relaxation profiles; three boundary decoder cases rejected. Local source Git blob identities match remote exactly. No fixture execution or application link.
+- Per profile: six unresolved register-indirect witnesses, two return patterns, two unresolved symbolic pairs, one direct jump pattern and four no-selected-transfer cases. Automatic encoding screen replaces fixture-specific manual labels for these controlled cases only. First comparison failed because a local jump's raw word differed with relaxation; corrected to compare selected semantic evidence, retaining raw encodings. No general ELF/ISA/CFG qualification or cache-off safety proof.
+- Existing Agent 02 official GCC15.2.0 run 51475767351/job 159075905051 verified from live metadata and logs; not a new Agent 98 execution. Official compiler absent locally; public archive HEAD attempt failed DNS. No network workaround or new CI run. No OEM decompilation, device operation, code transfer, standards survey or P0 closure. A98-001 remains excluded. Next: exact official target evidence only when available, or genuinely new cross-domain gaps; avoid repetitive fixture expansion without an independent objective.
