@@ -43,3 +43,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 
 - [Ajan 01 handoff](agent01/HANDOFF.md), [Bambu Lab stage 04 — bounded projection host experiment](agent01/README.md). Research only; CI results separate.
 - [Stage 17 — button events and mode outputs](button-mode-cross-version.md), [structured evidence](button-mode-evidence.json), [Ajan 00 continuity](../AGENT-00-HANDOVER.md).
+- [AJAN 01 — Klipper3D upstream stage 01](agent01/klipper-01.md), [evidence](agent01/klipper-01-evidence.json), [tests](agent01/klipper-01-tests.json).

@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "Public source review; no primary Panda Breath reanalysis, copied GPL implementation, printer connection or physical safety validation.",
+  "catalog": [
+    {
+      "repo": "Klipper3d/klipper",
+      "ref": "f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19",
+      "tree": "f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19",
+      "blobs": 2333,
+      "truncated": false
+    },
+    {
+      "repo": "Klipper3d/klipper-translations",
+      "ref": "1821d326e565db56ee008a2d801253399d061b8e",
+      "tree": "1821d326e565db56ee008a2d801253399d061b8e",
+      "blobs": 5654,
+      "truncated": false,
+      "disposition": "README confirms translation work; do not repeat source review"
+    }
+  ],
+  "fork_compare": {
+    "base": "f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19",
+    "fork": "bigtreetech/klipper:master",
+    "merge_base": "bfda326c2403bf96ff909140dcaf26509476fb3c",
+    "ahead": 0,
+    "behind": 797
+  },
+  "sources": [
+    {
+      "path": "klippy/extras/verify_heater.py",
+      "blob": "6726e479f8b501eb0340293a77057b869afaa0f8",
+      "lines": "47-89",
+      "observation": "Identical blob to prior BIGTREETECH review. Separate rise and maintenance checks; shutdown path; sampled error accumulation. No thresholds adopted."
+    },
+    {
+      "path": "klippy/extras/heaters.py",
+      "blob": "f8ed904ccb63675b54027d39c3ad0599da328f8b",
+      "lines": "10-71,72-154,185-235",
+      "observation": "On/off and PID, bounded integrator and output, conditional integrator update, derivative on measurement, MCU output duration limit, host main-thread deadline, stale get_temp fallback to zero; get_status exposes cached smoothed value without equivalent age check."
+    },
+    {
+      "path": "klippy/extras/temperature_combined.py",
+      "blob": "51468bc9b867a40119915e639db6c34e9d956a41",
+      "lines": "12-40,79-98,134-173",
+      "observation": "Min/max/mean and deviation supervision; truthiness test skips exactly zero aggregate, status returns cached value; update callback uses current time. Static candidate; no whole-system fault reproduced."
+    },
+    {
+      "path": "klippy/extras/thermistor.py",
+      "blob": "db26b50c8466859b2b188cf8a078b00851eb6e4c",
+      "lines": "13-70",
+      "observation": "Three-point Steinhart-Hart and beta alternative, ratio conversion; physical calibration independent."
+    },
+    {
+      "path": "klippy/extras/adc_scaled.py",
+      "blob": "82c4aedf3cda9a1b2093961fde21c10f84bca01a",
+      "lines": "12-35,36-79",
+      "observation": "Reference states initialized to zero, division by reference difference has no local zero-span guard; startup callback ordering and global behavior not established."
+    },
+    {
+      "path": "klippy/extras/fan.py",
+      "blob": "2bcc512d7f6944d7ca7cefaae8321080e6d17544",
+      "lines": "9-102",
+      "observation": "Configurable default output, optional tachometer; missing RPM represented as None, not zero."
+    },
+    {
+      "path": "klippy/extras/temperature_fan.py",
+      "blob": "a9aa4d0bab52ec94c52e5042e1c858e83179ab35",
+      "lines": "17-75,118-158",
+      "observation": "Temperature-triggered fan and PID alternative; configured shutdown speed separate from normal demand."
+    },
+    {
+      "path": "src/adccmds.c",
+      "blob": "97af9268162278c7e32336dcc19e5e819023c6e4",
+      "lines": "28-65",
+      "observation": "MCU ADC sample aggregation and consecutive range-error shutdown, independent from host regulation."
+    },
+    {
+      "path": "src/pwmcmds.c",
+      "blob": "d214a95a71a2f4dfadf0ecb580da4587a1b5b7f6",
+      "lines": "17-118",
+      "observation": "Scheduled PWM expiry and default output on shutdown; no transfer of hardware timing or pins."
+    },
+    {
+      "path": "src/gpiocmds.c",
+      "blob": "42c9f37125662bd6d2ced7282b567ebccfdc0a6f",
+      "lines": "16-208",
+      "observation": "Digital output scheduling duration and shutdown defaults."
+    },
+    {
+      "path": "klippy/extras/print_stats.py",
+      "blob": "2eb7a01ea613535760c6ed28eee59b156cc89d5d",
+      "lines": "36-100",
+      "observation": "Six virtual SD print states; not equivalent to idle_timeout."
+    },
+    {
+      "path": "klippy/extras/idle_timeout.py",
+      "blob": "cc31a97c9e78ae87b897c9ca250a957c1c1dc8f0",
+      "lines": "25-94",
+      "observation": "Idle/Ready/Printing separate activity state."
+    },
+    {
+      "path": "klippy/extras/temperature_sensor.py",
+      "blob": "19733731e526e464da5979db54376533151420a6",
+      "lines": "15-38",
+      "observation": "Measured extrema and last reading."
+    },
+    {
+      "path": "docs/API_Server.md",
+      "blob": "99a09fab651500cdb605ae526b82c1ba8676cd83",
+      "lines": "7-128,176-237",
+      "observation": "Native Unix socket protocol JSON terminated by ETX 0x03, response correlation by ID, asynchronous subscriptions, out-of-order responses possible; eventtime query timestamp, not sensor sample age. Moonraker separate gateway."
+    },
+    {
+      "path": "docs/Status_Reference.md",
+      "blob": "85f65e9a3a3e174586f5a6877bd56174768ca489",
+      "lines": "258-305,412-434",
+      "observation": "Heater temperature/target/power; dynamic object names; print_stats conditional on virtual_sdcard; idle_timeout separate."
+    },
+    {
+      "path": "test/klippy/temperature.test",
+      "blob": "31acde325dcbb4d0f113bbf51336a74fbf55b2cd",
+      "lines": "1-18",
+      "observation": "Existing temperature configuration test, not executed."
+    },
+    {
+      "path": "test/klippy/temperature.cfg",
+      "blob": "de55698b603ad0178acffc1c9a16baf4f50fd4f6",
+      "lines": "1-158",
+      "observation": "Multiple sensor configurations; not adopted or executed."
+    }
+  ],
+  "translation_readme_blob": "59a25bd6236035303fd33f1d37f368fe2e0a8c2f"
+}

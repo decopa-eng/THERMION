@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "scope": "Independent synthetic ASCII framing, response correlation, session and observation-age model and mathematical sanity checks; not production parser, real Klipper/Moonraker connection, thermal control or physical validation.",
+  "total": 48,
+  "passed": 48,
+  "cases": [
+    {
+      "name": "etx_chunks_1",
+      "pass": true
+    },
+    {
+      "name": "etx_chunks_2",
+      "pass": true
+    },
+    {
+      "name": "etx_chunks_3",
+      "pass": true
+    },
+    {
+      "name": "etx_chunks_7",
+      "pass": true
+    },
+    {
+      "name": "etx_chunks_31",
+      "pass": true
+    },
+    {
+      "name": "etx_chunks_127",
+      "pass": true
+    },
+    {
+      "name": "etx_chunks_512",
+      "pass": true
+    },
+    {
+      "name": "incomplete_not_published",
+      "pass": true
+    },
+    {
+      "name": "terminator_completes",
+      "pass": true
+    },
+    {
+      "name": "escaped_etx_not_delimiter",
+      "pass": true
+    },
+    {
+      "name": "oversize",
+      "pass": true
+    },
+    {
+      "name": "overflow_latched",
+      "pass": true
+    },
+    {
+      "name": "malformed",
+      "pass": true
+    },
+    {
+      "name": "non_object",
+      "pass": true
+    },
+    {
+      "name": "delta_before_baseline",
+      "pass": true
+    },
+    {
+      "name": "out_of_order_response_ids",
+      "pass": true
+    },
+    {
+      "name": "duplicate_response",
+      "pass": true
+    },
+    {
+      "name": "unsolicited_response",
+      "pass": true
+    },
+    {
+      "name": "zero_valid",
+      "pass": true
+    },
+    {
+      "name": "query_time_not_sample_time",
+      "pass": true
+    },
+    {
+      "name": "delta_no_refresh",
+      "pass": true
+    },
+    {
+      "name": "per_field_expiry",
+      "pass": true
+    },
+    {
+      "name": "remote_time_regression",
+      "pass": true
+    },
+    {
+      "name": "invalid_type",
+      "pass": true
+    },
+    {
+      "name": "full_replaces",
+      "pass": true
+    },
+    {
+      "name": "disconnect",
+      "pass": true
+    },
+    {
+      "name": "prior_epoch",
+      "pass": true
+    },
+    {
+      "name": "remote_restart_new_epoch",
+      "pass": true
+    },
+    {
+      "name": "zero_aggregate_truthiness_candidate",
+      "pass": true
+    },
+    {
+      "name": "zero_reference_span_undefined",
+      "pass": true
+    },
+    {
+      "name": "ratio_0.5_0_1",
+      "pass": true
+    },
+    {
+      "name": "ratio_0_0_1",
+      "pass": true
+    },
+    {
+      "name": "ratio_1_0_1",
+      "pass": true
+    },
+    {
+      "name": "ratio_0_0_0",
+      "pass": true
+    },
+    {
+      "name": "ratio_0.5_1_0",
+      "pass": true
+    },
+    {
+      "name": "ratio_2_0_1",
+      "pass": true
+    },
+    {
+      "name": "ratio_NaN_0_1",
+      "pass": true
+    },
+    {
+      "name": "print_state_standby",
+      "pass": true
+    },
+    {
+      "name": "print_state_printing",
+      "pass": true
+    },
+    {
+      "name": "print_state_paused",
+      "pass": true
+    },
+    {
+      "name": "print_state_complete",
+      "pass": true
+    },
+    {
+      "name": "print_state_error",
+      "pass": true
+    },
+    {
+      "name": "print_state_cancelled",
+      "pass": true
+    },
+    {
+      "name": "separate_state_Idle",
+      "pass": true
+    },
+    {
+      "name": "separate_state_Ready",
+      "pass": true
+    },
+    {
+      "name": "separate_state_Printing",
+      "pass": true
+    },
+    {
+      "name": "separate_state_null",
+      "pass": true
+    },
+    {
+      "name": "separate_state_future",
+      "pass": true
+    }
+  ]
+}

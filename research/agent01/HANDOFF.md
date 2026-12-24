@@ -7,3 +7,5 @@ Handoff pointers: research/auxiliary-final.md, research/bambulab-01.md through 0
 Current experiment: bounded ASCII projection prototype, host-only. Real authorized X1 Carbon traces and ESP32-C3 target measurements remain open. Read subsequent CI evidence before claiming pass.
 
 Verified stage 04: [CI evidence](ci-04.json), [run 51467644201](https://github.com/decopa-eng/THERMION/actions/runs/51467644201). 288 unique host tests passed in both builds. Next: real authorized telemetry and target resource measurements; ASCII subset prototype is not a production parser. No new physical tests.
+
+Klipper3D research 01: [report](klipper-01.md), [evidence](klipper-01-evidence.json), [synthetic tests](klipper-01-tests.json). Upstream 797 commits ahead of BIGTREETECH fork. Next: MCU scheduling and protocol subscriptions; no physical verification. Hosted CI status must be checked separately.
