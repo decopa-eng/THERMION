@@ -126,8 +126,11 @@
   },
   "recovery_script": {
     "file": "recover-panda-v1.0.ps1",
-    "sha256": "e1b015a009ad93f6bb43e37b691eb40dcf2b3e0bfa08d95587ae8f0f63b6aad7",
-    "execution_status": "not run on physical board",
-    "package_sha256": "602e8432dfd0c94940a3e32cc4553814078aef025c97bcb447764e5925945224"
-  }
+    "sha256": "dc4746f0447806b1b50cb927efc890ee798f77aafdbd5601511512ab77593380",
+    "execution_status": "PowerShell 5.1 stderr handling patched; static package checks passed; awaiting user re-run; no device writes performed",
+    "package_sha256": "602e8432dfd0c94940a3e32cc4553814078aef025c97bcb447764e5925945224",
+    "powershell_fix": "Temporarily set ErrorActionPreference=Continue around native process invocation, capture merged stdout/stderr, restore preference, and trust LASTEXITCODE."
+  },
+  "package_revision": "1.0.1",
+  "package_sha256": "da247b0a40d0787ea20150467a5bc37e3e8959a4989eb3118839388268bf0776"
 }
