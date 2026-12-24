@@ -28,25 +28,25 @@
         "index": 1,
         "load": "0x3fc8da00",
         "length": 11204,
-        "file_offset": "0x36820"
+        "file_offset": "0x365d0"
       },
       {
         "index": 2,
         "load": "0x40380000",
         "length": 28284,
-        "file_offset": "0x3931c"
+        "file_offset": "0x3919c"
       },
       {
         "index": 3,
         "load": "0x42000020",
         "length": 886748,
-        "file_offset": "0x3ff20"
+        "file_offset": "0x40020"
       },
       {
         "index": 4,
         "load": "0x40386e7c",
         "length": 27472,
-        "file_offset": "0x11a8a4"
+        "file_offset": "0x118804"
       },
       {
         "index": 5,
