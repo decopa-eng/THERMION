@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "scope": "Synthetic active toolhead, metadata revision boundary, observation identity and result checks only; no protocol implementation or physical control.",
+  "total": 34,
+  "passed": 34,
+  "cases": [
+    {
+      "name": "active_0",
+      "pass": true
+    },
+    {
+      "name": "active_1",
+      "pass": true
+    },
+    {
+      "name": "active_2",
+      "pass": true
+    },
+    {
+      "name": "active_3",
+      "pass": true
+    },
+    {
+      "name": "active_4",
+      "pass": true
+    },
+    {
+      "name": "active_5",
+      "pass": true
+    },
+    {
+      "name": "active_6",
+      "pass": true
+    },
+    {
+      "name": "active_7",
+      "pass": true
+    },
+    {
+      "name": "active_8",
+      "pass": true
+    },
+    {
+      "name": "rev_128",
+      "pass": true
+    },
+    {
+      "name": "rev_129",
+      "pass": true
+    },
+    {
+      "name": "rev_137",
+      "pass": true
+    },
+    {
+      "name": "rev_138",
+      "pass": true
+    },
+    {
+      "name": "rev_null",
+      "pass": true
+    },
+    {
+      "name": "rev_-1",
+      "pass": true
+    },
+    {
+      "name": "rev_256",
+      "pass": true
+    },
+    {
+      "name": "rev_129.1",
+      "pass": true
+    },
+    {
+      "name": "projection_0",
+      "pass": true
+    },
+    {
+      "name": "projection_1",
+      "pass": true
+    },
+    {
+      "name": "projection_2",
+      "pass": true
+    },
+    {
+      "name": "projection_3",
+      "pass": true
+    },
+    {
+      "name": "projection_4",
+      "pass": true
+    },
+    {
+      "name": "projection_5",
+      "pass": true
+    },
+    {
+      "name": "projection_6",
+      "pass": true
+    },
+    {
+      "name": "projection_7",
+      "pass": true
+    },
+    {
+      "name": "projection_8",
+      "pass": true
+    },
+    {
+      "name": "no_air_inference",
+      "pass": true
+    },
+    {
+      "name": "no_primary_inference",
+      "pass": true
+    },
+    {
+      "name": "result_0",
+      "pass": true
+    },
+    {
+      "name": "result_1",
+      "pass": true
+    },
+    {
+      "name": "result_2",
+      "pass": true
+    },
+    {
+      "name": "result_3",
+      "pass": true
+    },
+    {
+      "name": "result_4",
+      "pass": true
+    },
+    {
+      "name": "result_5",
+      "pass": true
+    }
+  ]
+}

@@ -37,6 +37,8 @@ on:
       - 'research/agent01/snapmaker-06-tests.json'
       - 'tools/test_snapmaker_original_model.cjs'
       - 'research/agent01/snapmaker-07-tests.json'
+      - 'tools/test_snapmaker_capability_model.cjs'
+      - 'research/agent01/snapmaker-08-tests.json'
       - 'research/fixtures/moonraker-response-lengths.json'
 permissions:
   contents: read
@@ -53,7 +55,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Execute and compare all fifteen independent research models
+      - name: Execute and compare all sixteen independent research models
         shell: bash
         run: |
           set -euo pipefail
@@ -73,6 +75,7 @@ jobs:
           node tools/test_snapmaker_legacy_status_model.cjs > "$RUNNER_TEMP/snapmaker05.json"
           node tools/test_snapmaker_coverage_model.cjs > "$RUNNER_TEMP/snapmaker06.json"
           node tools/test_snapmaker_original_model.cjs > "$RUNNER_TEMP/snapmaker07.json"
+          node tools/test_snapmaker_capability_model.cjs > "$RUNNER_TEMP/snapmaker08.json"
           python3 - <<'PY'
           import json, os
           from pathlib import Path
@@ -92,6 +95,7 @@ jobs:
               ("snapmaker05.json", "research/agent01/snapmaker-05-tests.json"),
               ("snapmaker06.json", "research/agent01/snapmaker-06-tests.json"),
               ("snapmaker07.json", "research/agent01/snapmaker-07-tests.json"),
+              ("snapmaker08.json", "research/agent01/snapmaker-08-tests.json"),
           ]
           total = 0
           for actual, expected in jobs:

@@ -29,3 +29,5 @@ Snapmaker 04 CI verified 578/578 ([evidence](snapmaker-04-ci.json)). Stage 05 [U
 Snapmaker 05 CI 620/620. Stage 06 [source identity and field reports](snapmaker-06.md), [evidence](snapmaker-06-evidence.json), [tests](snapmaker-06-tests.json). All 65 prior source records matched. Original-specific access open; no Prusa until owner command. CI separate.
 
 Snapmaker 06 CI [646/646](snapmaker-06-ci.json). Stage 07 [Original serial](snapmaker-07.md), [evidence](snapmaker-07-evidence.json), [tests](snapmaker-07-tests.json). Historical detector change confirmed; runtime cause and physical interoperability open. No Prusa until owner command.
+
+Snapmaker 07 CI [681/681](snapmaker-07-ci.json). Stage 08 [model capability matrix](snapmaker-08.md), [evidence](snapmaker-08-evidence.json), [tests](snapmaker-08-tests.json). Firmware-specific and real-device validation remain open. No Prusa until owner command; CI separate.

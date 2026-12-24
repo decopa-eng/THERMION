@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "Model metadata and SACP observation review; no vendor implementation, actual device access or Prusa.",
+  "models": [
+    {
+      "family": "A150",
+      "path": "src/app/machines/snapmaker-a150.ts",
+      "blob": "bef2fcd05478be0381ef931a869cbb1ce2439f68",
+      "aliases": "A150",
+      "printing": "single,dual",
+      "other": "laser,CNC",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b"
+    },
+    {
+      "family": "A250",
+      "path": "src/app/machines/snapmaker-a250.ts",
+      "blob": "33c28a095b8bf0a71dc25be7204616f583c6502c",
+      "aliases": "A250/A250T/F250",
+      "printing": "single,dual",
+      "other": "laser,CNC",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b"
+    },
+    {
+      "family": "A350",
+      "path": "src/app/machines/snapmaker-a350.ts",
+      "blob": "292fdb7f1b915f9c08b3989a2b45af74ed1e5774",
+      "aliases": "A350/A350T/F350",
+      "printing": "single,dual",
+      "other": "laser,CNC",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b"
+    },
+    {
+      "family": "Artisan",
+      "path": "src/app/machines/snapmaker-artisan.ts",
+      "blob": "575e33f889c6ad21e43fad871515b644d820ba51",
+      "aliases": "Artisan/A400",
+      "printing": "dual SM2,dual Artisan",
+      "other": "laser,CNC",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b"
+    },
+    {
+      "family": "J1",
+      "path": "src/app/machines/snapmaker-j1.ts",
+      "blob": "bc007ec4ff14903117a3df0d4a065803bb671a83",
+      "aliases": "J1/J1s",
+      "printing": "IDEX",
+      "other": "none",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b"
+    },
+    {
+      "family": "Ray",
+      "path": "src/app/machines/snapmaker-ray.ts",
+      "blob": "ca5745a13e8f3d76422a7eb6330cec9ae15872a4",
+      "aliases": "Ray",
+      "printing": "none",
+      "other": "laser",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b"
+    },
+    {
+      "family": "Original",
+      "path": "src/app/machines/snapmaker-original.ts",
+      "blob": "fae8f4bbb1c074ed119ad6026c049eb75234e237",
+      "aliases": "Original",
+      "printing": "single",
+      "other": "laser,CNC",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b"
+    },
+    {
+      "family": "Original extended",
+      "path": "src/app/machines/snapmaker-original-extended.ts",
+      "blob": "e84bf1ca51709a7cc6346e8605a5469b2897736f",
+      "aliases": "Original extended Z",
+      "printing": "single",
+      "other": "laser,CNC",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b"
+    }
+  ],
+  "sources": [
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "path": "src/app/machines/snapmaker-2-toolheads.ts",
+      "blob": "053ae9474794549a1001578e90addfd1794078a7",
+      "lines": "4-164",
+      "observation": "Printing, laser and CNC head identifiers separate."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "path": "src/server/services/machine/channels/SacpChannel.ts",
+      "blob": "7a95fd3b65b524bdcd14cd3696539b311006f02e",
+      "lines": "260-398,863-1033",
+      "observation": "Shared module ID 13; desktop heuristic hardware revision 129–137 means SM2 dual extruder, otherwise Artisan. Duplicate modules stored as arrays but individual-module getters skip arrays. Legacy path defaults absent heads to extruder and two heads to IDEX. Heartbeat emits cached state; bed report selects first zone and defaults missing to zero. Single nozzle branch uses module key as index (FIXME); two-nozzle branch dereferences potentially absent left record and defaults missing right values to zero. Static candidates only."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "path": "src/server/services/machine/sacp/SacpClient.ts",
+      "blob": "80cdd8ee83eb1866b9580760d065855ffefc42bb",
+      "lines": "592-603,820-836",
+      "observation": "Selected query helpers decode data before local result-code check."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "path": "src/server/services/machine/instances/J1Instance.ts",
+      "blob": "b02fa6f258b82d04fb4f1f4812b83d0ddab5b99f",
+      "lines": "27-105",
+      "observation": "SACP serial/TCP preparation, text preparation unimplemented; default and count-based head inference."
+    },
+    {
+      "repo": "Snapmaker/Luban",
+      "ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+      "path": "src/server/services/machine/instances/ArtisanInstance.ts",
+      "blob": "1ec421a0a12ca4da7fcfa30d847fc0c1ff8edfe2",
+      "lines": "27-105",
+      "observation": "SACP serial/TCP preparation, text preparation unimplemented; hardware revision heuristic for single module."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "src/models/ModuleInfo.ts",
+      "blob": "94c7e3ad519fc6ef685062e28f0852acb3ae2acc",
+      "lines": "9-76",
+      "observation": "Separate module key, type, index, state, hardware and firmware revision; counted variable records; no explicit local count cap. No device identifiers copied."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "src/models/DryBoxInfo.ts",
+      "blob": "068bec8a9968a6cb3f3c17a33ead159da348e203",
+      "lines": "4-61",
+      "observation": "27-byte accessory status shape; drybox chamber and outlet readings distinct from printer air, humidity/time/lid/power separate. Units and actual support unverified."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "src/models/MotherBoardTemperatureInfo.ts",
+      "blob": "b0a6d7af991a0720d2b9ff27afc90b407d86620b",
+      "lines": "4-25",
+      "observation": "Counted index/float records push same mutable object and do not clear destination on reparse. Static aliasing and stale accumulation candidate; no vendor runtime reproduction."
+    }
+  ],
+  "u1": "Prior stage 03 and 05 evidence; not actual connection",
+  "limitations": [
+    "No minimum firmware version established. Metadata not certified model compatibility. Ray is laser-only in selected metadata.",
+    "No physical test, ABI build or actual protocol conformance.",
+    "Initial write failed; refreshed HEAD before retry."
+  ]
+}
