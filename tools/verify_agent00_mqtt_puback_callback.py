@@ -62,7 +62,7 @@ def main():
  assert c_mv(0x4201707c,12,11) # a2=event ID
  assert c_lw(addr=0x4201707e,rd=10,base=15,off=0)
  assert lui(0x42017080,11,0x3c0f5000) and addi(0x42017084,11,11,1600) # MQTT_EVENTS
- assert auipc_jalr(0x42017088,0x4201708c)==0x420e4dbc
+ assert jal(0x42017088)==0x420e4dbc
  # First client registers ANY_ID callback 0x4200add2 with NULL handler arg.
  assert jal(0x4200b2d6)==0x42017074
  assert lui(0x4200b2ca,12,0x4200b000) and addi(0x4200b2d0,12,12,-558)
