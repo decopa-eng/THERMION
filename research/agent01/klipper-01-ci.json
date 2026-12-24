@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "commit": "09ed1fe793a77f4610127117c458ccebc305ff94",
+  "run_id": 51468747408,
+  "job_id": 159052252159,
+  "conclusion": "success",
+  "runner": "standard hosted ubuntu-24.04 as configured",
+  "models": [
+    56,
+    35,
+    61,
+    69,
+    48
+  ],
+  "passed": 269,
+  "total": 269,
+  "warning_lines": 0,
+  "verification": "completed job log read; all five JSON results matched checked-in evidence; synthetic only, not physical or network testing"
+}
