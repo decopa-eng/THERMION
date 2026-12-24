@@ -68,8 +68,21 @@ jobs:
               $cxx @"$b/toolchain/cxxflags" -I"$b/config" -std=gnu++23 -Os -fno-builtin -c main/probe.cpp -o "$b/probe.o"
               riscv32-esp-elf-nm -u "$b/probe.o"
               # -r emits only ET_REL, without entry point, startup, ROM or flash layout.
-              $cxx @"$b/toolchain/cxxflags" -r -nostdlib -Wl,-Map,"$b/partial.map" -o "$b/partial.o" "$b/probe.o" -lc
-              libc="$(python3 -c "import re,sys; s=open(sys.argv[1]).read(); m=re.search(r\"^([^\\n]+libc\\.a)\\([^\\n]+\\)\\s*\\n\\s+[^\\n]*\\(strtoul\\)\",s,re.M); assert m; print(m.group(1).strip())" "$b/partial.map")"
+              # Resolve the explicit specs library directory, not default GCC lookup.
+              multi="$($cxx @"$b/toolchain/cxxflags" -print-multi-directory)"
+              sysroot="$($cxx @"$b/toolchain/cxxflags" -print-sysroot)"
+              echo "MULTILIB=$multi SYSROOT=$sysroot"
+              if [ "$profile" = PICOLIBC ]; then
+                root="$(dirname "$(dirname "$(realpath "$(command -v "$cxx")")")")"
+                find "$root/picolibc" -name libc.a -print
+                libc="$root/picolibc/riscv32-esp-elf/lib/$multi/libc.a"
+                test -f "$libc"
+              else
+                libc="$($cxx @"$b/toolchain/cxxflags" -print-file-name=libc.a)"
+              fi
+              libc="$(realpath "$libc")"
+              riscv32-esp-elf-ld -r -Map="$b/partial.map" -o "$b/partial.o" "$b/probe.o" "$libc"
+              grep -F "$libc(" "$b/partial.map" | head -n 8
               echo "LINKED_LIBC_PATH=$libc"
               test -f "$libc"
               sha256sum "$libc" | cut -d " " -f1 | tee "$b/libc.sha256"
