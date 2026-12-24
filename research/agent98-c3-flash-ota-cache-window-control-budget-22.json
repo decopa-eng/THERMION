@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/spi_flash/Kconfig",
+      "blob_sha": "e99d071f06f40a8872ae796a3dcb74177eb47ed2"
+    },
+    {
+      "path": "components/spi_flash/flash_ops.c",
+      "blob_sha": "d76ac0eed7b713eb853cf774241251ff3a561c9e"
+    },
+    {
+      "path": "components/spi_flash/esp_flash_api.c",
+      "blob_sha": "9d00ae471f0ca278ed52115331d2f06ee9b0873f"
+    },
+    {
+      "path": "components/app_update/esp_ota_ops.c",
+      "blob_sha": "4ee7814beaf2c3a00909f69167eed39ea50b7c02"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob_sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    },
+    {
+      "path": "docs/en/api-guides/performance/speed.rst",
+      "blob_sha": "e632a3f4d3f4a224b2d1f276bed33beb6bc5fa6a"
+    }
+  ],
+  "defaults": {
+    "write_chunk_bytes": 8192,
+    "write_chunk_range_bytes": [
+      256,
+      8192
+    ],
+    "yield_during_erase": true,
+    "erase_yield_duration_ms": 20,
+    "erase_yield_ticks": 1,
+    "auto_suspend": false,
+    "flash_operation_counters": false,
+    "freertos_tick_hz": 100,
+    "tick_period_ms": 10
+  },
+  "capabilities": {
+    "c3_auto_suspend": true,
+    "auto_resume": true,
+    "software_suspend": true,
+    "check_suspend_state": true,
+    "qualification_required": "Exact flash chip and bootloader must support suspend/resume; SoC capability alone is insufficient"
+  },
+  "ota_contract": {
+    "known_image_size": "erase aligned image length before stream",
+    "unknown_or_zero_image_size": "erase entire target partition",
+    "sequential_writes": "erase deferred and sector ranges erased as cursor advances",
+    "write_alignment_bytes": 16,
+    "end": "flush trailing partial 16-byte unit and validate image",
+    "abort": "free OTA operation entry; partial target must not be selected"
+  },
+  "limits": [
+    "No exact flash-chip datasheet or module BOM verified.",
+    "No actual THERMION sdkconfig/bootloader inspected.",
+    "No runtime cache-disabled interval or erase/program timing measured.",
+    "No hardware OTA/control-continuity stress test performed.",
+    "No production flash/OTA/watchdog settings changed."
+  ]
+}
