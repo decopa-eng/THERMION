@@ -1,0 +1,896 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R039",
+  "baseline": "01ddbe92b5bceaac21c82430203300c35e995b3a",
+  "prior": [
+    {
+      "path": "research/agent98/R038-wifi-resource-baseline.md",
+      "blob": "42b231726efd034e9053e02eb26c1a8b00c8195f"
+    },
+    {
+      "path": "research/agent98/R015-measured-helper-costs.md",
+      "blob": "c37d724482715970f97285174423207e9316af5c"
+    },
+    {
+      "path": "research/agent02/resource-r015.md",
+      "blob": "658ad87a183ce98cdb619f82f3aec82f2d9348da"
+    }
+  ],
+  "sdkSources": [
+    {
+      "path": "components/esp_wifi/linker.lf",
+      "blob": "830cdef2de8456696a738a67d461cbde18f99b6c",
+      "lines": "1–166"
+    },
+    {
+      "path": "components/esp_wifi/CMakeLists.txt",
+      "blob": "a0c6f614167afc5515f23bab83238242ef434b54",
+      "lines": "88–124"
+    },
+    {
+      "path": "components/esp_wifi/Kconfig",
+      "blob": "c8803d747f5f3c51242ad2145b843585b0928ce2",
+      "lines": "273–307,364–377"
+    },
+    {
+      "path": "tools/ldgen/ldgen/fragments.py",
+      "blob": "e0290fe229b8fcb127b6a3aa24f6f8e67dca9926",
+      "lines": "88–113"
+    },
+    {
+      "path": "components/esp_system/ld/ld.flash.sections",
+      "blob": "22cc9e2ae47a55f5ff3d9c13da6c72fc88ae752b",
+      "lines": "4–53"
+    },
+    {
+      "path": "components/esp_system/ld/ld.iram.sections",
+      "blob": "42f1b50d7525678e2a8d90aec3da9ee37d92bb02",
+      "lines": "40"
+    },
+    {
+      "path": "docs/en/api-guides/memory-types.rst",
+      "blob": "844c33c479e2c13fc44857a5783f721b83e2311b",
+      "lines": "35,81,91,126,132"
+    },
+    {
+      "path": "docs/en/api-guides/performance/ram-usage.rst",
+      "blob": "142ccdf864971c51004323ebddab3032b0a5db3a",
+      "lines": "171–185"
+    },
+    {
+      "path": "docs/en/api-guides/performance/size.rst",
+      "blob": "88156f6cbda98a8934279ad167eeed8ecb778098",
+      "lines": "19–28"
+    },
+    {
+      "path": "docs/en/api-guides/performance/speed.rst",
+      "blob": "e632a3f4d3f4a224b2d1f276bed33beb6bc5fa6a",
+      "lines": "61,152–154"
+    }
+  ],
+  "sdk": {
+    "run": 51543359912,
+    "job": 159297424548,
+    "head": "4106dad68391a902a328d9b2d24e8842320c96cf",
+    "conclusion": "success",
+    "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "containerDigest": "sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+    "workflowBlob": "8792485b3e115993e8dad594b69572932e7c2ccb",
+    "harnessBlob": "3290d4cdc662f3ed0343f689fdbc94557cd23a83",
+    "harnessSHA256": "eb2beeb4887abe0b648ba3aa4383ed4d64011fc77aa2450c9448132ad03bfbb5",
+    "normalizedLogCharacters": 19264,
+    "jsonCharacters": 6081,
+    "readelfVersion": "GNU readelf (crosstool-NG esp-15.2.0_20251204) 2.45",
+    "rawRows": [
+      {
+        "archive": "libpp.a",
+        "sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+        "archive_bytes": 541180,
+        "member_count": 30,
+        "headers_observed": 30,
+        "sections": {
+          ".wifi0iram": {
+            "bytes": 9832,
+            "count": 52,
+            "exec_bytes": 9832
+          },
+          ".wifirxiram": {
+            "bytes": 2936,
+            "count": 15,
+            "exec_bytes": 2936
+          },
+          ".wifislpiram": {
+            "bytes": 5676,
+            "count": 55,
+            "exec_bytes": 5676
+          },
+          ".wifiorslpiram": {
+            "bytes": 54,
+            "count": 1,
+            "exec_bytes": 54
+          },
+          ".wifislprxiram": {
+            "bytes": 8810,
+            "count": 46,
+            "exec_bytes": 8810
+          },
+          ".wifiextrairam": {
+            "bytes": 5284,
+            "count": 31,
+            "exec_bytes": 5284
+          },
+          ".rodata_wlog_error": {
+            "bytes": 972,
+            "count": 38,
+            "exec_bytes": 0
+          },
+          ".rodata_wlog_warning": {
+            "bytes": 633,
+            "count": 25,
+            "exec_bytes": 0
+          },
+          ".rodata_wlog_info": {
+            "bytes": 2837,
+            "count": 84,
+            "exec_bytes": 0
+          },
+          ".rodata_wlog_debug": {
+            "bytes": 351,
+            "count": 13,
+            "exec_bytes": 0
+          },
+          ".rodata_wlog_verbose": {
+            "bytes": 0,
+            "count": 0,
+            "exec_bytes": 0
+          }
+        },
+        "member_section_bytes": {
+          "pp_timer.o": {
+            ".wifislpiram": 208,
+            ".rodata_wlog_warning": 26
+          },
+          "pm.o": {
+            ".wifislprxiram": 4620,
+            ".wifislpiram": 1388,
+            ".wifirxiram": 328,
+            ".wifiextrairam": 604,
+            ".rodata_wlog_debug": 144,
+            ".rodata_wlog_error": 32,
+            ".rodata_wlog_info": 784
+          },
+          "if_hwctrl.o": {
+            ".wifislprxiram": 56,
+            ".wifislpiram": 44,
+            ".rodata_wlog_debug": 100,
+            ".rodata_wlog_error": 74,
+            ".rodata_wlog_info": 32
+          },
+          "pp.o": {
+            ".wifislpiram": 38,
+            ".wifirxiram": 1248,
+            ".wifi0iram": 5556,
+            ".wifiextrairam": 2306,
+            ".wifislprxiram": 680,
+            ".rodata_wlog_error": 271,
+            ".rodata_wlog_info": 84,
+            ".rodata_wlog_warning": 210
+          },
+          "esf_buf.o": {
+            ".wifiextrairam": 516,
+            ".wifislprxiram": 388,
+            ".wifirxiram": 322,
+            ".rodata_wlog_error": 97,
+            ".rodata_wlog_info": 358,
+            ".rodata_wlog_warning": 40
+          },
+          "lmac.o": {
+            ".wifi0iram": 2076,
+            ".wifiextrairam": 1320,
+            ".rodata_wlog_debug": 13,
+            ".rodata_wlog_info": 107,
+            ".rodata_wlog_warning": 52
+          },
+          "pm_coex.o": {
+            ".wifislprxiram": 222,
+            ".rodata_wlog_error": 6,
+            ".rodata_wlog_info": 58
+          },
+          "trc.o": {
+            ".wifi0iram": 1160,
+            ".wifirxiram": 218,
+            ".wifiextrairam": 250,
+            ".rodata_wlog_error": 263,
+            ".rodata_wlog_warning": 186
+          },
+          "pp_debug.o": {
+            ".rodata_wlog_info": 770
+          },
+          "wdev.o": {
+            ".wifislpiram": 62,
+            ".wifi0iram": 706,
+            ".wifislprxiram": 2468,
+            ".wifiorslpiram": 54,
+            ".wifirxiram": 746,
+            ".rodata_wlog_error": 151,
+            ".rodata_wlog_info": 264,
+            ".rodata_wlog_warning": 74
+          },
+          "pm_beacon_offset.o": {
+            ".wifislpiram": 1932,
+            ".wifislprxiram": 308,
+            ".rodata_wlog_debug": 94,
+            ".rodata_wlog_error": 78,
+            ".rodata_wlog_info": 231
+          },
+          "hal_ampdu.o": {
+            ".rodata_wlog_info": 149
+          },
+          "hal_coex.o": {
+            ".wifirxiram": 18,
+            ".wifiextrairam": 152
+          },
+          "hal_crypto.o": {
+            ".rodata_wlog_warning": 45
+          },
+          "hal_mac.o": {
+            ".wifiextrairam": 132,
+            ".wifi0iram": 304,
+            ".wifislpiram": 10,
+            ".wifislprxiram": 68
+          },
+          "hal_mac_rx.o": {
+            ".wifirxiram": 56
+          },
+          "hal_mac_tx.o": {
+            ".wifi0iram": 30
+          },
+          "hal_pwr.o": {
+            ".wifiextrairam": 4
+          },
+          "hal_tsf.o": {
+            ".wifislpiram": 1994
+          }
+        }
+      },
+      {
+        "archive": "libnet80211.a",
+        "sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+        "archive_bytes": 1287346,
+        "member_count": 50,
+        "headers_observed": 50,
+        "sections": {
+          ".wifi0iram": {
+            "bytes": 2322,
+            "count": 7,
+            "exec_bytes": 2322
+          },
+          ".wifirxiram": {
+            "bytes": 2970,
+            "count": 8,
+            "exec_bytes": 2970
+          },
+          ".wifislpiram": {
+            "bytes": 8,
+            "count": 1,
+            "exec_bytes": 8
+          },
+          ".wifiorslpiram": {
+            "bytes": 0,
+            "count": 0,
+            "exec_bytes": 0
+          },
+          ".wifislprxiram": {
+            "bytes": 512,
+            "count": 5,
+            "exec_bytes": 512
+          },
+          ".wifiextrairam": {
+            "bytes": 1554,
+            "count": 8,
+            "exec_bytes": 1554
+          },
+          ".rodata_wlog_error": {
+            "bytes": 8997,
+            "count": 286,
+            "exec_bytes": 0
+          },
+          ".rodata_wlog_warning": {
+            "bytes": 8050,
+            "count": 181,
+            "exec_bytes": 0
+          },
+          ".rodata_wlog_info": {
+            "bytes": 4651,
+            "count": 116,
+            "exec_bytes": 0
+          },
+          ".rodata_wlog_debug": {
+            "bytes": 15846,
+            "count": 366,
+            "exec_bytes": 0
+          },
+          ".rodata_wlog_verbose": {
+            "bytes": 1839,
+            "count": 61,
+            "exec_bytes": 0
+          }
+        },
+        "member_section_bytes": {
+          "ieee80211_crypto_sms4.o": {
+            ".rodata_wlog_warning": 61
+          },
+          "ieee80211_regdomain.o": {
+            ".rodata_wlog_error": 11
+          },
+          "ieee80211.o": {
+            ".rodata_wlog_error": 28,
+            ".rodata_wlog_info": 275,
+            ".rodata_wlog_warning": 106
+          },
+          "ieee80211_crypto.o": {
+            ".rodata_wlog_debug": 36,
+            ".rodata_wlog_error": 408
+          },
+          "ieee80211_crypto_ccmp.o": {
+            ".rodata_wlog_error": 307
+          },
+          "ieee80211_action.o": {
+            ".rodata_wlog_error": 7
+          },
+          "ieee80211_output.o": {
+            ".wifiextrairam": 996,
+            ".wifi0iram": 1978,
+            ".rodata_wlog_debug": 98,
+            ".rodata_wlog_error": 599,
+            ".rodata_wlog_verbose": 59,
+            ".rodata_wlog_warning": 441
+          },
+          "ieee80211_hostap.o": {
+            ".wifi0iram": 16,
+            ".rodata_wlog_debug": 1022,
+            ".rodata_wlog_error": 269,
+            ".rodata_wlog_info": 306,
+            ".rodata_wlog_verbose": 63,
+            ".rodata_wlog_warning": 579
+          },
+          "ieee80211_phy.o": {
+            ".rodata_wlog_error": 41,
+            ".rodata_wlog_warning": 55
+          },
+          "wl_chm.o": {
+            ".wifi0iram": 24,
+            ".rodata_wlog_error": 66,
+            ".rodata_wlog_verbose": 200
+          },
+          "ieee80211_power.o": {
+            ".rodata_wlog_info": 35
+          },
+          "ieee80211_ets.o": {
+            ".rodata_wlog_info": 33,
+            ".rodata_wlog_warning": 30
+          },
+          "wl_offchan.o": {
+            ".rodata_wlog_debug": 608,
+            ".rodata_wlog_error": 859,
+            ".rodata_wlog_warning": 115
+          },
+          "ieee80211_debug.o": {
+            ".rodata_wlog_info": 291
+          },
+          "ieee80211_scan.o": {
+            ".rodata_wlog_debug": 4646,
+            ".rodata_wlog_error": 667,
+            ".rodata_wlog_info": 342,
+            ".rodata_wlog_verbose": 1008,
+            ".rodata_wlog_warning": 931
+          },
+          "ieee80211_input.o": {
+            ".rodata_wlog_debug": 1315,
+            ".rodata_wlog_error": 46,
+            ".rodata_wlog_info": 53,
+            ".rodata_wlog_warning": 778
+          },
+          "ieee80211_ht.o": {
+            ".wifirxiram": 1304,
+            ".rodata_wlog_debug": 599,
+            ".rodata_wlog_error": 595,
+            ".rodata_wlog_info": 355,
+            ".rodata_wlog_verbose": 47,
+            ".rodata_wlog_warning": 432
+          },
+          "ieee80211_nvs.o": {
+            ".rodata_wlog_error": 114,
+            ".rodata_wlog_warning": 314
+          },
+          "ieee80211_supplicant.o": {
+            ".rodata_wlog_debug": 370,
+            ".rodata_wlog_error": 234
+          },
+          "ieee80211_ioctl.o": {
+            ".wifislprxiram": 344,
+            ".wifirxiram": 186,
+            ".rodata_wlog_debug": 2257,
+            ".rodata_wlog_error": 2267,
+            ".rodata_wlog_info": 923,
+            ".rodata_wlog_verbose": 128,
+            ".rodata_wlog_warning": 1969
+          },
+          "ieee80211_timer.o": {
+            ".rodata_wlog_error": 130,
+            ".rodata_wlog_info": 649,
+            ".rodata_wlog_warning": 26
+          },
+          "ieee80211_ftm.o": {
+            ".rodata_wlog_error": 750,
+            ".rodata_wlog_warning": 480
+          },
+          "ieee80211_api.o": {
+            ".wifislpiram": 8,
+            ".rodata_wlog_error": 1072,
+            ".rodata_wlog_info": 145,
+            ".rodata_wlog_verbose": 36,
+            ".rodata_wlog_warning": 874
+          },
+          "wl_cnx.o": {
+            ".wifi0iram": 304,
+            ".wifislprxiram": 168,
+            ".rodata_wlog_debug": 2680,
+            ".rodata_wlog_error": 170,
+            ".rodata_wlog_info": 725,
+            ".rodata_wlog_verbose": 122,
+            ".rodata_wlog_warning": 586
+          },
+          "ieee80211_sta.o": {
+            ".wifiextrairam": 558,
+            ".wifirxiram": 1480,
+            ".rodata_wlog_debug": 2180,
+            ".rodata_wlog_error": 357,
+            ".rodata_wlog_info": 519,
+            ".rodata_wlog_verbose": 176,
+            ".rodata_wlog_warning": 131
+          },
+          "ieee80211_proto.o": {
+            ".rodata_wlog_debug": 35
+          },
+          "test.o": {
+            ".rodata_wlog_warning": 142
+          }
+        }
+      }
+    ]
+  },
+  "derived": {
+    "archives": 2,
+    "members": 80,
+    "matchedSections": 1399,
+    "totals": {
+      ".wifi0iram": {
+        "bytes": 12154,
+        "count": 59
+      },
+      ".wifirxiram": {
+        "bytes": 5906,
+        "count": 23
+      },
+      ".wifislpiram": {
+        "bytes": 5684,
+        "count": 56
+      },
+      ".wifiorslpiram": {
+        "bytes": 54,
+        "count": 1
+      },
+      ".wifislprxiram": {
+        "bytes": 9322,
+        "count": 51
+      },
+      ".wifiextrairam": {
+        "bytes": 6838,
+        "count": 39
+      },
+      ".rodata_wlog_error": {
+        "bytes": 9969,
+        "count": 324
+      },
+      ".rodata_wlog_warning": {
+        "bytes": 8683,
+        "count": 206
+      },
+      ".rodata_wlog_info": {
+        "bytes": 7488,
+        "count": 200
+      },
+      ".rodata_wlog_debug": {
+        "bytes": 16197,
+        "count": 379
+      },
+      ".rodata_wlog_verbose": {
+        "bytes": 1839,
+        "count": 61
+      }
+    },
+    "codeBytes": 39958,
+    "logBytes": 44176,
+    "placement": [
+      {
+        "mask": 0,
+        "I": false,
+        "R": false,
+        "S": false,
+        "E": false,
+        "iramCandidateBytes": 0,
+        "flashCandidateBytes": 39958,
+        "perArchive": [
+          {
+            "archive": "libpp.a",
+            "iramCandidateBytes": 0
+          },
+          {
+            "archive": "libnet80211.a",
+            "iramCandidateBytes": 0
+          }
+        ]
+      },
+      {
+        "mask": 1,
+        "I": true,
+        "R": false,
+        "S": false,
+        "E": false,
+        "iramCandidateBytes": 12208,
+        "flashCandidateBytes": 27750,
+        "perArchive": [
+          {
+            "archive": "libpp.a",
+            "iramCandidateBytes": 9886
+          },
+          {
+            "archive": "libnet80211.a",
+            "iramCandidateBytes": 2322
+          }
+        ]
+      },
+      {
+        "mask": 2,
+        "I": false,
+        "R": true,
+        "S": false,
+        "E": false,
+        "iramCandidateBytes": 15228,
+        "flashCandidateBytes": 24730,
+        "perArchive": [
+          {
+            "archive": "libpp.a",
+            "iramCandidateBytes": 11746
+          },
+          {
+            "archive": "libnet80211.a",
+            "iramCandidateBytes": 3482
+          }
+        ]
+      },
+      {
+        "mask": 3,
+        "I": true,
+        "R": true,
+        "S": false,
+        "E": false,
+        "iramCandidateBytes": 27436,
+        "flashCandidateBytes": 12522,
+        "perArchive": [
+          {
+            "archive": "libpp.a",
+            "iramCandidateBytes": 21632
+          },
+          {
+            "archive": "libnet80211.a",
+            "iramCandidateBytes": 5804
+          }
+        ]
+      },
+      {
+        "mask": 4,
+        "I": false,
+        "R": false,
+        "S": true,
+        "E": false,
+        "iramCandidateBytes": 15060,
+        "flashCandidateBytes": 24898,
+        "perArchive": [
+          {
+            "archive": "libpp.a",
+            "iramCandidateBytes": 14540
+          },
+          {
+            "archive": "libnet80211.a",
+            "iramCandidateBytes": 520
+          }
+        ]
+      },
+      {
+        "mask": 5,
+        "I": true,
+        "R": false,
+        "S": true,
+        "E": false,
+        "iramCandidateBytes": 27214,
+        "flashCandidateBytes": 12744,
+        "perArchive": [
+          {
+            "archive": "libpp.a",
+            "iramCandidateBytes": 24372
+          },
+          {
+            "archive": "libnet80211.a",
+            "iramCandidateBytes": 2842
+          }
+        ]
+      },
+      {
+        "mask": 6,
+        "I": false,
+        "R": true,
+        "S": true,
+        "E": false,
+        "iramCandidateBytes": 20966,
+        "flashCandidateBytes": 18992,
+        "perArchive": [
+          {
+            "archive": "libpp.a",
+            "iramCandidateBytes": 17476
+          },
+          {
+            "archive": "libnet80211.a",
+            "iramCandidateBytes": 3490
+          }
+        ]
+      },
+      {
+        "mask": 7,
+        "I": true,
+        "R": true,
+        "S": true,
+        "E": false,
+        "iramCandidateBytes": 33120,
+        "flashCandidateBytes": 6838,
+        "perArchive": [
+          {
+            "archive": "libpp.a",
+            "iramCandidateBytes": 27308
+          },
+          {
+            "archive": "libnet80211.a",
+            "iramCandidateBytes": 5812
+          }
+        ]
+      },
+      {
+        "mask": 8,
+        "I": false,
+        "R": false,
+        "S": false,
+        "E": true,
+        "iramCandidateBytes": 6838,
+        "flashCandidateBytes": 33120,
+        "perArchive": [
+          {
+            "archive": "libpp.a",
+            "iramCandidateBytes": 5284
+          },
+          {
+            "archive": "libnet80211.a",
+            "iramCandidateBytes": 1554
+          }
+        ]
+      },
+      {
+        "mask": 9,
+        "I": true,
+        "R": false,
+        "S": false,
+        "E": true,
+        "iramCandidateBytes": 19046,
+        "flashCandidateBytes": 20912,
+        "perArchive": [
+          {
+            "archive": "libpp.a",
+            "iramCandidateBytes": 15170
+          },
+          {
+            "archive": "libnet80211.a",
+            "iramCandidateBytes": 3876
+          }
+        ]
+      },
+      {
+        "mask": 10,
+        "I": false,
+        "R": true,
+        "S": false,
+        "E": true,
+        "iramCandidateBytes": 22066,
+        "flashCandidateBytes": 17892,
+        "perArchive": [
+          {
+            "archive": "libpp.a",
+            "iramCandidateBytes": 17030
+          },
+          {
+            "archive": "libnet80211.a",
+            "iramCandidateBytes": 5036
+          }
+        ]
+      },
+      {
+        "mask": 11,
+        "I": true,
+        "R": true,
+        "S": false,
+        "E": true,
+        "iramCandidateBytes": 34274,
+        "flashCandidateBytes": 5684,
+        "perArchive": [
+          {
+            "archive": "libpp.a",
+            "iramCandidateBytes": 26916
+          },
+          {
+            "archive": "libnet80211.a",
+            "iramCandidateBytes": 7358
+          }
+        ]
+      },
+      {
+        "mask": 12,
+        "I": false,
+        "R": false,
+        "S": true,
+        "E": true,
+        "iramCandidateBytes": 21898,
+        "flashCandidateBytes": 18060,
+        "perArchive": [
+          {
+            "archive": "libpp.a",
+            "iramCandidateBytes": 19824
+          },
+          {
+            "archive": "libnet80211.a",
+            "iramCandidateBytes": 2074
+          }
+        ]
+      },
+      {
+        "mask": 13,
+        "I": true,
+        "R": false,
+        "S": true,
+        "E": true,
+        "iramCandidateBytes": 34052,
+        "flashCandidateBytes": 5906,
+        "perArchive": [
+          {
+            "archive": "libpp.a",
+            "iramCandidateBytes": 29656
+          },
+          {
+            "archive": "libnet80211.a",
+            "iramCandidateBytes": 4396
+          }
+        ]
+      },
+      {
+        "mask": 14,
+        "I": false,
+        "R": true,
+        "S": true,
+        "E": true,
+        "iramCandidateBytes": 27804,
+        "flashCandidateBytes": 12154,
+        "perArchive": [
+          {
+            "archive": "libpp.a",
+            "iramCandidateBytes": 22760
+          },
+          {
+            "archive": "libnet80211.a",
+            "iramCandidateBytes": 5044
+          }
+        ]
+      },
+      {
+        "mask": 15,
+        "I": true,
+        "R": true,
+        "S": true,
+        "E": true,
+        "iramCandidateBytes": 39958,
+        "flashCandidateBytes": 0,
+        "perArchive": [
+          {
+            "archive": "libpp.a",
+            "iramCandidateBytes": 32592
+          },
+          {
+            "archive": "libnet80211.a",
+            "iramCandidateBytes": 7366
+          }
+        ]
+      }
+    ],
+    "changes": [
+      {
+        "sleep": false,
+        "extra": false,
+        "baseCandidate": 27436,
+        "offCandidate": 0,
+        "difference": 27436
+      },
+      {
+        "sleep": true,
+        "extra": false,
+        "baseCandidate": 33120,
+        "offCandidate": 15060,
+        "difference": 18060
+      },
+      {
+        "sleep": false,
+        "extra": true,
+        "baseCandidate": 34274,
+        "offCandidate": 6838,
+        "difference": 27436
+      },
+      {
+        "sleep": true,
+        "extra": true,
+        "baseCandidate": 39958,
+        "offCandidate": 21898,
+        "difference": 18060
+      }
+    ],
+    "logPlacement": [
+      {
+        "level": 0,
+        "noloadCandidateBytes": 44176,
+        "flashRodataCandidateBytes": 0
+      },
+      {
+        "level": 1,
+        "noloadCandidateBytes": 34207,
+        "flashRodataCandidateBytes": 9969
+      },
+      {
+        "level": 2,
+        "noloadCandidateBytes": 25524,
+        "flashRodataCandidateBytes": 18652
+      },
+      {
+        "level": 3,
+        "noloadCandidateBytes": 18036,
+        "flashRodataCandidateBytes": 26140
+      },
+      {
+        "level": 4,
+        "noloadCandidateBytes": 1839,
+        "flashRodataCandidateBytes": 42337
+      },
+      {
+        "level": 5,
+        "noloadCandidateBytes": 0,
+        "flashRodataCandidateBytes": 44176
+      }
+    ],
+    "memberSectionReconciliationChecks": 22,
+    "placementPartitionChecks": 16,
+    "logPartitionChecks": 6,
+    "deltaChecks": 4
+  },
+  "limitations": [
+    "Archive input section metadata only. No final extraction, GC, alignment, actual generated linker map, executable or device action.",
+    "Flags matrix is conditional source-rule arithmetic on all matching input sections, not actual generated configurations or actual placed bytes. No claim all 16 profiles are admissible.",
+    "Two archives only; excludes other Wi-Fi/lwIP libraries and esp_wifi source-function noflash mappings; no total Wi-Fi or product footprint inference.",
+    "Log section bytes are raw candidate placement pools; noload does not establish actual binary shrinkage or permission to remove diagnostics.",
+    "No CPU or Wi-Fi latency, RF, heap, energy, throughput or physical safety measurement. No production config selected, new OEM decoding, deployment or P0 closure."
+  ]
+}
