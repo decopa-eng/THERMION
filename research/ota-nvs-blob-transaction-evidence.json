@@ -8,7 +8,8 @@
     "components/nvs_flash/src/nvs_handle_simple.cpp": "c849ed7a04a0ac57450061a7cd5abe2cf2e74ae4",
     "components/nvs_flash/src/nvs_storage.cpp": "f1080d20b142641abdff67de867f07cf17b3d6fc",
     "components/nvs_flash/src/nvs_page.cpp": "2a1226ea8500894cf2c0f6ff3361392ed7df426b",
-    "components/nvs_flash/src/nvs_partition.cpp": "c9f13de3376add3dd07d26d045a99578c45e9c55"
+    "components/nvs_flash/src/nvs_partition.cpp": "c9f13de3376add3dd07d26d045a99578c45e9c55",
+    "components/nvs_flash/private_include/nvs_constants.h": "8be3231e60cdad1276ca3a638f28514789a645d5"
   },
   "primary_image": {
     "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
@@ -83,5 +84,18 @@
       "orphan_cleanup": true
     }
   ],
-  "scope": "Public SDK implementation audit plus conditional abstract cut-point model. Firmware storage helper mapping to exact NVS symbols, target partition/config, flash atomicity, and physical power-loss behavior remain unproven."
+  "scope": "Public SDK implementation audit plus conditional abstract cut-point model. Firmware storage helper mapping to exact NVS symbols, target partition/config, flash atomicity, and physical power-loss behavior remain unproven.",
+  "blob_geometry": {
+    "record_bytes": 2288,
+    "entry_bytes": 32,
+    "payload_entries": 72,
+    "index_entries": 1,
+    "minimum_data_chunk_headers": 1,
+    "one_chunk_minimum_entries": 74,
+    "page_entries": 126,
+    "page_bytes": 4096,
+    "max_chunk_payload": 4000,
+    "conditional_single_chunk_fit": true,
+    "fragmented_formula": "1 + k + ceil(2288/32) entries where k is data chunks/pages"
+  }
 }

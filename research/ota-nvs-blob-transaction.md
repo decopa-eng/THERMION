@@ -27,6 +27,13 @@ The Panda Breath 04.x writer constructs a 2,288-byte record and calls helper can
 
 Seven abstract cut points are recorded: before new BLOB, during chunks, after all chunks but before index, after new index before old deletion, after cleanup, index entry torn/CRC-invalid, and interruption during old cleanup. These are ordering classifications only. They assume the old index remains valid until new index is accepted and that NVS page-entry integrity rejects a torn index. The harness does not simulate flash program granularity, page-state writes, cache/driver behavior, power rail decay, erase interruption, or recovery code execution. It is not a probability model nor a claim about exact old/new behavior on hardware.
 
+## Entry geometry for the 2,288-byte request
+
+Pinned `nvs_constants.h` gives 4,096-byte pages, 32-byte entries, 126 entries per page and a 4,000-byte maximum variable-data chunk. The NVS public header specifies `1 + k + ceil(length/32)` entries for a BLOB, where `k` is the number of chunk/page headers. For 2,288 bytes, `ceil(2288/32)=72`; with one data chunk, the minimum is 74 entries (72 payload + 1 BLOB_DATA header + 1 BLOB_INDEX). This can fit within one empty page in entry-count terms, but current-page tailroom, fragmentation, index placement and old-value coexistence determine actual page demand. When split across `k` chunks, the metadata-entry cost is `73+k`. This is entry accounting, not physical program/erase count, byte-level amplification or a guarantee that this firmware uses this exact NVS backend.
+
 ## Evidence and next discriminator
 
 Pinned source blobs are recorded in JSON. New CI replays eleven implementation-contract groups plus seven abstract classifications. The key remaining discriminator is a reviewed isolated test of the exact storage helper / provider mapping with a benign data fixture and controlled host-side interrupted-write backend; no physical flash/power-cut exercise is part of this round. Do not copy the vendor journal schema, magic, version, offsets or implementation into THERMION. No product settings, device writes, eFuse changes, deployment, measured endurance or P0 closure. Independent Clean-Room Firmware mandatory.
+
+
+**Geometry refinement:** pinned NVS constants and public BLOB entry formula added. For 2,288 B, one chunk requires at least 74 of 126 page entries; fragmentation adds one BLOB_DATA header per additional chunk. No actual page layout or flash write count inferred.

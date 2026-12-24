@@ -24,6 +24,7 @@ simple=read("components/nvs_flash/src/nvs_handle_simple.cpp")
 storage=read("components/nvs_flash/src/nvs_storage.cpp")
 page=read("components/nvs_flash/src/nvs_page.cpp")
 part=read("components/nvs_flash/src/nvs_partition.cpp")
+constants=read("components/nvs_flash/private_include/nvs_constants.h")
 b_api=block(api,'extern "C" esp_err_t nvs_set_blob')
 b_commit=block(api,'extern "C" esp_err_t nvs_commit')
 b_simple=block(simple,'esp_err_t NVSHandleSimple::set_blob')
@@ -39,7 +40,8 @@ checks={
  "commit_api_is_locked_and_no_op_note":"no-op for now" in b_commit and "return handle->commit()" in b_commit,
  "commit_impl_returns_ok":"return ESP_OK;" in b_commit_impl and "mStoragePtr" not in b_commit_impl,
  "blob_data_before_index":b_multi.index("ItemType::BLOB_DATA")<b_multi.index("ItemType::BLOB_IDX"),
- "partial_chunk_cleanup_after_failure":b_multi.index("if(err != ESP_OK)")>b_multi.index("BLOB_IDX") and "eraseEntryAndSpan" in b_multi,
+ "partial_chunk_cleanup_after_failure":b_multi.rfind("if(err != ESP_OK)")>b_multi.index("BLOB_IDX") and "eraseEntryAndSpan" in b_multi,
+ "pinned_nvs_geometry":all(x in constants for x in ("NVS_CONST_PAGE_SIZE 4096","NVS_CONST_ENTRY_SIZE 32","NVS_CONST_ENTRY_COUNT 126","NVS_CONST_CHUNK_MAX_SIZE (NVS_CONST_ENTRY_SIZE * (NVS_CONST_ENTRY_COUNT - 1))")),
  "old_blob_removed_after_new_write":b_write.index("writeMultiPageBlob")<b_write.index("eraseMultiPageBlob"),
  "dual_version_toggle":"nextStart" in b_write and "VER_1_OFFSET" in b_write and "VER_0_OFFSET" in b_write,
  "startup_repairs_before_active":b_init.index("eraseMismatchedBlobIndexes")<b_init.index("eraseOrphanDataBlobs")<b_init.index("StorageState::ACTIVE"),
