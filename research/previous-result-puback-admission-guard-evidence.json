@@ -102,6 +102,13 @@
   "ci": {
     "workflow": ".github/workflows/agent00-stage133-puback-guard.yml",
     "verifier": "tools/verify_agent00_puback_guard.py",
-    "result": "pending"
+    "result": "success",
+    "run_id": 51623406491,
+    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51623406491",
+    "commit": "d4058fd1adffdba32bdfe8e49c2adfe9a104d5f0",
+    "runner": "ubuntu-24.04",
+    "assertions": 17,
+    "physical_validation": false,
+    "callback_or_message_id_correlation_proven": false
   }
 }
