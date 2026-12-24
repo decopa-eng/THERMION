@@ -30,9 +30,9 @@ The same function builds the exact ESP-IDF `esp_timer_create_args_t` object on i
 
 The create call is `0x42011acc → 0x4204ba5e`, with output handle pointer `0x3fc9de18` built at `0x42011abc`. If creation reports an error, the start path is skipped.
 
-On create success, the code loads the handle from `0x3fc9de18`, passes the literal `0xF4000240` as the second start-call argument, and calls the PC-relative target `0x41e89448` (`AUIPC/JALR` at `0x42011ae0/0x42011ae4`). A failed start causes a cleanup call at `0x42011aee` and clears the handle slot at `0x42011af2`.
+On create success, the code loads the handle from `0x3fc9de18`, passes the literal `0x000F4240` as the second start-call argument, and calls the PC-relative target `0x41e89448` (`AUIPC/JALR` at `0x42011ae0/0x42011ae4`). A failed start causes a cleanup call at `0x42011aee` and clears the handle slot at `0x42011af2`.
 
-The pinned ESP-IDF header defines `esp_timer_create_args_t` with the exact five fields above and documents `esp_timer_start_once(timer, timeout_us)` and `esp_timer_start_periodic(timer, period)`. The linked target at `0x41e89448` cannot be named conclusively without the vendor ELF/map: do not infer one-shot versus periodic solely from the two-argument ABI. The raw second argument is `0xF4000240` (4,093,641,280 decimal); it is not presented as a verified duration until the linked API symbol is independently resolved.
+The pinned ESP-IDF header defines `esp_timer_create_args_t` with the exact five fields above and documents `esp_timer_start_once(timer, timeout_us)` and `esp_timer_start_periodic(timer, period)`. The linked target at `0x41e89448` cannot be named conclusively without the vendor ELF/map: do not infer one-shot versus periodic solely from the two-argument ABI. The raw second argument is `0x000F4240` (1,000,000 decimal). Under either documented ESP-IDF timer-start API, the argument is in microseconds, so its value is one second. The field `skip_unhandled_events=true` is specifically relevant to periodic timers and is consistent with a periodic guard, but the linked target symbol is still unresolved and one-shot versus periodic is not asserted.
 
 ## 3. The OTA guard callback is a distinct function
 
