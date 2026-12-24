@@ -32,6 +32,19 @@ For nonzero-state entries, the routine performs helper checks and compares four 
 
 These comparisons and state-dependent helper paths discriminate ordinary mismatch/skip cases from conflict/reporting cases. They are not the same record layout used by Stage 138's four-record state scan: this function reads state at offset 556, while the Stage 138 recovery scan reads state at offset 564. The two loops must not be conflated.
 
+### Additional post-reconciliation gates
+
+The command path performs additional independent checks after the five-entry reconciliation loop:
+
+- `0x42011910` reads a word at `0x3fc9de3c`; a null value branches to the next eligibility path at `0x42011972`. The pointed-to object/handle type is not named.
+- `0x4201197a` reads byte `0x3fc9de38`; if nonzero, `0x42011982` branches to an `ota_busy` reporting path.
+- `0x420119a8` reads byte `0x3fc9de2d`; if nonzero, `0x420119b0` branches to that same `ota_busy` path.
+- Only after these gates does the routine continue into the downstream command/time/identity processing path.
+
+These are distinct from the primary PUBACK byte at `0x3fc9de2e`, the helper-state byte at `0x3fc9de2c`, and the `ota_guard` timer handle at `0x3fc9de18`. No semantic labels are inferred for `de3c`, `de38`, or `de2d`.
+
+The post-loop reason path at `0x4201193e–0x4201194a` also passes the exact string address `0x3c0f4e04` (`received`) together with the reconciled record/context to the common report helper. It is a separate result from the `recorded` suffix path above.
+
 ## 3. Exact command/result reasons exposed by this path
 
 The code materializes these image strings as reason arguments on distinct return paths:
