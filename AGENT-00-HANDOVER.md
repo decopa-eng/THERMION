@@ -124,3 +124,6 @@ Six primary images one exact SYSTIMER base LUI each. 04.x selected 52-bit snapsh
 
 ## Stage 51 — Ajan 00
 04.x selected 84-byte queue control structure, 18 bounded direct dynamic creation transfers, revised core/per-netconn mailbox requests 220/116 B excluding overhead/payloads; selected semaphore/mutex take/give and priority inheritance/restoration. Timeout adjustment body, measured contention, CPU/heap, deadlock analysis and physical P0 OPEN. See research/queue-mutex-resource.md and JSON. No implementation or P0 closure; status-only chat.
+
+## Stage 52 — Ajan 00
+04.x selected mutex timeout max(base, remaining waiter), single-held-mutex gate, former-priority bitmap review concern (not reproduced); Event Group 36-byte request, 24 application bits, wait/set/clear/delete, five bounded wait transfers. Thermal/application selected 200 ticks nominally 200 ms per Stage 48; no deadline proof. Independent scheduler invariant tests, latency/CPU/RAM and physical P0 OPEN. See research/mutex-timeout-event-group.md and JSON. No implementation or P0 closure; status-only chat.
