@@ -66,3 +66,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 26 — Startup watchdog and output initialization](startup-watchdog.md), [evidence](startup-watchdog-evidence.json): six-image initial TWDT configuration, reference scope, startup calls and checked GPIO init ordering.
 - [AJAN 01 — Snapmaker stage 09](agent01/snapmaker-09.md), [evidence](agent01/snapmaker-09-evidence.json), [tests](agent01/snapmaker-09-tests.json).
 - [Stage 27 — Reset reason and OTA rollback invocation](reset-recovery.md), [evidence](reset-recovery-evidence.json): normalized reset classifier, recovery diagnostic dataflow, selected rollback call and distinct boot timer comparisons.
+- [AJAN 01 — Prusa stage 01](agent01/prusa-01.md), [evidence](agent01/prusa-01-evidence.json), [tests](agent01/prusa-01-tests.json).

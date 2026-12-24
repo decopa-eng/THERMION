@@ -33,3 +33,5 @@ Snapmaker 06 CI [646/646](snapmaker-06-ci.json). Stage 07 [Original serial](snap
 Snapmaker 07 CI [681/681](snapmaker-07-ci.json). Stage 08 [model capability matrix](snapmaker-08.md), [evidence](snapmaker-08-evidence.json), [tests](snapmaker-08-tests.json). Firmware-specific and real-device validation remain open. No Prusa until owner command; CI separate.
 
 Snapmaker 08 CI [715/715](snapmaker-08-ci.json). Stage 09 [release metadata and documentation](snapmaker-09.md), [evidence](snapmaker-09-evidence.json), [tests](snapmaker-09-tests.json). Three firmware-family metadata records corroborated EN/CN; no actual compatibility claim. No Prusa until owner instruction. CI separate.
+
+**Owner-authorized transition 24/12/2026:** targeted Snapmaker public-source discovery closed after [stage 09](snapmaker-09.md), [744/744 CI](snapmaker-09-ci.json); actual device interoperability remains open. Prusa now active: [stage 01](prusa-01.md), [evidence](prusa-01-evidence.json), [tests](prusa-01-tests.json). Next model capability, MK3 bridge polling and chamber source review. CI separate.

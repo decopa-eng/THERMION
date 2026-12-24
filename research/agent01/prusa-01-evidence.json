@@ -1,0 +1,457 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "Owner approved transition from targeted Snapmaker public-source research to Prusa. Independent public source study, no copied vendor code, credentials, firmware binaries, commands or hardware operation.",
+  "catalog": [
+    {
+      "repo": "prusa3d/PrusaSlicer",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Prusa-Firmware",
+      "branch": "MK3"
+    },
+    {
+      "repo": "prusa3d/Original-Prusa-i3",
+      "branch": "MK3S"
+    },
+    {
+      "repo": "prusa3d/Prusa-Firmware-Buddy",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Prusa-Firmware-ESP32-Cam",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Original-Prusa-MINI",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/prusa-connect",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/PrusaSlicer-settings",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Prusa-Link",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Prusa-Link-Web",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/PrusaControl",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/MM-control-01",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/libbgcode",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/Buddy-board-MINI-PCB",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Prusa-Firmware-MMU",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/Original-Prusa-Enclosure",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/Heatbed_MK52_magnetic",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Prusa-Connect-SDK-Printer",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/OctoPi",
+      "branch": "devel"
+    },
+    {
+      "repo": "prusa3d/Original-Prusa-SL1",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/prusa-connect-homeassistant",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/MM-control-2.0",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Prusa-Firmware-SL1",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/prusa-fdm-mixer",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/MK3_Power_Panic",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Prusa3D-Test-Objects",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Prusa3D-Sample-Objects",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/PRUSA_Laser_filament_sensor",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/MKxS-IR-sensor",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/ColorMix-Shading",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/PrusaSlicer-settings-prusa-fff",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/Prusa-ESP-Nic-FW",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/MK2mm_Stepper_switch",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Heatbed-Mini-PCB",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Prusa-Error-Codes",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/gcode-metadata",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Prusa-CW-Firmware",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/PrusaSlicer-settings-non-prusa-fff",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/PrusaControl-settings",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Arduino_Boards",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/stk500v2-prusa",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Original-Prusa-CW1",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Prusa3D-Drivers",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/rambo-32u2-usbserial",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/SL-CONTROLLER-PCB",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Prusa-Bootloader-Puppy",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/hackaton2019",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/wxWidgets",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Prusa-ESP32-Nic-FW",
+      "branch": "feature/esp32"
+    },
+    {
+      "repo": "prusa3d/caterina",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/CW-CONTROLLER-PCB",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/IR-MH-sensor-PCB",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/CW-01-LED-PCB",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/SL-USB-PCB",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/PrusaSlicer-settings-non-prusa-sla",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/SL-PS-PCB",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/esptool",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/SL-LED-PCB",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/inih",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/avrdude",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/CrashDebug",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/plugin-marketplace-example",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/plugin-marketplace-publish",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/MM-build-env",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/jsmn",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Marlin",
+      "branch": "2.0.x"
+    },
+    {
+      "repo": "prusa3d/PF-build-env",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/lufa",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/PCB-AFS-Picker-Manipulator-IR-Headlight",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/PrusaSlicer-settings-prusa-pro-ht",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/prusa-connect-extension-example",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/Clipper2",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/PrusaSlicer-settings-prusa-sla",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/TMCStepper",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/CycloneTCP",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/openvdb",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Prusa-Connect-Status-Test",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/PrusaSlicer-settings-prusa-pro-afs",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/polygon",
+      "branch": "develop"
+    },
+    {
+      "repo": "prusa3d/nanobind",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/Prusa-Bootloader-Puppy-1",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/prusa-connect-marketplace-publish",
+      "branch": "main"
+    },
+    {
+      "repo": "prusa3d/Caterina-Bootloader",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/hex2dfu",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/LwIP_212",
+      "branch": "master"
+    },
+    {
+      "repo": "prusa3d/node-red-contrib-put",
+      "branch": "main"
+    }
+  ],
+  "inventory": [
+    {
+      "repo": "prusa3d/Prusa-Firmware-Buddy",
+      "ref": "cf37f497cc034886fbd0d87f95111f624ae99c1c",
+      "blobs": 20582,
+      "truncated": false
+    },
+    {
+      "repo": "prusa3d/Prusa-Link",
+      "ref": "f9c30a56109688ed5669c430b9dd2a595d57adf9",
+      "blobs": 266,
+      "truncated": false
+    },
+    {
+      "repo": "prusa3d/Prusa-Link-Web",
+      "ref": "a67f306bc878009be0e27864a01a1837e5c4cf06",
+      "blobs": 343,
+      "truncated": false
+    },
+    {
+      "repo": "prusa3d/Prusa-Firmware",
+      "ref": "f3e0dfd481a78b222d2a82752f261adbc5a2c4d7",
+      "blobs": 790,
+      "truncated": false
+    },
+    {
+      "repo": "prusa3d/prusa-connect-homeassistant",
+      "ref": "5b929b0ca26bd03de718caf15474d66171f0ea5b",
+      "blobs": 101,
+      "truncated": false
+    }
+  ],
+  "blob_total": 22082,
+  "sources": [
+    {
+      "repo": "prusa3d/Prusa-Firmware-Buddy",
+      "ref": "cf37f497cc034886fbd0d87f95111f624ae99c1c",
+      "path": "lib/WUI/link_content/prusa_link_api_v1.cpp",
+      "blob": "99c6c6a67d25641c0ba22b3ea1a839bcf4c41bac",
+      "lines": "99-169",
+      "observation": "Local versioned HTTP interface routes status, info, storage and job reads. Job absent gives no-content. Other methods not part of independent telemetry adapter; authorization must be preserved."
+    },
+    {
+      "repo": "prusa3d/Prusa-Firmware-Buddy",
+      "ref": "cf37f497cc034886fbd0d87f95111f624ae99c1c",
+      "path": "lib/WUI/nhttp/status_renderer.cpp",
+      "blob": "67ba5608ae54c1cea8bbf83f7038df122f4a5896",
+      "lines": "19-80",
+      "observation": "Status printer object emits active hotend temperature/target, bed temperature/target, fan RPM and state. Job conditional, remaining time omitted when invalid; transfer identity guarded across rendering. No chamber field in this renderer. No measurement timestamp in selected fields; request receipt is not sample age."
+    },
+    {
+      "repo": "prusa3d/Prusa-Firmware-Buddy",
+      "ref": "cf37f497cc034886fbd0d87f95111f624ae99c1c",
+      "path": "lib/WUI/link_content/basic_gets.cpp",
+      "blob": "c0887d1a83e1b0f5b19886d75034d552efea4814",
+      "lines": "55-185,436-442",
+      "observation": "Legacy printer telemetry selects active hotend while tool0 object selects physical index zero. Different temperature values can be legitimate on multi-tool systems. Legacy state mapping folds transitions into BUSY/PRINTING/PAUSED/ATTENTION; never treat label as direct heater permission."
+    },
+    {
+      "repo": "prusa3d/Prusa-Firmware-Buddy",
+      "ref": "cf37f497cc034886fbd0d87f95111f624ae99c1c",
+      "path": "src/connect/marlin_printer.cpp",
+      "blob": "41df074a55975dd29da017d584b7fbccdf6e7f3a",
+      "lines": "279-296,335-380",
+      "observation": "Separate Connect parameter collection includes conditional XL enclosure and CORE One/CORE One L chamber structures, fan RPM and requested PWM. Missing current chamber or enclosure temperature replaced by zero in selected path; target has unset sentinel. Connect parameter fields do not establish local Link API availability or cloud access. No settings copied."
+    },
+    {
+      "repo": "prusa3d/Prusa-Firmware-Buddy",
+      "ref": "cf37f497cc034886fbd0d87f95111f624ae99c1c",
+      "path": "tests/integration/test_prusa_link.py",
+      "blob": "98e4c4d350a1471801b52de81b9e47b11548d7f9",
+      "lines": "98-114,185-207",
+      "observation": "Existing integration checks cover legacy printer and job responses in idle and print states. Not executed; no coverage claim for all model variants or current v1 status."
+    },
+    {
+      "repo": "prusa3d/Prusa-Link",
+      "ref": "f9c30a56109688ed5669c430b9dd2a595d57adf9",
+      "path": "prusa/link/web/main.py",
+      "blob": "e7438c0180b605eca75e05b9a892cc642cce6de1",
+      "lines": "190-277",
+      "observation": "Local status handler uses supported authentication and latest cached telemetry. Storage list differs from Buddy object. Job optional, progress default zero and printing time zero converted to None in selected path; null filtering. No physical sample timestamp; absence not proof of zero or idle."
+    },
+    {
+      "repo": "prusa3d/Prusa-Link",
+      "ref": "f9c30a56109688ed5669c430b9dd2a595d57adf9",
+      "path": "prusa/link/printer_adapter/telemetry_passer.py",
+      "blob": "49b4ab6cf2e44ae23cc134d685432768a21deddd",
+      "lines": "133-175,199-266",
+      "observation": "Adaptive send cadence, suppress unchanged/jitter data, skip absent values in merge; explicit reset separate. Cloud send and local cached values are distinct. No cadence or threshold transferred."
+    },
+    {
+      "repo": "prusa3d/Prusa-Link-Web",
+      "ref": "a67f306bc878009be0e27864a01a1837e5c4cf06",
+      "path": "src/printer/context.js",
+      "blob": "c5ada739e18b372bc4c50c62cba520f9971cc637",
+      "lines": "79-151",
+      "observation": "UI consumes successful status and separate printer metadata; FDM nozzle and bed fields separated from SLA ambient, CPU and UV LED fields. UI schema is not evidence of installed sensor support. No personal identifiers retained."
+    }
+  ],
+  "limitations": [
+    "Catalog is one search page; no claim exhaustive organization listing or full content audit.",
+    "Prusa-Firmware MK3 and Home Assistant trees screened only; detailed source review pending.",
+    "Local PrusaLink and Connect data must not be conflated. Actual authorized device access, model-specific firmware support, hardware and physical safety unverified.",
+    "No native vendor tests, network or ESP32 build performed."
+  ]
+}

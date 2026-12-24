@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "scope": "Independent synthetic source identity, field validity, HTTP job semantics, storage shape and receipt-time predicates. Not a PrusaLink parser, live API or thermal policy.",
+  "total": 31,
+  "passed": 31,
+  "cases": [
+    {
+      "name": "observation_0",
+      "pass": true
+    },
+    {
+      "name": "observation_1",
+      "pass": true
+    },
+    {
+      "name": "observation_2",
+      "pass": true
+    },
+    {
+      "name": "observation_3",
+      "pass": true
+    },
+    {
+      "name": "observation_4",
+      "pass": true
+    },
+    {
+      "name": "observation_5",
+      "pass": true
+    },
+    {
+      "name": "observation_6",
+      "pass": true
+    },
+    {
+      "name": "source_0",
+      "pass": true
+    },
+    {
+      "name": "source_1",
+      "pass": true
+    },
+    {
+      "name": "source_2",
+      "pass": true
+    },
+    {
+      "name": "source_3",
+      "pass": true
+    },
+    {
+      "name": "source_4",
+      "pass": true
+    },
+    {
+      "name": "source_5",
+      "pass": true
+    },
+    {
+      "name": "job_0",
+      "pass": true
+    },
+    {
+      "name": "job_1",
+      "pass": true
+    },
+    {
+      "name": "job_2",
+      "pass": true
+    },
+    {
+      "name": "job_3",
+      "pass": true
+    },
+    {
+      "name": "job_4",
+      "pass": true
+    },
+    {
+      "name": "job_5",
+      "pass": true
+    },
+    {
+      "name": "job_6",
+      "pass": true
+    },
+    {
+      "name": "job_7",
+      "pass": true
+    },
+    {
+      "name": "job_8",
+      "pass": true
+    },
+    {
+      "name": "storage_0",
+      "pass": true
+    },
+    {
+      "name": "storage_1",
+      "pass": true
+    },
+    {
+      "name": "storage_2",
+      "pass": true
+    },
+    {
+      "name": "storage_3",
+      "pass": true
+    },
+    {
+      "name": "receipt_0",
+      "pass": true
+    },
+    {
+      "name": "receipt_1",
+      "pass": true
+    },
+    {
+      "name": "receipt_2",
+      "pass": true
+    },
+    {
+      "name": "receipt_3",
+      "pass": true
+    },
+    {
+      "name": "receipt_4",
+      "pass": true
+    }
+  ]
+}
