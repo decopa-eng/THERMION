@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "Public metadata contract comparison, no actual device access or manufacturer implementation transfer.",
+  "sources": [
+    {
+      "repo": "Arksine/moonraker",
+      "ref": "50a2441acf641cc61191a1d91d19be3cce4c7e34",
+      "path": "docs/printer_objects.md",
+      "blob": "69dae665a0df83d40c8baa7ad427e32aa0ade771",
+      "lines": "784-808,852-902,954-1010",
+      "observation": "Idle timeout activity is distinct from print job state. Print statistics depend on virtual SD configuration; layer counts are optional. Temperature extrema are host-lifetime values. Normalized fan speed and tachometer RPM are distinct, and RPM is null if the tachometer is not configured."
+    },
+    {
+      "repo": "Snapmaker/u1-moonraker",
+      "ref": "5c6acec791005d9d845537ae736d7e688fb51224",
+      "path": "docs/printer_objects.md",
+      "blob": "645594f7a9f9be8246a5c712f91c4a9c727af9b8",
+      "lines": "301-333",
+      "observation": "The selected temperature-fan documentation lacks the upstream RPM field. This is a documentation coverage difference only; it does not establish runtime absence."
+    },
+    {
+      "repo": "prusa3d/Prusa-Firmware-Buddy",
+      "ref": "cf37f497cc034886fbd0d87f95111f624ae99c1c",
+      "path": "lib/WUI/link_content/basic_gets.cpp",
+      "blob": "c0887d1a83e1b0f5b19886d75034d552efea4814",
+      "lines": "204-258,478-503",
+      "observation": "Version metadata separates API version, network-stack-derived server version, full firmware string and model tuple. Source comments qualify the server field's meaning. Nozzle diameter uses physical tool zero. Advertised capabilities do not constitute an observation catalogue; accessory and storage metadata are conditional."
+    },
+    {
+      "repo": "prusa3d/Prusa-Firmware-Buddy",
+      "ref": "cf37f497cc034886fbd0d87f95111f624ae99c1c",
+      "path": "lib/WUI/link_content/prusa_link_api_octo.cpp",
+      "blob": "4a2bba0fdabf03623b2f17908ed2e78976aa69f1",
+      "lines": "96-119",
+      "observation": "Legacy read routes for version, job and printer use separate renderers. Route naming is not proof of semantic equivalence to other implementations."
+    },
+    {
+      "repo": "prusa3d/Prusa-Link",
+      "ref": "f9c30a56109688ed5669c430b9dd2a595d57adf9",
+      "path": "prusa/link/web/main.py",
+      "blob": "e7438c0180b605eca75e05b9a892cc642cce6de1",
+      "lines": "166-192,278-305",
+      "observation": "Bridge metadata uses its package version as server version, separate from firmware and SDK version. Unknown printer type has a text fallback. Info and status have different roles; no device identifier or system details collected."
+    }
+  ],
+  "source_identity_verified": 5,
+  "identity_method": "All five fetched blob identifiers matched previously retrieved nontruncated pinned tree entries in this turn.",
+  "limitations": [
+    "Existing four repository snapshots; no additional inventory count.",
+    "No actual runtime or firmware compatibility verified; no new tests executed. Previous 868/868 CI retained.",
+    "Prusa stage 02 uncommitted gap remains open. No production or safety-policy changes.",
+    "Initial write failed; checked that files absent and refreshed branch head before recording."
+  ]
+}
