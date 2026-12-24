@@ -54,64 +54,89 @@
         "key": "wifi_info",
         "address": "0x3c0f4054",
         "value_address": "0x3fc946b0",
-        "bytes": 228
+        "bytes": 228,
+        "writer_call": "0x4200a6a2"
       },
       {
         "key": "hotspot_ip",
         "address": "0x3c0f4060",
         "value_address": "0x3fc9dc8c",
-        "bytes": 4
+        "bytes": 4,
+        "writer_call": "0x4200a6b0"
       },
       {
         "key": "bambu_mqtt_info",
         "address": "0x3c0f4088",
         "value_address": "0x3fc95fa8",
-        "bytes": 169
+        "bytes": 169,
+        "writer_call": "0x4200a6d0"
       },
       {
         "key": "ha_mqtt_info",
         "address": "0x3c0f4098",
         "value_address": "0x3fc96104",
-        "bytes": 146
+        "bytes": 146,
+        "writer_call": "0x4200a6f6"
       },
       {
         "key": "ui_info",
         "address": "0x3c0f40a8",
         "value_address": "0x3fc9dc88",
-        "bytes": 4
+        "bytes": 4,
+        "writer_call": "0x4200a71c"
       },
       {
         "key": "moonraker_info",
         "address": "0x3c0f40b0",
         "value_address": "0x3fc94278",
-        "bytes": 132
+        "bytes": 132,
+        "writer_call": "0x4200a746"
       },
       {
         "key": "device_auth",
         "address": "0x3c0f406c",
-        "value_address": "0x3fc96498",
-        "bytes": 290
+        "value_address": "0x3fc96198",
+        "bytes": 290,
+        "writer_call": "0x4200a784"
       },
       {
         "key": "ntc_bit",
         "address": "0x3c0f4080",
         "value_address": "0x3fc9dcb4",
-        "bytes": 4
+        "bytes": 4,
+        "writer_call": "0x4200a7ac"
       },
       {
         "key": "sign",
         "address": "0x3c0f4078",
-        "value_address": "stack-local",
-        "bytes": 4
+        "value_address": "stack+12",
+        "value_literal": "0x20261115",
+        "bytes": 4,
+        "writer_call": "0x4200a7d6"
       },
       {
-        "key": "ce_auth",
-        "address": "0x3c0f4070",
-        "value_address": "RAM-backed",
-        "bytes": "variable"
+        "key": "panda_breath",
+        "address": "0x3c0f4034",
+        "value_address": "0x3fc94a44",
+        "bytes": 36,
+        "writer_call": "0x4200a292",
+        "via_helper": "0x4200a266"
       }
     ],
-    "direct_previous_result_puback_access_in_callback": false
+    "direct_previous_result_puback_access_in_callback": false,
+    "writer_direct_calls": 9,
+    "helper_writer_calls": [
+      {
+        "helper": "0x4200a266",
+        "writer_call": "0x4200a292",
+        "key": "panda_breath"
+      }
+    ],
+    "excluded_neighbor_key": {
+      "key": "ce_auth",
+      "address": "0x3c0f4070",
+      "reason": "image string exists but is not observed as a key argument in the NVS worker writer call paths"
+    }
   },
   "interpretation": {
     "flag_initial_input_source": "generic NVS worker launcher return exactly 1",
