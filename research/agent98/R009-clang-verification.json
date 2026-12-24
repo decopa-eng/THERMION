@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R020 evidence maintenance",
+  "historicalReceiptBlob": "2e67f984fcd5e033b898aec91fec1281eaaebd3e",
+  "sourceIdentities": [
+    {
+      "path": "R009-branches.S",
+      "blob": "beeed3926f91ba99f43eaca99f982c861468d4d3",
+      "sha256": "e8a15d714000f5d4ba08ad181d4e58d9bf46a68f6f05af8b676ef64cd39e8d38"
+    },
+    {
+      "path": "R009-scan.py",
+      "blob": "80d098797dbb59c9f5790ef7c6f4edad5e93b660",
+      "sha256": "1a76ad122e2b04bf8be345448387e08d8e0553702e35f5e5ca9c766f2b0149f6"
+    }
+  ],
+  "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+  "execution": "Actual local container tool call, successful exit. Two source blob identities verified with git hash-object and SHA256. Two assembler invocations, Python scanner run; no executable or target execution.",
+  "commands": [
+    "clang --target=riscv32-unknown-elf -march=rv32imc -mabi=ilp32 -c R009-branches.S -o relax.o",
+    "clang --target=riscv32-unknown-elf -march=rv32imc -mabi=ilp32 -mno-relax -c R009-branches.S -o norelax.o",
+    "python3 R009-scan.py relax.o norelax.o"
+  ],
+  "profiles": [
+    {
+      "bytes": 2132,
+      "sha256": "5dc840cfbe77e2a3936c75b91fc40878f8a01b1060fe141b7bce420c74875e3b",
+      "relocations": 5,
+      "relax_records": 2,
+      "localJumpEncoding": "0000006f"
+    },
+    {
+      "bytes": 2028,
+      "sha256": "272b6e1f3a63acfce844e598b1211aea021ae804a0fb19a42719501972b05013",
+      "relocations": 2,
+      "relax_records": 0,
+      "localJumpEncoding": "0040006f"
+    }
+  ],
+  "perProfileClassificationCounts": {
+    "INDIRECT_UNKNOWN": 6,
+    "RETURN_PATTERN": 2,
+    "SYMBOLIC_PAIR_UNRESOLVED": 2,
+    "DIRECT_JUMP_PATTERN": 1,
+    "NO_TRANSFER_OBSERVED": 4
+  },
+  "classifications": 30,
+  "distinctFixtures": 15,
+  "decodeRejections": [
+    {
+      "hex": "02",
+      "error": "truncated parcel"
+    },
+    {
+      "hex": "6700",
+      "error": "truncated instruction"
+    },
+    {
+      "hex": "1f00",
+      "error": "unsupported instruction length"
+    }
+  ],
+  "comparison": {
+    "objectHashesMatch": 2,
+    "objectSizesMatch": 2,
+    "rawRelocationCountsMatch": 2,
+    "relaxCountsMatch": 2,
+    "localJumpEncodingsMatch": 2
+  },
+  "disposition": "Historical claimed local execution and ancillary first-attempt/network-access narrative lacked verified execution provenance when reported. This new actual execution corroborates object identities and scanner summary, not the historical occurrence. The R011 official GCC run is separate. No claim about current archive/network access in this rerun.",
+  "limits": [
+    "Bounded generated ET_REL fixtures only, not general decoder/CFG or physical safety",
+    "No binary uploaded; exact source and measured summary retained"
+  ]
+}
