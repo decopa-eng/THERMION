@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "version": "04.00.00.02",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "git_blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned official BIN byte streams, bounded RV32IMC instruction and local call/operand analysis; cross-reference previous primary GATT and telemetry findings. No runtime, secret extraction or external service interaction.",
+  "ble": {
+    "registration": {
+      "tx_callback_materialization": "0x420077fe",
+      "tx_callback_setter_call": "0x42007802",
+      "tx_callback_store": "0x42009556",
+      "tx_callback": "0x4202266a",
+      "rx_callback_materialization": "0x42007816",
+      "rx_callback_config_store": "0x4200781a",
+      "rx_callback": "0x420075f4",
+      "other_callback": "0x420075f2",
+      "config_call": "0x42007826",
+      "config_entry": "0x4202242a",
+      "init_entry": "0x420224de",
+      "registration_load": "0x42022614",
+      "registration_call": "0x42022616",
+      "registration_entry": "0x42022df2",
+      "rx_pointer_store": "0x42022df6",
+      "rx_dispatch": "0x42022d42",
+      "rx_wrapper_tail": "0x420075f4",
+      "parser_entry": "0x42009580"
+    },
+    "parser": {
+      "frame_bytes": 768,
+      "early_state_call": "0x420095b4",
+      "state_branch": "0x420095b8",
+      "null_check": "0x420095ba",
+      "length_bound": "0x420095c4",
+      "length_range": [
+        1,
+        512
+      ],
+      "copy_call": "0x42009610",
+      "terminator_store": "0x42009620",
+      "parse_candidate_call": "0x42009624",
+      "object_check_candidate": "0x4200962a",
+      "command_lookup": "0x42009680"
+    },
+    "tx": {
+      "outer_send": "0x4202268a",
+      "bound": "0x420226a6",
+      "range": [
+        1,
+        256
+      ],
+      "busy_checks": [
+        "0x420226dc",
+        "0x420226e6"
+      ],
+      "copy": "0x42022716",
+      "outer_buffer": "0x3fc99b78",
+      "queued_flag": "0x4202271c",
+      "length_store": "0x4202272c",
+      "completion_entry": "0x42022778",
+      "completion_state_clear": "0x420227aa",
+      "result_store": "0x420227b6",
+      "completion_signal": "0x420227d8",
+      "completion_read": "0x4202290e",
+      "inner_send": "0x42023006",
+      "inner_buffer": "0x3fc99c90",
+      "inner_pending_store": "0x42023084",
+      "inner_success_clear": "0x4202308c"
+    },
+    "lifecycle": {
+      "init_candidate_call": "0x42022544",
+      "init_candidate": "0x4202c368",
+      "init_failure_cleanup": "0x4202c398",
+      "setup_failure_cleanup_call": "0x420225f6",
+      "cleanup_entry": "0x42022460",
+      "state_clear": [
+        "0x42022472",
+        "0x4202247a",
+        "0x42022482",
+        "0x4202248a",
+        "0x42022492"
+      ],
+      "cleanup_candidate_call": "0x420225fa",
+      "cleanup_candidate": "0x4202c3b4",
+      "cleanup_chain": [
+        "0x4202c3b8",
+        "0x4202c3be",
+        "0x4202c3c8"
+      ],
+      "success_shutdown_proven": false,
+      "radio_power_off_proven": false
+    }
+  },
+  "telemetry": {
+    "event_handler": "0x4200add2",
+    "event6_compare": "0x4200ae12",
+    "ingest_call": "0x4200ae46",
+    "ingest_entry": "0x42022326",
+    "ingest_success_compare": "0x4200ae4e",
+    "fragment_state_offsets": [
+      412,
+      416,
+      420
+    ],
+    "fragment_offset_comparison": "0x420223be",
+    "fragment_length_bound": "0x420223ca",
+    "feed_candidate_call": "0x420223f6",
+    "accumulated_length_store": "0x42022402",
+    "completion_compare": "0x42022408",
+    "completion_tail": "0x42022426",
+    "projection_base": "0x3fc9592c",
+    "projection_mask_offset": 48,
+    "projection_mask_load": "0x4200ae6a",
+    "published_record_base": "0x3fc95ad8",
+    "field_transfers": [
+      {
+        "field": "nozzle_temper",
+        "mask_bit": 0,
+        "source_offset": 0,
+        "destination_offset": 1136,
+        "store": "0x4200ae80"
+      },
+      {
+        "field": "bed_temper",
+        "mask_bit": 1,
+        "source_offset": 4,
+        "destination_offset": 1140,
+        "destination_address": "0x3fc95f4c",
+        "store": "0x4200ae8c",
+        "auto_read": "0x420090a0"
+      },
+      {
+        "field": "bed_target_temper",
+        "mask_bit": 2,
+        "source_offset": 8,
+        "destination_offset": 1144,
+        "destination_address": "0x3fc95f50",
+        "store": "0x4200ae9a",
+        "auto_read": "0x420090a4"
+      }
+    ],
+    "timestamp": {
+      "call": "0x4200ae5a",
+      "helper": "0x42007874",
+      "timer_candidate_call": "0x4200787c",
+      "divide_arg": 1000,
+      "division_call": "0x4200788a",
+      "store": "0x4200ae62",
+      "ram": "0x3fc9dd50",
+      "expiry_reader_resolved": false
+    },
+    "validity_flag_set_sites": [
+      "0x4200aea2",
+      "0x4200af32"
+    ],
+    "validity_flag_clear_sites": [
+      "0x4200afdc",
+      "0x4200afec"
+    ],
+    "connection_word": {
+      "address": "0x3fc95adc",
+      "auto_read": "0x4200909e",
+      "state3_compare": "0x420090aa",
+      "state2_write": "0x4200ad46",
+      "state_write_candidates": [
+        "0x4200b056",
+        "0x4200b072"
+      ],
+      "predicate": "0x4200ad6e",
+      "state_semantics": "local network/session record; not printer gcode_state ordinal"
+    }
+  },
+  "auto": {
+    "mode_gate": "0x4200908a",
+    "enable_read": "0x420090ae",
+    "source_selector_read": "0x4200908e",
+    "source_selector_branch": "0x42009092",
+    "alternate_record": "0x3fc94240",
+    "alternate_state_read": "0x42009362",
+    "alternate_temperature_reads": [
+      "0x42009364",
+      "0x42009368"
+    ],
+    "alternate_state_compare": "0x4200936c",
+    "threshold_offsets": [
+      13,
+      14
+    ],
+    "threshold_reads": [
+      "0x420090b2",
+      "0x420090c8"
+    ],
+    "gate_branches": [
+      "0x420090b8",
+      "0x420090ba",
+      "0x420090cc",
+      "0x420090ce"
+    ],
+    "signed_actual_comparison": "0x420090bc",
+    "signed_target_comparison": "0x420090d0",
+    "policy_stores": [
+      "0x420090c4",
+      "0x420090d4"
+    ],
+    "both_set_sites": [
+      "0x42009374",
+      "0x42009378"
+    ],
+    "bridge_call": "0x4200918a",
+    "bridge_entry": "0x4201528e",
+    "physical_output_roles_unverified": true
+  },
+  "limitations": [
+    "Application-level auth correctness, runtime callback ownership and all indirect paths not proven.",
+    "Cleanup calls found on selected failure paths, normal successful provisioning shutdown unresolved.",
+    "Timestamp writer proven, complete expiry consumer and per-field validity lifetime unresolved; absence from bounded xref scan is not absence from firmware.",
+    "No runtime packet replay or physical safety/actuator timing; no P0 closure."
+  ]
+}

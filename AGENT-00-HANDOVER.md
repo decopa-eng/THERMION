@@ -25,3 +25,6 @@ Handover procedure: continue from current HEAD; use owner-approved Ajan 00 ident
 
 ## Stage 18 — Ajan 00
 BLE 04.x service/characteristic table, local RX/TX bounds, GAP lifecycle and host/provisioning task separation documented in research/ble-provisioning-cross-version.md and evidence JSON. Remaining focus: app callback chain, session lifetime/radio shutdown, network telemetry expiry to auto policy and independent requirements consolidation. No live BLE or physical P0 closure. Previous records retained.
+
+## Stage 19 — Ajan 00
+Primary 04.x BLE application callback chain and second input bound, distinct TX staging regions and selected initialization-failure cleanup; Bambu mask bits 1/2 directly linked to AUTO temperature inputs. See research/ble-app-auto-cross-version.md and JSON. Timestamp writer found; expiry reader, normal BLE shutdown, alternate telemetry source identity and physical safety remain OPEN. Continue with these gaps, preserve concurrent work. No device operation or P0 closure.
