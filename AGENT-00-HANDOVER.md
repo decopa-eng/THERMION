@@ -130,3 +130,6 @@ Six primary images one exact SYSTIMER base LUI each. 04.x selected 52-bit snapsh
 
 ## Stage 53 — Ajan 00
 04.x selected vTaskDelay, 23 direct transfers (20 local literals), wrap-aware delayed-list and timeout accounting; snapshot-refresh body untraced. Selected application-loop conditional 5 ticks distinct from 200-tick event timeout. Actual timing, complete CFG, deadlock analysis, CPU/RAM and physical P0 OPEN. See research/task-delay-timeout.md and JSON. Status-only chat; no implementation or P0 closure.
+
+## Stage 54 — Ajan 00
+04.x selected ADC read lock/critical/release, indirect calibration dispatch; 2 x 28-byte filter records with five samples each, 100-entry bounded lookup, selected both-channel normal path 11 read/10 calibration/10 filter calls; final raw classification distinct from rolling mean. Derived floating helper count not CPU timing. Legacy selected call edges corroborated but filter body not retraced. Actual per-channel success age, calibration internals, physical validity and P0 OPEN. See research/adc-filter-workload.md and JSON. Status-only chat; no implementation or P0 closure.

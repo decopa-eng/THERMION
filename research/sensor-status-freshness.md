@@ -16,3 +16,5 @@ Helper 0x42008ade calls that predicate at 0x42008b12, requires a separate nonzer
 
 ## Independent research requirements
 Preserve separate raw validity, calibration result, per-channel successful-sample age, logical role and physical mapping. Define independent stale-sample and fail-safe tests, with isolated actuators and qualified physical verification; do not transplant vendor limits or use the readiness predicate as evidence of a safety certification. Keep network freshness separate. No P0 closed. GNU C++23 / ESP-IDF 6.1.1 unchanged.
+
+**Stage 54 follow-up:** [THM-RES-089–092](adc-filter-workload.md) corroborates selected ADC lock/conversion and calibration dispatch, two-channel rolling mean, lookup workload and the distinction between final raw classification and filtered temperature. No physical validity or timing guarantee.

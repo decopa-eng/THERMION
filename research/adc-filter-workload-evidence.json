@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Pinned official 04.x and 1.0.4 BIN rereads; selected mixed-width instruction operands, branch targets and diagnostic string dereferences; public pinned SDK comparison. No execution.",
+  "images": [
+    {
+      "version": "04.00.00.02",
+      "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e"
+    },
+    {
+      "version": "1.0.4",
+      "blob": "1e4afa90264f64227feebbdbf78a55e99cbde610"
+    }
+  ],
+  "sdk": {
+    "idf": "v5.3.3",
+    "adc": "components/esp_adc/adc_oneshot.c",
+    "calibration": "components/esp_adc/adc_cali.c",
+    "rom": "components/esp_rom/esp32c3/ld/esp32c3.rom.libgcc.ld"
+  },
+  "adc": {
+    "entry": "0x4206d7be",
+    "null_checks": [
+      "0x4206d7ce",
+      "0x4206d7d6"
+    ],
+    "unit_offset": 60,
+    "channel_check": "0x4206d7e8",
+    "lock_try": "0x4206d7ec",
+    "lock_target": "0x4204b752",
+    "lock_failure": "0x4206d7f4",
+    "invalid_arg": 258,
+    "timeout": 263,
+    "critical_enter": "0x4206d80c",
+    "setup_call": "0x4206d814",
+    "setup_target": "0x420b441c",
+    "convert_call": "0x4206d842",
+    "convert_target": "0x420b451a",
+    "critical_exit": "0x4206d84c",
+    "release": "0x4206d852",
+    "release_target": "0x4204b710",
+    "validity_branch": "0x4206d856",
+    "cali_entry": "0x4206d8a2",
+    "cali_null_checks": [
+      "0x4206d8a4",
+      "0x4206d8a6"
+    ],
+    "cali_context_load": "0x4206d8a8",
+    "cali_context_offset": 4,
+    "cali_callback_load": "0x4206d8ac",
+    "cali_indirect_tail": "0x4206d8ae",
+    "cali_invalid_state": 259,
+    "calibration_callback_identity_proven": false
+  },
+  "filter": {
+    "entry": "0x420083b0",
+    "base": "0x3fc949f4",
+    "channels": 2,
+    "channel_stride_bytes": 28,
+    "record_count": 5,
+    "sample_bytes": 4,
+    "index_offset": 20,
+    "count_offset": 24,
+    "zero_initialization": "0x4200860e",
+    "zero_initialization_bytes": 56,
+    "index_modulo": "0x420083e2",
+    "sample_store": "0x420083e8",
+    "index_store": "0x420083ea",
+    "count_compare": "0x420083ee",
+    "count_increment": "0x420083f2",
+    "count_store": "0x420083f4",
+    "count_load": "0x4200840a",
+    "sum_loop": "0x42008410",
+    "sum_call": "0x42008442",
+    "sum_target": "0x40000770",
+    "count_conversion": "0x4200841a",
+    "divide": "0x42008426",
+    "divide_target": "0x400007bc",
+    "lookup": {
+      "entry": "0x42008306",
+      "table": "0x3c100784",
+      "entries": 100,
+      "lower_initial": 0,
+      "upper_initial": 99,
+      "midpoint": "0x4200838a",
+      "comparison_call": "0x4200839e",
+      "comparison_target": "0x40000824",
+      "adjacent_test": "0x4200832c",
+      "endpoint_subtractions": [
+        "0x42008342",
+        "0x4200835a"
+      ],
+      "endpoint_compare": "0x42008368",
+      "maximum_bisections_derived": 7
+    }
+  },
+  "sample": {
+    "entry": "0x420085a8",
+    "init_call": "0x42008612",
+    "channels": [
+      {
+        "channel": 0,
+        "calibration_gate": "0x42008640",
+        "iterations_literal": "0x42008646",
+        "iterations": 5,
+        "read": "0x42008652",
+        "read_error": "0x42008678",
+        "classify_high": "0x42008680",
+        "classify_low": "0x42008684",
+        "calibrate": "0x4200868e",
+        "calibration_error": "0x420086a8",
+        "lookup": "0x420086e8",
+        "filter": "0x420086f8",
+        "loop_back": "0x420086fc",
+        "final_float_conversion": "0x42008704",
+        "status_stores": [
+          "0x42008736",
+          "0x4200877e"
+        ]
+      },
+      {
+        "channel": 1,
+        "pre_read": "0x42008746",
+        "calibration_gate": "0x4200878c",
+        "iterations_literal": "0x42008792",
+        "iterations": 5,
+        "read": "0x420087a2",
+        "read_error": "0x420087bc",
+        "classify_high": "0x420087c2",
+        "classify_low": "0x420087c6",
+        "calibrate": "0x420087d0",
+        "calibration_error": "0x420087ea",
+        "lookup": "0x4200882c",
+        "filter": "0x4200883c",
+        "loop_back": "0x42008840",
+        "final_float_conversion": "0x42008848",
+        "status_store": "0x4200887a"
+      }
+    ],
+    "read_diagnostics": [
+      "0x3c0f3e6c",
+      "0x3c0f3ef4"
+    ],
+    "calibration_diagnostics": [
+      "0x3c0f3ea8",
+      "0x3c0f3f2c"
+    ],
+    "common_error_target": "0x4038a7d2",
+    "raw_status_last_iteration": true,
+    "full_selected_path_adc_api_calls": 11,
+    "full_selected_path_calibration_api_calls": 10,
+    "full_selected_path_filter_calls": 10,
+    "outer_delay_call": "0x420088de",
+    "outer_delay_ticks": 500,
+    "nominal_relative_delay_ms": 500,
+    "timestamp_store": "0x4200889c",
+    "physical_mapping_proven": false
+  },
+  "legacy_selected": {
+    "read_target": "0x42053708",
+    "calibration_target": "0x42052cc0",
+    "lookup_target": "0x4200c91a",
+    "filter_target": "0x4200c9ce",
+    "channels": [
+      {
+        "channel": 0,
+        "read": "0x4200cc70",
+        "classifier": "0x4200cc7a",
+        "status_store": "0x4200cc86",
+        "calibration": "0x4200cc96",
+        "lookup": "0x4200cce6",
+        "filter": "0x4200ccf6"
+      },
+      {
+        "channel": 1,
+        "read": "0x4200cdee",
+        "classifier": "0x4200cdf8",
+        "status_store": "0x4200ce04",
+        "calibration": "0x4200ce14",
+        "lookup": "0x4200ce64",
+        "filter": "0x4200ce74"
+      }
+    ],
+    "filter_body_traced": false
+  },
+  "cost": {
+    "scope": "Selected 04.x full two-channel populated-ring path; direct ROM floating helper calls outside ADC/calibration internals",
+    "outside_lookup_filter_per_sample": 6,
+    "filter_per_sample_full": 7,
+    "lookup_max_per_sample": 10,
+    "derived_upper_selected_float_helper_calls_per_sample": 23,
+    "derived_upper_selected_float_helper_calls_per_ten_samples": 230,
+    "final_conversions": 2,
+    "measured": false
+  },
+  "limits": [
+    "Selected static ADC API transfers are not counts of successful physical conversions or guaranteed iteration completion.",
+    "Last raw classification is not all-sample validity, averaged temperature validity, or fault-latch behavior.",
+    "The selected filter record spans and arithmetic are not measured live memory, CPU cycles or latency.",
+    "Binary search bound and helper-call counts are derived for selected normal paths; calibration internals, interrupts and error paths excluded.",
+    "No physical sensor assignment, calibrated accuracy, safe control period, actual runtime measurements, independent clean-room staffing attestation, implementation or P0 closure."
+  ]
+}
