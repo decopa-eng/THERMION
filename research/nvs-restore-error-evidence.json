@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Direct pinned 1.0.4/04.00.00.02 BIN reread; bounded RV32IMC operands and branches; public ESP-IDF v5.3.3 NVS API cross-check. No runtime.",
+  "images": [
+    {
+      "version": "1.0.4",
+      "blob": "1e4afa90264f64227feebbdbf78a55e99cbde610",
+      "read": {
+        "entry": "0x4200d4e6",
+        "open_mode": 1,
+        "open": "0x4200d502",
+        "get": "0x4200d520",
+        "error_branch": "0x4200d526",
+        "error_target": "0x4200d50a",
+        "close": "0x4200d52a",
+        "length_return_checked": false
+      },
+      "write": {
+        "entry": "0x4200d530",
+        "open": "0x4200d54e",
+        "set": "0x4200d56e",
+        "set_error_branch": "0x4200d574",
+        "commit": "0x4200d578",
+        "commit_error_branch": "0x4200d57e",
+        "error_target": "0x4200d556",
+        "close": "0x4200d582"
+      }
+    },
+    {
+      "version": "04.00.00.02",
+      "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+      "read": {
+        "entry": "0x4200a1ae",
+        "open_mode": 1,
+        "open": "0x4200a1ca",
+        "get": "0x4200a1da",
+        "save_result": "0x4200a1de",
+        "close": "0x4200a1e2",
+        "return": "0x4200a1e8",
+        "length_return_checked": false
+      },
+      "write": {
+        "entry": "0x4200a1f4",
+        "missing_handle_result": 259,
+        "missing_handle_branch": "0x4200a210",
+        "lock_call": "0x4200a216",
+        "open": "0x4200a226",
+        "open_error_branch": "0x4200a22e",
+        "set": "0x4200a24e",
+        "set_error_branch": "0x4200a254",
+        "commit": "0x4200a258",
+        "close": "0x4200a260",
+        "unlock": "0x4200a234",
+        "return": "0x4200a23a",
+        "dirty_clear": "0x4200a7a8",
+        "dirty_write": "0x4200a7ac",
+        "next_instruction": "0x4200a7b0",
+        "immediate_return_check": false
+      },
+      "startup": {
+        "entry": "0x4200a3f6",
+        "nvs_init_call": "0x4200a428",
+        "init_error_branch": "0x4200a42e",
+        "marker_key": "sign",
+        "marker_read": "0x4200a440",
+        "marker_compare": "0x4200a486",
+        "marker_matched_target": "0x4200a552",
+        "ntc_key": "ntc_bit",
+        "ntc_state_ram": "0x3fc9dcb4",
+        "ntc_length": 4,
+        "ntc_default_write": "0x4200a4a6",
+        "ntc_read": "0x4200a56c",
+        "next_instruction": "0x4200a570",
+        "immediate_return_check": false,
+        "mode_key": "panda_breath",
+        "mode_record": "0x3fc94a44",
+        "mode_length": 36,
+        "mode_read": "0x4200a5c0",
+        "read_result_save": "0x4200a5c8",
+        "clear_offset": 6,
+        "clear": "0x4200a5ca",
+        "profile_helper": "0x42008e28",
+        "profile_call": "0x4200a5ce",
+        "mode_status_check": "0x4200a5e6",
+        "mode_write_helper": "0x4200a266",
+        "mode_write_copy_length": 36,
+        "mode_write_stack_clear": "0x4200a28e",
+        "mode_write_stack_clear_offset": 18,
+        "mode_write_call": "0x4200a292"
+      },
+      "strict_read": {
+        "entry": "0x4200fe34",
+        "open_mode": 0,
+        "open": "0x4200fe52",
+        "get": "0x4200fe64",
+        "close": "0x4200fe6c",
+        "result_check": "0x4200fe70",
+        "length_compare": "0x4200fe74",
+        "mismatch_result": 260
+      }
+    }
+  ],
+  "sdk": {
+    "ref": "v5.3.3",
+    "path": "components/nvs_flash/include/nvs.h",
+    "open_mode_lines": [
+      87,
+      90
+    ],
+    "get_blob_line": 501,
+    "length_contract_lines": [
+      475,
+      485
+    ],
+    "close_line": 590,
+    "commit_line": 577
+  },
+  "limitations": [
+    "No power-loss or NVS fault injection; local skipped cleanup does not prove a runtime leak.",
+    "No full CFG, retry or concurrency proof; no claim that missing/invalid NTC values are never validated elsewhere.",
+    "Single restored mode-byte clear is not proof all modes remain disabled after reboot.",
+    "No credentials extracted, hardware operation, build or P0 closure."
+  ]
+}

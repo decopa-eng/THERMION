@@ -43,3 +43,6 @@ Direct sensor status stores and control consumers in 1.0.4/04.x; state-dependent
 
 ## Stage 24 — Ajan 00
 Confirmed routing-associated state values 1/2 feed deferred ntc_bit persistence in 1.0.4 and 04.x; 1.0.4 selected read-back. Second app-loop timestamp writer 0x4200921a linked to readiness, and selected device_not_safe outcome corroborated. Distinguish configuration from fault latch; 04.x restore, write failure handling, continuous interlock and network freshness remain open. See research/thermal-state-persistence.md and JSON. No P0 closure; status-only chat.
+
+## Stage 25 — Ajan 00
+04.x ntc_bit read-back at 0x4200a56c resolved. Generic NVS wrappers compared against strict OTA reader; selected old error paths bypass close, 04.x closes after get/set/commit error where open succeeded. Dirty write lacks immediate result check; mode record +6 normalization observed on selected restore/write. See research/nvs-restore-error.md and JSON. All-mode restart, failure retry, runtime durability and physical P0 remain OPEN. Status-only chat.
