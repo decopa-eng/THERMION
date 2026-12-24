@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "stage": 139,
+  "agent": "00",
+  "status": "PASS_STATIC_ONLY",
+  "workflow": ".github/workflows/agent00-stage139-command-puback-gate.yml",
+  "verifier": "tools/verify_agent00_command_puback_gate.py",
+  "github_actions": {
+    "run_id": 51633965491,
+    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51633965491",
+    "commit": "5946a3e615631b9cb91ea4f9cc7641dd002c8874",
+    "conclusion": "success",
+    "runner": "ubuntu-24.04",
+    "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241"
+  },
+  "findings": [
+    "OTA command path requires de34 auxiliary byte, de40 sync handle, de2c helper-state byte, de2e previous_result_puback, and de18 ota_guard timer handle",
+    "Null sync handle and wait-result failures route to ota_busy; missing PUBACK flag or timer/helper prerequisites route to ota_unavailable",
+    "Five-entry reconciliation scans four records at 568-byte stride plus alternate fifth record",
+    "Four 32-bit record fields compared against context+0x1000 mirror fields",
+    "Distinct result reasons include command_conflict, recorded, task_identity_conflict, wrong_device, ota_result_pending and other command/OTA reasons",
+    "No direct store to previous_result_puback in the command-processing function range"
+  ],
+  "limits": [
+    "Static only; no live command transport, broker PUBACK, or server acknowledgement.",
+    "Meaning of auxiliary state bytes and synchronization handle remain unresolved.",
+    "Function launch mechanism remains unresolved."
+  ]
+}
