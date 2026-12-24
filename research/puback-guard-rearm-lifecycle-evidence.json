@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "stage": 136,
+  "agent": "00",
+  "status": "STATIC_TWO_BYTE_STATE_LIFECYCLE",
+  "firmware": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "path": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+    "version": "04.00.00.02",
+    "sha256": "a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207"
+  },
+  "state_bytes": {
+    "previous_result_puback": {
+      "address": "0x3fc9de2e",
+      "base_offset": -466,
+      "reads": [
+        "0x420120c8",
+        "0x42012568",
+        "0x420125a2",
+        "0x42012d92"
+      ],
+      "stores": [
+        "0x4200fee6",
+        "0x4200ff6e",
+        "0x42011afe",
+        "0x42011bba",
+        "0x42011be2",
+        "0x42011c38",
+        "0x42012126"
+      ]
+    },
+    "sequence_reservation_inhibit": {
+      "address": "0x3fc9de20",
+      "base_offset": -480,
+      "reads": [
+        "0x42012118"
+      ],
+      "stores": [
+        {
+          "pc": "0x4200ff78",
+          "value": 1,
+          "meaning": "allocator failure/high-water ceiling"
+        },
+        {
+          "pc": "0x4200ff90",
+          "value": 0,
+          "meaning": "successful NVS reservation path"
+        }
+      ],
+      "executable_reference_count": {
+        "read": 1,
+        "write": 2
+      }
+    }
+  },
+  "rearm_path": {
+    "entry": "0x42012080",
+    "previous_flag_load": "0x420120c8",
+    "previous_flag_nonzero_branch": {
+      "pc": "0x420120d0",
+      "target": "0x4201213a"
+    },
+    "other_gate_reads": [
+      "0x420120d6:-478",
+      "0x420120e0:-456"
+    ],
+    "inhibit_load": "0x42012118",
+    "inhibit_nonzero_branch": {
+      "pc": "0x4201211c",
+      "target": "0x420123e0"
+    },
+    "set_previous_flag": {
+      "pc": "0x42012126",
+      "value": 1
+    },
+    "set_other_state": {
+      "pc": "0x4201212e",
+      "gp_offset": -1632,
+      "value": 1
+    }
+  },
+  "allocator_cross_link": {
+    "entry": "0x4200ff08",
+    "failure_clear_prev_flag": "0x4200ff6e",
+    "failure_set_inhibit": "0x4200ff78",
+    "success_clear_inhibit": "0x4200ff90",
+    "success_high_water_update": [
+      "0x4200ff94",
+      "0x4200ff98"
+    ],
+    "success_return": "0x4200ffa4",
+    "failure_return": "0x4200ff7c"
+  },
+  "adjacent_string": {
+    "value": "ota_result_pending",
+    "address": "0x3c0f4e10",
+    "reference_lui": "0x42011a44",
+    "reference_addi": "0x42011a48",
+    "relationship": "adjacent OTA-manager error path; semantic ownership not inferred"
+  },
+  "limits": [
+    "The boolean writer at 0x42011afe caller remains unresolved.",
+    "No direct PUBLISHED-callback write to either de2e or de20 was found.",
+    "No live MQTT PUBACK, broker, server or physical validation.",
+    "No product-level meaning assigned to the inhibit byte beyond observed set/clear/re-arm gating."
+  ]
+}
