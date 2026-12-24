@@ -324,3 +324,5 @@ Stage 92 CI follow-up: free standard runner run 51558373588, job 159347166767, v
 
 ## Stage 93 — Ajan 00
 04.x task delete self -> deferred idle reclamation; non-current -> immediate disposal after critical exit. Ownership byte +333 selects stack+TCB, TCB only or neither. 12 direct deletion calls, two disposal calls, three current-task stack watermark calls. MQTT stop notification precedes self-deletion, not proof of resource recovery. No runtime latency, memory savings, device operation or P0 closure. Host checker added; CI separate.
+
+Stage 93 CI follow-up: free standard runner run 51559912176, job 159352286535, verified commit 2fb94921c2069f11bef20b2870e6f9e7df348b63, completed success. 8 new static groups and prior regressions PASS (6897 counted groups/cases; 482 static, 6409 synthetic/abstract, 6 arithmetic). Next prioritize distinct task creation/stack ownership and resource budget gaps or consolidation; avoid repeat deletion/watermark scans. All physical P0 OPEN.

@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "stage": 93,
+  "agent": "00",
+  "verified_commit": "2fb94921c2069f11bef20b2870e6f9e7df348b63",
+  "run_id": 51559912176,
+  "job_id": 159352286535,
+  "status": "completed",
+  "conclusion": "success",
+  "primary_images": {
+    "passed": 6,
+    "total": 6
+  },
+  "static_calibration": {
+    "passed": 12,
+    "total": 12
+  },
+  "synthetic_raw_cases": {
+    "passed": 4096,
+    "total": 4096
+  },
+  "static_publication": {
+    "passed": 12,
+    "total": 12
+  },
+  "abstract_publication": {
+    "passed": 16,
+    "total": 16
+  },
+  "static_fault_routing": {
+    "passed": 12,
+    "total": 12
+  },
+  "static_update_admission": {
+    "passed": 12,
+    "total": 12
+  },
+  "notification_producer_inventory": {
+    "passed": 8,
+    "total": 8
+  },
+  "startup_request_initialization": {
+    "passed": 6,
+    "total": 6
+  },
+  "control_startup_order": {
+    "passed": 6,
+    "total": 6
+  },
+  "gpio_driver_service": {
+    "passed": 10,
+    "total": 10
+  },
+  "application_partition_boundary": {
+    "passed": 6,
+    "total": 6
+  },
+  "button_event_lifetime": {
+    "passed": 10,
+    "total": 10
+  },
+  "local_action_indicator": {
+    "passed": 10,
+    "total": 10
+  },
+  "scope": "Selected static anchors, interval arithmetic and bounded abstract/synthetic models; no runtime task reclamation latency, watermark samples, CPU cost, physical output or product acceptance.",
+  "nvs_record_groups": {
+    "passed": 11,
+    "total": 11
+  },
+  "nvs_deferred_write": {
+    "passed": 7,
+    "total": 7
+  },
+  "legacy_nvs_record_groups": {
+    "passed": 40,
+    "total": 40
+  },
+  "cross_version_marker_groups": {
+    "passed": 6,
+    "total": 6
+  },
+  "synthetic_directional_lengths": {
+    "passed": 255,
+    "total": 255
+  },
+  "abstract_migration_prefix": {
+    "passed": 285,
+    "total": 285
+  },
+  "abstract_publication_gate": {
+    "passed": 570,
+    "total": 570
+  },
+  "nominal_nvs_entry_arithmetic": {
+    "passed": 6,
+    "total": 6
+  },
+  "local_action_record_ownership": {
+    "passed": 11,
+    "total": 11
+  },
+  "selected_address_provenance": {
+    "passed": 8,
+    "total": 8
+  },
+  "bounded_provenance_inventory": {
+    "passed": 1,
+    "total": 1
+  },
+  "drying_session_lifetime": {
+    "passed": 12,
+    "total": 12
+  },
+  "legacy_drying": {
+    "passed": 20,
+    "total": 20
+  },
+  "selected_drying_profiles": {
+    "passed": 2,
+    "total": 2
+  },
+  "drying_material_cancellation": {
+    "passed": 12,
+    "total": 12
+  },
+  "legacy_material_profiles": {
+    "passed": 20,
+    "total": 20
+  },
+  "synthetic_drying_time_accounting": {
+    "passed": 5,
+    "total": 5
+  },
+  "mode_change_recovery": {
+    "passed": 10,
+    "total": 10
+  },
+  "mode_restore_rearm": {
+    "passed": 24,
+    "total": 24
+  },
+  "legacy_fault_work_gate": {
+    "passed": 5,
+    "total": 5
+  },
+  "abstract_rearm_edges": {
+    "passed": 1170,
+    "total": 1170
+  },
+  "abstract_rearm_traces": {
+    "passed": 12,
+    "total": 12
+  },
+  "legacy_report_durability": {
+    "passed": 25,
+    "total": 25
+  },
+  "legacy_dirty_producers": {
+    "passed": 20,
+    "total": 20
+  },
+  "legacy_websocket_ownership": {
+    "passed": 25,
+    "total": 25
+  },
+  "legacy_allocator_shutdown": {
+    "passed": 20,
+    "total": 20
+  },
+  "cloud_mqtt_session": {
+    "passed": 12,
+    "total": 12
+  },
+  "mqtt_reconnect_lifetime": {
+    "passed": 10,
+    "total": 10
+  },
+  "source_field_freshness": {
+    "passed": 10,
+    "total": 10
+  },
+  "gpio_request_mirror": {
+    "passed": 14,
+    "total": 14
+  },
+  "restart_output_admission": {
+    "passed": 8,
+    "total": 8
+  },
+  "mqtt_tls_verification": {
+    "passed": 5,
+    "total": 5
+  },
+  "ble_parser_admission": {
+    "passed": 6,
+    "total": 6
+  },
+  "static_sram_reservations": {
+    "passed": 12,
+    "total": 12
+  },
+  "heap_telemetry_largest_fit": {
+    "passed": 8,
+    "total": 8
+  },
+  "task_termination_reclaim": {
+    "passed": 8,
+    "total": 8
+  }
+}

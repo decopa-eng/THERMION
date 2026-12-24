@@ -17,3 +17,5 @@ The previously resolved watermark helper reads stack base and scans consecutive 
 Independent acceptance: record task termination request, worker exit acknowledgement and observed resource reclamation separately. Verify stack and TCB ownership, cleanup of application buffers and locks, idle service under load and repeated connect/disconnect lifetimes on an isolated independent target. Compare matched-capability heap snapshots and stack watermarks using representative peak workloads. No stack reduction or scheduling policy adopted. No runtime measurements, firmware execution, deployment or physical P0 closure. GNU C++23 / ESP-IDF 6.1.1 unchanged.
 
 Host replay verifies selected groups; CI recorded separately.
+
+**CI execution follow-up:** [run 51559912176](https://github.com/decopa-eng/THERMION/actions/runs/51559912176), job 159352286535, exact commit 2fb94921c2069f11bef20b2870e6f9e7df348b63. Success; 8/8 new selected static groups and all 49 prior PASS summary lines verified. [CI result](agent00-stage93-ci-result.json). No runtime resource reclamation or stack measurement.
