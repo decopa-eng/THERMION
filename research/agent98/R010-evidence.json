@@ -1,0 +1,572 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "baseline": "b71010f8e6d92639d94bec71d83ec12c9e435379",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sources": [
+    {
+      "path": "docs/en/api-reference/storage/nvs_flash.rst",
+      "blob": "9f8e041c42c95393e0f8456713727c70f8ab5b1c"
+    },
+    {
+      "path": "components/nvs_flash/include/nvs.h",
+      "blob": "c6c50f61a05dc4ba7b994ac60a32d7496d3b5dda"
+    },
+    {
+      "path": "components/nvs_flash/include/nvs_flash.h",
+      "blob": "5dba3797a4d60b375efaa20f5e16f97e3e068744"
+    },
+    {
+      "path": "components/nvs_flash/Kconfig",
+      "blob": "9c024b3ac51728686132759d5f8ddab6a92b21f8"
+    },
+    {
+      "path": "docs/en/api-reference/storage/wear-levelling.rst",
+      "blob": "67d01488c9a763184400ca292edbefc20c670a0f"
+    },
+    {
+      "path": "components/wear_levelling/Kconfig",
+      "blob": "e778dc486771c2e0fa59c47331581a0c81b2f5a4"
+    },
+    {
+      "path": "components/wear_levelling/README.rst",
+      "blob": "a6c870ebd99b531b05f7516240b9685c5e822285"
+    }
+  ],
+  "execution": "Original connector JavaScript model executed in this turn",
+  "model": {
+    "coalescing": [
+      {
+        "name": "every_observation",
+        "period": 1,
+        "force": true,
+        "histories": 6561,
+        "writes": 52488,
+        "mismatchAtCut": 0,
+        "cuts": 52488,
+        "maxLag": 0,
+        "maxWrites": 8,
+        "finalMatches": 6561,
+        "example": null
+      },
+      {
+        "name": "changed_only",
+        "period": 1,
+        "force": false,
+        "histories": 6561,
+        "writes": 34992,
+        "mismatchAtCut": 0,
+        "cuts": 52488,
+        "maxLag": 0,
+        "maxWrites": 8,
+        "finalMatches": 6561,
+        "example": null
+      },
+      {
+        "name": "coalesced_2",
+        "period": 2,
+        "force": false,
+        "histories": 6561,
+        "writes": 17496,
+        "mismatchAtCut": 17496,
+        "cuts": 52488,
+        "maxLag": 1,
+        "maxWrites": 4,
+        "finalMatches": 6561,
+        "example": {
+          "seq": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cutAfterObservation": 1,
+          "lastFlushObservation": 0,
+          "saved": 0,
+          "latest": 1,
+          "writesSoFar": 0
+        }
+      },
+      {
+        "name": "coalesced_4",
+        "period": 4,
+        "force": false,
+        "histories": 6561,
+        "writes": 8748,
+        "mismatchAtCut": 26244,
+        "cuts": 52488,
+        "maxLag": 3,
+        "maxWrites": 2,
+        "finalMatches": 6561,
+        "example": {
+          "seq": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cutAfterObservation": 3,
+          "lastFlushObservation": 0,
+          "saved": 0,
+          "latest": 1,
+          "writesSoFar": 0
+        }
+      },
+      {
+        "name": "coalesced_8",
+        "period": 8,
+        "force": false,
+        "histories": 6561,
+        "writes": 4374,
+        "mismatchAtCut": 30618,
+        "cuts": 52488,
+        "maxLag": 7,
+        "maxWrites": 1,
+        "finalMatches": 6561,
+        "example": {
+          "seq": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cutAfterObservation": 7,
+          "lastFlushObservation": 0,
+          "saved": 0,
+          "latest": 1,
+          "writesSoFar": 0
+        }
+      }
+    ],
+    "entries": [
+      {
+        "payloadBytes": 1,
+        "stringEntries": 2,
+        "blob": [
+          {
+            "chunks": 1,
+            "entryCount": 3
+          }
+        ]
+      },
+      {
+        "payloadBytes": 31,
+        "stringEntries": 2,
+        "blob": [
+          {
+            "chunks": 1,
+            "entryCount": 3
+          }
+        ]
+      },
+      {
+        "payloadBytes": 32,
+        "stringEntries": 3,
+        "blob": [
+          {
+            "chunks": 1,
+            "entryCount": 3
+          }
+        ]
+      },
+      {
+        "payloadBytes": 33,
+        "stringEntries": 3,
+        "blob": [
+          {
+            "chunks": 1,
+            "entryCount": 4
+          },
+          {
+            "chunks": 2,
+            "entryCount": 5
+          }
+        ]
+      },
+      {
+        "payloadBytes": 63,
+        "stringEntries": 3,
+        "blob": [
+          {
+            "chunks": 1,
+            "entryCount": 4
+          },
+          {
+            "chunks": 2,
+            "entryCount": 5
+          }
+        ]
+      },
+      {
+        "payloadBytes": 64,
+        "stringEntries": 4,
+        "blob": [
+          {
+            "chunks": 1,
+            "entryCount": 4
+          },
+          {
+            "chunks": 2,
+            "entryCount": 5
+          }
+        ]
+      },
+      {
+        "payloadBytes": 65,
+        "stringEntries": 4,
+        "blob": [
+          {
+            "chunks": 1,
+            "entryCount": 5
+          },
+          {
+            "chunks": 2,
+            "entryCount": 6
+          }
+        ]
+      },
+      {
+        "payloadBytes": 127,
+        "stringEntries": 5,
+        "blob": [
+          {
+            "chunks": 1,
+            "entryCount": 6
+          },
+          {
+            "chunks": 2,
+            "entryCount": 7
+          },
+          {
+            "chunks": 4,
+            "entryCount": 9
+          }
+        ]
+      },
+      {
+        "payloadBytes": 128,
+        "stringEntries": 6,
+        "blob": [
+          {
+            "chunks": 1,
+            "entryCount": 6
+          },
+          {
+            "chunks": 2,
+            "entryCount": 7
+          },
+          {
+            "chunks": 4,
+            "entryCount": 9
+          }
+        ]
+      },
+      {
+        "payloadBytes": 129,
+        "stringEntries": 6,
+        "blob": [
+          {
+            "chunks": 1,
+            "entryCount": 7
+          },
+          {
+            "chunks": 2,
+            "entryCount": 8
+          },
+          {
+            "chunks": 4,
+            "entryCount": 10
+          }
+        ]
+      },
+      {
+        "payloadBytes": 255,
+        "stringEntries": 9,
+        "blob": [
+          {
+            "chunks": 1,
+            "entryCount": 10
+          },
+          {
+            "chunks": 2,
+            "entryCount": 11
+          },
+          {
+            "chunks": 4,
+            "entryCount": 13
+          },
+          {
+            "chunks": 8,
+            "entryCount": 17
+          }
+        ]
+      },
+      {
+        "payloadBytes": 256,
+        "stringEntries": 10,
+        "blob": [
+          {
+            "chunks": 1,
+            "entryCount": 10
+          },
+          {
+            "chunks": 2,
+            "entryCount": 11
+          },
+          {
+            "chunks": 4,
+            "entryCount": 13
+          },
+          {
+            "chunks": 8,
+            "entryCount": 17
+          }
+        ]
+      },
+      {
+        "payloadBytes": 257,
+        "stringEntries": 10,
+        "blob": [
+          {
+            "chunks": 1,
+            "entryCount": 11
+          },
+          {
+            "chunks": 2,
+            "entryCount": 12
+          },
+          {
+            "chunks": 4,
+            "entryCount": 14
+          },
+          {
+            "chunks": 8,
+            "entryCount": 18
+          }
+        ]
+      },
+      {
+        "payloadBytes": 1023,
+        "stringEntries": 33,
+        "blob": [
+          {
+            "chunks": 1,
+            "entryCount": 34
+          },
+          {
+            "chunks": 2,
+            "entryCount": 35
+          },
+          {
+            "chunks": 4,
+            "entryCount": 37
+          },
+          {
+            "chunks": 8,
+            "entryCount": 41
+          }
+        ]
+      },
+      {
+        "payloadBytes": 1024,
+        "stringEntries": 34,
+        "blob": [
+          {
+            "chunks": 1,
+            "entryCount": 34
+          },
+          {
+            "chunks": 2,
+            "entryCount": 35
+          },
+          {
+            "chunks": 4,
+            "entryCount": 37
+          },
+          {
+            "chunks": 8,
+            "entryCount": 41
+          }
+        ]
+      },
+      {
+        "payloadBytes": 3999,
+        "stringEntries": 126,
+        "blob": [
+          {
+            "chunks": 1,
+            "entryCount": 127
+          },
+          {
+            "chunks": 2,
+            "entryCount": 128
+          },
+          {
+            "chunks": 4,
+            "entryCount": 130
+          },
+          {
+            "chunks": 8,
+            "entryCount": 134
+          }
+        ]
+      }
+    ],
+    "daily": [
+      {
+        "intervalSeconds": 1,
+        "logicalSetsPerDay": 86400,
+        "entriesPerSet": 1,
+        "logicalEntryDemandPerDay": 86400,
+        "per365Days": 31536000
+      },
+      {
+        "intervalSeconds": 1,
+        "logicalSetsPerDay": 86400,
+        "entriesPerSet": 4,
+        "logicalEntryDemandPerDay": 345600,
+        "per365Days": 126144000
+      },
+      {
+        "intervalSeconds": 1,
+        "logicalSetsPerDay": 86400,
+        "entriesPerSet": 10,
+        "logicalEntryDemandPerDay": 864000,
+        "per365Days": 315360000
+      },
+      {
+        "intervalSeconds": 10,
+        "logicalSetsPerDay": 8640,
+        "entriesPerSet": 1,
+        "logicalEntryDemandPerDay": 8640,
+        "per365Days": 3153600
+      },
+      {
+        "intervalSeconds": 10,
+        "logicalSetsPerDay": 8640,
+        "entriesPerSet": 4,
+        "logicalEntryDemandPerDay": 34560,
+        "per365Days": 12614400
+      },
+      {
+        "intervalSeconds": 10,
+        "logicalSetsPerDay": 8640,
+        "entriesPerSet": 10,
+        "logicalEntryDemandPerDay": 86400,
+        "per365Days": 31536000
+      },
+      {
+        "intervalSeconds": 60,
+        "logicalSetsPerDay": 1440,
+        "entriesPerSet": 1,
+        "logicalEntryDemandPerDay": 1440,
+        "per365Days": 525600
+      },
+      {
+        "intervalSeconds": 60,
+        "logicalSetsPerDay": 1440,
+        "entriesPerSet": 4,
+        "logicalEntryDemandPerDay": 5760,
+        "per365Days": 2102400
+      },
+      {
+        "intervalSeconds": 60,
+        "logicalSetsPerDay": 1440,
+        "entriesPerSet": 10,
+        "logicalEntryDemandPerDay": 14400,
+        "per365Days": 5256000
+      },
+      {
+        "intervalSeconds": 300,
+        "logicalSetsPerDay": 288,
+        "entriesPerSet": 1,
+        "logicalEntryDemandPerDay": 288,
+        "per365Days": 105120
+      },
+      {
+        "intervalSeconds": 300,
+        "logicalSetsPerDay": 288,
+        "entriesPerSet": 4,
+        "logicalEntryDemandPerDay": 1152,
+        "per365Days": 420480
+      },
+      {
+        "intervalSeconds": 300,
+        "logicalSetsPerDay": 288,
+        "entriesPerSet": 10,
+        "logicalEntryDemandPerDay": 2880,
+        "per365Days": 1051200
+      },
+      {
+        "intervalSeconds": 900,
+        "logicalSetsPerDay": 96,
+        "entriesPerSet": 1,
+        "logicalEntryDemandPerDay": 96,
+        "per365Days": 35040
+      },
+      {
+        "intervalSeconds": 900,
+        "logicalSetsPerDay": 96,
+        "entriesPerSet": 4,
+        "logicalEntryDemandPerDay": 384,
+        "per365Days": 140160
+      },
+      {
+        "intervalSeconds": 900,
+        "logicalSetsPerDay": 96,
+        "entriesPerSet": 10,
+        "logicalEntryDemandPerDay": 960,
+        "per365Days": 350400
+      },
+      {
+        "intervalSeconds": 3600,
+        "logicalSetsPerDay": 24,
+        "entriesPerSet": 1,
+        "logicalEntryDemandPerDay": 24,
+        "per365Days": 8760
+      },
+      {
+        "intervalSeconds": 3600,
+        "logicalSetsPerDay": 24,
+        "entriesPerSet": 4,
+        "logicalEntryDemandPerDay": 96,
+        "per365Days": 35040
+      },
+      {
+        "intervalSeconds": 3600,
+        "logicalSetsPerDay": 24,
+        "entriesPerSet": 10,
+        "logicalEntryDemandPerDay": 240,
+        "per365Days": 87600
+      }
+    ],
+    "limitWitness": {
+      "payloadBytes": 256,
+      "oldSingleChunkEntries": 10,
+      "newSingleChunkEntries": 10,
+      "availableForNew": 9,
+      "canUpdateByEntryCount": false,
+      "reason": "Old value is still occupied when new value must be stored; even the minimum new entry demand exceeds available entries."
+    }
+  },
+  "limits": [
+    "No SDK NVS or wear-levelling code executed, no OEM disassembly",
+    "No flash chip, erase count, endurance, write amplification, physical power cut or target latency measured",
+    "Abstract coalescing model only for an invented noncritical preference with synchronous infallible store; no safety-related record may be delayed based on this model",
+    "Cut samples are after completed observation intervals, not physical interrupted writes; no probability inference",
+    "Logical entry demand is not flash program/erase counts or expected lifetime",
+    "No product policy, thresholds, storage schema or partition changes"
+  ]
+}
