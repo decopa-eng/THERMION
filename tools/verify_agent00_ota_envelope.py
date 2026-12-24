@@ -129,8 +129,7 @@ def main():
     assert branch(0x4200c4dc)==(0x4200c516,1,18,0)
     assert jal(0x4200c528)==0x42047176
     assert c_mv(0x4200c520,12,18)
-    # msg_id is prepared by local helper/loop; only the ten-iteration loop and
-    # String insertion are asserted. The runtime alphabet contents are not assumed.
+    # msg_id is prepared by a ten-iteration local generator; the runtime alphabet contents are not assumed.
     assert c_li(0x4200c3c4,23,10)
     assert c_addi(0x4200c3dc,8,1)
     assert branch(0x4200c3e4)==(0x4200c3d0,1,8,23)
