@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "stage": 117,
+  "agent": "00",
+  "success": {
+    "run_id": 51583318798,
+    "job_id": 159430488980,
+    "commit": "2d06b93967578195f0d724676a7e6a5a9d6460e5",
+    "source_contract_groups": "12/12",
+    "cut_point_classifications": "7/7",
+    "conclusion": "success"
+  },
+  "earlier_failure": {
+    "run_id": 51583043545,
+    "reason": "checker selected the first error branch rather than the final chunk cleanup block"
+  },
+  "latest_extension": {
+    "run_id": 51583467428,
+    "job_id": 159430989186,
+    "commit": "f61af10ffad5ae20f2b73fe82aa7e91b645b825a",
+    "last_observed": "in_progress",
+    "purpose": "additional best-effort recovery error-propagation assertion"
+  },
+  "scope": "Successful CI validates pinned public source patterns and abstract cut-point labels only; no target flash or power-loss test."
+}
