@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "stage": "THM-A02-R012",
+  "date": "2026-12-24",
+  "sdk": {
+    "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "version": "6.1.1",
+    "compiler": "esp-15.2.0_20251204 GCC 15.2.0",
+    "image": "espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+    "config": "CONFIG_LIBC_PICOLIBC=y",
+    "compile_standards": [
+      "gnu++26",
+      "gnu++23"
+    ],
+    "effective_standard": "gnu++23",
+    "macro_assertion": "PASS",
+    "object": {
+      "text": 16,
+      "data": 0,
+      "bss": 0,
+      "undefined_symbols": 0,
+      "class": "ELF32",
+      "type": "REL",
+      "machine": "RISC-V",
+      "abi": "RVC, soft-float"
+    },
+    "ninja_steps": 835,
+    "full_application_link": "NOT_RUN",
+    "picolibc_link": "NOT_RUN",
+    "probe_runtime": "NOT_RUN"
+  },
+  "ci": {
+    "workflow_commit": "4007f2ad0c1c8a178b1cc02c2608532e3beae762",
+    "run": 51478734960,
+    "job": 159085786115,
+    "conclusion": "success",
+    "log_verified": true
+  },
+  "model": {
+    "result": "PASS",
+    "checks": 1,
+    "sequences": 16807,
+    "steps": 84035,
+    "completed": 5898,
+    "notifyFailures": 1966,
+    "duplicateAttemptsBlocked": 30117,
+    "acquireFailures": 10039,
+    "workFailures": 1966,
+    "scope": "abstract ownership ledger; notification failure does not resurrect ownership by construction; not real SDK regression, concurrency or timing proof",
+    "commit": "14b67ee1dbadf1875ef92ae27b2d587fc4fdba52",
+    "execution": "V8 isolate; same function serialized"
+  },
+  "scope": "SDK component compile-only and abstract resource accounting; no product source or hardware validation"
+}
