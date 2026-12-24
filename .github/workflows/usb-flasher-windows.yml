@@ -75,11 +75,10 @@ jobs:
           Copy-Item dist/THERMION_USB_Flasher.exe release/
           Copy-Item tools/usb_flasher/README_TR.md release/
           Get-FileHash dist/THERMION_USB_Flasher.exe -Algorithm SHA256 | Format-List | Out-File release/SHA256.txt
-          Compress-Archive -Path release/* -DestinationPath THERMION_USB_Flasher_Windows_x64.zip -Force
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: THERMION_USB_Flasher_Windows_x64
-          path: THERMION_USB_Flasher_Windows_x64.zip
+          path: release/*
           if-no-files-found: error
           retention-days: 30
