@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "Public integration client and documentation review, no vendor code transfer or device access.",
+  "sources": [
+    {
+      "repo": "prusa3d/prusa-connect-homeassistant",
+      "ref": "5b929b0ca26bd03de718caf15474d66171f0ea5b",
+      "path": "README.md",
+      "blob": "175bfc42981b89358db90f303cd00988c6a06576",
+      "lines": "11-25,158-172",
+      "observation": "Integration consumes a separate self-hosted Connect server's API and events, not direct embedded Link. Reconnection and continuity loss call for fresh server snapshot. Separate integrations can represent the same printer twice."
+    },
+    {
+      "repo": "prusa3d/prusa-connect-homeassistant",
+      "ref": "5b929b0ca26bd03de718caf15474d66171f0ea5b",
+      "path": "custom_components/prusa_connect/coordinator.py",
+      "blob": "bcb2d3d3751ccb820048624e6fc85fabcf08febf",
+      "lines": "114-130,180-269",
+      "observation": "Fleet snapshot and event updates have different roles. Device presence and telemetry are separate. Queued display updates cannot restore failed update status; refresh is required."
+    },
+    {
+      "repo": "prusa3d/prusa-connect-homeassistant",
+      "ref": "5b929b0ca26bd03de718caf15474d66171f0ea5b",
+      "path": "custom_components/prusa_connect/entity.py",
+      "blob": "7bfac4ce9d7e437b1f3c2bfa8f74e5362d24fdab",
+      "lines": "44-78",
+      "observation": "Entity identity combines server instance, device and tool context. Device availability requires connection and update success; tool availability additionally requires enabled tool."
+    },
+    {
+      "repo": "prusa3d/prusa-connect-homeassistant",
+      "ref": "5b929b0ca26bd03de718caf15474d66171f0ea5b",
+      "path": "custom_components/prusa_connect/sensor.py",
+      "blob": "c3665cc84e98dfbf4623847a22ce2f4dd10642a2",
+      "lines": "109-116,143-185",
+      "observation": "Bed and nozzle temperature sensors are distinct; fan readings use RPM and are per head. UI entity existence does not prove physical measurement age."
+    },
+    {
+      "repo": "prusa3d/prusa-connect-homeassistant",
+      "ref": "5b929b0ca26bd03de718caf15474d66171f0ea5b",
+      "path": "lib/src/prusa_connect/models.py",
+      "blob": "75da9c2696ccf6add7b966c859df537768282447",
+      "lines": "54-73,228-300,401-483",
+      "observation": "Model preserves separate state paths and device metadata. Null patch removes a path; active-head accessor has a head-zero fallback which must not be promoted to physical head selection evidence. Numeric helpers reject booleans."
+    },
+    {
+      "repo": "prusa3d/prusa-connect-homeassistant",
+      "ref": "5b929b0ca26bd03de718caf15474d66171f0ea5b",
+      "path": "lib/tests/test_models.py",
+      "blob": "2dc7e757edbf6fc862c0f05f763dad95f2b082eb",
+      "lines": "72-116",
+      "observation": "Vendor test descriptions cover disabled heads, missing feature metadata, removed readings and fallback head identity. Read, not executed."
+    },
+    {
+      "repo": "prusa3d/prusa-connect",
+      "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+      "path": "docs/src/content/docs/onboarding/the-model.md",
+      "blob": "813d004d0df6ac0b3536c24a77b1335f3997a7ac",
+      "lines": "374-420",
+      "observation": "Documentation distinguishes telemetry notifications from durable state events. Telemetry has no replay offset; a durable event cursor cannot establish measurement completeness."
+    },
+    {
+      "repo": "prusa3d/prusa-connect",
+      "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+      "path": "internal/printer/profile/alias.go",
+      "blob": "f0b459b1dfe3f9cc0094c0ef2259ec30791237a7",
+      "lines": "27-98",
+      "observation": "Profile lookup distinguishes reported model, normalized spelling and aliases. Unmatched profile does not imply that the printer is absent."
+    },
+    {
+      "repo": "prusa3d/prusa-connect",
+      "ref": "e59d39ce55f63cdfcaf208a8f757eb5b434bf8ad",
+      "path": "internal/printer/profile/version.go",
+      "blob": "42bd4b5a7830c72f573be81b8014c57982e43d52",
+      "lines": "21-86,147-162",
+      "observation": "Profile version interpretation distinguishes unknown labels, numeric components and prerelease ordering. Preserve original firmware string alongside any normalized metadata."
+    }
+  ],
+  "source_identity_verified": 9,
+  "limitations": [
+    "Two previously inventoried repositories; no new tree count claimed.",
+    "Vendor tests read only. No actual server, printer or physical compatibility verified.",
+    "Stage 02 write gap remains open; previous blocked action not retried."
+  ]
+}

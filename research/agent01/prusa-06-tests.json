@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "scope": "Synthetic source identity and display metadata checks only; no protocol implementation, device access or control.",
+  "total": 21,
+  "passed": 21,
+  "cases": [
+    {
+      "name": "valid",
+      "pass": true
+    },
+    {
+      "name": "same",
+      "pass": true
+    },
+    {
+      "name": "server",
+      "pass": true
+    },
+    {
+      "name": "device",
+      "pass": true
+    },
+    {
+      "name": "head",
+      "pass": true
+    },
+    {
+      "name": "missing",
+      "pass": true
+    },
+    {
+      "name": "provider_direct",
+      "pass": true
+    },
+    {
+      "name": "provider_bridge",
+      "pass": true
+    },
+    {
+      "name": "provider_server",
+      "pass": true
+    },
+    {
+      "name": "provider_future",
+      "pass": true
+    },
+    {
+      "name": "display_0",
+      "pass": true
+    },
+    {
+      "name": "display_1",
+      "pass": true
+    },
+    {
+      "name": "display_2",
+      "pass": true
+    },
+    {
+      "name": "display_3",
+      "pass": true
+    },
+    {
+      "name": "display_4",
+      "pass": true
+    },
+    {
+      "name": "display_5",
+      "pass": true
+    },
+    {
+      "name": "display_6",
+      "pass": true
+    },
+    {
+      "name": "display_7",
+      "pass": true
+    },
+    {
+      "name": "head_label_reported",
+      "pass": true
+    },
+    {
+      "name": "head_label_fallback",
+      "pass": true
+    },
+    {
+      "name": "head_label_missing",
+      "pass": true
+    }
+  ]
+}

@@ -41,3 +41,5 @@ Prusa 01 CI [775/775](prusa-01-ci.json). Stage 02 write blocked and not committe
 Prusa 03 CI [795/795](prusa-03-ci.json). Stage 04 [historical status schema](prusa-04.md), [evidence](prusa-04-evidence.json), [tests](prusa-04-tests.json). Source history only, actual device compatibility open. Stage 02 remains uncommitted. CI separate.
 
 Prusa 04 CI [821/821](prusa-04-ci.json). Stage 05 [bridge and job metadata](prusa-05.md), [evidence](prusa-05-evidence.json), [tests](prusa-05-tests.json). Stage 02 write gap remains open; actual compatibility unverified. CI separate.
+
+Prusa 05 CI [847/847](prusa-05-ci.json). Stage 06 [server integration metadata](prusa-06.md), [evidence](prusa-06-evidence.json), [tests](prusa-06-tests.json). Stage 02 write gap and real device validation open. CI separate.
