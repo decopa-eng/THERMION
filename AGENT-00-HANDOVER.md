@@ -100,3 +100,6 @@ Six primary images: 12 identical ECP curve metadata entries, 12-byte stride, zer
 
 ## Stage 43 — Ajan 00
 04.x selected TLSF two-sided coalescing and reinsertion; realloc null/zero, adjacent growth, split and move/failure ownership paths; multi-heap success accounting corroborated. Largest-block helper and full CFG remain unresolved; no measured fragmentation/CPU/heap or physical P0 closure. See research/heap-realloc-coalescing.md and JSON. Status-only chat.
+
+## Stage 44 — Ajan 00
+Six images: matching physical SRAM region descriptors, legacy/new stride 16/20; no file-backed IRAM alias/DRAM overlap. 04.x selected static SRAM reservation 130000 B, not heap size. ROM cache reference screen and 04.x selected suspend/resume helpers. Confirmed conditional IRAM callback calls into IROM; cache-off execution not proven, safety-relevant closure concern remains open. See research/sram-cache-boundary.md and JSON. No operation or P0 closure; status-only chat.

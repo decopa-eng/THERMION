@@ -1,0 +1,615 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Six pinned BIN rereads; aligned 16/20-byte memory-region descriptor screen and bounded executable xrefs, physical alias interval arithmetic, direct ROM cache-call screening, selected 04.x reservation and interrupt call operand checks. No device operation.",
+  "sdk": {
+    "refs": [
+      "v5.1.4",
+      "v5.3.3"
+    ],
+    "memory_layout": "components/heap/port/esp32c3/memory_layout.c",
+    "region_header": "components/heap/include/heap_memory_layout.h",
+    "linker": "components/esp_system/ld/esp32c3/memory.ld.in",
+    "rom": "components/esp_rom/esp32c3/ld/esp32c3.rom.ld",
+    "cache": "components/hal/cache_hal.c",
+    "flash": "components/spi_flash/cache_utils.c"
+  },
+  "alias_offset": 7340032,
+  "images": [
+    {
+      "version": "1.0.1",
+      "blob": "1aa0d3695f1dad183c419ae0d4caf741839779de",
+      "table": "0x3c0e1d24",
+      "table_stride": 16,
+      "table_reference": "0x4200223e",
+      "regions": [
+        {
+          "start": "0x3fc80000",
+          "size": 131072,
+          "iram": "0x40380000",
+          "type": 0,
+          "startup_stack": null
+        },
+        {
+          "start": "0x3fca0000",
+          "size": 131072,
+          "iram": "0x403a0000",
+          "type": 0,
+          "startup_stack": null
+        },
+        {
+          "start": "0x3fcc0000",
+          "size": 116496,
+          "iram": "0x403c0000",
+          "type": 1,
+          "startup_stack": null
+        },
+        {
+          "start": "0x3fcdc710",
+          "size": 14576,
+          "iram": "0x403dc710",
+          "type": 2,
+          "startup_stack": null
+        },
+        {
+          "start": "0x50000000",
+          "size": 8192,
+          "iram": "0x0",
+          "type": 6,
+          "startup_stack": null
+        }
+      ],
+      "file_iram_alias": [
+        "0x3fc80000",
+        "0x3fc8d988"
+      ],
+      "file_dram": [
+        "0x3fc8da00",
+        "0x3fc905a4"
+      ],
+      "file_iram_bytes": 55688,
+      "file_dram_bytes": 11172,
+      "file_alias_gap_bytes": 120,
+      "file_overlap_bytes": 0,
+      "cache_calls": [
+        {
+          "site": "0x403808ae",
+          "target": "0x4000051c"
+        },
+        {
+          "site": "0x40383500",
+          "target": "0x400004d8"
+        },
+        {
+          "site": "0x4038350a",
+          "target": "0x40000528"
+        },
+        {
+          "site": "0x40383524",
+          "target": "0x40000524"
+        },
+        {
+          "site": "0x40389084",
+          "target": "0x40000524"
+        },
+        {
+          "site": "0x403890a0",
+          "target": "0x40000528"
+        },
+        {
+          "site": "0x403890d4",
+          "target": "0x400004d4"
+        }
+      ]
+    },
+    {
+      "version": "1.0.2",
+      "blob": "fec40a7036563b4271f36333750a12d5d87a779e",
+      "table": "0x3c0e1d24",
+      "table_stride": 16,
+      "table_reference": "0x4200223e",
+      "regions": [
+        {
+          "start": "0x3fc80000",
+          "size": 131072,
+          "iram": "0x40380000",
+          "type": 0,
+          "startup_stack": null
+        },
+        {
+          "start": "0x3fca0000",
+          "size": 131072,
+          "iram": "0x403a0000",
+          "type": 0,
+          "startup_stack": null
+        },
+        {
+          "start": "0x3fcc0000",
+          "size": 116496,
+          "iram": "0x403c0000",
+          "type": 1,
+          "startup_stack": null
+        },
+        {
+          "start": "0x3fcdc710",
+          "size": 14576,
+          "iram": "0x403dc710",
+          "type": 2,
+          "startup_stack": null
+        },
+        {
+          "start": "0x50000000",
+          "size": 8192,
+          "iram": "0x0",
+          "type": 6,
+          "startup_stack": null
+        }
+      ],
+      "file_iram_alias": [
+        "0x3fc80000",
+        "0x3fc8d988"
+      ],
+      "file_dram": [
+        "0x3fc8da00",
+        "0x3fc905a4"
+      ],
+      "file_iram_bytes": 55688,
+      "file_dram_bytes": 11172,
+      "file_alias_gap_bytes": 120,
+      "file_overlap_bytes": 0,
+      "cache_calls": [
+        {
+          "site": "0x403808ae",
+          "target": "0x4000051c"
+        },
+        {
+          "site": "0x40383500",
+          "target": "0x400004d8"
+        },
+        {
+          "site": "0x4038350a",
+          "target": "0x40000528"
+        },
+        {
+          "site": "0x40383524",
+          "target": "0x40000524"
+        },
+        {
+          "site": "0x40389084",
+          "target": "0x40000524"
+        },
+        {
+          "site": "0x403890a0",
+          "target": "0x40000528"
+        },
+        {
+          "site": "0x403890d4",
+          "target": "0x400004d4"
+        }
+      ]
+    },
+    {
+      "version": "1.0.3",
+      "blob": "7ecca878477126bdd4df0bdb240928211c3ef189",
+      "table": "0x3c0e1d3c",
+      "table_stride": 16,
+      "table_reference": "0x4200223e",
+      "regions": [
+        {
+          "start": "0x3fc80000",
+          "size": 131072,
+          "iram": "0x40380000",
+          "type": 0,
+          "startup_stack": null
+        },
+        {
+          "start": "0x3fca0000",
+          "size": 131072,
+          "iram": "0x403a0000",
+          "type": 0,
+          "startup_stack": null
+        },
+        {
+          "start": "0x3fcc0000",
+          "size": 116496,
+          "iram": "0x403c0000",
+          "type": 1,
+          "startup_stack": null
+        },
+        {
+          "start": "0x3fcdc710",
+          "size": 14576,
+          "iram": "0x403dc710",
+          "type": 2,
+          "startup_stack": null
+        },
+        {
+          "start": "0x50000000",
+          "size": 8192,
+          "iram": "0x0",
+          "type": 6,
+          "startup_stack": null
+        }
+      ],
+      "file_iram_alias": [
+        "0x3fc80000",
+        "0x3fc8d9cc"
+      ],
+      "file_dram": [
+        "0x3fc8da00",
+        "0x3fc905ac"
+      ],
+      "file_iram_bytes": 55756,
+      "file_dram_bytes": 11180,
+      "file_alias_gap_bytes": 52,
+      "file_overlap_bytes": 0,
+      "cache_calls": [
+        {
+          "site": "0x403808ae",
+          "target": "0x4000051c"
+        },
+        {
+          "site": "0x40383570",
+          "target": "0x400004d8"
+        },
+        {
+          "site": "0x4038357a",
+          "target": "0x40000528"
+        },
+        {
+          "site": "0x40383594",
+          "target": "0x40000524"
+        },
+        {
+          "site": "0x403890ca",
+          "target": "0x40000524"
+        },
+        {
+          "site": "0x403890e6",
+          "target": "0x40000528"
+        },
+        {
+          "site": "0x4038911a",
+          "target": "0x400004d4"
+        }
+      ]
+    },
+    {
+      "version": "1.0.4",
+      "blob": "1e4afa90264f64227feebbdbf78a55e99cbde610",
+      "table": "0x3c0e1d3c",
+      "table_stride": 16,
+      "table_reference": "0x4200223e",
+      "regions": [
+        {
+          "start": "0x3fc80000",
+          "size": 131072,
+          "iram": "0x40380000",
+          "type": 0,
+          "startup_stack": null
+        },
+        {
+          "start": "0x3fca0000",
+          "size": 131072,
+          "iram": "0x403a0000",
+          "type": 0,
+          "startup_stack": null
+        },
+        {
+          "start": "0x3fcc0000",
+          "size": 116496,
+          "iram": "0x403c0000",
+          "type": 1,
+          "startup_stack": null
+        },
+        {
+          "start": "0x3fcdc710",
+          "size": 14576,
+          "iram": "0x403dc710",
+          "type": 2,
+          "startup_stack": null
+        },
+        {
+          "start": "0x50000000",
+          "size": 8192,
+          "iram": "0x0",
+          "type": 6,
+          "startup_stack": null
+        }
+      ],
+      "file_iram_alias": [
+        "0x3fc80000",
+        "0x3fc8d9cc"
+      ],
+      "file_dram": [
+        "0x3fc8da00",
+        "0x3fc905c4"
+      ],
+      "file_iram_bytes": 55756,
+      "file_dram_bytes": 11204,
+      "file_alias_gap_bytes": 52,
+      "file_overlap_bytes": 0,
+      "cache_calls": [
+        {
+          "site": "0x403808ae",
+          "target": "0x4000051c"
+        },
+        {
+          "site": "0x40383570",
+          "target": "0x400004d8"
+        },
+        {
+          "site": "0x4038357a",
+          "target": "0x40000528"
+        },
+        {
+          "site": "0x40383594",
+          "target": "0x40000524"
+        },
+        {
+          "site": "0x403890ca",
+          "target": "0x40000524"
+        },
+        {
+          "site": "0x403890e6",
+          "target": "0x40000528"
+        },
+        {
+          "site": "0x4038911a",
+          "target": "0x400004d4"
+        }
+      ]
+    },
+    {
+      "version": "1.0.5",
+      "blob": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+      "table": "0x3c0e1d3c",
+      "table_stride": 16,
+      "table_reference": "0x4200223e",
+      "regions": [
+        {
+          "start": "0x3fc80000",
+          "size": 131072,
+          "iram": "0x40380000",
+          "type": 0,
+          "startup_stack": null
+        },
+        {
+          "start": "0x3fca0000",
+          "size": 131072,
+          "iram": "0x403a0000",
+          "type": 0,
+          "startup_stack": null
+        },
+        {
+          "start": "0x3fcc0000",
+          "size": 116496,
+          "iram": "0x403c0000",
+          "type": 1,
+          "startup_stack": null
+        },
+        {
+          "start": "0x3fcdc710",
+          "size": 14576,
+          "iram": "0x403dc710",
+          "type": 2,
+          "startup_stack": null
+        },
+        {
+          "start": "0x50000000",
+          "size": 8192,
+          "iram": "0x0",
+          "type": 6,
+          "startup_stack": null
+        }
+      ],
+      "file_iram_alias": [
+        "0x3fc80000",
+        "0x3fc8d9cc"
+      ],
+      "file_dram": [
+        "0x3fc8da00",
+        "0x3fc905c4"
+      ],
+      "file_iram_bytes": 55756,
+      "file_dram_bytes": 11204,
+      "file_alias_gap_bytes": 52,
+      "file_overlap_bytes": 0,
+      "cache_calls": [
+        {
+          "site": "0x403808ae",
+          "target": "0x4000051c"
+        },
+        {
+          "site": "0x40383570",
+          "target": "0x400004d8"
+        },
+        {
+          "site": "0x4038357a",
+          "target": "0x40000528"
+        },
+        {
+          "site": "0x40383594",
+          "target": "0x40000524"
+        },
+        {
+          "site": "0x403890ca",
+          "target": "0x40000524"
+        },
+        {
+          "site": "0x403890e6",
+          "target": "0x40000528"
+        },
+        {
+          "site": "0x4038911a",
+          "target": "0x400004d4"
+        }
+      ]
+    },
+    {
+      "version": "04.00.00.02",
+      "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+      "table": "0x3c0ffef4",
+      "table_stride": 20,
+      "table_reference": "0x42001dac",
+      "regions": [
+        {
+          "start": "0x3fc80000",
+          "size": 131072,
+          "iram": "0x40380000",
+          "type": 0,
+          "startup_stack": false
+        },
+        {
+          "start": "0x3fca0000",
+          "size": 131072,
+          "iram": "0x403a0000",
+          "type": 0,
+          "startup_stack": false
+        },
+        {
+          "start": "0x3fcc0000",
+          "size": 116496,
+          "iram": "0x403c0000",
+          "type": 1,
+          "startup_stack": false
+        },
+        {
+          "start": "0x3fcdc710",
+          "size": 14576,
+          "iram": "0x403dc710",
+          "type": 1,
+          "startup_stack": true
+        },
+        {
+          "start": "0x50000000",
+          "size": 8192,
+          "iram": "0x0",
+          "type": 2,
+          "startup_stack": false
+        }
+      ],
+      "file_iram_alias": [
+        "0x3fc80000",
+        "0x3fc900dc"
+      ],
+      "file_dram": [
+        "0x3fc90200",
+        "0x3fc938c0"
+      ],
+      "file_iram_bytes": 65756,
+      "file_dram_bytes": 14016,
+      "file_alias_gap_bytes": 292,
+      "file_overlap_bytes": 0,
+      "cache_calls": [
+        {
+          "site": "0x403806b4",
+          "target": "0x4000051c"
+        },
+        {
+          "site": "0x4038b724",
+          "target": "0x40000520"
+        },
+        {
+          "site": "0x4038b774",
+          "target": "0x40000524"
+        },
+        {
+          "site": "0x4038b7b0",
+          "target": "0x40000528"
+        },
+        {
+          "site": "0x4038b7e0",
+          "target": "0x400004d4"
+        }
+      ]
+    }
+  ],
+  "new_04": {
+    "table_count_address": "0x3c0ffef0",
+    "table_count": 5,
+    "table_copy": "0x42001dc6",
+    "reservation_start": "0x3c1209e4",
+    "reservation_end_exclusive": "0x3c120a04",
+    "reservation_ref_start": "0x42001dd2",
+    "reservation_ref_end": "0x42001dd6",
+    "reservations": [
+      {
+        "record": "0x3c1209e4",
+        "start": "0x50001fe8",
+        "end_exclusive": "0x50002000",
+        "bytes": 24,
+        "role": "RTC reserved"
+      },
+      {
+        "record": "0x3c1209ec",
+        "start": "0x50000000",
+        "end_exclusive": "0x50000004",
+        "bytes": 4,
+        "role": "RTC data"
+      },
+      {
+        "record": "0x3c1209f4",
+        "start": "0x3fc80000",
+        "end_exclusive": "0x3fc90200",
+        "bytes": 66048,
+        "role": "IRAM physical alias"
+      },
+      {
+        "record": "0x3c1209fc",
+        "start": "0x3fc90200",
+        "end_exclusive": "0x3fc9fbd0",
+        "bytes": 63952,
+        "role": "DRAM static through heap boundary"
+      }
+    ],
+    "physical_sram_descriptor_bytes": 393216,
+    "startup_stack_descriptor_bytes": 14576,
+    "rtc_descriptor_bytes": 8192,
+    "static_sram_reserved_span": 130000,
+    "static_dram_reserved_bytes": 63952,
+    "static_iram_reserved_bytes": 66048,
+    "cache": {
+      "suspend_entry": "0x4038b746",
+      "suspend_rom_tail": "0x4038b774",
+      "resume_entry": "0x4038b778",
+      "resume_rom_tail": "0x4038b7b0",
+      "resume_flag_load": "0x4038b7a6",
+      "resume_flag_address": "0x3fc9db6c",
+      "suspend_callers": [
+        "0x403879ea",
+        "0x4038a2fe"
+      ],
+      "resume_callers": [
+        "0x403879d6",
+        "0x4038a306"
+      ]
+    },
+    "irq_boundary": {
+      "callback": "0x4038186e",
+      "timestamp_call": "0x40381876",
+      "timestamp_target": "0x40381710",
+      "conditional_output_calls": [
+        "0x40381908",
+        "0x40381936"
+      ],
+      "output_target": "0x42047918",
+      "output_target_in_file_irom": true,
+      "callee_return_paths": [
+        "0x4204795e",
+        "0x42047962"
+      ],
+      "cache_off_execution_proven": false,
+      "iram_closure_proven": false
+    }
+  },
+  "limits": [
+    "All region and reservation spans are static descriptors, not heap registration, available bytes or live occupancy.",
+    "File-backed segment gap is not free memory; BSS, linker reservations, stack and allocator overhead excluded.",
+    "ROM call screen is bounded to direct JAL and adjacent AUIPC/JALR, not all indirect references or cache timing.",
+    "Conditional IRAM-to-IROM calls establish a static closure concern, not a demonstrated cache-off fault or physical output behavior.",
+    "No target execution, firmware changes, hardware tests, measured CPU or P0 closure."
+  ]
+}

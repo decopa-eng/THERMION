@@ -99,3 +99,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 41 — ECP curve metadata and GDMA release boundary](ecc-curve-resource.md), [evidence](ecc-curve-resource-evidence.json): six-image 12-entry curve tables, 04.x lookup paths, C3 capability distinction and bounded release screening.
 - [Stage 42 — Capability-aware heap and TLSF](heap-tlsf-resource.md), [evidence](heap-tlsf-resource-evidence.json): checked calloc, priority-based heap selection, selected free/minimum accounting and TLSF linkage.
 - [Stage 43 — TLSF coalescing and realloc](heap-realloc-coalescing.md), [evidence](heap-realloc-coalescing-evidence.json): selected two-sided merge, free-list/bitmap updates, realloc ownership and accounting.
+- [Stage 44 — SRAM aliases and cache boundary](sram-cache-boundary.md), [evidence](sram-cache-boundary-evidence.json): six-image region tables and physical intervals, 04.x reservations and selected cache/IRQ closure concern.
