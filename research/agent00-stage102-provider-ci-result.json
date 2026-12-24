@@ -1,0 +1,399 @@
+{
+  "schema": 1,
+  "agent": "00",
+  "stage": 102,
+  "run_id": 51572855506,
+  "job_id": 159395540529,
+  "verified_commit": "0e754c527c8b008e9a17b152d5ccd3b0695b3a92",
+  "conclusion": "success",
+  "multilib": "rv32imc_zicsr_zifencei/ilp32/no-rtti",
+  "macros": [
+    "#define __GXX_WEAK__ 1",
+    "#define __GTHREADS_CXX0X 1",
+    "#define __cplusplus 202302L",
+    "#define _GLIBCXX_HAS_GTHREADS 1",
+    "#define __GTHREADS 1"
+  ],
+  "archives": [
+    {
+      "label": "libstdc++",
+      "path": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libstdc++.a",
+      "available": true,
+      "sha256": "254efc7ed0622052b4175b82ebef27f4ab546f42e47e4bde716e96f2a4d4b0b3",
+      "definitions": [
+        "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libstdc++.a:atexit_thread.o:00000000 T __cxa_thread_atexit"
+      ],
+      "implementation_definitions": []
+    },
+    {
+      "label": "libsupc++",
+      "path": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libsupc++.a",
+      "available": true,
+      "sha256": "ca92f953e8831a884e9c43b55fc72b36c1e5d6d0241c654874ef402b2f9eab4a",
+      "definitions": [
+        "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libsupc++.a:atexit_thread.o:00000000 T __cxa_thread_atexit"
+      ],
+      "implementation_definitions": []
+    },
+    {
+      "label": "explicit_picolibc",
+      "path": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+      "available": true,
+      "sha256": "586c29ebc3968fabe65aec8253db372b016edf3bf79986e8a87ceed61633d07c",
+      "definitions": [],
+      "implementation_definitions": []
+    }
+  ],
+  "selected_archive": "libstdc++",
+  "selected_member": "atexit_thread.o",
+  "root": {
+    "sha256": "7e5cef97da954288f56828eedd1a5f0f70e8daf21e44850e02cbb64348b0d451",
+    "sections": [
+      {
+        "name": ".text._ZN7WitnessD2Ev",
+        "type": "PROGBITS",
+        "size": 10,
+        "flags": "AXG",
+        "alignment": 2
+      },
+      {
+        "name": ".text.__tls_init",
+        "type": "PROGBITS",
+        "size": 76,
+        "flags": "AX",
+        "alignment": 2
+      },
+      {
+        "name": ".text.witness",
+        "type": "PROGBITS",
+        "size": 32,
+        "flags": "AX",
+        "alignment": 2
+      },
+      {
+        "name": ".tbss.__tls_guard",
+        "type": "NOBITS",
+        "size": 1,
+        "flags": "WAT",
+        "alignment": 1
+      },
+      {
+        "name": ".tbss.witness_dynamic",
+        "type": "NOBITS",
+        "size": 4,
+        "flags": "WAT",
+        "alignment": 4
+      }
+    ],
+    "undefined": [
+      "__cxa_thread_atexit",
+      "__dso_handle",
+      "witness_seed",
+      "witness_sink"
+    ],
+    "defined": [
+      "00000000 W _ZN7WitnessD1Ev",
+      "00000000 W _ZN7WitnessD2Ev",
+      "00000000 T _ZTH15witness_dynamic",
+      "00000000 T witness",
+      "00000000 B witness_dynamic"
+    ]
+  },
+  "provider": {
+    "sha256": "ead442a5a43a83bcf26693d157ceb60cdbda509bd2d79fc372e1364d171421ad",
+    "sections": [
+      {
+        "name": ".text._ZN12_GLOBAL__N_1L3runEPv",
+        "type": "PROGBITS",
+        "size": 46,
+        "flags": "AX",
+        "alignment": 2
+      },
+      {
+        "name": ".text._ZN12_GLOBAL__N_1L3runEv",
+        "type": "PROGBITS",
+        "size": 58,
+        "flags": "AX",
+        "alignment": 2
+      },
+      {
+        "name": ".text.__tcf_ZZN12_GLOBAL__N_1L8key_initEvE2ks",
+        "type": "PROGBITS",
+        "size": 26,
+        "flags": "AX",
+        "alignment": 2
+      },
+      {
+        "name": ".gcc_except_table.__tcf_ZZN12_GLOBAL__N_1L8key_initEvE2ks",
+        "type": "PROGBITS",
+        "size": 4,
+        "flags": "A",
+        "alignment": 1
+      },
+      {
+        "name": ".text._ZN12_GLOBAL__N_1L8key_initEv",
+        "type": "PROGBITS",
+        "size": 126,
+        "flags": "AX",
+        "alignment": 2
+      },
+      {
+        "name": ".gcc_except_table._ZN12_GLOBAL__N_1L8key_initEv",
+        "type": "PROGBITS",
+        "size": 12,
+        "flags": "A",
+        "alignment": 1
+      },
+      {
+        "name": ".text.__cxa_thread_atexit",
+        "type": "PROGBITS",
+        "size": 122,
+        "flags": "AX",
+        "alignment": 2
+      },
+      {
+        "name": ".gcc_except_table.__cxa_thread_atexit",
+        "type": "PROGBITS",
+        "size": 4,
+        "flags": "A",
+        "alignment": 1
+      },
+      {
+        "name": ".sdata._ZZ19__cxa_thread_atexitE4once",
+        "type": "PROGBITS",
+        "size": 8,
+        "flags": "WA",
+        "alignment": 4
+      },
+      {
+        "name": ".sbss._ZGVZN12_GLOBAL__N_1L8key_initEvE2ks",
+        "type": "NOBITS",
+        "size": 8,
+        "flags": "WA",
+        "alignment": 8
+      },
+      {
+        "name": ".sbss._ZN12_GLOBAL__N_1L3keyE",
+        "type": "NOBITS",
+        "size": 4,
+        "flags": "WA",
+        "alignment": 4
+      },
+      {
+        "name": ".sdata.DW.ref.__gxx_personality_v0",
+        "type": "PROGBITS",
+        "size": 4,
+        "flags": "WAG",
+        "alignment": 4
+      },
+      {
+        "name": ".eh_frame",
+        "type": "PROGBITS",
+        "size": 264,
+        "flags": "A",
+        "alignment": 4
+      }
+    ],
+    "undefined": [
+      "_Unwind_Resume",
+      "_ZSt7nothrow",
+      "_ZdlPvj",
+      "_ZnwjRKSt9nothrow_t",
+      "__cxa_guard_abort",
+      "__cxa_guard_acquire",
+      "__cxa_guard_release",
+      "__gxx_personality_v0",
+      "atexit",
+      "pthread_getspecific",
+      "pthread_key_create",
+      "pthread_key_delete",
+      "pthread_once",
+      "pthread_setspecific"
+    ],
+    "defined": [
+      "00000000 V DW.ref.__gxx_personality_v0",
+      "00000000 T __cxa_thread_atexit"
+    ]
+  },
+  "partial": {
+    "sha256": "fbfe80a6ecaaf7b3b270470b518ef42179f3d7c5e30b780f4a68a97ed90d40a2",
+    "sections": [
+      {
+        "name": ".text._ZN7WitnessD2Ev",
+        "type": "PROGBITS",
+        "size": 10,
+        "flags": "AXG",
+        "alignment": 2
+      },
+      {
+        "name": ".text.__tls_init",
+        "type": "PROGBITS",
+        "size": 76,
+        "flags": "AX",
+        "alignment": 2
+      },
+      {
+        "name": ".text.witness",
+        "type": "PROGBITS",
+        "size": 32,
+        "flags": "AX",
+        "alignment": 2
+      },
+      {
+        "name": ".text._ZN12_GLOBAL__N_1L3runEPv",
+        "type": "PROGBITS",
+        "size": 46,
+        "flags": "AX",
+        "alignment": 2
+      },
+      {
+        "name": ".text._ZN12_GLOBAL__N_1L3runEv",
+        "type": "PROGBITS",
+        "size": 58,
+        "flags": "AX",
+        "alignment": 2
+      },
+      {
+        "name": ".text.__tcf_ZZN12_GLOBAL__N_1L8key_initEvE2ks",
+        "type": "PROGBITS",
+        "size": 26,
+        "flags": "AX",
+        "alignment": 2
+      },
+      {
+        "name": ".text._ZN12_GLOBAL__N_1L8key_initEv",
+        "type": "PROGBITS",
+        "size": 126,
+        "flags": "AX",
+        "alignment": 2
+      },
+      {
+        "name": ".text.__cxa_thread_atexit",
+        "type": "PROGBITS",
+        "size": 122,
+        "flags": "AX",
+        "alignment": 2
+      },
+      {
+        "name": ".gcc_except_table.__tcf_ZZN12_GLOBAL__N_1L8key_initEvE2ks",
+        "type": "PROGBITS",
+        "size": 4,
+        "flags": "A",
+        "alignment": 1
+      },
+      {
+        "name": ".gcc_except_table._ZN12_GLOBAL__N_1L8key_initEv",
+        "type": "PROGBITS",
+        "size": 12,
+        "flags": "A",
+        "alignment": 1
+      },
+      {
+        "name": ".gcc_except_table.__cxa_thread_atexit",
+        "type": "PROGBITS",
+        "size": 4,
+        "flags": "A",
+        "alignment": 1
+      },
+      {
+        "name": ".eh_frame",
+        "type": "PROGBITS",
+        "size": 264,
+        "flags": "A",
+        "alignment": 4
+      },
+      {
+        "name": ".tbss.__tls_guard",
+        "type": "NOBITS",
+        "size": 1,
+        "flags": "WAT",
+        "alignment": 4
+      },
+      {
+        "name": ".tbss.witness_dynamic",
+        "type": "NOBITS",
+        "size": 4,
+        "flags": "WAT",
+        "alignment": 4
+      },
+      {
+        "name": ".sdata._ZZ19__cxa_thread_atexitE4once",
+        "type": "PROGBITS",
+        "size": 8,
+        "flags": "WA",
+        "alignment": 4
+      },
+      {
+        "name": ".sdata.DW.ref.__gxx_personality_v0",
+        "type": "PROGBITS",
+        "size": 4,
+        "flags": "WAG",
+        "alignment": 4
+      },
+      {
+        "name": ".sbss._ZGVZN12_GLOBAL__N_1L8key_initEvE2ks",
+        "type": "NOBITS",
+        "size": 8,
+        "flags": "WA",
+        "alignment": 8
+      },
+      {
+        "name": ".sbss._ZN12_GLOBAL__N_1L3keyE",
+        "type": "NOBITS",
+        "size": 4,
+        "flags": "WA",
+        "alignment": 4
+      }
+    ],
+    "undefined": [
+      "_Unwind_Resume",
+      "_ZSt7nothrow",
+      "_ZdlPvj",
+      "_ZnwjRKSt9nothrow_t",
+      "__cxa_guard_abort",
+      "__cxa_guard_acquire",
+      "__cxa_guard_release",
+      "__dso_handle",
+      "__gxx_personality_v0",
+      "atexit",
+      "pthread_getspecific",
+      "pthread_key_create",
+      "pthread_key_delete",
+      "pthread_once",
+      "pthread_setspecific",
+      "witness_seed",
+      "witness_sink"
+    ],
+    "defined": [
+      "00000000 V DW.ref.__gxx_personality_v0",
+      "00000000 W _ZN7WitnessD1Ev",
+      "00000000 W _ZN7WitnessD2Ev",
+      "00000000 T _ZTH15witness_dynamic",
+      "00000000 T __cxa_thread_atexit",
+      "00000000 T witness",
+      "00000000 B witness_dynamic"
+    ]
+  },
+  "allocated_section_classification": {
+    "root": {
+      "exec": 118,
+      "nonexec_progbits": 0,
+      "nobits": 5,
+      "tls": 5
+    },
+    "provider": {
+      "exec": 378,
+      "nonexec_progbits": 296,
+      "nobits": 12,
+      "tls": 0
+    },
+    "partial": {
+      "exec": 496,
+      "nonexec_progbits": 296,
+      "nobits": 17,
+      "tls": 5
+    }
+  },
+  "map_sha256": "9d5d3a839117d9393720d67940f4acf6128118239c42e95b9dde8c812d34bbc2",
+  "scope": "Explicit one-member ET_REL link; not final link, target execution or product savings."
+}

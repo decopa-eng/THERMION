@@ -159,3 +159,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 100 — Task TLS cleanup lifetime](task-tls-cleanup-lifetime.md): selected pre-delete hook, target lifecycle boundaries and Stage 99 strict compiler correction.
 - [Stage 101 — C++ TLS destructor provider](task-cpp23-destructor-provider.md): exact compiler source, conditional ownership, official SDK test intent and Stage 100 verified CI receipt.
 - [Stage 102 — TLS archive attribution](task-tls-archive-attribution.md): exact target provider candidate and one-member ET_REL experiment, runner pending.
+- [Stage 103 — TLS placement and compatibility](task-tls-placement-compatibility.md): Stage 102 actual provider closure and pinned linker contracts.

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "stage": 103,
+  "agent": "00",
+  "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sources": {
+    "components/esp_system/ld/esp32c3/sections.ld.in": "7e9194b284e4b57619d6544769241d01c1e9f7e3",
+    "components/esp_system/ld/ld.flash.sections": "22cc9e2ae47a55f5ff3d9c13da6c72fc88ae752b",
+    "components/esp_system/ld/ld.common": "a4a19c54fe174790c75d0762ece80aab35aeccdd",
+    "components/esp_libc/Kconfig": "4ebdf757a4be31f867593d51ed4002d32b1decfe",
+    "components/esp_libc/src/picolibc/errno.c": "1f70a6abaaf402c79891beac2c2724e7087bedc8",
+    "components/esp_libc/src/picolibc/getreent.c": "b494d52ee500ba71abe78ad5ea9052d351fc9a7a",
+    "components/esp_libc/src/picolibc/picolibc_init.c": "2e6731b5bf3d00a710befeea060a9d1d33725c46"
+  },
+  "stub_bytes": {
+    "compat_off": 4,
+    "compat_on": 16
+  },
+  "examples": [
+    {
+      "hypothetical_other_linked_tls_bytes": 0,
+      "compat_off_reservation": 16,
+      "compat_on_reservation": 16,
+      "delta": 0
+    },
+    {
+      "hypothetical_other_linked_tls_bytes": 4,
+      "compat_off_reservation": 16,
+      "compat_on_reservation": 32,
+      "delta": 16
+    },
+    {
+      "hypothetical_other_linked_tls_bytes": 5,
+      "compat_off_reservation": 16,
+      "compat_on_reservation": 32,
+      "delta": 16
+    },
+    {
+      "hypothetical_other_linked_tls_bytes": 8,
+      "compat_off_reservation": 16,
+      "compat_on_reservation": 32,
+      "delta": 16
+    },
+    {
+      "hypothetical_other_linked_tls_bytes": 12,
+      "compat_off_reservation": 16,
+      "compat_on_reservation": 32,
+      "delta": 16
+    },
+    {
+      "hypothetical_other_linked_tls_bytes": 16,
+      "compat_off_reservation": 32,
+      "compat_on_reservation": 32,
+      "delta": 0
+    },
+    {
+      "hypothetical_other_linked_tls_bytes": 20,
+      "compat_off_reservation": 32,
+      "compat_on_reservation": 48,
+      "delta": 16
+    },
+    {
+      "hypothetical_other_linked_tls_bytes": 32,
+      "compat_off_reservation": 48,
+      "compat_on_reservation": 48,
+      "delta": 0
+    }
+  ],
+  "scope": "SDK source assertions and illustrative arithmetic, assumes unchanged other TLS extent including padding. Not generated linker map or product setting."
+}

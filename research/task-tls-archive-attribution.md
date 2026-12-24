@@ -15,3 +15,5 @@ The verified Stage 99 dynamic TLS object contains 118 B executable input section
 - No final executable, image, runtime, or publication of binary artifacts. No product configuration change.
 
 [Reproducer](../tools/verify_agent00_tls_provider.py), [free hosted CI](../.github/workflows/agent00-stage102-provider.yml). Experiment registered; actual runner result must be recorded before attributing a specific provider or section cost. Stage 101 cumulative 7,477 static/source/abstract records and five separate verified target object profiles unchanged. All physical P0 gates remain open.
+
+**Result:** run 51572855506 succeeded, all acceptance assertions passed. [Actual receipt](agent00-stage102-provider-ci-result.json); [Stage 103 interpretation](task-tls-placement-compatibility.md). No final link or runtime.

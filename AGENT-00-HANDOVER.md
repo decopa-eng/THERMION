@@ -365,3 +365,8 @@ Stage 99 closure: corrected run 51571791195, job 159392016720, exact commit 1095
 
 ## Stage 102 — Ajan 00
 Exact target TLS archive attribution experiment registered: recompile only Stage 99 dynamic root, inspect generated C++ macros and candidate archive definitions, explicitly extract one provider member and ET_REL partial link. No final SDK link, runtime or provider result claimed; runner pending. See research/task-tls-archive-attribution.md. Prior 7477 static/source/abstract records and five ET_REL profiles unchanged. All physical P0 open.
+
+Stage 102 closure: run 51572855506/job 159395540529, exact commit 0e754c527c8b008e9a17b152d5ccd3b0695b3a92 SUCCESS. Root SHA matches Stage 99; both C++ archives export registration in atexit_thread.o, explicit libstdc++ member resolves it; root/provider/partial executable input 118/378/496 B. 17 remaining undefined symbols; no final link. See research/agent00-stage102-provider-ci-result.json.
+
+## Stage 103 — Ajan 00
+Pinned target linker TLS adjacency, initialized vs NOLOAD zero storage, Picolibc compatibility stub 16/4 B and conditional getreent ABI limitation reviewed. Eight illustrative alignment examples, not added to historic test count. Stage 102 actual receipt recorded. No production settings, measured savings or physical P0 closure. See research/task-tls-placement-compatibility.md.
