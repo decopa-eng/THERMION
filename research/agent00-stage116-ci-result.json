@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "stage": 116,
+  "agent": "00",
+  "runs": [
+    {
+      "id": 51581891018,
+      "job": 159425723493,
+      "commit": "39a683782f348690567411ba5846f1248a4b9674",
+      "conclusion": "failure",
+      "reason": "checker started ROM AUIPC/JALR pair at its JALR halfword rather than AUIPC start"
+    },
+    {
+      "id": 51582023736,
+      "job": 159426180349,
+      "commit": "93d8c096626114ab94ff88891b6be6e8880d9a99",
+      "conclusion": "success",
+      "new_groups": {
+        "ota_journal_order": 8
+      },
+      "regression": "all prior primary static checks in workflow succeeded"
+    }
+  ],
+  "source": {
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e"
+  },
+  "scope": "Selected primary-image instruction/operand replay; no target or flash execution and no durable commit/atomicity proof."
+}

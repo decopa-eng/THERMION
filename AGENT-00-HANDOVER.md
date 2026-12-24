@@ -427,3 +427,9 @@ Conditional free metric semantics: heap_caps_get_free_size sums raw multi_heap_f
 
 ## Stage 116 — Ajan 00
 Selected 04.x OTA journal writer magic/version/CRC extent and 2288-byte storage-helper request, distinct 64-bit sequence RAM update and subsequent journal-writer call; read-side CRC invalidation clears RAM 2288 B. Eight static groups connector-side PASS, pinned-input CI pending. Exact storage API/provider commit, atomicity and sequence/journal relation remain unresolved. See research/ota-journal-write-order.md. No flash/eFuse/runtime operation or P0 closure.
+
+## Stage 116 — Ajan 00
+Selected OTA journal writer builds magic/version, computes CRC over 2280 B, stores CRC, calls shared 2288-B persistence candidate; separate two-word sequence RAM increment/store occurs before journal writer invocation. Read-side CRC failure invokes 2288-B RAM clear. Eight new primary static groups PASS in run 51582023736; first run failed due checker AUIPC/JALR entry offset, fixed and retained. Actual NVS API, durable commit, journal/sequence atomicity unresolved. See research/ota-journal-write-order.md. Primary count 7497. No flash write, eFuse, target execution or P0 closure.
+
+
+**Stage 116 CI closure:** first run 51581891018/job 159425723493 failed because checker began a ROM AUIPC/JALR call pair at the JALR half; corrected entry address and [run 51582023736](https://github.com/decopa-eng/THERMION/actions/runs/51582023736), job 159426180349, commit 93d8c096626114ab94ff88891b6be6e8880d9a99 SUCCESS, with 8/8 OTA journal order groups and prior primary regressions. [Receipt](agent00-stage116-ci-result.json). Primary suite now 7,497 (530 OEM static, 8 public SDK source, 6,953 synthetic/abstract, 6 arithmetic). No target/flash operation or durability proof.

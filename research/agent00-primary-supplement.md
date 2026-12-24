@@ -101,3 +101,7 @@ The three recognized immediate overwrites of a0 without an observed intervening 
 Conditional heap free metric comparison and Stage114 deterministic CI replay correction: [Stage 115 report](heap-api-cross-metric.md). No actual runtime mismatch established.
 
 **Stage 114 runner closure:** corrected run 51580943461 succeeded with 726/726 largest-free and 12/12 summed-metric combinations. See [receipt](agent00-stage114-ci-result.json). Stage 115 conditional API semantics is separately covered in [heap-api-cross-metric.md](heap-api-cross-metric.md).
+
+## Stage 116 catalogue update
+
+Selected OTA journal writer and sequence ordering evidence, with CI receipt: [Stage 116 report](ota-journal-write-order.md), [run result](agent00-stage116-ci-result.json). Durable commit and atomicity remain unresolved.
