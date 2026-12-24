@@ -15,7 +15,7 @@ def main():
     path = args.firmware_root / "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin"
     blob = path.read_bytes()
     assert hashlib.sha256(blob).hexdigest() == EXPECTED
-    assert b"previous_result_puback\\0" in blob
+    assert b"previous_result_puback\0" in blob
     assert blob.find(b"previous_result_puback\\0") == 0x501c
 
     p = 24
