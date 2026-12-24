@@ -100,6 +100,20 @@
   "ci": {
     "workflow": ".github/workflows/agent00-stage135-puback-sequence-guard.yml",
     "verifier": "tools/verify_agent00_puback_sequence_guard.py",
-    "result": "pending"
+    "run_id": 51626892465,
+    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51626892465",
+    "commit": "505985de0c53f920e35352f6a2e4acd595543a7b",
+    "result": "success",
+    "runner": "ubuntu-24.04",
+    "check_groups": [
+      "Guard string and coordinator read/branch",
+      "0x42012574 caller to 0x4200ff08 allocator",
+      "2/2 allocator failure routes converge on fallback",
+      "Fallback clears 0x3fc9de2e and sets 0x3fc9de20",
+      "Successful reservation returns 1 without clearing guard",
+      "PUBLISHED completion token dd7c distinguished from guard byte de2e"
+    ],
+    "physical_validation": false,
+    "broker_puback_proven": false
   }
 }
