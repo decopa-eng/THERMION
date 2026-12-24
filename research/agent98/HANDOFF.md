@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  
-**Status:** R021 COMPLETE (GENERIC AND OFFICIAL SDK NUMERIC CODEGEN) / PRODUCT ACCEPTANCE OPEN
+**Status:** R022 COMPLETE (MEASURED BINARY LAYOUT AND EQUAL-LENGTH COMPATIBILITY) / SDK AND PRODUCT ACCEPTANCE OPEN
 
 ## 1. Mandate
 
@@ -177,3 +177,9 @@ Run registration confirmed: [run 51501534422](https://github.com/decopa-eng/THER
 
 - [English completed result](R021-sdk-result.md), [full official evidence](R021-sdk-result.json). Run 51511444711/job 159193580458 completed successfully; five official GCC15.2 compile-only profiles, five header checks, five macro inventories, forty function sizes. Pinned source identities verified. Actual SDK base research macros FINITE_MATH_ONLY=0, FAST_MATH absent; GNU C++23 and soft-float ABI verified. Historical launch receipt retained.
 - Official finite_check 76 B (SDK base), 92 B (strict O2), 4 B (finite-only and fast-math, constant true), 34 B (fast-no-finite). Official fast-no-finite is not equivalent to strict O2: eight-function sum 522 vs 462 B, 16 vs 13 CALL_PLT records. Both raw integer witnesses and wrapper instruction encodings/target lists unchanged across five official profiles; no product algorithm or flag recommendation. Five comparison helper names declared in pinned ROM script, actual provider/placement/runtime unverified. No application link or target execution. All physical P0 and clean-room gates preserved.
+
+## 27. R022 — Binary layout and equal-length compatibility witnesses
+
+- [English report](R022-binary-layout.md), [actual measured receipt](R022-evidence.json), [original fixture](R022-layout.cpp), [reproducer](R022-run.py). Four prior project records reviewed. Actual local container GCC14.2 x86_64, Clang17 x86_64 and generic RV32IMC/ILP32 Clang17, default/short-enum/packed modes: nine compile-only ET_REL objects, 36 section dumps, 162 member-value checks and nine equal-length counterexamples. Both committed source blobs exactly match local git hash-object values. Native host size 40 B, RV32 32 B; short enum leaves size unchanged but moves validity offset 20->17 or 12->9. Fixed-width and reordered records share length but differ in meaning. Static padding bytes observed zero, no runtime padding guarantee.
+- Actual JS comparison of 27 measured records/descriptors: 729 ordered pairs, 476 length mismatches, 253 equal length, 117 sampled-value matches and 136 sampled-value mismatches. Independently repeated in local Python against original result.json; identical totals and wrong-field counts (mode 125, validity 136). Counts include repeated profiles and self-pairs; not probabilities or comprehensive schema proof. No invalid typed reads.
+- Actual RV32 typed stamp read: default/short enum four instructions/eight bytes and two word loads; packed 22 instructions/62 bytes and eight byte loads. Host uses one 64-bit load plus return in each mode. Static instruction counts, not timing or final image costs. No recommendation to pack records, change flags or adopt any product schema. Actual official SDK layout, runtime migration/interoperability and physical validation open. No OEM decompilation, target execution, firmware, deployment, standards survey or P0 closure; A98-001 excluded and Independent Clean-Room Firmware mandatory.
