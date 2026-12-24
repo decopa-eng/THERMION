@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/freertos/Kconfig",
+      "blob_sha": "7df72816bff068275caf7593f3f2afaf35789462"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/tasks.c",
+      "blob_sha": "ee5b800eabd136efded02fdcfb179f6a07ef4495"
+    },
+    {
+      "path": "components/freertos/FreeRTOS-Kernel/portable/riscv/port.c",
+      "blob_sha": "61c02998fb700d614c0e5cc1b3a5c9acdba8500b"
+    },
+    {
+      "path": "components/esp_system/Kconfig",
+      "blob_sha": "0804d0d6923a5a03640077d55881996dd93e2a67"
+    },
+    {
+      "path": "components/esp_system/task_wdt/task_wdt.c",
+      "blob_sha": "04d0d020649db283629eca5b0a1e4bce574b4caf"
+    },
+    {
+      "path": "docs/en/api-reference/system/freertos_idf.rst",
+      "blob_sha": "b8231bb07725c8d391c0a8e5673144bc03655991"
+    },
+    {
+      "path": "docs/en/api-reference/system/wdts.rst",
+      "blob_sha": "43ec703e428ec19bdb1d3245ed213b1a180f4e5f"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob_sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    }
+  ],
+  "defaults": {
+    "cpu_cores": 1,
+    "freertos_tick_hz": 100,
+    "tick_period_ms": 10,
+    "optimized_scheduler": "enabled when FREERTOS_UNICORE && !FREERTOS_SMP",
+    "idle_task_stack_bytes": 1536,
+    "timer_task_priority": 1,
+    "timer_task_stack_bytes": 2048,
+    "timer_queue_length": 10,
+    "max_task_name_length": 16,
+    "task_notification_array_entries": 1,
+    "stack_overflow_check": "CANARY / method 2",
+    "end_of_stack_watchpoint": false,
+    "task_wdt_enabled": true,
+    "task_wdt_init_at_startup": true,
+    "task_wdt_timeout_seconds": 5,
+    "task_wdt_watch_idle_cpu0": true,
+    "task_wdt_panic_default": false,
+    "interrupt_wdt_enabled": true,
+    "interrupt_wdt_timeout_ms_no_psram": 300,
+    "interrupt_wdt_timeout_ms_psram": 800,
+    "tickless_idle": false
+  },
+  "semantics": {
+    "task_stack_units": "bytes in ESP-IDF (vanilla FreeRTOS uses words)",
+    "stack_canary_check": "on context switch; slightly slower than stack-pointer method",
+    "end_watchpoint": "32-byte region; usable stack may decrease by up to 60 bytes due to alignment",
+    "task_wdt_feed": "idle hook feeds CPU0 idle subscription",
+    "idle_task_cleanup": "currently running task memory may be freed by idle task after self-delete",
+    "timer_callbacks": "serialized in timer service task; command queue enqueue is not callback completion",
+    "iwdt_requirement": "timeout must be at least twice FreeRTOS tick period"
+  },
+  "constraints": [
+    "Kconfig defaults are SDK baseline, not confirmed THERMION generated sdkconfig.",
+    "No application task list or priority graph audited.",
+    "No runtime stack high-water or CPU runtime measurements performed.",
+    "No measured WDT reset/panic or callback queue stress test.",
+    "No product scheduling or watchdog settings modified."
+  ],
+  "unresolved": [
+    "Actual THERMION task names, priorities, stack sizes, creation mode and affinity",
+    "Generated tickless idle, time-slicing and stack-check settings",
+    "Critical task stack high-water under TLS/OTA/fault/log paths",
+    "Task/interrupt WDT runtime subscriptions and panic policy",
+    "Software timer users, callback duration and queue saturation",
+    "CPU utilization and thermal-control worst-case jitter"
+  ]
+}
