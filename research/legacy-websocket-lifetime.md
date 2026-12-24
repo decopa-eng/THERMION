@@ -27,3 +27,5 @@ The callback clears its 16-byte local frame record, loads the private payload/le
 For a serialized length L, the selected per-client allocation requests total 16+L bytes, before allocator overhead and other objects. For N independently queued copies the nominal sum is N*(16+L), conditional on simultaneous residency. No measured heap occupancy, number of clients, or runtime peak inferred. Independent acceptance should distinguish report creation, queue admission, execution, socket send, peer acknowledgement, cleanup on failed admission, and bounded memory. No vendor layout or policy adopted. All physical P0 gates remain open; no device execution or deployment.
 
 GNU C++23 / ESP-IDF 6.1.1 unchanged. Host-only replay of selected anchors; CI result recorded separately.
+
+**CI execution follow-up:** [run 51537820591](https://github.com/decopa-eng/THERMION/actions/runs/51537820591), job 159279251252, exact commit a653eb8a25a11c1c1d7c0916ead5c16da67a9444. Success; 25/25 new selected static groups and all 38 prior PASS summary lines verified. [CI result](agent00-stage82-ci-result.json). No actual queue or transport behavior measured.

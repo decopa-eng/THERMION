@@ -269,3 +269,5 @@ Stage 81 CI follow-up: free standard runner run 51536304511, job 159274321925, v
 
 ## Stage 82 — Ajan 00
 Five legacy report dispatchers serialize nonnull root, length, fan-out, delete/free. Per-client 16-byte record plus exact payload copy, queue admission return OR aggregation ignored by selected dispatcher. Callback frame type 1 send then release; no local send-result branch. Queue rejection cleanup and allocation failure handling unresolved; no actual leaks/delivery, physical P0 or target execution. Public SDK v5.1.4 contract correlation. Host checker added; CI separate.
+
+Stage 82 CI follow-up: free standard runner run 51537820591, job 159279251252, verified commit a653eb8a25a11c1c1d7c0916ead5c16da67a9444, completed success. 25 new static groups and prior regressions PASS (6784 counted groups/cases; 369 static, 6409 synthetic/abstract, 6 arithmetic). Next prioritize allocator failure policy and pending callback ownership at server shutdown, or distinct 04.x transport path. All physical P0 OPEN.
