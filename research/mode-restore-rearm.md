@@ -30,3 +30,5 @@ The selected getter maps mode 1/2/3 to separate enable bytes at offsets 4/5/6. T
 Independent acceptance requires rejecting invalid configuration before use, separating persistent preferences from volatile authorization, invalidating prior authorization after reset/fault, requiring an explicit fresh validated re-arm, and verifying physical inhibition independently. No production policy selected, no copied vendor layout, no device execution or physical P0 closure. GNU C++23 / ESP-IDF 6.1.1 unchanged.
 
 Host checker verifies selected pointer, branch, field and BSS containment groups. CI result recorded separately.
+
+**CI execution follow-up:** [run 51531846397](https://github.com/decopa-eng/THERMION/actions/runs/51531846397), job 159259796988, exact commit dd8b36b2d9abf643aee198636736e2a6f909407b. Completed successfully; 24/24 selected mode restore/re-arm static groups and all prior regression groups passed. [CI result](agent00-stage78-ci-result.json). No device reset, NVS fault injection or physical acceptance.

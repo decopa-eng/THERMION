@@ -249,3 +249,5 @@ Stage 77 CI follow-up: free standard runner run 51530241160, job 159254592728, v
 
 ## Stage 78 — Ajan 00
 Six live mode records contained in respective BSS. Five legacy selected direct read/write pointers and offset-zero work-gate loads; derived custom fields and hours setter before saved result branch. 04.x selected 36-byte copy/restore explicitly normalizes drying enable only, separate default initializer clears all three. No actual restored values, automatic physical restart, safe boot, full validation or P0 closure. Host checker added; CI result separate.
+
+Stage 78 CI follow-up: free standard runner run 51531846397, job 159259796988, verified commit dd8b36b2d9abf643aee198636736e2a6f909407b, completed success. 24 new static groups and prior regressions PASS (5527 counted groups/cases; 294 static, 5227 synthetic/abstract, 6 arithmetic). Distinguish configuration persistence from fresh authorization; physical reset/re-arm and all P0 remain open. Next prioritize independently specified startup/fault acceptance boundaries or distinct unresolved behavior; avoid repetitive restore scans.
