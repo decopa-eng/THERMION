@@ -240,4 +240,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 132 CI receipt](agent00-stage132-ci-result.json): 31/31 grouped static checks passed on run 51621981483; static-only, no physical or broker-delivery validation.
 - [Stage 133 — Previous OTA result PUBACK admission guard](previous-result-puback-admission-guard.md): traces the `previous_result_puback` rejection branch to a shared global state byte and records all observed set/clear sites; the MQTT callback/message-ID writer relationship remains open.
 - [Stage 133 structured evidence](previous-result-puback-admission-guard-evidence.json): pinned image offsets, instruction-level gate, state writers and evidence limits.
-- [Stage 133 CI receipt](agent00-stage133-ci-result.json): pending final immutable-image runner verification.
+- [Stage 133 CI receipt](agent00-stage133-ci-result.json): 17/17 static assertions passed on run 51623406491; MQTT callback/message-ID correlation remains open.
