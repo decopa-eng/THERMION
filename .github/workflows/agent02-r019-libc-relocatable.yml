@@ -61,15 +61,18 @@ jobs:
               cat "$b/toolchain/cxxflags"
               cat "$b/toolchain/ldflags"
               cxx=riscv32-esp-elf-g++
-              libc="$($cxx @"$b/toolchain/cxxflags" -print-file-name=libc.a)"
-              echo "LIBC_PATH=$libc"
-              test -f "$libc"
-              sha256sum "$libc"
+              echo "DRIVER_DEFAULT_ARCHIVE=$($cxx @"$b/toolchain/cxxflags" -print-file-name=libc.a)"
+              if [ "$profile" = PICOLIBC ]; then cat "$b/specs/picolibc.specs"; fi
+              
               # Compile using the exact SDK response file and config; no application link.
               $cxx @"$b/toolchain/cxxflags" -I"$b/config" -std=gnu++23 -Os -fno-builtin -c main/probe.cpp -o "$b/probe.o"
               riscv32-esp-elf-nm -u "$b/probe.o"
               # -r emits only ET_REL, without entry point, startup, ROM or flash layout.
-              riscv32-esp-elf-ld -r -Map="$b/partial.map" -o "$b/partial.o" "$b/probe.o" "$libc"
+              $cxx @"$b/toolchain/cxxflags" -r -nostdlib -Wl,-Map,"$b/partial.map" -o "$b/partial.o" "$b/probe.o" -lc
+              libc="$(python3 -c "import re,sys; s=open(sys.argv[1]).read(); m=re.search(r\"^([^\\n]+libc\\.a)\\([^\\n]+\\)\\s*\\n\\s+[^\\n]*\\(strtoul\\)\",s,re.M); assert m; print(m.group(1).strip())" "$b/partial.map")"
+              echo "LINKED_LIBC_PATH=$libc"
+              test -f "$libc"
+              sha256sum "$libc" | cut -d " " -f1 | tee "$b/libc.sha256"
               head -n 35 "$b/partial.map"
               riscv32-esp-elf-readelf -h "$b/partial.o"
               riscv32-esp-elf-size "$b/probe.o" "$b/partial.o"
@@ -79,8 +82,6 @@ jobs:
               test ! -e "$b/thm_r019_research.bin"
               echo "RELOCATABLE_PROFILE_PASS=$profile"
             done
-            p="$(riscv32-esp-elf-g++ @build_PICOLIBC/toolchain/cxxflags -print-file-name=libc.a)"
-            n="$(riscv32-esp-elf-g++ @build_NEWLIB/toolchain/cxxflags -print-file-name=libc.a)"
-            test "$(sha256sum "$p" | cut -d " " -f1)" != "$(sha256sum "$n" | cut -d " " -f1)"
+            test "$(cat build_PICOLIBC/libc.sha256)" != "$(cat build_NEWLIB/libc.sha256)"
             echo LIBC_RELOCATABLE_COMPARISON_PASS
           '
