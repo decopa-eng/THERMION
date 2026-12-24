@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/esp_wifi/include/esp_wifi_types_generic.h",
+      "blob_sha": "29c57e5f656cdd2a6361e3323dde334de116bc24"
+    },
+    {
+      "path": "components/esp_wifi/include/esp_wifi.h",
+      "blob_sha": "d37c9da0e6e1c111f3b564fb677e27defbeea7a7"
+    },
+    {
+      "path": "components/esp_wifi/Kconfig",
+      "blob_sha": "c8803d747f5f3c51242ad2145b843585b0928ce2"
+    },
+    {
+      "path": "docs/en/api-guides/wifi-driver/overview.rst",
+      "blob_sha": "0d7dbad81b61c412043b291c5e11079ff2b1d2f8"
+    },
+    {
+      "path": "docs/en/api-guides/wifi-driver/station-scenarios.rst",
+      "blob_sha": "8063481c337a2c87672a5ee9d0d8580d8c78d048"
+    },
+    {
+      "path": "components/wpa_supplicant/CMakeLists.txt",
+      "blob_sha": "85eef8e5246989fd76c0dabd878ec3674c7a95e2"
+    },
+    {
+      "path": "components/wpa_supplicant/port/include/supplicant_opt.h",
+      "blob_sha": "5835ed3a3bd5701c95509af1e59cd7e4b479707f"
+    }
+  ],
+  "scan_defaults": {
+    "active_min_ms": 0,
+    "active_max_ms": 120,
+    "passive_ms": 360,
+    "home_channel_dwell_ms": 30,
+    "max_offchan_duration_ms": 0,
+    "zero_max_scan_ap_num": "unlimited"
+  },
+  "lifetime": {
+    "bulk_get_api": "frees driver result memory when called",
+    "must_call_once": true,
+    "omission": "driver-allocated AP records are not freed",
+    "single_record_api": "frees one AP record per call"
+  },
+  "behavior": {
+    "concurrent_scans": "avoid; inadequately supported",
+    "scan_while_connecting": "fails immediately; connection higher priority",
+    "connect_triggered_scan_done_event": false
+  },
+  "feature_dependencies": {
+    "scan_cache": {
+      "default": false,
+      "depends_on": "ESP_WIFI_RRM_SUPPORT"
+    },
+    "MBO": {
+      "default": false,
+      "selects": [
+        "ESP_WIFI_11KV_SUPPORT",
+        "ESP_WIFI_RRM_SUPPORT",
+        "ESP_WIFI_WNM_SUPPORT",
+        "ESP_WIFI_SCAN_CACHE"
+      ]
+    },
+    "conditional_sources": {
+      "RRM": "src/common/rrm.c",
+      "WNM": "src/common/wnm_sta.c",
+      "FT": "src/rsn_supp/wpa_ft.c",
+      "MBO": "src/common/mbo.c"
+    }
+  },
+  "limits": [
+    "No THERMION scan/reconnect callsite was audited.",
+    "No AP-record heap size/runtime scan memory measured.",
+    "No production config changed.",
+    "No measured flash delta from roaming feature selection."
+  ]
+}
