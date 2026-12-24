@@ -1,0 +1,2044 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R035",
+  "baseline": "ba14829896861f825a496e5f3a426ff2680e3af6",
+  "prior": {
+    "path": "R034-evidence.json",
+    "blob": "487118d8393772405a0bae83f0955c086c9aecc5",
+    "retainedLocalGenericObjectSHA256": "42f079c0e70a9cb3e1e242204b70feb7c8aa160c0b47564a5c072f8bb10eff32",
+    "genericConstantBytes": 372,
+    "unchangedVariableEncodingsMatchR034": [
+      true,
+      true
+    ]
+  },
+  "localBoundary": {
+    "path": "R035-boundary-evidence.json",
+    "blob": "d8d6e61b5f1a9bfb5768b279ea18bf6d38e3d921",
+    "derived": {
+      "inputEvaluations": 245992,
+      "oracleComparisons": 983968,
+      "translationChecks": 245880,
+      "uniqueDivisorNumeratorPairs": 53283
+    }
+  },
+  "sdk": {
+    "run": 51535481308,
+    "job": 159271612001,
+    "head": "699822fc7398301e84f08a57f1f48fa190762243",
+    "conclusion": "success",
+    "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "containerDigest": "sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+    "workflowBlob": "27b5b30c75291708a9ea46e2ce843cae5e7aee99",
+    "harnessBlob": "49532d091b990a765470ad79f61b0bf6f0b8f6ba",
+    "harnessSHA256": "a1e83e017efc55599bf9554cc1309cb62cd6d922855b8b16c25d0b6b1154a014",
+    "sourceBlobs": [
+      "a9e3d7710e4142e4f5123c69733d525cdb8e614f",
+      "f6d19df0daf666a4a00e96846baaa469a7bd32b2"
+    ],
+    "sourceSHA256": [
+      "deef795fe231f83ccda062b579f7c8f50d9f2c12a61aae011b72f3c03aa1cf21",
+      "ce070a7bb9641cbd7e1a741c7bb333b157be4decd120c74c55a22eff6107c93e"
+    ],
+    "normalizedLogCharacters": 70306,
+    "jsonCharacters": 23864,
+    "compiler": "COMPILER=riscv32-esp-elf-g++ (crosstool-NG esp-15.2.0_20251204) 15.2.0",
+    "objdump": "OBJDUMP=GNU objdump (crosstool-NG esp-15.2.0_20251204) 2.45",
+    "config": [
+      "CONFIG_LIBC_PICOLIBC=y",
+      "CONFIG_COMPILER_FLOAT_LIB_FROM_GCCLIB=y",
+      "CONFIG_FREERTOS_UNICORE=y"
+    ],
+    "generatedCommand": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/riscv32-esp-elf-g++ -DESP_PLATFORM -DESP_PSA_ITS_AVAILABLE -DIDF_VER=\\\"v6.1.1\\\" -DMBEDTLS_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\" -DMBEDTLS_MAJOR_VERSION=4 -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -DTF_PSA_CRYPTO_USER_CONFIG_FILE=\\\"mbedtls/esp_config.h\\\" -DUNITY_INCLUDE_CONFIG_H -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -D__STDC_WANT_LIB_EXT1__=0 -I/project/build/config -I/project/main -I/opt/esp/idf/components/esp_libc/platform_include -I/opt/esp/idf/components/freertos/config/include -I/opt/esp/idf/components/freertos/config/include/freertos -I/opt/esp/idf/components/freertos/config/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include -I/opt/esp/idf/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos -I/opt/esp/idf/components/freertos/esp_additions/include -I/opt/esp/idf/components/esp_hw_support/include -I/opt/esp/idf/components/esp_hw_support/include/soc -I/opt/esp/idf/components/esp_hw_support/ldo/include -I/opt/esp/idf/components/esp_hw_support/debug_probe/include -I/opt/esp/idf/components/esp_hw_support/etm/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_timing_tuning/tuning_scheme_impl/include -I/opt/esp/idf/components/esp_hw_support/mspi/mspi_intr/include -I/opt/esp/idf/components/esp_hw_support/mspi/esp_mspi_align/include -I/opt/esp/idf/components/esp_hw_support/power_supply/include -I/opt/esp/idf/components/esp_hw_support/modem/include -I/opt/esp/idf/components/esp_hw_support/include/soc/esp32c3 -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/. -I/opt/esp/idf/components/esp_hw_support/port/esp32c3/include -I/opt/esp/idf/components/heap/include -I/opt/esp/idf/components/heap/tlsf -I/opt/esp/idf/components/log/include -I/opt/esp/idf/components/soc/include -I/opt/esp/idf/components/soc/esp32c3 -I/opt/esp/idf/components/soc/esp32c3/include -I/opt/esp/idf/components/soc/esp32c3/register -I/opt/esp/idf/components/hal/platform_port/include -I/opt/esp/idf/components/hal/esp32c3/include -I/opt/esp/idf/components/hal/include -I/opt/esp/idf/components/esp_rom/include -I/opt/esp/idf/components/esp_rom/esp32c3/include -I/opt/esp/idf/components/esp_rom/esp32c3/include/esp32c3 -I/opt/esp/idf/components/esp_rom/esp32c3 -I/opt/esp/idf/components/esp_common/include -I/opt/esp/idf/components/esp_system/include -I/opt/esp/idf/components/esp_system/port/soc -I/opt/esp/idf/components/esp_system/port/include/riscv -I/opt/esp/idf/components/esp_system/port/include/private -I/opt/esp/idf/components/esp_stdio/include -I/opt/esp/idf/components/riscv/include -I/opt/esp/idf/components/esp_hal_gpio/include -I/opt/esp/idf/components/esp_hal_gpio/esp32c3/include -I/opt/esp/idf/components/esp_hal_usb/include -I/opt/esp/idf/components/esp_hal_usb/esp32c3/include -I/opt/esp/idf/components/esp_hal_pmu/include -I/opt/esp/idf/components/esp_hal_pmu/esp32c3/include -I/opt/esp/idf/components/esp_hal_regi2c/include -I/opt/esp/idf/components/esp_hal_regi2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_uart/include -I/opt/esp/idf/components/esp_hal_uart/esp32c3/include -I/opt/esp/idf/components/esp_hal_ana_conv/include -I/opt/esp/idf/components/esp_hal_ana_conv/esp32c3/include -I/opt/esp/idf/components/esp_hal_dma/include -I/opt/esp/idf/components/esp_hal_dma/esp32c3/include -I/opt/esp/idf/components/lwip/include -I/opt/esp/idf/components/lwip/include/apps -I/opt/esp/idf/components/lwip/lwip/src/include -I/opt/esp/idf/components/lwip/port/include -I/opt/esp/idf/components/lwip/port/freertos/include -I/opt/esp/idf/components/lwip/port/esp32xx/include -I/opt/esp/idf/components/lwip/port/esp32xx/include/arch -I/opt/esp/idf/components/lwip/port/esp32xx/include/sys -I/opt/esp/idf/components/esp_hal_gpspi/include -I/opt/esp/idf/components/esp_hal_gpspi/esp32c3/include -I/opt/esp/idf/components/esp_hal_clock/include -I/opt/esp/idf/components/esp_hal_clock/esp32c3/include -I/opt/esp/idf/components/esp_hal_mspi/include -I/opt/esp/idf/components/esp_hal_mspi/esp32c3/include -I/opt/esp/idf/components/esp_blockdev/include -I/opt/esp/idf/components/esp_hal_security/esp32c3/include -I/opt/esp/idf/components/esp_hal_security/include -I/opt/esp/idf/components/esp_app_format/include -I/opt/esp/idf/components/esp_bootloader_format/include -I/opt/esp/idf/components/app_update/include -I/opt/esp/idf/components/bootloader_support/include -I/opt/esp/idf/components/bootloader_support/bootloader_flash/include -I/opt/esp/idf/components/esp_partition/include -I/opt/esp/idf/components/efuse/include -I/opt/esp/idf/components/efuse/esp32c3/include -I/opt/esp/idf/components/esp_security/include -I/opt/esp/idf/components/esp_driver_gpio/include -I/opt/esp/idf/components/esp_pm/include -I/opt/esp/idf/components/esp_mm/include -I/opt/esp/idf/components/esp_driver_dma/include -I/opt/esp/idf/components/mbedtls/port/include -I/opt/esp/idf/components/mbedtls/mbedtls/include -I/opt/esp/idf/components/mbedtls/mbedtls/library -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/core -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/extras -I/opt/esp/idf/components/mbedtls/esp_crt_bundle/include -I/opt/esp/idf/components/mbedtls/port/psa_driver/include -I/opt/esp/idf/components/mbedtls/port/psa_crypto_storage/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/include -I/project/build/esp-idf/mbedtls/mbedtls/tf-psa-crypto/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/everest/include -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/p256-m/p256-m -I/opt/esp/idf/components/mbedtls/mbedtls/tf-psa-crypto/drivers/pqcp/include -I/opt/esp/idf/components/esp_hal_timg/include -I/opt/esp/idf/components/esp_hal_timg/esp32c3/include -I/opt/esp/idf/components/esp_hal_wdt/include -I/opt/esp/idf/components/esp_hal_wdt/esp32c3/include -I/opt/esp/idf/components/esp_hal_rtc_timer/include -I/opt/esp/idf/components/esp_hal_rtc_timer/esp32c3/include -I/opt/esp/idf/components/spi_flash/include -I/opt/esp/idf/components/esp_usb_cdc_rom_console/include -I/opt/esp/idf/components/esp_hal_systimer/include -I/opt/esp/idf/components/esp_hal_systimer/esp32c3/include -I/opt/esp/idf/components/esp_hal_touch_sens/include -I/opt/esp/idf/components/pthread/include -I/opt/esp/idf/components/esp_timer/include -I/opt/esp/idf/components/esp_ringbuf/include -I/opt/esp/idf/components/esp_psram/include -I/opt/esp/idf/components/esp_psram/device/include -I/opt/esp/idf/components/esp_driver_uart/include -I/opt/esp/idf/components/vfs/include -I/opt/esp/idf/components/esp_driver_gptimer/include -I/opt/esp/idf/components/app_trace/include -I/opt/esp/idf/components/esp_event/include -I/opt/esp/idf/components/nvs_sec_provider/include -I/opt/esp/idf/components/nvs_flash/include -I/opt/esp/idf/components/esp_phy/include -I/opt/esp/idf/components/esp_phy/esp32c3/include -I/opt/esp/idf/components/esp_driver_usb_serial_jtag/include -I/opt/esp/idf/components/esp_netif/include -I/opt/esp/idf/components/wpa_supplicant/include -I/opt/esp/idf/components/wpa_supplicant/port/include -I/opt/esp/idf/components/wpa_supplicant/esp_supplicant/include -I/opt/esp/idf/components/esp_coex/include -I/opt/esp/idf/components/esp_wifi/include -I/opt/esp/idf/components/esp_wifi/include/local -I/opt/esp/idf/components/esp_wifi/wifi_apps/include -I/opt/esp/idf/components/esp_wifi/wifi_apps/nan_app/include -I/opt/esp/idf/components/esp_wifi/remote/include -I/opt/esp/idf/components/esp_driver_spi/include -I/opt/esp/idf/components/esp_gdbstub/include -I/opt/esp/idf/components/unity/include -I/opt/esp/idf/components/unity/unity/src -I/opt/esp/idf/components/cmock/CMock/src -I/opt/esp/idf/components/console -I/opt/esp/idf/components/esp_hal_i2c/esp32c3/include -I/opt/esp/idf/components/esp_hal_i2c/include -I/opt/esp/idf/components/esp_hal_twai/include -I/opt/esp/idf/components/esp_hal_twai/esp32c3/include -I/opt/esp/idf/components/driver/i2c/include -I/opt/esp/idf/components/driver/touch_sensor/include -I/opt/esp/idf/components/driver/twai/include -I/opt/esp/idf/components/http_parser -I/opt/esp/idf/components/esp-tls -I/opt/esp/idf/components/esp-tls/esp-tls-crypto -I/opt/esp/idf/components/esp_adc/include -I/opt/esp/idf/components/esp_adc/interface -I/opt/esp/idf/components/esp_adc/esp32c3/include -I/opt/esp/idf/components/esp_hal_asrc/include -I/opt/esp/idf/components/esp_asrc_adapter/include -I/opt/esp/idf/components/esp_blockdev_util/include -I/opt/esp/idf/components/esp_hal_ana_cmpr/include -I/opt/esp/idf/components/esp_driver_ana_cmpr/include -I/opt/esp/idf/components/esp_driver_bitscrambler/include -I/opt/esp/idf/components/esp_hal_cam/include -I/opt/esp/idf/components/esp_driver_isp/include -I/opt/esp/idf/components/esp_driver_cam/include -I/opt/esp/idf/components/esp_driver_cam/interface -I/opt/esp/idf/components/esp_hal_cordic/include -I/opt/esp/idf/components/esp_driver_cordic/include -I/opt/esp/idf/components/esp_driver_dac/include -I/opt/esp/idf/components/esp_driver_i2c/include -I/opt/esp/idf/components/esp_hal_i2s/include -I/opt/esp/idf/components/esp_hal_i2s/esp32c3/include -I/opt/esp/idf/components/esp_driver_i2s/include -I/opt/esp/idf/components/esp_hal_i3c/include -I/opt/esp/idf/components/esp_driver_i3c/include -I/opt/esp/idf/components/esp_hal_jpeg/include -I/opt/esp/idf/components/esp_driver_jpeg/include -I/opt/esp/idf/components/esp_hal_ledc/include -I/opt/esp/idf/components/esp_hal_ledc/esp32c3/include -I/opt/esp/idf/components/esp_driver_ledc/include -I/opt/esp/idf/components/esp_hal_mcpwm/include -I/opt/esp/idf/components/esp_driver_mcpwm/include -I/opt/esp/idf/components/esp_hal_parlio/include -I/opt/esp/idf/components/esp_driver_parlio/include -I/opt/esp/idf/components/esp_hal_pcnt/include -I/opt/esp/idf/components/esp_driver_pcnt/include -I/opt/esp/idf/components/esp_hal_ppa/include -I/opt/esp/idf/components/esp_driver_ppa/include -I/opt/esp/idf/components/esp_hal_rmt/include -I/opt/esp/idf/components/esp_hal_rmt/esp32c3/include -I/opt/esp/idf/components/esp_driver_rmt/include -I/opt/esp/idf/components/esp_hal_sd/include -I/opt/esp/idf/components/sdmmc/include -I/opt/esp/idf/components/esp_driver_sd_intf/include -I/opt/esp/idf/components/esp_driver_sdio/include -I/opt/esp/idf/components/esp_driver_sdm/include -I/opt/esp/idf/components/esp_driver_sdmmc/include -I/opt/esp/idf/components/esp_driver_sdmmc/legacy/include -I/opt/esp/idf/components/esp_driver_sdspi/include -I/opt/esp/idf/components/esp_driver_tsens/include -I/opt/esp/idf/components/esp_driver_twai/include -I/opt/esp/idf/components/esp_hal_emac/include -I/opt/esp/idf/components/esp_eth/include -I/opt/esp/idf/components/esp_hal_ieee802154/include -I/opt/esp/idf/components/esp_hal_lcd/include -I/opt/esp/idf/components/esp_hid/include -I/opt/esp/idf/components/tcp_transport/include -I/opt/esp/idf/components/esp_http_client/include -I/opt/esp/idf/components/esp_http_server/include -I/opt/esp/idf/components/esp_https_ota/include -I/opt/esp/idf/components/esp_https_server/include -I/opt/esp/idf/components/esp_lcd/include -I/opt/esp/idf/components/esp_lcd/interface -I/opt/esp/idf/components/protobuf-c/protobuf-c -I/opt/esp/idf/components/protocomm/include/common -I/opt/esp/idf/components/protocomm/include/security -I/opt/esp/idf/components/protocomm/include/transports -I/opt/esp/idf/components/protocomm/include/crypto/srp6a -I/opt/esp/idf/components/protocomm/proto-c -I/opt/esp/idf/components/esp_local_ctrl/include -I/opt/esp/idf/components/esp_trace/include -I/opt/esp/idf/components/wear_levelling/include -I/opt/esp/idf/components/fatfs/diskio -I/opt/esp/idf/components/fatfs/src -I/opt/esp/idf/components/fatfs/vfs -I/opt/esp/idf/components/ieee802154/include -I/opt/esp/idf/components/rt/include -I/opt/esp/idf/components/spiffs/include @\"/project/build/toolchain/cxxflags\" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Os -freorder-blocks -fmacro-prefix-map=/project=. -fmacro-prefix-map=/opt/esp/idf=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu++26 -fno-exceptions -fuse-cxa-atexit -std=gnu++23 -o esp-idf/main/CMakeFiles/__idf_main.dir/probe.cpp.obj -c /project/main/probe.cpp",
+    "responseFilesNotExpanded": true,
+    "rawRows": [
+      {
+        "mode": "base",
+        "extra": [],
+        "sha256": "a3554ce02d955b14531cba4cf72a96d0a84d3eb96b149f103dc39f7b0c4d7ee4",
+        "file_bytes": 25532,
+        "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          23732 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         45\n  Section header string table index: 44\n",
+        "function_sizes": {
+          "trunc_q": 6,
+          "floor_q": 16,
+          "nearest_away_q": 40,
+          "nearest_even_q": 52,
+          "trunc_d2": 8,
+          "even_d2": 50,
+          "trunc_d3": 8,
+          "even_d3": 42,
+          "trunc_d8": 8,
+          "even_d8": 56,
+          "trunc_d10": 8,
+          "even_d10": 56,
+          "trunc_d256": 10,
+          "even_d256": 58
+        },
+        "disassembly": "\n/project/research-output/base.o:     file format elf32-littleriscv\n\n\nDisassembly of section .text.trunc_q:\n\n00000000 <trunc_q>:\n   0:\t02b54533          \tdiv\ta0,a0,a1\n\n00000004 <.LM4>:\n   4:\t8082                \tret\n\nDisassembly of section .text.floor_q:\n\n00000000 <floor_q>:\n   0:\t02b547b3          \tdiv\ta5,a0,a1\n\n00000004 <.LM9>:\n   4:\t02b56533          \trem\ta0,a0,a1\n\n00000008 <.LM10>:\n   8:\t817d                \tsrli\ta0,a0,0x1f\n\n0000000a <.LM11>:\n   a:\t40a78533          \tsub\ta0,a5,a0\n   e:\t8082                \tret\n\nDisassembly of section .text.nearest_away_q:\n\n00000000 <nearest_away_q>:\n   0:\t02b567b3          \trem\ta5,a0,a1\n\n00000004 <.LM15>:\n   4:\t41f7d713          \tsrai\ta4,a5,0x1f\n   8:\t8fb9                \txor\ta5,a5,a4\n   a:\t8f99                \tsub\ta5,a5,a4\n\n0000000c <.LM16>:\n   c:\t02b546b3          \tdiv\ta3,a0,a1\n\n00000010 <.LM17>:\n  10:\t8d9d                \tsub\ta1,a1,a5\n\n00000012 <.LM20>:\n  12:\t00b7c963          \tblt\ta5,a1,24 <.L5>\n\t\t\t12: R_RISCV_BRANCH\t.L5\n\n00000016 <.LM21>:\n  16:\tfff54513          \tnot\ta0,a0\n\n0000001a <.LM22>:\n  1a:\t857d                \tsrai\ta0,a0,0x1f\n\n0000001c <.LM23>:\n  1c:\t8909                \tandi\ta0,a0,2\n  1e:\t157d                \taddi\ta0,a0,-1\n\n00000020 <.L4>:\n  20:\t9536                \tadd\ta0,a0,a3\n  22:\t8082                \tret\n\n00000024 <.L5>:\n  24:\t4501                \tli\ta0,0\n\n00000026 <.LM26>:\n  26:\tbfed                \tj\t20 <.L4>\n\t\t\t26: R_RISCV_RVC_JUMP\t.L4\n\nDisassembly of section .text.nearest_even_q:\n\n00000000 <nearest_even_q>:\n   0:\t02b56733          \trem\ta4,a0,a1\n\n00000004 <.LM30>:\n   4:\t41f75793          \tsrai\ta5,a4,0x1f\n   8:\t8f3d                \txor\ta4,a4,a5\n   a:\t8f1d                \tsub\ta4,a4,a5\n\n0000000c <.LM31>:\n   c:\t02b546b3          \tdiv\ta3,a0,a1\n\n00000010 <.LM32>:\n  10:\t8d99                \tsub\ta1,a1,a4\n\n00000012 <.LM35>:\n  12:\t00e5c863          \tblt\ta1,a4,22 <.L8>\n\t\t\t12: R_RISCV_BRANCH\t.L8\n\n00000016 <.LM36>:\n  16:\t4781                \tli\ta5,0\n\n00000018 <.LM37>:\n  18:\t00e59b63          \tbne\ta1,a4,2e <.L9>\n\t\t\t18: R_RISCV_BRANCH\t.L9\n  1c:\t0016f793          \tandi\ta5,a3,1\n\n00000020 <.LM38>:\n  20:\tc799                \tbeqz\ta5,2e <.L9>\n\t\t\t20: R_RISCV_RVC_BRANCH\t.L9\n\n00000022 <.L8>:\n  22:\tfff54513          \tnot\ta0,a0\n\n00000026 <.LM40>:\n  26:\t41f55793          \tsrai\ta5,a0,0x1f\n  2a:\t8b89                \tandi\ta5,a5,2\n  2c:\t17fd                \taddi\ta5,a5,-1\n\n0000002e <.L9>:\n  2e:\t00d78533          \tadd\ta0,a5,a3\n  32:\t8082                \tret\n\nDisassembly of section .text.trunc_d2:\n\n00000000 <trunc_d2>:\n   0:\t4789                \tli\ta5,2\n   2:\t02f54533          \tdiv\ta0,a0,a5\n\n00000006 <.LM44>:\n   6:\t8082                \tret\n\nDisassembly of section .text.even_d2:\n\n00000000 <even_d2>:\n   0:\t4709                \tli\ta4,2\n   2:\t02e567b3          \trem\ta5,a0,a4\n   6:\t41f7d613          \tsrai\ta2,a5,0x1f\n   a:\t8fb1                \txor\ta5,a5,a2\n   c:\t8f91                \tsub\ta5,a5,a2\n\n0000000e <.LM47>:\n   e:\t00157613          \tandi\ta2,a0,1\n\n00000012 <.LM48>:\n  12:\t02e546b3          \tdiv\ta3,a0,a4\n\n00000016 <.LM49>:\n  16:\t8f11                \tsub\ta4,a4,a2\n\n00000018 <.LM51>:\n  18:\t00e79b63          \tbne\ta5,a4,2e <.L18>\n\t\t\t18: R_RISCV_BRANCH\t.L18\n  1c:\t0016f793          \tandi\ta5,a3,1\n\n00000020 <.LM52>:\n  20:\tc781                \tbeqz\ta5,28 <.L17>\n\t\t\t20: R_RISCV_RVC_BRANCH\t.L17\n\n00000022 <.LM53>:\n  22:\t00055363          \tbgez\ta0,28 <.L17>\n\t\t\t22: R_RISCV_BRANCH\t.L17\n\n00000026 <.LM54>:\n  26:\t57fd                \tli\ta5,-1\n\n00000028 <.L17>:\n  28:\t00d78533          \tadd\ta0,a5,a3\n\n0000002c <.LM56>:\n  2c:\t8082                \tret\n\n0000002e <.L18>:\n  2e:\t4781                \tli\ta5,0\n  30:\tbfe5                \tj\t28 <.L17>\n\t\t\t30: R_RISCV_RVC_JUMP\t.L17\n\nDisassembly of section .text.trunc_d3:\n\n00000000 <trunc_d3>:\n   0:\t478d                \tli\ta5,3\n   2:\t02f54533          \tdiv\ta0,a0,a5\n\n00000006 <.LM60>:\n   6:\t8082                \tret\n\nDisassembly of section .text.even_d3:\n\n00000000 <even_d3>:\n   0:\t470d                \tli\ta4,3\n   2:\t02e567b3          \trem\ta5,a0,a4\n   6:\t41f7d693          \tsrai\ta3,a5,0x1f\n   a:\t8fb5                \txor\ta5,a5,a3\n   c:\t8f95                \tsub\ta5,a5,a3\n   e:\t02e54633          \tdiv\ta2,a0,a4\n\n00000012 <.LM63>:\n  12:\t8f1d                \tsub\ta4,a4,a5\n\n00000014 <.LM64>:\n  14:\t00f75963          \tbge\ta4,a5,26 <.L25>\n\t\t\t14: R_RISCV_BRANCH\t.L25\n\n00000018 <.LM65>:\n  18:\tfff54513          \tnot\ta0,a0\n\n0000001c <.LM66>:\n  1c:\t857d                \tsrai\ta0,a0,0x1f\n\n0000001e <.LM67>:\n  1e:\t8909                \tandi\ta0,a0,2\n  20:\t157d                \taddi\ta0,a0,-1\n\n00000022 <.L24>:\n  22:\t9532                \tadd\ta0,a0,a2\n  24:\t8082                \tret\n\n00000026 <.L25>:\n  26:\t4501                \tli\ta0,0\n\n00000028 <.LM70>:\n  28:\tbfed                \tj\t22 <.L24>\n\t\t\t28: R_RISCV_RVC_JUMP\t.L24\n\nDisassembly of section .text.trunc_d8:\n\n00000000 <trunc_d8>:\n   0:\t47a1                \tli\ta5,8\n   2:\t02f54533          \tdiv\ta0,a0,a5\n\n00000006 <.LM73>:\n   6:\t8082                \tret\n\nDisassembly of section .text.even_d8:\n\n00000000 <even_d8>:\n   0:\t47a1                \tli\ta5,8\n   2:\t02f56733          \trem\ta4,a0,a5\n   6:\t41f75693          \tsrai\ta3,a4,0x1f\n   a:\t8f35                \txor\ta4,a4,a3\n   c:\t8f15                \tsub\ta4,a4,a3\n   e:\t40e786b3          \tsub\ta3,a5,a4\n  12:\t02f54633          \tdiv\ta2,a0,a5\n\n00000016 <.LM76>:\n  16:\t00e6c863          \tblt\ta3,a4,26 <.L29>\n\t\t\t16: R_RISCV_BRANCH\t.L29\n\n0000001a <.LM77>:\n  1a:\t4781                \tli\ta5,0\n\n0000001c <.LM78>:\n  1c:\t00e69b63          \tbne\ta3,a4,32 <.L30>\n\t\t\t1c: R_RISCV_BRANCH\t.L30\n  20:\t00167793          \tandi\ta5,a2,1\n\n00000024 <.LM79>:\n  24:\tc799                \tbeqz\ta5,32 <.L30>\n\t\t\t24: R_RISCV_RVC_BRANCH\t.L30\n\n00000026 <.L29>:\n  26:\tfff54513          \tnot\ta0,a0\n\n0000002a <.LM81>:\n  2a:\t41f55793          \tsrai\ta5,a0,0x1f\n  2e:\t8b89                \tandi\ta5,a5,2\n  30:\t17fd                \taddi\ta5,a5,-1\n\n00000032 <.L30>:\n  32:\t00c78533          \tadd\ta0,a5,a2\n  36:\t8082                \tret\n\nDisassembly of section .text.trunc_d10:\n\n00000000 <trunc_d10>:\n   0:\t47a9                \tli\ta5,10\n   2:\t02f54533          \tdiv\ta0,a0,a5\n\n00000006 <.LM85>:\n   6:\t8082                \tret\n\nDisassembly of section .text.even_d10:\n\n00000000 <even_d10>:\n   0:\t47a9                \tli\ta5,10\n   2:\t02f56733          \trem\ta4,a0,a5\n   6:\t41f75693          \tsrai\ta3,a4,0x1f\n   a:\t8f35                \txor\ta4,a4,a3\n   c:\t8f15                \tsub\ta4,a4,a3\n   e:\t40e786b3          \tsub\ta3,a5,a4\n  12:\t02f54633          \tdiv\ta2,a0,a5\n\n00000016 <.LM88>:\n  16:\t00e6c863          \tblt\ta3,a4,26 <.L38>\n\t\t\t16: R_RISCV_BRANCH\t.L38\n\n0000001a <.LM89>:\n  1a:\t4781                \tli\ta5,0\n\n0000001c <.LM90>:\n  1c:\t00e69b63          \tbne\ta3,a4,32 <.L39>\n\t\t\t1c: R_RISCV_BRANCH\t.L39\n  20:\t00167793          \tandi\ta5,a2,1\n\n00000024 <.LM91>:\n  24:\tc799                \tbeqz\ta5,32 <.L39>\n\t\t\t24: R_RISCV_RVC_BRANCH\t.L39\n\n00000026 <.L38>:\n  26:\tfff54513          \tnot\ta0,a0\n\n0000002a <.LM93>:\n  2a:\t41f55793          \tsrai\ta5,a0,0x1f\n  2e:\t8b89                \tandi\ta5,a5,2\n  30:\t17fd                \taddi\ta5,a5,-1\n\n00000032 <.L39>:\n  32:\t00c78533          \tadd\ta0,a5,a2\n  36:\t8082                \tret\n\nDisassembly of section .text.trunc_d256:\n\n00000000 <trunc_d256>:\n   0:\t10000793          \tli\ta5,256\n   4:\t02f54533          \tdiv\ta0,a0,a5\n\n00000008 <.LM97>:\n   8:\t8082                \tret\n\nDisassembly of section .text.even_d256:\n\n00000000 <even_d256>:\n   0:\t10000793          \tli\ta5,256\n   4:\t02f56733          \trem\ta4,a0,a5\n   8:\t41f75693          \tsrai\ta3,a4,0x1f\n   c:\t8f35                \txor\ta4,a4,a3\n   e:\t8f15                \tsub\ta4,a4,a3\n  10:\t40e786b3          \tsub\ta3,a5,a4\n  14:\t02f54633          \tdiv\ta2,a0,a5\n\n00000018 <.LM100>:\n  18:\t00e6c863          \tblt\ta3,a4,28 <.L47>\n\t\t\t18: R_RISCV_BRANCH\t.L47\n\n0000001c <.LM101>:\n  1c:\t4781                \tli\ta5,0\n\n0000001e <.LM102>:\n  1e:\t00e69b63          \tbne\ta3,a4,34 <.L48>\n\t\t\t1e: R_RISCV_BRANCH\t.L48\n  22:\t00167793          \tandi\ta5,a2,1\n\n00000026 <.LM103>:\n  26:\tc799                \tbeqz\ta5,34 <.L48>\n\t\t\t26: R_RISCV_RVC_BRANCH\t.L48\n\n00000028 <.L47>:\n  28:\tfff54513          \tnot\ta0,a0\n\n0000002c <.LM105>:\n  2c:\t41f55793          \tsrai\ta5,a0,0x1f\n  30:\t8b89                \tandi\ta5,a5,2\n  32:\t17fd                \taddi\ta5,a5,-1\n\n00000034 <.L48>:\n  34:\t00c78533          \tadd\ta0,a5,a2\n  38:\t8082                \tret\n",
+        "undefined": "",
+        "text_relocations": []
+      },
+      {
+        "mode": "O2",
+        "extra": [
+          "-O2"
+        ],
+        "sha256": "01afe4148dc3ec50e7b8cac5bb8924ed1e3dbe5b9bc7fc1d56e8896068e7b7cf",
+        "file_bytes": 32032,
+        "header": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              REL (Relocatable file)\n  Machine:                           RISC-V\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          0 (bytes into file)\n  Start of section headers:          30232 (bytes into file)\n  Flags:                             0x1, RVC, soft-float ABI\n  Size of this header:               52 (bytes)\n  Size of program headers:           0 (bytes)\n  Number of program headers:         0\n  Size of section headers:           40 (bytes)\n  Number of section headers:         45\n  Section header string table index: 44\n",
+        "function_sizes": {
+          "trunc_q": 6,
+          "floor_q": 14,
+          "nearest_away_q": 40,
+          "nearest_even_q": 54,
+          "trunc_d2": 10,
+          "even_d2": 64,
+          "trunc_d3": 20,
+          "even_d3": 60,
+          "trunc_d8": 12,
+          "even_d8": 68,
+          "trunc_d10": 22,
+          "even_d10": 76,
+          "trunc_d256": 14,
+          "even_d256": 74
+        },
+        "disassembly": "\n/project/research-output/O2.o:     file format elf32-littleriscv\n\n\nDisassembly of section .text.trunc_q:\n\n00000000 <trunc_q>:\n   0:\t02b54533          \tdiv\ta0,a0,a1\n\n00000004 <.LM4>:\n   4:\t8082                \tret\n\nDisassembly of section .text.floor_q:\n\n00000000 <floor_q>:\n   0:\t02b567b3          \trem\ta5,a0,a1\n\n00000004 <.LM9>:\n   4:\t02b54533          \tdiv\ta0,a0,a1\n\n00000008 <.LM10>:\n   8:\t83fd                \tsrli\ta5,a5,0x1f\n\n0000000a <.LM11>:\n   a:\t8d1d                \tsub\ta0,a0,a5\n\n0000000c <.LM12>:\n   c:\t8082                \tret\n\nDisassembly of section .text.nearest_away_q:\n\n00000000 <nearest_away_q>:\n   0:\t02b567b3          \trem\ta5,a0,a1\n\n00000004 <.LM16>:\n   4:\t41f7d713          \tsrai\ta4,a5,0x1f\n   8:\t8fb9                \txor\ta5,a5,a4\n   a:\t8f99                \tsub\ta5,a5,a4\n\n0000000c <.LM17>:\n   c:\t40f58733          \tsub\ta4,a1,a5\n\n00000010 <.LM18>:\n  10:\t02b545b3          \tdiv\ta1,a0,a1\n\n00000014 <.LM19>:\n  14:\t00e7c563          \tblt\ta5,a4,1e <.L4>\n\t\t\t14: R_RISCV_BRANCH\t.L4\n\n00000018 <.LM22>:\n  18:\t00054563          \tbltz\ta0,22 <.L7>\n\t\t\t18: R_RISCV_BRANCH\t.L7\n\n0000001c <.LM23>:\n  1c:\t0585                \taddi\ta1,a1,1\n\n0000001e <.L4>:\n  1e:\t852e                \tmv\ta0,a1\n\n00000020 <.LM25>:\n  20:\t8082                \tret\n\n00000022 <.L7>:\n  22:\t15fd                \taddi\ta1,a1,-1\n\n00000024 <.LM27>:\n  24:\t852e                \tmv\ta0,a1\n\n00000026 <.LM28>:\n  26:\t8082                \tret\n\nDisassembly of section .text.nearest_even_q:\n\n00000000 <nearest_even_q>:\n   0:\t02b567b3          \trem\ta5,a0,a1\n\n00000004 <.LM32>:\n   4:\t41f7d713          \tsrai\ta4,a5,0x1f\n   8:\t8fb9                \txor\ta5,a5,a4\n   a:\t8f99                \tsub\ta5,a5,a4\n\n0000000c <.LM33>:\n   c:\t40f58733          \tsub\ta4,a1,a5\n\n00000010 <.LM34>:\n  10:\t02b545b3          \tdiv\ta1,a0,a1\n\n00000014 <.LM35>:\n  14:\t00f74963          \tblt\ta4,a5,26 <.L9>\n\t\t\t14: R_RISCV_BRANCH\t.L9\n\n00000018 <.LM38>:\n  18:\t00f70463          \tbeq\ta4,a5,20 <.L15>\n\t\t\t18: R_RISCV_BRANCH\t.L15\n\n0000001c <.L8>:\n  1c:\t852e                \tmv\ta0,a1\n\n0000001e <.LM40>:\n  1e:\t8082                \tret\n\n00000020 <.L15>:\n  20:\t0015f793          \tandi\ta5,a1,1\n\n00000024 <.LM42>:\n  24:\tdfe5                \tbeqz\ta5,1c <.L8>\n\t\t\t24: R_RISCV_RVC_BRANCH\t.L8\n\n00000026 <.L9>:\n  26:\t00054563          \tbltz\ta0,30 <.L16>\n\t\t\t26: R_RISCV_BRANCH\t.L16\n\n0000002a <.LM44>:\n  2a:\t0585                \taddi\ta1,a1,1\n\n0000002c <.LM45>:\n  2c:\t852e                \tmv\ta0,a1\n\n0000002e <.LM46>:\n  2e:\t8082                \tret\n\n00000030 <.L16>:\n  30:\t15fd                \taddi\ta1,a1,-1\n\n00000032 <.LM48>:\n  32:\t852e                \tmv\ta0,a1\n\n00000034 <.LM49>:\n  34:\t8082                \tret\n\nDisassembly of section .text.trunc_d2:\n\n00000000 <trunc_d2>:\n   0:\t01f55793          \tsrli\ta5,a0,0x1f\n   4:\t953e                \tadd\ta0,a0,a5\n\n00000006 <.LM52>:\n   6:\t8505                \tsrai\ta0,a0,0x1\n   8:\t8082                \tret\n\nDisassembly of section .text.even_d2:\n\n00000000 <even_d2>:\n   0:\t01f55713          \tsrli\ta4,a0,0x1f\n   4:\t00e507b3          \tadd\ta5,a0,a4\n   8:\t8b85                \tandi\ta5,a5,1\n   a:\t8f99                \tsub\ta5,a5,a4\n   c:\t41f7d713          \tsrai\ta4,a5,0x1f\n  10:\t8fb9                \txor\ta5,a5,a4\n  12:\t8f99                \tsub\ta5,a5,a4\n\n00000014 <.LM55>:\n  14:\t00157613          \tandi\ta2,a0,1\n\n00000018 <.LM56>:\n  18:\t01f55713          \tsrli\ta4,a0,0x1f\n\n0000001c <.LM57>:\n  1c:\t4689                \tli\ta3,2\n\n0000001e <.LM58>:\n  1e:\t972a                \tadd\ta4,a4,a0\n\n00000020 <.LM59>:\n  20:\t8e91                \tsub\ta3,a3,a2\n\n00000022 <.LM60>:\n  22:\t8705                \tsrai\ta4,a4,0x1\n\n00000024 <.LM61>:\n  24:\t00d78463          \tbeq\ta5,a3,2c <.L24>\n\t\t\t24: R_RISCV_BRANCH\t.L24\n\n00000028 <.L18>:\n  28:\t853a                \tmv\ta0,a4\n\n0000002a <.LM64>:\n  2a:\t8082                \tret\n\n0000002c <.L24>:\n  2c:\t00177793          \tandi\ta5,a4,1\n  30:\tdfe5                \tbeqz\ta5,28 <.L18>\n\t\t\t30: R_RISCV_RVC_BRANCH\t.L18\n\n00000032 <.LM66>:\n  32:\t00054563          \tbltz\ta0,3c <.L25>\n\t\t\t32: R_RISCV_BRANCH\t.L25\n\n00000036 <.LM67>:\n  36:\t0705                \taddi\ta4,a4,1\n\n00000038 <.LM68>:\n  38:\t853a                \tmv\ta0,a4\n\n0000003a <.LM69>:\n  3a:\t8082                \tret\n\n0000003c <.L25>:\n  3c:\t177d                \taddi\ta4,a4,-1\n\n0000003e <.LM71>:\n  3e:\tb7ed                \tj\t28 <.L18>\n\t\t\t3e: R_RISCV_RVC_JUMP\t.L18\n\nDisassembly of section .text.trunc_d3:\n\n00000000 <trunc_d3>:\n   0:\t555557b7          \tlui\ta5,0x55555\n   4:\t55678793          \taddi\ta5,a5,1366 # 55555556 <.LLST0+0x555542fd>\n   8:\t02f517b3          \tmulh\ta5,a0,a5\n   c:\t857d                \tsrai\ta0,a0,0x1f\n\n0000000e <.LM74>:\n   e:\t40a78533          \tsub\ta0,a5,a0\n  12:\t8082                \tret\n\nDisassembly of section .text.even_d3:\n\n00000000 <even_d3>:\n   0:\t555557b7          \tlui\ta5,0x55555\n   4:\t55678793          \taddi\ta5,a5,1366 # 55555556 <.LLST0+0x555542fd>\n   8:\t02f517b3          \tmulh\ta5,a0,a5\n   c:\t41f55613          \tsrai\ta2,a0,0x1f\n  10:\t872a                \tmv\ta4,a0\n  12:\t468d                \tli\ta3,3\n  14:\t40c78533          \tsub\ta0,a5,a2\n\n00000018 <.LM77>:\n  18:\t00151793          \tslli\ta5,a0,0x1\n  1c:\t97aa                \tadd\ta5,a5,a0\n  1e:\t40f707b3          \tsub\ta5,a4,a5\n  22:\t41f7d613          \tsrai\ta2,a5,0x1f\n  26:\t8fb1                \txor\ta5,a5,a2\n  28:\t8f91                \tsub\ta5,a5,a2\n\n0000002a <.LM78>:\n  2a:\t8e9d                \tsub\ta3,a3,a5\n  2c:\t00f6d563          \tbge\ta3,a5,36 <.L27>\n\t\t\t2c: R_RISCV_BRANCH\t.L27\n\n00000030 <.LM79>:\n  30:\t00074463          \tbltz\ta4,38 <.L30>\n\t\t\t30: R_RISCV_BRANCH\t.L30\n\n00000034 <.LM80>:\n  34:\t0505                \taddi\ta0,a0,1\n\n00000036 <.L27>:\n  36:\t8082                \tret\n\n00000038 <.L30>:\n  38:\t157d                \taddi\ta0,a0,-1\n\n0000003a <.LM83>:\n  3a:\t8082                \tret\n\nDisassembly of section .text.trunc_d8:\n\n00000000 <trunc_d8>:\n   0:\t41f55793          \tsrai\ta5,a0,0x1f\n   4:\t8b9d                \tandi\ta5,a5,7\n   6:\t953e                \tadd\ta0,a0,a5\n\n00000008 <.LM86>:\n   8:\t850d                \tsrai\ta0,a0,0x3\n   a:\t8082                \tret\n\nDisassembly of section .text.even_d8:\n\n00000000 <even_d8>:\n   0:\t41f55713          \tsrai\ta4,a0,0x1f\n   4:\t01d75693          \tsrli\ta3,a4,0x1d\n   8:\t00d507b3          \tadd\ta5,a0,a3\n   c:\t8b9d                \tandi\ta5,a5,7\n   e:\t8f95                \tsub\ta5,a5,a3\n  10:\t41f7d693          \tsrai\ta3,a5,0x1f\n  14:\t8fb5                \txor\ta5,a5,a3\n  16:\t8f95                \tsub\ta5,a5,a3\n  18:\t8b1d                \tandi\ta4,a4,7\n  1a:\t46a1                \tli\ta3,8\n  1c:\t972a                \tadd\ta4,a4,a0\n  1e:\t8e9d                \tsub\ta3,a3,a5\n  20:\t870d                \tsrai\ta4,a4,0x3\n\n00000022 <.LM89>:\n  22:\t00f6c963          \tblt\ta3,a5,34 <.L33>\n\t\t\t22: R_RISCV_BRANCH\t.L33\n\n00000026 <.LM90>:\n  26:\t00f68463          \tbeq\ta3,a5,2e <.L39>\n\t\t\t26: R_RISCV_BRANCH\t.L39\n\n0000002a <.L32>:\n  2a:\t853a                \tmv\ta0,a4\n\n0000002c <.LM92>:\n  2c:\t8082                \tret\n\n0000002e <.L39>:\n  2e:\t00177793          \tandi\ta5,a4,1\n\n00000032 <.LM94>:\n  32:\tdfe5                \tbeqz\ta5,2a <.L32>\n\t\t\t32: R_RISCV_RVC_BRANCH\t.L32\n\n00000034 <.L33>:\n  34:\t00054563          \tbltz\ta0,3e <.L40>\n\t\t\t34: R_RISCV_BRANCH\t.L40\n\n00000038 <.LM96>:\n  38:\t0705                \taddi\ta4,a4,1\n\n0000003a <.LM97>:\n  3a:\t853a                \tmv\ta0,a4\n\n0000003c <.LM98>:\n  3c:\t8082                \tret\n\n0000003e <.L40>:\n  3e:\t177d                \taddi\ta4,a4,-1\n\n00000040 <.LM100>:\n  40:\t853a                \tmv\ta0,a4\n\n00000042 <.LM101>:\n  42:\t8082                \tret\n\nDisassembly of section .text.trunc_d10:\n\n00000000 <trunc_d10>:\n   0:\t666667b7          \tlui\ta5,0x66666\n   4:\t66778793          \taddi\ta5,a5,1639 # 66666667 <.LLST0+0x6666540e>\n   8:\t02f517b3          \tmulh\ta5,a0,a5\n   c:\t857d                \tsrai\ta0,a0,0x1f\n\n0000000e <.LM104>:\n   e:\t8789                \tsrai\ta5,a5,0x2\n  10:\t40a78533          \tsub\ta0,a5,a0\n  14:\t8082                \tret\n\nDisassembly of section .text.even_d10:\n\n00000000 <even_d10>:\n   0:\t666667b7          \tlui\ta5,0x66666\n   4:\t66778793          \taddi\ta5,a5,1639 # 66666667 <.LLST0+0x6666540e>\n   8:\t02f517b3          \tmulh\ta5,a0,a5\n   c:\t41f55613          \tsrai\ta2,a0,0x1f\n  10:\t872a                \tmv\ta4,a0\n  12:\t46a9                \tli\ta3,10\n  14:\t8789                \tsrai\ta5,a5,0x2\n  16:\t40c78533          \tsub\ta0,a5,a2\n\n0000001a <.LM107>:\n  1a:\t00251793          \tslli\ta5,a0,0x2\n  1e:\t97aa                \tadd\ta5,a5,a0\n  20:\t0786                \tslli\ta5,a5,0x1\n  22:\t40f707b3          \tsub\ta5,a4,a5\n  26:\t41f7d613          \tsrai\ta2,a5,0x1f\n  2a:\t8fb1                \txor\ta5,a5,a2\n  2c:\t8f91                \tsub\ta5,a5,a2\n\n0000002e <.LM108>:\n  2e:\t8e9d                \tsub\ta3,a3,a5\n  30:\t00f6c863          \tblt\ta3,a5,40 <.L43>\n\t\t\t30: R_RISCV_BRANCH\t.L43\n\n00000034 <.LM109>:\n  34:\t00f68363          \tbeq\ta3,a5,3a <.L49>\n\t\t\t34: R_RISCV_BRANCH\t.L49\n\n00000038 <.L42>:\n  38:\t8082                \tret\n\n0000003a <.L49>:\n  3a:\t00157793          \tandi\ta5,a0,1\n\n0000003e <.LM112>:\n  3e:\tdfed                \tbeqz\ta5,38 <.L42>\n\t\t\t3e: R_RISCV_RVC_BRANCH\t.L42\n\n00000040 <.L43>:\n  40:\t00074463          \tbltz\ta4,48 <.L50>\n\t\t\t40: R_RISCV_BRANCH\t.L50\n\n00000044 <.LM114>:\n  44:\t0505                \taddi\ta0,a0,1\n\n00000046 <.LM115>:\n  46:\t8082                \tret\n\n00000048 <.L50>:\n  48:\t157d                \taddi\ta0,a0,-1\n\n0000004a <.LM117>:\n  4a:\t8082                \tret\n\nDisassembly of section .text.trunc_d256:\n\n00000000 <trunc_d256>:\n   0:\t41f55793          \tsrai\ta5,a0,0x1f\n   4:\t0ff7f793          \tzext.b\ta5,a5\n   8:\t953e                \tadd\ta0,a0,a5\n\n0000000a <.LM120>:\n   a:\t8521                \tsrai\ta0,a0,0x8\n   c:\t8082                \tret\n\nDisassembly of section .text.even_d256:\n\n00000000 <even_d256>:\n   0:\t41f55713          \tsrai\ta4,a0,0x1f\n   4:\t01875693          \tsrli\ta3,a4,0x18\n   8:\t00d507b3          \tadd\ta5,a0,a3\n   c:\t0ff7f793          \tzext.b\ta5,a5\n  10:\t8f95                \tsub\ta5,a5,a3\n  12:\t41f7d693          \tsrai\ta3,a5,0x1f\n  16:\t8fb5                \txor\ta5,a5,a3\n  18:\t8f95                \tsub\ta5,a5,a3\n  1a:\t0ff77713          \tzext.b\ta4,a4\n  1e:\t10000693          \tli\ta3,256\n  22:\t972a                \tadd\ta4,a4,a0\n  24:\t8e9d                \tsub\ta3,a3,a5\n  26:\t8721                \tsrai\ta4,a4,0x8\n\n00000028 <.LM123>:\n  28:\t00f6c963          \tblt\ta3,a5,3a <.L53>\n\t\t\t28: R_RISCV_BRANCH\t.L53\n\n0000002c <.LM124>:\n  2c:\t00f68463          \tbeq\ta3,a5,34 <.L59>\n\t\t\t2c: R_RISCV_BRANCH\t.L59\n\n00000030 <.L52>:\n  30:\t853a                \tmv\ta0,a4\n\n00000032 <.LM126>:\n  32:\t8082                \tret\n\n00000034 <.L59>:\n  34:\t00177793          \tandi\ta5,a4,1\n\n00000038 <.LM128>:\n  38:\tdfe5                \tbeqz\ta5,30 <.L52>\n\t\t\t38: R_RISCV_RVC_BRANCH\t.L52\n\n0000003a <.L53>:\n  3a:\t00054563          \tbltz\ta0,44 <.L60>\n\t\t\t3a: R_RISCV_BRANCH\t.L60\n\n0000003e <.LM130>:\n  3e:\t0705                \taddi\ta4,a4,1\n\n00000040 <.LM131>:\n  40:\t853a                \tmv\ta0,a4\n\n00000042 <.LM132>:\n  42:\t8082                \tret\n\n00000044 <.L60>:\n  44:\t177d                \taddi\ta4,a4,-1\n\n00000046 <.LM134>:\n  46:\t853a                \tmv\ta0,a4\n\n00000048 <.LM135>:\n  48:\t8082                \tret\n",
+        "undefined": "",
+        "text_relocations": []
+      }
+    ],
+    "derived": [
+      {
+        "mode": "base",
+        "functions": {
+          "trunc_q": {
+            "bytes": 6,
+            "instructions": 2,
+            "div": 1,
+            "rem": 0,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "02b54533",
+                "op": "div"
+              },
+              {
+                "offset": 4,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "floor_q": {
+            "bytes": 16,
+            "instructions": 5,
+            "div": 1,
+            "rem": 1,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "02b547b3",
+                "op": "div"
+              },
+              {
+                "offset": 4,
+                "encoding": "02b56533",
+                "op": "rem"
+              },
+              {
+                "offset": 8,
+                "encoding": "817d",
+                "op": "srli"
+              },
+              {
+                "offset": 10,
+                "encoding": "40a78533",
+                "op": "sub"
+              },
+              {
+                "offset": 14,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "nearest_away_q": {
+            "bytes": 40,
+            "instructions": 15,
+            "div": 1,
+            "rem": 1,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "02b567b3",
+                "op": "rem"
+              },
+              {
+                "offset": 4,
+                "encoding": "41f7d713",
+                "op": "srai"
+              },
+              {
+                "offset": 8,
+                "encoding": "8fb9",
+                "op": "xor"
+              },
+              {
+                "offset": 10,
+                "encoding": "8f99",
+                "op": "sub"
+              },
+              {
+                "offset": 12,
+                "encoding": "02b546b3",
+                "op": "div"
+              },
+              {
+                "offset": 16,
+                "encoding": "8d9d",
+                "op": "sub"
+              },
+              {
+                "offset": 18,
+                "encoding": "00b7c963",
+                "op": "blt"
+              },
+              {
+                "offset": 22,
+                "encoding": "fff54513",
+                "op": "not"
+              },
+              {
+                "offset": 26,
+                "encoding": "857d",
+                "op": "srai"
+              },
+              {
+                "offset": 28,
+                "encoding": "8909",
+                "op": "andi"
+              },
+              {
+                "offset": 30,
+                "encoding": "157d",
+                "op": "addi"
+              },
+              {
+                "offset": 32,
+                "encoding": "9536",
+                "op": "add"
+              },
+              {
+                "offset": 34,
+                "encoding": "8082",
+                "op": "ret"
+              },
+              {
+                "offset": 36,
+                "encoding": "4501",
+                "op": "li"
+              },
+              {
+                "offset": 38,
+                "encoding": "bfed",
+                "op": "j"
+              }
+            ]
+          },
+          "nearest_even_q": {
+            "bytes": 52,
+            "instructions": 17,
+            "div": 1,
+            "rem": 1,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "02b56733",
+                "op": "rem"
+              },
+              {
+                "offset": 4,
+                "encoding": "41f75793",
+                "op": "srai"
+              },
+              {
+                "offset": 8,
+                "encoding": "8f3d",
+                "op": "xor"
+              },
+              {
+                "offset": 10,
+                "encoding": "8f1d",
+                "op": "sub"
+              },
+              {
+                "offset": 12,
+                "encoding": "02b546b3",
+                "op": "div"
+              },
+              {
+                "offset": 16,
+                "encoding": "8d99",
+                "op": "sub"
+              },
+              {
+                "offset": 18,
+                "encoding": "00e5c863",
+                "op": "blt"
+              },
+              {
+                "offset": 22,
+                "encoding": "4781",
+                "op": "li"
+              },
+              {
+                "offset": 24,
+                "encoding": "00e59b63",
+                "op": "bne"
+              },
+              {
+                "offset": 28,
+                "encoding": "0016f793",
+                "op": "andi"
+              },
+              {
+                "offset": 32,
+                "encoding": "c799",
+                "op": "beqz"
+              },
+              {
+                "offset": 34,
+                "encoding": "fff54513",
+                "op": "not"
+              },
+              {
+                "offset": 38,
+                "encoding": "41f55793",
+                "op": "srai"
+              },
+              {
+                "offset": 42,
+                "encoding": "8b89",
+                "op": "andi"
+              },
+              {
+                "offset": 44,
+                "encoding": "17fd",
+                "op": "addi"
+              },
+              {
+                "offset": 46,
+                "encoding": "00d78533",
+                "op": "add"
+              },
+              {
+                "offset": 50,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "trunc_d2": {
+            "bytes": 8,
+            "instructions": 3,
+            "div": 1,
+            "rem": 0,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "4789",
+                "op": "li"
+              },
+              {
+                "offset": 2,
+                "encoding": "02f54533",
+                "op": "div"
+              },
+              {
+                "offset": 6,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "even_d2": {
+            "bytes": 50,
+            "instructions": 17,
+            "div": 1,
+            "rem": 1,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "4709",
+                "op": "li"
+              },
+              {
+                "offset": 2,
+                "encoding": "02e567b3",
+                "op": "rem"
+              },
+              {
+                "offset": 6,
+                "encoding": "41f7d613",
+                "op": "srai"
+              },
+              {
+                "offset": 10,
+                "encoding": "8fb1",
+                "op": "xor"
+              },
+              {
+                "offset": 12,
+                "encoding": "8f91",
+                "op": "sub"
+              },
+              {
+                "offset": 14,
+                "encoding": "00157613",
+                "op": "andi"
+              },
+              {
+                "offset": 18,
+                "encoding": "02e546b3",
+                "op": "div"
+              },
+              {
+                "offset": 22,
+                "encoding": "8f11",
+                "op": "sub"
+              },
+              {
+                "offset": 24,
+                "encoding": "00e79b63",
+                "op": "bne"
+              },
+              {
+                "offset": 28,
+                "encoding": "0016f793",
+                "op": "andi"
+              },
+              {
+                "offset": 32,
+                "encoding": "c781",
+                "op": "beqz"
+              },
+              {
+                "offset": 34,
+                "encoding": "00055363",
+                "op": "bgez"
+              },
+              {
+                "offset": 38,
+                "encoding": "57fd",
+                "op": "li"
+              },
+              {
+                "offset": 40,
+                "encoding": "00d78533",
+                "op": "add"
+              },
+              {
+                "offset": 44,
+                "encoding": "8082",
+                "op": "ret"
+              },
+              {
+                "offset": 46,
+                "encoding": "4781",
+                "op": "li"
+              },
+              {
+                "offset": 48,
+                "encoding": "bfe5",
+                "op": "j"
+              }
+            ]
+          },
+          "trunc_d3": {
+            "bytes": 8,
+            "instructions": 3,
+            "div": 1,
+            "rem": 0,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "478d",
+                "op": "li"
+              },
+              {
+                "offset": 2,
+                "encoding": "02f54533",
+                "op": "div"
+              },
+              {
+                "offset": 6,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "even_d3": {
+            "bytes": 42,
+            "instructions": 16,
+            "div": 1,
+            "rem": 1,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "470d",
+                "op": "li"
+              },
+              {
+                "offset": 2,
+                "encoding": "02e567b3",
+                "op": "rem"
+              },
+              {
+                "offset": 6,
+                "encoding": "41f7d693",
+                "op": "srai"
+              },
+              {
+                "offset": 10,
+                "encoding": "8fb5",
+                "op": "xor"
+              },
+              {
+                "offset": 12,
+                "encoding": "8f95",
+                "op": "sub"
+              },
+              {
+                "offset": 14,
+                "encoding": "02e54633",
+                "op": "div"
+              },
+              {
+                "offset": 18,
+                "encoding": "8f1d",
+                "op": "sub"
+              },
+              {
+                "offset": 20,
+                "encoding": "00f75963",
+                "op": "bge"
+              },
+              {
+                "offset": 24,
+                "encoding": "fff54513",
+                "op": "not"
+              },
+              {
+                "offset": 28,
+                "encoding": "857d",
+                "op": "srai"
+              },
+              {
+                "offset": 30,
+                "encoding": "8909",
+                "op": "andi"
+              },
+              {
+                "offset": 32,
+                "encoding": "157d",
+                "op": "addi"
+              },
+              {
+                "offset": 34,
+                "encoding": "9532",
+                "op": "add"
+              },
+              {
+                "offset": 36,
+                "encoding": "8082",
+                "op": "ret"
+              },
+              {
+                "offset": 38,
+                "encoding": "4501",
+                "op": "li"
+              },
+              {
+                "offset": 40,
+                "encoding": "bfed",
+                "op": "j"
+              }
+            ]
+          },
+          "trunc_d8": {
+            "bytes": 8,
+            "instructions": 3,
+            "div": 1,
+            "rem": 0,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "47a1",
+                "op": "li"
+              },
+              {
+                "offset": 2,
+                "encoding": "02f54533",
+                "op": "div"
+              },
+              {
+                "offset": 6,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "even_d8": {
+            "bytes": 56,
+            "instructions": 18,
+            "div": 1,
+            "rem": 1,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "47a1",
+                "op": "li"
+              },
+              {
+                "offset": 2,
+                "encoding": "02f56733",
+                "op": "rem"
+              },
+              {
+                "offset": 6,
+                "encoding": "41f75693",
+                "op": "srai"
+              },
+              {
+                "offset": 10,
+                "encoding": "8f35",
+                "op": "xor"
+              },
+              {
+                "offset": 12,
+                "encoding": "8f15",
+                "op": "sub"
+              },
+              {
+                "offset": 14,
+                "encoding": "40e786b3",
+                "op": "sub"
+              },
+              {
+                "offset": 18,
+                "encoding": "02f54633",
+                "op": "div"
+              },
+              {
+                "offset": 22,
+                "encoding": "00e6c863",
+                "op": "blt"
+              },
+              {
+                "offset": 26,
+                "encoding": "4781",
+                "op": "li"
+              },
+              {
+                "offset": 28,
+                "encoding": "00e69b63",
+                "op": "bne"
+              },
+              {
+                "offset": 32,
+                "encoding": "00167793",
+                "op": "andi"
+              },
+              {
+                "offset": 36,
+                "encoding": "c799",
+                "op": "beqz"
+              },
+              {
+                "offset": 38,
+                "encoding": "fff54513",
+                "op": "not"
+              },
+              {
+                "offset": 42,
+                "encoding": "41f55793",
+                "op": "srai"
+              },
+              {
+                "offset": 46,
+                "encoding": "8b89",
+                "op": "andi"
+              },
+              {
+                "offset": 48,
+                "encoding": "17fd",
+                "op": "addi"
+              },
+              {
+                "offset": 50,
+                "encoding": "00c78533",
+                "op": "add"
+              },
+              {
+                "offset": 54,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "trunc_d10": {
+            "bytes": 8,
+            "instructions": 3,
+            "div": 1,
+            "rem": 0,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "47a9",
+                "op": "li"
+              },
+              {
+                "offset": 2,
+                "encoding": "02f54533",
+                "op": "div"
+              },
+              {
+                "offset": 6,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "even_d10": {
+            "bytes": 56,
+            "instructions": 18,
+            "div": 1,
+            "rem": 1,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "47a9",
+                "op": "li"
+              },
+              {
+                "offset": 2,
+                "encoding": "02f56733",
+                "op": "rem"
+              },
+              {
+                "offset": 6,
+                "encoding": "41f75693",
+                "op": "srai"
+              },
+              {
+                "offset": 10,
+                "encoding": "8f35",
+                "op": "xor"
+              },
+              {
+                "offset": 12,
+                "encoding": "8f15",
+                "op": "sub"
+              },
+              {
+                "offset": 14,
+                "encoding": "40e786b3",
+                "op": "sub"
+              },
+              {
+                "offset": 18,
+                "encoding": "02f54633",
+                "op": "div"
+              },
+              {
+                "offset": 22,
+                "encoding": "00e6c863",
+                "op": "blt"
+              },
+              {
+                "offset": 26,
+                "encoding": "4781",
+                "op": "li"
+              },
+              {
+                "offset": 28,
+                "encoding": "00e69b63",
+                "op": "bne"
+              },
+              {
+                "offset": 32,
+                "encoding": "00167793",
+                "op": "andi"
+              },
+              {
+                "offset": 36,
+                "encoding": "c799",
+                "op": "beqz"
+              },
+              {
+                "offset": 38,
+                "encoding": "fff54513",
+                "op": "not"
+              },
+              {
+                "offset": 42,
+                "encoding": "41f55793",
+                "op": "srai"
+              },
+              {
+                "offset": 46,
+                "encoding": "8b89",
+                "op": "andi"
+              },
+              {
+                "offset": 48,
+                "encoding": "17fd",
+                "op": "addi"
+              },
+              {
+                "offset": 50,
+                "encoding": "00c78533",
+                "op": "add"
+              },
+              {
+                "offset": 54,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "trunc_d256": {
+            "bytes": 10,
+            "instructions": 3,
+            "div": 1,
+            "rem": 0,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "10000793",
+                "op": "li"
+              },
+              {
+                "offset": 4,
+                "encoding": "02f54533",
+                "op": "div"
+              },
+              {
+                "offset": 8,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "even_d256": {
+            "bytes": 58,
+            "instructions": 18,
+            "div": 1,
+            "rem": 1,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "10000793",
+                "op": "li"
+              },
+              {
+                "offset": 4,
+                "encoding": "02f56733",
+                "op": "rem"
+              },
+              {
+                "offset": 8,
+                "encoding": "41f75693",
+                "op": "srai"
+              },
+              {
+                "offset": 12,
+                "encoding": "8f35",
+                "op": "xor"
+              },
+              {
+                "offset": 14,
+                "encoding": "8f15",
+                "op": "sub"
+              },
+              {
+                "offset": 16,
+                "encoding": "40e786b3",
+                "op": "sub"
+              },
+              {
+                "offset": 20,
+                "encoding": "02f54633",
+                "op": "div"
+              },
+              {
+                "offset": 24,
+                "encoding": "00e6c863",
+                "op": "blt"
+              },
+              {
+                "offset": 28,
+                "encoding": "4781",
+                "op": "li"
+              },
+              {
+                "offset": 30,
+                "encoding": "00e69b63",
+                "op": "bne"
+              },
+              {
+                "offset": 34,
+                "encoding": "00167793",
+                "op": "andi"
+              },
+              {
+                "offset": 38,
+                "encoding": "c799",
+                "op": "beqz"
+              },
+              {
+                "offset": 40,
+                "encoding": "fff54513",
+                "op": "not"
+              },
+              {
+                "offset": 44,
+                "encoding": "41f55793",
+                "op": "srai"
+              },
+              {
+                "offset": 48,
+                "encoding": "8b89",
+                "op": "andi"
+              },
+              {
+                "offset": 50,
+                "encoding": "17fd",
+                "op": "addi"
+              },
+              {
+                "offset": 52,
+                "encoding": "00c78533",
+                "op": "add"
+              },
+              {
+                "offset": 56,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          }
+        },
+        "totalBytes": 418,
+        "constantBytes": 304,
+        "constantDIV": 10,
+        "constantREM": 5,
+        "constantFunctions": 10
+      },
+      {
+        "mode": "O2",
+        "functions": {
+          "trunc_q": {
+            "bytes": 6,
+            "instructions": 2,
+            "div": 1,
+            "rem": 0,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "02b54533",
+                "op": "div"
+              },
+              {
+                "offset": 4,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "floor_q": {
+            "bytes": 14,
+            "instructions": 5,
+            "div": 1,
+            "rem": 1,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "02b567b3",
+                "op": "rem"
+              },
+              {
+                "offset": 4,
+                "encoding": "02b54533",
+                "op": "div"
+              },
+              {
+                "offset": 8,
+                "encoding": "83fd",
+                "op": "srli"
+              },
+              {
+                "offset": 10,
+                "encoding": "8d1d",
+                "op": "sub"
+              },
+              {
+                "offset": 12,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "nearest_away_q": {
+            "bytes": 40,
+            "instructions": 14,
+            "div": 1,
+            "rem": 1,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "02b567b3",
+                "op": "rem"
+              },
+              {
+                "offset": 4,
+                "encoding": "41f7d713",
+                "op": "srai"
+              },
+              {
+                "offset": 8,
+                "encoding": "8fb9",
+                "op": "xor"
+              },
+              {
+                "offset": 10,
+                "encoding": "8f99",
+                "op": "sub"
+              },
+              {
+                "offset": 12,
+                "encoding": "40f58733",
+                "op": "sub"
+              },
+              {
+                "offset": 16,
+                "encoding": "02b545b3",
+                "op": "div"
+              },
+              {
+                "offset": 20,
+                "encoding": "00e7c563",
+                "op": "blt"
+              },
+              {
+                "offset": 24,
+                "encoding": "00054563",
+                "op": "bltz"
+              },
+              {
+                "offset": 28,
+                "encoding": "0585",
+                "op": "addi"
+              },
+              {
+                "offset": 30,
+                "encoding": "852e",
+                "op": "mv"
+              },
+              {
+                "offset": 32,
+                "encoding": "8082",
+                "op": "ret"
+              },
+              {
+                "offset": 34,
+                "encoding": "15fd",
+                "op": "addi"
+              },
+              {
+                "offset": 36,
+                "encoding": "852e",
+                "op": "mv"
+              },
+              {
+                "offset": 38,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "nearest_even_q": {
+            "bytes": 54,
+            "instructions": 19,
+            "div": 1,
+            "rem": 1,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "02b567b3",
+                "op": "rem"
+              },
+              {
+                "offset": 4,
+                "encoding": "41f7d713",
+                "op": "srai"
+              },
+              {
+                "offset": 8,
+                "encoding": "8fb9",
+                "op": "xor"
+              },
+              {
+                "offset": 10,
+                "encoding": "8f99",
+                "op": "sub"
+              },
+              {
+                "offset": 12,
+                "encoding": "40f58733",
+                "op": "sub"
+              },
+              {
+                "offset": 16,
+                "encoding": "02b545b3",
+                "op": "div"
+              },
+              {
+                "offset": 20,
+                "encoding": "00f74963",
+                "op": "blt"
+              },
+              {
+                "offset": 24,
+                "encoding": "00f70463",
+                "op": "beq"
+              },
+              {
+                "offset": 28,
+                "encoding": "852e",
+                "op": "mv"
+              },
+              {
+                "offset": 30,
+                "encoding": "8082",
+                "op": "ret"
+              },
+              {
+                "offset": 32,
+                "encoding": "0015f793",
+                "op": "andi"
+              },
+              {
+                "offset": 36,
+                "encoding": "dfe5",
+                "op": "beqz"
+              },
+              {
+                "offset": 38,
+                "encoding": "00054563",
+                "op": "bltz"
+              },
+              {
+                "offset": 42,
+                "encoding": "0585",
+                "op": "addi"
+              },
+              {
+                "offset": 44,
+                "encoding": "852e",
+                "op": "mv"
+              },
+              {
+                "offset": 46,
+                "encoding": "8082",
+                "op": "ret"
+              },
+              {
+                "offset": 48,
+                "encoding": "15fd",
+                "op": "addi"
+              },
+              {
+                "offset": 50,
+                "encoding": "852e",
+                "op": "mv"
+              },
+              {
+                "offset": 52,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "trunc_d2": {
+            "bytes": 10,
+            "instructions": 4,
+            "div": 0,
+            "rem": 0,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "01f55793",
+                "op": "srli"
+              },
+              {
+                "offset": 4,
+                "encoding": "953e",
+                "op": "add"
+              },
+              {
+                "offset": 6,
+                "encoding": "8505",
+                "op": "srai"
+              },
+              {
+                "offset": 8,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "even_d2": {
+            "bytes": 64,
+            "instructions": 24,
+            "div": 0,
+            "rem": 0,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "01f55713",
+                "op": "srli"
+              },
+              {
+                "offset": 4,
+                "encoding": "00e507b3",
+                "op": "add"
+              },
+              {
+                "offset": 8,
+                "encoding": "8b85",
+                "op": "andi"
+              },
+              {
+                "offset": 10,
+                "encoding": "8f99",
+                "op": "sub"
+              },
+              {
+                "offset": 12,
+                "encoding": "41f7d713",
+                "op": "srai"
+              },
+              {
+                "offset": 16,
+                "encoding": "8fb9",
+                "op": "xor"
+              },
+              {
+                "offset": 18,
+                "encoding": "8f99",
+                "op": "sub"
+              },
+              {
+                "offset": 20,
+                "encoding": "00157613",
+                "op": "andi"
+              },
+              {
+                "offset": 24,
+                "encoding": "01f55713",
+                "op": "srli"
+              },
+              {
+                "offset": 28,
+                "encoding": "4689",
+                "op": "li"
+              },
+              {
+                "offset": 30,
+                "encoding": "972a",
+                "op": "add"
+              },
+              {
+                "offset": 32,
+                "encoding": "8e91",
+                "op": "sub"
+              },
+              {
+                "offset": 34,
+                "encoding": "8705",
+                "op": "srai"
+              },
+              {
+                "offset": 36,
+                "encoding": "00d78463",
+                "op": "beq"
+              },
+              {
+                "offset": 40,
+                "encoding": "853a",
+                "op": "mv"
+              },
+              {
+                "offset": 42,
+                "encoding": "8082",
+                "op": "ret"
+              },
+              {
+                "offset": 44,
+                "encoding": "00177793",
+                "op": "andi"
+              },
+              {
+                "offset": 48,
+                "encoding": "dfe5",
+                "op": "beqz"
+              },
+              {
+                "offset": 50,
+                "encoding": "00054563",
+                "op": "bltz"
+              },
+              {
+                "offset": 54,
+                "encoding": "0705",
+                "op": "addi"
+              },
+              {
+                "offset": 56,
+                "encoding": "853a",
+                "op": "mv"
+              },
+              {
+                "offset": 58,
+                "encoding": "8082",
+                "op": "ret"
+              },
+              {
+                "offset": 60,
+                "encoding": "177d",
+                "op": "addi"
+              },
+              {
+                "offset": 62,
+                "encoding": "b7ed",
+                "op": "j"
+              }
+            ]
+          },
+          "trunc_d3": {
+            "bytes": 20,
+            "instructions": 6,
+            "div": 0,
+            "rem": 0,
+            "mul": 1,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "555557b7",
+                "op": "lui"
+              },
+              {
+                "offset": 4,
+                "encoding": "55678793",
+                "op": "addi"
+              },
+              {
+                "offset": 8,
+                "encoding": "02f517b3",
+                "op": "mulh"
+              },
+              {
+                "offset": 12,
+                "encoding": "857d",
+                "op": "srai"
+              },
+              {
+                "offset": 14,
+                "encoding": "40a78533",
+                "op": "sub"
+              },
+              {
+                "offset": 18,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "even_d3": {
+            "bytes": 60,
+            "instructions": 20,
+            "div": 0,
+            "rem": 0,
+            "mul": 1,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "555557b7",
+                "op": "lui"
+              },
+              {
+                "offset": 4,
+                "encoding": "55678793",
+                "op": "addi"
+              },
+              {
+                "offset": 8,
+                "encoding": "02f517b3",
+                "op": "mulh"
+              },
+              {
+                "offset": 12,
+                "encoding": "41f55613",
+                "op": "srai"
+              },
+              {
+                "offset": 16,
+                "encoding": "872a",
+                "op": "mv"
+              },
+              {
+                "offset": 18,
+                "encoding": "468d",
+                "op": "li"
+              },
+              {
+                "offset": 20,
+                "encoding": "40c78533",
+                "op": "sub"
+              },
+              {
+                "offset": 24,
+                "encoding": "00151793",
+                "op": "slli"
+              },
+              {
+                "offset": 28,
+                "encoding": "97aa",
+                "op": "add"
+              },
+              {
+                "offset": 30,
+                "encoding": "40f707b3",
+                "op": "sub"
+              },
+              {
+                "offset": 34,
+                "encoding": "41f7d613",
+                "op": "srai"
+              },
+              {
+                "offset": 38,
+                "encoding": "8fb1",
+                "op": "xor"
+              },
+              {
+                "offset": 40,
+                "encoding": "8f91",
+                "op": "sub"
+              },
+              {
+                "offset": 42,
+                "encoding": "8e9d",
+                "op": "sub"
+              },
+              {
+                "offset": 44,
+                "encoding": "00f6d563",
+                "op": "bge"
+              },
+              {
+                "offset": 48,
+                "encoding": "00074463",
+                "op": "bltz"
+              },
+              {
+                "offset": 52,
+                "encoding": "0505",
+                "op": "addi"
+              },
+              {
+                "offset": 54,
+                "encoding": "8082",
+                "op": "ret"
+              },
+              {
+                "offset": 56,
+                "encoding": "157d",
+                "op": "addi"
+              },
+              {
+                "offset": 58,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "trunc_d8": {
+            "bytes": 12,
+            "instructions": 5,
+            "div": 0,
+            "rem": 0,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "41f55793",
+                "op": "srai"
+              },
+              {
+                "offset": 4,
+                "encoding": "8b9d",
+                "op": "andi"
+              },
+              {
+                "offset": 6,
+                "encoding": "953e",
+                "op": "add"
+              },
+              {
+                "offset": 8,
+                "encoding": "850d",
+                "op": "srai"
+              },
+              {
+                "offset": 10,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "even_d8": {
+            "bytes": 68,
+            "instructions": 26,
+            "div": 0,
+            "rem": 0,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "41f55713",
+                "op": "srai"
+              },
+              {
+                "offset": 4,
+                "encoding": "01d75693",
+                "op": "srli"
+              },
+              {
+                "offset": 8,
+                "encoding": "00d507b3",
+                "op": "add"
+              },
+              {
+                "offset": 12,
+                "encoding": "8b9d",
+                "op": "andi"
+              },
+              {
+                "offset": 14,
+                "encoding": "8f95",
+                "op": "sub"
+              },
+              {
+                "offset": 16,
+                "encoding": "41f7d693",
+                "op": "srai"
+              },
+              {
+                "offset": 20,
+                "encoding": "8fb5",
+                "op": "xor"
+              },
+              {
+                "offset": 22,
+                "encoding": "8f95",
+                "op": "sub"
+              },
+              {
+                "offset": 24,
+                "encoding": "8b1d",
+                "op": "andi"
+              },
+              {
+                "offset": 26,
+                "encoding": "46a1",
+                "op": "li"
+              },
+              {
+                "offset": 28,
+                "encoding": "972a",
+                "op": "add"
+              },
+              {
+                "offset": 30,
+                "encoding": "8e9d",
+                "op": "sub"
+              },
+              {
+                "offset": 32,
+                "encoding": "870d",
+                "op": "srai"
+              },
+              {
+                "offset": 34,
+                "encoding": "00f6c963",
+                "op": "blt"
+              },
+              {
+                "offset": 38,
+                "encoding": "00f68463",
+                "op": "beq"
+              },
+              {
+                "offset": 42,
+                "encoding": "853a",
+                "op": "mv"
+              },
+              {
+                "offset": 44,
+                "encoding": "8082",
+                "op": "ret"
+              },
+              {
+                "offset": 46,
+                "encoding": "00177793",
+                "op": "andi"
+              },
+              {
+                "offset": 50,
+                "encoding": "dfe5",
+                "op": "beqz"
+              },
+              {
+                "offset": 52,
+                "encoding": "00054563",
+                "op": "bltz"
+              },
+              {
+                "offset": 56,
+                "encoding": "0705",
+                "op": "addi"
+              },
+              {
+                "offset": 58,
+                "encoding": "853a",
+                "op": "mv"
+              },
+              {
+                "offset": 60,
+                "encoding": "8082",
+                "op": "ret"
+              },
+              {
+                "offset": 62,
+                "encoding": "177d",
+                "op": "addi"
+              },
+              {
+                "offset": 64,
+                "encoding": "853a",
+                "op": "mv"
+              },
+              {
+                "offset": 66,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "trunc_d10": {
+            "bytes": 22,
+            "instructions": 7,
+            "div": 0,
+            "rem": 0,
+            "mul": 1,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "666667b7",
+                "op": "lui"
+              },
+              {
+                "offset": 4,
+                "encoding": "66778793",
+                "op": "addi"
+              },
+              {
+                "offset": 8,
+                "encoding": "02f517b3",
+                "op": "mulh"
+              },
+              {
+                "offset": 12,
+                "encoding": "857d",
+                "op": "srai"
+              },
+              {
+                "offset": 14,
+                "encoding": "8789",
+                "op": "srai"
+              },
+              {
+                "offset": 16,
+                "encoding": "40a78533",
+                "op": "sub"
+              },
+              {
+                "offset": 20,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "even_d10": {
+            "bytes": 76,
+            "instructions": 26,
+            "div": 0,
+            "rem": 0,
+            "mul": 1,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "666667b7",
+                "op": "lui"
+              },
+              {
+                "offset": 4,
+                "encoding": "66778793",
+                "op": "addi"
+              },
+              {
+                "offset": 8,
+                "encoding": "02f517b3",
+                "op": "mulh"
+              },
+              {
+                "offset": 12,
+                "encoding": "41f55613",
+                "op": "srai"
+              },
+              {
+                "offset": 16,
+                "encoding": "872a",
+                "op": "mv"
+              },
+              {
+                "offset": 18,
+                "encoding": "46a9",
+                "op": "li"
+              },
+              {
+                "offset": 20,
+                "encoding": "8789",
+                "op": "srai"
+              },
+              {
+                "offset": 22,
+                "encoding": "40c78533",
+                "op": "sub"
+              },
+              {
+                "offset": 26,
+                "encoding": "00251793",
+                "op": "slli"
+              },
+              {
+                "offset": 30,
+                "encoding": "97aa",
+                "op": "add"
+              },
+              {
+                "offset": 32,
+                "encoding": "0786",
+                "op": "slli"
+              },
+              {
+                "offset": 34,
+                "encoding": "40f707b3",
+                "op": "sub"
+              },
+              {
+                "offset": 38,
+                "encoding": "41f7d613",
+                "op": "srai"
+              },
+              {
+                "offset": 42,
+                "encoding": "8fb1",
+                "op": "xor"
+              },
+              {
+                "offset": 44,
+                "encoding": "8f91",
+                "op": "sub"
+              },
+              {
+                "offset": 46,
+                "encoding": "8e9d",
+                "op": "sub"
+              },
+              {
+                "offset": 48,
+                "encoding": "00f6c863",
+                "op": "blt"
+              },
+              {
+                "offset": 52,
+                "encoding": "00f68363",
+                "op": "beq"
+              },
+              {
+                "offset": 56,
+                "encoding": "8082",
+                "op": "ret"
+              },
+              {
+                "offset": 58,
+                "encoding": "00157793",
+                "op": "andi"
+              },
+              {
+                "offset": 62,
+                "encoding": "dfed",
+                "op": "beqz"
+              },
+              {
+                "offset": 64,
+                "encoding": "00074463",
+                "op": "bltz"
+              },
+              {
+                "offset": 68,
+                "encoding": "0505",
+                "op": "addi"
+              },
+              {
+                "offset": 70,
+                "encoding": "8082",
+                "op": "ret"
+              },
+              {
+                "offset": 72,
+                "encoding": "157d",
+                "op": "addi"
+              },
+              {
+                "offset": 74,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "trunc_d256": {
+            "bytes": 14,
+            "instructions": 5,
+            "div": 0,
+            "rem": 0,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "41f55793",
+                "op": "srai"
+              },
+              {
+                "offset": 4,
+                "encoding": "0ff7f793",
+                "op": "zext.b"
+              },
+              {
+                "offset": 8,
+                "encoding": "953e",
+                "op": "add"
+              },
+              {
+                "offset": 10,
+                "encoding": "8521",
+                "op": "srai"
+              },
+              {
+                "offset": 12,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          },
+          "even_d256": {
+            "bytes": 74,
+            "instructions": 26,
+            "div": 0,
+            "rem": 0,
+            "mul": 0,
+            "records": [
+              {
+                "offset": 0,
+                "encoding": "41f55713",
+                "op": "srai"
+              },
+              {
+                "offset": 4,
+                "encoding": "01875693",
+                "op": "srli"
+              },
+              {
+                "offset": 8,
+                "encoding": "00d507b3",
+                "op": "add"
+              },
+              {
+                "offset": 12,
+                "encoding": "0ff7f793",
+                "op": "zext.b"
+              },
+              {
+                "offset": 16,
+                "encoding": "8f95",
+                "op": "sub"
+              },
+              {
+                "offset": 18,
+                "encoding": "41f7d693",
+                "op": "srai"
+              },
+              {
+                "offset": 22,
+                "encoding": "8fb5",
+                "op": "xor"
+              },
+              {
+                "offset": 24,
+                "encoding": "8f95",
+                "op": "sub"
+              },
+              {
+                "offset": 26,
+                "encoding": "0ff77713",
+                "op": "zext.b"
+              },
+              {
+                "offset": 30,
+                "encoding": "10000693",
+                "op": "li"
+              },
+              {
+                "offset": 34,
+                "encoding": "972a",
+                "op": "add"
+              },
+              {
+                "offset": 36,
+                "encoding": "8e9d",
+                "op": "sub"
+              },
+              {
+                "offset": 38,
+                "encoding": "8721",
+                "op": "srai"
+              },
+              {
+                "offset": 40,
+                "encoding": "00f6c963",
+                "op": "blt"
+              },
+              {
+                "offset": 44,
+                "encoding": "00f68463",
+                "op": "beq"
+              },
+              {
+                "offset": 48,
+                "encoding": "853a",
+                "op": "mv"
+              },
+              {
+                "offset": 50,
+                "encoding": "8082",
+                "op": "ret"
+              },
+              {
+                "offset": 52,
+                "encoding": "00177793",
+                "op": "andi"
+              },
+              {
+                "offset": 56,
+                "encoding": "dfe5",
+                "op": "beqz"
+              },
+              {
+                "offset": 58,
+                "encoding": "00054563",
+                "op": "bltz"
+              },
+              {
+                "offset": 62,
+                "encoding": "0705",
+                "op": "addi"
+              },
+              {
+                "offset": 64,
+                "encoding": "853a",
+                "op": "mv"
+              },
+              {
+                "offset": 66,
+                "encoding": "8082",
+                "op": "ret"
+              },
+              {
+                "offset": 68,
+                "encoding": "177d",
+                "op": "addi"
+              },
+              {
+                "offset": 70,
+                "encoding": "853a",
+                "op": "mv"
+              },
+              {
+                "offset": 72,
+                "encoding": "8082",
+                "op": "ret"
+              }
+            ]
+          }
+        },
+        "totalBytes": 534,
+        "constantBytes": 420,
+        "constantDIV": 0,
+        "constantREM": 0,
+        "constantFunctions": 10
+      }
+    ]
+  },
+  "limits": [
+    "Official SDK ET_REL compile-only, no final link, target execution or runtime measurements.",
+    "Constant functions use invented scalar divisors; no adopted control policy.",
+    "Function bytes are static isolated symbol sizes, not whole-image Flash or CPU cycles.",
+    "Generic vs official compilation differs in compiler and flags; matched source is not compiler-only experiment.",
+    "Local host boundary sample not exhaustive int32; repeated cases and shifts counted separately.",
+    "No OEM decompilation, firmware, deployment, physical acceptance or P0 closure."
+  ]
+}
