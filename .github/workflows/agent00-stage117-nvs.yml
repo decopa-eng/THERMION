@@ -1,0 +1,32 @@
+name: Agent 00 stage 117 NVS blob transaction
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent00-stage117-nvs.yml'
+      - 'tools/verify_agent00_nvs_blob_transaction.py'
+      - 'research/ota-nvs-blob-transaction-evidence.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pinned-source:
+    if: github.event.repository.private == false && github.repository == 'decopa-eng/THERMION'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check pinned ESP-IDF NVS implementation
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91"
+          docker pull "$image"
+          docker run --rm -v "$GITHUB_WORKSPACE:/project:ro" -w /project "$image" bash -ec '
+            set -euo pipefail
+            git config --global --add safe.directory "$IDF_PATH"
+            test "$(git -C "$IDF_PATH" rev-parse HEAD)" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
+            python3 tools/verify_agent00_nvs_blob_transaction.py "$IDF_PATH"
+          '

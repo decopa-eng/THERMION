@@ -433,3 +433,6 @@ Selected OTA journal writer builds magic/version, computes CRC over 2280 B, stor
 
 
 **Stage 116 CI closure:** first run 51581891018/job 159425723493 failed because checker began a ROM AUIPC/JALR call pair at the JALR half; corrected entry address and [run 51582023736](https://github.com/decopa-eng/THERMION/actions/runs/51582023736), job 159426180349, commit 93d8c096626114ab94ff88891b6be6e8880d9a99 SUCCESS, with 8/8 OTA journal order groups and prior primary regressions. [Receipt](agent00-stage116-ci-result.json). Primary suite now 7,497 (530 OEM static, 8 public SDK source, 6,953 synthetic/abstract, 6 arithmetic). No target/flash operation or durability proof.
+
+## Stage 117 — Ajan 00
+Pinned ESP-IDF 6.1.1 NVS source: nvs_set_blob writes through Storage::writeItem; nvs_commit implementation is no-op in this backend. BLOB update writes new BLOB_DATA chunks, then BLOB_INDEX, then removes old value; failure cleanup plus startup mismatched-index/orphan-data repair. Corrects generic R006 commit assumption. Mapping Panda 04.x helper 0x4200a1f4 to nvs_set_blob is conditional/unresolved. See research/ota-nvs-blob-transaction.md. No physical power-cut, target flash, or P0 closure; CI pending.

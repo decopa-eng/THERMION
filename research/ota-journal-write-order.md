@@ -21,3 +21,5 @@ For a clean-room record, specify atomicity and durability independently: disting
 Eight selected local semantic groups are added to the pinned-image replay. CI is pending. No new full-CFG claim or resource savings. Independent Clean-Room Firmware mandatory.
 
 **Stage 116 CI closure:** first run 51581891018/job 159425723493 failed because checker began a ROM AUIPC/JALR call pair at the JALR half; corrected entry address and [run 51582023736](https://github.com/decopa-eng/THERMION/actions/runs/51582023736), job 159426180349, commit 93d8c096626114ab94ff88891b6be6e8880d9a99 SUCCESS, with 8/8 OTA journal order groups and prior primary regressions. [Receipt](agent00-stage116-ci-result.json). Primary suite now 7,497 (530 OEM static, 8 public SDK source, 6,953 synthetic/abstract, 6 arithmetic). No target/flash operation or durability proof.
+
+**Stage 117 refinement:** [NVS BLOB transaction research](ota-nvs-blob-transaction.md) establishes pinned SDK set_blob write-through and commit no-op semantics; Panda helper identity remains unresolved and no durability/power-cut claim is made.

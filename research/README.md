@@ -175,3 +175,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 114 CI result](agent00-stage114-ci-result.json): two checker-only failures and corrected 726+12 successful replay receipt.
 - [Stage 116 — OTA journal write order](ota-journal-write-order.md): separate sequence update and journal-writer ordering; replay pending.
 - [Stage 116 — OTA journal write order](ota-journal-write-order.md): eight primary instruction groups and recorded CI correction/receipt.
+- [Stage 117 — OTA NVS blob transaction](ota-nvs-blob-transaction.md): pinned SDK write-through, versioned BLOB ordering and startup repair; firmware helper mapping remains conditional.
