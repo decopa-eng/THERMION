@@ -19,3 +19,5 @@ Two cloud-associated teardown paths are selected: the helper checks stop and des
 Distinguish initialization, registration, task start, transport connected, individually correlated subscription acceptance, valid/fresh data, and completion of teardown. Treat stale or duplicate subscription events as test cases; do not let a local count stand for authenticated readiness. Require explicit ownership of accepted work and a defined cancellation/timeout contract independent of physical protection. These are proposed acceptance considerations, not owner-approved implementation choices. No physical tests, actual broker traffic, firmware execution, deployment or P0 closure. GNU C++23 / ESP-IDF 6.1.1 unchanged.
 
 Host-only static verification groups are recorded separately from runtime acceptance.
+
+**CI execution follow-up:** [run 51540896765](https://github.com/decopa-eng/THERMION/actions/runs/51540896765), job 159289335055, exact commit c74c2bada2599432822927d86dd531780d9131d9. Success; 12/12 new selected static groups and all 40 prior PASS summary lines verified. [CI result](agent00-stage84-ci-result.json). No actual broker or teardown behavior measured.

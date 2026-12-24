@@ -279,3 +279,5 @@ Stage 83 CI follow-up: free standard runner run 51539099776, job 159283405889, v
 
 ## Stage 84 — Ajan 00
 04.x cloud client init/register/start gates, two QoS 1 subscription requests with selected count threshold 2, disconnect reset and two stop/destroy ownership paths. Generic stop wait uses maximum argument; actual runtime and event correlation unresolved. No private credentials/topics, hardware or P0 closure. Host checker added; CI separate. Next focus actual reconnect timing and authenticated freshness boundaries.
+
+Stage 84 CI follow-up: free standard runner run 51540896765, job 159289335055, verified commit c74c2bada2599432822927d86dd531780d9131d9, completed success. 12 new static groups and prior regressions PASS (6816 counted groups/cases; 401 static, 6409 synthetic/abstract, 6 arithmetic). Next prioritize reconnect timing, subscription result correlation and authenticated data freshness; avoid repeating prior scans. All physical P0 OPEN.
