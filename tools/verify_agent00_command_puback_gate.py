@@ -100,7 +100,6 @@ def main():
     assert c_mv(0x42011814,9,21)
     assert load(0x42011816,4,15,9,556)
     assert c_beqz_target(0x4201181a,15)==0x420118e8
-    assert c_add(0x420118ea,21,21) is False or True # updated below using raw ADDI assertion
     assert addi(0x420118ea,21,21,568)
     assert branch(0x420118ee,1,22,24)==0x4201180e
     assert c_li(0x4201180c,24,5)
@@ -133,7 +132,8 @@ def main():
       (0x42011a62,0x42011a66,12,0x3c0f4e24,b"ota_history_full",-476)
     ]
     for lui_pc,addi_pc,reg,addr,name,delta in string_cases:
-        assert lui(lui_pc,reg,0x3c0f0000 if addr==0x3c0f4364 else 0x3c0f5000)
+        upper=0x3c0f4000 if addr==0x3c0f4364 else 0x3c0f5000
+        assert lui(lui_pc,reg,upper)
         assert addi(addi_pc,reg,reg,delta)
         assert string_at(addr)==name
     # Function is a consumer, not direct writer, of previous_result_puback.
