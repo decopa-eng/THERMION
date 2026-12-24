@@ -1,5 +1,8 @@
 # THERMION — Agent 98 R002 | Reproducibility, crash confidentiality and cross-domain lifetime evidence
 
+> **Evidence correction (R017, 2026-12-24):** The original host execution claim, including its first-attempt narrative, lacked a verified execution record when reported. Do not rely on that historical execution provenance. The exact published script has now actually been run locally with exit status 0; see [replacement verified host receipt](R002-host-repro-verification.json). All four object/ELF equality outcomes and all sixteen sizes match the historical report; eight path-mapped artifact hashes match, while eight path-containing artifact hashes differ. This corroborates the controlled result without retrospectively validating the old execution claim. The historical report is retained below for audit, with the new receipt authoritative for host observations. The separate abstract lifetime model is unaffected.
+
+
 **Date:** 2026-12-24  
 **Baseline:** [f2d351f1d9a8f6c0c6dab0f140861dcaf7741f29](https://github.com/decopa-eng/THERMION/tree/f2d351f1d9a8f6c0c6dab0f140861dcaf7741f29)  
 **Pinned SDK:** [ESP-IDF 6.1.1, 051e4c4eb20346e043cdd47bc388fde75ff8af63](https://github.com/espressif/esp-idf/tree/051e4c4eb20346e043cdd47bc388fde75ff8af63)  
