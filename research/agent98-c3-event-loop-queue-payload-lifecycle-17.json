@@ -23,7 +23,7 @@
     },
     {
       "path": "components/esp_event/private_include/esp_event_internal.h",
-      "blob_sha": "fetched-v6.1.1-content-verified"
+      "blob_sha": "7ff608280241e1c152a1964ba758ba1bad780bc2"
     },
     {
       "path": "components/esp_system/Kconfig",
