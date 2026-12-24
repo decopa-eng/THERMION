@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "baseline": "b6c463ee2b858e0110900b50eb568c411a876ab3",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sources": [
+    {
+      "path": "tools/cmake/build.cmake",
+      "blob": "1def8e5690e91dee1154ecadebda8e7891131908",
+      "lines": "178–209"
+    },
+    {
+      "path": "tools/cmake/project.cmake",
+      "blob": "3be09b24d6edafa5d17808430a34f08037dfe591",
+      "lines": "929–991"
+    },
+    {
+      "path": "tools/cmake/component.cmake",
+      "blob": "cb3e0a06450e06c1d52caaa045890861022b60db",
+      "lines": "92, 444–446"
+    },
+    {
+      "path": "tools/cmake/toolchain_flags.cmake",
+      "blob": "cd273040fdb01baebc2ce5dcc93f58498d73dc62",
+      "lines": "95, 150"
+    },
+    {
+      "path": "Kconfig",
+      "blob": "0ccdeb5cc6ef0aa9b844268467acb4d2de4a9cd3",
+      "lines": "399–457"
+    },
+    {
+      "path": "docs/en/api-guides/build-system.rst",
+      "blob": "3f10f099fc2a9c6ccea6572fedf10d3c14c91700",
+      "lines": "1523, 1563"
+    }
+  ],
+  "host": {
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "linker": "GNU ld (GNU Binutils for Debian) 2.44",
+    "target": "x86_64-linux-gnu",
+    "standard": "-std=c++23 (ISO dialect, not exact target GNU dialect)",
+    "source_hashes": {
+      "main.cpp": "4e967180bc5e3144a977e52e2ccb96c98399c749dddff2eb43aee0c08f211aaf",
+      "core.cpp": "43669857f55cb5239eab67d74f305868f6d569fafdbf4e4c1db7d77a535860a6",
+      "helper.cpp": "438150210066e15c1312cce03161e777e3fe062368dff25f71d0a91590655b9c",
+      "plugin.cpp": "402c96b4f36eace0fad4bbf452460f55ac89a36c2bbc77d444581997e8ffc530"
+    },
+    "results": [
+      {
+        "profile": "plain",
+        "sections": false,
+        "gc": false,
+        "lto": false,
+        "whole_archive": false,
+        "text": 1115,
+        "data": 8752,
+        "bss": 8,
+        "elf": 24240,
+        "archive": 29304,
+        "output": [
+          "value=10"
+        ],
+        "unused_core": true,
+        "unused_plugin": false,
+        "helper_symbol": true,
+        "elf_sha256": "7593b275e1f03982766786aeba9d6a59bfe89bb0b99cc5cc6a929915d538d5c1"
+      },
+      {
+        "profile": "sections",
+        "sections": true,
+        "gc": false,
+        "lto": false,
+        "whole_archive": false,
+        "text": 1115,
+        "data": 8752,
+        "bss": 8,
+        "elf": 24240,
+        "archive": 29976,
+        "output": [
+          "value=10"
+        ],
+        "unused_core": true,
+        "unused_plugin": false,
+        "helper_symbol": true,
+        "elf_sha256": "7593b275e1f03982766786aeba9d6a59bfe89bb0b99cc5cc6a929915d538d5c1"
+      },
+      {
+        "profile": "gc",
+        "sections": true,
+        "gc": true,
+        "lto": false,
+        "whole_archive": false,
+        "text": 1065,
+        "data": 528,
+        "bss": 8,
+        "elf": 15696,
+        "archive": 29976,
+        "output": [
+          "value=10"
+        ],
+        "unused_core": false,
+        "unused_plugin": false,
+        "helper_symbol": true,
+        "elf_sha256": "24d2d8867b8ac45242f16d057cf3530450593acec3997b6406fcf3697564a623"
+      },
+      {
+        "profile": "whole",
+        "sections": true,
+        "gc": false,
+        "lto": false,
+        "whole_archive": true,
+        "text": 1287,
+        "data": 25152,
+        "bss": 8,
+        "elf": 40824,
+        "archive": 29976,
+        "output": [
+          "registered",
+          "value=10"
+        ],
+        "unused_core": true,
+        "unused_plugin": true,
+        "helper_symbol": true,
+        "elf_sha256": "520347c0836c688654869973185fb147f5a051b99faa45dc34ae678a9713cf9e"
+      },
+      {
+        "profile": "whole_gc",
+        "sections": true,
+        "gc": true,
+        "lto": false,
+        "whole_archive": true,
+        "text": 1195,
+        "data": 544,
+        "bss": 8,
+        "elf": 15840,
+        "archive": 29976,
+        "output": [
+          "registered",
+          "value=10"
+        ],
+        "unused_core": false,
+        "unused_plugin": false,
+        "helper_symbol": true,
+        "elf_sha256": "59d6f3ea5163b32a2326225b466c637c47b6f109537fa3b8b1fdd62b5d48c68f"
+      },
+      {
+        "profile": "lto_gc",
+        "sections": true,
+        "gc": true,
+        "lto": true,
+        "whole_archive": false,
+        "text": 990,
+        "data": 528,
+        "bss": 8,
+        "elf": 15528,
+        "archive": 13912,
+        "output": [
+          "value=10"
+        ],
+        "unused_core": false,
+        "unused_plugin": false,
+        "helper_symbol": false,
+        "elf_sha256": "33a031955f2f2a5af474a6b3bf2819a04c348f2e92443a6d5ea60185af1bd0c7"
+      },
+      {
+        "profile": "lto_whole_gc",
+        "sections": true,
+        "gc": true,
+        "lto": true,
+        "whole_archive": true,
+        "text": 1116,
+        "data": 544,
+        "bss": 8,
+        "elf": 15648,
+        "archive": 13912,
+        "output": [
+          "registered",
+          "value=10"
+        ],
+        "unused_core": false,
+        "unused_plugin": false,
+        "helper_symbol": false,
+        "elf_sha256": "758282a31d758ed290b490fd3b832db8eb1e354e349554dc35f6dd617aa9095e"
+      }
+    ],
+    "executedProfiles": 7,
+    "compiledTranslationUnits": 28,
+    "failedFirstAttempt": "The initial full run failed a symbol-presence assertion because a substring search matched an internal symbol containing unused_plugin. Corrected to exact symbol-name suffix matching and reran all seven profiles. No first-run receipt retained.",
+    "mapFiles": "Generated in temporary workspaces; not retained. Final sizes, exact symbol flags and hashes retained."
+  },
+  "limits": [
+    "No ESP-IDF build or RISC-V cross compiler installed in local environment",
+    "No actual target LTO compatibility, timing, IRAM closure, Picolibc, heap, power or product measurements",
+    "No OEM source or decompiled implementation transferred",
+    "No product flags or architecture selected"
+  ]
+}
