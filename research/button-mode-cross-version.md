@@ -36,3 +36,5 @@ Both detailed versions initialize a shared timer candidate with period argument 
 
 ## Independent requirements and limitations
 Separate user input events from safety permission; verify held buttons at boot, bounce, simultaneous inputs, stale events, mode changes, release and cancellation with synthetic and isolated hardware tests. Do not automatically energize on startup, and preserve independent thermal safety. No vendor timings or pin mapping adopted as deployment defaults. No P0 closed, no firmware build or flash, no physical switch or LED verification. Strict independent-team clean-room certification and licensing remain open. GNU C++23 and ESP-IDF 6.1.1 target unchanged.
+
+**Stage 65 correction/follow-up:** [THM-UI-005–008](button-event-lifetime.md) resolves selected timer/list, millisecond timebase, pending/published distinction and update-admission ordering. The earlier mode-change suppression attribution is superseded by the Stage 59 busy-generation getter linkage. Actual event delivery and gesture labels remain open.

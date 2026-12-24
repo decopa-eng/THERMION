@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "stage": 65,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Selected primary image reread, mixed-width operands, direct calls, timer/list and event field dataflow. Independent host anchor checks; no execution.",
+  "timer": {
+    "initializer": "0x42015010",
+    "ready_read": "0x42015026",
+    "ready_store": "0x42015076",
+    "ready_address": "0x3fc9de54",
+    "create_call": "0x42015058",
+    "create_target": "0x4204ba5e",
+    "callback_lui": "0x42015032",
+    "callback_addi": "0x42015036",
+    "callback": "0x42015006",
+    "callback_argument": "0x3fc9de50",
+    "period_literal": "0x42015062",
+    "period_us": 1000,
+    "start_call": "0x4201506c",
+    "start_target": "0x40387e48",
+    "create_fail_branch": "0x4201505e",
+    "start_fail_branch": "0x42015072",
+    "delete_call": "0x420150ce",
+    "delete_target": "0x4204bace",
+    "list_transfer": "0x4201500e",
+    "list_target": "0x4201557a",
+    "update_lui": "0x42015006",
+    "update_addi": "0x4201500a",
+    "update": "0x42014e2a",
+    "list_append_call": "0x420150c4",
+    "list_append_target": "0x42015528",
+    "node_alloc_call": "0x42015542",
+    "node_bytes": 8,
+    "node_value_store": "0x42015548",
+    "node_next_zero": "0x4201554c",
+    "node_tail_link": "0x42015576",
+    "list_value_load": "0x42015592",
+    "list_indirect_call": "0x42015594",
+    "list_next_load": "0x42015596",
+    "four_node_requested_bytes": 32,
+    "timer_object_requested_bytes": 32,
+    "allocation_total_requested_bytes": 64,
+    "all_initializations_checked_by_task": false
+  },
+  "timebase": {
+    "entry": "0x42007874",
+    "time_call": "0x4200787c",
+    "time_target": "0x40381710",
+    "divisor_literal": "0x42007880",
+    "divisor": 1000,
+    "division_call": "0x4200788a",
+    "division_target": "0x400008ac",
+    "unit": "integer milliseconds from microseconds, low word used by state machine",
+    "sample_call": "0x42014e32",
+    "window_literal": "0x42014e38",
+    "window_ms": 10,
+    "elapsed_sub": "0x42014e3a",
+    "gate": "0x42014e3e",
+    "gpio_read": "0x42014e90",
+    "gpio_target": "0x4204796a",
+    "counter_offset": 8,
+    "window_stamp_offset": 4,
+    "window_stamp_store": "0x42014e44",
+    "accumulator_clear": "0x42014e46",
+    "positive_compare": "0x42014e4a",
+    "majority_result_store": "0x42014e4e",
+    "low_increment": "0x42014ea6",
+    "high_decrement": "0x42014eb0",
+    "actual_sampling_cadence_measured": false
+  },
+  "events": {
+    "object_bytes": 44,
+    "initial_pending_repeat_word_store": "0x42015088",
+    "initial_repeat_ms": 5000,
+    "enabled_mask_store": "0x420150ac",
+    "enabled_mask": 15,
+    "state_offset": 28,
+    "press_time_offset": 20,
+    "pending_offset": 24,
+    "repeat_offset": 26,
+    "published_offset": 36,
+    "callback_offset": 40,
+    "events": [
+      {
+        "value": 256,
+        "site": "0x42014ed2"
+      },
+      {
+        "value": 512,
+        "site": "0x42014e86"
+      },
+      {
+        "value": 1024,
+        "site": "0x42014f0a"
+      },
+      {
+        "value": 2048,
+        "site": "0x42014efa"
+      }
+    ],
+    "pending_store": "0x42014ed6",
+    "publish_store": "0x42014f8a",
+    "reader": "0x42014e1e",
+    "read": "0x42014e20",
+    "clear": "0x42014e24",
+    "hold_compare": "0x42014ef0",
+    "hold_ms": 5000,
+    "repeat_initial_reset": "0x42014f80",
+    "repeat_update": "0x42014f38",
+    "repeat_min_ms": 20,
+    "release_compare_literals": [
+      "0x42014f9a",
+      "0x42014fbc"
+    ],
+    "release_candidate_ms": [
+      500,
+      1000
+    ],
+    "all_gesture_labels_proven": false,
+    "atomic_read_clear_proven": false
+  },
+  "dispatch": {
+    "generation_read": "0x4200b714",
+    "generation_target": "0x420089f4",
+    "generation_compare": "0x4200b71e",
+    "generation_store": "0x4200b722",
+    "suppression_set": "0x4200b728",
+    "busy_predicate": "0x4200b730",
+    "busy_target": "0x42008a06",
+    "raw_pin_reads": [
+      "0x4200b740",
+      "0x4200b748",
+      "0x4200b750",
+      "0x4200b758"
+    ],
+    "release_tick_read": "0x4200b768",
+    "tick_target": "0x4038b144",
+    "elapsed_tick_read": "0x4200b784",
+    "threshold_literal": "0x4200b78e",
+    "threshold_ticks": 1019,
+    "strictly_greater_required": true,
+    "nominal_min_ticks": 1020,
+    "suppression_clear": "0x4200b796",
+    "admit_call": "0x4200b7a0",
+    "admit_target": "0x42008a6a",
+    "release_call": "0x4200b7bc",
+    "release_target": "0x42008aa4",
+    "priority_order": [
+      {
+        "pin": 9,
+        "event": 2048,
+        "branch": "0x4200b7aa"
+      },
+      {
+        "pin": 9,
+        "event": 256,
+        "branch": "0x4200b7c6"
+      },
+      {
+        "pin": 2,
+        "event": 256,
+        "branch": "0x4200b7d4"
+      },
+      {
+        "pin": 10,
+        "event": 256,
+        "branch": "0x4200b7ea"
+      },
+      {
+        "pin": 8,
+        "event": 256,
+        "branch": "0x4200b7fc"
+      }
+    ],
+    "read_before_admission": true,
+    "actual_event_loss_proven": false
+  },
+  "limits": [
+    "Selected 1 ms timer and 10 ms window are nominal arguments and timebase arithmetic, not measured input latency.",
+    "Event pending/publication separation and read-clear are static observations, not proof of lost events or a race.",
+    "The event-2048 downstream business meaning remains unresolved; do not label factory reset or pairing.",
+    "64 B is selected successful timer-plus-four-list-node requested bytes, not total runtime heap; four existing 44 B input objects separately observed.",
+    "No physical switch mapping, actual scheduling, independent safety permission, P0 closure or implementation."
+  ]
+}

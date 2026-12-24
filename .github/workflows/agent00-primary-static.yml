@@ -15,6 +15,8 @@ on:
       - 'tools/verify_agent00_control_startup.py'
       - 'tools/verify_agent00_gpio_service.py'
       - 'tools/verify_agent00_partition_boundary.py'
+      - 'tools/verify_agent00_button_events.py'
+      - 'research/button-event-lifetime-evidence.json'
       - 'research/hardware-protection-partition-boundary-evidence.json'
       - 'research/gpio-driver-service-evidence.json'
       - 'research/control-startup-order-evidence.json'
@@ -70,3 +72,4 @@ jobs:
           python3 tools/verify_agent00_control_startup.py "$root"
           python3 tools/verify_agent00_gpio_service.py "$root"
           python3 tools/verify_agent00_partition_boundary.py "$root"
+          python3 tools/verify_agent00_button_events.py "$root"
