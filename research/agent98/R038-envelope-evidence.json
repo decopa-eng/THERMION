@@ -1,0 +1,724 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R038",
+  "baseline": "677eb7fdc6bd280614637a34c5650f74bfc0724a",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "priorProjectSources": [
+    {
+      "path": "research/agent98/R037-closeout-optimization-priorities.md",
+      "blob": "0c5b89800293c580533ab8cbadeeb37f7cb55a71"
+    },
+    {
+      "path": "research/wifi-outbox-resource.md",
+      "blob": "be4bdcf5d33e2c8e58291205cd6572304e7975b5"
+    },
+    {
+      "path": "research/tcp-pbuf-allocation.md",
+      "blob": "ed7af78918fd6af22ec63824a7a377b38e28b483"
+    },
+    {
+      "path": "research/agent99/R004-measurement-resources.md",
+      "blob": "d475a645ba9fc9b833c00fd43b2c8c06e79b70b7"
+    }
+  ],
+  "sdkSources": [
+    {
+      "path": "components/esp_wifi/Kconfig",
+      "blob": "c8803d747f5f3c51242ad2145b843585b0928ce2",
+      "lines": "25–137,174–218,273–307"
+    },
+    {
+      "path": "components/lwip/Kconfig",
+      "blob": "9500ed266b2e1026a59e9dae1f4e6cacd3ab3809",
+      "lines": "650–733"
+    },
+    {
+      "path": "components/esp_wifi/include/esp_wifi.h",
+      "blob": "d37c9da0e6e1c111f3b564fb677e27defbeea7a7",
+      "lines": "359–390,721,732"
+    },
+    {
+      "path": "docs/en/api-guides/performance/ram-usage.rst",
+      "blob": "142ccdf864971c51004323ebddab3032b0a5db3a",
+      "lines": "153,184"
+    },
+    {
+      "path": "docs/en/api-guides/wifi-driver/wifi-performance-and-power-save.rst",
+      "blob": "0f9fecfcf2106d86e6a70efd3e0602ae448d0b16",
+      "lines": "17–67,465–492,1547–1561"
+    },
+    {
+      "path": "docs/en/api-guides/performance/size.rst",
+      "blob": "88156f6cbda98a8934279ad167eeed8ecb778098",
+      "lines": "15,26"
+    },
+    {
+      "path": "docs/en/api-guides/performance/speed.rst",
+      "blob": "e632a3f4d3f4a224b2d1f276bed33beb6bc5fa6a",
+      "lines": "296–297"
+    },
+    {
+      "path": "docs/en/api-guides/lwip.rst",
+      "blob": "22a4d1c0019847de6f7e121937fb396b33163159",
+      "lines": "595–640"
+    },
+    {
+      "path": "components/esp_wifi/linker.lf",
+      "blob": "830cdef2de8456696a738a67d461cbde18f99b6c",
+      "lines": "1–52,76–81,103–150 selected rules"
+    },
+    {
+      "path": "components/lwip/linker.lf",
+      "blob": "53f564cf84c6399d60f1beeeb4c6839cae488625",
+      "lines": "1–4,84 selected conditions"
+    }
+  ],
+  "sourceScreenMiss": "docs/en/api-guides/wifi.rst returned NOT_FOUND; the actual split guide wifi-driver/wifi-performance-and-power-save.rst was located and reviewed.",
+  "model": {
+    "path": "R038-resource-envelope.js",
+    "blob": "1053cf62401683af9761672642bf6c37478c9304",
+    "commit": "f6d6e328ed09856ebff91c7d85327d9e2dc503a1",
+    "execution": "Original JS executed in tool isolate. 60 capacity rows and 20 idealized window/RTT rows. 36 independent base/bounded difference checks passed. Receipt reconstructed by separate execution from the same explicitly declared domains.",
+    "profiles": [
+      {
+        "name": "base",
+        "srx": 10,
+        "drx": 32,
+        "stx": 0,
+        "dtx": 32,
+        "tx": 5760,
+        "rx": 5760
+      },
+      {
+        "name": "bounded",
+        "srx": 6,
+        "drx": 12,
+        "stx": 0,
+        "dtx": 12,
+        "tx": 2880,
+        "rx": 2880
+      },
+      {
+        "name": "static_tx",
+        "srx": 10,
+        "drx": 32,
+        "stx": 16,
+        "dtx": 0,
+        "tx": 5760,
+        "rx": 5760
+      },
+      {
+        "name": "iram_off",
+        "srx": 10,
+        "drx": 32,
+        "stx": 0,
+        "dtx": 32,
+        "tx": 5760,
+        "rx": 5760
+      },
+      {
+        "name": "combined",
+        "srx": 6,
+        "drx": 12,
+        "stx": 0,
+        "dtx": 12,
+        "tx": 2880,
+        "rx": 2880
+      }
+    ],
+    "rows": [
+      {
+        "profile": "base",
+        "payload": 256,
+        "sockets": 1,
+        "staticApprox": 16000,
+        "dynamicSlots": 16384,
+        "tcpWindowBytes": 11520
+      },
+      {
+        "profile": "base",
+        "payload": 256,
+        "sockets": 2,
+        "staticApprox": 16000,
+        "dynamicSlots": 16384,
+        "tcpWindowBytes": 23040
+      },
+      {
+        "profile": "base",
+        "payload": 256,
+        "sockets": 3,
+        "staticApprox": 16000,
+        "dynamicSlots": 16384,
+        "tcpWindowBytes": 34560
+      },
+      {
+        "profile": "base",
+        "payload": 256,
+        "sockets": 4,
+        "staticApprox": 16000,
+        "dynamicSlots": 16384,
+        "tcpWindowBytes": 46080
+      },
+      {
+        "profile": "base",
+        "payload": 800,
+        "sockets": 1,
+        "staticApprox": 16000,
+        "dynamicSlots": 51200,
+        "tcpWindowBytes": 11520
+      },
+      {
+        "profile": "base",
+        "payload": 800,
+        "sockets": 2,
+        "staticApprox": 16000,
+        "dynamicSlots": 51200,
+        "tcpWindowBytes": 23040
+      },
+      {
+        "profile": "base",
+        "payload": 800,
+        "sockets": 3,
+        "staticApprox": 16000,
+        "dynamicSlots": 51200,
+        "tcpWindowBytes": 34560
+      },
+      {
+        "profile": "base",
+        "payload": 800,
+        "sockets": 4,
+        "staticApprox": 16000,
+        "dynamicSlots": 51200,
+        "tcpWindowBytes": 46080
+      },
+      {
+        "profile": "base",
+        "payload": 1500,
+        "sockets": 1,
+        "staticApprox": 16000,
+        "dynamicSlots": 96000,
+        "tcpWindowBytes": 11520
+      },
+      {
+        "profile": "base",
+        "payload": 1500,
+        "sockets": 2,
+        "staticApprox": 16000,
+        "dynamicSlots": 96000,
+        "tcpWindowBytes": 23040
+      },
+      {
+        "profile": "base",
+        "payload": 1500,
+        "sockets": 3,
+        "staticApprox": 16000,
+        "dynamicSlots": 96000,
+        "tcpWindowBytes": 34560
+      },
+      {
+        "profile": "base",
+        "payload": 1500,
+        "sockets": 4,
+        "staticApprox": 16000,
+        "dynamicSlots": 96000,
+        "tcpWindowBytes": 46080
+      },
+      {
+        "profile": "bounded",
+        "payload": 256,
+        "sockets": 1,
+        "staticApprox": 9600,
+        "dynamicSlots": 6144,
+        "tcpWindowBytes": 5760
+      },
+      {
+        "profile": "bounded",
+        "payload": 256,
+        "sockets": 2,
+        "staticApprox": 9600,
+        "dynamicSlots": 6144,
+        "tcpWindowBytes": 11520
+      },
+      {
+        "profile": "bounded",
+        "payload": 256,
+        "sockets": 3,
+        "staticApprox": 9600,
+        "dynamicSlots": 6144,
+        "tcpWindowBytes": 17280
+      },
+      {
+        "profile": "bounded",
+        "payload": 256,
+        "sockets": 4,
+        "staticApprox": 9600,
+        "dynamicSlots": 6144,
+        "tcpWindowBytes": 23040
+      },
+      {
+        "profile": "bounded",
+        "payload": 800,
+        "sockets": 1,
+        "staticApprox": 9600,
+        "dynamicSlots": 19200,
+        "tcpWindowBytes": 5760
+      },
+      {
+        "profile": "bounded",
+        "payload": 800,
+        "sockets": 2,
+        "staticApprox": 9600,
+        "dynamicSlots": 19200,
+        "tcpWindowBytes": 11520
+      },
+      {
+        "profile": "bounded",
+        "payload": 800,
+        "sockets": 3,
+        "staticApprox": 9600,
+        "dynamicSlots": 19200,
+        "tcpWindowBytes": 17280
+      },
+      {
+        "profile": "bounded",
+        "payload": 800,
+        "sockets": 4,
+        "staticApprox": 9600,
+        "dynamicSlots": 19200,
+        "tcpWindowBytes": 23040
+      },
+      {
+        "profile": "bounded",
+        "payload": 1500,
+        "sockets": 1,
+        "staticApprox": 9600,
+        "dynamicSlots": 36000,
+        "tcpWindowBytes": 5760
+      },
+      {
+        "profile": "bounded",
+        "payload": 1500,
+        "sockets": 2,
+        "staticApprox": 9600,
+        "dynamicSlots": 36000,
+        "tcpWindowBytes": 11520
+      },
+      {
+        "profile": "bounded",
+        "payload": 1500,
+        "sockets": 3,
+        "staticApprox": 9600,
+        "dynamicSlots": 36000,
+        "tcpWindowBytes": 17280
+      },
+      {
+        "profile": "bounded",
+        "payload": 1500,
+        "sockets": 4,
+        "staticApprox": 9600,
+        "dynamicSlots": 36000,
+        "tcpWindowBytes": 23040
+      },
+      {
+        "profile": "static_tx",
+        "payload": 256,
+        "sockets": 1,
+        "staticApprox": 41600,
+        "dynamicSlots": 8192,
+        "tcpWindowBytes": 11520
+      },
+      {
+        "profile": "static_tx",
+        "payload": 256,
+        "sockets": 2,
+        "staticApprox": 41600,
+        "dynamicSlots": 8192,
+        "tcpWindowBytes": 23040
+      },
+      {
+        "profile": "static_tx",
+        "payload": 256,
+        "sockets": 3,
+        "staticApprox": 41600,
+        "dynamicSlots": 8192,
+        "tcpWindowBytes": 34560
+      },
+      {
+        "profile": "static_tx",
+        "payload": 256,
+        "sockets": 4,
+        "staticApprox": 41600,
+        "dynamicSlots": 8192,
+        "tcpWindowBytes": 46080
+      },
+      {
+        "profile": "static_tx",
+        "payload": 800,
+        "sockets": 1,
+        "staticApprox": 41600,
+        "dynamicSlots": 25600,
+        "tcpWindowBytes": 11520
+      },
+      {
+        "profile": "static_tx",
+        "payload": 800,
+        "sockets": 2,
+        "staticApprox": 41600,
+        "dynamicSlots": 25600,
+        "tcpWindowBytes": 23040
+      },
+      {
+        "profile": "static_tx",
+        "payload": 800,
+        "sockets": 3,
+        "staticApprox": 41600,
+        "dynamicSlots": 25600,
+        "tcpWindowBytes": 34560
+      },
+      {
+        "profile": "static_tx",
+        "payload": 800,
+        "sockets": 4,
+        "staticApprox": 41600,
+        "dynamicSlots": 25600,
+        "tcpWindowBytes": 46080
+      },
+      {
+        "profile": "static_tx",
+        "payload": 1500,
+        "sockets": 1,
+        "staticApprox": 41600,
+        "dynamicSlots": 48000,
+        "tcpWindowBytes": 11520
+      },
+      {
+        "profile": "static_tx",
+        "payload": 1500,
+        "sockets": 2,
+        "staticApprox": 41600,
+        "dynamicSlots": 48000,
+        "tcpWindowBytes": 23040
+      },
+      {
+        "profile": "static_tx",
+        "payload": 1500,
+        "sockets": 3,
+        "staticApprox": 41600,
+        "dynamicSlots": 48000,
+        "tcpWindowBytes": 34560
+      },
+      {
+        "profile": "static_tx",
+        "payload": 1500,
+        "sockets": 4,
+        "staticApprox": 41600,
+        "dynamicSlots": 48000,
+        "tcpWindowBytes": 46080
+      },
+      {
+        "profile": "iram_off",
+        "payload": 256,
+        "sockets": 1,
+        "staticApprox": 16000,
+        "dynamicSlots": 16384,
+        "tcpWindowBytes": 11520
+      },
+      {
+        "profile": "iram_off",
+        "payload": 256,
+        "sockets": 2,
+        "staticApprox": 16000,
+        "dynamicSlots": 16384,
+        "tcpWindowBytes": 23040
+      },
+      {
+        "profile": "iram_off",
+        "payload": 256,
+        "sockets": 3,
+        "staticApprox": 16000,
+        "dynamicSlots": 16384,
+        "tcpWindowBytes": 34560
+      },
+      {
+        "profile": "iram_off",
+        "payload": 256,
+        "sockets": 4,
+        "staticApprox": 16000,
+        "dynamicSlots": 16384,
+        "tcpWindowBytes": 46080
+      },
+      {
+        "profile": "iram_off",
+        "payload": 800,
+        "sockets": 1,
+        "staticApprox": 16000,
+        "dynamicSlots": 51200,
+        "tcpWindowBytes": 11520
+      },
+      {
+        "profile": "iram_off",
+        "payload": 800,
+        "sockets": 2,
+        "staticApprox": 16000,
+        "dynamicSlots": 51200,
+        "tcpWindowBytes": 23040
+      },
+      {
+        "profile": "iram_off",
+        "payload": 800,
+        "sockets": 3,
+        "staticApprox": 16000,
+        "dynamicSlots": 51200,
+        "tcpWindowBytes": 34560
+      },
+      {
+        "profile": "iram_off",
+        "payload": 800,
+        "sockets": 4,
+        "staticApprox": 16000,
+        "dynamicSlots": 51200,
+        "tcpWindowBytes": 46080
+      },
+      {
+        "profile": "iram_off",
+        "payload": 1500,
+        "sockets": 1,
+        "staticApprox": 16000,
+        "dynamicSlots": 96000,
+        "tcpWindowBytes": 11520
+      },
+      {
+        "profile": "iram_off",
+        "payload": 1500,
+        "sockets": 2,
+        "staticApprox": 16000,
+        "dynamicSlots": 96000,
+        "tcpWindowBytes": 23040
+      },
+      {
+        "profile": "iram_off",
+        "payload": 1500,
+        "sockets": 3,
+        "staticApprox": 16000,
+        "dynamicSlots": 96000,
+        "tcpWindowBytes": 34560
+      },
+      {
+        "profile": "iram_off",
+        "payload": 1500,
+        "sockets": 4,
+        "staticApprox": 16000,
+        "dynamicSlots": 96000,
+        "tcpWindowBytes": 46080
+      },
+      {
+        "profile": "combined",
+        "payload": 256,
+        "sockets": 1,
+        "staticApprox": 9600,
+        "dynamicSlots": 6144,
+        "tcpWindowBytes": 5760
+      },
+      {
+        "profile": "combined",
+        "payload": 256,
+        "sockets": 2,
+        "staticApprox": 9600,
+        "dynamicSlots": 6144,
+        "tcpWindowBytes": 11520
+      },
+      {
+        "profile": "combined",
+        "payload": 256,
+        "sockets": 3,
+        "staticApprox": 9600,
+        "dynamicSlots": 6144,
+        "tcpWindowBytes": 17280
+      },
+      {
+        "profile": "combined",
+        "payload": 256,
+        "sockets": 4,
+        "staticApprox": 9600,
+        "dynamicSlots": 6144,
+        "tcpWindowBytes": 23040
+      },
+      {
+        "profile": "combined",
+        "payload": 800,
+        "sockets": 1,
+        "staticApprox": 9600,
+        "dynamicSlots": 19200,
+        "tcpWindowBytes": 5760
+      },
+      {
+        "profile": "combined",
+        "payload": 800,
+        "sockets": 2,
+        "staticApprox": 9600,
+        "dynamicSlots": 19200,
+        "tcpWindowBytes": 11520
+      },
+      {
+        "profile": "combined",
+        "payload": 800,
+        "sockets": 3,
+        "staticApprox": 9600,
+        "dynamicSlots": 19200,
+        "tcpWindowBytes": 17280
+      },
+      {
+        "profile": "combined",
+        "payload": 800,
+        "sockets": 4,
+        "staticApprox": 9600,
+        "dynamicSlots": 19200,
+        "tcpWindowBytes": 23040
+      },
+      {
+        "profile": "combined",
+        "payload": 1500,
+        "sockets": 1,
+        "staticApprox": 9600,
+        "dynamicSlots": 36000,
+        "tcpWindowBytes": 5760
+      },
+      {
+        "profile": "combined",
+        "payload": 1500,
+        "sockets": 2,
+        "staticApprox": 9600,
+        "dynamicSlots": 36000,
+        "tcpWindowBytes": 11520
+      },
+      {
+        "profile": "combined",
+        "payload": 1500,
+        "sockets": 3,
+        "staticApprox": 9600,
+        "dynamicSlots": 36000,
+        "tcpWindowBytes": 17280
+      },
+      {
+        "profile": "combined",
+        "payload": 1500,
+        "sockets": 4,
+        "staticApprox": 9600,
+        "dynamicSlots": 36000,
+        "tcpWindowBytes": 23040
+      }
+    ],
+    "window": [
+      {
+        "profile": "base",
+        "rttMs": 10,
+        "idealWindowMbps": 4.608
+      },
+      {
+        "profile": "base",
+        "rttMs": 50,
+        "idealWindowMbps": 0.9216
+      },
+      {
+        "profile": "base",
+        "rttMs": 100,
+        "idealWindowMbps": 0.4608
+      },
+      {
+        "profile": "base",
+        "rttMs": 250,
+        "idealWindowMbps": 0.18431999999999998
+      },
+      {
+        "profile": "bounded",
+        "rttMs": 10,
+        "idealWindowMbps": 2.304
+      },
+      {
+        "profile": "bounded",
+        "rttMs": 50,
+        "idealWindowMbps": 0.4608
+      },
+      {
+        "profile": "bounded",
+        "rttMs": 100,
+        "idealWindowMbps": 0.2304
+      },
+      {
+        "profile": "bounded",
+        "rttMs": 250,
+        "idealWindowMbps": 0.09215999999999999
+      },
+      {
+        "profile": "static_tx",
+        "rttMs": 10,
+        "idealWindowMbps": 4.608
+      },
+      {
+        "profile": "static_tx",
+        "rttMs": 50,
+        "idealWindowMbps": 0.9216
+      },
+      {
+        "profile": "static_tx",
+        "rttMs": 100,
+        "idealWindowMbps": 0.4608
+      },
+      {
+        "profile": "static_tx",
+        "rttMs": 250,
+        "idealWindowMbps": 0.18431999999999998
+      },
+      {
+        "profile": "iram_off",
+        "rttMs": 10,
+        "idealWindowMbps": 4.608
+      },
+      {
+        "profile": "iram_off",
+        "rttMs": 50,
+        "idealWindowMbps": 0.9216
+      },
+      {
+        "profile": "iram_off",
+        "rttMs": 100,
+        "idealWindowMbps": 0.4608
+      },
+      {
+        "profile": "iram_off",
+        "rttMs": 250,
+        "idealWindowMbps": 0.18431999999999998
+      },
+      {
+        "profile": "combined",
+        "rttMs": 10,
+        "idealWindowMbps": 2.304
+      },
+      {
+        "profile": "combined",
+        "rttMs": 50,
+        "idealWindowMbps": 0.4608
+      },
+      {
+        "profile": "combined",
+        "rttMs": 100,
+        "idealWindowMbps": 0.2304
+      },
+      {
+        "profile": "combined",
+        "rttMs": 250,
+        "idealWindowMbps": 0.09215999999999999
+      }
+    ],
+    "checks": 36
+  },
+  "limits": [
+    "Profiles here are requested or assumed defaults; official generated configuration verified separately only if completed.",
+    "Static approximation uses decimal 1600 bytes per requested static RX/TX buffer; not driver heap measurement, alignment or exact C3 allocation.",
+    "Dynamic model uses equal hypothetical payload capacity per configured RX/TX slot, not actual maximum frame size, allocator overhead, management buffers or simultaneous residency.",
+    "TCP window bytes per socket are nominal payload-window accounting, not fixed or guaranteed allocations. No summation into actual peak.",
+    "Window/RTT is an idealized flow ceiling under assumed receive-window limitation, not measured network throughput or a lower bound.",
+    "No actual RSSI, TCP sessions, RF, CPU, timing, image, final map, physical safety or production configuration changes."
+  ]
+}
