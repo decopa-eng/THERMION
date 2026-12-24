@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "docs/en/api-guides/performance/speed.rst",
+      "blob_sha": "e632a3f4d3f4a224b2d1f276bed33beb6bc5fa6a"
+    },
+    {
+      "path": "components/esp_wifi/Kconfig",
+      "blob_sha": "c8803d747f5f3c51242ad2145b843585b0928ce2"
+    },
+    {
+      "path": "components/esp_wifi/include/esp_wifi.h",
+      "blob_sha": "d37c9da0e6e1c111f3b564fb677e27defbeea7a7"
+    },
+    {
+      "path": "components/esp_system/include/esp_task.h",
+      "blob_sha": "8dbbbf73ab94c1eec96fdebed2806dfff2ec82c1"
+    },
+    {
+      "path": "components/esp_system/Kconfig",
+      "blob_sha": "0804d0d6923a5a03640077d55881996dd93e2a67"
+    },
+    {
+      "path": "components/esp_system/int_wdt.c",
+      "blob_sha": "96154553a376b64cdb008b7bd8c80be1326e7cd2"
+    },
+    {
+      "path": "components/esp_system/task_wdt/task_wdt.c",
+      "blob_sha": "04d0d020649db283629eca5b0a1e4bce574b4caf"
+    },
+    {
+      "path": "components/freertos/Kconfig",
+      "blob_sha": "7df72816bff068275caf7593f3f2afaf35789462"
+    }
+  ],
+  "documented_priorities": {
+    "wifi": 23,
+    "esp_timer": 22,
+    "default_event_loop": 20,
+    "tcpip": 18,
+    "main": 1,
+    "conditional_supplicant_tasks": 2
+  },
+  "c3_scheduling": {
+    "cores": 1,
+    "wifi_core_selection_configurable": false,
+    "reason": "Wi-Fi core choice depends on !FREERTOS_UNICORE"
+  },
+  "defaults": {
+    "freertos_tick_hz": 100,
+    "tick_period_ms": 10,
+    "interrupt_watchdog_enabled": true,
+    "interrupt_watchdog_timeout_ms": {
+      "without_spiram": 300,
+      "with_spiram": 800
+    },
+    "task_watchdog_enabled": true,
+    "task_watchdog_auto_init": true,
+    "task_watchdog_timeout_seconds": 5,
+    "task_watchdog_panic_default": false,
+    "task_watchdog_watch_cpu0_idle": true
+  },
+  "caveats": [
+    "Priority values are documented ESP-IDF framework values, not a THERMION runtime task listing.",
+    "IWDT timeout branch depends on effective SPIRAM configuration.",
+    "No thermal-control deadline violation or priority change is claimed.",
+    "No runtime scheduling trace or hardware stress test was conducted."
+  ],
+  "unresolved": [
+    "THERMION task creation/priorities/affinities",
+    "Effective C3 sdkconfig for watchdog/SPIRAM/tick",
+    "Thermal-control deadline, jitter and sensor-age budget",
+    "Runtime CPU utilization and scheduler trace",
+    "No simultaneous Wi-Fi+OTA+control hardware stress measurement"
+  ]
+}
