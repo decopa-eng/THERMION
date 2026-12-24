@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/agent00-stage132-mqtt-consumer.yml'
       - 'tools/verify_agent00_mqtt_queue_consumer.py'
+  # All source inputs are pinned by immutable commit SHA.
   workflow_dispatch:
 permissions:
   contents: read
