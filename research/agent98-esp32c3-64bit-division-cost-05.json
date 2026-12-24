@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": {
+    "soc": "ESP32-C3",
+    "idf": "v6.1.1",
+    "isa": "RV32IMC"
+  },
+  "primary": {
+    "snapshot": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "image": "04.00.00.02",
+    "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e"
+  },
+  "stage56": {
+    "record": "research/adc-calibration-arithmetic.md",
+    "callback_entry": "0x4206d8bc",
+    "division_callsites": [
+      "0x4206d968",
+      "0x4206da04"
+    ],
+    "division_target": "0x400008ac",
+    "selected_divisions_per_five_term_callback": 5,
+    "selected_batch_calibration_calls": 10,
+    "selected_batch_divisions": 50,
+    "measured_cycles": false
+  },
+  "rom": {
+    "source": "https://github.com/espressif/esp-idf/blob/v6.1.1/components/esp_rom/esp32c3/ld/esp32c3.rom.libgcc.ld",
+    "symbol": "__udivdi3",
+    "address": "0x400008ac"
+  },
+  "independent_cross_reference": [
+    "https://gcc.gnu.org/onlinedocs/gccint/Libgcc.html",
+    "https://github.com/gcc-mirror/gcc/blob/master/libgcc/config/riscv/div.S"
+  ],
+  "prior_stage54": {
+    "float_helpers_per_full_selected_batch": 230,
+    "post_loop_conversions": 2,
+    "not_cycle_counts": true
+  },
+  "raw_sum_bound": {
+    "max_sum": 20475,
+    "unsigned_bits": 15,
+    "signed_bits": 16,
+    "scope": "five 12-bit raw samples only; does not prove calibration intermediate widths"
+  },
+  "limits": [
+    "No operand values or divisor invariance proven for Stage 56 sites.",
+    "No target cycle measurement or WCET.",
+    "No physical calibration/eFuse validation.",
+    "No production optimization or P0 closure."
+  ]
+}
