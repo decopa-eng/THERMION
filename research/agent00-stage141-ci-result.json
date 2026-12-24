@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "stage": 141,
+  "agent": "00",
+  "status": "PASS_STATIC_ONLY",
+  "workflow": ".github/workflows/agent00-stage141-nvs-pending-marker.yml",
+  "verifier": "tools/verify_agent00_nvs_pending_marker_sweep.py",
+  "github_actions": {
+    "run_id": 51637896549,
+    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51637896549",
+    "commit": "c8c9a195110473fa72e0768d95c1413c6a25c592",
+    "conclusion": "success",
+    "runner": "ubuntu-24.04",
+    "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241"
+  },
+  "findings": [
+    "The marker producer ORs caller-supplied masks into dd44",
+    "The producer sets dd40 only when the input intersects mask 0x70 (bits 16/32/64)",
+    "Nineteen direct JAL producer callsites and their immediate marker constants are verified",
+    "The worker checks eleven bit masks using ANDI",
+    "After processing a bit, the worker clears it with the complementary ANDI mask",
+    "The eleven ordered worker masks are 1, 2, 512, 4, 128, 8, 1024, 256, 16, 32, 64",
+    "Per-mask NVS persistence and special follow-on paths are checked"
+  ],
+  "limits": [
+    "The 1000/2000 wait helper argument units are not yet resolved.",
+    "No live scheduler execution, NVS power-cut durability, MQTT PUBACK or server semantic ACK witness."
+  ]
+}
