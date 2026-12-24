@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "result": "PASS",
+  "checks": 5,
+  "module": {
+    "gpioCount": 15,
+    "totalPads": 53,
+    "ground": 22,
+    "nc": 14,
+    "power": 1,
+    "enable": 1,
+    "gpioPadPairs": [
+      [
+        0,
+        12
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        5,
+        19
+      ],
+      [
+        6,
+        20
+      ],
+      [
+        7,
+        21
+      ],
+      [
+        8,
+        22
+      ],
+      [
+        9,
+        23
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        18,
+        26
+      ],
+      [
+        19,
+        27
+      ],
+      [
+        20,
+        30
+      ],
+      [
+        21,
+        31
+      ]
+    ],
+    "crossNamespace": 15
+  },
+  "history": {
+    "paths": 4096,
+    "heartbeatWitnesses": 2696,
+    "staleWitnesses": 258,
+    "epochWitnesses": 224,
+    "first": {
+      "heartbeat": [
+        "ok0",
+        "ok0",
+        "ok0",
+        "ok0"
+      ],
+      "epoch": [
+        "ok0",
+        "ok0",
+        "reset",
+        "ok1"
+      ],
+      "stale": [
+        "ok0",
+        "ok1",
+        "ok1",
+        "ok1"
+      ]
+    },
+    "syntheticAgeLimitTicks": 2
+  },
+  "divider": {
+    "validPoints": 5,
+    "invalidPoints": 2,
+    "sensitivity": [
+      {
+        "normalizedVoltage": 0.01,
+        "relativeSensitivity": 101.010101
+      },
+      {
+        "normalizedVoltage": 0.1,
+        "relativeSensitivity": 11.111111
+      },
+      {
+        "normalizedVoltage": 0.5,
+        "relativeSensitivity": 4
+      },
+      {
+        "normalizedVoltage": 0.9,
+        "relativeSensitivity": 11.111111
+      },
+      {
+        "normalizedVoltage": 0.99,
+        "relativeSensitivity": 101.010101
+      }
+    ]
+  },
+  "scope": "offline evidence audit, no production thresholds or device access",
+  "model_commit": "81b09ba441f458c697e9c7e716800cf0ab96c585",
+  "execution": "V8 isolate 2026-12-24; same function serialized to JS",
+  "initial_failure": "incorrect expected GPIO/pad numeric mismatch count 14, corrected to 15 after inspecting table; rerun PASS"
+}
