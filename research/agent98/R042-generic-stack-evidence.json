@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R042",
+  "prior": {
+    "path": "R041-evidence.json",
+    "blob": "de32b273e525f55308b03dc32d891eea80a4815e",
+    "sourceBlobs": [
+      {
+        "path": "R041-fifo.hpp",
+        "blob": "0315c6f310a5ef1b32e8f76d95c24f4b3a5c325e"
+      },
+      {
+        "path": "R041-host.cpp",
+        "blob": "da2b99560bc54b13532495af4e93bcfafdf70642"
+      },
+      {
+        "path": "R041-target.cpp",
+        "blob": "c799bbf762d2d733d8175f5e8d91f9284d0b6ad9"
+      }
+    ],
+    "localRetainedHostBinaryHashMatches": 4,
+    "localRetainedHostStdoutMatches": 4,
+    "localRetainedTargetHashMatches": 2,
+    "hostExecutionRepeated": false
+  },
+  "actualLocalExperiment": {
+    "compiler": "Clang 17.0.0 10999b6d034fe318f3d56c83bddb6572593a8bb0",
+    "command": "clang++ --target=riscv32-unknown-elf -march=rv32imc -mabi=ilp32 -std=gnu++23 -$opt -ffreestanding -fno-exceptions -fno-rtti -ffunction-sections -fdata-sections -fstack-usage -c R041-target.cpp -o generic-$opt.o",
+    "profiles": [
+      {
+        "opt": "Os",
+        "sha256": "be11dc6996a822b97f1fee1f7417c77874d2e9e8b41a100449315ad3cf5caca8",
+        "suSHA256": "70e2cc741f52a70a299d67b0e79c8b92504c139e30363ebc6a228e0a0413eb11",
+        "stackRecords": [
+          {
+            "name": "fixed_push",
+            "bytes": 0,
+            "kind": "static",
+            "spDecrements": [],
+            "callRelocations": [
+              "_ZN5Fixed4pushEPKhtR5Stats"
+            ]
+          },
+          {
+            "name": "_ZN5Fixed4pushEPKhtR5Stats",
+            "bytes": 32,
+            "kind": "static",
+            "spDecrements": [
+              32
+            ],
+            "callRelocations": [
+              "memcpy"
+            ]
+          },
+          {
+            "name": "fixed_pop",
+            "bytes": 0,
+            "kind": "static",
+            "spDecrements": [],
+            "callRelocations": [
+              "_ZN5Fixed3popEPhR5Stats"
+            ]
+          },
+          {
+            "name": "_ZN5Fixed3popEPhR5Stats",
+            "bytes": 16,
+            "kind": "static",
+            "spDecrements": [
+              16
+            ],
+            "callRelocations": [
+              "memcpy"
+            ]
+          },
+          {
+            "name": "arena1024_push",
+            "bytes": 0,
+            "kind": "static",
+            "spDecrements": [],
+            "callRelocations": [
+              "_ZN5ArenaILt1024EE4pushEPKhtR5Stats"
+            ]
+          },
+          {
+            "name": "_ZN5ArenaILt1024EE4pushEPKhtR5Stats",
+            "bytes": 32,
+            "kind": "static",
+            "spDecrements": [
+              32
+            ],
+            "callRelocations": [
+              "memcpy",
+              "memcpy"
+            ]
+          },
+          {
+            "name": "arena1024_pop",
+            "bytes": 0,
+            "kind": "static",
+            "spDecrements": [],
+            "callRelocations": [
+              "_ZN5ArenaILt1024EE3popEPhR5Stats"
+            ]
+          },
+          {
+            "name": "_ZN5ArenaILt1024EE3popEPhR5Stats",
+            "bytes": 32,
+            "kind": "static",
+            "spDecrements": [
+              32
+            ],
+            "callRelocations": [
+              "memcpy",
+              "memcpy"
+            ]
+          },
+          {
+            "name": "arena384_push",
+            "bytes": 0,
+            "kind": "static",
+            "spDecrements": [],
+            "callRelocations": [
+              "_ZN5ArenaILt384EE4pushEPKhtR5Stats"
+            ]
+          },
+          {
+            "name": "_ZN5ArenaILt384EE4pushEPKhtR5Stats",
+            "bytes": 32,
+            "kind": "static",
+            "spDecrements": [
+              32
+            ],
+            "callRelocations": [
+              "memcpy",
+              "memcpy"
+            ]
+          },
+          {
+            "name": "arena384_pop",
+            "bytes": 0,
+            "kind": "static",
+            "spDecrements": [],
+            "callRelocations": [
+              "_ZN5ArenaILt384EE3popEPhR5Stats"
+            ]
+          },
+          {
+            "name": "_ZN5ArenaILt384EE3popEPhR5Stats",
+            "bytes": 32,
+            "kind": "static",
+            "spDecrements": [
+              32
+            ],
+            "callRelocations": [
+              "memcpy",
+              "memcpy"
+            ]
+          }
+        ],
+        "undefined": [
+          "memcpy"
+        ],
+        "header": {
+          "class": "ELF32",
+          "machine": "RISC-V",
+          "type": "REL",
+          "entry": 0,
+          "programHeaders": 0
+        }
+      },
+      {
+        "opt": "O2",
+        "sha256": "ce058c75af91d32df3f55c084d851b4f448bdf3d67ff6f9af500dae51dc8370d",
+        "suSHA256": "da3854ab4f70e69cd8591983a823e1f507971b1c237518db3970aa408b34b3a6",
+        "stackRecords": [
+          {
+            "name": "fixed_push",
+            "bytes": 32,
+            "kind": "static",
+            "spDecrements": [
+              32
+            ],
+            "callRelocations": [
+              "memcpy"
+            ]
+          },
+          {
+            "name": "fixed_pop",
+            "bytes": 16,
+            "kind": "static",
+            "spDecrements": [
+              16
+            ],
+            "callRelocations": [
+              "memcpy"
+            ]
+          },
+          {
+            "name": "arena1024_push",
+            "bytes": 32,
+            "kind": "static",
+            "spDecrements": [
+              32
+            ],
+            "callRelocations": [
+              "memcpy",
+              "memcpy"
+            ]
+          },
+          {
+            "name": "arena1024_pop",
+            "bytes": 32,
+            "kind": "static",
+            "spDecrements": [
+              32
+            ],
+            "callRelocations": [
+              "memcpy",
+              "memcpy"
+            ]
+          },
+          {
+            "name": "arena384_push",
+            "bytes": 32,
+            "kind": "static",
+            "spDecrements": [
+              32
+            ],
+            "callRelocations": [
+              "memcpy",
+              "memcpy"
+            ]
+          },
+          {
+            "name": "arena384_pop",
+            "bytes": 32,
+            "kind": "static",
+            "spDecrements": [
+              32
+            ],
+            "callRelocations": [
+              "memcpy",
+              "memcpy"
+            ]
+          }
+        ],
+        "undefined": [
+          "memcpy"
+        ],
+        "header": {
+          "class": "ELF32",
+          "machine": "RISC-V",
+          "type": "REL",
+          "entry": 0,
+          "programHeaders": 0
+        }
+      }
+    ],
+    "compiledObjects": 2,
+    "stackRecordCount": 18,
+    "frameReportMatchesObservedDecrement": 18,
+    "callRelocations": 26,
+    "unchangedPriorObjectHashes": 2
+  },
+  "limits": [
+    "Only individual compiler-reported static frames and observed direct SP adjustments in this fixture; no general call graph or task-stack bound. Calls to memcpy remain external.",
+    "Os wrappers have zero local frame and delegate; O2 inlines methods. Separate sequential calls do not imply simultaneous stack allocation. No timing or runtime task measurement.",
+    "R041 retained host receipts and binaries were re-read, not re-executed in R042."
+  ]
+}
