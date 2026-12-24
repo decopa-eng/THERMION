@@ -1,0 +1,10 @@
+THERMION USB Flasher
+Copyright (C) 2026 THERMION contributors
+
+This program is distributed under the GNU General Public License version 2 or later.
+It is provided without any warranty; without even the implied warranty of
+merchantability or fitness for a particular purpose.
+
+The bundled esptool component is Copyright (C) Espressif Systems and contributors,
+and is licensed under GPL-2.0-or-later. Full license:
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
