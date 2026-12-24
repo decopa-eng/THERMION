@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  
-**Status:** R051 COMPLETE (ACTUAL HOST SOCKET READINESS AND COMPLETION) / OPTIMIZATION EVIDENCE COVERAGE 8 OF 16 / LINK AND RUNTIME OPEN
+**Status:** R052 COMPLETE (MEASURED HOST TCP WAIT COST) / OPTIMIZATION EVIDENCE COVERAGE 8 OF 16 / LINK AND RUNTIME OPEN
 
 ## 1. Mandate
 
@@ -341,3 +341,7 @@ Run registration confirmed: [run 51501534422](https://github.com/decopa-eng/THER
 ## 56. R051 — Socket readiness, connection completion and orderly half-close
 
 - [English report](R051-socket-readiness.md), [actual host evidence](R051-evidence.json), [readiness fixture](R051-readiness.py), [connect fixture](R051-connect.py). Two pinned SDK public source references. Actual Linux loopback, four profiles x3 repeats, twelve 1 MiB sessions; 12 initial receive would-block and read timeouts, 12 send saturation would-block and writable timeouts, 1761 recovery select calls, 507 total send calls including 105 partial and 12 blocked, 12,582,912 received bytes with exact hashes, orderly forward EOF and reverse 276 bytes/EOF. Pre-drain admitted bytes not heap; no CPU timing. Separate 24 nonblocking connections: all EINPROGRESS then writable, 12 success and 12 ECONNREFUSED via SO_ERROR, second SO_ERROR zero in all. Host-only clearing/errno observation, not target proof. R050 readiness coverage gap closed locally. No reset, exceptional descriptor, TLS, concurrent teardown, real reconnect, RF or physical measurements. Fixed 8/16 (50%) optimization index unchanged. No production settings, new OEM decoding, firmware, deployment or P0 closure. Independent Clean-Room Firmware mandatory.
+
+## 57. R052 — Measured host TCP waiting cost and latency trade-offs
+
+- [English report](R052-tcp-wait-cost.md), [actual host evidence](R052-evidence.json), [original fixture](R052-wait-cost.py). Three pinned SDK references: socket select vs poll, conditional VFS socket-only optimization, lifetime restrictions; no setting changed. Actual local Linux/Python TCP loopback: busy retry, requested 1 ms sleep retry, requested 5 ms select; 20/50 ms producer delay x64/4096 B x5 repeats per mode, 60 sessions, fixed shuffled order. All payload/EOF checks passed, 41,600 B per mode. Measured receiver-thread CPU totals busy/sleep/select 722.076/48.392/22.289 ms; elapsed totals 726.310/737.977/716.753 ms. Select 96.91% less receiver CPU in this host sample, not target savings. Receive calls 430759/629/40; would-block 430719/589/0; select calls160, timeouts120. First observation median 0.080/0.903/0.339 ms measured from producer pre-send timestamp, not network RTT; maxima 0.291/1.868/1.441 ms. Actual local rows and independently reconciled counts retained. No affinity, controlled clock, GIL isolation, target timing, real RF, final linked image, production policy, new OEM decoding, deployment or P0 closure. Fixed optimization index remains 8/16 (50%). Independent Clean-Room Firmware mandatory.
