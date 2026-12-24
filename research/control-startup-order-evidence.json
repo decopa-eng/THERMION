@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "stage": 62,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "method": "Six pinned BIN rereads; direct call and entry argument anchors; selected GPIO config record operands, public SDK comparison. No execution.",
+  "legacy": [
+    {
+      "version": "1.0.1",
+      "blob": "1aa0d3695f1dad183c419ae0d4caf741839779de",
+      "entry": "0x4200bf50",
+      "registration": "0x42008692",
+      "registration_target": "0x40387ec8",
+      "entry_lui": "0x42008686",
+      "entry_addi": "0x4200868a",
+      "calls": [
+        {
+          "site": "0x4200bf5a",
+          "target": "0x4200bb1a",
+          "role": "IRQ setup"
+        },
+        {
+          "site": "0x4200bf5e",
+          "target": "0x4200baba",
+          "role": "output configuration A"
+        },
+        {
+          "site": "0x4200bf62",
+          "target": "0x4200baea",
+          "role": "output configuration B"
+        }
+      ],
+      "config_table": "0x3c0e6960",
+      "table_lui": "0x4200babe",
+      "table_addi": "0x4200bac2",
+      "config_calls": [
+        "0x4200bae0",
+        "0x4200bb10"
+      ],
+      "config_target": "0x4201dca4",
+      "local_output_config_result_check": false
+    },
+    {
+      "version": "1.0.2",
+      "blob": "fec40a7036563b4271f36333750a12d5d87a779e",
+      "entry": "0x4200be96",
+      "registration": "0x42008692",
+      "registration_target": "0x40387ec8",
+      "entry_lui": "0x42008686",
+      "entry_addi": "0x4200868a",
+      "calls": [
+        {
+          "site": "0x4200bea0",
+          "target": "0x4200bb56",
+          "role": "IRQ setup"
+        },
+        {
+          "site": "0x4200bea4",
+          "target": "0x4200baf6",
+          "role": "output configuration A"
+        },
+        {
+          "site": "0x4200bea8",
+          "target": "0x4200bb26",
+          "role": "output configuration B"
+        }
+      ],
+      "config_table": "0x3c0e6770",
+      "table_lui": "0x4200bafa",
+      "table_addi": "0x4200bafe",
+      "config_calls": [
+        "0x4200bb1c",
+        "0x4200bb4c"
+      ],
+      "config_target": "0x4201dbde",
+      "local_output_config_result_check": false
+    },
+    {
+      "version": "1.0.3",
+      "blob": "7ecca878477126bdd4df0bdb240928211c3ef189",
+      "entry": "0x4200cc8c",
+      "registration": "0x42008662",
+      "registration_target": "0x40387f0e",
+      "entry_lui": "0x42008656",
+      "entry_addi": "0x4200865a",
+      "calls": [
+        {
+          "site": "0x4200cc96",
+          "target": "0x4200c94c",
+          "role": "IRQ setup"
+        },
+        {
+          "site": "0x4200cc9a",
+          "target": "0x4200c8ec",
+          "role": "output configuration A"
+        },
+        {
+          "site": "0x4200cc9e",
+          "target": "0x4200c91c",
+          "role": "output configuration B"
+        }
+      ],
+      "config_table": "0x3c0e67e8",
+      "table_lui": "0x4200c8f0",
+      "table_addi": "0x4200c8f4",
+      "config_calls": [
+        "0x4200c912",
+        "0x4200c942"
+      ],
+      "config_target": "0x42020d08",
+      "local_output_config_result_check": false
+    },
+    {
+      "version": "1.0.4",
+      "blob": "1e4afa90264f64227feebbdbf78a55e99cbde610",
+      "entry": "0x4200d38e",
+      "registration": "0x42008664",
+      "registration_target": "0x40387f0e",
+      "entry_lui": "0x42008658",
+      "entry_addi": "0x4200865c",
+      "calls": [
+        {
+          "site": "0x4200d398",
+          "target": "0x4200d04e",
+          "role": "IRQ setup"
+        },
+        {
+          "site": "0x4200d39c",
+          "target": "0x4200cfee",
+          "role": "output configuration A"
+        },
+        {
+          "site": "0x4200d3a0",
+          "target": "0x4200d01e",
+          "role": "output configuration B"
+        }
+      ],
+      "config_table": "0x3c0e6838",
+      "table_lui": "0x4200cff2",
+      "table_addi": "0x4200cff6",
+      "config_calls": [
+        "0x4200d014",
+        "0x4200d044"
+      ],
+      "config_target": "0x42022960",
+      "local_output_config_result_check": false
+    },
+    {
+      "version": "1.0.5",
+      "blob": "80483ad1f35841b8c7c95ceea85f2ceb532d6612",
+      "entry": "0x4200d39c",
+      "registration": "0x42008664",
+      "registration_target": "0x40387f0e",
+      "entry_lui": "0x42008658",
+      "entry_addi": "0x4200865c",
+      "calls": [
+        {
+          "site": "0x4200d3a6",
+          "target": "0x4200d05c",
+          "role": "IRQ setup"
+        },
+        {
+          "site": "0x4200d3aa",
+          "target": "0x4200cffc",
+          "role": "output configuration A"
+        },
+        {
+          "site": "0x4200d3ae",
+          "target": "0x4200d02c",
+          "role": "output configuration B"
+        }
+      ],
+      "config_table": "0x3c0e6850",
+      "table_lui": "0x4200d000",
+      "table_addi": "0x4200d004",
+      "config_calls": [
+        "0x4200d022",
+        "0x4200d052"
+      ],
+      "config_target": "0x42022648",
+      "local_output_config_result_check": false
+    }
+  ],
+  "records": [
+    [
+      8,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      262144,
+      0,
+      2,
+      0,
+      0,
+      0
+    ]
+  ],
+  "new_04": {
+    "version": "04.00.00.02",
+    "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+    "app_entry": "0x42008f6e",
+    "event_create": "0x42008f8e",
+    "event_target": "0x420e60ac",
+    "event_failure_branch": "0x42008f96",
+    "event_success_target": "0x42008fba",
+    "gpio_init_call": "0x42008fba",
+    "gpio_init": "0x420151dc",
+    "gpio_failure_branch": "0x42008fbe",
+    "failure_target": "0x42008f98",
+    "failure_delete_tail": "0x42008fb6",
+    "delete_target": "0x420e75c0",
+    "ready_store": "0x42008fca",
+    "ready_base": "0x3fc9e000",
+    "ready_address": "0x3fc9dcf4",
+    "ready_value": 1,
+    "ready_reader": "0x42008afc",
+    "event_wake": "0x42008fda",
+    "event_wake_target": "0x42008ba8",
+    "event_wait": "0x4200900c",
+    "event_wait_target": "0x420e61a0",
+    "table": "0x3c100db8",
+    "table_lui": "0x420151de",
+    "table_addi": "0x420151e6",
+    "config_calls": [
+      "0x420151fc",
+      "0x4201521e"
+    ],
+    "config_target": "0x4204797e",
+    "config_result_branches": [
+      "0x42015200",
+      "0x42015222"
+    ],
+    "initial_level_calls": [
+      "0x42015228",
+      "0x42015232"
+    ],
+    "initial_level_target": "0x42047918",
+    "initial_level_result_branches": [
+      "0x4201522c",
+      "0x42015236"
+    ],
+    "initial_level_args": [
+      [
+        3,
+        0
+      ],
+      [
+        18,
+        0
+      ]
+    ],
+    "mirror_stores": [
+      "0x4201523c",
+      "0x42015244"
+    ],
+    "input_config_call": "0x4201525e",
+    "input_config_branch": "0x42015264",
+    "service_call": "0x42015266",
+    "service_target": "0x42047bf0",
+    "service_allowed_result": 259,
+    "register_call": "0x42015282",
+    "register_target": "0x42047ab0",
+    "register_result_conversion": "0x42015288",
+    "temp_create": "0x42007788",
+    "app_create": "0x420077ac",
+    "create_target": "0x420e7cc0",
+    "temp_entry": "0x420085a8",
+    "temp_calibration_call": "0x42008612",
+    "temp_calibration_target": "0x4200847c",
+    "sample_loop_timestamp_store": "0x4200889c",
+    "sensor_completion_before_ready_proven": false
+  },
+  "limits": [
+    "Legacy entry-call sequence is confirmed for five images, not physical event timing or actual successful ISR registration.",
+    "The earlier 1.0.1 entry-boundary uncertainty is narrowed by the materialized registered entry and prologue; complete function end remains unproven.",
+    "04.x initialization success flag is not first successful per-channel sample evidence; scheduler ordering and all admission paths remain unproven.",
+    "Selected GPIO output configurations precede initial level calls in 04.x; no electrical glitch or physical polarity established.",
+    "No hardware operation, production implementation, P0 closure or deployment."
+  ]
+}

@@ -16,3 +16,5 @@ The actual DROM table at 0x3c100db8 contains two adjacent 24-byte records with 6
 
 ## Independent verification targets
 Separate task progress, successful sensor observations, hardware inhibit and watchdog reset recovery in independent requirements. Test boot sequencing and failed initialization on isolated hardware only after the required review; do not derive production safety deadlines from vendor TWDT or application constants. Reset/ROM/brownout and full watchdog coverage remain open. No P0 closure, implementation, flash or deployment. GNU C++23 / ESP-IDF 6.1.1 unchanged.
+
+**Stage 62 follow-up:** [THM-BOOT-021–024](control-startup-order.md) corroborates the five legacy control-task entry sequences, all six output configuration records, reversed local 04.x startup ordering and the distinction between startup success and per-channel valid-sample evidence.

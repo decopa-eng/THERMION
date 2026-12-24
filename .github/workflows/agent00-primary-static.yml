@@ -12,6 +12,8 @@ on:
       - 'tools/verify_agent00_update_admission.py'
       - 'tools/verify_agent00_notification.py'
       - 'tools/verify_agent00_startup_requests.py'
+      - 'tools/verify_agent00_control_startup.py'
+      - 'research/control-startup-order-evidence.json'
       - 'research/startup-request-initialization-evidence.json'
       - 'research/notification-producer-inventory-evidence.json'
       - 'research/update-admission-lifetime-evidence.json'
@@ -61,3 +63,4 @@ jobs:
           python3 tools/verify_agent00_update_admission.py "$root"
           python3 tools/verify_agent00_notification.py "$root"
           python3 tools/verify_agent00_startup_requests.py "$root"
+          python3 tools/verify_agent00_control_startup.py "$root"
