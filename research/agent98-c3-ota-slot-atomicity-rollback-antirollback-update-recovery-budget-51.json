@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/app_update/esp_ota_ops.c",
+      "blob_sha": "4ee7814beaf2c3a00909f69167eed39ea50b7c02"
+    },
+    {
+      "path": "components/app_update/include/esp_ota_ops.h",
+      "blob_sha": "4d99d7ae8f04645879b5b74df3e0b3c22de00d93"
+    },
+    {
+      "path": "components/bootloader_support/src/bootloader_utility.c",
+      "blob_sha": "d526af5bd0484a23de5ff96b011f1a4ae244ddd6"
+    },
+    {
+      "path": "components/bootloader_support/src/bootloader_common_loader.c",
+      "blob_sha": "b12e689c49a8f3fcb47e913488fcb7f9db5bb357"
+    },
+    {
+      "path": "components/bootloader_support/src/esp_image_format.c",
+      "blob_sha": "b7bec4da1f38d82bfffe43972463d74a7f6a1291"
+    },
+    {
+      "path": "components/bootloader_support/include/esp_flash_partitions.h",
+      "blob_sha": ""
+    },
+    {
+      "path": "components/efuse/esp32c3/esp_efuse_table.csv",
+      "blob_sha": "f38b20426d1db0bc8d581476cad353ca68261393"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob_sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    },
+    {
+      "path": "docs/en/api-reference/system/ota.rst",
+      "blob_sha": "60dcc04451ce36baade575b6787cc6c14dead20c"
+    },
+    {
+      "path": "docs/en/api-guides/partition-tables.rst",
+      "blob_sha": "8b2f1e9a05ece7cb4880fafeee1e11983f1c6387"
+    },
+    {
+      "path": "docs/en/api-guides/bootloader.rst",
+      "blob_sha": "b41ac14ce54e3ff973eebfc9a3b9d3598d5399ee"
+    }
+  ],
+  "c3_facts": {
+    "ota_slots_minimum": 2,
+    "otadata_bytes": 8192,
+    "otadata_sectors": 2,
+    "otadata_sector_bytes": 4096,
+    "otadata_entry_fields": [
+      "ota_seq",
+      "ota_state",
+      "crc32_of_ota_seq"
+    ],
+    "slot_mapping": "(ota_seq - 1) % ota_app_count",
+    "secure_version_efuse_bits": 16,
+    "secure_boot_supported": true,
+    "secure_boot_v2_rsa_supported": true,
+    "bootloader_max_bytes": 65536,
+    "bootloader_wdt_timeout_ms_default": 9000
+  },
+  "defaults_and_options": {
+    "application_rollback": "disabled by default per ESP-IDF OTA documentation",
+    "anti_rollback": "optional, controlled by CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK",
+    "ota_begin_unknown_size": "erases entire selected partition",
+    "ota_flash_encryption_write_alignment_bytes": 16,
+    "ota_image_header_magic": 233
+  },
+  "ota_flow": {
+    "begin": [
+      "verify target partition",
+      "reject currently running app and non-OTA app target",
+      "block while current app is PENDING_VERIFY when rollback enabled",
+      "reject duplicate ongoing OTA operation",
+      "erase target range or full slot",
+      "erase inactive otadata selector sector when rollback enabled"
+    ],
+    "write": [
+      "check first app byte magic 0xE9",
+      "sequential flash writes",
+      "buffer partial 16-byte units when flash encryption is enabled"
+    ],
+    "end": [
+      "require nonzero written bytes",
+      "flush final partial 16-byte block",
+      "run esp_image_verify(ESP_IMAGE_VERIFY)",
+      "return validation result; does not change boot selection"
+    ],
+    "set_boot": [
+      "validate image again",
+      "check anti-rollback secure_version when enabled",
+      "write selector record to inactive otadata sector"
+    ]
+  },
+  "selector_atomicity": {
+    "redundant_sectors": 2,
+    "rewrite_order": [
+      "prepare new sequence/state/CRC in RAM",
+      "erase inactive selector sector",
+      "write new selector record"
+    ],
+    "old_active_sector_preserved_until_new_write": true,
+    "valid_check": "selector CRC32 over ota_seq and state not INVALID/ABORTED/erased",
+    "boot_selection": "highest valid sequence after bootability and anti-rollback checks"
+  },
+  "rollback": {
+    "states": [
+      "UNDEFINED",
+      "NEW",
+      "PENDING_VERIFY",
+      "VALID",
+      "INVALID",
+      "ABORTED"
+    ],
+    "new_state_written_by_set_boot_when_rollback_enabled": "NEW",
+    "bootloader_transition": "NEW -> PENDING_VERIFY",
+    "reboot_before_confirmation": "PENDING_VERIFY -> ABORTED; slot excluded",
+    "confirmation_api": "esp_ota_mark_app_valid_cancel_rollback",
+    "failed_self_test_api": "esp_ota_mark_app_invalid_rollback_and_reboot",
+    "begin_resume_blocked_while_pending_verify": true,
+    "invalidation_requires_another_eligible_rollback_app": true,
+    "default": "disabled"
+  },
+  "anti_rollback": {
+    "secure_version_field_bits": 16,
+    "checked_before_boot_selection": true,
+    "below_floor_candidate_selected": false,
+    "ota_set_boot_below_floor": "ESP_ERR_OTA_SMALL_SEC_VER and candidate partition erased",
+    "floor_advanced_after_valid_confirmation": true,
+    "rollback_compatibility": "fallback must have secure_version >= eFuse floor",
+    "factory_and_test_partitions_supported": false
+  },
+  "security_layers": {
+    "image_structural_verification": true,
+    "image_checksum_or_hash_validation": true,
+    "secure_boot_signature_validation_if_configured": true,
+    "signed_ota_without_hardware_secure_boot_supported": true,
+    "secure_version_antirollback_separate": true,
+    "transport_authentication_separate": true
+  },
+  "resume": {
+    "esp_ota_resume_is_transport_resume": false,
+    "caller_must_validate": [
+      "image build ID/digest",
+      "server object identity/ETag",
+      "total length",
+      "target inactive partition",
+      "last fully persisted offset",
+      "erase progress",
+      "verified prefix"
+    ],
+    "mismatch_policy": "abort and restart clean inactive slot"
+  },
+  "constraints": [
+    "No THERMION generated sdkconfig or final partition table inspected.",
+    "No Secure Boot, flash-encryption, rollback or anti-rollback setting assumed active.",
+    "No OTA image downloaded, flashed or booted.",
+    "No eFuse secure_version modified.",
+    "No power-cut or first-boot rollback experiment performed.",
+    "No claim of app-slot rollback when no eligible previous image exists.",
+    "No product update-client transport or signed manifest protocol inspected."
+  ],
+  "unresolved": [
+    "Actual THERMION partition CSV/table hash and OTA slot count",
+    "Actual CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE value",
+    "Actual CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK and eFuse secure_version",
+    "Secure Boot V2 enablement, signing key digest provisioning/revocation state",
+    "Flash encryption mode and OTA 16-byte buffer behavior in product build",
+    "Image manifest/transport authentication and resumable download identity binding",
+    "First-boot diagnostic checklist and exact VALID confirmation gate",
+    "Power-cut matrix across image write, otadata rewrite and PENDING_VERIFY self-test",
+    "NVS schema compatibility across firmware rollback"
+  ]
+}
