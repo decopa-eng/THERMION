@@ -219,3 +219,5 @@ Stage 71 CI follow-up: free standard runner run 51521229598, job 159225286904, v
 
 ## Stage 72 — Ajan 00
 New bounded single-register CFG provenance walk: 2685 seeds, 82238 states, 570 step-limit arrivals, eight candidate hits (two addresses, six memory accesses), recovers known depth read/write via preserved x9. No new consumer/clear evidence; no claims of dead code or event loss. Host replay added; CI result separate. Stop repeating this scan; prioritize a distinct application-specific gap or independent acceptance evidence. All physical P0 OPEN.
+
+Stage 72 CI follow-up: free standard runner run 51522157064, job 159228284169, verified commit a78250147a4aabd4bd778644f510e4f1128d73a9, completed success. Nine new counted static replay groups and prior regressions PASS (5422 counted groups/cases; 194 static, 5222 synthetic/abstract, 6 arithmetic). Bounded walk counters independently reproduced; consumer/clear unresolved. Do not repeat equivalent scans. Next focus on distinct application-specific behavior or neutral acceptance criteria. Physical P0 OPEN.
