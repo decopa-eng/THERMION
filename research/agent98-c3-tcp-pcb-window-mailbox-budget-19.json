@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/lwip/Kconfig",
+      "blob_sha": "9500ed266b2e1026a59e9dae1f4e6cacd3ab3809"
+    },
+    {
+      "path": "components/lwip/port/include/lwipopts.h",
+      "blob_sha": "85e7b6037c241da57b7beb98d861919bface0df4"
+    }
+  ],
+  "defaults": {
+    "max_active_tcp": 16,
+    "max_listening_tcp": 16,
+    "max_udp_pcbs": 16,
+    "tcp_mss_bytes": 1440,
+    "tcp_snd_buf_bytes": 5760,
+    "tcp_wnd_bytes": 5760,
+    "tcp_recv_mailbox_per_socket": 6,
+    "tcp_accept_mailbox_per_listener": 6,
+    "tcp_ooseq_enabled": true,
+    "tcp_ooseq_max_pbufs": 4,
+    "tcp_ooseq_max_pbufs_psram_preferred": 0,
+    "tcp_ooseq_timeout_rtos": 6,
+    "tcp_high_speed_retransmission": true,
+    "tcp_max_retransmissions": 12,
+    "tcp_syn_max_retransmissions": 12,
+    "tcp_timer_interval_ms": 250,
+    "tcp_msl_ms": 60000,
+    "tcp_fin_wait_timeout_ms": 20000,
+    "tcp_initial_rto_ms": 1500,
+    "tcp_oversize": "MSS",
+    "tcp_window_scaling": false,
+    "tcpip_recv_mailbox": 32,
+    "udp_recv_mailbox_per_socket": 6,
+    "memp_mem_malloc": true
+  },
+  "calculations": {
+    "send_plus_receive_window_per_socket_bytes": 11520,
+    "max_active_tcp_nominal_window_capacity_bytes": 184320,
+    "max_active_tcp_nominal_window_capacity_kib": 180,
+    "tcp_recv_mailbox_slots_16_sockets": 96,
+    "tcp_accept_mailbox_slots_16_listeners": 96,
+    "caveat": "Configured capacity products, not boot-time heap reservations."
+  },
+  "mappings": {
+    "MEMP_NUM_NETCONN": "CONFIG_LWIP_MAX_SOCKETS",
+    "MEMP_NUM_TCP_PCB": "CONFIG_LWIP_MAX_ACTIVE_TCP",
+    "MEMP_NUM_TCP_PCB_LISTEN": "CONFIG_LWIP_MAX_LISTENING_TCP",
+    "MEMP_NUM_UDP_PCB": "CONFIG_LWIP_MAX_UDP_PCBS",
+    "TCP_MSS": "CONFIG_LWIP_TCP_MSS",
+    "TCP_SND_BUF": "CONFIG_LWIP_TCP_SND_BUF_DEFAULT",
+    "TCP_WND": "CONFIG_LWIP_TCP_WND_DEFAULT",
+    "TCPIP_MBOX_SIZE": "CONFIG_LWIP_TCPIP_RECVMBOX_SIZE"
+  },
+  "unresolved": [
+    "Exact MAX_TCP_NUMBER macro definition and relationship to product TCP topology",
+    "Effective PSRAM-preferred Wi-Fi/LwIP allocation config",
+    "Actual THERMION sockets and per-socket buffer overrides",
+    "No runtime PCB/pbuf/mailbox high-water measurement",
+    "No poor-RF/MQTT+OTA hardware test"
+  ]
+}
