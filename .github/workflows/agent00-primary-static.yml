@@ -20,6 +20,8 @@ on:
       - 'tools/verify_agent00_nvs_schema.py'
       - 'tools/verify_agent00_nvs_migration.py'
       - 'tools/verify_agent00_nvs_fault_model.py'
+      - 'tools/verify_agent00_record_ownership.py'
+      - 'research/local-action-record-ownership-evidence.json'
       - 'research/nvs-migration-fault-model-evidence.json'
       - 'research/nvs-cross-version-migration-evidence.json'
       - 'research/nvs-schema-deferred-write-evidence.json'
@@ -85,3 +87,4 @@ jobs:
           python3 tools/verify_agent00_nvs_schema.py "$root"
           python3 tools/verify_agent00_nvs_migration.py "$root"
           python3 tools/verify_agent00_nvs_fault_model.py
+          python3 tools/verify_agent00_record_ownership.py "$root"

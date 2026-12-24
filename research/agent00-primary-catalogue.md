@@ -209,3 +209,5 @@ Each source links to the exact pre-audit snapshot and retains its finding identi
 | [task-delay-timeout.md](https://github.com/decopa-eng/THERMION/blob/3ab3212e1cec9145e3a1a4c45d4ad2d4cefc78be/research/task-delay-timeout.md) | THM-RES-085, THM-RES-086, THM-RES-087, THM-RES-088 |
 
 GNU C++23 · ESP-IDF 6.1.1 · Independent Clean-Room Firmware. Research evidence only.
+
+**Post-snapshot extension (Stage 71):** [THM-UI-013–015 / THM-FAULT-013](local-action-record-ownership.md). The original 68-report/276-ID pinned catalogue counts remain unchanged; this additional research is not counted in that archived snapshot. Consumer and physical P0 gates remain open.

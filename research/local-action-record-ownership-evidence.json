@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "stage": 71,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Primary BIN mixed-width direct-transfer inventory, local operand checks, bytewise mapped address literal screen, cross-reference to previously verified BSS bounds and public ROM symbol map. No target execution.",
+  "record": {
+    "entry": "0x42007ed2",
+    "direct_callers": [
+      "0x4200b7b8"
+    ],
+    "type_max": 10,
+    "excluded_type": 9,
+    "type_max_literal": "0x42007ed2",
+    "type_branch": "0x42007ed4",
+    "excluded_literal": "0x42007ee2",
+    "excluded_branch": "0x42007ee6",
+    "payload_copy": "0x42007f34",
+    "payload_copy_target": "0x400003f0",
+    "payload_copy_bound": "0x42007f26",
+    "payload_capacity": 64,
+    "payload_result_bound": "0x42007f38",
+    "payload_result_max": 63,
+    "payload_result_branch": "0x42007f3c",
+    "null_payload_path": "0x42007f04",
+    "depth_load": "0x42007f12",
+    "full_literal": "0x42007f16",
+    "full_branch": "0x42007f18",
+    "full_comparison": "equal to 8",
+    "sequence_load": "0x42007f50",
+    "sequence_store": "0x42007f5e",
+    "head_candidate_load": "0x42007f68",
+    "index_add": "0x42007f74",
+    "index_mask": "0x42007f76",
+    "index_multiply": "0x42007f78",
+    "depth_increment": "0x42007f7e",
+    "copy": "0x42007f86",
+    "copy_target": "0x40000358",
+    "depth_store": "0x42007f8a",
+    "critical_enter": "0x42007f0e",
+    "critical_enter_target": "0x4038a9aa",
+    "critical_exit": "0x42007f20",
+    "critical_exit_target": "0x4038a9d8",
+    "base": "0x3fc94794",
+    "base_lui": "0x42007f54",
+    "base_addi": "0x42007f58",
+    "record_bytes": 76,
+    "capacity": 8,
+    "span_bytes": 608,
+    "end_exclusive": "0x3fc949f4",
+    "sequence": "0x3fc9dc90",
+    "depth": "0x3fc9dc94",
+    "head_candidate": "0x3fc9dc98",
+    "notification": "0x3fc9dc9c",
+    "adjacent_word": "0x3fc9dca0",
+    "bss_start": "0x3fc938c0",
+    "bss_end_exclusive": "0x3fc9fbd0"
+  },
+  "adjacent": {
+    "entry": "0x42007ec8",
+    "store": "0x42007ecc",
+    "direct_callers": [
+      "0x42007a82"
+    ],
+    "source_store": "0x42007a7e",
+    "source_word": "0x3fc9dc7c",
+    "post_call": "0x42007a84",
+    "post_target": "0x42007898",
+    "semantic_role_resolved": false
+  },
+  "screen": {
+    "literal_targets": [
+      "0x3fc94794",
+      "0x3fc9dc90",
+      "0x3fc9dc94",
+      "0x3fc9dc98",
+      "0x3fc9dc9c"
+    ],
+    "bytewise_hits": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "adjacent_lui_addi_base_materializations": [
+      "0x42007f58"
+    ],
+    "consumer_resolved": false,
+    "scope": "Full mapped-byte literal search and adjacent full-width LUI/ADDI screen for record base; direct transfers only. No alias, nonadjacent materialization, indirect path, live state or complete CFG coverage."
+  },
+  "limits": [
+    "Eight records and 608 B describe selected statically addressed span, not an actual occupancy measurement.",
+    "The equal-to-eight guard assumes a valid depth invariant; no corrupted depth or runtime failure reproduced.",
+    "The selected producer returns without a delivery acknowledgment on bounded rejection paths; no observed event loss.",
+    "Head-candidate semantics are inferred from insertion arithmetic, not a resolved consumer.",
+    "No evidence of physical output safety, P0 closure, implementation or deployment."
+  ]
+}

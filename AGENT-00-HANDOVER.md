@@ -211,3 +211,6 @@ Stage 69 CI follow-up: free standard runner run 51513093976, job 159198949337, v
 
 ## Stage 70 — Ajan 00
 Primary analyst catalogue: 68 reports, 12 domains, 276 canonical editorial identifiers, 12 reconciliation records. Stage 64 partition-screen ID corrected to THM-OTA-013 (Stage 27 retains 011); historical 80 MHz header wording corrected to divider-one interpretation. Prior Stage 69 run accounted once: 174 static groups, 5222 synthetic/abstract cases, 6 arithmetic groups (5402 total), zero physical tests. All existing 5 P0/5 P1/1 P2 gates remain open. No new primary CI run or device execution; next prioritize unresolved application-specific evidence and independent acceptance preparation, not repetitive model expansion. See research/agent00-primary-catalogue.md.
+
+## Stage 71 — Ajan 00
+Selected record producer one direct incoming transfer; type and optional string bounds, equality-to-eight guard, ring-like insertion using head candidate plus depth, 608 B span and control words contained in verified BSS. Adjacent state helper has one direct incoming transfer, no demonstrated consumer/clear. No actual lost events, complete consumer, hardware state or P0 proof. New host checker added; result separate. No implementation/deployment.
