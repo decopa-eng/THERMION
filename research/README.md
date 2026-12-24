@@ -93,3 +93,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 
 - **[AJAN 01 — Birleşik kanonik araştırma](agent01/CONSOLIDATED-RESEARCH.md)**: konu bazında tekilleştirilmiş BIGTREETECH, Bambu Lab, Klipper, Snapmaker ve Prusa araştırması; sabitlenmiş kaynak/kanıt indeksi ve açık doğrulama kapıları. Eski raporlar arşivdir.
 - [Stage 39 — Crypto hardware and initial allocator binding](crypto-allocator-resource.md), [evidence](crypto-allocator-resource-evidence.json): six-image register-base screen, selected AES/SHA hardware paths, legacy RSA register evidence and TLS initial capability binding.
+- [Stage 40 — Shared crypto locks and GDMA allocation](crypto-gdma-lock.md), [evidence](crypto-gdma-lock-evidence.json): shared AES/SHA lock, nested candidate, lazy channel pair, retry and selected cleanup.

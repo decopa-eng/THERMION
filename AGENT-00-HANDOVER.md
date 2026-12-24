@@ -88,3 +88,6 @@ Six primary images: selected TLS setup requests 16717/4429 B, matching normal ze
 
 ## Stage 39 — Ajan 00
 Six-image AES/SHA/RSA/adjacent-region LUI screen; selected 04.x AES DMA and SHA block/DMA calls; 1.0.1 RSA register path; 04.x TLS initial DRAM pointer binding and 2052 internal/8-bit allocation capability. Runtime rebinding, ECC, active cipher, dynamic buffers, measured CPU/heap/power and physical P0 remain OPEN. See research/crypto-allocator-resource.md and JSON. Status-only chat; no implementation or P0 closure.
+
+## Stage 40 — Ajan 00
+04.x AES/SHA share lock object 0x3fc9e0a8 and lazy GDMA channel pair. Selected nested HMAC lock candidate; retry 11 attempts/10 delays, RX-failure TX cleanup. Actual lock latency, full DMA release, ECC, runtime CPU/heap/power and physical P0 remain OPEN. See research/crypto-gdma-lock.md and JSON. Status-only chat; no implementation or P0 closure.
