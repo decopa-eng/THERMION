@@ -1,0 +1,71 @@
+name: USB Flasher - Windows
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools/usb_flasher/**'
+      - '.github/workflows/usb-flasher-windows.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: usb-flasher-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    name: Build and test Windows x64 GUI
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r tools/usb_flasher/requirements.txt
+      - name: Compile sources
+        shell: pwsh
+        run: python -m py_compile tools/usb_flasher/thermion_usb_flasher.py tools/usb_flasher/test_flasher.py
+      - name: Unit tests
+        shell: pwsh
+        run: |
+          Push-Location tools/usb_flasher
+          python -m unittest -v
+          Pop-Location
+      - name: Qt offscreen GUI smoke test
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python tools/usb_flasher/thermion_usb_flasher.py --self-test
+      - name: Build standalone executable
+        shell: pwsh
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --windowed `
+            --name THERMION_USB_Flasher `
+            --collect-all PySide6 `
+            --collect-all esptool `
+            tools/usb_flasher/thermion_usb_flasher.py
+      - name: Package release
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force release | Out-Null
+          Copy-Item dist/THERMION_USB_Flasher.exe release/
+          Copy-Item tools/usb_flasher/README_TR.md release/
+          Get-FileHash dist/THERMION_USB_Flasher.exe -Algorithm SHA256 | Format-List | Out-File release/SHA256.txt
+          Compress-Archive -Path release/* -DestinationPath THERMION_USB_Flasher_Windows_x64.zip -Force
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: THERMION_USB_Flasher_Windows_x64
+          path: THERMION_USB_Flasher_Windows_x64.zip
+          if-no-files-found: error
+          retention-days: 30
