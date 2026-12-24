@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "stage": 69,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "basis": "nvs-cross-version-migration-evidence.json",
+  "sdk": [
+    {
+      "ref": "v5.1.4",
+      "commit": "d7b0a45ddbddbac53afb4fc28168f9f9259dbb79",
+      "api": {
+        "blob": "cf8226bec35ca13b32bdd638ff2af3fc2892ade6",
+        "commit_line": 396,
+        "length_lines": [
+          502,
+          504,
+          505,
+          509
+        ]
+      },
+      "handle": {
+        "blob": "348e197b7cfb945a737df2e60725fbc4d69a5933",
+        "set_line": 52,
+        "commit_line": 92
+      },
+      "storage": {
+        "blob": "4fd501094c96812d182cefefca90bcd780335bb2",
+        "compare_line": 389,
+        "new_write_line": 410,
+        "old_erase_line": 421
+      }
+    },
+    {
+      "ref": "v5.3.3",
+      "commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+      "api": {
+        "blob": "effed329ddc887dab6a339f1178b678d65b4c002",
+        "commit_line": 411,
+        "length_lines": [
+          517,
+          519,
+          520,
+          524
+        ]
+      },
+      "handle": {
+        "blob": "d6423eb2761be30afff0dc772ee2a8a92ec12927",
+        "set_line": 44,
+        "commit_line": 101
+      },
+      "storage": {
+        "blob": "0cf28149ab8be920117e34bf377c2ce5dd1fa21a",
+        "compare_line": 415,
+        "new_write_line": 436,
+        "old_erase_line": 447
+      }
+    }
+  ],
+  "length_model": {
+    "ordered_distinct_version_pairs": 30,
+    "destination_key_cases": 255,
+    "same_size": 196,
+    "short_source": 16,
+    "long_source": 16,
+    "missing_source": 27,
+    "semantic_compatibility_proven": 0
+  },
+  "prefix_model": {
+    "cases": 285,
+    "marker_matches_but_incomplete_destination": 225,
+    "complete_destination": 30,
+    "pre_marker": 30,
+    "scope": "Abstract durable whole-key prefix, all writes successful until cut; marker first, remaining keys in evidence enumeration order, no actual flash timing."
+  },
+  "independent_publication_model": {
+    "cases": 570,
+    "publication_flag_variants": 2,
+    "valid_new_selected": 30,
+    "invalid_published_candidate_rejected": 255,
+    "prior_retained_for_recovery_only": 285,
+    "automatic_actuation_permitted": 0,
+    "scope": "Abstract completeness and publication gate, not an implementation or proof of atomic publication on NVS."
+  },
+  "entry_estimate": {
+    "entry_bytes": 32,
+    "overhead_entries_per_blob": 2,
+    "versions": [
+      "1.0.1",
+      "1.0.2",
+      "1.0.3",
+      "1.0.4",
+      "1.0.5",
+      "04.00.00.02"
+    ],
+    "entries": [
+      33,
+      33,
+      40,
+      47,
+      47,
+      63
+    ],
+    "bytes": [
+      1056,
+      1056,
+      1280,
+      1504,
+      1504,
+      2016
+    ],
+    "source": "v5.3.3 public nvs.h lines 315–320; single chunk per blob assumption",
+    "measured": false
+  },
+  "limits": [
+    "SDK pinned clean upstream is not exact dirty vendor SDK proof.",
+    "Synthetic metadata and generation labels only; no sensitive values, NVS images or firmware execution.",
+    "No power-loss atomicity, real corruption handling, flash wear or safe production migration proven.",
+    "No production schema or implementation selected, physical P0 remains open."
+  ]
+}

@@ -203,3 +203,6 @@ Stage 67 CI follow-up: free standard runner run 51511740680, job 159194534712, v
 Five legacy selected schemas expanded (40 record groups, 120 call-site anchors); 04.x Stage 67 schema cross-linked. Six distinct expected sign markers, mode 16/20/36 B and Bambu MQTT 169/177/169 B requested lengths. Selected payload sums 429/429/565/711/719/1021 B. No migration/ABI compatibility, durable state, actual flash use or P0 proof. CI verifier added; result separate. No implementation or deployment.
 
 Stage 68 CI follow-up: free standard runner run 51512410635, job 159196722220, verified commit 5a56acbc8395a0ba92625c0e1337ad5e971db28a, completed success. 46 new counted groups and all prior regressions PASS (4286 counted checks/cases/groups). Next: examine selected record update consistency and migration failure model using synthetic non-secret data; then consolidate nonduplicative primary evidence. Actual migration, power-loss durability and physical P0 OPEN.
+
+## Stage 69 — Ajan 00
+Pinned upstream NVS 5.1.4/5.3.3 per-key contract comparison, 255 directional length cases, 285 abstract interruption prefixes (225 marker-match/incomplete), 570 abstract publication gate scenarios, six nominal entry arithmetic groups. No actual NVS migration, physical power cuts, production design adoption or P0 closure. Host model added; CI result separate.
