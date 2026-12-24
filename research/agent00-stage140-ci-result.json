@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "stage": 140,
+  "agent": "00",
+  "status": "PASS_STATIC_ONLY",
+  "workflow": ".github/workflows/agent00-stage140-nvs-worker-puback.yml",
+  "verifier": "tools/verify_agent00_nvs_worker_puback.py",
+  "github_actions": {
+    "run_id": 51636566577,
+    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51636566577",
+    "commit": "986c94b43889c09a1163728a55b02e215606dec3",
+    "conclusion": "success",
+    "runner": "ubuntu-24.04",
+    "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241"
+  },
+  "findings": [
+    "The unique direct setter caller derives its Boolean from the generic launcher result being exactly 1",
+    "The launched callback is 0x4200a64a and the worker name is nvs",
+    "The NVS worker writes nine direct key/value BLOB call paths and one helper-mediated panda_breath BLOB",
+    "Exact key/value/length tuples are checked; ce_auth is not asserted as a worker write key",
+    "The worker itself does not directly read/write previous_result_puback"
+  ],
+  "limits": [
+    "The generic worker launcher is not mapped to a public xTaskCreate API name.",
+    "No live broker PUBACK, server semantic ACK, device scheduling or flash durability witness."
+  ]
+}
