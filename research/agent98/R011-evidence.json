@@ -1,0 +1,892 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "baseline": "1b4205e77b09b4c75a34c657def978b8e5ae8216",
+  "run": {
+    "id": 51501534422,
+    "job": 159161039794,
+    "head": "cff5b61ae664b4e988c073fe6e11022bf040b948",
+    "workflowBlob": "ef5b422d2347266604f949267452e7fbf0a1bf08",
+    "runner": "standard ubuntu-24.04 public hosted",
+    "conclusion": "success",
+    "archiveSHA256": "ace5aae6afe98f754947be043d40173e2e22ace57754b11a394b7238eefa01cf",
+    "archiveDigest": "PASS",
+    "compiler": "riscv32-esp-elf-g++ (crosstool-NG esp-15.2.0_20251204) 15.2.0",
+    "linker": "GNU ld 2.45",
+    "cplusplus": 202302,
+    "objectHeaderChecks": 10
+  },
+  "sourceIdentities": [
+    {
+      "file": "R007-rv32-probe.cpp",
+      "gitBlob": "c5ea74c8b259f88a8eae09f9754160d65048a76e",
+      "sha256": "09c0cb41a690524a2d8c3ea6424ec246a7d1dff62595dd1ed4806811c83e098d"
+    },
+    {
+      "file": "R008-roots.cpp",
+      "gitBlob": "8f2d2e314fd8a0d5bc8e2faadc7469304aba8d60",
+      "sha256": "da227382917e7b1597ec91e768ce0c97af6f82d5980ecda3878b275bce1a57e1"
+    },
+    {
+      "file": "R008-providers.cpp",
+      "gitBlob": "f242f4de04b0a5af89b9a9f39f8cdd0ebe0f4e8e",
+      "sha256": "3e57a4b17dcc8b54fc76ce54be5cc8f9377f484452768610c5523e9a5c94d23c"
+    },
+    {
+      "file": "R008-scan.py",
+      "gitBlob": "9813a962a31caab244b435d15b56feb93f7202dc",
+      "sha256": "68b5fb86f5d7930e9cc011a1d6bae8c4508afd977fbd6b67755e2a24894e8923"
+    },
+    {
+      "file": "R009-branches.S",
+      "gitBlob": "beeed3926f91ba99f43eaca99f982c861468d4d3",
+      "sha256": "e8a15d714000f5d4ba08ad181d4e58d9bf46a68f6f05af8b676ef64cd39e8d38"
+    },
+    {
+      "file": "R009-scan.py",
+      "gitBlob": "80d098797dbb59c9f5790ef7c6f4edad5e93b660",
+      "sha256": "1a76ad122e2b04bf8be345448387e08d8e0553702e35f5e5ca9c766f2b0149f6"
+    }
+  ],
+  "objects": [
+    {
+      "name": "branches-norelax.o",
+      "sha256": "50cdbefa06bb75eceee121609b0e696dff111a7f6eb457e9d5edcf594d2907fa",
+      "text": 64,
+      "data": 0,
+      "bss": 0
+    },
+    {
+      "name": "branches-relax.o",
+      "sha256": "d055bb901a837fea6ac07125045314b56de81df5f6d122370dd5910d92331353",
+      "text": 64,
+      "data": 0,
+      "bss": 0
+    },
+    {
+      "name": "combined-norelax.o",
+      "sha256": "b93da81fbff44675a36b284273c4c5f0f1b3fc1436f74adb46dbaf55f0ca4462",
+      "text": 148,
+      "data": 0,
+      "bss": 0
+    },
+    {
+      "name": "combined-relax.o",
+      "sha256": "f293b5b3831d0196b3134a7c14612cd390aaf3bf1694b6307a244e02dc0b0ec7",
+      "text": 148,
+      "data": 0,
+      "bss": 0
+    },
+    {
+      "name": "providers-norelax.o",
+      "sha256": "6063d7dccea44b2bf7b7f48f616eb349b3c580d73694c3d654c047deaf81586a",
+      "text": 30,
+      "data": 0,
+      "bss": 0
+    },
+    {
+      "name": "providers-relax.o",
+      "sha256": "6063d7dccea44b2bf7b7f48f616eb349b3c580d73694c3d654c047deaf81586a",
+      "text": 30,
+      "data": 0,
+      "bss": 0
+    },
+    {
+      "name": "r007-default.o",
+      "sha256": "ec02f6df41de58b205e5060f55f48136538ab3d293b3daa9a055c8fe0d15c554",
+      "text": 220,
+      "data": 4,
+      "bss": 16
+    },
+    {
+      "name": "r007-no_guard.o",
+      "sha256": "5de8374bf4c05165e87be9f99625e56c0fb33d8e0e297e55c03e457a7945f426",
+      "text": 206,
+      "data": 4,
+      "bss": 16
+    },
+    {
+      "name": "roots-norelax.o",
+      "sha256": "56c0de6047b7a74b7ce4dd453d0de76923508e02f9bdf2e0decb5765a49897a5",
+      "text": 118,
+      "data": 0,
+      "bss": 0
+    },
+    {
+      "name": "roots-relax.o",
+      "sha256": "a7e919684cf4e903fd17988ab792196c68573901bb44c91d467d8ebd1dc74839",
+      "text": 118,
+      "data": 0,
+      "bss": 0
+    }
+  ],
+  "r007": [
+    {
+      "profile": "default",
+      "functions": {
+        "direct": 6,
+        "wide_div": 18,
+        "dynamic_local": 68,
+        "constant_local": 4,
+        "atomic32": 12,
+        "atomic64": 14,
+        "indirect": 6,
+        "instance": 10,
+        "lookup": 18,
+        "tls": 14
+      },
+      "codeBytes": 170,
+      "guardBytes": 8,
+      "relocations": 39,
+      "undefined": [
+        "__udivdi3",
+        "__cxa_guard_acquire",
+        "seed",
+        "__cxa_guard_release",
+        "__atomic_fetch_add_4",
+        "__atomic_fetch_add_8"
+      ]
+    },
+    {
+      "profile": "no_guard",
+      "functions": {
+        "direct": 6,
+        "wide_div": 18,
+        "dynamic_local": 54,
+        "constant_local": 4,
+        "atomic32": 12,
+        "atomic64": 14,
+        "indirect": 6,
+        "instance": 10,
+        "lookup": 18,
+        "tls": 14
+      },
+      "codeBytes": 156,
+      "guardBytes": 8,
+      "relocations": 35,
+      "undefined": [
+        "__udivdi3",
+        "seed",
+        "__atomic_fetch_add_4",
+        "__atomic_fetch_add_8"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "profile": "default",
+      "clangCode": 190,
+      "gccCode": 170,
+      "clangGuard": 8,
+      "gccGuard": 8,
+      "undefinedSetEqual": true,
+      "functionSizes": [
+        {
+          "name": "direct",
+          "clang": 6,
+          "gcc": 6
+        },
+        {
+          "name": "wide_div",
+          "clang": 18,
+          "gcc": 18
+        },
+        {
+          "name": "dynamic_local",
+          "clang": 68,
+          "gcc": 68
+        },
+        {
+          "name": "constant_local",
+          "clang": 4,
+          "gcc": 4
+        },
+        {
+          "name": "atomic32",
+          "clang": 22,
+          "gcc": 12
+        },
+        {
+          "name": "atomic64",
+          "clang": 24,
+          "gcc": 14
+        },
+        {
+          "name": "indirect",
+          "clang": 6,
+          "gcc": 6
+        },
+        {
+          "name": "instance",
+          "clang": 10,
+          "gcc": 10
+        },
+        {
+          "name": "lookup",
+          "clang": 18,
+          "gcc": 18
+        },
+        {
+          "name": "tls",
+          "clang": 14,
+          "gcc": 14
+        }
+      ]
+    },
+    {
+      "profile": "no_guard",
+      "clangCode": 178,
+      "gccCode": 156,
+      "clangGuard": 1,
+      "gccGuard": 8,
+      "undefinedSetEqual": true,
+      "functionSizes": [
+        {
+          "name": "direct",
+          "clang": 6,
+          "gcc": 6
+        },
+        {
+          "name": "wide_div",
+          "clang": 18,
+          "gcc": 18
+        },
+        {
+          "name": "dynamic_local",
+          "clang": 56,
+          "gcc": 54
+        },
+        {
+          "name": "constant_local",
+          "clang": 4,
+          "gcc": 4
+        },
+        {
+          "name": "atomic32",
+          "clang": 22,
+          "gcc": 12
+        },
+        {
+          "name": "atomic64",
+          "clang": 24,
+          "gcc": 14
+        },
+        {
+          "name": "indirect",
+          "clang": 6,
+          "gcc": 6
+        },
+        {
+          "name": "instance",
+          "clang": 10,
+          "gcc": 10
+        },
+        {
+          "name": "lookup",
+          "clang": 18,
+          "gcc": 18
+        },
+        {
+          "name": "tls",
+          "clang": 14,
+          "gcc": 14
+        }
+      ]
+    }
+  ],
+  "r008": [
+    {
+      "sha256": "f293b5b3831d0196b3134a7c14612cd390aaf3bf1694b6307a244e02dc0b0ec7",
+      "bytes": 2720,
+      "raw_relocations": 15,
+      "relax_records": 7,
+      "edges": {
+        ".research.internal.ptr": [
+          ".research.external.code"
+        ],
+        ".research.root.clean": [
+          ".research.internal.code"
+        ],
+        ".research.root.data": [
+          ".research.external.data"
+        ],
+        ".research.root.direct": [
+          ".research.external.code"
+        ],
+        ".research.root.indirect": [
+          ".research.internal.ptr"
+        ],
+        ".research.root.unknown": [
+          "UNRESOLVED:unresolved"
+        ]
+      },
+      "roots": {
+        ".research.root.clean": {
+          "reachable": [
+            ".research.internal.code"
+          ],
+          "external": [],
+          "unresolved": [],
+          "manual_indirect": false,
+          "result": "NO_EXTERNAL_EDGE_OBSERVED"
+        },
+        ".research.root.data": {
+          "reachable": [
+            ".research.external.data"
+          ],
+          "external": [
+            ".research.external.data"
+          ],
+          "unresolved": [],
+          "manual_indirect": false,
+          "result": "EXTERNAL_WITNESS"
+        },
+        ".research.root.direct": {
+          "reachable": [
+            ".research.external.code"
+          ],
+          "external": [
+            ".research.external.code"
+          ],
+          "unresolved": [],
+          "manual_indirect": false,
+          "result": "EXTERNAL_WITNESS"
+        },
+        ".research.root.indirect": {
+          "reachable": [
+            ".research.external.code",
+            ".research.internal.ptr"
+          ],
+          "external": [
+            ".research.external.code"
+          ],
+          "unresolved": [],
+          "manual_indirect": true,
+          "result": "EXTERNAL_WITNESS"
+        },
+        ".research.root.param": {
+          "reachable": [],
+          "external": [],
+          "unresolved": [],
+          "manual_indirect": true,
+          "result": "UNKNOWN"
+        },
+        ".research.root.unknown": {
+          "reachable": [
+            "UNRESOLVED:unresolved"
+          ],
+          "external": [],
+          "unresolved": [
+            "UNRESOLVED:unresolved"
+          ],
+          "manual_indirect": false,
+          "result": "UNKNOWN"
+        }
+      }
+    },
+    {
+      "sha256": "b93da81fbff44675a36b284273c4c5f0f1b3fc1436f74adb46dbaf55f0ca4462",
+      "bytes": 2636,
+      "raw_relocations": 8,
+      "relax_records": 0,
+      "edges": {
+        ".research.internal.ptr": [
+          ".research.external.code"
+        ],
+        ".research.root.clean": [
+          ".research.internal.code"
+        ],
+        ".research.root.data": [
+          ".research.external.data"
+        ],
+        ".research.root.direct": [
+          ".research.external.code"
+        ],
+        ".research.root.indirect": [
+          ".research.internal.ptr"
+        ],
+        ".research.root.unknown": [
+          "UNRESOLVED:unresolved"
+        ]
+      },
+      "roots": {
+        ".research.root.clean": {
+          "reachable": [
+            ".research.internal.code"
+          ],
+          "external": [],
+          "unresolved": [],
+          "manual_indirect": false,
+          "result": "NO_EXTERNAL_EDGE_OBSERVED"
+        },
+        ".research.root.data": {
+          "reachable": [
+            ".research.external.data"
+          ],
+          "external": [
+            ".research.external.data"
+          ],
+          "unresolved": [],
+          "manual_indirect": false,
+          "result": "EXTERNAL_WITNESS"
+        },
+        ".research.root.direct": {
+          "reachable": [
+            ".research.external.code"
+          ],
+          "external": [
+            ".research.external.code"
+          ],
+          "unresolved": [],
+          "manual_indirect": false,
+          "result": "EXTERNAL_WITNESS"
+        },
+        ".research.root.indirect": {
+          "reachable": [
+            ".research.external.code",
+            ".research.internal.ptr"
+          ],
+          "external": [
+            ".research.external.code"
+          ],
+          "unresolved": [],
+          "manual_indirect": true,
+          "result": "EXTERNAL_WITNESS"
+        },
+        ".research.root.param": {
+          "reachable": [],
+          "external": [],
+          "unresolved": [],
+          "manual_indirect": true,
+          "result": "UNKNOWN"
+        },
+        ".research.root.unknown": {
+          "reachable": [
+            "UNRESOLVED:unresolved"
+          ],
+          "external": [],
+          "unresolved": [
+            "UNRESOLVED:unresolved"
+          ],
+          "manual_indirect": false,
+          "result": "UNKNOWN"
+        }
+      }
+    }
+  ],
+  "r009": {
+    "profiles": [
+      {
+        "bytes": 2832,
+        "sha256": "d055bb901a837fea6ac07125045314b56de81df5f6d122370dd5910d92331353",
+        "relocations": 5,
+        "relax_records": 2,
+        "results": {
+          "reg_call": {
+            "section_bytes": 4,
+            "events": [
+              {
+                "offset": 0,
+                "width": 4,
+                "encoding": "000500e7",
+                "label": "INDIRECT_UNKNOWN",
+                "target": null
+              }
+            ],
+            "label": "INDIRECT_UNKNOWN"
+          },
+          "reg_tail": {
+            "section_bytes": 4,
+            "events": [
+              {
+                "offset": 0,
+                "width": 4,
+                "encoding": "00050067",
+                "label": "INDIRECT_UNKNOWN",
+                "target": null
+              }
+            ],
+            "label": "INDIRECT_UNKNOWN"
+          },
+          "ordinary_return": {
+            "section_bytes": 4,
+            "events": [
+              {
+                "offset": 0,
+                "width": 4,
+                "encoding": "00008067",
+                "label": "RETURN_PATTERN",
+                "target": null
+              }
+            ],
+            "label": "RETURN_PATTERN"
+          },
+          "offset_return": {
+            "section_bytes": 4,
+            "events": [
+              {
+                "offset": 0,
+                "width": 4,
+                "encoding": "00408067",
+                "label": "INDIRECT_UNKNOWN",
+                "target": null
+              }
+            ],
+            "label": "INDIRECT_UNKNOWN"
+          },
+          "direct_call": {
+            "section_bytes": 8,
+            "events": [
+              {
+                "offset": 4,
+                "width": 4,
+                "encoding": "000080e7",
+                "label": "SYMBOLIC_PAIR_UNRESOLVED",
+                "target": {
+                  "symbol": "external_provider",
+                  "undefined": true,
+                  "type": 19,
+                  "addend": 0
+                }
+              }
+            ],
+            "label": "SYMBOLIC_PAIR_UNRESOLVED"
+          },
+          "direct_tail": {
+            "section_bytes": 8,
+            "events": [
+              {
+                "offset": 4,
+                "width": 4,
+                "encoding": "00030067",
+                "label": "SYMBOLIC_PAIR_UNRESOLVED",
+                "target": {
+                  "symbol": "external_provider",
+                  "undefined": true,
+                  "type": 19,
+                  "addend": 0
+                }
+              }
+            ],
+            "label": "SYMBOLIC_PAIR_UNRESOLVED"
+          },
+          "unbound_pair": {
+            "section_bytes": 8,
+            "events": [
+              {
+                "offset": 4,
+                "width": 4,
+                "encoding": "000080e7",
+                "label": "INDIRECT_UNKNOWN",
+                "target": null
+              }
+            ],
+            "label": "INDIRECT_UNKNOWN"
+          },
+          "local_jump": {
+            "section_bytes": 8,
+            "events": [
+              {
+                "offset": 0,
+                "width": 4,
+                "encoding": "0040006f",
+                "label": "DIRECT_JUMP_PATTERN",
+                "target": null
+              }
+            ],
+            "label": "DIRECT_JUMP_PATTERN"
+          },
+          "ordinary_alu": {
+            "section_bytes": 4,
+            "events": [],
+            "label": "NO_TRANSFER_OBSERVED"
+          },
+          "compressed_call": {
+            "section_bytes": 2,
+            "events": [
+              {
+                "offset": 0,
+                "width": 2,
+                "encoding": "9502",
+                "label": "INDIRECT_UNKNOWN",
+                "target": null
+              }
+            ],
+            "label": "INDIRECT_UNKNOWN"
+          },
+          "compressed_tail": {
+            "section_bytes": 2,
+            "events": [
+              {
+                "offset": 0,
+                "width": 2,
+                "encoding": "8502",
+                "label": "INDIRECT_UNKNOWN",
+                "target": null
+              }
+            ],
+            "label": "INDIRECT_UNKNOWN"
+          },
+          "compressed_return": {
+            "section_bytes": 2,
+            "events": [
+              {
+                "offset": 0,
+                "width": 2,
+                "encoding": "8082",
+                "label": "RETURN_PATTERN",
+                "target": null
+              }
+            ],
+            "label": "RETURN_PATTERN"
+          },
+          "compressed_break": {
+            "section_bytes": 2,
+            "events": [],
+            "label": "NO_TRANSFER_OBSERVED"
+          },
+          "compressed_move": {
+            "section_bytes": 2,
+            "events": [],
+            "label": "NO_TRANSFER_OBSERVED"
+          },
+          "compressed_add": {
+            "section_bytes": 2,
+            "events": [],
+            "label": "NO_TRANSFER_OBSERVED"
+          }
+        }
+      },
+      {
+        "bytes": 2728,
+        "sha256": "50cdbefa06bb75eceee121609b0e696dff111a7f6eb457e9d5edcf594d2907fa",
+        "relocations": 2,
+        "relax_records": 0,
+        "results": {
+          "reg_call": {
+            "section_bytes": 4,
+            "events": [
+              {
+                "offset": 0,
+                "width": 4,
+                "encoding": "000500e7",
+                "label": "INDIRECT_UNKNOWN",
+                "target": null
+              }
+            ],
+            "label": "INDIRECT_UNKNOWN"
+          },
+          "reg_tail": {
+            "section_bytes": 4,
+            "events": [
+              {
+                "offset": 0,
+                "width": 4,
+                "encoding": "00050067",
+                "label": "INDIRECT_UNKNOWN",
+                "target": null
+              }
+            ],
+            "label": "INDIRECT_UNKNOWN"
+          },
+          "ordinary_return": {
+            "section_bytes": 4,
+            "events": [
+              {
+                "offset": 0,
+                "width": 4,
+                "encoding": "00008067",
+                "label": "RETURN_PATTERN",
+                "target": null
+              }
+            ],
+            "label": "RETURN_PATTERN"
+          },
+          "offset_return": {
+            "section_bytes": 4,
+            "events": [
+              {
+                "offset": 0,
+                "width": 4,
+                "encoding": "00408067",
+                "label": "INDIRECT_UNKNOWN",
+                "target": null
+              }
+            ],
+            "label": "INDIRECT_UNKNOWN"
+          },
+          "direct_call": {
+            "section_bytes": 8,
+            "events": [
+              {
+                "offset": 4,
+                "width": 4,
+                "encoding": "000080e7",
+                "label": "SYMBOLIC_PAIR_UNRESOLVED",
+                "target": {
+                  "symbol": "external_provider",
+                  "undefined": true,
+                  "type": 19,
+                  "addend": 0
+                }
+              }
+            ],
+            "label": "SYMBOLIC_PAIR_UNRESOLVED"
+          },
+          "direct_tail": {
+            "section_bytes": 8,
+            "events": [
+              {
+                "offset": 4,
+                "width": 4,
+                "encoding": "00030067",
+                "label": "SYMBOLIC_PAIR_UNRESOLVED",
+                "target": {
+                  "symbol": "external_provider",
+                  "undefined": true,
+                  "type": 19,
+                  "addend": 0
+                }
+              }
+            ],
+            "label": "SYMBOLIC_PAIR_UNRESOLVED"
+          },
+          "unbound_pair": {
+            "section_bytes": 8,
+            "events": [
+              {
+                "offset": 4,
+                "width": 4,
+                "encoding": "000080e7",
+                "label": "INDIRECT_UNKNOWN",
+                "target": null
+              }
+            ],
+            "label": "INDIRECT_UNKNOWN"
+          },
+          "local_jump": {
+            "section_bytes": 8,
+            "events": [
+              {
+                "offset": 0,
+                "width": 4,
+                "encoding": "0040006f",
+                "label": "DIRECT_JUMP_PATTERN",
+                "target": null
+              }
+            ],
+            "label": "DIRECT_JUMP_PATTERN"
+          },
+          "ordinary_alu": {
+            "section_bytes": 4,
+            "events": [],
+            "label": "NO_TRANSFER_OBSERVED"
+          },
+          "compressed_call": {
+            "section_bytes": 2,
+            "events": [
+              {
+                "offset": 0,
+                "width": 2,
+                "encoding": "9502",
+                "label": "INDIRECT_UNKNOWN",
+                "target": null
+              }
+            ],
+            "label": "INDIRECT_UNKNOWN"
+          },
+          "compressed_tail": {
+            "section_bytes": 2,
+            "events": [
+              {
+                "offset": 0,
+                "width": 2,
+                "encoding": "8502",
+                "label": "INDIRECT_UNKNOWN",
+                "target": null
+              }
+            ],
+            "label": "INDIRECT_UNKNOWN"
+          },
+          "compressed_return": {
+            "section_bytes": 2,
+            "events": [
+              {
+                "offset": 0,
+                "width": 2,
+                "encoding": "8082",
+                "label": "RETURN_PATTERN",
+                "target": null
+              }
+            ],
+            "label": "RETURN_PATTERN"
+          },
+          "compressed_break": {
+            "section_bytes": 2,
+            "events": [],
+            "label": "NO_TRANSFER_OBSERVED"
+          },
+          "compressed_move": {
+            "section_bytes": 2,
+            "events": [],
+            "label": "NO_TRANSFER_OBSERVED"
+          },
+          "compressed_add": {
+            "section_bytes": 2,
+            "events": [],
+            "label": "NO_TRANSFER_OBSERVED"
+          }
+        }
+      }
+    ],
+    "distinct_fixtures": 15,
+    "classifications": 30,
+    "decode_rejections": [
+      {
+        "hex": "02",
+        "error": "truncated parcel"
+      },
+      {
+        "hex": "6700",
+        "error": "truncated instruction"
+      },
+      {
+        "hex": "1f00",
+        "error": "unsupported instruction length"
+      }
+    ]
+  },
+  "crossToolchain": {
+    "graphMatches": true,
+    "labelMatches": true,
+    "encodingDifferences": [
+      {
+        "profile": "relax",
+        "fixture": "local_jump",
+        "gcc": "0040006f",
+        "clang": "0000006f"
+      }
+    ]
+  },
+  "priorReceipts": [
+    {
+      "file": "R007-evidence.json",
+      "blob": "15387385e9e2e086575d47d03c4aee46d116e7b9"
+    },
+    {
+      "file": "R008-evidence.json",
+      "blob": "c9d84347e998de0f3624aece0e101d57dc657626"
+    },
+    {
+      "file": "R009-evidence.json",
+      "blob": "2e67f984fcd5e033b898aec91fec1281eaaebd3e"
+    }
+  ],
+  "limitations": [
+    "Official compiler only; no ESP-IDF application/component or Picolibc final link in this run",
+    "ET_REL objects only, no target runtime or physical memory placement",
+    "Prior Clang receipts reused as historical observations; no new Clang execution",
+    "No independent OEM decompilation, no product resource or safety claim",
+    "Source blob checks and log extraction performed; binary artifacts not independently downloaded or hashed in this turn"
+  ]
+}
