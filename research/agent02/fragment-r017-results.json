@@ -1,0 +1,676 @@
+{
+  "result": "PASS",
+  "baseline_cases": 28,
+  "baseline_pass": 28,
+  "mutations": 7,
+  "mutations_detected": 7,
+  "fixture_executions": 224,
+  "ordered_partitions": 255,
+  "partition_fragment_checks": 1024,
+  "fixtures": [
+    {
+      "name": "single",
+      "expected": [
+        {
+          "status": "complete",
+          "topic": "t",
+          "bytes": [
+            0,
+            255,
+            7
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "status": "complete",
+          "topic": "t",
+          "bytes": [
+            0,
+            255,
+            7
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "two_parts",
+      "expected": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "complete",
+          "topic": "t",
+          "bytes": [
+            0,
+            255,
+            3,
+            4
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "complete",
+          "topic": "t",
+          "bytes": [
+            0,
+            255,
+            3,
+            4
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "topic_only_first",
+      "expected": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "partial"
+        },
+        {
+          "status": "complete",
+          "topic": "t",
+          "bytes": [
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "partial"
+        },
+        {
+          "status": "complete",
+          "topic": "t",
+          "bytes": [
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "empty_payload",
+      "expected": [
+        {
+          "status": "complete",
+          "topic": "t",
+          "bytes": []
+        }
+      ],
+      "actual": [
+        {
+          "status": "complete",
+          "topic": "t",
+          "bytes": []
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "exact_capacity",
+      "expected": [
+        {
+          "status": "complete",
+          "topic": "t",
+          "bytes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "status": "complete",
+          "topic": "t",
+          "bytes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "oversize",
+      "expected": [
+        {
+          "status": "reject"
+        }
+      ],
+      "actual": [
+        {
+          "status": "reject"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "negative_length",
+      "expected": [
+        {
+          "status": "reject"
+        }
+      ],
+      "actual": [
+        {
+          "status": "reject"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "negative_offset",
+      "expected": [
+        {
+          "status": "reject"
+        }
+      ],
+      "actual": [
+        {
+          "status": "reject"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "fractional_offset",
+      "expected": [
+        {
+          "status": "reject"
+        }
+      ],
+      "actual": [
+        {
+          "status": "reject"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "unsafe_total",
+      "expected": [
+        {
+          "status": "reject"
+        }
+      ],
+      "actual": [
+        {
+          "status": "reject"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "offset_outside",
+      "expected": [
+        {
+          "status": "reject"
+        }
+      ],
+      "actual": [
+        {
+          "status": "reject"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "fragment_overrun",
+      "expected": [
+        {
+          "status": "reject"
+        }
+      ],
+      "actual": [
+        {
+          "status": "reject"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "bad_byte",
+      "expected": [
+        {
+          "status": "reject"
+        }
+      ],
+      "actual": [
+        {
+          "status": "reject"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "missing_first_topic",
+      "expected": [
+        {
+          "status": "reject"
+        }
+      ],
+      "actual": [
+        {
+          "status": "reject"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "oversize_topic",
+      "expected": [
+        {
+          "status": "reject"
+        }
+      ],
+      "actual": [
+        {
+          "status": "reject"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "continuation_without_begin",
+      "expected": [
+        {
+          "status": "reject"
+        }
+      ],
+      "actual": [
+        {
+          "status": "reject"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "zero_progress",
+      "expected": [
+        {
+          "status": "reject"
+        }
+      ],
+      "actual": [
+        {
+          "status": "reject"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "gap",
+      "expected": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "reject"
+        }
+      ],
+      "actual": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "reject"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "overlap",
+      "expected": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "reject"
+        }
+      ],
+      "actual": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "reject"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "duplicate_prefix",
+      "expected": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "reject"
+        }
+      ],
+      "actual": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "reject"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "changed_total",
+      "expected": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "reject"
+        }
+      ],
+      "actual": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "reject"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "changed_topic",
+      "expected": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "reject"
+        }
+      ],
+      "actual": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "reject"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "different_key",
+      "expected": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "reject"
+        }
+      ],
+      "actual": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "reject"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "reset_discards",
+      "expected": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "reset"
+        },
+        {
+          "status": "reject"
+        }
+      ],
+      "actual": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "reset"
+        },
+        {
+          "status": "reject"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "stale_does_not_poison",
+      "expected": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "reset"
+        },
+        {
+          "status": "partial"
+        },
+        {
+          "status": "stale"
+        },
+        {
+          "status": "complete",
+          "topic": "t",
+          "bytes": [
+            9,
+            8,
+            7
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "reset"
+        },
+        {
+          "status": "partial"
+        },
+        {
+          "status": "stale"
+        },
+        {
+          "status": "complete",
+          "topic": "t",
+          "bytes": [
+            9,
+            8,
+            7
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "new_message_after_completion",
+      "expected": [
+        {
+          "status": "complete",
+          "topic": "t",
+          "bytes": [
+            1
+          ]
+        },
+        {
+          "status": "complete",
+          "topic": "t",
+          "bytes": [
+            2
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "status": "complete",
+          "topic": "t",
+          "bytes": [
+            1
+          ]
+        },
+        {
+          "status": "complete",
+          "topic": "t",
+          "bytes": [
+            2
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "abort_then_fresh",
+      "expected": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "reject"
+        },
+        {
+          "status": "complete",
+          "topic": "t",
+          "bytes": [
+            4,
+            5
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "status": "partial"
+        },
+        {
+          "status": "reject"
+        },
+        {
+          "status": "complete",
+          "topic": "t",
+          "bytes": [
+            4,
+            5
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "no_partial_publication",
+      "expected": [
+        {
+          "status": "partial"
+        }
+      ],
+      "actual": [
+        {
+          "status": "partial"
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "mutation_results": [
+    {
+      "name": "ignore_epoch",
+      "detected_by": [
+        "stale_does_not_poison"
+      ]
+    },
+    {
+      "name": "ignore_capacity",
+      "detected_by": [
+        "oversize"
+      ]
+    },
+    {
+      "name": "ignore_total",
+      "detected_by": [
+        "changed_total"
+      ]
+    },
+    {
+      "name": "ignore_offset",
+      "detected_by": [
+        "gap",
+        "overlap",
+        "duplicate_prefix",
+        "abort_then_fresh"
+      ]
+    },
+    {
+      "name": "ignore_topic",
+      "detected_by": [
+        "changed_topic"
+      ]
+    },
+    {
+      "name": "early_complete",
+      "detected_by": [
+        "two_parts",
+        "topic_only_first",
+        "gap",
+        "overlap",
+        "duplicate_prefix",
+        "changed_total",
+        "changed_topic",
+        "different_key",
+        "reset_discards",
+        "stale_does_not_poison",
+        "abort_then_fresh",
+        "no_partial_publication"
+      ]
+    },
+    {
+      "name": "retain_reset",
+      "detected_by": [
+        "reset_discards",
+        "stale_does_not_poison"
+      ]
+    }
+  ],
+  "scope": "original fixed-size byte-buffer experiment, synthetic local epoch/key and arbitrary capacity, not MQTT wire parser, authentication, concurrent SDK execution, exactly-once delivery or firmware",
+  "model_commit": "ea4bc0df5fbe1c91557467bd230e8645f81d5624",
+  "execution": "V8 isolate; same function serialized"
+}
