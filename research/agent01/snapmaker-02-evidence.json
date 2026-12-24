@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "Public source cross-check of SACP receive lifecycle and controller-side read-only telemetry layouts; no device connection, vendor code import, actual frame or physical validation. Prusa explicitly deferred.",
+  "sources": [
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "src/communication/Communication.ts",
+      "blob": "9dddcca4320be75d36a1b54235b1e8b43cffd4bb",
+      "lines": "59-217",
+      "observation": "Receive path checks header CRC8, reconstructs length-framed data, verifies trailing checksum before decoding. A bounded application-specific size and frame lifetime are not established by these local checks. Request identifiers combine business ID and sequence; unmatched ACK delivered to notification path. Ordinary requests lack the conditional retry timer visible for isRTO. end() clears framing state, not visibly all pending requests. Sequence generator uses modulo 65535, not 65536. No actual failure reproduced."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "src/communication/Dispatcher.ts",
+      "blob": "d5cf18d8e4d12dabddeb09667e6d1030973982ec",
+      "lines": "65-124,180-211",
+      "observation": "Listener dispatch by business ID; explicit sequence zero falls back to generator. Subscription lifecycle must not be confused with solicited response correlation. Independent adapter requires session and peer identity, explicit notification type and bounded deadlines."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "src/communication/Response.ts",
+      "blob": "385f8585f68f2a48813866b530af6469c463752c",
+      "lines": "5-24",
+      "observation": "Result byte precedes response data. Do not publish values from unsuccessful or absent result."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker-SACP",
+      "ref": "1e66470d81555416dca4f854d9d9277b0e905386",
+      "path": "src/models/GetHotBed.ts",
+      "blob": "cc7622bcd400cd236eee04d362fdfac3f68acc42",
+      "lines": "20-35",
+      "observation": "Signed target read in this variant; count and per-zone fields require shape checking."
+    },
+    {
+      "repo": "Snapmaker/SnapmakerController-IDEX",
+      "ref": "14f1d3d529a663cd2fc968ba15ad47b6e22c47e4",
+      "path": "snapmaker/J1/common_type.h",
+      "blob": "bf6489907f5d58315fabc2ee0bf89ef62944d1a3",
+      "lines": "28-30",
+      "observation": "Controller scaled integer uses factor 1000. C int size inferred from target ABI, not independently compiled."
+    },
+    {
+      "repo": "Snapmaker/SnapmakerController-IDEX",
+      "ref": "14f1d3d529a663cd2fc968ba15ad47b6e22c47e4",
+      "path": "snapmaker/module/bed_control.h",
+      "blob": "3cee037e803ce0da729a025b40095a43c91c2ca5",
+      "lines": "29-41",
+      "observation": "Packed bed record includes module key, count 1, zone index 0, scaled current, signed 16-bit target."
+    },
+    {
+      "repo": "Snapmaker/SnapmakerController-IDEX",
+      "ref": "14f1d3d529a663cd2fc968ba15ad47b6e22c47e4",
+      "path": "snapmaker/module/bed_control.cpp",
+      "blob": "e2d3243a4323b64fc625c0c96d507754c47f800c",
+      "lines": "71-77",
+      "observation": "Writer uses single zone and signed target; corroborates GetHotBed reader rather than unsigned alternative."
+    },
+    {
+      "repo": "Snapmaker/SnapmakerController-IDEX",
+      "ref": "14f1d3d529a663cd2fc968ba15ad47b6e22c47e4",
+      "path": "snapmaker/event/event_bed.cpp",
+      "blob": "f630a37e54698d6ae541f3657b9a8b498859ed1b",
+      "lines": "24-32",
+      "observation": "Bed response includes result byte followed by packed record."
+    },
+    {
+      "repo": "Snapmaker/SnapmakerController-IDEX",
+      "ref": "14f1d3d529a663cd2fc968ba15ad47b6e22c47e4",
+      "path": "snapmaker/module/fdm.h",
+      "blob": "885d4bbf536f14b960734ed887b0e023fea75860",
+      "lines": "48-65",
+      "observation": "Extruder includes identity/status/availability/type and three scaled integers; do not collapse distinct nozzle IDs."
+    },
+    {
+      "repo": "Snapmaker/SnapmakerController-IDEX",
+      "ref": "14f1d3d529a663cd2fc968ba15ad47b6e22c47e4",
+      "path": "snapmaker/module/fdm.cpp",
+      "blob": "ed23dd6b3663c7c0901f28ee5c388e4842bc43e2",
+      "lines": "168-179",
+      "observation": "Controller supplies diameter/current/target scaled values."
+    },
+    {
+      "repo": "Snapmaker/SnapmakerController-IDEX",
+      "ref": "14f1d3d529a663cd2fc968ba15ad47b6e22c47e4",
+      "path": "snapmaker/event/event_fdm.cpp",
+      "blob": "e370fc8af480d49fed527fb38fad7f0a69f8db6f",
+      "lines": "199-209",
+      "observation": "Subscription iterates hotends and sends individual records with module key and count one. Separate messages do not imply a single nozzle machine."
+    },
+    {
+      "repo": "Snapmaker/SnapmakerController-IDEX",
+      "ref": "14f1d3d529a663cd2fc968ba15ad47b6e22c47e4",
+      "path": "snapmaker/event/event_enclouser.cpp",
+      "blob": "0308afd4215479bb2818351b94a321169625b47b",
+      "lines": "29-57,78-84",
+      "observation": "J1 enclosure report explicitly marks door and fan fields unsupported; zero-filled placeholders are not measured closed door or zero fan speed. Subscription reports light only."
+    },
+    {
+      "repo": "Snapmaker/Artisan-Controller",
+      "ref": "f5af621ef909b0f2a22c839f8779dabc647bac0a",
+      "path": "snapmaker/src/module/bed_virt.h",
+      "blob": "402a1adb391b74a407c6014ab87ce3690a849dd0",
+      "lines": "42-47",
+      "observation": "Zone structure contains signed 32 current and unsigned 16 target."
+    },
+    {
+      "repo": "Snapmaker/Artisan-Controller",
+      "ref": "f5af621ef909b0f2a22c839f8779dabc647bac0a",
+      "path": "snapmaker/src/module/bed_virt.cpp",
+      "blob": "7b01e9f7afb9bd4a021c3adb003025819244394b",
+      "lines": "12-49",
+      "observation": "Conditional dual-zone bed report includes second zone sourced from degChamber and optional heat mode byte. In this context degChamber represents second bed zone, not evidence of air chamber sensor. Distinguish semantics using model/capability context."
+    },
+    {
+      "repo": "Snapmaker/Snapmaker2-Controller",
+      "ref": "314c167b0a1ce331d867b10abd32e00908e4aa9c",
+      "path": "snapmaker/src/common/protocol_sstp.h",
+      "blob": "172ee634ce6f61fa7f7832e7b2c0c9d21f207a49",
+      "lines": "30-74",
+      "observation": "Older SSTP uses eight-byte header and different checksum/length field arrangement despite similar SOF. Separate dialect; no inference of actual network accessibility."
+    }
+  ],
+  "conclusions": [
+    "SACP and SSTP distinct dialects; U1 still separate pending comparison.",
+    "J1 signed bed target vs Artisan unsigned target supported by controller writer declarations; optional dual-zone mode suffix.",
+    "J1 unsupported enclosure placeholders must remain unavailable.",
+    "Second bed zone named chamber internally is not air temperature.",
+    "CRC and checksum are integrity checks, not authorization. Independent session/peer/request/notification correlation required."
+  ],
+  "limitations": [
+    "Source-level observations only; no native vendor tests, ABI compilation, wire capture or CRC reference conformance.",
+    "One Artisan host file screened without relevant selected matches; no finding claimed.",
+    "U1 fork and screen app reviews remain open. No real device support certified."
+  ]
+}

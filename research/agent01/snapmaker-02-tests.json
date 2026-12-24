@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "scope": "Independent synthetic shape, signedness, capability and session identity checks. No actual SACP/SSTP wire parser, network, command or physical test. Limits synthetic unless explicitly source-record shape.",
+  "total": 43,
+  "passed": 43,
+  "cases": [
+    {
+      "name": "j1_0",
+      "pass": true
+    },
+    {
+      "name": "artisan_0",
+      "pass": true
+    },
+    {
+      "name": "j1_1",
+      "pass": true
+    },
+    {
+      "name": "artisan_1",
+      "pass": true
+    },
+    {
+      "name": "j1_32767",
+      "pass": true
+    },
+    {
+      "name": "artisan_32767",
+      "pass": true
+    },
+    {
+      "name": "j1_32768",
+      "pass": true
+    },
+    {
+      "name": "artisan_32768",
+      "pass": true
+    },
+    {
+      "name": "j1_65535",
+      "pass": true
+    },
+    {
+      "name": "artisan_65535",
+      "pass": true
+    },
+    {
+      "name": "bad_target_-1",
+      "pass": true
+    },
+    {
+      "name": "bad_target_65536",
+      "pass": true
+    },
+    {
+      "name": "bad_target_1.5",
+      "pass": true
+    },
+    {
+      "name": "bad_target_null",
+      "pass": true
+    },
+    {
+      "name": "bad_target_1",
+      "pass": true
+    },
+    {
+      "name": "unknown_dialect",
+      "pass": true
+    },
+    {
+      "name": "shape_0",
+      "pass": true
+    },
+    {
+      "name": "shape_1",
+      "pass": true
+    },
+    {
+      "name": "shape_2",
+      "pass": true
+    },
+    {
+      "name": "shape_3",
+      "pass": true
+    },
+    {
+      "name": "shape_4",
+      "pass": true
+    },
+    {
+      "name": "shape_5",
+      "pass": true
+    },
+    {
+      "name": "shape_6",
+      "pass": true
+    },
+    {
+      "name": "shape_7",
+      "pass": true
+    },
+    {
+      "name": "shape_8",
+      "pass": true
+    },
+    {
+      "name": "shape_9",
+      "pass": true
+    },
+    {
+      "name": "shape_10",
+      "pass": true
+    },
+    {
+      "name": "second_zone_not_air",
+      "pass": true
+    },
+    {
+      "name": "zero_bed_valid",
+      "pass": true
+    },
+    {
+      "name": "unsupported_placeholders",
+      "pass": true
+    },
+    {
+      "name": "explicit_zero",
+      "pass": true
+    },
+    {
+      "name": "duplicate_request",
+      "pass": true
+    },
+    {
+      "name": "second_peer",
+      "pass": true
+    },
+    {
+      "name": "bounded_pending",
+      "pass": true
+    },
+    {
+      "name": "wrong_peer",
+      "pass": true
+    },
+    {
+      "name": "integrity_gate",
+      "pass": true
+    },
+    {
+      "name": "notification_not_reply",
+      "pass": true
+    },
+    {
+      "name": "reply_zero",
+      "pass": true
+    },
+    {
+      "name": "duplicate_reply",
+      "pass": true
+    },
+    {
+      "name": "error_not_observation",
+      "pass": true
+    },
+    {
+      "name": "pending_reuse",
+      "pass": true
+    },
+    {
+      "name": "old_epoch",
+      "pass": true
+    },
+    {
+      "name": "new_epoch_no_pending",
+      "pass": true
+    }
+  ]
+}

@@ -17,3 +17,5 @@ Klipper 02 CI verified 346/346 ([evidence](klipper-02-ci.json)). Stage 03 [targe
 Klipper 03 CI [377/377 verified](klipper-03-ci.json). Final requested additional pass: [stage 04](klipper-04.md), [identity audit](klipper-04-evidence.json), [tests](klipper-04-tests.json). Targeted Klipper research closed; actual integration and hardware validation open. Check new CI evidence separately.
 
 **Owner scope update 24/12/2026:** THERMION must support Bambu Lab, Klipper, Snapmaker and Prusa. Current research exclusively Snapmaker official repositories. Do not start Prusa until explicit owner command. [Snapmaker stage 01](snapmaker-01.md), [evidence](snapmaker-01-evidence.json), [tests](snapmaker-01-tests.json). Next SACP receive/controller schema and U1 fork comparison. Hosted CI separate; real compatibility unverified.
+
+Snapmaker 01 CI verified 452/452 ([evidence](snapmaker-01-ci.json)). Stage 02 [controller cross-check](snapmaker-02.md), [evidence](snapmaker-02-evidence.json), [tests](snapmaker-02-tests.json). Next U1 forks and remaining relevant Snapmaker sources. No Prusa until owner command. CI separately verified.

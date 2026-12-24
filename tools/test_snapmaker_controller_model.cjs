@@ -1,0 +1,18 @@
+#!/usr/bin/env node
+// Independent synthetic observation checks, no device or network.
+function runTests(){
+ const cases=[];function check(name,pass){cases.push({name,pass:!!pass});if(!pass)throw Error(name);}
+ // Synthetic observation schema and identity policy, not a vendor frame decoder.
+ function zoneTarget(word,kind){if(!Number.isInteger(word)||word<0||word>65535)return null;if(kind==="J1")return word>=32768?word-65536:word;if(kind==="Artisan")return word;return null;}
+ for(const v of [0,1,32767,32768,65535]){check("j1_"+v,zoneTarget(v,"J1")===(v>=32768?v-65536:v));check("artisan_"+v,zoneTarget(v,"Artisan")===v);}
+ for(const v of [-1,65536,1.5,null,"1"])check("bad_target_"+String(v),zoneTarget(v,"J1")===null);
+ check("unknown_dialect",zoneTarget(0,"unknown")===null);
+ function zoneShape(kind,n,bytes,mode){if(!Number.isInteger(n)||n<1||n>2||!Number.isInteger(bytes))return false;if(kind==="J1")return n===1&&mode===false&&bytes===2+7*n;if(kind==="Artisan")return (n===2)===mode&&bytes===2+7*n+(mode?1:0);return false;}
+ for(const [i,[k,n,b,m,expected]] of [["J1",1,9,false,true],["J1",2,16,false,false],["J1",1,8,false,false],["J1",1,10,true,false],["Artisan",1,9,false,true],["Artisan",2,17,true,true],["Artisan",2,16,true,false],["Artisan",2,16,false,false],["Artisan",0,2,false,false],["Artisan",3,24,true,false],["unknown",1,9,false,false]].entries())check("shape_"+i,zoneShape(k,n,b,m)===expected);
+ function observations(model,z){return {bed:z.map((v,i)=>({zone:i,value:v})),air:null,door:model==="J1"?null:undefined,fan:model==="J1"?null:undefined};}
+ let x=observations("Artisan",[1,2]);check("second_zone_not_air",x.bed.length===2&&x.air===null);x=observations("J1",[0]);check("zero_bed_valid",x.bed[0].value===0);check("unsupported_placeholders",x.door===null&&x.fan===null);
+ function session(){let epoch=0,pending=new Map;return{reset(){epoch++;pending.clear();return epoch},add(peer,business,seq){if(!Number.isInteger(seq)||seq<0||seq>65535)return false;let key=JSON.stringify([peer,business,seq]);if(pending.has(key)||pending.size>=2)return false;pending.set(key,true);return true},receive(e,peer,business,seq,kind,integrity,result){if(e!==epoch)return "stale";if(integrity!==true)return "invalid";if(kind==="notification")return result===0?"notification":"error";if(kind!=="reply")return "unknown";let key=JSON.stringify([peer,business,seq]);if(!pending.has(key))return "unmatched";pending.delete(key);return result===0?"reply":"error";}}}
+ let m=session(),e=m.reset();check("explicit_zero",m.add("A",1,0));check("duplicate_request",!m.add("A",1,0));check("second_peer",m.add("B",1,0));check("bounded_pending",!m.add("C",1,0));check("wrong_peer",m.receive(e,"C",1,0,"reply",true,0)==="unmatched");check("integrity_gate",m.receive(e,"A",1,0,"reply",false,0)==="invalid");check("notification_not_reply",m.receive(e,"A",1,0,"notification",true,0)==="notification");check("reply_zero",m.receive(e,"A",1,0,"reply",true,0)==="reply");check("duplicate_reply",m.receive(e,"A",1,0,"reply",true,0)==="unmatched");check("error_not_observation",m.receive(e,"B",1,0,"reply",true,2)==="error");check("pending_reuse",m.add("A",1,0));let old=e;e=m.reset();check("old_epoch",m.receive(old,"A",1,0,"reply",true,0)==="stale");check("new_epoch_no_pending",m.receive(e,"A",1,0,"reply",true,0)==="unmatched");
+ return {schema:1,scope:"Independent synthetic shape, signedness, capability and session identity checks. No actual SACP/SSTP wire parser, network, command or physical test. Limits synthetic unless explicitly source-record shape.",total:cases.length,passed:cases.filter(x=>x.pass).length,cases};
+}
+console.log(JSON.stringify(runTests(),null,2));
