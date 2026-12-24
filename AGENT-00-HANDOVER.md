@@ -229,3 +229,5 @@ Stage 73 CI follow-up: free standard runner run 51523764195, job 159233455287, v
 
 ## Stage 74 — Ajan 00
 Five legacy selected hours×3600 setters, separate time baseline and countdown, whole-second decrement and rebase corroborated against 04.x. Legacy terminal clamp/active clear/level-zero/enable clear; disabled route reloads configured duration. Selected preset anchors only. No measured drift, full material attribution, physical off, runtime stop/restart semantics or P0 closure. Host checker added; CI result separate.
+
+Stage 74 CI follow-up: free standard runner run 51525415954, job 159238873669, verified commit 483369871d1f13c3a7233a3f8466de6af86dfbe9, completed success. 22 new static groups and prior regressions PASS (5456 counted groups/cases; 228 static, 5222 synthetic/abstract, 6 arithmetic). Next prioritize distinct unresolved material mapping, cancellation/restart contracts or neutral time-accounting acceptance; avoid duplicate countdown scans. Physical P0 OPEN.

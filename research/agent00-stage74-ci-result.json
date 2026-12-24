@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "stage": 74,
+  "agent": "00",
+  "verified_commit": "483369871d1f13c3a7233a3f8466de6af86dfbe9",
+  "run_id": 51525415954,
+  "job_id": 159238873669,
+  "status": "completed",
+  "conclusion": "success",
+  "primary_images": {
+    "passed": 6,
+    "total": 6
+  },
+  "static_calibration": {
+    "passed": 12,
+    "total": 12
+  },
+  "synthetic_raw_cases": {
+    "passed": 4096,
+    "total": 4096
+  },
+  "static_publication": {
+    "passed": 12,
+    "total": 12
+  },
+  "abstract_publication": {
+    "passed": 16,
+    "total": 16
+  },
+  "static_fault_routing": {
+    "passed": 12,
+    "total": 12
+  },
+  "static_update_admission": {
+    "passed": 12,
+    "total": 12
+  },
+  "notification_producer_inventory": {
+    "passed": 8,
+    "total": 8
+  },
+  "startup_request_initialization": {
+    "passed": 6,
+    "total": 6
+  },
+  "control_startup_order": {
+    "passed": 6,
+    "total": 6
+  },
+  "gpio_driver_service": {
+    "passed": 10,
+    "total": 10
+  },
+  "application_partition_boundary": {
+    "passed": 6,
+    "total": 6
+  },
+  "button_event_lifetime": {
+    "passed": 10,
+    "total": 10
+  },
+  "local_action_indicator": {
+    "passed": 10,
+    "total": 10
+  },
+  "scope": "Selected static anchors and bounded analysis replay, synthetic models; no measured elapsed time, complete stop semantics, physical output behavior or product acceptance.",
+  "nvs_record_groups": {
+    "passed": 11,
+    "total": 11
+  },
+  "nvs_deferred_write": {
+    "passed": 7,
+    "total": 7
+  },
+  "legacy_nvs_record_groups": {
+    "passed": 40,
+    "total": 40
+  },
+  "cross_version_marker_groups": {
+    "passed": 6,
+    "total": 6
+  },
+  "synthetic_directional_lengths": {
+    "passed": 255,
+    "total": 255
+  },
+  "abstract_migration_prefix": {
+    "passed": 285,
+    "total": 285
+  },
+  "abstract_publication_gate": {
+    "passed": 570,
+    "total": 570
+  },
+  "nominal_nvs_entry_arithmetic": {
+    "passed": 6,
+    "total": 6
+  },
+  "local_action_record_ownership": {
+    "passed": 11,
+    "total": 11
+  },
+  "selected_address_provenance": {
+    "passed": 8,
+    "total": 8
+  },
+  "bounded_provenance_inventory": {
+    "passed": 1,
+    "total": 1
+  },
+  "drying_session_lifetime": {
+    "passed": 12,
+    "total": 12
+  },
+  "legacy_drying": {
+    "passed": 20,
+    "total": 20
+  },
+  "selected_drying_profiles": {
+    "passed": 2,
+    "total": 2
+  }
+}
