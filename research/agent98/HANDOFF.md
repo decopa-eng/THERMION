@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  
-**Status:** R056 COMPLETE (BOUNDED DESK OPTIMIZATION RESEARCH CLOSED) / OPTIMIZATION EVIDENCE COVERAGE 8 OF 16 / PRODUCT LINK AND TARGET ACCEPTANCE OPEN
+**Status:** R057 COMPLETE (FINAL TRANSITION RECHECK AND SPECIFIC SOURCE FOLLOW-UP) / DESK RESEARCH CLOSED / OPTIMIZATION EVIDENCE COVERAGE 8 OF 16 / PRODUCT LINK AND TARGET ACCEPTANCE OPEN
 
 ## 1. Mandate
 
@@ -364,3 +364,8 @@ Run registration confirmed: [run 51501534422](https://github.com/decopa-eng/THER
 
 - [Consolidated English closeout and acceptance handoff](R056-optimization-closeout.md), [structured evidence manifest](R056-closeout-evidence.json). Pinned baseline 943003a4247fcebed7c4761e05b0902af04fb661. All 18 stages R038–R055 indexed by Git blob: 18 reports, 22 receipts, 24 reproducer/source files (64 stage files), nine workflows. All 22 JSON receipts parsed, 19 selected aggregate assertion groups rechecked, nine historical SDK jobs queried again and remain completed/success; workflow/harness identities match. Not new builds or replay of historical tests. Initial oversized retrieval recovered with smaller batches. Individual evidence limitations preserved.
 - Owner requested single-turn completion. Bounded desk/static phase closed for handoff, 8/8 desk checkpoints evidenced. Overall fixed optimization index remains 8/16 (50%); eight linked product/runtime acceptance checkpoints remain open, no admitted product build or physical measurement. R054-FIND-001 remains source/abstract witness only; actual fault injection conditional on reachability remains open. No production settings, savings claim, SDK patch, new OEM decoding, device action, deployment or P0 closure. No repetitive desktop investigation without a specific decision/receipt dependency. Independent Clean-Room Firmware mandatory.
+
+## 62. R057 — Final transition recheck and upstream VFS ownership follow-up
+
+- [English transition recheck](R057-transition-recheck.md), [structured evidence](R057-transition-evidence.json). Repository baseline 72af97a691ca18fbc646c18f131e753a1383b9ba, only main returned, nontruncated tree, no independent product build tree or qualifying new runtime receipt established. Three inspected SDK source revisions retain the conditional local semaphore cleanup concern R054-FIND-001; the newer error-return macro was checked and does not clean up. Three pinned upstream test files screened, 24 named cases, no explicit allocator-failure test identified by that bounded screen. No claim of all-version coverage, runtime reproduction or absence of other upstream tests. No SDK patch or public issue submitted.
+- Desk/static phase remains closed 8/8; fixed total optimization evidence coverage 8/16 (50%). FW-03/04, RAM-03/04, CPU-03/04 and WIFI-03/04 require actual admitted product or target receipts. No generic repeated research, unmeasured gains, device operation, deployment or P0 closure. Independent Clean-Room Firmware mandatory.
