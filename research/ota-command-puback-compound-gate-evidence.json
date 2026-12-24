@@ -222,6 +222,15 @@
         "0x42011a62",
         "0x42011a66"
       ]
+    },
+    {
+      "address": "0x3c0f4e04",
+      "value": "received",
+      "materialization": [
+        "0x4201193e",
+        "0x42011942"
+      ],
+      "report_call": "0x4201194a"
     }
   ],
   "writes_to_previous_result_puback_in_range": 0,
@@ -230,5 +239,36 @@
     "Function launch mechanism unresolved; no direct JAL/C.JAL reference found.",
     "No MQTT broker/PUBACK/semantic acknowledgement witness.",
     "Auxiliary status bytes and queue/sync handle types remain unresolved."
+  ],
+  "additional_post_reconciliation_gates": [
+    {
+      "pc": "0x42011910",
+      "address": "0x3fc9de3c",
+      "base_offset": -452,
+      "width": "word",
+      "branch_pc": "0x42011914",
+      "zero_target": "0x42011972",
+      "semantic_label": "unresolved object/handle"
+    },
+    {
+      "pc": "0x4201197a",
+      "address": "0x3fc9de38",
+      "base_offset": -456,
+      "width": "byte",
+      "branch_pc": "0x42011982",
+      "zero_target": "0x420119a0",
+      "nonzero_reason": "ota_busy",
+      "semantic_label": "unresolved state byte"
+    },
+    {
+      "pc": "0x420119a8",
+      "address": "0x3fc9de2d",
+      "base_offset": -467,
+      "width": "byte",
+      "branch_pc": "0x420119b0",
+      "nonzero_target": "0x42011984",
+      "nonzero_reason": "ota_busy",
+      "semantic_label": "unresolved state byte"
+    }
   ]
 }
