@@ -1,0 +1,564 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R030",
+  "baseline": "d54ffe1c4d97d95442b04e171565d9e381493a69",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sourceIdentities": [
+    {
+      "path": "R030-consumer.cpp",
+      "blob": "304355a94a45d2396f43fb7ef499b2a8c69e3d7b",
+      "sha256": "8c285af472e4adb9e79bad0ad17da8a63f5e3a258e20765595fbbe5e6d261328"
+    },
+    {
+      "path": "R030-main.cpp",
+      "blob": "67d22eefeb79ee8fe00525bd15c51f4338634e77",
+      "sha256": "14b6fc49f822f9afc0537188b7ef6ebd5a9a3234c38828ed805df365e6a53471"
+    },
+    {
+      "path": "R030-producer.cpp",
+      "blob": "4328c47a06d6c5ec7a646ac07ba91353102097bf",
+      "sha256": "b93df1c07049b580b9959971b02d6c53ed78a5bf9db9adec2c8e4d40163502a9"
+    },
+    {
+      "path": "R030-run.py",
+      "blob": "426503cacc01fd819a90a3b9003fdaaa71a2919d",
+      "sha256": "674928ff4a113370105b526b7962f31c6dc332f464b67a6fa3f2b342d87205c6"
+    },
+    {
+      "path": "R030-shared.hpp",
+      "blob": "c0e7275756ebdcbe8fc298ef73d5d704797f0b77",
+      "sha256": "820dea5ab3303ddcfca967420f3a437de89e2c3c26b1bf6e594ba11ad1ef211f"
+    }
+  ],
+  "priorProjectSources": [
+    {
+      "path": "research/control-startup-order.md",
+      "blob": "9acabb3fc02cb55953f9858846542155944f438a"
+    },
+    {
+      "path": "research/startup-request-initialization.md",
+      "blob": "c36aaee269bdb6f2037bc42ef38372de67f5d1a2"
+    },
+    {
+      "path": "research/agent98/R029-lifetime-termination.md",
+      "blob": "1d99d9238bd0fb413f6be3e0d767d190b6cc7447"
+    },
+    {
+      "path": "research/agent98/R012-sdk-providers.md",
+      "blob": "576adf707c6f356ce0f706daab066ea421471e4c"
+    }
+  ],
+  "sdkSources": [
+    {
+      "path": "components/esp_system/startup.c",
+      "blob": "3b56183dcdb9a6626f1ba795e263fc33ed0d2612",
+      "lines": "207–228 selected matches"
+    },
+    {
+      "path": "components/esp_system/port/cpu_start.c",
+      "blob": "408b39e14837a27218df4c33f07fc105f38380cc",
+      "lines": "282,299 selected matches"
+    },
+    {
+      "path": "docs/en/api-guides/startup.rst",
+      "blob": "5e478b88b134e6240cc10de2a6c52a6d89fa7a88",
+      "lines": "97–101,151–170"
+    },
+    {
+      "path": "components/esp_system/ld/esp32c3/sections.ld.in",
+      "blob": "7e9194b284e4b57619d6544769241d01c1e9f7e3",
+      "lines": "screened, no selected matching constructor/init_array text"
+    }
+  ],
+  "execution": "Actual local container Python harness compilation, readelf section inspection, linking and host subprocess execution. Receipt below transcribed from verified local JSON output and exact object identities. No target build.",
+  "localReceiptSHA256": "246856f20a020c8a662c8c1ff444fda94a2967a323f70713c146d4b16a1bc945",
+  "host": "x86_64 Linux, GNU ld 2.44 installed",
+  "commonFlags": [
+    "-std=c++23",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-exceptions",
+    "-fno-rtti"
+  ],
+  "rawRunnerReceipt": {
+    "source_sha256": {
+      "R030-consumer.cpp": "8c285af472e4adb9e79bad0ad17da8a63f5e3a258e20765595fbbe5e6d261328",
+      "R030-main.cpp": "14b6fc49f822f9afc0537188b7ef6ebd5a9a3234c38828ed805df365e6a53471",
+      "R030-producer.cpp": "b93df1c07049b580b9959971b02d6c53ed78a5bf9db9adec2c8e4d40163502a9",
+      "R030-run.py": "674928ff4a113370105b526b7962f31c6dc332f464b67a6fa3f2b342d87205c6",
+      "R030-shared.hpp": "820dea5ab3303ddcfca967420f3a437de89e2c3c26b1bf6e594ba11ad1ef211f"
+    },
+    "rows": [
+      {
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "optimization": "-O0",
+        "constant": false,
+        "order": [
+          "producer",
+          "consumer",
+          "main"
+        ],
+        "stdout": "37 37",
+        "expected": "37 37",
+        "sha256": "5d3767afecc4671257e42c20dc46ce3455f57b71a5ec0f935bf11c2bbe6d2dab",
+        "bytes": 16360,
+        "objects": {
+          "producer": {
+            "sha256": "6b6d9816923576f031071cecd2862f6aac719e21b0954ac67b34c1acaf31675a",
+            "init_array": true
+          },
+          "consumer": {
+            "sha256": "3671d82ef447d1b0adc943f1c6367a36175ebe57951e87fb13e85aeb950da6ca",
+            "init_array": true
+          },
+          "main": {
+            "sha256": "355c5492df5817388c4f8974bcf36c3c1883877642fe86ad6e08d70a5164ffa8",
+            "init_array": false
+          }
+        }
+      },
+      {
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "optimization": "-O0",
+        "constant": false,
+        "order": [
+          "consumer",
+          "producer",
+          "main"
+        ],
+        "stdout": "0 37",
+        "expected": "0 37",
+        "sha256": "5147975786d988d780d4fed3e44fb20175cbb37ddbd177633619032108724ade",
+        "bytes": 16360,
+        "objects": {
+          "producer": {
+            "sha256": "6b6d9816923576f031071cecd2862f6aac719e21b0954ac67b34c1acaf31675a",
+            "init_array": true
+          },
+          "consumer": {
+            "sha256": "3671d82ef447d1b0adc943f1c6367a36175ebe57951e87fb13e85aeb950da6ca",
+            "init_array": true
+          },
+          "main": {
+            "sha256": "355c5492df5817388c4f8974bcf36c3c1883877642fe86ad6e08d70a5164ffa8",
+            "init_array": false
+          }
+        }
+      },
+      {
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "optimization": "-O0",
+        "constant": true,
+        "order": [
+          "producer",
+          "consumer",
+          "main"
+        ],
+        "stdout": "37 37",
+        "expected": "37 37",
+        "sha256": "2952c45b8b47c1a4aff9831dc04c0239e8221df3bfec43ebc970e66d928763cc",
+        "bytes": 16304,
+        "objects": {
+          "producer": {
+            "sha256": "6fed2badfb92cc2a5ab850adda046ad60e5507934da078f739f9de8a002a2be7",
+            "init_array": false
+          },
+          "consumer": {
+            "sha256": "3671d82ef447d1b0adc943f1c6367a36175ebe57951e87fb13e85aeb950da6ca",
+            "init_array": true
+          },
+          "main": {
+            "sha256": "355c5492df5817388c4f8974bcf36c3c1883877642fe86ad6e08d70a5164ffa8",
+            "init_array": false
+          }
+        }
+      },
+      {
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "optimization": "-O0",
+        "constant": true,
+        "order": [
+          "consumer",
+          "producer",
+          "main"
+        ],
+        "stdout": "37 37",
+        "expected": "37 37",
+        "sha256": "c03bfad888d890b0b6b93225ea7634bc879bbebf8bb5d23053efbb30c1e05929",
+        "bytes": 16304,
+        "objects": {
+          "producer": {
+            "sha256": "6fed2badfb92cc2a5ab850adda046ad60e5507934da078f739f9de8a002a2be7",
+            "init_array": false
+          },
+          "consumer": {
+            "sha256": "3671d82ef447d1b0adc943f1c6367a36175ebe57951e87fb13e85aeb950da6ca",
+            "init_array": true
+          },
+          "main": {
+            "sha256": "355c5492df5817388c4f8974bcf36c3c1883877642fe86ad6e08d70a5164ffa8",
+            "init_array": false
+          }
+        }
+      },
+      {
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "optimization": "-Os",
+        "constant": false,
+        "order": [
+          "producer",
+          "consumer",
+          "main"
+        ],
+        "stdout": "37 37",
+        "expected": "37 37",
+        "sha256": "9d8272b1419161314c050f1f8e0f1ab6ae2d34629e516d75ad4a3b8c17296302",
+        "bytes": 16264,
+        "objects": {
+          "producer": {
+            "sha256": "ff8089c394553ffb774c8c0dcf04083708493a15d5ebd81477b75e62d13be321",
+            "init_array": true
+          },
+          "consumer": {
+            "sha256": "033173f842b6d4b498ec27128b1b7cb4fd3217883c1191652b070d322d209758",
+            "init_array": true
+          },
+          "main": {
+            "sha256": "49c94ed938fb922654e6f9825447d8a58c32e9f40f068ee763a3bde9b794e591",
+            "init_array": false
+          }
+        }
+      },
+      {
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "optimization": "-Os",
+        "constant": false,
+        "order": [
+          "consumer",
+          "producer",
+          "main"
+        ],
+        "stdout": "0 37",
+        "expected": "0 37",
+        "sha256": "fbc71387513df74938b4ec55b2247cb7123319cb81111444e445d5a210d11175",
+        "bytes": 16264,
+        "objects": {
+          "producer": {
+            "sha256": "ff8089c394553ffb774c8c0dcf04083708493a15d5ebd81477b75e62d13be321",
+            "init_array": true
+          },
+          "consumer": {
+            "sha256": "033173f842b6d4b498ec27128b1b7cb4fd3217883c1191652b070d322d209758",
+            "init_array": true
+          },
+          "main": {
+            "sha256": "49c94ed938fb922654e6f9825447d8a58c32e9f40f068ee763a3bde9b794e591",
+            "init_array": false
+          }
+        }
+      },
+      {
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "optimization": "-Os",
+        "constant": true,
+        "order": [
+          "producer",
+          "consumer",
+          "main"
+        ],
+        "stdout": "37 37",
+        "expected": "37 37",
+        "sha256": "379592f8cd312ea0839b7c39c4643686c731be479f032758ee5750524485ba18",
+        "bytes": 16240,
+        "objects": {
+          "producer": {
+            "sha256": "e3b6c09a59a03da5b86744d4de014a6affec8d15700f8881c74491da53304042",
+            "init_array": false
+          },
+          "consumer": {
+            "sha256": "033173f842b6d4b498ec27128b1b7cb4fd3217883c1191652b070d322d209758",
+            "init_array": true
+          },
+          "main": {
+            "sha256": "49c94ed938fb922654e6f9825447d8a58c32e9f40f068ee763a3bde9b794e591",
+            "init_array": false
+          }
+        }
+      },
+      {
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "optimization": "-Os",
+        "constant": true,
+        "order": [
+          "consumer",
+          "producer",
+          "main"
+        ],
+        "stdout": "37 37",
+        "expected": "37 37",
+        "sha256": "6d4a1bc2578eb0a7b8687f50356b28a9e6a57d0f843145276b9390851dc65f96",
+        "bytes": 16240,
+        "objects": {
+          "producer": {
+            "sha256": "e3b6c09a59a03da5b86744d4de014a6affec8d15700f8881c74491da53304042",
+            "init_array": false
+          },
+          "consumer": {
+            "sha256": "033173f842b6d4b498ec27128b1b7cb4fd3217883c1191652b070d322d209758",
+            "init_array": true
+          },
+          "main": {
+            "sha256": "49c94ed938fb922654e6f9825447d8a58c32e9f40f068ee763a3bde9b794e591",
+            "init_array": false
+          }
+        }
+      },
+      {
+        "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+        "optimization": "-O0",
+        "constant": false,
+        "order": [
+          "producer",
+          "consumer",
+          "main"
+        ],
+        "stdout": "37 37",
+        "expected": "37 37",
+        "sha256": "510230b339ea843891d95f109718fcaaa1507c7289d5ca90a223d46dd7fadd63",
+        "bytes": 16400,
+        "objects": {
+          "producer": {
+            "sha256": "5fd1f44fb0b42770e11ed79a10264e6f5983f148cebcff1b1a952019dd17150d",
+            "init_array": true
+          },
+          "consumer": {
+            "sha256": "1ab0be9c55fb64a2f4c6aa363cac94fe41f4763f37a67c76b61f98e57d78ae7a",
+            "init_array": true
+          },
+          "main": {
+            "sha256": "2e89fcd8ff7cf41a9689da7521564c86d3bb232c480aaf872013478d0cd99ce8",
+            "init_array": false
+          }
+        }
+      },
+      {
+        "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+        "optimization": "-O0",
+        "constant": false,
+        "order": [
+          "consumer",
+          "producer",
+          "main"
+        ],
+        "stdout": "0 37",
+        "expected": "0 37",
+        "sha256": "4c45aeb02de70f2260dbec8c38fd216ba16a447c6ca770867ae9f423e56b803b",
+        "bytes": 16400,
+        "objects": {
+          "producer": {
+            "sha256": "5fd1f44fb0b42770e11ed79a10264e6f5983f148cebcff1b1a952019dd17150d",
+            "init_array": true
+          },
+          "consumer": {
+            "sha256": "1ab0be9c55fb64a2f4c6aa363cac94fe41f4763f37a67c76b61f98e57d78ae7a",
+            "init_array": true
+          },
+          "main": {
+            "sha256": "2e89fcd8ff7cf41a9689da7521564c86d3bb232c480aaf872013478d0cd99ce8",
+            "init_array": false
+          }
+        }
+      },
+      {
+        "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+        "optimization": "-O0",
+        "constant": true,
+        "order": [
+          "producer",
+          "consumer",
+          "main"
+        ],
+        "stdout": "37 37",
+        "expected": "37 37",
+        "sha256": "77bbb6fb0c9c58fe211275f3f82d9e3cbcfebe96e84da509006ebc422fdfdcf5",
+        "bytes": 16320,
+        "objects": {
+          "producer": {
+            "sha256": "a1f253763117602e6045fdf1379e1ab7428f43220caed686780c15e518e1177c",
+            "init_array": false
+          },
+          "consumer": {
+            "sha256": "1ab0be9c55fb64a2f4c6aa363cac94fe41f4763f37a67c76b61f98e57d78ae7a",
+            "init_array": true
+          },
+          "main": {
+            "sha256": "2e89fcd8ff7cf41a9689da7521564c86d3bb232c480aaf872013478d0cd99ce8",
+            "init_array": false
+          }
+        }
+      },
+      {
+        "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+        "optimization": "-O0",
+        "constant": true,
+        "order": [
+          "consumer",
+          "producer",
+          "main"
+        ],
+        "stdout": "37 37",
+        "expected": "37 37",
+        "sha256": "11fc08aa6adb62861bcf440fb9f5194ac234c5df1297fbe2a199d915079fdbea",
+        "bytes": 16320,
+        "objects": {
+          "producer": {
+            "sha256": "a1f253763117602e6045fdf1379e1ab7428f43220caed686780c15e518e1177c",
+            "init_array": false
+          },
+          "consumer": {
+            "sha256": "1ab0be9c55fb64a2f4c6aa363cac94fe41f4763f37a67c76b61f98e57d78ae7a",
+            "init_array": true
+          },
+          "main": {
+            "sha256": "2e89fcd8ff7cf41a9689da7521564c86d3bb232c480aaf872013478d0cd99ce8",
+            "init_array": false
+          }
+        }
+      },
+      {
+        "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+        "optimization": "-Os",
+        "constant": false,
+        "order": [
+          "producer",
+          "consumer",
+          "main"
+        ],
+        "stdout": "37 37",
+        "expected": "37 37",
+        "sha256": "469c5d3e55b6c6a2ae19d1e4208e054b2ff5e238187e2cfbb294e7e2445a00b6",
+        "bytes": 16336,
+        "objects": {
+          "producer": {
+            "sha256": "4dbfe9e0bb6cbf54fc17044f547f0a988d9d5808236a7834b26d0526062dd7dc",
+            "init_array": true
+          },
+          "consumer": {
+            "sha256": "4c6158b8e423924ccd973d90d7594287fbbf62d0c166c61846ae4f03e0cbd826",
+            "init_array": true
+          },
+          "main": {
+            "sha256": "75d4c548138d7c03bf5e1cc11b9506e37675f0cfb8813ad97c0634de9b16449e",
+            "init_array": false
+          }
+        }
+      },
+      {
+        "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+        "optimization": "-Os",
+        "constant": false,
+        "order": [
+          "consumer",
+          "producer",
+          "main"
+        ],
+        "stdout": "0 37",
+        "expected": "0 37",
+        "sha256": "e70cc2b6a983e60134cdef83988c50a2f207af86d778d8dec3d15669802b44e6",
+        "bytes": 16336,
+        "objects": {
+          "producer": {
+            "sha256": "4dbfe9e0bb6cbf54fc17044f547f0a988d9d5808236a7834b26d0526062dd7dc",
+            "init_array": true
+          },
+          "consumer": {
+            "sha256": "4c6158b8e423924ccd973d90d7594287fbbf62d0c166c61846ae4f03e0cbd826",
+            "init_array": true
+          },
+          "main": {
+            "sha256": "75d4c548138d7c03bf5e1cc11b9506e37675f0cfb8813ad97c0634de9b16449e",
+            "init_array": false
+          }
+        }
+      },
+      {
+        "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+        "optimization": "-Os",
+        "constant": true,
+        "order": [
+          "producer",
+          "consumer",
+          "main"
+        ],
+        "stdout": "37 37",
+        "expected": "37 37",
+        "sha256": "970a81d9c4d8057c01e95949f412a305d639133c14ea2f8392be5084ee35f646",
+        "bytes": 16280,
+        "objects": {
+          "producer": {
+            "sha256": "4a9f7f06032c466974ae508ed7f90ba8b704c2d61b8258083b95ad42346d7803",
+            "init_array": false
+          },
+          "consumer": {
+            "sha256": "4c6158b8e423924ccd973d90d7594287fbbf62d0c166c61846ae4f03e0cbd826",
+            "init_array": true
+          },
+          "main": {
+            "sha256": "75d4c548138d7c03bf5e1cc11b9506e37675f0cfb8813ad97c0634de9b16449e",
+            "init_array": false
+          }
+        }
+      },
+      {
+        "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+        "optimization": "-Os",
+        "constant": true,
+        "order": [
+          "consumer",
+          "producer",
+          "main"
+        ],
+        "stdout": "37 37",
+        "expected": "37 37",
+        "sha256": "c06fac9621f4aad30ccf47686bf99afd41e984163aa1fdbac06fa42efd6d62c4",
+        "bytes": 16280,
+        "objects": {
+          "producer": {
+            "sha256": "4a9f7f06032c466974ae508ed7f90ba8b704c2d61b8258083b95ad42346d7803",
+            "init_array": false
+          },
+          "consumer": {
+            "sha256": "4c6158b8e423924ccd973d90d7594287fbbf62d0c166c61846ae4f03e0cbd826",
+            "init_array": true
+          },
+          "main": {
+            "sha256": "75d4c548138d7c03bf5e1cc11b9506e37675f0cfb8813ad97c0634de9b16449e",
+            "init_array": false
+          }
+        }
+      }
+    ],
+    "checks": {
+      "compiles": 24,
+      "links": 16,
+      "executions": 16,
+      "early_zero": 4
+    }
+  },
+  "derived": {
+    "dynamicRuns": 8,
+    "dynamicEarlyZero": 4,
+    "constantRuns": 8,
+    "constantEarlyZero": 0,
+    "distinctObjectHashes": 16,
+    "distinctExecutableHashes": 16
+  },
+  "limits": [
+    "Original scalar fixture, no actual hardware readiness, scheduler, resource or control operation.",
+    "No LTO, archive extraction, init-priority attributes, compiler-specific startup ordering guarantee or actual SDK final link.",
+    "constinit ensures static initialization of the selected scalar, not application readiness or physical safety.",
+    "Host executable sizes are not target Flash measurements."
+  ]
+}
