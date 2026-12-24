@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/mbedtls/Kconfig",
+      "blob_sha": "069b15c467205e486cfaf9beed1928e7e5ab4798"
+    },
+    {
+      "path": "components/mbedtls/port/include/mbedtls/esp_config.h",
+      "blob_sha": "bc30d7000fa4a2134c629bb0352fdd726beaf173"
+    },
+    {
+      "path": "components/esp-tls/esp_tls_mbedtls.c",
+      "blob_sha": "cd839b8cb526d76d423480441aac21ab080a8d57"
+    },
+    {
+      "path": "components/esp-tls/esp_tls.h",
+      "blob_sha": "5f84f10813b77f7a59952934b6a7cbb904e6d9ea"
+    },
+    {
+      "path": "components/esp-tls/Kconfig",
+      "blob_sha": "185c158e6c8bca69d5e04bd3f13a645c99fb4f1a"
+    },
+    {
+      "path": "components/mbedtls/esp_crt_bundle/esp_crt_bundle.c",
+      "blob_sha": "94a07a8ef7f49c8ab21ffa434b2c177c2e6dcfad"
+    },
+    {
+      "path": "components/mbedtls/esp_crt_bundle/include/esp_crt_bundle.h",
+      "blob_sha": "61c09f0bd035e2bd9eac96acb2f547f5734fd3ce"
+    },
+    {
+      "path": "components/esp_http_client/include/esp_http_client.h",
+      "blob_sha": "290786bc1cbb990492f788caec770092f8e29f06"
+    },
+    {
+      "path": "components/esp_http_client/esp_http_client.c",
+      "blob_sha": "534e58c598949364b9fc202adf69703cbef28116"
+    },
+    {
+      "path": "components/esp_https_ota/src/esp_https_ota.c",
+      "blob_sha": "477f87b4dc3997af3161adc036c52a4a7c141471"
+    },
+    {
+      "path": "components/esp_https_ota/include/esp_https_ota.h",
+      "blob_sha": "9fec555ba0416d1c65162d567796e1359dd7c93f"
+    },
+    {
+      "path": "docs/en/api-reference/protocols/mbedtls.rst",
+      "blob_sha": "aebcb3ad62c60eb4251d022bd7c2fcf16515afe9"
+    },
+    {
+      "path": "docs/en/api-reference/protocols/esp_tls.rst",
+      "blob_sha": "6b5500f062954cf6043355d26f5308a23474545a"
+    }
+  ],
+  "tls_defaults": {
+    "asymmetric_content_len": true,
+    "tls_in_content_len_bytes": 16384,
+    "tls_out_content_len_bytes": 4096,
+    "documented_dynamic_memory_saving_per_connection_bytes": 12288,
+    "dynamic_buffer": false,
+    "ssl_keep_peer_certificate": false,
+    "documented_heap_saving_peer_cert_disabled_bytes": 4096,
+    "certificate_bundle": true,
+    "default_certificate_bundle": "FULL",
+    "common_bundle_documented_size_reduction_percent": 50,
+    "common_bundle_documented_coverage_percent": 99,
+    "certificate_bundle_max_certs": 200,
+    "cross_signed_verify": true,
+    "cross_signed_verify_documented_transient_peak_heap_bytes_approx": 1024,
+    "tls_roles_default": "SERVER_AND_CLIENT",
+    "ssl_cache": true,
+    "client_session_tickets": true,
+    "esp_tls_client_session_ticket_api_separately_gated": true,
+    "weak_certificate_verification": false,
+    "tls_renegotiation": true
+  },
+  "ota_http_defaults": {
+    "http_rx_buffer_bytes": 512,
+    "http_tx_buffer_bytes": 512,
+    "image_header_size_bytes": 1024,
+    "default_ota_buffer_bytes": 1024,
+    "ota_buffer_allocation_formula": "max(http_config.buffer_size, DEFAULT_OTA_BUF_SIZE)",
+    "ota_buffer_caps": "ota_config.buffer_caps if nonzero; otherwise malloc/default heap",
+    "partial_download_default_request_range_bytes": 65536,
+    "partial_download_range_is_not_ram_buffer": true
+  },
+  "security_contract": {
+    "esp_tls_client_requires_verification_method_by_default": true,
+    "accepted_verification_mechanisms": [
+      "CA certificate buffer",
+      "global CA store",
+      "certificate bundle attachment",
+      "PSK verification"
+    ],
+    "weak_certificate_verification_skips_hostname_verification": true,
+    "esp_tls_skip_server_cert_verify_is_insecure_test_only": true,
+    "signed_ota_image_and_secure_boot_still_required": true
+  },
+  "code_size_opportunities": {
+    "client_only_tls_role": "possible when all server/provisioning use-cases excluded",
+    "non_aes_gcm_support_documented_flash_cost_bytes_approx": 2560,
+    "hardware_aes_default_when_soc_supported": true,
+    "hardware_gcm_default_when_soc_supported": true,
+    "caveat": "Do not disable unused suites/features until actual cipher and endpoint matrix proves compatibility."
+  },
+  "dynamic_buffer_semantics": {
+    "enabled_default": false,
+    "alloc_tx": "allocate on send, free after pending data sent",
+    "alloc_rx": "allocate on receive, free after data consumed",
+    "incompatibilities": [
+      "DTLS",
+      "SSL_VARIABLE_BUFFER_LENGTH"
+    ],
+    "handshake_success_path": "restore dynamic RX buffer to static after handshake when dynamic strategy is active",
+    "risk": "peak moves across phases; allocation fragmentation and concurrency must be measured"
+  },
+  "unresolved": [
+    "No generated THERMION sdkconfig/preset inspected",
+    "No actual endpoint/certificate chain and cipher-suite matrix",
+    "No measured TLS handshake peak heap or internal-DMA largest block",
+    "No dynamic-buffer A/B under concurrent Wi-Fi/TCP traffic",
+    "No certificate-bundle full/common/custom endpoint coverage test",
+    "No HTTPS OTA memory trace across handshake, receive and flash write",
+    "No actual runtime TLS session resumption test"
+  ]
+}
