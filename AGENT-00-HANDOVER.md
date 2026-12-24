@@ -118,3 +118,6 @@ Six primary images one exact SYSTIMER base LUI each. 04.x selected 52-bit snapsh
 
 ## Stage 49 — Ajan 00
 04.x selected ESP Timer 32-byte object, seven named direct creation sites, six periodic-start sites (four fixed periods), 50-us minimum clamp, task dispatch and ordered list, skip vs catch-up, deferred deletion. Actual live timers, callback latency/CPU, two period arguments, full IRQ closure and physical P0 OPEN. See research/esp-timer-dispatch.md and JSON. Status-only chat; no implementation or P0 closure.
+
+## Stage 50 — Ajan 00
+04.x selected index-zero notification take/give, TCB +328 count/+332 state, ready/pending routing and yield, one bounded direct caller each (ESP Timer task/ISR), selected stack fill scan. Actual notification latency, queue performance, stack watermark, other notification API callers and physical P0 OPEN. See research/task-notification-resource.md and JSON. No implementation or P0 closure; status-only chat.

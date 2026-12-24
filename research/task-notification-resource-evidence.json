@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned primary BIN reread; mixed-width direct transfer screen and selected local operand/branch checks; pinned public FreeRTOS task source comparison. No execution.",
+  "sdk": {
+    "idf": "v5.3.3",
+    "tasks": "components/freertos/FreeRTOS-Kernel/tasks.c"
+  },
+  "tcb": {
+    "notification_value_offset": 328,
+    "notification_value_bytes": 4,
+    "notification_state_offset": 332,
+    "notification_state_bytes": 1,
+    "priority_offset": 44,
+    "stack_base_offset": 48,
+    "state_values": {
+      "idle": 0,
+      "waiting": 1,
+      "received": 2
+    },
+    "selected_index": 0,
+    "nonzero_index_rejected_in_selected_entries": true
+  },
+  "take": {
+    "entry": "0x420e746e",
+    "index_check": "0x420e7478",
+    "critical_enter": "0x420e74ac",
+    "value_load": "0x420e74b4",
+    "nonzero_skip": "0x420e74b8",
+    "waiting_store": "0x420e74c0",
+    "zero_timeout_check": "0x420e74c4",
+    "delayed_call": "0x420e74ca",
+    "delayed_target": "0x420e7134",
+    "yield_call": "0x420e74d2",
+    "yield_target": "0x4038aa3e",
+    "critical_exit": "0x420e74da",
+    "second_critical_enter": "0x420e74e2",
+    "return_value_load": "0x420e74ea",
+    "clear_select": "0x420e74f4",
+    "clear_store": "0x420e74f8",
+    "decrement": "0x420e751c",
+    "decrement_store": "0x420e7520",
+    "idle_store": "0x420e7502",
+    "final_critical_exit": "0x420e750a",
+    "direct_callers": [
+      "0x4204b95c"
+    ]
+  },
+  "give": {
+    "entry": "0x4038b4fe",
+    "null_check": "0x4038b506",
+    "index_check": "0x4038b52a",
+    "critical_enter": "0x4038b548",
+    "critical_enter_target": "0x4038a97e",
+    "old_state_load": "0x4038b54e",
+    "received_store": "0x4038b552",
+    "value_load": "0x4038b556",
+    "increment": "0x4038b55a",
+    "value_store": "0x4038b55c",
+    "old_waiting_compare": "0x4038b562",
+    "event_container_check": "0x4038b568",
+    "suspended_load": "0x4038b586",
+    "suspended_branch": "0x4038b58c",
+    "state_unlink": [
+      "0x4038b594",
+      "0x4038b59a"
+    ],
+    "old_list_count_store": "0x4038b5b2",
+    "ready_bitmap_store": "0x4038b5c4",
+    "ready_stride": 20,
+    "ready_list_count_store": "0x4038b5ec",
+    "priority_compare": "0x4038b5f8",
+    "higher_priority_woken_store": "0x4038b600",
+    "yield_pending_store": "0x4038b608",
+    "critical_exit_tail": "0x4038b614",
+    "critical_exit_target": "0x4038a998",
+    "pending_list_base": "0x3fc93930",
+    "pending_insert_stores": [
+      "0x4038b622",
+      "0x4038b626",
+      "0x4038b62e",
+      "0x4038b630",
+      "0x4038b632"
+    ],
+    "direct_callers": [
+      "0x40387d24"
+    ]
+  },
+  "watermark": {
+    "entry": "0x420e7526",
+    "null_current_load": "0x420e752c",
+    "stack_base_load": "0x420e7530",
+    "fill_literal": "0x420e7532",
+    "fill_byte": 165,
+    "count_init": "0x420e7536",
+    "byte_load": "0x420e753c",
+    "compare": "0x420e7540",
+    "increment": "0x420e7546",
+    "loop": "0x420e7548",
+    "runtime_value": null,
+    "caller_attribution": "not established"
+  },
+  "limits": [
+    "Selected index-zero paths reject nonzero indexes; not an inventory of all other notification APIs.",
+    "One direct caller each in bounded JAL/C.J/C.JAL and adjacent AUIPC/JALR screen; indirect calls and alternative sequences excluded.",
+    "32-bit notification increment is observed without local saturation; no runtime count, overflow reproduction or universal no-loss guarantee.",
+    "TCB fields are not an incremental allocation measurement. No queue-vs-notification cycle or heap benchmark.",
+    "Stack fill scan measures untouched fill bytes, not worst-case future stack usage; no runtime watermark value, complete call graph, deployment or P0 closure."
+  ]
+}
