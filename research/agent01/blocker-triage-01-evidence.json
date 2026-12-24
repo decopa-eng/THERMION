@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "Owner-requested blocker triage and correction of status classification. Not a recovery or bypass of previously denied content; no production or safety policy changes.",
+  "checked_revision": "a28cca2408d594602b83d44e34e7c34f7df1815d",
+  "stage02_files": [],
+  "gates": [
+    {
+      "id": "A01-GAP-01",
+      "topic": "Prusa stage 02 archival gap",
+      "status": "OPEN",
+      "evidence": [
+        "research/agent01/HANDOFF.md",
+        "research/agent01/prusa-01.md",
+        "research/agent01/prusa-05.md",
+        "research/agent01/prusa-07.md"
+      ],
+      "resolution": "Use existing admitted records as references; stage 02 was blocked and is absent. Do not retry or bypass a security denial, reconstruct blocked material, or falsely label stage 02 complete. Any permitted recovery requires review through the applicable authorized control path."
+    },
+    {
+      "id": "A01-GAP-02",
+      "topic": "Actual printer interoperability",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "research/agent01/prusa-10-evidence.json",
+        "research/agent01/traceability-01-evidence.json"
+      ],
+      "resolution": "Targeted public-source study is complete, not device compatibility. Need authorized device/provider-specific observation evidence and independent review; no actual printer connection available in this session."
+    },
+    {
+      "id": "A01-GAP-03",
+      "topic": "ESP32 target evidence",
+      "status": "PARTIAL",
+      "evidence": [
+        "research/agent02/sdk-r006-ci.json",
+        "research/agent02/resource-r018-evidence.json",
+        "research/agent02/libc-r020.md"
+      ],
+      "resolution": "R006 verified isolated cross object, R018 verified SDK-managed MQTT component compilation. R019 and R020 relocatable comparison runs failed. Full target application build/link, actual runtime and measured resources remain unverified. Keep the Agent02 workflow owner informed through this record; do not edit its concurrent work."
+    },
+    {
+      "id": "A01-GAP-04",
+      "topic": "Physical safety",
+      "status": "OPEN_P0",
+      "evidence": [
+        "research/open-issues.md",
+        "spec/requirements.md"
+      ],
+      "resolution": "THM-OPEN-001 through 005 remain open under existing policy. No instrumented hardware evidence or authorized bench access here. Physical acceptance cannot be inferred from synthetic checks or waived."
+    }
+  ],
+  "ci": {
+    "cumulative_existing": 868,
+    "new_execution": false,
+    "agent02_runs": [
+      {
+        "run_id": 51485127033,
+        "job_id": 159106974466,
+        "conclusion": "failure",
+        "observation": "Both profiles selected the same libc archive digest; final comparison failed, no valid comparison."
+      },
+      {
+        "run_id": 51485615813,
+        "job_id": 159108603277,
+        "conclusion": "failure",
+        "observation": "Picolibc link failed because the linker script attempted a backward location-counter movement; no successful corrected comparison."
+      }
+    ]
+  },
+  "limitations": [
+    "No direct device or physical access, no new tests executed. Agent02 owns target experiment corrections; no edit of its files.",
+    "No stage 02 content copied or retried; security review outcome unavailable.",
+    "This records and corrects evidence status only; no gate closed."
+  ]
+}

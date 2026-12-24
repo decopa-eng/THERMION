@@ -87,3 +87,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [AJAN 01 — Moonraker contract cross-check](agent01/moonraker-contract-01.md), [evidence](agent01/moonraker-contract-01-evidence.json).
 - [Stage 36 — netconn and pbuf ownership](netconn-pbuf-resource.md), [evidence](netconn-pbuf-resource-evidence.json): six-slot receive queue attribution, reference-counted free/ref pairing and bounded TCP literal screen.
 - [AJAN 01 — provider metadata contracts 01](agent01/provider-metadata-01.md), [evidence](agent01/provider-metadata-01-evidence.json).
+- [AJAN 01 — outstanding verification triage](agent01/blocker-triage-01.md), [evidence](agent01/blocker-triage-01-evidence.json).
