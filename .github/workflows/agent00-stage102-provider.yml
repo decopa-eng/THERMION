@@ -1,0 +1,58 @@
+name: Agent 00 stage 102 TLS archive provider
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent00-stage102-provider.yml'
+      - 'tools/verify_agent00_tls_provider.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tls-compile-only:
+    if: github.event.repository.private == false && github.repository == 'decopa-eng/THERMION'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Generate independent compile-only SDK fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/a00-stage102"
+          mkdir -p "$work/main"
+          cp tools/agent00_tls_probe.cpp "$work/main/probe.cpp"
+          cp tools/verify_agent00_tls_provider.py "$work/verify.py"
+          sha256sum "$work/main/probe.cpp" "$work/verify.py"
+          cd "$work"
+          cat > CMakeLists.txt <<'EOF'
+          cmake_minimum_required(VERSION 3.22)
+          include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+          project(thm_a00_tls)
+          EOF
+          cat > main/CMakeLists.txt <<'EOF'
+          idf_component_register(SRCS "probe.cpp" INCLUDE_DIRS ".")
+          target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23)
+          EOF
+          cat > sdkconfig.defaults <<'EOF'
+          CONFIG_LIBC_PICOLIBC=y
+          CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+          EOF
+      - name: Attribute explicit TLS archive member without executable link
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91"
+          docker pull "$image"
+          docker run --rm -v "$RUNNER_TEMP/a00-stage102:/project" -w /project "$image" bash -ec '
+            set -euo pipefail
+            git config --global --add safe.directory "$IDF_PATH"
+            test "$(git -C "$IDF_PATH" rev-parse HEAD)" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
+            idf.py --version
+            riscv32-esp-elf-g++ --version
+            idf.py -DIDF_TARGET=esp32c3 reconfigure
+            grep "^CONFIG_LIBC_PICOLIBC=y$" sdkconfig
+            python3 verify.py
+          '
