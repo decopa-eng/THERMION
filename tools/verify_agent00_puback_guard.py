@@ -16,7 +16,7 @@ def main():
     blob = path.read_bytes()
     assert hashlib.sha256(blob).hexdigest() == EXPECTED
     assert b"previous_result_puback\0" in blob
-    assert blob.find(b"previous_result_puback\\0") == 0x501c
+    assert blob.find(b"previous_result_puback\0") == 0x501c
 
     p = 24
     segs = []
