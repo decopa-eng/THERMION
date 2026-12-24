@@ -96,5 +96,22 @@
     "No USB bootloader/partition-table/factory bundle supplied in official V1.0.5 directory.",
     "No actual device flash partition-table dump is available.",
     "OTA settings-preservation is not guaranteed at individual NVS-key level by public documentation."
-  ]
+  ],
+  "ci": {
+    "workflow": ".github/workflows/agent00-stage142-v105-image-boundary.yml",
+    "verifier": "tools/verify_agent00_v105_image_boundary.py",
+    "run_id": 51659341420,
+    "url": "https://github.com/decopa-eng/THERMION/actions/runs/51659341420",
+    "commit": "d75f16923a370850023df08cef4c5d01ab1f704d",
+    "result": "success",
+    "runner": "ubuntu-24.04",
+    "checks": [
+      "Official V1.0.5 Git blob identity and exact size",
+      "ESP image header and six load segments",
+      "Correct image file-offset/segment mapping",
+      "Exact official directory inventory and version note"
+    ],
+    "usb_flash_offset": null,
+    "physical_validation": false
+  }
 }
