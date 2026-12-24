@@ -13,11 +13,10 @@ class FlashPlanTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as d:
    a=Path(d)/"a.bin"; b=Path(d)/"b.bin"; a.write_bytes(b"A"*128); b.write_bytes(b"B"*256)
    p=make_plan([(str(a),"0x0"),(str(b),"0x10000")]); self.assertEqual(len(p),2); self.assertEqual(len(p[0].sha256),64)
-if __name__=="__main__": unittest.main(verbosity=2)
-
-
  def test_missing_flash_offset_is_rejected(self):
   with tempfile.TemporaryDirectory() as d:
    a=Path(d)/"app.bin"; a.write_bytes(b"A"*128)
    with self.assertRaisesRegex(ValueError,"address"):
     make_plan([(str(a),"")])
+
+if __name__=="__main__": unittest.main(verbosity=2)
