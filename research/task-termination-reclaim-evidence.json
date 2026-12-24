@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "stage": 93,
+  "agent": "00",
+  "date": "2026-12-24",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "sdk": {
+    "ref": "v5.3.3",
+    "path": "components/freertos/FreeRTOS-Kernel/tasks.c",
+    "blob": "368a20599fd5b27e438d4dc885b5b5355bfe1ee5",
+    "regions": [
+      "1319-1430",
+      "4563-4630",
+      "4864-4943"
+    ]
+  },
+  "delete": {
+    "entry": "0x420e75c0",
+    "critical": "0x420e75d4",
+    "null_branch": "0x420e75d8",
+    "current_read": "0x420e75da",
+    "state_remove": "0x420e75e8",
+    "event_container": "0x420e761c",
+    "event_branch": "0x420e761e",
+    "event_remove": "0x420e7628",
+    "current_compare": "0x420e763e",
+    "termination_list": "0x3fc9391c",
+    "termination_upper": "0x420e7642",
+    "termination_lower": "0x420e7648",
+    "insert": "0x420e7650",
+    "pending_read": "0x420e7658",
+    "pending_inc": "0x420e765c",
+    "pending_store": "0x420e765e",
+    "immediate_count_read": "0x420e76aa",
+    "immediate_count_dec": "0x420e76ae",
+    "immediate_count_store": "0x420e76b0",
+    "reset_unblock": "0x420e76b8",
+    "critical_exit": "0x420e76c0",
+    "immediate_cleanup": "0x420e76c6",
+    "callers": [
+      "0x420080c4",
+      "0x42008fb6",
+      "0x4200c35a",
+      "0x4200d7f0",
+      "0x420113de",
+      "0x42015b24",
+      "0x42017d90",
+      "0x4202245c",
+      "0x4202314e",
+      "0x4204b91c",
+      "0x420e4b76",
+      "0x420e5f38"
+    ]
+  },
+  "idle": {
+    "entry": "0x420e73d0",
+    "pending_read": "0x420e73ec",
+    "pending_branch": "0x420e73f0",
+    "critical": "0x420e73fc",
+    "owner_read": "0x420e7402",
+    "remove": "0x420e740e",
+    "task_count_read": "0x420e7412",
+    "task_count_dec": "0x420e7416",
+    "task_count_store": "0x420e7418",
+    "pending_read2": "0x420e741c",
+    "pending_dec": "0x420e7420",
+    "pending_store": "0x420e7422",
+    "critical_exit": "0x420e742a",
+    "cleanup": "0x420e7430",
+    "loop": "0x420e7434"
+  },
+  "cleanup": {
+    "entry": "0x420e736a",
+    "hook": "0x420e7372",
+    "tls_offset": "0x420e7376",
+    "tls_call": "0x420e737a",
+    "ownership_read": "0x420e737e",
+    "ownership_branch": "0x420e7382",
+    "stack_read": "0x420e7384",
+    "stack_free": "0x420e7386",
+    "tcb_free": "0x420e7392",
+    "static_stack_literal": "0x420e7396",
+    "static_stack_branch": "0x420e7398",
+    "static_both_literal": "0x420e739c",
+    "static_both_branch": "0x420e739e",
+    "free_entry": "0x420e62fc",
+    "free_tail": "0x420e6300",
+    "callers": [
+      "0x420e7430",
+      "0x420e76c6"
+    ]
+  },
+  "watermark": {
+    "entry": "0x420e7526",
+    "current_read": "0x420e752c",
+    "stack_read": "0x420e7530",
+    "fill_literal": "0x420e7532",
+    "byte_read": "0x420e753c",
+    "compare": "0x420e7540",
+    "increment": "0x420e7546",
+    "callers": [
+      "0x4200d93e",
+      "0x420123ce",
+      "0x42017d4c"
+    ],
+    "null_args": [
+      "0x4200d93c",
+      "0x420123cc",
+      "0x42017d4a"
+    ]
+  },
+  "mqtt": {
+    "stopped_signal": "0x42015b10",
+    "state_store": "0x42015b1a",
+    "null_arg": "0x42015b22",
+    "delete_call": "0x42015b24"
+  },
+  "limits": [
+    "Bounded mixed-width direct transfers and selected local operands, not complete control flow or indirect caller inventory.",
+    "No measured task lifetime, idle starvation, reclamation latency, live stack use, or allocation savings.",
+    "TLS cleanup candidate structurally correlated, no exhaustive application-owned resource release proof.",
+    "No target execution, production code, deployment or physical P0 closure."
+  ]
+}

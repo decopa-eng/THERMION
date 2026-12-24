@@ -321,3 +321,6 @@ Stage 91 CI follow-up: free standard runner run 51556965937, job 159342443244, v
 04.x heap telemetry: selected free aggregation, 28 B seven-field info record, six summed fields and maximum largest fit, locked per-region block walk and fit adjustment. Resolves Stage42/43 largest helper open question. Per-region minimum sum is not synchronized aggregate minimum. No runtime values, CPU cost, measured gains or P0 closure. Host checker added; CI separate.
 
 Stage 92 CI follow-up: free standard runner run 51558373588, job 159347166767, verified commit 6c0c82dc013cbc9b1cadf6cc3c304ac8dfd31493, completed success. 8 new static groups and prior regressions PASS (6889 counted groups/cases; 474 static, 6409 synthetic/abstract, 6 arithmetic). Next prioritize distinct unresolved resource lifetime or consolidation; avoid repeat heap telemetry scans. All physical P0 OPEN.
+
+## Stage 93 — Ajan 00
+04.x task delete self -> deferred idle reclamation; non-current -> immediate disposal after critical exit. Ownership byte +333 selects stack+TCB, TCB only or neither. 12 direct deletion calls, two disposal calls, three current-task stack watermark calls. MQTT stop notification precedes self-deletion, not proof of resource recovery. No runtime latency, memory savings, device operation or P0 closure. Host checker added; CI separate.
