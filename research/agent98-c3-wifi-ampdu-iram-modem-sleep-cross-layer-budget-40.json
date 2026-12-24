@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/esp_wifi/Kconfig",
+      "blob_sha": "c8803d747f5f3c51242ad2145b843585b0928ce2"
+    },
+    {
+      "path": "components/esp_wifi/src/wifi_init.c",
+      "blob_sha": "7209805dbe560af4b456cf41d184c16671e5efff"
+    },
+    {
+      "path": "components/esp_wifi/src/wifi_default.c",
+      "blob_sha": "3798a647ac81e4f8c9924bfdd910b02935583199"
+    },
+    {
+      "path": "components/esp_wifi/include/esp_wifi.h",
+      "blob_sha": "d37c9da0e6e1c111f3b564fb677e27defbeea7a7"
+    },
+    {
+      "path": "components/esp_wifi/include/esp_wifi_types_generic.h",
+      "blob_sha": "29c57e5f656cdd2a6361e3323dde334de116bc24"
+    },
+    {
+      "path": "docs/en/api-guides/wifi-driver/wifi-performance-and-power-save.rst",
+      "blob_sha": "0f9fecfcf2106d86e6a70efd3e0602ae448d0b16"
+    },
+    {
+      "path": "docs/en/api-guides/wifi-driver/overview.rst",
+      "blob_sha": "0d7dbad81b61c412043b291c5e11079ff2b1d2f8"
+    },
+    {
+      "path": "docs/en/api-guides/wifi-driver/station-scenarios.rst",
+      "blob_sha": "8063481c337a2c87672a5ee9d0d8580d8c78d048"
+    }
+  ],
+  "c3_defaults": {
+    "static_rx_buffer_num": 10,
+    "static_rx_buffer_approx_bytes_each": 1638,
+    "dynamic_rx_buffer_num": 32,
+    "tx_buffer_type": "dynamic",
+    "dynamic_tx_buffer_num": 32,
+    "static_tx_buffer_num_if_selected": 16,
+    "static_tx_buffer_approx_bytes_each": 1638,
+    "rx_management_buffer_type": "static",
+    "rx_management_buffer_num": 5,
+    "rx_management_buffer_approx_bytes_each": 512,
+    "management_short_buffer_num": 32,
+    "ampdu_tx": true,
+    "ampdu_tx_ba_window": 6,
+    "ampdu_rx": true,
+    "ampdu_rx_ba_window": 6,
+    "csi": false,
+    "nvs_enabled": true,
+    "wifi_iram_opt": true,
+    "wifi_rx_iram_opt": true,
+    "wifi_extra_iram_opt": false,
+    "wifi_slp_iram_opt": false,
+    "default_power_save_mode": "WIFI_PS_MIN_MODEM",
+    "min_active_time_ms": 50,
+    "keep_alive_s": 10,
+    "wait_broadcast_data_ms": 15
+  },
+  "derived": {
+    "recommended_rx_ba_window_upper_bound_formula": "min(2 * static_rx_buffer_num, dynamic_rx_buffer_num)",
+    "default_c3_rx_ba_heuristic_upper_bound": 20,
+    "default_rx_ba_window": 6,
+    "static_rx_pool_approx_bytes": 16380,
+    "static_management_pool_approx_bytes": 2560,
+    "tx_static_pool_not_used_in_default_dynamic_mode": true,
+    "dynamic_rx_zero": "unlimited; risks memory exhaustion when producer outruns consumer",
+    "wifi_lwip_rx_default_ownership": "shared by reference; release delayed until upper layers release the buffer",
+    "tcp_per_stream_window_heuristic": "align to Wi-Fi dynamic RX buffer budget in KB and divide proportionally for concurrent streams",
+    "tcp_send_buffer_heuristic": "align to Wi-Fi dynamic TX buffer budget in KB and divide proportionally for concurrent streams"
+  },
+  "power_save": {
+    "modes": [
+      "WIFI_PS_NONE",
+      "WIFI_PS_MIN_MODEM",
+      "WIFI_PS_MAX_MODEM"
+    ],
+    "min_modem_wake": "every AP DTIM",
+    "max_modem_wake": "per configured listen_interval",
+    "listen_interval_units": "AP beacon intervals",
+    "listen_interval_default": 3,
+    "min_modem_receive_delay_bound": "may approach AP DTIM interval",
+    "max_modem_broadcast_risk": "may miss AP broadcast while asleep during DTIM",
+    "ps_none": "lowest receive delay but highest power; coexistence time-slicing can still force radio sleep"
+  },
+  "iram": {
+    "wifi_iram_opt_kconfig_statement": "disabling saves more than 10 KiB IRAM, throughput reduced",
+    "wifi_rx_iram_opt_kconfig_statement": "disabling saves more than 17 KiB IRAM, Wi-Fi performance reduced",
+    "exact_c3_iram_delta_documented": false,
+    "wifi_extra_iram_opt_default_c3": false,
+    "wifi_slp_iram_opt_default_c3": false
+  },
+  "constraints": [
+    "Stage 40 adds cross-layer and latency/power semantics; does not replace detailed pool ownership records in stages 25–27.",
+    "Kconfig sizes are approximate, not exact ABI allocations or measured THERMION heap.",
+    "The ESP-IDF guide's exact IRAM delta tables are target-conditional and do not provide a C3-specific number.",
+    "No runtime AP beacon/DTIM/current/latency or actual SDK config measurement."
+  ],
+  "unresolved": [
+    "Generated THERMION Wi-Fi/LwIP sdkconfig and init structure overrides",
+    "Actual AP beacon interval and DTIM",
+    "Per-pool runtime high-water and allocation failure counts",
+    "Real AMPDU BA occupancy/reorder behavior",
+    "Application simultaneous TCP stream count and read cadence",
+    "Measured downlink command p99/max delay for MIN/MAX/NONE",
+    "Actual Wi-Fi IRAM map and throughput impact on selected C3 revision"
+  ]
+}
