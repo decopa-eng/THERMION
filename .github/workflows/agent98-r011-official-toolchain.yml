@@ -1,0 +1,85 @@
+name: Agent 98 R011 official compiler static research
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent98-r011-official-toolchain.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: agent98-r011-official-toolchain
+  cancel-in-progress: true
+jobs:
+  static-research:
+    if: github.event.repository.private == false && github.repository == 'decopa-eng/THERMION'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Exact official compiler and original static fixtures only
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/a98-r011"
+          mkdir -p "$work"
+          cd "$work"
+          src="$GITHUB_WORKSPACE/research/agent98"
+          for f in R007-rv32-probe.cpp R008-roots.cpp R008-providers.cpp R008-scan.py R009-branches.S R009-scan.py; do
+            git hash-object "$src/$f"
+            sha256sum "$src/$f"
+          done
+          curl --fail --location --retry 2 --max-time 240 --output toolchain.tar.xz https://github.com/espressif/crosstool-NG/releases/download/esp-15.2.0_20251204/riscv32-esp-elf-15.2.0_20251204-x86_64-linux-gnu.tar.xz
+          printf '%s  %s\n' 'ace5aae6afe98f754947be043d40173e2e22ace57754b11a394b7238eefa01cf' toolchain.tar.xz | sha256sum -c -
+          tar -xJf toolchain.tar.xz
+          cxx="$(find "$work" -path '*/bin/riscv32-esp-elf-g++' -print -quit)"
+          test -n "$cxx"
+          bin="$(dirname "$cxx")"
+          "$cxx" --version
+          "$bin/riscv32-esp-elf-ld" --version | head -n 1
+          flags=(-std=gnu++23 -march=rv32imc -mabi=ilp32 -Os -ffreestanding -fno-exceptions -fno-rtti -ffunction-sections -fdata-sections)
+          printf '' | "$cxx" "${flags[@]}" -dM -E -x c++ - | grep '^#define __cplusplus 202302L$'
+          for p in default no_guard; do
+            extra=()
+            if [[ "$p" == no_guard ]]; then extra=(-fno-threadsafe-statics); fi
+            "$cxx" "${flags[@]}" "${extra[@]}" -c "$src/R007-rv32-probe.cpp" -o "r007-$p.o"
+          done
+          for p in relax norelax; do
+            extra=()
+            if [[ "$p" == norelax ]]; then extra=(-mno-relax); fi
+            "$cxx" "${flags[@]}" "${extra[@]}" -c "$src/R008-roots.cpp" -o "roots-$p.o"
+            "$cxx" "${flags[@]}" "${extra[@]}" -c "$src/R008-providers.cpp" -o "providers-$p.o"
+            "$bin/riscv32-esp-elf-ld" -r "roots-$p.o" "providers-$p.o" -o "combined-$p.o"
+            "$bin/riscv32-esp-elf-gcc" -march=rv32imc -mabi=ilp32 "${extra[@]}" -c "$src/R009-branches.S" -o "branches-$p.o"
+          done
+          for f in *.o; do
+            sha256sum "$f"
+            "$bin/riscv32-esp-elf-readelf" -h "$f" > header.txt
+            grep -Eq 'Class:.*ELF32' header.txt
+            grep -Eq 'Type:.*REL' header.txt
+            grep -Eq 'Machine:.*RISC-V' header.txt
+            "$bin/riscv32-esp-elf-size" "$f"
+          done
+          for f in r007-*.o combined-*.o branches-*.o; do
+            echo "BEGIN_EVIDENCE $f"
+            "$bin/riscv32-esp-elf-readelf" -SWrs "$f"
+            "$bin/riscv32-esp-elf-objdump" -dr "$f"
+            echo "END_EVIDENCE $f"
+          done
+          failed=0
+          if python3 "$src/R008-scan.py" combined-relax.o combined-norelax.o; then
+            echo 'R008_SCANNER=PASS'
+          else
+            echo 'R008_SCANNER=FAIL_OR_TOOLCHAIN_DIFFERENCE'
+            failed=1
+          fi
+          if python3 "$src/R009-scan.py" branches-relax.o branches-norelax.o; then
+            echo 'R009_SCANNER=PASS'
+          else
+            echo 'R009_SCANNER=FAIL_OR_TOOLCHAIN_DIFFERENCE'
+            failed=1
+          fi
+          echo 'SCOPE=ET_REL_ONLY_NO_FIRMWARE_NO_EXECUTION'
+          test "$failed" = 0
