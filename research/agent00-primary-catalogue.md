@@ -273,3 +273,5 @@ For the 36 additional distinct stage reports (71–106), current evidence accoun
 **Post-snapshot extension (Stage 127):** [OTA protocol generation delta](ota-generation-delta.md). Compares all archived 1.x binaries with 04.00.00.02, distinguishes legacy pushall sequence_id from the new journal-backed OTA status sequence, and establishes that ota_journal is not present in the archived 1.x snapshots.
 
 **Post-snapshot extension (Stage 128):** [OTA task-result fallback schema](ota-task-result-schema.md). Recovers the third validator branch, conditional FAILED error allow-list (22 entries), optional message/component_code, component_sn rejection and CONFIRMED metadata-tail reuse; original catalogue counts remain unchanged.
+
+**Post-snapshot extension (Stage 130):** [MQTT topic namespace and ESP-MQTT provenance](mqtt-topic-namespace.md). Establishes seven direction/channel topic templates, separates legacy report/request literals, pins the ESP-MQTT submodule revision and checks upstream task/event/publish/enqueue/outbox contracts. OTA envelope-to-client/publish/QoS mapping remains unresolved; original catalogue counts remain unchanged.

@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "stage": 130,
+  "agent": "00",
+  "firmware": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "path": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+    "version": "04.00.00.02",
+    "sha256": "a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207"
+  },
+  "topic_namespace": {
+    "template": {
+      "literal": "device/%s/%s/%s",
+      "address": "0x3c0f7030",
+      "formatter": "0x420454fc",
+      "formatter_caller_wrapper": "0x42045530",
+      "topic_set_caller": "0x4200ddd2",
+      "format_function": "0x420cdc8e"
+    },
+    "channels": [
+      {
+        "topic": "device/<serial>/down/cmd",
+        "direction": "down",
+        "direction_literal": "down",
+        "direction_address": "0x3c0f7040",
+        "channel": "cmd",
+        "channel_address": "0x3c0f3fa0",
+        "formatter_call": "0x42045574"
+      },
+      {
+        "topic": "device/<serial>/down/config",
+        "direction": "down",
+        "direction_literal": "down",
+        "direction_address": "0x3c0f7040",
+        "channel": "config",
+        "channel_address": "0x3c0f47c8",
+        "formatter_call": "0x4204558c"
+      },
+      {
+        "topic": "device/<serial>/down/reply",
+        "direction": "down",
+        "direction_literal": "down",
+        "direction_address": "0x3c0f7040",
+        "channel": "reply",
+        "channel_address": "0x3c0f4384",
+        "formatter_call": "0x420455a4"
+      },
+      {
+        "topic": "device/<serial>/up/state",
+        "direction": "up",
+        "direction_literal": "up",
+        "direction_address": "0x3c0f7048",
+        "channel": "state",
+        "channel_address": "0x3c0fbafc",
+        "formatter_call": "0x420455c0"
+      },
+      {
+        "topic": "device/<serial>/up/telemetry",
+        "direction": "up",
+        "direction_literal": "up",
+        "direction_address": "0x3c0f7048",
+        "channel": "telemetry",
+        "channel_address": "0x3c0f465c",
+        "formatter_call": "0x420455d8"
+      },
+      {
+        "topic": "device/<serial>/up/event",
+        "direction": "up",
+        "direction_literal": "up",
+        "direction_address": "0x3c0f7048",
+        "channel": "event",
+        "channel_address": "0x3c0f87d4",
+        "formatter_call": "0x420455f0"
+      },
+      {
+        "topic": "device/<serial>/up/ack",
+        "direction": "up",
+        "direction_literal": "up",
+        "direction_address": "0x3c0f7048",
+        "channel": "ack",
+        "channel_address": "0x3c0f4274",
+        "formatter_call": "0x42045608"
+      }
+    ],
+    "legacy_topics": [
+      {
+        "template": "device/%s/report",
+        "address": "0x3c0f4148"
+      },
+      {
+        "template": "device/%s/request",
+        "address": "0x3c0f415c"
+      }
+    ],
+    "mqtt_markers": {
+      "cloud_mqtt": "0x3c0f3c9c",
+      "bambu_mqtt": "0x3c0f3cdc",
+      "bambu_mqtt_info": "0x3c0f4088",
+      "ha_mqtt_info": "0x3c0f4098",
+      "mqtt": "0x3c0f4230",
+      "MQTT_EVENTS": "0x3c0f5640",
+      "mqtt_format_pattern": "0x3c0f566c",
+      "mqtt_task": "0x3c0f5678"
+    },
+    "topic_semantics": "Seven device/<serial>/<direction>/<channel> topic buffers are created by a shared three-segment formatter; down/up direction is tied to the exact direction string addresses. The three downlink and four uplink classifications are static binary callsite evidence.",
+    "ota_linkage": "Not yet established whether ota_device_status payload is published on up/ack, up/event, another channel, or a different client. Do not assign an OTA channel until an explicit caller/publish data-flow is proven."
+  },
+  "source_provenance": {
+    "idf": {
+      "repository": "espressif/esp-idf",
+      "tag": "v5.3.3",
+      "commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+      "submodule_path": "components/mqtt/esp-mqtt",
+      "gitmodules_url": "../../espressif/esp-mqtt.git"
+    },
+    "mqtt": {
+      "repository": "espressif/esp-mqtt",
+      "commit": "cac1552e62b0474c162547b7cce345d7cd1aecfe",
+      "files": [
+        "mqtt_client.c",
+        "include/mqtt_client.h",
+        "lib/mqtt_outbox.c",
+        "lib/mqtt_msg.c"
+      ],
+      "source_markers": [
+        "ESP_EVENT_DEFINE_BASE(MQTT_EVENTS)",
+        "esp_mqtt_task",
+        "esp_mqtt_client_publish",
+        "esp_mqtt_client_enqueue",
+        "outbox_enqueue",
+        "MQTT_EVENT_PUBLISHED"
+      ]
+    },
+    "upstream_contract": {
+      "publish": "first transmission is attempted immediately; QoS 1/2 are maintained in outbox",
+      "enqueue": "store a message in outbox to be sent later",
+      "qos0": "sent only once",
+      "qos1_qos2": "unacknowledged messages can be retransmitted after configured timeout",
+      "caution": "These are upstream ESP-MQTT library behaviors, not proof of the device firmware's configured QoS, API call, clean-session setting, retry interval or broker settings."
+    }
+  },
+  "release_note": {
+    "path": "Firmware/04.00.00.02/readme.txt",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "noted": "04.00.00.02 README says this version does not support Web UI, Home Assistant (HA), or Klipper printer binding; it says Klipper binding will return in a next release.",
+    "interpretation": "Presence of ha_mqtt_info or other feature strings does not establish active HA support in this release."
+  },
+  "ci": {
+    "run_id": 51616546191,
+    "job_id": 159541558370,
+    "checker_commit": "d71d8091c9fa38e4ada1552e3b51f7bb1fc0ee2c",
+    "conclusion": "success",
+    "checks": {
+      "exact_firmware_topic_channel_client_and_MQTT_marker_strings": "20/20",
+      "shared_three_segment_topic_formatter": "1/1",
+      "direction_and_channel_callsite_address_bindings": "7/7",
+      "separate_legacy_report_request_literals": "2/2",
+      "topic_set_wrapper_call_and_guard": "2/2",
+      "ESP_IDF_submodule_and_ESP_MQTT_revision_provenance": "3/3",
+      "pinned_ESP_MQTT_event_task_publish_enqueue_outbox_contracts": "7/7"
+    }
+  },
+  "limits": [
+    "No OTA event payload to MQTT publish API call chain has been statically closed yet.",
+    "No proven mapping from the seven generated topic buffers to a particular MQTT client instance or subscribe/publish action.",
+    "No firmware QoS, clean-session, retransmit timeout, outbox limit or broker endpoint/certificate setting is asserted from the current evidence.",
+    "No packet capture, target runtime, server acceptance or physical/network test was performed.",
+    "ESP-IDF vendor dirty source equivalence to pinned public v5.3.3 remains unproven."
+  ]
+}

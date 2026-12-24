@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "stage": 130,
+  "agent": "00",
+  "run_id": 51616546191,
+  "job_id": 159541558370,
+  "checker_commit": "d71d8091c9fa38e4ada1552e3b51f7bb1fc0ee2c",
+  "conclusion": "success",
+  "checks": {
+    "exact_firmware_topic_channel_client_and_MQTT_marker_strings": "20/20",
+    "shared_three_segment_topic_formatter": "1/1",
+    "direction_and_channel_callsite_address_bindings": "7/7",
+    "separate_legacy_report_request_literals": "2/2",
+    "topic_set_wrapper_call_and_guard": "2/2",
+    "ESP_IDF_submodule_and_ESP_MQTT_revision_provenance": "3/3",
+    "pinned_ESP_MQTT_event_task_publish_enqueue_outbox_contracts": "7/7"
+  },
+  "firmware_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "firmware_sha256": "a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207",
+  "idf_reference_commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+  "mqtt_submodule_commit": "cac1552e62b0474c162547b7cce345d7cd1aecfe",
+  "scope": "Pinned firmware static address/string/callsite checks and upstream MQTT source provenance; no device network capture or runtime."
+}
