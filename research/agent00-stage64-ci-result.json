@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "stage": 64,
+  "agent": "00",
+  "verified_commit": "d2919fd3fdf713ec729aa7a3f9d20c783189f42a",
+  "run_id": 51509068370,
+  "job_id": 159185821169,
+  "status": "completed",
+  "conclusion": "success",
+  "primary_images": {
+    "passed": 6,
+    "total": 6
+  },
+  "static_calibration": {
+    "passed": 12,
+    "total": 12
+  },
+  "synthetic_raw_cases": {
+    "passed": 4096,
+    "total": 4096
+  },
+  "static_publication": {
+    "passed": 12,
+    "total": 12
+  },
+  "abstract_publication": {
+    "passed": 16,
+    "total": 16
+  },
+  "static_fault_routing": {
+    "passed": 12,
+    "total": 12
+  },
+  "static_update_admission": {
+    "passed": 12,
+    "total": 12
+  },
+  "notification_producer_inventory": {
+    "passed": 8,
+    "total": 8
+  },
+  "startup_request_initialization": {
+    "passed": 6,
+    "total": 6
+  },
+  "control_startup_order": {
+    "passed": 6,
+    "total": 6
+  },
+  "gpio_driver_service": {
+    "passed": 10,
+    "total": 10
+  },
+  "application_partition_boundary": {
+    "passed": 6,
+    "total": 6
+  },
+  "scope": "Static anchor groups and synthetic models only; no actual partition, electrical protection or physical safety verification."
+}
