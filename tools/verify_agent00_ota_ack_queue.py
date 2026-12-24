@@ -128,7 +128,7 @@ def main():
     assert branch(0x4200c76e,7,15,25,0x4200c7c4)  # reject once four records are pending
     assert branch(0x4200c77a,6,23,15,0x4200c7c4)  # reject if aggregate buffer extent exceeds 0x1800
     lui_addi(0x4200c77e,15,0x3fc96000+1552)
-    assert c_mv(0x4200c784,12,8)   # a2 <- payload length including NUL
+    assert c_mv(0x4200c786,12,8)   # a2 <- payload length including NUL
     # c.add a0,a5
     h=u16(0x4200c788)
     assert h&3==2 and ((h>>13)&7)==4 and ((h>>12)&1)==1 and ((h>>7)&31)==10 and ((h>>2)&31)==15
