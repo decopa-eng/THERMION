@@ -67,3 +67,6 @@ All six primary images: ROM clock query with MHz-to-Hz scaling; 1.0.4/04.x selec
 
 ## Stage 32 — Ajan 00
 Two-family direct task creation inventory: 22 sites each, known literal stack requests and unknowns distinguished; six-image resource category accounting and UI-size correlation. No runtime peak/heap/stack/CPU or energy measurement; no production sizing decision, P0 remains OPEN. See research/task-resource-inventory.md and JSON. Status-only chat.
+
+## Stage 33 — Ajan 00
+04.x two selected MQTT init configurations: Bambu-associated stack/input/output 3072/4096/512 B, outbox limit 0; cloud-associated 4096/3072/1024 B, outbox 8192; both task priority 11. Dynamic create site remains record-driven. SDK allocation and failure/normal selected destroy path traced. No peak heap, TLS/Wi-Fi buffer sizing or actual reclaim measurement; P0 open. See research/mqtt-memory-lifecycle.md and JSON. Status-only chat.

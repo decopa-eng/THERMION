@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "00",
+  "source_commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+  "version": "04.00.00.02",
+  "blob": "5ec0b14457892932d9faf7d2a1d7c184c2e8513e",
+  "method": "Pinned primary BIN reread; direct init-target reference screening and local RV32IMC stack stores, config-consumer operand and cleanup call analysis; public matching MQTT submodule comparison. No runtime.",
+  "sdk": {
+    "idf": "v5.3.3",
+    "mqtt_submodule": "cac1552e62b0474c162547b7cce345d7cd1aecfe",
+    "header": "include/mqtt_client.h",
+    "client": "mqtt_client.c",
+    "outbox": "lib/mqtt_outbox.c",
+    "defaults": "lib/include/mqtt_config.h"
+  },
+  "config": {
+    "pointer_sp_offset": 32,
+    "field_offsets": {
+      "priority": 164,
+      "stack": 168,
+      "input": 172,
+      "output": 176,
+      "outbox_low": 184,
+      "outbox_high": 188
+    },
+    "clients": [
+      {
+        "role": "Bambu-associated",
+        "init_call": "0x4200b2be",
+        "zero_call": "0x4200b270",
+        "zero_bytes": 192,
+        "priority": 11,
+        "stack_bytes": 3072,
+        "input_bytes": 4096,
+        "output_bytes": 512,
+        "outbox_limit": 0,
+        "stores": {
+          "priority": "0x4200b294",
+          "stack": "0x4200b29e",
+          "input": "0x4200b2a4",
+          "output": "0x4200b2bc"
+        },
+        "handle_store": "0x4200b2c2",
+        "null_branch": "0x4200b2c4"
+      },
+      {
+        "role": "cloud-associated",
+        "init_call": "0x4200de4e",
+        "zero_call": "0x4200dde2",
+        "zero_bytes": 184,
+        "priority": 11,
+        "stack_bytes": 4096,
+        "input_bytes": 3072,
+        "output_bytes": 1024,
+        "outbox_limit": 8192,
+        "stores": {
+          "priority": "0x4200de1c",
+          "stack": "0x4200de20",
+          "input": "0x4200de2c",
+          "output": "0x4200de46",
+          "outbox_low": "0x4200de48",
+          "outbox_high": "0x4200de4a"
+        },
+        "handle_store": "0x4200de52",
+        "null_branch": "0x4200de54"
+      }
+    ],
+    "consumer": {
+      "entry": "0x4201670a",
+      "priority_load": "0x420167c6",
+      "priority_default": 5,
+      "priority_store": "0x420167d0",
+      "stack_load": "0x420167d2",
+      "stack_default": 6144,
+      "stack_store": "0x420167e0",
+      "input_load": "0x42016776",
+      "input_default": 1024,
+      "output_load": "0x42016784",
+      "output_fallback": "0x4201678c",
+      "output_init_call": "0x4201678e",
+      "input_free_call": "0x4201679e",
+      "input_alloc_call": "0x420167a8",
+      "input_pointer_store": "0x420167ac",
+      "input_alloc_failure": "0x420167ae",
+      "input_length_store": "0x420167b6",
+      "outbox_loads": [
+        "0x420169aa",
+        "0x420169ae"
+      ],
+      "outbox_stores": [
+        "0x420169b4",
+        "0x420169bc"
+      ],
+      "outbox_internal_offsets": [
+        120,
+        124
+      ]
+    },
+    "task_create": {
+      "site": "0x42016c3e",
+      "target": "0x420e7cc0",
+      "priority_load": "0x42016c26",
+      "stack_load": "0x42016c28",
+      "config_pointer_load": "0x42016c1c"
+    }
+  },
+  "allocations": {
+    "init_entry": "0x42016d98",
+    "client": {
+      "count": 1,
+      "size": 248,
+      "capability_argument": 4096,
+      "call": "0x42016dae"
+    },
+    "error_record": {
+      "count": 1,
+      "size": 24,
+      "call": "0x42016dbe",
+      "store": "0x42016dc2"
+    },
+    "config": {
+      "count": 1,
+      "size": 136,
+      "call": "0x42016740",
+      "store": "0x42016744"
+    },
+    "outbox": {
+      "init_call": "0x42016dd4",
+      "entry": "0x420178e2",
+      "object_size": 16,
+      "object_call": "0x420178f0",
+      "list_size": 8,
+      "list_call": "0x42017900",
+      "list_fail_free": "0x4201790e"
+    },
+    "out_buffer": {
+      "entry": "0x42017898",
+      "allocation_call": "0x420178b8",
+      "pointer_store": "0x420178bc",
+      "size_store": "0x420178c0",
+      "failure_result": 257
+    },
+    "init_fail_destroy": "0x42016e3c",
+    "destroy": {
+      "entry": "0x42016d32",
+      "running_test": "0x42016d40",
+      "stop_call": "0x42016d42",
+      "config_cleanup_call": "0x42016d48",
+      "config_cleanup": "0x42016486",
+      "input_free": "0x4201649c",
+      "output_free_wrapper": "0x420178d4",
+      "output_free_call": "0x420164a4",
+      "transport_cleanup_candidate": "0x42016d50",
+      "outbox_cleanup_call": "0x42016d5a",
+      "outbox_cleanup": "0x42017c8c",
+      "outbox_delete_all_candidate": "0x42017c94",
+      "list_free": "0x42017c9e",
+      "outbox_free": "0x42017cae",
+      "status_cleanup_candidate": "0x42016d64",
+      "lock_cleanup_candidate": "0x42016d6e",
+      "error_free": "0x42016d7a",
+      "client_free": "0x42016d84",
+      "application_bambu_call": "0x4200b31a",
+      "application_handle_clear": "0x4200b31e"
+    }
+  },
+  "limits": [
+    "Two selected MQTT init callsites and one dynamic task-create site, not all network clients or concurrent instances.",
+    "Outbox limit zero means no configured positive limit at selected call according to SDK, not unlimited physical memory; 8192 is payload/accounting policy, not maximum heap allocation.",
+    "Literal buffer and task arguments exclude transport/TLS, queue/item metadata, allocator overhead, TCB and other allocations; no peak or measured reclaim claim.",
+    "Public SDK identity structural, not recovered symbols; no full CFG or allocator-failure injection, no exhaustive resource-lifetime proof.",
+    "No network interaction, secrets, build, hardware tests or P0 closure."
+  ]
+}

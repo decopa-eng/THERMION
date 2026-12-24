@@ -79,3 +79,4 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 32 — Task creation and resource inventory](task-resource-inventory.md), [evidence](task-resource-inventory-evidence.json): 44 direct task-create sites, selected stack requests and six-image flash/RAM category deltas.
 - [AJAN 01 — Prusa stage 08](agent01/prusa-08.md), [evidence](agent01/prusa-08-evidence.json).
 - [AJAN 01 — Prusa stage 09](agent01/prusa-09.md), [evidence](agent01/prusa-09-evidence.json).
+- [Stage 33 — MQTT memory and lifecycle](mqtt-memory-lifecycle.md), [evidence](mqtt-memory-lifecycle-evidence.json): selected two client buffer/stack/outbox configurations, dynamic task arguments, allocation and teardown paths.
