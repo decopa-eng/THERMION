@@ -1,0 +1,633 @@
+{
+  "schema": 1,
+  "stage": "THM-A02-R018",
+  "baseline": "dea81ef1b91d2964ca075d6ee712db35125f1c54",
+  "ci": {
+    "run": 51483108018,
+    "job": 159100276693,
+    "workflow_commit": "40391a52dcd8def9c7e889297ae599694d7c7c22",
+    "conclusion": "success",
+    "log_lines": 1389,
+    "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "compiler": "15.2.0 esp-15.2.0_20251204",
+    "std": [
+      "gnu++26",
+      "gnu++23"
+    ],
+    "config": "CONFIG_LIBC_PICOLIBC=y",
+    "mqtt_version": "1.2.0",
+    "component_hash": "ffe3c2866ca7c7db72b93ce6103026036ad21f6fa6efe03ae68d054f2cc4e18d",
+    "manifest_hash": "03b8619efb0692d8856b179630296dafade339db840db8dd2396d6bd62e70505",
+    "ninja_actions": 1011,
+    "archive_objects": [
+      {
+        "name": "mqtt_client.c.obj",
+        "text": 19219,
+        "data": 0,
+        "bss": 0
+      },
+      {
+        "name": "platform.c.obj",
+        "text": 297,
+        "data": 0,
+        "bss": 0
+      }
+    ],
+    "probe": {
+      "text": 6,
+      "data": 0,
+      "bss": 0,
+      "format": "ELF32 REL RISC-V"
+    },
+    "limits": "Separate mqtt_msg and mqtt_outbox archives not sized by workflow; no full link, runtime or product dependency admission"
+  },
+  "model": {
+    "result": "PASS",
+    "baseline": 17,
+    "mutations": 6,
+    "executions": 119,
+    "base": [
+      {
+        "name": "empty",
+        "expected": [],
+        "actual": [],
+        "pass": true
+      },
+      {
+        "name": "exact_bytes",
+        "expected": [
+          [
+            "ok",
+            1,
+            6
+          ]
+        ],
+        "actual": [
+          [
+            "ok",
+            1,
+            6
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "name": "over_bytes",
+        "expected": [
+          [
+            "full",
+            0,
+            0
+          ]
+        ],
+        "actual": [
+          [
+            "full",
+            0,
+            0
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "name": "sum_bytes",
+        "expected": [
+          [
+            "ok",
+            1,
+            4
+          ],
+          [
+            "full",
+            1,
+            4
+          ]
+        ],
+        "actual": [
+          [
+            "ok",
+            1,
+            4
+          ],
+          [
+            "full",
+            1,
+            4
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "name": "zero_count",
+        "expected": [
+          [
+            "ok",
+            1,
+            0
+          ],
+          [
+            "ok",
+            2,
+            0
+          ],
+          [
+            "ok",
+            3,
+            0
+          ],
+          [
+            "full",
+            3,
+            0
+          ]
+        ],
+        "actual": [
+          [
+            "ok",
+            1,
+            0
+          ],
+          [
+            "ok",
+            2,
+            0
+          ],
+          [
+            "ok",
+            3,
+            0
+          ],
+          [
+            "full",
+            3,
+            0
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "name": "duplicate",
+        "expected": [
+          [
+            "ok",
+            1,
+            2
+          ],
+          [
+            "invalid",
+            1,
+            2
+          ]
+        ],
+        "actual": [
+          [
+            "ok",
+            1,
+            2
+          ],
+          [
+            "invalid",
+            1,
+            2
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "name": "negative",
+        "expected": [
+          [
+            "invalid",
+            0,
+            0
+          ]
+        ],
+        "actual": [
+          [
+            "invalid",
+            0,
+            0
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "name": "fractional",
+        "expected": [
+          [
+            "invalid",
+            0,
+            0
+          ]
+        ],
+        "actual": [
+          [
+            "invalid",
+            0,
+            0
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "name": "unsafe",
+        "expected": [
+          [
+            "invalid",
+            0,
+            0
+          ]
+        ],
+        "actual": [
+          [
+            "invalid",
+            0,
+            0
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "name": "metadata_failure",
+        "expected": [
+          [
+            "failed",
+            0,
+            0
+          ]
+        ],
+        "actual": [
+          [
+            "failed",
+            0,
+            0
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "name": "payload_failure",
+        "expected": [
+          [
+            "failed",
+            0,
+            0
+          ]
+        ],
+        "actual": [
+          [
+            "failed",
+            0,
+            0
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "name": "failure_existing",
+        "expected": [
+          [
+            "ok",
+            1,
+            2
+          ],
+          [
+            "failed",
+            1,
+            2
+          ]
+        ],
+        "actual": [
+          [
+            "ok",
+            1,
+            2
+          ],
+          [
+            "failed",
+            1,
+            2
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "name": "double_delete",
+        "expected": [
+          [
+            "ok",
+            1,
+            2
+          ],
+          [
+            "ok",
+            0,
+            0
+          ],
+          [
+            "missing",
+            0,
+            0
+          ]
+        ],
+        "actual": [
+          [
+            "ok",
+            1,
+            2
+          ],
+          [
+            "ok",
+            0,
+            0
+          ],
+          [
+            "missing",
+            0,
+            0
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "name": "clear",
+        "expected": [
+          [
+            "ok",
+            1,
+            2
+          ],
+          [
+            "ok",
+            2,
+            5
+          ],
+          [
+            "ok",
+            0,
+            0
+          ],
+          [
+            "ok",
+            0,
+            0
+          ]
+        ],
+        "actual": [
+          [
+            "ok",
+            1,
+            2
+          ],
+          [
+            "ok",
+            2,
+            5
+          ],
+          [
+            "ok",
+            0,
+            0
+          ],
+          [
+            "ok",
+            0,
+            0
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "name": "expiry_boundary",
+        "expected": [
+          [
+            "ok",
+            1,
+            4
+          ],
+          [
+            "ok",
+            1,
+            4
+          ],
+          [
+            "ok",
+            1,
+            4
+          ],
+          [
+            "ok",
+            1,
+            4
+          ],
+          [
+            "ok",
+            0,
+            0
+          ]
+        ],
+        "actual": [
+          [
+            "ok",
+            1,
+            4
+          ],
+          [
+            "ok",
+            1,
+            4
+          ],
+          [
+            "ok",
+            1,
+            4
+          ],
+          [
+            "ok",
+            1,
+            4
+          ],
+          [
+            "ok",
+            0,
+            0
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "name": "mixed_age",
+        "expected": [
+          [
+            "ok",
+            1,
+            4
+          ],
+          [
+            "ok",
+            1,
+            4
+          ],
+          [
+            "ok",
+            2,
+            6
+          ],
+          [
+            "ok",
+            2,
+            6
+          ],
+          [
+            "ok",
+            1,
+            2
+          ]
+        ],
+        "actual": [
+          [
+            "ok",
+            1,
+            4
+          ],
+          [
+            "ok",
+            1,
+            4
+          ],
+          [
+            "ok",
+            2,
+            6
+          ],
+          [
+            "ok",
+            2,
+            6
+          ],
+          [
+            "ok",
+            1,
+            2
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "name": "no_implicit_expiry",
+        "expected": [
+          [
+            "ok",
+            1,
+            6
+          ],
+          [
+            "ok",
+            1,
+            6
+          ],
+          [
+            "ok",
+            1,
+            6
+          ],
+          [
+            "full",
+            1,
+            6
+          ],
+          [
+            "ok",
+            0,
+            0
+          ],
+          [
+            "ok",
+            1,
+            1
+          ]
+        ],
+        "actual": [
+          [
+            "ok",
+            1,
+            6
+          ],
+          [
+            "ok",
+            1,
+            6
+          ],
+          [
+            "ok",
+            1,
+            6
+          ],
+          [
+            "full",
+            1,
+            6
+          ],
+          [
+            "ok",
+            0,
+            0
+          ],
+          [
+            "ok",
+            1,
+            1
+          ]
+        ],
+        "pass": true
+      }
+    ],
+    "mutation_results": [
+      {
+        "name": "no_count",
+        "detected_by": [
+          "zero_count"
+        ]
+      },
+      {
+        "name": "no_bytes",
+        "detected_by": [
+          "over_bytes",
+          "sum_bytes",
+          "no_implicit_expiry"
+        ]
+      },
+      {
+        "name": "failed_accounting",
+        "detected_by": [
+          "metadata_failure",
+          "payload_failure",
+          "failure_existing"
+        ]
+      },
+      {
+        "name": "double_release",
+        "detected_by": [
+          "double_delete"
+        ]
+      },
+      {
+        "name": "clear_leak",
+        "detected_by": [
+          "clear"
+        ]
+      },
+      {
+        "name": "expiry_leak",
+        "detected_by": [
+          "expiry_boundary",
+          "mixed_age",
+          "no_implicit_expiry"
+        ]
+      }
+    ],
+    "scope": "symbolic noncritical diagnostic queue; invented sizes and age; not actual allocator, MQTT outbox, production policy, firmware or safety test",
+    "commit": "5cdf37a17b720900db2f981cfa8ce3c9bf470851",
+    "execution": "V8 isolate; same function serialized"
+  }
+}
