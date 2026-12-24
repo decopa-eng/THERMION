@@ -59,11 +59,11 @@ An actual unresolved desk question remains OPEN. Do not close it merely because 
 | RP04 | CLOSED-EVIDENCED — [authority continuity](RP04-authority-continuity.md); runtime and physical supervision open |
 | RP05 | CLOSED-EVIDENCED — [blackout/backlog](RP05-blackout-backlog.md); measured timing open |
 | RP06 | CLOSED-EVIDENCED — [local action and diagnostics](RP06-local-action-diagnostics.md); delivery/physical evidence open |
-| RP07 | OPEN — not yet evaluated under this plan |
+| RP07 | CLOSED-EVIDENCED — [network ownership](RP07-network-ownership.md); runtime acceptance open |
 | RP08 | OPEN — not yet evaluated under this plan |
 | RP09 | OPEN — not yet evaluated under this plan |
 | RP10 | OPEN — not yet evaluated under this plan |
 | RP11 | OPEN — not yet evaluated under this plan |
 | RP12 | OPEN — not yet evaluated under this plan |
 
-**Residual research plan:** 6/12 (50%) desk dispositions. RP01–RP06 complete within stated desk scope. Physical/primary-analysis dependencies remain open. Next: RP07. Previous completed evidence remains valid. Firmware development remains deferred by owner instruction until the research phase is reviewed and completed. Independent Clean-Room Firmware mandatory.
+**Residual research plan:** 7/12 (58.33%) desk dispositions. RP01–RP07 complete within stated desk scope. Physical/primary-analysis dependencies remain open. Next: RP08. Previous completed evidence remains valid. Firmware development remains deferred by owner instruction until the research phase is reviewed and completed. Independent Clean-Room Firmware mandatory.
