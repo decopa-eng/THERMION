@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "stage": "R014",
+  "baseline": "fa6db97e15bb5610be76c117756023160e09dd8d",
+  "priorEvidence": {
+    "path": "R013-evidence.json",
+    "blob": "51bb6358145e22cf33d5ba33b5c130f1dcfb3504",
+    "firstTriggerForest": {
+      "__cxa_guard_acquire": [
+        "cxx_guards.cpp.obj",
+        "abort.c.obj",
+        "assert.c.obj",
+        "memcpy.c.obj",
+        "memset.S.o",
+        "strlen.c.o",
+        "libc_stdlib_itoa.c.o",
+        "libc_stdlib_utoa.c.o",
+        "libc_string_strcat.c.o"
+      ],
+      "__atomic_fetch_add_4": [
+        "stdatomic.c.obj",
+        "memcmp.c.obj"
+      ],
+      "__udivdi3": [
+        "_udivdi3.o",
+        "_clz.o"
+      ]
+    },
+    "warning": "First extraction reason only, not complete dependency graph or per-feature ownership."
+  },
+  "localHostExperiment": {
+    "actualToolchain": "gcc (Debian 14.2.0-19) 14.2.0; GNU ld 2.44",
+    "architecture": "x86_64",
+    "language": "C",
+    "executed": "local container; no linked executable executed",
+    "profiles": [
+      {
+        "mask": 0,
+        "mode": "extract",
+        "text": 47,
+        "data": 0,
+        "bss": 0,
+        "helper_a": false,
+        "helper_b": false,
+        "undefined_unknown_dependency": false,
+        "format": "ET_REL",
+        "programHeaders": 0
+      },
+      {
+        "mask": 0,
+        "mode": "gc",
+        "text": 47,
+        "data": 0,
+        "bss": 0,
+        "helper_a": false,
+        "helper_b": false,
+        "undefined_unknown_dependency": false,
+        "format": "ET_REL",
+        "programHeaders": 0
+      },
+      {
+        "mask": 1,
+        "mode": "extract",
+        "text": 126,
+        "data": 0,
+        "bss": 0,
+        "helper_a": true,
+        "helper_b": true,
+        "undefined_unknown_dependency": true,
+        "format": "ET_REL",
+        "programHeaders": 0
+      },
+      {
+        "mask": 1,
+        "mode": "gc",
+        "text": 101,
+        "data": 0,
+        "bss": 0,
+        "helper_a": true,
+        "helper_b": false,
+        "undefined_unknown_dependency": true,
+        "format": "ET_REL",
+        "programHeaders": 0
+      },
+      {
+        "mask": 2,
+        "mode": "extract",
+        "text": 126,
+        "data": 0,
+        "bss": 0,
+        "helper_a": true,
+        "helper_b": true,
+        "undefined_unknown_dependency": true,
+        "format": "ET_REL",
+        "programHeaders": 0
+      },
+      {
+        "mask": 2,
+        "mode": "gc",
+        "text": 102,
+        "data": 0,
+        "bss": 0,
+        "helper_a": false,
+        "helper_b": true,
+        "undefined_unknown_dependency": true,
+        "format": "ET_REL",
+        "programHeaders": 0
+      },
+      {
+        "mask": 3,
+        "mode": "extract",
+        "text": 135,
+        "data": 0,
+        "bss": 0,
+        "helper_a": true,
+        "helper_b": true,
+        "undefined_unknown_dependency": true,
+        "format": "ET_REL",
+        "programHeaders": 0
+      },
+      {
+        "mask": 3,
+        "mode": "gc",
+        "text": 135,
+        "data": 0,
+        "bss": 0,
+        "helper_a": true,
+        "helper_b": true,
+        "undefined_unknown_dependency": true,
+        "format": "ET_REL",
+        "programHeaders": 0
+      }
+    ],
+    "secondIndependentInspection": {
+      "mask": 1,
+      "extract": {
+        "undefinedSymbol": true,
+        "referenceRelocation": true,
+        "helper_b_section": true
+      },
+      "rootGC": {
+        "undefinedSymbol": true,
+        "referenceRelocation": false,
+        "helper_b_section": false,
+        "discardedHelperBBytes": 5,
+        "ehFrameContainsNoneRelocation": true
+      }
+    },
+    "limits": "Small generic host fixtures; no target ABI or actual product measurements; artifact files temporary and not hashed."
+  },
+  "plannedTargetExperiment": {
+    "workflow": "../../.github/workflows/agent98-r014-helper-attribution.yml",
+    "revision": "dbbfc7ddf942336bc4fecbbf07d76c7106c39fa4",
+    "workflowBlob": "93226df83ec93904baaebf9ea8198668aed61bf1",
+    "run": 51503868032,
+    "job": 159168724314,
+    "status": "in_progress",
+    "conclusion": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Prepare original nondeployable probe",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Exact SDK archives and sixteen-mask ET_REL comparison",
+        "status": "in_progress",
+        "conclusion": null,
+        "number": 4
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "pending",
+        "conclusion": null,
+        "number": 8
+      }
+    ],
+    "sourceBlobs": [
+      {
+        "path": "R014-mask-probe.cpp",
+        "blob": "9de19c12d2aebe8f007db2109955e263e959bae4"
+      },
+      {
+        "path": "R014-attribution.py",
+        "blob": "d22aaba32cdbf9c0dca4c85bc8c070fd75903860"
+      }
+    ],
+    "featureBits": {
+      "1": "wide unsigned division",
+      "2": "32-bit atomic fetch-add",
+      "4": "64-bit atomic fetch-add",
+      "8": "dynamic local static initialization"
+    },
+    "plannedProfiles": 16,
+    "plannedPartialLinks": 32,
+    "plannedELFChecks": 48,
+    "plannedMarginalComparisonsPerMode": 32,
+    "plannedPairwiseInteractionComparisonsPerMode": 24,
+    "scope": "No final SDK application link or actual device addresses; report completion separately."
+  },
+  "limitations": [
+    "No new OEM decompilation or product code change",
+    "No target runner result admitted in this launch receipt",
+    "Host undefined-symbol retention is a counterexample, not proof the target linker produces the same result",
+    "GC data still require retained-relocation analysis; not a complete call graph or runtime safety proof"
+  ]
+}
