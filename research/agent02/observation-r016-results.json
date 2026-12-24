@@ -1,0 +1,183 @@
+{
+  "result": "PASS",
+  "baseline_cases": 23,
+  "baseline_pass": 23,
+  "mutants": 7,
+  "mutants_detected": 7,
+  "fixture_runs": 184,
+  "base": [
+    {
+      "name": "empty",
+      "expected": "incomplete",
+      "actual": "incomplete"
+    },
+    {
+      "name": "heartbeat_only",
+      "expected": "incomplete",
+      "actual": "incomplete"
+    },
+    {
+      "name": "one_channel",
+      "expected": "incomplete",
+      "actual": "incomplete"
+    },
+    {
+      "name": "valid_pair",
+      "expected": "complete",
+      "actual": "complete"
+    },
+    {
+      "name": "age_boundary",
+      "expected": "complete",
+      "actual": "complete"
+    },
+    {
+      "name": "age_expired",
+      "expected": "stale",
+      "actual": "stale"
+    },
+    {
+      "name": "heartbeat_after_expiry",
+      "expected": "stale",
+      "actual": "stale"
+    },
+    {
+      "name": "failed_adc",
+      "expected": "incomplete",
+      "actual": "incomplete"
+    },
+    {
+      "name": "failed_calibration",
+      "expected": "incomplete",
+      "actual": "incomplete"
+    },
+    {
+      "name": "nonfinite",
+      "expected": "incomplete",
+      "actual": "incomplete"
+    },
+    {
+      "name": "nan",
+      "expected": "incomplete",
+      "actual": "incomplete"
+    },
+    {
+      "name": "future_sample",
+      "expected": "incomplete",
+      "actual": "incomplete"
+    },
+    {
+      "name": "skew_boundary",
+      "expected": "complete",
+      "actual": "complete"
+    },
+    {
+      "name": "skew_exceeded",
+      "expected": "incoherent",
+      "actual": "incoherent"
+    },
+    {
+      "name": "reset",
+      "expected": "incomplete",
+      "actual": "incomplete"
+    },
+    {
+      "name": "remap",
+      "expected": "incomplete",
+      "actual": "incomplete"
+    },
+    {
+      "name": "old_epoch_after_reset",
+      "expected": "incomplete",
+      "actual": "incomplete"
+    },
+    {
+      "name": "new_epoch_pair",
+      "expected": "complete",
+      "actual": "complete"
+    },
+    {
+      "name": "duplicate_cannot_restore",
+      "expected": "incomplete",
+      "actual": "incomplete"
+    },
+    {
+      "name": "older_cannot_restore",
+      "expected": "incomplete",
+      "actual": "incomplete"
+    },
+    {
+      "name": "new_success_restores",
+      "expected": "complete",
+      "actual": "complete"
+    },
+    {
+      "name": "refresh_one_only",
+      "expected": "stale",
+      "actual": "stale"
+    },
+    {
+      "name": "invalid_channel",
+      "expected": "incomplete",
+      "actual": "incomplete"
+    }
+  ],
+  "mutation_results": [
+    {
+      "name": "heartbeat_fresh",
+      "killedBy": [
+        "heartbeat_only",
+        "heartbeat_after_expiry"
+      ]
+    },
+    {
+      "name": "retain_failed",
+      "killedBy": [
+        "failed_adc",
+        "failed_calibration",
+        "nonfinite",
+        "nan",
+        "duplicate_cannot_restore",
+        "older_cannot_restore"
+      ]
+    },
+    {
+      "name": "retain_epoch",
+      "killedBy": [
+        "reset",
+        "remap",
+        "old_epoch_after_reset"
+      ]
+    },
+    {
+      "name": "ignore_sequence",
+      "killedBy": [
+        "duplicate_cannot_restore",
+        "older_cannot_restore"
+      ]
+    },
+    {
+      "name": "allow_future",
+      "killedBy": [
+        "future_sample"
+      ]
+    },
+    {
+      "name": "ignore_age",
+      "killedBy": [
+        "age_expired",
+        "heartbeat_after_expiry",
+        "refresh_one_only"
+      ]
+    },
+    {
+      "name": "ignore_skew",
+      "killedBy": [
+        "skew_exceeded"
+      ]
+    }
+  ],
+  "scope": "Original executable abstract observation ledger and explicit fixture oracles; mutation detection is not implementation coverage, product safety, measured timing or firmware testing",
+  "execution": "V8 isolate; same function serialized",
+  "model_commit": "56994b5a8db98fdec7ce3b078c645527dc417474"
+}
