@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "scope": "Synthetic capability, version metadata, integrity admission and lifecycle predicates; no protocol decoder, CRC implementation, network or physical control.",
+  "total": 29,
+  "passed": 29,
+  "cases": [
+    {
+      "name": "capability_0",
+      "pass": true
+    },
+    {
+      "name": "capability_1",
+      "pass": true
+    },
+    {
+      "name": "capability_2",
+      "pass": true
+    },
+    {
+      "name": "capability_3",
+      "pass": true
+    },
+    {
+      "name": "capability_4",
+      "pass": true
+    },
+    {
+      "name": "capability_5",
+      "pass": true
+    },
+    {
+      "name": "version_0",
+      "pass": true
+    },
+    {
+      "name": "version_1",
+      "pass": true
+    },
+    {
+      "name": "version_2",
+      "pass": true
+    },
+    {
+      "name": "version_3",
+      "pass": true
+    },
+    {
+      "name": "version_4",
+      "pass": true
+    },
+    {
+      "name": "all_valid",
+      "pass": true
+    },
+    {
+      "name": "reject_false_complete",
+      "pass": true
+    },
+    {
+      "name": "reject_missing_complete",
+      "pass": true
+    },
+    {
+      "name": "reject_false_marker",
+      "pass": true
+    },
+    {
+      "name": "reject_missing_marker",
+      "pass": true
+    },
+    {
+      "name": "reject_false_headerIntegrity",
+      "pass": true
+    },
+    {
+      "name": "reject_missing_headerIntegrity",
+      "pass": true
+    },
+    {
+      "name": "reject_false_payloadIntegrity",
+      "pass": true
+    },
+    {
+      "name": "reject_missing_payloadIntegrity",
+      "pass": true
+    },
+    {
+      "name": "reject_false_identity",
+      "pass": true
+    },
+    {
+      "name": "reject_missing_identity",
+      "pass": true
+    },
+    {
+      "name": "reject_false_result",
+      "pass": true
+    },
+    {
+      "name": "reject_missing_result",
+      "pass": true
+    },
+    {
+      "name": "lifecycle_disconnected",
+      "pass": true
+    },
+    {
+      "name": "lifecycle_port_connected",
+      "pass": true
+    },
+    {
+      "name": "lifecycle_identity_verified",
+      "pass": true
+    },
+    {
+      "name": "lifecycle_baseline_verified",
+      "pass": true
+    },
+    {
+      "name": "lifecycle_future",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "Public documentation, release metadata, selected Cura source and Luban-test path comparison. No vendor code imported, firmware download, device access, or Prusa research.",
+  "inventory": [
+    {
+      "repo": "Snapmaker/Documentation",
+      "ref": "21b388462921e914c3f5a21e8796239face29767",
+      "blobs": 275,
+      "truncated": false
+    },
+    {
+      "repo": "Snapmaker/snapmaker-version-center",
+      "ref": "6e2cff13807e6b4a1904b94cc303026ef5eff0e0",
+      "blobs": 345,
+      "truncated": false
+    },
+    {
+      "repo": "Snapmaker/server-api-test",
+      "ref": "6a11b67f57ab48d5c1cb4fa1514c0a516fff90a0",
+      "blobs": 13,
+      "truncated": false
+    },
+    {
+      "repo": "Snapmaker/Luban-test",
+      "ref": "a5d3ee291b2c0073dca1f16812d79a3999d9cb2a",
+      "blobs": 1611,
+      "truncated": false
+    },
+    {
+      "repo": "Snapmaker/SnapmakerCuraPlugin",
+      "ref": "717cd07ec4a18d6d4fb345e1f328a091f1dac4e3",
+      "blobs": 91,
+      "truncated": false
+    }
+  ],
+  "blob_total": 2335,
+  "versions": [
+    {
+      "family": "Artisan",
+      "version": "Artisan_V2.8.1_20260626",
+      "package_size_metadata": 144867328,
+      "files": [
+        {
+          "path": "upgrade/firmware/a400/version.json",
+          "blob": "437e5061f8abb17ea8d72c73784cd3b9b497f1b8"
+        },
+        {
+          "path": "upgrade/firmware/a400/version_cn.json",
+          "blob": "ab482377e7b4b7b54c119dbf28de6cf55c1dfb5f"
+        }
+      ],
+      "observation": "Release metadata describes revised multi-zone bed heating, flame detection and dual-nozzle lift detection. No safety settings transferred.",
+      "qualification": "EN/CN version and size fields agree at pinned snapshot; no binary retrieved, no minimum supported firmware proven."
+    },
+    {
+      "family": "SM2",
+      "version": "Snapmaker2_V1.21.0_20260213",
+      "package_size_metadata": 78004224,
+      "files": [
+        {
+          "path": "upgrade/firmware/fabscreen/version.json",
+          "blob": "edc1ce113b0246219592ce26fe9eec8b9f20af87"
+        },
+        {
+          "path": "upgrade/firmware/fabscreen/version_cn.json",
+          "blob": "5fdfa24cd5ab580da4de2994e4c42e45abfd7a7a"
+        }
+      ],
+      "observation": "Direct Snapmaker Orca network connection feature and repeat-job UI described.",
+      "qualification": "EN/CN version and size fields agree at pinned snapshot; no binary retrieved, no minimum supported firmware proven."
+    },
+    {
+      "family": "J1",
+      "version": "J1_V2.8.0_20251217",
+      "package_size_metadata": 47718400,
+      "files": [
+        {
+          "path": "upgrade/firmware/j1/version.json",
+          "blob": "fe84ac60b0e5286f17127c97139c724c958d60ee"
+        },
+        {
+          "path": "upgrade/firmware/j1/version_cn.json",
+          "blob": "37216d4f29ee904faaba00a9b541f603a8094d16"
+        }
+      ],
+      "observation": "Direct Snapmaker Orca machine connection feature described.",
+      "qualification": "EN/CN version and size fields agree at pinned snapshot; no binary retrieved, no minimum supported firmware proven."
+    }
+  ],
+  "sources": [
+    {
+      "repo": "Snapmaker/Documentation",
+      "ref": "21b388462921e914c3f5a21e8796239face29767",
+      "path": "README.md",
+      "blob": "faa78168ca15f3f01ef1b4fe2cf10dbb5db60588",
+      "lines": "1-45",
+      "observation": "API documentation index."
+    },
+    {
+      "repo": "Snapmaker/Documentation",
+      "ref": "21b388462921e914c3f5a21e8796239face29767",
+      "path": "_gcode/M1006.md",
+      "blob": "4dd517a0f4a8ac07565a2a3df9994a47bb4886f9",
+      "lines": "1-10",
+      "observation": "Documents toolhead information, not guaranteed protocol-identification reply. Prior serial fallback is client heuristic."
+    },
+    {
+      "repo": "Snapmaker/Documentation",
+      "ref": "21b388462921e914c3f5a21e8796239face29767",
+      "path": "_gcode/M1005.md",
+      "blob": "48df3f1a527baf0e671432c50a4fd95af4fdb7b1",
+      "lines": "1-17",
+      "observation": "Firmware and module version metadata example. Not hardware authenticity proof."
+    },
+    {
+      "repo": "Snapmaker/Documentation",
+      "ref": "21b388462921e914c3f5a21e8796239face29767",
+      "path": "_gcode/M155.md",
+      "blob": "c1c4711ea4f5fea663c251b5d6186f8a562c0372",
+      "lines": "1-26",
+      "observation": "Periodic temperature reporting conditional on firmware compile capability. No configuration change performed or recommended."
+    },
+    {
+      "repo": "Snapmaker/Documentation",
+      "ref": "21b388462921e914c3f5a21e8796239face29767",
+      "path": "_gcode/M115.md",
+      "blob": "790fd60f85fe2c7acf1ea8a0456500574311da27",
+      "lines": "1-31",
+      "observation": "Firmware/capability report optional extended fields. Missing capability cannot imply false or true."
+    },
+    {
+      "repo": "Snapmaker/server-api-test",
+      "ref": "6a11b67f57ab48d5c1cb4fa1514c0a516fff90a0",
+      "path": "README.md",
+      "blob": "48e2f3c2ce80c49bfbd11ee298e810e340c1be39",
+      "lines": "1-29,88-107",
+      "observation": "Service uptime monitoring, unrelated to direct printer temperature telemetry; excluded. No service endpoints accessed."
+    },
+    {
+      "repo": "Snapmaker/SnapmakerCuraPlugin",
+      "ref": "717cd07ec4a18d6d4fb345e1f328a091f1dac4e3",
+      "path": "README.md",
+      "blob": "007a231b3bb5ce81d76b0e0e3d5d5dc3702b41a9",
+      "lines": "32-53",
+      "observation": "Cura plugin distribution and predefined material metadata; material settings are not measured temperature."
+    },
+    {
+      "repo": "Snapmaker/SnapmakerCuraPlugin",
+      "ref": "717cd07ec4a18d6d4fb345e1f328a091f1dac4e3",
+      "path": "network_plugin/SACP.py",
+      "blob": "dbe4f380151af914c67a0b47bb248789fd869a7e",
+      "lines": "87-118",
+      "observation": "Static receive validation concerns: header handling before minimum length, incomplete marker condition, data-checksum mismatch does not reject. Independent parser must reject malformed or invalid-integrity input. No exploit or vendor runtime test."
+    },
+    {
+      "repo": "Snapmaker/SnapmakerCuraPlugin",
+      "ref": "717cd07ec4a18d6d4fb345e1f328a091f1dac4e3",
+      "path": "network_plugin/SACPNetworkedPrinterOutputDevice.py",
+      "blob": "6eabe92f1b1c9196735829e4c15826e061909c5e",
+      "lines": "73-122",
+      "observation": "Read callback does not visibly retain incomplete prefix/body; duplicate dispatch condition makes second branch unreachable in this selection. Independent bounded streaming and distinct lifecycle handling required. No vendor execution or connection."
+    }
+  ],
+  "comparison": {
+    "repo": "Snapmaker/Luban-test",
+    "ref": "a5d3ee291b2c0073dca1f16812d79a3999d9cb2a",
+    "against": "Snapmaker/Luban",
+    "against_ref": "db573f5dff3c6db2361e198d120fb3481088196b",
+    "scope": "src/server/services/machine and controllers/Marlin TS/JS paths",
+    "total": 26,
+    "identical": 9,
+    "changed": 17,
+    "only": 0,
+    "qualification": "Tree identity only, not ancestry or functional comparison."
+  },
+  "limitations": [
+    "Version metadata is not release binary or minimum supported firmware evidence. U1/Original not present in this six-file firmware directory.",
+    "Static source candidates only; no runtime bug proof, live protocol tests or physical verification.",
+    "Metadata package sizes are not measured downloaded bytes. No safety limits imported."
+  ]
+}
