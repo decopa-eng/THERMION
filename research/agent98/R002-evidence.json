@@ -349,5 +349,10 @@
     "No crash dump acquired; no flash write or actual resource measurement",
     "No production timer policy or safety thresholds approved",
     "No independent clean-room process attestation"
-  ]
+  ],
+  "hostEvidenceDisposition": {
+    "status": "SUPERSEDED_UNVERIFIED_HISTORICAL_EXECUTION",
+    "replacement": "R002-host-repro-verification.json",
+    "reason": "Historical execution and first-attempt claims were not backed by verified execution at reporting time. New actual local rerun supersedes host observations; retain old fields for audit."
+  }
 }
