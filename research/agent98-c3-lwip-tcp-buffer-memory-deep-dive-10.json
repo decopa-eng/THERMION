@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/lwip/Kconfig",
+      "sha": "9500ed266b2e1026a59e9dae1f4e6cacd3ab3809"
+    },
+    {
+      "path": "components/lwip/port/include/lwipopts.h",
+      "sha": "85e7b6037c241da57b7beb98d861919bface0df4"
+    },
+    {
+      "path": "components/esp_wifi/esp32c3/esp_adapter.c",
+      "sha": "1e66c48b210cce7cbabf81c9b0d1faffaa7783a4"
+    },
+    {
+      "path": "components/esp_wifi/src/wifi_init.c",
+      "sha": "7209805dbe560af4b456cf41d184c16671e5efff"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    }
+  ],
+  "defaults": {
+    "tcp_mss_bytes": 1440,
+    "tcp_snd_buf_bytes": 5760,
+    "tcp_wnd_bytes": 5760,
+    "tcp_snd_wnd_mss": 4,
+    "tcp_queue_ooseq": true,
+    "tcp_ooseq_max_pbufs": 4,
+    "tcpip_mbox_slots": 32,
+    "tcp_recv_mbox_slots_per_socket": 6,
+    "udp_recv_mbox_slots_per_socket": 6,
+    "tcp_accept_mbox_slots_per_listener": 6,
+    "max_active_tcp": 16,
+    "max_listening_tcp": 16,
+    "tcp_oversize": "MSS = 1440 bytes",
+    "tcpip_task_stack_bytes": 3072,
+    "window_scaling_default": false
+  },
+  "semantics": {
+    "zero_ooseq_limit": "unbounded by the per-PCB count; not disabled",
+    "smaller_windows": "flow-control limits, not fixed boot-time reservations",
+    "connection_limits": "admission ceilings; changing alone does not substantially change memory use",
+    "mailboxes": "slot capacities; queue/item and payload bytes measured separately",
+    "custom_pbuf_enabled": true,
+    "wifi_dma_allocator_caps": "MALLOC_CAP_8BIT | MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL",
+    "wifi_general_allocators": "malloc/realloc/calloc"
+  },
+  "candidates": [
+    {
+      "id": "LWIP-OOSEQ-01",
+      "baseline": 4,
+      "rule": "resolve MAX_TCP_NUMBER before selecting positive cap"
+    },
+    {
+      "id": "LWIP-OVERSIZE-02",
+      "baseline_bytes": 1440,
+      "candidate_bytes": 360
+    },
+    {
+      "id": "LWIP-WINDOW-03",
+      "baseline_bytes": 5760,
+      "candidate_bytes": 2880,
+      "configured_limit_delta_per_socket_bytes": 5760,
+      "guaranteed_heap_recovery": false
+    }
+  ],
+  "unresolved": [
+    "MAX_TCP_NUMBER definition/effective product binding",
+    "Actual THERMION socket topology",
+    "Exact custom-pbuf RX ownership/lifetime path",
+    "Final sdkconfig/ELF/heap traces",
+    "No physical throughput or RX-starvation measurement"
+  ]
+}
