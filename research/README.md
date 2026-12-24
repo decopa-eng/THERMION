@@ -194,3 +194,5 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 123 CI receipt](agent00-stage123-ci-result.json): 3/3 ROM, 5/5 cut-points, 6/6 layout/integrity, 3/3 structure, 8/8 slot rules; static-only.
 - [Stage 124 — OTA sequence high-water reservation](ota-sequence-reservation.md): 64-ID persistent block reservation, volatile +1 cursor, 64-bit carry/ceiling, reboot gap/no-reuse behavior, and 3 high-level caller sites.
 - [Stage 124 CI receipt](agent00-stage124-ci-result.json): 4/4 mirrors, 3/3 compare/fallback, 5/5 reserve/carry/ceiling, 7/7 persistence/cursor, 3/3 OTA coordinator callers; static-only.
+- [Stage 125 — OTA sequence to JSON status event](ota-sequence-event-trace.md): traces the 64-bit persisted ID through `__floatundidf`, JSON number property `sequence`, and `ota_device_status` event builder. The <2^53 ceiling preserves exact integer values through double serialization.
+- [Stage 125 CI receipt](agent00-stage125-ci-result.json): 3/3 allocator output slots, 2/2 string bindings, 1/1 ROM conversion, 7/7 JSON numeric ABI, 5/5 event-builder flow; static-only.

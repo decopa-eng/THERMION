@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "stage": 125,
+  "agent": "00",
+  "firmware": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "path": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+    "version": "04.00.00.02",
+    "reported_idf": "5.3.3-dirty"
+  },
+  "sdk": {
+    "repository": "espressif/esp-idf",
+    "tag": "v5.3.3",
+    "commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+    "rom_linker": "components/esp_rom/esp32c3/ld/esp32c3.rom.libgcc.ld",
+    "symbol": "__floatundidf = 0x40000804;"
+  },
+  "allocator": {
+    "address": "0x4200ff08",
+    "call_sites": [
+      "0x420123e2",
+      "0x42012422",
+      "0x42012574"
+    ],
+    "output_pointer_prep": [
+      "0x420123e0",
+      "0x42012420",
+      "0x42012572"
+    ],
+    "output_stack_offsets": [
+      24,
+      28
+    ],
+    "return": "a0 success flag"
+  },
+  "serialization": {
+    "convert_call": [
+      "0x420127f8",
+      "0x420127fc"
+    ],
+    "rom_target": "0x40000804",
+    "function": "__floatundidf",
+    "property_wrapper_call": "0x4201280e",
+    "property_wrapper": "0x42047102",
+    "numeric_node_factory": "0x4204707a",
+    "object_insertion_helper": "0x42046406",
+    "key_address": "0x3c0f4290",
+    "key": "sequence",
+    "exact_representation_bound": "2^53",
+    "allocator_exclusive_high_word_ceiling": "0x00200000"
+  },
+  "event": {
+    "builder_call": "0x42012828",
+    "builder_entry": "0x4200c9f2",
+    "event_name_address": "0x3c0f429c",
+    "event_name": "ota_device_status",
+    "payload_object_register": "a2",
+    "sequence_property": "numeric JSON property"
+  },
+  "ci": {
+    "run_id": 51600782377,
+    "job_id": 159488734454,
+    "checker_commit": "1ff3db78299ab858fc3c30cc501ebc6fc1e9c5a7",
+    "conclusion": "success",
+    "checks": {
+      "allocator_output_slot": "3/3",
+      "exact_strings": "2/2",
+      "uint64_to_double_rom_map": "1/1",
+      "JSON_numeric_property_ABI": "7/7",
+      "event_builder_flow": "5/5"
+    }
+  },
+  "limits": [
+    "No physical OTA execution or transport capture.",
+    "No confirmation of MQTT versus HTTP or server-side event schema.",
+    "The reported vendor ESP-IDF 5.3.3-dirty tree is not byte-for-byte proven equal to signed upstream v5.3.3.",
+    "No power-cut or flash-fault test."
+  ]
+}

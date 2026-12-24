@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "stage": 125,
+  "agent": "00",
+  "run_id": 51600782377,
+  "job_id": 159488734454,
+  "checker_commit": "1ff3db78299ab858fc3c30cc501ebc6fc1e9c5a7",
+  "conclusion": "success",
+  "checks": {
+    "allocator_output_slot": "3/3",
+    "exact_strings": "2/2",
+    "uint64_to_double_rom_map": "1/1",
+    "JSON_numeric_property_ABI": "7/7",
+    "event_builder_flow": "5/5"
+  },
+  "scope": "Static binary/ROM-map correlation and host CI; no runtime or downstream transport execution."
+}

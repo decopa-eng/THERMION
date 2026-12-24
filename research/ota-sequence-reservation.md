@@ -54,3 +54,5 @@ All three inspect the allocator's success/failure return. At the third site, a s
 - 3/3 direct OTA coordinator call sites.
 
 The checker pins the exact public firmware binary SHA and decodes its RISC-V control flow on a free host runner. It does not execute the firmware or simulate power loss. ESP-IDF 5.3.3-dirty equivalence to signed upstream 5.3.3 is not proven. No flash hardware test, HIL, OTA installation, deployment or physical P0 closure. Independent Clean-Room Firmware remains mandatory.
+
+**Stage 125 serialization closure:** the allocator's 64-bit output is converted by ESP32-C3 ROM `__floatundidf` and inserted as JSON numeric property `sequence` in the `ota_device_status` event. The exclusive 2^53 high-water bound is therefore also a JSON integer-exactness bound. See [Stage 125](ota-sequence-event-trace.md).
