@@ -1,0 +1,39 @@
+{
+  "stage": "RP05",
+  "baseline": "e030d3657503d8bb53ec3c56508bda152ba5572b",
+  "sdk": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "refs": [
+    [
+      "docs/en/api-reference/peripherals/spi_flash/spi_flash_concurrency.rst",
+      "245d326357de3bcd24fbe1a19b78d1aa4aa95f89",
+      "8–12,37–58,79–107"
+    ],
+    [
+      "docs/en/api-reference/system/esp_timer.rst",
+      "cbbc390a3d8b33e04192d9459b6a47581c48010a",
+      "57–85,110–116,142–155"
+    ],
+    [
+      "docs/en/api-reference/system/wdts.rst",
+      "43ec703e428ec19bdb1d3245ed213b1a180f4e5f",
+      "54–65,97–126,138–150,196"
+    ]
+  ],
+  "source": {
+    "name": "RP05-blackout-model.js",
+    "commit": "234a632fb4350137c796a3ed827d3661df212762",
+    "blob": "3ae5606e9a4e032ea8ccf60c60945ca85530f3bf"
+  },
+  "result": {
+    "profiles": 4352,
+    "catchup": 10488,
+    "coalesced": 4352,
+    "catchupLate": 3800,
+    "coalescedLate": 3152,
+    "maxCatchupDelay": 64,
+    "maxCoalescedDelay": 19,
+    "checks": 4352
+  },
+  "execution": "Actual JS function executed twice with same counts; exact published function is the second execution.",
+  "limits": "Dimensionless blackout, serialized work, one critical observation due, no later arrivals or preemption after release, prior periodic jobs ordered first, coalescing only hypothetical; no actual flash/cache/RTOS execution, timing or selected policy."
+}
