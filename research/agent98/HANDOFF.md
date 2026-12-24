@@ -3,7 +3,7 @@
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  
-**Status:** R012 SOURCE REVIEW COMPLETE / SDK PROVIDER CI IN PROGRESS / PRODUCT ACCEPTANCE OPEN
+**Status:** R013 COMPLETE (MEASURED SDK PARTIAL PROVIDER RESOLUTION) / FINAL LINK AND PRODUCT ACCEPTANCE OPEN
 
 ## 1. Mandate
 
@@ -117,3 +117,9 @@ Run registration confirmed: [run 51501534422](https://github.com/decopa-eng/THER
 
 - [English report](R012-sdk-providers.md), [source and launch receipt](R012-evidence.json). Twelve pinned ESP-IDF 6.1.1 sources, twelve findings and six candidate symbol dispositions. Distinct from Agent 02 R022 strlen/strtoul partial-link evidence. Guard first-use may allocate and wait on RTOS synchronization; software atomic helpers may mask interrupts; conditional noflash mapping and ROM/compiler-provider selection need final evidence. Picolibc's limited Newlib compatibility explicitly warns about private reentrancy-structure access and task-stack corruption. No flag or dependency policy change.
 - [Workflow](../../.github/workflows/agent98-r012-sdk-providers.yml), commit ff3105ca12a714fba61d038fa5852c663b28cca0, blob 0aefdb929c1cec166b2d88401a432738d282e6bb. One standard free public Ubuntu runner using the pinned official SDK container, original R007 source, selected SDK archives and explicit ld -r only. [Run 51502743343](https://github.com/decopa-eng/THERMION/actions/runs/51502743343), job 159165055021: setup, checkout and source preparation PASS; SDK provider step in progress at last observation. No completed result, archive measurement, or partial-link success claimed yet. Re-read actual conclusion/logs before recording measured evidence. No product firmware, OEM decompilation, device operation, physical gate closure, code reuse or standards survey. A98-001 excluded.
+
+## 18. R013 — Measured SDK provider resolution and transitive dependencies
+
+- [English report](R013-provider-closure.md), [machine-readable measured evidence](R013-evidence.json). Re-read completed R012 run 51502743343/job 159165055021; success and actual partial-link marker verified. Original R007 probe, exact SDK6.1.1/Picolibc/GCC15.2.0 and GNU C++23 configuration, multilib and four archive hashes recorded. Picolibc hash matches Agent 02 R022. 1002 reported Ninja build operations are not tests. No new runner dispatched in this turn.
+- Five targeted helper definitions resolved: two guard functions in libcxx.a, two atomic helpers in libesp_libc.a, wide division in libgcc.a. Actual map lists 13 extracted members, no discarded input sections. Picolibc supplies five transitively extracted members. Probe TEXT/DATA/BSS 220/4/16 B, partial 10193/4/36 B; delta 9973/0/20 B. Not final footprint, individual helper cost or runtime memory. Twelve residual symbols (intentional seed plus eleven newly visible platform dependencies) explicitly retained and classified. No stub providers, actual final ROM selection or cache-off closure.
+- Three pinned additional public SDK sources corroborate semaphore/queue and interrupt-port dependencies and conditional cache query annotation. No new OEM decompilation, application link, target execution, physical test, policy change or standards survey. Next high-value evidence: helper-specific matched single-root attribution with controlled retention and map receipts; actual final map only under qualified research boundaries. A98-001 excluded; Independent Clean-Room Firmware and all P0 gates preserved.
