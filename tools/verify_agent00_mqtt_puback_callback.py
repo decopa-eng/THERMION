@@ -77,7 +77,7 @@ def main():
  assert c_mv(0x4200cd84,9,12) and c_mv(0x4200cd86,8,13)
  # It branches explicitly on event id 5 (MQTT_EVENT_PUBLISHED) to its PUBACK path.
  assert c_li(0x4200cdd4,15,5)
- assert branch(0x4200cdd6,0,9,15,0x4200cf26) # event_id == 5 -> PUBLISHED handler
+ assert branch(0x4200cdd6,0,9,15,0x4200d036) # event_id == 5 -> PUBLISHED handler
  # Event payload's msg_id is read at byte offset 32 and compared with a global pending ID.
  assert c_lw(0x4200d050,13,8,32)
  assert (w(0x4200d060)&127)==3 and ((w(0x4200d060)>>7)&31)==15 and ((w(0x4200d060)>>15)&31)==3
