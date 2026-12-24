@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "sources": [
+    {
+      "path": "components/esp_adc/Kconfig",
+      "blob_sha": "9c4ade3f9bc5a5d222afda6f15674180ce42c2ea"
+    },
+    {
+      "path": "components/esp_adc/adc_continuous.c",
+      "blob_sha": "4f7056564f77b5557c2dfb02b5e4368b59863edd"
+    },
+    {
+      "path": "components/esp_adc/adc_oneshot.c",
+      "blob_sha": "5ca4105ffaf13cf9ab9dbede3f314732bb4ae55e"
+    },
+    {
+      "path": "components/esp_adc/adc_cali_curve_fitting.c",
+      "blob_sha": "a32569fb8ea613efbcb738e0d446f307e5d0f392"
+    },
+    {
+      "path": "components/esp_adc/esp32c3/curve_fitting_coefficients.c",
+      "blob_sha": "4ef3a058d1f6fd3ac1016ae03f7adc9a9932e57f"
+    },
+    {
+      "path": "components/esp_adc/adc_filter.c",
+      "blob_sha": "2f6c2a6ac8c1b116f483aa6898e688be190cd214"
+    },
+    {
+      "path": "components/esp_adc/adc_monitor.c",
+      "blob_sha": "025f13e9799f8e17a27aeb9e1ac4e45567bc15bb"
+    },
+    {
+      "path": "components/esp_adc/gdma/adc_dma.c",
+      "blob_sha": "4bd787fb0d88b6eb4573253f16f6fca8acca2549"
+    },
+    {
+      "path": "components/esp_adc/include/esp_adc/adc_continuous.h",
+      "blob_sha": "ec5d8a7316c4b842c44471e81a2443aa960b6c51"
+    },
+    {
+      "path": "components/esp_adc/include/esp_adc/adc_oneshot.h",
+      "blob_sha": "3148a7b4712921e6bf5ec3ef573cca57b9390af6"
+    },
+    {
+      "path": "components/esp_adc/include/esp_adc/adc_cali.h",
+      "blob_sha": "5b0ad673a931e65a1013f3e7dd38de1de85f2465"
+    },
+    {
+      "path": "components/soc/esp32c3/include/soc/soc_caps.h",
+      "blob_sha": "95f472f90e692a1e1d8e55db3533e3c87f1f09f9"
+    },
+    {
+      "path": "docs/en/api-reference/peripherals/adc/adc_continuous.rst",
+      "blob_sha": "c2d2b7e0d11ec18c24c30c613b5226dc7f615ab0"
+    },
+    {
+      "path": "docs/en/api-reference/peripherals/adc/adc_oneshot.rst",
+      "blob_sha": "60d1602272a2783546436f0069df446ac5bef223"
+    },
+    {
+      "path": "docs/en/api-reference/peripherals/adc/adc_calibration.rst",
+      "blob_sha": "5912e974c004a9c6ff0769bbf984ea7ca8a8c136"
+    }
+  ],
+  "c3_capabilities": {
+    "adc_peripherals": 2,
+    "adc1_channels": 5,
+    "adc2_channels": 1,
+    "digital_controller_count": 1,
+    "digital_controller_supported_units": [
+      "ADC1"
+    ],
+    "pattern_slots": 8,
+    "digital_bit_width": 12,
+    "rtc_bit_width": 12,
+    "result_bytes_per_conversion": 4,
+    "continuous_sample_frequency_min_hz": 611,
+    "continuous_sample_frequency_max_hz": 83333,
+    "digital_iir_filters": 2,
+    "digital_monitors": 2
+  },
+  "errata_policy": {
+    "adc2_oneshot_default_supported": false,
+    "adc2_continuous_dma_default_supported": false,
+    "force_adc2_oneshot_default": false,
+    "force_adc2_continuous_default": false,
+    "reason": "C3 ADC2 result paths are documented unstable due to hardware limitations; default drivers reject them"
+  },
+  "continuous_dma_defaults_and_geometry": {
+    "internal_dma_frame_buffer_count": 5,
+    "frame_size_multiple_bytes": 4,
+    "ring_pool_allocation": "max_store_buf_size bytes, internal 8-bit",
+    "dma_payload_allocation": "5 * conv_frame_size bytes, internal DMA 8-bit",
+    "descriptor_count_formula": "5 * ceil(conv_frame_size / DMA_DESCRIPTOR_BUFFER_MAX_SIZE_4B_ALIGNED)",
+    "descriptor_capabilities": "MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA | MALLOC_CAP_8BIT",
+    "descriptor_alignment": "ADC_DMA_DESC_ALIGN",
+    "cache_line_padding": "applied to descriptor region when target cache internal memory via L1 cache",
+    "result_callback": "on_conv_done in DMA ISR context",
+    "overflow_callback": "on_pool_ovf in ISR context with empty event data",
+    "flush_pool_default": "false unless hdl_config.flags.flush_pool set",
+    "frame_buffer_ownership": "driver-owned; application must never free",
+    "continuous_api_thread_safe": false,
+    "isr_cache_safe_default": false,
+    "power_lock": "ESP_PM_APB_FREQ_MAX acquired by adc_continuous_start and released by adc_continuous_stop"
+  },
+  "oneshot": {
+    "context_memory_default": "MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT",
+    "read_uses_unit_try_lock": true,
+    "read_uses_critical_section": true,
+    "normal_read_isr_safe": false,
+    "separate_isr_read_api": true,
+    "ctrl_func_in_iram_default": false,
+    "public_api_thread_safe": true,
+    "busy_behavior": "ESP_ERR_TIMEOUT; raw result invalid"
+  },
+  "calibration": {
+    "c3_scheme": "curve fitting",
+    "line_fitting_not_c3_scheme": true,
+    "nominal_vref_mv": 1100,
+    "documented_vref_range_mv": [
+      1000,
+      1200
+    ],
+    "scheme_requires_valid_efuse_encoding_version": true,
+    "allocation": "internal 8-bit calibration context",
+    "transform": "efuse-derived linear first step plus attenuation-specific polynomial correction",
+    "polynomial_terms_by_attenuation": {
+      "0": 3,
+      "1": 3,
+      "2": 3,
+      "3": 5
+    },
+    "coefficients_adc1_adc2_shared": true,
+    "channel_specific_second_step_coefficients": false
+  },
+  "hardware_filters_monitors": {
+    "iir_filters": 2,
+    "monitors": 2,
+    "filter_context": "default heap; enable/disable while ADC continuous state INIT",
+    "monitor_context": "internal memory",
+    "monitor_callback_context": "ISR",
+    "monitor_isr_iram_flag_tied_to": "CONFIG_ADC_CONTINUOUS_ISR_IRAM_SAFE",
+    "callbacks_must_be_bounded": true
+  },
+  "constraints": [
+    "No THERMION pin/channel configuration or generated sdkconfig was inspected.",
+    "The 611–83,333 Hz values are SDK argument-validation bounds, not measured accuracy guarantees.",
+    "The memory equation excludes allocator metadata, ringbuffer/descriptor implementation details, GDMA/interrupt metadata and other system allocations.",
+    "C3 ADC2 force-use options bypass driver guards but do not remove documented hardware instability.",
+    "ADC calibration voltage conversion does not calibrate the external temperature sensor circuit.",
+    "No measured sample noise, jitter, conversion latency, pool overflow or calibration residual is claimed."
+  ],
+  "unresolved": [
+    "Actual board ADC1 pin map and analog front-end",
+    "Actual thermistor/divider/sensor values and tolerance stack",
+    "Generated ADC Kconfig settings and selected sample mode",
+    "Physical reference calibration across operating temperature",
+    "Noise/settling impact from source impedance, wiring, supply and Wi-Fi",
+    "Measured ADC continuous DMA allocation and callback WCET",
+    "Flash cache-off acquisition gap and sensor freshness policy",
+    "Actual PM lock duration and power impact"
+  ]
+}
