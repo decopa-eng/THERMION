@@ -1,0 +1,723 @@
+{
+  "schema": 1,
+  "stage": "RP01",
+  "baseline": "e030d3657503d8bb53ec3c56508bda152ba5572b",
+  "sources": [
+    {
+      "path": "research/stage-09-control-flow.json",
+      "blob": "8deb2a9878877580a7395a16df5cd1017d5c8287"
+    },
+    {
+      "path": "research/stage-11-resolved-cfg.json",
+      "blob": "32c2abd922874a2ab36bfc21170c00873d39910e"
+    },
+    {
+      "path": "research/stage-11-button-callees.json",
+      "blob": "85826348929e3aca58ad507a42e9daeaecc86ddf"
+    },
+    {
+      "path": "research/button-mode-evidence.json",
+      "blob": "411c8fb2210f8e89c535fefbaf91ca5911ed2241"
+    },
+    {
+      "path": "research/button-event-lifetime-evidence.json",
+      "blob": "1481d95f4f5211abc13c38948fc5b8d29e72bee5"
+    }
+  ],
+  "rows": [
+    {
+      "version": "1.0.1",
+      "role": "temperature",
+      "calls": 7,
+      "units": 11,
+      "indirect": 0,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 1,
+      "delay": 1
+    },
+    {
+      "version": "1.0.1",
+      "role": "policy",
+      "calls": 13,
+      "units": 115,
+      "indirect": 0,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 1,
+      "delay": 1
+    },
+    {
+      "version": "1.0.1",
+      "role": "button",
+      "calls": 45,
+      "units": 325,
+      "indirect": 4,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 3,
+      "delay": 1
+    },
+    {
+      "version": "1.0.1",
+      "role": "irq",
+      "calls": 3,
+      "units": 70,
+      "indirect": 0,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 2,
+      "delay": 0
+    },
+    {
+      "version": "1.0.2",
+      "role": "temperature",
+      "calls": 7,
+      "units": 11,
+      "indirect": 0,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 1,
+      "delay": 1
+    },
+    {
+      "version": "1.0.2",
+      "role": "policy",
+      "calls": 11,
+      "units": 103,
+      "indirect": 0,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 1,
+      "delay": 1
+    },
+    {
+      "version": "1.0.2",
+      "role": "button",
+      "calls": 47,
+      "units": 337,
+      "indirect": 4,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 3,
+      "delay": 1
+    },
+    {
+      "version": "1.0.2",
+      "role": "irq",
+      "calls": 3,
+      "units": 70,
+      "indirect": 0,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 2,
+      "delay": 0
+    },
+    {
+      "version": "1.0.3",
+      "role": "temperature",
+      "calls": 7,
+      "units": 11,
+      "indirect": 0,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 1,
+      "delay": 1
+    },
+    {
+      "version": "1.0.3",
+      "role": "policy",
+      "calls": 11,
+      "units": 103,
+      "indirect": 0,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 1,
+      "delay": 1
+    },
+    {
+      "version": "1.0.3",
+      "role": "button",
+      "calls": 47,
+      "units": 377,
+      "indirect": 4,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 3,
+      "delay": 1
+    },
+    {
+      "version": "1.0.3",
+      "role": "irq",
+      "calls": 3,
+      "units": 70,
+      "indirect": 0,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 2,
+      "delay": 0
+    },
+    {
+      "version": "1.0.4",
+      "role": "temperature",
+      "calls": 7,
+      "units": 11,
+      "indirect": 0,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 1,
+      "delay": 1
+    },
+    {
+      "version": "1.0.4",
+      "role": "policy",
+      "calls": 11,
+      "units": 103,
+      "indirect": 0,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 1,
+      "delay": 1
+    },
+    {
+      "version": "1.0.4",
+      "role": "button",
+      "calls": 47,
+      "units": 377,
+      "indirect": 4,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 3,
+      "delay": 1
+    },
+    {
+      "version": "1.0.4",
+      "role": "irq",
+      "calls": 3,
+      "units": 70,
+      "indirect": 0,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 2,
+      "delay": 0
+    },
+    {
+      "version": "1.0.5",
+      "role": "temperature",
+      "calls": 7,
+      "units": 11,
+      "indirect": 0,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 1,
+      "delay": 1
+    },
+    {
+      "version": "1.0.5",
+      "role": "policy",
+      "calls": 11,
+      "units": 89,
+      "indirect": 0,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 1,
+      "delay": 1
+    },
+    {
+      "version": "1.0.5",
+      "role": "button",
+      "calls": 4,
+      "units": 9,
+      "indirect": 0,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 1,
+      "delay": 1
+    },
+    {
+      "version": "1.0.5",
+      "role": "irq",
+      "calls": 3,
+      "units": 70,
+      "indirect": 0,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 2,
+      "delay": 0
+    },
+    {
+      "version": "04.00.00.02",
+      "role": "temperature",
+      "calls": 34,
+      "units": 246,
+      "indirect": 0,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 19,
+      "delay": 2
+    },
+    {
+      "version": "04.00.00.02",
+      "role": "policy",
+      "calls": 30,
+      "units": 384,
+      "indirect": 0,
+      "jumps": 0,
+      "outside": 1,
+      "paired": 9,
+      "delay": 1
+    },
+    {
+      "version": "04.00.00.02",
+      "role": "button",
+      "calls": 27,
+      "units": 144,
+      "indirect": 4,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 2,
+      "delay": 1
+    },
+    {
+      "version": "04.00.00.02",
+      "role": "irq",
+      "calls": 3,
+      "units": 69,
+      "indirect": 0,
+      "jumps": 0,
+      "outside": 0,
+      "paired": 2,
+      "delay": 0
+    }
+  ],
+  "compare": [
+    {
+      "version": "1.0.1",
+      "role": "temperature",
+      "old": 6,
+      "new": 7,
+      "retained": 6,
+      "added": 1,
+      "oldIndirect": 1,
+      "newIndirect": 0
+    },
+    {
+      "version": "1.0.1",
+      "role": "policy",
+      "old": 12,
+      "new": 13,
+      "retained": 12,
+      "added": 1,
+      "oldIndirect": 1,
+      "newIndirect": 0
+    },
+    {
+      "version": "1.0.2",
+      "role": "temperature",
+      "old": 6,
+      "new": 7,
+      "retained": 6,
+      "added": 1,
+      "oldIndirect": 1,
+      "newIndirect": 0
+    },
+    {
+      "version": "1.0.2",
+      "role": "policy",
+      "old": 10,
+      "new": 11,
+      "retained": 10,
+      "added": 1,
+      "oldIndirect": 1,
+      "newIndirect": 0
+    },
+    {
+      "version": "1.0.3",
+      "role": "temperature",
+      "old": 6,
+      "new": 7,
+      "retained": 6,
+      "added": 1,
+      "oldIndirect": 1,
+      "newIndirect": 0
+    },
+    {
+      "version": "1.0.3",
+      "role": "policy",
+      "old": 10,
+      "new": 11,
+      "retained": 10,
+      "added": 1,
+      "oldIndirect": 1,
+      "newIndirect": 0
+    },
+    {
+      "version": "1.0.4",
+      "role": "temperature",
+      "old": 6,
+      "new": 7,
+      "retained": 6,
+      "added": 1,
+      "oldIndirect": 1,
+      "newIndirect": 0
+    },
+    {
+      "version": "1.0.4",
+      "role": "policy",
+      "old": 10,
+      "new": 11,
+      "retained": 10,
+      "added": 1,
+      "oldIndirect": 1,
+      "newIndirect": 0
+    },
+    {
+      "version": "1.0.5",
+      "role": "temperature",
+      "old": 6,
+      "new": 7,
+      "retained": 6,
+      "added": 1,
+      "oldIndirect": 1,
+      "newIndirect": 0
+    },
+    {
+      "version": "1.0.5",
+      "role": "policy",
+      "old": 10,
+      "new": 11,
+      "retained": 10,
+      "added": 1,
+      "oldIndirect": 1,
+      "newIndirect": 0
+    },
+    {
+      "version": "04.00.00.02",
+      "role": "temperature",
+      "old": 10,
+      "new": 34,
+      "retained": 10,
+      "added": 24,
+      "oldIndirect": 10,
+      "newIndirect": 0
+    },
+    {
+      "version": "04.00.00.02",
+      "role": "policy",
+      "old": 21,
+      "new": 30,
+      "retained": 21,
+      "added": 9,
+      "oldIndirect": 9,
+      "newIndirect": 0
+    }
+  ],
+  "anchors": [
+    {
+      "version": "1.0.1",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.1",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.1",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.1",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.1",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.1",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.1",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.1",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.2",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.2",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.2",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.2",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.2",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.2",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.2",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.2",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.3",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.3",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.3",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.3",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.3",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.3",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.3",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.3",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.4",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.4",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.4",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.4",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.4",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.4",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.4",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.4",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "1.0.5",
+      "role": "input",
+      "directMatch": false,
+      "delegatedCandidate": true
+    },
+    {
+      "version": "1.0.5",
+      "role": "input",
+      "directMatch": false,
+      "delegatedCandidate": true
+    },
+    {
+      "version": "1.0.5",
+      "role": "input",
+      "directMatch": false,
+      "delegatedCandidate": true
+    },
+    {
+      "version": "1.0.5",
+      "role": "input",
+      "directMatch": false,
+      "delegatedCandidate": true
+    },
+    {
+      "version": "1.0.5",
+      "role": "output",
+      "directMatch": false,
+      "delegatedCandidate": true
+    },
+    {
+      "version": "1.0.5",
+      "role": "output",
+      "directMatch": false,
+      "delegatedCandidate": true
+    },
+    {
+      "version": "1.0.5",
+      "role": "output",
+      "directMatch": false,
+      "delegatedCandidate": true
+    },
+    {
+      "version": "1.0.5",
+      "role": "output",
+      "directMatch": false,
+      "delegatedCandidate": true
+    },
+    {
+      "version": "04.00.00.02",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "04.00.00.02",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "04.00.00.02",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "04.00.00.02",
+      "role": "input",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "04.00.00.02",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "04.00.00.02",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "04.00.00.02",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    },
+    {
+      "version": "04.00.00.02",
+      "role": "output",
+      "directMatch": true,
+      "delegatedCandidate": false
+    }
+  ],
+  "checks": {
+    "walks": true,
+    "oldCalls": true,
+    "added": true,
+    "indirectOnlyButton": true,
+    "directAnchors": true,
+    "delegatedAnchorCandidates": true,
+    "allAnchorDisposition": true,
+    "delegated4": true,
+    "roleIdentity": true,
+    "life04": true
+  },
+  "delegated": {
+    "entryCalls": 3,
+    "additionalIndirectCandidates": 4,
+    "notAdditiveToGlobalCoverage": true
+  },
+  "scope": "Stored evidence crosswalk only. No new primary binary decoding, interprocedural proof, or original firmware execution. 40 exact direct callsite/target matches; eight delegated anchor locations inside independently walked initializer window but no per-call records in that delegated summary."
+}
