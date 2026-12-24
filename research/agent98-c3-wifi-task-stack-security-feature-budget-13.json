@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "98",
+  "target": "ESP32-C3",
+  "idf": "v6.1.1",
+  "source_blobs": [
+    {
+      "path": "components/esp_wifi/Kconfig",
+      "blob_sha": "c8803d747f5f3c51242ad2145b843585b0928ce2",
+      "defaults": {
+        "ESP_WIFI_ENABLE_WPA3_SAE": true,
+        "ESP_WIFI_ENABLE_WPA3_OWE_STA": true,
+        "ESP_WIFI_ENABLE_SAE_H2E": true,
+        "ESP_WIFI_ENABLE_SAE_PK": true
+      }
+    },
+    {
+      "path": "components/esp_wifi/include/esp_wifi.h",
+      "blob_sha": "d37c9da0e6e1c111f3b564fb677e27defbeea7a7",
+      "formula": {
+        "if_WPA3_SAE_or_OWE_STA": 6144,
+        "otherwise": 3072,
+        "non_newlib_nano_increment": 512
+      },
+      "init_field": "wifi_task_stack_size",
+      "default_macro_passes": "WIFI_TASK_STACK_SIZE"
+    },
+    {
+      "path": "docs/en/api-guides/wifi-security.rst",
+      "blob_sha": "32c7742ae8a42487d04925966933ec2d98c808b8",
+      "security_facts": [
+        "WPA3-SAE resists offline dictionary attacks against captured handshakes",
+        "WPA3 mandates PMF",
+        "OWE improves privacy for open/public WLANs"
+      ]
+    },
+    {
+      "path": "docs/en/api-guides/performance/size.rst",
+      "fact": "Disabling WPA3 may save Wi-Fi binary size only if not required; new Wi-Fi device certifications require WPA3"
+    }
+  ],
+  "calculations": {
+    "default_wpa3_owe_enabled_stack_base_bytes": 6144,
+    "if_newlib_nano_disabled_total_stack_bytes": 6656,
+    "if_newlib_nano_enabled_total_stack_bytes": 6144,
+    "neither_sae_nor_owe_stack_base_bytes": 3072,
+    "base_delta_bytes": 3072,
+    "delta_is_not_approved_memory_saving": true
+  },
+  "default_init_macro_fields": [
+    "static_rx_buf_num",
+    "dynamic_rx_buf_num",
+    "tx_buf_type",
+    "static_tx_buf_num",
+    "dynamic_tx_buf_num",
+    "ampdu_rx_enable",
+    "ampdu_tx_enable",
+    "rx_ba_win",
+    "wifi_task_stack_size"
+  ],
+  "unresolved": [
+    "Actual THERMION esp_wifi_init callsite/override",
+    "Effective CONFIG_NEWLIB_NANO_FORMAT",
+    "Actual product sdkconfig and exact IDF commit",
+    "Wi-Fi task runtime high-water under security/reconnect/OTA stress",
+    "No stack change or security feature removal approved"
+  ]
+}
