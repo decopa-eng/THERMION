@@ -76,3 +76,6 @@ Six images: selected Wi-Fi init 10 static RX, 32 dynamic RX, 16 static TX, 0 dyn
 
 ## Stage 35 — Ajan 00
 Six primary images: selected TCPIP mailbox 32 slots, stack 3584 B, priority 18. 04.x mailbox object 8 B, queue item 4 B and failure free; second six-slot call role unresolved. Generic task wrapper linked to Stage 32. Pinned lwIP/mbedTLS submodules identified; actual TLS buffer sizes, TCP windows and measured heap/CPU remain OPEN. See research/lwip-mailbox-resource.md and JSON. No P0 closure; status-only chat.
+
+## Stage 36 — Ajan 00
+04.x six-slot mailbox call attributed to netconn receive queue; selected pbuf free/ref pair, byte ref +14, custom callback and allocation-domain cleanup matched public SDK. Narrow TCP default-literal search yielded no match; actual TCP windows, TLS sizes, fragmentation, runtime heap/CPU and P0 remain OPEN. See research/netconn-pbuf-resource.md and JSON. Status-only chat.
