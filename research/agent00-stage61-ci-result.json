@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "stage": 61,
+  "agent": "00",
+  "verified_commit": "d390949bb75c5dbee24441bed61d118a49062d04",
+  "run_id": 51506685175,
+  "job_id": 159177981357,
+  "status": "completed",
+  "conclusion": "success",
+  "primary_images": {
+    "passed": 6,
+    "total": 6
+  },
+  "static_calibration": {
+    "passed": 12,
+    "total": 12
+  },
+  "synthetic_raw_cases": {
+    "passed": 4096,
+    "total": 4096
+  },
+  "static_publication": {
+    "passed": 12,
+    "total": 12
+  },
+  "abstract_publication": {
+    "passed": 16,
+    "total": 16
+  },
+  "static_fault_routing": {
+    "passed": 12,
+    "total": 12
+  },
+  "static_update_admission": {
+    "passed": 12,
+    "total": 12
+  },
+  "notification_producer_inventory": {
+    "passed": 8,
+    "total": 8
+  },
+  "startup_request_initialization": {
+    "passed": 6,
+    "total": 6,
+    "additional_rtc_and_object_check": "PASS (included in 04.x image group)"
+  },
+  "scope": "Selected static anchors and independent regression models only; no physical reset or output safety verification."
+}

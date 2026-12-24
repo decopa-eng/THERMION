@@ -166,3 +166,5 @@ Stage 60 CI follow-up: free standard runner run 51505811354, job 159175121607, v
 
 ## Stage 61 — Ajan 00
 Six-image selected BSS zero-fill range verified statically; both prior IRQ request bytes inside range in each version. 04.x additional policy/sensor/notification/guard objects inside, selected RTC zero-span. Physical output polarity, pre-app reset behavior, all later writes, startup validity gate and P0 OPEN. Host CI verifier added; result separate. No target execution or implementation.
+
+Stage 61 CI follow-up: free standard runner run 51506685175, job 159177981357, verified commit d390949bb75c5dbee24441bed61d118a49062d04, completed success. Six startup image groups and prior regressions PASS. Next prioritize application GPIO initialization ordering versus IRQ registration and sensor-validity gates, without assuming physical polarity. All physical P0 open.
