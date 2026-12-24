@@ -1,0 +1,93 @@
+name: Ajan 02 R011 SDK component-only research
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent02-r011-sdk-component.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: agent02-r011-sdk-component
+  cancel-in-progress: true
+jobs:
+  component-only:
+    if: github.event.repository.private == false && github.repository == 'decopa-eng/THERMION'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Prepare original non-actuating component probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/r011"
+          mkdir -p "$work/main"
+          cat > "$work/CMakeLists.txt" <<'EOF'
+          cmake_minimum_required(VERSION 3.22)
+          include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+          project(thm_r011_research)
+          EOF
+          cat > "$work/main/CMakeLists.txt" <<'EOF'
+          idf_component_register(SRCS "probe.cpp" INCLUDE_DIRS "." REQUIRES esp_common heap esp_timer)
+          target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Werror)
+          EOF
+          cat > "$work/sdkconfig.defaults" <<'EOF'
+          CONFIG_LIBC_PICOLIBC=y
+          CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+          EOF
+          cat > "$work/main/probe.cpp" <<'EOF'
+          #include <array>
+          #include <cstdint>
+          #include <expected>
+          #include "sdkconfig.h"
+          #include "esp_err.h"
+          #include "esp_heap_caps.h"
+          #include "esp_timer.h"
+          static_assert(__cplusplus == 202302L);
+          static_assert(CONFIG_LIBC_PICOLIBC == 1);
+          static_assert(sizeof(std::uint32_t) == 4);
+          struct Report { std::uint32_t total; std::uint32_t largest; std::uint32_t minimum; };
+          enum class EvidenceError { inconsistent };
+          constexpr std::expected<Report, EvidenceError> inspect(Report r) noexcept {
+              if (r.largest > r.total || r.minimum > r.total) return std::unexpected(EvidenceError::inconsistent);
+              return r;
+          }
+          static_assert(inspect({12,4,2}).has_value());
+          static_assert(!inspect({12,13,2}).has_value());
+          // Public SDK declaration compatibility only; no calls or hardware backend.
+          static_assert(std::is_same_v<decltype(&heap_caps_get_free_size), size_t(*)(uint32_t)>);
+          static_assert(std::is_same_v<decltype(&esp_timer_get_time), int64_t(*)()>);
+          extern "C" bool thm_r011_consistency_probe(std::uint32_t total, std::uint32_t largest, std::uint32_t minimum) noexcept {
+              return inspect({total, largest, minimum}).has_value();
+          }
+          // Deliberately no app_main: this experiment must not link an application.
+          EOF
+          sed -i '1i#include <type_traits>' "$work/main/probe.cpp"
+      - name: SDK pin and component archive only
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker pull espressif/idf:v6.1.1
+          image="$(docker image inspect --format '{{index .RepoDigests 0}}' espressif/idf:v6.1.1)"
+          echo "IMAGE_DIGEST=$image"
+          docker run --rm -v "$RUNNER_TEMP/r011:/project" -w /project "$image" bash -ec '
+            set -euo pipefail
+            git config --global --add safe.directory "$IDF_PATH"
+            actual="$(git -C "$IDF_PATH" rev-parse HEAD)"
+            echo "IDF_COMMIT=$actual"
+            test "$actual" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
+            idf.py --version
+            riscv32-esp-elf-g++ --version
+            idf.py -DIDF_TARGET=esp32c3 reconfigure
+            grep "^CONFIG_LIBC_PICOLIBC=y$" sdkconfig
+            ninja -C build esp-idf/main/libmain.a
+            python3 -c "import json; a=json.load(open(\"build/compile_commands.json\")); x=[v for v in a if v[\"file\"].endswith(\"/main/probe.cpp\")]; assert len(x)==1; print(x[0][\"command\"])" > probe-flags.txt
+            cat probe-flags.txt
+            python3 -c "import re; s=open(\"probe-flags.txt\").read(); assert re.findall(r\"-std=([^ ]+)\",s)[-1]==\"gnu++23\""
+            riscv32-esp-elf-size build/esp-idf/main/libmain.a
+            riscv32-esp-elf-nm -u build/esp-idf/main/libmain.a
+            riscv32-esp-elf-readelf -h build/esp-idf/main/libmain.a
+            test ! -e build/thm_r011_research.elf
+            test ! -e build/thm_r011_research.bin
+            echo COMPONENT_ONLY_PASS
+          '
