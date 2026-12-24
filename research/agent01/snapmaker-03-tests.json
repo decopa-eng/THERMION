@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "scope": "Synthetic U1 machine/job context, cache observation and missing-value model. Not actual Moonraker or Klipper parser, transport, heater policy, or hardware. Clock limits synthetic.",
+  "total": 45,
+  "passed": 45,
+  "cases": [
+    {
+      "name": "u1_state_0",
+      "pass": true
+    },
+    {
+      "name": "u1_state_1",
+      "pass": true
+    },
+    {
+      "name": "u1_state_2",
+      "pass": true
+    },
+    {
+      "name": "u1_state_3",
+      "pass": true
+    },
+    {
+      "name": "u1_state_4",
+      "pass": true
+    },
+    {
+      "name": "u1_state_5",
+      "pass": true
+    },
+    {
+      "name": "u1_state_6",
+      "pass": true
+    },
+    {
+      "name": "u1_state_7",
+      "pass": true
+    },
+    {
+      "name": "u1_state_8",
+      "pass": true
+    },
+    {
+      "name": "u1_state_9",
+      "pass": true
+    },
+    {
+      "name": "u1_state_10",
+      "pass": true
+    },
+    {
+      "name": "u1_state_11",
+      "pass": true
+    },
+    {
+      "name": "u1_state_12",
+      "pass": true
+    },
+    {
+      "name": "u1_state_13",
+      "pass": true
+    },
+    {
+      "name": "u1_state_14",
+      "pass": true
+    },
+    {
+      "name": "unknown_state_-1",
+      "pass": true
+    },
+    {
+      "name": "unknown_state_15",
+      "pass": true
+    },
+    {
+      "name": "unknown_state_1.2",
+      "pass": true
+    },
+    {
+      "name": "unknown_state_1",
+      "pass": true
+    },
+    {
+      "name": "unknown_state_null",
+      "pass": true
+    },
+    {
+      "name": "context_0",
+      "pass": true
+    },
+    {
+      "name": "context_1",
+      "pass": true
+    },
+    {
+      "name": "context_2",
+      "pass": true
+    },
+    {
+      "name": "context_3",
+      "pass": true
+    },
+    {
+      "name": "context_4",
+      "pass": true
+    },
+    {
+      "name": "context_5",
+      "pass": true
+    },
+    {
+      "name": "context_6",
+      "pass": true
+    },
+    {
+      "name": "context_7",
+      "pass": true
+    },
+    {
+      "name": "cache_without_baseline",
+      "pass": true
+    },
+    {
+      "name": "delta_requires_query",
+      "pass": true
+    },
+    {
+      "name": "query_zero",
+      "pass": true
+    },
+    {
+      "name": "sample_age_unknown",
+      "pass": true
+    },
+    {
+      "name": "cached_no_refresh",
+      "pass": true
+    },
+    {
+      "name": "delta_no_refresh",
+      "pass": true
+    },
+    {
+      "name": "explicit_null",
+      "pass": true
+    },
+    {
+      "name": "invalid_atomic",
+      "pass": true
+    },
+    {
+      "name": "clock_regression",
+      "pass": true
+    },
+    {
+      "name": "query_replace",
+      "pass": true
+    },
+    {
+      "name": "epoch_reset",
+      "pass": true
+    },
+    {
+      "name": "sensor_0",
+      "pass": true
+    },
+    {
+      "name": "sensor_1",
+      "pass": true
+    },
+    {
+      "name": "sensor_2",
+      "pass": true
+    },
+    {
+      "name": "sensor_3",
+      "pass": true
+    },
+    {
+      "name": "sensor_4",
+      "pass": true
+    },
+    {
+      "name": "sensor_5",
+      "pass": true
+    }
+  ]
+}

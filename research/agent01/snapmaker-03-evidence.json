@@ -1,0 +1,1147 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "agent": "01",
+  "scope": "Snapmaker U1 public source and selected path-level comparison; GitHub metadata lists GPL-3.0 and fork=false for both repositories. Comparison is not ancestry/diff proof. No vendor implementation imported; no cloud/authentication changes, printer command or physical test. Prusa deferred.",
+  "comparisons": [
+    {
+      "repo": "Snapmaker/u1-klipper",
+      "ref": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
+      "upstream": "Klipper3d/klipper",
+      "upstream_ref": "f80637c298f8cfe7bf4c3fe57b5dbf7d40266e19",
+      "scope": "^klippy/extras/.*\\.py$",
+      "total": 161,
+      "identical": 24,
+      "changed": 103,
+      "only": 34,
+      "rows": [
+        {
+          "path": "klippy/extras/__init__.py",
+          "blob": "bd206ac5bd745fa98c5746cb3fa342b57dc6f808",
+          "upstream": "bd206ac5bd745fa98c5746cb3fa342b57dc6f808"
+        },
+        {
+          "path": "klippy/extras/ad5206.py",
+          "blob": "d4725801590b38305b5b6e9e8d7ce8bdfdbb5cad",
+          "upstream": "d4725801590b38305b5b6e9e8d7ce8bdfdbb5cad"
+        },
+        {
+          "path": "klippy/extras/adc_current_sensor.py",
+          "blob": "b4c7278fca41a029ab95b738463fd598ae105b77",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/adc_scaled.py",
+          "blob": "80ea452f31092a5d5da216dededdbfc407d88175",
+          "upstream": "82c4aedf3cda9a1b2093961fde21c10f84bca01a"
+        },
+        {
+          "path": "klippy/extras/adc_temperature.py",
+          "blob": "08bcc1510a4009962871be18921b900d8eb139c8",
+          "upstream": "9661e84ef4700535be9188b8852cc4cfb25a0d0f"
+        },
+        {
+          "path": "klippy/extras/adxl345.py",
+          "blob": "bbc9e32b86cbf75137606e442cbbc87e7be3b750",
+          "upstream": "1e78d4e942b3ffd136cd91ac0ddc1c4e31227e2d"
+        },
+        {
+          "path": "klippy/extras/aht10.py",
+          "blob": "001f7e54d59a4c20f913f276e15c2cdc1fa7bfab",
+          "upstream": "ead58fbce578fe0f5f339ae7d28ed10c974e50a6"
+        },
+        {
+          "path": "klippy/extras/angle.py",
+          "blob": "c51d8bf0662dcbf54231b9b5d16c2d3bced27d15",
+          "upstream": "3cd89a032c7254f0a0acf4c713f747957f6c0dbd"
+        },
+        {
+          "path": "klippy/extras/auto_screws_tilt_adjust.py",
+          "blob": "f689c80b271c2948c038dc99fdd227aecf14eb14",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/axis_twist_compensation.py",
+          "blob": "e7aad52c047fc6272b57d1ba70961948bbff8573",
+          "upstream": "9528453c5ca58122a0eda985064bb5161cb89778"
+        },
+        {
+          "path": "klippy/extras/bed_mesh.py",
+          "blob": "c1f009cbe2806bfe2f32f9ef492bb8b5a3f9fc1e",
+          "upstream": "34718cdfe2ce745a61918d465b4bdb91ad3d7e75"
+        },
+        {
+          "path": "klippy/extras/bed_screws.py",
+          "blob": "c34461919466f25e6e89afe849b04a6c75b53653",
+          "upstream": "c34461919466f25e6e89afe849b04a6c75b53653"
+        },
+        {
+          "path": "klippy/extras/bed_tilt.py",
+          "blob": "cd1ce1774ef23b4c106ecd8d1d37cd54badbc34b",
+          "upstream": "21bbbcb5c47b8cb482615bb0c2fff538db225e78"
+        },
+        {
+          "path": "klippy/extras/bltouch.py",
+          "blob": "ae461f4b83be1c4252bf5dff02aa3f6b7fcd1992",
+          "upstream": "825bc1446cf5d22c8741b8549d4ba6f441a8f138"
+        },
+        {
+          "path": "klippy/extras/bme280.py",
+          "blob": "262dc130f417c5cef7d63aedea664ac4149611f5",
+          "upstream": "50aa72e8a1673cf05e15513c6537ab7d08d87ce3"
+        },
+        {
+          "path": "klippy/extras/board_pins.py",
+          "blob": "11244e4a4b6c2bb7a37a1e620e467f63cef4fff1",
+          "upstream": "11244e4a4b6c2bb7a37a1e620e467f63cef4fff1"
+        },
+        {
+          "path": "klippy/extras/bulk_sensor.py",
+          "blob": "b0aa320d085afcb86879a8f0e81d2b36ca7991cb",
+          "upstream": "651e14aa72dbd31d0b141643b585a9b45d137295"
+        },
+        {
+          "path": "klippy/extras/bus.py",
+          "blob": "28bfcdf0d15d1718b751877208968ca4053721c7",
+          "upstream": "6bd9bc750dcb77e31a5f2f211a668d090823cc89"
+        },
+        {
+          "path": "klippy/extras/buttons.py",
+          "blob": "91bc2ba8fcd9d33d0f95ee5f9170e60c2b17c987",
+          "upstream": "50f2a5a9b7028ea0ab009a6023bff6b582bdccc9"
+        },
+        {
+          "path": "klippy/extras/canbus_ids.py",
+          "blob": "f96510fadfa585d53202e90d2d37ee639dcca3e7",
+          "upstream": "f96510fadfa585d53202e90d2d37ee639dcca3e7"
+        },
+        {
+          "path": "klippy/extras/controller_fan.py",
+          "blob": "df141e7eb7d177424361e890bc7bc3447b160d76",
+          "upstream": "b1286b59712aebcad533233771b80c8209235492"
+        },
+        {
+          "path": "klippy/extras/dac084S085.py",
+          "blob": "bc015dd484694750fbe9ef507374be7badb7faa9",
+          "upstream": "bc015dd484694750fbe9ef507374be7badb7faa9"
+        },
+        {
+          "path": "klippy/extras/defect_detection.py",
+          "blob": "31c89fe001a7f0b7cd6fb3b7262c6ced48f79754",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/delayed_gcode.py",
+          "blob": "c15f231ec819ad60d7e90affdd7ce380392629ad",
+          "upstream": "c15f231ec819ad60d7e90affdd7ce380392629ad"
+        },
+        {
+          "path": "klippy/extras/delta_calibrate.py",
+          "blob": "4054e2310bb6147d76a95ed28af1aecbad09bb68",
+          "upstream": "df7f393564179db043e066603a61918670389dd6"
+        },
+        {
+          "path": "klippy/extras/display/__init__.py",
+          "blob": "1cea00e0229729f8d0477cf8ae548623e60d292e",
+          "upstream": "da0e861cfa4f293c6265f62378087df724b93586"
+        },
+        {
+          "path": "klippy/extras/display/display.py",
+          "blob": "2ce352de430adb18e8d65ad7d5d723317cc6194d",
+          "upstream": "13242f5ecc4c81d7047768618fae96a8840158a4"
+        },
+        {
+          "path": "klippy/extras/display/font8x14.py",
+          "blob": "3d16ee25b5c78f75f5442e129e84598204532b19",
+          "upstream": "66592edb5d595b898e78d18f0df4c05f6ffea45f"
+        },
+        {
+          "path": "klippy/extras/display/hd44780.py",
+          "blob": "2da49c51ed164fb08b58916759def4c82a22b80e",
+          "upstream": "61291e8fa748b0a26320e8099288048bee71c1ff"
+        },
+        {
+          "path": "klippy/extras/display/hd44780_spi.py",
+          "blob": "f21accbb4291bb9912953d325157a67eb392eab2",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/display/menu.py",
+          "blob": "e7723a7e36b0b519b940d93402c27dedc8159350",
+          "upstream": "e7723a7e36b0b519b940d93402c27dedc8159350"
+        },
+        {
+          "path": "klippy/extras/display/menu_keys.py",
+          "blob": "8094c9964ae949d3165126d6ab5444ca724ee1e3",
+          "upstream": "8094c9964ae949d3165126d6ab5444ca724ee1e3"
+        },
+        {
+          "path": "klippy/extras/display/st7920.py",
+          "blob": "5b2a943c62cad5f594a11481fb1e788d5390912f",
+          "upstream": "5b2a943c62cad5f594a11481fb1e788d5390912f"
+        },
+        {
+          "path": "klippy/extras/display/uc1701.py",
+          "blob": "8e877cf2ec875bb9009913c969b2b27b6dd8e7c3",
+          "upstream": "91b62baf18069f8a81ad6d596e3295522a588675"
+        },
+        {
+          "path": "klippy/extras/display_status.py",
+          "blob": "5b2b6beca2bbe7963924f6ae17c6841151f25222",
+          "upstream": "5b2b6beca2bbe7963924f6ae17c6841151f25222"
+        },
+        {
+          "path": "klippy/extras/dotstar.py",
+          "blob": "4186534fead63e4030ad1b93f0dcaa6bc46e13d6",
+          "upstream": "0262c13d0ade5e01e0569bf13daf9b7900a32fb9"
+        },
+        {
+          "path": "klippy/extras/ds18b20.py",
+          "blob": "37b30104649a536e536ed593bd73076cc87d8fbd",
+          "upstream": "8ad60ba25bb8c9d811e1f5fbcb7fa5f9f1aa4dc1"
+        },
+        {
+          "path": "klippy/extras/duplicate_pin_override.py",
+          "blob": "bc61c3bfb6369d193599fc6ae971ffb39df83ed3",
+          "upstream": "bc61c3bfb6369d193599fc6ae971ffb39df83ed3"
+        },
+        {
+          "path": "klippy/extras/endstop_phase.py",
+          "blob": "2c7468bce3e000d2109910f02566df13c8197315",
+          "upstream": "b3f5703cfd5a15a49fb0f62e9eb3f3cfc18352a6"
+        },
+        {
+          "path": "klippy/extras/error_mcu.py",
+          "blob": "d498dd1986c1bcac2daeae52e8c6729b3c1bf6be",
+          "upstream": "d30fcf2cf176a2cd5462a82304333c4b4085ecad"
+        },
+        {
+          "path": "klippy/extras/exclude_object.py",
+          "blob": "f4dea918e02666c1bd886a70693b62a9242bd705",
+          "upstream": "3ca6d53eb0e5ff535725e792adcb7fbb0c0e5910"
+        },
+        {
+          "path": "klippy/extras/extruder_calibration.py",
+          "blob": "98e33cf1c21fc00313ad9845379581ea2ff710d0",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/extruder_config_bak.py",
+          "blob": "1791a20f27e58098c1a5d9b02e27041c394240d2",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/extruder_stepper.py",
+          "blob": "4ac5289f80547a6079fe7cb7dbde2d04b147925c",
+          "upstream": "28293a3c0fde87ab11bdb88e8a89297bdefb2e13"
+        },
+        {
+          "path": "klippy/extras/fan.py",
+          "blob": "0964ab0ae537f7b65562402248c821b542dd9f72",
+          "upstream": "2bcc512d7f6944d7ca7cefaae8321080e6d17544"
+        },
+        {
+          "path": "klippy/extras/fan_generic.py",
+          "blob": "425c5ca912f2daa663b4080a69615b430a0e5cdc",
+          "upstream": "f8ad996fa292272f42509570a1f913158dca156e"
+        },
+        {
+          "path": "klippy/extras/filament_detect.py",
+          "blob": "0a5adf8e523ad7dc1a119cd676c82aa39c4c7a84",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/filament_entangle_detect.py",
+          "blob": "80242c9b1450e7d93643db46abfdef16cd30e881",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/filament_feed.py",
+          "blob": "f74079f233a240b8a8dedc70cb25ed0c183b5eb5",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/filament_feed_fac_test.py",
+          "blob": "c567ac3fce3a7d17b148f01b4bea66f3528d84d7",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/filament_motion_sensor.py",
+          "blob": "e02ff4a22e79686b89120e6e7dc6dd202ad04cc8",
+          "upstream": "dd476d28e43828910094f83f06198692f3fe9dff"
+        },
+        {
+          "path": "klippy/extras/filament_parameters.py",
+          "blob": "722a5802769d6ecfbc2d791049fd2a6dda506f90",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/filament_protocol.py",
+          "blob": "22ed0c539d1a8279b2459134f5f047c1ef8c946d",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/filament_switch_sensor.py",
+          "blob": "9dd3d2d128d48d52c41fd1a73b4b93d1659118ff",
+          "upstream": "d1acadd5997d2e768dd03b1a114a3faf0aa23cb6"
+        },
+        {
+          "path": "klippy/extras/firmware_retraction.py",
+          "blob": "bcecf8f2632fcf63fe8937bb225ef101d318177e",
+          "upstream": "da0d67aff91e3f443b26d7e77bcf2033ab09b2a0"
+        },
+        {
+          "path": "klippy/extras/flow_calibrator.py",
+          "blob": "42776a5e22a22042608f9780015817ef2c7c3db4",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/fm175xx_reader.py",
+          "blob": "044ced6de37c0bfc2b3b99f96cfca663ac7a9971",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/force_move.py",
+          "blob": "343386de2d92fba861a691deabfed38d16fe6c18",
+          "upstream": "4e9797d56c0792f6410f4a226a274e043bfc988b"
+        },
+        {
+          "path": "klippy/extras/garbage_collection.py",
+          "blob": "da51df3b8a4843624aae83d8e8435086d6433c96",
+          "upstream": "f97400c4e1a2ec1d466453e1b2e71525da335df2"
+        },
+        {
+          "path": "klippy/extras/gcode_arcs.py",
+          "blob": "b48ecd52d89ef2041e63f8cc97c0e4c6132c2269",
+          "upstream": "3917dac30bf227332f13ec58fd095dfa56558040"
+        },
+        {
+          "path": "klippy/extras/gcode_button.py",
+          "blob": "669edfb404b256e29c0bf91db01b9525de8e59a8",
+          "upstream": "5fe77540b803b614f22fc8c62cf82c756701afb8"
+        },
+        {
+          "path": "klippy/extras/gcode_macro.py",
+          "blob": "78cdae0eea3cdeb50067accf1601b56b55658224",
+          "upstream": "58861fd89a039b985f69d5475ddc4a37b57a2e6c"
+        },
+        {
+          "path": "klippy/extras/gcode_move.py",
+          "blob": "3627a74d67cc75d23ce9cedf2c20ec398380225b",
+          "upstream": "2395bd1a5b65ce3e7cbc9d8483fc872308b50584"
+        },
+        {
+          "path": "klippy/extras/hall_filament_width_sensor.py",
+          "blob": "8dab35226666a234379778007e15c26d580fa3c4",
+          "upstream": "19c33b7d553e64682f5b8e7922f7072c95f605ab"
+        },
+        {
+          "path": "klippy/extras/heater_bed.py",
+          "blob": "defb263ae4e9e17a6800c4d36097778a925e8acc",
+          "upstream": "96afb8fe2c0c63a1ce5baa91932d2c324856ae07"
+        },
+        {
+          "path": "klippy/extras/heater_fan.py",
+          "blob": "6454624b96b19ac8f967bb31c9fb93d31e1a9215",
+          "upstream": "3630366e915f13948d9335de1ac5c173a0466671"
+        },
+        {
+          "path": "klippy/extras/heater_generic.py",
+          "blob": "46171c4f0e584816cf38bfae003c7f756259461d",
+          "upstream": "46171c4f0e584816cf38bfae003c7f756259461d"
+        },
+        {
+          "path": "klippy/extras/heaters.py",
+          "blob": "31159b42c04aed7c5f18b03e28edf510e5a682fc",
+          "upstream": "f8ed904ccb63675b54027d39c3ad0599da328f8b"
+        },
+        {
+          "path": "klippy/extras/homing.py",
+          "blob": "737d2e77751892919b91c3dd89de552392aef5a3",
+          "upstream": "445cccae19be2e771979b19c9b56457500a0b46d"
+        },
+        {
+          "path": "klippy/extras/homing_heaters.py",
+          "blob": "4bb9ba040158776b97a828a284bce60603c954e8",
+          "upstream": "4bb9ba040158776b97a828a284bce60603c954e8"
+        },
+        {
+          "path": "klippy/extras/homing_override.py",
+          "blob": "e498c8b8de05639ca6b8070e41bdd33f8c6dde8b",
+          "upstream": "0a987d59c101bb98aa2b6aae784ac546894d40d6"
+        },
+        {
+          "path": "klippy/extras/homing_precise_corexy.py",
+          "blob": "3dff983f4aa886f428e1951c8f07f8ea36620761",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/homing_xyz_override.py",
+          "blob": "e1dc571189ef28bf159a3ae27c9efe4968f69ecf",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/htu21d.py",
+          "blob": "ec44da633f12fc63cbbf41fb9b666693e26c76df",
+          "upstream": "688338d9ab83f57a04fac42e8abb9cc45b518786"
+        },
+        {
+          "path": "klippy/extras/idle_timeout.py",
+          "blob": "47c7284fad80052bf6f8d41d67d1f55c7fdff24a",
+          "upstream": "cc31a97c9e78ae87b897c9ca250a957c1c1dc8f0"
+        },
+        {
+          "path": "klippy/extras/inductance_coil.py",
+          "blob": "204dd1734466672031f40f698940286f6d5f34f1",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/input_shaper.py",
+          "blob": "b37f8706fd7be02d6b772e7186a7bb2d09c425b9",
+          "upstream": "40b7fcf3f0766d5fa99a3e65bf5f2116b4559bed"
+        },
+        {
+          "path": "klippy/extras/jsonrpc.py",
+          "blob": "5ec6c22383654d80dc773d1ef0eac453e9d7e7db",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/ldc1612.py",
+          "blob": "281d342269976f5361be2c3b0449e81f88c42f47",
+          "upstream": "eb3326a741b6e1b17d599856d2600b4c29eb4de9"
+        },
+        {
+          "path": "klippy/extras/led.py",
+          "blob": "232cca5667ca43fc4880fa4576fc691573ab7337",
+          "upstream": "4dc71f3cc9d0862d1bbd326844992c11dc374345"
+        },
+        {
+          "path": "klippy/extras/lis2dw.py",
+          "blob": "3d506eb715679eb006764ab469a7a6be2e59d087",
+          "upstream": "770072ce9ef43ce0c049761190ccb9d67c15e4cc"
+        },
+        {
+          "path": "klippy/extras/lm75.py",
+          "blob": "7571f27063263680e92c1b3e03828c9a600ac376",
+          "upstream": "7571f27063263680e92c1b3e03828c9a600ac376"
+        },
+        {
+          "path": "klippy/extras/machine_state_manager.py",
+          "blob": "87728a67afbf4f90e70fe7d41f2d330434cddf2d",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/manual_probe.py",
+          "blob": "496455fa0d716fe77e537e9cff809dedbaebde24",
+          "upstream": "9b77c391a0cee5eca1ebec22c8c36b37f30d542a"
+        },
+        {
+          "path": "klippy/extras/manual_stepper.py",
+          "blob": "1f5f91c6862a0c996539956777bbcf3216177b99",
+          "upstream": "b32f9148cf8ac98cae3868a93365a410ea9937ec"
+        },
+        {
+          "path": "klippy/extras/mcp4018.py",
+          "blob": "c7d3d3123dd810a12c117a8130eedd203f09028e",
+          "upstream": "2f0f39891950f6a6200dc121ec293409ce0ee04e"
+        },
+        {
+          "path": "klippy/extras/mcp4451.py",
+          "blob": "12d3b6a09d1b0d1a6b2f6b1ca5d9d520000bd15c",
+          "upstream": "12d3b6a09d1b0d1a6b2f6b1ca5d9d520000bd15c"
+        },
+        {
+          "path": "klippy/extras/mcp4728.py",
+          "blob": "674ab18c537fc1cce70333d540587990703597ae",
+          "upstream": "674ab18c537fc1cce70333d540587990703597ae"
+        },
+        {
+          "path": "klippy/extras/motion_report.py",
+          "blob": "c3af878a9a43b038a0fff93b0e6cb2f32a2073a4",
+          "upstream": "9d708eb01a3f4f723f7ca9f3a7631453970cccda"
+        },
+        {
+          "path": "klippy/extras/mpu9250.py",
+          "blob": "ff15fed41be6be3d3333d3984b8787fec8319c16",
+          "upstream": "ff15fed41be6be3d3333d3984b8787fec8319c16"
+        },
+        {
+          "path": "klippy/extras/mqtt.py",
+          "blob": "54227b3c4b60740b2844008546727836ee842a98",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/multi_pin.py",
+          "blob": "c834ee077f04aa70230597d7295920b4c5e652c9",
+          "upstream": "f126f928ca5e1b5bc9e3b251c76331cf237e01d0"
+        },
+        {
+          "path": "klippy/extras/neopixel.py",
+          "blob": "b6daeb4d29e36a799f9fdf277fd9e036349d7fa3",
+          "upstream": "b160fc2f49e7a860992d5127dd2e559d00b92d74"
+        },
+        {
+          "path": "klippy/extras/output_pin.py",
+          "blob": "ef094674c1c18f3d3395d6614ab6590efa53f5b4",
+          "upstream": "58a7302caea364ae823479dd06fecd73711c7d1f"
+        },
+        {
+          "path": "klippy/extras/palette2.py",
+          "blob": "ec8631b0a50ee26e9bf5c151e8e0a4014924f227",
+          "upstream": "4fe720808c698d9f602204421a6b1e6034b05131"
+        },
+        {
+          "path": "klippy/extras/park_detector.py",
+          "blob": "9c24c29c621075d7af84eab01a3c0dc96dd92542",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/pause_resume.py",
+          "blob": "f9bb29657be59ac64f9bc3923da4615e69e5b608",
+          "upstream": "1f6b9752c173c7f50518b93e1c4162ae427f1094"
+        },
+        {
+          "path": "klippy/extras/pca9533.py",
+          "blob": "f84f9a65ad377eaeb15e563856f9d811b4c71ddd",
+          "upstream": "0dfcb9217735351069c47e4564436dcb5ba918c4"
+        },
+        {
+          "path": "klippy/extras/pca9632.py",
+          "blob": "00876dc18acabd6af26b95373558f9355d6f9e54",
+          "upstream": "af7c241b104141d6ff773a79e6953c9db397caa2"
+        },
+        {
+          "path": "klippy/extras/phase_stepping.py",
+          "blob": "4b58975a852c9efc56f9e94dfeeb0b8c69e8f838",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/phase_stepping_calibrate.py",
+          "blob": "7c0e5d8d495b87b5c2db72ead805528baddd4d02",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/phase_stepping_dft.py",
+          "blob": "4242cd9bfd805a80c466ee683fe6aef2a3ee5e71",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/phase_stepping_scan.py",
+          "blob": "b85ecaf25e63e09929edcfaac03682febdb68ea1",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/pid_calibrate.py",
+          "blob": "49ce185abf27173696ecf0a7446418e52919e4a3",
+          "upstream": "96495956171aaf16276b3ab69c915a5ee66b6bb4"
+        },
+        {
+          "path": "klippy/extras/power_loss_check.py",
+          "blob": "3999b9cc8740f04f3152781c69db66ecacca7fbe",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/print_stats.py",
+          "blob": "433dcb62ca4aedd7336b12fa77641ad979b1a95e",
+          "upstream": "2eb7a01ea613535760c6ed28eee59b156cc89d5d"
+        },
+        {
+          "path": "klippy/extras/print_task_config.py",
+          "blob": "4bb776c22b8620bb58edaabfc1cb6c45ec6a4230",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/probe.py",
+          "blob": "c467e181e4d54e3c656e57897912cef2c7459baa",
+          "upstream": "b295dac262679e260a0dfc4ad09e3d27bba055eb"
+        },
+        {
+          "path": "klippy/extras/probe_eddy_current.py",
+          "blob": "345096e60b44180123eba49704c0447d3cbf27e4",
+          "upstream": "b329a0d3eb8dc41182afd7ecb71cac9cad21022a"
+        },
+        {
+          "path": "klippy/extras/probe_inductance_coil.py",
+          "blob": "655165f73f26ec0b235dd04c8e80e876d8b61d3b",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/pulse_counter.py",
+          "blob": "bc96fd4c9fa07313eca390a8eccd75ab23cc0718",
+          "upstream": "2f771fe06ea431ff60813925250d81f30f92ea13"
+        },
+        {
+          "path": "klippy/extras/purifier.py",
+          "blob": "913ed9350ca38c83595e83f1c4bd63b70f81f591",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/purifier_factory.py",
+          "blob": "68dd86cf75bd60707ff27a1d6d18a7136e6f7d3b",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/pwm_cycle_time.py",
+          "blob": "cebbec7512b87ae12ec529d922083859a58ff320",
+          "upstream": "94f7bcf8618a95396062e5eac61e850e47dcf04a"
+        },
+        {
+          "path": "klippy/extras/pwm_tool.py",
+          "blob": "aa95ecbef1cc48647dccf2a39e6dff44d1f53ef7",
+          "upstream": "e7378eefa12de99df6f16ffa34ed173cd912e6d1"
+        },
+        {
+          "path": "klippy/extras/quad_gantry_level.py",
+          "blob": "7c6febcb1074ff167ce9eae31bc15d39c7e88a04",
+          "upstream": "5556d5e1d8bffa1289d05007606b10f55f4b3d3f"
+        },
+        {
+          "path": "klippy/extras/query_adc.py",
+          "blob": "2102aaf8ffef404fcade279ecb16dc4712bd4281",
+          "upstream": "55e509a0f7a97c082597004f9263ad4d248e50f5"
+        },
+        {
+          "path": "klippy/extras/query_endstops.py",
+          "blob": "949e15858258eba6b8d92df6920fd66ac37b77c7",
+          "upstream": "949e15858258eba6b8d92df6920fd66ac37b77c7"
+        },
+        {
+          "path": "klippy/extras/replicape.py",
+          "blob": "f7f7bb64bd22d6876d213cb88f6076a98fd9afd3",
+          "upstream": "eaca8b83def4f450e647777fd8b80f75c52c10d1"
+        },
+        {
+          "path": "klippy/extras/resonance_tester.py",
+          "blob": "f96c68d812e64adeeeeab587867722dcb5001ca5",
+          "upstream": "9b726f8047103a4616a42cfe8df3308d2207b446"
+        },
+        {
+          "path": "klippy/extras/respond.py",
+          "blob": "047abb7734b615a0791180337f4a731128da0c63",
+          "upstream": "047abb7734b615a0791180337f4a731128da0c63"
+        },
+        {
+          "path": "klippy/extras/safe_z_home.py",
+          "blob": "ca9b8eb59ea3ed8f4f3d84c67784b286fdda85a9",
+          "upstream": "64b1ab006cc437db6e216b695dfbfa7feb6f132e"
+        },
+        {
+          "path": "klippy/extras/samd_sercom.py",
+          "blob": "44a9263c1190fb4b72a00ea4e1492526175bb460",
+          "upstream": "44a9263c1190fb4b72a00ea4e1492526175bb460"
+        },
+        {
+          "path": "klippy/extras/save_variables.py",
+          "blob": "6cedcf4664ce39fc69c427b3c48110697eb24eef",
+          "upstream": "b6d6ac6194e05415c3ef89a808f663479455a5f3"
+        },
+        {
+          "path": "klippy/extras/sc7a20.py",
+          "blob": "edd31af60672829fff85a7a75a8a1011c4fc2ec1",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/screws_tilt_adjust.py",
+          "blob": "521744af364cd14f4e572c6113213f470333e18f",
+          "upstream": "b3327ba490c83d1a371dd2f6a67e37c34566baa1"
+        },
+        {
+          "path": "klippy/extras/sdcard_loop.py",
+          "blob": "3cba979f0edbb1eacd77a405638caa516f8c5d92",
+          "upstream": "3cba979f0edbb1eacd77a405638caa516f8c5d92"
+        },
+        {
+          "path": "klippy/extras/sensor_accelerometer_identify.py",
+          "blob": "5091aad2230f4ea2f633d681cc0ed4773dc04de0",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/servo.py",
+          "blob": "c05c9f819353178a76db90f99d507cacba9019a2",
+          "upstream": "303e3937791ee1a4a8f08261bf73a7d537198f4c"
+        },
+        {
+          "path": "klippy/extras/setup.py",
+          "blob": "b21cf43f606cc5e3854f99d9f2189b699b3b7be0",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/shaper_calibrate.py",
+          "blob": "2213c80107a0d49751cb5553eb17800b1ea0a3a5",
+          "upstream": "75db6515aa062e40e0cc109b849f007e3bd68bec"
+        },
+        {
+          "path": "klippy/extras/shaper_defs.py",
+          "blob": "611fed16abfdd41a65d56b90a11b5e7d699c18f4",
+          "upstream": "e7b62b3cb4507ea1ea7a3d63d5fe47edacb94a53"
+        },
+        {
+          "path": "klippy/extras/sht3x.py",
+          "blob": "5a8785e8d3b2a817a9652c5845bb83d0b6a958a2",
+          "upstream": "b5e1fd9fb62eef9fe7caf192fa843f4cc43e3f87"
+        },
+        {
+          "path": "klippy/extras/skew_correction.py",
+          "blob": "f9a29206031608f832904ad2e6814fc4df7d9a8b",
+          "upstream": "94d8ceb76c9cdd3050f65dda66f0b6225b858293"
+        },
+        {
+          "path": "klippy/extras/smart_effector.py",
+          "blob": "6e586789318312d099d476f9503c05bec57d7290",
+          "upstream": "31ac09362b6eade230c7a10a04ce393d8d8c54db"
+        },
+        {
+          "path": "klippy/extras/spi_temperature.py",
+          "blob": "92d1b385f47a7709bb9576ea045c5b14c0fd9f74",
+          "upstream": "908bb4773d3b78d3f688d99f63c4bf0767670333"
+        },
+        {
+          "path": "klippy/extras/static_digital_output.py",
+          "blob": "2fa0bb3f52c6fc07e4462a374da178573e3d1a72",
+          "upstream": "2fa0bb3f52c6fc07e4462a374da178573e3d1a72"
+        },
+        {
+          "path": "klippy/extras/statistics.py",
+          "blob": "23001251fe5aef0a28430939ce3c741493606aa2",
+          "upstream": "ad694c83aecb5f423bb1e86fdc95eac4b143e223"
+        },
+        {
+          "path": "klippy/extras/stepper_enable.py",
+          "blob": "bdb85b3a11d543b0b93f40fec84cc5a65c27cbf4",
+          "upstream": "ba2968bcb5e6bf0868c5867bb737e41adbfdb20f"
+        },
+        {
+          "path": "klippy/extras/sx1509.py",
+          "blob": "3bfecb7831c3728bcf8f98d8eb801c671f7a0424",
+          "upstream": "0ad657f608e29e5b3b5defbfe4a7be896c33bf30"
+        },
+        {
+          "path": "klippy/extras/temperature_combined.py",
+          "blob": "9541661963e15c3ffe45b93501d44f5574e2eb07",
+          "upstream": "51468bc9b867a40119915e639db6c34e9d956a41"
+        },
+        {
+          "path": "klippy/extras/temperature_fan.py",
+          "blob": "aee94f28159432e029860f7d7178fdaf70c82747",
+          "upstream": "a9aa4d0bab52ec94c52e5042e1c858e83179ab35"
+        },
+        {
+          "path": "klippy/extras/temperature_host.py",
+          "blob": "94a736033d199a7f287dfcdd7810a7b52f7a4c74",
+          "upstream": "83b2a54ace25b8f23e2a4dc46c93e4268011811c"
+        },
+        {
+          "path": "klippy/extras/temperature_mcu.py",
+          "blob": "be2cd145c455f643b71f8cd7b467804324df3ff0",
+          "upstream": "686deea24a3b2d06fed7779fa44948b05751bad8"
+        },
+        {
+          "path": "klippy/extras/temperature_sensor.py",
+          "blob": "8eec15d28f9fead303da2a48dc4afc34bfb4b287",
+          "upstream": "19733731e526e464da5979db54376533151420a6"
+        },
+        {
+          "path": "klippy/extras/thermistor.py",
+          "blob": "16d6ca61b838d8879f11ac55b45d91a180a49ae1",
+          "upstream": "db26b50c8466859b2b188cf8a078b00851eb6e4c"
+        },
+        {
+          "path": "klippy/extras/timelapse.py",
+          "blob": "58fe59bb2a1a464453d8dd922085efa5b614ebf4",
+          "upstream": null
+        },
+        {
+          "path": "klippy/extras/tmc.py",
+          "blob": "44b74a0f0bf7098b35d23677b692587aa4959ff1",
+          "upstream": "eccafa72716a57963121b5567f6045b3fe9635e2"
+        },
+        {
+          "path": "klippy/extras/tmc2130.py",
+          "blob": "fb2b35f2ae3bbd330306aadf7ad712937cb9f2d2",
+          "upstream": "181fe07ae30a6b682937f582d241dbdc1b540be1"
+        },
+        {
+          "path": "klippy/extras/tmc2208.py",
+          "blob": "d11a7dc1c25ec4f09a94896700a83434411ed0d9",
+          "upstream": "39bd8737328a4371e9f2081e0aedf40b054ce8e7"
+        },
+        {
+          "path": "klippy/extras/tmc2209.py",
+          "blob": "0ff65a174bd1254445d73786667fe35d794886bd",
+          "upstream": "96b7424d93609194de089e16d21895ec906ff820"
+        },
+        {
+          "path": "klippy/extras/tmc2240.py",
+          "blob": "934f9a6c0cdec762f629db048d1b2f4f145e7451",
+          "upstream": "b04c3e5c43d43780dd4f19f4d929de33c2a87c58"
+        },
+        {
+          "path": "klippy/extras/tmc2660.py",
+          "blob": "955c959365f9aaa255986324923325521ffbfed2",
+          "upstream": "c97f1effce77dc8dbe0f9a7182251d26dc4f7efe"
+        },
+        {
+          "path": "klippy/extras/tmc5160.py",
+          "blob": "fd18ab9a408aa4ccb989f885bf7d154170d21a4e",
+          "upstream": "b773135c25d8255a202d59cb26586048766f8164"
+        },
+        {
+          "path": "klippy/extras/tmc_uart.py",
+          "blob": "5cef10fda869f77783f89df24fc7e74a745ee893",
+          "upstream": "fa0d62626653fc07f81fb0a85386dff9408e2f02"
+        },
+        {
+          "path": "klippy/extras/tsl1401cl_filament_width_sensor.py",
+          "blob": "83480f46714a5f27f78312cf2d44266d0d8da6ce",
+          "upstream": "b5b89e9a6e17200a99f3784a64c1da3b03d99262"
+        },
+        {
+          "path": "klippy/extras/tuning_tower.py",
+          "blob": "4fec5b1b3fae667d89767c600de8176f12541a69",
+          "upstream": "4fec5b1b3fae667d89767c600de8176f12541a69"
+        },
+        {
+          "path": "klippy/extras/verify_heater.py",
+          "blob": "abd8aa9588dd509f5af5119e0b9a8eedc184682a",
+          "upstream": "6726e479f8b501eb0340293a77057b869afaa0f8"
+        },
+        {
+          "path": "klippy/extras/virtual_sdcard.py",
+          "blob": "bc847fa019bca03278e370d44347d6fe009be663",
+          "upstream": "01489ebe8aaf0f294cfec40895cb03b7f63998fa"
+        },
+        {
+          "path": "klippy/extras/z_thermal_adjust.py",
+          "blob": "0fa0bff0dc13a182a6ae3f39cfc3b666b93748d2",
+          "upstream": "5227c641aa1206895d4b5e27df5dcf768e26f97d"
+        },
+        {
+          "path": "klippy/extras/z_tilt.py",
+          "blob": "49bafc4a38b21f383531e6bedfab16d62bad249b",
+          "upstream": "e1a979e27e76eaa87f0c26fe64a4f8c1141357b4"
+        }
+      ]
+    },
+    {
+      "repo": "Snapmaker/u1-moonraker",
+      "ref": "5c6acec791005d9d845537ae736d7e688fb51224",
+      "upstream": "Arksine/moonraker",
+      "upstream_ref": "50a2441acf641cc61191a1d91d19be3cce4c7e34",
+      "scope": "^moonraker/components/[^/]+\\.py$",
+      "total": 39,
+      "identical": 8,
+      "changed": 26,
+      "only": 5,
+      "rows": [
+        {
+          "path": "moonraker/components/__init__.py",
+          "blob": "1f4533a2f2187ce52c482382212e14fd35a71851",
+          "upstream": "1f4533a2f2187ce52c482382212e14fd35a71851"
+        },
+        {
+          "path": "moonraker/components/announcements.py",
+          "blob": "9ddc9d3cc8674e5694026c4bc4095d202550de50",
+          "upstream": "2618075587b494dc8e8928d29e64a473b6750703"
+        },
+        {
+          "path": "moonraker/components/application.py",
+          "blob": "a3f1d29b2b0dddbbf9ab51aafba8587c1fbbfd16",
+          "upstream": "ecebab17dc92832830329baea3a32b780c7240d6"
+        },
+        {
+          "path": "moonraker/components/authorization.py",
+          "blob": "bb3e3efe548dd98e30c3d316e20d74ee88e86d5f",
+          "upstream": "6096c8bd091ab0ee717654d7d41aece48871c365"
+        },
+        {
+          "path": "moonraker/components/button.py",
+          "blob": "4a7776ee53decc7336585cf0748912fe23d254ab",
+          "upstream": "4a7776ee53decc7336585cf0748912fe23d254ab"
+        },
+        {
+          "path": "moonraker/components/client_manager.py",
+          "blob": "9bcbe1147f3450b595398ee024767961d3f265b1",
+          "upstream": null
+        },
+        {
+          "path": "moonraker/components/data_store.py",
+          "blob": "739cf38ad4c295eb322a6319f7a6e8762843e518",
+          "upstream": "3153a3cabef23d44269e46e2341c7c53d4583efc"
+        },
+        {
+          "path": "moonraker/components/database.py",
+          "blob": "ced670ec5abcbb7b1457e08cd3bea4e1e60d6bf7",
+          "upstream": "74ba38d8b286fa5e9af71ecb8a0f39f53af47518"
+        },
+        {
+          "path": "moonraker/components/dbus_manager.py",
+          "blob": "69a962779f4f7c2cb30cecd5a27c2b148aee7af0",
+          "upstream": "6a2b7b1375b8025d50d00dfb6e5aeb4623111b80"
+        },
+        {
+          "path": "moonraker/components/exception_manager.py",
+          "blob": "f53af7c67c999f177ea2b87e95f663841f637b29",
+          "upstream": null
+        },
+        {
+          "path": "moonraker/components/extensions.py",
+          "blob": "cd74a9af764fc3962665281bd0e8ddd49a002171",
+          "upstream": "cd74a9af764fc3962665281bd0e8ddd49a002171"
+        },
+        {
+          "path": "moonraker/components/gpio.py",
+          "blob": "ab64a95f0c81cebc97c360fb099f05e662a1096d",
+          "upstream": "ab64a95f0c81cebc97c360fb099f05e662a1096d"
+        },
+        {
+          "path": "moonraker/components/history.py",
+          "blob": "3c542cccf7751c5709e31ec3ce0e8b8f60f144b0",
+          "upstream": "1d516ede63d9acac14b5da56c8fa209c9ea76112"
+        },
+        {
+          "path": "moonraker/components/http_client.py",
+          "blob": "6b7bc9f9fbb6049750fe14e75189c7ed342d4343",
+          "upstream": "fc23f6b78552700671f2de577cba66bf1107dfa9"
+        },
+        {
+          "path": "moonraker/components/httpx_client.py",
+          "blob": "5c07e11b54e79f8e3bc2380e868d2e51bf15af04",
+          "upstream": null
+        },
+        {
+          "path": "moonraker/components/job_queue.py",
+          "blob": "41312f1ee6afcccba9f1130b4b87451c48e549e5",
+          "upstream": "41312f1ee6afcccba9f1130b4b87451c48e549e5"
+        },
+        {
+          "path": "moonraker/components/job_state.py",
+          "blob": "098382f82b10cb8166214cb64072d2eccb7a41d2",
+          "upstream": "017d94f5e3f34d4c2f88d92c45dce5b8a16377f0"
+        },
+        {
+          "path": "moonraker/components/klippy_apis.py",
+          "blob": "c04e46bbada442432e936a974af2e595bba84a8d",
+          "upstream": "96c194c335b202cc74d3279e2af46d224b83fccb"
+        },
+        {
+          "path": "moonraker/components/klippy_connection.py",
+          "blob": "bb970699716679322d3f86930e517bcb8943e233",
+          "upstream": "0ff5c489c672a3ee1c047e866823896d4375d188"
+        },
+        {
+          "path": "moonraker/components/ldap.py",
+          "blob": "cbc938e33a98b6370cfb97497bb8abd1a2021513",
+          "upstream": "5afab499ddc63425e494177d3d43117ba0ea2cae"
+        },
+        {
+          "path": "moonraker/components/machine.py",
+          "blob": "0ecfb979c0f9f814210baf603f5417eb0e079099",
+          "upstream": "09c1c7bfa80406d405881d3c9289d4382dc39980"
+        },
+        {
+          "path": "moonraker/components/mqtt.py",
+          "blob": "f2e9e43ff2acc0e63b89e16a0ee268f6a2f5ba8a",
+          "upstream": "f189466a3cba3a2be923467f532dde587680784d"
+        },
+        {
+          "path": "moonraker/components/notifier.py",
+          "blob": "719106ce14ef3efdc100cbeb632803401bf71fbf",
+          "upstream": "7c7c0f9bbb1c98eec385f318535d9f137db8de30"
+        },
+        {
+          "path": "moonraker/components/octoprint_compat.py",
+          "blob": "bd68e0a453322dd38a6a45dfb16e8c26e421180d",
+          "upstream": "bd68e0a453322dd38a6a45dfb16e8c26e421180d"
+        },
+        {
+          "path": "moonraker/components/paneldue.py",
+          "blob": "65db4d984793ba027972282b9001c984ccb56358",
+          "upstream": "d6a00b428b11e7b7a9f8d427591c8391ebb980f5"
+        },
+        {
+          "path": "moonraker/components/power.py",
+          "blob": "2bf45a9a24aa3b10b043274707a36872ebd83ebf",
+          "upstream": "ad69fd9e9fdcca74d23a758c24b1fce714f68cba"
+        },
+        {
+          "path": "moonraker/components/proc_stats.py",
+          "blob": "fd4ee886b5aaa3a14f415213846e65a408d50e0b",
+          "upstream": "8cb73afe5551550602d6854417eae7ff00f4bee3"
+        },
+        {
+          "path": "moonraker/components/repeater.py",
+          "blob": "70137d6c909138864980f0ee864e5855c676508f",
+          "upstream": null
+        },
+        {
+          "path": "moonraker/components/secrets.py",
+          "blob": "5ecd7e34e8cea79aa79fb227a54176f74968bc9e",
+          "upstream": "5ecd7e34e8cea79aa79fb227a54176f74968bc9e"
+        },
+        {
+          "path": "moonraker/components/sensor.py",
+          "blob": "81cdf8b07fe8647c67ffc444e6694121aed988e2",
+          "upstream": "e909599fee2c9eadc75624e8295b959dec1a857d"
+        },
+        {
+          "path": "moonraker/components/shell_command.py",
+          "blob": "959ae74d7c32b9ea1018c634bb3b41b19f402087",
+          "upstream": "739fff8bd11e3f899493c0a9c55f9978f7dde90b"
+        },
+        {
+          "path": "moonraker/components/simplyprint.py",
+          "blob": "ed7ed7fd3632e129f2fec58d23e5859e8c8f0c0a",
+          "upstream": "0338d42ff5991abf34edeebf445631359bfddb09"
+        },
+        {
+          "path": "moonraker/components/snapmakercloud.py",
+          "blob": "b7ec0fb36f6247313c97afa3573dd4a9c7ab7490",
+          "upstream": null
+        },
+        {
+          "path": "moonraker/components/spoolman.py",
+          "blob": "d8a3e1d0b137f506a6e41dafb43c383902a154ca",
+          "upstream": "6753a8898ff5eb69a00180b081ed6824847fee69"
+        },
+        {
+          "path": "moonraker/components/template.py",
+          "blob": "df602ebed40acd86cbb2a0f6a22a01293a62dc11",
+          "upstream": "b9c345de53ee64cceca9f915c105867f43c2e3e1"
+        },
+        {
+          "path": "moonraker/components/webcam.py",
+          "blob": "6c33b88b4667d8718d2b9ae0da88220ce5728777",
+          "upstream": "6c33b88b4667d8718d2b9ae0da88220ce5728777"
+        },
+        {
+          "path": "moonraker/components/websockets.py",
+          "blob": "41453fdd94d0ac248d84c95984f1416496de94af",
+          "upstream": "90f194b52452026c89a8d5243ff943e4e20931da"
+        },
+        {
+          "path": "moonraker/components/wled.py",
+          "blob": "f65a2a6f92149edd2a487a514a6c660a484f4245",
+          "upstream": "1e99a9c4ecd4c58ebd69a27252f17b08b7038f69"
+        },
+        {
+          "path": "moonraker/components/zeroconf.py",
+          "blob": "8324e376174e8ad2519d15d9bd7a548b5f9b0e07",
+          "upstream": "3844f556e9d4200c73d23b9dcc9ea8b263de75e8"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "repo": "Snapmaker/u1-klipper",
+      "ref": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
+      "path": "klippy/extras/heaters.py",
+      "blob": "31159b42c04aed7c5f18b03e28edf510e5a682fc",
+      "lines": "175-209,595-597",
+      "observation": "get_temp substitutes zero on stale input, get_status returns cached rounded temperature, target, requested PWM power without sample-age field. Heater and sensor names discovered dynamically. No hardware fault reproduced."
+    },
+    {
+      "repo": "Snapmaker/u1-klipper",
+      "ref": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
+      "path": "klippy/extras/temperature_sensor.py",
+      "blob": "8eec15d28f9fead303da2a48dc4afc34bfb4b287",
+      "lines": "44-74",
+      "observation": "Sensor callback records latest temperature, extrema updated only for truthy values; optional log uses host recording time rather than original read_time. Status rounded to integer, no sample timestamp. Zero must remain distinct from invalid and unknown."
+    },
+    {
+      "repo": "Snapmaker/u1-klipper",
+      "ref": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
+      "path": "klippy/extras/fan.py",
+      "blob": "0964ab0ae537f7b65562402248c821b542dd9f72",
+      "lines": "90-116",
+      "observation": "Speed and optional RPM separate; absent tachometer gives null. Cached RPM is not proof of current motion or airflow."
+    },
+    {
+      "repo": "Snapmaker/u1-klipper",
+      "ref": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
+      "path": "klippy/extras/print_stats.py",
+      "blob": "433dcb62ca4aedd7336b12fa77641ad979b1a95e",
+      "lines": "315-338",
+      "observation": "Job status includes state, durations, filament use, exception details, message, layer info. Duration calculations include pause/init time. Not equivalent to machine activity state."
+    },
+    {
+      "repo": "Snapmaker/u1-klipper",
+      "ref": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
+      "path": "klippy/extras/machine_state_manager.py",
+      "blob": "87728a67afbf4f90e70fe7d41f2d330434cddf2d",
+      "lines": "9-25,180-186,344-349",
+      "observation": "15 numeric main states: idle, printing, calibration variants, upgrade, abnormal and filament operations. Status exposes main_state, action_code, maintenance_mode; shutdown requests abnormal state. State code 1 is printing in this namespace, not a generic cross-vendor enum."
+    },
+    {
+      "repo": "Snapmaker/u1-klipper",
+      "ref": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
+      "path": "klippy/extras/purifier.py",
+      "blob": "913ed9350ca38c83595e83f1c4bd63b70f81f591",
+      "lines": "10-12,126-133,242-277,846-870",
+      "observation": "Separate cooling/preheat/hot-chamber modes; inner and exhaust fan observations, optional external temperature sensor, optional RPM, desired/critical chamber temperature fields. Targets are not measured air temperature. No setpoints, control algorithms or physical limits transferred."
+    },
+    {
+      "repo": "Snapmaker/u1-klipper",
+      "ref": "ec74215dee209a47fcde0f5db42894fd1d4f2532",
+      "path": "klippy/extras/adc_current_sensor.py",
+      "blob": "b4c7278fca41a029ab95b738463fd598ae105b77",
+      "lines": "11-41",
+      "observation": "Current initially None, computed current plus calibration metadata exposed, no read_time in status. Current alone is not proof of heater or fan physical state."
+    },
+    {
+      "repo": "Snapmaker/u1-moonraker",
+      "ref": "5c6acec791005d9d845537ae736d7e688fb51224",
+      "path": "moonraker/components/klippy_apis.py",
+      "blob": "c04e46bbada442432e936a974af2e595bba84a8d",
+      "lines": "41-43,479-514,546-551",
+      "observation": "Object list/query/subscribe path names retained. API helper returns status, not necessarily original eventtime. Real endpoint access and configuration unverified."
+    },
+    {
+      "repo": "Snapmaker/u1-moonraker",
+      "ref": "5c6acec791005d9d845537ae736d7e688fb51224",
+      "path": "moonraker/components/klippy_connection.py",
+      "blob": "bb970699716679322d3f86930e517bcb8943e233",
+      "lines": "891-937,1003-1088,1152-1167",
+      "observation": "Merges partial status into cache; covered subscription can return old cached fields with latest overall eventtime. Full resubscription prunes objects absent in response. Disconnect clears pending requests, subscriptions and cache. A cache response cannot establish physical sample freshness; independent adapter must not refresh omitted fields."
+    },
+    {
+      "repo": "Snapmaker/u1-moonraker",
+      "ref": "5c6acec791005d9d845537ae736d7e688fb51224",
+      "path": "moonraker/components/job_state.py",
+      "blob": "098382f82b10cb8166214cb64072d2eccb7a41d2",
+      "lines": "35-54,56-99",
+      "observation": "Disconnect while printing/paused maps cached job to error; job events derived from state transitions. Uses identity comparison for state strings in selected branch; static candidate only, no duplicate-event runtime claim."
+    },
+    {
+      "repo": "Snapmaker/u1-moonraker",
+      "ref": "5c6acec791005d9d845537ae736d7e688fb51224",
+      "path": "moonraker/components/exception_manager.py",
+      "blob": "f53af7c67c999f177ea2b87e95f663841f637b29",
+      "lines": "66-89,131-161",
+      "observation": "Separate system and motion exception caches, notification includes id/index/code/level/message; query returns exceptions. Do not assume same numeric severity as Bambu HMS. No raise/clear or other write endpoints used."
+    }
+  ],
+  "main_states": [
+    "idle",
+    "printing",
+    "xyz_offset_calibration",
+    "bed_leveling",
+    "flow_calibration",
+    "shaper_calibrate",
+    "upgrading",
+    "abnormal",
+    "screws_tilt_adjust",
+    "auto_load",
+    "auto_unload",
+    "manual_load",
+    "park_point_manual_calibration",
+    "homing_origin_calibration",
+    "stepper_resonance_calibrate"
+  ],
+  "limitations": [
+    "No actual U1 configuration or hardware trace, licensed source not copied.",
+    "Path presence or different blob does not establish functional change or released firmware behavior.",
+    "API cached status time is not a sample timestamp.",
+    "Cloud, write endpoints and credentials excluded."
+  ]
+}
