@@ -225,3 +225,5 @@ GNU C++23 · ESP-IDF 6.1.1 · Independent Clean-Room Firmware. Research evidence
 **Post-snapshot extension (Stage 77):** [THM-FAULT-015–017 / THM-MODE-019](mode-change-recovery.md). Selected change flag consumers and guarded return contract; original archive counts unchanged.
 
 **Post-snapshot extension (Stage 78):** [THM-BOOT-029 / THM-NVS-020–022](mode-restore-rearm.md). Selected restore and work-gate evidence; original archive counts unchanged.
+
+**Post-snapshot extension (Stage 79):** [THM-FAULT-018–019 / THM-ACCEPT-001](fault-work-gate-acceptance.md). Five legacy live work-gate clears and proposed model; archived counts unchanged.
