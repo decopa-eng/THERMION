@@ -2,7 +2,7 @@
 
 **Precision Thermal Intelligence**
 
-Independently maintained firmware research and development for the BIGTREETECH / BIQU Panda Breath chamber heater and filter, with authorized source reuse.
+Independent Clean-Room Firmware research and development for the BIGTREETECH / BIQU Panda Breath chamber heater and filter.
 
 ## Project baseline
 
@@ -10,9 +10,9 @@ Independently maintained firmware research and development for the BIGTREETECH /
 - Required language: C++23.
 - Required SDK target: ESP-IDF 6.1.1 (official tag verified at 051e4c4eb20346e043cdd47bc388fde75ff8af63; exact toolchain and build compatibility not yet verified; project C++23 must be explicitly selected).
 - Research source: [official Panda_Breath repository](https://github.com/bigtreetech/Panda_Breath).
-- Owner decision (2026-12-24, superseding the earlier no-copy/no-adaptation restrictions): EmberCore and EmberBase may be consulted, researched, reverse-engineered, reused verbatim and directly adapted for THERMION. Reuse is conditional on established rights to use and, where applicable, publish the exact material, compatible licenses, required notices and obligations, confidentiality and documented source provenance. Review and validate each candidate for the THERMION target and safety requirements; authorization to reuse is not acceptance of a component, hardware setting or deployment. Do not publish material without publication rights, secrets or confidential data.
-- No unauthorized third-party/vendor binaries, extracted UI, disassembly listings or source code are distributed here. The EmberCore/EmberBase permission does not grant rights to unrelated vendor materials or inherited third-party code.
-- Separate research evidence, source-reuse decisions, requirements and implementation. Agent 99 research quarantine remains removed. Strict clean-room or independently staffed clean-room status is not claimed for the project; reused implementations must not be described as clean-room implementations. Independent validation and all acceptance gates remain in force.
+- Owner decision (2026-12-24, latest and controlling): Independent Clean-Room Firmware is mandatory for THERMION. The prior permission for verbatim copying, direct reuse or adaptation of EmberCore/EmberBase implementation is revoked; a hybrid implementation is not authorized. Authorized analysts may examine Panda Breath, EmberCore, EmberBase and other permitted references, but only independently verified implementation-neutral behavioral specifications, public hardware/protocol/SDK contracts and original test evidence may pass to independent implementers. No reference firmware source, decompiled code, derived implementation, private schemas, vendor UI/assets, calibration tables or binary components may be incorporated into THERMION application code. Official SDK and independently reviewed, licensed general-purpose dependencies are a separate category; no reference-project implementation may be relabeled as a dependency. Preserve provenance, licensing, confidentiality, independent review and all safety gates. The mandatory clean-room process is not yet attested as independently staffed or fully demonstrated.
+- Do not distribute reference firmware binaries, extracted vendor UI, disassembly listings, copied implementation code, confidential material or credentials. Authorized research does not grant publication rights.
+- Separate analyst evidence, reviewed implementation-neutral specifications and implementation. Agent 99 research remains authorized in the analyst lane; source-exposed agents must not act as unexposed independent implementers for the same material. Require documented reviewer acceptance and source provenance before handoff. All acceptance gates remain in force.
 - Approved visual identity: brushed-metal hexagon, cyan and amber thermal accents, silver T, power-symbol O; tagline PRECISION THERMAL INTELLIGENCE. Logo asset not yet imported.
 
 ## Status (2026-12-24)
