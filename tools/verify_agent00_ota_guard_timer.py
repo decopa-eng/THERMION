@@ -118,8 +118,8 @@ def main():
 
     # Start-call ABI and literal argument are pinned; symbol one-shot/periodic is deliberately unresolved.
     assert load(0x42011ad2,2,10,8,-488)
-    assert lui(0x42011ad6,11,0xf4000000)
-    assert addi(0x42011ada,11,11,576) # 0xF4000240
+    assert lui(0x42011ad6,11,0x000f4000)
+    assert addi(0x42011ada,11,11,576) # 0x000F4240
     assert c_li(0x42011ade,12,0)
     au=u32(0x42011ae0); jr=u32(0x42011ae4)
     assert (au&127)==0x17 and ((au>>7)&31)==1
