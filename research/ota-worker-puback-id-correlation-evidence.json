@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "stage": 134,
+  "agent": "00",
+  "status": "STATIC_ID_CORRELATION_ESTABLISHED",
+  "firmware": {
+    "repository": "bigtreetech/Panda_Breath",
+    "commit": "2b9596864c24d57048f6ae2f8554dceb617c3241",
+    "path": "Firmware/04.00.00.02/panda_breath_04.00.00.02.bin",
+    "version": "04.00.00.02",
+    "sha256": "a524637e011de75435c409fc6f7afb5cc63970c1bcd03ed983c854103fb57207"
+  },
+  "sdk": {
+    "idf_commit": "6db3dc25df7325c1c81b7cd7d4e42babff7a818e",
+    "mqtt_repository": "espressif/esp-mqtt",
+    "mqtt_commit": "cac1552e62b0474c162547b7cce345d7cd1aecfe",
+    "files": [
+      "mqtt_client.c",
+      "include/mqtt_client.h"
+    ]
+  },
+  "shared_client_slot": {
+    "address": "0x3fc962e0",
+    "setup": {
+      "lui": "0x4200d76a",
+      "addi": "0x4200d864",
+      "effective_address": "0x3fc962e0"
+    },
+    "worker_handle_load": {
+      "pc": "0x4200db86",
+      "instruction": "c.lw a0,0(x8)"
+    },
+    "second_client_handle_store": {
+      "pc": "0x4200de52",
+      "instruction": "c.sw a0,0(x8)"
+    },
+    "callback_register": {
+      "pc": "0x4200de62",
+      "target": "0x42017074",
+      "callback_pointer": "0x4200cd6e",
+      "callback_pointer_materialization": [
+        "0x4200de56",
+        "0x4200de5c"
+      ],
+      "event_id": -1
+    }
+  },
+  "publish_return": {
+    "callsite": "0x4200db9a",
+    "target": "0x42016f24",
+    "return_register": "a0",
+    "saved_register": "x25",
+    "move_pc": "0x4200db9e",
+    "pending_id_store": {
+      "pc": "0x4200dbce",
+      "instruction": "sw x25,-1640(x3)",
+      "slot": "global-pointer - 1640"
+    },
+    "aux_context_store": {
+      "pc": "0x4200dbca",
+      "instruction": "sw x22,-640(x15)",
+      "address": "0x3fc9dd80"
+    }
+  },
+  "published_event": {
+    "callback": "0x4200cd6e",
+    "event_id": 5,
+    "branch_load": {
+      "pc": "0x4200cdd4",
+      "instruction": "c.li x15,5"
+    },
+    "branch": {
+      "pc": "0x4200cdd6",
+      "target": "0x4200d036"
+    },
+    "event_msg_id_load": {
+      "pc": "0x4200d050",
+      "instruction": "c.lw x13,32(x8)",
+      "event_data_offset": 32
+    },
+    "pending_id_load": {
+      "pc": "0x4200d060",
+      "instruction": "lw x15,-1640(x3)",
+      "same_slot_as_publish_return_store": true
+    },
+    "compare_branch": {
+      "pc": "0x4200d064",
+      "instruction": "bne x13,x15,0x4200d078"
+    },
+    "match_side_effect": {
+      "context_load": {
+        "pc": "0x4200d06c",
+        "instruction": "lw x14,-640(x15)",
+        "address": "0x3fc9dd80"
+      },
+      "context_store": {
+        "pc": "0x4200d074",
+        "instruction": "sw x14,-644(x15)",
+        "address": "0x3fc9dd7c"
+      }
+    }
+  },
+  "upstream_contract": {
+    "api": "esp_mqtt_client_publish",
+    "success_return": "pending_msg_id for QoS>0",
+    "error_returns": [
+      "-1",
+      "-2"
+    ],
+    "event": "MQTT_EVENT_PUBLISHED",
+    "event_struct_msg_id_offset": 32
+  },
+  "puback_guard_relationship": {
+    "previous_result_puback_flag": "0x3fc9de2e",
+    "direct_clear_from_PUBLISHED_match": false,
+    "proven": "publish return ID is compared with PUBLISHED event msg_id on the same OTA worker client",
+    "not_proven": [
+      "the match clears 0x3fc9de2e",
+      "exact cloud vs Bambu logical client profile",
+      "broker acceptance",
+      "server-side semantic acknowledgement",
+      "live packet delivery"
+    ]
+  },
+  "ci": {
+    "workflow": ".github/workflows/agent00-stage134-mqtt-id-correlation.yml",
+    "verifier": "tools/verify_agent00_mqtt_id_correlation.py",
+    "result": "pending"
+  }
+}
