@@ -23226,5 +23226,21 @@
       }
     },
     "upstream_loss_accounting_status": "BLOCKED_NO_COMPLETE_PUBLIC_PRODUCER_LEDGER"
+  },
+  "wf12": {
+    "status": "ORIGINAL_COMPRESSED_WEB_ASSET_REV64_CI_PENDING",
+    "scope": "ISOLATED_HOST_ONLY_STATIC_DIAGNOSTIC_PREVIEW",
+    "paths": [
+      "firmware/web_ui/README.md",
+      "firmware/web_ui/assets/index.html",
+      "firmware/web_ui/pack_asset.py",
+      "firmware/web_ui/include/web_asset.hpp",
+      "firmware/web_ui/web_asset.cpp",
+      "firmware/web_ui/tests/web_asset_tests.cpp",
+      "firmware/web_ui/CMakeLists.txt"
+    ],
+    "product_tasks_closed": 0,
+    "physical_operation_authorized": false,
+    "next": "Verify deterministic gzip and bounded encoding/chunk tests; then matched target retained-section experiment and actual HTTP contract, no product admission."
   }
 }

@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'firmware/host/**'
+      - 'firmware/web_ui/**'
       - 'firmware/network_mock/**'
       - 'firmware/sdk_wifi_probe/**'
       - 'spec/MODULE-GRAPH.json'
@@ -11,6 +12,7 @@ on:
   pull_request:
     paths:
       - 'firmware/host/**'
+      - 'firmware/web_ui/**'
       - 'firmware/network_mock/**'
       - 'firmware/sdk_wifi_probe/**'
       - 'spec/MODULE-GRAPH.json'
@@ -59,3 +61,9 @@ jobs:
           cmake -S firmware/sdk_wifi_probe/host_tests -B "$RUNNER_TEMP/sdk_adapter_host" -G Ninja -DTHM_SANITIZERS=${{ matrix.sanitizer }} -DCMAKE_BUILD_TYPE=Debug
           cmake --build "$RUNNER_TEMP/sdk_adapter_host" --verbose
           ctest --test-dir "$RUNNER_TEMP/sdk_adapter_host" --output-on-failure -V
+
+      - name: Original compressed web asset fixture
+        run: |
+          cmake -S firmware/web_ui -B "$RUNNER_TEMP/web_ui" -G Ninja -DTHM_SANITIZERS=${{ matrix.sanitizer }} -DCMAKE_BUILD_TYPE=Debug
+          cmake --build "$RUNNER_TEMP/web_ui" --verbose
+          ctest --test-dir "$RUNNER_TEMP/web_ui" --output-on-failure -V
