@@ -537,7 +537,13 @@
         "source_parser_negatives": 12,
         "elf_parser_negatives": 9
       },
-      "next": "Use static mock baseline for bounded compiler/resource investigation; separate measured stack/call-path evidence from runtime peak; begin network contract work under WF-10 without physical Wi-Fi operation."
+      "next": "Use static mock baseline for bounded compiler/resource investigation; separate measured stack/call-path evidence from runtime peak; begin network contract work under WF-10 without physical Wi-Fi operation.",
+      "compiler_experiment": {
+        "status": "CI_PENDING",
+        "scope": "ISOLATED_FIRST_PARTY_ONLY_OS_O2_STATIC_STACK_AND_ELF",
+        "physical_operation_authorized": false,
+        "product_tasks_closed": 0
+      }
     }
   },
   "wf06": {
