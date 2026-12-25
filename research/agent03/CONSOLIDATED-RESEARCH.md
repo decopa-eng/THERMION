@@ -360,3 +360,44 @@ Selected two-request sum 21146 B, not total TLS memory, not measured heap use or
 Reviewed [BLE provisioning evidence](../ble-provisioning-cross-version.md), blob 1408582d287301b85b29de1ec03f6fbe55b489b1: detailed GATT/provisioning findings apply to 04.x, not the factory V1.0.3 binary. E013 generic absence screens cannot rule BLE in or out. Existing [module ports](../../spec/MODULE-PORTS.md), blob 0b2544ba2857e63ce10230a09aa751271ba29840, separate credential storage, authentication decision, trust policy, link/session generation, provisioning and application ingress. Retain these boundaries. Independent UI assets and bounded HTTP/WebSocket framing, input validation, origin/session checks where applicable, authenticated configuration admission, bounded provisioning lifecycle and retirement of stale sessions should be verified using the existing AC16/WF network/security test obligations. TLS peer identity/verification and credential lifetime must remain independent of resource optimization. For RAM budgeting, measure per-session and concurrent handshake/steady-state allocations, not just record buffers. No evidence supports removal of security features, a proprietary provisioning implementation, or a live service test.
 
 Current bounded task: HTML inventory reproduced twice; TLS anchors 10/10 checked (100% of these selected checks). Network/protocol and security criteria 11/12 remain partial because actual V1.0.3 service registration, complete authentication/session lifecycles and protocol semantics are not established. Criteria 1/9/10/16 remain closed: 4/26 = 15.38%. Next: reconcile remaining protocol/security gaps with canonical acceptance obligations and prioritize independent flash/RAM/CPU optimization evidence; avoid repeated marker scans. No CI, target or physical operation, private artifact upload, or main write.
+
+
+## A03-E016 — Flash budget reconciliation and optimization admission
+
+2026-12-25 | Source-exposed analyst, same-agent review | Input research blob 9bb3b67069059fbcfaccf79e325360fa8f08adc7 | Dedicated branch only.
+
+### Reproduced local evidence
+
+Reopened the mounted owner package with Python zipfile; outer SHA-256 e0a51b80fba2af2ee82b10e599f02e2eb200c94690cda4a68a1c0d4e617b3c5f, outer and inner CRC tests returned no errors, both application copies independently hashed to dff7b17f1366da40e551246ea4813b050d7d0753bf4688a18e9c0c6db8efd79a. Direct struct parsing of the six segment headers and payload lengths reconciles the 1,318,176 B file with 1,251,120 B mapped flash, 66,936 B file-backed internal RAM, 4 B other and 116 B image overhead. The serialized image's mapped read-only region is 370,848 B; selected HTML marker span is 194,404 B and the remainder is 176,444 B. These are disjoint accounting categories, not symbol attribution. No ELF/link map available for vendor firmware.
+
+Reran E007's four gzip levels using Python gzip.compress(mtime=0), zlib runtime 1.3.1. Each level independently compressed twice with identical bytes and round-tripped exactly. All four compressed lengths equal E007. The supplied OTA slot is 1,966,080 B. Extended the prior calculation with an explicit fixed-other-bytes counterfactual, not a modified firmware artifact.
+
+| Hypothetical isolated replacement | Compressed span B | Unaligned arithmetic image B | Nominal remaining slot B | Slot occupation |
+|---|---:|---:|---:|---:|
+| Original (no replacement) | 194404 | 1318176 | 647904 | 67.04590% |
+| gzip level 1 | 47853 | 1171625 | 794455 | 59.59193% |
+| gzip level 3 | 44279 | 1168051 | 798029 | 59.41015% |
+| gzip level 6 | 40146 | 1163918 | 802162 | 59.19993% |
+| gzip level 9 | 39598 | 1163370 | 802710 | 59.17206% |
+
+The hypothetical image column is subtraction arithmetic only: it omits section/segment alignment changes, format and HTTP metadata, any extra decompression or transport code, fallback duplication and final link effects. Values are not valid binary sizes, deployment artifacts, THERMION savings or evidence that the slot should be resized. Level 9 gains only 548 B over level 6 for the isolated OEM span. Host-compression time was not benchmarked. No vendor asset published or reused for product development.
+
+Screened each segment for maximal contiguous zero-byte runs with lengths >=16, >=32 and >=256. Only the initialized internal data segment contains runs >=256 (1968 aggregate bytes); mapped read-only data contains 1397 B in runs >=32, and all executable regions together contain zero runs >=32. These are nested thresholds, not additive categories. Zero-filled spans may contain required initialized data, alignment or other meaningful bytes. No claim that they can be deleted, relocated to BSS, or reduce actual RAM. This bounded negative/positive screen prevents interpreting image-wide zero-byte counts as removable padding.
+
+### Cross-source admission and ranked experiments
+
+Reviewed [manifest](../manifest.json) blob d0927bd5ed78df922bf1bbc8a67e9d0d3d7ff713: all six historical file sizes reconcile with their six segment lengths plus respectively 120/120/116/120/120/108 B overhead. The earlier 1.0.4 to 1.0.5 comparison measures different released images; the isolated V1.0.3 compression result must not be added to that release delta. The 04.x layout/feature set is not assumed to fit the factory package.
+
+Reviewed [Agent 98 compiler/linker/logging/libc study](../agent98-c3-compiler-linker-logging-libc-firmware-size-budget-28.md) blob d1dc51f718c61cfab12259c8ac9a0af931d2dd43, [save/restore and ISA gate study](../agent98-c3-riscv-save-restore-lto-zcmp-compiler-30.md) blob 13566307d72c3d85feca36a2897af271169ba5a5, and [architecture](../../spec/MODULAR-ARCHITECTURE.md) blob 8a5a26519978c42eb84bfb2757f87c0048445119. Their pinned SDK findings are reused by reference; no new upstream version verification in this checkpoint.
+
+1. Compare original THERMION static UI assets with deterministic precompressed equivalents under identical features; include encoding negotiation, streaming and fallback cost. The OEM span is evidence of opportunity only.
+2. Establish a matched independent release build and final map, attribute retained sections to selected providers, avoid unnecessary task/module duplication, use SDK dead-section elimination and explicit GNU C++23/Picolibc configuration. Do not infer savings from debug ELF size.
+3. Evaluate size-oriented compiler profile, diagnostic string deduplication, silent assertions retaining abort behavior, log format and dynamic tag controls as separate variants. Preserve fault diagnostics and independent runtime validation.
+4. Evaluate supported RISC-V save/restore libcalls only with a matched performance and stack regression; no assumed LTO support under the pinned 6.1.1 workflow and no forced Zcmp on C3.
+5. Compare optional provider composition only where product requirements permit; never remove authentication, required diagnostics, local safety, rollback or fault protection for size.
+
+For each experiment retain exact SDK/compiler/config/profile identifiers, source provenance, final app image and map, section attribution, partition fit including final format/signature overhead, static and peak RAM, stack, CPU/deadline and network regressions. No sum of overlapping nominal savings. Route to existing WF-15/19 resource verification; no new module/backlog or product profile change.
+
+### Review and progress
+
+Current bounded topic: 4/4 lossless deterministic compression variants revalidated, 6/6 local segment lengths reconciled with image accounting, 6/6 historical manifest file arithmetic checked and 6/6 segments screened for zero runs. Criterion 13 (firmware-size optimization opportunities investigated) closes for desk research only: exact reference budget, measured isolated resource comparison, alternatives with trade-offs and explicit matched-build obligations are documented. Actual independent product-build size and all runtime regressions remain unverified by this Agent 03 checkpoint. Criteria 1/9/10/13/16 closed; 5/26 = 19.23%. Next: reconcile static and conditional RAM accounting (E010/E013/E015) with explicit shared-region/peak-lifetime constraints, then CPU optimization evidence. No target operation, runner, proprietary upload, or main write.
