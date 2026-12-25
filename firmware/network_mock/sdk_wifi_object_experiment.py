@@ -1,4 +1,4 @@
-"""Compile the ESP-IDF callback collector, registration witness and ABI probe only.
+"""Compile the ESP-IDF collector, registration, ordered marker and ABI probe only.
 
 Separate SDK configuration from the neutral owner baseline. No executed registration,
 driver start, link, flash, or runtime. SDK headers are pinned by workflow.
@@ -23,11 +23,12 @@ def main():
     write(work/"main/main.cpp",'extern "C" void app_main() {}\n')
     write(work/"main/CMakeLists.txt",'idf_component_register(SRCS "main.cpp" PRIV_REQUIRES wifi_probe)\n')
     probe=work/"components/wifi_probe/abi.cpp"
-    write(probe,'#include "sdk_wifi_registration.hpp"\nextern "C" { unsigned char thm_sdk_inbox_abi[sizeof(thm::SdkWifiInbox)]{}; unsigned char thm_sdk_registration_abi[sizeof(thm::SdkWifiRegistration)]{}; }\n')
+    write(probe,'#include "sdk_wifi_registration.hpp"\n#include "sdk_wifi_drain_probe.hpp"\nextern "C" { unsigned char thm_sdk_inbox_abi[sizeof(thm::SdkWifiInbox)]{}; unsigned char thm_sdk_registration_abi[sizeof(thm::SdkWifiRegistration)]{}; unsigned char thm_sdk_drain_abi[sizeof(thm::SdkWifiDrainProbe)]{}; }\n')
     source=SDK/"sdk_wifi_inbox.cpp"
     registration=SDK/"sdk_wifi_registration.cpp"
+    drain=SDK/"sdk_wifi_drain_probe.cpp"
     write(work/"components/wifi_probe/CMakeLists.txt",
-          "idf_component_register(SRCS "+quote(source)+" "+quote(registration)+" \"abi.cpp\" INCLUDE_DIRS "+quote(SDK)+" "+quote(WIFI)+
+          "idf_component_register(SRCS "+quote(source)+" "+quote(registration)+" "+quote(drain)+" \"abi.cpp\" INCLUDE_DIRS "+quote(SDK)+" "+quote(WIFI)+
           " PRIV_REQUIRES esp_wifi esp_event esp_netif freertos)\n"+
           "target_compile_options(${COMPONENT_LIB} PRIVATE "+FLAGS+")\n")
     run("idf.py","-B","build","-DIDF_TARGET=esp32c3","reconfigure",cwd=work)
@@ -40,7 +41,7 @@ def main():
     for row in json.loads((build/"compile_commands.json").read_text()):
         cwd=pathlib.Path(row["directory"]).resolve()
         path=(cwd/row["file"]).resolve()
-        if path not in {source,registration,probe}:continue
+        if path not in {source,registration,drain,probe}:continue
         require(path not in records,"duplicate")
         args,metadata=compile_args(row.get("arguments") or shlex.split(row["command"]),cwd,build)
         std=[a for a in args if a.startswith("-std=")]
@@ -55,7 +56,7 @@ def main():
         require("warning:" not in output.lower(),"warning: "+output)
         validate_elf(run("riscv32-esp-elf-readelf","-h",str(obj)))
         records[path]=(obj,metadata)
-    require(set(records)=={source,registration,probe},"source inventory")
+    require(set(records)=={source,registration,drain,probe},"source inventory")
     require(image_inventory(build)==before,"new linked image")
     obj,meta=records[source]
     fields=run("riscv32-esp-elf-size","-B",str(obj)).splitlines()[-1].split()
@@ -77,13 +78,26 @@ def main():
     require(lifecycle=={"esp_event_handler_instance_register","esp_event_handler_instance_unregister"},"unexpected registration lifecycle imports: "+str(lifecycle))
     ra=[x.split() for x in symbols if x.startswith("thm_sdk_registration_abi ")]
     require(len(ra)==1 and len(ra[0])==4 and ra[0][1] in {"B","D"},"registration ABI symbol")
+    drain_obj,drain_meta=records[drain]
+    dv=run("riscv32-esp-elf-size","-B",str(drain_obj)).splitlines()[-1].split()
+    dt,dd,db,ds=map(int,dv[:4])
+    require(dt+dd+db==ds,"drain size arithmetic")
+    dr=parse_stack(drain_obj.with_suffix(".su").read_text().replace(str(SDK)+"/",""))
+    di=run("riscv32-esp-elf-nm","-P","-u",str(drain_obj)).splitlines()
+    de={x.split()[0] for x in di if re.search(r"\b(?:esp_wifi_|esp_event_|esp_netif_)",x)}
+    require(de=={"esp_event_handler_instance_register","esp_event_handler_instance_unregister","esp_event_post"},"unexpected drain imports: "+str(de))
+    da=[x.split() for x in symbols if x.startswith("thm_sdk_drain_abi ")]
+    require(len(da)==1 and len(da[0])==4 and da[0][1] in {"B","D"},"drain ABI symbol")
     print("THERMION_SDK_WIFI_OBJECT "+json.dumps({"scope":"sdk_callback_collector_compile_only",
           "text":text,"data":data,"bss":bss,"abi_bytes":int(abi[0][3],16),
           "stack_rows":len(rows),"max_frame":max(rows,key=lambda x:x["bytes"]),
           "unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in rows),
           "undefined_symbols":undefined,"compiler":run("riscv32-esp-elf-g++","--version").splitlines()[0],
           "sdkconfig_sha256":sha(config.encode()),"source_sha256":sha(source.read_bytes()),
-          "metadata":meta,"configure_probes":before,"direct_compile_commands":3,"linked_image":False,
+          "metadata":meta,"configure_probes":before,"direct_compile_commands":4,"linked_image":False,
+          "drain":{"text":dt,"data":dd,"bss":db,"abi_bytes":int(da[0][3],16),"stack_rows":len(dr),
+          "max_frame":max(dr,key=lambda x:x["bytes"]),"unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in dr),
+          "undefined_symbols":di,"source_sha256":sha(drain.read_bytes()),"metadata":drain_meta},
           "registration":{"text":rt,"data":rd,"bss":rb,"abi_including_inbox_bytes":int(ra[0][3],16),
           "stack_rows":len(rr),"max_frame":max(rr,key=lambda x:x["bytes"]),
           "unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in rr),

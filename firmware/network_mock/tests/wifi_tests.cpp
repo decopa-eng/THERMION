@@ -2,6 +2,7 @@
 #include "thm/mock_wifi_ingress.hpp"
 #include "thm/wifi_raw_inbox.hpp"
 #include "thm/wifi_registration.hpp"
+#include "thm/wifi_drain_fence.hpp"
 #include <cstdio>
 #include <limits>
 #include <type_traits>
@@ -255,6 +256,57 @@ int main(){
     WifiRegistration unused;
     check(unused.close(never_started)==closed_phase&&unused.attach(never_started)==closed_phase&&
           never_started.added[0]==0&&never_started.retire_calls==1,"close before attach");
+    static_assert(!std::is_copy_constructible_v<WifiDrainFence>);
+    constexpr auto fence_pending=WifiFencePhase::pending,fence_observed=WifiFencePhase::observed,
+        fence_failed=WifiFencePhase::failed;
+    for(unsigned bits=0;bits<4;++bits){
+        WifiDrainFence fence;
+        bool const admitted=bits==3;
+        check(fence.arm(7,10,20,(bits&1U)!=0,(bits&2U)!=0)==admitted,"independent fence prerequisites");
+        check(fence.phase()==(admitted?fence_pending:fence_failed),"fence prerequisite disposition");
+        check(!fence.arm(8,10,20,true,true),"one shot fence");
+        fence.marker(7);fence.post_result(true);
+        check(fence.poll(10)==(admitted?fence_observed:fence_failed),"failed prerequisites cannot revive");
+    }
+    for(bool early:{false,true}){
+        for(bool success:{false,true}){
+            WifiDrainFence fence;
+            fence.marker(7);
+            check(fence.arm(7,10,20,true,true),"fence setup");
+            check(fence.poll(10)==fence_pending,"pre-arm marker ignored");
+            fence.marker(6);fence.marker(8);
+            check(fence.poll(11)==fence_pending,"wrong marker ignored");
+            if(early)fence.marker(7);
+            check(fence.poll(12)==fence_pending,"no observation before successful post");
+            fence.post_result(success);
+            if(!early&&success)check(fence.poll(13)==fence_pending,"post alone insufficient");
+            if(!early)fence.marker(7);
+            fence.marker(7);
+            check(fence.poll(14)==(success?fence_observed:fence_failed),"exact ordered marker and post");
+            fence.cancel();
+            check(fence.poll(21)==(success?fence_observed:fence_failed),"historical terminal result");
+        }
+    }
+    for(auto id:{0,-1}){
+        WifiDrainFence invalid;
+        check(!invalid.arm(id,0,10,true,true)&&invalid.phase()==fence_failed,"invalid marker id");
+    }
+    WifiDrainFence elapsed;
+    check(!elapsed.arm(1,10,10,true,true)&&elapsed.phase()==fence_failed,"invalid deadline");
+    WifiDrainFence timeout_fence;
+    check(timeout_fence.arm(1,0,10,true,true),"timeout fence setup");
+    timeout_fence.post_result(true);timeout_fence.marker(1);
+    check(timeout_fence.poll(10)==fence_failed,"inclusive fence timeout even with marker");
+    WifiDrainFence clock_fence;
+    check(clock_fence.arm(1,4,10,true,true)&&clock_fence.poll(3)==fence_failed,"clock regression");
+    WifiDrainFence duplicate_post;
+    check(duplicate_post.arm(1,0,10,true,true),"duplicate post setup");
+    duplicate_post.post_result(true);duplicate_post.post_result(true);duplicate_post.marker(1);
+    check(duplicate_post.poll(1)==fence_failed,"contradictory second receipt fails closed");
+    WifiDrainFence cancelled_fence;
+    check(cancelled_fence.arm(1,0,10,true,true),"cancel fence setup");
+    cancelled_fence.cancel();cancelled_fence.marker(1);cancelled_fence.post_result(true);
+    check(cancelled_fence.poll(1)==fence_failed,"late callback after cancel cannot revive");
     std::printf("THERMION_NETWORK_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
