@@ -57,3 +57,5 @@ Rev 02.4: [selective composition](spec/MODULAR-SELECTION.md) checks optional mod
 Workflow Rev 02 adds [evidence and handover contract](WORKFLOW-EVIDENCE.md), explicit issue dispositions, early optimization and exact candidate identity rules.
 
 Workflow Rev03 and master Rev09: [research register](research/RESEARCH-TO-WORKFLOW.md), [Dragon structural audit](research/agent02/dragon-structure-r027.md), [verified CI receipt](DEVELOPMENT-WORKFLOW-RESEARCH-RECEIPT.json).
+
+Workflow Rev04 / research master Rev10: [task application](spec/RESEARCH-APPLICATION.md), [verified content index](spec/RESEARCH-CONTENT-INDEX.md), [CI receipt](DEVELOPMENT-WORKFLOW-RESEARCH-RECEIPT.json).

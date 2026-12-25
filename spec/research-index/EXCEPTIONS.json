@@ -1,0 +1,406 @@
+{
+  "tested_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+  "unconfirmed_topic_routes": [
+    {
+      "path": "research/agent01/README.md",
+      "groups": [
+        "continuity"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent01/traceability-01.md",
+      "groups": [
+        "build"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent98-c3-eco-rom-symbol-delta-07.md",
+      "groups": [
+        "hardware"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent98-esp32c3-soft-float-rom-proof-04.md",
+      "groups": [
+        "hardware"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent98/R003-thermal-observability.md",
+      "groups": [
+        "build"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent98/R024-snapshot-coherency.md",
+      "groups": [
+        "sensor"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent98/R025-progress-priority.md",
+      "groups": [
+        "continuity"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent98/R032-integer-range.md",
+      "groups": [
+        "control"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent98/R033-rounding-quantization.md",
+      "groups": [
+        "control"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent98/R036-mixed-signedness.md",
+      "groups": [
+        "control"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent98/R062-final-receipt-verification.md",
+      "groups": [
+        "continuity"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent98/RP04-authority-continuity.md",
+      "groups": [
+        "ui"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent98/RP09-interoperability-boundary.md",
+      "groups": [
+        "build"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent98/RP11-coupled-optimization.md",
+      "groups": [
+        "ui"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent99/R015-closure-delta.md",
+      "groups": [
+        "continuity"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/auto-observation-acceptance.md",
+      "groups": [
+        "ui"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/auto-observation-order.md",
+      "groups": [
+        "ui"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/expansion-01.md",
+      "groups": [
+        "build"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/legacy-dirty-producers.md",
+      "groups": [
+        "ui"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/local-action-address-provenance.md",
+      "groups": [
+        "ui"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/local-action-record-ownership.md",
+      "groups": [
+        "ui"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/notification-producer-inventory.md",
+      "groups": [
+        "ui"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/observations.md",
+      "groups": [
+        "ui"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/open-issues.md",
+      "groups": [
+        "continuity"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/ota-envelope-builder.md",
+      "groups": [
+        "ui"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/ota-integrity-cross-version.md",
+      "groups": [
+        "continuity"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/ota-journal-schema-integrity.md",
+      "groups": [
+        "continuity"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/primary-fingerprints.md",
+      "groups": [
+        "continuity"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/primary-resource-ledger.md",
+      "groups": [
+        "ui"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/puback-guard-sequence-reservation-link.md",
+      "groups": [
+        "build"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/related-products.md",
+      "groups": [
+        "conditional"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/source-field-freshness.md",
+      "groups": [
+        "control"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/stage-09-control-flow.md",
+      "groups": [
+        "control"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/stage-09-delay-refinement.md",
+      "groups": [
+        "control"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/startup-heap-reclaim.md",
+      "groups": [
+        "hardware"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/task-notification-resource.md",
+      "groups": [
+        "ui"
+      ],
+      "status": "REVIEW_REQUIRED"
+    }
+  ],
+  "weak_supporting_links": [
+    {
+      "path": "research/RESEARCH-TO-WORKFLOW.json",
+      "basis": "CATALOGUE_REVIEW_REQUIRED",
+      "candidate_reports": [
+        "research/AGENT98-CONSOLIDATED-RESEARCH.md",
+        "research/CONSOLIDATED-RESEARCH.md",
+        "research/README.md",
+        "research/agent00-primary-catalogue.md"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent00-stage117-extension-ci-result.json",
+      "basis": "CATALOGUE_REVIEW_REQUIRED",
+      "candidate_reports": [
+        "research/AGENT98-CONSOLIDATED-RESEARCH.md",
+        "research/CONSOLIDATED-RESEARCH.md",
+        "research/README.md",
+        "research/agent00-primary-catalogue.md"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent00-stage95-ci-result.json",
+      "basis": "CATALOGUE_REVIEW_REQUIRED",
+      "candidate_reports": [
+        "research/AGENT98-CONSOLIDATED-RESEARCH.md",
+        "research/CONSOLIDATED-RESEARCH.md",
+        "research/README.md",
+        "research/agent00-primary-catalogue.md"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent00-stage96-ci-result.json",
+      "basis": "CATALOGUE_REVIEW_REQUIRED",
+      "candidate_reports": [
+        "research/AGENT98-CONSOLIDATED-RESEARCH.md",
+        "research/CONSOLIDATED-RESEARCH.md",
+        "research/README.md",
+        "research/agent00-primary-catalogue.md"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent00-stage97-ci-result.json",
+      "basis": "CATALOGUE_REVIEW_REQUIRED",
+      "candidate_reports": [
+        "research/AGENT98-CONSOLIDATED-RESEARCH.md",
+        "research/CONSOLIDATED-RESEARCH.md",
+        "research/README.md",
+        "research/agent00-primary-catalogue.md"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent02/dragon-structure-r027.json",
+      "basis": "SAME_STEM_CANDIDATE",
+      "candidate_reports": [
+        "research/agent02/dragon-structure-r027.md"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/agent98-tls-mqtt-ota-peak-memory-11.json",
+      "basis": "SAME_STEM_CANDIDATE",
+      "candidate_reports": [
+        "research/agent98-tls-mqtt-ota-peak-memory-11.md"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/heap-api-cross-metric-evidence.json",
+      "basis": "CATALOGUE_REVIEW_REQUIRED",
+      "candidate_reports": [
+        "research/AGENT98-CONSOLIDATED-RESEARCH.md",
+        "research/CONSOLIDATED-RESEARCH.md",
+        "research/README.md",
+        "research/agent00-primary-catalogue.md"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/ota-journal-order-evidence.json",
+      "basis": "CATALOGUE_REVIEW_REQUIRED",
+      "candidate_reports": [
+        "research/AGENT98-CONSOLIDATED-RESEARCH.md",
+        "research/CONSOLIDATED-RESEARCH.md",
+        "research/README.md",
+        "research/agent00-primary-catalogue.md"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/ota-mqtt-publish-evidence.json",
+      "basis": "CATALOGUE_REVIEW_REQUIRED",
+      "candidate_reports": [
+        "research/AGENT98-CONSOLIDATED-RESEARCH.md",
+        "research/CONSOLIDATED-RESEARCH.md",
+        "research/README.md",
+        "research/agent00-primary-catalogue.md"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/ota-nvs-page-manager-recovery-evidence.json",
+      "basis": "CATALOGUE_REVIEW_REQUIRED",
+      "candidate_reports": [
+        "research/AGENT98-CONSOLIDATED-RESEARCH.md",
+        "research/CONSOLIDATED-RESEARCH.md",
+        "research/README.md",
+        "research/agent00-primary-catalogue.md"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/related-integrity/batch-01.json",
+      "basis": "CATALOGUE_REVIEW_REQUIRED",
+      "candidate_reports": [
+        "research/related-integrity/README.md"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/related-integrity/batch-02.json",
+      "basis": "CATALOGUE_REVIEW_REQUIRED",
+      "candidate_reports": [
+        "research/related-integrity/README.md"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/related-integrity/batch-03.json",
+      "basis": "CATALOGUE_REVIEW_REQUIRED",
+      "candidate_reports": [
+        "research/related-integrity/README.md"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "path": "research/related-integrity/batch-04.json",
+      "basis": "CATALOGUE_REVIEW_REQUIRED",
+      "candidate_reports": [
+        "research/related-integrity/README.md"
+      ],
+      "status": "REVIEW_REQUIRED"
+    }
+  ]
+}

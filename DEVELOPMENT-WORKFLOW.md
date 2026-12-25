@@ -685,3 +685,7 @@ Read [WORKFLOW-EVIDENCE.md](WORKFLOW-EVIDENCE.md) before accepting any milestone
 Rev04 refinement: four provider-specific task/module/source routes are explicit. The content audit reads each tracked research Markdown report, records real content anchors, source IDs, hash and candidate task/stage use, and links supporting artifacts to report candidates. These automated routes require source review and do not independently establish semantics or product acceptance. See [content policy](spec/RESEARCH-CONTENT-POLICY.json).
 
 Rev04 route refinement: direct use is the previously classified subject with corroborating content anchors, or an explicit source package link. Incidental body signals are context only; absent corroboration remains a candidate requiring review. The content receipt will retain exact file hashes, line anchors, finding IDs, candidate task/stage use, and artifact-to-report links. No automatic semantic admission.
+
+### Verified research-use index
+
+[Content audit index](spec/RESEARCH-CONTENT-INDEX.md) stores actual report-level candidate task/stage routes and supporting artifact pointers. [Residual routing exceptions](spec/research-index/EXCEPTIONS.json) preserve uncertain links; resolve relevant ones during analyst neutral specification review, not as global blockers. [CI receipt](DEVELOPMENT-WORKFLOW-RESEARCH-RECEIPT.json). No source report has been silently promoted to an approved requirement.

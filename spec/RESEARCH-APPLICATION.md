@@ -1,109 +1,109 @@
 # Research application by development task
 
-Revision 03 | Analyst planning only. All 342 original tasks map to candidate research sources, acceptance domains, modules and evidence. Domain association is a reading pointer, not automatic applicability. Independent reviewed neutral handoff, selected scope and physical gates remain mandatory.
+Revision 03 | Analyst planning only; all 342 existing tasks have candidate research packages, acceptance domains, module and evidence routes. Actual source anchor lines verified at tested commit `aa8d55cb3445d5f042f51fdfcafd22d237ea325e`. Source pointers are not product acceptance or independently admitted requirements. Optional scope and physical authorization remain separate.
 
 ## Source packages
 
-| ID | Source | Domains |
+| ID | Pinned source and anchor | Domains |
 |---|---|---|
-| A00-A | [research/agent00-primary-catalogue.md](../research/agent00-primary-catalogue.md) (A. Primary image and provenance) | AC01, AC02, AC15, AC22, AC25 |
-| A00-B | [research/agent00-primary-catalogue.md](../research/agent00-primary-catalogue.md) (Domain B) | AC03, AC07, AC08, AC09, AC10, AC11 |
-| A00-C | [research/agent00-primary-catalogue.md](../research/agent00-primary-catalogue.md) (Domain C) | AC04, AC05, AC06, AC07, AC10 |
-| A00-D | [research/agent00-primary-catalogue.md](../research/agent00-primary-catalogue.md) (Domain D) | AC01, AC02, AC03, AC07, AC08, AC23 |
-| A00-E | [research/agent00-primary-catalogue.md](../research/agent00-primary-catalogue.md) (Domain E) | AC11, AC13, AC21 |
-| A00-F | [research/agent00-primary-catalogue.md](../research/agent00-primary-catalogue.md) (Domain F) | AC11, AC12, AC16, AC17, AC24 |
-| A00-G | [research/agent00-primary-catalogue.md](../research/agent00-primary-catalogue.md) (Domain G) | AC16, AC17, AC18, AC24 |
-| A00-H | [research/agent00-primary-catalogue.md](../research/agent00-primary-catalogue.md) (Domain H) | AC02, AC13, AC14, AC15, AC22 |
-| A00-I | [research/agent00-primary-catalogue.md](../research/agent00-primary-catalogue.md) (Domain I) | AC13, AC14, AC15 |
-| A00-J | [research/agent00-primary-catalogue.md](../research/agent00-primary-catalogue.md) (Domain J) | AC16, AC17, AC18, AC19 |
-| A00-K | [research/agent00-primary-catalogue.md](../research/agent00-primary-catalogue.md) (Domain K) | AC17, AC19, AC20, AC22 |
-| A00-L | [research/agent00-primary-catalogue.md](../research/agent00-primary-catalogue.md) (Domain L) | AC03, AC06, AC08, AC09, AC10, AC18, AC19, AC20 |
-| A99-W01 | [research/agent99/RESEARCH-MASTER.md](../research/agent99/RESEARCH-MASTER.md) (W01) | AC01, AC02, AC03, AC07, AC08 |
-| A99-W02 | [research/agent99/RESEARCH-MASTER.md](../research/agent99/RESEARCH-MASTER.md) (W02) | AC04, AC05, AC06, AC07 |
-| A99-W03 | [research/agent99/RESEARCH-MASTER.md](../research/agent99/RESEARCH-MASTER.md) (W03) | AC03, AC08, AC09, AC10, AC11 |
-| A99-W04 | [research/agent99/RESEARCH-MASTER.md](../research/agent99/RESEARCH-MASTER.md) (W04) | AC13, AC14, AC15 |
-| A99-W05 | [research/agent99/RESEARCH-MASTER.md](../research/agent99/RESEARCH-MASTER.md) (W05) | AC02, AC15 |
-| A99-W06 | [research/agent99/RESEARCH-MASTER.md](../research/agent99/RESEARCH-MASTER.md) (W06) | AC06, AC12, AC17, AC21 |
-| A99-W07 | [research/agent99/RESEARCH-MASTER.md](../research/agent99/RESEARCH-MASTER.md) (W07) | AC11, AC15, AC16, AC25 |
-| A99-W08 | [research/agent99/RESEARCH-MASTER.md](../research/agent99/RESEARCH-MASTER.md) (W08) | AC03, AC17, AC18, AC19 |
-| A99-W09 | [research/agent99/RESEARCH-MASTER.md](../research/agent99/RESEARCH-MASTER.md) (W09) | AC20, AC21 |
-| A99-W10 | [research/agent99/RESEARCH-MASTER.md](../research/agent99/RESEARCH-MASTER.md) (W10) | AC10, AC19, AC20 |
-| A99-W11 | [research/agent99/RESEARCH-MASTER.md](../research/agent99/RESEARCH-MASTER.md) (W11) | AC22, AC23 |
-| A99-W12 | [research/agent99/RESEARCH-MASTER.md](../research/agent99/RESEARCH-MASTER.md) (W12) | AC22, AC23, AC24, AC25 |
-| A98-RP01 | [research/agent98/RP01-flow-coverage.md](../research/agent98/RP01-flow-coverage.md) (RP01) | AC08, AC11, AC22, AC23, AC25 |
-| A98-RP02 | [research/agent98/RP02-gpio-lifecycle.md](../research/agent98/RP02-gpio-lifecycle.md) (RP02) | AC01, AC02, AC03, AC07 |
-| A98-RP03 | [research/agent98/RP03-sensor-uncertainty.md](../research/agent98/RP03-sensor-uncertainty.md) (RP03) | AC04, AC05, AC06, AC07, AC10 |
-| A98-RP04 | [research/agent98/RP04-authority-continuity.md](../research/agent98/RP04-authority-continuity.md) (RP04) | AC08, AC11, AC13 |
-| A98-RP05 | [research/agent98/RP05-blackout-backlog.md](../research/agent98/RP05-blackout-backlog.md) (RP05) | AC03, AC08, AC18, AC19 |
-| A98-RP06 | [research/agent98/RP06-local-action-diagnostics.md](../research/agent98/RP06-local-action-diagnostics.md) (RP06) | AC11, AC20, AC21 |
-| A98-RP07 | [research/agent98/RP07-network-ownership.md](../research/agent98/RP07-network-ownership.md) (RP07) | AC12, AC16, AC17, AC18, AC19 |
-| A98-RP08 | [research/agent98/RP08-persistence-recovery.md](../research/agent98/RP08-persistence-recovery.md) (RP08) | AC13, AC14, AC15 |
-| A98-RP09 | [research/agent98/RP09-interoperability-boundary.md](../research/agent98/RP09-interoperability-boundary.md) (RP09) | AC12, AC16, AC17, AC24 |
-| A98-RP10 | [research/agent98/RP10-sdk-integration.md](../research/agent98/RP10-sdk-integration.md) (RP10) | AC19, AC22, AC23 |
-| A98-RP11 | [research/agent98/RP11-coupled-optimization.md](../research/agent98/RP11-coupled-optimization.md) (RP11) | AC10, AC17, AC18, AC19, AC20, AC22 |
-| A98-RP12 | [research/agent98/RP12-final-research-closure.md](../research/agent98/RP12-final-research-closure.md) (RP12) | AC22, AC23, AC24, AC25 |
-| A02-AC01 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC01) | AC01 |
-| A02-AC02 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC02) | AC02 |
-| A02-AC03 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC03) | AC03 |
-| A02-AC04 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC04) | AC04 |
-| A02-AC05 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC05) | AC05 |
-| A02-AC06 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC06) | AC06 |
-| A02-AC07 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC07) | AC07 |
-| A02-AC08 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC08) | AC08 |
-| A02-AC09 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC09) | AC09 |
-| A02-AC10 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC10) | AC10 |
-| A02-AC11 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC11) | AC11 |
-| A02-AC12 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC12) | AC12 |
-| A02-AC13 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC13) | AC13 |
-| A02-AC14 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC14) | AC14 |
-| A02-AC15 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC15) | AC15 |
-| A02-AC16 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC16) | AC16 |
-| A02-AC17 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC17) | AC17 |
-| A02-AC18 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC18) | AC18 |
-| A02-AC19 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC19) | AC19 |
-| A02-AC20 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC20) | AC20 |
-| A02-AC21 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC21) | AC21 |
-| A02-AC22 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC22) | AC22 |
-| A02-AC23 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC23) | AC23 |
-| A02-AC24 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC24) | AC24 |
-| A02-AC25 | [research/agent02/CONSOLIDATED-RESEARCH.md](../research/agent02/CONSOLIDATED-RESEARCH.md) (AC25) | AC25 |
-| A01-ORTAK-01 | [research/agent01/CONSOLIDATED-RESEARCH.md](../research/agent01/CONSOLIDATED-RESEARCH.md) (A01-ORTAK-01) | AC12, AC16, AC24 |
-| A01-ORTAK-02 | [research/agent01/CONSOLIDATED-RESEARCH.md](../research/agent01/CONSOLIDATED-RESEARCH.md) (A01-ORTAK-02) | AC06, AC12, AC21 |
-| A01-ORTAK-03 | [research/agent01/CONSOLIDATED-RESEARCH.md](../research/agent01/CONSOLIDATED-RESEARCH.md) (A01-ORTAK-03) | AC06, AC12, AC17 |
-| A01-ORTAK-04 | [research/agent01/CONSOLIDATED-RESEARCH.md](../research/agent01/CONSOLIDATED-RESEARCH.md) (A01-ORTAK-04) | AC12, AC17, AC18 |
-| A01-ORTAK-05 | [research/agent01/CONSOLIDATED-RESEARCH.md](../research/agent01/CONSOLIDATED-RESEARCH.md) (A01-ORTAK-05) | AC04, AC07, AC12 |
-| A01-ORTAK-06 | [research/agent01/CONSOLIDATED-RESEARCH.md](../research/agent01/CONSOLIDATED-RESEARCH.md) (A01-ORTAK-06) | AC11, AC12, AC15 |
-| A01-ORTAK-07 | [research/agent01/CONSOLIDATED-RESEARCH.md](../research/agent01/CONSOLIDATED-RESEARCH.md) (A01-ORTAK-07) | AC18, AC19, AC20 |
-| A01-ORTAK-08 | [research/agent01/CONSOLIDATED-RESEARCH.md](../research/agent01/CONSOLIDATED-RESEARCH.md) (A01-ORTAK-08) | AC11, AC16, AC25 |
-| A01-ORTAK-09 | [research/agent01/CONSOLIDATED-RESEARCH.md](../research/agent01/CONSOLIDATED-RESEARCH.md) (A01-ORTAK-09) | AC08, AC11, AC12 |
-| A01-ORTAK-10 | [research/agent01/CONSOLIDATED-RESEARCH.md](../research/agent01/CONSOLIDATED-RESEARCH.md) (A01-ORTAK-10) | AC22, AC23, AC24 |
-| FW-03 | [research/agent98/OPTIMIZATION-PROGRESS.md](../research/agent98/OPTIMIZATION-PROGRESS.md) (FW-03) | AC19, AC22 |
-| FW-04 | [research/agent98/OPTIMIZATION-PROGRESS.md](../research/agent98/OPTIMIZATION-PROGRESS.md) (FW-04) | AC19, AC22, AC23 |
-| RAM-03 | [research/agent98/OPTIMIZATION-PROGRESS.md](../research/agent98/OPTIMIZATION-PROGRESS.md) (RAM-03) | AC19 |
-| RAM-04 | [research/agent98/OPTIMIZATION-PROGRESS.md](../research/agent98/OPTIMIZATION-PROGRESS.md) (RAM-04) | AC18, AC19 |
-| CPU-03 | [research/agent98/OPTIMIZATION-PROGRESS.md](../research/agent98/OPTIMIZATION-PROGRESS.md) (CPU-03) | AC10, AC19, AC20 |
-| CPU-04 | [research/agent98/OPTIMIZATION-PROGRESS.md](../research/agent98/OPTIMIZATION-PROGRESS.md) (CPU-04) | AC03, AC08, AC10, AC19, AC20 |
-| WIFI-03 | [research/agent98/OPTIMIZATION-PROGRESS.md](../research/agent98/OPTIMIZATION-PROGRESS.md) (WIFI-03) | AC17, AC19 |
-| WIFI-04 | [research/agent98/OPTIMIZATION-PROGRESS.md](../research/agent98/OPTIMIZATION-PROGRESS.md) (WIFI-04) | AC12, AC16, AC17, AC18, AC19 |
-| DF-01 | [research/agent02/dragon-structure-r027.md](../research/agent02/dragon-structure-r027.md) (DF-01) | Explicit task route |
-| DF-02 | [research/agent02/dragon-structure-r027.md](../research/agent02/dragon-structure-r027.md) (DF-02) | Explicit task route |
-| DF-03 | [research/agent02/dragon-structure-r027.md](../research/agent02/dragon-structure-r027.md) (DF-03) | Explicit task route |
-| DF-04 | [research/agent02/dragon-structure-r027.md](../research/agent02/dragon-structure-r027.md) (DF-04) | Explicit task route |
-| DF-05 | [research/agent02/dragon-structure-r027.md](../research/agent02/dragon-structure-r027.md) (DF-05) | Explicit task route |
-| DF-06 | [research/agent02/dragon-structure-r027.md](../research/agent02/dragon-structure-r027.md) (DF-06) | Explicit task route |
-| DF-07 | [research/agent02/dragon-structure-r027.md](../research/agent02/dragon-structure-r027.md) (DF-07) | AC23 |
-| DF-08 | [research/agent02/dragon-structure-r027.md](../research/agent02/dragon-structure-r027.md) (DF-08) | AC22 |
-| DF-09 | [research/agent02/dragon-structure-r027.md](../research/agent02/dragon-structure-r027.md) (DF-09) | Explicit task route |
-| DF-10 | [research/agent02/dragon-structure-r027.md](../research/agent02/dragon-structure-r027.md) (DF-10) | AC21 |
-| DF-11 | [research/agent02/dragon-structure-r027.md](../research/agent02/dragon-structure-r027.md) (DF-11) | AC24 |
-| DF-12 | [research/agent02/dragon-structure-r027.md](../research/agent02/dragon-structure-r027.md) (DF-12) | AC24 |
-| DF-13 | [research/agent02/dragon-structure-r027.md](../research/agent02/dragon-structure-r027.md) (DF-13) | Explicit task route |
-| DF-14 | [research/agent02/dragon-structure-r027.md](../research/agent02/dragon-structure-r027.md) (DF-14) | AC25 |
-| MASTER | [research/CONSOLIDATED-RESEARCH.md](../research/CONSOLIDATED-RESEARCH.md) (B.2 domain register and M) | AC01, AC02, AC03, AC04, AC05, AC06, AC07, AC08, AC09, AC10, AC11, AC12, AC13, AC14, AC15, AC16, AC17, AC18, AC19, AC20, AC21, AC22, AC23, AC24, AC25 |
-| A01-BAMBU | [research/agent01/CONSOLIDATED-RESEARCH.md](../research/agent01/CONSOLIDATED-RESEARCH.md) (Bambu Lab) | AC12, AC16, AC17, AC24 |
-| A01-KLIPPER | [research/agent01/CONSOLIDATED-RESEARCH.md](../research/agent01/CONSOLIDATED-RESEARCH.md) (Klipper and Moonraker (upstream)) | AC12, AC16, AC17, AC24 |
-| A01-SNAPMAKER | [research/agent01/CONSOLIDATED-RESEARCH.md](../research/agent01/CONSOLIDATED-RESEARCH.md) (Snapmaker) | AC12, AC16, AC17, AC24 |
-| A01-PRUSA | [research/agent01/CONSOLIDATED-RESEARCH.md](../research/agent01/CONSOLIDATED-RESEARCH.md) (Prusa) | AC12, AC16, AC17, AC24 |
+| A00-A | [A. Primary image and provenance](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent00-primary-catalogue.md#L83) | AC01, AC02, AC15, AC22, AC25 |
+| A00-B | [B. Thermal request, fault and safety control](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent00-primary-catalogue.md#L92) | AC03, AC07, AC08, AC09, AC10, AC11 |
+| A00-C | [C. Sensor acquisition, calibration and freshness](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent00-primary-catalogue.md#L104) | AC04, AC05, AC06, AC07, AC10 |
+| A00-D | [D. Startup, interrupts, reset and independent physical protection](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent00-primary-catalogue.md#L115) | AC01, AC02, AC03, AC07, AC08, AC23 |
+| A00-E | [E. Operating modes, local inputs and indicators](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent00-primary-catalogue.md#L131) | AC11, AC13, AC21 |
+| A00-F | [F. Printer telemetry, AUTO freshness and public protocol boundaries](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent00-primary-catalogue.md#L140) | AC11, AC12, AC16, AC17, AC24 |
+| A00-G | [G. BLE provisioning and radio lifecycle](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent00-primary-catalogue.md#L150) | AC16, AC17, AC18, AC24 |
+| A00-H | [H. OTA integrity, journal and recovery](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent00-primary-catalogue.md#L157) | AC02, AC13, AC14, AC15, AC22 |
+| A00-I | [I. Persistent schema, deferred writes and migration](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent00-primary-catalogue.md#L164) | AC13, AC14, AC15 |
+| A00-J | [J. Network and crypto resource lifecycle](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent00-primary-catalogue.md#L173) | AC16, AC17, AC18, AC19 |
+| A00-K | [K. Heap, SRAM and power budget](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent00-primary-catalogue.md#L188) | AC17, AC19, AC20, AC22 |
+| A00-L | [L. Scheduler, timers and synchronization](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent00-primary-catalogue.md#L198) | AC03, AC06, AC08, AC09, AC10, AC18, AC19, AC20 |
+| A99-W01 | [W01](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent99/RESEARCH-MASTER.md#L68) | AC01, AC02, AC03, AC07, AC08 |
+| A99-W02 | [W02](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent99/RESEARCH-MASTER.md#L77) | AC04, AC05, AC06, AC07 |
+| A99-W03 | [W03](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent99/RESEARCH-MASTER.md#L88) | AC03, AC08, AC09, AC10, AC11 |
+| A99-W04 | [W04](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent99/RESEARCH-MASTER.md#L99) | AC13, AC14, AC15 |
+| A99-W05 | [W05](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent99/RESEARCH-MASTER.md#L112) | AC02, AC15 |
+| A99-W06 | [W06](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent99/RESEARCH-MASTER.md#L119) | AC06, AC12, AC17, AC21 |
+| A99-W07 | [W07](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent99/RESEARCH-MASTER.md#L130) | AC11, AC15, AC16, AC25 |
+| A99-W08 | [W08](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent99/RESEARCH-MASTER.md#L139) | AC03, AC17, AC18, AC19 |
+| A99-W09 | [W09](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent99/RESEARCH-MASTER.md#L150) | AC20, AC21 |
+| A99-W10 | [W10](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent99/RESEARCH-MASTER.md#L159) | AC10, AC19, AC20 |
+| A99-W11 | [W11](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent99/RESEARCH-MASTER.md#L168) | AC22, AC23 |
+| A99-W12 | [W12](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent99/RESEARCH-MASTER.md#L177) | AC22, AC23, AC24, AC25 |
+| A98-RP01 | [RP01](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/RP01-flow-coverage.md#L1) | AC08, AC11, AC22, AC23, AC25 |
+| A98-RP02 | [RP02](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/RP02-gpio-lifecycle.md#L1) | AC01, AC02, AC03, AC07 |
+| A98-RP03 | [RP03](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/RP03-sensor-uncertainty.md#L1) | AC04, AC05, AC06, AC07, AC10 |
+| A98-RP04 | [RP04](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/RP04-authority-continuity.md#L1) | AC08, AC11, AC13 |
+| A98-RP05 | [RP05](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/RP05-blackout-backlog.md#L1) | AC03, AC08, AC18, AC19 |
+| A98-RP06 | [RP06](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/RP06-local-action-diagnostics.md#L1) | AC11, AC20, AC21 |
+| A98-RP07 | [RP07](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/RP07-network-ownership.md#L1) | AC12, AC16, AC17, AC18, AC19 |
+| A98-RP08 | [RP08](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/RP08-persistence-recovery.md#L1) | AC13, AC14, AC15 |
+| A98-RP09 | [RP09](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/RP09-interoperability-boundary.md#L1) | AC12, AC16, AC17, AC24 |
+| A98-RP10 | [RP10](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/RP10-sdk-integration.md#L1) | AC19, AC22, AC23 |
+| A98-RP11 | [RP11](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/RP11-coupled-optimization.md#L1) | AC10, AC17, AC18, AC19, AC20, AC22 |
+| A98-RP12 | [RP12](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/RP12-final-research-closure.md#L1) | AC22, AC23, AC24, AC25 |
+| A02-AC01 | [AC01](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L19) | AC01 |
+| A02-AC02 | [AC02](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L39) | AC02 |
+| A02-AC03 | [AC03](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L50) | AC03 |
+| A02-AC04 | [AC04](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L63) | AC04 |
+| A02-AC05 | [AC05](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L75) | AC05 |
+| A02-AC06 | [AC06](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L86) | AC06 |
+| A02-AC07 | [AC07](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L97) | AC07 |
+| A02-AC08 | [AC08](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L113) | AC08 |
+| A02-AC09 | [AC09](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L124) | AC09 |
+| A02-AC10 | [AC10](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L137) | AC10 |
+| A02-AC11 | [AC11](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L152) | AC11 |
+| A02-AC12 | [AC12](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L166) | AC12 |
+| A02-AC13 | [AC13](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L178) | AC13 |
+| A02-AC14 | [AC14](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L189) | AC14 |
+| A02-AC15 | [AC15](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L199) | AC15 |
+| A02-AC16 | [AC16](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L212) | AC16 |
+| A02-AC17 | [AC17](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L224) | AC17 |
+| A02-AC18 | [AC18](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L237) | AC18 |
+| A02-AC19 | [AC19](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L252) | AC19 |
+| A02-AC20 | [AC20](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L267) | AC20 |
+| A02-AC21 | [AC21](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L280) | AC21 |
+| A02-AC22 | [AC22](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L293) | AC22 |
+| A02-AC23 | [AC23](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L312) | AC23 |
+| A02-AC24 | [AC24](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L322) | AC24 |
+| A02-AC25 | [AC25](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/CONSOLIDATED-RESEARCH.md#L332) | AC25 |
+| A01-ORTAK-01 | [A01-ORTAK-01](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent01/CONSOLIDATED-RESEARCH.md#L50) | AC12, AC16, AC24 |
+| A01-ORTAK-02 | [A01-ORTAK-02](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent01/CONSOLIDATED-RESEARCH.md#L51) | AC06, AC12, AC21 |
+| A01-ORTAK-03 | [A01-ORTAK-03](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent01/CONSOLIDATED-RESEARCH.md#L52) | AC06, AC12, AC17 |
+| A01-ORTAK-04 | [A01-ORTAK-04](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent01/CONSOLIDATED-RESEARCH.md#L53) | AC12, AC17, AC18 |
+| A01-ORTAK-05 | [A01-ORTAK-05](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent01/CONSOLIDATED-RESEARCH.md#L54) | AC04, AC07, AC12 |
+| A01-ORTAK-06 | [A01-ORTAK-06](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent01/CONSOLIDATED-RESEARCH.md#L55) | AC11, AC12, AC15 |
+| A01-ORTAK-07 | [A01-ORTAK-07](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent01/CONSOLIDATED-RESEARCH.md#L56) | AC18, AC19, AC20 |
+| A01-ORTAK-08 | [A01-ORTAK-08](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent01/CONSOLIDATED-RESEARCH.md#L57) | AC11, AC16, AC25 |
+| A01-ORTAK-09 | [A01-ORTAK-09](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent01/CONSOLIDATED-RESEARCH.md#L58) | AC08, AC11, AC12 |
+| A01-ORTAK-10 | [A01-ORTAK-10](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent01/CONSOLIDATED-RESEARCH.md#L59) | AC22, AC23, AC24 |
+| FW-03 | [FW-03](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/OPTIMIZATION-PROGRESS.md#L14) | AC19, AC22 |
+| FW-04 | [FW-04](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/OPTIMIZATION-PROGRESS.md#L15) | AC19, AC22, AC23 |
+| RAM-03 | [RAM-03](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/OPTIMIZATION-PROGRESS.md#L18) | AC19 |
+| RAM-04 | [RAM-04](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/OPTIMIZATION-PROGRESS.md#L19) | AC18, AC19 |
+| CPU-03 | [CPU-03](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/OPTIMIZATION-PROGRESS.md#L22) | AC10, AC19, AC20 |
+| CPU-04 | [CPU-04](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/OPTIMIZATION-PROGRESS.md#L23) | AC03, AC08, AC10, AC19, AC20 |
+| WIFI-03 | [WIFI-03](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/OPTIMIZATION-PROGRESS.md#L26) | AC17, AC19 |
+| WIFI-04 | [WIFI-04](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent98/OPTIMIZATION-PROGRESS.md#L27) | AC12, AC16, AC17, AC18, AC19 |
+| DF-01 | [DF-01](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/dragon-structure-r027.md#L63) | Explicit task route |
+| DF-02 | [DF-02](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/dragon-structure-r027.md#L69) | Explicit task route |
+| DF-03 | [DF-03](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/dragon-structure-r027.md#L75) | Explicit task route |
+| DF-04 | [DF-04](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/dragon-structure-r027.md#L81) | Explicit task route |
+| DF-05 | [DF-05](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/dragon-structure-r027.md#L87) | Explicit task route |
+| DF-06 | [DF-06](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/dragon-structure-r027.md#L93) | Explicit task route |
+| DF-07 | [DF-07](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/dragon-structure-r027.md#L99) | AC23 |
+| DF-08 | [DF-08](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/dragon-structure-r027.md#L105) | AC22 |
+| DF-09 | [DF-09](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/dragon-structure-r027.md#L111) | Explicit task route |
+| DF-10 | [DF-10](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/dragon-structure-r027.md#L117) | AC21 |
+| DF-11 | [DF-11](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/dragon-structure-r027.md#L123) | AC24 |
+| DF-12 | [DF-12](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/dragon-structure-r027.md#L129) | AC24 |
+| DF-13 | [DF-13](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/dragon-structure-r027.md#L135) | Explicit task route |
+| DF-14 | [DF-14](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent02/dragon-structure-r027.md#L141) | AC25 |
+| MASTER | [B.2 Domain register](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/CONSOLIDATED-RESEARCH.md#L60) | AC01, AC02, AC03, AC04, AC05, AC06, AC07, AC08, AC09, AC10, AC11, AC12, AC13, AC14, AC15, AC16, AC17, AC18, AC19, AC20, AC21, AC22, AC23, AC24, AC25 |
+| A01-BAMBU | [Bambu Lab](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent01/CONSOLIDATED-RESEARCH.md#L145) | AC12, AC16, AC17, AC24 |
+| A01-KLIPPER | [Klipper and Moonraker (upstream)](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent01/CONSOLIDATED-RESEARCH.md#L232) | AC12, AC16, AC17, AC24 |
+| A01-SNAPMAKER | [Snapmaker](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent01/CONSOLIDATED-RESEARCH.md#L274) | AC12, AC16, AC17, AC24 |
+| A01-PRUSA | [Prusa](https://github.com/decopa-eng/THERMION/blob/aa8d55cb3445d5f042f51fdfcafd22d237ea325e/research/agent01/CONSOLIDATED-RESEARCH.md#L361) | AC12, AC16, AC17, AC24 |
 
 ## Task application
 
@@ -452,6 +452,4 @@ Revision 03 | Analyst planning only. All 342 original tasks map to candidate res
 | THM-WP-RES-04 — Test conditional C++ TLS lifecycle concern if selected provider is used | WF-23 | AC16, AC18, AC19, AC22 | thm_api, thm_app, thm_auth, thm_diagnostics, thm_http, thm_mqtt, thm_platform, thm_provisioning, thm_runtime, thm_storage, thm_tls, thm_websocket, thm_wifi | Conditional reachable VFS/TLS ownership and measured cleanup; reviewed applicability. |
 | THM-WP-RES-05 — Investigate unresolved indirect calls only for a concrete product requirement | WF-23 | AC08, AC22, AC24, AC25 | thm_app, thm_contracts, thm_output_gate, thm_platform, thm_printer_common, thm_provisioning, thm_regulation, thm_safety | Concrete unresolved flow question only; preserve uncertainty and independence. |
 
-[Complete task-to-source pointers](RESEARCH-APPLICATION.json). No completed tasks implied.
-
-Source package anchors use actual catalogue headings; exact line receipts are produced by the content audit. Context signals must not become direct task dependencies.
+[Machine-readable task-to-source pointers](RESEARCH-APPLICATION.json) · [Verified report and supporting artifact index](RESEARCH-CONTENT-INDEX.md). No completed product tasks implied.

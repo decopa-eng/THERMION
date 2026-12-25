@@ -1,6 +1,6 @@
 {
   "input_commit": "e0987f1ebdf3ceca616ce47258f88d1a95899137",
-  "revision": "03",
+  "revision": "04",
   "result": {
     "baseline": {
       "errors": [],
@@ -243,6 +243,46 @@
     "hosted_ci": "PENDING"
   },
   "final_verification": {
+    "tested_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+    "run_id": 51705847176,
+    "job_id": 159837962009,
+    "conclusion": "success",
+    "checkout_verified": true,
+    "passing_suites": 4,
+    "rejected_negative_cases": 77,
+    "warning_markers": 0,
+    "summary": {
+      "reports": 360,
+      "content_scanned": 360,
+      "report_lines": 29423,
+      "report_bytes": 3841595,
+      "content_anchor_count": 2984,
+      "explicit_id_occurrences": 1361,
+      "artifacts": 552,
+      "tracked_research_files": 913,
+      "excluded_navigation": 1,
+      "artifact_basis": {
+        "CATALOGUE_REVIEW_REQUIRED": 13,
+        "EXPLICIT_REPORT_LINK": 537,
+        "SAME_STEM_CANDIDATE": 2
+      }
+    },
+    "routing": {
+      "corroborated_groups": 576,
+      "unconfirmed_groups": 36,
+      "context_groups": 2408,
+      "packages_anchored": 98,
+      "packages_total": 98
+    },
+    "fixture": {
+      "context_only": true,
+      "direct_link": true,
+      "unlinked_not_promoted": true,
+      "preserved_subject": true
+    },
+    "scope": "Actual full Markdown text scan, supporting-file hashing and static navigation/plan checks; no independent semantic approval, firmware or physical test."
+  },
+  "rev03_final_verification": {
     "tested_commit": "e22dba786750c8fb38a0925f3c6bc44f282ac4e4",
     "run_id": 51704645804,
     "job_id": 159834042665,
@@ -261,5 +301,48 @@
     "source_anchors": 36,
     "findings": 14,
     "scope": "Research navigation and static workflow checks only; no product code, actual target tests or physical acceptance."
+  },
+  "index_shards": [
+    {
+      "path": "spec/research-index/reports-01.json",
+      "records": 101,
+      "kind": "reports",
+      "bytes": 276974
+    },
+    {
+      "path": "spec/research-index/reports-02.json",
+      "records": 128,
+      "kind": "reports",
+      "bytes": 279666
+    },
+    {
+      "path": "spec/research-index/reports-03.json",
+      "records": 119,
+      "kind": "reports",
+      "bytes": 278326
+    },
+    {
+      "path": "spec/research-index/reports-04.json",
+      "records": 12,
+      "kind": "reports",
+      "bytes": 32138
+    },
+    {
+      "path": "spec/research-index/artifacts-01.json",
+      "records": 552,
+      "kind": "artifacts",
+      "bytes": 137846
+    },
+    {
+      "path": "spec/research-index/packages-01.json",
+      "records": 98,
+      "kind": "packages",
+      "bytes": 7218
+    }
+  ],
+  "residual_routing": {
+    "unconfirmed_topic_routes": 36,
+    "weak_supporting_links": 15,
+    "record": "spec/research-index/EXCEPTIONS.json"
   }
 }

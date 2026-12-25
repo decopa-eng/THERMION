@@ -38,3 +38,5 @@ Use [DEVELOPMENT-WORKFLOW.md](DEVELOPMENT-WORKFLOW.md) and [stage graph](DEVELOP
 Workflow Rev 02 additionally requires [evidence contract](WORKFLOW-EVIDENCE.md) and `node tools/check_workflow_evidence_policy.cjs`. Preserve identity and review receipt applicability; do not close gates through plan validation.
 
 Workflow Rev03: see [research routes](research/RESEARCH-TO-WORKFLOW.md), R027 and verified receipt. Run all three workflow checkers; analyst source navigation is not implementation admission. Preserve independent review, actual evidence and physical gates.
+
+Rev04: use [task application](spec/RESEARCH-APPLICATION.md), [verified content index](spec/RESEARCH-CONTENT-INDEX.md) and explicit exceptions; execute `node tools/audit_research_content.cjs` plus previous three workflow checks on material changes. Content matching is navigation only; independent approved neutral requirements and physical authorization remain mandatory.
