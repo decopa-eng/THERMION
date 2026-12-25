@@ -35,3 +35,11 @@ target_sources(thm_http PRIVATE components/thm_http/mock_http_request.cpp)
 add_executable(thm_http_request_tests tests/http_request_tests.cpp)
 target_link_libraries(thm_http_request_tests PRIVATE thm_http thm_wifi)
 add_test(NAME network_mock_http_request COMMAND thm_http_request_tests)
+
+# Separate MQTT synthetic owner; only test composition uses Wi-Fi public view.
+add_library(thm_mqtt STATIC components/thm_mqtt/mock_mqtt.cpp)
+target_include_directories(thm_mqtt PUBLIC components/thm_mqtt/include)
+target_link_libraries(thm_mqtt PUBLIC thm_network_contracts)
+add_executable(thm_mqtt_tests tests/mqtt_tests.cpp)
+target_link_libraries(thm_mqtt_tests PRIVATE thm_mqtt thm_wifi)
+add_test(NAME network_mock_mqtt COMMAND thm_mqtt_tests)

@@ -1,0 +1,29 @@
+{
+  "status": "VERIFIED_HTTP_REQUEST_REV04",
+  "tested_commit": "b846dcd6bc6afb4625ab3b56ed0f01eacd5c5e25",
+  "run_id": 51764242372,
+  "job_ids": [
+    160026308204,
+    160026308511
+  ],
+  "profiles": [
+    "normal",
+    "ASan/UBSan"
+  ],
+  "existing_host_checks_per_profile": 1667,
+  "wifi_checks_per_profile": 83,
+  "http_session_checks_per_profile": 93,
+  "http_request_checks_per_profile": 12951,
+  "total_checks_per_profile": 14794,
+  "ctest_per_profile": 18,
+  "warning_markers": 0,
+  "other_successful_runs": [
+    51764242404,
+    51764242341,
+    51764242329
+  ],
+  "partition_cases": 2145,
+  "scope": "SERIALIZED_HOST_SYNTHETIC_ONLY",
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
