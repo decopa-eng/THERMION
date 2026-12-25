@@ -225,3 +225,39 @@ Existing thm_sensor, thm_safety, thm_runtime and thm_output_gate contracts remai
 Cross-source links: [irq-persistence-evidence.json](../irq-persistence-evidence.json), blob 5bd39f96c51ffd3464f12995c69681587423d472; [adc-filter-workload.md](../adc-filter-workload.md), blob 0a9e197fc4778c9160efd5e342c28d36a6bb242c. Their scope and original limitations retained. No reproduced physical fault, complete CFG, measured latency, PID identification or P0 closure. No CI, device access, vendor artifact upload or main write.
 
 Current bounded topic: exact-image selected sensor-to-request anchors 21/21 verified; abstract selector/gate combinations 16/16 enumerated (100% of this bounded check). Overall remains 2/26 (7.69%); thermal, hardware and safety domains still partial. Next: audit exact-image persistence schema and lifecycle against erased supplied storage and prior NVS research, then reconcile remaining domain evidence without repeating identical-image analyses.
+
+
+## A03-E012 — Exact-image persistence lifecycle and erased-storage evidence
+
+2026-12-25 | Source-exposed analyst / same-agent review | Input research blob 5b7d1f1ea155fcbba6e1840f9cd4de29602051a0 | Dedicated branch only.
+
+### Local verification (VERIFIED static)
+
+Reopened the supplied package; outer SHA-256 e0a51b80fba2af2ee82b10e599f02e2eb200c94690cda4a68a1c0d4e617b3c5f; both ZIP CRC tests passed. Two occurrences each of the application, NVS and OTA data agree by digest. Both NVS occurrences contain 20,480 erased bytes (SHA-256 1f55ffcddc1fce4d4ab43d09da1f8e58730a19bf3aadd78331c3eaaa8b9b4410); both OTA occurrences contain 8,192 erased bytes (SHA-256 7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f). No stored configuration or credentials available in these artifacts.
+
+Used local Python 3 zipfile, hashlib and struct plus LLVM objdump on the private ELF analysis view. Compared every printed raw encoding in the selected persistence window directly against its mapped original image bytes: 351/351 instruction records matched. Independently decoded JAL destinations for the selected record calls and seven wrapper call edges, and compressed branch destinations for three error exits. Reconciled with prior exact-version record inventory, not a new schema import.
+
+| Selected local path | Record calls | Requested payload bytes |
+|---|---:|---:|
+| Shared marker read before branch | 1 | 4 |
+| Initialization writes | 8 | 565 |
+| Matching-marker restore (excluding shared read) | 7 | 561 |
+| Deferred worker writes, all selected sites | 8 | 565 |
+
+24/24 selected record calls verified. Eight distinct record categories and their aggregate lengths match historical Stage 68. A preliminary sum of the initialization window included the shared 4-byte marker read; separating it from the eight writes corrected the interpretation from 569 to 565 B. The 565 B total is a sum of selected requested payload sizes, not actual NVS occupancy or a RAM budget. Private key names, values, record layouts and raw disassembly are not reproduced here.
+
+The selected initialization checks a marker after reading it without an immediate returned-status check; on the other branch the expected marker is written before the remaining seven record writes. The matching-marker path makes seven further reads, with only selected returned-status handling; full range, schema and cross-record validation are not established. The wrapper opens a namespace and passes a mutable length pointer for the read candidate. No explicit returned-length comparison appears in that local wrapper. The read error, set error and commit error branches skip the local close-like call after successful open, corroborated by independent compressed-branch decoding (3/3) and call-target decoding (7/7). This identifies local cleanup gaps, not a reproduced handle leak; lower-layer lifetime effects remain unknown.
+
+The worker examines nine selected masks (six ordinary record-processing branches, one marker branch and two follow-on coordination/action branches); one ordinary branch requests two record writes. Selected dirty bits are cleared before the corresponding writes, and no immediate returned-result branch appears after those ordinary writes. The producer helper updates a word using separate load/OR/store operations. Caller synchronization, complete producer coverage, retry behavior, restart semantics and actual durability remain unverified. Do not infer polling interval solely from the integer passed to an unqualified wait helper.
+
+### Cross-source reconciliation and bounded model
+
+Reviewed [Stage 25](../nvs-restore-error.md) blob 7847d08912434e4e505bc47f72d936e45c88261f, [Stage 67](../nvs-schema-deferred-write.md) blob c864a6caf5c1a0e65d1688bd3c0b60c92b3fe82a, [Stage 68](../nvs-cross-version-migration.md) blob 52c8318e9ea47e933f8915773b52f517c8b62aad, [Stage 69](../nvs-migration-fault-model.md) blob 69bc915d5290bb35380917e963eb727ff1efbf21. Stage 25 cleanup findings cover selected 1.0.4 and 04.x paths; the local V1.0.3 reread establishes its own three branch observations. The public SDK per-key contract and historical directional migration tests are not exact vendor dirty-build implementation proof.
+
+A deliberately abstract eight-write successful-prefix model enumerated nine cut boundaries (0 through 8); seven intermediate cuts have the marker committed but an incomplete destination generation. All nine checked the stated invariant. This is a small exact-version specialization of Stage 69, not nine new independent discoveries, actual power-cut testing or proof of a field failure. Existing historical model counts and CI receipts remain unchanged.
+
+### Independent THERMION implications and disposition
+
+For thm_storage/thm_config, WF-09/14/17/19 and existing persistence/intent obligations: require exact schema/version/length/domain validation before coherent publication; scoped handle cleanup for all success/error paths; acknowledged durable generations distinct from submitted dirty intent; bounded retry, explicit write-failure outcome and recovery; separately validated startup defaults with inhibited outputs and deliberate re-arm. Test missing, malformed, shorter and longer data, failed open/read/write/commit, interrupted initialization, concurrent updates and migration under storage exhaustion. Do not treat one marker or one successful commit as a complete multi-record transaction. No requirement to copy vendor records, constants or layout, and no new architecture mandated by this evidence. Actual write frequency, flash wear, corruption recovery, synchronization and target power-loss behavior are verification obligations, not established facts.
+
+Criterion 10 (persistent configuration behavior investigated) is closed for the bounded desk-research scope: supplied data state, exact-image selected schema, initialization/restore/deferred lifecycle, error paths, upstream contract and historical cross-version limitations have documented dispositions. Residual runtime and product acceptance obligations remain open under criteria 21/25 and existing safety gates. Criteria 1/9/10 closed, 23/26 open: 3/26 = 11.54%. Current bounded topic: 24/24 record calls, 10/10 wrapper edges and 9/9 abstract cut boundaries, all checked (100%). No new CI run, physical operation or paid runner; main unchanged. Next: exact-image network and protocol reconciliation, prioritizing Wi-Fi resource/reconnection evidence and avoiding repeated historical static scans.
