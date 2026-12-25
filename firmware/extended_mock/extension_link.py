@@ -69,8 +69,8 @@ def prepare():
     main=MOCK/"main/CMakeLists.txt"
     main.write_text(replace(replace(main.read_text(),'SRCS "entry.cpp"',
         'SRCS "entry.cpp" "../../extended_mock/retention.cpp"'),
-        "PRIV_REQUIRES thm_contracts",
-        "PRIV_REQUIRES thm_printer_mock_extension thm_update_mock_extension thm_contracts"))
+        "PRIV_REQUIRES ",
+        "PRIV_REQUIRES thm_printer_mock_extension thm_update_mock_extension "))
     extension.add("extended_mock/retention.cpp")
     return extension
 
