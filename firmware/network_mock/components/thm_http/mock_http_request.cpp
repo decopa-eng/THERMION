@@ -93,7 +93,7 @@ RequestResult MockHttpRequest::decide(RequestIdentity id,ApplicationVerdict v,Ht
 }
 std::optional<ResponseCopy> MockHttpRequest::copy_response(RequestIdentity id,HttpSessionView const& s,Tick t) noexcept {
     if(correlate(id,s,t)!=RequestResult::accepted||phase_!=RequestPhase::transport_complete) return std::nullopt;
-    return ResponseCopy{id,buffer_,received_};
+    return std::optional<ResponseCopy>{std::in_place,id,buffer_,static_cast<std::size_t>(received_)};
 }
 RequestView MockHttpRequest::observe(HttpSessionView const& s,Tick t) noexcept {
     (void)refresh(s,t);

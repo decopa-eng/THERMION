@@ -205,6 +205,13 @@ int main(){
     check(zero_bound.begin(s,0)==ok&&zero_bound.response(first,0,s,0)==ok&&zero_bound.complete(first,s,0)==ok,"zero declared size remains engaged");
     auto zero_copy=zero_bound.copy_response(first,s,0);
     check(zero_copy&&zero_copy->size==0,"zero response preserved");
+    MockHttpRequest returned({8,1,mock_response_capacity});
+    check(returned.begin(s,0)==ok&&returned.response(first,pattern.size(),s,0)==ok&&
+          returned.append(first,0,pattern,s,0)==ok&&returned.complete(first,s,0)==ok,"return storage setup");
+    auto saved=returned.copy_response(first,s,0),again=returned.copy_response(first,s,0);
+    check(saved&&again&&saved->identity==first&&again->identity==first&&saved->bytes==pattern&&again->bytes==pattern,"repeat independent full copies");
+    check(returned.decide(first,ApplicationVerdict::accepted,s,0)==ok&&!returned.copy_response(first,s,0),"decision blocks later copy");
+    check(saved&&again&&saved->bytes==pattern&&again->bytes==pattern,"historical copies intact");
     std::printf("THERMION_HTTP_REQUEST_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

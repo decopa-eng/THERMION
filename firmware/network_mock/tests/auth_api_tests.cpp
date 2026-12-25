@@ -126,6 +126,17 @@ int main(){
     check(compact.authorize(req(mqtt,11,1),m,0).status==AuthStatus::allowed_fixture&&
           compact.authorize(req(ws_scope,22,1),ws_obs,0).status==AuthStatus::allowed_fixture,"other lanes survive");
     check(!compact.bind(wide_obs,22,true,0),"revoked full generation cannot revive");
+    // A denied provider response, even one containing an exact request,
+    // must never expose candidate storage to the caller.
+    int context=0;
+    AuthPort denied_port{&context,[](void*,TrustTransport,std::optional<AuthObservation>,Tick) noexcept{return true;},
+        [](void*,AuthRequest const& q,std::optional<AuthObservation>,Tick) noexcept{return AuthDecision{AuthStatus::denied,q};}};
+    auto withheld=validate_mock_ingress(read,http,22,1,h,denied_port,0);
+    check(withheld.status==IngressStatus::denied&&!withheld.candidate,"negative provider candidate removed");
+    AuthPort absent_port{&context,[](void*,TrustTransport,std::optional<AuthObservation>,Tick) noexcept{return true;},
+        [](void*,AuthRequest const&,std::optional<AuthObservation>,Tick) noexcept{return AuthDecision{AuthStatus::allowed_fixture};}};
+    withheld=validate_mock_ingress(read,http,22,1,h,absent_port,0);
+    check(withheld.status==IngressStatus::denied&&!withheld.candidate,"missing provider candidate removed");
     std::printf("THERMION_AUTH_API_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

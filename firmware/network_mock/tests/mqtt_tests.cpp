@@ -196,6 +196,19 @@ int main(){
     check(ready(wide_fragment,s1,0)&&wide_fragment.inbound_begin(m1,2,1,0)==ok,"wide fragment setup");
     check(wide_fragment.inbound_append({s1,wide},0,a,1,0)==retired,"wide fragment not aliased");
     empty_retired(wide_fragment.observe(1,0));
+    MockMqtt returned(policy);check(ready(returned,s1,0),"return storage setup");
+    check(returned.enqueue(s1,pattern,1,0)==ok,"full outgoing");
+    auto sent_copy=returned.dispatch(s1,1,0);
+    check(sent_copy&&sent_copy->id==m1&&sent_copy->bytes==pattern,"outgoing copy");
+    check(returned.acknowledge(m1,1,0)==ok&&returned.take_delivery(s1,1,0)==m1,"release outgoing");
+    check(returned.inbound_begin(m1,pattern.size(),1,0)==ok&&returned.inbound_append(m1,0,pattern,1,0)==ok&&returned.inbound_complete(m1,1,0)==ok,"full incoming");
+    auto received_copy=returned.take_inbound(s1,1,0);
+    check(received_copy&&received_copy->id==m1&&received_copy->bytes==pattern,"incoming copy");
+    check(!returned.take_inbound(s1,1,0),"incoming consumed once");
+    check(returned.inbound_begin(m2,0,1,0)==ok&&returned.inbound_complete(m2,1,0)==ok,"empty incoming");
+    auto empty_copy=returned.take_inbound(s1,1,0);
+    check(empty_copy&&empty_copy->size==0&&std::all_of(empty_copy->bytes.begin(),empty_copy->bytes.end(),[](auto q){return q==0;}),"clear incoming tail");
+    check(sent_copy&&received_copy&&sent_copy->bytes==pattern&&received_copy->bytes==pattern,"copies survive storage reuse");
     std::printf("THERMION_MQTT_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

@@ -67,7 +67,7 @@ std::optional<MqttPayload> MockMqtt::dispatch(MqttSessionId id,std::optional<std
     if(correlate(id,link,t,true)!=MqttResult::accepted||!count_||inflight_)return std::nullopt;
     inflight_=true;
     auto const& slot=queue_[head_];
-    return MqttPayload{{id,slot.sequence},slot.bytes,slot.size};
+    return std::optional<MqttPayload>{std::in_place,MqttMessageId{id,slot.sequence},slot.bytes,static_cast<std::size_t>(slot.size)};
 }
 MqttResult MockMqtt::acknowledge(MqttMessageId id,std::optional<std::uint64_t> link,Tick t) noexcept {
     auto r=correlate(id.session,link,t,true);if(r!=MqttResult::accepted)return r;
@@ -118,9 +118,12 @@ MqttResult MockMqtt::inbound_complete(MqttMessageId id,std::optional<std::uint64
     assembling_=false;complete_=true;return MqttResult::accepted;
 }
 std::optional<MqttPayload> MockMqtt::take_inbound(MqttSessionId id,std::optional<std::uint64_t> link,Tick t) noexcept {
-    if(correlate(id,link,t,true)!=MqttResult::accepted||!complete_)return std::nullopt;
-    auto const result=MqttPayload{{id,incoming_.sequence},incoming_.bytes,incoming_.size};
-    incoming_={};received_=0;complete_=false;return result;
+    std::optional<MqttPayload> result;
+    if(correlate(id,link,t,true)==MqttResult::accepted&&complete_){
+        result.emplace(MqttMessageId{id,incoming_.sequence},incoming_.bytes,static_cast<std::size_t>(incoming_.size));
+        incoming_={};received_=0;complete_=false;
+    }
+    return result;
 }
 MqttView MockMqtt::observe(std::optional<std::uint64_t> link,Tick t) noexcept {
     (void)refresh(link,t);

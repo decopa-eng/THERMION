@@ -165,6 +165,15 @@ int main(){
     MockWebSocket length(policy);check(ready(length,s1,0),"length setup");
     std::array<std::uint8_t,256> long_body{};
     check(length.frame(s1,1,WsKind::binary,true,long_body,1,0)==retired,"length not truncated");
+    MockWebSocket returned(policy);check(ready(returned,s1,0),"return storage setup");
+    check(returned.frame(s1,1,WsKind::binary,true,pattern,1,0)==ok,"full first body");
+    auto saved=returned.take(s1,1,0);
+    check(saved&&saved->bytes==pattern&&saved->id==WsMessageId{s1,1},"return owns full body");
+    check(!returned.take(s1,1,0),"take exactly once");
+    check(returned.frame(s1,2,WsKind::binary,true,{},1,0)==ok,"empty second body");
+    auto empty=returned.take(s1,1,0);
+    check(empty&&empty->size==0&&std::all_of(empty->bytes.begin(),empty->bytes.end(),[](auto q){return q==0;}),"no residual bytes");
+    check(saved&&saved->bytes==pattern,"earlier copy independent");
     std::printf("THERMION_WEBSOCKET_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

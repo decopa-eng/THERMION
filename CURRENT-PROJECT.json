@@ -803,7 +803,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "VERIFIED_HOST_WIFI_WEBSOCKET_COMPACT_REV19",
+    "status": "WIFI_WS_REV19_VERIFIED_RETURN_STORAGE_REV20_CI_PENDING",
     "scope": "HOST_ONLY_SEPARATE_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -846,7 +846,7 @@
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Investigate WebSocket take() stack increase via direct optional return construction, and largest API/HTTP/MQTT copy frames without unnecessary public contract changes; verify measured tradeoffs. No target or product promotion.",
+    "next": "Verify direct optional construction and copy lifetime/denial regressions against matched Rev19 host stack and archive evidence. Reject regressions or document explicit tradeoffs.",
     "receipt": "WF10-WIFI-WEBSOCKET-COMPACT-REV19-RECEIPT.json",
     "tested_commit": "64cadf4cb12496ff2c379f1949d4dcc147689418",
     "run_id": 51769090246,

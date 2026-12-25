@@ -90,8 +90,13 @@ WsResult MockWebSocket::frame(WsSessionId id,std::uint64_t sequence,WsKind kind,
     return WsResult::accepted;
 }
 std::optional<WsMessage> MockWebSocket::take(WsSessionId id,std::optional<std::uint64_t> link,Tick t) noexcept {
-    if(correlate(id,link,t)!=WsResult::accepted||!complete_)return std::nullopt;
-    WsMessage result{{id,first_frame_},body_,received_};clear_body();return result;
+    // Construct directly in the return object; a historical copy must outlive clearing.
+    std::optional<WsMessage> result;
+    if(correlate(id,link,t)==WsResult::accepted&&complete_){
+        result.emplace(WsMessageId{id,first_frame_},body_,static_cast<std::size_t>(received_));
+        clear_body();
+    }
+    return result;
 }
 WsView MockWebSocket::observe(std::optional<std::uint64_t> link,Tick t) noexcept {
     (void)refresh(link,t);
