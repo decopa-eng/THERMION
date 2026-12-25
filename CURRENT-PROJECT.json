@@ -353,16 +353,16 @@
     },
     "foundation_rev02_receipt": "WF04-FOUNDATION-REV02-RECEIPT.json",
     "latest_host_regression": {
-      "tested_commit": "5d7b81eed2b67ec5615bca2f430f67e4504e6bff",
-      "run_id": 51743666507,
+      "tested_commit": "9e9751ecbe4e9cdf5746521ad3e1269fc7aeeb4d",
+      "run_id": 51744921063,
       "runtime_checks": 127,
       "sensor_checks": 176,
       "safety_checks": 239,
       "gate_checks": 123,
       "chain_checks": 85,
       "mode_checks": 73,
-      "mode_chain_checks": 64,
-      "regulation_checks": 41,
+      "mode_chain_checks": 90,
+      "regulation_checks": 119,
       "ctest_cases": 9
     },
     "target_regression": {
@@ -557,7 +557,7 @@
     }
   },
   "wf08": {
-    "status": "VERIFIED_MODE_CHAIN_REV02_AND_REGULATION_REV01_HOST_ONLY",
+    "status": "VERIFIED_NUMERIC_REV03_MODE_CHAIN_REV03_HOST_ONLY",
     "scope": "HOST_ONLY_LOCAL_INTENT_NO_PERMIT",
     "module": "thm_modes",
     "contract_revision": 1,
@@ -569,7 +569,7 @@
       "firmware/host/components/thm_modes/mock_modes.cpp",
       "firmware/host/tests/mode_tests.cpp"
     ],
-    "next": "Verify rejected-context isolation, atomic pair watermark and all gate denial dispositions; then staged heater/fan intent witnesses.",
+    "next": "Begin bounded host-only heater and fan intent witnesses under explicit STOP/authority and independent protective cooling semantics; no physical outputs, tuned controller, target binding or product acceptance.",
     "receipt": "WF08-MODES-REV01-RECEIPT.json",
     "tested_commit": "bab4a2bcfd9185497e45dc813e9d1b0a7c676f08",
     "run_id": 51742670284,
@@ -583,10 +583,15 @@
       "run_id": 51744646293,
       "checks_per_profile": 90,
       "receipt": "WF08-REGULATION-REV02-RECEIPT.json",
-      "rev01_receipt": "WF08-MODE-CHAIN-RECEIPT.json"
+      "rev01_receipt": "WF08-MODE-CHAIN-RECEIPT.json",
+      "latest_regression": {
+        "tested_commit": "9e9751ecbe4e9cdf5746521ad3e1269fc7aeeb4d",
+        "run_id": 51744921063,
+        "checks_per_profile": 90
+      }
     },
     "regulation": {
-      "status": "NUMERIC_REV03_CI_PENDING",
+      "status": "VERIFIED_NUMERIC_REV03_HOST_ONLY",
       "scope": "DIMENSIONLESS_HOST_ONLY_NO_PHYSICAL_REQUEST",
       "module": "thm_regulation",
       "contract_revision": 3,
@@ -598,10 +603,10 @@
         "firmware/host/components/thm_regulation/mock_regulation.cpp",
         "firmware/host/tests/regulation_tests.cpp"
       ],
-      "tested_commit": "c097d6ebf8906ac61c43f0dc25b2169e2258537c",
-      "run_id": 51744646293,
-      "checks_per_profile": 98,
-      "receipt": "WF08-REGULATION-REV01-RECEIPT.json",
+      "tested_commit": "9e9751ecbe4e9cdf5746521ad3e1269fc7aeeb4d",
+      "run_id": 51744921063,
+      "checks_per_profile": 119,
+      "receipt": "WF08-REGULATION-REV03-RECEIPT.json",
       "rev01_receipt": "WF08-REGULATION-REV01-RECEIPT.json",
       "rev02_receipt": "WF08-REGULATION-REV02-RECEIPT.json"
     }

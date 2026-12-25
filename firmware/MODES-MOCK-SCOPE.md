@@ -13,3 +13,5 @@ Rev02 integration: terminal gate result is reconciled into mode readiness and lo
 Rev02 verified: [receipt](../WF08-REGULATION-REV01-RECEIPT.json), 64/64 integrated assertions per profile. Terminal clock failure and local provider loss revoke intent; identity regression uses the same reconciliation branch, not separately exercised in this mode-chain test. No physical acceptance.
 
 Rev03 mode-chain adds separate terminal identity regression and an actual filtered-snapshot numeric boundary. All outputs remain denied; no physical product algorithm. CI pending.
+
+Rev03 verified in [numeric Rev02 receipt](../WF08-REGULATION-REV02-RECEIPT.json) and [Rev03 regression](../WF08-REGULATION-REV03-RECEIPT.json): separate terminal identity regression and actual filtered-snapshot numeric boundary under denial, 90/90 integration assertions each profile.

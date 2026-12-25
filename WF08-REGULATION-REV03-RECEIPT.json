@@ -1,0 +1,73 @@
+{
+  "status": "VERIFIED_NUMERIC_REV03_MODE_CHAIN_REV03_HOST_ONLY",
+  "tested_commit": "9e9751ecbe4e9cdf5746521ad3e1269fc7aeeb4d",
+  "run_id": 51744921063,
+  "host_jobs": [
+    {
+      "job_id": 159964225703,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "safety_checks": 239,
+      "gate_checks": 123,
+      "chain_checks": 85,
+      "mode_checks": 73,
+      "mode_chain_checks": 90,
+      "regulation_checks": 119,
+      "ctest_cases": 9,
+      "translation_units": 16,
+      "sanitized": true,
+      "warning_markers": 0
+    },
+    {
+      "job_id": 159964226033,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "safety_checks": 239,
+      "gate_checks": 123,
+      "chain_checks": 85,
+      "mode_checks": 73,
+      "mode_chain_checks": 90,
+      "regulation_checks": 119,
+      "ctest_cases": 9,
+      "translation_units": 16,
+      "sanitized": false,
+      "warning_markers": 0
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51744920968,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51744921087,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51744921047,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    }
+  ],
+  "target_foundation_reuse": {
+    "tested_commit": "fe537390002aa69f1d473551674b3c0b4ed19ad2",
+    "run_id": 51738724720,
+    "unchanged_input_paths": 17,
+    "compared_at": "9e9751ecbe4e9cdf5746521ad3e1269fc7aeeb4d",
+    "scope": "Four-module foundation only; all other host modules excluded."
+  },
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "scope": "Dimensionless arithmetic witness with reference reset, lower saturation drainage; filtered snapshot validation, instance-local paired watermark, rejected-context isolation, unconditional gate denial and actual serialized sensor/mode/safety/gate composition. Separate terminal identity regression verified.",
+  "limitations": [
+    "Host-only synthetic coordinates and ticks; no chosen physical gains, derivative, control cadence, thermal plant, output scale or physical permission.",
+    "Caller-provided metadata cannot authenticate origin or guarantee concurrent atomicity; the serialized integration fixture reads the actual provider. Fixed config/epoch, no persistent generation ownership.",
+    "All gate dispositions deny; integrated numeric state remains zero. Counterfactual accepted arithmetic exists only in isolated numeric tests. No product controller or positive permit.",
+    "No target link for added modules, measured resource evidence, physical verification or product task closure."
+  ],
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0
+}
