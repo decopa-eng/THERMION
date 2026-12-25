@@ -58,16 +58,116 @@ def nonnegative(value):
 def object_metrics(obj):
     return {key:nonnegative(obj[key]) for key in ("text","data","bss")}
 
+# Exact linked ELF section evidence from Rev115 combined run 51840762448,
+# job 160270744561, commit 921934173b7e733337a4c2248738dfd62cc900f3.
+# These are mock-only section ceilings, not packed flash or runtime RAM.
+SECTION_REFERENCE_COMMIT="921934173b7e733337a4c2248738dfd62cc900f3"
+FLASH_SECTIONS=(".flash.text",".flash.rodata",".flash.appdesc",".flash.init_array",".flash.tdata")
+FLASH_LIMITS={
+    "0":(64894,24052,256,184,16),
+    "5":(69724,25836,256,184,16),
+    "6":(73164,25916,256,184,16),
+    "7":(77734,26092,256,184,16),
+    "8":(82132,26156,256,184,16),
+    "9":(84946,26204,256,184,16),
+    "10":(86814,26292,256,184,16),
+    "11":(89214,26476,256,184,16),
+    "12":(90682,26564,256,184,16),
+}
+
+def allocated_sections(resources):
+    rows=resources["sections"]
+    seen=set()
+    for r in rows:
+        name=r["name"]
+        require(type(name) is str and bool(name) and name not in seen,"invalid or duplicate section name")
+        seen.add(name)
+        require(type(r["allocated"]) is bool and type(r["nobits"]) is bool,"invalid section flags")
+        nonnegative(r["bytes"])
+    sections=[r for r in rows if r["allocated"]]
+    require(sum(r["bytes"] for r in sections if not r["nobits"])==
+            nonnegative(resources["allocated_file_backed_section_bytes"]),"file-backed total mismatch")
+    require(sum(r["bytes"] for r in sections if r["nobits"])==
+            nonnegative(resources["allocated_nobits_section_bytes"]),"NOBITS total mismatch")
+    require(sum(r["bytes"] for r in sections)==
+            nonnegative(resources["allocated_section_bytes"]),"allocated total mismatch")
+    return sections
+
+def compare_flash_sections(profiles):
+    require(set(FLASH_LIMITS)==set(PROFILES),"flash ceiling profile inventory")
+    seen=set()
+    regressions=[]
+    for p in profiles:
+        key=str(p["profile"])
+        require(key in FLASH_LIMITS and key not in seen,"flash profile inventory")
+        seen.add(key)
+        sections={r["name"]:r["bytes"] for r in allocated_sections(p["resources"])
+                  if not r["nobits"] and r["name"].startswith(".flash.")}
+        require(set(sections)==set(FLASH_SECTIONS),"flash section inventory drift: "+key)
+        limits=FLASH_LIMITS[key]
+        require(len(limits)==len(FLASH_SECTIONS),"flash ceiling length")
+        for name,ceiling in zip(FLASH_SECTIONS,limits):
+            value=sections[name]
+            if value>nonnegative(ceiling):
+                regressions.append({"profile":key,"section":name,"ceiling":ceiling,
+                                    "observed":value,"delta":value-ceiling})
+    require(seen==set(PROFILES),"incomplete flash profile inventory")
+    return {"reference_commit":SECTION_REFERENCE_COMMIT,"checked_limits":len(seen)*len(FLASH_SECTIONS),
+            "regressions":regressions,"actual_flash_image_measured":False,"runtime_measured":False,
+            "product_budget":False}
+
+def flash_selftest():
+    def fixture(key):
+        rows=[{"name":name,"bytes":n,"allocated":True,"nobits":False}
+              for name,n in zip(FLASH_SECTIONS,FLASH_LIMITS[key])]
+        rows.extend([{"name":".dram0.data","bytes":32,"allocated":True,"nobits":False},
+                     {"name":".dram0.bss","bytes":64,"allocated":True,"nobits":True},
+                     {"name":".debug_info","bytes":10,"allocated":False,"nobits":False}])
+        return {"profile":int(key),"resources":{"sections":rows,
+                "allocated_file_backed_section_bytes":sum(FLASH_LIMITS[key])+32,
+                "allocated_nobits_section_bytes":64,
+                "allocated_section_bytes":sum(FLASH_LIMITS[key])+96}}
+    base=[fixture(key) for key in PROFILES]
+    ok=compare_flash_sections(base)
+    require(ok["checked_limits"]==45 and not ok["regressions"],"flash ceiling identity")
+    for i in range(len(PROFILES)):
+        for j in range(len(FLASH_SECTIONS)):
+            changed=copy.deepcopy(base)
+            rows=changed[i]["resources"]["sections"]
+            rows[j]["bytes"]+=1
+            rows[len(FLASH_SECTIONS)]["bytes"]-=1
+            # Total bytes unchanged: only the new independent ceiling detects this.
+            report=compare_flash_sections(changed)
+            require(len(report["regressions"])==1 and
+                    report["regressions"][0]["section"]==FLASH_SECTIONS[j] and
+                    report["regressions"][0]["profile"]==PROFILES[i],"hidden flash growth")
+    lower=copy.deepcopy(base)
+    lower[0]["resources"]["sections"][0]["bytes"]-=1
+    for k in ("allocated_file_backed_section_bytes","allocated_section_bytes"):
+        lower[0]["resources"][k]-=1
+    require(not compare_flash_sections(lower)["regressions"],"flash saving rejected")
+    bad=[]
+    for k in ("allocated_file_backed_section_bytes","allocated_nobits_section_bytes","allocated_section_bytes"):
+        x=copy.deepcopy(base);x[0]["resources"][k]+=1;bad.append(x)
+    for k in ("allocated","nobits","bytes"):
+        x=copy.deepcopy(base);x[0]["resources"]["sections"][0][k]=1 if k!="bytes" else True;bad.append(x)
+    x=copy.deepcopy(base);x[0]["resources"]["sections"][-1]["name"]=FLASH_SECTIONS[0];bad.append(x)
+    x=copy.deepcopy(base);x[0]["resources"]["sections"][0]["name"]=".flash.unknown";bad.append(x)
+    x=copy.deepcopy(base);x[0]["resources"]["sections"][0]["name"]=".other";bad.append(x)
+    bad.extend([base[:-1],base+[base[0]]])
+    for x in bad:
+        try:compare_flash_sections(x)
+        except ValueError:continue
+        raise ValueError("invalid flash evidence accepted")
+    print("THERMION_COMBINED_FLASH_SELFTEST "+json.dumps(
+        {"negative_cases":45+len(bad),"checked_limits":45}),flush=True)
+
 def snapshot(profiles):
     result={}
     for p in profiles:
         key=str(p["profile"])
         require(key not in result,"duplicate measured profile")
-        sections=[r for r in p["resources"]["sections"] if r["allocated"]]
-        require(len(sections)==len({r["name"] for r in sections}),"duplicate allocated section")
-        for r in sections:
-            nonnegative(r["bytes"])
-            require(type(r["nobits"]) is bool,"invalid section kind")
+        sections=allocated_sections(p["resources"])
         frames=p["all_first_party_frames"]
         require(len(frames)==p["first_party_units"] and
                 all(type(v["dynamic_unbounded_rows"]) is int and
@@ -173,9 +273,13 @@ def verify(profiles):
     accepted=compare_accepted(reference,observed)
     print("THERMION_COMBINED_ACCEPTED_RESOURCE "+json.dumps(accepted,sort_keys=True),flush=True)
     require(not accepted["regressions"],"previously accepted resource saving lost")
+    flash=compare_flash_sections(profiles)
+    print("THERMION_COMBINED_FLASH_BUDGET "+json.dumps(flash,sort_keys=True),flush=True)
+    require(not flash["regressions"],"previously verified flash section ceiling exceeded")
     return report
 
 def selftest():
+    flash_selftest()
     ref=load_reference()
     old=ref["profiles"]
     equal=compare(ref,copy.deepcopy(old))
