@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <optional>
 namespace thm {
-inline constexpr std::uint32_t sensor_contract_revision = 2;
+inline constexpr std::uint32_t sensor_contract_revision = 3;
 // All identifiers, limits and values below are synthetic fixture data,
 // not board channels, calibrated temperatures or qualified timing.
 enum class SensorRole : std::uint8_t { chamber, element };
@@ -48,9 +48,17 @@ struct ChannelView {
 enum class SnapshotStatus : std::uint8_t {
     configuration_invalid, clock_invalid, incomplete_or_invalid, incoherent, coherent_mock
 };
+// Identity of this evaluation, not a lease or evidence of current validity
+// after the snapshot has been copied. Invalid configuration has no epoch;
+// invalid time has no evaluated_at.
+struct SnapshotContext {
+    std::optional<SensorEpoch> epoch{};
+    std::optional<Tick> evaluated_at{};
+};
 struct MockSnapshot {
     std::array<ChannelView,2> channels{};
     SnapshotStatus status{SnapshotStatus::incomplete_or_invalid};
+    SnapshotContext context{};
     // A coherent mock never represents permission or a qualified measurement.
 };
 enum class RestartStatus : std::uint8_t {
@@ -72,5 +80,6 @@ struct FilteredMockChannel {
 struct MockControlSnapshot {
     SnapshotStatus status{SnapshotStatus::incomplete_or_invalid};
     std::array<std::optional<FilteredMockChannel>,2> channels{};
+    SnapshotContext context{};
 };
 }

@@ -418,10 +418,10 @@
     }
   },
   "wf06": {
-    "status": "SENSOR_CONTRACT_REV02_CI_PENDING",
+    "status": "SENSOR_CONTRACT_REV03_CI_PENDING",
     "scope": "HOST_ONLY_ISOLATED_SENSOR_LIBRARY",
     "module": "thm_sensor",
-    "contract_revision": 2,
+    "contract_revision": 3,
     "paths": [
       "firmware/host/components/thm_contracts/include/thm/sensor_contracts.hpp",
       "firmware/host/components/thm_sensor/include/thm/mock_sensor.hpp",
@@ -433,7 +433,8 @@
     "receipt": "WF06-HOST-SENSOR-RECEIPT.json",
     "tested_commit": "bc1a922a7dc59e552797c6c15d1a6c717be16245",
     "run_id": 51737946154,
-    "sensor_checks_per_profile": 122,
-    "next": "Verify explicit epoch rotation and separate raw/control synthetic filter tests; system epoch persistence, metrology, safety and target sensor link remain open."
+    "sensor_checks_per_profile": 164,
+    "next": "Verify raw/control snapshot context and retired snapshot tests; then proceed to bounded safety supervisor mock without physical permission.",
+    "rev02_receipt": "WF06-SENSOR-REV02-RECEIPT.json"
   }
 }

@@ -96,12 +96,14 @@ MockSnapshot MockSensor::snapshot(std::optional<Tick> now) noexcept {
         for (auto& c : out.channels) c.status = SampleStatus::configuration_invalid;
         return out;
     }
+    out.context.epoch = config_.epoch;
     if (!accept_time(now)) {
         out.status = SnapshotStatus::clock_invalid;
         for (std::size_t i=0; i<slots_.size(); ++i)
             out.channels[i] = {SampleStatus::clock_invalid, slots_[i].last};
         return out;
     }
+    out.context.evaluated_at = now;
     out.channels = {view(0,*now), view(1,*now)};
     if (out.channels[0].status != SampleStatus::valid ||
         out.channels[1].status != SampleStatus::valid) return out;
@@ -117,6 +119,7 @@ MockControlSnapshot MockSensor::control_snapshot(std::optional<Tick> now) noexce
     auto const raw = snapshot(now);
     MockControlSnapshot out{};
     out.status = raw.status;
+    out.context = raw.context;
     if (raw.status != SnapshotStatus::coherent_mock) return out;
     for (std::size_t i=0; i<slots_.size(); ++i) {
         auto const& newest = *raw.channels[i].raw;

@@ -206,6 +206,35 @@ int main() {
     auto invalid_config=config; invalid_config.element_id=invalid_config.chamber_id;
     MockSensor invalid_restart(invalid_config);
     check(invalid_restart.restart(next,0)==RestartStatus::configuration_invalid,"invalid configuration not restarted");
+    // Snapshot context distinguishes an evaluation from an observation.
+    MockSensor context_sensor(config);
+    auto empty=context_sensor.snapshot(0);
+    check(empty.context.epoch==config.epoch && empty.context.evaluated_at==0 &&
+        empty.status==SnapshotStatus::incomplete_or_invalid,"empty evaluation identity at zero");
+    check(pair(context_sensor),"snapshot context setup");
+    auto captured=context_sensor.snapshot(11);
+    auto derived=context_sensor.control_snapshot(12);
+    check(captured.context.epoch==config.epoch && captured.context.evaluated_at==11,"raw evaluation context");
+    check(derived.context.epoch==config.epoch && derived.context.evaluated_at==12 &&
+        derived.channels[0] && derived.channels[0]->observed_at==10,"derived time not observation time");
+    auto aged=context_sensor.control_snapshot(21);
+    check(aged.context.evaluated_at==21 && aged.context.epoch==config.epoch &&
+        aged.status==SnapshotStatus::incomplete_or_invalid && !aged.channels[0] && !aged.channels[1],"invalid aged snapshot identity");
+    check(captured.context.evaluated_at==11 && captured.status==coherent,"copied snapshot not automatically refreshed");
+    auto bad_time=context_sensor.snapshot(20);
+    check(bad_time.context.epoch==config.epoch && !bad_time.context.evaluated_at &&
+        bad_time.status==SnapshotStatus::clock_invalid,"regressed time no evaluation identity");
+    auto bad_control=context_sensor.control_snapshot(30);
+    check(!bad_control.context.evaluated_at && !bad_control.channels[0],"latched fault no derived evaluation");
+    check(context_sensor.restart(next,0)==RestartStatus::restarted,"context epoch rotation");
+    auto new_context=context_sensor.snapshot(0);
+    check(new_context.context.epoch==next && new_context.context.evaluated_at==0 &&
+        captured.context.epoch!=new_context.context.epoch,"new context differs from retired snapshot");
+    auto invalid_context=invalid_restart.snapshot(0);
+    check(!invalid_context.context.epoch && !invalid_context.context.evaluated_at,"invalid configuration has no context");
+    auto invalid_derived=invalid_restart.control_snapshot(0);
+    check(!invalid_derived.context.epoch && !invalid_derived.context.evaluated_at &&
+        !invalid_derived.channels[0],"invalid control has no context");
     std::printf("THERMION_SENSOR_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

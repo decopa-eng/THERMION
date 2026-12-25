@@ -1,0 +1,50 @@
+{
+  "status": "VERIFIED_SENSOR_REV02_HOST_ONLY",
+  "tested_commit": "fe537390002aa69f1d473551674b3c0b4ed19ad2",
+  "run_id": 51738724630,
+  "host_jobs": [
+    {
+      "job_id": 159944381320,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 164,
+      "ctest_cases": 3,
+      "translation_units": 6,
+      "sanitized": true,
+      "effective_cpp_standard": "gnu++23",
+      "warning_markers": 0
+    },
+    {
+      "job_id": 159944381585,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 164,
+      "ctest_cases": 3,
+      "translation_units": 6,
+      "sanitized": false,
+      "effective_cpp_standard": "gnu++23",
+      "warning_markers": 0
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51738724637,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51738724706,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51738724695,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Explicit in-instance epoch rotation and separate synthetic control snapshot. No durable epoch owner, qualified filter, actual sensor or product acceptance.",
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
