@@ -75854,7 +75854,7 @@
     "python_tests_verified": 59
   },
   "wf11": {
-    "status": "REV04_JSON_VERIFIED_REV05_REQUEST_OWNER_CI_PENDING",
+    "status": "REV05_REQUEST_VERIFIED_REV06_CROSS_LANGUAGE_CI_PENDING",
     "scope": "SEPARATE_HOST_ONLY_NO_PROVIDER_OR_AUTHORITY",
     "contract_revision": 2,
     "paths": [
@@ -75870,7 +75870,10 @@
       "firmware/printer_mock/moonraker_envelope.py",
       "firmware/printer_mock/tests/test_moonraker_envelope.py",
       "firmware/printer_mock/moonraker_requests.py",
-      "firmware/printer_mock/tests/test_moonraker_requests.py"
+      "firmware/printer_mock/tests/test_moonraker_requests.py",
+      "firmware/printer_mock/tests/chain_probe.cpp",
+      "firmware/printer_mock/tests/chain_bridge.py",
+      "firmware/printer_mock/tests/test_cross_language.py"
     ],
     "task_ids": [
       "THM-WP-INT-01",
@@ -75882,20 +75885,21 @@
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify serialized offline request owner; no acquisition clock or live transport claim.",
-    "receipt": "WF11-JSON-ENVELOPE-REV04-RECEIPT.json",
-    "tested_commit": "611030cca182d60ac772fdee005e1d408b0612db",
-    "run_id": 51848899256,
+    "next": "Verify offline cross-language integration; no actual acquisition clock or provider trust.",
+    "receipt": "WF11-REQUEST-OWNER-REV05-RECEIPT.json",
+    "tested_commit": "3af52285592fcfee1b510afacbd5a116e2d7147a",
+    "run_id": 51849656849,
     "verified_checks_per_profile": 2655,
     "moonraker_mapping_revision": 1,
     "moonraker_mapping_checks_verified": 553,
     "moonraker_envelope_revision": 2,
-    "python_tests_declared": 27,
+    "python_tests_declared": 35,
     "rejected_commit": "2bcac4a53ba83d4b7c321890be9d88d4ac6b8d06",
     "rejection_receipt": "WF11-JSON-ENVELOPE-REV03-REJECTION-RECEIPT.json",
     "rejected_run_id": 51848527740,
     "json_max_depth": 32,
-    "python_tests_verified": 16,
-    "request_owner_revision": 1
+    "python_tests_verified": 27,
+    "request_owner_revision": 2,
+    "cross_language_revision": 1
   }
 }

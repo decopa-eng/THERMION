@@ -24,6 +24,7 @@ class Delivery:
     response: Response | None = None
     request: Pending | None = None
     received_at: int | None = None
+    session: int | None = None
 
 
 class RequestOwner:
@@ -119,4 +120,4 @@ class RequestOwner:
             return Delivery("remote_order_invalid")
         self._remote_time = response.remote_eventtime
         self._pending = None
-        return Delivery("correlated_observation", response, pending, now)
+        return Delivery("correlated_observation", response, pending, now, self._session)

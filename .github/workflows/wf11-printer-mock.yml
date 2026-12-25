@@ -33,4 +33,6 @@ jobs:
       - name: Offline JSON-RPC response parser tests
         if: matrix.sanitizer == 'OFF'
         working-directory: firmware/printer_mock
+        env:
+          THM_PRINTER_CHAIN: ${{ runner.temp }}/printer/thm_printer_chain_probe
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v

@@ -27,3 +27,6 @@ target_link_libraries(thm_printer_klipper_mock PUBLIC thm_printer_common_mock)
 add_executable(thm_moonraker_tests tests/moonraker_tests.cpp)
 target_link_libraries(thm_moonraker_tests PRIVATE thm_printer_klipper_mock)
 add_test(NAME offline_moonraker_mapping COMMAND thm_moonraker_tests)
+# Test-only cross-language probe; no product or transport interface.
+add_executable(thm_printer_chain_probe tests/chain_probe.cpp)
+target_link_libraries(thm_printer_chain_probe PRIVATE thm_printer_klipper_mock)
