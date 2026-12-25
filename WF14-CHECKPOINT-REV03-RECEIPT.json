@@ -1,0 +1,24 @@
+{
+  "status": "VERIFIED_OFFLINE_CHECKPOINT_CODEC_ONLY",
+  "tested_commit": "9fe050e81084c7c4033410f5bc408e70ccedbdf1",
+  "run_id": 51843334167,
+  "jobs": {
+    "normal": 160278943134,
+    "sanitizer": 160278943547
+  },
+  "image_checks_per_profile": 5153,
+  "lifecycle_checks_per_profile": 22050,
+  "checkpoint_checks_per_profile": 132619,
+  "checks_per_profile": 159822,
+  "ctest_per_profile": 3,
+  "warning_markers_per_profile": 0,
+  "other_workflows": [
+    51843334149,
+    51843334137,
+    51843334378,
+    51843334155
+  ],
+  "physical_operation_authorized": false,
+  "durable_storage_verified": false,
+  "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE"
+}

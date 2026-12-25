@@ -75772,7 +75772,7 @@
     }
   },
   "wf14": {
-    "status": "REV02_VERIFIED_REV03_CHECKPOINT_CODEC_CI_PENDING",
+    "status": "REV03_VERIFIED_REV04_RECONCILIATION_CI_PENDING",
     "scope": "SEPARATE_HOST_ONLY_NO_OPERATION_OR_PROVIDER_SELECTION",
     "contract_revision": 1,
     "paths": [
@@ -75787,7 +75787,10 @@
       "firmware/update_mock/tests/lifecycle_tests.cpp",
       "firmware/update_mock/include/update_checkpoint.hpp",
       "firmware/update_mock/update_checkpoint.cpp",
-      "firmware/update_mock/tests/checkpoint_tests.cpp"
+      "firmware/update_mock/tests/checkpoint_tests.cpp",
+      "firmware/update_mock/include/update_reconciliation.hpp",
+      "firmware/update_mock/update_reconciliation.cpp",
+      "firmware/update_mock/tests/reconciliation_tests.cpp"
     ],
     "task_ids": [
       "THM-WP-OTA-02",
@@ -75802,13 +75805,14 @@
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
     "declared_checks_per_profile": 5153,
-    "next": "Verify checkpoint codec CI; valid historical record requires fresh reconciliation; no real storage or operation.",
-    "receipt": "WF14-LIFECYCLE-REV02-RECEIPT.json",
-    "tested_commit": "8dc9efe46cf51806bd509b947f1b0f2fa832cfbd",
-    "run_id": 51842649920,
-    "verified_checks_per_profile": 27203,
+    "next": "Verify two-copy restart reconciliation CI; no physical or durable-storage admission.",
+    "receipt": "WF14-CHECKPOINT-REV03-RECEIPT.json",
+    "tested_commit": "9fe050e81084c7c4033410f5bc408e70ccedbdf1",
+    "run_id": 51843334167,
+    "verified_checks_per_profile": 159822,
     "lifecycle_revision": 1,
     "checkpoint_revision": 1,
-    "checkpoint_bytes": 166
+    "checkpoint_bytes": 166,
+    "reconciliation_revision": 1
   }
 }

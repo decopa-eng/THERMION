@@ -31,3 +31,8 @@ target_sources(thm_update_mock PRIVATE update_checkpoint.cpp)
 add_executable(thm_update_checkpoint_tests tests/checkpoint_tests.cpp)
 target_link_libraries(thm_update_checkpoint_tests PRIVATE thm_update_mock)
 add_test(NAME offline_update_checkpoint COMMAND thm_update_checkpoint_tests)
+# Conservative restart observation, not journal selection or boot authority.
+target_sources(thm_update_mock PRIVATE update_reconciliation.cpp)
+add_executable(thm_update_reconciliation_tests tests/reconciliation_tests.cpp)
+target_link_libraries(thm_update_reconciliation_tests PRIVATE thm_update_mock)
+add_test(NAME offline_update_reconciliation COMMAND thm_update_reconciliation_tests)
