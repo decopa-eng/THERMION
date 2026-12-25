@@ -3,6 +3,7 @@
 #include "thm/mock_safety.hpp"
 #include "thm/mock_output_gate.hpp"
 #include "thm/mock_modes.hpp"
+#include "thm/mock_regulation.hpp"
 #include <cstdio>
 #include <type_traits>
 using namespace thm;
@@ -35,9 +36,11 @@ class ModeChain final {
     bool local_available_{true};
     bool gate_clock_fault_{};
     bool gate_terminal_{};
+    bool gate_identity_fault_{};
     MockEvidence cooling_{good};
     mutable MockSafetyDecision last_{};
     MockOutputGate gate_{{this,gate_time},{this,read}};
+    MockRegulationBoundary regulation_{{{2,1,100,5},sensor_config,7}};
     static Tick gate_time(void const* p) noexcept {
         auto const& self=*static_cast<ModeChain const*>(p);
         return self.gate_clock_fault_?0:*self.clock_.port().now();
@@ -60,7 +63,9 @@ class ModeChain final {
         if(!self.available_) return std::nullopt;
         auto const in=self.input();
         self.last_=self.safety_.evaluate(in);
-        return MockGateContext{self.identity(),in.now,self.last_,self.cooling_};
+        auto id=self.identity();
+        if(self.gate_identity_fault_) id.revision=1;
+        return MockGateContext{id,in.now,self.last_,self.cooling_};
     }
     void refresh() noexcept {
         // Local protection does not depend on gate availability/disposition.
@@ -100,6 +105,14 @@ public:
     void stop() noexcept {modes_.stop();(void)inspect();}
     void available(bool value) noexcept {available_=value;(void)inspect();}
     void local_available(bool value) noexcept {local_available_=value;(void)inspect();}
+    void fail_gate_identity() noexcept {gate_identity_fault_=true;(void)inspect();}
+    [[nodiscard]] NumericBoundaryResult regulate(std::int32_t ref=10) noexcept {
+        auto const denied=inspect();
+        auto const now=clock_.port().now();
+        return regulation_.evaluate({now,7,modes_.view(),
+            local_available_?sensor_.control_snapshot(now):MockControlSnapshot{},ref,
+            last_.current==0&&last_.latched==0,denied});
+    }
     void fail_gate_clock() noexcept {gate_clock_fault_=true;(void)inspect();}
     void cooling(MockEvidence value) noexcept {cooling_=value;(void)inspect();}
     [[nodiscard]] bool advance(Tick delta) noexcept {
@@ -204,6 +217,31 @@ int main() {
     check(missing.acknowledge(missing.decision().incident)==MockAcknowledge::cleared_without_rearm,"local recovery acknowledgement");
     check(missing.submit(prior)==M::stale_generation,"old local intent retired");
     check(missing.view().stop_asserted()&&missing.view().ready,"local recovery still stopped");
+    ModeChain identity_fault;prepare(identity_fault);
+    check(identity_fault.submit(identity_fault.intent())==M::admitted_mock,"identity failure setup");
+    identity_fault.fail_gate_identity();
+    expect(identity_fault.inspect(),R::context_regressed,"terminal identity regression");
+    check(identity_fault.view().stop_asserted()&&!identity_fault.view().ready,"identity failure retires intent");
+    check(identity_fault.submit(identity_fault.intent())==M::unavailable,"identity failure prevents new intent");
+    using B=NumericBoundaryStatus;
+    ModeChain numeric;prepare(numeric);
+    auto check_numeric=[&](B status,char const* label) {
+        auto const value=numeric.regulate();
+        check(value.status==status&&value.numeric.bounded_coordinate==0&&value.numeric.integral==0,label);
+    };
+    check(numeric.submit(numeric.intent(MockIntent::local_auto))==M::admitted_mock,"numeric AUTO intent");
+    check_numeric(B::inhibited,"fresh filtered pair gate denied");
+    check_numeric(B::replay_or_order,"same actual pair rejected");
+    check(numeric.advance(1)&&numeric.pair(2,1),"new actual filtered pair");
+    check_numeric(B::inhibited,"new filtered pair still denied");
+    numeric.stop();
+    check(numeric.advance(1)&&numeric.pair(3,2),"new pair while stopped");
+    check_numeric(B::mode_ineligible,"STOP prevents numeric admission");
+    check(numeric.submit(numeric.intent(MockIntent::local_auto))==M::admitted_mock,"new diagnostic AUTO");
+    check_numeric(B::replay_or_order,"mode switch cannot renew old pair");
+    check(numeric.advance(1)&&numeric.fault(4,3)==SampleStatus::open_circuit,"raw fault after filtered pair");
+    check_numeric(B::invalid_context,"fault excludes filtered control");
+    check(numeric.view().stop_asserted()&&has(numeric.decision().latched,MockFault::sensor_open),"raw safety independent of numeric");
     std::printf("THERMION_MODE_CHAIN_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

@@ -15,6 +15,7 @@ MockRegulation::MockRegulation(NumericMockConfig c) noexcept
 void MockRegulation::reset_state() noexcept {
     integral_=0;
     last_step_.reset();
+    reference_.reset();
 }
 NumericMockResult MockRegulation::evaluate(NumericMockInput const& in) noexcept {
     using S=NumericStatus;
@@ -34,7 +35,12 @@ NumericMockResult MockRegulation::evaluate(NumericMockInput const& in) noexcept 
     if(!in.eligible||in.previous_request_denied) {
         reset_state();return {S::inhibited,0,0};
     }
-    if(!last_step_) {last_step_=in.now;return {S::baseline,0,0};}
+    if(reference_ && *reference_!=in.reference) reset_state();
+    if(!last_step_) {
+        reference_=in.reference;
+        last_step_=in.now;
+        return {S::baseline,0,0};
+    }
     auto const dt=*in.now-*last_step_;
     if(dt==0||dt>config_.max_interval) {
         reset_state();return {S::invalid_input,0,0};
@@ -45,12 +51,81 @@ NumericMockResult MockRegulation::evaluate(NumericMockInput const& in) noexcept 
     auto const proportional=error*config_.kp;
     auto const upper=static_cast<std::int64_t>(config_.ceiling);
     auto const candidate=std::clamp(integral_+error*config_.ki*static_cast<std::int64_t>(dt),std::int64_t{0},upper);
-    // Conditional integration: never increase into upper saturation or
-    // decrease into lower saturation. Opposite-direction recovery is allowed.
+    // Suppress increases into upper saturation; negative error may drain
+    // the nonnegative integral even when the lower bound is active.
     auto const trial=proportional+candidate;
-    if(!((trial>upper&&candidate>integral_)||(trial<0&&candidate<integral_)))
+    if(!(trial>upper&&candidate>integral_))
         integral_=candidate;
     auto const bounded=std::clamp(proportional+integral_,std::int64_t{0},upper);
     return {S::calculated_mock,static_cast<std::int32_t>(bounded),integral_};
+}
+MockRegulationBoundary::MockRegulationBoundary(NumericSnapshotConfig c) noexcept
+    :config_(c),numeric_(c.numeric),configured_(c.config_generation!=0 &&
+        c.sensor.chamber_id!=0 && c.sensor.element_id!=0 &&
+        c.sensor.chamber_id!=c.sensor.element_id && c.sensor.epoch.mapping!=0 &&
+        c.sensor.epoch.calibration!=0 && c.sensor.epoch.timebase!=0) {}
+NumericBoundaryResult MockRegulationBoundary::evaluate(NumericSnapshotInput const& in) noexcept {
+    using B=NumericBoundaryStatus;
+    // Every outcome resets the arithmetic witness via a denied prior result.
+    // No caller-controlled boolean can turn this boundary into an applied output.
+    auto finish=[&](B status) noexcept {
+        auto const result=numeric_.evaluate({in.now,in.mode.generation,false,
+            !in.gate.applied(),in.reference,0});
+        if(result.status==NumericStatus::invalid_config) status=B::invalid_config;
+        return NumericBoundaryResult{status,result};
+    };
+    if(!configured_) return finish(B::invalid_config);
+    if(!in.now || (last_now_ && *in.now<*last_now_)) clock_fault_=true;
+    if(clock_fault_) return finish(B::terminal_clock);
+    last_now_=in.now;
+    if(in.config_generation!=config_.config_generation || in.mode.generation==0 ||
+       (generation_ && in.mode.generation<*generation_) ||
+       !coordinate_valid(in.reference)) return finish(B::invalid_context);
+    generation_=in.mode.generation;
+    auto const& snapshot=in.control;
+    if(snapshot.status!=SnapshotStatus::coherent_mock ||
+       snapshot.context.epoch!=config_.sensor.epoch ||
+       snapshot.context.evaluated_at!=in.now)
+        return finish(B::invalid_context);
+    for(std::size_t i=0;i<snapshot.channels.size();++i) {
+        if(!snapshot.channels[i]) return finish(B::invalid_sample);
+        auto const& s=*snapshot.channels[i];
+        auto const role=i==0?SensorRole::chamber:SensorRole::element;
+        auto const id=i==0?config_.sensor.chamber_id:config_.sensor.element_id;
+        if(s.role!=role || s.channel_id!=id || s.epoch!=config_.sensor.epoch ||
+           s.sequence==0 || s.cohort==0 || !coordinate_valid(s.synthetic_mean) ||
+           s.observed_at>*in.now || *in.now-s.observed_at>config_.sensor.maximum_age)
+            return finish(B::invalid_sample);
+        if(s.predecessor_sequence.has_value()!=s.predecessor_time.has_value())
+            return finish(B::invalid_sample);
+        if(s.predecessor_sequence && (*s.predecessor_sequence==0 ||
+           *s.predecessor_sequence>=s.sequence || s.sequence-*s.predecessor_sequence!=1 ||
+           *s.predecessor_time>=s.observed_at ||
+           *in.now-*s.predecessor_time>config_.sensor.maximum_age))
+            return finish(B::invalid_sample);
+        auto const& prior=consumed_[i];
+        if(prior && (s.sequence<=prior->sequence || s.cohort<=prior->cohort ||
+           s.observed_at<=prior->observed_at)) return finish(B::replay_or_order);
+    }
+    auto const& a=*snapshot.channels[0];
+    auto const& b=*snapshot.channels[1];
+    auto const skew=a.observed_at>=b.observed_at?a.observed_at-b.observed_at:b.observed_at-a.observed_at;
+    if(a.cohort!=b.cohort || skew>config_.sensor.maximum_skew)
+        return finish(B::invalid_sample);
+    // Commit both watermarks only for a structurally valid pair, including
+    // denied/ineligible observations. STOP cannot make an old pair new.
+    for(std::size_t i=0;i<snapshot.channels.size();++i) {
+        auto const& s=*snapshot.channels[i];
+        consumed_[i]=Watermark{s.sequence,s.cohort,s.observed_at};
+    }
+    if(in.mode.intent!=MockIntent::local_auto || !in.mode.ready || in.mode.terminal ||
+       !in.mode.expires_at || *in.now>=*in.mode.expires_at || !in.safety_clear)
+        return finish(B::mode_ineligible);
+    // The current gate type always denies. No synthetic positive grant is wired.
+    // Pass the actual filtered coordinate to the numeric module, which resets
+    // on denial. This branch never emits a nonzero diagnostic coordinate.
+    auto const result=numeric_.evaluate({in.now,in.mode.generation,true,
+        !in.gate.applied(),in.reference,a.synthetic_mean});
+    return {result.status==NumericStatus::invalid_config?B::invalid_config:B::inhibited,result};
 }
 }

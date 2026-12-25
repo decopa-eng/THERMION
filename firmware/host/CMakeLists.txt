@@ -74,7 +74,7 @@ add_test(NAME host_mode_intent_contracts COMMAND thm_mode_tests)
 
 # WF-08 actual mock mode owner composed with the existing host safety chain.
 add_executable(thm_mode_chain_tests tests/mode_chain_tests.cpp)
-target_link_libraries(thm_mode_chain_tests PRIVATE thm_modes thm_sensor thm_safety thm_output_gate thm_platform)
+target_link_libraries(thm_mode_chain_tests PRIVATE thm_modes thm_sensor thm_safety thm_output_gate thm_platform thm_regulation)
 add_test(NAME host_mode_safety_gate_chain COMMAND thm_mode_chain_tests)
 
 # WF-08 bounded dimensionless arithmetic witness; not a thermal controller.

@@ -11,3 +11,5 @@ Verified integration: [receipt](../WF08-MODE-CHAIN-RECEIPT.json), 37/37 mode-cha
 Rev02 integration: terminal gate result is reconciled into mode readiness and local provider loss is explicitly modeled. Local safety continues after terminal gate failure; acknowledgement cannot restore terminal gate availability. CI pending.
 
 Rev02 verified: [receipt](../WF08-REGULATION-REV01-RECEIPT.json), 64/64 integrated assertions per profile. Terminal clock failure and local provider loss revoke intent; identity regression uses the same reconciliation branch, not separately exercised in this mode-chain test. No physical acceptance.
+
+Rev03 mode-chain adds separate terminal identity regression and an actual filtered-snapshot numeric boundary. All outputs remain denied; no physical product algorithm. CI pending.

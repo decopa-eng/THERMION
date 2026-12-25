@@ -31,3 +31,5 @@ Actual mode owner composition verified: [receipt](../../WF08-MODE-CHAIN-RECEIPT.
 WF-08 numeric witness: [scope](../REGULATION-MOCK-SCOPE.md). No physical controller, permit, or target binding. Mode-chain Rev02 adds terminal gate/local provider loss cases.
 
 Regulation Rev01 and mode-chain Rev02 verified: [receipt](../../WF08-REGULATION-REV01-RECEIPT.json). 928 checks per host profile. No physical controller or output binding.
+
+Numeric Rev02 resets on reference change and drains lower saturation; actual filtered sensor/mode/gate host composition validates provenance and remains zero under denial. CI pending.

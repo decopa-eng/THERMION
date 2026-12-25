@@ -21,10 +21,10 @@ int main(){
     expect(r.evaluate(input(0)),S::baseline,0,0,"initial baseline");
     expect(r.evaluate(input(1)),S::calculated_mock,30,10,"synthetic arithmetic");
     expect(r.evaluate(input(2)),S::calculated_mock,40,20,"integral accumulation");
-    expect(r.evaluate(input(3,100)),S::calculated_mock,100,20,"upper saturation no windup");
-    expect(r.evaluate(input(4,100)),S::calculated_mock,100,20,"repeat saturation");
-    expect(r.evaluate(input(5,0,5)),S::calculated_mock,5,15,"unwind");
-    expect(r.evaluate(input(6,0,100)),S::calculated_mock,0,15,"lower saturation holds integral");
+    expect(r.evaluate(input(3,10,-90)),S::calculated_mock,100,20,"upper saturation no windup");
+    expect(r.evaluate(input(4,10,-90)),S::calculated_mock,100,20,"repeat saturation");
+    expect(r.evaluate(input(5,10,15)),S::calculated_mock,5,15,"unwind");
+    expect(r.evaluate(input(6,10,110)),S::calculated_mock,0,0,"lower saturation drains integral");
     auto x=input(7);x.previous_request_denied=true;
     expect(r.evaluate(x),S::inhibited,0,0,"denied request clears history");
     expect(r.evaluate(input(8)),S::baseline,0,0,"no hidden restart");
@@ -64,12 +64,95 @@ int main(){
     MockRegulation extreme({10000,10000,10000,1000});
     expect(extreme.evaluate(input(0,10000,-10000)),S::baseline,0,0,"domain extreme baseline");
     expect(extreme.evaluate(input(1000,10000,-10000)),S::calculated_mock,10000,0,"bounded extreme products");
-    expect(extreme.evaluate(input(2000,-10000,10000)),S::calculated_mock,0,0,"negative extreme");
+    expect(extreme.evaluate(input(2000,10000,10000)),S::calculated_mock,0,0,"zero extreme error");
     MockRegulation nearmax(cfg);
     auto const max=std::numeric_limits<Tick>::max();
     expect(nearmax.evaluate(input(max-1)),S::baseline,0,0,"max tick baseline");
     expect(nearmax.evaluate(input(max)),S::calculated_mock,30,10,"max tick interval");
     expect(nearmax.evaluate(input(0)),S::terminal_clock,0,0,"wrap rejected");
+    MockRegulation reference(cfg);
+    expect(reference.evaluate(input(0)),S::baseline,0,0,"reference baseline");
+    expect(reference.evaluate(input(1)),S::calculated_mock,30,10,"reference accumulation");
+    expect(reference.evaluate(input(2,20)),S::baseline,0,0,"reference change clears integral");
+    expect(reference.evaluate(input(3,20)),S::calculated_mock,60,20,"new reference isolated");
+    expect(reference.evaluate(input(4,0)),S::baseline,0,0,"reference decrease resets");
+    MockRegulation negative({10000,10000,10000,1000});
+    expect(negative.evaluate(input(0,-10000,10000)),S::baseline,0,0,"negative extreme baseline");
+    expect(negative.evaluate(input(1000,-10000,10000)),S::calculated_mock,0,0,"negative extreme");
+    using B=NumericBoundaryStatus;
+    constexpr MockSensorConfig sc{11,22,{1,2,3},10,2};
+    constexpr NumericSnapshotConfig bc{cfg,sc,7};
+    auto sample=[&](Tick t,std::uint64_t seq) {
+        NumericSnapshotInput in{};
+        in.now=t;in.config_generation=7;in.mode={MockIntent::local_auto,2,true,false,t+10};
+        in.reference=10;in.safety_clear=true;
+        in.control.status=SnapshotStatus::coherent_mock;
+        in.control.context={sc.epoch,t};
+        in.control.channels={FilteredMockChannel{SensorRole::chamber,11,sc.epoch,seq,seq,t,3,{},{}},
+            FilteredMockChannel{SensorRole::element,22,sc.epoch,seq,seq,t,4,{},{}}};
+        return in;
+    };
+    auto boundary_check=[&](MockRegulationBoundary& obj,NumericSnapshotInput const& in,B status,char const* label) {
+        auto const out=obj.evaluate(in);
+        check(out.status==status&&out.numeric.bounded_coordinate==0&&out.numeric.integral==0,label);
+    };
+    MockRegulationBoundary boundary(bc);
+    auto s=sample(1,1);
+    boundary_check(boundary,s,B::inhibited,"valid pair still denied");
+    boundary_check(boundary,s,B::replay_or_order,"duplicate rejected");
+    s=sample(2,2);s.mode.intent=MockIntent::stopped;
+    boundary_check(boundary,s,B::mode_ineligible,"STOP consumes pair");
+    s.mode.intent=MockIntent::local_auto;++s.mode.generation;
+    boundary_check(boundary,s,B::replay_or_order,"STOP cannot renew sample");
+    s=sample(3,3);s.mode.generation=3;
+    boundary_check(boundary,s,B::inhibited,"new pair denied");
+    s=sample(4,4);
+    boundary_check(boundary,s,B::invalid_context,"retired mode generation");
+    s.mode.generation=3;
+    boundary_check(boundary,s,B::inhibited,"retired generation did not consume");
+    for(unsigned k=0;k<17;++k) {
+        MockRegulationBoundary obj(bc);
+        auto v=sample(20,2);
+        B reason=B::invalid_sample;
+        switch(k){
+        case 0:v.config_generation=8;reason=B::invalid_context;break;
+        case 1:v.control.context.evaluated_at=19;reason=B::invalid_context;break;
+        case 2:v.control.context.epoch.reset();reason=B::invalid_context;break;
+        case 3:v.control.status=SnapshotStatus::incoherent;reason=B::invalid_context;break;
+        case 4:v.control.channels[0].reset();break;
+        case 5:v.control.channels[0]->channel_id=22;break;
+        case 6:v.control.channels[1]->role=SensorRole::chamber;break;
+        case 7:++v.control.channels[0]->epoch.calibration;break;
+        case 8:v.control.channels[0]->sequence=0;break;
+        case 9:v.control.channels[0]->observed_at=21;break;
+        case 10:v.control.channels[0]->observed_at=9;break;
+        case 11:++v.control.channels[1]->cohort;break;
+        case 12:v.control.channels[1]->observed_at=17;break;
+        case 13:v.control.channels[0]->predecessor_sequence=1;break;
+        case 14:v.control.channels[0]->predecessor_sequence=1;v.control.channels[0]->predecessor_time=9;break;
+        case 15:v.control.channels[0]->synthetic_mean=10001;break;
+        case 16:v.control.channels[0]->predecessor_sequence=2;v.control.channels[0]->predecessor_time=19;break;
+        }
+        boundary_check(obj,v,reason,"invalid provenance");
+        boundary_check(obj,sample(20,2),B::inhibited,"invalid pair does not consume");
+    }
+    for(unsigned k=0;k<5;++k) {
+        MockRegulationBoundary obj(bc);
+        auto v=sample(1,1);
+        if(k==0)v.mode.intent=MockIntent::user_fan;
+        if(k==1)v.mode.ready=false;
+        if(k==2)v.mode.terminal=true;
+        if(k==3)v.mode.expires_at=1;
+        if(k==4)v.safety_clear=false;
+        boundary_check(obj,v,B::mode_ineligible,"invalid mode/safety");
+    }
+    MockRegulationBoundary time_boundary(bc);
+    boundary_check(time_boundary,sample(2,1),B::inhibited,"clock baseline");
+    boundary_check(time_boundary,sample(1,2),B::terminal_clock,"clock rollback");
+    boundary_check(time_boundary,sample(3,3),B::terminal_clock,"clock remains terminal");
+    auto invalid_config=bc;invalid_config.sensor.element_id=11;
+    MockRegulationBoundary invalid_boundary(invalid_config);
+    boundary_check(invalid_boundary,sample(1,1),B::invalid_config,"boundary config");
     std::printf("THERMION_REGULATION_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
