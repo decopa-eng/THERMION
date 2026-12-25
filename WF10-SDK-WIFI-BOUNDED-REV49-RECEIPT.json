@@ -1,0 +1,36 @@
+{
+  "status": "VERIFIED_HOST_BOUNDED_CONFIG_REV49_TARGET_UNVERIFIED",
+  "tested_commit": "ac8f50d51c263f877f0c774998fd350f2cd2c5c9",
+  "host_run_id": 51788262439,
+  "host_jobs": {
+    "normal": 160103361555,
+    "sanitizer": 160103361992
+  },
+  "host_checks_per_profile": 23589,
+  "added_host_assertions": 0,
+  "ctest_per_profile": 77,
+  "warning_markers_per_profile": 0,
+  "matched_optimized_neutral_experiment": "passed",
+  "other_successful_runs": [
+    51788262595,
+    51788262482,
+    51788262552,
+    51788262513
+  ],
+  "previous_receipt": "WF10-SDK-WIFI-BOUNDED-REV48-RECEIPT.json",
+  "target_experiment": {
+    "run_id": 51788262516,
+    "job_id": 160103361806,
+    "status": "in_progress",
+    "conclusion": null,
+    "receipt_verified": false
+  },
+  "scope": "MATCHED_BASELINE_AND_BOUNDED_CONFIG_ADAPTER_OBJECTS_ONLY",
+  "limits": [
+    "Only exact profile directory normalization; shared source paths preserved. No relaxed configuration, import or ABI comparisons.",
+    "Candidate remains unadmitted. Object code and compiler frame estimates do not establish actual driver heap, CPU, IRAM, RF or latency.",
+    "No physical execution, credentials, connection, linked image or product acceptance."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
