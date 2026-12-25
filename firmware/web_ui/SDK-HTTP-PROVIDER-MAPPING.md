@@ -54,3 +54,7 @@ network sends. Future provider must prove header all-or-nothing disposition:
 partial/uncertain header => abort, never retry. Verify the exact wire bytes
 and actual SDK behavior before selecting any live backend. No product timeout
 or access policy selected here.
+
+## Rev79 bridge
+
+Host-only WebPreviewProvider maps a qualified raw provider to WebTransportPort. Positive partial header, uncertain outcome, invalid counts or failed live guard abort. Only proven zero-byte backpressure retries. The raw guard must enforce actual identity, authorization and deadline before and after each call; the bridge does not establish them. Release confirmation is distinct from deferred queue acceptance. Deferred cleanup is still backend-owned, and the caller must witness closure before reusing resources. No SDK backend admitted or called.
