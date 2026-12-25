@@ -401,3 +401,56 @@ For each experiment retain exact SDK/compiler/config/profile identifiers, source
 ### Review and progress
 
 Current bounded topic: 4/4 lossless deterministic compression variants revalidated, 6/6 local segment lengths reconciled with image accounting, 6/6 historical manifest file arithmetic checked and 6/6 segments screened for zero runs. Criterion 13 (firmware-size optimization opportunities investigated) closes for desk research only: exact reference budget, measured isolated resource comparison, alternatives with trade-offs and explicit matched-build obligations are documented. Actual independent product-build size and all runtime regressions remain unverified by this Agent 03 checkpoint. Criteria 1/9/10/13/16 closed; 5/26 = 19.23%. Next: reconcile static and conditional RAM accounting (E010/E013/E015) with explicit shared-region/peak-lifetime constraints, then CPU optimization evidence. No target operation, runner, proprietary upload, or main write.
+
+
+## A03-E017 — Shared SRAM reservation verification and conditional RAM budgeting
+
+2026-12-25 | Source-exposed analyst / same-agent review | Input research blob 0ed95c74b096227c6f81dcf438c6e0571e9e5d63 | Dedicated branch only.
+
+### Verified local evidence
+
+Reopened the original mounted package. Outer SHA-256 e0a51b80fba2af2ee82b10e599f02e2eb200c94690cda4a68a1c0d4e617b3c5f; both ZIP CRC checks passed. Independently hashed both application copies and parsed six segment headers in each; all agree with E007.
+
+Reviewed [Stage 91 static SRAM report](../static-sram-budget-cross-version.md), blob 13e06bd3de8056e3685eca357ff3a0d968a158b2, and [structured evidence](../static-sram-budget-cross-version-evidence.json), blob c9aa8376ccdc758786b640ffff2a147513ea7fa3. Using a bounds-checked virtual-address reader over original image bytes, independently read the four 8-byte little-endian reservation records at the documented table location. All four start/end pairs matched Stage 91. Mapped the two file-backed IRAM segments into their physical DRAM alias by subtracting 0x700000, sorted all three internal-RAM payload intervals, and checked nonoverlap and containment within the two shared SRAM reservation intervals. All three passed. The BSS endpoints are inherited from the pinned [Stage 61 startup analysis](../startup-request-initialization.md), blob c36aaee269bdb6f2037bc42ef38372de67f5d1a2, not newly decoded startup instructions in this checkpoint. Checked their arithmetic, adjacency and containment against the locally reread table.
+
+| Exact V1.0.3 category | Bytes | Evidence class |
+|---|---:|---|
+| File-backed IRAM | 55756 | Local image |
+| File-backed DRAM | 11180 | Local image |
+| Selected BSS clear | 47552 | Historical decoded interval, arithmetic rechecked |
+| Reserved alignment/gap difference | 56 | Derived from local table and above intervals |
+| Shared SRAM static reservation | 114544 | Local reservation table |
+| Shared SRAM descriptor span | 393216 | Historical SDK/descriptor evidence |
+| Remainder before runtime ROM reservation and allocations | 278672 | Arithmetic only |
+| Separate RTC reserved spans | 44 | Local reservation table |
+| RTC descriptor remainder | 8148 | Arithmetic only, not general heap |
+
+The 56 B difference consists of 52 B between aliased IRAM payload end and initialized DRAM start and 4 B before the selected BSS interval. The static reservation is 47608 B larger than the file-backed internal-RAM subtotal in E004/E016. Do not treat that earlier subtotal as the complete static SRAM budget. Do not double-count IRAM and DRAM aliases, add RTC capacity to the general heap, or claim the arithmetic remainder is available or allocatable RAM. Runtime ROM reservations, allocator metadata, startup-stack registration, SDK tasks and actual heap capabilities remain open. Stage 44 and Stage 45 document these constraints (blobs bea88002436d788db3e892fac57c6eb2a45ce6eb and 9ccc269d0e3b79669881a81e678af38d1c08588d); their detailed 04.x startup paths do not prove equivalent legacy runtime registration.
+
+### Conditional request accounting — host arithmetic, not a memory measurement
+
+Reconciled E010's conditional selected startup stack sums, E013's approximate static data-buffer request capacity and E015's selected TLS allocation arguments. Used Python itertools.product to enumerate 18 illustrative cases: printer choice none/A/B (mutually exclusive), optional NVS request off/on, and hypothetical 0/1/2 TLS contexts. The none case is a sensitivity scenario, not evidence of a reachable OEM startup configuration; TLS multiplicity is hypothetical. The calculation assumes distinct residency for the counted classes and simultaneous presence only for each modeled case. It does not measure actual lifetime or prove feasibility.
+
+`partial = 114544 + 23040 + 5120 * (printer != none) + 2048 * nvs + 41600 + 21146 * tls_contexts`
+
+| Hypothetical TLS contexts | Partial sum min–max B | Descriptor minus partial sum min–max B |
+|---:|---:|---:|
+| 0 | 179184–186352 | 206864–214032 |
+| 1 | 200330–207498 | 185718–192886 |
+| 2 | 221476–228644 | 164572–171740 |
+
+Neither column is a measured peak, free heap, guaranteed upper/lower bound or safe headroom. Excludes all uncounted tasks/TCBs, queue and serialization storage, dynamic network payloads, TLS handshake/crypto objects, storage/cache workspaces, allocator fragmentation/metadata and runtime ROM reservations. Static Wi-Fi figure is approximate capacity, not exact allocation. Do not add these figures to another aggregate RAM estimate. Reviewed prior E016 slot arithmetic using all five rows; percentages round as recorded. No change to its result.
+
+### Optimization and measurement priorities
+
+Reviewed Agent 98 SRAM/IRAM contract (blob 497b493bdcb5201a631e8850368d676f8dfb8a71), capability-heap/measurement contract (blob b1f8f2259d4cb320c04aa3103af48863edee6e7e), TLS/OTA memory/security contract (blob 62887020a5112bdd6a3dec10778341649c4efce1), and selected queue evidence (blob 06afd9629a442e8bd4d058df5a18ff890c8350da). Reuse existing pinned SDK research, not new source verification. Queue object sizes documented for 04.x are not assigned to V1.0.3.
+
+- First establish independent linked static IRAM/DRAM/BSS and retained-provider attribution. Use bounded state/queues, explicit ownership and lifetimes; avoid per-module tasks and duplicated buffers. Preserve cache-off code/data closure and independent output/safety authority.
+- Then compare task composition, stack high-water, queue occupancy and bounded streaming versus whole-message buffering, recording actual allocation failures and peak simultaneous lifetimes. Do not replace queue synchronization with unqualified shared buffers or zero-copy lifetimes.
+- Compare Wi-Fi buffer modes/counts separately as E013; measure exact internal DMA+8-bit capability intersection, largest block, total and low water; do not add overlapping capability totals.
+- Compare selected TLS lifetime policies with full peer verification and endpoint compatibility. Measure handshake plus reconnect/OTA overlap, not merely steady-state record buffers. A dynamic-buffer candidate can increase churn, fragmentation and latency.
+- Budget temporary storage/serialization/logging workspaces and error paths; retain diagnostic fault information, avoid allocation or blocking on critical paths, use separate instrumented and clean measurement builds. Use existing WF-15/19 and modular resource contracts; numerical per-component target budgets and minimum safe product headroom remain to be established from admitted independent builds and workload measurements.
+
+### Review and progress
+
+Current bounded RAM desk investigation: 4/4 reservation records, 3/3 aliased payload intervals, 18/18 conditional arithmetic cases checked; five E016 slot rows also rechecked. Criterion 14 (RAM optimization opportunities evaluated) closes for desk scope. This does not assert completed per-component product budgets, measured RAM reduction, physical acceptance or target verification. Criteria 1/9/10/13/14/16 closed: 6/26 = 23.08%. Next: CPU workload and real-time optimization reconciliation, prioritizing measurable original implementation alternatives and explicit timing gates. No CI, physical operation, private artifact upload, main write or paid resources.
