@@ -352,13 +352,14 @@
     },
     "foundation_rev02_receipt": "WF04-FOUNDATION-REV02-RECEIPT.json",
     "latest_host_regression": {
-      "tested_commit": "4ac53c4a22e7c7231c3474bc1ddc2829635539e1",
-      "run_id": 51740942015,
+      "tested_commit": "6b6a93f454d1b5c3a0c39d30a0b885bb29b2fe86",
+      "run_id": 51741967267,
       "runtime_checks": 127,
       "sensor_checks": 176,
       "safety_checks": 239,
-      "gate_checks": 113,
-      "ctest_cases": 5
+      "gate_checks": 123,
+      "chain_checks": 65,
+      "ctest_cases": 6
     },
     "target_regression": {
       "status": "VERIFIED_FOUNDATION_REGRESSION",
@@ -507,7 +508,7 @@
     ],
     "rev01_receipt": "WF07-SAFETY-REV01-RECEIPT.json",
     "safety_checks_per_profile": 239,
-    "next": "Verify chain Rev02 local fault observation during complete gate-context outage; all requests denied.",
+    "next": "Extend the serialized host evidence with explicit authority/mode ownership and local evaluation independent of all gate dispositions; retain inhibit-only boundary. Continue staged WF-08 non-actuating intent/regulation contracts after applicable mock evidence; no hardware qualification or product acceptance.",
     "receipt": "WF07-SAFETY-REV02-RECEIPT.json",
     "tested_commit": "4dcccd76548fb6a0e0001e8407fa10c3a28307aa",
     "run_id": 51739931658,
@@ -529,16 +530,25 @@
       "receipt": "WF07-CHAIN-REV01-RECEIPT.json",
       "tested_commit": "9b11ecfbdcbab92943309af42d77390346f01768",
       "run_id": 51741724391,
-      "rev02_receipt": "WF07-GATE-REV02-RECEIPT.json"
+      "rev02_receipt": "WF07-GATE-REV02-RECEIPT.json",
+      "latest_regression": {
+        "tested_commit": "6b6a93f454d1b5c3a0c39d30a0b885bb29b2fe86",
+        "run_id": 51741967267,
+        "checks_per_profile": 123
+      }
     },
     "chain": {
-      "status": "CHAIN_REV02_CI_PENDING",
+      "status": "VERIFIED_SERIALIZED_CHAIN_REV02_HOST_ONLY",
       "scope": "SERIALIZED_NON_ACTUATING_TEST_ONLY",
       "path": "firmware/host/tests/chain_tests.cpp",
       "physical_operation_authorized": false,
       "product_tasks_closed": 0,
       "revision": 2,
-      "rev01_receipt": "WF07-CHAIN-REV01-RECEIPT.json"
+      "rev01_receipt": "WF07-CHAIN-REV01-RECEIPT.json",
+      "receipt": "WF07-CHAIN-REV02-RECEIPT.json",
+      "tested_commit": "6b6a93f454d1b5c3a0c39d30a0b885bb29b2fe86",
+      "run_id": 51741967267,
+      "checks_per_profile": 65
     }
   }
 }

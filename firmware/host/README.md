@@ -19,3 +19,5 @@ WF-07 isolated output boundary denial witness: [scope](../GATE-MOCK-SCOPE.md). N
 Gate Rev02 retires observed interrupted authority; [verified host receipt](../../WF07-GATE-REV02-RECEIPT.json). All requests remain denied. Next: bounded host composition tests.
 
 WF-07 serialized chain test composes the actual sensor, safety and gate instances through the test-only root. Gate Rev03 observes mutations without a request, all outputs denied. [Scope](../CHAIN-MOCK-SCOPE.md).
+
+Chain Rev02: [verified receipt](../../WF07-CHAIN-REV02-RECEIPT.json), 65/65 integration assertions per profile. Explicit local observation while gate context unavailable; every request denied. Single-threaded test fixture only.

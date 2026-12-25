@@ -11,3 +11,5 @@ Rev02 verified: [receipt](../WF07-GATE-REV02-RECEIPT.json), 113/113 gate asserti
 ## Rev03 — request-independent observation
 
 `observe()` uses the same context/time/fault retirement path as submit without consuming request sequence. Unavailable or invalid context now retires both last known and first valid recovered authority, even if that recovered generation is greater. This conservative mock policy avoids treating unknown-interval authority changes as fresh admission. Tests include same-tick STOP and recovery without output requests. No positive permit/backend. See [chain scope](CHAIN-MOCK-SCOPE.md). CI pending.
+
+Rev03 verified: [chain Rev01 receipt](../WF07-CHAIN-REV01-RECEIPT.json), 123/123 gate assertions in both host profiles, with [Rev02 chain regression](../WF07-CHAIN-REV02-RECEIPT.json). No physical binding.
