@@ -803,7 +803,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "RETURN_STORAGE_REV20_VERIFIED_API_RESTORE_REV21_CI_PENDING",
+    "status": "VERIFIED_HOST_RETURN_STORAGE_REV21",
     "scope": "HOST_ONLY_SEPARATE_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -846,10 +846,10 @@
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify selective API restore with all added regressions and exact five focus frame reports; retain measured improvements only. No target or product admission.",
-    "receipt": "WF10-RETURN-STORAGE-REV20-RECEIPT.json",
-    "tested_commit": "3531f348b5e24d01b3fd40c356c9e970f967735c",
-    "run_id": 51769534156,
+    "next": "Review bounded API service-call value-copy overhead as a separate compatibility-preserving experiment; assess target integration readiness and remaining evidence gaps rather than indefinite host micro-optimization. No physical or product admission.",
+    "receipt": "WF10-RETURN-STORAGE-REV21-RECEIPT.json",
+    "tested_commit": "b65db0e0b21081efb4e73ec221deab8dbc026f09",
+    "run_id": 51769729169,
     "network_checks_per_profile": 92,
     "previous_receipt": "WF10-NETWORK-REV01-RECEIPT.json",
     "http_session_checks_per_profile": 105,
@@ -878,9 +878,25 @@
       "sum": -64
     },
     "optimized_host_archive_text_bytes": {
-      "Os": 14822,
-      "O2": 19625,
-      "delta_Os_minus_O2": -4803
+      "Os": 14548,
+      "O2": 19237,
+      "delta_Os_minus_O2": -4689
+    },
+    "focused_host_frame_bytes": {
+      "Os": {
+        "api_ingress": 272,
+        "http_copy": 64,
+        "mqtt_dispatch": 80,
+        "mqtt_take_inbound": 80,
+        "websocket_take": 64
+      },
+      "O2": {
+        "api_ingress": 272,
+        "http_copy": 48,
+        "mqtt_dispatch": 64,
+        "mqtt_take_inbound": 64,
+        "websocket_take": 80
+      }
     }
   }
 }
