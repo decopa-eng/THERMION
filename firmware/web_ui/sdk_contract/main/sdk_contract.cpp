@@ -2,6 +2,7 @@
 #include <esp_http_server.h>
 #include <cstddef>
 #include <type_traits>
+#include "web_sdk_result.hpp"
 
 using RawSend = int (*)(httpd_req_t*,char const*,std::size_t);
 using RequestFd = int (*)(httpd_req_t*);
@@ -18,3 +19,14 @@ static_assert(HTTPD_SOCK_ERR_INVALID!=HTTPD_SOCK_ERR_TIMEOUT&&
               HTTPD_SOCK_ERR_INVALID!=HTTPD_SOCK_ERR_FAIL&&
               HTTPD_SOCK_ERR_TIMEOUT!=HTTPD_SOCK_ERR_FAIL);
 static_assert(sizeof(void*)==4&&sizeof(std::size_t)==4);
+
+static_assert(ESP_OK==0);
+static_assert(thm::classify_httpd_send(HTTPD_SOCK_ERR_INVALID,512).outcome==thm::WebRawOutcome::uncertain&&
+              thm::classify_httpd_send(HTTPD_SOCK_ERR_TIMEOUT,512).outcome==thm::WebRawOutcome::uncertain&&
+              thm::classify_httpd_send(HTTPD_SOCK_ERR_FAIL,512).outcome==thm::WebRawOutcome::uncertain);
+static_assert(thm::classify_httpd_send(0,512).outcome==thm::WebRawOutcome::uncertain);
+static_assert(thm::classify_httpd_send(1,512).outcome==thm::WebRawOutcome::accepted&&
+              thm::classify_httpd_send(1,512).bytes==1);
+static_assert(thm::classify_httpd_send(513,512).outcome==thm::WebRawOutcome::uncertain);
+static_assert(thm::classify_httpd_trigger_close(ESP_OK)==thm::WebProviderRelease::deferred&&
+              thm::classify_httpd_trigger_close(ESP_FAIL)==thm::WebProviderRelease::failed);

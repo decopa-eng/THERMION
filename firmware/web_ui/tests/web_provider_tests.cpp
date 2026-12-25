@@ -1,4 +1,6 @@
 #include "web_provider.hpp"
+#include "web_sdk_result.hpp"
+#include <limits>
 #include <cstdio>
 #include <type_traits>
 #include <string_view>
@@ -107,6 +109,43 @@ int main(){
     {
         Fake f;auto raw=f.raw();raw.send=nullptr;WebPreviewProvider p(raw,scope);
         check(!p.bind().headers&&f.releases==0,"invalid provider no ownership");
+    }
+    // Signed SDK result boundaries, including zero, timeout and impossible
+    // positive over-reporting. No SDK operation is performed by this fixture.
+    for(std::size_t requested:{std::size_t{0},std::size_t{1},std::size_t{191},
+        std::size_t{192},std::size_t{511},std::size_t{512},std::size_t{513},
+        std::numeric_limits<std::size_t>::max()}){
+        for(int result:{std::numeric_limits<int>::min(),-3,-2,-1,0,1,2,191,192,511,512,513,
+                       std::numeric_limits<int>::max()}){
+            auto const mapped=classify_httpd_send(result,requested);
+            bool const accepted=requested>0&&requested<=512&&result>0&&
+                static_cast<std::size_t>(result)<=requested;
+            check(mapped.outcome==(accepted?O::accepted:O::uncertain),"SDK send verdict");
+            check(mapped.bytes==(accepted?static_cast<std::size_t>(result):0U),"SDK accepted count");
+        }
+    }
+    for(int result:{std::numeric_limits<int>::min(),-3,-2,-1,0,1,256,std::numeric_limits<int>::max()}){
+        check(classify_httpd_trigger_close(result)==(result==0?R::deferred:R::failed),"SDK close never confirmed");
+    }
+    for(int result:{-3,-2,-1,0,1,513}){
+        Fake f;WebPreviewProvider p(f.raw(),scope);
+        f.full=false;f.result=classify_httpd_send(result,web_wire_scratch_capacity);
+        f.released=classify_httpd_trigger_close(0);
+        WebPreviewTransport t(p.bind(),get,obs(0),{100,20});
+        check(t.step(obs(1))==S::terminal&&t.end()==E::faulted,"SDK ambiguous or partial header abort");
+        check(t.acknowledged()==0&&f.sends==1&&t.step(obs(2))==S::ignored,"SDK no header retry");
+        check(t.cleanup()==C::failed&&p.release_state()==R::deferred&&f.releases==1,"SDK close deferred");
+    }
+    {
+        Fake f;WebPreviewProvider p(f.raw(),scope);
+        f.released=classify_httpd_trigger_close(0);
+        WebPreviewTransport t(p.bind(),get,obs(0),{100,20});
+        check(t.step(obs(1))==S::progressed,"SDK header committed fixture");
+        f.full=false;f.result=classify_httpd_send(1,512);
+        check(t.step(obs(2))==S::progressed&&t.acknowledged()==1,"SDK partial body");
+        f.result=classify_httpd_send(0,512);
+        check(t.step(obs(3))==S::terminal&&t.end()==E::faulted&&t.acknowledged()==1,"SDK zero body abort");
+        check(t.step(obs(4))==S::ignored&&f.sends==3&&f.releases==1,"SDK no ambiguous body retry");
     }
     std::printf("THERMION_WEB_PROVIDER_CHECKS %u/%u\n",checks-failed,checks);
     return failed?1:0;

@@ -36,6 +36,11 @@ def main():
     inputs={str(p.relative_to(ROOT)):digest(p) for p in
             (ROOT/"CMakeLists.txt",ROOT/"sdkconfig.defaults",ROOT/"verify.py",
              ROOT/"main/CMakeLists.txt",ROOT/"main/sdk_contract.cpp")}
+    # Include the exact original header-only mapping and all first-party
+    # transitive headers in the evidence inventory.
+    headers=sorted((ROOT.parent/"include").glob("*.hpp"))
+    require(any(p.name=="web_sdk_result.hpp" for p in headers),"missing SDK mapping")
+    inputs.update({"../include/"+p.name:digest(p) for p in headers})
     print(run("idf.py","-B","build","-DIDF_TARGET=esp32c3","reconfigure"),flush=True)
     build=ROOT/"build"
     rows=json.loads((build/"compile_commands.json").read_text())
@@ -70,7 +75,7 @@ def main():
         "object_sha256":digest(obj),"object_target":target,
         "compile_command_sha256":hashlib.sha256(json.dumps(args).encode()).hexdigest(),
         "sdkconfig_sha256":digest(ROOT/"sdkconfig"),
-        "signature_checks":5,"static_assert_groups":8,
+        "signature_checks":5,"static_assert_groups":14,"result_mapping_groups":6,
         "text":0,"data":0,"bss":0,"undefined_imports":[],
         "linked_project":False,"sdk_api_invoked":False,
         "provider_qualified":False,"physical_operation_authorized":False

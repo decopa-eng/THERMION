@@ -66,3 +66,7 @@ Host-only WebPreviewProvider maps a qualified raw provider to WebTransportPort. 
 ## Rev81 compile-only boundary
 
 The separate `sdk_contract` project checks five pinned public API/callback types and distinct negative socket-error constants. Its selected object must have zero TEXT/DATA/BSS and no undefined imports; the workflow does not link the SDK witness or call any SDK API. This is compile evidence only, not a real provider. `httpd_send` is valid in a live URI handler; a send override applies to the session, and trigger-close success indicates initiation rather than observed closure. Those lifecycle and timing semantics remain backend qualification gates.
+
+## Rev83 conservative SDK result mapping
+
+Pure `web_sdk_result.hpp` maps signed send results only for nonempty offered ranges up to 512 B. Positive in-range counts indicate local acceptance. All zero/negative/over-reported/invalid results are uncertain; timeout is never presumed safe retry. Partial header remains terminal at the provider. `ESP_OK` from trigger-close means deferred, not confirmed; all other outcomes fail. Actual identity, nonblocking timing, callback lifetime and closure observation are still required. The extended compile-only witness checks the real pinned SDK constants against this mapping without emitting code or invoking SDK APIs.
