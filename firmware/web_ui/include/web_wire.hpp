@@ -5,7 +5,9 @@ namespace thm {
 // Pure fixed-length HTTP/1.1 response framing for the static preview.
 // No socket, authentication, request parser, provider or header commitment.
 // Caller owns the buffer; no dynamic allocation or borrowed request text.
-// A zero result means no header bytes written. Output is not NUL terminated.
+// Output may be uninitialized on entry. A zero result leaves it untouched.
+// A nonzero result n initializes every byte of [0,n); no other byte is read
+// or written. Callers must consume only that prefix. Output is not NUL terminated.
 inline constexpr unsigned web_wire_revision=1;
 inline constexpr std::size_t web_wire_header_limit=256;
 // Sufficient scratch capacity for every supported plan; proven against
