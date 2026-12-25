@@ -193,7 +193,13 @@
     "run_id": 51709716298,
     "tested_commit": "0d060068d70c19f92bbb6fdbca85f1c47b47bc68",
     "bounded_feasibility": "VERIFIED",
-    "remaining": "Product final link, actual resolved providers, dependency/ABI policy, matched feature-equivalent runtime/resource measurements and independent admission remain open."
+    "remaining": "Product final link, actual resolved providers, dependency/ABI policy, matched feature-equivalent runtime/resource measurements and independent admission remain open.",
+    "detail_audit": {
+      "status": "PENDING_HOSTED_DETAIL_EVIDENCE",
+      "scope": "SDK-only effective config and linked artifact evidence, no product acceptance",
+      "script": "tools/wf03-sdk-link/details.py",
+      "prior_repeat_run": 51710248298
+    }
   },
   "wf05": {
     "status": "DESK_EVIDENCE_INTAKE_PREPARED",

@@ -23,3 +23,5 @@ assert a['effective_cpp_standard']==b['effective_cpp_standard']=='gnu++23'
 assert a['elf_sha256']!=b['elf_sha256']
 print('WF03_LINK_PAIR '+json.dumps({'picolibc':a,'newlib':b,'scope':'SDK-only ELF link; no application behavior, product resource claim or target execution'},sort_keys=True))
 PY
+
+python3 details.py
