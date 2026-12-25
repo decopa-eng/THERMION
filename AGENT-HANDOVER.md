@@ -31,3 +31,6 @@ For each material checkpoint, update PROJECT-STATE.md and the corresponding back
 If interrupted, leave a reproducible next step. A replacement agent may resume owner-authorized work without approval from the previous agent, but applicable independent review and safety gates still apply. Keep the repository as the permanent source of truth. Canonical engineering records are in English; communicate with the owner in Turkish when appropriate.
 
 **Begin now from the actual repository state and deliver the highest-value remaining authorized work.**
+
+
+Architecture Rev 02: inspect the declared graph, review receipt and proposed 33-component structure before design changes. Run the design validator; actual build/link and safety evidence remain mandatory. Do not confuse design-only profiles with authorization to execute hardware.

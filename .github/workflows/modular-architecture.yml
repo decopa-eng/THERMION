@@ -1,0 +1,26 @@
+name: Modular architecture design checks
+on:
+  push:
+    paths:
+      - 'spec/MODULE-GRAPH.json'
+      - 'spec/MODULAR-ARCHITECTURE*.md'
+      - 'tools/check_modular_architecture.cjs'
+      - '.github/workflows/modular-architecture.yml'
+  pull_request:
+    paths:
+      - 'spec/MODULE-GRAPH.json'
+      - 'spec/MODULAR-ARCHITECTURE*.md'
+      - 'tools/check_modular_architecture.cjs'
+      - '.github/workflows/modular-architecture.yml'
+permissions:
+  contents: read
+jobs:
+  declared-graph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate proposed graph and mutation tests
+        run: node tools/check_modular_architecture.cjs

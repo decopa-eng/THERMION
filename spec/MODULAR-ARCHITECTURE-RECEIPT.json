@@ -1,0 +1,311 @@
+{
+  "input_commit": "70e08c7680482dd46defd92b4992d80eae3a8ad5",
+  "architecture_revision": 2,
+  "scope": "declared logical architecture only",
+  "iterations": [
+    {
+      "pass": 1,
+      "method": "Rev01 boundary and responsibility audit",
+      "findings": [
+        "raw actuator capability not structurally separated",
+        "composition-root duplication",
+        "transport and application API coupling",
+        "no explicit provisioning boundary",
+        "missing explicit graph and profile exclusion",
+        "no lifecycle and revocation semantics",
+        "no generated SDK graph distinction"
+      ]
+    },
+    {
+      "pass": 2,
+      "method": "refine to 33 components and run graph validator with mutation tests",
+      "results": {
+        "baseline": {
+          "errors": [],
+          "stats": {
+            "host_mock": {
+              "nodes": 14,
+              "edges": 26,
+              "reachable": 14
+            },
+            "target_mock": {
+              "nodes": 17,
+              "edges": 36,
+              "reachable": 17
+            },
+            "product_candidate": {
+              "nodes": 33,
+              "edges": 81,
+              "reachable": 33
+            }
+          }
+        },
+        "negative_cases": [
+          {
+            "name": "duplicate module",
+            "rejected": true,
+            "errors": [
+              "module identity/count"
+            ]
+          },
+          {
+            "name": "missing module",
+            "rejected": true,
+            "errors": [
+              "module identity/count"
+            ]
+          },
+          {
+            "name": "unknown dependency",
+            "rejected": true,
+            "errors": [
+              "invalid dependency thm_wifi",
+              "disabled dependency product_candidate thm_wifi",
+              "unreachable module product_candidate"
+            ]
+          },
+          {
+            "name": "self dependency",
+            "rejected": true,
+            "errors": [
+              "invalid dependency thm_wifi",
+              "cycle product_candidate thm_wifi"
+            ]
+          },
+          {
+            "name": "duplicate dependency",
+            "rejected": true,
+            "errors": [
+              "duplicate dependency thm_wifi",
+              "expanded duplicate product_candidate thm_wifi"
+            ]
+          },
+          {
+            "name": "direct cycle",
+            "rejected": true,
+            "errors": [
+              "cycle product_candidate thm_http"
+            ]
+          },
+          {
+            "name": "indirect cycle",
+            "rejected": true,
+            "errors": [
+              "cycle product_candidate thm_http"
+            ]
+          },
+          {
+            "name": "consumer depends on composition root",
+            "rejected": true,
+            "errors": [
+              "invalid dependency thm_sensor",
+              "pure domain dependency thm_sensor",
+              "cycle host_mock thm_sensor"
+            ]
+          },
+          {
+            "name": "second root",
+            "rejected": true,
+            "errors": [
+              "composition root"
+            ]
+          },
+          {
+            "name": "public platform leakage",
+            "rejected": true,
+            "errors": [
+              "duplicate dependency thm_wifi",
+              "public provider leak thm_wifi",
+              "expanded duplicate product_candidate thm_wifi"
+            ]
+          },
+          {
+            "name": "public actuator leakage",
+            "rejected": true,
+            "errors": [
+              "duplicate dependency thm_actuator_hal",
+              "actuator export",
+              "expanded duplicate product_candidate thm_actuator_hal"
+            ]
+          },
+          {
+            "name": "direct network actuation",
+            "rejected": true,
+            "errors": [
+              "raw actuator access thm_mqtt",
+              "transitive actuator access product_candidate thm_mqtt",
+              "advisory plane coupling product_candidate thm_mqtt"
+            ]
+          },
+          {
+            "name": "transitive network actuation",
+            "rejected": true,
+            "errors": [
+              "raw actuator access thm_http",
+              "transitive actuator access product_candidate thm_http",
+              "advisory plane coupling product_candidate thm_http"
+            ]
+          },
+          {
+            "name": "raw gate from UI",
+            "rejected": true,
+            "errors": [
+              "concrete gate access thm_web_ui",
+              "transitive actuator access product_candidate thm_web_ui",
+              "advisory plane coupling product_candidate thm_web_ui"
+            ]
+          },
+          {
+            "name": "safety depends on PID",
+            "rejected": true,
+            "errors": [
+              "safety dependency",
+              "pure domain dependency thm_safety",
+              "domain coupling host_mock thm_safety"
+            ]
+          },
+          {
+            "name": "safety depends on network",
+            "rejected": true,
+            "errors": [
+              "safety dependency",
+              "pure domain dependency thm_safety",
+              "disabled dependency host_mock thm_safety"
+            ]
+          },
+          {
+            "name": "PID depends on HAL",
+            "rejected": true,
+            "errors": [
+              "regulation dependency",
+              "pure domain dependency thm_regulation",
+              "disabled dependency host_mock thm_regulation"
+            ]
+          },
+          {
+            "name": "contracts depend on provider",
+            "rejected": true,
+            "errors": [
+              "contracts not leaf",
+              "cycle host_mock thm_contracts",
+              "domain coupling host_mock thm_sensor"
+            ]
+          },
+          {
+            "name": "host physical provider",
+            "rejected": true,
+            "errors": [
+              "physical profile leak host_mock",
+              "host hardware provider host_mock",
+              "disabled dependency host_mock thm_actuator_hal"
+            ]
+          },
+          {
+            "name": "mock physical output flag",
+            "rejected": true,
+            "errors": [
+              "physical profile leak target_mock"
+            ]
+          },
+          {
+            "name": "host board provider",
+            "rejected": true,
+            "errors": [
+              "host hardware provider host_mock"
+            ]
+          },
+          {
+            "name": "target mock network provider",
+            "rejected": true,
+            "errors": [
+              "target mock network provider target_mock"
+            ]
+          },
+          {
+            "name": "missing gate physical binding",
+            "rejected": true,
+            "errors": [
+              "gate missing physical binding",
+              "unreachable module product_candidate",
+              "physical consumer product_candidate"
+            ]
+          },
+          {
+            "name": "mock conditional raw edge",
+            "rejected": true,
+            "errors": [
+              "conditional edge thm_output_gate",
+              "disabled dependency target_mock thm_output_gate",
+              "unreachable module target_mock"
+            ]
+          },
+          {
+            "name": "candidate missing dependency",
+            "rejected": true,
+            "errors": [
+              "missing core product_candidate",
+              "candidate coverage",
+              "disabled dependency product_candidate thm_board"
+            ]
+          },
+          {
+            "name": "duplicate profile module",
+            "rejected": true,
+            "errors": [
+              "profile schema host_mock"
+            ]
+          },
+          {
+            "name": "missing safety in mock",
+            "rejected": true,
+            "errors": [
+              "missing core host_mock"
+            ]
+          },
+          {
+            "name": "policy waiver",
+            "rejected": true,
+            "errors": [
+              "policy invariant"
+            ]
+          },
+          {
+            "name": "unknown module profile",
+            "rejected": true,
+            "errors": [
+              "unknown enabled product_candidate"
+            ]
+          },
+          {
+            "name": "mislabel raw physical provider",
+            "rejected": true,
+            "errors": [
+              "physical provider identity"
+            ]
+          },
+          {
+            "name": "invalid schema version",
+            "rejected": true,
+            "errors": [
+              "schema/status"
+            ]
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "pass": 3,
+      "method": "review resource/capability and integration obligations",
+      "remaining": [
+        "actual independent requirements review",
+        "generated SDK graph, include/link enforcement",
+        "firmware unit/contract/runtime and physical validation",
+        "measured resource and deadline budgets"
+      ]
+    }
+  ],
+  "no_firmware": true,
+  "no_physical_operation": true,
+  "independent_review": false
+}

@@ -1,6 +1,6 @@
 # THERMION — Current project state and continuity ledger
 
-Last updated: 2026-12-25 | Input baseline: `5542535a829f0ed9bbc02ccb3dc52a5c7c507de5` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
+Last updated: 2026-12-25 | Input baseline: `70e08c7680482dd46defd92b4992d80eae3a8ad5` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
 
 ## Current phase
 
@@ -54,3 +54,9 @@ Date / agent and role / input HEAD / branch or PR / task IDs / status / changed 
 - Next: CR neutral handoff and actual independent lane, component contracts/dependency graph and non-actuating SDK feasibility/host tests. Preserve all current evidence and owner decisions. Any agent may continue without prior-agent approval within the established policy.
 
 - Readback audit: 1084/1084 exact path/blob/size triples matched the pinned pre-update tree (909 research + 175 supporting files); no duplicates or missing rows. Standalone handover file matches the delivered Markdown byte-for-byte (Git blob 043fa02ddbfb7449dabf5d8df3177051c6a7272e). Compact non-report inventory paths without removing records. No new compilation, tests or firmware implementation.
+
+## 2026-12-25 — Modular architecture iterative refinement
+
+- Input `70e08c7680482dd46defd92b4992d80eae3a8ad5`; Rev 01 reviewed, Rev 02 design proposes 33 logical components. [Architecture](spec/MODULAR-ARCHITECTURE.md), [graph](spec/MODULE-GRAPH.json), [review](spec/MODULAR-ARCHITECTURE-REVIEW.md), [receipt](spec/MODULAR-ARCHITECTURE-RECEIPT.json).
+- Actual declared graph baseline passes; 31/31 negative mutations rejected in review environment. GitHub workflow added, runner outcome not yet verified. No product source, target build or hardware operation.
+- Next: independent neutral contract review and admitted implementation; verify real generated dependency/include/link graph, capability ownership, lifecycle and resource budgets. Existing 342 tasks, 8/16 optimization evidence, all P0 and clean-room gates unchanged.

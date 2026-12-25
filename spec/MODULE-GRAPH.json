@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "revision": 2,
+  "status": "DESIGN_ONLY",
+  "edge_direction": "consumer_to_provider",
+  "modules": [
+    {
+      "id": "thm_contracts",
+      "area": "foundation",
+      "role": "Partitioned, lightweight domain port types; no concrete providers",
+      "public_deps": [],
+      "private_deps": []
+    },
+    {
+      "id": "thm_platform",
+      "area": "foundation",
+      "role": "Clock, scheduling, synchronization and bounded platform services",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": []
+    },
+    {
+      "id": "thm_board",
+      "area": "hardware",
+      "role": "Qualified board identity, pin/resource reservations",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_hal",
+      "area": "hardware",
+      "role": "Input/sensor acquisition and non-actuating indicator adapters",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform",
+        "thm_board"
+      ]
+    },
+    {
+      "id": "thm_actuator_hal",
+      "area": "hardware",
+      "role": "Private physical output provider; exclusive gate access",
+      "public_deps": [],
+      "private_deps": [
+        "thm_contracts",
+        "thm_platform",
+        "thm_board"
+      ],
+      "physical_only": true
+    },
+    {
+      "id": "thm_sensor",
+      "area": "thermal",
+      "role": "Validated coherent samples and calibration abstraction",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": []
+    },
+    {
+      "id": "thm_safety",
+      "area": "thermal",
+      "role": "Independent protection decisions, fault latch and inhibit",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": []
+    },
+    {
+      "id": "thm_output_gate",
+      "area": "thermal",
+      "role": "Exclusive runtime actuator authority; binds private output provider",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [],
+      "profile_private_deps": {
+        "product_candidate": [
+          "thm_actuator_hal"
+        ]
+      }
+    },
+    {
+      "id": "thm_regulation",
+      "area": "thermal",
+      "role": "Pure bounded regulation calculation and state",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": []
+    },
+    {
+      "id": "thm_heater",
+      "area": "thermal",
+      "role": "Heater request policy; never writes output",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": []
+    },
+    {
+      "id": "thm_fan",
+      "area": "thermal",
+      "role": "Fan request and qualified protective cooling policy",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": []
+    },
+    {
+      "id": "thm_modes",
+      "area": "thermal",
+      "role": "Intent arbitration, STOP and re-arm semantics",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": []
+    },
+    {
+      "id": "thm_runtime",
+      "area": "foundation",
+      "role": "Bounded execution orchestration; no concrete provider construction",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_config",
+      "area": "system",
+      "role": "Versioned typed configuration and domain validation",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": []
+    },
+    {
+      "id": "thm_storage",
+      "area": "system",
+      "role": "Persistence adapter and partition/handle lifetime",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_wifi",
+      "area": "network",
+      "role": "Radio lifecycle, connectivity and reconnect",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_tls",
+      "area": "network",
+      "role": "Trust policy and SDK TLS adapter; no custom crypto stack",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_http",
+      "area": "network",
+      "role": "HTTP client/server transport; no application command authority",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_mqtt",
+      "area": "network",
+      "role": "MQTT session, delivery and bounded queue adapter",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_websocket",
+      "area": "network",
+      "role": "WebSocket transport lifecycle and framing",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_auth",
+      "area": "network",
+      "role": "Identity, authorization and credential lifecycle",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": []
+    },
+    {
+      "id": "thm_api",
+      "area": "network",
+      "role": "Versioned application API, validation, command and read adapters",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": []
+    },
+    {
+      "id": "thm_provisioning",
+      "area": "network",
+      "role": "Optional authorized network setup lifecycle, BLE only if admitted",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_printer_common",
+      "area": "printer",
+      "role": "Provider-neutral printer observation and capability contracts",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": []
+    },
+    {
+      "id": "thm_printer_bambu",
+      "area": "printer",
+      "role": "bambu provider adapter",
+      "public_deps": [
+        "thm_contracts",
+        "thm_printer_common"
+      ],
+      "private_deps": []
+    },
+    {
+      "id": "thm_printer_klipper",
+      "area": "printer",
+      "role": "klipper provider adapter",
+      "public_deps": [
+        "thm_contracts",
+        "thm_printer_common"
+      ],
+      "private_deps": []
+    },
+    {
+      "id": "thm_printer_snapmaker",
+      "area": "printer",
+      "role": "snapmaker provider adapter",
+      "public_deps": [
+        "thm_contracts",
+        "thm_printer_common"
+      ],
+      "private_deps": []
+    },
+    {
+      "id": "thm_printer_prusa",
+      "area": "printer",
+      "role": "prusa provider adapter",
+      "public_deps": [
+        "thm_contracts",
+        "thm_printer_common"
+      ],
+      "private_deps": []
+    },
+    {
+      "id": "thm_local_ui",
+      "area": "ui",
+      "role": "Local intent and status presentation",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": []
+    },
+    {
+      "id": "thm_web_ui",
+      "area": "ui",
+      "role": "Browser assets and presentation; validated API boundary",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": []
+    },
+    {
+      "id": "thm_update",
+      "area": "system",
+      "role": "Image admission, update lifecycle and rollback coordination",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_diagnostics",
+      "area": "system",
+      "role": "Bounded passive health, resource and fault observation",
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": []
+    },
+    {
+      "id": "thm_app",
+      "area": "foundation",
+      "role": "Only composition root; constructs selected providers",
+      "public_deps": [],
+      "private_deps": [
+        "thm_contracts"
+      ],
+      "composition_root": true
+    }
+  ],
+  "profiles": {
+    "host_mock": {
+      "hardware_outputs": false,
+      "enabled": [
+        "thm_contracts",
+        "thm_platform",
+        "thm_sensor",
+        "thm_safety",
+        "thm_output_gate",
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan",
+        "thm_modes",
+        "thm_runtime",
+        "thm_config",
+        "thm_local_ui",
+        "thm_diagnostics",
+        "thm_app"
+      ],
+      "entry": "thm_app"
+    },
+    "target_mock": {
+      "hardware_outputs": false,
+      "enabled": [
+        "thm_contracts",
+        "thm_platform",
+        "thm_sensor",
+        "thm_safety",
+        "thm_output_gate",
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan",
+        "thm_modes",
+        "thm_runtime",
+        "thm_config",
+        "thm_local_ui",
+        "thm_diagnostics",
+        "thm_app",
+        "thm_board",
+        "thm_hal",
+        "thm_storage"
+      ],
+      "entry": "thm_app"
+    },
+    "product_candidate": {
+      "hardware_outputs": true,
+      "enabled": [
+        "thm_contracts",
+        "thm_platform",
+        "thm_board",
+        "thm_hal",
+        "thm_actuator_hal",
+        "thm_sensor",
+        "thm_safety",
+        "thm_output_gate",
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan",
+        "thm_modes",
+        "thm_runtime",
+        "thm_config",
+        "thm_storage",
+        "thm_wifi",
+        "thm_tls",
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket",
+        "thm_auth",
+        "thm_api",
+        "thm_provisioning",
+        "thm_printer_common",
+        "thm_printer_bambu",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker",
+        "thm_printer_prusa",
+        "thm_local_ui",
+        "thm_web_ui",
+        "thm_update",
+        "thm_diagnostics",
+        "thm_app"
+      ],
+      "entry": "thm_app"
+    }
+  },
+  "policy": {
+    "physical_provider": "thm_actuator_hal",
+    "sole_actuator_consumer": "thm_output_gate",
+    "sole_composition_root": "thm_app",
+    "safety": "thm_safety",
+    "physical_profile": "product_candidate",
+    "prohibited_provider_areas": [
+      "network",
+      "printer",
+      "ui"
+    ],
+    "product_profile_is_not_deployment_authorization": true
+  },
+  "notes": [
+    "Project logical graph only, not generated SDK graph.",
+    "Physical candidate is a review profile, not permission to build/flash/run a product.",
+    "App private dependencies are expanded from selected profile excluding the raw actuator provider; that provider is private to output gate.",
+    "target_mock is non-actuating and must use an electrically qualified test context before execution."
+  ]
+}

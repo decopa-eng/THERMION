@@ -24,3 +24,7 @@ No numerical thresholds, control gains or GPIO polarity approved for implementat
 ## Owner modularity decision (2026-12-25)
 
 Fully modular firmware is mandatory. See [MODULAR-ARCHITECTURE.md](MODULAR-ARCHITECTURE.md) for proposed component boundaries, explicit versioned contracts, private ownership, dependency direction and verification rules. A compatible private implementation change must not require unrelated module edits; whole-image and applicable safety, timing and resource regressions still required. This does not admit a GPIO, gain, threshold, provider, implementation, physical operation or waiver. All existing safety and clean-room requirements remain controlling.
+
+## Modularity refinement (2026-12-25)
+
+[Revision 02](MODULAR-ARCHITECTURE.md) supersedes the 27-component proposal with 33 logical components, explicit project graph, private actuator provider, separated application API/transport and non-actuating profile exclusions. Internal design checks only. Actual independent admission, generated build graph, semantic contracts, resource and physical validation remain open.

@@ -19,3 +19,6 @@ For new tasks, add stable identifiers without renumbering, record reason and upd
 ## Owner modularity directive (2026-12-25)
 
 Read [AGENT-HANDOVER.md](AGENT-HANDOVER.md) for the portable takeover directive and [modular architecture contract](spec/MODULAR-ARCHITECTURE.md) before design changes. Maintain independently testable components, versioned contracts, private state and acyclic dependencies. No unrelated module source edits for compatible private changes; always full-link and run applicable integration, resource and safety regressions. The single research reading point is [Rev 08](research/CONSOLIDATED-RESEARCH.md) for authorized analyst/reviewer roles only; independent implementers consume reviewed neutral handoffs. Preserve all existing restrictions.
+
+
+Modular architecture Rev 02 is the current design proposal; see [graph](spec/MODULE-GRAPH.json) and run `node tools/check_modular_architecture.cjs` on graph changes. Declared graph validation is not actual code/SDK dependency enforcement, independent review or deployment approval. Preserve separate profile, capability and safety evidence.

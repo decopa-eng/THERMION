@@ -524,9 +524,12 @@ Priority: conditional. Traceability: A01-GAP-01/05; THM-OPEN-006; R054-FIND-001;
 
 ## Controlling source records
 
-- [Unified research catalogue Rev 07](research/CONSOLIDATED-RESEARCH.md), [Agent 02 AC01–25](research/agent02/CONSOLIDATED-RESEARCH.md), [Agent 01 gaps](research/agent01/CONSOLIDATED-RESEARCH.md), [Agent 98 R062](research/agent98/R062-final-receipt-verification.md), [Agent 99 R015](research/agent99/R015-closure-delta.md).
+- [Unified research catalogue Rev 08](research/CONSOLIDATED-RESEARCH.md), [Agent 02 AC01–25](research/agent02/CONSOLIDATED-RESEARCH.md), [Agent 01 gaps](research/agent01/CONSOLIDATED-RESEARCH.md), [Agent 98 R062](research/agent98/R062-final-receipt-verification.md), [Agent 99 R015](research/agent99/R015-closure-delta.md).
 - [Draft safety requirements](spec/requirements.md), [canonical open gates](research/open-issues.md), [historical Agent 00 record](AGENT-00-HANDOVER.md).
 
 ## Owner modularity requirement — 2026-12-25 (existing task acceptance criteria)
 
 [Modular architecture contract](spec/MODULAR-ARCHITECTURE.md) applies to CR-02/03/04/06/07/08, SDK-05/11/12, HAL, MOD, TST and relevant SAF/AC. Require component dependency graph, versioned public contracts, private state, exclusive output authority, independent contract tests, change-impact classification and full-image regression receipts. No direct cross-module private access or cyclic dependencies. Do not add checklist IDs or mark tasks complete merely because this design was documented. Existing 342-entry denominator and eight outstanding optimization evidence checkpoints unchanged.
+
+
+Modular acceptance refinement: [Rev 02](spec/MODULAR-ARCHITECTURE.md) and [declared graph](spec/MODULE-GRAPH.json). CR/SDK/HAL/TST existing tasks must enforce actual generated graph, raw actuator ownership, separate transport/API, profile exclusion, lifecycle and timing/resource contracts. No new checklist IDs or completion claims from the design validator.

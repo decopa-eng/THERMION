@@ -38,3 +38,6 @@ The owner may assign or replace agents without notice; no permanent single-agent
 - [AGENT-HANDOVER.md](AGENT-HANDOVER.md) — standalone handover directive for any agent.
 - [Modular architecture contract](spec/MODULAR-ARCHITECTURE.md) — owner-mandated component isolation, explicit contracts and regression rules; not yet implemented.
 - [Unified research master Rev 08](research/CONSOLIDATED-RESEARCH.md) — authorized analyst/reviewer catalogue, including complete pinned research inventory and added thematic coverage. Not an approved implementation input.
+
+
+Modularity update: [Rev 02 design](spec/MODULAR-ARCHITECTURE.md) proposes 33 logical components; [graph](spec/MODULE-GRAPH.json) and [review](spec/MODULAR-ARCHITECTURE-REVIEW.md) are machine-checkable design evidence, not implemented product firmware.
