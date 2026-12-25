@@ -71,3 +71,11 @@ target_link_libraries(thm_api PUBLIC thm_network_contracts)
 add_executable(thm_auth_api_tests tests/auth_api_tests.cpp)
 target_link_libraries(thm_auth_api_tests PRIVATE thm_auth thm_api)
 add_test(NAME network_mock_auth_api COMMAND thm_auth_api_tests)
+
+# All fixture owners in a test-only executable; ABI and link evidence, not target RAM.
+add_executable(thm_network_resource_tests tests/network_resource_tests.cpp)
+target_link_libraries(thm_network_resource_tests PRIVATE thm_wifi thm_http thm_mqtt thm_websocket thm_tls thm_auth thm_api)
+add_test(NAME network_mock_resources COMMAND thm_network_resource_tests)
+foreach(test_target IN ITEMS thm_wifi_tests thm_http_session_tests thm_http_request_tests thm_mqtt_tests thm_websocket_tests thm_tls_tests thm_auth_api_tests thm_network_resource_tests)
+  target_link_options(${test_target} PRIVATE "-Wl,-Map,${CMAKE_CURRENT_BINARY_DIR}/${test_target}.map")
+endforeach()

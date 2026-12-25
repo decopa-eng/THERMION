@@ -27,6 +27,7 @@ TEST_OWNERS = {
     "websocket_tests.cpp": {"thm_websocket", "thm_wifi"},
     "tls_tests.cpp": {"thm_wifi", "thm_http", "thm_mqtt", "thm_websocket", "thm_tls"},
     "auth_api_tests.cpp": {"thm_auth", "thm_api"},
+    "network_resource_tests.cpp": OWNERS,
 }
 
 

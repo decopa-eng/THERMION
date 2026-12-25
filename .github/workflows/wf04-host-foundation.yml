@@ -40,4 +40,5 @@ jobs:
           cmake -S firmware/network_mock -B "$RUNNER_TEMP/network_mock" -G Ninja -DTHM_SANITIZERS=${{ matrix.sanitizer }} -DCMAKE_BUILD_TYPE=Debug
           cmake --build "$RUNNER_TEMP/network_mock" --verbose
           python3 firmware/network_mock/audit_network_build.py "$RUNNER_TEMP/network_mock/compile_commands.json"
+          python3 firmware/network_mock/audit_network_link.py "$RUNNER_TEMP/network_mock"
           ctest --test-dir "$RUNNER_TEMP/network_mock" --output-on-failure -V
