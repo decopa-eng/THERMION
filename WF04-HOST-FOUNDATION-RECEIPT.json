@@ -1,0 +1,92 @@
+{
+  "status": "HOST_FOUNDATION_VERIFIED",
+  "tested_commit": "2d17c4d5ec55a9ec1ee2c6d52a36277b64f3e973",
+  "run_id": 51735310437,
+  "host_jobs": [
+    {
+      "id": 159933475426,
+      "checks": 33,
+      "ctest_cases": 2,
+      "checkout_verified": true,
+      "warning_markers": 0
+    },
+    {
+      "id": 159933475852,
+      "checks": 33,
+      "ctest_cases": 2,
+      "checkout_verified": true,
+      "warning_markers": 0
+    }
+  ],
+  "profiles": [
+    "normal",
+    "address+undefined sanitizers"
+  ],
+  "regressions": [
+    {
+      "run_id": 51735310391,
+      "name": "Development workflow consistency",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "job_id": 159933474980,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 51735310415,
+      "name": "Neutral specification consistency",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "job_id": 159933474942,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 51735310422,
+      "name": "Documentation consistency",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "job_id": 159933475456,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 51735310428,
+      "name": "Independent review preparation",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "job_id": 159933475188,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 51735310437,
+      "name": "WF04 original host foundation",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "job_id": 159933475426,
+          "conclusion": "success"
+        },
+        {
+          "job_id": 159933475852,
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "review_preparation_negative_checks": 70,
+  "review_preparation_warning_markers": 0,
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "scope": "Four-module non-actuating host foundation only. No product link, physical operation, independent acceptance or product task closure.",
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

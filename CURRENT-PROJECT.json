@@ -287,7 +287,7 @@
     "source_exposed": true
   },
   "wf04": {
-    "status": "HOST_FOUNDATION_REFINED_PENDING_CI",
+    "status": "HOST_FOUNDATION_VERIFIED",
     "scope": "HOST_MOCK_FOUNDATION_ONLY",
     "paths": [
       "firmware/host/CMakeLists.txt",
@@ -312,6 +312,11 @@
       "ctest_cases_per_profile": 2,
       "conclusion": "success",
       "scope": "Host only"
-    }
+    },
+    "receipt": "WF04-HOST-FOUNDATION-RECEIPT.json",
+    "tested_commit": "2d17c4d5ec55a9ec1ee2c6d52a36277b64f3e973",
+    "run_id": 51735310437,
+    "host_checks_per_profile": 33,
+    "next": "Extend original mock contracts and host test model, then verify the non-actuating target scaffold and effective ESP-IDF C++23 configuration; keep product and physical admission open."
   }
 }
