@@ -1,10 +1,10 @@
 {
-  "revision": "01",
+  "revision": "02",
   "status": "ANALYST_ONLY_REVIEW_CANDIDATE",
   "snapshot": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
   "exception_inventory_blob": "5ecff67271fd8c95678096c74299d591b2929a69",
-  "reviewed_topic_count": 8,
-  "remaining_topic_routes": 28,
+  "reviewed_topic_count": 20,
+  "remaining_topic_routes": 16,
   "weak_artifact_links_unreviewed": 15,
   "independent_review": false,
   "product_implementation_admitted": false,
@@ -349,7 +349,517 @@
       "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
       "direct_product_evidence": false,
       "independent_approval": false
+    },
+    {
+      "path": "research/legacy-dirty-producers.md",
+      "git_blob": "bbfaa2e97f79ef1e70b5a535a24f821b6ae2d04a",
+      "line_ranges": [
+        [
+          26,
+          30
+        ]
+      ],
+      "prior_groups": [
+        "ui"
+      ],
+      "reviewed_candidate_groups": [
+        "storage",
+        "control",
+        "verification"
+      ],
+      "evidence_class": "BOUNDED_REFERENCE_STATIC_ONLY",
+      "conclusion": "A change notification or persistence request does not establish a durable commit. Selected static producer paths do not prove successful flash writes or restart behavior.",
+      "requirement_ids": [
+        "THM-NR-11-03",
+        "THM-NR-13-01",
+        "THM-NR-13-02",
+        "THM-NR-14-02"
+      ],
+      "task_ids": [
+        "THM-WP-MOD-12",
+        "THM-WP-NVS-05",
+        "THM-WP-NVS-08",
+        "THM-WP-NVS-12",
+        "THM-WP-SAF-09",
+        "THM-WP-TST-08"
+      ],
+      "review_objective": "Review separate inhibition, durable outcome, interrupted persistence, retry and re-arm objectives without assuming that a report means a committed record.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
+    },
+    {
+      "path": "research/local-action-record-ownership.md",
+      "git_blob": "3a7421e06d80807197527cc782bf9557beaa2e5c",
+      "line_ranges": [
+        [
+          17,
+          19
+        ]
+      ],
+      "prior_groups": [
+        "ui"
+      ],
+      "reviewed_candidate_groups": [
+        "control",
+        "resource",
+        "ui"
+      ],
+      "evidence_class": "BOUNDED_REFERENCE_STATIC_ONLY",
+      "conclusion": "Queued, consumed, acknowledged and durable local actions are different states. Selected record references are not a delivery, ownership or runtime proof.",
+      "requirement_ids": [
+        "THM-NR-11-04",
+        "THM-NR-13-02",
+        "THM-NR-18-01",
+        "THM-NR-18-02",
+        "THM-NR-21-01"
+      ],
+      "task_ids": [
+        "THM-WP-MOD-09",
+        "THM-WP-MOD-10",
+        "THM-WP-NET-10",
+        "THM-WP-RAM-12",
+        "THM-WP-TST-12",
+        "THM-WP-UI-14"
+      ],
+      "review_objective": "Review bounded delivery, overflow reporting, retirement and reset behavior; UI notification cannot own safety authority.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
+    },
+    {
+      "path": "research/notification-producer-inventory.md",
+      "git_blob": "56f92d8e84af5e244aba9f162240c0bc4ec88a59",
+      "line_ranges": [
+        [
+          23,
+          31
+        ]
+      ],
+      "prior_groups": [
+        "ui"
+      ],
+      "reviewed_candidate_groups": [
+        "resource",
+        "control",
+        "verification"
+      ],
+      "evidence_class": "BOUNDED_REFERENCE_STATIC_ONLY",
+      "conclusion": "Repeated setting of an event bit need not retain multiplicity. Bounded negative address searches do not prove that a consumer or clearing path is absent.",
+      "requirement_ids": [
+        "THM-NR-03-02",
+        "THM-NR-13-01",
+        "THM-NR-18-01",
+        "THM-NR-18-04",
+        "THM-NR-20-01"
+      ],
+      "task_ids": [
+        "THM-WP-SAF-08",
+        "THM-WP-SAF-11",
+        "THM-WP-NVS-12",
+        "THM-WP-NET-10",
+        "THM-WP-CPU-04",
+        "THM-WP-TST-12"
+      ],
+      "review_objective": "Review event coalescence versus occurrence semantics, ownership, reset and independent inhibit; verify completion and loss without assuming event counts equal actions.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
+    },
+    {
+      "path": "research/ota-integrity-cross-version.md",
+      "git_blob": "369c6007e22553c4e06aa0257b049dfddde33db0",
+      "line_ranges": [
+        [
+          6,
+          11
+        ],
+        [
+          16,
+          22
+        ]
+      ],
+      "prior_groups": [
+        "continuity"
+      ],
+      "reviewed_candidate_groups": [
+        "update",
+        "storage",
+        "network"
+      ],
+      "evidence_class": "BOUNDED_REFERENCE_STATIC_LIMIT_ONLY",
+      "conclusion": "Digest equality is not authentication; standalone application data do not establish actual partition, bootloader or security state. Diagnostic strings cannot establish successful rollback or confirmation.",
+      "requirement_ids": [
+        "THM-NR-15-01",
+        "THM-NR-15-02",
+        "THM-NR-15-03",
+        "THM-NR-15-04",
+        "THM-NR-16-01"
+      ],
+      "task_ids": [
+        "THM-WP-OTA-02",
+        "THM-WP-OTA-03",
+        "THM-WP-OTA-06",
+        "THM-WP-OTA-07",
+        "THM-WP-OTA-08",
+        "THM-WP-OTA-09",
+        "THM-WP-OTA-10",
+        "THM-WP-SEC-10",
+        "THM-WP-TST-09"
+      ],
+      "review_objective": "Review independent image admission, authenticated metadata, recovery lifecycle and actual qualified partition identity; no reference layout or write authorization.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
+    },
+    {
+      "path": "research/ota-journal-schema-integrity.md",
+      "git_blob": "53998a3b16a20e223ad13601dc04ecd73b068ffd",
+      "line_ranges": [
+        [
+          26,
+          46
+        ],
+        [
+          48,
+          61
+        ]
+      ],
+      "prior_groups": [
+        "continuity"
+      ],
+      "reviewed_candidate_groups": [
+        "update",
+        "storage",
+        "verification"
+      ],
+      "evidence_class": "BOUNDED_REFERENCE_STATIC_ONLY",
+      "conclusion": "Missing, malformed and unreadable durable records have different meanings; integrity validation and observed bounds do not establish atomic recovery or complete schema semantics.",
+      "requirement_ids": [
+        "THM-NR-13-02",
+        "THM-NR-14-01",
+        "THM-NR-14-02",
+        "THM-NR-15-02",
+        "THM-NR-18-04"
+      ],
+      "task_ids": [
+        "THM-WP-NVS-02",
+        "THM-WP-NVS-04",
+        "THM-WP-NVS-05",
+        "THM-WP-NVS-08",
+        "THM-WP-OTA-08",
+        "THM-WP-OTA-11",
+        "THM-WP-OTA-12",
+        "THM-WP-TST-09"
+      ],
+      "review_objective": "Review independent absent/corrupt/interrupted journal cases, version and lifecycle checks, representability and recovery outcome; no reference journal schema adopted.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
+    },
+    {
+      "path": "research/puback-guard-sequence-reservation-link.md",
+      "git_blob": "30bcdfc783dd4bfa1d8bc5c309f1f2a0dee9bc4f",
+      "line_ranges": [
+        [
+          31,
+          53
+        ]
+      ],
+      "prior_groups": [
+        "build"
+      ],
+      "reviewed_candidate_groups": [
+        "network",
+        "update",
+        "storage"
+      ],
+      "evidence_class": "BOUNDED_REFERENCE_STATIC_ONLY",
+      "conclusion": "Transport message acknowledgement, local completion context and durable identity allocation are distinct. Static branches do not establish broker delivery or server application acknowledgement.",
+      "requirement_ids": [
+        "THM-NR-13-02",
+        "THM-NR-14-02",
+        "THM-NR-15-02",
+        "THM-NR-18-04"
+      ],
+      "task_ids": [
+        "THM-WP-NET-04",
+        "THM-WP-NET-08",
+        "THM-WP-NET-12",
+        "THM-WP-NVS-05",
+        "THM-WP-OTA-11",
+        "THM-WP-OTA-12",
+        "THM-WP-TST-10"
+      ],
+      "review_objective": "Review stale/duplicate completion, failed durable allocation and uncertain transport outcome; never advance a newer operation from an old acknowledgement.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
+    },
+    {
+      "path": "research/startup-heap-reclaim.md",
+      "git_blob": "9ccc269d0e3b79669881a81e678af38d1c08588d",
+      "line_ranges": [
+        [
+          11,
+          11
+        ],
+        [
+          30,
+          30
+        ]
+      ],
+      "prior_groups": [
+        "hardware"
+      ],
+      "reviewed_candidate_groups": [
+        "resource",
+        "build",
+        "verification"
+      ],
+      "evidence_class": "BOUNDED_REFERENCE_STATIC_LIMIT_ONLY",
+      "conclusion": "Static heap region and deferred registration arithmetic is not actual registered capacity, free heap or largest block. Runtime reservations and allocator costs require measurement.",
+      "requirement_ids": [
+        "THM-NR-18-03",
+        "THM-NR-19-01",
+        "THM-NR-19-03"
+      ],
+      "task_ids": [
+        "THM-WP-RAM-01",
+        "THM-WP-RAM-02",
+        "THM-WP-RAM-03",
+        "THM-WP-RAM-04",
+        "THM-WP-RAM-05",
+        "THM-WP-RAM-07",
+        "THM-WP-RAM-16"
+      ],
+      "review_objective": "Review actual capability-specific heap metrics, deferred registration and simultaneous residency for admitted configurations; no savings inferred from reference arithmetic.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
+    },
+    {
+      "path": "research/task-notification-resource.md",
+      "git_blob": "7665c0f57ba0531c7b21a7f9337aec979d164675",
+      "line_ranges": [
+        [
+          15,
+          21
+        ]
+      ],
+      "prior_groups": [
+        "ui"
+      ],
+      "reviewed_candidate_groups": [
+        "resource",
+        "control",
+        "verification"
+      ],
+      "evidence_class": "BOUNDED_REFERENCE_STATIC_ONLY",
+      "conclusion": "Task notification count and delivered callbacks need not be equal. Static call inventories do not prove latency, stack sufficiency or interchangeable queue semantics.",
+      "requirement_ids": [
+        "THM-NR-03-02",
+        "THM-NR-03-04",
+        "THM-NR-18-01",
+        "THM-NR-18-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04"
+      ],
+      "task_ids": [
+        "THM-WP-RAM-06",
+        "THM-WP-RAM-07",
+        "THM-WP-RAM-12",
+        "THM-WP-CPU-04",
+        "THM-WP-CPU-06",
+        "THM-WP-CPU-08",
+        "THM-WP-CPU-15",
+        "THM-WP-TST-12"
+      ],
+      "review_objective": "Review payload ownership, ordering, multiplicity, backpressure and measured notification-to-run latency and stack margins; no primitive substitution selected.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
+    },
+    {
+      "path": "research/auto-observation-acceptance.md",
+      "git_blob": "314402f69c55bb6c6a9069cc09e91306bfdd6ae8",
+      "line_ranges": [
+        [
+          9,
+          21
+        ],
+        [
+          23,
+          23
+        ]
+      ],
+      "prior_groups": [
+        "ui"
+      ],
+      "reviewed_candidate_groups": [
+        "printer",
+        "network",
+        "control"
+      ],
+      "evidence_class": "ABSTRACT_MODEL_AND_BOUNDED_STATIC_CONTEXT",
+      "conclusion": "A complete transaction, individual field validity, clock certainty and local permission are different conditions. The bounded abstract oracle assumes a trusted epoch and unambiguous elapsed window; no actual firmware tests.",
+      "requirement_ids": [
+        "THM-NR-03-01",
+        "THM-NR-11-01",
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03"
+      ],
+      "task_ids": [
+        "THM-WP-INT-06",
+        "THM-WP-INT-09",
+        "THM-WP-INT-10",
+        "THM-WP-MOD-04",
+        "THM-WP-SAF-11",
+        "THM-WP-TST-10"
+      ],
+      "review_objective": "Review independently authored missing/invalid field, retired session, ambiguous clock and local inhibit cases without selecting a protocol field set or timeout.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
+    },
+    {
+      "path": "research/auto-observation-order.md",
+      "git_blob": "d86dbba1246aadfb202665132a5c828516f403dc",
+      "line_ranges": [
+        [
+          7,
+          11
+        ],
+        [
+          24,
+          28
+        ]
+      ],
+      "prior_groups": [
+        "ui"
+      ],
+      "reviewed_candidate_groups": [
+        "printer",
+        "network",
+        "control"
+      ],
+      "evidence_class": "ABSTRACT_MODEL_ONLY",
+      "conclusion": "Last arrival can regress field state and a global watermark can discard useful partial observations. An abstract per-field ordering result does not establish coherence, freshness or trusted source identity.",
+      "requirement_ids": [
+        "THM-NR-06-02",
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-18-04"
+      ],
+      "task_ids": [
+        "THM-WP-INT-08",
+        "THM-WP-INT-09",
+        "THM-WP-INT-10",
+        "THM-WP-NET-12",
+        "THM-WP-SAF-11",
+        "THM-WP-TST-10"
+      ],
+      "review_objective": "Review reorder, duplicate, session retirement and conflicting observations; keep coherent snapshot requirements separate from order. No sequence implementation selected.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
+    },
+    {
+      "path": "research/ota-envelope-builder.md",
+      "git_blob": "803342ec58bb3677b5fc8079f464534ff9930357",
+      "line_ranges": [
+        [
+          26,
+          30
+        ],
+        [
+          42,
+          44
+        ]
+      ],
+      "prior_groups": [
+        "ui"
+      ],
+      "reviewed_candidate_groups": [
+        "update",
+        "network",
+        "verification"
+      ],
+      "evidence_class": "BOUNDED_REFERENCE_STATIC_LIMIT_ONLY",
+      "conclusion": "Observed random-register use does not establish cryptographic entropy and a numeric timestamp transform does not establish time source or units. Topic context is not delivery or backend acceptance.",
+      "requirement_ids": [
+        "THM-NR-03-01",
+        "THM-NR-15-02",
+        "THM-NR-16-01",
+        "THM-NR-18-04",
+        "THM-NR-20-02"
+      ],
+      "task_ids": [
+        "THM-WP-OTA-05",
+        "THM-WP-OTA-11",
+        "THM-WP-NET-04",
+        "THM-WP-NET-12",
+        "THM-WP-SEC-04",
+        "THM-WP-DIA-01",
+        "THM-WP-TST-10"
+      ],
+      "review_objective": "Review explicit time provenance and identifier collision/retirement policy; require appropriate public SDK trust/entropy evidence where security depends on it. No private envelope or token format adopted.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
+    },
+    {
+      "path": "research/primary-resource-ledger.md",
+      "git_blob": "9d7febc22d90cb9f254d6589494dfe35b6880c91",
+      "line_ranges": [
+        [
+          16,
+          16
+        ],
+        [
+          31,
+          42
+        ],
+        [
+          48,
+          61
+        ]
+      ],
+      "prior_groups": [
+        "ui"
+      ],
+      "reviewed_candidate_groups": [
+        "resource",
+        "build",
+        "verification"
+      ],
+      "evidence_class": "DERIVED_STATIC_LEDGER_ONLY",
+      "conclusion": "Static reservations, component accounting limits and runtime allocations must not be double-counted or treated as measured residency. Prior image comparisons lack feature equivalence.",
+      "requirement_ids": [
+        "THM-NR-17-03",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04"
+      ],
+      "task_ids": [
+        "THM-WP-FWO-02",
+        "THM-WP-FWO-03",
+        "THM-WP-FWO-12",
+        "THM-WP-RAM-01",
+        "THM-WP-RAM-16",
+        "THM-WP-CPU-14",
+        "THM-WP-WFO-14",
+        "THM-WP-WFO-16",
+        "THM-WP-TST-20"
+      ],
+      "review_objective": "Review matched feature/workload budgets for Flash, RAM, CPU and Wi-Fi with actual allocation lifetimes and independent timing/safety constraints; no product optimization closure.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
     }
   ],
-  "policy": "Eight historical uncertain topic routes read at the pinned source snapshot. Corrected candidate routing and task-specific review objectives, not actual acceptance or direct product evidence. Historical exception inventory is immutable; remaining 28 topic routes and 15 weak artifact links stay conditional on relevance. Never forward this analyst-only trace to an unexposed implementer."
+  "policy": "Twenty historical uncertain topic routes read at the pinned source snapshot; eight in Rev01 plus twelve in Rev02. Candidate routes and objectives, not direct product evidence or independent acceptance. Historical exception inventory immutable; sixteen remaining topic routes and fifteen weak artifact links conditional on relevance. Never forward analyst-only trace to an unexposed implementer."
 }
