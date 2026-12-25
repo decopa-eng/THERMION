@@ -595,8 +595,20 @@
         "follow_up": "Verified 274 sensor assertions / 1667 all host assertions per profile at 7f327c3f; 15/15 CTest, no warnings."
       }
     },
+    "extension_link": {
+      "candidate_commit": "8c6f738c1ba4b2fb35ead6ccf13e4d6eb69bc864",
+      "run_id": 51859608523,
+      "status": "CI_PENDING_AT_OBSERVATION",
+      "scope": "UNAVAILABLE_FOUNDATION_PRINTER_UPDATE_STATIC_RETENTION_ONLY",
+      "first_party_units_declared": 34,
+      "extension_owner_units_declared": 15,
+      "public_apis_declared": 42,
+      "physical_operation_authorized": false,
+      "runtime_measured": false,
+      "product_image_measured": false
+    },
     "combined_link": {
-      "status": "REV150_PACKED_MEASUREMENT_VERIFIED_REV151_CEILINGS_PENDING",
+      "status": "REV151_PACKED_CEILINGS_VERIFIED",
       "paths": [
         "firmware/combined_mock/combined_link.py",
         "firmware/combined_mock/README.md",
@@ -671,11 +683,16 @@
       "packed_ceiling_candidate": {
         "candidate_commit": "e01316930236fd32764e1f55a19eae56ff5c58bd",
         "run_id": 51859062492,
-        "status": "CI_PENDING_AT_OBSERVATION",
+        "status": "SUCCESS",
         "packed_limits_declared": 9,
         "additional_negative_cases": 24,
         "product_budget": false,
-        "runtime_measured": false
+        "runtime_measured": false,
+        "job_id": 160329516244,
+        "packed_limits_verified": 9,
+        "negative_cases_verified": 24,
+        "regressions": 0,
+        "warning_markers": 0
       },
       "flash_section_gate_candidate": {
         "candidate_commit": "f3ac0260701bfaacaf1bbf488a0655263640e3b2",
