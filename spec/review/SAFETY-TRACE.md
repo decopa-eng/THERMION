@@ -1,6 +1,6 @@
 # Safety-specific verification trace — reviewer supplement
 
-Revision 02 | DRAFT, no executed tests or independent acceptance. Existing 14 SAF rows and 31 scenario objectives remain unchanged in identity. Each scenario has its own evidence tiers; row tiers are their union. All 103 scenario/evidence pairs are NOT_COLLECTED. Each tier requires actual reviewed evidence or a separately justified independent scope disposition where genuinely inapplicable. Missing, fabricated or wrong-tier evidence is not a pass. Host/mock evidence cannot replace actual qualified protection, board, plant or metrology evidence. No numerical settings, physical assessment instructions, device operations or physical authorization. This supplement preserves original SAF wording and the existing backlog and decision denominator. The original pinned WF-01 files remain historical evidence.
+Revision 03 | DRAFT, no executed tests or independent acceptance. Existing 14 SAF rows and 31 scenario objectives remain unchanged in identity. Each scenario has its own evidence tiers; row tiers are their union. All 103 scenario/evidence pairs are NOT_COLLECTED. Each tier requires actual reviewed evidence or a separately justified independent scope disposition where genuinely inapplicable. Missing, fabricated or wrong-tier evidence is not a pass. Host/mock evidence cannot replace actual qualified protection, board, plant or metrology evidence. No numerical settings, physical assessment instructions, device operations or physical authorization. This supplement preserves original SAF wording and the existing backlog and decision denominator. The original pinned WF-01 files remain historical evidence. All 103 scenario/evidence pairs are routed to existing workflow milestones; no new task or gate. See [workflow evidence contract](../../WORKFLOW-EVIDENCE.md).
 
 | SAF | Primary task | Direct behavioral obligations | Required evidence tiers (union) | Open decisions |
 |---|---|---|---|---|
@@ -93,3 +93,113 @@ Revision 02 | DRAFT, no executed tests or independent acceptance. Existing 14 SA
 
 - **SAF-V-14-STUCK_SWITCH:** Qualified evaluation of stuck output hazard. Expected: Software off command is not proof of isolation; applicable independent protection evidence required. Required evidence: QUALIFIED_PROTECTION. Status: NOT_EXECUTED / NOT_COLLECTED.
 - **SAF-V-14-SINGLE_FAULT:** Applicable single-point failure analysis. Expected: Review actual board, protection and residual risk; unresolved failure prevents acceptance. Required evidence: QUALIFIED_PROTECTION. Status: NOT_EXECUTED / NOT_COLLECTED.
+
+## Evidence routing to existing workflow milestones
+
+Each route is planned only, not action authorization. First stage indicates the evidence-producing milestone; preparatory work may occur earlier within admitted scope. WF-17 remains non-actuating; WF-18 requires separate qualified authorization and verified prerequisites. WF-19 checks change impact and returns to responsible qualification stages as needed. WF-21 reviews applicable evidence for the exact frozen candidate. No waiver of required physical or safety evidence.
+
+| Scenario | Tier | First stage | Required follow-up | Scope |
+|---|---|---|---|---|
+| SAF-V-01-RESET | HOST_MOCK | WF-07 | WF-15 | MOCK_ONLY |
+| SAF-V-01-RESET | QUALIFIED_BOARD | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-01-RESET | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-01-PRE_APP | QUALIFIED_BOARD | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-01-PRE_APP | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-02-OPEN | HOST_MOCK | WF-07 | WF-15 | MOCK_ONLY |
+| SAF-V-02-OPEN | QUALIFIED_METROLOGY | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-02-OPEN | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-02-OPEN | TARGET_TIMING | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-02-OPEN_RECOVERY | HOST_MOCK | WF-08 | WF-15 | MOCK_ONLY |
+| SAF-V-02-OPEN_RECOVERY | QUALIFIED_METROLOGY | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-02-OPEN_RECOVERY | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-02-OPEN_RECOVERY | TARGET_TIMING | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-03-SHORT | HOST_MOCK | WF-07 | WF-15 | MOCK_ONLY |
+| SAF-V-03-SHORT | QUALIFIED_METROLOGY | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-03-SHORT | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-03-SHORT | TARGET_TIMING | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-03-SHORT_RECOVERY | HOST_MOCK | WF-08 | WF-15 | MOCK_ONLY |
+| SAF-V-03-SHORT_RECOVERY | QUALIFIED_METROLOGY | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-03-SHORT_RECOVERY | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-03-SHORT_RECOVERY | TARGET_TIMING | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-04-PTC_LIMIT | HOST_MOCK | WF-07 | WF-15 | MOCK_ONLY |
+| SAF-V-04-PTC_LIMIT | QUALIFIED_METROLOGY | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-04-PTC_LIMIT | QUALIFIED_PROTECTION | WF-17 | WF-18 | ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL |
+| SAF-V-04-PTC_LIMIT | TARGET_TIMING | WF-17 | WF-18 | ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL |
+| SAF-V-04-PTC_INVALID | HOST_MOCK | WF-07 | WF-15 | MOCK_ONLY |
+| SAF-V-04-PTC_INVALID | QUALIFIED_METROLOGY | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-04-PTC_INVALID | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-04-PTC_INVALID | TARGET_TIMING | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-05-CHAMBER_LIMIT | HOST_MOCK | WF-07 | WF-15 | MOCK_ONLY |
+| SAF-V-05-CHAMBER_LIMIT | QUALIFIED_METROLOGY | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-05-CHAMBER_LIMIT | QUALIFIED_PROTECTION | WF-17 | WF-18 | ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL |
+| SAF-V-05-CHAMBER_LIMIT | TARGET_TIMING | WF-17 | WF-18 | ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL |
+| SAF-V-05-CHAMBER_INVALID | HOST_MOCK | WF-07 | WF-15 | MOCK_ONLY |
+| SAF-V-05-CHAMBER_INVALID | QUALIFIED_METROLOGY | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-05-CHAMBER_INVALID | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-05-CHAMBER_INVALID | TARGET_TIMING | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-06-INSUFFICIENT_RISE | HOST_MOCK | WF-07 | WF-15 | MOCK_ONLY |
+| SAF-V-06-INSUFFICIENT_RISE | QUALIFIED_PLANT | WF-18 | None additional | SEPARATELY_AUTHORIZED_THERMAL |
+| SAF-V-06-INSUFFICIENT_RISE | QUALIFIED_PROTECTION | WF-17 | WF-18 | ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL |
+| SAF-V-06-INSUFFICIENT_RISE | TARGET_TIMING | WF-17 | WF-18 | ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL |
+| SAF-V-06-CONTRADICTION | HOST_MOCK | WF-07 | WF-15 | MOCK_ONLY |
+| SAF-V-06-CONTRADICTION | QUALIFIED_PLANT | WF-18 | None additional | SEPARATELY_AUTHORIZED_THERMAL |
+| SAF-V-06-CONTRADICTION | QUALIFIED_PROTECTION | WF-17 | WF-18 | ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL |
+| SAF-V-06-CONTRADICTION | TARGET_TIMING | WF-17 | WF-18 | ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL |
+| SAF-V-07-STALE | HOST_MOCK | WF-07 | WF-15 | MOCK_ONLY |
+| SAF-V-07-STALE | QUALIFIED_METROLOGY | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-07-STALE | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-07-STALE | TARGET_TIMING | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-07-IMPLAUSIBLE | HOST_MOCK | WF-07 | WF-15 | MOCK_ONLY |
+| SAF-V-07-IMPLAUSIBLE | QUALIFIED_METROLOGY | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-07-IMPLAUSIBLE | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-07-FILTER | HOST_MOCK | WF-07 | WF-15 | MOCK_ONLY |
+| SAF-V-07-FILTER | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-07-FILTER | TARGET_TIMING | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-08-WATCHDOG | HOST_MOCK | WF-07 | WF-15 | MOCK_ONLY |
+| SAF-V-08-WATCHDOG | QUALIFIED_BOARD | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-08-WATCHDOG | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-08-WATCHDOG | TARGET_TIMING | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-08-STARVATION | HOST_MOCK | WF-07 | WF-15 | MOCK_ONLY |
+| SAF-V-08-STARVATION | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-08-STARVATION | TARGET_TIMING | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-08-RESET_REARM | HOST_MOCK | WF-08 | WF-15 | MOCK_ONLY |
+| SAF-V-08-RESET_REARM | QUALIFIED_BOARD | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-08-RESET_REARM | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-09-POWER_LOSS | HOST_MOCK | WF-09 | WF-15 | MOCK_ONLY |
+| SAF-V-09-POWER_LOSS | QUALIFIED_BOARD | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-09-POWER_LOSS | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-09-POWER_LOSS | TARGET_PERSISTENCE | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-09-PERSISTENCE | HOST_MOCK | WF-09 | WF-15 | MOCK_ONLY |
+| SAF-V-09-PERSISTENCE | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-09-PERSISTENCE | TARGET_PERSISTENCE | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-10-INTERLOCK | HOST_MOCK | WF-08 | WF-15 | MOCK_ONLY |
+| SAF-V-10-INTERLOCK | QUALIFIED_BOARD | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-10-INTERLOCK | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-10-INTERLOCK | TARGET_TIMING | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-10-RESIDUAL | HOST_MOCK | WF-08 | WF-15 | MOCK_ONLY |
+| SAF-V-10-RESIDUAL | QUALIFIED_PROTECTION | WF-17 | WF-18 | ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL |
+| SAF-V-10-RESIDUAL | TARGET_TIMING | WF-17 | WF-18 | ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL |
+| SAF-V-11-REGULATION_LOSS | BUILD_INSPECTION | WF-15 | WF-16 | MOCK_THEN_EXACT_ADMITTED_LINK |
+| SAF-V-11-REGULATION_LOSS | HOST_MOCK | WF-07 | WF-15 | MOCK_ONLY |
+| SAF-V-11-REGULATION_LOSS | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-11-REGULATION_LOSS | TARGET_TIMING | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-11-NETWORK_LOSS | HOST_MOCK | WF-07 | WF-15 | MOCK_ONLY |
+| SAF-V-11-NETWORK_LOSS | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-11-NETWORK_LOSS | TARGET_TIMING | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-11-COMMIT_RACE | BUILD_INSPECTION | WF-15 | WF-16 | MOCK_THEN_EXACT_ADMITTED_LINK |
+| SAF-V-11-COMMIT_RACE | HOST_MOCK | WF-07 | WF-15 | MOCK_ONLY |
+| SAF-V-11-COMMIT_RACE | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-11-COMMIT_RACE | TARGET_TIMING | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-12-UPDATE | HOST_MOCK | WF-14 | WF-15 | MOCK_ONLY |
+| SAF-V-12-UPDATE | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-12-UPDATE | QUALIFIED_RECOVERY | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-12-UPDATE | TARGET_PERSISTENCE | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-12-CONFIG | HOST_MOCK | WF-09 | WF-15 | MOCK_ONLY |
+| SAF-V-12-CONFIG | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-12-CONFIG | TARGET_PERSISTENCE | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-12-FLASH_PRESSURE | HOST_MOCK | WF-14 | WF-15 | MOCK_ONLY |
+| SAF-V-12-FLASH_PRESSURE | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-12-FLASH_PRESSURE | TARGET_TIMING | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-13-INDEPENDENT_CUTOFF | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-14-STUCK_SWITCH | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |
+| SAF-V-14-SINGLE_FAULT | QUALIFIED_PROTECTION | WF-17 | None additional | ISOLATED_NON_ACTUATING |

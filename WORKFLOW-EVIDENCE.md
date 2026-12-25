@@ -1,6 +1,6 @@
 # THERMION — Workflow evidence and handover contract
 
-Revision 02 | 2026-12-25 | Plan-only governance; no independent admission or physical authorization.
+Revision 03 | 2026-12-25 | Plan-only governance; no independent admission or physical authorization.
 
 ## 1. Stage readiness is not task completion or action authorization
 
@@ -55,3 +55,8 @@ This contract is a process specification. The static consistency checks verify d
 Authorized analysts/reviewers use the [task application](spec/RESEARCH-APPLICATION.md) and [content index](spec/RESEARCH-CONTENT-INDEX.md). [Exceptions](spec/research-index/EXCEPTIONS.json) identify 36 uncertain topic routes and 15 weak artifact links; verify relevant ones, not global prerequisites. Independent implementers receive reviewed neutral obligations only.
 
 Pin source content and actual identity, not keyword matches or mutable main links. Context-only signals and weak routes require review before use. Record non-applicability with rationale; candidate source lists are not mandatory exhaustive reading or approval. New source/correction triggers targeted impact review of tasks, requirements, contracts, tests and receipts. Preserve earlier pinned audit hashes when navigation text changes. See [CURRENT-PROJECT.json](CURRENT-PROJECT.json).
+
+
+## Safety scenario evidence routing (review supplement Rev03)
+
+[Safety trace](spec/review/SAFETY-TRACE.md) / [machine-readable route](spec/review/SAFETY-TRACE.json) maps the 14 existing SAF tasks (owner WF-07), 31 scenarios and 103 evidence obligations to the existing stages. The first evidence-producing stage is a planning route, not a new prerequisite edge, task, or operational permission. WF-07/08/09/14 provide admitted mock witnesses; WF-15 complete mock integration and build inspection; WF-16 exact admitted build inspection; WF-17 qualified non-actuating prerequisites; WF-18 separately authorized thermal evidence only after verified WF-17 prerequisites. WF-19 invalidates and requalifies affected receipts; WF-21 dispositions every applicable scenario/tier for the exact frozen candidate. Required protection and physical gates cannot be waived or substituted by mock or prior SDK evidence. Actual evidence remains absent; independent review required. No change to 24 stages, 43 edges or 342 tasks.

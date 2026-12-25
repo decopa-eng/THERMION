@@ -1,5 +1,5 @@
 {
-  "revision": "02",
+  "revision": "03",
   "status": "DRAFT_REVIEW_REQUIRED",
   "source_spec_revision": "02",
   "purpose": "Exact primary safety trace and separate scenario objectives; supplements broad candidate routing without altering prior pinned files or creating backlog tasks.",
@@ -43,17 +43,43 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-07",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_BOARD",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         },
@@ -66,19 +92,36 @@
             {
               "tier": "QUALIFIED_BOARD",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         }
       ],
       "status": "DRAFT_REVIEW_REQUIRED",
       "independent_approval": false,
-      "physical_evidence": null
+      "physical_evidence": null,
+      "owner_stage": "WF-07"
     },
     {
       "safety_id": "THM-SAF-002",
@@ -121,22 +164,56 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-07",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_METROLOGY",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         },
@@ -149,29 +226,64 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-08",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_METROLOGY",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         }
       ],
       "status": "DRAFT_REVIEW_REQUIRED",
       "independent_approval": false,
-      "physical_evidence": null
+      "physical_evidence": null,
+      "owner_stage": "WF-07"
     },
     {
       "safety_id": "THM-SAF-003",
@@ -214,22 +326,56 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-07",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_METROLOGY",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         },
@@ -242,29 +388,64 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-08",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_METROLOGY",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         }
       ],
       "status": "DRAFT_REVIEW_REQUIRED",
       "independent_approval": false,
-      "physical_evidence": null
+      "physical_evidence": null,
+      "owner_stage": "WF-07"
     },
     {
       "safety_id": "THM-SAF-004",
@@ -307,22 +488,60 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-07",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_METROLOGY",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [
+                  "WF-18"
+                ],
+                "scope": "ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [
+                  "WF-18"
+                ],
+                "scope": "ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         },
@@ -335,29 +554,64 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-07",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_METROLOGY",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         }
       ],
       "status": "DRAFT_REVIEW_REQUIRED",
       "independent_approval": false,
-      "physical_evidence": null
+      "physical_evidence": null,
+      "owner_stage": "WF-07"
     },
     {
       "safety_id": "THM-SAF-005",
@@ -400,22 +654,60 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-07",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_METROLOGY",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [
+                  "WF-18"
+                ],
+                "scope": "ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [
+                  "WF-18"
+                ],
+                "scope": "ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         },
@@ -428,29 +720,64 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-07",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_METROLOGY",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         }
       ],
       "status": "DRAFT_REVIEW_REQUIRED",
       "independent_approval": false,
-      "physical_evidence": null
+      "physical_evidence": null,
+      "owner_stage": "WF-07"
     },
     {
       "safety_id": "THM-SAF-006",
@@ -492,22 +819,60 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-07",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PLANT",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-18",
+                "required_followup": [],
+                "scope": "SEPARATELY_AUTHORIZED_THERMAL",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [
+                  "WF-18"
+                ],
+                "scope": "ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [
+                  "WF-18"
+                ],
+                "scope": "ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         },
@@ -520,29 +885,68 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-07",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PLANT",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-18",
+                "required_followup": [],
+                "scope": "SEPARATELY_AUTHORIZED_THERMAL",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [
+                  "WF-18"
+                ],
+                "scope": "ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [
+                  "WF-18"
+                ],
+                "scope": "ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         }
       ],
       "status": "DRAFT_REVIEW_REQUIRED",
       "independent_approval": false,
-      "physical_evidence": null
+      "physical_evidence": null,
+      "owner_stage": "WF-07"
     },
     {
       "safety_id": "THM-SAF-007",
@@ -585,22 +989,56 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-07",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_METROLOGY",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         },
@@ -613,17 +1051,43 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-07",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_METROLOGY",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         },
@@ -636,24 +1100,51 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-07",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         }
       ],
       "status": "DRAFT_REVIEW_REQUIRED",
       "independent_approval": false,
-      "physical_evidence": null
+      "physical_evidence": null,
+      "owner_stage": "WF-07"
     },
     {
       "safety_id": "THM-SAF-008",
@@ -701,22 +1192,56 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-07",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_BOARD",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         },
@@ -729,17 +1254,43 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-07",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         },
@@ -752,24 +1303,51 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-08",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_BOARD",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         }
       ],
       "status": "DRAFT_REVIEW_REQUIRED",
       "independent_approval": false,
-      "physical_evidence": null
+      "physical_evidence": null,
+      "owner_stage": "WF-07"
     },
     {
       "safety_id": "THM-SAF-009",
@@ -813,22 +1391,56 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-09",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_BOARD",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_PERSISTENCE",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         },
@@ -841,24 +1453,51 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-09",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_PERSISTENCE",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         }
       ],
       "status": "DRAFT_REVIEW_REQUIRED",
       "independent_approval": false,
-      "physical_evidence": null
+      "physical_evidence": null,
+      "owner_stage": "WF-07"
     },
     {
       "safety_id": "THM-SAF-010",
@@ -897,22 +1536,56 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-08",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_BOARD",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         },
@@ -925,24 +1598,55 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-08",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [
+                  "WF-18"
+                ],
+                "scope": "ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [
+                  "WF-18"
+                ],
+                "scope": "ISOLATED_PREREQUISITE_THEN_QUALIFIED_THERMAL",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         }
       ],
       "status": "DRAFT_REVIEW_REQUIRED",
       "independent_approval": false,
-      "physical_evidence": null
+      "physical_evidence": null,
+      "owner_stage": "WF-07"
     },
     {
       "safety_id": "THM-SAF-011",
@@ -990,22 +1694,58 @@
             {
               "tier": "BUILD_INSPECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-15",
+                "required_followup": [
+                  "WF-16"
+                ],
+                "scope": "MOCK_THEN_EXACT_ADMITTED_LINK",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-07",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         },
@@ -1018,17 +1758,43 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-07",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         },
@@ -1041,29 +1807,66 @@
             {
               "tier": "BUILD_INSPECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-15",
+                "required_followup": [
+                  "WF-16"
+                ],
+                "scope": "MOCK_THEN_EXACT_ADMITTED_LINK",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-07",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         }
       ],
       "status": "DRAFT_REVIEW_REQUIRED",
       "independent_approval": false,
-      "physical_evidence": null
+      "physical_evidence": null,
+      "owner_stage": "WF-07"
     },
     {
       "safety_id": "THM-SAF-012",
@@ -1111,22 +1914,56 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-14",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_RECOVERY",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_PERSISTENCE",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         },
@@ -1139,17 +1976,43 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-09",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_PERSISTENCE",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         },
@@ -1162,24 +2025,51 @@
             {
               "tier": "HOST_MOCK",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-14",
+                "required_followup": [
+                  "WF-15"
+                ],
+                "scope": "MOCK_ONLY",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             },
             {
               "tier": "TARGET_TIMING",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         }
       ],
       "status": "DRAFT_REVIEW_REQUIRED",
       "independent_approval": false,
-      "physical_evidence": null
+      "physical_evidence": null,
+      "owner_stage": "WF-07"
     },
     {
       "safety_id": "THM-SAF-013",
@@ -1216,14 +2106,23 @@
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         }
       ],
       "status": "DRAFT_REVIEW_REQUIRED",
       "independent_approval": false,
-      "physical_evidence": null
+      "physical_evidence": null,
+      "owner_stage": "WF-07"
     },
     {
       "safety_id": "THM-SAF-014",
@@ -1263,7 +2162,15 @@
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         },
@@ -1276,15 +2183,41 @@
             {
               "tier": "QUALIFIED_PROTECTION",
               "status": "NOT_COLLECTED",
-              "receipt": null
+              "receipt": null,
+              "workflow_route": {
+                "first_stage": "WF-17",
+                "required_followup": [],
+                "scope": "ISOLATED_NON_ACTUATING",
+                "impact_review_stage": "WF-19",
+                "final_review_stage": "WF-21",
+                "physical_operation_authorized": false
+              }
             }
           ]
         }
       ],
       "status": "DRAFT_REVIEW_REQUIRED",
       "independent_approval": false,
-      "physical_evidence": null
+      "physical_evidence": null,
+      "owner_stage": "WF-07"
     }
   ],
-  "evidence_policy": "Each scenario has explicit evidence requirements. All listed tiers need actual reviewed evidence or explicit independent scope disposition where genuinely inapplicable; missing, fabricated, or wrong-tier evidence is not a pass. No product or physical operation authorized. Row summaries are unions of scenario tiers; historical decisions and all linked requirement decisions remain open."
+  "evidence_policy": "Each scenario has explicit evidence requirements. All listed tiers need actual reviewed evidence or explicit independent scope disposition where genuinely inapplicable; missing, fabricated, or wrong-tier evidence is not a pass. No product or physical operation authorized. Row summaries are unions of scenario tiers; historical decisions and all linked requirement decisions remain open.",
+  "workflow_routing": {
+    "workflow_revision": "04",
+    "workflow_graph_blob": "7de78628280e58dcc38680e67f281afc73864721",
+    "owner_stage": "WF-07",
+    "final_review_stage": "WF-21",
+    "impact_review_stage": "WF-19",
+    "first_stage_counts": {
+      "WF-07": 17,
+      "WF-17": 72,
+      "WF-08": 5,
+      "WF-18": 2,
+      "WF-09": 3,
+      "WF-15": 2,
+      "WF-14": 2
+    },
+    "policy": "First stage is the planned evidence-producing milestone, not permission or the only stage where preparatory work can occur. WF-17 isolated evidence never permits heat; WF-18 thermal follow-up requires separate authorization and all WF-17 prerequisites. All applicable scenario/tier receipts must be dispositioned at WF-21 for the exact frozen candidate; any affected receipt is invalidated and requalified when identity or context changes, including WF-19 optimization. No required protection or physical gate waiver. No mock/host evidence substitution."
+  }
 }

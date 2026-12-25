@@ -6,7 +6,7 @@
   "architecture_revision": "02.4",
   "workflow_revision": "04",
   "backlog_revision": "01",
-  "evidence_contract_revision": "02",
+  "evidence_contract_revision": "03",
   "task_application_revision": "03",
   "content_index_revision": "01",
   "counts": {
@@ -178,12 +178,12 @@
     "independent_review": false,
     "approved_export": false,
     "receipt": "WF02-PREPARATION-RECEIPT.json",
-    "verification": "SUCCESS",
+    "verification": "REFRESH_PENDING",
     "tested_commit": "e7ae4ecb21bf63bc96a6f4b15d2ae17495d84cac",
     "run_id": 51713920473,
     "negative_cases": 37,
     "hash_records": 17,
-    "packet_revision": "04",
+    "packet_revision": "05",
     "historical_verified_receipt": {
       "tested_commit": "ec1ba5189b3ab82f26289bc6881e966337c5932f",
       "run_id": 51709273202
@@ -195,8 +195,9 @@
       "status": "DRAFT_REVIEW_REQUIRED",
       "rows": 14,
       "scenario_objectives": 31,
-      "revision": "02",
-      "scenario_evidence_requirements": 103
+      "revision": "03",
+      "scenario_evidence_requirements": 103,
+      "workflow_routes": 103
     }
   },
   "wf03": {
