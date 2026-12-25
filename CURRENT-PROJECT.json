@@ -636,20 +636,42 @@
       "registration_refactor": {
         "candidate_commit": "8b3eb7135c183ca7d40f21b81a8605d549050372",
         "run_id": 51860275748,
-        "status": "CI_PENDING_AT_OBSERVATION"
+        "status": "SUCCESS",
+        "job_id": 160333396471,
+        "first_party_units_verified": 34,
+        "public_apis_verified": 42,
+        "stack_rows_verified": 66,
+        "warning_markers": 0
       }
     },
     "full_mock_link": {
       "candidate_commit": "56ae205c81cab6d47532a503d4a335c98e229dbc",
       "run_id": 51860354986,
-      "status": "CI_PENDING_AT_OBSERVATION",
+      "status": "SUCCESS",
       "scope": "FULL_BOUNDED_NETWORK_WEB_PRINTER_UPDATE_STATIC_RETENTION_ONLY",
       "baseline_units_declared": 41,
       "full_units_declared": 57,
       "extension_apis_declared": 42,
       "product_image_measured": false,
       "runtime_measured": false,
-      "physical_operation_authorized": false
+      "physical_operation_authorized": false,
+      "job_id": 160333648634,
+      "receipt": "WF04-FULL-MOCK-LINK-REV157-RECEIPT.json",
+      "baseline_units_verified": 41,
+      "full_units_verified": 57,
+      "extension_apis_verified": 42,
+      "baseline_static_file_backed_bytes": 155212,
+      "full_static_file_backed_bytes": 169346,
+      "static_file_backed_delta": 14134,
+      "nobits_delta": 0,
+      "backend_symbol_inventory": [
+        [
+          "esp_ota_get_running_partition",
+          "T",
+          180
+        ]
+      ],
+      "warning_markers": 0
     },
     "combined_link": {
       "status": "REV151_PACKED_CEILINGS_VERIFIED",
@@ -75983,6 +76005,19 @@
     "cross_language_tests_declared": 8,
     "cross_language_tests_verified": 8,
     "python_tests_verified": 80,
+    "reconciliation_optimization": {
+      "candidate_commit": "e3943a1a09df4d2c4c1fc5a66b324e118eb3a83c",
+      "source_commit": "ad4c7d77e7394420406accc78f7c9df280573d96",
+      "status": "CI_PENDING_AT_OBSERVATION",
+      "full_run_id": 51860707780,
+      "extension_run_id": 51860707829,
+      "host_run_id": 51860707822,
+      "baseline_reconciliation_frame_bytes": 416,
+      "additional_checks_declared": 3986,
+      "checks_per_profile_declared": 166686,
+      "product_budget": false,
+      "physical_operation_authorized": false
+    },
     "slot_fit": {
       "revision": 1,
       "tested_commit": "9283606692e0787091176f07dbccb3e934d9f1c3",
