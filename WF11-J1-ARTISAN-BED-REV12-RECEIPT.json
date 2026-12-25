@@ -1,0 +1,24 @@
+{
+  "status": "VERIFIED_OFFLINE_QUALIFIED_BED_PAYLOAD_ONLY",
+  "tested_commit": "3c41870a3f902ce31ae106b373d20c3466ba3c96",
+  "run_id": 51853471086,
+  "jobs": {
+    "normal": 160311504771,
+    "sanitizer": 160311505109
+  },
+  "cpp_checks_per_profile": 270814,
+  "bed_checks_per_profile": 2099,
+  "ctest_per_profile": 7,
+  "python_tests": 35,
+  "python_skipped": 0,
+  "warning_markers_per_profile": 0,
+  "other_workflows": [
+    51853471083,
+    51853471128,
+    51853471207,
+    51853471085
+  ],
+  "provider_compatibility_verified": false,
+  "physical_operation_authorized": false,
+  "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE"
+}

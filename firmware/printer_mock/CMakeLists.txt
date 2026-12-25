@@ -60,3 +60,9 @@ target_link_libraries(thm_printer_snapmaker_bed_mock PUBLIC thm_printer_common_m
 add_executable(thm_snapmaker_bed_tests tests/snapmaker_bed_tests.cpp)
 target_link_libraries(thm_snapmaker_bed_tests PRIVATE thm_printer_snapmaker_bed_mock)
 add_test(NAME offline_snapmaker_bed COMMAND thm_snapmaker_bed_tests)
+# Exact SACP frame inspection; no transport or command generation.
+add_library(thm_printer_sacp_frame_mock STATIC sacp_frame.cpp)
+target_link_libraries(thm_printer_sacp_frame_mock PUBLIC thm_printer_common_mock)
+add_executable(thm_sacp_frame_tests tests/sacp_frame_tests.cpp)
+target_link_libraries(thm_sacp_frame_tests PRIVATE thm_printer_sacp_frame_mock)
+add_test(NAME offline_sacp_frame COMMAND thm_sacp_frame_tests)

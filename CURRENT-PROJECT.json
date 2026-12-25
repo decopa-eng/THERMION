@@ -75854,7 +75854,7 @@
     "python_tests_verified": 59
   },
   "wf11": {
-    "status": "REV11_SM2_VERIFIED_REV12_J1_ARTISAN_BED_CI_PENDING",
+    "status": "REV12_BED_VERIFIED_REV13_SACP_FRAME_CI_PENDING",
     "scope": "SEPARATE_HOST_ONLY_NO_PROVIDER_OR_AUTHORITY",
     "contract_revision": 3,
     "paths": [
@@ -75889,7 +75889,10 @@
       "firmware/printer_mock/tests/snapmaker_sm2_tests.cpp",
       "firmware/printer_mock/include/snapmaker_bed.hpp",
       "firmware/printer_mock/snapmaker_bed.cpp",
-      "firmware/printer_mock/tests/snapmaker_bed_tests.cpp"
+      "firmware/printer_mock/tests/snapmaker_bed_tests.cpp",
+      "firmware/printer_mock/include/sacp_frame.hpp",
+      "firmware/printer_mock/sacp_frame.cpp",
+      "firmware/printer_mock/tests/sacp_frame_tests.cpp"
     ],
     "task_ids": [
       "THM-WP-INT-01",
@@ -75901,11 +75904,11 @@
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify model-qualified bed payload decoder; no actual SACP transport, acquisition or chamber inference. Original dialect open.",
-    "receipt": "WF11-SM2-REV11-RECEIPT.json",
-    "tested_commit": "b2ea1da5cee5e7b3816fbf4ab7f41d7bc4dbdf46",
-    "run_id": 51852915617,
-    "verified_checks_per_profile": 268715,
+    "next": "Verify exact SACP frame inspection; actual stream, request correlation and authorized provider remain open.",
+    "receipt": "WF11-J1-ARTISAN-BED-REV12-RECEIPT.json",
+    "tested_commit": "3c41870a3f902ce31ae106b373d20c3466ba3c96",
+    "run_id": 51853471086,
+    "verified_checks_per_profile": 270814,
     "moonraker_mapping_revision": 1,
     "moonraker_mapping_checks_verified": 553,
     "moonraker_envelope_revision": 2,
@@ -75926,6 +75929,8 @@
     "snapmaker_u1_checks_verified": 1100,
     "snapmaker_sm2_status_revision": 1,
     "snapmaker_sm2_checks_verified": 1847,
-    "snapmaker_bed_revision": 1
+    "snapmaker_bed_revision": 1,
+    "snapmaker_bed_checks_verified": 2099,
+    "sacp_frame_revision": 1
   }
 }
