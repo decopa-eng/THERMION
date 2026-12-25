@@ -93,6 +93,29 @@ class ArtifactTests(unittest.TestCase):
         with patch.object(artifact.os, "read", side_effect=OSError("fixture")):
             self.assertEqual(artifact.verify_artifact(self.path, 3, ABC).status, "io_unavailable")
 
+    def test_close_error_invalidates_success_and_digest_failure(self):
+        real_close = os.close
+        for expected in (ABC, "0"*64):
+            with self.subTest(expected=expected):
+                def fail_close(fd):
+                    real_close(fd)
+                    raise OSError("fixture close failure")
+                with patch.object(artifact.os, "close", side_effect=fail_close) as close:
+                    self.assertEqual(artifact.verify_artifact(self.path, 3, expected),
+                                     artifact.Result("io_unavailable", 3))
+                    close.assert_called_once()
+
+    def test_close_error_after_read_failure(self):
+        real_close = os.close
+        def fail_close(fd):
+            real_close(fd)
+            raise InterruptedError("fixture close failure")
+        with patch.object(artifact.os, "read", side_effect=[b"a", OSError("fixture read")]):
+            with patch.object(artifact.os, "close", side_effect=fail_close) as close:
+                self.assertEqual(artifact.verify_artifact(self.path, 3, ABC),
+                                 artifact.Result("io_unavailable", 1))
+                close.assert_called_once()
+
     def test_early_eof(self):
         with patch.object(artifact.os, "read", return_value=b""):
             self.assertEqual(artifact.verify_artifact(self.path, 3, ABC).status, "file_changed")
