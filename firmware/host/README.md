@@ -35,3 +35,5 @@ Regulation Rev01 and mode-chain Rev02 verified: [receipt](../../WF08-REGULATION-
 Numeric Rev02 resets on reference change and drains lower saturation; actual filtered sensor/mode/gate host composition validates provenance and remains zero under denial. CI pending.
 
 Numeric Rev03 verified: [receipt](../../WF08-REGULATION-REV03-RECEIPT.json). 1032 checks per profile. Rejected-context isolation and all gate denial outcomes tested; no product output binding.
+
+WF-08 heater/fan diagnostic witnesses, [scope](../THERMAL-INTENT-MOCK-SCOPE.md); independent protective assessment and actual serialized mode-chain tests. No actuator binding. Numeric Rev04 isolates rejected sample generation. CI pending.

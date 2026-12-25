@@ -569,7 +569,7 @@
       "firmware/host/components/thm_modes/mock_modes.cpp",
       "firmware/host/tests/mode_tests.cpp"
     ],
-    "next": "Begin bounded host-only heater and fan intent witnesses under explicit STOP/authority and independent protective cooling semantics; no physical outputs, tuned controller, target binding or product acceptance.",
+    "next": "Verify separate heater/user fan/protective assessment witnesses, actual mode-chain regression and invalid sample generation isolation.",
     "receipt": "WF08-MODES-REV01-RECEIPT.json",
     "tested_commit": "bab4a2bcfd9185497e45dc813e9d1b0a7c676f08",
     "run_id": 51742670284,
@@ -591,10 +591,10 @@
       }
     },
     "regulation": {
-      "status": "VERIFIED_NUMERIC_REV03_HOST_ONLY",
+      "status": "REV04_CI_PENDING",
       "scope": "DIMENSIONLESS_HOST_ONLY_NO_PHYSICAL_REQUEST",
       "module": "thm_regulation",
-      "contract_revision": 3,
+      "contract_revision": 4,
       "physical_operation_authorized": false,
       "product_tasks_closed": 0,
       "paths": [
@@ -608,7 +608,27 @@
       "checks_per_profile": 119,
       "receipt": "WF08-REGULATION-REV03-RECEIPT.json",
       "rev01_receipt": "WF08-REGULATION-REV01-RECEIPT.json",
-      "rev02_receipt": "WF08-REGULATION-REV02-RECEIPT.json"
+      "rev02_receipt": "WF08-REGULATION-REV02-RECEIPT.json",
+      "rev03_receipt": "WF08-REGULATION-REV03-RECEIPT.json"
+    },
+    "thermal_intent": {
+      "status": "HEATER_FAN_HOST_CI_PENDING",
+      "contract_revision": 1,
+      "modules": [
+        "thm_heater",
+        "thm_fan"
+      ],
+      "scope": "HOST_ONLY_DIAGNOSTIC_NO_ACTUATION",
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0,
+      "paths": [
+        "firmware/host/components/thm_contracts/include/thm/thermal_intent_contracts.hpp",
+        "firmware/host/components/thm_heater/include/thm/mock_heater.hpp",
+        "firmware/host/components/thm_heater/mock_heater.cpp",
+        "firmware/host/components/thm_fan/include/thm/mock_fan.hpp",
+        "firmware/host/components/thm_fan/mock_fan.cpp",
+        "firmware/host/tests/thermal_intent_tests.cpp"
+      ]
     }
   }
 }

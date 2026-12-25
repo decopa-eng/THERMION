@@ -194,6 +194,15 @@ int main(){
         check(out.status==B::inhibited&&out.numeric.status==S::inhibited&&
             out.numeric.bounded_coordinate==0&&out.numeric.integral==0,"all gate reasons deny");
     }
+    MockRegulationBoundary rejected_sample(bc);
+    boundary_check(rejected_sample,sample(1,1),B::inhibited,"sample generation baseline");
+    auto invalid_future=sample(2,2);
+    invalid_future.mode.generation=std::numeric_limits<std::uint64_t>::max();
+    invalid_future.control.channels[1].reset();
+    boundary_check(rejected_sample,invalid_future,B::invalid_sample,"invalid pair cannot advance generation");
+    auto const recovered=rejected_sample.evaluate(sample(2,2));
+    check(recovered.status==B::inhibited&&recovered.numeric.status==S::inhibited,
+        "valid prior generation survives invalid sample");
     std::printf("THERMION_REGULATION_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

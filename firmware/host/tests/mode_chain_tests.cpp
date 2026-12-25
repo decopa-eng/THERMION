@@ -4,8 +4,11 @@
 #include "thm/mock_output_gate.hpp"
 #include "thm/mock_modes.hpp"
 #include "thm/mock_regulation.hpp"
+#include "thm/mock_heater.hpp"
+#include "thm/mock_fan.hpp"
 #include <cstdio>
 #include <type_traits>
+#include <utility>
 using namespace thm;
 namespace {
 unsigned checks{},failures{};
@@ -41,6 +44,8 @@ class ModeChain final {
     mutable MockSafetyDecision last_{};
     MockOutputGate gate_{{this,gate_time},{this,read}};
     MockRegulationBoundary regulation_{{{2,1,100,5},sensor_config,7}};
+    MockHeater heater_{{7,sensor_config.epoch}};
+    MockFan fan_{{7,sensor_config.epoch}};
     static Tick gate_time(void const* p) noexcept {
         auto const& self=*static_cast<ModeChain const*>(p);
         return self.gate_clock_fault_?0:*self.clock_.port().now();
@@ -112,6 +117,13 @@ public:
         return regulation_.evaluate({now,7,modes_.view(),
             local_available_?sensor_.control_snapshot(now):MockControlSnapshot{},ref,
             last_.current==0&&last_.latched==0,denied});
+    }
+    [[nodiscard]] std::pair<HeaterIntentView,FanIntentView> thermal(
+            ProtectiveCoolingAssessment const& protective) noexcept {
+        auto const denied=inspect();
+        auto const now=clock_.port().now();
+        ThermalMockContext ctx{now,now,identity(),modes_.view(),last_,denied,cooling_,good};
+        return {heater_.evaluate(ctx),fan_.evaluate(ctx,protective)};
     }
     void fail_gate_clock() noexcept {gate_clock_fault_=true;(void)inspect();}
     void cooling(MockEvidence value) noexcept {cooling_=value;(void)inspect();}
@@ -242,6 +254,31 @@ int main() {
     check(numeric.advance(1)&&numeric.fault(4,3)==SampleStatus::open_circuit,"raw fault after filtered pair");
     check_numeric(B::invalid_context,"fault excludes filtered control");
     check(numeric.view().stop_asserted()&&has(numeric.decision().latched,MockFault::sensor_open),"raw safety independent of numeric");
+    using D=IntentDisposition;
+    using P=CoolingDisposition;
+    ModeChain thermal;prepare(thermal);
+    ProtectiveCoolingAssessment need{7,sensor_config.epoch,0,CoolingNeed::required_mock,good,good,good};
+    auto witness=[&](D h,D f,P p,char const* label) {
+        auto const result=thermal.thermal(need);
+        check(result.first.disposition==h&&result.second.user==f&&result.second.protective==p&&
+            !result.first.applied()&&!result.second.applied(),label);
+    };
+    witness(D::stopped,D::stopped,P::recorded_denied,"startup STOP independent protective assessment");
+    check(thermal.submit(thermal.intent())==M::admitted_mock,"thermal intent setup");
+    witness(D::recorded_denied,D::mode_ineligible,P::recorded_denied,"manual intent no output");
+    thermal.stop();
+    witness(D::stopped,D::stopped,P::recorded_denied,"local STOP preserves protective assessment");
+    check(thermal.submit(thermal.intent(MockIntent::user_fan))==M::admitted_mock,"user fan setup");
+    witness(D::mode_ineligible,D::recorded_denied,P::recorded_denied,"user and protective distinct");
+    check(thermal.advance(1),"new assessment tick");
+    witness(D::mode_ineligible,D::recorded_denied,P::assessment_required,"old protective assessment not refreshed by fan");
+    need.evaluated_at=1;
+    check(thermal.fault(2,1)==SampleStatus::open_circuit,"thermal raw fault");
+    witness(D::stopped,D::stopped,P::recorded_denied,"raw fault stops user intent independent assessment");
+    need.fault_compatibility=MockEvidence::unknown;
+    witness(D::stopped,D::stopped,P::prerequisites_missing,"protective fault condition unqualified");
+    thermal.available(false);
+    witness(D::stopped,D::stopped,P::prerequisites_missing,"source loss does not erase protective need");
     std::printf("THERMION_MODE_CHAIN_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

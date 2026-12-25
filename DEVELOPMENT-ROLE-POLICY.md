@@ -37,3 +37,7 @@ Following verified WF-07 chain Rev02, extend serialized host fault evidence and 
 ## WF-08 staged numeric witness
 
 Extend mode-chain terminal/local-provider evidence and add isolated original thm_regulation dimensionless host arithmetic witness, [scope](firmware/REGULATION-MOCK-SCOPE.md). No physical algorithm selection, output binding or product permission.
+
+## WF-08 staged thermal intent diagnostics
+
+Add isolated original thm_heater and thm_fan host witnesses with independent protective assessment, no physical output or product state machine; [scope](firmware/THERMAL-INTENT-MOCK-SCOPE.md). All physical and product gates remain open.

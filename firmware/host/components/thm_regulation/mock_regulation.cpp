@@ -81,7 +81,6 @@ NumericBoundaryResult MockRegulationBoundary::evaluate(NumericSnapshotInput cons
        (generation_ && in.mode.generation<*generation_) ||
        !coordinate_valid(in.reference) || in.gate.applied() || !in.gate.inhibited())
         return finish(B::invalid_context);
-    generation_=in.mode.generation;
     auto const& snapshot=in.control;
     if(snapshot.status!=SnapshotStatus::coherent_mock ||
        snapshot.context.epoch!=config_.sensor.epoch ||
@@ -112,6 +111,7 @@ NumericBoundaryResult MockRegulationBoundary::evaluate(NumericSnapshotInput cons
     auto const skew=a.observed_at>=b.observed_at?a.observed_at-b.observed_at:b.observed_at-a.observed_at;
     if(a.cohort!=b.cohort || skew>config_.sensor.maximum_skew)
         return finish(B::invalid_sample);
+    generation_=in.mode.generation;
     // Commit both watermarks only for a structurally valid pair, including
     // denied/ineligible observations. STOP cannot make an old pair new.
     for(std::size_t i=0;i<snapshot.channels.size();++i) {

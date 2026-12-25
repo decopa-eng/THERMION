@@ -11,3 +11,5 @@ Reference changes reset integral and cadence baseline; negative error drains non
 [Rev02 receipt](../WF08-REGULATION-REV02-RECEIPT.json). Rejected config/reference cannot advance the inner numeric generation; reset uses only the last admitted outer generation and neutral coordinates. The boundary explicitly refuses an unexpected applied/non-inhibited gate result and unconditionally passes denial to the arithmetic witness; the current gate type has no positive result. Tests check exact inner status, both-channel watermark commit only for a complete valid pair, and every defined gate denial reason. CI pending. No live authenticated provenance, physical controller or product acceptance.
 
 Rev03 verified: [receipt](../WF08-REGULATION-REV03-RECEIPT.json), 119/119 numeric and 90/90 mode-chain assertions per host profile. No positive permit, physical controller or target binding.
+
+Rev04: move outer generation commitment after complete pair validation; rejected malformed or replayed samples cannot advance the generation. CI pending.
