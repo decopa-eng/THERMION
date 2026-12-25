@@ -209,6 +209,52 @@ int main(){
     auto empty_copy=returned.take_inbound(s1,1,0);
     check(empty_copy&&empty_copy->size==0&&std::all_of(empty_copy->bytes.begin(),empty_copy->bytes.end(),[](auto q){return q==0;}),"clear incoming tail");
     check(sent_copy&&received_copy&&sent_copy->bytes==pattern&&received_copy->bytes==pattern,"copies survive storage reuse");
+    // Reuse both outbound slots and inbound storage after a full nonzero
+    // payload. Check the entire public array, including bytes past size.
+    std::span<std::uint8_t const> full_pattern(pattern);
+    for(std::size_t n=0;n<=pattern.size();++n){
+        for(bool reset:{false,true}){
+            MockMqtt x(policy);
+            check(ready(x,s1,0),"reuse setup");
+            check(x.enqueue(s1,full_pattern,1,0)==ok&&x.enqueue(s1,full_pattern,1,0)==ok,"reuse fill both");
+            check(x.inbound_begin(m1,pattern.size(),1,0)==ok&&
+                  x.inbound_append(m1,0,full_pattern,1,0)==ok&&x.inbound_complete(m1,1,0)==ok,"reuse full inbound");
+            if(reset){
+                x.cancel();
+                check(x.cleanup_complete(s1,1,0)==ok&&ready(x,s2,0),"reuse retire and restart");
+            }else{
+                for(auto id:{m1,m2}){
+                    auto const old=x.dispatch(s1,1,0);
+                    check(old&&old->id==id&&old->bytes==pattern,"reuse original outgoing");
+                    check(x.acknowledge(id,1,0)==ok&&x.take_delivery(s1,1,0)==id,"reuse release outgoing");
+                }
+                auto const old=x.take_inbound(s1,1,0);
+                check(old&&old->bytes==pattern,"reuse release inbound");
+            }
+            auto const session=reset?s2:s1;
+            auto const link=session.link;
+            auto const first=reset?1U:3U;
+            auto const inbound=reset?1U:2U;
+            std::array<std::uint8_t,mqtt_mock_capacity> expected{};
+            std::copy_n(pattern.begin(),n,expected.begin());
+            auto const short_body=full_pattern.first(n);
+            check(x.enqueue(session,short_body,link,0)==ok&&
+                  x.enqueue(session,short_body,link,0)==ok,"reuse enqueue both slots");
+            for(auto seq:{first,first+1U}){
+                MqttMessageId const id{session,seq};
+                auto const body=x.dispatch(session,link,0);
+                check(body&&body->id==id&&body->size==n&&body->bytes==expected,"reuse outbound entire array");
+                check(x.acknowledge(id,link,0)==ok&&x.take_delivery(session,link,0)==id,"reuse exact ack");
+            }
+            MqttMessageId const id{session,inbound};
+            check(x.inbound_begin(id,n,link,0)==ok,"reuse inbound begin");
+            if(n)check(x.inbound_append(id,0,short_body,link,0)==ok,"reuse inbound append");
+            check(x.inbound_complete(id,link,0)==ok,"reuse inbound complete");
+            auto const body=x.take_inbound(session,link,0);
+            check(body&&body->id==id&&body->size==n&&body->bytes==expected,"reuse inbound entire array");
+            check(!x.take_inbound(session,link,0)&&!x.dispatch(session,link,0),"reuse no stale data");
+        }
+    }
     std::printf("THERMION_MQTT_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

@@ -58,7 +58,9 @@ MqttResult MockMqtt::enqueue(MqttSessionId id,std::span<std::uint8_t const> body
     if(body.size()>mqtt_mock_capacity||messages_>=policy_.maximum_messages)return MqttResult::rejected;
     if(count_==queue_.size())return MqttResult::full;
     auto& slot=queue_[(head_+count_)%queue_.size()];
-    slot={};slot.sequence=++messages_;slot.size=static_cast<std::uint8_t>(body.size());
+    // Free slots are initialized at construction and cleared on delivery or
+    // retirement. Preserve zero tails without clearing the same slot twice.
+    slot.sequence=++messages_;slot.size=static_cast<std::uint8_t>(body.size());
     if(!body.empty())std::copy(body.begin(),body.end(),slot.bytes.begin());
     ++count_;
     return MqttResult::accepted;
@@ -96,7 +98,8 @@ MqttResult MockMqtt::inbound_begin(MqttMessageId id,std::size_t size,std::option
     if(size>mqtt_mock_capacity||id.sequence>policy_.maximum_messages)return MqttResult::rejected;
     // Synthetic producer sequence is contiguous; lost or skipped input retires.
     if(id.sequence-inbound_high_!=1){retire();return MqttResult::retired;}
-    inbound_high_=id.sequence;incoming_={};
+    // Inactive inbound storage is cleared at construction, take or retirement.
+    inbound_high_=id.sequence;
     incoming_.sequence=static_cast<std::uint32_t>(id.sequence);
     incoming_.size=static_cast<std::uint8_t>(size);
     received_=0;assembling_=true;return MqttResult::accepted;
