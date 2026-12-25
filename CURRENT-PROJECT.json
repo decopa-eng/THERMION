@@ -568,20 +568,35 @@
       "firmware/host/components/thm_modes/mock_modes.cpp",
       "firmware/host/tests/mode_tests.cpp"
     ],
-    "next": "Extend mode composition evidence to terminal gate faults and local data-provider loss; then staged bounded synthetic regulation numeric contracts. No physical permit or target binding.",
+    "next": "Verify terminal gate/local data mode integration and bounded numeric witness; no product control or physical permission.",
     "receipt": "WF08-MODES-REV01-RECEIPT.json",
     "tested_commit": "bab4a2bcfd9185497e45dc813e9d1b0a7c676f08",
     "run_id": 51742670284,
     "checks_per_profile": 73,
     "integration": {
-      "status": "VERIFIED_HOST_ONLY",
+      "status": "MODE_CHAIN_REV02_CI_PENDING",
       "path": "firmware/host/tests/mode_chain_tests.cpp",
       "scope": "SERIALIZED_HOST_ONLY",
       "physical_operation_authorized": false,
       "tested_commit": "aa4c7c9726997ea3c36ceb9278743daa4a405734",
       "run_id": 51743023405,
       "checks_per_profile": 37,
-      "receipt": "WF08-MODE-CHAIN-RECEIPT.json"
+      "receipt": "WF08-MODE-CHAIN-RECEIPT.json",
+      "rev01_receipt": "WF08-MODE-CHAIN-RECEIPT.json"
+    },
+    "regulation": {
+      "status": "NUMERIC_MOCK_CI_PENDING",
+      "scope": "DIMENSIONLESS_HOST_ONLY_NO_PHYSICAL_REQUEST",
+      "module": "thm_regulation",
+      "contract_revision": 1,
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0,
+      "paths": [
+        "firmware/host/components/thm_contracts/include/thm/regulation_contracts.hpp",
+        "firmware/host/components/thm_regulation/include/thm/mock_regulation.hpp",
+        "firmware/host/components/thm_regulation/mock_regulation.cpp",
+        "firmware/host/tests/regulation_tests.cpp"
+      ]
     }
   }
 }

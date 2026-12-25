@@ -27,3 +27,5 @@ Chain Rev03 adds local evaluation independent of terminal gate disposition. WF-0
 WF-08 mode Rev01 and chain Rev03 verified: [receipt](../../WF08-MODES-REV01-RECEIPT.json). Separate actual mode owner chain fixture added; no target binding or physical output.
 
 Actual mode owner composition verified: [receipt](../../WF08-MODE-CHAIN-RECEIPT.json), 37/37 integration assertions per host profile. All outputs denied; terminal gate/local provider cases in actual mode composition remain open.
+
+WF-08 numeric witness: [scope](../REGULATION-MOCK-SCOPE.md). No physical controller, permit, or target binding. Mode-chain Rev02 adds terminal gate/local provider loss cases.

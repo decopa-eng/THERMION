@@ -33,3 +33,7 @@ Compose only the verified host mock modules through a test-only root. Permit no 
 ## WF-08 staged local intent witness
 
 Following verified WF-07 chain Rev02, extend serialized host fault evidence and add isolated thm_modes local intent witness only. [Scope](firmware/MODES-MOCK-SCOPE.md). No physical mode, permit, backend or product admission; all physical gates remain open.
+
+## WF-08 staged numeric witness
+
+Extend mode-chain terminal/local-provider evidence and add isolated original thm_regulation dimensionless host arithmetic witness, [scope](firmware/REGULATION-MOCK-SCOPE.md). No physical algorithm selection, output binding or product permission.

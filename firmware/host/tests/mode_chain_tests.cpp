@@ -32,9 +32,16 @@ class ModeChain final {
     mutable MockSafety safety_{safety_config};
     MockModes modes_{7};
     bool available_{true};
+    bool local_available_{true};
+    bool gate_clock_fault_{};
+    bool gate_terminal_{};
     MockEvidence cooling_{good};
     mutable MockSafetyDecision last_{};
-    MockOutputGate gate_{clock_.port(),{this,read}};
+    MockOutputGate gate_{{this,gate_time},{this,read}};
+    static Tick gate_time(void const* p) noexcept {
+        auto const& self=*static_cast<ModeChain const*>(p);
+        return self.gate_clock_fault_?0:*self.clock_.port().now();
+    }
     [[nodiscard]] MockGateIdentity identity() const noexcept {
         auto const gen=modes_.view().generation;
         return {7,gen,sensor_config.epoch,gen};
@@ -42,11 +49,11 @@ class ModeChain final {
     [[nodiscard]] MockSafetyInput input() const noexcept {
         auto const now=clock_.port().now();
         auto const view=modes_.view();
-        return {now,sensor_.snapshot(now),7,view.generation,view.stop_asserted(),
+        return {now,local_available_?sensor_.snapshot(now):MockSnapshot{},7,view.generation,view.stop_asserted(),
                 good,cooling_,good,good,good,good};
     }
     [[nodiscard]] ModeEvidence evidence() const noexcept {
-        return {clock_.port().now(),7,available_,last_.current==0&&last_.latched==0};
+        return {clock_.port().now(),7,available_&&local_available_&&!gate_terminal_,last_.current==0&&last_.latched==0};
     }
     static std::optional<MockGateContext> read(void const* p) noexcept {
         auto const& self=*static_cast<ModeChain const*>(p);
@@ -61,13 +68,20 @@ class ModeChain final {
         (void)modes_.observe(evidence());
         last_=safety_.evaluate(input());
     }
+    [[nodiscard]] MockGateResult reconcile(MockGateResult r) noexcept {
+        if(r.reason==R::clock_invalid || r.reason==R::context_regressed) {
+            gate_terminal_=true;
+            refresh(); // revoke the mode even if the gate never reads context again
+        }
+        return r;
+    }
 public:
     ModeChain() noexcept {(void)inspect();}
     ModeChain(ModeChain const&)=delete;
     ModeChain& operator=(ModeChain const&)=delete;
     [[nodiscard]] ModeView view() const noexcept {return modes_.view();}
     [[nodiscard]] MockSafetyDecision decision() const noexcept {return last_;}
-    [[nodiscard]] MockGateResult inspect() noexcept {refresh();return gate_.observe();}
+    [[nodiscard]] MockGateResult inspect() noexcept {refresh();return reconcile(gate_.observe());}
     [[nodiscard]] MockGateRequest output(std::uint64_t seq,Tick expiry) const noexcept {
         return {identity(),seq,expiry};
     }
@@ -75,16 +89,18 @@ public:
         return {mode,MockSource::local,view().generation,1,expiry};
     }
     [[nodiscard]] ModeResult submit(ModeRequest const& command) noexcept {
-        refresh();
+        (void)inspect();
         auto const result=modes_.submit(command,evidence());
         (void)inspect();
         return result;
     }
     [[nodiscard]] MockGateResult request(MockGateRequest const& r) noexcept {
-        refresh();return gate_.submit(r);
+        refresh();return reconcile(gate_.submit(r));
     }
     void stop() noexcept {modes_.stop();(void)inspect();}
     void available(bool value) noexcept {available_=value;(void)inspect();}
+    void local_available(bool value) noexcept {local_available_=value;(void)inspect();}
+    void fail_gate_clock() noexcept {gate_clock_fault_=true;(void)inspect();}
     void cooling(MockEvidence value) noexcept {cooling_=value;(void)inspect();}
     [[nodiscard]] bool advance(Tick delta) noexcept {
         if(!clock_.advance(delta))return false;
@@ -164,6 +180,30 @@ int main() {
     check(c.view().stop_asserted()&&!c.view().ready&&has(c.decision().latched,MockFault::cooling),"cooling fault revokes mode");
     c.cooling(good);
     check(c.view().stop_asserted()&&!c.view().ready,"cooling recovery cannot rearm");
+    ModeChain terminal;prepare(terminal);
+    check(terminal.submit(terminal.intent())==M::admitted_mock,"terminal setup");
+    auto retired=terminal.output(1,20);
+    check(terminal.advance(1),"gate time baseline");
+    terminal.fail_gate_clock();
+    expect(terminal.inspect(),R::clock_invalid,"terminal gate failure");
+    check(terminal.view().stop_asserted()&&!terminal.view().ready,"terminal gate revokes intent");
+    check(terminal.submit(terminal.intent())==M::unavailable,"terminal gate blocks new intent");
+    check(terminal.advance(1)&&terminal.fault(2,2)==SampleStatus::open_circuit,"local raw fault after gate failure");
+    check(has(terminal.decision().latched,MockFault::sensor_open),"local fault survives terminal gate");
+    check(terminal.advance(1)&&terminal.pair(3,3),"local recovery after gate failure");
+    check(terminal.acknowledge(terminal.decision().incident)==MockAcknowledge::cleared_without_rearm,"local acknowledgement possible");
+    check(terminal.view().stop_asserted()&&!terminal.view().ready,"acknowledgement cannot restore terminal gate");
+    expect(terminal.request(retired),R::clock_invalid,"retired terminal output");
+    ModeChain missing;prepare(missing);
+    check(missing.submit(missing.intent())==M::admitted_mock,"local loss setup");
+    auto prior=missing.intent();
+    missing.local_available(false);
+    check(missing.view().stop_asserted()&&!missing.view().ready&&has(missing.decision().latched,MockFault::snapshot),"local provider loss revokes");
+    missing.local_available(true);
+    check(missing.view().stop_asserted()&&!missing.view().ready,"local recovery retains latch");
+    check(missing.acknowledge(missing.decision().incident)==MockAcknowledge::cleared_without_rearm,"local recovery acknowledgement");
+    check(missing.submit(prior)==M::stale_generation,"old local intent retired");
+    check(missing.view().stop_asserted()&&missing.view().ready,"local recovery still stopped");
     std::printf("THERMION_MODE_CHAIN_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

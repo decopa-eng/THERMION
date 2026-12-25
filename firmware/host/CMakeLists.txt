@@ -76,3 +76,11 @@ add_test(NAME host_mode_intent_contracts COMMAND thm_mode_tests)
 add_executable(thm_mode_chain_tests tests/mode_chain_tests.cpp)
 target_link_libraries(thm_mode_chain_tests PRIVATE thm_modes thm_sensor thm_safety thm_output_gate thm_platform)
 add_test(NAME host_mode_safety_gate_chain COMMAND thm_mode_chain_tests)
+
+# WF-08 bounded dimensionless arithmetic witness; not a thermal controller.
+add_library(thm_regulation STATIC components/thm_regulation/mock_regulation.cpp)
+target_include_directories(thm_regulation PUBLIC components/thm_regulation/include)
+target_link_libraries(thm_regulation PUBLIC thm_contracts)
+add_executable(thm_regulation_tests tests/regulation_tests.cpp)
+target_link_libraries(thm_regulation_tests PRIVATE thm_regulation)
+add_test(NAME host_regulation_numeric_contracts COMMAND thm_regulation_tests)
