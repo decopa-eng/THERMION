@@ -170,6 +170,65 @@ def audit_network_inventory(actual,expected):
 
 
 PROFILES=(0,5,6,7,8,9,10,11,12)
+# Actual SDK-generated image sizes from Rev150 receipt (run 51858600046).
+# Mock profile regression ceilings only, not release or partition budgets.
+PACKED_REFERENCE="b2265d271a96b5227cb513ea6ef432a4ccb501fa"
+PACKED_LIMITS=dict(zip(PROFILES,(130512,135328,138768,143344,147744,150560,152432,154832,156288)))
+
+def compare_packed_images(packed,linked):
+    require(tuple(x["profile"] for x in packed)==PROFILES and
+            tuple(x["profile"] for x in linked)==PROFILES,"packed profile inventory")
+    seen_elf=set()
+    seen_image=set()
+    regressions=[]
+    for image,elf in zip(packed,linked):
+        p=image["profile"]
+        require(type(p) is int and type(elf["profile"]) is int,"invalid packed profile")
+        require(image["elf_sha256"]==elf["elf_sha256"],"packed ELF association")
+        for key,seen in (("elf_sha256",seen_elf),("image_sha256",seen_image)):
+            value=image[key]
+            require(type(value) is str and re.fullmatch(r"[0-9a-f]{64}",value)
+                    and value not in seen,"invalid or duplicate "+key)
+            seen.add(value)
+        require(image["appended_hash_verified"] is True and
+                image["embedded_elf_sha256_verified"] is True,"packed proof incomplete")
+        n=image["image_bytes"]
+        require(type(n) is int and 0<n<=MAX_INSPECTION_BYTES,"invalid packed size")
+        require(type(image["segments"]) is int and 1<=image["segments"]<=16,"invalid packed segment count")
+        if n>PACKED_LIMITS[p]:
+            regressions.append({"profile":p,"limit":PACKED_LIMITS[p],"observed":n,"delta":n-PACKED_LIMITS[p]})
+    return {"reference_commit":PACKED_REFERENCE,"checked_limits":len(PROFILES),
+            "regressions":regressions,"product_budget":False,"runtime_measured":False}
+
+def packed_budget_selftest():
+    from copy import deepcopy
+    linked=[{"profile":p,"elf_sha256":sha(("elf"+str(p)).encode())} for p in PROFILES]
+    rows=[{**x,"image_sha256":sha(("image"+str(x["profile"])).encode()),
+           "image_bytes":PACKED_LIMITS[x["profile"]],"segments":6,
+           "appended_hash_verified":True,"embedded_elf_sha256_verified":True} for x in linked]
+    require(not compare_packed_images(rows,linked)["regressions"],"packed baseline")
+    reduced=deepcopy(rows);reduced[0]["image_bytes"]-=1
+    require(not compare_packed_images(reduced,linked)["regressions"],"packed reduction rejected")
+    for i in range(len(rows)):
+        bad=deepcopy(rows)
+        bad[i]["image_bytes"]+=1
+        bad[(i+1)%len(rows)]["image_bytes"]-=1
+        report=compare_packed_images(bad,linked)
+        require(len(report["regressions"])==1 and report["regressions"][0]["profile"]==PROFILES[i],
+                "packed growth hidden")
+    invalid=[rows[:-1],rows+[rows[0]],list(reversed(rows))]
+    for key,value in (("image_bytes",True),("image_bytes",0),("image_bytes",-1),
+                      ("image_bytes",MAX_INSPECTION_BYTES+1),("elf_sha256","0"*64),
+                      ("image_sha256",rows[1]["image_sha256"]),("image_sha256","z"*64),
+                      ("appended_hash_verified",1),("embedded_elf_sha256_verified",False),
+                      ("segments",0),("segments",True),("profile",False)):
+        bad=deepcopy(rows);bad[0][key]=value;invalid.append(bad)
+    for bad in invalid:
+        try: compare_packed_images(bad,linked)
+        except ValueError: continue
+        raise ValueError("invalid packed evidence accepted")
+    print("THERMION_COMBINED_PACKED_BUDGET_SELFTEST "+json.dumps(
+        {"negative_cases":len(rows)+len(invalid),"checked_limits":len(PROFILES)}),flush=True)
 
 def main_component_lists():
     witnesses=["web_witness.cpp","wifi_witness.cpp","http_witness.cpp"]+[
@@ -255,6 +314,7 @@ def main_component_selftest():
         {"negative_cases":len(bad),"positive_profiles":len(PROFILES)}),flush=True)
 
 def selftest():
+    packed_budget_selftest()
     main_component_selftest()
     budget_selftest()
     function_selftest()
@@ -608,9 +668,9 @@ def main():
         result.append(observed)
         packed.append(measure_packed_image(p,observed["elf_sha256"]))
         require(inventory()==after,"source drift")
-    require(tuple(x["profile"] for x in packed)==PROFILES,"packed image profile inventory")
-    require(len({x["elf_sha256"] for x in packed})==len(PROFILES),"duplicate ELF identity")
-    require(len({x["image_sha256"] for x in packed})==len(PROFILES),"duplicate image identity")
+    packed_budget=compare_packed_images(packed,result)
+    print("THERMION_COMBINED_PACKED_BUDGET "+json.dumps(packed_budget,sort_keys=True),flush=True)
+    require(not packed_budget["regressions"],"packed mock image regression")
     a,b,c,d,m,w,t,u,v=result
     for key in ("normalized_command_sha256","sdkconfig_sha256","modules","wifi_object","network_objects","mmu_page_bytes"):
         require(all(p[key]==a[key] for p in result),"profile drift: "+key)
