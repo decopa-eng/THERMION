@@ -810,7 +810,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "VERIFIED_HOST_AND_TARGET_BOUNDED_CONFIG_REV50",
+    "status": "BOUNDED_REV50_VERIFIED_RESOURCE_SAMPLER_REV51_CI_PENDING",
     "scope": "SEPARATE_HOST_AND_TARGET_OBJECT_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -889,11 +889,14 @@
       "firmware/sdk_wifi_probe/host_tests/binding_tests.cpp",
       "firmware/sdk_wifi_probe/sdk_wifi_start_probe.hpp",
       "firmware/sdk_wifi_probe/sdk_wifi_start_probe.cpp",
-      "firmware/network_mock/sdk_wifi_config_compare.py"
+      "firmware/network_mock/sdk_wifi_config_compare.py",
+      "firmware/sdk_wifi_probe/sdk_resource_sample.hpp",
+      "firmware/sdk_wifi_probe/sdk_resource_sample.cpp",
+      "firmware/sdk_wifi_probe/host_tests/resource_tests.cpp"
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Close bounded adapter compile experiment on verified result. Continue with actual provider loss/attribution, runtime resource evidence, and independent physical gates; no production profile selection on object measurements alone.",
+    "next": "Verify read-only internal 8-bit heap sampling and timing budget tests, exact target imports and paired measurement overhead. No actual device or CPU measurement.",
     "receipt": "WF10-SDK-WIFI-BOUNDED-REV50-RECEIPT.json",
     "tested_commit": "40c13af52b33669a2cbeb039c2518a0500e8ad24",
     "run_id": 51789417659,

@@ -43,7 +43,7 @@ EXTRA = ("CONFIG_ESP_WIFI_SOFTAP_SUPPORT","CONFIG_ESP_WIFI_ENABLE_ROAMING_APP",
          "CONFIG_ESP_WIFI_NVS_ENABLED","CONFIG_ESP_WIFI_ENTERPRISE_SUPPORT",
          "CONFIG_ESP_EVENT_LOOP_PROFILING","CONFIG_ESP_SYSTEM_EVENT_QUEUE_SIZE",
          "CONFIG_ESP_SYSTEM_EVENT_TASK_STACK_SIZE","CONFIG_LWIP_TCPIP_TASK_STACK_SIZE")
-OWNERS = ("inbox","registration","drain","health","stop","teardown","boot","binding","activation")
+OWNERS = ("inbox","registration","drain","health","stop","teardown","boot","binding","activation","resource")
 # The root receipt also contains an ABI probe *record*, not an ABI size.
 # Explicit owner schema prevents missing, renamed or newly introduced fields
 # from being silently ignored; nested metadata is compared separately.
@@ -57,6 +57,7 @@ ABI_FIELDS = {
     "boot": {"abi_bytes"},
     "binding": {"abi_including_teardown_bytes"},
     "activation": {"abi_bytes"},
+    "resource": {"abi_bytes"},
 }
 
 def abi_sizes(owner, receipt):
@@ -170,7 +171,7 @@ def compare_selftest(base,cand):
                     **{k:8 for k in ABI_FIELDS[name]}}
         result=owner("inbox")
         result.update({name:owner(name) for name in OWNERS if name!="inbox"})
-        result.update(compiler="fixture",direct_compile_commands=10,linked_image=False,
+        result.update(compiler="fixture",direct_compile_commands=11,linked_image=False,
                       sdkconfig_sha256=root+"/config",
                       abi_probe={"source_sha256":"probe","symbols":["size B 0 8"],
                                  "metadata":{"normalized_command_sha256":"probe-command",
@@ -179,15 +180,15 @@ def compare_selftest(base,cand):
     a=fixture("/work/sdk_wifi")
     b=fixture("/work/sdk_wifi_bounded")
     result=compare(base,cand,a,b,0)
-    require(result["source_and_command_matches"]==9 and result["abi_probe_command_match"]
-            and result["totals"]=={"baseline":{"text":90,"data":0,"bss":9},
-                                  "bounded":{"text":90,"data":0,"bss":9}}
+    require(result["source_and_command_matches"]==10 and result["abi_probe_command_match"]
+            and result["totals"]=={"baseline":{"text":100,"data":0,"bss":10},
+                                  "bounded":{"text":100,"data":0,"bss":10}}
             and result["metrics"]["inbox"]["abi"]=={"abi_bytes":8},"complete positive comparison")
     # A changed resource measurement is a result, not a reason to reject
     # the matched experiment.
     changed=deepcopy(b)
     changed["boot"]["text"]=12
-    require(compare(base,cand,a,changed,0)["totals"]["bounded"]["text"]==92,
+    require(compare(base,cand,a,changed,0)["totals"]["bounded"]["text"]==102,
             "measured text delta retained")
     def reject(label, mutate):
         bad=deepcopy(b)
@@ -219,7 +220,7 @@ def compare(base,candidate,baseline,limited,negative_cases):
     changes=check_pair(base,candidate)
     require(baseline["linked_image"] is False and limited["linked_image"] is False,"unexpected linked image")
     require(baseline["compiler"]==limited["compiler"],"compiler drift")
-    require(baseline["direct_compile_commands"]==limited["direct_compile_commands"]==10,
+    require(baseline["direct_compile_commands"]==limited["direct_compile_commands"]==11,
             "compile inventory drift")
     require(baseline["abi_probe"]["source_sha256"]==limited["abi_probe"]["source_sha256"] and
             baseline["abi_probe"]["metadata"]["normalized_command_sha256"]==

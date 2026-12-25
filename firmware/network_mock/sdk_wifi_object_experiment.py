@@ -24,7 +24,7 @@ def build_profile(work, requested):
     write(work/"main/main.cpp",'extern "C" void app_main() {}\n')
     write(work/"main/CMakeLists.txt",'idf_component_register(SRCS "main.cpp" PRIV_REQUIRES wifi_probe)\n')
     probe=work/"components/wifi_probe/abi.cpp"
-    write(probe,'#include "sdk_wifi_registration.hpp"\n#include "sdk_wifi_drain_probe.hpp"\n#include "sdk_wifi_stop_probe.hpp"\n#include "sdk_wifi_teardown.hpp"\n#include "sdk_wifi_boot_preparation.hpp"\n#include "sdk_wifi_prepared_session.hpp"\n#include "sdk_wifi_start_probe.hpp"\nextern "C" { unsigned char thm_sdk_inbox_abi[sizeof(thm::SdkWifiInbox)]{}; unsigned char thm_sdk_registration_abi[sizeof(thm::SdkWifiRegistration)]{}; unsigned char thm_sdk_drain_abi[sizeof(thm::SdkWifiDrainProbe)]{}; unsigned char thm_sdk_stop_abi[sizeof(thm::SdkWifiStopProbe)]{}; unsigned char thm_sdk_teardown_abi[sizeof(thm::SdkWifiTeardown)]{}; unsigned char thm_sdk_boot_abi[sizeof(thm::SdkWifiBootPreparation)]{}; unsigned char thm_sdk_binding_abi[sizeof(thm::SdkWifiPreparedSession)]{}; unsigned char thm_sdk_start_abi[sizeof(thm::SdkWifiStartProbe)]{}; }\n')
+    write(probe,'#include "sdk_wifi_registration.hpp"\n#include "sdk_wifi_drain_probe.hpp"\n#include "sdk_wifi_stop_probe.hpp"\n#include "sdk_wifi_teardown.hpp"\n#include "sdk_wifi_boot_preparation.hpp"\n#include "sdk_wifi_prepared_session.hpp"\n#include "sdk_wifi_start_probe.hpp"\n#include "sdk_resource_sample.hpp"\nextern "C" { unsigned char thm_sdk_inbox_abi[sizeof(thm::SdkWifiInbox)]{}; unsigned char thm_sdk_registration_abi[sizeof(thm::SdkWifiRegistration)]{}; unsigned char thm_sdk_drain_abi[sizeof(thm::SdkWifiDrainProbe)]{}; unsigned char thm_sdk_stop_abi[sizeof(thm::SdkWifiStopProbe)]{}; unsigned char thm_sdk_teardown_abi[sizeof(thm::SdkWifiTeardown)]{}; unsigned char thm_sdk_boot_abi[sizeof(thm::SdkWifiBootPreparation)]{}; unsigned char thm_sdk_binding_abi[sizeof(thm::SdkWifiPreparedSession)]{}; unsigned char thm_sdk_start_abi[sizeof(thm::SdkWifiStartProbe)]{}; unsigned char thm_sdk_resource_abi[sizeof(thm::ResourceSample)]{}; }\n')
     source=SDK/"sdk_wifi_inbox.cpp"
     registration=SDK/"sdk_wifi_registration.cpp"
     drain=SDK/"sdk_wifi_drain_probe.cpp"
@@ -34,9 +34,10 @@ def build_profile(work, requested):
     boot=SDK/"sdk_wifi_boot_preparation.cpp"
     binding=SDK/"sdk_wifi_prepared_session.cpp"
     activation=SDK/"sdk_wifi_start_probe.cpp"
+    resource=SDK/"sdk_resource_sample.cpp"
     write(work/"components/wifi_probe/CMakeLists.txt",
-          "idf_component_register(SRCS "+quote(source)+" "+quote(registration)+" "+quote(drain)+" "+quote(health)+" "+quote(stop)+" "+quote(teardown)+" "+quote(boot)+" "+quote(binding)+" "+quote(activation)+" \"abi.cpp\" INCLUDE_DIRS "+quote(SDK)+" "+quote(WIFI)+
-          " PRIV_REQUIRES esp_wifi esp_event esp_netif freertos lwip)\n"+
+          "idf_component_register(SRCS "+quote(source)+" "+quote(registration)+" "+quote(drain)+" "+quote(health)+" "+quote(stop)+" "+quote(teardown)+" "+quote(boot)+" "+quote(binding)+" "+quote(activation)+" "+quote(resource)+" \"abi.cpp\" INCLUDE_DIRS "+quote(SDK)+" "+quote(WIFI)+
+          " PRIV_REQUIRES esp_wifi esp_event esp_netif freertos lwip heap esp_timer)\n"+
           "target_compile_options(${COMPONENT_LIB} PRIVATE "+FLAGS+")\n")
     run("idf.py","-B","build","-DIDF_TARGET=esp32c3","reconfigure",cwd=work)
     build=work/"build"
@@ -48,7 +49,7 @@ def build_profile(work, requested):
     for row in json.loads((build/"compile_commands.json").read_text()):
         cwd=pathlib.Path(row["directory"]).resolve()
         path=(cwd/row["file"]).resolve()
-        if path not in {source,registration,drain,health,stop,teardown,boot,binding,activation,probe}:continue
+        if path not in {source,registration,drain,health,stop,teardown,boot,binding,activation,resource,probe}:continue
         require(path not in records,"duplicate")
         args,metadata=compile_args(row.get("arguments") or shlex.split(row["command"]),cwd,build)
         std=[a for a in args if a.startswith("-std=")]
@@ -64,7 +65,7 @@ def build_profile(work, requested):
         validate_elf(run("riscv32-esp-elf-readelf","-h",str(obj)))
         metadata["normalized_command_sha256"]=sha(json.dumps(normalize_command(args,work)).encode())
         records[path]=(obj,metadata)
-    require(set(records)=={source,registration,drain,health,stop,teardown,boot,binding,activation,probe},"source inventory")
+    require(set(records)=={source,registration,drain,health,stop,teardown,boot,binding,activation,resource,probe},"source inventory")
     require(image_inventory(build)==before,"new linked image")
     obj,meta=records[source]
     fields=run("riscv32-esp-elf-size","-B",str(obj)).splitlines()[-1].split()
@@ -154,13 +155,26 @@ def build_profile(work, requested):
     require(ae=={"esp_wifi_get_mode","esp_wifi_start"},"unexpected start imports: "+str(ae))
     aa=[x.split() for x in symbols if x.startswith("thm_sdk_start_abi ")]
     require(len(aa)==1 and len(aa[0])==4 and aa[0][1] in {"B","D"},"start ABI symbol")
+    resource_obj,resource_meta=records[resource]
+    rv=run("riscv32-esp-elf-size","-B",str(resource_obj)).splitlines()[-1].split()
+    xt,xd,xb,xs=map(int,rv[:4])
+    require(xt+xd+xb==xs,"resource size arithmetic")
+    xr=parse_stack(resource_obj.with_suffix(".su").read_text().replace(str(SDK)+"/",""))
+    xi=run("riscv32-esp-elf-nm","-P","-u",str(resource_obj)).splitlines()
+    # Only the two SDK observation APIs and compiler-generated memory helpers.
+    xnames={x.split()[0] for x in xi}
+    require({"heap_caps_get_info","esp_timer_get_time"}<=xnames and
+            xnames<={"heap_caps_get_info","esp_timer_get_time","memset","memcpy"},"unexpected resource imports: "+str(xnames))
+    xa=[x.split() for x in symbols if x.startswith("thm_sdk_resource_abi ")]
+    require(len(xa)==1 and len(xa[0])==4 and xa[0][1] in {"B","D"},"resource ABI symbol")
     receipt={"scope":"sdk_callback_collector_compile_only",
           "text":text,"data":data,"bss":bss,"abi_bytes":int(abi[0][3],16),
           "stack_rows":len(rows),"max_frame":max(rows,key=lambda x:x["bytes"]),
           "unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in rows),
           "undefined_symbols":undefined,"compiler":run("riscv32-esp-elf-g++","--version").splitlines()[0],
           "sdkconfig_sha256":sha(config.encode()),"source_sha256":sha(source.read_bytes()),
-          "metadata":meta,"configure_probes":before,"direct_compile_commands":10,"linked_image":False,
+          "metadata":meta,"configure_probes":before,"direct_compile_commands":11,"linked_image":False,
+          "resource":{"text":xt,"data":xd,"bss":xb,"abi_bytes":int(xa[0][3],16),"stack_rows":len(xr),"max_frame":max(xr,key=lambda x:x["bytes"]),"unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in xr),"undefined_symbols":xi,"source_sha256":sha(resource.read_bytes()),"metadata":resource_meta},
           "abi_probe":{"source_sha256":sha(probe.read_bytes()),"metadata":records[probe][1],"symbols":symbols},
           "activation":{"text":at,"data":ad,"bss":ab,"abi_bytes":int(aa[0][3],16),"stack_rows":len(ar),
           "max_frame":max(ar,key=lambda x:x["bytes"]),"unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in ar),

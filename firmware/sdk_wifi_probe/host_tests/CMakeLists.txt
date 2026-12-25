@@ -34,3 +34,7 @@ target_include_directories(thm_sdk_binding_tests PRIVATE fake .. ../../network_m
 foreach(scenario RANGE 0 43)
   add_test(NAME sdk_wifi_binding_${scenario} COMMAND thm_sdk_binding_tests ${scenario})
 endforeach()
+
+add_executable(thm_sdk_resource_tests resource_tests.cpp ../sdk_resource_sample.cpp)
+target_include_directories(thm_sdk_resource_tests PRIVATE fake ..)
+add_test(NAME sdk_resource_sample COMMAND thm_sdk_resource_tests)
