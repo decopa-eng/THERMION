@@ -518,8 +518,26 @@
       "native_checks_per_profile": 22,
       "parser_negative_cases": 12,
       "resource_baseline": {
-        "status": "STATIC_ELF_ACCOUNTING_CI_PENDING"
-      }
+        "status": "VERIFIED_STATIC_ELF_BASELINE_TARGET_MOCK_ONLY",
+        "tested_commit": "f497b2606b9fd960b0b8f211a504962fefb55b71",
+        "run_id": 51755136851,
+        "receipt": "WF04-TARGET-MOCK-STATIC-BASELINE-RECEIPT.json",
+        "allocated_file_backed_section_bytes": 127042,
+        "allocated_nobits_section_bytes": 101732,
+        "actual_flash_image_measured": false,
+        "peak_runtime_ram_measured": false,
+        "cpu_measured": false,
+        "wifi_measured": false
+      },
+      "latest_regression": {
+        "tested_commit": "f497b2606b9fd960b0b8f211a504962fefb55b71",
+        "run_id": 51755136851,
+        "first_party_units": 18,
+        "native_checks_per_profile": 22,
+        "source_parser_negatives": 12,
+        "elf_parser_negatives": 9
+      },
+      "next": "Use static mock baseline for bounded compiler/resource investigation; separate measured stack/call-path evidence from runtime peak; begin network contract work under WF-10 without physical Wi-Fi operation."
     }
   },
   "wf06": {

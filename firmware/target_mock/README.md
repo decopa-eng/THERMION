@@ -5,3 +5,5 @@ Separate project; historical four-module target link unchanged. All 17 selected 
 Rev02 corrects initial verifier file content mix-up; no Rev01 pass claimed. Link and native evidence pending.
 
 Rev02 verified: [receipt](../../WF04-TARGET-MOCK-REV02-RECEIPT.json), 22/22 checks per native profile, 18 target C++23 units, Picolibc ELF link. Rev03 adds static ELF accounting, not actual Flash image size, peak RAM or CPU/Wi-Fi measurements. No runtime or physical permission.
+
+Static baseline verified: [receipt](../../WF04-TARGET-MOCK-STATIC-BASELINE-RECEIPT.json). Actual ELF section/segment accounting, 9 rejected ELF parser fixtures, all link and native regressions passed. Named dummy sections remain visible; no physical Flash, peak RAM, CPU or Wi-Fi measurement.
