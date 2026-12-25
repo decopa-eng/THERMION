@@ -1,0 +1,66 @@
+{
+  "status": "VERIFIED_HOST_AND_SIX_PROFILE_MESSAGING_LINK_REV100",
+  "tested_commit": "81f0c366c62fd54a28cdd58af724f3c44f5684b1",
+  "host_run_id": 51829138286,
+  "host_jobs": {
+    "normal": 160233630891,
+    "sanitizer": 160233630562
+  },
+  "host_checks_per_profile": 53055,
+  "ctest_per_profile": 113,
+  "warning_markers_per_profile": 0,
+  "target_run_id": 51829138249,
+  "target_job_id": 160233630329,
+  "negative_audits": 43,
+  "first_party_units": 35,
+  "matched_commands": 493,
+  "command_sha256": "491f75139bc15f7cc40cc787ecbb8aa0628733418f5b4cc19072de61329bf6a7",
+  "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+  "profiles": [
+    {
+      "profile": 0,
+      "file_backed_bytes": 126694
+    },
+    {
+      "profile": 5,
+      "file_backed_bytes": 133330
+    },
+    {
+      "profile": 6,
+      "file_backed_bytes": 136950
+    },
+    {
+      "profile": 7,
+      "file_backed_bytes": 141896
+    },
+    {
+      "profile": 8,
+      "file_backed_bytes": 146424
+    },
+    {
+      "profile": 9,
+      "file_backed_bytes": 149286
+    }
+  ],
+  "mbedtls_symbols_per_profile": 14,
+  "mqtt": {
+    "increment": 4528,
+    "text": 3266,
+    "frame": 112,
+    "dram_bss_delta": 8,
+    "heap_padding_delta": -8
+  },
+  "websocket": {
+    "increment": 2862,
+    "text": 1998,
+    "frame": 96,
+    "other_nobits_delta": 0
+  },
+  "evidence_format": "Summary of completed CI marker; full raw marker retained in job log, not copied here.",
+  "limits": [
+    "Synthetic owner and witness retention; not actual MQTT/WebSocket/TLS, product BIN or runtime measurement.",
+    "No physical operation."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

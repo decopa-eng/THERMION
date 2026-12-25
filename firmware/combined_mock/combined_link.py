@@ -1,4 +1,4 @@
-"""Matched foundation + web + Wi-Fi + HTTP + MQTT + WebSocket mock link only."""
+"""Matched foundation and synthetic network/trust/auth mock link only."""
 import ast
 import hashlib
 import json
@@ -18,11 +18,15 @@ WIFI=NETWORK/"components/thm_wifi/mock_wifi.cpp"
 HTTP=(NETWORK/"components/thm_http/mock_http_session.cpp",NETWORK/"components/thm_http/mock_http_request.cpp")
 MQTT=NETWORK/"components/thm_mqtt/mock_mqtt.cpp"
 WS=NETWORK/"components/thm_websocket/mock_websocket.cpp"
+TLS=NETWORK/"components/thm_tls/mock_tls_policy.cpp"
+AUTH=NETWORK/"components/thm_auth/mock_auth.cpp"
 PROTOCOLS={
     "mqtt":(MQTT,8,"MockMqtt",("begin","step","enqueue","dispatch","acknowledge","take_delivery",
                               "inbound_begin","inbound_append","inbound_complete","take_inbound",
                               "observe","cancel","cleanup_complete")),
     "websocket":(WS,9,"MockWebSocket",("begin","step","frame","take","observe","cancel","cleanup_complete")),
+    "tls":(TLS,10,"MockTlsPolicy",("begin","evaluate","cancel","revoke_all")),
+    "auth":(AUTH,11,"MockAuth",("bind","authorize","revoke","revoke_all","observe","port")),
 }
 HTTP_APIS=tuple("thm::MockHttpSession::"+x+"(" for x in ("begin","event","observe","cancel","cleanup_complete"))+tuple(
     "thm::MockHttpRequest::"+x+"(" for x in ("begin","response","append","complete","copy_response","decide","observe","cancel","cleanup_complete"))
@@ -182,6 +186,19 @@ def selftest():
         except ValueError: continue
         raise ValueError("invalid messaging retention accepted")
     print("THERMION_COMBINED_MESSAGING_SELFTEST "+json.dumps({"negative_cases":6}),flush=True)
+    tls=["thm::MockTlsPolicy::"+m+"(fixture) T 0 4" for m in PROTOCOLS["tls"][3]]
+    auth=["thm::MockAuth::"+m+"(fixture) T 0 4" for m in PROTOCOLS["auth"][3]]
+    lower=mqtt+ws
+    audit_protocol_symbols(lower,9)
+    audit_protocol_symbols(lower+tls,10)
+    audit_protocol_symbols(lower+tls+auth,11)
+    for lines,profile in ((lower+tls,9),(lower+tls[:-1],10),
+                          (lower+tls+auth,10),(lower+tls+auth[:-1],11),
+                          (lower+auth,11),(lower+tls+auth,8)):
+        try: audit_protocol_symbols(lines,profile)
+        except ValueError: continue
+        raise ValueError("invalid trust/auth retention accepted")
+    print("THERMION_COMBINED_TRUST_AUTH_SELFTEST "+json.dumps({"negative_cases":6}),flush=True)
     symbols=[name+"fixture) T 0 4" for name in WIFI_APIS]
     audit_wifi_symbols([],False)
     audit_wifi_symbols(symbols,True)
@@ -239,7 +256,7 @@ def inventory():
             if p.is_file() and not any(x in ("build","__pycache__",".git") for x in p.relative_to(base).parts) and (
                     p.suffix in (".cpp",".hpp",".py",".html") or p.name in ("CMakeLists.txt","sdkconfig.defaults")):
                 paths.append(p)
-    paths.extend((ROOT/"combined_link.py",ROOT/"layout_accounting.py",ROOT/"wifi_witness.cpp",ROOT/"http_witness.cpp",ROOT/"mqtt_witness.cpp",ROOT/"websocket_witness.cpp"))
+    paths.extend((ROOT/"combined_link.py",ROOT/"layout_accounting.py",ROOT/"wifi_witness.cpp",ROOT/"http_witness.cpp",ROOT/"mqtt_witness.cpp",ROOT/"websocket_witness.cpp",ROOT/"tls_witness.cpp",ROOT/"auth_witness.cpp"))
     return {str(p.relative_to(WORK)):sha(p.read_bytes()) for p in sorted(paths)}
 
 def prepare():
@@ -249,9 +266,9 @@ def prepare():
     entry=MOCK/"main/entry.cpp"
     original=entry.read_text()
     entry.write_text(replace_once(replace_once(original,"int unavailable_composition() noexcept;",
-        "int unavailable_composition() noexcept;\nvoid combined_web_witness();\nvoid combined_wifi_witness();\nvoid combined_http_witness();\nvoid combined_mqtt_witness();\nvoid combined_websocket_witness();"),
+        "int unavailable_composition() noexcept;\nvoid combined_web_witness();\nvoid combined_wifi_witness();\nvoid combined_http_witness();\nvoid combined_mqtt_witness();\nvoid combined_websocket_witness();\nvoid combined_tls_witness();\nvoid combined_auth_witness();"),
         "if(unavailable_composition()!=0) std::abort();",
-        "if(unavailable_composition()!=0) std::abort();\n    combined_web_witness();\n    combined_wifi_witness();\n    combined_http_witness();\n    combined_mqtt_witness();\n    combined_websocket_witness();"))
+        "if(unavailable_composition()!=0) std::abort();\n    combined_web_witness();\n    combined_wifi_witness();\n    combined_http_witness();\n    combined_mqtt_witness();\n    combined_websocket_witness();\n    combined_tls_witness();\n    combined_auth_witness();"))
     # Exact original isolated web witness, only rename app_main to avoid
     # competing entry points. This is a static retention experiment.
     witness=MOCK/"main/web_witness.cpp"
@@ -301,10 +318,10 @@ def prepare():
             'target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror)\n')
     cmake=MOCK/"main/CMakeLists.txt"
     sources=" ".join('"../../web_ui/'+x+'.cpp"' for x in OWNERS)
-    text=replace_once(cmake.read_text(),'SRCS "entry.cpp"', 'SRCS "entry.cpp" "web_witness.cpp" "wifi_witness.cpp" "http_witness.cpp" "mqtt_witness.cpp" "websocket_witness.cpp" '+sources)
-    text=replace_once(text,'PRIV_REQUIRES thm_contracts','PRIV_REQUIRES thm_wifi_fixture thm_http_fixture thm_mqtt_fixture thm_websocket_fixture thm_contracts')
+    text=replace_once(cmake.read_text(),'SRCS "entry.cpp"', 'SRCS "entry.cpp" "web_witness.cpp" "wifi_witness.cpp" "http_witness.cpp" "mqtt_witness.cpp" "websocket_witness.cpp" "tls_witness.cpp" "auth_witness.cpp" '+sources)
+    text=replace_once(text,'PRIV_REQUIRES thm_contracts','PRIV_REQUIRES thm_wifi_fixture thm_http_fixture thm_mqtt_fixture thm_websocket_fixture thm_tls_fixture thm_auth_fixture thm_contracts')
     text=replace_once(text,'PRIV_INCLUDE_DIRS ', 'PRIV_INCLUDE_DIRS "../../web_ui/include" "../../web_ui/generated" ')
-    cmake.write_text(text+'\nif(NOT THM_WEB_RETAIN MATCHES "^(0|5|6|7|8|9)$")\n'
+    cmake.write_text(text+'\nif(NOT THM_WEB_RETAIN MATCHES "^(0|5|6|7|8|9|10|11)$")\n'
         '  message(FATAL_ERROR "invalid combined profile")\nendif()\n'
         'target_compile_definitions(${COMPONENT_LIB} PRIVATE THM_WEB_RETAIN=${THM_WEB_RETAIN})\n'
         'target_compile_options(${COMPONENT_LIB} PRIVATE -fstack-usage)\n')
@@ -320,7 +337,7 @@ def prepare():
         require(original.count("target_compile_options(")==1 and "-std=gnu++23" in original,
                 "unexpected foundation component flags")
         path.write_text(original+'\ntarget_compile_options(${COMPONENT_LIB} PRIVATE -fstack-usage)\n')
-    return expected|web|{WIFI,MQTT,WS}|set(HTTP),marked,generated
+    return expected|web|{WIFI,MQTT,WS,TLS,AUTH}|set(HTTP),marked,generated
 
 def inspect(profile,expected,marked,generated,sdk,gzip):
     build=MOCK/"build"
@@ -374,17 +391,17 @@ def inspect(profile,expected,marked,generated,sdk,gzip):
             "unexpected Wi-Fi object imports: "+str(wifi_imports))
     wifi={"text":wifi_values[0],"data":wifi_values[1],"bss":wifi_values[2],
           "imports":sorted(wifi_imports),"object_sha256":sha(wifi_obj.read_bytes())}
-    http={}
-    for source in (*HTTP,MQTT,WS):
+    network_objects={}
+    for source in (*HTTP,MQTT,WS,TLS,AUTH):
         paths=list(build.rglob(source.name+".obj"))
-        require(len(paths)==1,"HTTP object inventory")
+        require(len(paths)==1,"network object inventory")
         obj=paths[0]
         values=list(map(int,run("riscv32-esp-elf-size","-B",str(obj)).splitlines()[-1].split()[:4]))
-        require(sum(values[:3])==values[3],"HTTP object size arithmetic")
+        require(sum(values[:3])==values[3],"network object size arithmetic")
         imports=run("riscv32-esp-elf-nm","-u","-P",str(obj)).splitlines()
         require(all(line.split()[0] in {"memcmp","memcpy","memmove","memset","strlen"} for line in imports if line.strip()),
-                "unexpected HTTP object imports: "+str(imports))
-        http[source.name]={"text":values[0],"data":values[1],"bss":values[2],
+                "unexpected network object imports: "+str(imports))
+        network_objects[source.name]={"text":values[0],"data":values[1],"bss":values[2],
                            "imports":sorted(imports),"object_sha256":sha(obj.read_bytes())}
     frames={}
     for row in rows:
@@ -404,12 +421,13 @@ def inspect(profile,expected,marked,generated,sdk,gzip):
             "maximum_frame_bytes":max(r["bytes"] for r in records),
             "dynamic_unbounded_rows":sum(r["kind"]=="dynamic" for r in records),"rows":records}
     require(len(frames)==len(expected),"incomplete frame inventory")
+    require(all(f["dynamic_unbounded_rows"]==0 for f in frames.values()),"unbounded first-party stack record")
     page=mmu_page(config)
     return {"profile":profile,"first_party_units":len(expected),"compile_commands":len(cmds),
             "normalized_command_sha256":sha(json.dumps(cmds).encode()),
             "sdkconfig_sha256":sha(config.encode()),"elf_sha256":sha(data),
             "map_sha256":sha(mapfile.read_bytes()),"resources":resources,
-            "modules":modules,"wifi_object":wifi,"http_objects":http,"mbedtls_symbols":crypto,"witness_stack":stack_report(objects[0],WORK),
+            "modules":modules,"wifi_object":wifi,"network_objects":network_objects,"mbedtls_symbols":crypto,"witness_stack":stack_report(objects[0],WORK),
             "all_first_party_frames":frames,"mmu_page_bytes":page,
             "asset_bytes_verified":bool(assets)}
 
@@ -425,27 +443,31 @@ def main():
     after=inventory()
     gzip=encode((WEB/"assets/index.html").read_bytes())
     result=[]
-    for p in (0,5,6,7,8,9):
+    for p in (0,5,6,7,8,9,10,11):
         print(run("idf.py","-B","build","-DIDF_TARGET=esp32c3",f"-DTHM_WEB_RETAIN={p}","reconfigure"),flush=True)
         print(run("ninja","-C","build","thm_target_mock.elf"),flush=True)
         observed=inspect(p,expected,marked,generated,sdk,gzip)
         if result:audit_mbedtls_match(result[0]["mbedtls_symbols"],observed["mbedtls_symbols"])
         result.append(observed)
         require(inventory()==after,"source drift")
-    a,b,c,d,m,w=result
-    for key in ("normalized_command_sha256","sdkconfig_sha256","modules","wifi_object","http_objects","mmu_page_bytes"):
+    a,b,c,d,m,w,t,u=result
+    for key in ("normalized_command_sha256","sdkconfig_sha256","modules","wifi_object","network_objects","mmu_page_bytes"):
         require(all(p[key]==a[key] for p in result),"profile drift: "+key)
-    require(all(p["first_party_units"]==35 for p in result),"first-party inventory")
-    for source in (WIFI,*HTTP,MQTT,WS):
+    require(all(p["first_party_units"]==39 for p in result),"first-party inventory")
+    for source in (WIFI,*HTTP,MQTT,WS,TLS,AUTH):
         key=str(source.relative_to(WORK))
         require(all(p["all_first_party_frames"][key]==a["all_first_party_frames"][key] for p in result),
                 "network frame drift: "+key)
     layout=compare_layout(a["resources"],b["resources"],a["mmu_page_bytes"])
     keys=("allocated_file_backed_section_bytes","allocated_nobits_section_bytes","load_file_bytes_unique")
     print("THERMION_COMBINED_LINK "+json.dumps({
-        "scope":"UNAVAILABLE_FOUNDATION_FAKE_WEB_WIFI_HTTP_MQTT_WS_MOCK_SIX_PROFILE_LINK_ONLY",
+        "scope":"UNAVAILABLE_FOUNDATION_FAKE_WEB_WIFI_HTTP_MQTT_WS_TRUST_AUTH_MOCK_EIGHT_PROFILE_LINK_ONLY",
         "source_inventory_before":before,"disposable_source_inventory":after,
-        "baseline":a,"combined":b,"wifi_combined":c,"http_combined":d,"mqtt_combined":m,"websocket_combined":w,"layout_attribution":layout,
+        "baseline":a,"combined":b,"wifi_combined":c,"http_combined":d,"mqtt_combined":m,"websocket_combined":w,"tls_combined":t,"auth_combined":u,"layout_attribution":layout,
+        "tls_layout_attribution":compare_layout(w["resources"],t["resources"],a["mmu_page_bytes"]),
+        "auth_layout_attribution":compare_layout(t["resources"],u["resources"],a["mmu_page_bytes"]),
+        "tls_delta_from_websocket":{k:t["resources"][k]-w["resources"][k] for k in keys},
+        "auth_delta_from_tls":{k:u["resources"][k]-t["resources"][k] for k in keys},
         "mqtt_layout_attribution":compare_layout(d["resources"],m["resources"],a["mmu_page_bytes"]),
         "websocket_layout_attribution":compare_layout(m["resources"],w["resources"],a["mmu_page_bytes"]),
         "mqtt_delta_from_http":{k:m["resources"][k]-d["resources"][k] for k in keys},

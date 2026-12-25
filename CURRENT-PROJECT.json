@@ -594,7 +594,7 @@
       }
     },
     "combined_link": {
-      "status": "VERIFIED_HTTP_REV99_MESSAGING_LINK_REV100_CI_PENDING",
+      "status": "VERIFIED_MESSAGING_REV100_TRUST_AUTH_LINK_REV101_CI_PENDING",
       "paths": [
         "firmware/combined_mock/combined_link.py",
         "firmware/combined_mock/README.md",
@@ -603,13 +603,15 @@
         "firmware/combined_mock/wifi_witness.cpp",
         "firmware/combined_mock/http_witness.cpp",
         "firmware/combined_mock/mqtt_witness.cpp",
-        "firmware/combined_mock/websocket_witness.cpp"
+        "firmware/combined_mock/websocket_witness.cpp",
+        "firmware/combined_mock/tls_witness.cpp",
+        "firmware/combined_mock/auth_witness.cpp"
       ],
-      "next": "Verify six-profile MQTT/WebSocket incremental static resource costs.",
-      "tested_commit": "84f38a04b7af853c4693fc5e7afad26cc82afbeb",
-      "receipt": "WF04-WF10-WF12-HTTP-LINK-REV99-RECEIPT.json",
-      "baseline_file_backed_bytes": 126686,
-      "combined_file_backed_bytes": 133322,
+      "next": "Verify eight-profile synthetic TLS policy and Auth linked cost; no live trust admission.",
+      "tested_commit": "81f0c366c62fd54a28cdd58af724f3c44f5684b1",
+      "receipt": "WF04-WF10-WF12-MESSAGING-LINK-REV100-RECEIPT.json",
+      "baseline_file_backed_bytes": 126694,
+      "combined_file_backed_bytes": 133330,
       "delta_file_backed_bytes": 6626,
       "flash_virtual_dummy_delta": 65536,
       "other_nobits_delta": 0,
@@ -626,11 +628,15 @@
       "fault_journal_frame_bytes": 160,
       "web_asset_prior_frame_bytes": 112,
       "web_asset_frame_bytes": 96,
-      "wifi_combined_file_backed_bytes": 136940,
-      "wifi_increment_bytes": 3618,
+      "wifi_combined_file_backed_bytes": 136950,
+      "wifi_increment_bytes": 3620,
       "last_verified_combined_receipt": "WF04-WF10-WF12-WIFI-LINK-REV97-RECEIPT.json",
-      "http_combined_file_backed_bytes": 141884,
-      "http_increment_bytes": 4944
+      "http_combined_file_backed_bytes": 141896,
+      "http_increment_bytes": 4946,
+      "mqtt_combined_file_backed_bytes": 146424,
+      "websocket_combined_file_backed_bytes": 149286,
+      "mqtt_increment_bytes": 4528,
+      "websocket_increment_bytes": 2862
     }
   },
   "wf06": {
@@ -23266,7 +23272,7 @@
     },
     "upstream_loss_accounting_status": "BLOCKED_NO_COMPLETE_PUBLIC_PRODUCER_LEDGER",
     "resource_refinement": {
-      "status": "VERIFIED_HTTP_REV99_MESSAGING_LINK_REV100_CI_PENDING",
+      "status": "VERIFIED_MESSAGING_REV100_TRUST_AUTH_LINK_REV101_CI_PENDING",
       "tested_commit": "53faf764a5386fbb0bf86aa1c62949fc87ae9d1b",
       "receipt": "WF10-WIFI-SCALAR-REV96-RECEIPT.json",
       "wifi_text_bytes": 3172,
@@ -23276,7 +23282,7 @@
         200,
         264
       ],
-      "next": "Verify independent MQTT and WebSocket retention profiles; no live network admission.",
+      "next": "Verify exact TLS policy/Auth mock link; inventory remaining owners and actual provider blockers.",
       "wifi_combined_receipt": "WF04-WF10-WF12-WIFI-LINK-REV97-RECEIPT.json"
     }
   },

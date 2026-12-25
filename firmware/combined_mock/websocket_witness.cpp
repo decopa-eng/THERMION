@@ -3,12 +3,12 @@
 #include <cstdint>
 // Synthetic decoded frame witness; no RFC wire, socket or TLS provider.
 namespace {
-#if THM_WEB_RETAIN == 9
+#if THM_WEB_RETAIN >= 9
 volatile std::uint32_t websocket_sink{};
 #endif
 }
 void combined_websocket_witness(){
-#if THM_WEB_RETAIN == 9
+#if THM_WEB_RETAIN >= 9
     using namespace thm;
     constexpr std::uint64_t link=1;
     constexpr WsSessionId sid{link,1};
