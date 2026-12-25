@@ -43,3 +43,32 @@ Progress: current topic, pairwise bootloader semantic delta, 3/3 comparisons res
 Owner directive (2026-12-25): isolate Agent 03 research on a separate branch. Active branch: `research/agent03-biqu`, created from main and retaining the previously published Agent 03 evidence. Historical main commits remain intact; do not rewrite main, merge this branch, or modify other agents' work without owner authorization. All subsequent Agent 03 research writes target this branch explicitly.
 
 Local recheck: original archive SHA-256 and application SHA-256 match A03-E001/E004; both outer and nested ZIP CRC checks passed. LLVM objdump is available locally and its registered targets include riscv32 and riscv64; this resolves the prior tool-discovery gap, not yet instruction or function coverage. GNU RISC-V objdump and Capstone were not found in the current environment. Next: create a private temporary ELF view of executable segments for RISC-V analysis, validate addresses and decoding against image bytes, and compare the exact application digest to pinned prior research before repeating analyses. No vendor artifact upload or physical operation. No research acceptance criterion newly closed by branch creation; total remains 1/26 (3.85%). 
+
+
+## A03-E006 — Byte-verified RISC-V linear decoding and segment-boundary correction
+
+2026-12-25 | Source-exposed analyst, same-agent recheck | Active branch research/agent03-biqu. Input research blob 44ff9027385b37d8ebcf4283cbb50be5a9f0c096. Owner permits a separate standard free hosted CI workflow if useful; no private BIQU artifact may be uploaded. Local analysis sufficient for this checkpoint; no runner created.
+
+### Method and findings
+
+Rechecked original archive SHA-256, both ZIP CRC tests and exact application SHA-256 against E001/E004. Constructed a private analysis-only ELF32 little-endian RISC-V section view from the ESP segment payloads using Python struct. No program headers; not a loadable firmware image. Verified each section address, length and copied bytes against the original segments before analysis. LLVM objdump 17.0.0, `-d -z --mattr=+m,+c,+zicsr,+zifencei`. Initial run treating two contiguous internal executable segments as separate sections produced three unknown records spanning six bytes. Rechecking addresses revealed a valid 32-bit instruction straddling the segment boundary at 0x40382b9c. Joined the two contiguous virtual-address ranges without altering payload bytes; retained the original image segment metadata separately. Re-ran with zero-disassembly enabled, independently parsed every printed raw encoding, compared its little-endian bytes to the original image at the corresponding virtual address, and counted coverage, overlaps and unknown records.
+
+| Virtual region | File-backed bytes | Linear decode records | 16-bit records | Byte coverage | Mismatches | Overlap bytes | Unknown records |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Internal executable contiguous range | 55756 | 20177 | 12476 | 55756 | 0 | 0 | 0 |
+| Mapped executable range | 880272 | 310257 | 180378 | 880272 | 0 | 0 | 0 |
+| Total | 936028 | 330434 | 192854 | 936028 | 0 | 0 | 0 |
+
+Entry address 0x40380438 is present at a decoded record boundary. Initial omitted-zero and split-boundary artifacts were corrected. 100% byte-accounting and successful linear decoding do not establish that all these bytes are actual reachable instructions; embedded tables, padding, indirect targets, alignment and function boundaries require separate analysis. No execution, symbol recovery, reconstructed implementation or control-flow completeness claimed.
+
+### Region disposition
+
+All six application segments enumerated: mapped read-only region 370848 B (descriptor verified; data classification pending), internal initialized data 11180 B (semantic classification pending), two contiguous internal executable payloads 11164 and 44592 B (linear decode verified; semantic classification pending), mapped executable payload 880272 B (linear decode verified; semantic classification pending), other 4 B (semantic classification pending). Three distinct bootloader images have envelope and timestamp-only variant reconciliation; full behavioral analysis still open. Partition table and erased storage payloads already classified. Private temporary ELF views and disassembly not published.
+
+### THERMION implications
+
+Use virtual address continuity, not serialized segment boundaries, for static analysis. Preserve the original byte accounting separately from executable-region interpretation. Future analysis must distinguish verified instructions from candidate code and data; this is a tool-validation step, not a new hardware or safety claim. Existing independent implementation, resource, exclusive output authority and physical gates unchanged. No target, CI, flasher, repair or actuator work.
+
+Exact digest searched in GitHub default-branch code search, no matching result; size search also returned no results. Search absence does not establish a release mismatch or prove that earlier agents lack an identical binary. Next: inspect pinned Agent 00 artifact provenance directly, then use verified local decode and data cross-references to identify novel hardware/peripheral and safety evidence. Preserve current branch isolation.
+
+Progress: executable-region linear decoding and byte-accounting subtopic 936028/936028 = 100%. Overall 1/26 = 3.85%; criteria 2 and 3 remain open pending semantic and data-region coverage, criterion 9 remains partial. No new acceptance criterion closed. No inflated metric from instruction count.
