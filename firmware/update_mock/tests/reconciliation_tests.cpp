@@ -54,6 +54,26 @@ int main(){
         check(reconcile_restart(*record,*changed,context,candidate)==Reconciliation::record_conflict,"no winner first");
         check(reconcile_restart(*changed,*record,context,previous)==Reconciliation::record_conflict,"no winner second");
     }
+    // Equal corrupt bytes must not bypass canonical decoding. Distinct
+    // invalid copies and invalid/valid mixes keep unavailable precedence.
+    check(reconcile_restart(corrupt,corrupt,context,candidate)==Reconciliation::record_unavailable,
+          "equal corrupt records rejected");
+    auto corrupt2=*record;corrupt2[41]^=1U;
+    check(reconcile_restart(corrupt,corrupt2,context,candidate)==Reconciliation::record_unavailable,
+          "distinct corrupt records rejected");
+    // Every bit in the canonical record: equal corrupted copies and either
+    // ordering of valid/corrupt copies must produce the same old disposition.
+    for(std::size_t n=0;n<record->size();++n){
+        for(unsigned bit=0;bit<8;++bit){
+            auto damaged=*record;damaged[n]^=static_cast<std::uint8_t>(1U<<bit);
+            check(reconcile_restart(damaged,damaged,context,candidate)==Reconciliation::record_unavailable,
+                  "identical single-bit corruption");
+            check(reconcile_restart(damaged,*record,context,candidate)==Reconciliation::record_unavailable,
+                  "first single-bit corruption");
+            check(reconcile_restart(*record,damaged,context,candidate)==Reconciliation::record_unavailable,
+                  "second single-bit corruption");
+        }
+    }
     for(unsigned mask=0;mask<256;++mask){
         auto c=context;auto boot=candidate;
         if(mask&1U)c.epoch=0;
