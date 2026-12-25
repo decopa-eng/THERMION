@@ -75854,7 +75854,7 @@
     "python_tests_verified": 59
   },
   "wf11": {
-    "status": "REV10_U1_VERIFIED_REV11_SM2_COARSE_STATUS_CI_PENDING",
+    "status": "REV11_SM2_VERIFIED_REV12_J1_ARTISAN_BED_CI_PENDING",
     "scope": "SEPARATE_HOST_ONLY_NO_PROVIDER_OR_AUTHORITY",
     "contract_revision": 3,
     "paths": [
@@ -75886,7 +75886,10 @@
       "firmware/printer_mock/include/snapmaker_identity.hpp",
       "firmware/printer_mock/include/snapmaker_sm2_status.hpp",
       "firmware/printer_mock/snapmaker_sm2_status.cpp",
-      "firmware/printer_mock/tests/snapmaker_sm2_tests.cpp"
+      "firmware/printer_mock/tests/snapmaker_sm2_tests.cpp",
+      "firmware/printer_mock/include/snapmaker_bed.hpp",
+      "firmware/printer_mock/snapmaker_bed.cpp",
+      "firmware/printer_mock/tests/snapmaker_bed_tests.cpp"
     ],
     "task_ids": [
       "THM-WP-INT-01",
@@ -75898,11 +75901,11 @@
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify separate SM2 coarse status fixture; no inferred job or thermal value, no real provider admission.",
-    "receipt": "WF11-U1-REV10-RECEIPT.json",
-    "tested_commit": "0bcc3328893ca066ed782eb111062b59b2e8c1a4",
-    "run_id": 51852403855,
-    "verified_checks_per_profile": 266868,
+    "next": "Verify model-qualified bed payload decoder; no actual SACP transport, acquisition or chamber inference. Original dialect open.",
+    "receipt": "WF11-SM2-REV11-RECEIPT.json",
+    "tested_commit": "b2ea1da5cee5e7b3816fbf4ab7f41d7bc4dbdf46",
+    "run_id": 51852915617,
+    "verified_checks_per_profile": 268715,
     "moonraker_mapping_revision": 1,
     "moonraker_mapping_checks_verified": 553,
     "moonraker_envelope_revision": 2,
@@ -75921,6 +75924,8 @@
     "bambu_checks_verified": 197006,
     "snapmaker_u1_revision": 1,
     "snapmaker_u1_checks_verified": 1100,
-    "snapmaker_sm2_status_revision": 1
+    "snapmaker_sm2_status_revision": 1,
+    "snapmaker_sm2_checks_verified": 1847,
+    "snapmaker_bed_revision": 1
   }
 }

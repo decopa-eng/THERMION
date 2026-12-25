@@ -1,0 +1,24 @@
+{
+  "status": "VERIFIED_OFFLINE_SM2_COARSE_STATUS_ONLY",
+  "tested_commit": "b2ea1da5cee5e7b3816fbf4ab7f41d7bc4dbdf46",
+  "run_id": 51852915617,
+  "jobs": {
+    "normal": 160309735472,
+    "sanitizer": 160309735912
+  },
+  "cpp_checks_per_profile": 268715,
+  "sm2_checks_per_profile": 1847,
+  "ctest_per_profile": 6,
+  "python_tests": 35,
+  "python_skipped": 0,
+  "warning_markers_per_profile": 0,
+  "other_workflows": [
+    51852915586,
+    51852915619,
+    51852915723,
+    51852915591
+  ],
+  "provider_compatibility_verified": false,
+  "physical_operation_authorized": false,
+  "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE"
+}
