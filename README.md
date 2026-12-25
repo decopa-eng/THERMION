@@ -19,6 +19,8 @@ Independent Clean-Room Firmware research and development for the BIGTREETECH / B
 
 Current baseline: research master Rev10, architecture Rev02.4, workflow Rev04. 342 original tasks, 33 logical modules, 62 runtime binding records, 24 stages and 43 dependency edges. See [current project manifest](CURRENT-PROJECT.json) and [latest workflow receipt](DEVELOPMENT-WORKFLOW-RESEARCH-RECEIPT.json). Independent development admission and all five P0 gates remain open.
 
+Current analyst classification: 36/36 historical topic routes and 15/15 historical supporting links; independent disposition pending. See [classified source review](spec/review/TARGETED-SOURCE-REVIEW.md) (analyst/reviewer only) and [review packet](spec/review/README.md). Historical exception inventory remains immutable; no global reread, automatic acceptance, or implementer export. WF-03 bounded SDK feasibility is complete; do not repeat it without a concrete new requirement. Current critical path: actual WF-02 independent review and permitted handoff.
+
 Bounded desk research complete; independent firmware development admission pending. No target firmware built, flashed, run or accepted. Hardware mappings, thermal protection, boot/reset behavior and independent thermal cutoff remain open. Do not use research observations as deployable GPIO or safety settings.
 
 See `research/` for evidence and `spec/` for independent requirements as these are added.
