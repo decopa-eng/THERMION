@@ -11,15 +11,16 @@ import re
 from target_object_experiment import (compile_args, image_inventory, is_configure_probe,
     parse_stack, require, run, sha, validate_elf, write, quote, ROOT, FLAGS)
 
+from sdk_wifi_config_compare import BOUNDED, parse, check_pair, selftest, compare
+
 SDK = ROOT.parent / "sdk_wifi_probe"
 WIFI = ROOT / "components/thm_wifi/include"
 
 
-def main():
-    work=pathlib.Path(sys.argv[1]).resolve()
+def build_profile(work, requested):
     require(not work.exists() and work.parent==pathlib.Path("/work"),"not fresh root")
     write(work/"CMakeLists.txt", 'cmake_minimum_required(VERSION 3.22)\ninclude($ENV{IDF_PATH}/tools/cmake/project.cmake)\nidf_build_set_property(MINIMAL_BUILD ON)\nproject(thm_sdk_wifi_probe)\n')
-    write(work/"sdkconfig.defaults","CONFIG_LIBC_PICOLIBC=y\nCONFIG_COMPILER_OPTIMIZATION_SIZE=y\n")
+    write(work/"sdkconfig.defaults","CONFIG_LIBC_PICOLIBC=y\nCONFIG_COMPILER_OPTIMIZATION_SIZE=y\n"+"".join(f"{k}={v}\n" for k,v in requested.items()))
     write(work/"main/main.cpp",'extern "C" void app_main() {}\n')
     write(work/"main/CMakeLists.txt",'idf_component_register(SRCS "main.cpp" PRIV_REQUIRES wifi_probe)\n')
     probe=work/"components/wifi_probe/abi.cpp"
@@ -61,6 +62,7 @@ def main():
         output=run(*args,cwd=cwd)
         require("warning:" not in output.lower(),"warning: "+output)
         validate_elf(run("riscv32-esp-elf-readelf","-h",str(obj)))
+        metadata["normalized_command_sha256"]=sha(json.dumps([x.replace(str(work),"<profile>") for x in args]).encode())
         records[path]=(obj,metadata)
     require(set(records)=={source,registration,drain,health,stop,teardown,boot,binding,activation,probe},"source inventory")
     require(image_inventory(build)==before,"new linked image")
@@ -152,7 +154,7 @@ def main():
     require(ae=={"esp_wifi_get_mode","esp_wifi_start"},"unexpected start imports: "+str(ae))
     aa=[x.split() for x in symbols if x.startswith("thm_sdk_start_abi ")]
     require(len(aa)==1 and len(aa[0])==4 and aa[0][1] in {"B","D"},"start ABI symbol")
-    print("THERMION_SDK_WIFI_OBJECT "+json.dumps({"scope":"sdk_callback_collector_compile_only",
+    receipt={"scope":"sdk_callback_collector_compile_only",
           "text":text,"data":data,"bss":bss,"abi_bytes":int(abi[0][3],16),
           "stack_rows":len(rows),"max_frame":max(rows,key=lambda x:x["bytes"]),
           "unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in rows),
@@ -183,8 +185,15 @@ def main():
           "registration":{"text":rt,"data":rd,"bss":rb,"abi_including_inbox_bytes":int(ra[0][3],16),
           "stack_rows":len(rr),"max_frame":max(rr,key=lambda x:x["bytes"]),
           "unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in rr),
-          "undefined_symbols":imports,"source_sha256":sha(registration.read_bytes()),"metadata":registration_meta}},sort_keys=True))
+          "undefined_symbols":imports,"source_sha256":sha(registration.read_bytes()),"metadata":registration_meta}}
+    return parse(config),receipt
 
 
 if __name__=="__main__":
-    main()
+    count=selftest()
+    work=pathlib.Path(sys.argv[1]).resolve()
+    base,baseline=build_profile(work,{})
+    print("THERMION_SDK_WIFI_OBJECT "+json.dumps(baseline,sort_keys=True),flush=True)
+    candidate,limited=build_profile(work.with_name(work.name+"_bounded"),BOUNDED)
+    print("THERMION_SDK_WIFI_BOUNDED_OBJECT "+json.dumps(limited,sort_keys=True),flush=True)
+    print("THERMION_SDK_WIFI_CONFIG_COMPARE "+json.dumps(compare(base,candidate,baseline,limited,count),sort_keys=True),flush=True)
