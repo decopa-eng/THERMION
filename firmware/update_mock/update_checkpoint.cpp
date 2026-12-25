@@ -48,14 +48,12 @@ void put_image(CheckpointBytes& b,std::size_t& pos,ImageIdentity const& i) noexc
     for(auto v:{i.target.board,i.target.layout,i.target.boot,i.target.security,i.size})put64(b,pos,v);
     for(auto v:i.digest)b[pos++]=v;
 }
-ImageIdentity get_image(std::span<std::uint8_t const> b,std::size_t& pos) noexcept {
-    ImageIdentity i{};
+void get_image(std::span<std::uint8_t const> b,std::size_t& pos,ImageIdentity& i) noexcept {
     i.kind=static_cast<ImageKind>(b[pos++]);
     i.target.board=get64(b,pos);i.target.layout=get64(b,pos);
     i.target.boot=get64(b,pos);i.target.security=get64(b,pos);
     i.size=get64(b,pos);
     for(auto& v:i.digest)v=b[pos++];
-    return i;
 }
 static_assert(checksum_offset==8+8+2*(1+5*8+32));
 }
@@ -81,13 +79,14 @@ std::optional<Checkpoint> decode_checkpoint(std::span<std::uint8_t const> b) noe
     std::uint32_t expected{};
     for(unsigned n=0;n<4;++n)expected|=std::uint32_t{b[checksum_offset+n]}<<(n*8U);
     if(crc(b.first(checksum_offset))!=expected)return std::nullopt;
-    Checkpoint c{};
+    std::optional<Checkpoint> result{std::in_place};
+    auto& c=*result;
     c.phase=static_cast<Phase>(b[5]);c.sequence=b[6];
     std::size_t pos=8;
     c.request.generation=get64(b,pos);
-    c.request.image=get_image(b,pos);c.prior=get_image(b,pos);
+    get_image(b,pos,c.request.image);get_image(b,pos,c.prior);
     if(pos!=checksum_offset||!valid(c))return std::nullopt;
-    return c;
+    return result;
 }
 RestartDisposition inspect_restart(std::span<std::uint8_t const> b) noexcept {
     return decode_checkpoint(b)?RestartDisposition::fresh_reconciliation_required:
