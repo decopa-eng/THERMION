@@ -17,6 +17,8 @@ sys.path.insert(0,str(WEB))
 from target_link import OWNERS, module_objects, retained_bytes, stack_report
 from pack_asset import encode, generate
 from measure_elf import summarize
+from layout_accounting import compare as compare_layout, PINNED_LAYOUT, selftest as layout_selftest
+from compiler_experiment import stack_rows
 
 def require(ok,msg):
     if not ok: raise ValueError(msg)
@@ -63,7 +65,7 @@ def normalized(rows,expected,marked,generated,sdk,profile):
                     "-Werror" in args,"first-party flags")
             require([x for x in args if re.fullmatch(r"-O(?:[0-3sgz]|fast)?",x)][-1:]==["-Os"],
                     "optimization")
-        if source in marked:
+        if source in expected:
             require(args.count("-fstack-usage")==1,"missing frame report flag")
         result.append((str(source),str(cwd),["<RETENTION>" if x==marker else x for x in args]))
     require(expected|generated<=seen,"incomplete source inventory")
@@ -76,7 +78,7 @@ def selftest():
         return [{"directory":str(root),"file":str(x),"arguments":
                  (["riscv32-esp-elf-g++","-Os","-std=gnu++23","-Werror","-fstack-usage",
                    "-DTHM_WEB_RETAIN="+str(p)] if x==a else
-                  ["riscv32-esp-elf-g++","-Os","-std=gnu++23","-Werror"] if x==b else
+                  ["riscv32-esp-elf-g++","-Os","-std=gnu++23","-Werror","-fstack-usage"] if x==b else
                   ["riscv32-esp-elf-gcc"])} for x in (a,b,c)]
     def norm(rs,p): return normalized(rs,{a,b},{a},set(),sdk,p)
     x,y=rows(0),rows(5)
@@ -91,6 +93,7 @@ def selftest():
         except ValueError: continue
         raise ValueError("negative command fixture accepted")
     print("THERMION_COMBINED_LINK_SELFTEST "+json.dumps({"negative_cases":len(bad)}),flush=True)
+    layout_selftest()
 
 def inventory():
     paths=[]
@@ -99,7 +102,7 @@ def inventory():
             if p.is_file() and not any(x in ("build","__pycache__",".git") for x in p.relative_to(base).parts) and (
                     p.suffix in (".cpp",".hpp",".py",".html") or p.name in ("CMakeLists.txt","sdkconfig.defaults")):
                 paths.append(p)
-    paths.append(ROOT/"combined_link.py")
+    paths.extend((ROOT/"combined_link.py",ROOT/"layout_accounting.py"))
     return {str(p.relative_to(WORK)):sha(p.read_bytes()) for p in sorted(paths)}
 
 def prepare():
@@ -131,6 +134,13 @@ def prepare():
     generated={WORK/p for p in literal_manifest(MOCK/"verify_link.py","GENERATED")}
     web={WEB/(x+".cpp") for x in OWNERS}|{witness}
     marked=web|{entry,MOCK/"main/unavailable_composition.cpp",WORK/"host/components/thm_app/foundation.cpp"}
+    # Instrument all compiled foundation components in the disposable copy.
+    for path in sorted((MOCK/"components").glob("*/CMakeLists.txt")):
+        original=path.read_text()
+        if "target_compile_options(" not in original: continue
+        require(original.count("target_compile_options(")==1 and "-std=gnu++23" in original,
+                "unexpected foundation component flags")
+        path.write_text(original+'\ntarget_compile_options(${COMPONENT_LIB} PRIVATE -fstack-usage)\n')
     return expected|web,marked,generated
 
 def inspect(profile,expected,marked,generated,sdk,gzip):
@@ -170,17 +180,41 @@ def inspect(profile,expected,marked,generated,sdk,gzip):
     objects=list(build.rglob("web_witness.cpp.obj"))
     require(len(objects)==1,"witness inventory")
     modules=module_objects(build,WORK)
+    frames={}
+    for row in rows:
+        cwd=pathlib.Path(row["directory"])
+        source=(cwd/row["file"]).resolve()
+        if source not in expected: continue
+        args=row.get("arguments") or shlex.split(row["command"])
+        indexes=[i for i,x in enumerate(args) if x=="-o"]
+        require(len(indexes)==1 and indexes[0]+1<len(args),"object output")
+        obj=(cwd/args[indexes[0]+1]).resolve()
+        require(obj.is_relative_to(build) and obj.is_file(),"object path")
+        report=obj.with_suffix(".su")
+        require(report.is_file(),"missing stack report "+str(report))
+        raw=report.read_bytes()
+        records=stack_rows(raw.decode().replace(str(WORK)+"/",""))
+        frames[str(source.relative_to(WORK))]={"sha256":sha(raw),
+            "maximum_frame_bytes":max(r["bytes"] for r in records),
+            "dynamic_unbounded_rows":sum(r["kind"]=="dynamic" for r in records),"rows":records}
+    require(len(frames)==len(expected),"incomplete frame inventory")
+    page_rows=re.findall(r"^CONFIG_MMU_PAGE_SIZE=(\\d+)$",config,re.M)
+    require(len(page_rows)==1,"missing MMU page size")
     return {"profile":profile,"first_party_units":len(expected),"compile_commands":len(cmds),
             "normalized_command_sha256":sha(json.dumps(cmds).encode()),
             "sdkconfig_sha256":sha(config.encode()),"elf_sha256":sha(data),
             "map_sha256":sha(mapfile.read_bytes()),"resources":resources,
             "modules":modules,"witness_stack":stack_report(objects[0],WORK),
+            "all_first_party_frames":frames,"mmu_page_bytes":int(page_rows[0]),
             "asset_bytes_verified":bool(assets)}
 
 def main():
     sdk=pathlib.Path(os.environ["IDF_PATH"]).resolve()
     require(run("git","-C",str(sdk),"rev-parse","HEAD").strip()==
             "051e4c4eb20346e043cdd47bc388fde75ff8af63","SDK drift")
+    for path,blob in PINNED_LAYOUT.items():
+        if path=="sdk_commit": continue
+        require(run("git","-C",str(sdk),"hash-object",str(sdk/path)).strip()==blob,"linker source drift")
     before=inventory()
     expected,marked,generated=prepare()
     after=inventory()
@@ -194,11 +228,13 @@ def main():
     a,b=result
     for key in ("normalized_command_sha256","sdkconfig_sha256","modules"):
         require(a[key]==b[key],"profile drift: "+key)
+    require(a["mmu_page_bytes"]==b["mmu_page_bytes"],"MMU page drift")
+    layout=compare_layout(a["resources"],b["resources"],a["mmu_page_bytes"])
     keys=("allocated_file_backed_section_bytes","allocated_nobits_section_bytes","load_file_bytes_unique")
     print("THERMION_COMBINED_LINK "+json.dumps({
         "scope":"UNAVAILABLE_FOUNDATION_AND_FAKE_WEB_LINK_ONLY",
         "source_inventory_before":before,"disposable_source_inventory":after,
-        "baseline":a,"combined":b,
+        "baseline":a,"combined":b,"layout_attribution":layout,
         "delta":{k:b["resources"][k]-a["resources"][k] for k in keys},
         "actual_flash_image_measured":False,"runtime_measured":False,
         "network_provider_qualified":False,"physical_operation_authorized":False

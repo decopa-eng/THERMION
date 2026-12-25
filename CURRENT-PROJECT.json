@@ -594,13 +594,21 @@
       }
     },
     "combined_link": {
-      "status": "REV87_MATCHED_COMBINED_MOCK_LINK_CI_PENDING",
+      "status": "VERIFIED_COMBINED_REV87_LAYOUT_AND_FRAMES_REV88_CI_PENDING",
       "paths": [
         "firmware/combined_mock/combined_link.py",
         "firmware/combined_mock/README.md",
-        ".github/workflows/wf04-wf12-combined-link.yml"
+        ".github/workflows/wf04-wf12-combined-link.yml",
+        "firmware/combined_mock/layout_accounting.py"
       ],
-      "next": "Verify two-profile cross-workstream static resources before budget planning."
+      "next": "Verify Rev88 source-backed layout attribution and all 26 compiler frames; select measured foundation optimization candidate.",
+      "tested_commit": "faf4d902e5f4f5e76ca97bad3bb6f16a1c161d65",
+      "receipt": "WF04-WF12-COMBINED-REV87-RECEIPT.json",
+      "baseline_file_backed_bytes": 126908,
+      "combined_file_backed_bytes": 133534,
+      "delta_file_backed_bytes": 6626,
+      "flash_virtual_dummy_delta": 65536,
+      "other_nobits_delta": 0
     }
   },
   "wf06": {
