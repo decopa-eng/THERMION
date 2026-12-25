@@ -1,0 +1,42 @@
+{
+  "status": "VERIFIED_HOST_BINDING_REV41",
+  "tested_commit": "33e836146a5cb75ee326025d1e896166e2e91fd4",
+  "host_run_id": 51782173730,
+  "host_jobs": {
+    "normal": 160083909328,
+    "sanitizer": 160083909553
+  },
+  "host_checks_per_profile": 22920,
+  "sdk_adapter_checks_per_profile": 148,
+  "sdk_boot_checks_per_profile": 81,
+  "sdk_binding_checks_per_profile": 148,
+  "binding_scenarios": 12,
+  "neutral_checks_per_profile": 22543,
+  "wifi_checks_per_profile": 1721,
+  "added_host_assertions": 148,
+  "ctest_per_profile": 45,
+  "warning_markers_per_profile": 0,
+  "matched_optimized_neutral_experiment": "passed",
+  "other_successful_runs": [
+    51782173767,
+    51782173795,
+    51782173699,
+    51782173687
+  ],
+  "target_experiment": {
+    "run_id": 51782173683,
+    "job_id": 160083909400,
+    "status": "in_progress",
+    "conclusion": null,
+    "receipt_verified": false
+  },
+  "scope": "BOOT_RESOURCE_ONE_SHOT_BINDING_CONCRETE_HOST_DOUBLES_TARGET_OBJECTS_ONLY",
+  "limits": [
+    "One-shot consumption prevents duplication through this composition, not arbitrary external SDK calls or direct construction of isolated lower-level probes.",
+    "Binding status is historical acquisition, not current link readiness or successful teardown.",
+    "External exclusive ownership, callback context lifetime, producer cessation and loss accounting remain unproven on target.",
+    "No radio start, credentials, connection, target execution, release or product image."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
