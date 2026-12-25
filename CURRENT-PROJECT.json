@@ -75789,7 +75789,7 @@
     }
   },
   "wf14": {
-    "status": "REV10_OFFLINE_CHAIN_VERIFIED_REAL_PROVIDERS_OPEN",
+    "status": "REV10_OFFLINE_CHAIN_VERIFIED_REV143_ARTIFACT_FIX_PENDING",
     "scope": "SEPARATE_HOST_ONLY_NO_OPERATION_OR_PROVIDER_SELECTION",
     "contract_revision": 1,
     "paths": [
@@ -75850,6 +75850,16 @@
     "artifact_verifier_revision": 1,
     "artifact_unit_tests_declared": 20,
     "artifact_unit_tests_verified": 20,
+    "artifact_close_fix": {
+      "candidate_commit": "a27e3188d2bf24986d02d44298d9e84dc8fe3168",
+      "source_commit": "817945030fddf9bb8b290fcc6cca115019cf0423",
+      "run_id": 51857152918,
+      "artifact_unit_methods_declared": 22,
+      "total_python_methods_declared": 61,
+      "close_failure_cases": 3,
+      "status": "CI_PENDING_AT_OBSERVATION",
+      "product_authority": false
+    },
     "image_structure_revision": 1,
     "image_structure_unit_tests_declared": 16,
     "image_structure_unit_tests_verified": 16,
