@@ -5,6 +5,7 @@
 #include "thm/wifi_drain_fence.hpp"
 #include "thm/wifi_marker_ids.hpp"
 #include "thm/wifi_health.hpp"
+#include "thm/mock_wifi_supervision.hpp"
 #include <cstdio>
 #include <limits>
 #include <type_traits>
@@ -336,6 +337,87 @@ int main(){
         check(inspect_wifi_health(expected_ip,{true,true,true,true,tuple})==WifiHealthVerdict::revoke,"changed IP tuple retires");
     }
     check(inspect_wifi_health({},{true,true,true,true,{}})==WifiHealthVerdict::revoke,"zero expected IP not live");
+    static_assert(!std::is_copy_constructible_v<MockWifiSupervision>);
+    constexpr auto consistent=WifiHealthVerdict::no_contradiction;
+    auto establish=[&](MockWifiSupervision& x,Tick t,std::uint64_t attempt){
+        return x.post({attempt,1,assoc})==queued&&x.post({attempt,2,ip},expected_ip)==queued&&
+            !x.service(t);
+    };
+    auto evidence=[&](std::uint64_t attempt,Tick t){
+        return WifiHealthEvidence{attempt,t,t,expected_ip,consistent};
+    };
+    auto no_token=[](std::optional<LinkView> const& v){return v&&!v->link_token;};
+    MockWifiSupervision supervised(policy,5);
+    check(supervised.start(0)==ok&&establish(supervised,0,1),"supervised attributed setup");
+    auto sv=supervised.service(0,evidence(1,0));
+    check(sv&&sv->link_token==1,"first attributed health and readiness");
+    check(supervised.post({1,2,ip},expected_ip)==WifiIngressResult::ignored,"exact ready tuple replay");
+    sv=supervised.service(3,evidence(1,0));
+    check(sv&&sv->link_token==1,"same sample does not renew");
+    check(no_token(supervised.service(5,evidence(1,5))),"deadline cannot revive even fresh sample");
+    check(supervised.cleanup_complete(1,false,5)==LinkResult::rejected,"still requires cleanup");
+    check(supervised.cleanup_complete(1,true,5)==ok,"matching cleanup");
+    sv=supervised.service(7);
+    check(sv&&sv->phase==LinkPhase::connecting&&sv->attempt==2,"new owned generation");
+    check(supervised.post({1,2,ip},WifiIpv4Tuple{})==WifiIngressResult::ignored,"old tuple irrelevant");
+    check(establish(supervised,7,2),"new attributed setup");
+    check(no_token(supervised.service(7,evidence(1,7))),"old generation health cannot authorize new");
+    for(unsigned mode=0;mode<9;++mode){
+        MockWifiSupervision x(policy,5);
+        check(x.start(0)==ok&&establish(x,0,1),"bad sample setup");
+        auto e=evidence(1,0);
+        switch(mode){
+        case 0:e.attempt=0;break;
+        case 1:e.attempt=std::uint64_t{1}+(std::uint64_t{1}<<32);break;
+        case 2:e.expected.address=1;break;
+        case 3:e.verdict=WifiHealthVerdict::revoke;break;
+        case 4:e.started=1;break;
+        case 5:e.finished=1;break;
+        case 6:e.verdict=static_cast<WifiHealthVerdict>(255);break;
+        default:break;
+        }
+        auto result=mode==7?x.service(0):mode==8?x.service(5,e):x.service(0,e);
+        check(no_token(result)&&result->phase==LinkPhase::retiring,"missing or invalid first sample retires");
+        check(no_token(x.service(5,evidence(1,5))),"invalid sample cannot resurrect");
+    }
+    MockWifiSupervision refreshed(policy,5);
+    check(refreshed.start(0)==ok&&establish(refreshed,0,1),"renew setup");
+    sv=refreshed.service(0,evidence(1,0));
+    check(sv&&sv->link_token==1,"renew first");
+    auto interval=evidence(1,3);interval.finished=4;
+    sv=refreshed.service(4,interval);
+    check(sv&&sv->link_token==1,"bounded interval renew before expiry");
+    sv=refreshed.service(7);
+    check(sv&&sv->link_token==1,"bound based on start not delivery");
+    check(no_token(refreshed.service(8)),"interval expires from start");
+    MockWifiSupervision backwards(policy,5);
+    check(backwards.start(0)==ok&&establish(backwards,0,1),"sample order setup");
+    sv=backwards.service(2,evidence(1,2));check(sv&&sv->link_token==1,"sample order ready");
+    check(no_token(backwards.service(3,evidence(1,1))),"older sample cannot change lease");
+    MockWifiSupervision tuple_conflict(policy,5);
+    check(tuple_conflict.start(0)==ok&&establish(tuple_conflict,0,1),"tuple conflict setup");
+    sv=tuple_conflict.service(0,evidence(1,0));check(sv&&sv->link_token==1,"tuple conflict ready");
+    check(tuple_conflict.post({1,2,ip},WifiIpv4Tuple{1,0,0})==lost,"conflicting ready tuple immediate loss");
+    check(no_token(tuple_conflict.service(1,evidence(1,1))),"health cannot hide tuple conflict");
+    MockWifiSupervision missing_tuple(policy,5);
+    check(missing_tuple.start(0)==ok&&missing_tuple.post({1,2,ip})==lost,"IP requires attributed tuple");
+    MockWifiSupervision negative(policy,5);
+    check(negative.start(0)==ok&&establish(negative,0,1),"negative health setup");
+    sv=negative.service(0,evidence(1,0));check(sv&&sv->link_token==1,"negative health ready");
+    auto contradiction=evidence(1,1);contradiction.verdict=WifiHealthVerdict::revoke;
+    check(no_token(negative.service(1,contradiction)),"negative evidence revokes before deadline");
+    MockWifiSupervision raw_loss(policy,5);
+    check(raw_loss.start(0)==ok&&establish(raw_loss,0,1),"external loss setup");
+    sv=raw_loss.service(0,evidence(1,0));check(sv&&sv->link_token==1,"external loss ready");
+    raw_loss.notify_loss();check(no_token(raw_loss.service(1,evidence(1,1))),"external loss cannot be masked");
+    MockWifiSupervision no_attribution(policy,5);
+    check(no_attribution.start(0)==ok&&no_token(no_attribution.service(0,evidence(1,0))),"health alone cannot produce readiness");
+    MockWifiSupervision invalid_age(policy,0);
+    check(invalid_age.start(0)==LinkResult::unavailable,"zero supervision age rejected");
+    constexpr auto near_max=std::numeric_limits<Tick>::max()-10;
+    MockWifiSupervision overflow_health(policy,20);
+    check(overflow_health.start(near_max)==ok&&establish(overflow_health,near_max,1),"near max health setup");
+    check(no_token(overflow_health.service(near_max,evidence(1,near_max))),"health deadline cannot wrap");
     std::printf("THERMION_NETWORK_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

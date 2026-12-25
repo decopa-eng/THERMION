@@ -96,7 +96,7 @@ def main():
     hr=parse_stack(health_obj.with_suffix(".su").read_text().replace(str(SDK)+"/",""))
     hi=run("riscv32-esp-elf-nm","-P","-u",str(health_obj)).splitlines()
     he={x.split()[0] for x in hi if re.search(r"\b(?:esp_wifi_|esp_event_|esp_netif_)",x)}
-    require(he=={"esp_wifi_sta_get_ap_info","esp_netif_is_netif_up","esp_netif_get_ip_info"},"unexpected health imports: "+str(he))
+    require(he=={"esp_wifi_sta_get_aid","esp_netif_is_netif_up","esp_netif_get_ip_info"},"unexpected health imports: "+str(he))
     print("THERMION_SDK_WIFI_OBJECT "+json.dumps({"scope":"sdk_callback_collector_compile_only",
           "text":text,"data":data,"bss":bss,"abi_bytes":int(abi[0][3],16),
           "stack_rows":len(rows),"max_frame":max(rows,key=lambda x:x["bytes"]),

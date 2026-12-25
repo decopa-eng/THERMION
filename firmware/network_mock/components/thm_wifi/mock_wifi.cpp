@@ -1,4 +1,4 @@
-#include "thm/mock_wifi_ingress.hpp"
+#include "thm/mock_wifi_supervision.hpp"
 #include <limits>
 namespace thm {
 MockWifi::MockWifi(LinkPolicy p) noexcept : policy_(p), next_delay_(p.initial_retry) {
@@ -170,4 +170,74 @@ LinkResult MockWifiIngress::cleanup_complete(std::uint64_t attempt,bool quiescen
     return result;
 }
 void MockWifiIngress::stop() noexcept {clear();owner_.stop();}
+}
+
+namespace thm {
+void MockWifiSupervision::clear_health() noexcept {
+    expected_.reset();until_.reset();
+}
+void MockWifiSupervision::lose() noexcept {
+    clear_health();ingress_.notify_loss();
+}
+void MockWifiSupervision::sync(std::optional<LinkView> const& view) noexcept {
+    if(view&&view->attempt!=attempt_){
+        clear_health();attempt_=view->attempt;
+    }
+    auto const phase=ingress_.phase();
+    if(phase!=LinkPhase::connecting&&phase!=LinkPhase::associated&&phase!=LinkPhase::ip_ready)
+        clear_health();
+}
+LinkResult MockWifiSupervision::start(Tick now) noexcept {
+    if(!max_age_){stop();return LinkResult::unavailable;}
+    auto const result=ingress_.start(now);
+    sync(ingress_.observation());return result;
+}
+WifiIngressResult MockWifiSupervision::post(LinkEvent event,std::optional<WifiIpv4Tuple> tuple) noexcept {
+    auto const phase=ingress_.phase();
+    bool const active=phase==LinkPhase::connecting||phase==LinkPhase::associated||phase==LinkPhase::ip_ready;
+    if(active&&event.attempt==attempt_){
+        if(event.kind==LinkEventKind::ip_ready){
+            if(!tuple||!tuple->address||(expected_&&*expected_!=*tuple)){
+                lose();return WifiIngressResult::lost;
+            }
+        }else if(tuple){
+            lose();return WifiIngressResult::lost;
+        }
+    }
+    auto const result=ingress_.post(event);
+    if(result==WifiIngressResult::lost){clear_health();return result;}
+    if(active&&event.attempt==attempt_&&event.kind==LinkEventKind::ip_ready&&
+       (result==WifiIngressResult::queued||result==WifiIngressResult::ignored))expected_=tuple;
+    return result;
+}
+std::optional<LinkView> MockWifiSupervision::service(Tick now,std::optional<WifiHealthEvidence> sample) noexcept {
+    (void)ingress_.service(now);
+    auto const view=ingress_.observation();
+    sync(view);
+    if(!view||!view->link_token)return view;
+    // Once the supervisory interval lapses it must not be reopened by a
+    // delayed fresh-looking result. Only owner teardown/new attempt can recover.
+    bool valid=expected_.has_value()&&(!until_||now<*until_);
+    if(valid&&sample){
+        auto const& e=*sample;
+        valid=e.attempt==attempt_&&e.expected==*expected_&&
+            e.verdict==WifiHealthVerdict::no_contradiction&&e.started<=e.finished&&e.finished<=now&&
+            max_age_<=std::numeric_limits<Tick>::max()-e.started&&now-e.started<max_age_;
+        if(valid){
+            auto const deadline=e.started+max_age_;
+            // Replayed starts cannot extend the interval. Older observations
+            // are contradictory; an exact repeated start has the same bound.
+            valid=!until_||deadline>=*until_;
+            if(valid)until_=deadline;
+        }
+    }
+    if(!valid||!until_){lose();return ingress_.observation();}
+    return view;
+}
+void MockWifiSupervision::notify_loss() noexcept {lose();}
+LinkResult MockWifiSupervision::cleanup_complete(std::uint64_t attempt,bool quiescent,Tick now) noexcept {
+    auto const result=ingress_.cleanup_complete(attempt,quiescent,now);
+    sync(ingress_.observation());return result;
+}
+void MockWifiSupervision::stop() noexcept {clear_health();ingress_.stop();}
 }
