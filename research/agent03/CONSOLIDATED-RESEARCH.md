@@ -131,3 +131,40 @@ Same-agent review: distinguish full revision field from legacy byte, clock divid
 ### Progress and next action
 
 Criterion 9 (relevant boot and partition *constraints* established) is now closed for bounded desk research; explicitly excludes unresolved OEM runtime rollback semantics, which remain tracked under lifecycle/verification and gap criteria. No physical/product gate closed. Criterion 1 remains closed, 24/26 criteria open: 2/26 = 7.69%. Current topic: 4/4 unique image header/integrity checks and 6/6 partition entries checked, 100% of the scoped static constraint checks. Next: use exact V1.0.3 identity to reconcile existing Agent 00 functional, hardware and safety evidence against acceptance criteria, identify genuine residual gaps before further disassembly, and continue on this branch only. Main untouched.
+
+
+## A03-E009 — Exact-image thermal-control reconciliation and independent legacy timing checks
+
+2026-12-25 | Source-exposed analyst, same-agent review | Branch research/agent03-biqu | Input research blob 4079bb70d59b182070e09538b24da2541f7b0839.
+
+### Provenance and scope
+
+Reopened the owner-supplied archive using Python zipfile/BytesIO. Outer and inner CRC tests returned no error. Application SHA-256 dff7b17f1366da40e551246ea4813b050d7d0753bf4688a18e9c0c6db8efd79a matches E007 and the branch-pinned historical manifest (blob d0927bd5ed78df922bf1bbc8a67e9d0d3d7ff713). Reuse the historical evidence where it explicitly covers 1.0.3; do not transfer detailed 1.0.4 or 04.x-only paths by assuming version equivalence.
+
+Directly reviewed primary catalogue blob 8862802a07540c663a5d20fc7abe680b913f794d, thermal-control-cross-version.md blob c36339586f6ff51eb6c889a54f91e4c61381e374, stage-07-thermal-timing.md blob 3cf200b996d8ab100649dd1291606389dd942314, stage-09-delay-refinement.md blob e585794e42fced1c11eac499d7f7c18670079674, sensor-status-freshness.md blob 23329cfcdd076f0a13923b2d10e01c1d0e5fc913, thermal-fault-routing.md blob adcfd935556bce3f10a9dc4668c4d0e615e8e3ff, sensor-publication-coherency.md blob 3fa4b19057c7ee01e8a9d78af512b93ed13d064a, and hardware-protection-partition-boundary.md blob bb60acdf16037c19320d1a74281d0be5d0c2336e. These are existing research, not eight newly independent findings. The last three detailed paths primarily concern 04.x or physical evidence; retain their original scope.
+
+### Actual local static verification
+
+Constructed temporary ELF32 RISC-V analysis sections for the two contiguous executable ranges using the verified image segment bytes. Used llvm-objdump with RV32 compressed/M/CSR/ifence decoding and independent Python bit-field extraction directly from the application bytes. No executable or disassembly published; temporary ELF removed automatically.
+
+| Check | Observed outcome | Evidence boundary |
+|---|---|---|
+| Delay routine self-name | Expected null-terminated routine name present at the historical data reference; LLVM shows address construction in selected routine | Corroborates SDK function identification, not all call sites |
+| Acquisition delay candidate | Explicit 500 argument and AUIPC/JALR sequence resolve to the identified delay routine | Ticks, not measured period |
+| Control delay candidate | Newly inspected explicit 500 argument immediately precedes the previously reported control call candidate; independently resolved same target | Extends prior Stage 09 candidate, not proof every loop follows it |
+| First supervision literal | Reconstructed 11999 via compressed LUI and signed ADDI; following unsigned comparison observed | Numeric operand, not an accepted time limit or complete elapsed path |
+| Second supervision literal | Reconstructed 59999 via compressed LUI and signed ADDI; following unsigned comparison observed | Conditional local path, not a measured deadline |
+| Regulation literal | Recovered 104 and unsigned conditional branch | No unconditional thermal limit or approved setpoint |
+| Additional comparison literal | Recovered 79 and unsigned branch | No qualified physical meaning inferred |
+| First logical request clear | Zero-byte store to the previously identified request location in the selected supervision fallthrough | Logical clear, not physical output state |
+| Second logical request clear | Adjacent zero-byte store to the other historical request location | Same limitation; no all-path dominance or persistent latch established |
+
+Nine selected verification groups checked. Corrected a provisional decoder assumption during review: looking four bytes before each large ADDI crossed an instruction boundary and produced meaningless high immediates. Looking two bytes before and decoding the actual compressed LUI, checking register agreement and sign extension, reconstructed both historical values. LLVM corroborated the following unsigned comparisons. This is a correction to the local verification method, not a discrepancy in historical firmware data. No exact vendor thresholds or timing values shall be adopted in THERMION.
+
+### Architecture and safety reconciliation
+
+Existing modular contract routes the control request through thm_regulation/heater/fan, coherent observation through thm_sensor, independent inhibit through thm_safety and physical write authority through thm_output_gate. The new checks strengthen the distinction between control-loop delay arguments, safety deadlines and logical request state. Use separately qualified monotonic age, explicit command/permit generation and applied-state feedback. No design change required solely from these observations. The exact-image evidence supports conditional threshold regulation and timed supervision but does not exclude other algorithms elsewhere. PID family, all-path supervision, actual sensor metrology, complete startup/shutdown and physical independent protection remain unverified. Preserve all five P0 gates. Use the Stage 57 coherent-publication and Stage 58 fault-routing findings as design-risk evidence only; their detailed 04.x control paths are not established for this 1.0.3 binary.
+
+### Disposition and continuation
+
+Local validation of the nine selected thermal/timing groups completed (9/9). This is not total thermal-control coverage. Criteria 1 and 9 remain closed; criterion 6 (thermal control investigation), 7 (safety requirements), 8 (real-time architecture), 19 (cross-source reconciliation) remain partial; total 2/26 = 7.69%. Next highest value: reconcile exact-version task registration, sensor publication and request ownership evidence against current requirements; avoid repeating 04.x-only analyses or inferring physical values. No hardware activity, CI execution, paid runner, proprietary upload or main write.
