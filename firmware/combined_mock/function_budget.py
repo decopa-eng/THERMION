@@ -22,17 +22,27 @@ def rows_for(frame):
         require(type(size) is int and size>=0,"invalid compiler frame size")
         require(row["kind"] in ("static","dynamic,bounded"),"unbounded or unknown frame kind")
         rows[key]=[row["kind"],size]
-    require(bool(rows) and max(r[1] for r in rows.values())==frame["maximum_frame_bytes"],
-            "frame maximum mismatch")
+    maximum=frame["maximum_frame_bytes"]
+    require(type(maximum) is int and maximum>=0 and bool(rows) and
+            max(r[1] for r in rows.values())==maximum,"frame maximum mismatch")
     return rows
 
 def expand(reference):
-    require(reference["schema"]==1 and reference["scope"]==SCOPE and
+    require(type(reference["schema"]) is int and reference["schema"]==1 and
+            reference["scope"]==SCOPE and
             reference["profiles"]==list(PROFILES),"function reference context")
     require(len(reference["units"])==41,"function reference TU inventory")
     result={p:{} for p in PROFILES}
     for unit,variants in reference["units"].items():
         for variant in variants:
+            require(type(variant["profiles"]) is list and bool(variant["profiles"]),
+                    "empty or invalid reference profile variant")
+            rows=variant["rows"]
+            require(type(rows) is dict and bool(rows),"empty or invalid reference function rows")
+            for name,row in rows.items():
+                require(type(name) is str and bool(name) and type(row) is list and
+                        len(row)==2 and row[0] in ("static","dynamic,bounded") and
+                        type(row[1]) is int and row[1]>=0,"invalid reference function row")
             for profile in variant["profiles"]:
                 require(profile in result and unit not in result[profile],
                         "duplicate or unknown reference profile/TU")
@@ -95,6 +105,33 @@ def selftest():
     report=compare(reference,base)
     require(report["checked_functions"]==2103 and not report["regressions"] and
             not report["improvements"],"function reference identity")
+    # Verify independence for every compressed reference variant, including
+    # nested mutable rows, and reject malformed reference variants themselves.
+    shared=0
+    for unit,variants in reference["units"].items():
+        for variant in variants:
+            rows=variant["rows"]
+            copies=[base[p][unit] for p in variant["profiles"]]
+            require(len({id(x) for x in [rows,*copies]})==len(copies)+1,
+                    "reference profile map alias")
+            for name in rows:
+                require(len({id(x[name]) for x in [rows,*copies]})==len(copies)+1,
+                        "reference profile row alias")
+            if len(copies)>1: shared+=1
+    require(shared>0,"no shared reference variant fixture")
+    malformed=[]
+    x=copy.deepcopy(reference);x["schema"]=True;malformed.append(x)
+    first_unit=next(iter(reference["units"]))
+    x=copy.deepcopy(reference);x["units"][first_unit][0]["profiles"]=[];malformed.append(x)
+    x=copy.deepcopy(reference);x["units"][first_unit][0]["rows"]={};malformed.append(x)
+    first_name=next(iter(reference["units"][first_unit][0]["rows"]))
+    for value in (["static",True],["static",-1],["dynamic",8],["static"],"static"):
+        x=copy.deepcopy(reference);x["units"][first_unit][0]["rows"][first_name]=value
+        malformed.append(x)
+    for x in malformed:
+        try:expand(x)
+        except ValueError:continue
+        raise ValueError("invalid function reference accepted")
     # Explicitly exercise growth hidden by an unchanged TU maximum.
     selected=None
     for unit,rows in base["12"].items():
@@ -130,9 +167,12 @@ def selftest():
         {"rows":[one,moved],"maximum_frame_bytes":8},
         {"rows":[{**one,"kind":"dynamic"}],"maximum_frame_bytes":8},
         {"rows":[one],"maximum_frame_bytes":9},
+        {"rows":[{**one,"bytes":1}],"maximum_frame_bytes":True},
+        {"rows":[one],"maximum_frame_bytes":8.0},
         {"rows":[{**one,"function":"bad"}],"maximum_frame_bytes":8}):
         try:rows_for(sample)
         except ValueError:continue
         raise ValueError("invalid compiler row accepted")
     print("THERMION_COMBINED_FUNCTION_SELFTEST "+json.dumps(
-        {"negative_cases":1+len(invalid)+4,"checked_functions":report["checked_functions"]}),flush=True)
+        {"negative_cases":1+len(invalid)+6+len(malformed),
+         "shared_variants_checked":shared,"checked_functions":report["checked_functions"]}),flush=True)
