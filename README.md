@@ -53,3 +53,5 @@ Rev 02.4: [selective composition](spec/MODULAR-SELECTION.md) checks optional mod
 ## Execution workflow
 
 [DEVELOPMENT-WORKFLOW.md](DEVELOPMENT-WORKFLOW.md) — 24 stages covering the existing 342 backlog entries, dependency/parallel lanes, review gates and continuous handover. [Plan receipt](DEVELOPMENT-WORKFLOW-RECEIPT.json). This is a plan, not product acceptance.
+
+Workflow Rev 02 adds [evidence and handover contract](WORKFLOW-EVIDENCE.md), explicit issue dispositions, early optimization and exact candidate identity rules.

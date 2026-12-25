@@ -1,6 +1,6 @@
 # THERMION — Current project state and continuity ledger
 
-Last updated: 2026-12-25 | Input baseline: `7bf7ab47dc265b08c9f7c5f5f94788168ad26f56` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
+Last updated: 2026-12-25 | Input baseline: `5cd01a1b5f707346fd86f1d675101de651efe9a6` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
 
 ## Current phase
 
@@ -90,3 +90,5 @@ Date / agent and role / input HEAD / branch or PR / task IDs / status / changed 
 
 - Input `7bf7ab47dc265b08c9f7c5f5f94788168ad26f56`. [Workflow](DEVELOPMENT-WORKFLOW.md), [graph](DEVELOPMENT-WORKFLOW.json), [review](DEVELOPMENT-WORKFLOW-REVIEW.md), [receipt](DEVELOPMENT-WORKFLOW-RECEIPT.json): 24 stages, 342/342 existing tasks assigned once, 43 edges, acyclic; 26/26 negative fixtures rejected in planning environment. Hosted CI pending. Consolidated five-agent research and DragonBreath/DragonCore AC reviewed; no raw corpus reread or direct source reuse.
 - Next ready: WF-00 continuity, WF-01 neutral specification/risk, WF-03 public SDK feasibility only on concrete gaps, WF-05 desk bench preparation, WF-23 conditional only as applicable. WF-02 actual independent admission remains OPEN before product implementation. Physical/target/release scope not authorized by this plan. All 342 task statuses unchanged, all SAF/P0/AC and eight product optimization receipts remain open.
+
+- Workflow Rev 02: refined evidence tiers WF-15–18, early non-actuating optimization, full eleven issue dispositions and frozen artifact invalidation. [Evidence contract](WORKFLOW-EVIDENCE.md). 15/15 additional policy mutations rejected in review environment; 41 combined pending hosted CI. No product status or gate change; 24 stages, 342 tasks.

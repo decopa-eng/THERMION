@@ -54,3 +54,5 @@ Latest [architecture](spec/MODULAR-ARCHITECTURE.md), [research crosswalk](spec/M
 ## Master execution workflow (Rev 01)
 
 Read [DEVELOPMENT-WORKFLOW.md](DEVELOPMENT-WORKFLOW.md), [DEVELOPMENT-WORKFLOW.json](DEVELOPMENT-WORKFLOW.json) and [workflow receipt](DEVELOPMENT-WORKFLOW-RECEIPT.json). Use the 24-stage sequence, select highest-value ready task within role and scope, update state and exact next action; do not confuse bounded milestone with all task receipts. Run the plan consistency checker when changing workflow. Independent admission and physical gates remain mandatory.
+
+Workflow Rev 02: use [evidence contract](WORKFLOW-EVIDENCE.md) and both workflow checkers; full product link is separate from mock, early non-actuating optimization permitted, all eleven issue IDs and task dispositions required at final review. No workflow status implies operation authorization.

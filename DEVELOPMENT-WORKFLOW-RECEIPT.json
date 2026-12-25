@@ -1,6 +1,6 @@
 {
   "input_commit": "7bf7ab47dc265b08c9f7c5f5f94788168ad26f56",
-  "revision": "01",
+  "revision": "02",
   "scope": "workflow consistency only",
   "actual_review": {
     "baseline": {
@@ -250,5 +250,129 @@
   "product_tasks_closed": 0,
   "independent_review": false,
   "physical_operations": false,
-  "hosted_ci": "PENDING"
+  "hosted_ci": "PENDING_REV02",
+  "second_review": {
+    "input_commit": "5cd01a1b5f707346fd86f1d675101de651efe9a6",
+    "scope": "reviewed declarations and all issue IDs",
+    "results": {
+      "baseline": {
+        "errors": [],
+        "stats": {
+          "all_issue_ids": 11,
+          "mandatory_release_gate_ids": 6,
+          "other_issue_dispositions": 5,
+          "identity_fields": 8,
+          "early_optimization_stages": 4
+        }
+      },
+      "negative_cases": [
+        {
+          "name": "omit P1/P2 issue",
+          "rejected": true,
+          "errors": [
+            "incomplete issue dispositions"
+          ]
+        },
+        {
+          "name": "duplicate issue",
+          "rejected": true,
+          "errors": [
+            "incomplete issue dispositions"
+          ]
+        },
+        {
+          "name": "skip all-task final review",
+          "rejected": true,
+          "errors": [
+            "missing policy final_review_all_task_ids"
+          ]
+        },
+        {
+          "name": "self-attest independent gate",
+          "rejected": true,
+          "errors": [
+            "missing policy prohibit_gate_self_attestation"
+          ]
+        },
+        {
+          "name": "use workflow as hardware authorization",
+          "rejected": true,
+          "errors": [
+            "missing policy workflow_status_does_not_authorize_operations"
+          ]
+        },
+        {
+          "name": "physical scope waiver",
+          "rejected": true,
+          "errors": [
+            "missing policy physical_execution_requires_separate_qualified_scope"
+          ]
+        },
+        {
+          "name": "ignore early optimization",
+          "rejected": true,
+          "errors": [
+            "early measurement policy"
+          ]
+        },
+        {
+          "name": "ignore artifact change",
+          "rejected": true,
+          "errors": [
+            "invalidation identity"
+          ]
+        },
+        {
+          "name": "ignore board change",
+          "rejected": true,
+          "errors": [
+            "invalidation identity"
+          ]
+        },
+        {
+          "name": "move independent admission into implementation",
+          "rejected": true,
+          "errors": [
+            "critical task owner WF-02"
+          ]
+        },
+        {
+          "name": "move physical gate before preflight",
+          "rejected": true,
+          "errors": [
+            "critical task owner WF-17"
+          ]
+        },
+        {
+          "name": "move package hash after final review",
+          "rejected": true,
+          "errors": [
+            "critical task owner WF-20"
+          ]
+        },
+        {
+          "name": "move qualified gain validation to mock",
+          "rejected": true,
+          "errors": [
+            "critical task owner WF-18"
+          ]
+        },
+        {
+          "name": "label product source as research",
+          "rejected": true,
+          "errors": [
+            "stage lane 8"
+          ]
+        },
+        {
+          "name": "label release as governance",
+          "rejected": true,
+          "errors": [
+            "stage lane 22"
+          ]
+        }
+      ],
+      "passed": true
+    }
+  }
 }

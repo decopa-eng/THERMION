@@ -3,6 +3,9 @@ on:
   push:
     paths:
       - 'DEVELOPMENT-WORKFLOW.json'
+      - 'WORKFLOW-EVIDENCE.md'
+      - 'research/open-issues.md'
+      - 'tools/check_workflow_evidence_policy.cjs'
       - 'DEVELOPMENT-WORKFLOW.md'
       - 'DEVELOPMENT-BACKLOG.md'
       - 'spec/MODULE-GRAPH.json'
@@ -11,6 +14,9 @@ on:
   pull_request:
     paths:
       - 'DEVELOPMENT-WORKFLOW.json'
+      - 'WORKFLOW-EVIDENCE.md'
+      - 'research/open-issues.md'
+      - 'tools/check_workflow_evidence_policy.cjs'
       - 'DEVELOPMENT-WORKFLOW.md'
       - 'DEVELOPMENT-BACKLOG.md'
       - 'spec/MODULE-GRAPH.json'
@@ -28,3 +34,5 @@ jobs:
           persist-credentials: false
       - name: Validate workflow coverage and gate order
         run: node tools/check_development_workflow.cjs
+      - name: Validate evidence policy and issue coverage
+        run: node tools/check_workflow_evidence_policy.cjs

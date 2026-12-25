@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": "01",
+  "revision": "02",
   "status": "PLAN_ONLY",
-  "input_commit": "7bf7ab47dc265b08c9f7c5f5f94788168ad26f56",
+  "input_commit": "5cd01a1b5f707346fd86f1d675101de651efe9a6",
   "architecture_revision": "02.4",
   "task_count": 342,
   "phases": [
@@ -596,8 +596,8 @@
         "THM-WP-FWO-03",
         "THM-WP-TST-16"
       ],
-      "exit": "Admitted selected feature manifest, actual non-actuating link, generated dependency/include/link ownership evidence, ELF/MAP/BIN and host integration/fault regressions.",
-      "conditions": "A mock link is not full product application receipt; full candidate link and exact board evidence required separately. Unselected optional packages resolve via reviewed scope disposition, not fake PASS. No target run.",
+      "exit": "Admitted feature selection, complete non-actuating target mock link, generated dependency/include/link and ELF/MAP/BIN evidence, original host/integration/fault regression. Record candidate build preparation and unresolved board inputs separately.",
+      "conditions": "Mock link is not the full product application receipt. SDK-01, REL-01 and FWO-01–03 stay partial until complete admitted product link/map exists. Optional provider/UI lanes use reviewed scope disposition. No target run.",
       "ac": [
         "AC08",
         "AC11",
@@ -622,8 +622,8 @@
         "WF-15"
       ],
       "tasks": [],
-      "exit": "Qualified reviewer approves specific board, isolated-load context, exact candidate/mock artifacts, allowed operations and recovery/stop conditions.",
-      "conditions": "No implicit hardware access or flashing authorization. Check actual boot/ROM and output effects; physical actuator absent in mock image. If access/qualification missing, block only affected target work.",
+      "exit": "Qualified bench dossier: actual board and isolated-load context; independently reviewed exact non-actuating image and any separately admitted product-candidate full-link ELF/MAP/BIN, verified boot/partition/recovery context; specific permitted actions, reviewer and stop conditions.",
+      "conditions": "Full candidate build is permitted only after independent admission and verified hardware/profile inputs; do not wait for full product runtime acceptance to prepare it. A full link is not authorization to install. If exact board/fixture/operation authorization is absent, no physical execution. Offline build and testing remain available within admitted scope.",
       "ac": [
         "AC01",
         "AC02",
@@ -651,8 +651,8 @@
         "THM-WP-P0-05",
         "THM-WP-INT-12"
       ],
-      "exit": "Authorized isolated target and hardware evidence: board/reset, calibrated channels, independent protection and recovery as applicable; actual link/profile, selected provider compatibility and timing evidence recorded.",
-      "conditions": "No heater energization. Qualified personnel, separate scope authorization; actual airflow/fan and physical protection must be verified before heat qualification. Never infer P0 closure from mock or previous recovery. P0-05 requires actual THERMION image/rollback evidence, not simply a connection.",
+      "exit": "Authorized isolated target and board evidence, qualified independent feedback, sensor and protection checks, verified THERMION image/rollback evidence as applicable, provider compatibility and actual timing. Establish non-actuating Flash/RAM/CPU/Wi-Fi baseline evidence where possible.",
+      "conditions": "No heater energization. Qualified personnel and specific authorization. No physical flash or other operation without reviewed exact artifact/recovery plan. Actual fan/airflow and independent protection prerequisites must be verified before heat qualification; no mock, recovery anecdote or logical state as substitute.",
       "ac": [
         "AC01",
         "AC02",
@@ -780,8 +780,8 @@
         "THM-WP-TST-20",
         "THM-WP-REL-04"
       ],
-      "exit": "Matched Flash/RAM/CPU/Wi-Fi baseline and controlled deltas; applicable eight receipt obligations; requalify affected safety/functional behavior.",
-      "conditions": "Pre-link/host experiments can occur earlier, but never call them target savings. No feature/security loss, unmeasured claims or blanket compiler changes. Recheck changed artifact and all affected P0/AC; conditional VFS/TLS ownership concerns if reachable.",
+      "exit": "Feature-equivalent matched baseline, measured Flash/RAM/CPU/Wi-Fi deltas and eight product receipt obligations; requalify all affected safety/functional behavior against the actual final candidate.",
+      "conditions": "Start static link/host optimization and measurement setup as early as WF-04/13/15 allow; use WF-17 for authorized non-actuating target comparisons, without waiting for heat tests. Final thermal-load/deadline/plant and product optimization closure needs WF-18 and matched actual evidence. If any change invalidates board/thermal/boot evidence, revisit affected qualification with exact candidate and approved scope. No feature or security loss, unmeasured savings, or silent conditional VFS/TLS dismissal.",
       "ac": [
         "AC03",
         "AC10",
@@ -870,8 +870,8 @@
         "THM-WP-REL-06",
         "THM-WP-REL-15"
       ],
-      "exit": "Independent acceptance of exact frozen candidate with all applicable SAF/P0/AC and eight optimization receipts, feature comparison, stability, security and documented conditional scope dispositions.",
-      "conditions": "No assumed PASS from task progress. If artifact/config/board/feature changes invalidate affected receipts and return to responsible stage. All five P0 gates and independent approval are hard requirements for deployment. Acceptance not publication.",
+      "exit": "Independent acceptance of exact frozen artifact; five physical P0, THM-OPEN-010, 14 SAF, 25 AC, eight product optimization obligations and every other open issue/task individually reviewed for required evidence or expressly approved applicability; final safety/security/stability/provenance and matched feature assessment.",
+      "conditions": "No required task silently deferred. Review THM-OPEN-006–009 and 011 explicitly; P0 and independent admission require actual evidence, not an applicability waiver. If bytes/config/board/features/toolchain or relevant environment change, invalidate affected receipts and return to responsible stage; re-freeze candidate before reacceptance. Acceptance is not release/publication or deployment authorization.",
       "ac": [
         "AC01",
         "AC02",
@@ -1027,7 +1027,34 @@
       "WIFI-04"
     ],
     "physical_authorization_required": true,
-    "release_exact_accepted_artifact": true
+    "release_exact_accepted_artifact": true,
+    "other_issue_dispositions": [
+      "THM-OPEN-006",
+      "THM-OPEN-007",
+      "THM-OPEN-008",
+      "THM-OPEN-009",
+      "THM-OPEN-011"
+    ],
+    "final_review_all_task_ids": true,
+    "prohibit_gate_self_attestation": true,
+    "early_offline_optimization": [
+      "WF-04",
+      "WF-13",
+      "WF-15",
+      "WF-17"
+    ],
+    "physical_execution_requires_separate_qualified_scope": true,
+    "workflow_status_does_not_authorize_operations": true,
+    "receipt_invalidation_fields": [
+      "source_commit",
+      "artifact_sha256",
+      "toolchain_lock",
+      "feature_manifest",
+      "board_revision",
+      "configuration_generation",
+      "measurement_context",
+      "applicable_contract_revision"
+    ]
   },
   "source_records": [
     "DEVELOPMENT-BACKLOG.md",
@@ -1044,6 +1071,7 @@
   "notes": [
     "Primary task ownership for scheduling; evidence can serve multiple tasks. No checkboxes changed. No new task denominator.",
     "A phase exit may be accepted as bounded deliverable while its product-level tasks remain PARTIAL or BLOCKED; never mark them done on milestone alone. For a deferred feature, reviewed disposition is not PASS.",
-    "No product source or physical work performed by this plan."
+    "No product source or physical work performed by this plan.",
+    "WF-16 separates full candidate build/preflight from WF-15 mock link; actual physical execution requires separate qualified authorization. Early non-actuating optimization work is not blocked by final thermal tests; final acceptance is."
   ]
 }

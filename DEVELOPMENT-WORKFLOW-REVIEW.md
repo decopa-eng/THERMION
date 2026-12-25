@@ -11,3 +11,7 @@ Date 2026-12-25 | Baseline `7bf7ab47dc265b08c9f7c5f5f94788168ad26f56` | Internal
 | 5 | Executable consistency check | 342/342 unique task IDs, 24 stages, 43 edges, acyclic; 26/26 negative cases rejected in review environment. Actual hosted CI pending. |
 
 Reviewed consolidated source domains and prior architecture receipts, not every raw archival artifact. No additional upstream source code or vendor values needed for this process design. Remaining work is actual independent admission, implementation, measurements and qualified physical review. No product source, physical operation, optimization receipt or backlog item closed. No perfection claim.
+
+## Second review — Rev 02
+
+Pass 6: read committed plan; verify 342 unique task assignments against current backlog. Identified explicit gaps in full product link versus mock, early non-actuating optimization, P1/P2 disposition, task/receipt identity invalidation and gate/lane ownership. Refined WF-15/16/17/19/21 and created [evidence contract](WORKFLOW-EVIDENCE.md). All eleven open issues now mapped, including five non-P0/non-clean-room issues. Pass 7: added 15 new negative policy cases, all rejected in review environment. Combined 41 negative fixtures; hosted Rev02 CI pending. Same 24 stages, 43 edges, 342 tasks; no product evidence or physical work. These tests validate plan declarations only.

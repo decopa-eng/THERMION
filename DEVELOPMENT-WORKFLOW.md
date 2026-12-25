@@ -1,6 +1,6 @@
 # THERMION — Master execution workflow
 
-Revision 01 | 2026-12-25 | Baseline `7bf7ab47dc265b08c9f7c5f5f94788168ad26f56` | Architecture Rev 02.4. **PLAN ONLY — no product task or safety gate closed.**
+Revision 02 | 2026-12-25 | Baseline `5cd01a1b5f707346fd86f1d675101de651efe9a6` | Architecture Rev 02.4. **PLAN ONLY — no product task or safety gate closed.**
 
 This is the authoritative execution sequence for [DEVELOPMENT-BACKLOG.md](DEVELOPMENT-BACKLOG.md), not another backlog. All 342 existing entries have exactly one primary execution owner among 24 stages. Ownership means a stage, not an agent. Stages may overlap and run on different agents when their actual prerequisites and permitted roles are satisfied. No exclusively assigned agent. Use English canonical evidence; preserve independent clean-room and physical safety policy. No scope expansion, time estimate, or measured saving is implied.
 
@@ -411,8 +411,8 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 ### WF-15 — Selected composition and first complete mock link
 
 **Prerequisites:** WF-06, WF-07, WF-08, WF-09, WF-10, WF-11, WF-12, WF-13, WF-14  
-**Milestone output:** Admitted selected feature manifest, actual non-actuating link, generated dependency/include/link ownership evidence, ELF/MAP/BIN and host integration/fault regressions.  
-**Limits / conditions:** A mock link is not full product application receipt; full candidate link and exact board evidence required separately. Unselected optional packages resolve via reviewed scope disposition, not fake PASS. No target run.  
+**Milestone output:** Admitted feature selection, complete non-actuating target mock link, generated dependency/include/link and ELF/MAP/BIN evidence, original host/integration/fault regression. Record candidate build preparation and unresolved board inputs separately.  
+**Limits / conditions:** Mock link is not the full product application receipt. SDK-01, REL-01 and FWO-01–03 stay partial until complete admitted product link/map exists. Optional provider/UI lanes use reviewed scope disposition. No target run.  
 **Related acceptance:** AC08, AC11, AC18, AC19, AC22, AC23, AC24  
 **Related components:** thm_app, thm_runtime, thm_output_gate
 
@@ -426,8 +426,8 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 ### WF-16 — Isolated target qualification preflight
 
 **Prerequisites:** WF-05, WF-15  
-**Milestone output:** Qualified reviewer approves specific board, isolated-load context, exact candidate/mock artifacts, allowed operations and recovery/stop conditions.  
-**Limits / conditions:** No implicit hardware access or flashing authorization. Check actual boot/ROM and output effects; physical actuator absent in mock image. If access/qualification missing, block only affected target work.  
+**Milestone output:** Qualified bench dossier: actual board and isolated-load context; independently reviewed exact non-actuating image and any separately admitted product-candidate full-link ELF/MAP/BIN, verified boot/partition/recovery context; specific permitted actions, reviewer and stop conditions.  
+**Limits / conditions:** Full candidate build is permitted only after independent admission and verified hardware/profile inputs; do not wait for full product runtime acceptance to prepare it. A full link is not authorization to install. If exact board/fixture/operation authorization is absent, no physical execution. Offline build and testing remain available within admitted scope.  
 **Related acceptance:** AC01, AC02, AC15, AC23  
 **Related components:** thm_board, thm_hal, thm_app, thm_update
 
@@ -436,8 +436,8 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 ### WF-17 — Non-actuating target and physical prerequisites
 
 **Prerequisites:** WF-16  
-**Milestone output:** Authorized isolated target and hardware evidence: board/reset, calibrated channels, independent protection and recovery as applicable; actual link/profile, selected provider compatibility and timing evidence recorded.  
-**Limits / conditions:** No heater energization. Qualified personnel, separate scope authorization; actual airflow/fan and physical protection must be verified before heat qualification. Never infer P0 closure from mock or previous recovery. P0-05 requires actual THERMION image/rollback evidence, not simply a connection.  
+**Milestone output:** Authorized isolated target and board evidence, qualified independent feedback, sensor and protection checks, verified THERMION image/rollback evidence as applicable, provider compatibility and actual timing. Establish non-actuating Flash/RAM/CPU/Wi-Fi baseline evidence where possible.  
+**Limits / conditions:** No heater energization. Qualified personnel and specific authorization. No physical flash or other operation without reviewed exact artifact/recovery plan. Actual fan/airflow and independent protection prerequisites must be verified before heat qualification; no mock, recovery anecdote or logical state as substitute.  
 **Related acceptance:** AC01, AC02, AC03, AC04, AC05, AC06, AC12, AC15, AC16, AC17, AC18, AC23  
 **Related components:** thm_board, thm_hal, thm_actuator_hal, thm_sensor, thm_safety, thm_update
 
@@ -464,8 +464,8 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 ### WF-19 — Measured four-lane optimization and requalification
 
 **Prerequisites:** WF-15, WF-17, WF-18  
-**Milestone output:** Matched Flash/RAM/CPU/Wi-Fi baseline and controlled deltas; applicable eight receipt obligations; requalify affected safety/functional behavior.  
-**Limits / conditions:** Pre-link/host experiments can occur earlier, but never call them target savings. No feature/security loss, unmeasured claims or blanket compiler changes. Recheck changed artifact and all affected P0/AC; conditional VFS/TLS ownership concerns if reachable.  
+**Milestone output:** Feature-equivalent matched baseline, measured Flash/RAM/CPU/Wi-Fi deltas and eight product receipt obligations; requalify all affected safety/functional behavior against the actual final candidate.  
+**Limits / conditions:** Start static link/host optimization and measurement setup as early as WF-04/13/15 allow; use WF-17 for authorized non-actuating target comparisons, without waiting for heat tests. Final thermal-load/deadline/plant and product optimization closure needs WF-18 and matched actual evidence. If any change invalidates board/thermal/boot evidence, revisit affected qualification with exact candidate and approved scope. No feature or security loss, unmeasured savings, or silent conditional VFS/TLS dismissal.  
 **Related acceptance:** AC03, AC10, AC17, AC18, AC19, AC20, AC22  
 **Related components:** thm_platform, thm_runtime, thm_wifi, thm_diagnostics, thm_app
 
@@ -547,8 +547,8 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 ### WF-21 — Final integrated product acceptance
 
 **Prerequisites:** WF-17, WF-18, WF-19, WF-20  
-**Milestone output:** Independent acceptance of exact frozen candidate with all applicable SAF/P0/AC and eight optimization receipts, feature comparison, stability, security and documented conditional scope dispositions.  
-**Limits / conditions:** No assumed PASS from task progress. If artifact/config/board/feature changes invalidate affected receipts and return to responsible stage. All five P0 gates and independent approval are hard requirements for deployment. Acceptance not publication.  
+**Milestone output:** Independent acceptance of exact frozen artifact; five physical P0, THM-OPEN-010, 14 SAF, 25 AC, eight product optimization obligations and every other open issue/task individually reviewed for required evidence or expressly approved applicability; final safety/security/stability/provenance and matched feature assessment.  
+**Limits / conditions:** No required task silently deferred. Review THM-OPEN-006–009 and 011 explicitly; P0 and independent admission require actual evidence, not an applicability waiver. If bytes/config/board/features/toolchain or relevant environment change, invalidate affected receipts and return to responsible stage; re-freeze candidate before reacceptance. Acceptance is not release/publication or deployment authorization.  
 **Related acceptance:** AC01, AC02, AC03, AC04, AC05, AC06, AC07, AC08, AC09, AC10, AC11, AC12, AC13, AC14, AC15, AC16, AC17, AC18, AC19, AC20, AC21, AC22, AC23, AC24, AC25  
 **Related components:** thm_app, thm_runtime, thm_safety, thm_output_gate
 
@@ -646,3 +646,7 @@ A milestone approval is not an authorization to energize, flash or release. The 
 ## 7. Automation
 
 [DEVELOPMENT-WORKFLOW.json](DEVELOPMENT-WORKFLOW.json) is the machine-readable stage graph. `node tools/check_development_workflow.cjs` validates exact backlog coverage, dependency DAG, release barriers, early offline parallelism, physical preflight, conditional lane and acceptance inventories. It is a **plan consistency** test, not a product gate evaluator or proof of real evidence. [Workflow review](DEVELOPMENT-WORKFLOW-REVIEW.md) and receipt preserve actual checks. Changes to the plan require review, updated dependency validation and matching evidence; do not add arbitrary tasks or claim completion from the checker.
+
+## 8. Revision 02 — evidence handoff and early optimization refinement
+
+Read [WORKFLOW-EVIDENCE.md](WORKFLOW-EVIDENCE.md) before accepting any milestone or task receipt. All eleven THM-OPEN issues have an explicit final review disposition: 001–005 and 010 hard gates; 006–009 and 011 must be reviewed against admitted scope, not silently ignored. Every original task must be individually dispositioned before final acceptance. Use the earliest useful offline link/host baseline and permitted isolated target measurements; physical thermal qualification is a prerequisite to final product optimization acceptance, not to all static optimization work. WF-15 mock link, WF-16 full candidate build/preflight, WF-17 isolated runtime and WF-18 controlled thermal qualification are separate evidence tiers. No hardware or release action follows from a workflow status. Run both `node tools/check_development_workflow.cjs` and `node tools/check_workflow_evidence_policy.cjs` after material plan changes.

@@ -34,3 +34,5 @@ Rev 02.4: also run `node tools/check_modular_selection.cjs` for design-only feat
 ## Master execution workflow (2026-12-25)
 
 Use [DEVELOPMENT-WORKFLOW.md](DEVELOPMENT-WORKFLOW.md) and [stage graph](DEVELOPMENT-WORKFLOW.json) as the execution sequence for the existing backlog. Run `node tools/check_development_workflow.cjs` on plan changes. Milestone output is distinct from product task receipt; never fabricate PASS or waive independent/physical gates. Follow the highest-value ready stage, record exact next action, preserve other agents' work and conditional scope. No exclusive agent.
+
+Workflow Rev 02 additionally requires [evidence contract](WORKFLOW-EVIDENCE.md) and `node tools/check_workflow_evidence_policy.cjs`. Preserve identity and review receipt applicability; do not close gates through plan validation.
