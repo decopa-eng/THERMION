@@ -235,6 +235,62 @@ int main() {
     auto invalid_derived=invalid_restart.control_snapshot(0);
     check(!invalid_derived.context.epoch && !invalid_derived.context.evaluated_at &&
         !invalid_derived.channels[0],"invalid control has no context");
+    // Both paths must preserve context, pair status, newest provenance and
+    // invalidity under independent instances and explicit expected outcomes.
+    for(unsigned scenario=0;scenario<9;++scenario) {
+        auto cfg=config;
+        if(scenario==8)cfg.element_id=cfg.chamber_id;
+        MockSensor raw_owner(cfg),control_owner(cfg);
+        auto submit_both=[&](MockObservation const& x,Tick t) {
+            check(raw_owner.submit(x,t)==control_owner.submit(x,t),"same submission outcome");
+        };
+        auto x=obs(a),y=obs(b);
+        if(scenario==2)y.cohort=2;
+        if(scenario==3)y.observed_at=13;
+        if(scenario==4)x.acquisition=Acquisition::short_circuit;
+        if(scenario!=0&&scenario!=8)submit_both(x,10);
+        if(scenario!=0&&scenario!=1&&scenario!=8)submit_both(y,scenario==3?13:10);
+        std::optional<Tick> t=10;
+        if(scenario==3)t=13;
+        if(scenario==5)t=21;
+        if(scenario==6)t.reset();
+        if(scenario==7)t=9;
+        constexpr SnapshotStatus expected[]{
+            SnapshotStatus::incomplete_or_invalid,SnapshotStatus::incomplete_or_invalid,
+            SnapshotStatus::incoherent,SnapshotStatus::incoherent,
+            SnapshotStatus::incomplete_or_invalid,SnapshotStatus::incomplete_or_invalid,
+            SnapshotStatus::clock_invalid,SnapshotStatus::clock_invalid,
+            SnapshotStatus::configuration_invalid};
+        auto r=raw_owner.snapshot(t);auto d=control_owner.control_snapshot(t);
+        check(r.status==expected[scenario]&&d.status==expected[scenario],"independent expected status");
+        check(r.context.epoch==d.context.epoch&&r.context.evaluated_at==d.context.evaluated_at,"evaluation identity parity");
+        check(!d.channels[0]&&!d.channels[1],"invalid pair cannot expose derived channel");
+        if(scenario==6||scenario==7) {
+            check(control_owner.snapshot(100).status==SnapshotStatus::clock_invalid,"control latches clock fault for raw");
+            check(raw_owner.control_snapshot(100).status==SnapshotStatus::clock_invalid,"raw latches clock fault for control");
+        }
+    }
+    MockSensor raw_owner(config),control_owner(config);
+    for(auto role:{a,b}) {
+        auto x=obs(role);x.synthetic_value=-21;
+        check(raw_owner.submit(x,10)==valid&&control_owner.submit(x,10)==valid,"pair provenance first");
+    }
+    for(auto role:{a,b}) {
+        auto x=obs(role,2,2,11);x.synthetic_value=10;
+        check(raw_owner.submit(x,11)==valid&&control_owner.submit(x,11)==valid,"pair provenance second");
+    }
+    for(auto t:{Tick{11},Tick{20},Tick{21}}) {
+        auto r=raw_owner.snapshot(t);auto d=control_owner.control_snapshot(t);
+        check(r.status==coherent&&d.status==coherent&&r.context.evaluated_at==d.context.evaluated_at,"coherent parity");
+        for(std::size_t i=0;i<2;++i) {
+            auto const& x=*r.channels[i].raw;auto const& y=*d.channels[i];
+            check(x.role==y.role&&x.channel_id==y.channel_id&&x.epoch==y.epoch&&
+                  x.sequence==y.sequence&&x.cohort==y.cohort&&x.observed_at==y.observed_at,"derived newest provenance exact");
+            check(y.synthetic_mean==(t==21?10:-5)&&y.predecessor_sequence==(t==21?std::optional<std::uint64_t>{}:std::optional<std::uint64_t>{1})&&
+                  y.predecessor_time==(t==21?std::optional<Tick>{}:std::optional<Tick>{10}),"signed mean and predecessor age exact");
+            check(x.synthetic_value==10&&x.synthetic_uncertainty==2,"raw value not altered");
+        }
+    }
     std::printf("THERMION_SENSOR_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

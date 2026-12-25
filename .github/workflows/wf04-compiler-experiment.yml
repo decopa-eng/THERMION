@@ -3,10 +3,14 @@ on:
   push:
     paths:
       - 'firmware/target_mock/compiler_experiment.py'
+      - 'firmware/host/components/thm_sensor/**'
+      - 'firmware/host/components/thm_contracts/include/thm/sensor_contracts.hpp'
       - '.github/workflows/wf04-compiler-experiment.yml'
   pull_request:
     paths:
       - 'firmware/target_mock/compiler_experiment.py'
+      - 'firmware/host/components/thm_sensor/**'
+      - 'firmware/host/components/thm_contracts/include/thm/sensor_contracts.hpp'
       - '.github/workflows/wf04-compiler-experiment.yml'
 permissions:
   contents: read

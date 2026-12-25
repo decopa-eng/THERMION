@@ -13,3 +13,5 @@ Compiler experiment: separate CI instruments a disposable copy with -Os/-O2 and 
 Rev01 verified: [receipt](../../WF04-COMPILER-EXPERIMENT-REV01-RECEIPT.json). Keep -Os: 5062 fewer allocated file-backed section bytes than -O2; no runtime CPU or task-stack conclusion. Rev02 retains complete stack rows and normalized first-party command hashes, compares exact experiment identity, separates absent/ambiguous compiler records. CI pending.
 
 Rev02 comparison rejected (18 mismatched normalized command hashes) despite successful links. [Failure evidence](../../WF04-COMPILER-EXPERIMENT-REV02-FAILURE.json). Rev03 uses explicit grouped options, full command vectors, fresh stack reports and strict fingerprint comparison. No weakening of equality check. CI pending.
+
+Compiler Rev03 verified: [receipt](../../WF04-COMPILER-EXPERIMENT-REV03-RECEIPT.json). Keep -Os; complete normalized command comparison passed. Sensor private implementation candidate pending native/host and target static measurement. No measured saving yet.

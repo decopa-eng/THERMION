@@ -24,7 +24,9 @@ class MockSensor final {
     bool configured_{};
     bool time_fault_{};
     [[nodiscard]] bool accept_time(std::optional<Tick> now) noexcept;
-    [[nodiscard]] ChannelView view(std::size_t index, Tick now) const noexcept;
+    [[nodiscard]] SampleStatus channel_status(std::size_t index, Tick now) const noexcept;
+    [[nodiscard]] SnapshotStatus evaluate_pair(std::optional<Tick> now, SnapshotContext& context,
+                                                std::array<SampleStatus,2>& statuses) noexcept;
 public:
     explicit MockSensor(MockSensorConfig config) noexcept;
     MockSensor(MockSensor const&) = delete;

@@ -80,53 +80,67 @@ SampleStatus MockSensor::submit(MockObservation const& sample, std::optional<Tic
     slot.status = next_status;
     return slot.status;
 }
-ChannelView MockSensor::view(std::size_t index, Tick now) const noexcept {
+SampleStatus MockSensor::channel_status(std::size_t index, Tick now) const noexcept {
     auto const& slot = slots_[index];
     auto status = slot.status;
     if (status == SampleStatus::valid &&
         (!slot.last || now < slot.last->observed_at ||
          now - slot.last->observed_at > config_.maximum_age))
         status = SampleStatus::stale;
-    return {status, slot.last};
+    return status;
+}
+SnapshotStatus MockSensor::evaluate_pair(std::optional<Tick> now, SnapshotContext& context,
+                                         std::array<SampleStatus,2>& statuses) noexcept {
+    if (!configured_) {
+        statuses.fill(SampleStatus::configuration_invalid);
+        return SnapshotStatus::configuration_invalid;
+    }
+    context.epoch = config_.epoch;
+    if (!accept_time(now)) {
+        statuses.fill(SampleStatus::clock_invalid);
+        return SnapshotStatus::clock_invalid;
+    }
+    context.evaluated_at = now;
+    for (std::size_t i=0; i<slots_.size(); ++i)
+        statuses[i] = channel_status(i,*now);
+    if (statuses[0] != SampleStatus::valid || statuses[1] != SampleStatus::valid)
+        return SnapshotStatus::incomplete_or_invalid;
+    // Valid status above proves both observations are present and fresh.
+    auto const& a = *slots_[0].last;
+    auto const& b = *slots_[1].last;
+    auto const skew = a.observed_at >= b.observed_at ?
+        a.observed_at-b.observed_at : b.observed_at-a.observed_at;
+    return a.cohort == b.cohort && skew <= config_.maximum_skew ?
+        SnapshotStatus::coherent_mock : SnapshotStatus::incoherent;
 }
 MockSnapshot MockSensor::snapshot(std::optional<Tick> now) noexcept {
     MockSnapshot out{};
-    if (!configured_) {
-        out.status = SnapshotStatus::configuration_invalid;
-        for (auto& c : out.channels) c.status = SampleStatus::configuration_invalid;
-        return out;
+    std::array<SampleStatus,2> statuses{};
+    out.status = evaluate_pair(now,out.context,statuses);
+    for (std::size_t i=0; i<slots_.size(); ++i) {
+        out.channels[i].status = statuses[i];
+        if (configured_) out.channels[i].raw = slots_[i].last;
     }
-    out.context.epoch = config_.epoch;
-    if (!accept_time(now)) {
-        out.status = SnapshotStatus::clock_invalid;
-        for (std::size_t i=0; i<slots_.size(); ++i)
-            out.channels[i] = {SampleStatus::clock_invalid, slots_[i].last};
-        return out;
-    }
-    out.context.evaluated_at = now;
-    out.channels = {view(0,*now), view(1,*now)};
-    if (out.channels[0].status != SampleStatus::valid ||
-        out.channels[1].status != SampleStatus::valid) return out;
-    auto const& a = *out.channels[0].raw;
-    auto const& b = *out.channels[1].raw;
-    auto const skew = a.observed_at >= b.observed_at ?
-        a.observed_at-b.observed_at : b.observed_at-a.observed_at;
-    out.status = a.cohort == b.cohort && skew <= config_.maximum_skew ?
-        SnapshotStatus::coherent_mock : SnapshotStatus::incoherent;
     return out;
 }
 MockControlSnapshot MockSensor::control_snapshot(std::optional<Tick> now) noexcept {
-    auto const raw = snapshot(now);
     MockControlSnapshot out{};
-    out.status = raw.status;
-    out.context = raw.context;
-    if (raw.status != SnapshotStatus::coherent_mock) return out;
+    std::array<SampleStatus,2> statuses{};
+    out.status = evaluate_pair(now,out.context,statuses);
+    if (out.status != SnapshotStatus::coherent_mock) return out;
+    // Serialized ownership: no intervening submission or mutable borrowed view.
+    // The control path need not materialize a full raw snapshot on its stack.
     for (std::size_t i=0; i<slots_.size(); ++i) {
-        auto const& newest = *raw.channels[i].raw;
+        auto const& newest = *slots_[i].last;
         auto const& prior = slots_[i].previous;
-        FilteredMockChannel c{newest.role,newest.channel_id,newest.epoch,
-                              newest.sequence,newest.cohort,newest.observed_at,
-                              newest.synthetic_value,{},{}};
+        auto& c = out.channels[i].emplace();
+        c.role = newest.role;
+        c.channel_id = newest.channel_id;
+        c.epoch = newest.epoch;
+        c.sequence = newest.sequence;
+        c.cohort = newest.cohort;
+        c.observed_at = newest.observed_at;
+        c.synthetic_mean = newest.synthetic_value;
         // Re-evaluate predecessor freshness at read time; never extend its age.
         if (prior && *now >= prior->time && *now-prior->time <= config_.maximum_age) {
             auto const sum = static_cast<std::int64_t>(newest.synthetic_value) +
@@ -135,7 +149,6 @@ MockControlSnapshot MockSensor::control_snapshot(std::optional<Tick> now) noexce
             c.predecessor_sequence = prior->sequence;
             c.predecessor_time = prior->time;
         }
-        out.channels[i] = c;
     }
     return out;
 }

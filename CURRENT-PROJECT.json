@@ -539,13 +539,13 @@
       },
       "next": "Use static mock baseline for bounded compiler/resource investigation; separate measured stack/call-path evidence from runtime peak; begin network contract work under WF-10 without physical Wi-Fi operation.",
       "compiler_experiment": {
-        "status": "REV03_CI_PENDING_REV02_COMPARISON_REJECTED",
+        "status": "VERIFIED_ISOLATED_FIRST_PARTY_COMPILER_EXPERIMENT_REV03",
         "scope": "ISOLATED_FIRST_PARTY_ONLY_OS_O2_STATIC_STACK_AND_ELF",
         "physical_operation_authorized": false,
         "product_tasks_closed": 0,
-        "tested_commit": "a78748b9785c8ecaa551fddb47f5e78493d203c8",
-        "run_id": 51756293093,
-        "receipt": "WF04-COMPILER-EXPERIMENT-REV01-RECEIPT.json",
+        "tested_commit": "0dc8131cc28ebbdbad2a169a6ac268bcc4d49045",
+        "run_id": 51758342070,
+        "receipt": "WF04-COMPILER-EXPERIMENT-REV03-RECEIPT.json",
         "decision": "KEEP_CANONICAL_OS_NO_PROFILE_PROMOTION",
         "os_file_backed": 127042,
         "o2_file_backed": 132104,
@@ -553,7 +553,18 @@
         "o2_max_single_frame": 3424,
         "rev02_failure": "WF04-COMPILER-EXPERIMENT-REV02-FAILURE.json",
         "rev02_failed_run": 51757351127,
-        "rev02_mismatched_units": 18
+        "rev02_mismatched_units": 18,
+        "matched_frames": 69,
+        "unmatched_groups": 11
+      },
+      "sensor_stack_candidate": {
+        "status": "CI_PENDING",
+        "baseline_commit": "0dc8131cc28ebbdbad2a169a6ac268bcc4d49045",
+        "baseline_receipt": "WF04-COMPILER-EXPERIMENT-REV03-RECEIPT.json",
+        "scope": "SYNTHETIC_SENSOR_PRIVATE_IMPLEMENTATION_ONLY",
+        "contract_revision": 3,
+        "physical_operation_authorized": false,
+        "product_tasks_closed": 0
       }
     }
   },
