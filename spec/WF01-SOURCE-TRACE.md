@@ -106,3 +106,18 @@ Do not give this file or raw analyst research to an independent implementer. Can
 ## Provenance and roles
 
 Author: source-exposed analyst. No independent reviewer or implementer attested. Reference implementation, private schema, firmware binary, calibration and vendor assets are prohibited product inputs. Official SDK and independently reviewed generic dependencies require exact license/version/provider review before admission. MIT metadata does not authorize reference code reuse. No actual product SBOM or dependency admission. Historical corrections remain controlling; no earlier failed experiment, reported board map or unverified compatibility promoted. See machine-readable trace for all source and exception dispositions.
+
+## Applied correction review
+
+| ID | Correction | Draft effect |
+|---|---|---|
+| C01 | Reported pin and pad mapping is candidate evidence; corrected accessible GPIO count and separate namespaces. | No physical map, polarity, boot or strap assumption. |
+| C02 | Historical unequal thermal experiments and synthetic plant results are not matched product performance. | Require independent equivalent plant and workload; no borrowed gains. |
+| C03 | Prior invalidated configuration issue and browser-resolved update report are not confirmed product defects. | Use original interruption, cache and truthful status requirements; no invented defects. |
+| C04 | Later explicit relocatable libc comparison supersedes only failed comparison method; isolated component archive success supersedes pending archive run. | Full final link, provider and runtime still open. |
+| C05 | Prusa archival gap and unverified prerelease provenance are not global implementation blockers. | Retain conditional review; no unsupported compatibility claim. |
+| C06 | Reported board/NTC variants, binary fan policy and devboard HIL results are not actual product capability. | Independent qualified board, metrology and profile evidence. |
+| C07 | Earlier dirty producer, asynchronous notification, ownership and image-integrity observations distinguish effects, acknowledgement and persistence; no inherited state machine. | Require separate outcomes and original lifecycle tests. |
+| C08 | Earlier owner recovery incident is resolved by report only; actual final flash identity is missing. | THERMION recovery and physical gates remain open. |
+| C09 | Current owner clean-room directive supersedes prior copying/adaptation permission; agent identity is not proof of independence. | Separate allowed-input review and actual attestation. |
+| C10 | Static resource and archive accounting is not measured target peak or savings. | Preserve eight open measured optimization receipts. |

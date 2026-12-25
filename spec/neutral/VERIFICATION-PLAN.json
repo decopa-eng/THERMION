@@ -24,11 +24,12 @@
         "thm_printer_common",
         "thm_provisioning"
       ],
-      "evidence_objective": "Neutral specification, role attestation, independent review and traceability; no source exposure transfer.",
+      "evidence_objective": "Actual exposure/role attestations and independent reviewer/implementer assignment required; analyst author identified, no self-attestation.",
       "test_objective": "THM-V-CR-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "ANALYST_OR_REVIEW_ONLY"
     },
     {
       "id": "THM-WP-CR-02",
@@ -147,11 +148,12 @@
         "thm_printer_common",
         "thm_provisioning"
       ],
-      "evidence_objective": "Neutral specification, role attestation, independent review and traceability; no source exposure transfer.",
+      "evidence_objective": "Review every proposed requirement and observable oracle, including open physical/parameter decisions; exact neutral candidate hashes.",
       "test_objective": "THM-V-CR-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "ANALYST_OR_REVIEW_ONLY"
     },
     {
       "id": "THM-WP-CR-03",
@@ -270,11 +272,12 @@
         "thm_printer_common",
         "thm_provisioning"
       ],
-      "evidence_objective": "Neutral specification, role attestation, independent review and traceability; no source exposure transfer.",
+      "evidence_objective": "Analyst trace and correction/applicability review across all five agent source packages; do not hand over source trace.",
       "test_objective": "THM-V-CR-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "ANALYST_OR_REVIEW_ONLY"
     },
     {
       "id": "THM-WP-CR-04",
@@ -296,11 +299,12 @@
         "thm_printer_common",
         "thm_provisioning"
       ],
-      "evidence_objective": "Neutral specification, role attestation, independent review and traceability; no source exposure transfer.",
+      "evidence_objective": "Independent reviewer disposition of exact neutral requirements, selected scope, unresolved decisions and provenance; no self-review admission.",
       "test_objective": "THM-V-CR-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "ANALYST_OR_REVIEW_ONLY"
     },
     {
       "id": "THM-WP-CR-05",
@@ -322,11 +326,12 @@
         "thm_printer_common",
         "thm_provisioning"
       ],
-      "evidence_objective": "Neutral specification, role attestation, independent review and traceability; no source exposure transfer.",
+      "evidence_objective": "Candidate input provenance and license classification; actual selected dependency license/version/SBOM and separate reviewer remain pending.",
       "test_objective": "THM-V-CR-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "ANALYST_OR_REVIEW_ONLY"
     },
     {
       "id": "THM-WP-CR-06",
@@ -445,11 +450,12 @@
         "thm_printer_common",
         "thm_provisioning"
       ],
-      "evidence_objective": "Neutral specification, role attestation, independent review and traceability; no source exposure transfer.",
+      "evidence_objective": "Verify stable task/requirement/test mapping, then append actual source/test/receipt identities only after implementation; no fabricated code links.",
       "test_objective": "THM-V-CR-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "ANALYST_OR_REVIEW_ONLY"
     },
     {
       "id": "THM-WP-CR-07",
@@ -568,11 +574,12 @@
         "thm_printer_common",
         "thm_provisioning"
       ],
-      "evidence_objective": "Neutral specification, role attestation, independent review and traceability; no source exposure transfer.",
+      "evidence_objective": "Verify design roles/ports and proposed feature composition; actual independent architecture admission and generated graph remain pending.",
       "test_objective": "THM-V-CR-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "ANALYST_OR_REVIEW_ONLY"
     },
     {
       "id": "THM-WP-CR-08",
@@ -594,11 +601,12 @@
         "thm_printer_common",
         "thm_provisioning"
       ],
-      "evidence_objective": "Neutral specification, role attestation, independent review and traceability; no source exposure transfer.",
+      "evidence_objective": "Actual independent admission receipt with accepted exact candidate scope and permitted inputs; no physical authorization inferred.",
       "test_objective": "THM-V-CR-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "ANALYST_OR_REVIEW_ONLY"
     },
     {
       "id": "THM-WP-SDK-01",
@@ -625,7 +633,8 @@
       "test_objective": "THM-V-SDK-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SDK-02",
@@ -652,7 +661,8 @@
       "test_objective": "THM-V-SDK-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SDK-03",
@@ -681,7 +691,8 @@
       "test_objective": "THM-V-SDK-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SDK-04",
@@ -710,7 +721,8 @@
       "test_objective": "THM-V-SDK-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SDK-05",
@@ -737,7 +749,8 @@
       "test_objective": "THM-V-SDK-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SDK-06",
@@ -764,7 +777,8 @@
       "test_objective": "THM-V-SDK-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SDK-07",
@@ -791,7 +805,8 @@
       "test_objective": "THM-V-SDK-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SDK-08",
@@ -818,7 +833,8 @@
       "test_objective": "THM-V-SDK-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SDK-09",
@@ -861,7 +877,8 @@
       "test_objective": "THM-V-SDK-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SDK-10",
@@ -904,7 +921,8 @@
       "test_objective": "THM-V-SDK-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SDK-11",
@@ -931,7 +949,8 @@
       "test_objective": "THM-V-SDK-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SDK-12",
@@ -958,7 +977,8 @@
       "test_objective": "THM-V-SDK-12",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HAL-01",
@@ -990,7 +1010,8 @@
       "test_objective": "THM-V-HAL-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HAL-02",
@@ -1022,7 +1043,8 @@
       "test_objective": "THM-V-HAL-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HAL-03",
@@ -1054,7 +1076,8 @@
       "test_objective": "THM-V-HAL-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HAL-04",
@@ -1103,7 +1126,8 @@
       "test_objective": "THM-V-HAL-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HAL-05",
@@ -1138,7 +1162,8 @@
       "test_objective": "THM-V-HAL-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HAL-06",
@@ -1189,7 +1214,8 @@
       "test_objective": "THM-V-HAL-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HAL-07",
@@ -1240,7 +1266,8 @@
       "test_objective": "THM-V-HAL-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HAL-08",
@@ -1291,7 +1318,8 @@
       "test_objective": "THM-V-HAL-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HAL-09",
@@ -1329,7 +1357,8 @@
       "test_objective": "THM-V-HAL-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HAL-10",
@@ -1371,7 +1400,8 @@
       "test_objective": "THM-V-HAL-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HAL-11",
@@ -1413,7 +1443,8 @@
       "test_objective": "THM-V-HAL-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HAL-12",
@@ -1451,7 +1482,8 @@
       "test_objective": "THM-V-HAL-12",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HAL-13",
@@ -1496,7 +1528,8 @@
       "test_objective": "THM-V-HAL-13",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HAL-14",
@@ -1528,7 +1561,8 @@
       "test_objective": "THM-V-HAL-14",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SNS-01",
@@ -1563,7 +1597,8 @@
       "test_objective": "THM-V-SNS-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SNS-02",
@@ -1598,7 +1633,8 @@
       "test_objective": "THM-V-SNS-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SNS-03",
@@ -1633,7 +1669,8 @@
       "test_objective": "THM-V-SNS-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SNS-04",
@@ -1668,7 +1705,8 @@
       "test_objective": "THM-V-SNS-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SNS-05",
@@ -1703,7 +1741,8 @@
       "test_objective": "THM-V-SNS-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SNS-06",
@@ -1750,7 +1789,8 @@
       "test_objective": "THM-V-SNS-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SNS-07",
@@ -1797,7 +1837,8 @@
       "test_objective": "THM-V-SNS-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SNS-08",
@@ -1844,7 +1885,8 @@
       "test_objective": "THM-V-SNS-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SNS-09",
@@ -1891,7 +1933,8 @@
       "test_objective": "THM-V-SNS-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SNS-10",
@@ -1938,7 +1981,8 @@
       "test_objective": "THM-V-SNS-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SNS-11",
@@ -1985,7 +2029,8 @@
       "test_objective": "THM-V-SNS-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SNS-12",
@@ -2032,7 +2077,8 @@
       "test_objective": "THM-V-SNS-12",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SAF-01",
@@ -2081,7 +2127,8 @@
       "test_objective": "THM-V-SAF-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SAF-02",
@@ -2134,7 +2181,8 @@
       "test_objective": "THM-V-SAF-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SAF-03",
@@ -2187,7 +2235,8 @@
       "test_objective": "THM-V-SAF-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SAF-04",
@@ -2240,7 +2289,8 @@
       "test_objective": "THM-V-SAF-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SAF-05",
@@ -2293,7 +2343,8 @@
       "test_objective": "THM-V-SAF-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SAF-06",
@@ -2344,7 +2395,8 @@
       "test_objective": "THM-V-SAF-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SAF-07",
@@ -2397,7 +2449,8 @@
       "test_objective": "THM-V-SAF-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SAF-08",
@@ -2443,7 +2496,8 @@
       "test_objective": "THM-V-SAF-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SAF-09",
@@ -2495,7 +2549,8 @@
       "test_objective": "THM-V-SAF-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SAF-10",
@@ -2546,7 +2601,8 @@
       "test_objective": "THM-V-SAF-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SAF-11",
@@ -2592,7 +2648,8 @@
       "test_objective": "THM-V-SAF-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SAF-12",
@@ -2631,7 +2688,8 @@
       "test_objective": "THM-V-SAF-12",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SAF-13",
@@ -2682,7 +2740,8 @@
       "test_objective": "THM-V-SAF-13",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SAF-14",
@@ -2733,7 +2792,8 @@
       "test_objective": "THM-V-SAF-14",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-PID-01",
@@ -2779,7 +2839,8 @@
       "test_objective": "THM-V-PID-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-PID-02",
@@ -2829,7 +2890,8 @@
       "test_objective": "THM-V-PID-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-PID-03",
@@ -2875,7 +2937,8 @@
       "test_objective": "THM-V-PID-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-PID-04",
@@ -2921,7 +2984,8 @@
       "test_objective": "THM-V-PID-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-PID-05",
@@ -2967,7 +3031,8 @@
       "test_objective": "THM-V-PID-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-PID-06",
@@ -3013,7 +3078,8 @@
       "test_objective": "THM-V-PID-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-PID-07",
@@ -3059,7 +3125,8 @@
       "test_objective": "THM-V-PID-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-PID-08",
@@ -3105,7 +3172,8 @@
       "test_objective": "THM-V-PID-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-PID-09",
@@ -3157,7 +3225,8 @@
       "test_objective": "THM-V-PID-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-PID-10",
@@ -3209,7 +3278,8 @@
       "test_objective": "THM-V-PID-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "QUALIFIED_EVIDENCE_ONLY"
     },
     {
       "id": "THM-WP-PID-11",
@@ -3261,7 +3331,8 @@
       "test_objective": "THM-V-PID-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "QUALIFIED_EVIDENCE_ONLY"
     },
     {
       "id": "THM-WP-PID-12",
@@ -3313,7 +3384,8 @@
       "test_objective": "THM-V-PID-12",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "QUALIFIED_EVIDENCE_ONLY"
     },
     {
       "id": "THM-WP-HTR-01",
@@ -3369,7 +3441,8 @@
       "test_objective": "THM-V-HTR-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HTR-02",
@@ -3425,7 +3498,8 @@
       "test_objective": "THM-V-HTR-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HTR-03",
@@ -3481,7 +3555,8 @@
       "test_objective": "THM-V-HTR-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HTR-04",
@@ -3537,7 +3612,8 @@
       "test_objective": "THM-V-HTR-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HTR-05",
@@ -3593,7 +3669,8 @@
       "test_objective": "THM-V-HTR-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HTR-06",
@@ -3649,7 +3726,8 @@
       "test_objective": "THM-V-HTR-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HTR-07",
@@ -3705,7 +3783,8 @@
       "test_objective": "THM-V-HTR-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-HTR-08",
@@ -3761,7 +3840,8 @@
       "test_objective": "THM-V-HTR-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FAN-01",
@@ -3824,7 +3904,8 @@
       "test_objective": "THM-V-FAN-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FAN-02",
@@ -3887,7 +3968,8 @@
       "test_objective": "THM-V-FAN-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FAN-03",
@@ -3950,7 +4032,8 @@
       "test_objective": "THM-V-FAN-03",
       "scope": "CONDITIONAL_REVIEW",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FAN-04",
@@ -4013,7 +4096,8 @@
       "test_objective": "THM-V-FAN-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FAN-05",
@@ -4076,7 +4160,8 @@
       "test_objective": "THM-V-FAN-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FAN-06",
@@ -4139,7 +4224,8 @@
       "test_objective": "THM-V-FAN-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FAN-07",
@@ -4202,7 +4288,8 @@
       "test_objective": "THM-V-FAN-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FAN-08",
@@ -4265,7 +4352,8 @@
       "test_objective": "THM-V-FAN-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FAN-09",
@@ -4328,7 +4416,8 @@
       "test_objective": "THM-V-FAN-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FAN-10",
@@ -4391,7 +4480,8 @@
       "test_objective": "THM-V-FAN-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "QUALIFIED_EVIDENCE_ONLY"
     },
     {
       "id": "THM-WP-MOD-01",
@@ -4454,7 +4544,8 @@
       "test_objective": "THM-V-MOD-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-MOD-02",
@@ -4517,7 +4608,8 @@
       "test_objective": "THM-V-MOD-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-MOD-03",
@@ -4580,7 +4672,8 @@
       "test_objective": "THM-V-MOD-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-MOD-04",
@@ -4632,7 +4725,8 @@
       "test_objective": "THM-V-MOD-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-MOD-05",
@@ -4695,7 +4789,8 @@
       "test_objective": "THM-V-MOD-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-MOD-06",
@@ -4758,7 +4853,8 @@
       "test_objective": "THM-V-MOD-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-MOD-07",
@@ -4821,7 +4917,8 @@
       "test_objective": "THM-V-MOD-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-MOD-08",
@@ -4884,7 +4981,8 @@
       "test_objective": "THM-V-MOD-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-MOD-09",
@@ -4947,7 +5045,8 @@
       "test_objective": "THM-V-MOD-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-MOD-10",
@@ -5010,7 +5109,8 @@
       "test_objective": "THM-V-MOD-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-MOD-11",
@@ -5062,7 +5162,8 @@
       "test_objective": "THM-V-MOD-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-MOD-12",
@@ -5125,7 +5226,8 @@
       "test_objective": "THM-V-MOD-12",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-MOD-13",
@@ -5188,7 +5290,8 @@
       "test_objective": "THM-V-MOD-13",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FWO-01",
@@ -5222,7 +5325,8 @@
       "test_objective": "THM-V-FWO-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FWO-02",
@@ -5256,7 +5360,8 @@
       "test_objective": "THM-V-FWO-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FWO-03",
@@ -5290,7 +5395,8 @@
       "test_objective": "THM-V-FWO-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FWO-04",
@@ -5324,7 +5430,8 @@
       "test_objective": "THM-V-FWO-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FWO-05",
@@ -5358,7 +5465,8 @@
       "test_objective": "THM-V-FWO-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FWO-06",
@@ -5392,7 +5500,8 @@
       "test_objective": "THM-V-FWO-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FWO-07",
@@ -5426,7 +5535,8 @@
       "test_objective": "THM-V-FWO-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FWO-08",
@@ -5460,7 +5570,8 @@
       "test_objective": "THM-V-FWO-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FWO-09",
@@ -5494,7 +5605,8 @@
       "test_objective": "THM-V-FWO-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FWO-10",
@@ -5528,7 +5640,8 @@
       "test_objective": "THM-V-FWO-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FWO-11",
@@ -5562,7 +5675,8 @@
       "test_objective": "THM-V-FWO-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-FWO-12",
@@ -5596,7 +5710,8 @@
       "test_objective": "THM-V-FWO-12",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-RAM-01",
@@ -5632,7 +5747,8 @@
       "test_objective": "THM-V-RAM-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-RAM-02",
@@ -5668,7 +5784,8 @@
       "test_objective": "THM-V-RAM-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-RAM-03",
@@ -5704,7 +5821,8 @@
       "test_objective": "THM-V-RAM-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-RAM-04",
@@ -5740,7 +5858,8 @@
       "test_objective": "THM-V-RAM-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-RAM-05",
@@ -5776,7 +5895,8 @@
       "test_objective": "THM-V-RAM-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-RAM-06",
@@ -5812,7 +5932,8 @@
       "test_objective": "THM-V-RAM-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-RAM-07",
@@ -5848,7 +5969,8 @@
       "test_objective": "THM-V-RAM-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-RAM-08",
@@ -5889,7 +6011,8 @@
       "test_objective": "THM-V-RAM-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-RAM-09",
@@ -5930,7 +6053,8 @@
       "test_objective": "THM-V-RAM-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-RAM-10",
@@ -5971,7 +6095,8 @@
       "test_objective": "THM-V-RAM-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-RAM-11",
@@ -6012,7 +6137,8 @@
       "test_objective": "THM-V-RAM-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-RAM-12",
@@ -6048,7 +6174,8 @@
       "test_objective": "THM-V-RAM-12",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-RAM-13",
@@ -6084,7 +6211,8 @@
       "test_objective": "THM-V-RAM-13",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-RAM-14",
@@ -6120,7 +6248,8 @@
       "test_objective": "THM-V-RAM-14",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-RAM-15",
@@ -6156,7 +6285,8 @@
       "test_objective": "THM-V-RAM-15",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-RAM-16",
@@ -6192,7 +6322,8 @@
       "test_objective": "THM-V-RAM-16",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-CPU-01",
@@ -6240,7 +6371,8 @@
       "test_objective": "THM-V-CPU-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-CPU-02",
@@ -6288,7 +6420,8 @@
       "test_objective": "THM-V-CPU-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-CPU-03",
@@ -6336,7 +6469,8 @@
       "test_objective": "THM-V-CPU-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-CPU-04",
@@ -6384,7 +6518,8 @@
       "test_objective": "THM-V-CPU-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-CPU-05",
@@ -6432,7 +6567,8 @@
       "test_objective": "THM-V-CPU-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-CPU-06",
@@ -6480,7 +6616,8 @@
       "test_objective": "THM-V-CPU-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-CPU-07",
@@ -6528,7 +6665,8 @@
       "test_objective": "THM-V-CPU-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-CPU-08",
@@ -6576,7 +6714,8 @@
       "test_objective": "THM-V-CPU-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-CPU-09",
@@ -6618,7 +6757,8 @@
       "test_objective": "THM-V-CPU-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-CPU-10",
@@ -6660,7 +6800,8 @@
       "test_objective": "THM-V-CPU-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-CPU-11",
@@ -6702,7 +6843,8 @@
       "test_objective": "THM-V-CPU-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-CPU-12",
@@ -6750,7 +6892,8 @@
       "test_objective": "THM-V-CPU-12",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-CPU-13",
@@ -6798,7 +6941,8 @@
       "test_objective": "THM-V-CPU-13",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-CPU-14",
@@ -6846,7 +6990,8 @@
       "test_objective": "THM-V-CPU-14",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-CPU-15",
@@ -6894,7 +7039,8 @@
       "test_objective": "THM-V-CPU-15",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-WFO-01",
@@ -6933,7 +7079,8 @@
       "test_objective": "THM-V-WFO-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-WFO-02",
@@ -6972,7 +7119,8 @@
       "test_objective": "THM-V-WFO-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-WFO-03",
@@ -7011,7 +7159,8 @@
       "test_objective": "THM-V-WFO-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-WFO-04",
@@ -7050,7 +7199,8 @@
       "test_objective": "THM-V-WFO-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-WFO-05",
@@ -7085,7 +7235,8 @@
       "test_objective": "THM-V-WFO-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-WFO-06",
@@ -7120,7 +7271,8 @@
       "test_objective": "THM-V-WFO-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-WFO-07",
@@ -7155,7 +7307,8 @@
       "test_objective": "THM-V-WFO-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-WFO-08",
@@ -7190,7 +7343,8 @@
       "test_objective": "THM-V-WFO-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-WFO-09",
@@ -7229,7 +7383,8 @@
       "test_objective": "THM-V-WFO-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-WFO-10",
@@ -7268,7 +7423,8 @@
       "test_objective": "THM-V-WFO-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-WFO-11",
@@ -7307,7 +7463,8 @@
       "test_objective": "THM-V-WFO-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-WFO-12",
@@ -7346,7 +7503,8 @@
       "test_objective": "THM-V-WFO-12",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-WFO-13",
@@ -7385,7 +7543,8 @@
       "test_objective": "THM-V-WFO-13",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-WFO-14",
@@ -7420,7 +7579,8 @@
       "test_objective": "THM-V-WFO-14",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-WFO-15",
@@ -7459,7 +7619,8 @@
       "test_objective": "THM-V-WFO-15",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-WFO-16",
@@ -7512,7 +7673,8 @@
       "test_objective": "THM-V-WFO-16",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NET-01",
@@ -7558,7 +7720,8 @@
       "test_objective": "THM-V-NET-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NET-02",
@@ -7604,7 +7767,8 @@
       "test_objective": "THM-V-NET-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NET-03",
@@ -7650,7 +7814,8 @@
       "test_objective": "THM-V-NET-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NET-04",
@@ -7696,7 +7861,8 @@
       "test_objective": "THM-V-NET-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NET-05",
@@ -7748,7 +7914,8 @@
       "test_objective": "THM-V-NET-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NET-06",
@@ -7800,7 +7967,8 @@
       "test_objective": "THM-V-NET-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NET-07",
@@ -7852,7 +8020,8 @@
       "test_objective": "THM-V-NET-07",
       "scope": "CONDITIONAL_REVIEW",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NET-08",
@@ -7898,7 +8067,8 @@
       "test_objective": "THM-V-NET-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NET-09",
@@ -7944,7 +8114,8 @@
       "test_objective": "THM-V-NET-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NET-10",
@@ -7990,7 +8161,8 @@
       "test_objective": "THM-V-NET-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NET-11",
@@ -8036,7 +8208,8 @@
       "test_objective": "THM-V-NET-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NET-12",
@@ -8082,7 +8255,8 @@
       "test_objective": "THM-V-NET-12",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NET-13",
@@ -8134,7 +8308,8 @@
       "test_objective": "THM-V-NET-13",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NET-14",
@@ -8186,7 +8361,8 @@
       "test_objective": "THM-V-NET-14",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NET-15",
@@ -8232,7 +8408,8 @@
       "test_objective": "THM-V-NET-15",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NET-16",
@@ -8278,7 +8455,8 @@
       "test_objective": "THM-V-NET-16",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-INT-01",
@@ -8324,7 +8502,8 @@
       "test_objective": "THM-V-INT-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-INT-02",
@@ -8371,7 +8550,8 @@
       "test_objective": "THM-V-INT-02",
       "scope": "CONDITIONAL_REVIEW",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-INT-03",
@@ -8418,7 +8598,8 @@
       "test_objective": "THM-V-INT-03",
       "scope": "CONDITIONAL_REVIEW",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-INT-04",
@@ -8465,7 +8646,8 @@
       "test_objective": "THM-V-INT-04",
       "scope": "CONDITIONAL_REVIEW",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-INT-05",
@@ -8512,7 +8694,8 @@
       "test_objective": "THM-V-INT-05",
       "scope": "CONDITIONAL_REVIEW",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-INT-06",
@@ -8562,7 +8745,8 @@
       "test_objective": "THM-V-INT-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-INT-07",
@@ -8612,7 +8796,8 @@
       "test_objective": "THM-V-INT-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-INT-08",
@@ -8662,7 +8847,8 @@
       "test_objective": "THM-V-INT-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-INT-09",
@@ -8712,7 +8898,8 @@
       "test_objective": "THM-V-INT-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-INT-10",
@@ -8762,7 +8949,8 @@
       "test_objective": "THM-V-INT-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-INT-11",
@@ -8812,7 +9000,8 @@
       "test_objective": "THM-V-INT-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-INT-12",
@@ -8862,7 +9051,8 @@
       "test_objective": "THM-V-INT-12",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "QUALIFIED_EVIDENCE_ONLY"
     },
     {
       "id": "THM-WP-UI-01",
@@ -8896,7 +9086,8 @@
       "test_objective": "THM-V-UI-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-UI-02",
@@ -8930,7 +9121,8 @@
       "test_objective": "THM-V-UI-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-UI-03",
@@ -8964,7 +9156,8 @@
       "test_objective": "THM-V-UI-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-UI-04",
@@ -8998,7 +9191,8 @@
       "test_objective": "THM-V-UI-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-UI-05",
@@ -9058,7 +9252,8 @@
       "test_objective": "THM-V-UI-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-UI-06",
@@ -9118,7 +9313,8 @@
       "test_objective": "THM-V-UI-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-UI-07",
@@ -9178,7 +9374,8 @@
       "test_objective": "THM-V-UI-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-UI-08",
@@ -9238,7 +9435,8 @@
       "test_objective": "THM-V-UI-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-UI-09",
@@ -9279,7 +9477,8 @@
       "test_objective": "THM-V-UI-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-UI-10",
@@ -9320,7 +9519,8 @@
       "test_objective": "THM-V-UI-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-UI-11",
@@ -9380,7 +9580,8 @@
       "test_objective": "THM-V-UI-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-UI-12",
@@ -9420,7 +9621,8 @@
       "test_objective": "THM-V-UI-12",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-UI-13",
@@ -9460,7 +9662,8 @@
       "test_objective": "THM-V-UI-13",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-UI-14",
@@ -9520,7 +9723,8 @@
       "test_objective": "THM-V-UI-14",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-UI-15",
@@ -9560,7 +9764,8 @@
       "test_objective": "THM-V-UI-15",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-UI-16",
@@ -9594,7 +9799,8 @@
       "test_objective": "THM-V-UI-16",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-UI-17",
@@ -9628,7 +9834,8 @@
       "test_objective": "THM-V-UI-17",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-UI-18",
@@ -9668,7 +9875,8 @@
       "test_objective": "THM-V-UI-18",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-LOC-01",
@@ -9710,7 +9918,8 @@
       "test_objective": "THM-V-LOC-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-LOC-02",
@@ -9752,7 +9961,8 @@
       "test_objective": "THM-V-LOC-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-LOC-03",
@@ -9794,7 +10004,8 @@
       "test_objective": "THM-V-LOC-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-LOC-04",
@@ -9836,7 +10047,8 @@
       "test_objective": "THM-V-LOC-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-LOC-05",
@@ -9878,7 +10090,8 @@
       "test_objective": "THM-V-LOC-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-LOC-06",
@@ -9920,7 +10133,8 @@
       "test_objective": "THM-V-LOC-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-LOC-07",
@@ -9962,7 +10176,8 @@
       "test_objective": "THM-V-LOC-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-LOC-08",
@@ -10004,7 +10219,8 @@
       "test_objective": "THM-V-LOC-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NVS-01",
@@ -10044,7 +10260,8 @@
       "test_objective": "THM-V-NVS-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NVS-02",
@@ -10084,7 +10301,8 @@
       "test_objective": "THM-V-NVS-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NVS-03",
@@ -10124,7 +10342,8 @@
       "test_objective": "THM-V-NVS-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NVS-04",
@@ -10164,7 +10383,8 @@
       "test_objective": "THM-V-NVS-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NVS-05",
@@ -10204,7 +10424,8 @@
       "test_objective": "THM-V-NVS-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NVS-06",
@@ -10244,7 +10465,8 @@
       "test_objective": "THM-V-NVS-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NVS-07",
@@ -10284,7 +10506,8 @@
       "test_objective": "THM-V-NVS-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NVS-08",
@@ -10324,7 +10547,8 @@
       "test_objective": "THM-V-NVS-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NVS-09",
@@ -10364,7 +10588,8 @@
       "test_objective": "THM-V-NVS-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NVS-10",
@@ -10404,7 +10629,8 @@
       "test_objective": "THM-V-NVS-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NVS-11",
@@ -10444,7 +10670,8 @@
       "test_objective": "THM-V-NVS-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-NVS-12",
@@ -10479,7 +10706,8 @@
       "test_objective": "THM-V-NVS-12",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-OTA-01",
@@ -10535,7 +10763,8 @@
       "test_objective": "THM-V-OTA-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-OTA-02",
@@ -10591,7 +10820,8 @@
       "test_objective": "THM-V-OTA-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-OTA-03",
@@ -10647,7 +10877,8 @@
       "test_objective": "THM-V-OTA-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-OTA-04",
@@ -10703,7 +10934,8 @@
       "test_objective": "THM-V-OTA-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-OTA-05",
@@ -10759,7 +10991,8 @@
       "test_objective": "THM-V-OTA-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-OTA-06",
@@ -10815,7 +11048,8 @@
       "test_objective": "THM-V-OTA-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-OTA-07",
@@ -10871,7 +11105,8 @@
       "test_objective": "THM-V-OTA-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-OTA-08",
@@ -10927,7 +11162,8 @@
       "test_objective": "THM-V-OTA-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-OTA-09",
@@ -10983,7 +11219,8 @@
       "test_objective": "THM-V-OTA-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-OTA-10",
@@ -11039,7 +11276,8 @@
       "test_objective": "THM-V-OTA-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-OTA-11",
@@ -11095,7 +11333,8 @@
       "test_objective": "THM-V-OTA-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-OTA-12",
@@ -11151,7 +11390,8 @@
       "test_objective": "THM-V-OTA-12",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-USB-01",
@@ -11201,7 +11441,8 @@
       "test_objective": "THM-V-USB-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-USB-02",
@@ -11251,7 +11492,8 @@
       "test_objective": "THM-V-USB-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-USB-03",
@@ -11301,7 +11543,8 @@
       "test_objective": "THM-V-USB-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-USB-04",
@@ -11351,7 +11594,8 @@
       "test_objective": "THM-V-USB-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-USB-05",
@@ -11401,7 +11645,8 @@
       "test_objective": "THM-V-USB-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-USB-06",
@@ -11451,7 +11696,8 @@
       "test_objective": "THM-V-USB-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-USB-07",
@@ -11501,7 +11747,8 @@
       "test_objective": "THM-V-USB-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-USB-08",
@@ -11551,7 +11798,8 @@
       "test_objective": "THM-V-USB-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-USB-09",
@@ -11601,7 +11849,8 @@
       "test_objective": "THM-V-USB-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SEC-01",
@@ -11649,11 +11898,12 @@
         "thm_tls",
         "thm_websocket"
       ],
-      "evidence_objective": "Threat model, credential/auth/authorization, bounded malformed inputs and independent local control.",
+      "evidence_objective": "Review threat boundaries, assets, open risk controls, applicability and residual-risk evidence; no risk acceptance from a draft.",
       "test_objective": "THM-V-SEC-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SEC-02",
@@ -11705,7 +11955,8 @@
       "test_objective": "THM-V-SEC-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SEC-03",
@@ -11757,7 +12008,8 @@
       "test_objective": "THM-V-SEC-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SEC-04",
@@ -11809,7 +12061,8 @@
       "test_objective": "THM-V-SEC-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SEC-05",
@@ -11861,7 +12114,8 @@
       "test_objective": "THM-V-SEC-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SEC-06",
@@ -11913,7 +12167,8 @@
       "test_objective": "THM-V-SEC-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SEC-07",
@@ -11965,7 +12220,8 @@
       "test_objective": "THM-V-SEC-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SEC-08",
@@ -12017,7 +12273,8 @@
       "test_objective": "THM-V-SEC-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SEC-09",
@@ -12043,7 +12300,8 @@
       "test_objective": "THM-V-SEC-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SEC-10",
@@ -12097,7 +12355,8 @@
       "test_objective": "THM-V-SEC-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SEC-11",
@@ -12149,7 +12408,8 @@
       "test_objective": "THM-V-SEC-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-SEC-12",
@@ -12201,7 +12461,8 @@
       "test_objective": "THM-V-SEC-12",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-DIA-01",
@@ -12251,7 +12512,8 @@
       "test_objective": "THM-V-DIA-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-DIA-02",
@@ -12301,7 +12563,8 @@
       "test_objective": "THM-V-DIA-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-DIA-03",
@@ -12351,7 +12614,8 @@
       "test_objective": "THM-V-DIA-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-DIA-04",
@@ -12384,7 +12648,8 @@
       "test_objective": "THM-V-DIA-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-DIA-05",
@@ -12417,7 +12682,8 @@
       "test_objective": "THM-V-DIA-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-DIA-06",
@@ -12450,7 +12716,8 @@
       "test_objective": "THM-V-DIA-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-DIA-07",
@@ -12483,7 +12750,8 @@
       "test_objective": "THM-V-DIA-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-DIA-08",
@@ -12533,7 +12801,8 @@
       "test_objective": "THM-V-DIA-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-DIA-09",
@@ -12583,7 +12852,8 @@
       "test_objective": "THM-V-DIA-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-DIA-10",
@@ -12633,7 +12903,8 @@
       "test_objective": "THM-V-DIA-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-DIA-11",
@@ -12683,7 +12954,8 @@
       "test_objective": "THM-V-DIA-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-01",
@@ -12714,7 +12986,8 @@
       "test_objective": "THM-V-TST-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-02",
@@ -12745,7 +13018,8 @@
       "test_objective": "THM-V-TST-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-03",
@@ -12776,7 +13050,8 @@
       "test_objective": "THM-V-TST-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-04",
@@ -12814,7 +13089,8 @@
       "test_objective": "THM-V-TST-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-05",
@@ -12852,7 +13128,8 @@
       "test_objective": "THM-V-TST-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-06",
@@ -12899,7 +13176,8 @@
       "test_objective": "THM-V-TST-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-07",
@@ -12952,7 +13230,8 @@
       "test_objective": "THM-V-TST-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-08",
@@ -12979,7 +13258,8 @@
       "test_objective": "THM-V-TST-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-09",
@@ -13011,7 +13291,8 @@
       "test_objective": "THM-V-TST-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-10",
@@ -13046,7 +13327,8 @@
       "test_objective": "THM-V-TST-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-11",
@@ -13078,7 +13360,8 @@
       "test_objective": "THM-V-TST-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-12",
@@ -13131,7 +13414,8 @@
       "test_objective": "THM-V-TST-12",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-13",
@@ -13162,7 +13446,8 @@
       "test_objective": "THM-V-TST-13",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-14",
@@ -13197,7 +13482,8 @@
       "test_objective": "THM-V-TST-14",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-15",
@@ -13232,7 +13518,8 @@
       "test_objective": "THM-V-TST-15",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-16",
@@ -13263,7 +13550,8 @@
       "test_objective": "THM-V-TST-16",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-17",
@@ -13294,7 +13582,8 @@
       "test_objective": "THM-V-TST-17",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-18",
@@ -13325,7 +13614,8 @@
       "test_objective": "THM-V-TST-18",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-19",
@@ -13356,7 +13646,8 @@
       "test_objective": "THM-V-TST-19",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-TST-20",
@@ -13411,7 +13702,8 @@
       "test_objective": "THM-V-TST-20",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-P0-01",
@@ -13450,7 +13742,8 @@
       "test_objective": "THM-V-P0-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "QUALIFIED_EVIDENCE_ONLY"
     },
     {
       "id": "THM-WP-P0-02",
@@ -13506,7 +13799,8 @@
       "test_objective": "THM-V-P0-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "QUALIFIED_EVIDENCE_ONLY"
     },
     {
       "id": "THM-WP-P0-03",
@@ -13541,7 +13835,8 @@
       "test_objective": "THM-V-P0-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "QUALIFIED_EVIDENCE_ONLY"
     },
     {
       "id": "THM-WP-P0-04",
@@ -13586,7 +13881,8 @@
       "test_objective": "THM-V-P0-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "QUALIFIED_EVIDENCE_ONLY"
     },
     {
       "id": "THM-WP-P0-05",
@@ -13625,7 +13921,8 @@
       "test_objective": "THM-V-P0-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "QUALIFIED_EVIDENCE_ONLY"
     },
     {
       "id": "THM-WP-AC-01",
@@ -13648,7 +13945,8 @@
       "test_objective": "THM-V-AC-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-02",
@@ -13676,7 +13974,8 @@
       "test_objective": "THM-V-AC-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-03",
@@ -13702,7 +14001,8 @@
       "test_objective": "THM-V-AC-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-04",
@@ -13728,7 +14028,8 @@
       "test_objective": "THM-V-AC-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-05",
@@ -13753,7 +14054,8 @@
       "test_objective": "THM-V-AC-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-06",
@@ -13777,7 +14079,8 @@
       "test_objective": "THM-V-AC-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-07",
@@ -13808,7 +14111,8 @@
       "test_objective": "THM-V-AC-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-08",
@@ -13834,7 +14138,8 @@
       "test_objective": "THM-V-AC-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-09",
@@ -13855,7 +14160,8 @@
       "test_objective": "THM-V-AC-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-10",
@@ -13879,7 +14185,8 @@
       "test_objective": "THM-V-AC-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-11",
@@ -13906,7 +14213,8 @@
       "test_objective": "THM-V-AC-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-12",
@@ -13929,7 +14237,8 @@
       "test_objective": "THM-V-AC-12",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-13",
@@ -13953,7 +14262,8 @@
       "test_objective": "THM-V-AC-13",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-14",
@@ -13975,7 +14285,8 @@
       "test_objective": "THM-V-AC-14",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-15",
@@ -14001,7 +14312,8 @@
       "test_objective": "THM-V-AC-15",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-16",
@@ -14023,7 +14335,8 @@
       "test_objective": "THM-V-AC-16",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-17",
@@ -14045,7 +14358,8 @@
       "test_objective": "THM-V-AC-17",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-18",
@@ -14069,7 +14383,8 @@
       "test_objective": "THM-V-AC-18",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-19",
@@ -14092,7 +14407,8 @@
       "test_objective": "THM-V-AC-19",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-20",
@@ -14113,7 +14429,8 @@
       "test_objective": "THM-V-AC-20",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-21",
@@ -14136,7 +14453,8 @@
       "test_objective": "THM-V-AC-21",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-22",
@@ -14158,7 +14476,8 @@
       "test_objective": "THM-V-AC-22",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-23",
@@ -14179,7 +14498,8 @@
       "test_objective": "THM-V-AC-23",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-24",
@@ -14201,7 +14521,8 @@
       "test_objective": "THM-V-AC-24",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-AC-25",
@@ -14221,7 +14542,8 @@
       "test_objective": "THM-V-AC-25",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-REL-01",
@@ -14262,7 +14584,8 @@
       "test_objective": "THM-V-REL-01",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-REL-02",
@@ -14414,7 +14737,8 @@
       "test_objective": "THM-V-REL-02",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-REL-03",
@@ -14452,7 +14776,8 @@
       "test_objective": "THM-V-REL-03",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "ANALYST_OR_REVIEW_ONLY"
     },
     {
       "id": "THM-WP-REL-04",
@@ -14513,7 +14838,8 @@
       "test_objective": "THM-V-REL-04",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-REL-05",
@@ -14574,7 +14900,8 @@
       "test_objective": "THM-V-REL-05",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-REL-06",
@@ -14722,7 +15049,8 @@
       "test_objective": "THM-V-REL-06",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-REL-07",
@@ -14763,7 +15091,8 @@
       "test_objective": "THM-V-REL-07",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-REL-08",
@@ -14804,7 +15133,8 @@
       "test_objective": "THM-V-REL-08",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-REL-09",
@@ -14845,7 +15175,8 @@
       "test_objective": "THM-V-REL-09",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-REL-10",
@@ -14886,7 +15217,8 @@
       "test_objective": "THM-V-REL-10",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-REL-11",
@@ -14927,7 +15259,8 @@
       "test_objective": "THM-V-REL-11",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-REL-12",
@@ -14961,7 +15294,8 @@
       "test_objective": "THM-V-REL-12",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-REL-13",
@@ -15002,7 +15336,8 @@
       "test_objective": "THM-V-REL-13",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-REL-14",
@@ -15043,7 +15378,8 @@
       "test_objective": "THM-V-REL-14",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-REL-15",
@@ -15195,7 +15531,8 @@
       "test_objective": "THM-V-REL-15",
       "scope": "REVIEW_REQUIRED",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "REVIEWED_SCOPE_REQUIRED"
     },
     {
       "id": "THM-WP-RES-01",
@@ -15228,7 +15565,8 @@
       "test_objective": "THM-V-RES-01",
       "scope": "CONDITIONAL_REVIEW",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "ANALYST_OR_REVIEW_ONLY"
     },
     {
       "id": "THM-WP-RES-02",
@@ -15261,7 +15599,8 @@
       "test_objective": "THM-V-RES-02",
       "scope": "CONDITIONAL_REVIEW",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "ANALYST_OR_REVIEW_ONLY"
     },
     {
       "id": "THM-WP-RES-03",
@@ -15305,7 +15644,8 @@
       "test_objective": "THM-V-RES-03",
       "scope": "CONDITIONAL_REVIEW",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "ANALYST_OR_REVIEW_ONLY"
     },
     {
       "id": "THM-WP-RES-04",
@@ -15349,7 +15689,8 @@
       "test_objective": "THM-V-RES-04",
       "scope": "CONDITIONAL_REVIEW",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "ANALYST_OR_REVIEW_ONLY"
     },
     {
       "id": "THM-WP-RES-05",
@@ -15392,7 +15733,8 @@
       "test_objective": "THM-V-RES-05",
       "scope": "CONDITIONAL_REVIEW",
       "implementation": null,
-      "test_result": null
+      "test_result": null,
+      "execution_class": "ANALYST_OR_REVIEW_ONLY"
     }
   ],
   "module_contracts": [
@@ -21031,5 +21373,5 @@
       "state": "NOT_EXECUTED"
     }
   ],
-  "scope": "Original task and requirement test objectives; no actual code location or test result. Candidate module links require independent review."
+  "scope": "Reviewer planning and traceability only. Not an implementation handoff as a whole. Review-only task titles and source-sensitive evidence objectives must be omitted from independent implementer subset. Exact task IDs, no code/test results."
 }

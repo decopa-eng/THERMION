@@ -79,13 +79,13 @@
     ]
   },
   "next": {
-    "stage": "WF-01",
+    "stage": "WF-02",
     "parallel": [
       "WF-03",
       "WF-05 desk only",
       "WF-23 conditional"
     ],
-    "blocked": "WF-02 independent admission before product implementation"
+    "blocked": "Independent review and role admission before product implementation; analyst draft corrections remain WF-01"
   },
   "authority": {
     "independent_review": false,
@@ -107,7 +107,8 @@
       "tools/check_research_workflow.cjs",
       "tools/audit_research_content.cjs"
     ],
-    "documentation": "tools/check_documentation_consistency.cjs"
+    "documentation": "tools/check_documentation_consistency.cjs",
+    "neutral": "tools/check_neutral_specification.cjs"
   },
   "canonical": {
     "state": "PROJECT-STATE.md",
@@ -123,7 +124,12 @@
     "research_application": "spec/RESEARCH-APPLICATION.md",
     "research_index": "spec/RESEARCH-CONTENT-INDEX.md",
     "exceptions": "spec/research-index/EXCEPTIONS.json",
-    "documentation_review": "DOCUMENTATION-REVIEW.md"
+    "documentation_review": "DOCUMENTATION-REVIEW.md",
+    "neutral_specification": "spec/neutral/BEHAVIORAL-SPECIFICATION.md",
+    "neutral_risk": "spec/neutral/RISK-REGISTER.md",
+    "reviewer_verification": "spec/neutral/VERIFICATION-PLAN.md",
+    "analyst_trace": "spec/WF01-SOURCE-TRACE.md",
+    "independent_review": "spec/WF02-REVIEW-SUBMISSION.md"
   },
   "historical_receipts": [
     "DEVELOPMENT-WORKFLOW-RECEIPT.json"
@@ -139,5 +145,22 @@
     "document_links": 236,
     "unchanged_pinned_records": 907,
     "editorial_deltas": 5
+  },
+  "wf01": {
+    "status": "DRAFT_SUBMITTED_FOR_REVIEW",
+    "requirements_revision": "02",
+    "requirements": 89,
+    "safety_requirements": 14,
+    "decisions_open": 17,
+    "features": 18,
+    "risks_open": 16,
+    "task_objectives": 342,
+    "requirement_test_objectives": 89,
+    "modules": 33,
+    "port_records": 62,
+    "source_packages": 98,
+    "independent_review": false,
+    "receipt": "WF01-RECEIPT.json",
+    "verification": "PENDING"
   }
 }

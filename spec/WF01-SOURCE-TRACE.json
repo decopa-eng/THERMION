@@ -3736,5 +3736,114 @@
       "disposition": "OWNER_APPROVED_DESIGN_ASSET_IMPORT_AND_PROVENANCE_PENDING"
     }
   ],
-  "limitations": "98 anchored consolidated package pointers, not individual raw-source semantic review. No actual product dependency license admission, role attestation, implementation, tests or physical acceptance."
+  "limitations": "98 anchored consolidated package pointers, not individual raw-source semantic review. No actual product dependency license admission, role attestation, implementation, tests or physical acceptance.",
+  "corrections": [
+    {
+      "id": "C01",
+      "correction": "Reported pin and pad mapping is candidate evidence; corrected accessible GPIO count and separate namespaces.",
+      "domains": [
+        "AC01",
+        "AC02"
+      ],
+      "effect": "No physical map, polarity, boot or strap assumption.",
+      "status": "APPLIED_TO_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "C02",
+      "correction": "Historical unequal thermal experiments and synthetic plant results are not matched product performance.",
+      "domains": [
+        "AC09",
+        "AC10"
+      ],
+      "effect": "Require independent equivalent plant and workload; no borrowed gains.",
+      "status": "APPLIED_TO_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "C03",
+      "correction": "Prior invalidated configuration issue and browser-resolved update report are not confirmed product defects.",
+      "domains": [
+        "AC14",
+        "AC15",
+        "AC21"
+      ],
+      "effect": "Use original interruption, cache and truthful status requirements; no invented defects.",
+      "status": "APPLIED_TO_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "C04",
+      "correction": "Later explicit relocatable libc comparison supersedes only failed comparison method; isolated component archive success supersedes pending archive run.",
+      "domains": [
+        "AC19",
+        "AC22",
+        "AC23"
+      ],
+      "effect": "Full final link, provider and runtime still open.",
+      "status": "APPLIED_TO_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "C05",
+      "correction": "Prusa archival gap and unverified prerelease provenance are not global implementation blockers.",
+      "domains": [
+        "AC12",
+        "AC24",
+        "AC25"
+      ],
+      "effect": "Retain conditional review; no unsupported compatibility claim.",
+      "status": "APPLIED_TO_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "C06",
+      "correction": "Reported board/NTC variants, binary fan policy and devboard HIL results are not actual product capability.",
+      "domains": [
+        "AC01",
+        "AC04",
+        "AC07",
+        "AC23"
+      ],
+      "effect": "Independent qualified board, metrology and profile evidence.",
+      "status": "APPLIED_TO_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "C07",
+      "correction": "Earlier dirty producer, asynchronous notification, ownership and image-integrity observations distinguish effects, acknowledgement and persistence; no inherited state machine.",
+      "domains": [
+        "AC13",
+        "AC15",
+        "AC18",
+        "AC20"
+      ],
+      "effect": "Require separate outcomes and original lifecycle tests.",
+      "status": "APPLIED_TO_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "C08",
+      "correction": "Earlier owner recovery incident is resolved by report only; actual final flash identity is missing.",
+      "domains": [
+        "AC02",
+        "AC15"
+      ],
+      "effect": "THERMION recovery and physical gates remain open.",
+      "status": "APPLIED_TO_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "C09",
+      "correction": "Current owner clean-room directive supersedes prior copying/adaptation permission; agent identity is not proof of independence.",
+      "domains": [
+        "AC25"
+      ],
+      "effect": "Separate allowed-input review and actual attestation.",
+      "status": "APPLIED_TO_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "C10",
+      "correction": "Static resource and archive accounting is not measured target peak or savings.",
+      "domains": [
+        "AC17",
+        "AC19",
+        "AC22"
+      ],
+      "effect": "Preserve eight open measured optimization receipts.",
+      "status": "APPLIED_TO_DRAFT_REVIEW_REQUIRED"
+    }
+  ]
 }
