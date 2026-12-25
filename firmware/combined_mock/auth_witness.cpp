@@ -2,12 +2,12 @@
 #include <cstdint>
 // Link-only fixture: synthetic identity observations, not real credentials.
 namespace {
-#if THM_WEB_RETAIN == 11
+#if THM_WEB_RETAIN >= 11
 volatile std::uint32_t auth_sink{};
 #endif
 }
 void combined_auth_witness(){
-#if THM_WEB_RETAIN == 11
+#if THM_WEB_RETAIN >= 11
     using namespace thm;
     constexpr TrustScope scope{TrustTransport::http,1,1};
     constexpr AuthPolicy policy{{AuthRule{1,FixtureRole::viewer},AuthRule{2,FixtureRole::editor}},50};

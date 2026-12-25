@@ -1,0 +1,505 @@
+{
+  "status": "VERIFIED_EIGHT_PROFILE_TRUST_AUTH_LINK_REV101",
+  "tested_commit": "b4fe7bd82119dc612545ad91182b029c3144c1ac",
+  "target_run_id": 51829992840,
+  "target_job_id": 160236347504,
+  "negative_audits": 49,
+  "first_party_units": 39,
+  "matched_commands": 497,
+  "command_sha256": "7790ad42d6ac6879043145ae5c0fa97349348cd25d2b85929805d066a725f76a",
+  "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+  "profiles": [
+    {
+      "profile": 0,
+      "file_backed_bytes": 126702,
+      "elf_sha256": "684caccd96c83fb5b5244041bec56caa61855d5f44b5034a1d2598f17d573783",
+      "map_sha256": "7f01b206840dc8aa9b4ade4b9393228eee461afa3c6c707fe9d2247b6e2934c0",
+      "other_nobits_bytes": 101732
+    },
+    {
+      "profile": 5,
+      "file_backed_bytes": 133338,
+      "elf_sha256": "c11ca2b83333729f114e1b3240b5c5367294b766075f80eb3ce373898ddfec6c",
+      "map_sha256": "96fb0fd94c8d669c858cb3a7a9109147672399a21b2d7cfdd129b83885d124d3",
+      "other_nobits_bytes": 167268
+    },
+    {
+      "profile": 6,
+      "file_backed_bytes": 136958,
+      "elf_sha256": "c7ad05f098f07067a1f57bfc1c08c4c0e645d0c1024924fe586387c4d9d8efde",
+      "map_sha256": "9e84816be53fb1f71e033de775ae5ca8954b235c5b45d96b5fd35089828a9c3b",
+      "other_nobits_bytes": 167284
+    },
+    {
+      "profile": 7,
+      "file_backed_bytes": 141908,
+      "elf_sha256": "5a900155413639c3c6229682ea21adc7a37024112f6120c79bea40c698906c06",
+      "map_sha256": "98b782a17928c8bc42113bde0e849bc8914fdede372f7554e8af1e39324224c8",
+      "other_nobits_bytes": 167078
+    },
+    {
+      "profile": 8,
+      "file_backed_bytes": 146436,
+      "elf_sha256": "52eee0e30347a60dd067c77dd96d8cbaed9ba176ea56bee1b1f4b539a9667a42",
+      "map_sha256": "7be5ac0e1c995a97a5879366daf30a54b8692ba81602b116fe3356c63178c79e",
+      "other_nobits_bytes": 167078
+    },
+    {
+      "profile": 9,
+      "file_backed_bytes": 149298,
+      "elf_sha256": "16f11b8f964a742a8f4d840cc0ac27cadcc7e5d63ee3bed1c3e01febd4cce340",
+      "map_sha256": "4bd96f7b2df1cfa75584314e169af07517671a6c8c98e2d568e82885ab6b326b",
+      "other_nobits_bytes": 167078
+    },
+    {
+      "profile": 10,
+      "file_backed_bytes": 151254,
+      "elf_sha256": "44a6119e9a9187d4be56ce4a30651cf6c3ac668499b3da975b49137f0335cc61",
+      "map_sha256": "392246025524fd6a97afc569dca772087e2783462178b4272cdcdd80a7573173",
+      "other_nobits_bytes": 167094
+    },
+    {
+      "profile": 11,
+      "file_backed_bytes": 153838,
+      "elf_sha256": "603ac68d03e43e9bc12a8436689d66fcf868ae4271cf520a4060731b3453c586",
+      "map_sha256": "ad74027b9bf921e9f6ead6306142a1a6610927d7267436815c78df433a5b6a31",
+      "other_nobits_bytes": 167094
+    }
+  ],
+  "mbedtls_inventory": [
+    [
+      "mbedtls_calloc",
+      "T",
+      6
+    ],
+    [
+      "mbedtls_calloc_func",
+      "d",
+      4
+    ],
+    [
+      "mbedtls_free",
+      "T",
+      6
+    ],
+    [
+      "mbedtls_free_func",
+      "d",
+      4
+    ],
+    [
+      "mbedtls_mutex_lock",
+      "T",
+      16
+    ],
+    [
+      "mbedtls_mutex_lock_ptr",
+      "D",
+      4
+    ],
+    [
+      "mbedtls_mutex_unlock",
+      "T",
+      16
+    ],
+    [
+      "mbedtls_mutex_unlock_ptr",
+      "D",
+      4
+    ],
+    [
+      "mbedtls_platform_zeroize",
+      "T",
+      34
+    ],
+    [
+      "mbedtls_psa_crypto_free",
+      "T",
+      148
+    ],
+    [
+      "mbedtls_psa_crypto_init_include_impl",
+      "T",
+      2
+    ],
+    [
+      "mbedtls_threading_psa_globaldata_mutex",
+      "D",
+      8
+    ],
+    [
+      "mbedtls_threading_psa_rngdata_mutex",
+      "D",
+      8
+    ],
+    [
+      "mbedtls_zeroize_and_free",
+      "T",
+      26
+    ]
+  ],
+  "tls": {
+    "increment": 1956,
+    "object": {
+      "bss": 0,
+      "data": 0,
+      "imports": [
+        "memcpy U         ",
+        "memset U         "
+      ],
+      "object_sha256": "43daf88bef67c6c1e257192b96cdceee2a76a922741c4a9d873adf465ea52410",
+      "text": 1426
+    },
+    "frame": 144,
+    "layout": {
+      "actual_flash_image_measured": false,
+      "baseline": {
+        "actual_flash_image_measured": false,
+        "flash_rodata_bytes": 26204,
+        "flash_text_bytes": 85128,
+        "flash_text_page_count": 2,
+        "flash_virtual_dummy_bytes": 131072,
+        "mapping_page_bytes": 65536,
+        "nobits_excluding_flash_dummy": 36006,
+        "peak_runtime_ram_measured": false,
+        "ram_named_nonalias_sections": {
+          ".dram0.bss": 4016,
+          ".dram0.data": 5952,
+          ".iram0.text": 31522,
+          ".iram0.text_end": 222,
+          ".rtc.force_slow": 36,
+          ".rtc_reserved": 24
+        },
+        "shared_dram_alias_bytes": 31744,
+        "text_growth_before_next_mapping_page": 45912
+      },
+      "combined": {
+        "actual_flash_image_measured": false,
+        "flash_rodata_bytes": 26292,
+        "flash_text_bytes": 86996,
+        "flash_text_page_count": 2,
+        "flash_virtual_dummy_bytes": 131072,
+        "mapping_page_bytes": 65536,
+        "nobits_excluding_flash_dummy": 36022,
+        "peak_runtime_ram_measured": false,
+        "ram_named_nonalias_sections": {
+          ".dram0.bss": 4024,
+          ".dram0.data": 5952,
+          ".dram0.heap_start": 8,
+          ".iram0.text": 31522,
+          ".iram0.text_end": 222,
+          ".rtc.force_slow": 36,
+          ".rtc_reserved": 24
+        },
+        "shared_dram_alias_bytes": 31744,
+        "text_growth_before_next_mapping_page": 44044
+      },
+      "flash_virtual_dummy_delta": 0,
+      "layout_source": {
+        "components/esp_system/ld/ld.common": "a4a19c54fe174790c75d0762ece80aab35aeccdd",
+        "components/esp_system/ld/ld.dram.sections": "1a14460deda076eb129237c6b43a26b09f32bb26",
+        "components/esp_system/ld/ld.flash.sections": "22cc9e2ae47a55f5ff3d9c13da6c72fc88ae752b",
+        "components/esp_system/ld/ld.iram.sections": "42f1b50d7525678e2a8d90aec3da9ee37d92bb02",
+        "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63"
+      },
+      "other_nobits_delta": 16,
+      "peak_runtime_ram_measured": false,
+      "ram_named_nonalias_unchanged": false,
+      "scope": "PINNED_STATIC_SECTION_ATTRIBUTION_NOT_BIN_OR_RUNTIME",
+      "section_deltas": [
+        {
+          "baseline": 4016,
+          "combined": 4024,
+          "delta": 8,
+          "name": ".dram0.bss",
+          "nobits": true
+        },
+        {
+          "baseline": 5952,
+          "combined": 5952,
+          "delta": 0,
+          "name": ".dram0.data",
+          "nobits": false
+        },
+        {
+          "baseline": 31744,
+          "combined": 31744,
+          "delta": 0,
+          "name": ".dram0.dummy",
+          "nobits": true
+        },
+        {
+          "baseline": 0,
+          "combined": 8,
+          "delta": 8,
+          "name": ".dram0.heap_start",
+          "nobits": true
+        },
+        {
+          "baseline": 256,
+          "combined": 256,
+          "delta": 0,
+          "name": ".flash.appdesc",
+          "nobits": false
+        },
+        {
+          "baseline": 184,
+          "combined": 184,
+          "delta": 0,
+          "name": ".flash.init_array",
+          "nobits": false
+        },
+        {
+          "baseline": 26204,
+          "combined": 26292,
+          "delta": 88,
+          "name": ".flash.rodata",
+          "nobits": false
+        },
+        {
+          "baseline": 16,
+          "combined": 16,
+          "delta": 0,
+          "name": ".flash.tdata",
+          "nobits": false
+        },
+        {
+          "baseline": 85128,
+          "combined": 86996,
+          "delta": 1868,
+          "name": ".flash.text",
+          "nobits": false
+        },
+        {
+          "baseline": 131072,
+          "combined": 131072,
+          "delta": 0,
+          "name": ".flash_rodata_dummy",
+          "nobits": true
+        },
+        {
+          "baseline": 31522,
+          "combined": 31522,
+          "delta": 0,
+          "name": ".iram0.text",
+          "nobits": false
+        },
+        {
+          "baseline": 222,
+          "combined": 222,
+          "delta": 0,
+          "name": ".iram0.text_end",
+          "nobits": true
+        },
+        {
+          "baseline": 0,
+          "combined": 0,
+          "delta": 0,
+          "name": ".noinit",
+          "nobits": true
+        },
+        {
+          "baseline": 36,
+          "combined": 36,
+          "delta": 0,
+          "name": ".rtc.force_slow",
+          "nobits": false
+        },
+        {
+          "baseline": 24,
+          "combined": 24,
+          "delta": 0,
+          "name": ".rtc_reserved",
+          "nobits": true
+        }
+      ]
+    }
+  },
+  "auth": {
+    "increment": 2584,
+    "object": {
+      "bss": 0,
+      "data": 0,
+      "imports": [
+        "memcpy U         ",
+        "memset U         "
+      ],
+      "object_sha256": "d7621e10cfdc1ecb6f392fc3c34d4f793b8e1a681e4ccfd05458ac0da8220c1d",
+      "text": 1802
+    },
+    "frame": 128,
+    "layout": {
+      "actual_flash_image_measured": false,
+      "baseline": {
+        "actual_flash_image_measured": false,
+        "flash_rodata_bytes": 26292,
+        "flash_text_bytes": 86996,
+        "flash_text_page_count": 2,
+        "flash_virtual_dummy_bytes": 131072,
+        "mapping_page_bytes": 65536,
+        "nobits_excluding_flash_dummy": 36022,
+        "peak_runtime_ram_measured": false,
+        "ram_named_nonalias_sections": {
+          ".dram0.bss": 4024,
+          ".dram0.data": 5952,
+          ".dram0.heap_start": 8,
+          ".iram0.text": 31522,
+          ".iram0.text_end": 222,
+          ".rtc.force_slow": 36,
+          ".rtc_reserved": 24
+        },
+        "shared_dram_alias_bytes": 31744,
+        "text_growth_before_next_mapping_page": 44044
+      },
+      "combined": {
+        "actual_flash_image_measured": false,
+        "flash_rodata_bytes": 26476,
+        "flash_text_bytes": 89396,
+        "flash_text_page_count": 2,
+        "flash_virtual_dummy_bytes": 131072,
+        "mapping_page_bytes": 65536,
+        "nobits_excluding_flash_dummy": 36022,
+        "peak_runtime_ram_measured": false,
+        "ram_named_nonalias_sections": {
+          ".dram0.bss": 4024,
+          ".dram0.data": 5952,
+          ".dram0.heap_start": 8,
+          ".iram0.text": 31522,
+          ".iram0.text_end": 222,
+          ".rtc.force_slow": 36,
+          ".rtc_reserved": 24
+        },
+        "shared_dram_alias_bytes": 31744,
+        "text_growth_before_next_mapping_page": 41644
+      },
+      "flash_virtual_dummy_delta": 0,
+      "layout_source": {
+        "components/esp_system/ld/ld.common": "a4a19c54fe174790c75d0762ece80aab35aeccdd",
+        "components/esp_system/ld/ld.dram.sections": "1a14460deda076eb129237c6b43a26b09f32bb26",
+        "components/esp_system/ld/ld.flash.sections": "22cc9e2ae47a55f5ff3d9c13da6c72fc88ae752b",
+        "components/esp_system/ld/ld.iram.sections": "42f1b50d7525678e2a8d90aec3da9ee37d92bb02",
+        "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63"
+      },
+      "other_nobits_delta": 0,
+      "peak_runtime_ram_measured": false,
+      "ram_named_nonalias_unchanged": true,
+      "scope": "PINNED_STATIC_SECTION_ATTRIBUTION_NOT_BIN_OR_RUNTIME",
+      "section_deltas": [
+        {
+          "baseline": 4024,
+          "combined": 4024,
+          "delta": 0,
+          "name": ".dram0.bss",
+          "nobits": true
+        },
+        {
+          "baseline": 5952,
+          "combined": 5952,
+          "delta": 0,
+          "name": ".dram0.data",
+          "nobits": false
+        },
+        {
+          "baseline": 31744,
+          "combined": 31744,
+          "delta": 0,
+          "name": ".dram0.dummy",
+          "nobits": true
+        },
+        {
+          "baseline": 8,
+          "combined": 8,
+          "delta": 0,
+          "name": ".dram0.heap_start",
+          "nobits": true
+        },
+        {
+          "baseline": 256,
+          "combined": 256,
+          "delta": 0,
+          "name": ".flash.appdesc",
+          "nobits": false
+        },
+        {
+          "baseline": 184,
+          "combined": 184,
+          "delta": 0,
+          "name": ".flash.init_array",
+          "nobits": false
+        },
+        {
+          "baseline": 26292,
+          "combined": 26476,
+          "delta": 184,
+          "name": ".flash.rodata",
+          "nobits": false
+        },
+        {
+          "baseline": 16,
+          "combined": 16,
+          "delta": 0,
+          "name": ".flash.tdata",
+          "nobits": false
+        },
+        {
+          "baseline": 86996,
+          "combined": 89396,
+          "delta": 2400,
+          "name": ".flash.text",
+          "nobits": false
+        },
+        {
+          "baseline": 131072,
+          "combined": 131072,
+          "delta": 0,
+          "name": ".flash_rodata_dummy",
+          "nobits": true
+        },
+        {
+          "baseline": 31522,
+          "combined": 31522,
+          "delta": 0,
+          "name": ".iram0.text",
+          "nobits": false
+        },
+        {
+          "baseline": 222,
+          "combined": 222,
+          "delta": 0,
+          "name": ".iram0.text_end",
+          "nobits": true
+        },
+        {
+          "baseline": 0,
+          "combined": 0,
+          "delta": 0,
+          "name": ".noinit",
+          "nobits": true
+        },
+        {
+          "baseline": 36,
+          "combined": 36,
+          "delta": 0,
+          "name": ".rtc.force_slow",
+          "nobits": false
+        },
+        {
+          "baseline": 24,
+          "combined": 24,
+          "delta": 0,
+          "name": ".rtc_reserved",
+          "nobits": true
+        }
+      ]
+    }
+  },
+  "prior_host_receipt": "WF04-WF10-WF12-MESSAGING-LINK-REV100-RECEIPT.json",
+  "host_reexecuted": false,
+  "evidence_format": "Verified summary; full marker in exact CI job log.",
+  "limits": [
+    "Link-only mock owners and witnesses; no actual TLS, credentials, network, runtime or product BIN.",
+    "No physical operation."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
