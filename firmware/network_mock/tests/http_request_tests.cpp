@@ -212,6 +212,61 @@ int main(){
     check(saved&&again&&saved->identity==first&&again->identity==first&&saved->bytes==pattern&&again->bytes==pattern,"repeat independent full copies");
     check(returned.decide(first,ApplicationVerdict::accepted,s,0)==ok&&!returned.copy_response(first,s,0),"decision blocks later copy");
     check(saved&&again&&saved->bytes==pattern&&again->bytes==pattern,"historical copies intact");
+    // A full nonzero response must not leak through reuse of the same
+    // owner, including after timeout, partial cancellation or session rotation.
+    std::span<std::uint8_t const> full_pattern(pattern);
+    for(std::size_t n=0;n<=pattern.size();++n){
+        for(unsigned mode=0;mode<5;++mode){
+            MockHttpRequest x({8,2,mock_response_capacity});
+            check(x.begin(s,0)==ok&&x.response(first,pattern.size(),s,0)==ok,"reuse setup");
+            check(x.append(first,0,full_pattern,s,0)==ok,"reuse full bytes");
+            std::optional<ResponseCopy> historical;
+            if(mode!=2){
+                check(x.complete(first,s,0)==ok,"reuse complete");
+                historical=x.copy_response(first,s,0);
+                check(historical&&historical->identity==first&&historical->bytes==pattern,
+                      "reuse historical full body");
+            }else{
+                check(!x.copy_response(first,s,0),"reuse uncompleted body hidden");
+            }
+            auto current=s;
+            Tick tick=0;
+            if(mode<2){
+                auto const verdict=mode==0?ApplicationVerdict::accepted:ApplicationVerdict::rejected;
+                check(x.decide(first,verdict,s,0)==ok,"reuse decision");
+                check(!x.copy_response(first,s,0)&&x.observe(s,0).application_verdict==verdict,
+                      "reuse decision closes exposure");
+                x.cancel();
+            }else if(mode==2){
+                x.cancel();
+                check(!x.copy_response(first,s,0),"reuse cancellation hides partial");
+            }else if(mode==3){
+                tick=8;
+                check(!x.copy_response(first,s,tick),"reuse inclusive timeout");
+            }else{
+                current=session(2,2,20);
+                check(!x.copy_response(first,current,0),"reuse rotated session");
+            }
+            empty_retired(x.observe(current,tick));
+            RequestIdentity const next{*current.identity,2};
+            check(x.begin(current,tick)==RequestResult::rejected,"reuse cannot bypass cleanup");
+            check(x.cleanup_complete(next,current,tick)==ignored,"reuse wrong cleanup identity");
+            check(x.cleanup_complete(first,current,tick)==ok,"reuse exact cleanup");
+            check(x.cleanup_complete(first,current,tick)==ignored,"reuse duplicate cleanup");
+            check(x.begin(current,tick)==ok&&x.observe(current,tick).identity==next,"reuse new request");
+            check(x.response(first,n,current,tick)==ignored,"reuse stale header");
+            check(x.response(next,n,current,tick)==ok,"reuse current header");
+            if(n)check(x.append(next,0,full_pattern.first(n),current,tick)==ok,"reuse current bytes");
+            check(!x.copy_response(next,current,tick),"reuse not exposed before completion");
+            check(x.complete(next,current,tick)==ok,"reuse explicit completion");
+            std::array<std::uint8_t,mock_response_capacity> expected{};
+            std::copy_n(pattern.begin(),n,expected.begin());
+            auto const fresh=x.copy_response(next,current,tick);
+            check(fresh&&fresh->identity==next&&fresh->size==n&&fresh->bytes==expected,"reuse full array");
+            check(!x.copy_response(first,current,tick),"reuse old identity unavailable");
+            if(mode!=2)check(historical&&historical->bytes==pattern,"reuse historical copy independent");
+        }
+    }
     std::printf("THERMION_HTTP_REQUEST_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
