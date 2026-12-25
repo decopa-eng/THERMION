@@ -594,7 +594,7 @@
       }
     },
     "combined_link": {
-      "status": "REV105_STACK_REGRESSION_REVERTED_REV106_FUNCTION_GATE_CI_PENDING",
+      "status": "REV114_RESTORE_VERIFIED_REV115_TEST_ONLY_LINK_PENDING",
       "paths": [
         "firmware/combined_mock/combined_link.py",
         "firmware/combined_mock/README.md",
@@ -612,12 +612,12 @@
         "firmware/combined_mock/function_budget.py",
         "firmware/combined_mock/function-baseline-rev104.json"
       ],
-      "next": "Verify restored implementation and both static regression gates; retain new functional tests.",
-      "tested_commit": "3ab7ab7f43d598f2048eda4c3e587b03cfa01694",
-      "receipt": "WF04-WF10-API-REV105-REGRESSION-RECEIPT.json",
+      "next": "Verify Rev115 test-only link; assess WF14 bounded offline maintenance/image compatibility foundations against staged scope before implementation. Do not repeat speculative WebSocket optimization.",
+      "tested_commit": "60a03c30da07009f2f9870d6d874a521567d4682",
+      "receipt": "WF10-WEBSOCKET-REV114-RESTORE-RECEIPT.json",
       "baseline_file_backed_bytes": 126706,
-      "combined_file_backed_bytes": 133342,
-      "delta_file_backed_bytes": 6636,
+      "combined_file_backed_bytes": 133320,
+      "delta_file_backed_bytes": 6614,
       "flash_virtual_dummy_delta": 65536,
       "other_nobits_delta": 0,
       "first_party_frame_units": 41,
@@ -633,26 +633,47 @@
       "fault_journal_frame_bytes": 160,
       "web_asset_prior_frame_bytes": 112,
       "web_asset_frame_bytes": 96,
-      "wifi_combined_file_backed_bytes": 136962,
-      "wifi_increment_bytes": 3620,
-      "last_verified_combined_receipt": "WF04-WF10-WF12-STATIC-BUDGET-REV104-RECEIPT.json",
-      "http_combined_file_backed_bytes": 141914,
+      "wifi_combined_file_backed_bytes": 136840,
+      "wifi_increment_bytes": 3520,
+      "last_verified_combined_receipt": "WF10-WEBSOCKET-REV114-RESTORE-RECEIPT.json",
+      "http_combined_file_backed_bytes": 141792,
       "http_increment_bytes": 4952,
-      "mqtt_combined_file_backed_bytes": 146442,
-      "websocket_combined_file_backed_bytes": 149304,
-      "mqtt_increment_bytes": 4528,
+      "mqtt_combined_file_backed_bytes": 146254,
+      "websocket_combined_file_backed_bytes": 149116,
+      "mqtt_increment_bytes": 4462,
       "websocket_increment_bytes": 2862,
-      "tls_combined_file_backed_bytes": 151260,
+      "tls_combined_file_backed_bytes": 151072,
       "tls_increment_bytes": 1956,
-      "auth_combined_file_backed_bytes": 153844,
+      "auth_combined_file_backed_bytes": 153656,
       "auth_increment_bytes": 2584,
-      "api_combined_file_backed_bytes": 155400,
+      "api_combined_file_backed_bytes": 155212,
       "api_increment_bytes": 1556,
-      "all_network_web_increment_bytes": 28694,
+      "all_network_web_increment_bytes": 28506,
       "resource_metrics": 837,
       "resource_regressions": 0,
       "api_frame_bytes": 240,
-      "function_reference_rows": 2103
+      "function_reference_rows": 2103,
+      "prior_manifest_checkpoint": {
+        "status": "REV105_STACK_REGRESSION_REVERTED_REV106_FUNCTION_GATE_CI_PENDING",
+        "tested_commit": "3ab7ab7f43d598f2048eda4c3e587b03cfa01694",
+        "receipt": "WF04-WF10-API-REV105-REGRESSION-RECEIPT.json",
+        "last_verified_combined_receipt": "WF04-WF10-WF12-STATIC-BUDGET-REV104-RECEIPT.json"
+      },
+      "function_regressions": 0,
+      "accepted_resource_limits": 35,
+      "accepted_function_limits": 45,
+      "negative_cases": 180,
+      "websocket_frame_bytes": 80,
+      "latest_host_test_only": {
+        "tested_commit": "921934173b7e733337a4c2248738dfd62cc900f3",
+        "run_id": 51840762476,
+        "checks_per_profile": 63260,
+        "http_request_checks_per_profile": 19463,
+        "ctest_per_profile": 113,
+        "warning_markers_per_profile": 0,
+        "combined_run_id": 51840762448,
+        "combined_status_at_observation": "IN_PROGRESS"
+      }
     }
   },
   "wf06": {
@@ -23288,18 +23309,23 @@
     },
     "upstream_loss_accounting_status": "BLOCKED_NO_COMPLETE_PUBLIC_PRODUCER_LEDGER",
     "resource_refinement": {
-      "status": "REV105_STACK_REGRESSION_REVERTED_REV106_CI_PENDING",
-      "tested_commit": "53faf764a5386fbb0bf86aa1c62949fc87ae9d1b",
-      "receipt": "WF10-WIFI-SCALAR-REV96-RECEIPT.json",
-      "wifi_text_bytes": 3172,
+      "status": "REV114_RESTORE_VERIFIED_REV115_HTTP_HOST_VERIFIED",
+      "tested_commit": "60a03c30da07009f2f9870d6d874a521567d4682",
+      "receipt": "WF10-WEBSOCKET-REV114-RESTORE-RECEIPT.json",
+      "wifi_text_bytes": 3062,
       "wifi_frame_bytes": 112,
       "abi_bytes": [
         96,
         200,
         264
       ],
-      "next": "Verify exact restored API cost and correlation matrix; no live provider admission.",
-      "wifi_combined_receipt": "WF04-WF10-WF12-WIFI-LINK-REV97-RECEIPT.json"
+      "next": "Preserve accepted resource limits; complete Rev115 link, prioritize material unblocked work. Real upstream producer and HTTP closure/drain remain blocked.",
+      "wifi_combined_receipt": "WF04-WF10-WF12-WIFI-LINK-REV97-RECEIPT.json",
+      "mqtt_text_bytes": 3200,
+      "websocket_text_bytes": 1998,
+      "websocket_frame_bytes": 80,
+      "wifi_ring_receipt": "WF10-WIFI-RING-REV110-RECEIPT.json",
+      "mqtt_reuse_receipt": "WF10-MQTT-REUSE-REV111-RECEIPT.json"
     }
   },
   "wf12": {
