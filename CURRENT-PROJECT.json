@@ -671,7 +671,21 @@
           180
         ]
       ],
-      "warning_markers": 0
+      "warning_markers": 0,
+      "resource_gate_candidate": {
+        "candidate_commit": "68a0ed0eb3da6acc8e2dbf560c891aa45534b524",
+        "run_id": 51861525910,
+        "status": "CI_PENDING_AT_OBSERVATION",
+        "reference_path": "firmware/full_mock/static-baseline-rev160.json",
+        "reference_commit": "dfd2108e670dcc945708021c3a4692fb6f252831",
+        "static_file_backed_limit": 169264,
+        "section_limits_declared": 12,
+        "extension_function_limits_declared": 109,
+        "packed_image_measured": false,
+        "product_budget": false,
+        "runtime_measured": false,
+        "physical_operation_authorized": false
+      }
     },
     "combined_link": {
       "status": "REV151_PACKED_CEILINGS_VERIFIED",
@@ -76038,7 +76052,7 @@
     },
     "checkpoint_decode_optimization": {
       "candidate_commit": "dfd2108e670dcc945708021c3a4692fb6f252831",
-      "status": "HOST_VERIFIED_TARGET_MEASUREMENT_PENDING",
+      "status": "STATIC_CODE_SIZE_SAVING_VERIFIED_NO_FRAME_CHANGE",
       "host_run_id": 51861074616,
       "host_jobs": [
         160335983045,
@@ -76049,7 +76063,18 @@
       "baseline_decode_frame_bytes": 240,
       "checks_per_profile_verified": 166686,
       "python_methods_verified": 80,
-      "physical_operation_authorized": false
+      "physical_operation_authorized": false,
+      "full_job_id": 160335982803,
+      "extension_job_id": 160335982952,
+      "decode_frame_bytes_verified": 240,
+      "frame_saving_bytes": 0,
+      "full_elf_before": 169292,
+      "full_elf_after": 169264,
+      "isolated_elf_before": 141018,
+      "isolated_elf_after": 140990,
+      "elf_saving_bytes": 28,
+      "cumulative_full_elf_saving_bytes": 82,
+      "warning_markers": 0
     },
     "slot_fit": {
       "revision": 1,
