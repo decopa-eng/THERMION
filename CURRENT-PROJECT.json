@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "status": "PLANNING_ONLY",
+  "as_of_input": "afa76e7bbe32b065935e6723168c1404338882b9",
+  "master_revision": "10",
+  "architecture_revision": "02.4",
+  "workflow_revision": "04",
+  "backlog_revision": "01",
+  "evidence_contract_revision": "02",
+  "task_application_revision": "03",
+  "content_index_revision": "01",
+  "counts": {
+    "tasks": 342,
+    "packages": 27,
+    "modules": 33,
+    "runtime_records": 62,
+    "stages": 24,
+    "dependency_edges": 43,
+    "acceptance_domains": 25,
+    "safety_requirements": 14,
+    "physical_gates_open": 5,
+    "open_issue_ids": 11,
+    "source_packages": 98,
+    "product_tasks_closed": 0,
+    "optimization_evidence_completed": 8,
+    "optimization_evidence_total": 16
+  },
+  "architecture_verification": {
+    "receipt": "spec/MODULAR-ARCHITECTURE-RECEIPT.json",
+    "tested_commit": "f4ba2bead2c90a5ed9bdce53a4038a13c55fb088",
+    "run_id": 51701800722,
+    "suites": 5,
+    "negative_cases": 130,
+    "valid_projections": 7
+  },
+  "workflow_verification": {
+    "receipt": "DEVELOPMENT-WORKFLOW-RESEARCH-RECEIPT.json",
+    "tested_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+    "run_id": 51705847176,
+    "suites": 4,
+    "negative_cases": 77,
+    "route_assertions": 4
+  },
+  "research_snapshot": {
+    "tested_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+    "reports": 360,
+    "supporting_files": 552,
+    "navigation_files": 1,
+    "tracked_files": 913,
+    "unconfirmed_topic_routes": 36,
+    "weak_supporting_links": 15,
+    "scope": "Pinned historical audit, not live file hashes. Subsequent editorial navigation changes do not rewrite receipts."
+  },
+  "next": {
+    "stage": "WF-01",
+    "parallel": [
+      "WF-03",
+      "WF-05 desk only",
+      "WF-23 conditional"
+    ],
+    "blocked": "WF-02 independent admission before product implementation"
+  },
+  "authority": {
+    "independent_review": false,
+    "product_implementation_admitted": false,
+    "physical_operation_authorized": false,
+    "exclusive_agent": false
+  },
+  "checkers": {
+    "architecture": [
+      "tools/check_modular_architecture.cjs",
+      "tools/check_modular_ports.cjs",
+      "tools/check_modular_policy.cjs",
+      "tools/check_modular_research.cjs",
+      "tools/check_modular_selection.cjs"
+    ],
+    "workflow": [
+      "tools/check_development_workflow.cjs",
+      "tools/check_workflow_evidence_policy.cjs",
+      "tools/check_research_workflow.cjs",
+      "tools/audit_research_content.cjs"
+    ],
+    "documentation": "tools/check_documentation_consistency.cjs"
+  },
+  "canonical": {
+    "state": "PROJECT-STATE.md",
+    "governance": "AGENTS.md",
+    "handover": "AGENT-HANDOVER.md",
+    "backlog": "DEVELOPMENT-BACKLOG.md",
+    "workflow": "DEVELOPMENT-WORKFLOW.md",
+    "workflow_graph": "DEVELOPMENT-WORKFLOW.json",
+    "evidence": "WORKFLOW-EVIDENCE.md",
+    "requirements": "spec/requirements.md",
+    "architecture": "spec/MODULAR-ARCHITECTURE.md",
+    "research_master": "research/CONSOLIDATED-RESEARCH.md",
+    "research_application": "spec/RESEARCH-APPLICATION.md",
+    "research_index": "spec/RESEARCH-CONTENT-INDEX.md",
+    "exceptions": "spec/research-index/EXCEPTIONS.json"
+  },
+  "historical_receipts": [
+    "DEVELOPMENT-WORKFLOW-RECEIPT.json"
+  ],
+  "note": "Live HEAD and actual receipts take precedence; this is an index, not an authorization or new product evidence."
+}

@@ -17,6 +17,8 @@ Independent Clean-Room Firmware research and development for the BIGTREETECH / B
 
 ## Status (2026-12-25)
 
+Current baseline: research master Rev10, architecture Rev02.4, workflow Rev04. 342 original tasks, 33 logical modules, 62 runtime binding records, 24 stages and 43 dependency edges. See [current project manifest](CURRENT-PROJECT.json) and [latest workflow receipt](DEVELOPMENT-WORKFLOW-RESEARCH-RECEIPT.json). Independent development admission and all five P0 gates remain open.
+
 Bounded desk research complete; independent firmware development admission pending. No target firmware built, flashed, run or accepted. Hardware mappings, thermal protection, boot/reset behavior and independent thermal cutoff remain open. Do not use research observations as deployable GPIO or safety settings.
 
 See `research/` for evidence and `spec/` for independent requirements as these are added.
@@ -37,10 +39,10 @@ The owner may assign or replace agents without notice; no permanent single-agent
 
 - [AGENT-HANDOVER.md](AGENT-HANDOVER.md) — standalone handover directive for any agent.
 - [Modular architecture contract](spec/MODULAR-ARCHITECTURE.md) — owner-mandated component isolation, explicit contracts and regression rules; not yet implemented.
-- [Unified research master Rev 08](research/CONSOLIDATED-RESEARCH.md) — authorized analyst/reviewer catalogue, including complete pinned research inventory and added thematic coverage. Not an approved implementation input.
+- [Unified research master Rev10](research/CONSOLIDATED-RESEARCH.md) — authorized analyst/reviewer catalogue, including complete pinned research inventory and added thematic coverage. Not an approved implementation input.
 
 
-Modularity update: [Rev 02 design](spec/MODULAR-ARCHITECTURE.md) proposes 33 logical components; [graph](spec/MODULE-GRAPH.json) and [review](spec/MODULAR-ARCHITECTURE-REVIEW.md) are machine-checkable design evidence, not implemented product firmware.
+Historical modularity update: [Rev 02 design](spec/MODULAR-ARCHITECTURE.md) proposes 33 logical components; [graph](spec/MODULE-GRAPH.json) and [review](spec/MODULAR-ARCHITECTURE-REVIEW.md) are machine-checkable design evidence, not implemented product firmware.
 
 Rev 02.1 adds [explicit runtime port and capability bindings](spec/MODULE-PORTS.md) and a second design checker; no product implementation yet.
 
@@ -52,7 +54,7 @@ Rev 02.4: [selective composition](spec/MODULAR-SELECTION.md) checks optional mod
 
 ## Execution workflow
 
-[DEVELOPMENT-WORKFLOW.md](DEVELOPMENT-WORKFLOW.md) — 24 stages covering the existing 342 backlog entries, dependency/parallel lanes, review gates and continuous handover. [Plan receipt](DEVELOPMENT-WORKFLOW-RECEIPT.json). This is a plan, not product acceptance.
+[DEVELOPMENT-WORKFLOW.md](DEVELOPMENT-WORKFLOW.md) — 24 stages covering the existing 342 backlog entries, dependency/parallel lanes, review gates and continuous handover. [Historical Rev02 plan receipt](DEVELOPMENT-WORKFLOW-RECEIPT.json). This is a plan, not product acceptance.
 
 Workflow Rev 02 adds [evidence and handover contract](WORKFLOW-EVIDENCE.md), explicit issue dispositions, early optimization and exact candidate identity rules.
 

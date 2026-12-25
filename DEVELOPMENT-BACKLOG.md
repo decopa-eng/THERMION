@@ -6,7 +6,7 @@ This is the complete English transcription of the previously presented 27-packag
 
 ## Execution order and completion rules
 
-1. CR and permitted non-actuating SDK/host feasibility work; implement only through admitted lane. 2. Core HAL/sensors/safety/regulation/heater/fan/authority using mock outputs until physical authorization. 3. Establish measured baseline and optimize incrementally (Flash, RAM, CPU, Wi-Fi are owner priorities). 4. Integrate admitted network, printer, UI and persistence features. 5. OTA/USB/security/integrated testing. 6. Physical gates, product acceptance and release. Testing, security and evidence capture run throughout, not only at the end. Existing research is not to be repeated without a concrete gap.
+The authoritative execution order is [workflow Rev04](DEVELOPMENT-WORKFLOW.md), not package numbering or a linear rough sequence. Use the primary stage in [workflow graph](DEVELOPMENT-WORKFLOW.json), bounded milestone prerequisites and [per-task research application](spec/RESEARCH-APPLICATION.md) (analyst/reviewer only). Independent admission, ongoing testing, early measured optimization, separate physical qualification and frozen release identity remain mandatory.
 
 Check an entry only with linked commit/test/review evidence in [PROJECT-STATE.md](PROJECT-STATE.md) or linked durable receipts. Review prerequisites and scope before implementing. Record NOT_APPLICABLE/DEFERRED with explicit rationale and authority; do not count as PASS. For a blocked entry keep unchecked and record exact unblock condition. Agents may be replaced at any time; see [AGENTS.md](AGENTS.md). All physical P0 gates remain open; no hazardous operations based on unverified mappings or thresholds.
 
@@ -547,3 +547,5 @@ Rev 02.4: apply [selective composition](spec/MODULAR-SELECTION.md) to existing S
 [Master execution workflow](DEVELOPMENT-WORKFLOW.md) maps every existing THM-WP ID to one primary stage, with bounded milestone prerequisites, parallel work and conditional evidence. No additional checklist IDs or status changes; the workflow supersedes earlier rough sequencing only, not requirements or safety policy.
 
 Rev03: [research-to-workflow register](research/RESEARCH-TO-WORKFLOW.md) maps research and direct Dragon findings to existing task owners; no new task IDs or completed product items.
+
+Rev04: Authorized analysts/reviewers use the [task application](spec/RESEARCH-APPLICATION.md) and [content index](spec/RESEARCH-CONTENT-INDEX.md). [Exceptions](spec/research-index/EXCEPTIONS.json) identify 36 uncertain topic routes and 15 weak artifact links; verify relevant ones, not global prerequisites. Independent implementers receive reviewed neutral obligations only. The [current project manifest](CURRENT-PROJECT.json) records current counts; no checklist changes.

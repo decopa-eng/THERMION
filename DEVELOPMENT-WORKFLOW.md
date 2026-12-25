@@ -6,6 +6,10 @@ This is the authoritative execution sequence for [DEVELOPMENT-BACKLOG.md](DEVELO
 
 ## 1. Start and decision rules
 
+Current baseline: research master Rev10, architecture Rev02.4, workflow Rev04. 342 original tasks, 33 logical modules, 62 runtime binding records, 24 stages and 43 dependency edges. See [current project manifest](CURRENT-PROJECT.json) and [latest workflow receipt](DEVELOPMENT-WORKFLOW-RESEARCH-RECEIPT.json). Independent development admission and all five P0 gates remain open.
+
+Authorized analysts/reviewers use the [task application](spec/RESEARCH-APPLICATION.md) and [content index](spec/RESEARCH-CONTENT-INDEX.md). [Exceptions](spec/research-index/EXCEPTIONS.json) identify 36 uncertain topic routes and 15 weak artifact links; verify relevant ones, not global prerequisites. Independent implementers receive reviewed neutral obligations only.
+
 Every session reads live HEAD, [AGENTS.md](AGENTS.md), [PROJECT-STATE.md](PROJECT-STATE.md), backlog, this plan, and admitted role-specific inputs. Authorized analysts/reviewers may consult [unified research](research/CONSOLIDATED-RESEARCH.md), [Agent 02 DragonBreath/DragonCore synthesis](research/agent02/CONSOLIDATED-RESEARCH.md) and [architecture research crosswalk](spec/MODULAR-RESEARCH-CROSSWALK.md). Independent implementers receive separately reviewed neutral specifications and public permitted contracts only. Research documents are not direct implementation inputs.
 
 Dependency arrows denote required **bounded milestone outputs**, not blanket closure of every product task in a stage. A host mock deliverable can be accepted while associated real-world task receipts remain partial. A feature not selected requires documented reviewed scope disposition, not fake PASS. Optional lanes must provide either admitted tested deliverable or documented omission with scope approval before the integration milestone. If an actual provider or hardware value is unknown, continue safe offline work with mock ports, record exact unresolved constraint, and block only the affected physical/product operation. Never silently promote an open task.
@@ -684,7 +688,7 @@ Read [WORKFLOW-EVIDENCE.md](WORKFLOW-EVIDENCE.md) before accepting any milestone
 
 Rev04 refinement: four provider-specific task/module/source routes are explicit. The content audit reads each tracked research Markdown report, records real content anchors, source IDs, hash and candidate task/stage use, and links supporting artifacts to report candidates. These automated routes require source review and do not independently establish semantics or product acceptance. See [content policy](spec/RESEARCH-CONTENT-POLICY.json).
 
-Rev04 route refinement: direct use is the previously classified subject with corroborating content anchors, or an explicit source package link. Incidental body signals are context only; absent corroboration remains a candidate requiring review. The content receipt will retain exact file hashes, line anchors, finding IDs, candidate task/stage use, and artifact-to-report links. No automatic semantic admission.
+Rev04 route refinement: direct use is the previously classified subject with corroborating content anchors, or an explicit source package link. Incidental body signals are context only; absent corroboration remains a candidate requiring review. The verified content receipt retains exact file hashes, line anchors, finding IDs, candidate task/stage use, and artifact-to-report links. No automatic semantic admission.
 
 ### Verified research-use index
 

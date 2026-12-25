@@ -2,6 +2,12 @@
 
 Owner assigned identity Ajan 00 on 24/12/2026. This project identity is retained across new chat windows. Read current main HEAD, this file, research/README.md, research/open-issues.md and spec/requirements.md before continuing. Do not assume the previous chat's HEAD is current; other legitimate research commits may have arrived.
 
+## Current continuation (supersedes earlier status descriptions)
+
+Current baseline: research master Rev10, architecture Rev02.4, workflow Rev04. 342 original tasks, 33 logical modules, 62 runtime binding records, 24 stages and 43 dependency edges. See [current project manifest](CURRENT-PROJECT.json) and [latest workflow receipt](DEVELOPMENT-WORKFLOW-RESEARCH-RECEIPT.json). Independent development admission and all five P0 gates remain open.
+
+Historical Agent 00 analyst ledger, not an exclusive assignment or implementation handoff. Current agent-neutral governance is [AGENTS.md](AGENTS.md); the narrower historical primary lane does not restrict other authorized analysts. Authorized analysts/reviewers use the [task application](spec/RESEARCH-APPLICATION.md) and [content index](spec/RESEARCH-CONTENT-INDEX.md). [Exceptions](spec/research-index/EXCEPTIONS.json) identify 36 uncertain topic routes and 15 weak artifact links; verify relevant ones, not global prerequisites. Independent implementers receive reviewed neutral obligations only.
+
 ## Scope and canonical references
 - Repository: https://github.com/decopa-eng/THERMION
 - Official primary source: https://github.com/bigtreetech/Panda_Breath/tree/2b9596864c24d57048f6ae2f8554dceb617c3241

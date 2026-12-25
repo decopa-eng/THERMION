@@ -4,6 +4,12 @@ Repository: https://github.com/decopa-eng/THERMION
 
 Take over THERMION from the actual current GitHub state. The owner may replace agents or transfer the project without notice. No agent, conversation, model or platform has exclusive ownership.
 
+## Current entry point
+
+Current baseline: research master Rev10, architecture Rev02.4, workflow Rev04. 342 original tasks, 33 logical modules, 62 runtime binding records, 24 stages and 43 dependency edges. See [current project manifest](CURRENT-PROJECT.json) and [latest workflow receipt](DEVELOPMENT-WORKFLOW-RESEARCH-RECEIPT.json). Independent development admission and all five P0 gates remain open.
+
+Authorized analysts/reviewers use the [task application](spec/RESEARCH-APPLICATION.md) and [content index](spec/RESEARCH-CONTENT-INDEX.md). [Exceptions](spec/research-index/EXCEPTIONS.json) identify 36 uncertain topic routes and 15 weak artifact links; verify relevant ones, not global prerequisites. Independent implementers receive reviewed neutral obligations only.
+
 ## 1. Read before working
 
 1. [AGENTS.md](https://github.com/decopa-eng/THERMION/blob/main/AGENTS.md) — mandatory agent workflow and governance.
@@ -36,10 +42,10 @@ If interrupted, leave a reproducible next step. A replacement agent may resume o
 Architecture Rev 02: inspect the declared graph, review receipt and proposed 33-component structure before design changes. Run the design validator; actual build/link and safety evidence remain mandatory. Do not confuse design-only profiles with authorization to execute hardware.
 
 
-## Current modular architecture (Rev 02.2)
+## Historical modular architecture checkpoint (Rev 02.2)
 
 - [Architecture](spec/MODULAR-ARCHITECTURE.md), [compile graph](spec/MODULE-GRAPH.json), [runtime port contract](spec/MODULE-PORTS.md), [binding registry](spec/MODULE-PORTS.json), [review record](spec/MODULAR-ARCHITECTURE-REVIEW.md), [verified receipt](spec/MODULAR-ARCHITECTURE-RECEIPT.json).
-- Run all three design checkers: `node tools/check_modular_architecture.cjs`, `node tools/check_modular_ports.cjs`, `node tools/check_modular_policy.cjs`. Latest verified [CI](https://github.com/decopa-eng/THERMION/actions/runs/51700953136): 77/77 negative scenarios rejected, 3/3 suites passed, no warning markers. Do not treat these design checks as actual firmware or hardware evidence. 33 logical components are proposed, not implemented. Independent admission and actual generated graph, runtime and physical checks remain open.
+- Run all three design checkers: `node tools/check_modular_architecture.cjs`, `node tools/check_modular_ports.cjs`, `node tools/check_modular_policy.cjs`. Historical verified [CI](https://github.com/decopa-eng/THERMION/actions/runs/51700953136): 77/77 negative scenarios rejected, 3/3 suites passed, no warning markers. Do not treat these design checks as actual firmware or hardware evidence. 33 logical components are proposed, not implemented. Independent admission and actual generated graph, runtime and physical checks remain open.
 
 Rev 02.3 supersedes the earlier design review: [research crosswalk](spec/MODULAR-RESEARCH-CROSSWALK.md), updated [runtime ports](spec/MODULE-PORTS.md), fourth checker `node tools/check_modular_research.cjs`. Review only in appropriate role. Check latest receipt/CI before claiming completion.
 
@@ -51,7 +57,7 @@ Rev 02.4: use the [selective composition design contract](spec/MODULAR-SELECTION
 Latest [architecture](spec/MODULAR-ARCHITECTURE.md), [research crosswalk](spec/MODULAR-RESEARCH-CROSSWALK.md), [selective composition](spec/MODULAR-SELECTION.md), [verified receipt](spec/MODULAR-ARCHITECTURE-RECEIPT.json). Run all five design checkers, including research and selection checks. [CI 51701800722](https://github.com/decopa-eng/THERMION/actions/runs/51701800722): five passing suites, 130 rejected negative fixtures, seven accepted design projections, zero warning markers. Actual implementation, role admission, target evidence and physical gates remain open. No product configuration selected; 33 components is the full logical catalogue, not a mandatory link set.
 
 
-## Master execution workflow (Rev 01)
+## Historical master execution workflow checkpoint (Rev 01)
 
 Read [DEVELOPMENT-WORKFLOW.md](DEVELOPMENT-WORKFLOW.md), [DEVELOPMENT-WORKFLOW.json](DEVELOPMENT-WORKFLOW.json) and [workflow receipt](DEVELOPMENT-WORKFLOW-RECEIPT.json). Use the 24-stage sequence, select highest-value ready task within role and scope, update state and exact next action; do not confuse bounded milestone with all task receipts. Run the plan consistency checker when changing workflow. Independent admission and physical gates remain mandatory.
 
@@ -71,3 +77,5 @@ Workflow Rev 02 verified: [CI 51702894312](https://github.com/decopa-eng/THERMIO
 ## 2026-12-25 — Rev04 research application and content audit verified
 
 [Task matrix](spec/RESEARCH-APPLICATION.md), [content index](spec/RESEARCH-CONTENT-INDEX.md), [receipt](DEVELOPMENT-WORKFLOW-RESEARCH-RECEIPT.json), [CI run 51705847176](https://github.com/decopa-eng/THERMION/actions/runs/51705847176), exact tested commit `aa8d55cb3445d5f042f51fdfcafd22d237ea325e`. Master Rev10 / workflow Rev04. 342/342 tasks, 98/98 source-package line anchors, all 25 AC and 33 modules, 24 stages and 43 dependencies unchanged. All 360 report texts scanned (29,423 lines; 3,841,595 bytes); 552 supporting-file hashes; 913 tracked research files including one navigation document. 2,984 content anchors, 1,361 per-report finding ID occurrences, 576 corroborated topic routes, 36 explicitly unconfirmed topic routes, 2,408 incidental context signals separated. 537 exact report links, 15 weaker supporting-file candidates retained for review. 4/4 passing suites, 77/77 negative cases rejected, 4/4 route fixture assertions true, zero warning markers. Verified data shards pinned to actual checked commit; do not conflate automated content navigation with full human semantic review. Independent neutral handoff and product/physical gates remain open; no task closure, new product scope, code or physical tests. Next: WF-01 review applicable actual findings/corrections and produce neutral obligations; WF-02 independent admission before implementation. Revisit only concrete relevant gaps.
+
+For the current checker inventory and receipts use [CURRENT-PROJECT.json](CURRENT-PROJECT.json). Historical counts are dated; run the documentation checker on relevant changes.

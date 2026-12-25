@@ -1,10 +1,10 @@
 # THERMION — Current project state and continuity ledger
 
-Last updated: 2026-12-25 | Input baseline: `e5db21afdf1b8609860cc29fc4d8804ea0d645e6` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
+Last updated: 2026-12-25 | Input baseline: `afa76e7bbe32b065935e6723168c1404338882b9` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
 
 ## Current phase
 
-Targeted desk research and Rev 08 consolidation complete in their bounded scopes. Transition to independent implementation admission. No independent product application tree, full target link, measured product optimization or deployment established at input baseline. Prior owner-reported separate bootloader recovery incident closed; last reported installed firmware before closure was DragonBreath, post-recovery identity/readback not supplied. No implication of THERMION recovery gate closure or hardware authorization.
+Targeted desk research complete in bounded scopes; research master Rev10 and workflow Rev04 are current. See [current project manifest](CURRENT-PROJECT.json). Transition to independent implementation admission. No independent product application tree, full target link, measured product optimization or deployment established at input baseline. Prior owner-reported separate bootloader recovery incident closed; last reported installed firmware before closure was DragonBreath, post-recovery identity/readback not supplied. No implication of THERMION recovery gate closure or hardware authorization.
 
 ## Progress
 
@@ -12,9 +12,11 @@ Targeted desk research and Rev 08 consolidation complete in their bounded scopes
 |---|---|---|
 | Agent 00 | 143 stages recorded | [Unified catalogue](research/CONSOLIDATED-RESEARCH.md) |
 | Agent 01 | Targeted discovery complete; actual compatibility open | [Master](research/agent01/CONSOLIDATED-RESEARCH.md) |
-| Agent 02 | R026 bounded complete; AC 0/25 accepted | [Master](research/agent02/CONSOLIDATED-RESEARCH.md) |
+| Agent 02 | R027 structural audit recorded; AC 0/25 accepted | [Master](research/agent02/CONSOLIDATED-RESEARCH.md) |
 | Agent 98 | 8/8 desk, 8/16 optimization evidence | [R062](research/agent98/R062-final-receipt-verification.md) |
 | Agent 99 | 12/12 bounded desk packages | [R015](research/agent99/R015-closure-delta.md) |
+| Architecture design | Rev02.4; 33 modules / 62 runtime records; 5 suites / 130 negative cases | [Design receipt](spec/MODULAR-ARCHITECTURE-RECEIPT.json) |
+| Workflow and research application | Rev04; 24 stages / 43 edges; 98 source packages; 4 suites / 77 negative cases | [Research receipt](DEVELOPMENT-WORKFLOW-RESEARCH-RECEIPT.json) |
 | Development backlog | 342 enumerated outstanding entries (includes overlapping acceptance and conditional work) | [Backlog](DEVELOPMENT-BACKLOG.md) |
 | Safety | 14 draft SAF; 0/5 P0 closed | [SAF](spec/requirements.md), [gates](research/open-issues.md) |
 
@@ -33,7 +35,12 @@ Targeted desk research and Rev 08 consolidation complete in their bounded scopes
 
 2026-12-25: owner clarifies that other agents may be used and work may be handed over without advance notice. Ajan 00 is not exclusive. All agents must be able to continue from GitHub alone, subject to scope and clean-room roles. This supersedes any single-agent-only interpretation of the earlier assignment, not clean-room or safety requirements. No current exclusive reservation; no new firmware work in this documentation commit.
 
-## Latest execution receipt
+## Current execution receipt
+
+- Documentation synchronization: input `afa76e7bbe32b065935e6723168c1404338882b9`. No product tasks closed. Existing architecture and research snapshots retained. See [document review](DOCUMENTATION-REVIEW.md) and [current project manifest](CURRENT-PROJECT.json).
+- Next: WF-01 neutral requirements, role/provenance and relevant correction review; WF-03 on concrete public SDK gaps, WF-05 desk preparation and WF-23 conditional. WF-02 independent admission remains open before product code.
+
+## Historical execution receipt — original backlog transcription
 
 - Task: establish agent-neutral continuity and transcribe previously supplied full backlog.
 - Input: `9d5e5a336c7b81ae13fee81f74fd60864b741969`, branch main.

@@ -1,6 +1,6 @@
 # THERMION — Workflow evidence and handover contract
 
-Revision 01 | 2026-12-25 | Plan-only governance; no independent admission or physical authorization.
+Revision 02 | 2026-12-25 | Plan-only governance; no independent admission or physical authorization.
 
 ## 1. Stage readiness is not task completion or action authorization
 
@@ -15,6 +15,7 @@ Use a short evidence record in PROJECT-STATE.md or a linked receipt for each mat
 | Stage and task IDs | WF identifier and original THM-WP IDs; no new denominator |
 | Status / milestone result | Distinguish NOT_STARTED, IN_PROGRESS, PARTIAL, BLOCKED, DONE, DEFERRED, NOT_APPLICABLE; milestone and task states separate |
 | Selected feature/profile and board | Actual declared selection, scope decisions and board identity; unknown explicitly marked |
+| Research use and review | Relevant task/source IDs, pinned report/line and applicable correction, uncertainty and scope disposition; reviewed neutral requirement/test ID and independent reviewer. Analyst-only details stay outside implementation handoff. |
 | Evidence tier and receipt | Actual host/model/cross/link/runtime/physical/review, test command, exact output/CI ID, failures, limitations and hashes |
 | Artifact and toolchain identity | Source commit, artifact SHA-256 (if produced), toolchain/dependency lock, feature manifest and applicable contract revision |
 | Measurement context | Configuration generation, board revision, workload, instrumentation and relevant environment; no fabricated data |
@@ -48,3 +49,9 @@ Perform static resource measurement and original host investigations early; do n
 - Release artifact change requires review and requalification before publication. No automatic gate closure by a checklist, graph validator, mock or prior owner-reported unrelated recovery.
 
 This contract is a process specification. The static consistency checks verify declarations, not actual receipt authenticity, operational permission, hardware safety or final approval.
+
+## 4. Research traceability and receipt validity (workflow Rev04)
+
+Authorized analysts/reviewers use the [task application](spec/RESEARCH-APPLICATION.md) and [content index](spec/RESEARCH-CONTENT-INDEX.md). [Exceptions](spec/research-index/EXCEPTIONS.json) identify 36 uncertain topic routes and 15 weak artifact links; verify relevant ones, not global prerequisites. Independent implementers receive reviewed neutral obligations only.
+
+Pin source content and actual identity, not keyword matches or mutable main links. Context-only signals and weak routes require review before use. Record non-applicability with rationale; candidate source lists are not mandatory exhaustive reading or approval. New source/correction triggers targeted impact review of tasks, requirements, contracts, tests and receipts. Preserve earlier pinned audit hashes when navigation text changes. See [CURRENT-PROJECT.json](CURRENT-PROJECT.json).
