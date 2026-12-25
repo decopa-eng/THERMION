@@ -1,0 +1,56 @@
+# ESP-IDF HTTP server provider contract — Rev76
+
+Scope: public SDK interface/source analysis and original host wire framing only.
+No server registration, socket calls, configuration changes, live admission,
+physical operation or vendor firmware implementation reuse.
+
+Pinned SDK: [051e4c4eb20346e043cdd47bc388fde75ff8af63](https://github.com/espressif/esp-idf/tree/051e4c4eb20346e043cdd47bc388fde75ff8af63).
+Public API guide: https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/api-reference/protocols/esp_http_server.html
+(the rolling guide is supplementary; source observations below are pinned).
+Source blobs:
+- [httpd_txrx.c](https://github.com/espressif/esp-idf/blob/051e4c4eb20346e043cdd47bc388fde75ff8af63/components/esp_http_server/src/httpd_txrx.c), ae2b42e8be4484188386c0b7e776cfe00573993f, lines 49–85, 254 onward, 342 onward, 798 onward.
+- [httpd_main.c](https://github.com/espressif/esp-idf/blob/051e4c4eb20346e043cdd47bc388fde75ff8af63/components/esp_http_server/src/httpd_main.c), a273b3bab0fcb4ee2aa0a8cf44bfbd3810effbb0, lines 95–103, 268–275.
+- [httpd_uri.c](https://github.com/espressif/esp-idf/blob/051e4c4eb20346e043cdd47bc388fde75ff8af63/components/esp_http_server/src/httpd_uri.c), 75b45561436e3edee2e126ff0fd30abfed394f61, lines 369–374.
+- [httpd_sess.c](https://github.com/espressif/esp-idf/blob/051e4c4eb20346e043cdd47bc388fde75ff8af63/components/esp_http_server/src/httpd_sess.c), 351c5ed3c5ee053e476cfa6abbfb7b59f347a488, lines 356 onward, 486 onward.
+
+## Compatibility findings
+
+1. Metadata setters are not transmission commitment. Complete-response send
+   combines headers and body; incremental send uses chunked framing and
+   requires finalization. Neither directly implements the existing separate
+   header-commit/positive-body-byte callback contract. Complete send uses
+   supplied body length for Content-Length; a zero-length HEAD send must not
+   be assumed to preserve representation length. Do not map setter success
+   to WebIo::committed or send a dummy GET body for HEAD.
+2. Raw httpd_send delegates to the session send function once and returns
+   its result. This is a candidate for exact fixed-length framing, not a
+   qualified nonblocking provider. Default send uses socket send with supplied
+   flags; accepted sockets receive a configured SO_SNDTIMEO. A timeout is not
+   proof of zero bytes committed across an arbitrary provider. A per-call
+   timeout is not an absolute lifetime bound. Do not treat negative or zero
+   returns as safe retry without source/runtime proof.
+3. The internal complete-send loop advances by returned count and rejects
+   negative returns; a custom callback returning zero for nonempty data
+   cannot be assumed to make progress. No vendor code copied or patched.
+4. Handler error propagates into session teardown. Trigger-close queues work;
+   success is not observed physical closure. Never double-close a server-owned
+   fd or use the fd alone as a generation. Keep application scope release
+   distinct from actual SDK connection closure. Callback close success must
+   have explicit semantics; deferred cleanup needs a witness.
+5. Request pointer lifetime, header extraction before send, serialized handler
+   ownership, unique generation allocation, fresh admission, bounded provider
+   I/O and clock observations before/after operations remain hard gates.
+   Server configuration, task stack, concurrency, interface binding, actual
+   socket/resource release and deadline behavior are not qualified.
+
+## Chosen bounded next step
+
+Original pure wire encoder for the static diagnostic preview, fixed-length
+HTTP/1.1, explicit Connection: close, no-store, representation Content-Length
+for HEAD without body, no chunked framing, no user-controlled header text,
+caller-owned capacity, zero bytes written on insufficient capacity. This
+does not change the transport callback contract and does not authorize raw
+network sends. Future provider must prove header all-or-nothing disposition:
+partial/uncertain header => abort, never retry. Verify the exact wire bytes
+and actual SDK behavior before selecting any live backend. No product timeout
+or access policy selected here.
