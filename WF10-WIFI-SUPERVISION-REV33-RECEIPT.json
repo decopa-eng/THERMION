@@ -1,0 +1,36 @@
+{
+  "status": "VERIFIED_HOST_SUPERVISION_REV33",
+  "tested_commit": "7ddf6a4a13174d145e36eff794ded9d2f37c3f89",
+  "host_run_id": 51776233286,
+  "host_jobs": {
+    "normal": 160064918110,
+    "sanitizer": 160064918451
+  },
+  "other_successful_runs": [
+    51776233293,
+    51776233265,
+    51776233261
+  ],
+  "host_checks_per_profile": 21984,
+  "wifi_checks_per_profile": 1162,
+  "ctest_per_profile": 23,
+  "warning_markers_per_profile": 0,
+  "matched_optimized_host_experiment": "passed",
+  "added_host_assertions": 26,
+  "baseline_receipt": "WF10-WIFI-SUPERVISION-REV32-RECEIPT.json",
+  "target_experiment": {
+    "run_id": 51776233257,
+    "status": "in_progress",
+    "conclusion": null,
+    "receipt_verified": false,
+    "access_error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/actions/workflow-jobs#list-jobs-for-a-workflow-run\",\"status\":\"404\"}"
+  },
+  "scope": "SERIALIZED_HOST_COMPOSITION_AND_SEPARATE_TARGET_OBJECTS",
+  "limits": [
+    "Actual provider event attribution and producer cessation are not established.",
+    "Health query is non-atomic and cannot prove continuous liveness or all upstream event losses.",
+    "No selected target supervision cadence, actual runtime, product image or physical operations."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
