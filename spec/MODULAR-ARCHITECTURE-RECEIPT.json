@@ -1,7 +1,7 @@
 {
   "input_commit": "70e08c7680482dd46defd92b4992d80eae3a8ad5",
   "architecture_revision": 2,
-  "scope": "declared logical architecture only",
+  "scope": "declared logical compile graph and proposed runtime port bindings only",
   "iterations": [
     {
       "pass": 1,
@@ -303,6 +303,271 @@
         "firmware unit/contract/runtime and physical validation",
         "measured resource and deadline budgets"
       ]
+    },
+    {
+      "pass": 4,
+      "method": "readback using independent topological elimination method",
+      "result": {
+        "host_mock": {
+          "nodes": 14,
+          "edges": 26,
+          "acyclic": true,
+          "raw_consumers": []
+        },
+        "target_mock": {
+          "nodes": 17,
+          "edges": 36,
+          "acyclic": true,
+          "raw_consumers": []
+        },
+        "product_candidate": {
+          "nodes": 33,
+          "edges": 81,
+          "acyclic": true,
+          "raw_consumers": [
+            "thm_output_gate"
+          ]
+        }
+      }
+    },
+    {
+      "pass": 5,
+      "method": "explicit runtime ports, privileged binding validation and mutation checks",
+      "results": {
+        "baseline": {
+          "errors": [],
+          "stats": {
+            "host_mock": {
+              "bindings": 16,
+              "consumer_edges": 32
+            },
+            "target_mock": {
+              "bindings": 16,
+              "consumer_edges": 32
+            },
+            "product_candidate": {
+              "bindings": 37,
+              "consumer_edges": 66
+            }
+          }
+        },
+        "negative_cases": [
+          {
+            "name": "raw capability to runtime",
+            "rejected": true,
+            "errors": [
+              "required boundary product_candidate raw_actuator"
+            ]
+          },
+          {
+            "name": "raw capability to app",
+            "rejected": true,
+            "errors": [
+              "invalid consumer raw_actuator",
+              "required boundary product_candidate raw_actuator"
+            ]
+          },
+          {
+            "name": "raw capability to web",
+            "rejected": true,
+            "errors": [
+              "advisory privileged coupling raw_actuator",
+              "required boundary product_candidate raw_actuator"
+            ]
+          },
+          {
+            "name": "raw capability in mock",
+            "rejected": true,
+            "errors": [
+              "disabled provider target_mock raw_actuator",
+              "privileged product port in mock target_mock"
+            ]
+          },
+          {
+            "name": "alias raw backend",
+            "rejected": true,
+            "errors": [
+              "raw capability alias another_output",
+              "unreviewed private capability another_output"
+            ]
+          },
+          {
+            "name": "gate alias",
+            "rejected": true,
+            "errors": [
+              "gate capability alias another_gate"
+            ]
+          },
+          {
+            "name": "PID issues permit",
+            "rejected": true,
+            "errors": [
+              "untrusted authority permit",
+              "required boundary host_mock permit",
+              "required boundary target_mock permit"
+            ]
+          },
+          {
+            "name": "network issues permit",
+            "rejected": true,
+            "errors": [
+              "untrusted authority permit",
+              "disabled provider host_mock permit",
+              "disabled provider target_mock permit"
+            ]
+          },
+          {
+            "name": "permit exposed to runtime",
+            "rejected": true,
+            "errors": [
+              "required boundary host_mock permit",
+              "required boundary target_mock permit",
+              "required boundary product_candidate permit"
+            ]
+          },
+          {
+            "name": "safety input replaced by PID",
+            "rejected": true,
+            "errors": [
+              "required boundary host_mock raw_safety_snapshot",
+              "required boundary target_mock raw_safety_snapshot",
+              "required boundary product_candidate raw_safety_snapshot"
+            ]
+          },
+          {
+            "name": "missing authority epoch",
+            "rejected": true,
+            "errors": [
+              "required boundary host_mock authority_epoch",
+              "required boundary target_mock authority_epoch",
+              "required boundary product_candidate authority_epoch"
+            ]
+          },
+          {
+            "name": "local stop through API",
+            "rejected": true,
+            "errors": [
+              "untrusted authority local_stop",
+              "disabled provider host_mock local_stop",
+              "disabled provider target_mock local_stop"
+            ]
+          },
+          {
+            "name": "network supplies local stop",
+            "rejected": true,
+            "errors": [
+              "disabled consumer host_mock local_stop",
+              "disabled consumer target_mock local_stop",
+              "required boundary host_mock local_stop"
+            ]
+          },
+          {
+            "name": "remote bypasses API",
+            "rejected": true,
+            "errors": [
+              "required boundary product_candidate remote_intent"
+            ]
+          },
+          {
+            "name": "missing maintenance admission",
+            "rejected": true,
+            "errors": [
+              "required boundary product_candidate maintenance_admission"
+            ]
+          },
+          {
+            "name": "update bypasses flash lease",
+            "rejected": true,
+            "errors": [
+              "required boundary product_candidate flash_operation_lease"
+            ]
+          },
+          {
+            "name": "host fixture in candidate",
+            "rejected": true,
+            "errors": [
+              "fixture leakage product_candidate raw_sample",
+              "duplicate port product_candidate raw_sample"
+            ]
+          },
+          {
+            "name": "unknown provider",
+            "rejected": true,
+            "errors": [
+              "unknown provider clock",
+              "disabled provider host_mock clock",
+              "disabled provider target_mock clock"
+            ]
+          },
+          {
+            "name": "duplicate binding",
+            "rejected": true,
+            "errors": [
+              "duplicate port host_mock clock",
+              "duplicate port target_mock clock",
+              "duplicate port product_candidate clock"
+            ]
+          },
+          {
+            "name": "duplicate consumer",
+            "rejected": true,
+            "errors": [
+              "binding schema"
+            ]
+          },
+          {
+            "name": "missing product auth",
+            "rejected": true,
+            "errors": [
+              "required boundary product_candidate auth_decision"
+            ]
+          },
+          {
+            "name": "unreviewed authority port",
+            "rejected": true,
+            "errors": [
+              "unreviewed authority host_mock alternate_permit",
+              "unreviewed authority target_mock alternate_permit",
+              "unreviewed authority product_candidate alternate_permit"
+            ]
+          },
+          {
+            "name": "missing output status",
+            "rejected": true,
+            "errors": [
+              "required boundary host_mock output_status",
+              "required boundary target_mock output_status",
+              "required boundary product_candidate output_status"
+            ]
+          },
+          {
+            "name": "invalid port schema",
+            "rejected": true,
+            "errors": [
+              "binding schema",
+              "required boundary host_mock permit",
+              "required boundary target_mock permit"
+            ]
+          },
+          {
+            "name": "product command in mock",
+            "rejected": true,
+            "errors": [
+              "disabled consumer host_mock remote_intent",
+              "privileged product port in mock host_mock",
+              "unreviewed authority host_mock remote_intent"
+            ]
+          },
+          {
+            "name": "missing mock storage",
+            "rejected": true,
+            "errors": [
+              "required boundary host_mock config_storage"
+            ]
+          }
+        ],
+        "passed": true
+      }
     }
   ],
   "no_firmware": true,

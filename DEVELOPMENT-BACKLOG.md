@@ -533,3 +533,5 @@ Priority: conditional. Traceability: A01-GAP-01/05; THM-OPEN-006; R054-FIND-001;
 
 
 Modular acceptance refinement: [Rev 02](spec/MODULAR-ARCHITECTURE.md) and [declared graph](spec/MODULE-GRAPH.json). CR/SDK/HAL/TST existing tasks must enforce actual generated graph, raw actuator ownership, separate transport/API, profile exclusion, lifecycle and timing/resource contracts. No new checklist IDs or completion claims from the design validator.
+
+Rev 02.1: require explicit [runtime binding contracts](spec/MODULE-PORTS.md), fixture exclusion, current supervisor/authority generation, dedicated local STOP, authenticated command path and serialized maintenance/storage. Existing CR/HAL/MOD/TST/SAF work only; no denominator change.

@@ -22,3 +22,5 @@ Read [AGENT-HANDOVER.md](AGENT-HANDOVER.md) for the portable takeover directive 
 
 
 Modular architecture Rev 02 is the current design proposal; see [graph](spec/MODULE-GRAPH.json) and run `node tools/check_modular_architecture.cjs` on graph changes. Declared graph validation is not actual code/SDK dependency enforcement, independent review or deployment approval. Preserve separate profile, capability and safety evidence.
+
+For Rev 02.1 check both declared graph and [runtime ports](spec/MODULE-PORTS.md); execute both Node checkers. Do not infer actual safety/call ownership from declarations; require generated build and runtime evidence when implemented.

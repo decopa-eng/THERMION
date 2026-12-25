@@ -1,0 +1,59 @@
+# THERMION — Proposed runtime port and capability contract
+
+Revision 01 | 2026-12-25 | Design only, pending independent review. [MODULE-PORTS.json](MODULE-PORTS.json) is the machine-readable proposed binding inventory. The compile graph is separate. Provider means the service or information owner, consumer means the caller or observer; this is not an execution order or a proof of real call paths.
+
+## Binding matrix
+
+| Port | Provider | Consumer(s) | Profiles | Kind |
+|---|---|---|---|---|
+| `clock` | `thm_platform` | `thm_sensor`, `thm_safety`, `thm_output_gate`, `thm_runtime`, `thm_modes`, `thm_diagnostics` | host_mock, target_mock, product_candidate | service |
+| `raw_sample` | `fixture:host_input` | `thm_sensor` | host_mock | observation |
+| `raw_sample` | `thm_hal` | `thm_sensor` | target_mock, product_candidate | observation |
+| `raw_safety_snapshot` | `thm_sensor` | `thm_safety` | host_mock, target_mock, product_candidate | observation |
+| `control_snapshot` | `thm_sensor` | `thm_regulation`, `thm_runtime` | host_mock, target_mock, product_candidate | observation |
+| `regulation_request` | `thm_regulation` | `thm_runtime` | host_mock, target_mock, product_candidate | request |
+| `heater_request` | `thm_heater` | `thm_runtime` | host_mock, target_mock, product_candidate | request |
+| `fan_request` | `thm_fan` | `thm_runtime` | host_mock, target_mock, product_candidate | request |
+| `command_intent` | `thm_modes` | `thm_local_ui` | host_mock, target_mock, product_candidate | authority |
+| `local_stop` | `thm_modes` | `thm_local_ui` | host_mock, target_mock, product_candidate | authority |
+| `authority_epoch` | `thm_modes` | `thm_safety`, `thm_output_gate`, `thm_runtime` | host_mock, target_mock, product_candidate | authority |
+| `permit` | `thm_safety` | `thm_output_gate` | host_mock, target_mock, product_candidate | authority |
+| `output_request` | `thm_output_gate` | `thm_runtime` | host_mock, target_mock, product_candidate | request |
+| `raw_actuator` | `thm_actuator_hal` | `thm_output_gate` | product_candidate | private_capability |
+| `output_status` | `thm_output_gate` | `thm_safety`, `thm_runtime`, `thm_diagnostics` | host_mock, target_mock, product_candidate | observation |
+| `validated_config` | `thm_config` | `thm_sensor`, `thm_safety`, `thm_regulation`, `thm_heater`, `thm_fan`, `thm_modes`, `thm_runtime` | host_mock, target_mock, product_candidate | observation |
+| `config_storage` | `fixture:host_storage` | `thm_config` | host_mock | service |
+| `config_storage` | `thm_storage` | `thm_config` | target_mock, product_candidate | service |
+| `health_snapshot` | `thm_diagnostics` | `thm_local_ui` | host_mock, target_mock, product_candidate | observation |
+| `network_status` | `thm_wifi` | `thm_api`, `thm_provisioning`, `thm_diagnostics` | product_candidate | observation |
+| `trust_policy` | `thm_tls` | `thm_http`, `thm_mqtt`, `thm_websocket` | product_candidate | service |
+| `auth_decision` | `thm_auth` | `thm_api`, `thm_provisioning` | product_candidate | authority |
+| `remote_intent` | `thm_modes` | `thm_api` | product_candidate | authority |
+| `application_ingress` | `thm_api` | `thm_http`, `thm_mqtt`, `thm_websocket`, `thm_web_ui` | product_candidate | service |
+| `api_status` | `thm_diagnostics` | `thm_api` | product_candidate | observation |
+| `api_config` | `thm_config` | `thm_api`, `thm_provisioning` | product_candidate | service |
+| `wifi_setup` | `thm_wifi` | `thm_provisioning` | product_candidate | service |
+| `credential_store` | `thm_storage` | `thm_auth` | product_candidate | service |
+| `printer_http` | `thm_http` | `thm_printer_bambu`, `thm_printer_klipper`, `thm_printer_snapmaker`, `thm_printer_prusa` | product_candidate | service |
+| `printer_mqtt` | `thm_mqtt` | `thm_printer_bambu` | product_candidate | service |
+| `printer_ws` | `thm_websocket` | `thm_printer_klipper`, `thm_printer_snapmaker` | product_candidate | service |
+| `printer_observation_bambu` | `thm_printer_bambu` | `thm_modes` | product_candidate | observation |
+| `printer_observation_klipper` | `thm_printer_klipper` | `thm_modes` | product_candidate | observation |
+| `printer_observation_snapmaker` | `thm_printer_snapmaker` | `thm_modes` | product_candidate | observation |
+| `printer_observation_prusa` | `thm_printer_prusa` | `thm_modes` | product_candidate | observation |
+| `maintenance_admission` | `thm_safety` | `thm_update` | product_candidate | authority |
+| `maintenance_intent` | `thm_modes` | `thm_update` | product_candidate | authority |
+| `flash_operation_lease` | `thm_storage` | `thm_update` | product_candidate | service |
+| `update_request` | `thm_update` | `thm_api` | product_candidate | service |
+
+## Invariants
+
+1. Only output gate holds the backend actuator capability; the capability is private to its backend boundary, not part of common headers. App constructs gate with opaque factory and cannot receive raw actuator handles. Host/target mock gate uses internal non-actuating provider; never select a physical provider at runtime.
+2. Safety owns permission; modes owns intent epoch and explicit STOP/re-arm; auth owns identity/scope, not permission to heat. Runtime coordinates requests, not permission or independent emergency protection. Network and printer input remains advisory until independently admitted.
+3. Local STOP enters the local modes boundary independently of transport and must reach qualified revocation/output inhibition without unbounded waiting. The authority path is a semantic contract, not a scheduling implementation or physical deadline proof. Test races between revocation and commit-to-output, stale generation and callback teardown. Independent physical protections remain required.
+4. No public generic raw GPIO write port, shared mutable state pointer, global service locator, vendor-private schema or SDK handle exported. Distinguish public read-only status from authority-bearing interfaces. Config and storage own transactions, not direct actuator access. Update requires independent maintenance admission, stop/quiescence state and serialized flash operation ownership. Do not equate request acceptance with flash completion or safe restart.
+5. Provider selection for each actual feature profile must be explicit and reviewed. A provider-neutral printer observation is not proof of specific HTTP/MQTT/WebSocket compatibility. Optional protocol and TLS dependencies may differ by admitted SDK implementation. Update both manifests and tests for material contract changes; no inferred product settings.
+6. Runtime graphs may contain feedback loops; compile DAG does not prove absence of deadlock. Specify execution context, wait/lock order, callback lifetime, bounded queue/backpressure and failure paths. Prove control and protective response under flash/cache, network and diagnostics contention. No arbitrary numeric bounds or GPIO values admitted.
+7. The architecture checks validate declarations only; actual include, call/capability ownership, generated CMake and symbol/link evidence, mocked integration, target timing and physical protection remain open.
+
+Run `node tools/check_modular_ports.cjs` for declarative validation and negative cases. This is not independent review, target code validation or product acceptance.

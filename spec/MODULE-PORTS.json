@@ -1,0 +1,546 @@
+{
+  "schema_version": 1,
+  "status": "DESIGN_ONLY",
+  "direction": "consumer_calls_or_consumes_provider",
+  "profiles": [
+    "host_mock",
+    "target_mock",
+    "product_candidate"
+  ],
+  "bindings": [
+    {
+      "id": "clock",
+      "provider": "thm_platform",
+      "consumers": [
+        "thm_sensor",
+        "thm_safety",
+        "thm_output_gate",
+        "thm_runtime",
+        "thm_modes",
+        "thm_diagnostics"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Monotonic time and explicit timebase; no wall-clock authority"
+    },
+    {
+      "id": "raw_sample",
+      "provider": "fixture:host_input",
+      "consumers": [
+        "thm_sensor"
+      ],
+      "profiles": [
+        "host_mock"
+      ],
+      "kind": "observation",
+      "contract": "Test-only synthetic raw samples; no hardware"
+    },
+    {
+      "id": "raw_sample",
+      "provider": "thm_hal",
+      "consumers": [
+        "thm_sensor"
+      ],
+      "profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Qualified sensor input; no general GPIO export"
+    },
+    {
+      "id": "raw_safety_snapshot",
+      "provider": "thm_sensor",
+      "consumers": [
+        "thm_safety"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Raw validity, age and uncertainty independent of regulation filter"
+    },
+    {
+      "id": "control_snapshot",
+      "provider": "thm_sensor",
+      "consumers": [
+        "thm_regulation",
+        "thm_runtime"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Validated filtered snapshot with identity, age and epoch"
+    },
+    {
+      "id": "regulation_request",
+      "provider": "thm_regulation",
+      "consumers": [
+        "thm_runtime"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "contract": "Bounded request only; never permit"
+    },
+    {
+      "id": "heater_request",
+      "provider": "thm_heater",
+      "consumers": [
+        "thm_runtime"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "contract": "Heater policy request only"
+    },
+    {
+      "id": "fan_request",
+      "provider": "thm_fan",
+      "consumers": [
+        "thm_runtime"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "contract": "Fan policy request only"
+    },
+    {
+      "id": "command_intent",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_local_ui"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "contract": "Validated local intent; no remote credentials bypass"
+    },
+    {
+      "id": "local_stop",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_local_ui"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "contract": "Dedicated non-network STOP ingress; invalidate authority without waiting behind remote work"
+    },
+    {
+      "id": "authority_epoch",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_safety",
+        "thm_output_gate",
+        "thm_runtime"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "contract": "Current authority, STOP/re-arm and generation; revoke obsolete requests"
+    },
+    {
+      "id": "permit",
+      "provider": "thm_safety",
+      "consumers": [
+        "thm_output_gate"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "contract": "Current supervisor decision and validity, bound to authority and sensor generation; no other minting authority"
+    },
+    {
+      "id": "output_request",
+      "provider": "thm_output_gate",
+      "consumers": [
+        "thm_runtime"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "contract": "Submit request; final gate checks current permission, not an actuator handle"
+    },
+    {
+      "id": "raw_actuator",
+      "provider": "thm_actuator_hal",
+      "consumers": [
+        "thm_output_gate"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "private_capability",
+      "contract": "Exclusive private backend; not a shared contract header, not available to app, runtime, UI or transport"
+    },
+    {
+      "id": "output_status",
+      "provider": "thm_output_gate",
+      "consumers": [
+        "thm_safety",
+        "thm_runtime",
+        "thm_diagnostics"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Applied/requested/feedback distinct; actual effect remains separately qualified"
+    },
+    {
+      "id": "validated_config",
+      "provider": "thm_config",
+      "consumers": [
+        "thm_sensor",
+        "thm_safety",
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan",
+        "thm_modes",
+        "thm_runtime"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Immutable validated configuration generation, no private storage handles"
+    },
+    {
+      "id": "config_storage",
+      "provider": "fixture:host_storage",
+      "consumers": [
+        "thm_config"
+      ],
+      "profiles": [
+        "host_mock"
+      ],
+      "kind": "service",
+      "contract": "Test-only storage with deterministic interruption injection"
+    },
+    {
+      "id": "config_storage",
+      "provider": "thm_storage",
+      "consumers": [
+        "thm_config"
+      ],
+      "profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Versioned transaction and durable outcomes"
+    },
+    {
+      "id": "health_snapshot",
+      "provider": "thm_diagnostics",
+      "consumers": [
+        "thm_local_ui"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Bounded status; explicitly unknown or dropped values"
+    },
+    {
+      "id": "network_status",
+      "provider": "thm_wifi",
+      "consumers": [
+        "thm_api",
+        "thm_provisioning",
+        "thm_diagnostics"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Connection state only, not command or field freshness"
+    },
+    {
+      "id": "trust_policy",
+      "provider": "thm_tls",
+      "consumers": [
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "SDK-native TLS policy; actual retained provider and ownership verified"
+    },
+    {
+      "id": "auth_decision",
+      "provider": "thm_auth",
+      "consumers": [
+        "thm_api",
+        "thm_provisioning"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "contract": "Authentication and scoped authorization; no actuation permission"
+    },
+    {
+      "id": "remote_intent",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_api"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "contract": "Authenticated, validated, expiring remote intent; local stop and fault dominate"
+    },
+    {
+      "id": "application_ingress",
+      "provider": "thm_api",
+      "consumers": [
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket",
+        "thm_web_ui"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Parse/validate/versioned endpoints, no transport authority"
+    },
+    {
+      "id": "api_status",
+      "provider": "thm_diagnostics",
+      "consumers": [
+        "thm_api"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Read-only bounded status projections"
+    },
+    {
+      "id": "api_config",
+      "provider": "thm_config",
+      "consumers": [
+        "thm_api",
+        "thm_provisioning"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Authorized validated configuration requests, never raw NVS"
+    },
+    {
+      "id": "wifi_setup",
+      "provider": "thm_wifi",
+      "consumers": [
+        "thm_provisioning"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Explicit provisioning lifecycle; no unrelated authority"
+    },
+    {
+      "id": "credential_store",
+      "provider": "thm_storage",
+      "consumers": [
+        "thm_auth"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Scoped credential records, bounded ownership and confidentiality"
+    },
+    {
+      "id": "printer_http",
+      "provider": "thm_http",
+      "consumers": [
+        "thm_printer_bambu",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker",
+        "thm_printer_prusa"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Candidate HTTP port; actual provider/dialect capability separately admitted"
+    },
+    {
+      "id": "printer_mqtt",
+      "provider": "thm_mqtt",
+      "consumers": [
+        "thm_printer_bambu"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Candidate MQTT port, scope subject to provider evidence"
+    },
+    {
+      "id": "printer_ws",
+      "provider": "thm_websocket",
+      "consumers": [
+        "thm_printer_klipper",
+        "thm_printer_snapmaker"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Candidate WebSocket port, not a claim of installed provider support"
+    },
+    {
+      "id": "printer_observation_bambu",
+      "provider": "thm_printer_bambu",
+      "consumers": [
+        "thm_modes"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Per-provider typed advisory observation; no authority or assumed capability"
+    },
+    {
+      "id": "printer_observation_klipper",
+      "provider": "thm_printer_klipper",
+      "consumers": [
+        "thm_modes"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Per-provider typed advisory observation; no authority or assumed capability"
+    },
+    {
+      "id": "printer_observation_snapmaker",
+      "provider": "thm_printer_snapmaker",
+      "consumers": [
+        "thm_modes"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Per-provider typed advisory observation; no authority or assumed capability"
+    },
+    {
+      "id": "printer_observation_prusa",
+      "provider": "thm_printer_prusa",
+      "consumers": [
+        "thm_modes"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Per-provider typed advisory observation; no authority or assumed capability"
+    },
+    {
+      "id": "maintenance_admission",
+      "provider": "thm_safety",
+      "consumers": [
+        "thm_update"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "contract": "Separate qualified maintenance admission; safe state not inferred from network request"
+    },
+    {
+      "id": "maintenance_intent",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_update"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "contract": "Explicit stop/quiescence generation and authorized maintenance state"
+    },
+    {
+      "id": "flash_operation_lease",
+      "provider": "thm_storage",
+      "consumers": [
+        "thm_update"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Serialize flash operations, interruption and release; no independent direct config writes"
+    },
+    {
+      "id": "update_request",
+      "provider": "thm_update",
+      "consumers": [
+        "thm_api"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Authorized maintenance request only; verified image and rollback before admission"
+    }
+  ],
+  "notes": [
+    "Each binding is a proposed runtime dependency, not a compile-time edge or implementation proof.",
+    "Candidate printer ports are possible adapters, not admitted actual support.",
+    "Host fixtures are not physical components and must never be selectable by product.",
+    "Mock gate has internal non-actuating test implementation; raw_actuator capability exists only in product_candidate.",
+    "No general raw actuator interface may be placed in common exported headers."
+  ]
+}

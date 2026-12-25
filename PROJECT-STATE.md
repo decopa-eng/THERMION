@@ -1,6 +1,6 @@
 # THERMION — Current project state and continuity ledger
 
-Last updated: 2026-12-25 | Input baseline: `70e08c7680482dd46defd92b4992d80eae3a8ad5` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
+Last updated: 2026-12-25 | Input baseline: `ea6101a9a8da70d2276c79b7542e1cbe260410aa` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
 
 ## Current phase
 
@@ -60,3 +60,5 @@ Date / agent and role / input HEAD / branch or PR / task IDs / status / changed 
 - Input `70e08c7680482dd46defd92b4992d80eae3a8ad5`; Rev 01 reviewed, Rev 02 design proposes 33 logical components. [Architecture](spec/MODULAR-ARCHITECTURE.md), [graph](spec/MODULE-GRAPH.json), [review](spec/MODULAR-ARCHITECTURE-REVIEW.md), [receipt](spec/MODULAR-ARCHITECTURE-RECEIPT.json).
 - Actual declared graph baseline passes; 31/31 negative mutations rejected in review environment. GitHub workflow added, runner outcome not yet verified. No product source, target build or hardware operation.
 - Next: independent neutral contract review and admitted implementation; verify real generated dependency/include/link graph, capability ownership, lifecycle and resource budgets. Existing 342 tasks, 8/16 optimization evidence, all P0 and clean-room gates unchanged.
+
+- Rev 02.1 follow-up: committed graph independently rechecked using topological elimination (3/3 acyclic, exclusive raw backend). Added [runtime ports](spec/MODULE-PORTS.md) and declarative checker; 26/26 negative runtime-binding cases rejected. Total 57/57 design mutations rejected; not product tests. CI run for combined checks not yet verified. No changes to backlog counts or acceptance gates.

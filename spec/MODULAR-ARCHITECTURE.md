@@ -1,6 +1,6 @@
 # THERMION — Modular firmware architecture contract
 
-Revision 02 | 2026-12-25 | Owner requires fully modular firmware; iterative architecture review. Supersedes Rev 01 component proposal. **DESIGN ONLY**: reviewed internally by an exposed analyst, not independent clean-room admission, physical acceptance or implementation. The 33 logical components are a proposed refinement; no requirement to create 33 tasks, heaps, binaries or runtime instances.
+Revision 02.1 | 2026-12-25 | Owner requires fully modular firmware; iterative architecture review. Supersedes Rev 01 component proposal. **DESIGN ONLY**: reviewed internally by an exposed analyst, not independent clean-room admission, physical acceptance or implementation. The 33 logical components are a proposed refinement; no requirement to create 33 tasks, heaps, binaries or runtime instances.
 
 ## 1. Architecture invariants and stop criteria
 
@@ -107,3 +107,7 @@ Each module must record: responsibility, versioned public header family, semanti
 ## 9. Executable architecture review
 
 Run `node tools/check_modular_architecture.cjs` from repository root. It checks the declared graph and rejects mutated manifests; CI may run it without target hardware or paid infrastructure. It does not inspect real compiled firmware, source calls, SDK symbols, runtime schedules or physical safety; those gates remain open. See [review and evidence](MODULAR-ARCHITECTURE-REVIEW.md) for the actual iterations and results. Map to existing CR-02/03/04/06/07/08, SDK-05/11/12, HAL, MOD, TST and SAF/AC. No new backlog denominator and no self-attested independent approval. When code exists, implement actual graph/include/symbol and contract checks against generated build artifacts, not just this proposal.
+
+## 10. Runtime binding refinement (Rev 02.1)
+
+[Runtime port contract](MODULE-PORTS.md) and [machine-readable binding registry](MODULE-PORTS.json) make runtime service and authority relationships explicit. Distinguish compile dependency from injected runtime service and physical capability. The exclusive raw output provider, supervisor permit, authority epoch, local STOP, remote API and maintenance/flash coordination now have named binding constraints. Actual runtime order, callback lifetimes, deadline and physical evidence remain implementation obligations. Run `node tools/check_modular_ports.cjs` as well as the graph checker. Candidate printer protocol bindings are proposals, not validated device capabilities.
