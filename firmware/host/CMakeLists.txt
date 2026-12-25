@@ -110,3 +110,11 @@ target_sources(thm_config PRIVATE components/thm_config/mock_fault_journal.cpp)
 add_executable(thm_fault_journal_tests tests/fault_journal_tests.cpp)
 target_link_libraries(thm_fault_journal_tests PRIVATE thm_config thm_safety thm_sensor)
 add_test(NAME host_fault_record_restore COMMAND thm_fault_journal_tests)
+
+# WF-13 passive bounded diagnostic witness.
+add_library(thm_diagnostics STATIC components/thm_diagnostics/mock_diagnostics.cpp)
+target_include_directories(thm_diagnostics PUBLIC components/thm_diagnostics/include)
+target_link_libraries(thm_diagnostics PUBLIC thm_contracts)
+add_executable(thm_diagnostic_tests tests/diagnostic_tests.cpp)
+target_link_libraries(thm_diagnostic_tests PRIVATE thm_diagnostics thm_platform thm_safety thm_sensor)
+add_test(NAME host_diagnostic_observation COMMAND thm_diagnostic_tests)

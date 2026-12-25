@@ -86,7 +86,8 @@
       "WF-06 isolated host sensor slice under staged original development; no target sensor binding",
       "WF-07 isolated inhibit-only host observer; no permit or backend",
       "WF-08 isolated synthetic local intent owner; no physical mode binding",
-      "WF-09 bounded host configuration under WF-04 staged original development"
+      "WF-09 bounded host configuration under WF-04 staged original development",
+      "WF-13 bounded host diagnostics under staged original development"
     ],
     "blocked": "None for bounded non-actuating original host slices; live provenance, qualified hardware/protection, complete product link and physical acceptance remain open."
   },
@@ -678,5 +679,14 @@
       "run_id": 51748581659,
       "receipt": "WF09-FAULT-JOURNAL-REV02-RECEIPT.json"
     }
+  },
+  "wf13": {
+    "status": "DIAGNOSTICS_REV01_CI_PENDING",
+    "module": "thm_diagnostics",
+    "contract_revision": 1,
+    "scope": "HOST_ONLY_PASSIVE_TYPED_EVENT_WITNESS",
+    "physical_operation_authorized": false,
+    "product_tasks_closed": 0,
+    "next": "Verify bounded typed event ring, loss counters, age and safety independence."
   }
 }

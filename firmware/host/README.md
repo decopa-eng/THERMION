@@ -47,3 +47,5 @@ Config Rev02 verified: [receipt](../../WF09-CONFIG-REV02-RECEIPT.json), 1211 ass
 WF-09 append-only fault journal and restore-aware safety witness: [scope](../FAULT-JOURNAL-MOCK-SCOPE.md). Host fixture only; no durable clear, target storage or output.
 
 Fault journal Rev02 verified: [receipt](../../WF09-FAULT-JOURNAL-REV02-RECEIPT.json), 1315 assertions per profile. Fresh boot read and pending/historical reason retention, restore-aware safety lane always inhibited. No actual NVS or product boot binding.
+
+WF-13 bounded passive diagnostics: [scope](../DIAGNOSTICS-MOCK-SCOPE.md). No physical or control authority. CI pending.

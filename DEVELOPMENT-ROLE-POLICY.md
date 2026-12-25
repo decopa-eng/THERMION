@@ -49,3 +49,7 @@ Begin isolated original thm_config with test-only transaction port after verifie
 ## WF-09 staged fault restore witness
 
 Separate original append-only synthetic fault record and restore-aware safety observer. [Scope](firmware/FAULT-JOURNAL-MOCK-SCOPE.md). No real storage, durable clear, product acceptance or physical operation.
+
+## WF-13 staged diagnostic witness
+
+Original bounded typed host diagnostic observer only; [scope](firmware/DIAGNOSTICS-MOCK-SCOPE.md). No control authority, target telemetry or physical operation; all product gates remain open.
