@@ -75854,7 +75854,7 @@
     "python_tests_verified": 59
   },
   "wf11": {
-    "status": "REV09_PACKED_VERIFIED_REV10_U1_BOUNDARY_CI_PENDING",
+    "status": "REV10_U1_VERIFIED_REV11_SM2_COARSE_STATUS_CI_PENDING",
     "scope": "SEPARATE_HOST_ONLY_NO_PROVIDER_OR_AUTHORITY",
     "contract_revision": 3,
     "paths": [
@@ -75882,7 +75882,11 @@
       "firmware/printer_mock/tests/bambu_tests.cpp",
       "firmware/printer_mock/include/snapmaker_u1.hpp",
       "firmware/printer_mock/snapmaker_u1.cpp",
-      "firmware/printer_mock/tests/snapmaker_u1_tests.cpp"
+      "firmware/printer_mock/tests/snapmaker_u1_tests.cpp",
+      "firmware/printer_mock/include/snapmaker_identity.hpp",
+      "firmware/printer_mock/include/snapmaker_sm2_status.hpp",
+      "firmware/printer_mock/snapmaker_sm2_status.cpp",
+      "firmware/printer_mock/tests/snapmaker_sm2_tests.cpp"
     ],
     "task_ids": [
       "THM-WP-INT-01",
@@ -75894,11 +75898,11 @@
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify U1 qualification/full-query witness and Bambu unrelated-session clock correction; no real compatibility or authority.",
-    "receipt": "WF11-BAMBU-PACKED-REV09-RECEIPT.json",
-    "tested_commit": "57855ebd976c7cbdd32604c911c130c35b46aecf",
-    "run_id": 51851774782,
-    "verified_checks_per_profile": 265765,
+    "next": "Verify separate SM2 coarse status fixture; no inferred job or thermal value, no real provider admission.",
+    "receipt": "WF11-U1-REV10-RECEIPT.json",
+    "tested_commit": "0bcc3328893ca066ed782eb111062b59b2e8c1a4",
+    "run_id": 51852403855,
+    "verified_checks_per_profile": 266868,
     "moonraker_mapping_revision": 1,
     "moonraker_mapping_checks_verified": 553,
     "moonraker_envelope_revision": 2,
@@ -75914,7 +75918,9 @@
     "prusalink_mapping_revision": 1,
     "prusalink_checks_verified": 66107,
     "bambu_mapping_revision": 2,
-    "bambu_checks_verified": 197003,
-    "snapmaker_u1_revision": 1
+    "bambu_checks_verified": 197006,
+    "snapmaker_u1_revision": 1,
+    "snapmaker_u1_checks_verified": 1100,
+    "snapmaker_sm2_status_revision": 1
   }
 }

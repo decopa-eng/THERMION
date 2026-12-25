@@ -1,9 +1,9 @@
 #pragma once
 #include "moonraker_mapping.hpp"
+#include "snapmaker_identity.hpp"
 
 namespace thm::printer_mock {
 inline constexpr std::uint32_t snapmaker_u1_revision=1;
-enum class SnapmakerFamily : std::uint8_t { unknown, u1, original, sm2, artisan, j1 };
 enum class SnapmakerDialect : std::uint8_t { unknown, moonraker_query, legacy_sacp };
 // Independently supplied fixture qualification, not device discovery or trust.
 struct U1Qualification {

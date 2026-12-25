@@ -48,3 +48,9 @@ target_link_libraries(thm_printer_snapmaker_mock PUBLIC thm_printer_klipper_mock
 add_executable(thm_snapmaker_u1_tests tests/snapmaker_u1_tests.cpp)
 target_link_libraries(thm_snapmaker_u1_tests PRIVATE thm_printer_snapmaker_mock)
 add_test(NAME offline_snapmaker_u1 COMMAND thm_snapmaker_u1_tests)
+# Separate SM2 coarse screen status namespace; not a LAN provider.
+add_library(thm_printer_sm2_mock STATIC snapmaker_sm2_status.cpp)
+target_link_libraries(thm_printer_sm2_mock PUBLIC thm_printer_common_mock)
+add_executable(thm_snapmaker_sm2_tests tests/snapmaker_sm2_tests.cpp)
+target_link_libraries(thm_snapmaker_sm2_tests PRIVATE thm_printer_sm2_mock)
+add_test(NAME offline_snapmaker_sm2_status COMMAND thm_snapmaker_sm2_tests)

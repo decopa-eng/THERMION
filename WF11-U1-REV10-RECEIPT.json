@@ -1,0 +1,25 @@
+{
+  "status": "VERIFIED_U1_FULL_QUERY_FIXTURE_AND_BAMBU_SESSION_ISOLATION",
+  "tested_commit": "0bcc3328893ca066ed782eb111062b59b2e8c1a4",
+  "run_id": 51852403855,
+  "jobs": {
+    "normal": 160308092722,
+    "sanitizer": 160308092273
+  },
+  "cpp_checks_per_profile": 266868,
+  "u1_checks_per_profile": 1100,
+  "bambu_checks_per_profile": 197006,
+  "ctest_per_profile": 5,
+  "python_tests": 35,
+  "python_skipped": 0,
+  "warning_markers_per_profile": 0,
+  "other_workflows": [
+    51852403860,
+    51852403869,
+    51852403907,
+    51852403843
+  ],
+  "provider_compatibility_verified": false,
+  "physical_operation_authorized": false,
+  "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE"
+}
