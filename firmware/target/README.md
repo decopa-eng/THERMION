@@ -1,0 +1,3 @@
+# WF-04 — ESP32-C3 foundation link-only fixture
+
+THM-POL-001 staged original development. Same four non-actuating modules as the host foundation (contract revision 2); `main` is the target adapter for thm_app. No target hardware provider, pin mapping, network, storage, heater, fan or test command. No flash/run permission. SDK boot/runtime infrastructure may have platform side effects if executed, so **do not run or flash** this fixture. Exact official SDK container and tag from WF-03; Picolibc and GNU C++23 checked on the first-party translation units. Only link ELF and inspect build records; no BIN packaging or artifact upload. No product or physical acceptance, independent review or optimization claim. Target build is distinct from host tests.

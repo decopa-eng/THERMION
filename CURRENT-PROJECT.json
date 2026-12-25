@@ -84,7 +84,7 @@
       "WF-05 qualified evidence only in separately authorized context",
       "WF-23 concrete selected path only"
     ],
-    "blocked": "None for initial host-only foundation; actual board, safety limits, product profile and physical execution remain unadmitted."
+    "blocked": "None for WF-04 staged non-actuating foundation host and target link; actual board, safety limits, product profile and physical execution remain unadmitted."
   },
   "authority": {
     "independent_review": false,
@@ -287,7 +287,7 @@
     "source_exposed": true
   },
   "wf04": {
-    "status": "HOST_FOUNDATION_VERIFIED",
+    "status": "FOUNDATION_REFINEMENT_AND_TARGET_LINK_PENDING",
     "scope": "HOST_MOCK_FOUNDATION_ONLY",
     "paths": [
       "firmware/host/CMakeLists.txt",
@@ -296,7 +296,19 @@
       "firmware/host/components/thm_runtime/include/thm/runtime.hpp",
       "firmware/host/components/thm_runtime/runtime.cpp",
       "firmware/host/components/thm_app/main.cpp",
-      "firmware/host/tests/runtime_tests.cpp"
+      "firmware/host/tests/runtime_tests.cpp",
+      "firmware/host/components/thm_app/include/thm/foundation.hpp",
+      "firmware/host/components/thm_app/foundation.cpp",
+      "firmware/host/README.md",
+      "firmware/target/CMakeLists.txt",
+      "firmware/target/sdkconfig.defaults",
+      "firmware/target/components/thm_contracts/CMakeLists.txt",
+      "firmware/target/components/thm_platform/CMakeLists.txt",
+      "firmware/target/components/thm_runtime/CMakeLists.txt",
+      "firmware/target/main/CMakeLists.txt",
+      "firmware/target/main/entry.cpp",
+      "firmware/target/README.md",
+      "firmware/target/verify_link.py"
     ],
     "product_tasks_closed": 0,
     "physical_operation_authorized": false,
@@ -317,6 +329,15 @@
     "tested_commit": "2d17c4d5ec55a9ec1ee2c6d52a36277b64f3e973",
     "run_id": 51735310437,
     "host_checks_per_profile": 33,
-    "next": "Extend original mock contracts and host test model, then verify the non-actuating target scaffold and effective ESP-IDF C++23 configuration; keep product and physical admission open."
+    "next": "Verify actual host and isolated target link results; fix concrete failures before expanding modules. No physical execution.",
+    "target_scaffold": {
+      "status": "LINK_PENDING",
+      "scope": "SAME_FOUR_MODULE_NON_ACTUATING_LINK_ONLY",
+      "target": "esp32c3",
+      "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+      "contract_revision": 2,
+      "physical_operation_authorized": false,
+      "product_link_accepted": false
+    }
   }
 }

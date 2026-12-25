@@ -9,3 +9,7 @@ WF-02 staffing is no longer a blocker to the owner-authorized original developme
 ## Retained boundaries
 
 All five physical P0 gates, 14 SAF, 25 AC, 103 safety evidence obligations, actual board/protection, thermal qualification, exact release identity and measured optimization requirements remain. No fabricated evidence, unsafe configurations, device flash, physical actuator operation or heater test. Original code must be independently checked against public contracts and neutral objectives through tests; label the technical review as same-agent. No exclusive ownership; owner can transfer work. Use only standard free public-repository GitHub runners. This policy is the live authority overlay on the historical workflow graph Rev04; graph task ownership/edges and prior receipts remain unchanged. See [current project](CURRENT-PROJECT.json) and [machine-readable policy](DEVELOPMENT-ROLE-POLICY.json).
+
+## WF-04 staged scope refinement
+
+Following the verified four-module host foundation, the same four original modules may be cross-compiled and linked in an isolated non-actuating ESP32-C3 fixture only. No new hardware capability, GPIO binding, physical execution, product admission or reference implementation input. This is an engineering-stage refinement under the owner-authorized development lane, not a change to the initial scope record or an independent acceptance. See [target link fixture](firmware/target/README.md).

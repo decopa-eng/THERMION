@@ -6,6 +6,11 @@ namespace thm {
 class ManualClock final {
     Tick tick_{};
 public:
+    ManualClock() noexcept = default;
+    ManualClock(ManualClock const&) = delete;
+    ManualClock& operator=(ManualClock const&) = delete;
+    ManualClock(ManualClock&&) = delete;
+    ManualClock& operator=(ManualClock&&) = delete;
     [[nodiscard]] bool advance(Tick delta) noexcept {
         if (delta > std::numeric_limits<Tick>::max() - tick_) return false;
         tick_ += delta;
