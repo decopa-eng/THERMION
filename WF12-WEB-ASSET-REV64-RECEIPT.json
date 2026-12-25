@@ -1,0 +1,67 @@
+{
+  "status": "VERIFIED_HOST_ORIGINAL_COMPRESSED_WEB_ASSET_REV64",
+  "tested_commit": "4e3f036de14e71c150c22121af547fa34a27ef07",
+  "host_run_id": 51807672771,
+  "host_jobs": {
+    "normal": 160165163543,
+    "sanitizer": 160165163978
+  },
+  "checks_per_profile": 24597,
+  "web_checks_per_profile": 79,
+  "pack_negative_cases_per_profile": 3,
+  "ctest_per_profile": 106,
+  "warning_markers_per_profile": 0,
+  "runs": [
+    {
+      "id": 51807672848,
+      "name": "Independent review preparation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51807672676,
+      "name": "Neutral specification consistency",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51807672771,
+      "name": "WF04 original host foundation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51807672690,
+      "name": "Development workflow consistency",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51807672669,
+      "name": "Documentation consistency",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "asset": {
+    "raw_bytes": 2527,
+    "gzip_bytes": 1224,
+    "raw_sha256": "6d10c874ac0e70202683ff265498d5bfe13b29884b26c7f6bef591114a0c22a1",
+    "gzip_sha256": "2e5549e9f4abd3eb48494f03fba9048cb93ccd1b01922480d83dea6b998732d9",
+    "zlib": "1.3",
+    "identity_fallback_stored": false,
+    "identical_profiles": true
+  },
+  "research": [
+    "A03-E007",
+    "A03-E016",
+    "A03-E022"
+  ],
+  "limits": [
+    "Static diagnostic preview, no live device data or commands.",
+    "No approved original logo file in repository; text wordmark and provisional palette only.",
+    "No target link, browser accessibility audit, transport binding or product acceptance."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

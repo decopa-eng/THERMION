@@ -1,0 +1,6 @@
+idf_component_register(SRCS "entry.cpp" "../../web_asset.cpp" PRIV_INCLUDE_DIRS "../../include" "../../generated")
+if(NOT THM_WEB_RETAIN MATCHES "^[01]$")
+  message(FATAL_ERROR "invalid retention profile")
+endif()
+target_compile_definitions(${COMPONENT_LIB} PRIVATE THM_WEB_RETAIN=${THM_WEB_RETAIN})
+target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror)
