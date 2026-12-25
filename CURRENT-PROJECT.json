@@ -819,7 +819,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "VERIFIED_HOST_AND_TARGET_WIFI_DIAGNOSTIC_REV62",
+    "status": "WIFI_DIAGNOSTIC_REV62_VERIFIED_EVENT_LOSS_INTAKE_REV63_CI_PENDING",
     "scope": "SEPARATE_HOST_AND_TARGET_OBJECT_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -918,11 +918,13 @@
       "firmware/sdk_wifi_probe/host_tests/session_tests.cpp",
       "firmware/sdk_wifi_probe/sdk_wifi_diagnostic_source.hpp",
       "firmware/sdk_wifi_probe/sdk_wifi_diagnostic_source.cpp",
-      "firmware/sdk_wifi_probe/host_tests/wifi_diagnostic_tests.cpp"
+      "firmware/sdk_wifi_probe/host_tests/wifi_diagnostic_tests.cpp",
+      "firmware/sdk_wifi_probe/event_loss_audit.py",
+      "firmware/sdk_wifi_probe/RUNTIME-EVIDENCE-INTAKE.md"
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Close local diagnostic checkpoint work; review pinned ESP-IDF producer loss accounting and establish a concrete runtime admission protocol, rather than expanding synthetic phase fixtures. No connect or radio operation without genuine evidence.",
+    "next": "Verify offline default-loop loss intake and malformed evidence rejection. Complete upstream producer accounting remains blocked by missing public producer ledger; do not substitute zero drops or synthetic qualifiers. Advance unblocked software work without enabling radio.",
     "receipt": "WF10-SDK-WIFI-DIAGNOSTIC-REV62-RECEIPT.json",
     "tested_commit": "803be4a0827d290e77a1dc1c47af33f5ed628823",
     "run_id": 51803941046,

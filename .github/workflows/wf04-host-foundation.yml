@@ -32,6 +32,8 @@ jobs:
           persist-credentials: false
       - name: SDK configuration comparator self-test before builds
         run: python3 firmware/network_mock/sdk_wifi_config_compare.py
+      - name: Offline event loss evidence audit self-test
+        run: python3 firmware/sdk_wifi_probe/event_loss_audit.py --selftest
       - name: Diagnostic SDK import audit self-test before builds
         run: python3 firmware/network_mock/sdk_task_object_experiment.py --selftest
       - run: |
