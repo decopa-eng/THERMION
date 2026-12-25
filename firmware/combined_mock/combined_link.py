@@ -101,9 +101,33 @@ def audit_http_symbols(lines,retained):
     for name in HTTP_APIS:
         require(any(line.startswith(name) for line in lines)==retained,
                 "HTTP retention mismatch: "+name)
-    require(not any(line.startswith(("esp_http_client_", "esp_tls_", "mbedtls_",
-                                      "httpd_", "lwip_connect")) for line in lines),
-            "real HTTP or TLS entry retained")
+    # Crypto support is not equivalent to network transport. Reject actual
+    # HTTP/TLS/socket namespaces in every profile, including the baseline.
+    forbidden=("esp_http_client_", "esp_tls_", "esp_transport_", "httpd_",
+               "lwip_connect", "mbedtls_ssl_", "mbedtls_net_", "mbedtls_tls_",
+               "mbedtls_dtls_")
+    offenders=[line for line in lines if line.startswith(forbidden)]
+    require(not offenders,"real HTTP or TLS entry retained: "+repr(offenders))
+    return mbedtls_inventory(lines)
+
+def mbedtls_inventory(lines):
+    # nm -P -S emits name, kind, value and optional hexadecimal size.
+    # Addresses may move during linking; compare names, kinds, sizes and
+    # multiplicity. Preserve all non-transport mbedTLS symbols as evidence,
+    # rather than assume that they are harmless or silently ignore them.
+    result=[]
+    for line in lines:
+        if not line.startswith("mbedtls_"): continue
+        fields=line.split()
+        require(len(fields) in (3,4) and len(fields[1])==1 and
+                all(re.fullmatch(r"[0-9a-fA-F]+",x) for x in fields[2:]),
+                "invalid mbedTLS symbol row: "+repr(line))
+        result.append([fields[0],fields[1],int(fields[3],16) if len(fields)==4 else None])
+    return sorted(result,key=lambda x:(x[0],x[1],-1 if x[2] is None else x[2]))
+
+def audit_mbedtls_match(baseline,observed):
+    require(baseline==observed,"mbedTLS inventory drift: baseline="+repr(baseline)+
+            " observed="+repr(observed))
 
 def selftest():
     root=pathlib.Path("/fixture")
@@ -148,6 +172,26 @@ def selftest():
         except ValueError: continue
         raise ValueError("invalid HTTP retention accepted")
     print("THERMION_COMBINED_HTTP_SELFTEST "+json.dumps({"negative_cases":4}),flush=True)
+    base=["mbedtls_sha256 T 42001000 20","mbedtls_platform_zeroize T 42002000 10"]
+    moved=["mbedtls_platform_zeroize T 42003000 10","mbedtls_sha256 T 42004000 20"]
+    reference=audit_http_symbols(base,False)
+    audit_mbedtls_match(reference,audit_http_symbols(hs+moved,True))
+    bad_crypto=[
+        base+["mbedtls_ssl_handshake T 0 4"],
+        base+["mbedtls_net_connect T 0 4"],
+        base+["esp_transport_connect T 0 4"],
+        base+["mbedtls_sha256 T 0 nothex"],
+        base+["mbedtls_sha256 T 0 20"],
+        base[:1],
+        [base[0].replace(" 20"," 21"),base[1]],
+        [base[0].replace(" T "," D "),base[1]],
+        base+["mbedtls_extra T 0 4"],
+    ]
+    for observed in bad_crypto:
+        try: audit_mbedtls_match(reference,audit_http_symbols(hs+observed,True))
+        except ValueError: continue
+        raise ValueError("invalid transport or mbedTLS inventory accepted")
+    print("THERMION_COMBINED_MBEDTLS_SELFTEST "+json.dumps({"negative_cases":len(bad_crypto)}),flush=True)
     require(mmu_page("CONFIG_MMU_PAGE_SIZE=65536\n")==65536 and
             mmu_page("CONFIG_MMU_PAGE_SIZE=0x10000\n")==65536,"MMU config forms")
     invalid=("", "CONFIG_MMU_PAGE_SIZE=bad", "CONFIG_MMU_PAGE_SIZE=65536\nCONFIG_MMU_PAGE_SIZE=65536",
@@ -242,7 +286,9 @@ def inspect(profile,expected,marked,generated,sdk,gzip):
     symbols=run("riscv32-esp-elf-nm","-C","-P","-S","--defined-only",str(elf))
     lines=symbols.splitlines()
     audit_wifi_symbols(lines,profile>=6)
-    audit_http_symbols(lines,profile==7)
+    crypto=audit_http_symbols(lines,profile==7)
+    print("THERMION_COMBINED_MBEDTLS_INVENTORY "+json.dumps(
+        {"profile":profile,"symbols":crypto},sort_keys=True),flush=True)
     for name in ("app_main ","combined_web_witness() ","unavailable_composition() ",
                  "thm::run_foundation_smoke() ","thm::MockSafety::evaluate(",
                  "thm::MockOutputGate::observe(","thm::MockHeater::evaluate(",
@@ -317,7 +363,7 @@ def inspect(profile,expected,marked,generated,sdk,gzip):
             "normalized_command_sha256":sha(json.dumps(cmds).encode()),
             "sdkconfig_sha256":sha(config.encode()),"elf_sha256":sha(data),
             "map_sha256":sha(mapfile.read_bytes()),"resources":resources,
-            "modules":modules,"wifi_object":wifi,"http_objects":http,"witness_stack":stack_report(objects[0],WORK),
+            "modules":modules,"wifi_object":wifi,"http_objects":http,"mbedtls_symbols":crypto,"witness_stack":stack_report(objects[0],WORK),
             "all_first_party_frames":frames,"mmu_page_bytes":page,
             "asset_bytes_verified":bool(assets)}
 
@@ -336,7 +382,9 @@ def main():
     for p in (0,5,6,7):
         print(run("idf.py","-B","build","-DIDF_TARGET=esp32c3",f"-DTHM_WEB_RETAIN={p}","reconfigure"),flush=True)
         print(run("ninja","-C","build","thm_target_mock.elf"),flush=True)
-        result.append(inspect(p,expected,marked,generated,sdk,gzip))
+        observed=inspect(p,expected,marked,generated,sdk,gzip)
+        if result:audit_mbedtls_match(result[0]["mbedtls_symbols"],observed["mbedtls_symbols"])
+        result.append(observed)
         require(inventory()==after,"source drift")
     a,b,c,d=result
     for key in ("normalized_command_sha256","sdkconfig_sha256","modules","wifi_object","http_objects","mmu_page_bytes"):

@@ -1,0 +1,25 @@
+{
+  "status": "REV98_HOST_VERIFIED_COMBINED_HTTP_AUDIT_FAILED",
+  "tested_commit": "488541a6066b916b7655ef0e45cb03aa7b3027cc",
+  "host_run_id": 51827668975,
+  "host_jobs": {
+    "normal": 160228942423,
+    "sanitizer": 160228942767
+  },
+  "host_checks_per_profile": 53055,
+  "wifi_checks_per_profile": 3667,
+  "ctest_per_profile": 113,
+  "warning_markers_per_profile": 0,
+  "target_run_id": 51827668884,
+  "target_job_id": 160228942229,
+  "target_conclusion": "failure",
+  "failed_audit": "real HTTP or TLS entry retained",
+  "link_succeeded_before_audit": true,
+  "full_measurement_marker_present": false,
+  "diagnosis": "Overbroad mbedtls_ prefix conflates crypto support and transport. Actual offending name was not emitted; not proven false positive. Corrected audit retains explicit HTTP/TLS transport prohibitions and requires exact mbedTLS symbol inventory match across profiles; prints actual inventory and offending entries. No Rev98 HTTP cost accepted.",
+  "limits": [
+    "No real network, product image, runtime or physical operation."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
