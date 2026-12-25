@@ -59,6 +59,43 @@ int main(){
         v[11]=static_cast<char>('0'+i%10);
         check(select_web_asset(true,v).status==(i?S::available:S::not_acceptable),"qvalue grid");
     }
+    // Independent quality grammar and precedence matrix. Both orderings
+    // must give explicit gzip priority over wildcard, irrespective of q.
+    constexpr std::string_view valid_q[]{"0","0.","0.0","0.00","0.000","0.001","0.010",
+        "0.100","0.999","1","1.","1.0","1.00","1.000"};
+    for(std::size_t i=0;i<std::size(valid_q);++i){
+        for(std::size_t j=0;j<std::size(valid_q);++j){
+            std::string const g="GZip;q="+std::string(valid_q[i]);
+            std::string const w="*;Q="+std::string(valid_q[j]);
+            auto const expected=i>=5?S::available:S::not_acceptable;
+            check(select_web_asset_status(true,g+", "+w)==expected,"explicit priority forward");
+            check(select_web_asset_status(true,w+", "+g)==expected,"explicit priority reverse");
+            check(select_web_asset_status(true,"identity;q=1, "+w)==
+                (j>=5?S::available:S::not_acceptable),"wildcard ignores identity");
+            check(select_web_asset_status(true,g+", gzip;q=0")==S::invalid,"gzip duplicate any quality");
+            check(select_web_asset_status(true,w+", *;q=1")==S::invalid,"wild duplicate any quality");
+        }
+    }
+    for(unsigned i=0;i<1000;++i){
+        std::string v="gzip;q=1.000";
+        v[9]=static_cast<char>('0'+i/100);
+        v[10]=static_cast<char>('0'+(i/10)%10);
+        v[11]=static_cast<char>('0'+i%10);
+        check(select_web_asset_status(true,v)==(i?S::invalid:S::available),"one quality grid");
+    }
+    for(unsigned i=0;i<256;++i){
+        std::string v="gzip;q=0.0";v.push_back(static_cast<char>(i));v+='1';
+        // Exactly three decimal digits. Embedded whitespace and NUL
+        // cannot be accepted; outer whitespace is tested separately.
+        check(select_web_asset_status(true,v)==
+            (i>=static_cast<unsigned>('0')&&i<=static_cast<unsigned>('9')?S::available:S::invalid),
+            "quality byte domain");
+    }
+    for(auto v:{"gzip, identity;q=0, IDENTITY;q=1","gzip, unknown;q=1.001",
+                "gzip, br;q=0.0000","gzip, br;q=0.x","gzip, br;q=1.01"})
+        check(select_web_asset_status(true,v)==S::invalid,"late malformed or duplicate invalidates");
+    check(select_web_asset_status(true,"gzip, unknown;q=0, unknown;q=1")==S::available,
+          "duplicate unknown coding remains accepted");
     auto r=select_web_asset(true,"gzip");
     std::size_t offset=0;
     while(offset<r.body.size()){

@@ -34,17 +34,22 @@ bool token(std::string_view v) noexcept{
     }
     return true;
 }
-int quality(std::string_view v) noexcept{
-    if(v.empty()||(v.front()!='0'&&v.front()!='1'))return -1;
-    int q=v.front()=='1'?1000:0;
-    if(v.size()==1)return q;
-    if(v[1]!='.'||v.size()>5)return -1;
-    int scale=100;
-    for(std::size_t i=2;i<v.size();++i){
-        char c=v[i];if(c<'0'||c>'9'||(q==1000&&c!='0'))return -1;
-        q+=(c-'0')*scale;scale/=10;
+// Only zero versus positive quality matters for the sole representation.
+// Preserve the strict grammar (including at most three decimal digits).
+enum class Quality : std::uint8_t { invalid,zero,positive };
+Quality quality(std::string_view v) noexcept{
+    if(v.empty()||(v.front()!='0'&&v.front()!='1'))return Quality::invalid;
+    bool const one=v.front()=='1';
+    bool positive=one;
+    if(v.size()>1){
+        if(v[1]!='.'||v.size()>5)return Quality::invalid;
+        for(std::size_t i=2;i<v.size();++i){
+            char const c=v[i];
+            if(c<'0'||c>'9'||(one&&c!='0'))return Quality::invalid;
+            positive=positive||c!='0';
+        }
     }
-    return q;
+    return positive?Quality::positive:Quality::zero;
 }
 constexpr WebAssetResponse representation{WebAssetStatus::available,web_asset::gzip,
     "text/html; charset=utf-8","gzip","no-store","Accept-Encoding"};
@@ -55,7 +60,10 @@ WebAssetStatus select_web_asset_status(bool present,std::string_view field) noex
     if(!present)return field.empty()?WebAssetStatus::available:WebAssetStatus::invalid;
     field=trim(field);
     if(field.empty())return WebAssetStatus::not_acceptable;
-    int gzip=-1,wild=-1,identity=-1;std::size_t count=0;
+    // Three relevant codings: track occurrence independently of quality.
+    constexpr unsigned gzip=1U,wild=2U,identity=4U;
+    unsigned seen=0,positive=0;
+    std::size_t count=0;
     while(true){
         if(++count>max_tokens)return WebAssetStatus::invalid;
         auto const comma=delimiter(field,',');
@@ -63,19 +71,21 @@ WebAssetStatus select_web_asset_status(bool present,std::string_view field) noex
         auto const semicolon=delimiter(item,';');
         auto const coding=trim({item.data(),semicolon});
         if(!token(coding))return WebAssetStatus::invalid;
-        int q=1000;
+        auto q=Quality::positive;
         if(semicolon<item.size()){
             auto param=trim({item.data()+semicolon+1,item.size()-semicolon-1});
             if(param.size()<2||lower(param[0])!='q'||param[1]!='=')return WebAssetStatus::invalid;
             param.remove_prefix(2);
-            q=quality(param);if(q<0)return WebAssetStatus::invalid;
+            q=quality(param);if(q==Quality::invalid)return WebAssetStatus::invalid;
         }
-        int* slot=eq(coding,"gzip")?&gzip:eq(coding,"*")?&wild:eq(coding,"identity")?&identity:nullptr;
-        if(slot){if(*slot>=0)return WebAssetStatus::invalid;*slot=q;}
+        unsigned const bit=eq(coding,"gzip")?gzip:eq(coding,"*")?wild:eq(coding,"identity")?identity:0U;
+        if((seen&bit)!=0)return WebAssetStatus::invalid;
+        seen|=bit;
+        if(q==Quality::positive)positive|=bit;
         if(comma==field.size())break;
         field.remove_prefix(comma+1);
     }
-    if((gzip>=0?gzip:wild)>0)return WebAssetStatus::available;
+    if((positive&((seen&gzip)!=0?gzip:wild))!=0)return WebAssetStatus::available;
     return WebAssetStatus::not_acceptable;
 }
 WebAssetResponse select_web_asset(bool present,std::string_view field) noexcept{
