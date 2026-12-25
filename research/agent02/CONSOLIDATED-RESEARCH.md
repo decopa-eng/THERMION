@@ -538,3 +538,7 @@ This section records one pinned source inventory; original files need not be con
 ## 7. Consolidation verification
 
 26/26 stage reports represented; 151/151 indexed finding IDs retrieved from exact pinned report blobs and matched at recorded source lines; 151/151 single primary domain assignments; 25/25 domains; 151 grouped historical trace entries after exact-text grouping; 61 pre-existing Agent 02 artifacts inventoried from complete Git tree. Historical ID coverage is not a semantic count of distinct defects. Editorial grouping is not a product requirement approval. Later stage reports were reviewed separately; evidence inventory preserves raw artifacts without inlining entire logs, models or JSON. No original report, model, evidence file, specification or handoff overwritten. All substantive conclusions in English. This document is the authoritative consolidated research reading point; archived source evidence remains the authoritative provenance.
+
+## R027 direct structural audit
+
+[Detailed audit](dragon-structure-r027.md): 27 reference components, 36 source anchors and 14 domain reviews, header/docs pin comparison. Existing R004/R005 pin research preserved. No physical confirmation or source admission.

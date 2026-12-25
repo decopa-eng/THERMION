@@ -1,0 +1,1112 @@
+{
+  "input_commit": "a37630dad65bfe06412d642d94726cafb719163f",
+  "reference_heads": [
+    [
+      "plastikman/DragonBreath",
+      "274acfdf8c6f62ed824bed2ef599a38176dcf3dc"
+    ],
+    [
+      "justinh-rahb/dragon-core",
+      "cc66dfaccc3b62a1ab08ab130a49c5a3b249cdee"
+    ]
+  ],
+  "components": [
+    {
+      "family": "Breath",
+      "id": "db_klipper_mqtt",
+      "modules": [
+        "thm_api",
+        "thm_modes",
+        "thm_mqtt",
+        "thm_auth"
+      ],
+      "stages": [
+        "WF-08",
+        "WF-10",
+        "WF-11"
+      ],
+      "topic": "Remote helper lease and retained messages"
+    },
+    {
+      "family": "Breath",
+      "id": "db_portal",
+      "modules": [
+        "thm_provisioning",
+        "thm_config",
+        "thm_api",
+        "thm_auth",
+        "thm_update"
+      ],
+      "stages": [
+        "WF-09",
+        "WF-10",
+        "WF-12",
+        "WF-14"
+      ],
+      "topic": "Product callbacks and recovery"
+    },
+    {
+      "family": "Breath",
+      "id": "pb_board",
+      "modules": [
+        "thm_board",
+        "thm_hal",
+        "thm_actuator_hal"
+      ],
+      "stages": [
+        "WF-05",
+        "WF-06",
+        "WF-07",
+        "WF-16",
+        "WF-17"
+      ],
+      "topic": "Board revision and pin ownership"
+    },
+    {
+      "family": "Breath",
+      "id": "pb_buttons",
+      "modules": [
+        "thm_hal",
+        "thm_local_ui",
+        "thm_modes"
+      ],
+      "stages": [
+        "WF-05",
+        "WF-08",
+        "WF-17"
+      ],
+      "topic": "Local event and gesture"
+    },
+    {
+      "family": "Breath",
+      "id": "pb_fan",
+      "modules": [
+        "thm_fan",
+        "thm_output_gate",
+        "thm_actuator_hal",
+        "thm_safety"
+      ],
+      "stages": [
+        "WF-07",
+        "WF-08",
+        "WF-17",
+        "WF-18"
+      ],
+      "topic": "Binary fan demand and event-loss evidence"
+    },
+    {
+      "family": "Breath",
+      "id": "pb_ha",
+      "modules": [
+        "thm_mqtt",
+        "thm_api",
+        "thm_auth",
+        "thm_modes"
+      ],
+      "stages": [
+        "WF-01",
+        "WF-10",
+        "WF-11",
+        "WF-21"
+      ],
+      "topic": "Optional Home Assistant control vs telemetry"
+    },
+    {
+      "family": "Breath",
+      "id": "pb_heater",
+      "modules": [
+        "thm_regulation",
+        "thm_heater",
+        "thm_safety",
+        "thm_output_gate"
+      ],
+      "stages": [
+        "WF-07",
+        "WF-08",
+        "WF-18"
+      ],
+      "topic": "Regulation versus independent protection"
+    },
+    {
+      "family": "Breath",
+      "id": "pb_hil",
+      "modules": [
+        "thm_app",
+        "thm_runtime",
+        "thm_diagnostics",
+        "thm_output_gate"
+      ],
+      "stages": [
+        "WF-04",
+        "WF-15",
+        "WF-16",
+        "WF-17",
+        "WF-21"
+      ],
+      "topic": "Test protocol and build exclusion"
+    },
+    {
+      "family": "Breath",
+      "id": "pb_httpd",
+      "modules": [
+        "thm_api",
+        "thm_http",
+        "thm_auth",
+        "thm_diagnostics"
+      ],
+      "stages": [
+        "WF-10",
+        "WF-12",
+        "WF-13",
+        "WF-15"
+      ],
+      "topic": "Product API and streaming lifecycle"
+    },
+    {
+      "family": "Breath",
+      "id": "pb_leds",
+      "modules": [
+        "thm_hal",
+        "thm_local_ui"
+      ],
+      "stages": [
+        "WF-05",
+        "WF-08",
+        "WF-12",
+        "WF-17"
+      ],
+      "topic": "Indicator versus console ownership"
+    },
+    {
+      "family": "Breath",
+      "id": "pb_ntc",
+      "modules": [
+        "thm_hal",
+        "thm_sensor",
+        "thm_safety"
+      ],
+      "stages": [
+        "WF-05",
+        "WF-06",
+        "WF-07",
+        "WF-17"
+      ],
+      "topic": "Sensor validity and independent calibration"
+    },
+    {
+      "family": "Breath",
+      "id": "pb_peer",
+      "modules": [
+        "thm_printer_common",
+        "thm_modes",
+        "thm_safety"
+      ],
+      "stages": [
+        "WF-01",
+        "WF-10",
+        "WF-11",
+        "WF-23"
+      ],
+      "topic": "Peer observations only, conditional"
+    },
+    {
+      "family": "Breath",
+      "id": "pb_policy",
+      "modules": [
+        "thm_modes",
+        "thm_runtime",
+        "thm_safety"
+      ],
+      "stages": [
+        "WF-07",
+        "WF-08",
+        "WF-10",
+        "WF-21"
+      ],
+      "topic": "Exclusive intent and STOP/re-arm"
+    },
+    {
+      "family": "Core",
+      "id": "dc_bambu",
+      "modules": [
+        "thm_printer_bambu",
+        "thm_printer_common",
+        "thm_mqtt"
+      ],
+      "stages": [
+        "WF-10",
+        "WF-11",
+        "WF-17"
+      ],
+      "topic": "Discovery, source identity and freshness"
+    },
+    {
+      "family": "Core",
+      "id": "dc_breath_link",
+      "modules": [
+        "thm_printer_common",
+        "thm_modes"
+      ],
+      "stages": [
+        "WF-01",
+        "WF-11",
+        "WF-23"
+      ],
+      "topic": "Cross-device advisory link, conditional"
+    },
+    {
+      "family": "Core",
+      "id": "dc_evlog",
+      "modules": [
+        "thm_diagnostics",
+        "thm_api"
+      ],
+      "stages": [
+        "WF-10",
+        "WF-13",
+        "WF-19"
+      ],
+      "topic": "Bounded passive event and console history"
+    },
+    {
+      "family": "Core",
+      "id": "dc_lighting",
+      "modules": [
+        "thm_local_ui",
+        "thm_web_ui"
+      ],
+      "stages": [
+        "WF-01",
+        "WF-12",
+        "WF-23"
+      ],
+      "topic": "Conditional visual capabilities"
+    },
+    {
+      "family": "Core",
+      "id": "dc_moonraker",
+      "modules": [
+        "thm_printer_klipper",
+        "thm_websocket",
+        "thm_printer_common"
+      ],
+      "stages": [
+        "WF-10",
+        "WF-11",
+        "WF-17"
+      ],
+      "topic": "Session and material observation"
+    },
+    {
+      "family": "Core",
+      "id": "dc_mqtt",
+      "modules": [
+        "thm_mqtt",
+        "thm_tls",
+        "thm_wifi"
+      ],
+      "stages": [
+        "WF-10",
+        "WF-13",
+        "WF-19"
+      ],
+      "topic": "Transport ownership, fragments and cleanup"
+    },
+    {
+      "family": "Core",
+      "id": "dc_peer",
+      "modules": [
+        "thm_printer_common",
+        "thm_auth",
+        "thm_modes"
+      ],
+      "stages": [
+        "WF-01",
+        "WF-10",
+        "WF-11",
+        "WF-23"
+      ],
+      "topic": "Peer trust, freshness and capability"
+    },
+    {
+      "family": "Core",
+      "id": "dc_pid",
+      "modules": [
+        "thm_regulation"
+      ],
+      "stages": [
+        "WF-06",
+        "WF-08",
+        "WF-18",
+        "WF-19"
+      ],
+      "topic": "Pure regulation semantics"
+    },
+    {
+      "family": "Core",
+      "id": "dc_portal",
+      "modules": [
+        "thm_provisioning",
+        "thm_http",
+        "thm_api",
+        "thm_auth",
+        "thm_update"
+      ],
+      "stages": [
+        "WF-09",
+        "WF-10",
+        "WF-12",
+        "WF-14"
+      ],
+      "topic": "Transport versus product policy"
+    },
+    {
+      "family": "Core",
+      "id": "dc_prusa",
+      "modules": [
+        "thm_printer_prusa",
+        "thm_printer_common",
+        "thm_http"
+      ],
+      "stages": [
+        "WF-10",
+        "WF-11",
+        "WF-17"
+      ],
+      "topic": "Model/material/freshness"
+    },
+    {
+      "family": "Core",
+      "id": "dc_registry",
+      "modules": [
+        "thm_printer_common",
+        "thm_provisioning"
+      ],
+      "stages": [
+        "WF-01",
+        "WF-10",
+        "WF-11",
+        "WF-23"
+      ],
+      "topic": "Optional family discovery"
+    },
+    {
+      "family": "Core",
+      "id": "dc_source",
+      "modules": [
+        "thm_modes",
+        "thm_config",
+        "thm_storage"
+      ],
+      "stages": [
+        "WF-08",
+        "WF-09",
+        "WF-10",
+        "WF-21"
+      ],
+      "topic": "Source selection versus live intent"
+    },
+    {
+      "family": "Core",
+      "id": "dc_ui",
+      "modules": [
+        "thm_web_ui",
+        "thm_api"
+      ],
+      "stages": [
+        "WF-10",
+        "WF-12",
+        "WF-15",
+        "WF-21"
+      ],
+      "topic": "Capability and cache truth"
+    },
+    {
+      "family": "Core",
+      "id": "dc_wifi",
+      "modules": [
+        "thm_wifi",
+        "thm_provisioning",
+        "thm_tls"
+      ],
+      "stages": [
+        "WF-10",
+        "WF-13",
+        "WF-17",
+        "WF-19"
+      ],
+      "topic": "AP/STA, link generation and resource ownership"
+    }
+  ],
+  "findings": [
+    {
+      "id": "DF-01",
+      "topic": "Structure",
+      "conclusion": "Actual 13 Breath and 14 Core directories; Core README initial eight is incomplete. Breath declares 11 shared dependencies. Many-to-many destinations below are not a code-port plan or actual linker retention.",
+      "stages": [
+        "WF-01",
+        "WF-02",
+        "WF-04",
+        "WF-15"
+      ],
+      "tasks": [
+        "THM-WP-CR-02",
+        "THM-WP-CR-03",
+        "THM-WP-CR-07",
+        "THM-WP-SDK-05",
+        "THM-WP-SDK-07"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "DF-02",
+      "topic": "Pins and board",
+      "conclusion": "Prior R004/R005 already covered all 22 SoC GPIOs and 15 candidate MINI pads. Board header and documentation match reported roles; heater and NTC explicitly inferred. Board identity, polarity, USB/JTAG/UART/strap conflict and reset require qualified evidence.",
+      "stages": [
+        "WF-05",
+        "WF-06",
+        "WF-07",
+        "WF-16",
+        "WF-17"
+      ],
+      "tasks": [
+        "THM-WP-HAL-01",
+        "THM-WP-HAL-02",
+        "THM-WP-HAL-03",
+        "THM-WP-HAL-04",
+        "THM-WP-HAL-13",
+        "THM-WP-P0-01",
+        "THM-WP-P0-03"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "DF-03",
+      "topic": "Fan capability",
+      "conclusion": "Reference documents binary fan policy despite triac hardware; PWM, RPM, demand and actual airflow distinct. Capability-qualify HAL-06/FAN-03, no variable-speed or tach assumption, independent event-loss shutdown. No switching implementation imported.",
+      "stages": [
+        "WF-01",
+        "WF-05",
+        "WF-07",
+        "WF-08",
+        "WF-17",
+        "WF-18"
+      ],
+      "tasks": [
+        "THM-WP-HAL-06",
+        "THM-WP-FAN-02",
+        "THM-WP-FAN-03",
+        "THM-WP-FAN-05",
+        "THM-WP-FAN-06",
+        "THM-WP-FAN-07",
+        "THM-WP-P0-02"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "DF-04",
+      "topic": "Sensor metrology",
+      "conclusion": "Reference divider variants and strap; earlier common-bias and swapped-routing evidence. Independently verify board/channel identity, ADC calibration vs thermistor conversion, age/epoch and uncertainty. No reference constants, curve or fallback imported.",
+      "stages": [
+        "WF-05",
+        "WF-06",
+        "WF-07",
+        "WF-17",
+        "WF-18"
+      ],
+      "tasks": [
+        "THM-WP-SNS-01",
+        "THM-WP-SNS-03",
+        "THM-WP-SNS-04",
+        "THM-WP-SNS-05",
+        "THM-WP-SNS-08",
+        "THM-WP-SNS-12",
+        "THM-WP-P0-03"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "DF-05",
+      "topic": "Authority and remote lease",
+      "conclusion": "Source selection distinct from mode. Manual helper versus material-aware AUTO separate; test expired/retained commands, unbind, missing material, stale observations. HA, helper and material zones are optional scope decisions.",
+      "stages": [
+        "WF-01",
+        "WF-08",
+        "WF-10",
+        "WF-11",
+        "WF-21"
+      ],
+      "tasks": [
+        "THM-WP-MOD-04",
+        "THM-WP-MOD-09",
+        "THM-WP-MOD-10",
+        "THM-WP-MOD-11",
+        "THM-WP-MOD-12",
+        "THM-WP-NET-08",
+        "THM-WP-NET-12",
+        "THM-WP-INT-10"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "DF-06",
+      "topic": "Local controls and cooling",
+      "conclusion": "Reported multi/long press, fault acknowledgement and session-gated purge; reference documents hot reboot cooling limitation and panic-off not emergency stop. Independently determine safe behavior; no copied gesture/duration/reboot policy.",
+      "stages": [
+        "WF-01",
+        "WF-07",
+        "WF-08",
+        "WF-09",
+        "WF-12",
+        "WF-17",
+        "WF-18"
+      ],
+      "tasks": [
+        "THM-WP-LOC-01",
+        "THM-WP-LOC-02",
+        "THM-WP-LOC-07",
+        "THM-WP-SAF-09",
+        "THM-WP-SAF-10",
+        "THM-WP-SAF-13",
+        "THM-WP-FAN-08",
+        "THM-WP-NVS-12"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "DF-07",
+      "topic": "HIL isolation",
+      "conclusion": "Upstream reports generic devboard UART qualification, native USB app endpoint nonresponse and real-Panda non-heating smoke only dated 2026-07-23. Generic devboard excludes product GPIO/ADC backends. Host flags not protocol authentication. THERMION target_mock is not generic devboard; if selected prove full product-specific I/O exclusion, release test-command absence and separate authorized context.",
+      "stages": [
+        "WF-04",
+        "WF-13",
+        "WF-15",
+        "WF-16",
+        "WF-17",
+        "WF-21"
+      ],
+      "tasks": [
+        "THM-WP-SDK-11",
+        "THM-WP-TST-03",
+        "THM-WP-TST-07",
+        "THM-WP-TST-13",
+        "THM-WP-TST-18",
+        "THM-WP-SAF-12",
+        "THM-WP-AC-23"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "DF-08",
+      "topic": "Build provenance",
+      "conclusion": "Breath CI 5.3.5, minimum 5.3.2; Core CI 5.3. Manifest nine tag v0.36.0 and two full commit pins (Bambu/UI). Core recommends committed lock; Breath regenerates uncommitted lock. Independently verify SDK 6.1.1, effective GNU C++23, resolved lock, warning coverage and final link.",
+      "stages": [
+        "WF-03",
+        "WF-04",
+        "WF-15",
+        "WF-16",
+        "WF-19",
+        "WF-21"
+      ],
+      "tasks": [
+        "THM-WP-SDK-01",
+        "THM-WP-SDK-02",
+        "THM-WP-SDK-07",
+        "THM-WP-SDK-12",
+        "THM-WP-TST-13",
+        "THM-WP-TST-18",
+        "THM-WP-TST-19",
+        "THM-WP-AC-22"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "DF-09",
+      "topic": "Image and recovery",
+      "conclusion": "Reference historical stock-layout app-only model reported implemented v1.0.0; README warns about newer stock and image types. Verify actual app/full image, boot/table/NVS, rollback and interpreter/port identity separately. No imported offsets or write instructions. P0-05 remains open.",
+      "stages": [
+        "WF-04",
+        "WF-09",
+        "WF-14",
+        "WF-16",
+        "WF-17",
+        "WF-20",
+        "WF-21"
+      ],
+      "tasks": [
+        "THM-WP-SDK-09",
+        "THM-WP-SDK-10",
+        "THM-WP-OTA-02",
+        "THM-WP-OTA-03",
+        "THM-WP-OTA-06",
+        "THM-WP-USB-04",
+        "THM-WP-USB-05",
+        "THM-WP-USB-06",
+        "THM-WP-P0-05"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "DF-10",
+      "topic": "UI and diagnostics",
+      "conclusion": "Capability-aware compressed asset, event stream/fallback, bounded console, browser-side history, opt-in update checks. Require unknown capability not expose unverified controls, boot/schema/cache identity, auth/privacy and measured overhead. No copied schema, routes/assets or claimed savings.",
+      "stages": [
+        "WF-10",
+        "WF-12",
+        "WF-13",
+        "WF-15",
+        "WF-19",
+        "WF-21"
+      ],
+      "tasks": [
+        "THM-WP-UI-03",
+        "THM-WP-UI-13",
+        "THM-WP-UI-14",
+        "THM-WP-UI-15",
+        "THM-WP-UI-18",
+        "THM-WP-NET-13",
+        "THM-WP-DIA-01",
+        "THM-WP-DIA-11",
+        "THM-WP-AC-21"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "DF-11",
+      "topic": "Printer helpers",
+      "conclusion": "Documented external distribution integration, startup/wait/cancel, browser-only G-code helper. Conditional scope, explicit ownership, safe cancellation, actual printer validation and original interface; no helper or G-code imported.",
+      "stages": [
+        "WF-01",
+        "WF-10",
+        "WF-11",
+        "WF-12",
+        "WF-21",
+        "WF-23"
+      ],
+      "tasks": [
+        "THM-WP-CR-03",
+        "THM-WP-INT-01",
+        "THM-WP-INT-10",
+        "THM-WP-INT-11",
+        "THM-WP-INT-12",
+        "THM-WP-REL-12",
+        "THM-WP-AC-24"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "DF-12",
+      "topic": "Future integration RFCs",
+      "conclusion": "RFC 0001–0004 are Proposed. Wired separate safety MCU future hardware, not retrofit; ESP-NOW peripheral fabric not heater interlock; peer observations advisory with local protection. Family dashboard, Vent link, lighting/registry conditional, no extra hardware scope.",
+      "stages": [
+        "WF-01",
+        "WF-02",
+        "WF-10",
+        "WF-11",
+        "WF-23"
+      ],
+      "tasks": [
+        "THM-WP-CR-03",
+        "THM-WP-CR-07",
+        "THM-WP-NET-07",
+        "THM-WP-INT-01",
+        "THM-WP-AC-24",
+        "THM-WP-RES-05"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "DF-13",
+      "topic": "Persistence",
+      "conclusion": "Product settings, credentials, authorization, provisioning, reboot and factory reset separate. Whole-change validation, durable faults distinct from live intent, explicit reset scope, no silent erase or credential loss.",
+      "stages": [
+        "WF-08",
+        "WF-09",
+        "WF-10",
+        "WF-14",
+        "WF-17",
+        "WF-21"
+      ],
+      "tasks": [
+        "THM-WP-NVS-04",
+        "THM-WP-NVS-05",
+        "THM-WP-NVS-08",
+        "THM-WP-NVS-09",
+        "THM-WP-NVS-10",
+        "THM-WP-NVS-12",
+        "THM-WP-SEC-03",
+        "THM-WP-OTA-08"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "DF-14",
+      "topic": "Evidence limits",
+      "conclusion": "Pinned upstream heads unchanged from R001/R007. MIT metadata not admission. Features document v1.1.16 differs from HEAD; plans, CI declarations and reported bench results not THERMION proof. Analyst saw limited board source and build declarations; not unexposed implementer.",
+      "stages": [
+        "WF-00",
+        "WF-01",
+        "WF-02",
+        "WF-21",
+        "WF-23"
+      ],
+      "tasks": [
+        "THM-WP-CR-01",
+        "THM-WP-CR-04",
+        "THM-WP-CR-05",
+        "THM-WP-CR-06",
+        "THM-WP-CR-08",
+        "THM-WP-AC-25"
+      ],
+      "status": "REVIEW_REQUIRED"
+    }
+  ],
+  "anchors": [
+    {
+      "family": "Breath",
+      "path": "docs/HARDWARE.md",
+      "blob": "2f885f0a8b3c8900145bb036a610bc883c2730f3",
+      "bytes": 3651,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/docs/HARDWARE.md"
+    },
+    {
+      "family": "Breath",
+      "path": "components/pb_board/include/pb_board.h",
+      "blob": "5d2fb8686b8ad71c9ed9dd0aafd5240f02c09632",
+      "bytes": 4253,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/components/pb_board/include/pb_board.h"
+    },
+    {
+      "family": "Breath",
+      "path": "components/pb_board/pb_board.c",
+      "blob": "2bc4b31cb83cdd93ac01c63cc40deea052628bee",
+      "bytes": 3585,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/components/pb_board/pb_board.c"
+    },
+    {
+      "family": "Breath",
+      "path": "docs/NTC_CONVERSION.md",
+      "blob": "2145bb35f24ab4d4392934d74c447882bfd3c56d",
+      "bytes": 13212,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/docs/NTC_CONVERSION.md"
+    },
+    {
+      "family": "Breath",
+      "path": "README.md",
+      "blob": "8c09e87e10e3b3dded08127774827d600fd235d6",
+      "bytes": 27879,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/README.md"
+    },
+    {
+      "family": "Breath",
+      "path": "docs/FEATURES.md",
+      "blob": "467de2d959cc85b33838dd94c526109295186b40",
+      "bytes": 14736,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/docs/FEATURES.md"
+    },
+    {
+      "family": "Breath",
+      "path": "docs/OEM_PARITY.md",
+      "blob": "80d9f2c2f3a724210b7d5709efbd468e9fbe1940",
+      "bytes": 7835,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/docs/OEM_PARITY.md"
+    },
+    {
+      "family": "Breath",
+      "path": "docs/SAFETY.md",
+      "blob": "5e8a6537a8a3bb834a0129795da6453fbbd619a1",
+      "bytes": 10060,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/docs/SAFETY.md"
+    },
+    {
+      "family": "Breath",
+      "path": "docs/control-source.md",
+      "blob": "998d4308bb8b0ab539e78988a0633e212111f900",
+      "bytes": 4634,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/docs/control-source.md"
+    },
+    {
+      "family": "Breath",
+      "path": "docs/api-v2.md",
+      "blob": "28a7b5be182bb960f8670a5c8e994e81e703c1c7",
+      "bytes": 16357,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/docs/api-v2.md"
+    },
+    {
+      "family": "Breath",
+      "path": "docs/HIL.md",
+      "blob": "e931698c0f462fdb634e1e3150d1f78b69ba1a17",
+      "bytes": 15749,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/docs/HIL.md"
+    },
+    {
+      "family": "Breath",
+      "path": "docs/WINDOWS_RECOVERY.md",
+      "blob": "a1276943cbf272d3053092469f24863e998121be",
+      "bytes": 3801,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/docs/WINDOWS_RECOVERY.md"
+    },
+    {
+      "family": "Breath",
+      "path": "docs/USING_THE_HEATER.md",
+      "blob": "0e719af3173fc518a543ec080d303ea6934228d5",
+      "bytes": 19422,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/docs/USING_THE_HEATER.md"
+    },
+    {
+      "family": "Breath",
+      "path": "docs/KLIPPER_DISTRIBUTION_INTEGRATION.md",
+      "blob": "a7e49bceaeba5fbe976134cc77e4ed5f084f3225",
+      "bytes": 19659,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/docs/KLIPPER_DISTRIBUTION_INTEGRATION.md"
+    },
+    {
+      "family": "Breath",
+      "path": "tools/start-gcode-helper/README.md",
+      "blob": "91d56dcb791f6a3c5aaa007492c96608e87f78ce",
+      "bytes": 1509,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/tools/start-gcode-helper/README.md"
+    },
+    {
+      "family": "Breath",
+      "path": "VENDORING.md",
+      "blob": "df26fae0506a02f56de84389d0e3b2ad0b8b4ac1",
+      "bytes": 2676,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/VENDORING.md"
+    },
+    {
+      "family": "Breath",
+      "path": "CMakeLists.txt",
+      "blob": "0708169abe5d0b4e8836f2bc21f5653d1f1daef5",
+      "bytes": 3757,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/CMakeLists.txt"
+    },
+    {
+      "family": "Breath",
+      "path": "main/CMakeLists.txt",
+      "blob": "293c5cc69e8bbbb714d9dbbe8788b601f38bd07e",
+      "bytes": 307,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/main/CMakeLists.txt"
+    },
+    {
+      "family": "Breath",
+      "path": "main/idf_component.yml",
+      "blob": "28eeedc00d4cf80e35dfd84d078ab56cbc9c44ce",
+      "bytes": 1396,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/main/idf_component.yml"
+    },
+    {
+      "family": "Breath",
+      "path": ".github/workflows/firmware-build.yml",
+      "blob": "9f6c0f0400275519080ec4a736e9196b8de6c961",
+      "bytes": 7057,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/.github/workflows/firmware-build.yml"
+    },
+    {
+      "family": "Breath",
+      "path": "plans/README.md",
+      "blob": "8645911a51fc1ec07d0bd860f1f6b0aba4bcebbd",
+      "bytes": 981,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/plans/README.md"
+    },
+    {
+      "family": "Breath",
+      "path": "plans/rfcs/README.md",
+      "blob": "a62948df1a0934a07e628076682dd37ebc953029",
+      "bytes": 2437,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/plans/rfcs/README.md"
+    },
+    {
+      "family": "Breath",
+      "path": "plans/rfcs/0001-dragon-integration-planes.md",
+      "blob": "6cb36427b9c9d1efb2f93870d89ae2692e5c4540",
+      "bytes": 8718,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/plans/rfcs/0001-dragon-integration-planes.md"
+    },
+    {
+      "family": "Breath",
+      "path": "plans/rfcs/0002-wired-safety-spine.md",
+      "blob": "bf0ae74f429b2866267d9a7158878a6aa87915f9",
+      "bytes": 8757,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/plans/rfcs/0002-wired-safety-spine.md"
+    },
+    {
+      "family": "Breath",
+      "path": "plans/rfcs/0003-esp-now-peripheral-fabric.md",
+      "blob": "087721f7cd70383071eea6255a8833dc94cdfca9",
+      "bytes": 13867,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/plans/rfcs/0003-esp-now-peripheral-fabric.md"
+    },
+    {
+      "family": "Breath",
+      "path": "plans/rfcs/0004-peer-capability-plane.md",
+      "blob": "2ab2c74c85d819b23e0d19d698abc364172ea09c",
+      "bytes": 12053,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/plans/rfcs/0004-peer-capability-plane.md"
+    },
+    {
+      "family": "Breath",
+      "path": "plans/dragon-family-unification.md",
+      "blob": "18eda713ce743f71e75e168ce6cb32c5448e4856",
+      "bytes": 9119,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/plans/dragon-family-unification.md"
+    },
+    {
+      "family": "Breath",
+      "path": "plans/decouple-httpd-device-interface.md",
+      "blob": "39c6f45ef7c51610d402b8ea9817bbaf603078c9",
+      "bytes": 7885,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/plans/decouple-httpd-device-interface.md"
+    },
+    {
+      "family": "Breath",
+      "path": "plans/stock-layout-canonical.md",
+      "blob": "f7d4e0c71df144bb801183ca50e92301918e9e06",
+      "bytes": 6074,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/plans/stock-layout-canonical.md"
+    },
+    {
+      "family": "Breath",
+      "path": "plans/diag-console-pages.md",
+      "blob": "29ac770b69b623d26a507230979df985a8d345a7",
+      "bytes": 7374,
+      "url": "https://github.com/plastikman/DragonBreath/blob/274acfdf8c6f62ed824bed2ef599a38176dcf3dc/plans/diag-console-pages.md"
+    },
+    {
+      "family": "Core",
+      "path": "README.md",
+      "blob": "b42fba6c17c30b5dd7e8513455269ce43e37c0aa",
+      "bytes": 4051,
+      "url": "https://github.com/justinh-rahb/dragon-core/blob/cc66dfaccc3b62a1ab08ab130a49c5a3b249cdee/README.md"
+    },
+    {
+      "family": "Core",
+      "path": "components/dc_portal/README.md",
+      "blob": "1494bb02c3e85f55eb66641a7ef0eb5c4ebbb64b",
+      "bytes": 1478,
+      "url": "https://github.com/justinh-rahb/dragon-core/blob/cc66dfaccc3b62a1ab08ab130a49c5a3b249cdee/components/dc_portal/README.md"
+    },
+    {
+      "family": "Core",
+      "path": "components/dc_ui/README.md",
+      "blob": "6da309fe81fd43e284537092e8db64b6c121b806",
+      "bytes": 5621,
+      "url": "https://github.com/justinh-rahb/dragon-core/blob/cc66dfaccc3b62a1ab08ab130a49c5a3b249cdee/components/dc_ui/README.md"
+    },
+    {
+      "family": "Core",
+      "path": "docs/rfc-family-dashboard.md",
+      "blob": "6ffc7fdf55b67a8fadbf2f59f655a994280e2a5c",
+      "bytes": 8216,
+      "url": "https://github.com/justinh-rahb/dragon-core/blob/cc66dfaccc3b62a1ab08ab130a49c5a3b249cdee/docs/rfc-family-dashboard.md"
+    },
+    {
+      "family": "Core",
+      "path": "docs/rfc-vent-breath-link.md",
+      "blob": "f23e7fc5741db8cb3a971dca6b094f652adc9508",
+      "bytes": 13676,
+      "url": "https://github.com/justinh-rahb/dragon-core/blob/cc66dfaccc3b62a1ab08ab130a49c5a3b249cdee/docs/rfc-vent-breath-link.md"
+    },
+    {
+      "family": "Core",
+      "path": ".github/workflows/host-tests.yml",
+      "blob": "5755e35d9bea9e5ac378085200fd327dd88068bf",
+      "bytes": 1935,
+      "url": "https://github.com/justinh-rahb/dragon-core/blob/cc66dfaccc3b62a1ab08ab130a49c5a3b249cdee/.github/workflows/host-tests.yml"
+    }
+  ],
+  "pin_candidates": [
+    [
+      0,
+      12,
+      "ADC1_CH0 chamber candidate",
+      "inferred, routing varies"
+    ],
+    [
+      1,
+      13,
+      "ADC1_CH1 PTC candidate",
+      "inferred, routing varies"
+    ],
+    [
+      2,
+      5,
+      "Dry button",
+      "strap"
+    ],
+    [
+      3,
+      6,
+      "Fan drive candidate",
+      "actual load and polarity open"
+    ],
+    [
+      4,
+      18,
+      "Dry LED",
+      "JTAG"
+    ],
+    [
+      5,
+      19,
+      "On LED",
+      "JTAG"
+    ],
+    [
+      6,
+      20,
+      "Auto LED",
+      "JTAG/startup"
+    ],
+    [
+      7,
+      21,
+      "External event / zero-cross candidate",
+      "waveform/loss open"
+    ],
+    [
+      8,
+      22,
+      "Auto button",
+      "strap/runtime distinct"
+    ],
+    [
+      9,
+      23,
+      "Power button",
+      "download strap, not emergency stop"
+    ],
+    [
+      10,
+      16,
+      "On button",
+      "runtime/startup distinct"
+    ],
+    [
+      18,
+      26,
+      "Heater candidate",
+      "inferred, USB D- and reset"
+    ],
+    [
+      19,
+      27,
+      "Divider identity candidate",
+      "USB D+ and identity ambiguity"
+    ],
+    [
+      20,
+      30,
+      "UART RX candidate",
+      "bridge unverified"
+    ],
+    [
+      21,
+      31,
+      "Power LED / UART TX",
+      "shared ownership"
+    ]
+  ],
+  "status": "ANALYST_ONLY",
+  "physical_validation": false
+}

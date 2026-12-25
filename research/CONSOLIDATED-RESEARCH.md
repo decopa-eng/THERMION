@@ -1,6 +1,6 @@
 # THERMION — Unified Research and Evidence Catalogue
 
-**Document:** THM-RESEARCH-MASTER · **Revision:** 08 · **Date:** 2026-12-25  
+**Document:** THM-RESEARCH-MASTER · **Revision:** 09 · **Date:** 2026-12-25  
 **Scope:** Agents 00, 01, 02, 98 and 99 · **Language:** Technical English  
 **Pinned source snapshot:** [`d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc`](https://github.com/decopa-eng/THERMION/tree/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc)  
 **Current inventory snapshot:** `1b6554d11a9c50ed2daf06710a7459ee06b28a08` (see Sections K–P)  
@@ -3311,3 +3311,47 @@ All 175 files under tools/ and .github/ at the same input snapshot are indexed f
 - Agent 00: 131 previously non-direct root reports/catalogues covered by thematic register, 129 with existing research-index summary lines; remaining 2 use bounded source-specific fallback. Primary catalogue and supplement are integrated as historical summaries.
 - Agent 98: separate 51-stage source screen retained; R-stage technical synthesis and 61 historical summary entries added; RP closure and recovery incident included. Agent 01/02/99 detailed existing sections retained, with canonical sources and evidence identities. All 909 research paths indexed exactly once in Section N, with 175 tool/workflow paths in O.
 - No independent test replay, exhaustive line-by-line reread of 909 raw files, new reverse engineering, firmware implementation, licensing approval or safety acceptance occurred in this editorial audit. No original evidence removed. Overlap between historical summary layers is traceability, not new distinct findings; do not total heterogeneous counts. Full raw artifacts are linked rather than copied into the master. Targeted research stays closed absent a concrete new gap.
+
+
+## Q. Dragon structural and hardware reconciliation (Rev09)
+
+[Detailed R027](agent02/dragon-structure-r027.md). Existing R004/R005 cover 22 GPIO/15 candidate pads; direct reference header/docs and component/build inventory added. Upstream heads unchanged. 27 reference component routes, 36 pinned anchors, 14 domain reviews.
+
+| GPIO | Candidate MINI pad | Reference role | Caveat |
+|---:|---:|---|---|
+| 0 | 12 | ADC1_CH0 chamber candidate | inferred, routing varies |
+| 1 | 13 | ADC1_CH1 PTC candidate | inferred, routing varies |
+| 2 | 5 | Dry button | strap |
+| 3 | 6 | Fan drive candidate | actual load and polarity open |
+| 4 | 18 | Dry LED | JTAG |
+| 5 | 19 | On LED | JTAG |
+| 6 | 20 | Auto LED | JTAG/startup |
+| 7 | 21 | External event / zero-cross candidate | waveform/loss open |
+| 8 | 22 | Auto button | strap/runtime distinct |
+| 9 | 23 | Power button | download strap, not emergency stop |
+| 10 | 16 | On button | runtime/startup distinct |
+| 18 | 26 | Heater candidate | inferred, USB D- and reset |
+| 19 | 27 | Divider identity candidate | USB D+ and identity ambiguity |
+| 20 | 30 | UART RX candidate | bridge unverified |
+| 21 | 31 | Power LED / UART TX | shared ownership |
+
+GPIO11 unresolved; GPIO12–17 reserved/flash-related; not exposed on candidate MINI module. All rows historical analyst evidence, not board-support configuration. R004/R005 retain full details.
+
+| ID | Topic | Obligation | Workflow |
+|---|---|---|---|
+| DF-01 | Structure | Actual 13 Breath and 14 Core directories; Core README initial eight is incomplete. Breath declares 11 shared dependencies. Many-to-many destinations below are not a code-port plan or actual linker retention. | WF-01, WF-02, WF-04, WF-15 |
+| DF-02 | Pins and board | Prior R004/R005 already covered all 22 SoC GPIOs and 15 candidate MINI pads. Board header and documentation match reported roles; heater and NTC explicitly inferred. Board identity, polarity, USB/JTAG/UART/strap conflict and reset require qualified evidence. | WF-05, WF-06, WF-07, WF-16, WF-17 |
+| DF-03 | Fan capability | Reference documents binary fan policy despite triac hardware; PWM, RPM, demand and actual airflow distinct. Capability-qualify HAL-06/FAN-03, no variable-speed or tach assumption, independent event-loss shutdown. No switching implementation imported. | WF-01, WF-05, WF-07, WF-08, WF-17, WF-18 |
+| DF-04 | Sensor metrology | Reference divider variants and strap; earlier common-bias and swapped-routing evidence. Independently verify board/channel identity, ADC calibration vs thermistor conversion, age/epoch and uncertainty. No reference constants, curve or fallback imported. | WF-05, WF-06, WF-07, WF-17, WF-18 |
+| DF-05 | Authority and remote lease | Source selection distinct from mode. Manual helper versus material-aware AUTO separate; test expired/retained commands, unbind, missing material, stale observations. HA, helper and material zones are optional scope decisions. | WF-01, WF-08, WF-10, WF-11, WF-21 |
+| DF-06 | Local controls and cooling | Reported multi/long press, fault acknowledgement and session-gated purge; reference documents hot reboot cooling limitation and panic-off not emergency stop. Independently determine safe behavior; no copied gesture/duration/reboot policy. | WF-01, WF-07, WF-08, WF-09, WF-12, WF-17, WF-18 |
+| DF-07 | HIL isolation | Upstream reports generic devboard UART qualification, native USB app endpoint nonresponse and real-Panda non-heating smoke only dated 2026-07-23. Generic devboard excludes product GPIO/ADC backends. Host flags not protocol authentication. THERMION target_mock is not generic devboard; if selected prove full product-specific I/O exclusion, release test-command absence and separate authorized context. | WF-04, WF-13, WF-15, WF-16, WF-17, WF-21 |
+| DF-08 | Build provenance | Breath CI 5.3.5, minimum 5.3.2; Core CI 5.3. Manifest nine tag v0.36.0 and two full commit pins (Bambu/UI). Core recommends committed lock; Breath regenerates uncommitted lock. Independently verify SDK 6.1.1, effective GNU C++23, resolved lock, warning coverage and final link. | WF-03, WF-04, WF-15, WF-16, WF-19, WF-21 |
+| DF-09 | Image and recovery | Reference historical stock-layout app-only model reported implemented v1.0.0; README warns about newer stock and image types. Verify actual app/full image, boot/table/NVS, rollback and interpreter/port identity separately. No imported offsets or write instructions. P0-05 remains open. | WF-04, WF-09, WF-14, WF-16, WF-17, WF-20, WF-21 |
+| DF-10 | UI and diagnostics | Capability-aware compressed asset, event stream/fallback, bounded console, browser-side history, opt-in update checks. Require unknown capability not expose unverified controls, boot/schema/cache identity, auth/privacy and measured overhead. No copied schema, routes/assets or claimed savings. | WF-10, WF-12, WF-13, WF-15, WF-19, WF-21 |
+| DF-11 | Printer helpers | Documented external distribution integration, startup/wait/cancel, browser-only G-code helper. Conditional scope, explicit ownership, safe cancellation, actual printer validation and original interface; no helper or G-code imported. | WF-01, WF-10, WF-11, WF-12, WF-21, WF-23 |
+| DF-12 | Future integration RFCs | RFC 0001–0004 are Proposed. Wired separate safety MCU future hardware, not retrofit; ESP-NOW peripheral fabric not heater interlock; peer observations advisory with local protection. Family dashboard, Vent link, lighting/registry conditional, no extra hardware scope. | WF-01, WF-02, WF-10, WF-11, WF-23 |
+| DF-13 | Persistence | Product settings, credentials, authorization, provisioning, reboot and factory reset separate. Whole-change validation, durable faults distinct from live intent, explicit reset scope, no silent erase or credential loss. | WF-08, WF-09, WF-10, WF-14, WF-17, WF-21 |
+| DF-14 | Evidence limits | Pinned upstream heads unchanged from R001/R007. MIT metadata not admission. Features document v1.1.16 differs from HEAD; plans, CI declarations and reported bench results not THERMION proof. Analyst saw limited board source and build declarations; not unexposed implementer. | WF-00, WF-01, WF-02, WF-21, WF-23 |
+
+Full component mapping and exact task IDs in R027. No physical or implementation admission. Rev08 raw inventory remains its pinned snapshot.
