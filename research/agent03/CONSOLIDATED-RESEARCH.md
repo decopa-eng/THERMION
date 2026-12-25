@@ -72,3 +72,37 @@ Use virtual address continuity, not serialized segment boundaries, for static an
 Exact digest searched in GitHub default-branch code search, no matching result; size search also returned no results. Search absence does not establish a release mismatch or prove that earlier agents lack an identical binary. Next: inspect pinned Agent 00 artifact provenance directly, then use verified local decode and data cross-references to identify novel hardware/peripheral and safety evidence. Preserve current branch isolation.
 
 Progress: executable-region linear decoding and byte-accounting subtopic 936028/936028 = 100%. Overall 1/26 = 3.85%; criteria 2 and 3 remain open pending semantic and data-region coverage, criterion 9 remains partial. No new acceptance criterion closed. No inflated metric from instruction count.
+
+
+## A03-E007 — Exact application identity and bounded web-resource compression experiment
+
+2026-12-25 | Source-exposed analyst; same-agent recheck | Branch research/agent03-biqu | Input research blob bd3e6fba25a14ae6fbcf93a76785f599ab2fc234.
+
+### Exact identity (VERIFIED, resolves E004/E006 uncertainty)
+
+Reopened the owner-supplied ZIP locally; outer SHA-256 remains e0a51b80fba2af2ee82b10e599f02e2eb200c94690cda4a68a1c0d4e617b3c5f. Both ZIP CRC tests passed. Both application occurrences have SHA-256 dff7b17f1366da40e551246ea4813b050d7d0753bf4688a18e9c0c6db8efd79a. Directly fetched [Agent 00 pinned manifest](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/manifest.json), blob d0927bd5ed78df922bf1bbc8a67e9d0d3d7ff713. It records exactly that digest for release 1.0.3, size 1318176, matching entry, SDK tag and all six segment lengths. Manifest upstream release Git blob: 7ecca878477126bdd4df0bdb240928211c3ef189. Thus factory application is digest-identical to the previously catalogued 1.0.3 application, despite its March 18 filename and generic embedded version field. This supersedes the identity uncertainty in E004/E006. No new application version established; no inference that packaged bootloader/storage variants are also identical to earlier releases. This corroboration relies on a pinned historical manifest, not a newly downloaded public release binary or independent review.
+
+Reuse existing exact-image observations by reference; do not repeat 1.0.3 investigations solely because the artifact arrived via a new source. Prior candidate functions, hardware hypotheses and runtime limitations retain their original evidence classifications. Further local investigation should target material gaps and distinguish additional package-specific evidence.
+
+### A bounded new optimization experiment (VERIFIED host-side)
+
+Re-extracted the single mapped read-only HTML span using case-insensitive opening doctype and closing HTML markers; both unique in the region. Span 194404 bytes, strict UTF-8 decode successful. Exactly agrees with pinned manifest html_bytes. It represents 52.4215% of mapped read-only payload, 14.7480% of total serialized image; these are accounting fractions, not runtime memory or a complete UI inventory. No gzip magic candidates in that region; absence of this signature does not exclude other compression formats or resources elsewhere. Marker span excludes trailing bytes and is not proof of the precise HTTP response length.
+
+Used local Python gzip.compress with mtime=0, zlib runtime 1.3.1; ran each level twice and verified deterministic identical output and lossless decompression to exact extracted bytes.
+
+| gzip level | Compressed bytes | Removed bytes within isolated span | Span reduction | Removed bytes / original full image |
+|---:|---:|---:|---:|---:|
+| 1 | 47853 | 146551 | 75.3848% | 11.1177% |
+| 3 | 44279 | 150125 | 77.2232% | 11.3888% |
+| 6 | 40146 | 154258 | 79.3492% | 11.7024% |
+| 9 | 39598 | 154806 | 79.6311% | 11.7440% |
+
+All eight generated outputs remained local; neither vendor HTML nor compressed assets published. Level 9 improves over level 6 by only 548 bytes in this workload. This is a measured isolated data compression result, not an actual full-image reduction, THERMION asset estimate, HTTP performance measurement or approved compression setting. No vendor asset reuse permitted. Cross-reference [historical resource inventory](https://github.com/decopa-eng/THERMION/blob/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc/research/task-resource-inventory.md) blob aeb0b6c106675f2bbe6cb0fd060676ab06d9ed44: earlier 1.0.4→1.0.5 comparison concerns different inputs and only correlates compression and full-image delta; do not combine percentages.
+
+### Independent development obligations
+
+Route AC/UI and resource implications to thm_web_ui, thm_http, WF-12/15/19. Evaluate precompressed independently authored THERMION assets with reproducible host compression, correct content negotiation, encoding and caching metadata, bounded streaming without on-device decompression of whole assets, and a bounded unsupported-encoding response/fallback policy. Compare full candidate links with the same original content and selected providers, account for fallback duplication and transport overhead, measure runtime peak heap/stack and latency under concurrent sessions and verify safety-deadline isolation. Existing master Rev10 optimization and UI research remains authoritative; this is supplemental empirical evidence, not a new module or product admission.
+
+### Disposition and continuation
+
+Two bounded checks complete: exact application identity and four-level compression roundtrip/determinism (4/4 levels). No new full section-33 acceptance closure; total remains 1/26 = 3.85%. Remaining work: reconcile the exact-image prior evidence across acceptance domains before choosing material semantic gaps; inspect package-only boot/partition provenance and previously unresolved hardware/safety interfaces. No CI runner necessary, no physical actions. Main untouched. 
