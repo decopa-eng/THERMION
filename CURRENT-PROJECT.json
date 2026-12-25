@@ -819,7 +819,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "VERIFIED_HOST_RESOURCE_SESSION_REV58_TARGET_UNVERIFIED",
+    "status": "RESOURCE_SESSION_REV58_TARGET_AUDIT_FAILED_REV59_CI_PENDING",
     "scope": "SEPARATE_HOST_AND_TARGET_OBJECT_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -919,7 +919,7 @@
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify exact Rev58 target job and resolve any concrete compiler/audit failure, then review session overhead and qualified Wi-Fi diagnostic phase source.",
+    "next": "Verify exact demangled import audit, Rev58 symbol inventory replay and seven negatives before host builds and target object run. No relaxed import requirements or runtime claims.",
     "receipt": "WF10-SDK-RESOURCE-SESSION-REV58-RECEIPT.json",
     "tested_commit": "0bea01b4157a30733b84adea02b537abded5f1f2",
     "run_id": 51800511863,
@@ -18982,11 +18982,7 @@
       "job_id": 160142391510,
       "status": "completed",
       "conclusion": "failure",
-      "receipt_verified": false,
-      "diagnostics": [
-        "2026-12-25T14:36:15.8998070Z Traceback (most recent call last):",
-        "2026-12-25T14:36:15.9003447Z ValueError: unexpected imports: ['         U thm::SdkTaskSampler::sample_since(thm::TaskSnapshot&, unsigned long long, unsigned long long, unsigned long long)', '         U thm::ResourcePhaseTracker::fail()', '         U thm::ResourcePhaseTracker::stamp(unsigned long long)', '         U thm::ResourceCaptureCoordinator::capture(thm::ResourceCapture&, thm::ResourceCapturePolicy, thm::ResourceCapturePort)', '         U thm::sample_internal_heap_pair_since(thm::HeapPairSample&, unsigned long long, unsigned long long)', '         U esp_timer_get_time', '         U memcpy']"
-      ]
+      "receipt_verified": false
     }
   }
 }

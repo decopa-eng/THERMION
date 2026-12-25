@@ -10,7 +10,54 @@ from target_object_experiment import (ROOT,FLAGS,write,quote,run,require,sha,com
     image_inventory,is_configure_probe,parse_stack,validate_elf)
 from sdk_wifi_config_compare import parse
 
+# Exact demangled imports for the pinned RV32 SDK and compiler.
+# Do not match substrings, or reuse a loop variable from the ABI audit.
+SESSION_IMPORTS = frozenset((
+    "thm::SdkTaskSampler::sample_since(thm::TaskSnapshot&, unsigned long long, unsigned long long, unsigned long long)",
+    "thm::ResourcePhaseTracker::fail()",
+    "thm::ResourcePhaseTracker::stamp(unsigned long long)",
+    "thm::ResourceCaptureCoordinator::capture(thm::ResourceCapture&, thm::ResourceCapturePolicy, thm::ResourceCapturePort)",
+    "thm::sample_internal_heap_pair_since(thm::HeapPairSample&, unsigned long long, unsigned long long)",
+    "esp_timer_get_time",
+))
+HEAP_IMPORTS = frozenset(("heap_caps_get_info","esp_timer_get_time"))
+MEMORY_HELPERS = frozenset(("memcpy","memset","memmove"))
+
+def audit_extra_imports(lines,required):
+    found=set()
+    for line in lines:
+        fields=line.strip().split(maxsplit=1)
+        require(len(fields)==2 and fields[0]=="U","invalid undefined-symbol row: "+line)
+        name=fields[1]
+        require(name not in found,"duplicate undefined symbol: "+name)
+        found.add(name)
+    require(required<=found and found<=required|MEMORY_HELPERS,
+            "import mismatch: missing="+repr(sorted(required-found))+
+            " extra="+repr(sorted(found-required-MEMORY_HELPERS)))
+    return len(found)
+
+def import_selftest():
+    # Actual Rev58 demangled import inventory that the old loop rejected.
+    rows=["         U "+x for x in sorted(SESSION_IMPORTS)]+["         U memcpy"]
+    require(audit_extra_imports(rows,SESSION_IMPORTS)==7,"session replay")
+    require(audit_extra_imports([" U heap_caps_get_info"," U esp_timer_get_time"],HEAP_IMPORTS)==2,"heap positive")
+    negatives=[
+        rows[:-2]+rows[-1:], # required import missing
+        rows+[" U esp_wifi_start"],
+        rows+[" U thm::ResourcePhaseTracker::fail() const"],
+        rows+[" U fake_memcpy"],
+        rows+[" W memset"],
+        rows+[rows[0]],
+        rows+[" U"],
+    ]
+    for fixture in negatives:
+        try: audit_extra_imports(fixture,SESSION_IMPORTS)
+        except ValueError: continue
+        raise ValueError("import negative accepted")
+    return len(negatives)
+
 def main(work):
+    audit_negatives=import_selftest()
     require(not work.exists() and work.parent==pathlib.Path("/work"),"not fresh diagnostic root")
     sdk=ROOT.parent/"sdk_wifi_probe"
     src=sdk/"sdk_task_sample.cpp"
@@ -93,29 +140,25 @@ def main(work):
             "unexpected capture imports: "+str(xn))
     xr=parse_stack(xo.with_suffix(".su").read_text().replace(str(sdk)+"/",""))
     require(all(x["qualifier"]!="dynamic" for x in xr),"unbounded capture stack")
-    def measure_extra(path,required,allowed):
+    def measure_extra(path,required):
         obj,meta=records[path]
         text,data,bss,total=map(int,run("riscv32-esp-elf-size","-B",str(obj)).splitlines()[-1].split()[:4])
         require(text+data+bss==total,"extra size arithmetic")
         imports=run("riscv32-esp-elf-nm","-P","-u",str(obj)).splitlines()
         demangled=run("riscv32-esp-elf-nm","-C","-u",str(obj)).splitlines()
-        require(all(any(key in x for x in allowed) or x.split()[-1] in {"memcpy","memset","memmove"} for x in demangled)
-                and all(any(key in x for x in demangled) for key in required),"unexpected imports: "+str(demangled))
+        audit_extra_imports(demangled,required)
         rows=parse_stack(obj.with_suffix(".su").read_text().replace(str(sdk)+"/",""))
         require(all(x["qualifier"]!="dynamic" for x in rows),"unbounded extra stack")
         return {"text":text,"data":data,"bss":bss,"source_sha256":sha(path.read_bytes()),"metadata":meta,
                 "undefined_symbols":imports,"stack_rows":len(rows),"max_frame":max(rows,key=lambda x:x["bytes"]),
                 "unbounded_dynamic_rows":0}
-    session_imports=("esp_timer_get_time","thm::ResourcePhaseTracker::fail()","thm::ResourcePhaseTracker::stamp(",
-                     "thm::ResourceCaptureCoordinator::capture(","thm::SdkTaskSampler::sample_since(",
-                     "thm::sample_internal_heap_pair_since(")
-    so=measure_extra(session,session_imports,session_imports)
-    ho=measure_extra(heap,("esp_timer_get_time","heap_caps_get_info"),("esp_timer_get_time","heap_caps_get_info"))
+    so=measure_extra(session,SESSION_IMPORTS)
+    ho=measure_extra(heap,HEAP_IMPORTS)
     print("THERMION_SDK_TASK_OBJECT "+json.dumps({"scope":"ISOLATED_DEBUG_STATS_OBJECTS_ONLY",
           "compiler":run("riscv32-esp-elf-g++","--version").splitlines()[0],
           "config":{k:config[k] for k in settings},"sdkconfig_sha256":sha(raw.encode()),
           "source_sha256":sha(src.read_bytes()),"metadata":meta,"direct_compile_commands":6,
-          "session_owner":so,"heap_owner":ho,
+          "session_owner":so,"heap_owner":ho,"extra_import_audit_negatives":audit_negatives,
           "capture_owner":{"text":xt,"data":xd,"bss":xb,"source_sha256":sha(capture.read_bytes()),"metadata":xm,"undefined_symbols":xi,"stack_rows":len(xr),"max_frame":max(xr,key=lambda x:x["bytes"]),"unbounded_dynamic_rows":0},
           "correlation":{"text":ct,"data":cd,"bss":cb,"source_sha256":sha(correlation.read_bytes()),"metadata":cm,"undefined_symbols":ci,"stack_rows":len(cr),"max_frame":max(cr,key=lambda x:x["bytes"]),"unbounded_dynamic_rows":0},
           "text":t,"data":d,"bss":b,"abi":sizes,"stack_rows":len(rows),
@@ -123,4 +166,7 @@ def main(work):
           "linked_image":False,"runtime_measured":False},sort_keys=True),flush=True)
 
 if __name__=="__main__":
-    main(pathlib.Path(sys.argv[1]).resolve())
+    if sys.argv[1:]==["--selftest"]:
+        print("THERMION_SDK_TASK_IMPORT_SELFTEST "+json.dumps({"negative_cases_rejected":import_selftest(),"rev58_inventory_replay":True},sort_keys=True))
+    else:
+        main(pathlib.Path(sys.argv[1]).resolve())

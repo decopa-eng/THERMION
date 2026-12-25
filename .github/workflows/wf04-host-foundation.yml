@@ -32,6 +32,8 @@ jobs:
           persist-credentials: false
       - name: SDK configuration comparator self-test before builds
         run: python3 firmware/network_mock/sdk_wifi_config_compare.py
+      - name: Diagnostic SDK import audit self-test before builds
+        run: python3 firmware/network_mock/sdk_task_object_experiment.py --selftest
       - run: |
           g++ --version
           cmake -S firmware/host -B "$RUNNER_TEMP/host" -G Ninja -DTHM_SANITIZERS=${{ matrix.sanitizer }} -DCMAKE_BUILD_TYPE=Debug
