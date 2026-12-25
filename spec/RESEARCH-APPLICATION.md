@@ -453,3 +453,5 @@ Revision 03 | Analyst planning only; all 342 existing tasks have candidate resea
 | THM-WP-RES-05 — Investigate unresolved indirect calls only for a concrete product requirement | WF-23 | AC08, AC22, AC24, AC25 | thm_app, thm_contracts, thm_output_gate, thm_platform, thm_printer_common, thm_provisioning, thm_regulation, thm_safety | Concrete unresolved flow question only; preserve uncertainty and independence. |
 
 [Machine-readable task-to-source pointers](RESEARCH-APPLICATION.json) · [Verified report and supporting artifact index](RESEARCH-CONTENT-INDEX.md). No completed product tasks implied.
+
+Current coordination: [CURRENT-PROJECT.json](../CURRENT-PROJECT.json), [workflow evidence contract](../WORKFLOW-EVIDENCE.md). Reviewed task receipts record applicable source/correction, neutral requirement/test ID and independent review; candidate routing alone is not an approved implementation input.

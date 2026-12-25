@@ -3,12 +3,20 @@
 **Document:** THM-RESEARCH-MASTER · **Revision:** 10 · **Date:** 2026-12-25  
 **Scope:** Agents 00, 01, 02, 98 and 99 · **Language:** Technical English  
 **Pinned source snapshot:** [`d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc`](https://github.com/decopa-eng/THERMION/tree/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc)  
-**Current inventory snapshot:** `1b6554d11a9c50ed2daf06710a7459ee06b28a08` (see Sections K–P)  
+**Historical Rev08 inventory snapshot:** `1b6554d11a9c50ed2daf06710a7459ee06b28a08` (see Sections K–P)  
 **Status:** TARGETED_DESK_RESEARCH_COMPLETE / INDEPENDENT_CLEAN_ROOM_MANDATORY / IMPLEMENTATION_AND_ACCEPTANCE_OPEN
 
 > Research catalogue, not an approved firmware specification. Owner decision (2026-12-24, latest and controlling): Independent Clean-Room Firmware is mandatory for THERMION. The prior permission for verbatim copying, direct reuse or adaptation of EmberCore/EmberBase implementation is revoked; a hybrid implementation is not authorized. Authorized analysts may examine Panda Breath, EmberCore, EmberBase and other permitted references, but only independently verified implementation-neutral behavioral specifications, public hardware/protocol/SDK contracts and original test evidence may pass to independent implementers. No reference firmware source, decompiled code, derived implementation, private schemas, vendor UI/assets, calibration tables or binary components may be incorporated into THERMION application code. Official SDK and independently reviewed, licensed general-purpose dependencies are a separate category; no reference-project implementation may be relabeled as a dependency. Preserve provenance, licensing, confidentiality, independent review and all safety gates. The mandatory clean-room process is not yet attested as independently staffed or fully demonstrated. Agent 99 remains an authorized analyst; comparative records are not approved implementation inputs. Agent 00 primary OEM research remains separately owned.
 
-## Quick navigation (Rev 08)
+## Quick navigation (Rev10)
+
+- [Current project manifest](../CURRENT-PROJECT.json)
+- [Task-level research application (workflow Rev04)](../spec/RESEARCH-APPLICATION.md)
+- [Verified content index](../spec/RESEARCH-CONTENT-INDEX.md) and [routing exceptions](../spec/research-index/EXCEPTIONS.json)
+- [Dragon structural audit](#q-dragon-structural-and-hardware-reconciliation-rev09)
+- [Research application workflow](#r-research-application-workflow-rev10)
+
+Earlier source inventories below are historical snapshots; navigation changes do not replace their hashes.
 
 - [Primary research synthesis](#k-complete-primary-research-coverage--agent-00-thematic-extension)
 - [Extended SDK/resource research](#l-agent-98-extended-independent-sdkresource-research)

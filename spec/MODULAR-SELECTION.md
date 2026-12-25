@@ -26,3 +26,8 @@ The projected graph is not an ESP-IDF build manifest. Actual implementation must
 | combined providers | 33 | 81 | 57 |
 
 7/7 valid declared projections accepted; 24/24 invalid selections/graph mutations rejected. These are original static design fixture results, not firmware tests or measurements.
+
+
+## Current document coordination (workflow Rev04)
+
+Use [task application](RESEARCH-APPLICATION.md) for analyst/reviewer scope and evidence review. Four printer adapters have explicit provider-specific pointers; these do not select a provider, protocol, BLE, HA or other optional feature. Record selected/omitted capabilities and review affected contracts and measured resources. [Current project manifest](../CURRENT-PROJECT.json).

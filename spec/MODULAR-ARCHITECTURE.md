@@ -123,3 +123,8 @@ The architecture now has three complementary checks: structural compile graph, p
 ## 13. Selective composition (Rev 02.4)
 
 [Selective composition contract](MODULAR-SELECTION.md) and `node tools/check_modular_selection.cjs` demonstrate that declared optional feature subsets can be projected without silently weakening the safety core, transport trust or explicit provider capability boundaries. The full 33-node candidate is not mandatory. No module count is a measured product footprint. Selective projections require independent review, actual generated SDK graph, link, capability and resource evidence before admission. Five complementary design checkers are now required.
+
+
+## Current document coordination (workflow Rev04)
+
+Workflow Rev04 provides [task application](RESEARCH-APPLICATION.md) and [content index](RESEARCH-CONTENT-INDEX.md) for analyst/reviewer traceability. Candidate module associations are impact-review pointers, not new compile edges or runtime bindings. The 33-module/62-record design remains Rev02.4; actual generated graph and resource/safety tests remain required. [Current project manifest](../CURRENT-PROJECT.json).

@@ -108,3 +108,7 @@ Run `node tools/check_modular_ports.cjs` for declarative validation and negative
 - **maintenance_status** (product_candidate): Authorized request, verified transfer, selected boot, running identity, confirmation, rollback and failure reported separately.
 
 Keep original provider-neutral boundaries; no new tasks or allocations implied. Provider/consumer direction indicates access or observation, not execution order. See [research crosswalk](MODULAR-RESEARCH-CROSSWALK.md).
+
+## Current document coordination (workflow Rev04)
+
+Use [task application](RESEARCH-APPLICATION.md) for analyst/reviewer impact and evidence planning. Candidate module associations are not new ports, data-flow edges or granted authority. The 62 proposed binding records remain unchanged; verify actual contracts, ownership, profile exclusions and regressions after implementation. [Current project manifest](../CURRENT-PROJECT.json).

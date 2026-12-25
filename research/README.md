@@ -1,5 +1,10 @@
 # Research index (2026-12-24)
 
+## Current navigation (2026-12-25)
+
+Research master Rev10 / workflow Rev04. [Current project manifest](../CURRENT-PROJECT.json), [task application](../spec/RESEARCH-APPLICATION.md), [verified content index](../spec/RESEARCH-CONTENT-INDEX.md), [exceptions](../spec/research-index/EXCEPTIONS.json), [latest workflow receipt](../DEVELOPMENT-WORKFLOW-RESEARCH-RECEIPT.json). The audited inventory is pinned to its tested commit; later editorial navigation does not alter historical hashes. Analyst material, not implementation handoff.
+
+
 **[Agent 98 — Unified research findings](AGENT98-CONSOLIDATED-RESEARCH.md)**: single thematic register of all 51 indexed Agent 98 findings, with product-level open gates and links to every original detailed report. Original Markdown and JSON evidence remain authoritative and unchanged.
 
 **[Agent 00 — Primary research catalogue](agent00-primary-catalogue.md)**: 68 primary reports organized into 12 domains, canonical identifier registry, supersession ledger and residual gates; [structured archive](agent00-primary-catalogue-evidence.json). Distinct from the cross-agent master below.

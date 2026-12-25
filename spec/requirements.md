@@ -30,3 +30,8 @@ Fully modular firmware is mandatory. See [MODULAR-ARCHITECTURE.md](MODULAR-ARCHI
 [Revision 02](MODULAR-ARCHITECTURE.md) supersedes the 27-component proposal with 33 logical components, explicit project graph, private actuator provider, separated application API/transport and non-actuating profile exclusions. Internal design checks only. Actual independent admission, generated build graph, semantic contracts, resource and physical validation remain open.
 
 Rev 02.3 design refinement: [research crosswalk](MODULAR-RESEARCH-CROSSWALK.md) and [runtime ports](MODULE-PORTS.md) clarify neutral functional obligations; all existing draft SAF and product acceptance gates remain open. No approved physical values or product implementation.
+
+
+## Current document coordination (workflow Rev04)
+
+The requirements remain draft. Workflow Rev04 links all tasks to candidate research sources and evidence in [research application](RESEARCH-APPLICATION.md). Authorized analysts/reviewers verify applicability and corrections before proposing neutral requirements; independent implementers receive separately reviewed neutral contracts only. No change to the 14 SAF requirements, thresholds, scope or admission. [Current project manifest](../CURRENT-PROJECT.json).
