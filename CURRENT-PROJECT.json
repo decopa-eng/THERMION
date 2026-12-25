@@ -355,8 +355,8 @@
     },
     "foundation_rev02_receipt": "WF04-FOUNDATION-REV02-RECEIPT.json",
     "latest_host_regression": {
-      "tested_commit": "55c8aab2ab4c7070f5a2646eff16ea63e20307bc",
-      "run_id": 51749675977,
+      "tested_commit": "68ca6c4f17f216ff831a0b3dfe8f622d06d629a0",
+      "run_id": 51750804802,
       "runtime_checks": 127,
       "sensor_checks": 176,
       "safety_checks": 239,
@@ -369,8 +369,10 @@
       "config_checks": 73,
       "fault_journal_checks": 104,
       "diagnostic_checks": 131,
-      "ctest_cases": 13,
-      "build_audit_negative_cases": 8
+      "local_ui_checks": 68,
+      "ctest_cases": 14,
+      "build_audit_negative_cases": 8,
+      "host_source_inventory_complete": true
     },
     "target_regression": {
       "status": "VERIFIED_FOUNDATION_REGRESSION",
@@ -583,7 +585,7 @@
       "firmware/host/components/thm_modes/mock_modes.cpp",
       "firmware/host/tests/mode_tests.cpp"
     ],
-    "next": "Verify explicit loss STOP disposition, historical display validity and complete host source inventory.",
+    "next": "Compose all host modules in an explicit non-actuating test root, audit actual link dependencies and verify end-to-end fault/STOP/config/diagnostic interactions. No full product acceptance.",
     "receipt": "WF08-MODES-REV01-RECEIPT.json",
     "tested_commit": "bab4a2bcfd9185497e45dc813e9d1b0a7c676f08",
     "run_id": 51742670284,
@@ -655,14 +657,17 @@
       "receipt": "WF08-THERMAL-INTENT-REV02-RECEIPT.json"
     },
     "local_ui": {
-      "status": "LOCAL_UI_REV02_CI_PENDING",
+      "status": "VERIFIED_LOCAL_UI_REV02_HOST_ONLY",
       "module": "thm_local_ui",
       "contract_revision": 2,
       "scope": "HOST_ONLY_SYNTHETIC_LOCAL_INPUT_AND_PASSIVE_PROJECTION",
       "physical_operation_authorized": false,
       "product_tasks_closed": 0,
       "rev01_receipt": "WF08-LOCAL-UI-REV01-RECEIPT.json",
-      "checks_per_profile": 58
+      "checks_per_profile": 68,
+      "tested_commit": "68ca6c4f17f216ff831a0b3dfe8f622d06d629a0",
+      "run_id": 51750804802,
+      "receipt": "WF08-LOCAL-UI-REV02-RECEIPT.json"
     }
   },
   "wf09": {
@@ -698,7 +703,7 @@
     "scope": "HOST_ONLY_PASSIVE_TYPED_EVENT_WITNESS",
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify local UI full-history projection and actual mode owner intent port.",
+    "next": "Preserve verified local UI diagnostic projection; full host composition and target telemetry/resource measurements remain open.",
     "rev01_receipt": "WF13-DIAGNOSTICS-REV01-RECEIPT.json",
     "checks_per_profile": 131,
     "tested_commit": "55c8aab2ab4c7070f5a2646eff16ea63e20307bc",

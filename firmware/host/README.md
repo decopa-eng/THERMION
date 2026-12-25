@@ -53,3 +53,5 @@ WF-13 bounded passive diagnostics: [scope](../DIAGNOSTICS-MOCK-SCOPE.md). No phy
 Diagnostics Rev02 verified: [receipt](../../WF13-DIAGNOSTICS-REV02-RECEIPT.json), 1446 assertions per profile. Typed bounded ring, incremental reader gap and explicit capture age; no physical or control authority. Thirteen of fourteen host module directories started.
 
 WF-08 local UI witness: [scope](../LOCAL-UI-MOCK-SCOPE.md). Separate local STOP, ordered synthetic intent and passive diagnostic display. No GPIO/indicator or physical output. CI pending.
+
+Local UI Rev02 verified: [receipt](../../WF08-LOCAL-UI-REV02-RECEIPT.json), 1514 checks per profile, all 14 host module source directories verified by compiler inventory (12 compiled, two header-only). Next complete non-actuating host test composition and link dependency evidence. No product acceptance.

@@ -5,3 +5,5 @@ Original thm_local_ui host-only module, contracts-only dependencies. Synthetic i
 ## Rev02 — explicit loss disposition and history semantics
 
 [Rev01 receipt](../WF08-LOCAL-UI-REV01-RECEIPT.json). Fixture loss notification is independent of event metadata; loss and sequence gap permanently disable that input instance and return the separate STOP invocation result (including unavailable). This is a trusted fixture input, not authenticated production event provenance. Full history projection checks exact retained/evicted inventory even if other counters saturated. Timed history carries historical evaluation tick, never claims current consumer time. No physical STOP effect or current safety state inferred. Complete host compile source inventory is checked, not a single fully composed runtime. CI pending.
+
+Rev02 verified: [receipt](../WF08-LOCAL-UI-REV02-RECEIPT.json), 68/68 local UI assertions per profile and full host regression. Complete host source inventory verified; full runtime composition and actual physical UI remain open.
