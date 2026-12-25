@@ -106,3 +106,28 @@ Route AC/UI and resource implications to thm_web_ui, thm_http, WF-12/15/19. Eval
 ### Disposition and continuation
 
 Two bounded checks complete: exact application identity and four-level compression roundtrip/determinism (4/4 levels). No new full section-33 acceptance closure; total remains 1/26 = 3.85%. Remaining work: reconcile the exact-image prior evidence across acceptance domains before choosing material semantic gaps; inspect package-only boot/partition provenance and previously unresolved hardware/safety interfaces. No CI runner necessary, no physical actions. Main untouched. 
+
+
+## A03-E008 — Boot/image admission and partition lifecycle constraint reconciliation
+
+2026-12-25 | Source-exposed analyst / same-agent review | Branch research/agent03-biqu | Input research blob 3fdbdb7852642ee796cd5f7cd66d05170ee0be74.
+
+### Reproducible static checks (VERIFIED)
+
+Reopened the local owner-supplied package, confirmed SHA-256 e0a51b80fba2af2ee82b10e599f02e2eb200c94690cda4a68a1c0d4e617b3c5f and both ZIP CRC checks. Grouped all ESP image occurrences by SHA-256 and independently parsed each of the four unique images: segment bounds, XOR checksum, 16-byte alignment, appended SHA-256 and exact end-of-file. All four passed, with zero bytes following the simple SHA-256 digest. Each has identical header compatibility fields: chip ID 5 (ESP32-C3), flash mode code 2 (DIO), speed nibble 15 (divide-by-one encoding), size nibble 2 (4 MiB), legacy revision byte 3, full minimum revision 3 (0.3), full maximum revision 199 (1.99), hash-present flag 1. These are serialized declarations, not measured silicon revision, flash capacity or clock frequency. Application descriptor magic 0xABCD5432 and secure_version 0; no signature tail in the supplied image. Neither digest presence nor secure_version establishes eFuse state, secure boot, encryption or anti-rollback enforcement.
+
+Partition table: all six entries have the expected magic; sector-aligned offsets and lengths, 64 KiB aligned application offsets, ordered nonoverlapping intervals, correct MD5 record and erased padding. Final boundary exactly 4 MiB; two 1,966,080-byte OTA slots, no factory application partition, two-sector OTA metadata. Application consumes 67.0458984375% of one slot. All checks concern supplied images only.
+
+### Lifecycle contract (CORROBORATED / conditional)
+
+Authoritative comparison: [ESP-IDF v5.1.4 C3 image format](https://docs.espressif.com/projects/esp-idf/en/v5.1.4/esp32c3/api-reference/system/app_image_format.html), [v5.1.4 C3 OTA](https://docs.espressif.com/projects/esp-idf/en/v5.1.4/esp32c3/api-reference/system/ota.html), [target SDK 6.1.1 C3 OTA](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/system/ota.html) (retrieved 2026-12-25; stable page reported 6.1.1). Both OTA contracts describe erased metadata selecting a factory app if present, otherwise the first available OTA slot. The supplied bootloader contains diagnostic text consistent with selecting OTA 0 in the absence of a factory app, considering alternate partitions when metadata is invalid, checking partition integrity and rejecting oversized/invalid images. These strings corroborate candidate behavior but do not prove reachable branches or successful fallback. Given erased supplied metadata and no factory subtype, OTA 0 is the documented SDK default *if valid and the implementation follows the documented contract*. Actual slot selection, rollback configuration, power-loss resilience and physical security state remain unverified; do not infer any from the package. The dirty OEM SDK tag prevents exact upstream equivalence.
+
+### Original THERMION engineering obligations
+
+Use the existing AC15/WF-14/WF-16/WF-20 and storage/configuration routes, not a new architecture or OEM flashing workflow. Candidate admission must independently check chip/revision, selected flash and partition geometry, complete image including signature/alignment overhead, authenticated update policy and bootloader compatibility. Distinguish selected slot, running slot, and verified usable fallback. Treat first boot confirmation, absent fallback, damaged metadata, interrupted update and configuration migration as distinct scenarios. Reject update admission when active image, hardware profile or trust policy is unqualified; keep outputs inhibited during boot and update qualification, and retain existing safe re-arm rules. Require actual target evidence before product acceptance; no copied code, vendor constants as unqualified hardware defaults, physical write or actuator activity.
+
+Same-agent review: distinguish full revision field from legacy byte, clock divider from actual frequency, plain SHA-256 from secure signature and partition boundary from physical capacity. Raw source header fetch was unavailable via web; the versioned public API docs were retrieved successfully, and local esptool is absent. Python struct/hash checks used instead. No CI run needed.
+
+### Progress and next action
+
+Criterion 9 (relevant boot and partition *constraints* established) is now closed for bounded desk research; explicitly excludes unresolved OEM runtime rollback semantics, which remain tracked under lifecycle/verification and gap criteria. No physical/product gate closed. Criterion 1 remains closed, 24/26 criteria open: 2/26 = 7.69%. Current topic: 4/4 unique image header/integrity checks and 6/6 partition entries checked, 100% of the scoped static constraint checks. Next: use exact V1.0.3 identity to reconcile existing Agent 00 functional, hardware and safety evidence against acceptance criteria, identify genuine residual gaps before further disassembly, and continue on this branch only. Main untouched.
