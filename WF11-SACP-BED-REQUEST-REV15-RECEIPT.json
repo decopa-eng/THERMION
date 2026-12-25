@@ -1,0 +1,60 @@
+{
+  "status": "VERIFIED_BOUNDED_OFFLINE_SACP_BED_REQUEST",
+  "tested_commit": "5cd84c512d36cb19b1caf4f9ae224ecf81611056",
+  "run_id": 51855231954,
+  "jobs": {
+    "normal": 160317199594,
+    "sanitizer": 160317200017
+  },
+  "cpp_checks_per_profile": 279531,
+  "sacp_bed_request_checks_per_profile": 581,
+  "ctest_per_profile": 10,
+  "python_tests": 35,
+  "python_skipped": 0,
+  "python_sanitizer_orchestration": "INTENTIONALLY_NOT_EXECUTED",
+  "warning_markers_per_profile": 0,
+  "other_workflows": [
+    51855231990,
+    51855231926,
+    51855231890,
+    51855231848
+  ],
+  "provider_compatibility_verified": false,
+  "physical_operation_authorized": false,
+  "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE",
+  "provider_readiness": {
+    "status": "BLOCKED_ON_QUALIFIED_PROVIDER_EVIDENCE",
+    "requirements": [
+      "THM-NR-12-01",
+      "THM-NR-12-02",
+      "THM-NR-12-03",
+      "THM-NR-16-01"
+    ],
+    "decisions": [
+      "D09",
+      "D11"
+    ],
+    "source_records": [
+      {
+        "path": "research/agent01/snapmaker-01.md",
+        "blob": "e27149e46bb64fce50ec95d24d14543b4058f5e4"
+      },
+      {
+        "path": "research/agent01/snapmaker-02.md",
+        "blob": "a137cfd86e2b398b774ac401b97a3ecbd741fc36"
+      },
+      {
+        "path": "spec/neutral/BEHAVIORAL-SPECIFICATION.md",
+        "blob": "e8c3fcefbca20278c927d122f50f078696126568"
+      }
+    ],
+    "gaps": [
+      "Qualified exact model/firmware/module/zone identity and permitted read-only route; synthetic business IDs are not real routes.",
+      "Authorized transport and verified peer/session trust; CRC and ACK matching are not authentication.",
+      "Independent field acquisition evidence and freshness policy; response receipt time is not acquisition time.",
+      "Qualified device captures and compatibility evidence, including unsupported fields and reconnect behavior.",
+      "Keep bed zones separate from chamber air; no heat or other actuator authority."
+    ],
+    "next": "Do not expand equivalent offline fixtures without a concrete defect; continue highest-value unblocked original host work in another stage until these provider-specific inputs exist."
+  }
+}
