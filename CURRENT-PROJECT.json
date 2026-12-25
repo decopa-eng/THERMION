@@ -76098,7 +76098,7 @@
     },
     "checkpoint_encode_optimization": {
       "candidate_commit": "83b6737940b738ee783d8a52a7fc5bfbe20870a2",
-      "status": "REJECTED_HELPER_FRAME_LIMIT_RESTORED_HOST_PASS_TARGET_PENDING",
+      "status": "REJECTED_HELPER_FRAME_LIMIT_RESTORATION_VERIFIED",
       "host_run_id": 51861899091,
       "full_run_id": 51861899148,
       "extension_run_id": 51861899107,
@@ -76139,7 +76139,7 @@
           "firmware/update_mock/update_checkpoint.cpp",
           "firmware/full_mock/full_link.py"
         ],
-        "status": "HOST_PASS_TARGET_PENDING",
+        "status": "HOST_AND_TARGET_REGRESSION_VERIFIED",
         "product_tasks_closed": 0,
         "physical_operation_authorized": false,
         "tested_commit": "4661a5bb07f9ef940aee11c27fb9e84fb528aaf8",
@@ -76163,7 +76163,29 @@
           51866438546,
           51866438605,
           51866438494
-        ]
+        ],
+        "full": {
+          "run_id": 51866438489,
+          "job_id": 160353177807,
+          "conclusion": "success",
+          "checkout_verified": true,
+          "section_limits": 12,
+          "function_limits": 109,
+          "packed_bytes": 170192,
+          "packed_sha256": "08e01f61d1e81ace800fe737d8ca4970557c4ce91961fddecf43d4fac4cdd9ca",
+          "elf_sha256": "7cd1cf439d97a7924e8a4bc096eb8a476639063b38b38b93c15609c254260b88",
+          "embedded_and_appended_hash_verified": true,
+          "regressions": 0,
+          "warning_markers": 0,
+          "artifact_retained": false
+        },
+        "extension": {
+          "run_id": 51866438602,
+          "job_id": 160353177865,
+          "conclusion": "success",
+          "checkout_verified": true,
+          "warning_markers": 0
+        }
       }
     },
     "slot_fit": {
