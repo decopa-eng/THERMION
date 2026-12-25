@@ -49,3 +49,8 @@ Rev 02.4: use the [selective composition design contract](spec/MODULAR-SELECTION
 ## Current research-aligned architecture (Rev 02.4)
 
 Latest [architecture](spec/MODULAR-ARCHITECTURE.md), [research crosswalk](spec/MODULAR-RESEARCH-CROSSWALK.md), [selective composition](spec/MODULAR-SELECTION.md), [verified receipt](spec/MODULAR-ARCHITECTURE-RECEIPT.json). Run all five design checkers, including research and selection checks. [CI 51701800722](https://github.com/decopa-eng/THERMION/actions/runs/51701800722): five passing suites, 130 rejected negative fixtures, seven accepted design projections, zero warning markers. Actual implementation, role admission, target evidence and physical gates remain open. No product configuration selected; 33 components is the full logical catalogue, not a mandatory link set.
+
+
+## Master execution workflow (Rev 01)
+
+Read [DEVELOPMENT-WORKFLOW.md](DEVELOPMENT-WORKFLOW.md), [DEVELOPMENT-WORKFLOW.json](DEVELOPMENT-WORKFLOW.json) and [workflow receipt](DEVELOPMENT-WORKFLOW-RECEIPT.json). Use the 24-stage sequence, select highest-value ready task within role and scope, update state and exact next action; do not confuse bounded milestone with all task receipts. Run the plan consistency checker when changing workflow. Independent admission and physical gates remain mandatory.

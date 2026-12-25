@@ -30,3 +30,7 @@ Rev 02.2: also run `node tools/check_modular_policy.cjs`. The revision guard rej
 Rev 02.3: read [research crosswalk](spec/MODULAR-RESEARCH-CROSSWALK.md) in authorized analyst/reviewer lane; run four design checkers including `node tools/check_modular_research.cjs`. Implementation lane consumes reviewed neutral contracts only. Preserve all research evidence, role and safety gates.
 
 Rev 02.4: also run `node tools/check_modular_selection.cjs` for design-only feature subsets. No projected graph constitutes an admitted product configuration; actual selected provider, SDK and hardware evidence remain mandatory.
+
+## Master execution workflow (2026-12-25)
+
+Use [DEVELOPMENT-WORKFLOW.md](DEVELOPMENT-WORKFLOW.md) and [stage graph](DEVELOPMENT-WORKFLOW.json) as the execution sequence for the existing backlog. Run `node tools/check_development_workflow.cjs` on plan changes. Milestone output is distinct from product task receipt; never fabricate PASS or waive independent/physical gates. Follow the highest-value ready stage, record exact next action, preserve other agents' work and conditional scope. No exclusive agent.

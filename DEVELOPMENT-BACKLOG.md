@@ -541,3 +541,7 @@ Rev 02.2: preserve reviewed module dependency/profile and essential runtime-port
 Rev 02.3 integrates [research-derived functional contracts](spec/MODULAR-RESEARCH-CROSSWALK.md) within existing CR/HAL/MOD/SDK/TST and SAF/AC tasks; no additional task denominator, no closed product receipts.
 
 Rev 02.4: apply [selective composition](spec/MODULAR-SELECTION.md) to existing SDK/CR/optimization work; validate actual enabled features and omitted providers at build/link stage. No denominator change.
+
+## Execution sequence (2026-12-25)
+
+[Master execution workflow](DEVELOPMENT-WORKFLOW.md) maps every existing THM-WP ID to one primary stage, with bounded milestone prerequisites, parallel work and conditional evidence. No additional checklist IDs or status changes; the workflow supersedes earlier rough sequencing only, not requirements or safety policy.

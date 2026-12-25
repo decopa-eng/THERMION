@@ -1,0 +1,1049 @@
+{
+  "schema_version": 1,
+  "revision": "01",
+  "status": "PLAN_ONLY",
+  "input_commit": "7bf7ab47dc265b08c9f7c5f5f94788168ad26f56",
+  "architecture_revision": "02.4",
+  "task_count": 342,
+  "phases": [
+    {
+      "id": "WF-00",
+      "title": "Resume, scope and checkpoint",
+      "lane": "governance",
+      "requires": [],
+      "tasks": [],
+      "exit": "Live HEAD, existing work, role, selected package, evidence and conflicts recorded.",
+      "conditions": "No exclusive agent. No stale claims, force push or repeated completed research.",
+      "ac": [],
+      "modules": []
+    },
+    {
+      "id": "WF-01",
+      "title": "Neutral specification and risk plan",
+      "lane": "analyst",
+      "requires": [
+        "WF-00"
+      ],
+      "tasks": [
+        "THM-WP-CR-01",
+        "THM-WP-CR-02",
+        "THM-WP-CR-03",
+        "THM-WP-CR-05",
+        "THM-WP-CR-06",
+        "THM-WP-CR-07",
+        "THM-WP-SEC-01"
+      ],
+      "exit": "Reviewed-for-submission neutral requirement/contract drafts, feature scope matrix, risk and provenance register; unresolved decisions explicit.",
+      "conditions": "Authorized analyst lane only; do not expose raw research to independent implementer. No borrowed settings. Threat model begins here.",
+      "ac": [
+        "AC24",
+        "AC25"
+      ],
+      "modules": [
+        "thm_contracts",
+        "thm_app"
+      ]
+    },
+    {
+      "id": "WF-02",
+      "title": "Independent development admission",
+      "lane": "review",
+      "requires": [
+        "WF-01"
+      ],
+      "tasks": [
+        "THM-WP-CR-04",
+        "THM-WP-CR-08"
+      ],
+      "exit": "Actual independent review, permitted handoff and role/provenance attestation; admitted scope identified.",
+      "conditions": "Mandatory THM-OPEN-010 review; no self-attestation or source-exposed implementation role. Gate applies to product source, not separately permitted public SDK research.",
+      "ac": [
+        "AC22",
+        "AC23",
+        "AC25"
+      ],
+      "modules": [
+        "thm_contracts",
+        "thm_app"
+      ]
+    },
+    {
+      "id": "WF-03",
+      "title": "Public SDK and host feasibility",
+      "lane": "research",
+      "requires": [
+        "WF-00"
+      ],
+      "tasks": [],
+      "exit": "Reusable existing receipts or specific non-actuating public-SDK feasibility evidence; no redundant compile.",
+      "conditions": "Can proceed parallel to WF-01/02 within research-only scope. No product app, hardware run or claimed closure of SDK tasks.",
+      "ac": [
+        "AC22",
+        "AC23"
+      ],
+      "modules": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "WF-04",
+      "title": "Admitted scaffold and test harness",
+      "lane": "implementation",
+      "requires": [
+        "WF-02",
+        "WF-03"
+      ],
+      "tasks": [
+        "THM-WP-SDK-02",
+        "THM-WP-SDK-05",
+        "THM-WP-SDK-06",
+        "THM-WP-SDK-07",
+        "THM-WP-SDK-08",
+        "THM-WP-SDK-11",
+        "THM-WP-SDK-12",
+        "THM-WP-TST-01",
+        "THM-WP-TST-02",
+        "THM-WP-TST-03",
+        "THM-WP-TST-13",
+        "THM-WP-TST-17",
+        "THM-WP-TST-18",
+        "THM-WP-TST-19"
+      ],
+      "exit": "Original mock-only skeleton, exact toolchain and dependency provenance, explicit component roots, C++23 checks, CI and unit/contract harness.",
+      "conditions": "Start from no-actuator host/target mock; no inherited hardware values. Verify actual generated CMake/include graph and ELF/map; actual target execution separate.",
+      "ac": [
+        "AC22",
+        "AC23"
+      ],
+      "modules": [
+        "thm_contracts",
+        "thm_platform",
+        "thm_app",
+        "thm_runtime"
+      ]
+    },
+    {
+      "id": "WF-05",
+      "title": "Hardware identity and qualified bench preparation",
+      "lane": "physical_evidence",
+      "requires": [
+        "WF-00"
+      ],
+      "tasks": [
+        "THM-WP-HAL-01",
+        "THM-WP-HAL-02",
+        "THM-WP-HAL-03",
+        "THM-WP-HAL-04",
+        "THM-WP-HAL-14",
+        "THM-WP-SNS-01",
+        "THM-WP-SNS-02",
+        "THM-WP-SNS-04",
+        "THM-WP-SNS-05"
+      ],
+      "exit": "Board-specific evidence plan and qualified identity/map/calibration evidence as available; unresolved fields remain unknown.",
+      "conditions": "Desk plan may run in parallel. Physical inspection only within separate authorization and isolated qualified context. Never assume OEM mapping, calibration or reset behavior. No heat.",
+      "ac": [
+        "AC01",
+        "AC02",
+        "AC04",
+        "AC05"
+      ],
+      "modules": [
+        "thm_board",
+        "thm_hal",
+        "thm_actuator_hal",
+        "thm_sensor"
+      ]
+    },
+    {
+      "id": "WF-06",
+      "title": "Sensor and time contracts",
+      "lane": "implementation",
+      "requires": [
+        "WF-04"
+      ],
+      "tasks": [
+        "THM-WP-HAL-05",
+        "THM-WP-HAL-09",
+        "THM-WP-HAL-12",
+        "THM-WP-SNS-03",
+        "THM-WP-SNS-06",
+        "THM-WP-SNS-07",
+        "THM-WP-SNS-08",
+        "THM-WP-SNS-09",
+        "THM-WP-SNS-10",
+        "THM-WP-SNS-11",
+        "THM-WP-SNS-12",
+        "THM-WP-TST-06"
+      ],
+      "exit": "Host sensor and monotonic-time contracts pass invalid/stale/identity/epoch/coherence tests with fake inputs.",
+      "conditions": "Hardware adapter binding is conditional on WF-05 verified details; mock work does not wait. Raw independent safety sample separate from filter; no fabricated physical values.",
+      "ac": [
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC06"
+      ],
+      "modules": [
+        "thm_platform",
+        "thm_hal",
+        "thm_sensor"
+      ]
+    },
+    {
+      "id": "WF-07",
+      "title": "Independent safety and sole output authority",
+      "lane": "implementation",
+      "requires": [
+        "WF-06"
+      ],
+      "tasks": [
+        "THM-WP-HAL-06",
+        "THM-WP-HAL-07",
+        "THM-WP-HAL-08",
+        "THM-WP-SAF-01",
+        "THM-WP-SAF-02",
+        "THM-WP-SAF-03",
+        "THM-WP-SAF-04",
+        "THM-WP-SAF-05",
+        "THM-WP-SAF-06",
+        "THM-WP-SAF-07",
+        "THM-WP-SAF-08",
+        "THM-WP-SAF-09",
+        "THM-WP-SAF-10",
+        "THM-WP-SAF-11",
+        "THM-WP-SAF-12",
+        "THM-WP-SAF-13",
+        "THM-WP-SAF-14"
+      ],
+      "exit": "Mock supervisor/gate contracts and fault/revoke witnesses; exclusive private backend boundary; output backend not present in mock.",
+      "conditions": "No actuation or physical thresholds. SAF/P0 remain open until relevant evidence; verify independent protection separately. Physical adapter only after qualified board evidence; no bypass.",
+      "ac": [
+        "AC02",
+        "AC03",
+        "AC07",
+        "AC08",
+        "AC11"
+      ],
+      "modules": [
+        "thm_safety",
+        "thm_output_gate",
+        "thm_actuator_hal"
+      ]
+    },
+    {
+      "id": "WF-08",
+      "title": "Thermal policies, modes and local STOP",
+      "lane": "implementation",
+      "requires": [
+        "WF-07"
+      ],
+      "tasks": [
+        "THM-WP-PID-01",
+        "THM-WP-PID-02",
+        "THM-WP-PID-03",
+        "THM-WP-PID-04",
+        "THM-WP-PID-05",
+        "THM-WP-PID-06",
+        "THM-WP-PID-07",
+        "THM-WP-PID-08",
+        "THM-WP-PID-09",
+        "THM-WP-HTR-01",
+        "THM-WP-HTR-02",
+        "THM-WP-HTR-03",
+        "THM-WP-HTR-04",
+        "THM-WP-HTR-05",
+        "THM-WP-HTR-06",
+        "THM-WP-HTR-07",
+        "THM-WP-HTR-08",
+        "THM-WP-FAN-01",
+        "THM-WP-FAN-02",
+        "THM-WP-FAN-03",
+        "THM-WP-FAN-04",
+        "THM-WP-FAN-05",
+        "THM-WP-FAN-06",
+        "THM-WP-FAN-07",
+        "THM-WP-FAN-08",
+        "THM-WP-FAN-09",
+        "THM-WP-MOD-01",
+        "THM-WP-MOD-02",
+        "THM-WP-MOD-03",
+        "THM-WP-MOD-04",
+        "THM-WP-MOD-05",
+        "THM-WP-MOD-06",
+        "THM-WP-MOD-07",
+        "THM-WP-MOD-08",
+        "THM-WP-MOD-09",
+        "THM-WP-MOD-10",
+        "THM-WP-MOD-11",
+        "THM-WP-MOD-12",
+        "THM-WP-MOD-13",
+        "THM-WP-LOC-01",
+        "THM-WP-LOC-02",
+        "THM-WP-LOC-03",
+        "THM-WP-LOC-04",
+        "THM-WP-LOC-05",
+        "THM-WP-LOC-06",
+        "THM-WP-LOC-07",
+        "THM-WP-LOC-08",
+        "THM-WP-HAL-10",
+        "THM-WP-HAL-11",
+        "THM-WP-HAL-13",
+        "THM-WP-TST-04",
+        "THM-WP-TST-05",
+        "THM-WP-TST-07",
+        "THM-WP-TST-12"
+      ],
+      "exit": "Original pure regulation/policy/state machine and local I/O contract tests; deterministic fake plant and authority transitions.",
+      "conditions": "PID never grants permission; local STOP independent of transport/persistence; fresh authorized re-arm, no restored heat intent. Optional modes need approved scope; physical gains/airflow remain open.",
+      "ac": [
+        "AC07",
+        "AC08",
+        "AC09",
+        "AC10",
+        "AC11",
+        "AC21"
+      ],
+      "modules": [
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan",
+        "thm_modes",
+        "thm_local_ui",
+        "thm_runtime"
+      ]
+    },
+    {
+      "id": "WF-09",
+      "title": "Configuration and durable fault state",
+      "lane": "implementation",
+      "requires": [
+        "WF-04"
+      ],
+      "tasks": [
+        "THM-WP-NVS-01",
+        "THM-WP-NVS-02",
+        "THM-WP-NVS-03",
+        "THM-WP-NVS-04",
+        "THM-WP-NVS-05",
+        "THM-WP-NVS-06",
+        "THM-WP-NVS-07",
+        "THM-WP-NVS-08",
+        "THM-WP-NVS-09",
+        "THM-WP-NVS-10",
+        "THM-WP-NVS-11",
+        "THM-WP-NVS-12",
+        "THM-WP-TST-08"
+      ],
+      "exit": "Mock transactional schema, validation/migration, durable-fault versus volatile-intent tests; failure/restore semantics.",
+      "conditions": "Do not assume multi-key atomicity, auto erase or persisted heat intent. Actual NVS interruption/rollback evidence in later qualified stages. Schema and safety contracts jointly reviewed.",
+      "ac": [
+        "AC13",
+        "AC14",
+        "AC15"
+      ],
+      "modules": [
+        "thm_config",
+        "thm_storage",
+        "thm_safety"
+      ]
+    },
+    {
+      "id": "WF-10",
+      "title": "Network and trust foundation",
+      "lane": "implementation",
+      "requires": [
+        "WF-04"
+      ],
+      "tasks": [
+        "THM-WP-WFO-01",
+        "THM-WP-WFO-02",
+        "THM-WP-WFO-03",
+        "THM-WP-NET-01",
+        "THM-WP-NET-02",
+        "THM-WP-NET-03",
+        "THM-WP-NET-04",
+        "THM-WP-NET-05",
+        "THM-WP-NET-06",
+        "THM-WP-NET-07",
+        "THM-WP-NET-08",
+        "THM-WP-NET-09",
+        "THM-WP-NET-10",
+        "THM-WP-NET-11",
+        "THM-WP-NET-12",
+        "THM-WP-NET-13",
+        "THM-WP-NET-14",
+        "THM-WP-NET-15",
+        "THM-WP-NET-16",
+        "THM-WP-SEC-02",
+        "THM-WP-SEC-03",
+        "THM-WP-SEC-04",
+        "THM-WP-SEC-05",
+        "THM-WP-SEC-06",
+        "THM-WP-SEC-07",
+        "THM-WP-SEC-08",
+        "THM-WP-SEC-09",
+        "THM-WP-SEC-11",
+        "THM-WP-SEC-12",
+        "THM-WP-TST-10",
+        "THM-WP-TST-14",
+        "THM-WP-TST-15"
+      ],
+      "exit": "Admitted selected network/protocol/auth/API/provisioning contracts and host failure tests; unselected features have reviewed disposition.",
+      "conditions": "Do not enable every protocol by default. Link/IP/session/field validity separate; authentication not reachability; bounded fragments, callbacks, cleanup and authorization. No physical control through network.",
+      "ac": [
+        "AC12",
+        "AC16",
+        "AC17",
+        "AC18"
+      ],
+      "modules": [
+        "thm_wifi",
+        "thm_tls",
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket",
+        "thm_auth",
+        "thm_api",
+        "thm_provisioning"
+      ]
+    },
+    {
+      "id": "WF-11",
+      "title": "Printer adapters and advisory integration",
+      "lane": "implementation",
+      "requires": [
+        "WF-08",
+        "WF-10"
+      ],
+      "tasks": [
+        "THM-WP-INT-01",
+        "THM-WP-INT-02",
+        "THM-WP-INT-03",
+        "THM-WP-INT-04",
+        "THM-WP-INT-05",
+        "THM-WP-INT-06",
+        "THM-WP-INT-07",
+        "THM-WP-INT-08",
+        "THM-WP-INT-09",
+        "THM-WP-INT-10",
+        "THM-WP-INT-11"
+      ],
+      "exit": "Selected provider adapters meet normalized observation, freshness and capability contract using original fixtures; unselected providers dispositioned.",
+      "conditions": "Read-only authorized observation; no provider-private schemas, copied implementation or unsupported interoperability. Actual installed-device validation later.",
+      "ac": [
+        "AC12",
+        "AC16",
+        "AC17",
+        "AC24"
+      ],
+      "modules": [
+        "thm_printer_common",
+        "thm_printer_bambu",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker",
+        "thm_printer_prusa",
+        "thm_modes"
+      ]
+    },
+    {
+      "id": "WF-12",
+      "title": "Local/web presentation and API truth",
+      "lane": "implementation",
+      "requires": [
+        "WF-08",
+        "WF-10"
+      ],
+      "tasks": [
+        "THM-WP-UI-01",
+        "THM-WP-UI-02",
+        "THM-WP-UI-03",
+        "THM-WP-UI-04",
+        "THM-WP-UI-05",
+        "THM-WP-UI-06",
+        "THM-WP-UI-07",
+        "THM-WP-UI-08",
+        "THM-WP-UI-09",
+        "THM-WP-UI-10",
+        "THM-WP-UI-11",
+        "THM-WP-UI-12",
+        "THM-WP-UI-13",
+        "THM-WP-UI-14",
+        "THM-WP-UI-15",
+        "THM-WP-UI-16",
+        "THM-WP-UI-17"
+      ],
+      "exit": "Selected responsive UI and original assets, bounded view models, host API tests; unavailable capability and stale data explicit.",
+      "conditions": "UI is not controller. Intent, admission, applied state, measured feedback and firmware/boot identity distinct; optional web UI may be excluded with recorded scope.",
+      "ac": [
+        "AC20",
+        "AC21",
+        "AC24"
+      ],
+      "modules": [
+        "thm_web_ui",
+        "thm_local_ui",
+        "thm_api"
+      ]
+    },
+    {
+      "id": "WF-13",
+      "title": "Diagnostics and resource instrumentation",
+      "lane": "implementation",
+      "requires": [
+        "WF-04"
+      ],
+      "tasks": [
+        "THM-WP-DIA-01",
+        "THM-WP-DIA-02",
+        "THM-WP-DIA-03",
+        "THM-WP-DIA-04",
+        "THM-WP-DIA-05",
+        "THM-WP-DIA-06",
+        "THM-WP-DIA-07",
+        "THM-WP-DIA-08",
+        "THM-WP-DIA-09",
+        "THM-WP-DIA-10",
+        "THM-WP-DIA-11",
+        "THM-WP-TST-11"
+      ],
+      "exit": "Bounded passive diagnostics and resource/ownership measurement plan, instrumentation-off comparison fixtures and allocation failure tests.",
+      "conditions": "No blocking safety-path logs; secrets redacted, loss/age explicit. Actual overhead, counters, peak residency measured later.",
+      "ac": [
+        "AC03",
+        "AC18",
+        "AC19",
+        "AC20"
+      ],
+      "modules": [
+        "thm_diagnostics",
+        "thm_platform",
+        "thm_runtime"
+      ]
+    },
+    {
+      "id": "WF-14",
+      "title": "Update, boot, recovery and packaging foundations",
+      "lane": "implementation",
+      "requires": [
+        "WF-04",
+        "WF-08",
+        "WF-09"
+      ],
+      "tasks": [
+        "THM-WP-SDK-09",
+        "THM-WP-SDK-10",
+        "THM-WP-OTA-01",
+        "THM-WP-OTA-02",
+        "THM-WP-OTA-03",
+        "THM-WP-OTA-04",
+        "THM-WP-OTA-05",
+        "THM-WP-OTA-06",
+        "THM-WP-OTA-07",
+        "THM-WP-OTA-08",
+        "THM-WP-OTA-09",
+        "THM-WP-OTA-10",
+        "THM-WP-OTA-11",
+        "THM-WP-OTA-12",
+        "THM-WP-USB-01",
+        "THM-WP-USB-02",
+        "THM-WP-USB-03",
+        "THM-WP-USB-04",
+        "THM-WP-USB-05",
+        "THM-WP-USB-06",
+        "THM-WP-USB-07",
+        "THM-WP-USB-08",
+        "THM-WP-USB-09",
+        "THM-WP-SEC-10",
+        "THM-WP-TST-09"
+      ],
+      "exit": "Host image/compatibility and interruption/rollback tests, candidate partition and package specifications, USB utility tests; exact hardware-dependent items flagged.",
+      "conditions": "No guessed flash offsets, eFuse changes, mass erase or target writes. Verified geometry/security/boot identity needed before any physical write plan. Prior incident closure is not THERMION proof.",
+      "ac": [
+        "AC13",
+        "AC14",
+        "AC15",
+        "AC22"
+      ],
+      "modules": [
+        "thm_update",
+        "thm_storage",
+        "thm_config",
+        "thm_platform",
+        "thm_app"
+      ]
+    },
+    {
+      "id": "WF-15",
+      "title": "Selected composition and first complete mock link",
+      "lane": "integration",
+      "requires": [
+        "WF-06",
+        "WF-07",
+        "WF-08",
+        "WF-09",
+        "WF-10",
+        "WF-11",
+        "WF-12",
+        "WF-13",
+        "WF-14"
+      ],
+      "tasks": [
+        "THM-WP-SDK-01",
+        "THM-WP-REL-01",
+        "THM-WP-FWO-01",
+        "THM-WP-FWO-02",
+        "THM-WP-FWO-03",
+        "THM-WP-TST-16"
+      ],
+      "exit": "Admitted selected feature manifest, actual non-actuating link, generated dependency/include/link ownership evidence, ELF/MAP/BIN and host integration/fault regressions.",
+      "conditions": "A mock link is not full product application receipt; full candidate link and exact board evidence required separately. Unselected optional packages resolve via reviewed scope disposition, not fake PASS. No target run.",
+      "ac": [
+        "AC08",
+        "AC11",
+        "AC18",
+        "AC19",
+        "AC22",
+        "AC23",
+        "AC24"
+      ],
+      "modules": [
+        "thm_app",
+        "thm_runtime",
+        "thm_output_gate"
+      ]
+    },
+    {
+      "id": "WF-16",
+      "title": "Isolated target qualification preflight",
+      "lane": "physical_review",
+      "requires": [
+        "WF-05",
+        "WF-15"
+      ],
+      "tasks": [],
+      "exit": "Qualified reviewer approves specific board, isolated-load context, exact candidate/mock artifacts, allowed operations and recovery/stop conditions.",
+      "conditions": "No implicit hardware access or flashing authorization. Check actual boot/ROM and output effects; physical actuator absent in mock image. If access/qualification missing, block only affected target work.",
+      "ac": [
+        "AC01",
+        "AC02",
+        "AC15",
+        "AC23"
+      ],
+      "modules": [
+        "thm_board",
+        "thm_hal",
+        "thm_app",
+        "thm_update"
+      ]
+    },
+    {
+      "id": "WF-17",
+      "title": "Non-actuating target and physical prerequisites",
+      "lane": "physical_evidence",
+      "requires": [
+        "WF-16"
+      ],
+      "tasks": [
+        "THM-WP-P0-01",
+        "THM-WP-P0-03",
+        "THM-WP-P0-04",
+        "THM-WP-P0-05",
+        "THM-WP-INT-12"
+      ],
+      "exit": "Authorized isolated target and hardware evidence: board/reset, calibrated channels, independent protection and recovery as applicable; actual link/profile, selected provider compatibility and timing evidence recorded.",
+      "conditions": "No heater energization. Qualified personnel, separate scope authorization; actual airflow/fan and physical protection must be verified before heat qualification. Never infer P0 closure from mock or previous recovery. P0-05 requires actual THERMION image/rollback evidence, not simply a connection.",
+      "ac": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC12",
+        "AC15",
+        "AC16",
+        "AC17",
+        "AC18",
+        "AC23"
+      ],
+      "modules": [
+        "thm_board",
+        "thm_hal",
+        "thm_actuator_hal",
+        "thm_sensor",
+        "thm_safety",
+        "thm_update"
+      ]
+    },
+    {
+      "id": "WF-18",
+      "title": "Qualified thermal baseline and safety validation",
+      "lane": "physical_evidence",
+      "requires": [
+        "WF-17"
+      ],
+      "tasks": [
+        "THM-WP-P0-02",
+        "THM-WP-PID-10",
+        "THM-WP-PID-11",
+        "THM-WP-PID-12",
+        "THM-WP-FAN-10"
+      ],
+      "exit": "Reviewed controlled physical evidence for thermal/fan behavior, independent shutdown and matched plant baseline; exact artifact, configuration and instrumentation identity.",
+      "conditions": "Separate qualified authorization; require independently verified board, sensors, airflow/fan, physical protection, output authority and recovery prerequisites; no heater-on test when any prerequisite unknown. No instructions for hazardous bench procedure. Product deployment still prohibited.",
+      "ac": [
+        "AC02",
+        "AC03",
+        "AC05",
+        "AC07",
+        "AC08",
+        "AC09",
+        "AC10",
+        "AC11"
+      ],
+      "modules": [
+        "thm_safety",
+        "thm_output_gate",
+        "thm_sensor",
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan"
+      ]
+    },
+    {
+      "id": "WF-19",
+      "title": "Measured four-lane optimization and requalification",
+      "lane": "optimization",
+      "requires": [
+        "WF-15",
+        "WF-17",
+        "WF-18"
+      ],
+      "tasks": [
+        "THM-WP-SDK-03",
+        "THM-WP-SDK-04",
+        "THM-WP-FWO-04",
+        "THM-WP-FWO-05",
+        "THM-WP-FWO-06",
+        "THM-WP-FWO-07",
+        "THM-WP-FWO-08",
+        "THM-WP-FWO-09",
+        "THM-WP-FWO-10",
+        "THM-WP-FWO-11",
+        "THM-WP-FWO-12",
+        "THM-WP-RAM-01",
+        "THM-WP-RAM-02",
+        "THM-WP-RAM-03",
+        "THM-WP-RAM-04",
+        "THM-WP-RAM-05",
+        "THM-WP-RAM-06",
+        "THM-WP-RAM-07",
+        "THM-WP-RAM-08",
+        "THM-WP-RAM-09",
+        "THM-WP-RAM-10",
+        "THM-WP-RAM-11",
+        "THM-WP-RAM-12",
+        "THM-WP-RAM-13",
+        "THM-WP-RAM-14",
+        "THM-WP-RAM-15",
+        "THM-WP-RAM-16",
+        "THM-WP-CPU-01",
+        "THM-WP-CPU-02",
+        "THM-WP-CPU-03",
+        "THM-WP-CPU-04",
+        "THM-WP-CPU-05",
+        "THM-WP-CPU-06",
+        "THM-WP-CPU-07",
+        "THM-WP-CPU-08",
+        "THM-WP-CPU-09",
+        "THM-WP-CPU-10",
+        "THM-WP-CPU-11",
+        "THM-WP-CPU-12",
+        "THM-WP-CPU-13",
+        "THM-WP-CPU-14",
+        "THM-WP-CPU-15",
+        "THM-WP-WFO-04",
+        "THM-WP-WFO-05",
+        "THM-WP-WFO-06",
+        "THM-WP-WFO-07",
+        "THM-WP-WFO-08",
+        "THM-WP-WFO-09",
+        "THM-WP-WFO-10",
+        "THM-WP-WFO-11",
+        "THM-WP-WFO-12",
+        "THM-WP-WFO-13",
+        "THM-WP-WFO-14",
+        "THM-WP-WFO-15",
+        "THM-WP-WFO-16",
+        "THM-WP-UI-18",
+        "THM-WP-TST-20",
+        "THM-WP-REL-04"
+      ],
+      "exit": "Matched Flash/RAM/CPU/Wi-Fi baseline and controlled deltas; applicable eight receipt obligations; requalify affected safety/functional behavior.",
+      "conditions": "Pre-link/host experiments can occur earlier, but never call them target savings. No feature/security loss, unmeasured claims or blanket compiler changes. Recheck changed artifact and all affected P0/AC; conditional VFS/TLS ownership concerns if reachable.",
+      "ac": [
+        "AC03",
+        "AC10",
+        "AC17",
+        "AC18",
+        "AC19",
+        "AC20",
+        "AC22"
+      ],
+      "modules": [
+        "thm_platform",
+        "thm_runtime",
+        "thm_wifi",
+        "thm_diagnostics",
+        "thm_app"
+      ]
+    },
+    {
+      "id": "WF-20",
+      "title": "Freeze candidate and prepare quarantined release package",
+      "lane": "release_preparation",
+      "requires": [
+        "WF-14",
+        "WF-19"
+      ],
+      "tasks": [
+        "THM-WP-REL-07",
+        "THM-WP-REL-08",
+        "THM-WP-REL-09",
+        "THM-WP-REL-10",
+        "THM-WP-REL-11",
+        "THM-WP-REL-12",
+        "THM-WP-REL-13"
+      ],
+      "exit": "Exact artifact manifest, BIN/OTA/USB packages, SHA-256, SBOM/licenses, instructions and recovery docs; candidate explicitly not released.",
+      "conditions": "All artifacts bound to exact source/toolchain/feature/partition identity. Packaging can prepare offline earlier but frozen hashes are inputs to final acceptance. No installation or publication as approved product.",
+      "ac": [
+        "AC15",
+        "AC22",
+        "AC25"
+      ],
+      "modules": [
+        "thm_app",
+        "thm_update"
+      ]
+    },
+    {
+      "id": "WF-21",
+      "title": "Final integrated product acceptance",
+      "lane": "acceptance",
+      "requires": [
+        "WF-17",
+        "WF-18",
+        "WF-19",
+        "WF-20"
+      ],
+      "tasks": [
+        "THM-WP-AC-01",
+        "THM-WP-AC-02",
+        "THM-WP-AC-03",
+        "THM-WP-AC-04",
+        "THM-WP-AC-05",
+        "THM-WP-AC-06",
+        "THM-WP-AC-07",
+        "THM-WP-AC-08",
+        "THM-WP-AC-09",
+        "THM-WP-AC-10",
+        "THM-WP-AC-11",
+        "THM-WP-AC-12",
+        "THM-WP-AC-13",
+        "THM-WP-AC-14",
+        "THM-WP-AC-15",
+        "THM-WP-AC-16",
+        "THM-WP-AC-17",
+        "THM-WP-AC-18",
+        "THM-WP-AC-19",
+        "THM-WP-AC-20",
+        "THM-WP-AC-21",
+        "THM-WP-AC-22",
+        "THM-WP-AC-23",
+        "THM-WP-AC-24",
+        "THM-WP-AC-25",
+        "THM-WP-REL-02",
+        "THM-WP-REL-03",
+        "THM-WP-REL-05",
+        "THM-WP-REL-06",
+        "THM-WP-REL-15"
+      ],
+      "exit": "Independent acceptance of exact frozen candidate with all applicable SAF/P0/AC and eight optimization receipts, feature comparison, stability, security and documented conditional scope dispositions.",
+      "conditions": "No assumed PASS from task progress. If artifact/config/board/feature changes invalidate affected receipts and return to responsible stage. All five P0 gates and independent approval are hard requirements for deployment. Acceptance not publication.",
+      "ac": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC07",
+        "AC08",
+        "AC09",
+        "AC10",
+        "AC11",
+        "AC12",
+        "AC13",
+        "AC14",
+        "AC15",
+        "AC16",
+        "AC17",
+        "AC18",
+        "AC19",
+        "AC20",
+        "AC21",
+        "AC22",
+        "AC23",
+        "AC24",
+        "AC25"
+      ],
+      "modules": [
+        "thm_app",
+        "thm_runtime",
+        "thm_safety",
+        "thm_output_gate"
+      ]
+    },
+    {
+      "id": "WF-22",
+      "title": "Controlled release and handover",
+      "lane": "release",
+      "requires": [
+        "WF-21"
+      ],
+      "tasks": [
+        "THM-WP-REL-14"
+      ],
+      "exit": "Publish exact accepted artifact only under authorized release scope; verify release hashes/links, update continuity state and rollback/service documentation.",
+      "conditions": "No new build after acceptance without requalification. Release publication does not authorize physical installation or operation beyond owner-approved scope. Preserve independent review and evidence.",
+      "ac": [
+        "AC15",
+        "AC22",
+        "AC25"
+      ],
+      "modules": [
+        "thm_app"
+      ]
+    },
+    {
+      "id": "WF-23",
+      "title": "Conditional residual research / targeted evidence",
+      "lane": "conditional",
+      "requires": [
+        "WF-00"
+      ],
+      "tasks": [
+        "THM-WP-RES-01",
+        "THM-WP-RES-02",
+        "THM-WP-RES-03",
+        "THM-WP-RES-04",
+        "THM-WP-RES-05"
+      ],
+      "exit": "Disposition per concrete new evidence or selected product path; link original receipts and correction history.",
+      "conditions": "Not a global prerequisite; RES-03/04 must be resolved or reviewed for applicable RAM-04/CPU-04/WIFI-04 if path selected. Historical archive gaps do not block unrelated work. No repeated negative scans.",
+      "ac": [
+        "AC18",
+        "AC19",
+        "AC24",
+        "AC25"
+      ],
+      "modules": []
+    }
+  ],
+  "policy": {
+    "milestone_edges": "bounded deliverable availability, not automatic completion of all task receipts",
+    "no_exclusive_agent": true,
+    "clean_room_gate": "WF-02",
+    "research_only": "WF-03",
+    "physical_preflight": "WF-16",
+    "non_actuating_evidence": "WF-17",
+    "thermal_qualification": "WF-18",
+    "optimization": "WF-19",
+    "frozen_candidate": "WF-20",
+    "final_acceptance": "WF-21",
+    "publication": "WF-22",
+    "conditional": "WF-23",
+    "required_release_gates": [
+      "THM-OPEN-001",
+      "THM-OPEN-002",
+      "THM-OPEN-003",
+      "THM-OPEN-004",
+      "THM-OPEN-005",
+      "THM-OPEN-010"
+    ],
+    "required_safety": [
+      "THM-SAF-001",
+      "THM-SAF-002",
+      "THM-SAF-003",
+      "THM-SAF-004",
+      "THM-SAF-005",
+      "THM-SAF-006",
+      "THM-SAF-007",
+      "THM-SAF-008",
+      "THM-SAF-009",
+      "THM-SAF-010",
+      "THM-SAF-011",
+      "THM-SAF-012",
+      "THM-SAF-013",
+      "THM-SAF-014"
+    ],
+    "required_acceptance": [
+      "AC01",
+      "AC02",
+      "AC03",
+      "AC04",
+      "AC05",
+      "AC06",
+      "AC07",
+      "AC08",
+      "AC09",
+      "AC10",
+      "AC11",
+      "AC12",
+      "AC13",
+      "AC14",
+      "AC15",
+      "AC16",
+      "AC17",
+      "AC18",
+      "AC19",
+      "AC20",
+      "AC21",
+      "AC22",
+      "AC23",
+      "AC24",
+      "AC25"
+    ],
+    "optimization_open": [
+      "FW-03",
+      "FW-04",
+      "RAM-03",
+      "RAM-04",
+      "CPU-03",
+      "CPU-04",
+      "WIFI-03",
+      "WIFI-04"
+    ],
+    "physical_authorization_required": true,
+    "release_exact_accepted_artifact": true
+  },
+  "source_records": [
+    "DEVELOPMENT-BACKLOG.md",
+    "spec/MODULAR-ARCHITECTURE.md",
+    "spec/MODULAR-RESEARCH-CROSSWALK.json",
+    "spec/MODULAR-SELECTION.md",
+    "research/CONSOLIDATED-RESEARCH.md",
+    "research/agent02/CONSOLIDATED-RESEARCH.md",
+    "research/agent98/OPTIMIZATION-PROGRESS.md",
+    "research/open-issues.md",
+    "spec/requirements.md",
+    "research/agent98/R056-optimization-closeout.md"
+  ],
+  "notes": [
+    "Primary task ownership for scheduling; evidence can serve multiple tasks. No checkboxes changed. No new task denominator.",
+    "A phase exit may be accepted as bounded deliverable while its product-level tasks remain PARTIAL or BLOCKED; never mark them done on milestone alone. For a deferred feature, reviewed disposition is not PASS.",
+    "No product source or physical work performed by this plan."
+  ]
+}

@@ -1,0 +1,30 @@
+name: Development workflow consistency
+on:
+  push:
+    paths:
+      - 'DEVELOPMENT-WORKFLOW.json'
+      - 'DEVELOPMENT-WORKFLOW.md'
+      - 'DEVELOPMENT-BACKLOG.md'
+      - 'spec/MODULE-GRAPH.json'
+      - 'tools/check_development_workflow.cjs'
+      - '.github/workflows/development-workflow.yml'
+  pull_request:
+    paths:
+      - 'DEVELOPMENT-WORKFLOW.json'
+      - 'DEVELOPMENT-WORKFLOW.md'
+      - 'DEVELOPMENT-BACKLOG.md'
+      - 'spec/MODULE-GRAPH.json'
+      - 'tools/check_development_workflow.cjs'
+      - '.github/workflows/development-workflow.yml'
+permissions:
+  contents: read
+jobs:
+  plan-consistency:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, Node24
+        with:
+          persist-credentials: false
+      - name: Validate workflow coverage and gate order
+        run: node tools/check_development_workflow.cjs

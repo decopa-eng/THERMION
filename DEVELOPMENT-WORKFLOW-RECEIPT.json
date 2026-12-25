@@ -1,0 +1,254 @@
+{
+  "input_commit": "7bf7ab47dc265b08c9f7c5f5f94788168ad26f56",
+  "revision": "01",
+  "scope": "workflow consistency only",
+  "actual_review": {
+    "baseline": {
+      "errors": [],
+      "stats": {
+        "phases": 24,
+        "task_assignments": 342,
+        "unique_tasks": 342,
+        "dependency_edges": 43,
+        "acyclic": true,
+        "order": [
+          "WF-00",
+          "WF-01",
+          "WF-03",
+          "WF-05",
+          "WF-23",
+          "WF-02",
+          "WF-04",
+          "WF-06",
+          "WF-09",
+          "WF-10",
+          "WF-13",
+          "WF-07",
+          "WF-08",
+          "WF-11",
+          "WF-12",
+          "WF-14",
+          "WF-15",
+          "WF-16",
+          "WF-17",
+          "WF-18",
+          "WF-19",
+          "WF-20",
+          "WF-21",
+          "WF-22"
+        ]
+      }
+    },
+    "negative_cases": [
+      {
+        "name": "duplicate task",
+        "rejected": true,
+        "errors": [
+          "task coverage/duplication"
+        ]
+      },
+      {
+        "name": "missing task",
+        "rejected": true,
+        "errors": [
+          "task coverage/duplication"
+        ]
+      },
+      {
+        "name": "unknown task",
+        "rejected": true,
+        "errors": [
+          "task coverage/duplication"
+        ]
+      },
+      {
+        "name": "cycle",
+        "rejected": true,
+        "errors": [
+          "cycle",
+          "offline blocked by physical gate 04",
+          "offline blocked by physical gate 06",
+          "offline blocked by physical gate 07"
+        ]
+      },
+      {
+        "name": "unknown predecessor",
+        "rejected": true,
+        "errors": [
+          "bad dependency WF-08"
+        ]
+      },
+      {
+        "name": "implementation before independent admission",
+        "rejected": true,
+        "errors": [
+          "missing prerequisite 04 02",
+          "missing prerequisite 06 02",
+          "missing prerequisite 07 02",
+          "missing prerequisite 08 02"
+        ]
+      },
+      {
+        "name": "research blocked on admission",
+        "rejected": true,
+        "errors": [
+          "independent research lane blocked 03"
+        ]
+      },
+      {
+        "name": "offline waits for physical qualification",
+        "rejected": true,
+        "errors": [
+          "cycle",
+          "offline blocked by physical gate 06",
+          "offline blocked by physical gate 07",
+          "offline blocked by physical gate 08"
+        ]
+      },
+      {
+        "name": "supervisor omitted before thermal policy",
+        "rejected": true,
+        "errors": [
+          "missing prerequisite 08 07"
+        ]
+      },
+      {
+        "name": "printer omits network",
+        "rejected": true,
+        "errors": [
+          "missing prerequisite 11 10"
+        ]
+      },
+      {
+        "name": "integration omits update",
+        "rejected": true,
+        "errors": [
+          "missing prerequisite 15 14"
+        ]
+      },
+      {
+        "name": "bench preflight omits hardware",
+        "rejected": true,
+        "errors": [
+          "missing prerequisite 16 05"
+        ]
+      },
+      {
+        "name": "thermal qualification bypasses isolated checks",
+        "rejected": true,
+        "errors": [
+          "missing prerequisite 18 17"
+        ]
+      },
+      {
+        "name": "optimization before baseline",
+        "rejected": true,
+        "errors": [
+          "missing prerequisite 19 17",
+          "missing prerequisite 19 18"
+        ]
+      },
+      {
+        "name": "acceptance before frozen package",
+        "rejected": true,
+        "errors": [
+          "missing prerequisite 21 20"
+        ]
+      },
+      {
+        "name": "release before acceptance",
+        "rejected": true,
+        "errors": [
+          "missing prerequisite 22 21"
+        ]
+      },
+      {
+        "name": "conditional archive globally blocks",
+        "rejected": true,
+        "errors": [
+          "conditional research global blocker"
+        ]
+      },
+      {
+        "name": "missing physical gate",
+        "rejected": true,
+        "errors": [
+          "required acceptance set"
+        ]
+      },
+      {
+        "name": "missing SAF",
+        "rejected": true,
+        "errors": [
+          "required acceptance set"
+        ]
+      },
+      {
+        "name": "missing acceptance domain",
+        "rejected": true,
+        "errors": [
+          "required acceptance set"
+        ]
+      },
+      {
+        "name": "missing optimization receipt",
+        "rejected": true,
+        "errors": [
+          "required acceptance set"
+        ]
+      },
+      {
+        "name": "artifact substitution allowed",
+        "rejected": true,
+        "errors": [
+          "authorization policy"
+        ]
+      },
+      {
+        "name": "hardware authorization bypass",
+        "rejected": true,
+        "errors": [
+          "authorization policy"
+        ]
+      },
+      {
+        "name": "exclusive agent introduced",
+        "rejected": true,
+        "errors": [
+          "authorization policy"
+        ]
+      },
+      {
+        "name": "physical lane mislabeled",
+        "rejected": true,
+        "errors": [
+          "lane WF-18"
+        ]
+      },
+      {
+        "name": "unknown module",
+        "rejected": true,
+        "errors": [
+          "unknown module WF-08"
+        ]
+      }
+    ],
+    "passed": true
+  },
+  "source_records": [
+    "DEVELOPMENT-BACKLOG.md",
+    "spec/MODULAR-ARCHITECTURE.md",
+    "spec/MODULAR-RESEARCH-CROSSWALK.json",
+    "spec/MODULAR-SELECTION.md",
+    "research/CONSOLIDATED-RESEARCH.md",
+    "research/agent02/CONSOLIDATED-RESEARCH.md",
+    "research/agent98/OPTIMIZATION-PROGRESS.md",
+    "research/open-issues.md",
+    "spec/requirements.md",
+    "research/agent98/R056-optimization-closeout.md"
+  ],
+  "product_tasks_closed": 0,
+  "independent_review": false,
+  "physical_operations": false,
+  "hosted_ci": "PENDING"
+}

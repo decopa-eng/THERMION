@@ -1,6 +1,6 @@
 # THERMION — Current project state and continuity ledger
 
-Last updated: 2026-12-25 | Input baseline: `f4ba2bead2c90a5ed9bdce53a4038a13c55fb088` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
+Last updated: 2026-12-25 | Input baseline: `7bf7ab47dc265b08c9f7c5f5f94788168ad26f56` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
 
 ## Current phase
 
@@ -85,3 +85,8 @@ Date / agent and role / input HEAD / branch or PR / task IDs / status / changed 
 - Crosswalk readback: 25/25 AC domains open, 10/10 provider principles, 8/8 open optimization receipts. Exact source snapshot and primary 12 domains, Agent99 12 package-to-AC mappings, Agent98 12 residual package IDs recorded in [receipt](spec/MODULAR-ARCHITECTURE-RECEIPT.json). This is consolidated research traceability, not full raw artifact reread or new OEM analysis.
 - 33 logical modules, 62 runtime records, 115 profile/port pairs, no duplicates. Selected design projections: offline 19, radio 20, provisioning 22, single printer examples 24, web 25, full 33. No measured footprint savings or admitted feature configuration. 342 backlog entries and existing SAF, P0, AC, optimization and clean-room gates preserved.
 - Bounded research-informed design review closed within tested declarations; next useful work is independent reviewed neutral handoff, actual selected SDK build/contract enforcement and measurements. No guarantee of perfection, product behavior or hardware safety. Do not repeat static checks absent a concrete gap.
+
+## 2026-12-25 — Master execution workflow Rev 01
+
+- Input `7bf7ab47dc265b08c9f7c5f5f94788168ad26f56`. [Workflow](DEVELOPMENT-WORKFLOW.md), [graph](DEVELOPMENT-WORKFLOW.json), [review](DEVELOPMENT-WORKFLOW-REVIEW.md), [receipt](DEVELOPMENT-WORKFLOW-RECEIPT.json): 24 stages, 342/342 existing tasks assigned once, 43 edges, acyclic; 26/26 negative fixtures rejected in planning environment. Hosted CI pending. Consolidated five-agent research and DragonBreath/DragonCore AC reviewed; no raw corpus reread or direct source reuse.
+- Next ready: WF-00 continuity, WF-01 neutral specification/risk, WF-03 public SDK feasibility only on concrete gaps, WF-05 desk bench preparation, WF-23 conditional only as applicable. WF-02 actual independent admission remains OPEN before product implementation. Physical/target/release scope not authorized by this plan. All 342 task statuses unchanged, all SAF/P0/AC and eight product optimization receipts remain open.

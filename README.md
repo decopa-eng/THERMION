@@ -49,3 +49,7 @@ Rev 02.2 adds a reviewed dependency/profile and essential-port guard. All archit
 Rev 02.3: [research-aligned modular design crosswalk](spec/MODULAR-RESEARCH-CROSSWALK.md), 33 logical modules and 62 runtime records. No product implementation/acceptance implied.
 
 Rev 02.4: [selective composition](spec/MODULAR-SELECTION.md) checks optional module subsets without treating them as measured or deployable products.
+
+## Execution workflow
+
+[DEVELOPMENT-WORKFLOW.md](DEVELOPMENT-WORKFLOW.md) — 24 stages covering the existing 342 backlog entries, dependency/parallel lanes, review gates and continuous handover. [Plan receipt](DEVELOPMENT-WORKFLOW-RECEIPT.json). This is a plan, not product acceptance.
