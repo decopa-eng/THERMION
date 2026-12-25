@@ -1,0 +1,35 @@
+{
+  "status": "VERIFIED_HOST_REGISTRATION_REV29",
+  "tested_commit": "0194c362fe5413f42bf2978d01547c6a4ee811e2",
+  "host_run_id": 51773636840,
+  "host_jobs": {
+    "normal": 160056694410,
+    "sanitizer": 160056694827
+  },
+  "other_successful_runs": [
+    51773636805,
+    51773636878,
+    51773636797
+  ],
+  "host_checks_per_profile": 21810,
+  "wifi_checks_per_profile": 988,
+  "ctest_per_profile": 23,
+  "warning_markers_per_profile": 0,
+  "registration_outcome_combinations": 96,
+  "matched_optimized_host_experiment": "passed",
+  "baseline_receipt": "WF10-SDK-WIFI-REGISTRATION-REV28-RECEIPT.json",
+  "target_experiment": {
+    "run_id": 51773636861,
+    "job_id": 160056694564,
+    "status": "in_progress",
+    "conclusion": null,
+    "receipt_verified": false
+  },
+  "scope": "HOST_LEDGER_AND_SEPARATE_SDK_OBJECTS_NOT_RUNTIME",
+  "limits": [
+    "Registration receipt and lane uncertainty mask do not establish producer cessation or event origin.",
+    "No actual SDK lifecycle execution, callback scheduling, radio or product link."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
