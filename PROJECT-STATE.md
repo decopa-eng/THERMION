@@ -4,7 +4,7 @@ Last updated: 2026-12-25 | Input baseline: `9d5e5a336c7b81ae13fee81f74fd60864b74
 
 ## Current phase
 
-Targeted desk research and Rev 07 consolidation complete in their bounded scopes. Transition to independent implementation admission. No independent product application tree, full target link, measured product optimization or deployment established at input baseline. Prior owner-reported separate bootloader recovery incident closed; last reported installed firmware before closure was DragonBreath, post-recovery identity/readback not supplied. No implication of THERMION recovery gate closure or hardware authorization.
+Targeted desk research and Rev 08 consolidation complete in their bounded scopes. Transition to independent implementation admission. No independent product application tree, full target link, measured product optimization or deployment established at input baseline. Prior owner-reported separate bootloader recovery incident closed; last reported installed firmware before closure was DragonBreath, post-recovery identity/readback not supplied. No implication of THERMION recovery gate closure or hardware authorization.
 
 ## Progress
 
@@ -44,3 +44,11 @@ Targeted desk research and Rev 07 consolidation complete in their bounded scopes
 ## Resume record template (append or replace compact current receipt, link old commits)
 
 Date / agent and role / input HEAD / branch or PR / task IDs / status / changed files / actual test results + links / blockers and scope / next action / artifact hashes / review and safety boundaries.
+
+## 2026-12-25 — Latest execution receipt: portable takeover, unified research audit, modularity
+
+- Input main: `1b6554d11a9c50ed2daf06710a7459ee06b28a08`. Owner requested standalone Markdown handover, single systematic detailed research file and fully modular firmware.
+- [Portable handover](AGENT-HANDOVER.md) is the agent-neutral executable entry directive. [Research master Rev 08](research/CONSOLIDATED-RESEARCH.md) adds primary and extended Agent 98 findings and a complete pinned inventory of 909 research files (359 Markdown), 175 tools/workflows. Tree/path coverage is not a raw-content or test replay claim. Preserve original evidence.
+- [Modular architecture](spec/MODULAR-ARCHITECTURE.md) is now mandatory design direction: explicit versioned contracts, private state, acyclic dependencies, output authority isolation, provider substitution and regression evidence. Names/layout proposed pending independent review. No modular code or build demonstrated.
+- Backlog stays at 342 entries; modular acceptance criteria mapped into existing tasks, no denominator inflation. All existing clean-room and P0 gates remain open; no physical operations or new product test.
+- Next: CR neutral handoff and actual independent lane, component contracts/dependency graph and non-actuating SDK feasibility/host tests. Preserve all current evidence and owner decisions. Any agent may continue without prior-agent approval within the established policy.

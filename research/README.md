@@ -288,3 +288,7 @@ Evidence levels: **STATIC** = observed bytes or decoded instructions, **INFERENC
 - [Stage 141 — NVS pending-marker producers and worker dirty-bit sweep](nvs-pending-marker-producers-and-worker-sweep.md): proves the producer's OR update, the `dd40` notification mask `0x70`, nineteen direct producer callsites, and the worker's eleven ANDI/test-and-clear masks.
 - [Stage 141 structured evidence](nvs-pending-marker-producers-and-worker-sweep-evidence.json): exact marker producer callsites, per-bit consumer branches, complementary clear masks and persistence paths.
 - [Stage 141 CI receipt](agent00-stage141-ci-result.json): all grouped static checks passed on run 51637896549; wait units and live NVS/ACK behavior remain open.
+
+## Revision 08 unified catalogue audit (2026-12-25)
+
+[CONSOLIDATED-RESEARCH.md](CONSOLIDATED-RESEARCH.md) is the single detailed authorized analyst/reviewer reading point. Rev 08 adds primary thematic and extended Agent 98 findings, RP closure and recovery context, and indexes every 909 research file (359 Markdown) and 175 supporting tool/workflow files at the pinned pre-update snapshot. Original evidence retained; no full raw-payload reread or test replay implied. Independent implementers use reviewed neutral handoffs only.

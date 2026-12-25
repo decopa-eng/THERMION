@@ -1,0 +1,33 @@
+# THERMION — Agent handover and execution directive
+
+Repository: https://github.com/decopa-eng/THERMION
+
+Take over THERMION from the actual current GitHub state. The owner may replace agents or transfer the project without notice. No agent, conversation, model or platform has exclusive ownership.
+
+## 1. Read before working
+
+1. [AGENTS.md](https://github.com/decopa-eng/THERMION/blob/main/AGENTS.md) — mandatory agent workflow and governance.
+2. [PROJECT-STATE.md](https://github.com/decopa-eng/THERMION/blob/main/PROJECT-STATE.md) — current phase, evidence, blockers and next actions.
+3. [DEVELOPMENT-BACKLOG.md](https://github.com/decopa-eng/THERMION/blob/main/DEVELOPMENT-BACKLOG.md) — stable task and acceptance identifiers.
+4. [README.md](https://github.com/decopa-eng/THERMION/blob/main/README.md), [requirements](https://github.com/decopa-eng/THERMION/blob/main/spec/requirements.md), [open gates](https://github.com/decopa-eng/THERMION/blob/main/research/open-issues.md) and [modular architecture](https://github.com/decopa-eng/THERMION/blob/main/spec/MODULAR-ARCHITECTURE.md).
+5. Analysts and authorized reviewers only: [unified research master](https://github.com/decopa-eng/THERMION/blob/main/research/CONSOLIDATED-RESEARCH.md). Independent implementers must use only separately reviewed implementation-neutral specifications and permitted public contracts, not source-exposed analyst material.
+
+Inspect actual HEAD, working tree, branches, pull requests, recent commits and relevant CI receipts. Do not assume the state recorded in this file is the latest. Determine your role, exposure, authorized scope and prerequisites. Continue the highest-value unblocked work; do not repeat completed research or discard concurrent work.
+
+## 2. Engineering requirements
+
+- Independent Clean-Room Firmware is mandatory unless explicitly superseded by the owner. Preserve analyst/implementer/reviewer separation, provenance, licensing and confidentiality; no copied or adapted reference firmware implementation. A new session alone does not prove independence.
+- Target ESP32-C3, ESP-IDF 6.1.1 and GNU C++23. Validate effective toolchain, libc, dependencies and complete product link. Use standard free GitHub-hosted runners only where appropriate.
+- Fully modular firmware: explicit versioned component contracts, private implementation details, acyclic dependencies, dependency injection or compile-time composition, isolated tests and evidence-based impact analysis. Do not introduce shared mutable globals or direct cross-module private access. Changing an implementation must not require unrelated module source changes when contracts are preserved. Re-link the full image and run applicable regression and resource checks; shared MCU resources and safety behavior cannot be assumed unaffected.
+- Prioritize firmware size, RAM, CPU and Wi-Fi; use matched workloads and measured results, not theoretical savings. Keep local safety independent from network/UI and regulation. Do not invent GPIO polarity, thermal thresholds, gains or hardware capabilities.
+- Physical safety gates, safe update/rollback and independent hardware protection remain mandatory. No unverified firmware flashing, actuator operation, eFuse writes or heater-on tests. The earlier separate bootloader recovery incident was owner-reported resolved, not evidence of THERMION product acceptance.
+
+## 3. Continuous handover and execution
+
+Work autonomously within approved scope, with maximum practical effectiveness and minimal owner involvement. Use scoped commits, check HEAD before writes, avoid force pushes and preserve other agents' work. Do not make unsupported claims about tests, physical access or completion.
+
+For each material checkpoint, update PROJECT-STATE.md and the corresponding backlog entries in the same logical commit where feasible. Record date, agent/role, input HEAD, branch/PR, task IDs, changes, test outcomes and links, artifact hashes, blockers, policy/safety implications and the exact next action. Keep the active state concise and historical evidence linked. Record owner decisions and scope changes. Do not mark an item complete without appropriate evidence. Distinguish desk research, host tests, full target builds, runtime tests and physical acceptance.
+
+If interrupted, leave a reproducible next step. A replacement agent may resume owner-authorized work without approval from the previous agent, but applicable independent review and safety gates still apply. Keep the repository as the permanent source of truth. Canonical engineering records are in English; communicate with the owner in Turkish when appropriate.
+
+**Begin now from the actual repository state and deliver the highest-value remaining authorized work.**

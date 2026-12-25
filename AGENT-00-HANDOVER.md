@@ -538,3 +538,7 @@ This responsibility assignment does not expressly revoke the 2026-12-24 mandator
 ## 2026-12-25 — Agent-neutral continuity (latest owner clarification)
 
 Owner may use other agents or hand over without advance notice. Earlier Ajan 00 responsibility is not exclusive. Incoming agents start at [AGENTS.md](AGENTS.md), [PROJECT-STATE.md](PROJECT-STATE.md), [DEVELOPMENT-BACKLOG.md](DEVELOPMENT-BACKLOG.md). Maintain durable evidence/status at each material checkpoint. Historical analyst handover is retained, not an approved implementation handoff. Clean-room role separation, source provenance and physical safety remain controlling.
+
+## 2026-12-25 — Portable takeover, research master and modular architecture
+
+Owner requests standalone Markdown takeover and fully modular firmware. See [AGENT-HANDOVER.md](AGENT-HANDOVER.md), [research master Rev 08](research/CONSOLIDATED-RESEARCH.md), [modular architecture contract](spec/MODULAR-ARCHITECTURE.md) and [PROJECT-STATE.md](PROJECT-STATE.md). Historical analyst material remains restricted from independent implementation lane. No code, build or physical closure claimed. New agents may take over without notice.

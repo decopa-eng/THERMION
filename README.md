@@ -32,3 +32,9 @@ A standalone Windows x64 desktop utility is available at [tools/thermion_usb_fla
 - [DEVELOPMENT-BACKLOG.md](DEVELOPMENT-BACKLOG.md) — 342 enumerated development and acceptance entries across 27 packages.
 
 The owner may assign or replace agents without notice; no permanent single-agent exclusivity. Existing clean-room role separation and physical safety requirements remain in force.
+
+## Portable takeover and modular firmware
+
+- [AGENT-HANDOVER.md](AGENT-HANDOVER.md) — standalone handover directive for any agent.
+- [Modular architecture contract](spec/MODULAR-ARCHITECTURE.md) — owner-mandated component isolation, explicit contracts and regression rules; not yet implemented.
+- [Unified research master Rev 08](research/CONSOLIDATED-RESEARCH.md) — authorized analyst/reviewer catalogue, including complete pinned research inventory and added thematic coverage. Not an approved implementation input.

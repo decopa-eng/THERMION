@@ -20,3 +20,7 @@ Owner decisions: C++23, ESP-IDF 6.1.1 target, THERMION name and approved slogan;
 | THM-SAF-014 | Evaluate switch stuck-on and other single-point failures. |
 
 No numerical thresholds, control gains or GPIO polarity approved for implementation. Proposed architecture: HAL, sensor acquisition/calibration, supervisor, regulation, fan, mode manager, configuration, network, printer integration, local UI, update and diagnostics. Prefer verified SDK-native dependencies and independently authored application code. Validate all hardware-specific calibration and control settings independently; no reference-project LUT, code or implementation transfer. All requirements draft until reviewed and tested.
+
+## Owner modularity decision (2026-12-25)
+
+Fully modular firmware is mandatory. See [MODULAR-ARCHITECTURE.md](MODULAR-ARCHITECTURE.md) for proposed component boundaries, explicit versioned contracts, private ownership, dependency direction and verification rules. A compatible private implementation change must not require unrelated module edits; whole-image and applicable safety, timing and resource regressions still required. This does not admit a GPIO, gain, threshold, provider, implementation, physical operation or waiver. All existing safety and clean-room requirements remain controlling.
