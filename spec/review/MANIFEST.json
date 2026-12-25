@@ -1,0 +1,68 @@
+{
+  "revision": "01",
+  "status": "REVIEW_PREPARATION_ONLY",
+  "input_commit": "15d82102b89008e729bea96633512d5e3f598f67",
+  "previous_receipt": "WF01-RECEIPT.json",
+  "verified_prior_blobs": 6,
+  "approved_export": false,
+  "independent_review": false,
+  "product_implementation_admitted": false,
+  "physical_operation_authorized": false,
+  "pinned_candidates": [
+    {
+      "path": "spec/neutral/BEHAVIORAL-SPECIFICATION.json",
+      "git_blob": "01ae56d235b3c8a1e372375cc26d1439da7c3ad3",
+      "access": "REVIEW_CANDIDATE_NOT_ADMITTED"
+    },
+    {
+      "path": "spec/neutral/RISK-REGISTER.json",
+      "git_blob": "c3450260394011fbcb349b0a157dedc03e0abd92",
+      "access": "REVIEW_CANDIDATE_NOT_ADMITTED"
+    },
+    {
+      "path": "spec/neutral/BEHAVIORAL-SPECIFICATION.md",
+      "git_blob": "e8c3fcefbca20278c927d122f50f078696126568",
+      "access": "REVIEW_CANDIDATE_NOT_ADMITTED"
+    },
+    {
+      "path": "spec/neutral/RISK-REGISTER.md",
+      "git_blob": "1a3bccac5a91a564b31e9460f4f2d3901dfe5ed3",
+      "access": "REVIEW_CANDIDATE_NOT_ADMITTED"
+    }
+  ],
+  "reviewer_only": [
+    {
+      "path": "spec/neutral/VERIFICATION-PLAN.json",
+      "git_blob": "b8ebea422c2a86f1cb2061f3bd7dc883a249dcac",
+      "access": "REVIEWER_ONLY_NEVER_WHOLESALE_EXPORT"
+    },
+    {
+      "path": "spec/WF01-SOURCE-TRACE.json",
+      "git_blob": "f89c69418b3efc787329a2ea29572c9d83d58018",
+      "access": "REVIEWER_ONLY_NEVER_WHOLESALE_EXPORT"
+    },
+    {
+      "path": "spec/WF02-REVIEW-SUBMISSION.md",
+      "git_blob": "67aaed18b77f4ac0881b688a833f65f015da3bb0",
+      "access": "REVIEWER_ONLY_NEVER_WHOLESALE_EXPORT"
+    }
+  ],
+  "derived_candidate": "spec/review/CONTRACT-CANDIDATE.json",
+  "decision_matrix": "spec/review/DECISIONS.json",
+  "allowed_input_policy": "Explicit allowlist only, actual independently approved subset plus exact approved public SDK contracts and separately licensed generic dependencies. Do not clone/browse this research repository in an unexposed implementation context.",
+  "sdk_disposition": {
+    "stage": "WF-03",
+    "status": "EXISTING_BOUNDED_EVIDENCE_REUSABLE",
+    "evidence": [
+      {
+        "path": "research/agent02/components-r026-evidence.json",
+        "blob": "724fb140066de7356497af568b81388c88ce3a61"
+      },
+      {
+        "path": "research/agent98/R062-final-receipt-verification.md",
+        "blob": "44199cf927ceda2b5d0f09fc12cbc433592d68d2"
+      }
+    ],
+    "remaining": "Effective full product link, selected dependency admission and runtime resource measurement await applicable admitted stage; no redundant isolated archive compile."
+  }
+}

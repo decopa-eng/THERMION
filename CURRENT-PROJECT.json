@@ -108,7 +108,8 @@
       "tools/audit_research_content.cjs"
     ],
     "documentation": "tools/check_documentation_consistency.cjs",
-    "neutral": "tools/check_neutral_specification.cjs"
+    "neutral": "tools/check_neutral_specification.cjs",
+    "review_preparation": "tools/check_review_preparation.cjs"
   },
   "canonical": {
     "state": "PROJECT-STATE.md",
@@ -129,7 +130,8 @@
     "neutral_risk": "spec/neutral/RISK-REGISTER.md",
     "reviewer_verification": "spec/neutral/VERIFICATION-PLAN.md",
     "analyst_trace": "spec/WF01-SOURCE-TRACE.md",
-    "independent_review": "spec/WF02-REVIEW-SUBMISSION.md"
+    "independent_review": "spec/WF02-REVIEW-SUBMISSION.md",
+    "review_packet": "spec/review/README.md"
   },
   "historical_receipts": [
     "DEVELOPMENT-WORKFLOW-RECEIPT.json"
@@ -165,5 +167,16 @@
     "tested_commit": "a9f1423ed24f4032abff6a10fffc6a283b42e1a0",
     "run_id": 51708503971,
     "negative_cases": 25
+  },
+  "wf02": {
+    "status": "REVIEW_PREPARATION_ONLY",
+    "review_packet": "spec/review/README.md",
+    "manifest": "spec/review/MANIFEST.json",
+    "decision_matrix": "spec/review/DECISIONS.json",
+    "decision_rows": 249,
+    "independent_review": false,
+    "approved_export": false,
+    "receipt": "WF02-PREPARATION-RECEIPT.json",
+    "verification": "PENDING"
   }
 }

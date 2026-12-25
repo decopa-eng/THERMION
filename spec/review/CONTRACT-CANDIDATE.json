@@ -1,0 +1,2497 @@
+{
+  "revision": "01",
+  "status": "CANDIDATE_REVIEW_ONLY",
+  "approved_export": false,
+  "source_spec_revision": "02",
+  "modules": [
+    {
+      "id": "thm_contracts",
+      "responsibility": "Partitioned, lightweight domain port types; no concrete providers",
+      "public_dependencies": [],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_platform",
+      "responsibility": "Clock, scheduling, synchronization and bounded platform services",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_board",
+      "responsibility": "Qualified board identity, pin/resource reservations",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_hal",
+      "responsibility": "Input/sensor acquisition and non-actuating indicator adapters",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": [
+        "thm_platform",
+        "thm_board"
+      ]
+    },
+    {
+      "id": "thm_actuator_hal",
+      "responsibility": "Private physical output provider; exclusive gate access",
+      "public_dependencies": [],
+      "private_dependencies": [
+        "thm_contracts",
+        "thm_platform",
+        "thm_board"
+      ]
+    },
+    {
+      "id": "thm_sensor",
+      "responsibility": "Validated coherent samples and calibration abstraction",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_safety",
+      "responsibility": "Independent protection decisions, fault latch and inhibit",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_output_gate",
+      "responsibility": "Exclusive runtime actuator authority; binds private output provider",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_regulation",
+      "responsibility": "Pure bounded regulation calculation and state",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_heater",
+      "responsibility": "Heater request policy; never writes output",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_fan",
+      "responsibility": "Fan request and qualified protective cooling policy",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_modes",
+      "responsibility": "Intent arbitration, STOP and re-arm semantics",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_runtime",
+      "responsibility": "Bounded execution orchestration; no concrete provider construction",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_config",
+      "responsibility": "Versioned typed configuration and domain validation",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_storage",
+      "responsibility": "Persistence adapter and partition/handle lifetime",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_wifi",
+      "responsibility": "Radio lifecycle, connectivity and reconnect",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_tls",
+      "responsibility": "Trust policy and SDK TLS adapter; no custom crypto stack",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_http",
+      "responsibility": "HTTP client/server transport; no application command authority",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_mqtt",
+      "responsibility": "MQTT session, delivery and bounded queue adapter",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_websocket",
+      "responsibility": "WebSocket transport lifecycle and framing",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_auth",
+      "responsibility": "Identity, authorization and credential lifecycle",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_api",
+      "responsibility": "Versioned application API, validation, command and read adapters",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_provisioning",
+      "responsibility": "Optional authorized network setup lifecycle, BLE only if admitted",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_printer_common",
+      "responsibility": "Provider-neutral printer observation and capability contracts",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_printer_bambu",
+      "responsibility": "bambu provider adapter",
+      "public_dependencies": [
+        "thm_contracts",
+        "thm_printer_common"
+      ],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_printer_klipper",
+      "responsibility": "klipper provider adapter",
+      "public_dependencies": [
+        "thm_contracts",
+        "thm_printer_common"
+      ],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_printer_snapmaker",
+      "responsibility": "snapmaker provider adapter",
+      "public_dependencies": [
+        "thm_contracts",
+        "thm_printer_common"
+      ],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_printer_prusa",
+      "responsibility": "prusa provider adapter",
+      "public_dependencies": [
+        "thm_contracts",
+        "thm_printer_common"
+      ],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_local_ui",
+      "responsibility": "Local intent and status presentation",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_web_ui",
+      "responsibility": "Browser assets and presentation; validated API boundary",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_update",
+      "responsibility": "Image admission, update lifecycle and rollback coordination",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": [
+        "thm_platform"
+      ]
+    },
+    {
+      "id": "thm_diagnostics",
+      "responsibility": "Bounded passive health, resource and fault observation",
+      "public_dependencies": [
+        "thm_contracts"
+      ],
+      "private_dependencies": []
+    },
+    {
+      "id": "thm_app",
+      "responsibility": "Only composition root; constructs selected providers",
+      "public_dependencies": [],
+      "private_dependencies": [
+        "thm_contracts"
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "record": 1,
+      "id": "clock",
+      "provider": "thm_platform",
+      "consumers": [
+        "thm_sensor",
+        "thm_safety",
+        "thm_output_gate",
+        "thm_runtime",
+        "thm_modes",
+        "thm_diagnostics"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "service",
+      "obligation": "Monotonic time and explicit timebase; no wall-clock authority"
+    },
+    {
+      "record": 2,
+      "id": "raw_sample",
+      "provider": "fixture:host_input",
+      "consumers": [
+        "thm_sensor"
+      ],
+      "profiles": [
+        "host_mock"
+      ],
+      "kind": "observation",
+      "obligation": "Test-only synthetic raw samples; no hardware"
+    },
+    {
+      "record": 3,
+      "id": "raw_sample",
+      "provider": "thm_hal",
+      "consumers": [
+        "thm_sensor"
+      ],
+      "profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Qualified sensor input; no general GPIO export"
+    },
+    {
+      "record": 4,
+      "id": "raw_safety_snapshot",
+      "provider": "thm_sensor",
+      "consumers": [
+        "thm_safety"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Raw validity, age and uncertainty independent of regulation filter Per-channel success, timestamp, mapping/calibration epoch and pair coherence are explicit; missing channel cannot be refreshed by heartbeat."
+    },
+    {
+      "record": 5,
+      "id": "control_snapshot",
+      "provider": "thm_sensor",
+      "consumers": [
+        "thm_regulation",
+        "thm_runtime"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Validated filtered snapshot with identity, age and epoch"
+    },
+    {
+      "record": 6,
+      "id": "regulation_request",
+      "provider": "thm_regulation",
+      "consumers": [
+        "thm_runtime"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "obligation": "Bounded request only; never permit"
+    },
+    {
+      "record": 7,
+      "id": "heater_request",
+      "provider": "thm_heater",
+      "consumers": [
+        "thm_runtime"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "obligation": "Heater policy request only"
+    },
+    {
+      "record": 8,
+      "id": "fan_request",
+      "provider": "thm_fan",
+      "consumers": [
+        "thm_runtime"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "obligation": "Fan policy request only"
+    },
+    {
+      "record": 9,
+      "id": "command_intent",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_local_ui"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "obligation": "Validated local intent; no remote credentials bypass"
+    },
+    {
+      "record": 10,
+      "id": "local_stop",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_local_ui"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "obligation": "Dedicated non-network STOP ingress; invalidate authority without waiting behind remote work No remote queue, storage completion or diagnostic delivery prerequisite; qualify revocation timing and physical effect independently."
+    },
+    {
+      "record": 11,
+      "id": "authority_epoch",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_safety",
+        "thm_output_gate",
+        "thm_runtime"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "obligation": "Current authority, STOP/re-arm and generation; revoke obsolete requests"
+    },
+    {
+      "record": 12,
+      "id": "permit",
+      "provider": "thm_safety",
+      "consumers": [
+        "thm_output_gate"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "obligation": "Current supervisor decision and validity, bound to authority and sensor generation; no other minting authority Permission is bound to authority generation, qualified sensor epoch, validated configuration generation and validity window; no cached permission after any invalidation."
+    },
+    {
+      "record": 13,
+      "id": "output_request",
+      "provider": "thm_output_gate",
+      "consumers": [
+        "thm_runtime"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "obligation": "Submit request; final gate checks current permission, not an actuator handle Actual commit boundary must reject retired generation and check current permission; requests do not imply applied output or physical effect."
+    },
+    {
+      "record": 14,
+      "id": "raw_actuator",
+      "provider": "thm_actuator_hal",
+      "consumers": [
+        "thm_output_gate"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "private_capability",
+      "obligation": "Exclusive private backend; not a shared contract header, not available to app, runtime, UI or transport"
+    },
+    {
+      "record": 15,
+      "id": "output_status",
+      "provider": "thm_output_gate",
+      "consumers": [
+        "thm_safety",
+        "thm_runtime",
+        "thm_diagnostics"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Applied/requested/feedback distinct; actual effect remains separately qualified"
+    },
+    {
+      "record": 16,
+      "id": "validated_config",
+      "provider": "thm_config",
+      "consumers": [
+        "thm_sensor",
+        "thm_safety",
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan",
+        "thm_modes",
+        "thm_runtime"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Immutable validated configuration generation, no private storage handles"
+    },
+    {
+      "record": 17,
+      "id": "config_storage",
+      "provider": "fixture:host_storage",
+      "consumers": [
+        "thm_config"
+      ],
+      "profiles": [
+        "host_mock"
+      ],
+      "kind": "service",
+      "obligation": "Test-only storage with deterministic interruption injection Individual key commit does not establish multi-key atomicity; preserve last valid state or explicit safe unavailability."
+    },
+    {
+      "record": 18,
+      "id": "config_storage",
+      "provider": "thm_storage",
+      "consumers": [
+        "thm_config"
+      ],
+      "profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "service",
+      "obligation": "Versioned transaction and durable outcomes Individual key commit does not establish multi-key atomicity; preserve last valid state or explicit safe unavailability."
+    },
+    {
+      "record": 19,
+      "id": "health_snapshot",
+      "provider": "thm_diagnostics",
+      "consumers": [
+        "thm_local_ui"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Bounded status; explicitly unknown or dropped values"
+    },
+    {
+      "record": 20,
+      "id": "network_status",
+      "provider": "thm_wifi",
+      "consumers": [
+        "thm_api",
+        "thm_provisioning",
+        "thm_diagnostics"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Connection state only, not command or field freshness"
+    },
+    {
+      "record": 21,
+      "id": "trust_policy",
+      "provider": "thm_tls",
+      "consumers": [
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "obligation": "SDK-native TLS policy; actual retained provider and ownership verified"
+    },
+    {
+      "record": 22,
+      "id": "auth_decision",
+      "provider": "thm_auth",
+      "consumers": [
+        "thm_api",
+        "thm_provisioning"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "obligation": "Authentication and scoped authorization; no actuation permission"
+    },
+    {
+      "record": 23,
+      "id": "remote_intent",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_api"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "obligation": "Authenticated, validated, expiring remote intent; local stop and fault dominate"
+    },
+    {
+      "record": 24,
+      "id": "application_ingress",
+      "provider": "thm_api",
+      "consumers": [
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket",
+        "thm_web_ui"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "obligation": "Parse/validate/versioned endpoints, no transport authority"
+    },
+    {
+      "record": 25,
+      "id": "api_status",
+      "provider": "thm_diagnostics",
+      "consumers": [
+        "thm_api"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Read-only bounded status projections"
+    },
+    {
+      "record": 26,
+      "id": "api_config",
+      "provider": "thm_config",
+      "consumers": [
+        "thm_api",
+        "thm_provisioning"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "obligation": "Authorized validated configuration requests, never raw NVS"
+    },
+    {
+      "record": 27,
+      "id": "wifi_setup",
+      "provider": "thm_wifi",
+      "consumers": [
+        "thm_provisioning"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "obligation": "Explicit provisioning lifecycle; no unrelated authority"
+    },
+    {
+      "record": 28,
+      "id": "credential_store",
+      "provider": "thm_storage",
+      "consumers": [
+        "thm_auth"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "obligation": "Scoped credential records, bounded ownership and confidentiality"
+    },
+    {
+      "record": 29,
+      "id": "printer_http",
+      "provider": "thm_http",
+      "consumers": [
+        "thm_printer_bambu",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker",
+        "thm_printer_prusa"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "obligation": "Candidate HTTP port; actual provider/dialect capability separately admitted"
+    },
+    {
+      "record": 30,
+      "id": "printer_mqtt",
+      "provider": "thm_mqtt",
+      "consumers": [
+        "thm_printer_bambu"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "obligation": "Candidate MQTT port, scope subject to provider evidence"
+    },
+    {
+      "record": 31,
+      "id": "printer_ws",
+      "provider": "thm_websocket",
+      "consumers": [
+        "thm_printer_klipper",
+        "thm_printer_snapmaker"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "obligation": "Candidate WebSocket port, not a claim of installed provider support"
+    },
+    {
+      "record": 32,
+      "id": "printer_observation_bambu",
+      "provider": "thm_printer_bambu",
+      "consumers": [
+        "thm_modes"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Per-provider typed advisory observation; no authority or assumed capability Per-field timestamps, unit/source identity, explicit unknown versus zero and session coherence; partial updates never refresh omitted fields."
+    },
+    {
+      "record": 33,
+      "id": "printer_observation_klipper",
+      "provider": "thm_printer_klipper",
+      "consumers": [
+        "thm_modes"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Per-provider typed advisory observation; no authority or assumed capability Per-field timestamps, source identity, explicit unknown versus zero and session coherence; partial updates never refresh omitted fields."
+    },
+    {
+      "record": 34,
+      "id": "printer_observation_snapmaker",
+      "provider": "thm_printer_snapmaker",
+      "consumers": [
+        "thm_modes"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Per-provider typed advisory observation; no authority or assumed capability Per-field timestamps, source identity, explicit unknown versus zero and session coherence; partial updates never refresh omitted fields."
+    },
+    {
+      "record": 35,
+      "id": "printer_observation_prusa",
+      "provider": "thm_printer_prusa",
+      "consumers": [
+        "thm_modes"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Per-provider typed advisory observation; no authority or assumed capability Per-field timestamps, source identity, explicit unknown versus zero and session coherence; partial updates never refresh omitted fields."
+    },
+    {
+      "record": 36,
+      "id": "maintenance_admission",
+      "provider": "thm_safety",
+      "consumers": [
+        "thm_update"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "obligation": "Separate qualified maintenance admission; safe state not inferred from network request Requires current qualified safe state, revoked heat authority and verified maintenance conditions; no permission from transfer completion."
+    },
+    {
+      "record": 37,
+      "id": "maintenance_intent",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_update"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "obligation": "Explicit stop/quiescence generation and authorized maintenance state"
+    },
+    {
+      "record": 38,
+      "id": "flash_operation_lease",
+      "provider": "thm_storage",
+      "consumers": [
+        "thm_update"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "obligation": "Serialize flash operations, interruption and release; no independent direct config writes A lease is not permission to energize, or proof of flash/interrupt deadline isolation; handle consumption and cleanup remain explicit."
+    },
+    {
+      "record": 39,
+      "id": "update_request",
+      "provider": "thm_update",
+      "consumers": [
+        "thm_api"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "obligation": "Authorized maintenance request only; verified image and rollback before admission"
+    },
+    {
+      "record": 40,
+      "id": "mode_context",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_runtime",
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Versioned admitted mode, setpoint, intent generation and validity; no actuator permit; explicit STOP and unknown state."
+    },
+    {
+      "record": 41,
+      "id": "policy_sample",
+      "provider": "thm_sensor",
+      "consumers": [
+        "thm_heater",
+        "thm_fan"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Coherent typed local measurements, source and age; requests cannot substitute for safety permission."
+    },
+    {
+      "record": 42,
+      "id": "gate_config",
+      "provider": "thm_config",
+      "consumers": [
+        "thm_output_gate"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Immutable admitted config generation; gate rejects mismatched generation, unavailable or invalid configuration."
+    },
+    {
+      "record": 43,
+      "id": "qualified_feedback",
+      "provider": "fixture:host_input",
+      "consumers": [
+        "thm_safety",
+        "thm_output_gate"
+      ],
+      "profiles": [
+        "host_mock"
+      ],
+      "kind": "observation",
+      "obligation": "Synthetic feedback only; unknown, contradictory, unavailable and stale cases; no physical assertion."
+    },
+    {
+      "record": 44,
+      "id": "qualified_feedback",
+      "provider": "thm_hal",
+      "consumers": [
+        "thm_safety",
+        "thm_output_gate"
+      ],
+      "profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Independently qualified observed feedback with provenance, per-channel age and capability; command mirror, PWM, RPM and airflow are distinct; never infer unsupported physical feedback."
+    },
+    {
+      "record": 45,
+      "id": "local_input",
+      "provider": "fixture:host_input",
+      "consumers": [
+        "thm_local_ui"
+      ],
+      "profiles": [
+        "host_mock"
+      ],
+      "kind": "observation",
+      "obligation": "Synthetic input events, sequence and loss for host tests."
+    },
+    {
+      "record": 46,
+      "id": "local_input",
+      "provider": "thm_hal",
+      "consumers": [
+        "thm_local_ui"
+      ],
+      "profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Qualified input events, timestamp, sequence, overflow and revision; no network dependence."
+    },
+    {
+      "record": 47,
+      "id": "local_indicator",
+      "provider": "fixture:host_input",
+      "consumers": [
+        "thm_local_ui"
+      ],
+      "profiles": [
+        "host_mock"
+      ],
+      "kind": "service",
+      "obligation": "Test-only indicator sink; never physical effect."
+    },
+    {
+      "record": 48,
+      "id": "local_indicator",
+      "provider": "thm_hal",
+      "consumers": [
+        "thm_local_ui"
+      ],
+      "profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "service",
+      "obligation": "Narrow qualified non-actuating indicator service; no raw GPIO write interface or heater/fan capability."
+    },
+    {
+      "record": 49,
+      "id": "fault_state",
+      "provider": "thm_safety",
+      "consumers": [
+        "thm_config",
+        "thm_modes",
+        "thm_runtime",
+        "thm_diagnostics"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Fault latch and reason generation, independent of logging and persistence success; no mutable fault handle."
+    },
+    {
+      "record": 50,
+      "id": "fault_restore",
+      "provider": "thm_config",
+      "consumers": [
+        "thm_safety"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Validated durable fault record or explicit unavailable/corrupt status, never restored heat intent; safety decides latch."
+    },
+    {
+      "record": 51,
+      "id": "fault_reset_request",
+      "provider": "thm_safety",
+      "consumers": [
+        "thm_modes"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "obligation": "Narrow request to evaluate explicit authorized fault acknowledgement; no direct fault clear or re-arm, safety validates prerequisites."
+    },
+    {
+      "record": 52,
+      "id": "deadline_health",
+      "provider": "thm_platform",
+      "consumers": [
+        "thm_safety"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Timebase validity, observed deadline/watchdog evidence or unknown; missing/late/invalid events are distinct; runtime heartbeat is not permission or hardware safety proof."
+    },
+    {
+      "record": 53,
+      "id": "runtime_health",
+      "provider": "thm_runtime",
+      "consumers": [
+        "thm_diagnostics"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Bounded task/progress/loss snapshots; no blocking or safety authority."
+    },
+    {
+      "record": 54,
+      "id": "sensor_health",
+      "provider": "thm_sensor",
+      "consumers": [
+        "thm_diagnostics"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Per-channel raw/calibrated/filtered identity, age, quality and loss; no inferred physical measurement."
+    },
+    {
+      "record": 55,
+      "id": "mode_status",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_diagnostics"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Requested/admitted mode, STOP/re-arm and generation; distinguish application intent from measured state."
+    },
+    {
+      "record": 56,
+      "id": "link_epoch",
+      "provider": "thm_wifi",
+      "consumers": [
+        "thm_tls",
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Link/IP generation changes retire sessions; association is not authenticated session, field freshness or authority."
+    },
+    {
+      "record": 57,
+      "id": "http_session",
+      "provider": "thm_http",
+      "consumers": [
+        "thm_api",
+        "thm_printer_bambu",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker",
+        "thm_printer_prusa"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Session/request identity, completion and retirement; notification error cannot revive retired handle."
+    },
+    {
+      "record": 58,
+      "id": "mqtt_session",
+      "provider": "thm_mqtt",
+      "consumers": [
+        "thm_api",
+        "thm_printer_bambu"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Session generation, complete validated payload, acknowledgement and retirement distinct; bounded partial ownership."
+    },
+    {
+      "record": 59,
+      "id": "websocket_session",
+      "provider": "thm_websocket",
+      "consumers": [
+        "thm_api",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Connection generation, complete frame/message, cancellation and retirement; no stale field refresh."
+    },
+    {
+      "record": 60,
+      "id": "boot_evidence",
+      "provider": "thm_platform",
+      "consumers": [
+        "thm_update"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Actual running image/partition/security/boot identity, validation status and rollback eligibility; unavailable evidence blocks confirmation."
+    },
+    {
+      "record": 61,
+      "id": "maintenance_config",
+      "provider": "thm_config",
+      "consumers": [
+        "thm_update"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Versioned schema compatibility and durable migration state; candidate image must not strand previous valid configuration."
+    },
+    {
+      "record": 62,
+      "id": "maintenance_status",
+      "provider": "thm_update",
+      "consumers": [
+        "thm_diagnostics"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "obligation": "Authorized request, verified transfer, selected boot, running identity, confirmation, rollback and failure reported separately."
+    }
+  ],
+  "profiles": {
+    "host_mock": {
+      "hardware_outputs": false,
+      "enabled": [
+        "thm_contracts",
+        "thm_platform",
+        "thm_sensor",
+        "thm_safety",
+        "thm_output_gate",
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan",
+        "thm_modes",
+        "thm_runtime",
+        "thm_config",
+        "thm_local_ui",
+        "thm_diagnostics",
+        "thm_app"
+      ],
+      "entry": "thm_app"
+    },
+    "target_mock": {
+      "hardware_outputs": false,
+      "enabled": [
+        "thm_contracts",
+        "thm_platform",
+        "thm_sensor",
+        "thm_safety",
+        "thm_output_gate",
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan",
+        "thm_modes",
+        "thm_runtime",
+        "thm_config",
+        "thm_local_ui",
+        "thm_diagnostics",
+        "thm_app",
+        "thm_board",
+        "thm_hal",
+        "thm_storage"
+      ],
+      "entry": "thm_app"
+    },
+    "product_candidate": {
+      "hardware_outputs": true,
+      "enabled": [
+        "thm_contracts",
+        "thm_platform",
+        "thm_board",
+        "thm_hal",
+        "thm_actuator_hal",
+        "thm_sensor",
+        "thm_safety",
+        "thm_output_gate",
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan",
+        "thm_modes",
+        "thm_runtime",
+        "thm_config",
+        "thm_storage",
+        "thm_wifi",
+        "thm_tls",
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket",
+        "thm_auth",
+        "thm_api",
+        "thm_provisioning",
+        "thm_printer_common",
+        "thm_printer_bambu",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker",
+        "thm_printer_prusa",
+        "thm_local_ui",
+        "thm_web_ui",
+        "thm_update",
+        "thm_diagnostics",
+        "thm_app"
+      ],
+      "entry": "thm_app"
+    }
+  },
+  "verification_objectives": [
+    {
+      "id": "THM-V-NR-01-01",
+      "requirement": "THM-NR-01-01",
+      "oracle": "Unknown or mismatched identity yields unavailable outputs and a diagnostic; qualified identity still requires supervisor admission.",
+      "evidence": [
+        "host",
+        "qualified board"
+      ],
+      "decisions": [
+        "D01"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-01-02",
+      "requirement": "THM-NR-01-02",
+      "oracle": "Duplicate resource, wrong namespace, unavailable capability and conflicting ownership are rejected before binding.",
+      "evidence": [
+        "host",
+        "qualified board"
+      ],
+      "decisions": [
+        "D01"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-01-03",
+      "requirement": "THM-NR-01-03",
+      "oracle": "Conflict fixtures reject concurrent claims; qualified observations cover each relevant lifecycle without inferring polarity.",
+      "evidence": [
+        "host",
+        "qualified board"
+      ],
+      "decisions": [
+        "D01"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-02-01",
+      "requirement": "THM-NR-02-01",
+      "oracle": "Cold/warm reset and interruption cases start inhibited; old requests cannot regain authority.",
+      "evidence": [
+        "host",
+        "qualified board"
+      ],
+      "decisions": [
+        "D01",
+        "D02"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-02-02",
+      "requirement": "THM-NR-02-02",
+      "oracle": "Independent qualified protection and load-state evidence, not an output mirror; unresolved failure prevents product acceptance.",
+      "evidence": [
+        "qualified protection"
+      ],
+      "decisions": [
+        "D02"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-02-03",
+      "requirement": "THM-NR-02-03",
+      "oracle": "Each applicable condition has an independently reviewed safe-state observation; missing observations remain open.",
+      "evidence": [
+        "qualified board"
+      ],
+      "decisions": [
+        "D01",
+        "D02"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-03-01",
+      "requirement": "THM-NR-03-01",
+      "oracle": "Injected discontinuity, late event and invalid time cannot extend a permit or falsely refresh a sample.",
+      "evidence": [
+        "host",
+        "target timing"
+      ],
+      "decisions": [
+        "D03"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-03-02",
+      "requirement": "THM-NR-03-02",
+      "oracle": "Under lost events, flash/radio pressure and scheduler failure, qualified response remains within approved deadline; unknown deadline blocks heat admission.",
+      "evidence": [
+        "host",
+        "target timing",
+        "qualified protection"
+      ],
+      "decisions": [
+        "D02",
+        "D03"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-03-03",
+      "requirement": "THM-NR-03-03",
+      "oracle": "Retired callbacks and queued completions cannot act on a new generation; actual quiescence separately observed.",
+      "evidence": [
+        "host",
+        "target timing"
+      ],
+      "decisions": [
+        "D03"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-03-04",
+      "requirement": "THM-NR-03-04",
+      "oracle": "Generated call/link evidence plus adverse workload timing; no claim based solely on a function attribute.",
+      "evidence": [
+        "build",
+        "target timing"
+      ],
+      "decisions": [
+        "D03",
+        "D07"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-04-01",
+      "requirement": "THM-NR-04-01",
+      "oracle": "Swapped, duplicated, stuck and wrong-generation observations remain invalid for safety.",
+      "evidence": [
+        "host",
+        "qualified metrology"
+      ],
+      "decisions": [
+        "D01",
+        "D04"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-04-02",
+      "requirement": "THM-NR-04-02",
+      "oracle": "Independent reference observations and uncertainty evaluation distinguish common error from actual agreement.",
+      "evidence": [
+        "qualified metrology"
+      ],
+      "decisions": [
+        "D04"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-04-03",
+      "requirement": "THM-NR-04-03",
+      "oracle": "An acquisition error or missing channel cannot be represented as a successful temperature.",
+      "evidence": [
+        "host",
+        "qualified metrology"
+      ],
+      "decisions": [
+        "D04"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-05-01",
+      "requirement": "THM-NR-05-01",
+      "oracle": "Reference-point and boundary evidence with error and uncertainty; no inherited conversion table.",
+      "evidence": [
+        "qualified metrology"
+      ],
+      "decisions": [
+        "D04"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-05-02",
+      "requirement": "THM-NR-05-02",
+      "oracle": "Reviewed protection limits and uncertainty demonstrate adequate margin; unqualified calibration prevents heat admission.",
+      "evidence": [
+        "host",
+        "qualified protection"
+      ],
+      "decisions": [
+        "D02",
+        "D04"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-06-01",
+      "requirement": "THM-NR-06-01",
+      "oracle": "Missing, delayed, duplicate and out-of-order samples cannot falsely satisfy freshness.",
+      "evidence": [
+        "host",
+        "target timing"
+      ],
+      "decisions": [
+        "D03",
+        "D04"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-06-02",
+      "requirement": "THM-NR-06-02",
+      "oracle": "Mixed generations and partial updates cannot produce a valid safety snapshot.",
+      "evidence": [
+        "host"
+      ],
+      "decisions": [
+        "D04"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-06-03",
+      "requirement": "THM-NR-06-03",
+      "oracle": "Injected invalid and rapid adverse input produce the specified safe disposition without waiting for filter convergence.",
+      "evidence": [
+        "host",
+        "qualified protection"
+      ],
+      "decisions": [
+        "D02",
+        "D04"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-06-04",
+      "requirement": "THM-NR-06-04",
+      "oracle": "Original fault injection distinguishes each fault and prevents falsely valid readings; qualified electrical fault detection limits remain open.",
+      "evidence": [
+        "host",
+        "qualified metrology"
+      ],
+      "decisions": [
+        "D02",
+        "D04"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-07-01",
+      "requirement": "THM-NR-07-01",
+      "oracle": "Unsupported speed or tach capability remains unavailable; no successful command is reported as measured airflow.",
+      "evidence": [
+        "host",
+        "qualified board"
+      ],
+      "decisions": [
+        "D01",
+        "D05"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-07-02",
+      "requirement": "THM-NR-07-02",
+      "oracle": "Missing, stale, failed or contradictory feedback inhibits heat as required by qualified protection policy.",
+      "evidence": [
+        "host",
+        "qualified protection"
+      ],
+      "decisions": [
+        "D02",
+        "D05"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-07-03",
+      "requirement": "THM-NR-07-03",
+      "oracle": "STOP removes heating authorization; necessary cooling is not suppressed by user mode change; inability to cool is explicitly handled.",
+      "evidence": [
+        "host",
+        "qualified protection"
+      ],
+      "decisions": [
+        "D02",
+        "D05"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-07-04",
+      "requirement": "THM-NR-07-04",
+      "oracle": "Qualified fault/protection evidence and explicit acceptance of applicable single-fault analysis; no live tests authorized by this draft.",
+      "evidence": [
+        "qualified protection"
+      ],
+      "decisions": [
+        "D02"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-07-05",
+      "requirement": "THM-NR-07-05",
+      "oracle": "Separate chamber and element overtemperature, inadequate-rise and contradiction test objectives; protection thresholds and timing remain unqualified.",
+      "evidence": [
+        "host",
+        "qualified protection"
+      ],
+      "decisions": [
+        "D02",
+        "D04",
+        "D05"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-08-01",
+      "requirement": "THM-NR-08-01",
+      "oracle": "All other sources fail to mint permission; independent inhibit works with unavailable regulation or network.",
+      "evidence": [
+        "host",
+        "build",
+        "target timing"
+      ],
+      "decisions": [
+        "D02",
+        "D03"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-08-02",
+      "requirement": "THM-NR-08-02",
+      "oracle": "A revoked, expired or mismatched request cannot be applied even after prior successful validation.",
+      "evidence": [
+        "host",
+        "target timing"
+      ],
+      "decisions": [
+        "D02",
+        "D03"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-08-03",
+      "requirement": "THM-NR-08-03",
+      "oracle": "Generated dependencies, final symbol/link and negative interface tests establish absence of bypass.",
+      "evidence": [
+        "build",
+        "qualified board"
+      ],
+      "decisions": [
+        "D01",
+        "D07"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-08-04",
+      "requirement": "THM-NR-08-04",
+      "oracle": "Storage/diagnostic/network failure cannot postpone the required inhibit; fault reporting may be degraded explicitly.",
+      "evidence": [
+        "host",
+        "target timing"
+      ],
+      "decisions": [
+        "D02",
+        "D03"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-09-01",
+      "requirement": "THM-NR-09-01",
+      "oracle": "Nonfinite, overflow-prone, invalid duration and range violations fail safely; no undefined numeric state is accepted.",
+      "evidence": [
+        "host",
+        "cross build"
+      ],
+      "decisions": [
+        "D06"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-09-02",
+      "requirement": "THM-NR-09-02",
+      "oracle": "Saturation, anti-windup, reset and denied-output fixtures show bounded state and output request.",
+      "evidence": [
+        "host"
+      ],
+      "decisions": [
+        "D06"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-09-03",
+      "requirement": "THM-NR-09-03",
+      "oracle": "Boundary, mode switch and reinitialization tests satisfy approved transition envelope, with independent output permission unchanged.",
+      "evidence": [
+        "host",
+        "qualified plant"
+      ],
+      "decisions": [
+        "D06"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-09-04",
+      "requirement": "THM-NR-09-04",
+      "oracle": "Original disabled/enabled, cadence-change, saturation and corrupt-state cases; no reference coefficients adopted.",
+      "evidence": [
+        "host"
+      ],
+      "decisions": [
+        "D06"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-10-01",
+      "requirement": "THM-NR-10-01",
+      "oracle": "Model assumptions and uncertainty documented; simulation is not a substitute for qualified plant evidence.",
+      "evidence": [
+        "host model",
+        "qualified plant"
+      ],
+      "decisions": [
+        "D04",
+        "D06"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-10-02",
+      "requirement": "THM-NR-10-02",
+      "oracle": "Report overshoot, settling, steady error, disturbance response, switching and safety outcomes under matched conditions; acceptance envelope approved before comparison.",
+      "evidence": [
+        "qualified plant"
+      ],
+      "decisions": [
+        "D02",
+        "D06"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-10-03",
+      "requirement": "THM-NR-10-03",
+      "oracle": "Measured cadence and actual feedback meet reviewed constraints; missing plant or timing evidence remains open.",
+      "evidence": [
+        "target timing",
+        "qualified plant"
+      ],
+      "decisions": [
+        "D03",
+        "D05",
+        "D06"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-11-01",
+      "requirement": "THM-NR-11-01",
+      "oracle": "Conflicting local/remote requests, stale lease, source switch and duplicates have deterministic reviewed outcomes.",
+      "evidence": [
+        "host"
+      ],
+      "decisions": [
+        "D08"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-11-02",
+      "requirement": "THM-NR-11-02",
+      "oracle": "STOP under queue pressure and connection loss revokes obsolete generations within qualified deadline.",
+      "evidence": [
+        "host",
+        "target timing"
+      ],
+      "decisions": [
+        "D02",
+        "D03"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-11-03",
+      "requirement": "THM-NR-11-03",
+      "oracle": "Replayed, retained, pre-reset or expired commands cannot resume operation; protective cooling remains separately qualified.",
+      "evidence": [
+        "host",
+        "qualified protection"
+      ],
+      "decisions": [
+        "D02",
+        "D05",
+        "D08"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-11-04",
+      "requirement": "THM-NR-11-04",
+      "oracle": "Fault persists if prerequisites remain invalid; a successful acknowledgement does not itself start heating.",
+      "evidence": [
+        "host"
+      ],
+      "decisions": [
+        "D02"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-11-05",
+      "requirement": "THM-NR-11-05",
+      "oracle": "State-transition matrix covers every selected mode, no unsafe automatic rearm, independent protective cooling remains separate. Unselected modes are unavailable.",
+      "evidence": [
+        "host",
+        "independent review"
+      ],
+      "decisions": [
+        "D05",
+        "D08",
+        "D09"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-11-06",
+      "requirement": "THM-NR-11-06",
+      "oracle": "Expiry at boundary, delayed callback, reboot and competing command fixtures cannot restart or extend expired authority.",
+      "evidence": [
+        "host",
+        "target timing"
+      ],
+      "decisions": [
+        "D03",
+        "D08"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-12-01",
+      "requirement": "THM-NR-12-01",
+      "oracle": "Discovery or a claimed version cannot establish compatibility; unsupported capabilities remain unknown.",
+      "evidence": [
+        "host",
+        "authorized provider"
+      ],
+      "decisions": [
+        "D09"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-12-02",
+      "requirement": "THM-NR-12-02",
+      "oracle": "Partial/out-of-order updates preserve per-field freshness and cannot silently infer a state transition.",
+      "evidence": [
+        "host",
+        "authorized provider"
+      ],
+      "decisions": [
+        "D08",
+        "D09"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-12-03",
+      "requirement": "THM-NR-12-03",
+      "oracle": "Untrusted, stale or unavailable observation cannot bypass local protection or obtain authority.",
+      "evidence": [
+        "host"
+      ],
+      "decisions": [
+        "D08",
+        "D09"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-13-01",
+      "requirement": "THM-NR-13-01",
+      "oracle": "Restart restores only valid allowed data, never previous live heat intent; unavailable fault record yields reviewed conservative behavior.",
+      "evidence": [
+        "host",
+        "target persistence"
+      ],
+      "decisions": [
+        "D02",
+        "D10"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-13-02",
+      "requirement": "THM-NR-13-02",
+      "oracle": "Interrupted or failed commit is not reported as durable success; notification failure cannot undo a completed transaction or grant authority.",
+      "evidence": [
+        "host",
+        "target persistence"
+      ],
+      "decisions": [
+        "D10"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-14-01",
+      "requirement": "THM-NR-14-01",
+      "oracle": "Invalid partial or cross-field update is rejected without changing unrelated valid fields.",
+      "evidence": [
+        "host"
+      ],
+      "decisions": [
+        "D10"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-14-02",
+      "requirement": "THM-NR-14-02",
+      "oracle": "Fault injection at transaction boundaries checks consistent restart and no automatic destructive reset.",
+      "evidence": [
+        "host",
+        "target persistence"
+      ],
+      "decisions": [
+        "D10"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-14-03",
+      "requirement": "THM-NR-14-03",
+      "oracle": "Scope and preservation rules, interrupted migration and matched write-count evidence; credentials and faults handled under reviewed policy.",
+      "evidence": [
+        "host",
+        "target persistence"
+      ],
+      "decisions": [
+        "D10",
+        "D11"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-15-01",
+      "requirement": "THM-NR-15-01",
+      "oracle": "Incompatible, corrupt, unauthorized or ambiguous images are rejected; checksums alone do not authenticate.",
+      "evidence": [
+        "host",
+        "build",
+        "qualified recovery"
+      ],
+      "decisions": [
+        "D07",
+        "D11",
+        "D12"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-15-02",
+      "requirement": "THM-NR-15-02",
+      "oracle": "Interruption/repeated request and boot mismatch fixtures preserve recoverability; exact candidate identities verified.",
+      "evidence": [
+        "host",
+        "qualified recovery"
+      ],
+      "decisions": [
+        "D12"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-15-03",
+      "requirement": "THM-NR-15-03",
+      "oracle": "Stale maintenance request or unsafe state cannot admit operation; flash/cache disruption cannot bypass protection.",
+      "evidence": [
+        "host",
+        "target timing",
+        "qualified recovery"
+      ],
+      "decisions": [
+        "D02",
+        "D03",
+        "D12"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-15-04",
+      "requirement": "THM-NR-15-04",
+      "oracle": "Package and readback evidence in separately authorized context; ambiguous port, board or image prevents operation.",
+      "evidence": [
+        "build",
+        "qualified recovery"
+      ],
+      "decisions": [
+        "D12"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-16-01",
+      "requirement": "THM-NR-16-01",
+      "oracle": "Wrong peer, certificate, expiry and authorization scope are rejected without insecure fallback.",
+      "evidence": [
+        "host",
+        "authorized network"
+      ],
+      "decisions": [
+        "D11"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-16-02",
+      "requirement": "THM-NR-16-02",
+      "oracle": "Unauthenticated, wrong-scope, replayed or stale request rejected; local STOP and protection independent.",
+      "evidence": [
+        "host",
+        "security"
+      ],
+      "decisions": [
+        "D08",
+        "D11"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-16-03",
+      "requirement": "THM-NR-16-03",
+      "oracle": "Provisioning, reset and session revocation tests demonstrate no secret exposure or retained unauthorized access.",
+      "evidence": [
+        "host",
+        "security"
+      ],
+      "decisions": [
+        "D10",
+        "D11"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-17-01",
+      "requirement": "THM-NR-17-01",
+      "oracle": "Link/IP changes retire affected sessions; reconnect does not renew prior commands or omitted fields.",
+      "evidence": [
+        "host",
+        "authorized network"
+      ],
+      "decisions": [
+        "D08",
+        "D09",
+        "D13"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-17-02",
+      "requirement": "THM-NR-17-02",
+      "oracle": "Controlled weak signal, outage and recovery show bounded work and measured service availability without local safety regression.",
+      "evidence": [
+        "target measurement"
+      ],
+      "decisions": [
+        "D03",
+        "D13"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-17-03",
+      "requirement": "THM-NR-17-03",
+      "oracle": "Record useful throughput, delivery/loss, latency, reconnect, CPU/RAM and stability; no claim from configuration alone.",
+      "evidence": [
+        "target measurement"
+      ],
+      "decisions": [
+        "D13"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-18-01",
+      "requirement": "THM-NR-18-01",
+      "oracle": "Cancellation, error-after-consumption, late callback and repeated teardown cannot resurrect or double-release retired ownership.",
+      "evidence": [
+        "host",
+        "target stress"
+      ],
+      "decisions": [
+        "D14"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-18-02",
+      "requirement": "THM-NR-18-02",
+      "oracle": "Oversized, malformed, incomplete and interrupted inputs fail without unbounded accumulation or safety starvation.",
+      "evidence": [
+        "host",
+        "target stress"
+      ],
+      "decisions": [
+        "D03",
+        "D14"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-18-03",
+      "requirement": "THM-NR-18-03",
+      "oracle": "Fault injection on each admitted allocation/ownership boundary verifies cleanup and bounded behavior, including selected SDK paths.",
+      "evidence": [
+        "host",
+        "target stress"
+      ],
+      "decisions": [
+        "D14"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-18-04",
+      "requirement": "THM-NR-18-04",
+      "oracle": "Original correlation and duplicate/out-of-order completion tests under queue pressure and reconnect; no inferred durable or applied outcome.",
+      "evidence": [
+        "host",
+        "target stress"
+      ],
+      "decisions": [
+        "D10",
+        "D14"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-19-01",
+      "requirement": "THM-NR-19-01",
+      "oracle": "Ledger covers simultaneous residency and retained providers without double counting; unknown bounds explicitly open.",
+      "evidence": [
+        "build",
+        "target measurement"
+      ],
+      "decisions": [
+        "D14",
+        "D15"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-19-02",
+      "requirement": "THM-NR-19-02",
+      "oracle": "Repeat matched builds, attribute section/provider changes and verify functional regression; isolated archive size is not final savings.",
+      "evidence": [
+        "build"
+      ],
+      "decisions": [
+        "D07",
+        "D12",
+        "D15"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-19-03",
+      "requirement": "THM-NR-19-03",
+      "oracle": "Startup, idle, traffic, reconnect, maintenance and fault phases included; report allocation failure, cleanup and measurement overhead.",
+      "evidence": [
+        "target measurement"
+      ],
+      "decisions": [
+        "D14",
+        "D15"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-19-04",
+      "requirement": "THM-NR-19-04",
+      "oracle": "Report distributions, deadline misses and resource coupling under adverse load; optimize only with preserved protection.",
+      "evidence": [
+        "target measurement"
+      ],
+      "decisions": [
+        "D03",
+        "D15"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-20-01",
+      "requirement": "THM-NR-20-01",
+      "oracle": "Log saturation, missing consumer and low memory show bounded loss indication while required control remains valid.",
+      "evidence": [
+        "host",
+        "target timing"
+      ],
+      "decisions": [
+        "D03",
+        "D14"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-20-02",
+      "requirement": "THM-NR-20-02",
+      "oracle": "Reset, stale snapshot, counter wrap and unavailable measurements render explicit unknown or degraded status.",
+      "evidence": [
+        "host",
+        "target measurement"
+      ],
+      "decisions": [
+        "D15"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-20-03",
+      "requirement": "THM-NR-20-03",
+      "oracle": "No credential disclosure; actual overhead measured with equivalent instrumentation on/off and bounded capture.",
+      "evidence": [
+        "host",
+        "security",
+        "target measurement"
+      ],
+      "decisions": [
+        "D11",
+        "D15"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-21-01",
+      "requirement": "THM-NR-21-01",
+      "oracle": "Rejected, pending, stale and unsupported actions are never shown as successful physical effects.",
+      "evidence": [
+        "host UI"
+      ],
+      "decisions": [
+        "D05",
+        "D08"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-21-02",
+      "requirement": "THM-NR-21-02",
+      "oracle": "Cache mismatch, reconnect, absent provider and invalid data fixtures reject stale state and disable unavailable actions.",
+      "evidence": [
+        "host UI"
+      ],
+      "decisions": [
+        "D08",
+        "D09",
+        "D16"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-21-03",
+      "requirement": "THM-NR-21-03",
+      "oracle": "Debounce, gestures, overflow/lost events, indicator and accessibility tests use qualified board and approved UI contract.",
+      "evidence": [
+        "host UI",
+        "qualified board"
+      ],
+      "decisions": [
+        "D01",
+        "D03",
+        "D16"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-21-04",
+      "requirement": "THM-NR-21-04",
+      "oracle": "Responsive, readable, accessible views and verified asset provenance/size; no vendor asset transfer.",
+      "evidence": [
+        "host UI",
+        "build"
+      ],
+      "decisions": [
+        "D15",
+        "D16"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-22-01",
+      "requirement": "THM-NR-22-01",
+      "oracle": "Generated compile commands, resolved SDK/lock, final link and reproducible artifacts establish actual configuration.",
+      "evidence": [
+        "build"
+      ],
+      "decisions": [
+        "D07"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-22-02",
+      "requirement": "THM-NR-22-02",
+      "oracle": "Feature-equivalent link and applicable runtime comparison including Picolibc; no isolated probe promoted to full-link evidence.",
+      "evidence": [
+        "build",
+        "target measurement"
+      ],
+      "decisions": [
+        "D07",
+        "D15"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-22-03",
+      "requirement": "THM-NR-22-03",
+      "oracle": "Generated graph, independent contract tests, whole-image link, dependency and applicable resource/timing regression; no cyclic/private-state bypass.",
+      "evidence": [
+        "build",
+        "host"
+      ],
+      "decisions": [
+        "D07"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-22-04",
+      "requirement": "THM-NR-22-04",
+      "oracle": "Independent review of exact frozen candidate; publish only identical authorized bytes and provenance/SBOM.",
+      "evidence": [
+        "build",
+        "independent review"
+      ],
+      "decisions": [
+        "D07",
+        "D12"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-22-05",
+      "requirement": "THM-NR-22-05",
+      "oracle": "Resolved dependency and symbol/provider attribution, repeatable comparison, semantic regression and independent scope review.",
+      "evidence": [
+        "build",
+        "target measurement"
+      ],
+      "decisions": [
+        "D07",
+        "D15"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-23-01",
+      "requirement": "THM-NR-23-01",
+      "oracle": "Generated dependency and final artifact inspection, negative binding tests; no physical claim from mocks.",
+      "evidence": [
+        "build",
+        "host"
+      ],
+      "decisions": [
+        "D07"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-23-02",
+      "requirement": "THM-NR-23-02",
+      "oracle": "Profile-specific final symbols/roots and interface reachability evidence; any separate devboard profile independently reviewed.",
+      "evidence": [
+        "build",
+        "host"
+      ],
+      "decisions": [
+        "D01",
+        "D07"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-23-03",
+      "requirement": "THM-NR-23-03",
+      "oracle": "Receipt rejects wrong evidence tier or changed artifact; actual tests report failures and limitations without inferring product acceptance.",
+      "evidence": [
+        "independent review"
+      ],
+      "decisions": [
+        "D07",
+        "D17"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-24-01",
+      "requirement": "THM-NR-24-01",
+      "oracle": "Unsupported or unselected capability is unavailable; selection cannot weaken local safety or admit unverified provider dialects.",
+      "evidence": [
+        "host",
+        "independent review"
+      ],
+      "decisions": [
+        "D09",
+        "D11",
+        "D16"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-24-02",
+      "requirement": "THM-NR-24-02",
+      "oracle": "No such integration is required by reference presence; remote observations cannot become independent safety evidence.",
+      "evidence": [
+        "independent review"
+      ],
+      "decisions": [
+        "D08",
+        "D09"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-24-03",
+      "requirement": "THM-NR-24-03",
+      "oracle": "Review each applicable task and acceptance domain; retain unresolved evidence and no silent closure.",
+      "evidence": [
+        "independent review"
+      ],
+      "decisions": [
+        "D17"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-24-04",
+      "requirement": "THM-NR-24-04",
+      "oracle": "No exposed control or implicit policy for these features absent separate owner scope, qualified evidence and independent review.",
+      "evidence": [
+        "host",
+        "independent review"
+      ],
+      "decisions": [
+        "D05",
+        "D08",
+        "D09"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-25-01",
+      "requirement": "THM-NR-25-01",
+      "oracle": "Actual independent review and staffing evidence; agent name, session or owner preference alone cannot establish independence.",
+      "evidence": [
+        "independent review"
+      ],
+      "decisions": [
+        "D17"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-25-02",
+      "requirement": "THM-NR-25-02",
+      "oracle": "Reviewed allowed-input manifest, licenses, original authorship and provenance; unknown items quarantined.",
+      "evidence": [
+        "independent review"
+      ],
+      "decisions": [
+        "D07",
+        "D17"
+      ],
+      "state": "NOT_EXECUTED"
+    },
+    {
+      "id": "THM-V-NR-25-03",
+      "requirement": "THM-NR-25-03",
+      "oracle": "Coverage and change-impact review, supersession and exact receipt identity; no unreviewed source links in implementation handoff.",
+      "evidence": [
+        "independent review"
+      ],
+      "decisions": [
+        "D17"
+      ],
+      "state": "NOT_EXECUTED"
+    }
+  ],
+  "limits": "Neutral design candidate for reviewer selection only. No approved implementation input, concrete product parameters, hardware binding or code. Only an independently approved exact subset may be exported; no reviewer-only file or repository history."
+}

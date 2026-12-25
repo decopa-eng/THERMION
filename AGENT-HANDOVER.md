@@ -10,15 +10,11 @@ Current baseline: research master Rev10, architecture Rev02.4, workflow Rev04. 3
 
 Authorized analysts/reviewers use the [task application](spec/RESEARCH-APPLICATION.md) and [content index](spec/RESEARCH-CONTENT-INDEX.md). [Exceptions](spec/research-index/EXCEPTIONS.json) identify 36 uncertain topic routes and 15 weak artifact links; verify relevant ones, not global prerequisites. Independent implementers receive reviewed neutral obligations only.
 
-## 1. Read before working
+## 1. Role-gated entry (supersedes earlier general reading lists)
 
-1. [AGENTS.md](https://github.com/decopa-eng/THERMION/blob/main/AGENTS.md) — mandatory agent workflow and governance.
-2. [PROJECT-STATE.md](https://github.com/decopa-eng/THERMION/blob/main/PROJECT-STATE.md) — current phase, evidence, blockers and next actions.
-3. [DEVELOPMENT-BACKLOG.md](https://github.com/decopa-eng/THERMION/blob/main/DEVELOPMENT-BACKLOG.md) — stable task and acceptance identifiers.
-4. [README.md](https://github.com/decopa-eng/THERMION/blob/main/README.md), [requirements](https://github.com/decopa-eng/THERMION/blob/main/spec/requirements.md), [open gates](https://github.com/decopa-eng/THERMION/blob/main/research/open-issues.md) and [modular architecture](https://github.com/decopa-eng/THERMION/blob/main/spec/MODULAR-ARCHITECTURE.md).
-5. Analysts and authorized reviewers only: [unified research master](https://github.com/decopa-eng/THERMION/blob/main/research/CONSOLIDATED-RESEARCH.md). Independent implementers must use only separately reviewed implementation-neutral specifications and permitted public contracts, not source-exposed analyst material.
+First establish role, prior reference exposure and permitted inputs. An unexposed implementation agent must **not** browse or clone this research repository or follow its analyst links; request the exact independently approved neutral package and allowed public contracts. This handover is for authorized analysts/governance/reviewers, not that implementation package.
 
-Inspect actual HEAD, working tree, branches, pull requests, recent commits and relevant CI receipts. Do not assume the state recorded in this file is the latest. Determine your role, exposure, authorized scope and prerequisites. Continue the highest-value unblocked work; do not repeat completed research or discard concurrent work.
+Authorized analysts and qualified reviewers: read [AGENTS.md](AGENTS.md), [current manifest](CURRENT-PROJECT.json), [state](PROJECT-STATE.md), relevant [backlog](DEVELOPMENT-BACKLOG.md), and [WF-02 review packet](spec/review/README.md). Check live HEAD and concurrent work. Access only material permitted for the actual role. No self-attestation or inferred separation.
 
 ## 2. Engineering requirements
 

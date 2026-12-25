@@ -1,0 +1,3061 @@
+{
+  "schema_version": 1,
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "candidate_baseline": "15d82102b89008e729bea96633512d5e3f598f67",
+  "decision_count": 249,
+  "decisions": [
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-01-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D01"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-01-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D01"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-01-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D01"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-02-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D01",
+        "D02"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-02-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D02"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-02-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D01",
+        "D02"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-03-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D03"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-03-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D02",
+        "D03"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-03-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D03"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-03-04",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D03",
+        "D07"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-04-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D01",
+        "D04"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-04-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D04"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-04-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D04"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-05-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D04"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-05-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D02",
+        "D04"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-06-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D03",
+        "D04"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-06-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D04"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-06-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D02",
+        "D04"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-06-04",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D02",
+        "D04"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-07-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D01",
+        "D05"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-07-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D02",
+        "D05"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-07-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D02",
+        "D05"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-07-04",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D02"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-07-05",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D02",
+        "D04",
+        "D05"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-08-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D02",
+        "D03"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-08-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D02",
+        "D03"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-08-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D01",
+        "D07"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-08-04",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D02",
+        "D03"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-09-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D06"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-09-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D06"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-09-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D06"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-09-04",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D06"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-10-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D04",
+        "D06"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-10-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D02",
+        "D06"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-10-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D03",
+        "D05",
+        "D06"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-11-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D08"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-11-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D02",
+        "D03"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-11-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D02",
+        "D05",
+        "D08"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-11-04",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D02"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-11-05",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D05",
+        "D08",
+        "D09"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-11-06",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D03",
+        "D08"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-12-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D09"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-12-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D08",
+        "D09"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-12-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D08",
+        "D09"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-13-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D02",
+        "D10"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-13-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D10"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-14-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D10"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-14-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D10"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-14-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D10",
+        "D11"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-15-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D07",
+        "D11",
+        "D12"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-15-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D12"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-15-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D02",
+        "D03",
+        "D12"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-15-04",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D12"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-16-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D11"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-16-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D08",
+        "D11"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-16-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D10",
+        "D11"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-17-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D08",
+        "D09",
+        "D13"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-17-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D03",
+        "D13"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-17-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D13"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-18-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D14"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-18-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D03",
+        "D14"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-18-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D14"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-18-04",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D10",
+        "D14"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-19-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D14",
+        "D15"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-19-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D07",
+        "D12",
+        "D15"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-19-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D14",
+        "D15"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-19-04",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D03",
+        "D15"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-20-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D03",
+        "D14"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-20-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D15"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-20-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D11",
+        "D15"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-21-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D05",
+        "D08"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-21-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D08",
+        "D09",
+        "D16"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-21-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D01",
+        "D03",
+        "D16"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-21-04",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D15",
+        "D16"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-22-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D07"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-22-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D07",
+        "D15"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-22-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D07"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-22-04",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D07",
+        "D12"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-22-05",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D07",
+        "D15"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-23-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D07"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-23-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D01",
+        "D07"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-23-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D07",
+        "D17"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-24-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D09",
+        "D11",
+        "D16"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-24-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D08",
+        "D09"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-24-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D17"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-24-04",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D05",
+        "D08",
+        "D09"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-25-01",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D17"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-25-02",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D07",
+        "D17"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-25-03",
+      "question": "Is the observable obligation neutral, internally consistent, testable at its stated evidence tier, and correctly bounded by open decisions?",
+      "related": [
+        "D17"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-001",
+      "question": "Is the original safety obligation preserved and covered by independent evidence, without weakening protection?",
+      "related": [
+        "AC01",
+        "AC02"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-002",
+      "question": "Is the original safety obligation preserved and covered by independent evidence, without weakening protection?",
+      "related": [
+        "AC04",
+        "AC05"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-003",
+      "question": "Is the original safety obligation preserved and covered by independent evidence, without weakening protection?",
+      "related": [
+        "AC04",
+        "AC05"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-004",
+      "question": "Is the original safety obligation preserved and covered by independent evidence, without weakening protection?",
+      "related": [
+        "AC05",
+        "AC07"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-005",
+      "question": "Is the original safety obligation preserved and covered by independent evidence, without weakening protection?",
+      "related": [
+        "AC05",
+        "AC07"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-006",
+      "question": "Is the original safety obligation preserved and covered by independent evidence, without weakening protection?",
+      "related": [
+        "AC07",
+        "AC10"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-007",
+      "question": "Is the original safety obligation preserved and covered by independent evidence, without weakening protection?",
+      "related": [
+        "AC04",
+        "AC05",
+        "AC06"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-008",
+      "question": "Is the original safety obligation preserved and covered by independent evidence, without weakening protection?",
+      "related": [
+        "AC02",
+        "AC03",
+        "AC08"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-009",
+      "question": "Is the original safety obligation preserved and covered by independent evidence, without weakening protection?",
+      "related": [
+        "AC02",
+        "AC11",
+        "AC13"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-010",
+      "question": "Is the original safety obligation preserved and covered by independent evidence, without weakening protection?",
+      "related": [
+        "AC07",
+        "AC08"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-011",
+      "question": "Is the original safety obligation preserved and covered by independent evidence, without weakening protection?",
+      "related": [
+        "AC03",
+        "AC08",
+        "AC11"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-012",
+      "question": "Is the original safety obligation preserved and covered by independent evidence, without weakening protection?",
+      "related": [
+        "AC13",
+        "AC14",
+        "AC15"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-013",
+      "question": "Is the original safety obligation preserved and covered by independent evidence, without weakening protection?",
+      "related": [
+        "AC02",
+        "AC07"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-014",
+      "question": "Is the original safety obligation preserved and covered by independent evidence, without weakening protection?",
+      "related": [
+        "AC02",
+        "AC07"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "FEATURE",
+      "id": "CORE",
+      "question": "Does the proposed scope and qualification match owner intent? Conditional is not selected; no product capability is established.",
+      "related": [
+        "REQUIRED_DESIGN_SCOPE"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "FEATURE",
+      "id": "MODES",
+      "question": "Does the proposed scope and qualification match owner intent? Conditional is not selected; no product capability is established.",
+      "related": [
+        "PLANNED_REVIEW_REQUIRED"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "FEATURE",
+      "id": "RADIO",
+      "question": "Does the proposed scope and qualification match owner intent? Conditional is not selected; no product capability is established.",
+      "related": [
+        "PLANNED_REVIEW_REQUIRED"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "FEATURE",
+      "id": "WEB",
+      "question": "Does the proposed scope and qualification match owner intent? Conditional is not selected; no product capability is established.",
+      "related": [
+        "PLANNED_REVIEW_REQUIRED"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "FEATURE",
+      "id": "PRINTER-BAMBU",
+      "question": "Does the proposed scope and qualification match owner intent? Conditional is not selected; no product capability is established.",
+      "related": [
+        "CONDITIONAL_PROVIDER"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "FEATURE",
+      "id": "PRINTER-KLIPPER",
+      "question": "Does the proposed scope and qualification match owner intent? Conditional is not selected; no product capability is established.",
+      "related": [
+        "CONDITIONAL_PROVIDER"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "FEATURE",
+      "id": "PRINTER-SNAPMAKER",
+      "question": "Does the proposed scope and qualification match owner intent? Conditional is not selected; no product capability is established.",
+      "related": [
+        "CONDITIONAL_PROVIDER"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "FEATURE",
+      "id": "PRINTER-PRUSA",
+      "question": "Does the proposed scope and qualification match owner intent? Conditional is not selected; no product capability is established.",
+      "related": [
+        "CONDITIONAL_PROVIDER"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "FEATURE",
+      "id": "NET-TRANSPORT",
+      "question": "Does the proposed scope and qualification match owner intent? Conditional is not selected; no product capability is established.",
+      "related": [
+        "CONDITIONAL_SELECTION"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "FEATURE",
+      "id": "BLE",
+      "question": "Does the proposed scope and qualification match owner intent? Conditional is not selected; no product capability is established.",
+      "related": [
+        "CONDITIONAL_SELECTION"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "FEATURE",
+      "id": "FAN-VARIABLE",
+      "question": "Does the proposed scope and qualification match owner intent? Conditional is not selected; no product capability is established.",
+      "related": [
+        "CONDITIONAL_HARDWARE"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "FEATURE",
+      "id": "AUTO-MATERIAL",
+      "question": "Does the proposed scope and qualification match owner intent? Conditional is not selected; no product capability is established.",
+      "related": [
+        "UNSELECTED"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "FEATURE",
+      "id": "HA",
+      "question": "Does the proposed scope and qualification match owner intent? Conditional is not selected; no product capability is established.",
+      "related": [
+        "UNSELECTED"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "FEATURE",
+      "id": "PEER",
+      "question": "Does the proposed scope and qualification match owner intent? Conditional is not selected; no product capability is established.",
+      "related": [
+        "FUTURE_NOT_ADMITTED"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "FEATURE",
+      "id": "SAFETY-MCU",
+      "question": "Does the proposed scope and qualification match owner intent? Conditional is not selected; no product capability is established.",
+      "related": [
+        "FUTURE_NOT_ADMITTED"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "FEATURE",
+      "id": "DEVBOARD",
+      "question": "Does the proposed scope and qualification match owner intent? Conditional is not selected; no product capability is established.",
+      "related": [
+        "CONDITIONAL_SELECTION"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "FEATURE",
+      "id": "OTA-USB",
+      "question": "Does the proposed scope and qualification match owner intent? Conditional is not selected; no product capability is established.",
+      "related": [
+        "PLANNED_REVIEW_REQUIRED"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "FEATURE",
+      "id": "POST-PRINT-HEAT",
+      "question": "Does the proposed scope and qualification match owner intent? Conditional is not selected; no product capability is established.",
+      "related": [
+        "UNSELECTED"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D01",
+      "question": "Is the unknown explicit, the required evidence sufficient, and the fail-closed consequence preserved? Review does not resolve the value.",
+      "related": [
+        "WF-05/WF-17"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D02",
+      "question": "Is the unknown explicit, the required evidence sufficient, and the fail-closed consequence preserved? Review does not resolve the value.",
+      "related": [
+        "WF-07/WF-17/WF-18"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D03",
+      "question": "Is the unknown explicit, the required evidence sufficient, and the fail-closed consequence preserved? Review does not resolve the value.",
+      "related": [
+        "WF-06/WF-07/WF-17/WF-19"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D04",
+      "question": "Is the unknown explicit, the required evidence sufficient, and the fail-closed consequence preserved? Review does not resolve the value.",
+      "related": [
+        "WF-05/WF-06/WF-17"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D05",
+      "question": "Is the unknown explicit, the required evidence sufficient, and the fail-closed consequence preserved? Review does not resolve the value.",
+      "related": [
+        "WF-07/WF-08/WF-17/WF-18"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D06",
+      "question": "Is the unknown explicit, the required evidence sufficient, and the fail-closed consequence preserved? Review does not resolve the value.",
+      "related": [
+        "WF-08/WF-18"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D07",
+      "question": "Is the unknown explicit, the required evidence sufficient, and the fail-closed consequence preserved? Review does not resolve the value.",
+      "related": [
+        "WF-03/WF-04/WF-15/WF-16"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D08",
+      "question": "Is the unknown explicit, the required evidence sufficient, and the fail-closed consequence preserved? Review does not resolve the value.",
+      "related": [
+        "WF-01/WF-08/WF-10/WF-11"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D09",
+      "question": "Is the unknown explicit, the required evidence sufficient, and the fail-closed consequence preserved? Review does not resolve the value.",
+      "related": [
+        "WF-01/WF-11/WF-23"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D10",
+      "question": "Is the unknown explicit, the required evidence sufficient, and the fail-closed consequence preserved? Review does not resolve the value.",
+      "related": [
+        "WF-09"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D11",
+      "question": "Is the unknown explicit, the required evidence sufficient, and the fail-closed consequence preserved? Review does not resolve the value.",
+      "related": [
+        "WF-01/WF-10/WF-14"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D12",
+      "question": "Is the unknown explicit, the required evidence sufficient, and the fail-closed consequence preserved? Review does not resolve the value.",
+      "related": [
+        "WF-14/WF-16/WF-20"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D13",
+      "question": "Is the unknown explicit, the required evidence sufficient, and the fail-closed consequence preserved? Review does not resolve the value.",
+      "related": [
+        "WF-10/WF-17/WF-19"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D14",
+      "question": "Is the unknown explicit, the required evidence sufficient, and the fail-closed consequence preserved? Review does not resolve the value.",
+      "related": [
+        "WF-04/WF-10/WF-13/WF-19"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D15",
+      "question": "Is the unknown explicit, the required evidence sufficient, and the fail-closed consequence preserved? Review does not resolve the value.",
+      "related": [
+        "WF-13/WF-15/WF-19/WF-21"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D16",
+      "question": "Is the unknown explicit, the required evidence sufficient, and the fail-closed consequence preserved? Review does not resolve the value.",
+      "related": [
+        "WF-08/WF-12/WF-17"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D17",
+      "question": "Is the unknown explicit, the required evidence sufficient, and the fail-closed consequence preserved? Review does not resolve the value.",
+      "related": [
+        "WF-02"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "RISK",
+      "id": "R01",
+      "question": "Are assets, boundary, hazard and mitigation adequate for candidate scope? Residual risk remains unassessed.",
+      "related": [
+        "AC01",
+        "AC02"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "RISK",
+      "id": "R02",
+      "question": "Are assets, boundary, hazard and mitigation adequate for candidate scope? Residual risk remains unassessed.",
+      "related": [
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC07"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "RISK",
+      "id": "R03",
+      "question": "Are assets, boundary, hazard and mitigation adequate for candidate scope? Residual risk remains unassessed.",
+      "related": [
+        "AC07",
+        "AC08"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "RISK",
+      "id": "R04",
+      "question": "Are assets, boundary, hazard and mitigation adequate for candidate scope? Residual risk remains unassessed.",
+      "related": [
+        "AC02",
+        "AC07",
+        "AC08"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "RISK",
+      "id": "R05",
+      "question": "Are assets, boundary, hazard and mitigation adequate for candidate scope? Residual risk remains unassessed.",
+      "related": [
+        "AC03",
+        "AC08",
+        "AC18"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "RISK",
+      "id": "R06",
+      "question": "Are assets, boundary, hazard and mitigation adequate for candidate scope? Residual risk remains unassessed.",
+      "related": [
+        "AC08",
+        "AC11",
+        "AC16"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "RISK",
+      "id": "R07",
+      "question": "Are assets, boundary, hazard and mitigation adequate for candidate scope? Residual risk remains unassessed.",
+      "related": [
+        "AC11",
+        "AC12",
+        "AC24"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "RISK",
+      "id": "R08",
+      "question": "Are assets, boundary, hazard and mitigation adequate for candidate scope? Residual risk remains unassessed.",
+      "related": [
+        "AC16",
+        "AC18",
+        "AC19"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "RISK",
+      "id": "R09",
+      "question": "Are assets, boundary, hazard and mitigation adequate for candidate scope? Residual risk remains unassessed.",
+      "related": [
+        "AC16",
+        "AC20"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "RISK",
+      "id": "R10",
+      "question": "Are assets, boundary, hazard and mitigation adequate for candidate scope? Residual risk remains unassessed.",
+      "related": [
+        "AC13",
+        "AC14"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "RISK",
+      "id": "R11",
+      "question": "Are assets, boundary, hazard and mitigation adequate for candidate scope? Residual risk remains unassessed.",
+      "related": [
+        "AC15",
+        "AC22"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "RISK",
+      "id": "R12",
+      "question": "Are assets, boundary, hazard and mitigation adequate for candidate scope? Residual risk remains unassessed.",
+      "related": [
+        "AC08",
+        "AC23"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "RISK",
+      "id": "R13",
+      "question": "Are assets, boundary, hazard and mitigation adequate for candidate scope? Residual risk remains unassessed.",
+      "related": [
+        "AC12",
+        "AC21"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "RISK",
+      "id": "R14",
+      "question": "Are assets, boundary, hazard and mitigation adequate for candidate scope? Residual risk remains unassessed.",
+      "related": [
+        "AC22",
+        "AC25"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "RISK",
+      "id": "R15",
+      "question": "Are assets, boundary, hazard and mitigation adequate for candidate scope? Residual risk remains unassessed.",
+      "related": [
+        "AC03",
+        "AC10",
+        "AC17",
+        "AC19",
+        "AC22"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "RISK",
+      "id": "R16",
+      "question": "Are assets, boundary, hazard and mitigation adequate for candidate scope? Residual risk remains unassessed.",
+      "related": [
+        "AC24",
+        "AC25"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_contracts",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_platform",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_board",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts",
+        "thm_platform"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_hal",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts",
+        "thm_platform",
+        "thm_board"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_actuator_hal",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts",
+        "thm_platform",
+        "thm_board"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_sensor",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_safety",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_output_gate",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_regulation",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_heater",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_fan",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_modes",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_runtime",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts",
+        "thm_platform"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_config",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_storage",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts",
+        "thm_platform"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_wifi",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts",
+        "thm_platform"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_tls",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts",
+        "thm_platform"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_http",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts",
+        "thm_platform"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_mqtt",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts",
+        "thm_platform"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_websocket",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts",
+        "thm_platform"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_auth",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_api",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_provisioning",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts",
+        "thm_platform"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_printer_common",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_printer_bambu",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts",
+        "thm_printer_common"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_printer_klipper",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts",
+        "thm_printer_common"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_printer_snapmaker",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts",
+        "thm_printer_common"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_printer_prusa",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts",
+        "thm_printer_common"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_local_ui",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_web_ui",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_update",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts",
+        "thm_platform"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_diagnostics",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_app",
+      "question": "Are responsibility, dependency direction, ownership and private interfaces independently justified? Domain-derived task links are candidates, not implementation authority.",
+      "related": [
+        "thm_contracts"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-01",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "clock",
+        "thm_platform",
+        "thm_sensor",
+        "thm_safety",
+        "thm_output_gate",
+        "thm_runtime",
+        "thm_modes",
+        "thm_diagnostics"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-02",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "raw_sample",
+        "fixture:host_input",
+        "thm_sensor"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-03",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "raw_sample",
+        "thm_hal",
+        "thm_sensor"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-04",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "raw_safety_snapshot",
+        "thm_sensor",
+        "thm_safety"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-05",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "control_snapshot",
+        "thm_sensor",
+        "thm_regulation",
+        "thm_runtime"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-06",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "regulation_request",
+        "thm_regulation",
+        "thm_runtime"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-07",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "heater_request",
+        "thm_heater",
+        "thm_runtime"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-08",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "fan_request",
+        "thm_fan",
+        "thm_runtime"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-09",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "command_intent",
+        "thm_modes",
+        "thm_local_ui"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-10",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "local_stop",
+        "thm_modes",
+        "thm_local_ui"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-11",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "authority_epoch",
+        "thm_modes",
+        "thm_safety",
+        "thm_output_gate",
+        "thm_runtime"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-12",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "permit",
+        "thm_safety",
+        "thm_output_gate"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-13",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "output_request",
+        "thm_output_gate",
+        "thm_runtime"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-14",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "raw_actuator",
+        "thm_actuator_hal",
+        "thm_output_gate"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-15",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "output_status",
+        "thm_output_gate",
+        "thm_safety",
+        "thm_runtime",
+        "thm_diagnostics"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-16",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "validated_config",
+        "thm_config",
+        "thm_sensor",
+        "thm_safety",
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan",
+        "thm_modes",
+        "thm_runtime"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-17",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "config_storage",
+        "fixture:host_storage",
+        "thm_config"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-18",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "config_storage",
+        "thm_storage",
+        "thm_config"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-19",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "health_snapshot",
+        "thm_diagnostics",
+        "thm_local_ui"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-20",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "network_status",
+        "thm_wifi",
+        "thm_api",
+        "thm_provisioning",
+        "thm_diagnostics"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-21",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "trust_policy",
+        "thm_tls",
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-22",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "auth_decision",
+        "thm_auth",
+        "thm_api",
+        "thm_provisioning"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-23",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "remote_intent",
+        "thm_modes",
+        "thm_api"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-24",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "application_ingress",
+        "thm_api",
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket",
+        "thm_web_ui"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-25",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "api_status",
+        "thm_diagnostics",
+        "thm_api"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-26",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "api_config",
+        "thm_config",
+        "thm_api",
+        "thm_provisioning"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-27",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "wifi_setup",
+        "thm_wifi",
+        "thm_provisioning"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-28",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "credential_store",
+        "thm_storage",
+        "thm_auth"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-29",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "printer_http",
+        "thm_http",
+        "thm_printer_bambu",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker",
+        "thm_printer_prusa"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-30",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "printer_mqtt",
+        "thm_mqtt",
+        "thm_printer_bambu"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-31",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "printer_ws",
+        "thm_websocket",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-32",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "printer_observation_bambu",
+        "thm_printer_bambu",
+        "thm_modes"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-33",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "printer_observation_klipper",
+        "thm_printer_klipper",
+        "thm_modes"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-34",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "printer_observation_snapmaker",
+        "thm_printer_snapmaker",
+        "thm_modes"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-35",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "printer_observation_prusa",
+        "thm_printer_prusa",
+        "thm_modes"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-36",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "maintenance_admission",
+        "thm_safety",
+        "thm_update"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-37",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "maintenance_intent",
+        "thm_modes",
+        "thm_update"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-38",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "flash_operation_lease",
+        "thm_storage",
+        "thm_update"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-39",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "update_request",
+        "thm_update",
+        "thm_api"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-40",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "mode_context",
+        "thm_modes",
+        "thm_runtime",
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-41",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "policy_sample",
+        "thm_sensor",
+        "thm_heater",
+        "thm_fan"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-42",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "gate_config",
+        "thm_config",
+        "thm_output_gate"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-43",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "qualified_feedback",
+        "fixture:host_input",
+        "thm_safety",
+        "thm_output_gate"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-44",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "qualified_feedback",
+        "thm_hal",
+        "thm_safety",
+        "thm_output_gate"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-45",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "local_input",
+        "fixture:host_input",
+        "thm_local_ui"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-46",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "local_input",
+        "thm_hal",
+        "thm_local_ui"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-47",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "local_indicator",
+        "fixture:host_input",
+        "thm_local_ui"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-48",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "local_indicator",
+        "thm_hal",
+        "thm_local_ui"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-49",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "fault_state",
+        "thm_safety",
+        "thm_config",
+        "thm_modes",
+        "thm_runtime",
+        "thm_diagnostics"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-50",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "fault_restore",
+        "thm_config",
+        "thm_safety"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-51",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "fault_reset_request",
+        "thm_safety",
+        "thm_modes"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-52",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "deadline_health",
+        "thm_platform",
+        "thm_safety"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-53",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "runtime_health",
+        "thm_runtime",
+        "thm_diagnostics"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-54",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "sensor_health",
+        "thm_sensor",
+        "thm_diagnostics"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-55",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "mode_status",
+        "thm_modes",
+        "thm_diagnostics"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-56",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "link_epoch",
+        "thm_wifi",
+        "thm_tls",
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-57",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "http_session",
+        "thm_http",
+        "thm_api",
+        "thm_printer_bambu",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker",
+        "thm_printer_prusa"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-58",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "mqtt_session",
+        "thm_mqtt",
+        "thm_api",
+        "thm_printer_bambu"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-59",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "websocket_session",
+        "thm_websocket",
+        "thm_api",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-60",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "boot_evidence",
+        "thm_platform",
+        "thm_update"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-61",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "maintenance_config",
+        "thm_config",
+        "thm_update"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-62",
+      "question": "Are provider/consumer roles, direction, lifetime, invalidation, failure semantics and profile exclusions adequate for this exact binding?",
+      "related": [
+        "maintenance_status",
+        "thm_update",
+        "thm_diagnostics"
+      ],
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "rationale": null,
+      "evidence": null
+    }
+  ],
+  "role": {
+    "analyst": "Source-exposed preparer; no review approval",
+    "reviewer": null,
+    "reviewer_exposure_attestation": null,
+    "implementer": null,
+    "implementer_exposure_attestation": null
+  },
+  "admission": {
+    "approved": false,
+    "review_receipt": null,
+    "approved_subset": null,
+    "physical_authorization": false
+  },
+  "scope": "Reviewer decision inventory; no new backlog tasks. A reviewer may group rationale where justified, but each applicable disposition must remain traceable."
+}
