@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "status": "DESIGN_ONLY",
+  "input_commit": "6e6b4b2268595cfd054571177d11150677734d53",
+  "source_records": [
+    "research/CONSOLIDATED-RESEARCH.md",
+    "research/agent02/CONSOLIDATED-RESEARCH.md",
+    "research/agent01/CONSOLIDATED-RESEARCH.md",
+    "research/agent00-primary-catalogue.md",
+    "research/agent99/R015-closure-delta.md",
+    "research/agent98/RP12-final-research-closure.md",
+    "research/agent98/R056-optimization-closeout.md",
+    "research/agent98/R062-final-receipt-verification.md"
+  ],
+  "acceptance": [
+    {
+      "id": "AC01",
+      "topic": "Board identity and typed pin ownership",
+      "modules": [
+        "thm_board",
+        "thm_hal",
+        "thm_actuator_hal"
+      ],
+      "obligation": "Qualified board descriptor; silicon GPIO vs module pad namespaces; conflicts/actual polarity and reset not assumed",
+      "evidence": "THM-OPEN-001/007",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC02",
+      "topic": "Reset and physical isolation",
+      "modules": [
+        "thm_board",
+        "thm_safety",
+        "thm_output_gate",
+        "thm_actuator_hal"
+      ],
+      "obligation": "Reset/ROM/brownout/partial power distinct; hardware cutoff and safe load state require external evidence",
+      "evidence": "THM-OPEN-001/004",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC03",
+      "topic": "Event loss and independent deadlines",
+      "modules": [
+        "thm_platform",
+        "thm_runtime",
+        "thm_safety",
+        "thm_output_gate"
+      ],
+      "obligation": "deadline_health; actual event loss, cache-off closure, independent revoke timing; timer stop vs quiescence",
+      "evidence": "THM-OPEN-002/006",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC04",
+      "topic": "Sensor identity and common-mode bias",
+      "modules": [
+        "thm_board",
+        "thm_hal",
+        "thm_sensor",
+        "thm_safety"
+      ],
+      "obligation": "raw_sample,raw_safety_snapshot,qualified_feedback; map/calibration epoch and swapped/stuck/reference tests",
+      "evidence": "THM-OPEN-003",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC05",
+      "topic": "Calibration uncertainty",
+      "modules": [
+        "thm_sensor",
+        "thm_safety"
+      ],
+      "obligation": "raw_safety_snapshot; independently calibrated ranges/uncertainty, no inherited LUT or thresholds",
+      "evidence": "THM-OPEN-003",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC06",
+      "topic": "Per-channel validity and age",
+      "modules": [
+        "thm_sensor",
+        "thm_safety",
+        "thm_regulation"
+      ],
+      "obligation": "raw_safety_snapshot,control_snapshot; per-channel age/epoch and coherent snapshot, not heartbeat",
+      "evidence": "THM-OPEN-003/006",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC07",
+      "topic": "Residual heat and physical protection",
+      "modules": [
+        "thm_heater",
+        "thm_fan",
+        "thm_safety",
+        "thm_output_gate"
+      ],
+      "obligation": "qualified_feedback,fault_state; actual airflow/residual energy/cutoff/stuck switch independent",
+      "evidence": "THM-OPEN-002/004",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC08",
+      "topic": "Independent supervision",
+      "modules": [
+        "thm_safety",
+        "thm_regulation",
+        "thm_output_gate"
+      ],
+      "obligation": "permit,output_request,authority_epoch,gate_config; independent permission at actual commit boundary",
+      "evidence": "THM-OPEN-002/004",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC09",
+      "topic": "Numerics and state integrity",
+      "modules": [
+        "thm_regulation",
+        "thm_config"
+      ],
+      "obligation": "mode_context,validated_config,control_snapshot; finite/range/state/cadence/saturation tests",
+      "evidence": "THM-OPEN-002/009",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC10",
+      "topic": "Matched plant response",
+      "modules": [
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan",
+        "thm_sensor"
+      ],
+      "obligation": "policy_sample,mode_context; comparable plant/disturbance/workloads; no borrowed gains",
+      "evidence": "THM-OPEN-002/003",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC11",
+      "topic": "Authority STOP and re-arm",
+      "modules": [
+        "thm_modes",
+        "thm_safety",
+        "thm_output_gate"
+      ],
+      "obligation": "local_stop,authority_epoch,fault_reset_request; explicit new authorized decision; stale work cannot regain authority",
+      "evidence": "THM-OPEN-002",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC12",
+      "topic": "Coherent source observations",
+      "modules": [
+        "thm_printer_common",
+        "thm_modes",
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket"
+      ],
+      "obligation": "printer_observation_*,link_epoch,*_session; source/field freshness distinct from message completion",
+      "evidence": "THM-OPEN-008",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC13",
+      "topic": "Fault durability vs runtime intent",
+      "modules": [
+        "thm_safety",
+        "thm_config",
+        "thm_storage",
+        "thm_modes"
+      ],
+      "obligation": "fault_state,fault_restore,config_storage; runtime heat intent never restored; failure explicit",
+      "evidence": "THM-OPEN-005/008",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC14",
+      "topic": "Non-destructive configuration",
+      "modules": [
+        "thm_config",
+        "thm_storage"
+      ],
+      "obligation": "validated_config,gate_config,config_storage; validate whole change, preserve untouched fields, no automatic erase",
+      "evidence": "THM-OPEN-005/008",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC15",
+      "topic": "Maintenance and boot evidence",
+      "modules": [
+        "thm_update",
+        "thm_storage",
+        "thm_safety",
+        "thm_modes",
+        "thm_platform"
+      ],
+      "obligation": "maintenance_admission,flash_operation_lease,boot_evidence,maintenance_config; transfer != activation != confirmation",
+      "evidence": "THM-OPEN-005",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC16",
+      "topic": "Transport trust and provisioning",
+      "modules": [
+        "thm_tls",
+        "thm_auth",
+        "thm_api",
+        "thm_provisioning"
+      ],
+      "obligation": "auth_decision,trust_policy,application_ingress; discovery not authentication; no reduced TLS trust",
+      "evidence": "THM-OPEN-008",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC17",
+      "topic": "Reconnect and radio profile",
+      "modules": [
+        "thm_wifi",
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket"
+      ],
+      "obligation": "link_epoch,network_status,*_session; association/IP/session/readiness distinct; measured RF",
+      "evidence": "WIFI-03/04",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC18",
+      "topic": "Resource lifetime and teardown",
+      "modules": [
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket",
+        "thm_tls",
+        "thm_storage"
+      ],
+      "obligation": "*_session; consume-on-error distinct from retryable notification; partial cleanup and fault injection",
+      "evidence": "RAM-04/WIFI-04",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC19",
+      "topic": "RAM/stack/queue budget",
+      "modules": [
+        "thm_runtime",
+        "thm_platform",
+        "thm_diagnostics",
+        "thm_wifi"
+      ],
+      "obligation": "Bounded resource ledger and actual concurrent peak; final linked providers and target measurements",
+      "evidence": "FW-03/04; RAM-03/04; CPU-03/04",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC20",
+      "topic": "Passive diagnostics",
+      "modules": [
+        "thm_diagnostics",
+        "thm_runtime",
+        "thm_sensor"
+      ],
+      "obligation": "runtime_health,sensor_health,fault_state; explicit loss/age, bounded no blocking safety",
+      "evidence": "CPU-04/RAM-04",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC21",
+      "topic": "UI truth and cache",
+      "modules": [
+        "thm_local_ui",
+        "thm_web_ui",
+        "thm_api",
+        "thm_diagnostics"
+      ],
+      "obligation": "local_input,local_indicator,mode_status,maintenance_status; boot/schema mismatch, intent vs measured state",
+      "evidence": "THM-OPEN-007/011",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC22",
+      "topic": "Build and artifact provenance",
+      "modules": [
+        "thm_app",
+        "thm_platform"
+      ],
+      "obligation": "Exact generated flags/SDK/libc/lock/ELF/map, component include/link checks",
+      "evidence": "THM-OPEN-009",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC23",
+      "topic": "Test separation",
+      "modules": [
+        "thm_app",
+        "thm_output_gate",
+        "thm_actuator_hal"
+      ],
+      "obligation": "Mock profiles exclude raw actuator provider; actual binary exclusion and board context still open",
+      "evidence": "THM-OPEN-001/009",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC24",
+      "topic": "Feature scope",
+      "modules": [
+        "thm_app",
+        "thm_provisioning",
+        "thm_printer_common"
+      ],
+      "obligation": "Optional providers/dialects need explicit selection and reviewed resource/security evidence; no scope expansion",
+      "evidence": "THM-OPEN-008/010",
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "AC25",
+      "topic": "Clean-room and provenance",
+      "modules": [
+        "thm_contracts",
+        "thm_app"
+      ],
+      "obligation": "Independent reviewed neutral handoff, role evidence, privacy and license, correction history",
+      "evidence": "THM-OPEN-010",
+      "status": "PRODUCT_OPEN"
+    }
+  ],
+  "provider_principles": [
+    {
+      "id": "A01-ORTAK-01",
+      "obligation": "Identity/version separate from discovery",
+      "modules": [
+        "thm_printer_common",
+        "thm_printer_bambu",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker",
+        "thm_printer_prusa"
+      ],
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "A01-ORTAK-02",
+      "obligation": "Unknown/null/invalid/zero/stale distinct",
+      "modules": [
+        "thm_printer_common",
+        "thm_modes",
+        "thm_api",
+        "thm_web_ui"
+      ],
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "A01-ORTAK-03",
+      "obligation": "Per-field sample versus receipt time",
+      "modules": [
+        "thm_printer_common",
+        "thm_modes"
+      ],
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "A01-ORTAK-04",
+      "obligation": "Session/baseline/correlation/coherence",
+      "modules": [
+        "thm_wifi",
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket",
+        "thm_printer_common"
+      ],
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "A01-ORTAK-05",
+      "obligation": "Thermal source and fan request/RPM/airflow distinction",
+      "modules": [
+        "thm_printer_common",
+        "thm_sensor",
+        "thm_safety",
+        "thm_fan"
+      ],
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "A01-ORTAK-06",
+      "obligation": "Job/machine/UI/maintenance namespaces",
+      "modules": [
+        "thm_printer_common",
+        "thm_modes",
+        "thm_update"
+      ],
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "A01-ORTAK-07",
+      "obligation": "Bounded parser and measured cost",
+      "modules": [
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket",
+        "thm_runtime",
+        "thm_diagnostics"
+      ],
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "A01-ORTAK-08",
+      "obligation": "Authorization independent of checksum/reachability",
+      "modules": [
+        "thm_auth",
+        "thm_tls",
+        "thm_api",
+        "thm_provisioning"
+      ],
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "A01-ORTAK-09",
+      "obligation": "Advisory telemetry cannot authorize heat",
+      "modules": [
+        "thm_modes",
+        "thm_safety",
+        "thm_output_gate"
+      ],
+      "status": "PRODUCT_OPEN"
+    },
+    {
+      "id": "A01-ORTAK-10",
+      "obligation": "Catalog/release/installed/physical evidence tiers",
+      "modules": [
+        "thm_app",
+        "thm_printer_common"
+      ],
+      "status": "PRODUCT_OPEN"
+    }
+  ],
+  "optimization": [
+    {
+      "id": "FW-03",
+      "obligation": "Matched full image/ELF/map/partition, retained provider attribution",
+      "status": "OPEN"
+    },
+    {
+      "id": "FW-04",
+      "obligation": "Repeatable feature-equivalent builds and semantic regression",
+      "status": "OPEN"
+    },
+    {
+      "id": "RAM-03",
+      "obligation": "Capability heap/largest block/minimum and per-task stack",
+      "status": "OPEN"
+    },
+    {
+      "id": "RAM-04",
+      "obligation": "Peak simultaneous residency, allocation failure cleanup, MQTT partial lifetime and conditional VFS/TLS paths",
+      "status": "OPEN"
+    },
+    {
+      "id": "CPU-03",
+      "obligation": "Matched cycles/wall time, valid counters and instrumentation overhead",
+      "status": "OPEN"
+    },
+    {
+      "id": "CPU-04",
+      "obligation": "Deadlines, jitter, adverse network/flash load, bounded parsing and independent safety",
+      "status": "OPEN"
+    },
+    {
+      "id": "WIFI-03",
+      "obligation": "Controlled RF, useful throughput, loss/RTT, reconnect, cost",
+      "status": "OPEN"
+    },
+    {
+      "id": "WIFI-04",
+      "obligation": "Adverse sessions, partial cleanup, source freshness, local control isolation",
+      "status": "OPEN"
+    }
+  ],
+  "notes": [
+    "Traceability at consolidated domain level; not individual reread of every archival artifact.",
+    "No acceptance status promoted; independent reviewer and actual firmware remain open.",
+    "All 33 modules retained; additions are port declarations, not task/thread or buffer allocations."
+  ]
+}

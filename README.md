@@ -45,3 +45,5 @@ Modularity update: [Rev 02 design](spec/MODULAR-ARCHITECTURE.md) proposes 33 log
 Rev 02.1 adds [explicit runtime port and capability bindings](spec/MODULE-PORTS.md) and a second design checker; no product implementation yet.
 
 Rev 02.2 adds a reviewed dependency/profile and essential-port guard. All architecture checks are design-only; actual generated dependency and product validation remain open.
+
+Rev 02.3: [research-aligned modular design crosswalk](spec/MODULAR-RESEARCH-CROSSWALK.md), 33 logical modules and 62 runtime records. No product implementation/acceptance implied.

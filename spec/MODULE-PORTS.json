@@ -64,7 +64,7 @@
         "product_candidate"
       ],
       "kind": "observation",
-      "contract": "Raw validity, age and uncertainty independent of regulation filter"
+      "contract": "Raw validity, age and uncertainty independent of regulation filter Per-channel success, timestamp, mapping/calibration epoch and pair coherence are explicit; missing channel cannot be refreshed by heartbeat."
     },
     {
       "id": "control_snapshot",
@@ -149,7 +149,7 @@
         "product_candidate"
       ],
       "kind": "authority",
-      "contract": "Dedicated non-network STOP ingress; invalidate authority without waiting behind remote work"
+      "contract": "Dedicated non-network STOP ingress; invalidate authority without waiting behind remote work No remote queue, storage completion or diagnostic delivery prerequisite; qualify revocation timing and physical effect independently."
     },
     {
       "id": "authority_epoch",
@@ -179,7 +179,7 @@
         "product_candidate"
       ],
       "kind": "authority",
-      "contract": "Current supervisor decision and validity, bound to authority and sensor generation; no other minting authority"
+      "contract": "Current supervisor decision and validity, bound to authority and sensor generation; no other minting authority Permission is bound to authority generation, qualified sensor epoch, validated configuration generation and validity window; no cached permission after any invalidation."
     },
     {
       "id": "output_request",
@@ -193,7 +193,7 @@
         "product_candidate"
       ],
       "kind": "request",
-      "contract": "Submit request; final gate checks current permission, not an actuator handle"
+      "contract": "Submit request; final gate checks current permission, not an actuator handle Actual commit boundary must reject retired generation and check current permission; requests do not imply applied output or physical effect."
     },
     {
       "id": "raw_actuator",
@@ -253,7 +253,7 @@
         "host_mock"
       ],
       "kind": "service",
-      "contract": "Test-only storage with deterministic interruption injection"
+      "contract": "Test-only storage with deterministic interruption injection Individual key commit does not establish multi-key atomicity; preserve last valid state or explicit safe unavailability."
     },
     {
       "id": "config_storage",
@@ -266,7 +266,7 @@
         "product_candidate"
       ],
       "kind": "service",
-      "contract": "Versioned transaction and durable outcomes"
+      "contract": "Versioned transaction and durable outcomes Individual key commit does not establish multi-key atomicity; preserve last valid state or explicit safe unavailability."
     },
     {
       "id": "health_snapshot",
@@ -449,7 +449,7 @@
         "product_candidate"
       ],
       "kind": "observation",
-      "contract": "Per-provider typed advisory observation; no authority or assumed capability"
+      "contract": "Per-provider typed advisory observation; no authority or assumed capability Per-field timestamps, unit/source identity, explicit unknown versus zero and session coherence; partial updates never refresh omitted fields."
     },
     {
       "id": "printer_observation_klipper",
@@ -461,7 +461,7 @@
         "product_candidate"
       ],
       "kind": "observation",
-      "contract": "Per-provider typed advisory observation; no authority or assumed capability"
+      "contract": "Per-provider typed advisory observation; no authority or assumed capability Per-field timestamps, source identity, explicit unknown versus zero and session coherence; partial updates never refresh omitted fields."
     },
     {
       "id": "printer_observation_snapmaker",
@@ -473,7 +473,7 @@
         "product_candidate"
       ],
       "kind": "observation",
-      "contract": "Per-provider typed advisory observation; no authority or assumed capability"
+      "contract": "Per-provider typed advisory observation; no authority or assumed capability Per-field timestamps, source identity, explicit unknown versus zero and session coherence; partial updates never refresh omitted fields."
     },
     {
       "id": "printer_observation_prusa",
@@ -485,7 +485,7 @@
         "product_candidate"
       ],
       "kind": "observation",
-      "contract": "Per-provider typed advisory observation; no authority or assumed capability"
+      "contract": "Per-provider typed advisory observation; no authority or assumed capability Per-field timestamps, source identity, explicit unknown versus zero and session coherence; partial updates never refresh omitted fields."
     },
     {
       "id": "maintenance_admission",
@@ -497,7 +497,7 @@
         "product_candidate"
       ],
       "kind": "authority",
-      "contract": "Separate qualified maintenance admission; safe state not inferred from network request"
+      "contract": "Separate qualified maintenance admission; safe state not inferred from network request Requires current qualified safe state, revoked heat authority and verified maintenance conditions; no permission from transfer completion."
     },
     {
       "id": "maintenance_intent",
@@ -521,7 +521,7 @@
         "product_candidate"
       ],
       "kind": "service",
-      "contract": "Serialize flash operations, interruption and release; no independent direct config writes"
+      "contract": "Serialize flash operations, interruption and release; no independent direct config writes A lease is not permission to energize, or proof of flash/interrupt deadline isolation; handle consumption and cleanup remain explicit."
     },
     {
       "id": "update_request",
@@ -534,6 +534,324 @@
       ],
       "kind": "service",
       "contract": "Authorized maintenance request only; verified image and rollback before admission"
+    },
+    {
+      "id": "mode_context",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_runtime",
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Versioned admitted mode, setpoint, intent generation and validity; no actuator permit; explicit STOP and unknown state."
+    },
+    {
+      "id": "policy_sample",
+      "provider": "thm_sensor",
+      "consumers": [
+        "thm_heater",
+        "thm_fan"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Coherent typed local measurements, source and age; requests cannot substitute for safety permission."
+    },
+    {
+      "id": "gate_config",
+      "provider": "thm_config",
+      "consumers": [
+        "thm_output_gate"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Immutable admitted config generation; gate rejects mismatched generation, unavailable or invalid configuration."
+    },
+    {
+      "id": "qualified_feedback",
+      "provider": "fixture:host_input",
+      "consumers": [
+        "thm_safety",
+        "thm_output_gate"
+      ],
+      "profiles": [
+        "host_mock"
+      ],
+      "kind": "observation",
+      "contract": "Synthetic feedback only; unknown, contradictory, unavailable and stale cases; no physical assertion."
+    },
+    {
+      "id": "qualified_feedback",
+      "provider": "thm_hal",
+      "consumers": [
+        "thm_safety",
+        "thm_output_gate"
+      ],
+      "profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Independently qualified observed feedback with provenance, per-channel age and capability; command mirror, PWM, RPM and airflow are distinct; never infer unsupported physical feedback."
+    },
+    {
+      "id": "local_input",
+      "provider": "fixture:host_input",
+      "consumers": [
+        "thm_local_ui"
+      ],
+      "profiles": [
+        "host_mock"
+      ],
+      "kind": "observation",
+      "contract": "Synthetic input events, sequence and loss for host tests."
+    },
+    {
+      "id": "local_input",
+      "provider": "thm_hal",
+      "consumers": [
+        "thm_local_ui"
+      ],
+      "profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Qualified input events, timestamp, sequence, overflow and revision; no network dependence."
+    },
+    {
+      "id": "local_indicator",
+      "provider": "fixture:host_input",
+      "consumers": [
+        "thm_local_ui"
+      ],
+      "profiles": [
+        "host_mock"
+      ],
+      "kind": "service",
+      "contract": "Test-only indicator sink; never physical effect."
+    },
+    {
+      "id": "local_indicator",
+      "provider": "thm_hal",
+      "consumers": [
+        "thm_local_ui"
+      ],
+      "profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Narrow qualified non-actuating indicator service; no raw GPIO write interface or heater/fan capability."
+    },
+    {
+      "id": "fault_state",
+      "provider": "thm_safety",
+      "consumers": [
+        "thm_config",
+        "thm_modes",
+        "thm_runtime",
+        "thm_diagnostics"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Fault latch and reason generation, independent of logging and persistence success; no mutable fault handle."
+    },
+    {
+      "id": "fault_restore",
+      "provider": "thm_config",
+      "consumers": [
+        "thm_safety"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Validated durable fault record or explicit unavailable/corrupt status, never restored heat intent; safety decides latch."
+    },
+    {
+      "id": "fault_reset_request",
+      "provider": "thm_safety",
+      "consumers": [
+        "thm_modes"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "contract": "Narrow request to evaluate explicit authorized fault acknowledgement; no direct fault clear or re-arm, safety validates prerequisites."
+    },
+    {
+      "id": "deadline_health",
+      "provider": "thm_platform",
+      "consumers": [
+        "thm_safety"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Timebase validity, observed deadline/watchdog evidence or unknown; missing/late/invalid events are distinct; runtime heartbeat is not permission or hardware safety proof."
+    },
+    {
+      "id": "runtime_health",
+      "provider": "thm_runtime",
+      "consumers": [
+        "thm_diagnostics"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Bounded task/progress/loss snapshots; no blocking or safety authority."
+    },
+    {
+      "id": "sensor_health",
+      "provider": "thm_sensor",
+      "consumers": [
+        "thm_diagnostics"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Per-channel raw/calibrated/filtered identity, age, quality and loss; no inferred physical measurement."
+    },
+    {
+      "id": "mode_status",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_diagnostics"
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Requested/admitted mode, STOP/re-arm and generation; distinguish application intent from measured state."
+    },
+    {
+      "id": "link_epoch",
+      "provider": "thm_wifi",
+      "consumers": [
+        "thm_tls",
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Link/IP generation changes retire sessions; association is not authenticated session, field freshness or authority."
+    },
+    {
+      "id": "http_session",
+      "provider": "thm_http",
+      "consumers": [
+        "thm_api",
+        "thm_printer_bambu",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker",
+        "thm_printer_prusa"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Session/request identity, completion and retirement; notification error cannot revive retired handle."
+    },
+    {
+      "id": "mqtt_session",
+      "provider": "thm_mqtt",
+      "consumers": [
+        "thm_api",
+        "thm_printer_bambu"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Session generation, complete validated payload, acknowledgement and retirement distinct; bounded partial ownership."
+    },
+    {
+      "id": "websocket_session",
+      "provider": "thm_websocket",
+      "consumers": [
+        "thm_api",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Connection generation, complete frame/message, cancellation and retirement; no stale field refresh."
+    },
+    {
+      "id": "boot_evidence",
+      "provider": "thm_platform",
+      "consumers": [
+        "thm_update"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Actual running image/partition/security/boot identity, validation status and rollback eligibility; unavailable evidence blocks confirmation."
+    },
+    {
+      "id": "maintenance_config",
+      "provider": "thm_config",
+      "consumers": [
+        "thm_update"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Versioned schema compatibility and durable migration state; candidate image must not strand previous valid configuration."
+    },
+    {
+      "id": "maintenance_status",
+      "provider": "thm_update",
+      "consumers": [
+        "thm_diagnostics"
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Authorized request, verified transfer, selected boot, running identity, confirmation, rollback and failure reported separately."
     }
   ],
   "notes": [
@@ -541,6 +859,7 @@
     "Candidate printer ports are possible adapters, not admitted actual support.",
     "Host fixtures are not physical components and must never be selectable by product.",
     "Mock gate has internal non-actuating test implementation; raw_actuator capability exists only in product_candidate.",
-    "No general raw actuator interface may be placed in common exported headers."
+    "No general raw actuator interface may be placed in common exported headers.",
+    "Rev 02.3 research-aligned functional ports supplement original binding registry; explicit per-channel feedback, local I/O, configuration generation, fault persistence and network/maintenance lifecycle."
   ]
 }

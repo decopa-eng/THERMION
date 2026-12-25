@@ -1,6 +1,6 @@
 # THERMION — Proposed runtime port and capability contract
 
-Revision 01 | 2026-12-25 | Design only, pending independent review. [MODULE-PORTS.json](MODULE-PORTS.json) is the machine-readable proposed binding inventory. The compile graph is separate. Provider means the service or information owner, consumer means the caller or observer; this is not an execution order or a proof of real call paths.
+Revision 02 | 2026-12-25 | Design only, pending independent review. [MODULE-PORTS.json](MODULE-PORTS.json) is the machine-readable proposed binding inventory. The compile graph is separate. Provider means the service or information owner, consumer means the caller or observer; this is not an execution order or a proof of real call paths.
 
 ## Binding matrix
 
@@ -45,6 +45,29 @@ Revision 01 | 2026-12-25 | Design only, pending independent review. [MODULE-PORT
 | `maintenance_intent` | `thm_modes` | `thm_update` | product_candidate | authority |
 | `flash_operation_lease` | `thm_storage` | `thm_update` | product_candidate | service |
 | `update_request` | `thm_update` | `thm_api` | product_candidate | service |
+| `mode_context` | `thm_modes` | `thm_runtime`, `thm_regulation`, `thm_heater`, `thm_fan` | host_mock, target_mock, product_candidate | observation |
+| `policy_sample` | `thm_sensor` | `thm_heater`, `thm_fan` | host_mock, target_mock, product_candidate | observation |
+| `gate_config` | `thm_config` | `thm_output_gate` | host_mock, target_mock, product_candidate | observation |
+| `qualified_feedback` | `fixture:host_input` | `thm_safety`, `thm_output_gate` | host_mock | observation |
+| `qualified_feedback` | `thm_hal` | `thm_safety`, `thm_output_gate` | target_mock, product_candidate | observation |
+| `local_input` | `fixture:host_input` | `thm_local_ui` | host_mock | observation |
+| `local_input` | `thm_hal` | `thm_local_ui` | target_mock, product_candidate | observation |
+| `local_indicator` | `fixture:host_input` | `thm_local_ui` | host_mock | service |
+| `local_indicator` | `thm_hal` | `thm_local_ui` | target_mock, product_candidate | service |
+| `fault_state` | `thm_safety` | `thm_config`, `thm_modes`, `thm_runtime`, `thm_diagnostics` | host_mock, target_mock, product_candidate | observation |
+| `fault_restore` | `thm_config` | `thm_safety` | host_mock, target_mock, product_candidate | observation |
+| `fault_reset_request` | `thm_safety` | `thm_modes` | host_mock, target_mock, product_candidate | request |
+| `deadline_health` | `thm_platform` | `thm_safety` | host_mock, target_mock, product_candidate | observation |
+| `runtime_health` | `thm_runtime` | `thm_diagnostics` | host_mock, target_mock, product_candidate | observation |
+| `sensor_health` | `thm_sensor` | `thm_diagnostics` | host_mock, target_mock, product_candidate | observation |
+| `mode_status` | `thm_modes` | `thm_diagnostics` | host_mock, target_mock, product_candidate | observation |
+| `link_epoch` | `thm_wifi` | `thm_tls`, `thm_http`, `thm_mqtt`, `thm_websocket` | product_candidate | observation |
+| `http_session` | `thm_http` | `thm_api`, `thm_printer_bambu`, `thm_printer_klipper`, `thm_printer_snapmaker`, `thm_printer_prusa` | product_candidate | observation |
+| `mqtt_session` | `thm_mqtt` | `thm_api`, `thm_printer_bambu` | product_candidate | observation |
+| `websocket_session` | `thm_websocket` | `thm_api`, `thm_printer_klipper`, `thm_printer_snapmaker` | product_candidate | observation |
+| `boot_evidence` | `thm_platform` | `thm_update` | product_candidate | observation |
+| `maintenance_config` | `thm_config` | `thm_update` | product_candidate | observation |
+| `maintenance_status` | `thm_update` | `thm_diagnostics` | product_candidate | observation |
 
 ## Invariants
 
@@ -57,3 +80,31 @@ Revision 01 | 2026-12-25 | Design only, pending independent review. [MODULE-PORT
 7. The architecture checks validate declarations only; actual include, call/capability ownership, generated CMake and symbol/link evidence, mocked integration, target timing and physical protection remain open.
 
 Run `node tools/check_modular_ports.cjs` for declarative validation and negative cases. This is not independent review, target code validation or product acceptance.
+
+## Research-derived additions (architecture Rev 02.3)
+
+- **mode_context** (host_mock, target_mock, product_candidate): Versioned admitted mode, setpoint, intent generation and validity; no actuator permit; explicit STOP and unknown state.
+- **policy_sample** (host_mock, target_mock, product_candidate): Coherent typed local measurements, source and age; requests cannot substitute for safety permission.
+- **gate_config** (host_mock, target_mock, product_candidate): Immutable admitted config generation; gate rejects mismatched generation, unavailable or invalid configuration.
+- **qualified_feedback** (host_mock): Synthetic feedback only; unknown, contradictory, unavailable and stale cases; no physical assertion.
+- **qualified_feedback** (target_mock, product_candidate): Independently qualified observed feedback with provenance, per-channel age and capability; command mirror, PWM, RPM and airflow are distinct; never infer unsupported physical feedback.
+- **local_input** (host_mock): Synthetic input events, sequence and loss for host tests.
+- **local_input** (target_mock, product_candidate): Qualified input events, timestamp, sequence, overflow and revision; no network dependence.
+- **local_indicator** (host_mock): Test-only indicator sink; never physical effect.
+- **local_indicator** (target_mock, product_candidate): Narrow qualified non-actuating indicator service; no raw GPIO write interface or heater/fan capability.
+- **fault_state** (host_mock, target_mock, product_candidate): Fault latch and reason generation, independent of logging and persistence success; no mutable fault handle.
+- **fault_restore** (host_mock, target_mock, product_candidate): Validated durable fault record or explicit unavailable/corrupt status, never restored heat intent; safety decides latch.
+- **fault_reset_request** (host_mock, target_mock, product_candidate): Narrow request to evaluate explicit authorized fault acknowledgement; no direct fault clear or re-arm, safety validates prerequisites.
+- **deadline_health** (host_mock, target_mock, product_candidate): Timebase validity, observed deadline/watchdog evidence or unknown; missing/late/invalid events are distinct; runtime heartbeat is not permission or hardware safety proof.
+- **runtime_health** (host_mock, target_mock, product_candidate): Bounded task/progress/loss snapshots; no blocking or safety authority.
+- **sensor_health** (host_mock, target_mock, product_candidate): Per-channel raw/calibrated/filtered identity, age, quality and loss; no inferred physical measurement.
+- **mode_status** (host_mock, target_mock, product_candidate): Requested/admitted mode, STOP/re-arm and generation; distinguish application intent from measured state.
+- **link_epoch** (product_candidate): Link/IP generation changes retire sessions; association is not authenticated session, field freshness or authority.
+- **http_session** (product_candidate): Session/request identity, completion and retirement; notification error cannot revive retired handle.
+- **mqtt_session** (product_candidate): Session generation, complete validated payload, acknowledgement and retirement distinct; bounded partial ownership.
+- **websocket_session** (product_candidate): Connection generation, complete frame/message, cancellation and retirement; no stale field refresh.
+- **boot_evidence** (product_candidate): Actual running image/partition/security/boot identity, validation status and rollback eligibility; unavailable evidence blocks confirmation.
+- **maintenance_config** (product_candidate): Versioned schema compatibility and durable migration state; candidate image must not strand previous valid configuration.
+- **maintenance_status** (product_candidate): Authorized request, verified transfer, selected boot, running identity, confirmation, rollback and failure reported separately.
+
+Keep original provider-neutral boundaries; no new tasks or allocations implied. Provider/consumer direction indicates access or observation, not execution order. See [research crosswalk](MODULAR-RESEARCH-CROSSWALK.md).

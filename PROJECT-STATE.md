@@ -1,6 +1,6 @@
 # THERMION — Current project state and continuity ledger
 
-Last updated: 2026-12-25 | Input baseline: `6631745f2f3622365fa39520fcaa51f35259e4a5` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
+Last updated: 2026-12-25 | Input baseline: `6e6b4b2268595cfd054571177d11150677734d53` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
 
 ## Current phase
 
@@ -71,3 +71,8 @@ Date / agent and role / input HEAD / branch or PR / task IDs / status / changed 
 - [Architecture receipt](spec/MODULAR-ARCHITECTURE-RECEIPT.json) records seven review/refinement passes and final CI verification. 33 logical modules, three profiles, 39 proposed runtime binding records. Three declared graphs acyclic; raw actuator backend excluded from both mocks, only output gate consumes it in candidate. No product-code or deployment claim.
 - Bounded design review closed; no further concrete design-level defect found within these checks. No perfection claim; actual independent review, contract implementation, generated dependency/include/link checks, runtime timing/resource measurements and physical safety validation remain open. Preserve 342 backlog entries, 8/16 optimization checkpoints and P0/clean-room gates.
 - Next action: independently reviewed implementation-neutral contract and non-actuating SDK/host feasibility, then actual admitted component implementation and measured evidence; avoid redundant design-only replay.
+
+## 2026-12-25 — Research-aligned modular architecture Rev 02.3
+
+- [Crosswalk](spec/MODULAR-RESEARCH-CROSSWALK.md) maps 25/25 AC domains, 10/10 provider principles, 8/8 outstanding optimization receipts; all remain open. 33 components preserved; runtime records 62 including 23 new records. [Ports](spec/MODULE-PORTS.md), [architecture](spec/MODULAR-ARCHITECTURE.md).
+- 29 new negative declaration cases rejected in review environment; 106 combined cases pending actual CI. No product source, build, physical operation or independent review. Next: read actual CI, verify committed graph and crosswalk, then independent admission and implementation-specific tests.

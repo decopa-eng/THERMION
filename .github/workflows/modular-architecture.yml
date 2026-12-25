@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'spec/MODULE-GRAPH.json'
+      - 'spec/MODULAR-RESEARCH-CROSSWALK.*'
+      - 'tools/check_modular_research.cjs'
       - 'spec/MODULE-PORTS.json'
       - 'spec/MODULE-PORTS.md'
       - 'tools/check_modular_ports.cjs'
@@ -13,6 +15,8 @@ on:
   pull_request:
     paths:
       - 'spec/MODULE-GRAPH.json'
+      - 'spec/MODULAR-RESEARCH-CROSSWALK.*'
+      - 'tools/check_modular_research.cjs'
       - 'spec/MODULE-PORTS.json'
       - 'spec/MODULE-PORTS.md'
       - 'tools/check_modular_ports.cjs'
@@ -36,3 +40,5 @@ jobs:
         run: node tools/check_modular_ports.cjs
       - name: Validate reviewed dependency and essential port policy
         run: node tools/check_modular_policy.cjs
+      - name: Validate research traceability and complete port topology
+        run: node tools/check_modular_research.cjs

@@ -537,3 +537,5 @@ Modular acceptance refinement: [Rev 02](spec/MODULAR-ARCHITECTURE.md) and [decla
 Rev 02.1: require explicit [runtime binding contracts](spec/MODULE-PORTS.md), fixture exclusion, current supervisor/authority generation, dedicated local STOP, authenticated command path and serialized maintenance/storage. Existing CR/HAL/MOD/TST/SAF work only; no denominator change.
 
 Rev 02.2: preserve reviewed module dependency/profile and essential runtime-port policy, run all three design checks, then verify actual generated graph and link/capability/resource effects in existing implementation tasks. No new checklist IDs.
+
+Rev 02.3 integrates [research-derived functional contracts](spec/MODULAR-RESEARCH-CROSSWALK.md) within existing CR/HAL/MOD/SDK/TST and SAF/AC tasks; no additional task denominator, no closed product receipts.

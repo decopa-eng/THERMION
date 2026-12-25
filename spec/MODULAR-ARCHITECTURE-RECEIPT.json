@@ -1,7 +1,7 @@
 {
   "input_commit": "70e08c7680482dd46defd92b4992d80eae3a8ad5",
   "architecture_revision": 2,
-  "scope": "declared logical compile graph and proposed runtime port bindings only",
+  "scope": "Declared compile graph, runtime ports, reviewed topology and research traceability; no product validation",
   "iterations": [
     {
       "pass": 1,
@@ -746,12 +746,278 @@
         "runtime": "node24",
         "source": "https://github.com/actions/checkout/releases/tag/v7.0.1"
       }
+    },
+    {
+      "pass": 8,
+      "method": "Research-derived AC01–25, A01 shared principles, Agent 00/98/99 domain crosswalk; functional runtime binding completion",
+      "results": {
+        "baseline": {
+          "errors": [],
+          "stats": {
+            "endpoint_bindings": 115,
+            "records": 62,
+            "acceptance_domains": 25,
+            "provider_principles": 10,
+            "optimization_receipts": 8
+          }
+        },
+        "negative_cases": [
+          {
+            "name": "missing mode context",
+            "rejected": true,
+            "errors": [
+              "missing endpoint host_mock:mode_context",
+              "missing endpoint target_mock:mode_context",
+              "missing endpoint product_candidate:mode_context"
+            ]
+          },
+          {
+            "name": "heater lacks sample",
+            "rejected": true,
+            "errors": [
+              "unreviewed endpoint host_mock:policy_sample",
+              "unreviewed endpoint target_mock:policy_sample",
+              "unreviewed endpoint product_candidate:policy_sample"
+            ]
+          },
+          {
+            "name": "gate config missing",
+            "rejected": true,
+            "errors": [
+              "missing endpoint host_mock:gate_config",
+              "missing endpoint target_mock:gate_config",
+              "missing endpoint product_candidate:gate_config"
+            ]
+          },
+          {
+            "name": "command mirror as feedback",
+            "rejected": true,
+            "errors": [
+              "unreviewed endpoint target_mock:qualified_feedback",
+              "unreviewed endpoint product_candidate:qualified_feedback"
+            ]
+          },
+          {
+            "name": "physical feedback in host",
+            "rejected": true,
+            "errors": [
+              "duplicate host_mock:qualified_feedback",
+              "unreviewed endpoint host_mock:qualified_feedback",
+              "profile endpoint host_mock:qualified_feedback"
+            ]
+          },
+          {
+            "name": "missing independent safety sample",
+            "rejected": true,
+            "errors": [
+              "missing endpoint host_mock:raw_safety_snapshot",
+              "missing endpoint target_mock:raw_safety_snapshot",
+              "missing endpoint product_candidate:raw_safety_snapshot"
+            ]
+          },
+          {
+            "name": "local input via HTTP",
+            "rejected": true,
+            "errors": [
+              "unreviewed endpoint target_mock:local_input",
+              "profile endpoint target_mock:local_input",
+              "unreviewed endpoint product_candidate:local_input"
+            ]
+          },
+          {
+            "name": "local indicator raw actuator",
+            "rejected": true,
+            "errors": [
+              "unreviewed endpoint target_mock:local_indicator",
+              "profile endpoint target_mock:local_indicator",
+              "unreviewed endpoint product_candidate:local_indicator"
+            ]
+          },
+          {
+            "name": "fault state bypass persistence",
+            "rejected": true,
+            "errors": [
+              "unreviewed endpoint host_mock:fault_state",
+              "unreviewed endpoint target_mock:fault_state",
+              "unreviewed endpoint product_candidate:fault_state"
+            ]
+          },
+          {
+            "name": "restore fault from network",
+            "rejected": true,
+            "errors": [
+              "unreviewed endpoint host_mock:fault_restore",
+              "profile endpoint host_mock:fault_restore",
+              "unreviewed endpoint target_mock:fault_restore"
+            ]
+          },
+          {
+            "name": "fault reset bypass safety",
+            "rejected": true,
+            "errors": [
+              "unreviewed endpoint host_mock:fault_reset_request",
+              "unreviewed endpoint target_mock:fault_reset_request",
+              "unreviewed endpoint product_candidate:fault_reset_request"
+            ]
+          },
+          {
+            "name": "runtime heartbeat replaces deadline source",
+            "rejected": true,
+            "errors": [
+              "unreviewed endpoint host_mock:deadline_health",
+              "unreviewed endpoint target_mock:deadline_health",
+              "unreviewed endpoint product_candidate:deadline_health"
+            ]
+          },
+          {
+            "name": "missing sensor diagnostics",
+            "rejected": true,
+            "errors": [
+              "missing endpoint host_mock:sensor_health",
+              "missing endpoint target_mock:sensor_health",
+              "missing endpoint product_candidate:sensor_health"
+            ]
+          },
+          {
+            "name": "missing link epoch",
+            "rejected": true,
+            "errors": [
+              "missing endpoint product_candidate:link_epoch"
+            ]
+          },
+          {
+            "name": "MQTT session consumer missing",
+            "rejected": true,
+            "errors": [
+              "unreviewed endpoint product_candidate:mqtt_session"
+            ]
+          },
+          {
+            "name": "unknown extra port",
+            "rejected": true,
+            "errors": [
+              "unreviewed endpoint host_mock:unreviewed",
+              "unreviewed endpoint target_mock:unreviewed",
+              "unreviewed endpoint product_candidate:unreviewed"
+            ]
+          },
+          {
+            "name": "duplicate profile endpoint",
+            "rejected": true,
+            "errors": [
+              "duplicate host_mock:mode_context",
+              "duplicate target_mock:mode_context",
+              "duplicate product_candidate:mode_context"
+            ]
+          },
+          {
+            "name": "boot evidence replaced with network",
+            "rejected": true,
+            "errors": [
+              "unreviewed endpoint product_candidate:boot_evidence"
+            ]
+          },
+          {
+            "name": "maintenance config absent",
+            "rejected": true,
+            "errors": [
+              "missing endpoint product_candidate:maintenance_config"
+            ]
+          },
+          {
+            "name": "maintenance status to raw actuator",
+            "rejected": true,
+            "errors": [
+              "unreviewed endpoint product_candidate:maintenance_status"
+            ]
+          },
+          {
+            "name": "missing AC domain",
+            "rejected": true,
+            "errors": [
+              "coverage identity"
+            ]
+          },
+          {
+            "name": "falsely closed physical AC",
+            "rejected": true,
+            "errors": [
+              "invalid acceptance AC02"
+            ]
+          },
+          {
+            "name": "invalid AC module",
+            "rejected": true,
+            "errors": [
+              "unknown coverage module AC01"
+            ]
+          },
+          {
+            "name": "missing printer principle",
+            "rejected": true,
+            "errors": [
+              "coverage identity"
+            ]
+          },
+          {
+            "name": "false optimization closure",
+            "rejected": true,
+            "errors": [
+              "invalid acceptance FW-03"
+            ]
+          },
+          {
+            "name": "missing optimization receipt",
+            "rejected": true,
+            "errors": [
+              "coverage identity"
+            ]
+          },
+          {
+            "name": "missing requirement evidence",
+            "rejected": true,
+            "errors": [
+              "missing evidence obligation AC01"
+            ]
+          },
+          {
+            "name": "empty port contract",
+            "rejected": true,
+            "errors": [
+              "binding schema",
+              "missing endpoint host_mock:permit",
+              "missing endpoint target_mock:permit"
+            ]
+          },
+          {
+            "name": "bad extra profile",
+            "rejected": true,
+            "errors": [
+              "unreviewed endpoint target_mock:boot_evidence",
+              "profile endpoint target_mock:boot_evidence"
+            ]
+          }
+        ],
+        "passed": true
+      },
+      "source_scope": [
+        "research/CONSOLIDATED-RESEARCH.md",
+        "research/agent02/CONSOLIDATED-RESEARCH.md",
+        "research/agent01/CONSOLIDATED-RESEARCH.md",
+        "research/agent00-primary-catalogue.md",
+        "research/agent99/R015-closure-delta.md",
+        "research/agent98/RP12-final-research-closure.md",
+        "research/agent98/R056-optimization-closeout.md",
+        "research/agent98/R062-final-receipt-verification.md"
+      ],
+      "added_port_records": 23,
+      "unchanged_modules": 33
     }
   ],
   "no_firmware": true,
   "no_physical_operation": true,
   "independent_review": false,
-  "final_verification": {
+  "previous_final_verification": {
     "date": "2026-12-25",
     "architecture_revision": "02.2",
     "tested_commit": "6631745f2f3622365fa39520fcaa51f35259e4a5",

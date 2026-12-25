@@ -26,3 +26,5 @@ Modular architecture Rev 02 is the current design proposal; see [graph](spec/MOD
 For Rev 02.1 check both declared graph and [runtime ports](spec/MODULE-PORTS.md); execute both Node checkers. Do not infer actual safety/call ownership from declarations; require generated build and runtime evidence when implemented.
 
 Rev 02.2: also run `node tools/check_modular_policy.cjs`. The revision guard rejects unreviewed dependency/profile/essential port changes; update only with explicit architecture review, not to suppress a failure. All three design checks are complementary, not a product proof.
+
+Rev 02.3: read [research crosswalk](spec/MODULAR-RESEARCH-CROSSWALK.md) in authorized analyst/reviewer lane; run four design checkers including `node tools/check_modular_research.cjs`. Implementation lane consumes reviewed neutral contracts only. Preserve all research evidence, role and safety gates.
