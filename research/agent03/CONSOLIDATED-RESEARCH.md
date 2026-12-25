@@ -1,6 +1,10 @@
 # Agent 03 — BIQU factory firmware development intelligence
 
-2026-12-25 | Revision 01 | Source-exposed analyst / same-agent review | Input main: 974acf7e145460b56a8538d341a7772c6bf34eaf
+2026-12-25 | Revision 02 | Source-exposed analyst / same-agent review | Input main: 974acf7e145460b56a8538d341a7772c6bf34eaf
+
+**Current status:** bounded desk research completed against the owner's 26 criteria, subject to the final read-back check; see A03-E022. This is not exhaustive firmware semantics, independent staffing, implementation acceptance, measured product performance or physical acceptance. The 21 prior checkpoint sections are retained as historical evidence; use E022's reconciliation and current disposition, not their historical progress percentages or superseded qualifications. No main merge. Original development under THM-POL-001 remains separate.
+
+**Navigation:** E001–008 package, identity, region/boot/storage evidence; E009–012 control, tasks, sensing, persistence; E013–015 network/UI/TLS; E016–018 flash/RAM/CPU; E019 safety/timing/module crosswalk; E020 binary coverage/hardware/function inventory; E021 protocol, defensive security and alternatives; E022 final evidence synthesis, actionable priorities, regression and residual register.
 
 This is a scoped evidence supplement to [research master Rev10](../CONSOLIDATED-RESEARCH.md), not admitted implementation input or product acceptance. THM-POL-001 applies. The owner assigned Agent 03 the 35-section factory package research directive; fan malfunction is resolved per owner and excluded, as are flasher development, recovery and factory programming reproduction. Normal actuator behavior, safety, storage, and resource architecture remain in scope. No private vendor artifacts are published. No hardware was accessed or actuated.
 
@@ -768,3 +772,190 @@ Maintainability is favored through one owner per state, versioned interfaces and
 ### Progress and next action
 
 Desk criteria 11 (relevant network/protocol investigation), 12 (defensive security implications), 18 (relevant alternatives assessed) close for bounded research only. Protocol support, complete implementation trust, SBOM/fix ancestry, actual target timing, performance and physical deployment acceptance remain explicitly unresolved. Criteria 1–18 closed: 18/26 = 69.23%. Remaining 19–26: consolidate cross-source corrections, priorities, applicable regression evidence, reproducibility, canonical branch integration and residual/final review. The historical main master is not changed. Do not merge this branch without owner authorization. Actual local checks in E021 include 22+100+88 = 210 synthetic cases and selected image/accounting rechecks; no CI run or hardware action. Keep separate from earlier case counts.
+
+
+## A03-E022 — Final desk-research reconciliation, priorities and evidence audit
+
+2026-12-25 | Source-exposed analyst; same-agent review | Input blob 27d6ac25b83516cf8d83acf49ff16fbd40b883d9 | Dedicated branch only.
+
+### Acceptance scope and review method
+
+Reread the owner's original 35-section directive, SHA-256 775a964045a0375bc15f8c522f59167adbf39579f2e129b47d76d9fff59aed76, in particular sections 29–34 and all 26 acceptance criteria in section 33. Close only evidenced desk work; keep requirement definition, implementation, host/target verification and physical acceptance separate. The owner's exclusions (resolved fan malfunction, factory flasher/recovery/installation reproduction) are unchanged. Normal thermal control, fan authority, maintenance, boot/storage and physical protection remain relevant. Current authority: [THM-POL-001](../../DEVELOPMENT-ROLE-POLICY.md), blob c4a7e480121e64269bf48bde2cc2bd7992f9e0e6; same-agent review is not independently staffed review. No reference code, private schemas, calibration tables, proprietary assets or credentials adopted.
+
+Reread the complete E001–E021 checkpoint record through the GitHub connector. Extracted all 45 unique relative document links and resolved each against the dedicated branch in three batches of 15: 45/45 files available and 45/45 returned blob identities present in the prior checkpoint record. This is a navigation/hash audit, not proof of complete semantic review of every upstream report. The initial attempt to resolve all links in a single tool script exceeded the tool-call limit; batching corrected the issue, with no unresolved link failure. Reviewed the existing AC01–25 crosswalk, module ports and current role policy. Rechecked all three E021 public advisories against their maintainer pages (publication dates and titles agree); exact product dependency/fix applicability still requires final linked-profile and patch ancestry verification.
+
+### Material additions and correction ledger
+
+A final cross-source review identified useful existing exact-legacy evidence that previous Agent 03 summaries had not sufficiently connected. All five following records were directly fetched on this branch and read; they are historical primary evidence for the same V1.0.3 image (not new local code discovery).
+
+| Source / identity | Corrected or refined interpretation | Development disposition |
+|---|---|---|
+| [Legacy WebSocket lifetime](../legacy-websocket-lifetime.md), c0d8acba3a3ab9f13c41dd5b47c4f6fe833fc2db; [shutdown](../legacy-websocket-shutdown.md), 9c95949c7b6786a2bd876e6eddb1374c5d007c64 | E015/E021 generic string evidence is not the strongest available legacy evidence. Selected five-image per-client copy, allocation, asynchronous admission, send/release and stop paths exist. V1.0.3 is included. Local unchecked allocation/queue paths are static concerns, not reproduced crashes or leaks. | AC18/19/20: explicit accepted-work ownership, rejected-admission cleanup, bounded stop/cancel/drain and retired callbacks; fault indication never depends on delivery. |
+| [Mode restore/re-arm](../mode-restore-rearm.md), 3f4e076d277a89dded0f6f228a285e26ed7d3d8a; [fault work gate](../fault-work-gate-acceptance.md), 62ff06fab5a6ac38fca5f71f3b3789b819b0e824 | Refine E011's separate enable-like state byte: selected V1.0.3 sensor-status fault branch clears the live persisted mode record's work-gate byte; selected restore applies derived fields before its result branch. This links configuration and logical work gating, not an independent latch or actual automatic restart. | AC06/08/11/13/14: validate before publication; volatile authority must never follow restored preference; fresh deliberate start after all applicable qualifications. |
+| [Legacy fault report durability](../legacy-fault-report-durability.md), 8d37816136f8c8788837aa67c84542486dc477f3 | The two selected post-clear helpers are reporting flag setters; their consumers clear before projection. The NVS dirty word is separate. Do not attribute these flag calls to persistence or imply durable fault capture. Selected sensor projection prioritizes one field, not proof of loss of another fault. | AC07/08/13/20: independent inhibition, coherent multi-fault diagnostics, explicit durable outcome and delivery status. |
+| [Legacy drying time](../drying-cross-version.md), 52738ac668f1e6814d4c584aa862133a2a28ad9d | E020's timer uncertainty is narrower: all five legacy selected countdowns consume whole elapsed units and replace the baseline, discarding fractional remainder. This establishes a mathematical drift concern; not observed device drift. Completion/disable logical level commands are not physical off. | AC09/10/11/21: use an original monotonic duration contract; report remaining time separately; verify irregular scheduling, wrap, pause/cancel and restart semantics. |
+| [MQTT trust](../mqtt-tls-verification.md), 4333813fd94c6042fd9786a5a61030f4ceffba90 | Detailed trust-constructor evidence is 04.x-only; cannot establish exact V1.0.3 peer identity settings. TLS resource evidence is not successful peer authentication. | AC16/18/22: verify the actual selected trust path, dependency configuration and all relevant rejection/cleanup cases. |
+
+Preserve earlier source history; E022 is the controlling qualification for these refinements. Other corrections already established in E001–021: filename versus build timestamp (E002/E007), identical executable bootloader payloads versus distinct envelopes (E004/E020), simple hash versus authentication and erased storage versus installed state (E008), linear decode versus reachable CFG (E006/E020), nominal ticks versus measured latency and different SDK defaults (E009/E019), mutually exclusive printer tasks rather than simultaneous allocation (E010), legacy status routing versus later 04.x behavior (E011), requested length versus actual record validity and marker versus atomic generation (E012), selected Wi-Fi request versus measured allocation (E013), negative string evidence versus absent feature (E014/E015/E021), fixed-other-bytes compression counterfactual versus linked image (E016), loaded bytes versus complete static SRAM reservation (E017), arithmetic model versus actual CPU performance (E018). Use catalogue correction ledger C01–C12 and its successor reports for historical cross-agent evidence; no source rewriting, duplicate findings counted as independent discoveries, or invented threshold/gain/board mapping. E021's title/date advisory references were revalidated; no vulnerability in the OEM image or THERMION established.
+
+### Prioritized independently usable development obligations
+
+Reuse the existing 33-module architecture, 25 product AC domains, original SAF obligations and eight optimization receipts; this is a research crosswalk, not a new backlog or task closure. Preserve typed/versioned contracts, private mutable state, acyclic dependencies, provider substitution and exclusive output authority. Keep shared resource/timing regressions even for compatible private module changes.
+
+| Priority / existing route | Actionable requirement | Measurable discriminator / evidence still required |
+|---|---|---|
+| P0 AC01–08, 11; board/hal/safety/output_gate | Qualify board identity, pin ownership, reset and independent hardware barriers; separate valid/fresh observation, intent, supervisor permit and physical effect | Actual qualified external protection and load feedback; reject stale/invalid/faulted/obsolete requests; safe initialization, STOP and revoke under lost events/flash/network contention |
+| P0 AC09–10; sensor/regulation/heater/fan | Original calibration, numerics, filter and regulation selection; no OEM LUT/gain/threshold; qualified plant and cooling | Matched plant and disturbance tests, finite/range/overflow/fault handling, monotonic timing and bounded control work; no inferred safe switching limits |
+| P0 AC11/13–15; modes/config/storage/update | Persistent preferences and validated fault records are distinct from live authority; durable completion, interrupted migration and staged maintenance with deliberate fresh re-arm | Missing/short/corrupt data, failed commit/retry, power interruption, rollback identity and qualified safe physical state; report receipt is not durable record |
+| P0 AC12/16–18; auth/tls/api/provisioning and selected adapters | Authenticate owner/peer, scope commands, validate source and per-field epoch/age, limit frame/queue/resource work and retire sessions | Negative admission, duplicate/partial/oversized data, stale callbacks, disconnect and ownership/cancel cleanup; exact linked SDK/advisory applicability and licensing |
+| P1 FW-03/04 | Same-feature full release image, independent compressed UI, retained sections, supported compiler/logging/libc/provider variants | Final linked app/map/partition fit and regression; no claim from isolated OEM resource arithmetic |
+| P1 RAM-03/04 | Explicit ledger of static SRAM, stack, simultaneous lifetime/capability heap, bounded queues and transport allocations | Capability total/minimum/largest block, stack watermarks, allocation failure and session churn; no overlapping-pool summation |
+| P1 CPU-03/04 | Measure short active cycles and end-to-end latency separately; compare original arithmetic and bounded scheduling, no watchdog weakening | Matched target cache/clock/profile, deadlines and jitter under adverse loads; instrumented versus clean build |
+| P1 WIFI-03/04 | Selected buffer and session alternatives, bounded reconnect/scan, local-first offline operation | Controlled RF loss/RTT/throughput/reconnect distributions, DMA heap and control deadlines; no inferred RF or current saving |
+| P2 AC19/22/23/25 | Maintain explicit ownership/ports, exact provenance and modular build isolation; no module-per-task requirement | Graph/include/link/contract and full-image resource regression; preserve source exposure, licenses and distinct test profiles |
+| P3 AC12/20/21/24 | Versioned provider admission, bounded passive diagnostics and truthful local/web UI; independent monotonic drying session | Correct unknown versus zero, current versus target, completion versus physical off, missing/old provider fields and failed-report handling |
+| P4 conditional optional alternatives | Retain only useful admitted capabilities and matched evidence; defer speculative features/dependencies | Reviewed functional need, licensing, hardware/profile fit and cost before scope expansion |
+
+All four resource priorities are equal in importance; measure against the actual independent implementation rather than adopt OEM layout or timing. Order of execution: safety/board contract and isolated non-actuating foundation in the authorized lane; applicable host/contract tests; selected full linked profiles and matched isolated resource/timing experiments; qualified physical acceptance only after required gates. Follow the live project state and owner-approved workflow, not this branch's historical starting commit. No product task, AC, SAF, optimization receipt or physical P0 is newly closed by this desk research.
+
+### Actual final host checks and reproducibility
+
+Local Python 3.13.5, zlib 1.3.1. No external tools installed or vendor executable run. Used the original mounted ZIP in memory, not public CI. The bounded final checker (SHA-256 66026f9f4c6952e109ad07e5835f6e95e908c1babf19f1f370cd3ddb0f33e177) passed package counts, four unique ESP envelope checks, a deliberately corrupted application integrity negative control (rejected), six partition entries and MD5/tail, two erased store checks, four deterministic-version gzip round trips, reservation arithmetic, and 116 finite strictly monotone table entries. These are repeat checks of E001–020 plus one negative control, not new independent discoveries. Original ZIP hash unchanged. Reran the E021 published synthetic protocol model (local script SHA-256 bba2fd66fc0f2b98818a94f8982ec76e8312141c359463d207ec9647652f9c34): 22/22 fixture, 100/100 grid (6 admitted), 88/88 authority checks pass. Counts are not added a second time. Five E016 slot percentages independently agree. Cleaned residual private temporary disassembly/ELF derivatives from prior analysis; the supplied ZIP and directive are untouched. No private evidence uploaded.
+
+An additional independently authored synthetic timing model actually executed, motivated by the new drying cross-reference: enumerate four elapsed intervals drawn from five abstract integer tick quantities, compare whole accumulated elapsed units versus sum of per-interval truncated units. 625/625 checked; 433 differ, maximum difference 3 whole units. This is arithmetic illustrating the requirement for absolute elapsed time or conserved fractional remainder, not an OEM timing measurement, a production tick setting or evidence of a device fault.
+
+```python
+from itertools import product
+cases = different = worst = 0
+for gaps in product((1000,1250,1500,1999,2000), repeat=4):
+    lost = sum(gaps)//1000 - sum(x//1000 for x in gaps)
+    assert 0 <= lost <= len(gaps)-1
+    cases += 1
+    different += lost != 0
+    worst = max(worst,lost)
+assert (cases,different,worst) == (625,433,3)
+```
+
+Final binary replay recipe (independently authored Python standard-library checker; run locally with the owner-authorized ZIP, never publish the source ZIP or extracted bytes). This compact recipe reproduces the final essential envelope/resource checks, rather than claiming an identical hash to the more extensive local checker above. Historical E006/E020 linear decoding additionally used LLVM objdump RV32 with M/C/Zicsr/Zifencei and byte matching; E009–018 document selected operand verification and limits.
+
+```python
+import gzip, hashlib, io, math, re, struct, sys, zipfile
+from pathlib import Path
+sha=lambda b: hashlib.sha256(b).hexdigest()
+outer=Path(sys.argv[1]).read_bytes()
+assert sha(outer)=='e0a51b80fba2af2ee82b10e599f02e2eb200c94690cda4a68a1c0d4e617b3c5f'
+with zipfile.ZipFile(io.BytesIO(outer)) as z:
+    assert z.testzip() is None
+    assert sum(not i.is_dir() for i in z.infolist())==5
+    with zipfile.ZipFile(io.BytesIO(z.read('出厂固件.zip'))) as n:
+        assert n.testzip() is None
+        blobs=[n.read(i) for i in n.infolist() if not i.is_dir()]
+u={sha(b):b for b in blobs}
+assert len(blobs)==33 and len(u)==26
+app=u['dff7b17f1366da40e551246ea4813b050d7d0753bf4688a18e9c0c6db8efd79a']
+def check(b):
+    assert b[0]==0xe9 and b[23]==1
+    off=24; xor=0xef; seg=[]
+    for _ in range(b[1]):
+        a,n=struct.unpack_from('<II',b,off);off+=8
+        assert off+n<=len(b)
+        data=b[off:off+n];off+=n;seg.append((a,data))
+        for x in data:xor^=x
+    end=(off+16)//16*16
+    assert len(b)==end+32 and b[end-1]==xor
+    assert hashlib.sha256(b[:end]).digest()==b[end:]
+    return seg
+s=check(app)
+assert len(app)==1318176 and [len(p) for _,p in s]==[370848,11180,11164,880272,44592,4]
+boot=[check(u[h]) for h in (
+'d4321f3f93aac5205c59d49901d9c6f745481a8f7d05a34a1457e9e8ff4ae29a',
+'0a45340520f536dac9fee3a658b5a3792415199fc48a0c6f1e9285d1ff7cd9d4',
+'a78dd5adfdc34bbcda4d1ddeb88a82aea4c252a62876adb663be038ce8e70b48')]
+assert all(x[1:]==boot[0][1:] for x in boot)
+bad=bytearray(app);bad[32]^=1
+try:check(bad)
+except AssertionError:pass
+else:raise AssertionError('corrupt image admitted')
+pt=u['44a9e7571711282ceae73a5210ca53483080bab41e0229ad3b0c467e93254a92']
+assert len(pt)==3072
+end=0
+for i in range(6):
+    magic,typ,sub,off,n,label,flags=struct.unpack_from('<HBBII16sI',pt,32*i)
+    assert magic==0x50aa and n>0 and flags==0 and off>=end
+    end=off+n
+assert end==0x400000 and pt[192:208]==bytes([235,235]+[255]*14)
+assert pt[208:224]==hashlib.md5(pt[:192]).digest()
+assert pt[224:]==bytes([255])*(len(pt)-224)
+for h,n in (
+('1f55ffcddc1fce4d4ab43d09da1f8e58730a19bf3aadd78331c3eaaa8b9b4410',20480),
+('7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f',8192)):
+    assert u[h]==bytes([255])*n
+a,ro=s[0]
+html=re.search(b'<!doctype html.*?</html>',ro,re.I|re.S)[0]
+assert len(html)==194404
+for level,n in ((1,47853),(3,44279),(6,40146),(9,39598)):
+    p=gzip.compress(html,compresslevel=level,mtime=0)
+    assert len(p)==n and gzip.decompress(p)==html
+r=struct.unpack_from('<8I',ro,0x3c13a0a4-a)
+assert sum(r[i+1]-r[i] for i in (4,6))==114544
+f=struct.unpack_from('<116f',ro,0x3c0e65e8-a)
+assert all(map(math.isfinite,f)) and all(x>y for x,y in zip(f,f[1:]))
+print('PASS bounded package replay')
+```
+
+Run the appendix with assertions enabled (not python -O); use the stated Python/zlib version for exact compressed-size reproduction. No raw data printed. The compact appendix must be replayed on read-back to complete final QA. It is not an installer or firmware validator for arbitrary future packages.
+
+### Preserved historical regression evidence
+
+Directly reread [Stage 69 CI receipt](../agent00-stage69-ci-result.json), c390f04f003cf1285970771778c3ccbabb05891c: run 51513093976, job 159198949337, verified commit c8bf6e2c5d20ec7fcece859605508521106a4fec, completed/success; and [Stage 91 CI receipt](../agent00-stage91-ci-result.json), 09ceec144cce2e972d0640def3a2fadb9b32c783: run 51556965937, job 159342443244, verified commit d83b3f0320bd64961385459dfa2b47d61b2cacde, completed/success. The latter includes 12/12 new static SRAM reservation groups, 1170/1170 abstract re-arm edges, 12/12 traces, 25/25 selected legacy WebSocket ownership groups, 20/20 allocator/shutdown groups, 20/20 legacy drying groups, and the earlier selected NVS and primary-image checks. These are historical receipts for their tested commits, not fresh runs in this turn or independent product acceptance. Do not add cumulative receipts together or combine model counts with actual runtime tests. No CI workflow, tool, earlier receipt or regression suite modified. Current research supplement does not alter product code. No new CI needed for this doc/host-only checkpoint; private input stays local.
+
+### Material unresolved issue disposition
+
+All material unknowns identified by the scoped investigation are mapped to existing issue domains and evidence owners; closure here means classified and actionable, not resolved in hardware or implementation.
+
+| Existing route | Residual / what would resolve it | Effect |
+|---|---|---|
+| THM-OPEN-001/004/007 | Actual board revision, typed physical net/polarity, reset/brownout/partial power, independent cutoff/stuck switch/PE where applicable, local switch/indicator behavior; qualified external evidence without unsafe energized tests | Physical deployment blocked |
+| OPEN-002/003/006 | Complete original control and sensor/fault contract, role/calibration/uncertainty, actual cooling, plant, request/permit/feedback and measured independent revoke, cache-off/IRQ/event-loss/RTOS deadlines; isolated then qualified physical verification | Physical safety and actual timing open |
+| OPEN-005 | Installed flash/layout/security state, authenticated boot/update/fallback, durable fault/config and interrupted migration/rollback evidence | No deployment; desk layout known only for supplied package |
+| OPEN-008 | Actual protocol registration and complete session/auth/field semantics, provider capability/dialect, bounded parser and ownership behavior, access scopes, dependency security and endpoint trust; original implementation + isolated negative/interop tests | No asserted feature parity or security certification |
+| OPEN-009 and eight optimization receipts | Exact linked SDK/compiler/flags/ELF/map/BSS/heap/stack, CPU and RF measurements under matched workloads, actual applicable patch/feature manifest | No claimed product resource gain or measured performance |
+| OPEN-010 | Current THM-POL-001 owner-authorized original lane; source exposure/licensing/provenance; genuinely independent evidence only if claiming independent acceptance | Historical separate-staffing requirement superseded for original development; no independent claim |
+| OPEN-011 | Original approved assets and accessible UI; actual implementation validation | Not a blocker to this binary desk investigation |
+| Incomplete OEM reachable CFG, mixed data and indirect calls | E020 byte-coverage ledger, bounded historical and local anchors; remaining unknown semantics cannot justify copied code or safety conclusions; reopen only for a concrete material requirement not addressed by existing qualified evidence | No blanket full-decompilation/coverage claim; not a desk blocker |
+| Factory programming/recovery and resolved incident | Excluded per owner; no reproduction, intervention or retained sensitive production evidence | Outside research scope |
+
+No unresolved repository access blocker. No actual target/hardware execution, credential extraction, firmware upload, flashing, eFuse changes, or production installation. No absolute guarantee of flawlessness. Research reopening trigger: a material contradiction/new evidence, changed board/SDK/profile/provider, or a defined independent requirement whose evidence cannot be satisfied by the current record. Do not repeat binary scans merely to accumulate counts.
+
+### Section 33 acceptance matrix (desk research only)
+
+| # | Criterion | Current supporting evidence |
+|---:|---|---|
+| 1 | Artifact classification | E001 |
+| 2 | Unique relevant firmware analysis | E002–008/E020; limitations recorded |
+| 3 | Region coverage disposition | E006/E017/E020 |
+| 4 | Hardware findings systematic | E009/E011/E019/E020 |
+| 5 | Functional classification | E010/E012/E014/E015/E020/E022 |
+| 6 | Thermal behavior | E009/E011/E018/E019/E022 |
+| 7 | Actionable safety requirements | E019/E022, physical residuals open |
+| 8 | Real-time architecture | E009/E010/E019 |
+| 9 | Boot/partition constraints | E002–004/E008/E020 |
+| 10 | Persistence investigation | E012/E022 |
+| 11 | Protocol investigation | E013–015/E021/E022 |
+| 12 | Defensive security evaluation | E008/E015/E021/E022 |
+| 13 | Firmware-size alternatives | E007/E016 |
+| 14 | RAM alternatives | E010/E013/E015/E017/E022 |
+| 15 | CPU alternatives | E018/E019 |
+| 16 | Wi-Fi alternatives | E013 |
+| 17 | Modularity implications | E019/E022 |
+| 18 | Technology comparison | E021 |
+| 19 | Cross-source reconciliation | E007/E019–022; exact version qualification and legacy additions |
+| 20 | Actionable priorities | E022 prioritized AC/receipt crosswalk |
+| 21 | Reproducible verification | E006/E008/E012/E016–021 and actual E022 local checks; appendix |
+| 22 | Applicable regression preserved | E022 historical receipt reread, no changed tests/receipts |
+| 23 | Duplicate/obsolete/conflicting evidence corrected | E022 controlling correction ledger; history retained |
+| 24 | Canonical integration | Dedicated canonical branch record; pending exact final read-back |
+| 25 | Material unresolved issue disposition | E022 residual register, all existing product gates retained |
+| 26 | Final review | E022 actual review and corrected checks; pending final appendix/read-back verification |
+
+The content audit resolves 24/26 desk criteria before final integration/read-back; 24 and 26 close only after successful exact commit and appendix replay. No change to main, current development stage, product acceptance or physical safety gate. This branch is the final owner-authorized research supplement; merging or modifying the canonical main master is not authorized by the branch instruction.
