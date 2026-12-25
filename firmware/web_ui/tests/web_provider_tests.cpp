@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <type_traits>
 #include <string_view>
+#include <string>
 using namespace thm;
 static_assert(!std::is_copy_constructible_v<WebPreviewProvider>);
 static_assert(!std::is_move_constructible_v<WebPreviewProvider>);
@@ -20,6 +21,8 @@ struct Fake {
     WebClose disposition{WebClose::aborted};
     std::size_t last_size{};
     bool saw_header{};
+    std::string_view expected_header{};
+    bool header_matches{true};
     static bool guard(void* ctx,WebTransferScope s) noexcept{
         auto& f=*static_cast<Fake*>(ctx);++f.checks;
         f.valid=f.valid&&s==scope;return f.checks!=f.deny_at;
@@ -27,6 +30,10 @@ struct Fake {
     static WebRawWrite send(void* ctx,WebTransferScope s,std::span<std::byte const> bytes) noexcept{
         auto& f=*static_cast<Fake*>(ctx);++f.sends;
         f.valid=f.valid&&s==scope&&!bytes.empty();f.last_size=bytes.size();
+        if(!f.expected_header.empty()){
+            auto const text=std::string_view(reinterpret_cast<char const*>(bytes.data()),bytes.size());
+            f.header_matches=f.header_matches&&text==f.expected_header;
+        }
         if(f.sends==1){
             auto const text=std::string_view(reinterpret_cast<char const*>(bytes.data()),bytes.size());
             f.saw_header=text.starts_with("HTTP/1.1 200 OK\r\n")&&text.ends_with("\r\n\r\n");
@@ -109,6 +116,50 @@ int main(){
     {
         Fake f;auto raw=f.raw();raw.send=nullptr;WebPreviewProvider p(raw,scope);
         check(!p.bind().headers&&f.releases==0,"invalid provider no ownership");
+    }
+    // Independently construct every supported header, then exercise the actual
+    // provider-local scratch and synchronous raw-send boundary. This is a
+    // framing fixture, not evidence of real admission or socket ownership.
+    struct HeaderCase{WebPreviewRequest request;unsigned code;char const* phrase;};
+    using M=WebMethod;using Route=WebRoute;
+    HeaderCase const headers[]={
+        {{yes,M::get,Route::preview,true,"gzip"},200,"OK"},
+        {{yes,M::head,Route::preview,true,"gzip"},200,"OK"},
+        {{yes,M::get,Route::preview,true,"gzip;q=2"},400,"Bad Request"},
+        {{WebAdmission::denied,M::get,Route::preview,true,"gzip"},403,"Forbidden"},
+        {{yes,M::get,Route::missing,true,"gzip"},404,"Not Found"},
+        {{yes,M::unsupported,Route::preview,true,"gzip"},405,"Method Not Allowed"},
+        {{yes,M::get,Route::preview,true,"br"},406,"Not Acceptable"}
+    };
+    for(auto const& c:headers){
+        auto const plan=plan_web_preview(c.request);
+        check(plan.status()==c.code,"provider status fixture");
+        std::string expected="HTTP/1.1 "+std::to_string(c.code)+" "+c.phrase+
+            "\r\nContent-Length: "+std::to_string(c.code==200?web_asset_representation().body.size():0U)+"\r\n";
+        if(c.code==200)expected+="Content-Type: text/html; charset=utf-8\r\nContent-Encoding: gzip\r\n";
+        expected+="Cache-Control: no-store\r\n";
+        if(c.code==200||c.code==406)expected+="Vary: Accept-Encoding\r\n";
+        if(c.code==405)expected+="Allow: GET, HEAD\r\n";
+        expected+="Connection: close\r\n\r\n";
+        for(bool retry:{false,true}){
+            Fake f;f.expected_header=expected;
+            WebPreviewProvider p(f.raw(),scope);auto port=p.bind();
+            if(retry){
+                f.full=false;f.result={O::no_progress,0};
+                check(port.headers(port.context,scope,plan)==I::blocked&&
+                      f.sends==1&&f.checks==2&&f.header_matches,"exact blocked header");
+                f.full=true;
+            }
+            check(port.headers(port.context,scope,plan)==I::committed,"exact header commit");
+            check(f.header_matches&&f.last_size==expected.size(),"raw header bytes and length");
+            auto const sends=retry?2U:1U;
+            check(f.sends==sends&&f.checks==2*sends&&f.valid,"header guards and send count");
+            check(port.headers(port.context,scope,plan)==I::failed&&
+                  f.sends==sends&&f.checks==2*sends,"no duplicate committed header");
+            check(port.close(port.context,scope,WebClose::aborted),"fixture close");
+            check(p.release_state()==R::confirmed&&f.releases==1&&
+                  !port.close(port.context,scope,WebClose::aborted)&&f.releases==1,"release exactly once");
+        }
     }
     // Signed SDK result boundaries, including zero, timeout and impossible
     // positive over-reporting. No SDK operation is performed by this fixture.
