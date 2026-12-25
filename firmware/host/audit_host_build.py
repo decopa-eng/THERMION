@@ -66,7 +66,12 @@ def audit(entries):
         else:
             require(path.parts[0] == "tests", "unknown compilation source")
     require(seen == {p.relative_to(ROOT) for p in ROOT.rglob("*.cpp")}, "translation unit inventory mismatch")
+    header_only = {"thm_contracts", "thm_platform"}
+    require(built | header_only == ENABLED and not built & header_only, "incomplete host component inventory")
+    for mod in header_only:
+        require(any((ROOT / "components" / mod / "include").rglob("*.hpp")), "missing header-only module")
     return {"translation_units": len(seen), "compiled_component_modules": sorted(built),
+            "header_only_modules": sorted(header_only), "complete_host_source_inventory": True,
             "physical_backend_selected": False, "host_profile_modules": len(ENABLED)}
 
 

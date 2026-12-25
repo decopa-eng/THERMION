@@ -1,0 +1,114 @@
+{
+  "status": "VERIFIED_LOCAL_UI_REV01_HOST_ONLY",
+  "tested_commit": "fde31a719b5e8e770cc3aa2da92ea22bd1a1f4eb",
+  "run_id": 51750547927,
+  "host_jobs": [
+    {
+      "job_id": 159982213041,
+      "checkout_verified": true,
+      "checks": {
+        "HOST": 127,
+        "SENSOR": 176,
+        "SAFETY": 239,
+        "GATE": 123,
+        "CHAIN": 85,
+        "MODE": 73,
+        "MODE_CHAIN": 108,
+        "REGULATION": 122,
+        "THERMAL_INTENT": 85,
+        "CONFIG": 73,
+        "FAULT_JOURNAL": 104,
+        "DIAGNOSTIC": 131,
+        "LOCAL_UI": 58
+      },
+      "ctest_cases": 14,
+      "translation_units": 27,
+      "sanitized": false,
+      "warning_markers": 0,
+      "audit": {
+        "compiled_component_modules": [
+          "thm_app",
+          "thm_config",
+          "thm_diagnostics",
+          "thm_fan",
+          "thm_heater",
+          "thm_local_ui",
+          "thm_modes",
+          "thm_output_gate",
+          "thm_regulation",
+          "thm_runtime",
+          "thm_safety",
+          "thm_sensor"
+        ],
+        "host_profile_modules": 14,
+        "negative_cases": 8,
+        "physical_backend_selected": false,
+        "translation_units": 27
+      }
+    },
+    {
+      "job_id": 159982213353,
+      "checkout_verified": true,
+      "checks": {
+        "HOST": 127,
+        "SENSOR": 176,
+        "SAFETY": 239,
+        "GATE": 123,
+        "CHAIN": 85,
+        "MODE": 73,
+        "MODE_CHAIN": 108,
+        "REGULATION": 122,
+        "THERMAL_INTENT": 85,
+        "CONFIG": 73,
+        "FAULT_JOURNAL": 104,
+        "DIAGNOSTIC": 131,
+        "LOCAL_UI": 58
+      },
+      "ctest_cases": 14,
+      "translation_units": 27,
+      "sanitized": true,
+      "warning_markers": 0,
+      "audit": {
+        "compiled_component_modules": [
+          "thm_app",
+          "thm_config",
+          "thm_diagnostics",
+          "thm_fan",
+          "thm_heater",
+          "thm_local_ui",
+          "thm_modes",
+          "thm_output_gate",
+          "thm_regulation",
+          "thm_runtime",
+          "thm_safety",
+          "thm_sensor"
+        ],
+        "host_profile_modules": 14,
+        "negative_cases": 8,
+        "physical_backend_selected": false,
+        "translation_units": 27
+      }
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51750547916,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51750547854,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51750547931,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Separate STOP and synthetic ordered local intent, passive bounded diagnostic projection. All 14 host module directories started, not full integrated product.",
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0
+}

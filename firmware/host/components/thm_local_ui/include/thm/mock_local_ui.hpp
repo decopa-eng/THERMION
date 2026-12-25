@@ -13,6 +13,8 @@ public:
     MockLocalUi(MockLocalUi const&)=delete;
     MockLocalUi& operator=(MockLocalUi const&)=delete;
     [[nodiscard]] LocalStopStatus stop() noexcept;
+    // Trusted fixture loss notification independent of event metadata.
+    [[nodiscard]] LocalInputResult notify_loss() noexcept;
     [[nodiscard]] LocalInputResult input(LocalInputEvent const& event) noexcept;
     [[nodiscard]] static LocalDisplay project(DiagnosticSnapshot const& snapshot) noexcept;
 };

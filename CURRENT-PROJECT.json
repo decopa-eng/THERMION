@@ -583,7 +583,7 @@
       "firmware/host/components/thm_modes/mock_modes.cpp",
       "firmware/host/tests/mode_tests.cpp"
     ],
-    "next": "Verify local UI separate STOP and local input stream loss with bounded diagnostic projection.",
+    "next": "Verify explicit loss STOP disposition, historical display validity and complete host source inventory.",
     "receipt": "WF08-MODES-REV01-RECEIPT.json",
     "tested_commit": "bab4a2bcfd9185497e45dc813e9d1b0a7c676f08",
     "run_id": 51742670284,
@@ -655,12 +655,14 @@
       "receipt": "WF08-THERMAL-INTENT-REV02-RECEIPT.json"
     },
     "local_ui": {
-      "status": "LOCAL_UI_REV01_CI_PENDING",
+      "status": "LOCAL_UI_REV02_CI_PENDING",
       "module": "thm_local_ui",
-      "contract_revision": 1,
+      "contract_revision": 2,
       "scope": "HOST_ONLY_SYNTHETIC_LOCAL_INPUT_AND_PASSIVE_PROJECTION",
       "physical_operation_authorized": false,
-      "product_tasks_closed": 0
+      "product_tasks_closed": 0,
+      "rev01_receipt": "WF08-LOCAL-UI-REV01-RECEIPT.json",
+      "checks_per_profile": 58
     }
   },
   "wf09": {

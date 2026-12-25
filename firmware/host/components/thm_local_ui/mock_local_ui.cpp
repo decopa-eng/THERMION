@@ -6,16 +6,18 @@ LocalStopStatus MockLocalUi::stop() noexcept {
     stop_.stop(stop_.context);
     return LocalStopStatus::delivered_mock;
 }
+LocalInputResult MockLocalUi::notify_loss() noexcept {
+    lost_=true;
+    return {LocalInputStatus::stream_lost,{},stop()};
+}
 LocalInputResult MockLocalUi::input(LocalInputEvent const& e) noexcept {
     using S=LocalInputStatus;
+    // Explicit loss from the local fixture must not be masked by bad metadata.
+    if(e.loss) return notify_loss();
     if(lost_) return {S::stream_lost,{}};
     if(e.session!=session_ || e.sequence==0) return {S::invalid,{}};
-    // Explicit loss takes precedence over duplicate/order rejection.
-    if(e.loss || (e.sequence>last_sequence_ && e.sequence-last_sequence_!=1)) {
-        lost_=true;
-        (void)stop();
-        return {S::stream_lost,{}};
-    }
+    if(e.sequence>last_sequence_ && e.sequence-last_sequence_!=1)
+        return notify_loss();
     if(e.sequence<=last_sequence_) return {S::replay,{}};
     last_sequence_=e.sequence;
     if(e.authority==0) return {S::invalid,{}};
@@ -37,7 +39,9 @@ LocalDisplay MockLocalUi::project(DiagnosticSnapshot const& s) noexcept {
        s.latest_sequence<s.count || (s.count==0 && s.latest_sequence!=0) ||
        s.missing_after_cursor!=0 ||
        (s.terminal&&s.evaluated_at)) return out;
-    if(!s.counters_saturated && s.evicted!=s.latest_sequence-s.count) return out;
+    // A saturated rejected counter does not excuse impossible ring inventory.
+    auto const expected=s.latest_sequence<diagnostic_capacity?s.latest_sequence:diagnostic_capacity;
+    if(s.count!=expected || s.evicted!=s.latest_sequence-s.count) return out;
     for(std::size_t i=0;i<s.count;++i) {
         auto const& entry=s.entries[i];
         auto const& e=entry.event;
@@ -57,9 +61,10 @@ LocalDisplay MockLocalUi::project(DiagnosticSnapshot const& s) noexcept {
         default:return {};
         }
     }
-    out.status=s.evaluated_at?LocalDisplayStatus::current_capture:LocalDisplayStatus::historical;
+    out.status=s.evaluated_at?LocalDisplayStatus::timed_history:LocalDisplayStatus::historical;
     out.session=s.session;out.retained=s.count;out.evicted=s.evicted;out.rejected=s.rejected;
     out.loss_known=true;out.counters_saturated=s.counters_saturated;
+    out.snapshot_evaluated_at=s.evaluated_at;
     if(s.count!=0) {
         out.latest=s.entries[s.count-1].event;
         out.capture_age=s.entries[s.count-1].age;

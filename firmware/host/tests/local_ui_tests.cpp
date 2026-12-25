@@ -79,7 +79,7 @@ int main() {
     check(bad_session.stop()==S::delivered_mock,"STOP independent of input session");
 
     auto display=MockLocalUi::project(r.diagnostics.snapshot());
-    check(display.status==D::current_capture&&display.retained==0&&!display.latest&&display.loss_known,"known empty capture");
+    check(display.status==D::timed_history&&display.retained==0&&!display.latest&&display.loss_known,"known empty capture");
     constexpr auto open=fault_bit(MockFault::sensor_open);
     check(r.diagnostics.record(E::fault_observed,open)==DiagnosticStatus::recorded,"actual diagnostic record");
     check(r.clock.advance(1),"capture tick");
@@ -115,6 +115,29 @@ int main() {
     display=MockLocalUi::project(missing.snapshot());
     check(display.status==D::historical&&!display.capture_age&&!display.latest,"unknown time not fresh");
     check(ui.stop()==S::delivered_mock,"STOP independent of display failure");
+    Root loss;MockLocalUi loss_ui(12,{&loss,Root::submit},{&loss,Root::stop});
+    check(loss_ui.input(loss.event(1)).mode_result==M::admitted_mock,"loss setup");
+    auto corrupt=loss.event(0);corrupt.session=99;corrupt.loss=true;
+    auto lost=loss_ui.input(corrupt);
+    check(lost.status==I::stream_lost&&lost.loss_stop==S::delivered_mock&&
+        loss.modes.view().stop_asserted(),"explicit fixture loss despite malformed metadata");
+    check(loss_ui.input(loss.event(2)).status==I::stream_lost,"loss remains terminal");
+    auto lost_again=loss_ui.notify_loss();
+    check(lost_again.loss_stop==S::delivered_mock&&loss.stopped==2,"explicit repeated loss STOP");
+    Root unavailable;MockLocalUi missing_stop(12,{&unavailable,Root::submit},{});
+    lost=missing_stop.input(unavailable.event(2));
+    check(lost.status==I::stream_lost&&lost.loss_stop==S::unavailable,"gap reports failed STOP route");
+    check(missing_stop.input(unavailable.event(3)).status==I::stream_lost&&unavailable.submitted==0,"no forwarding after failed STOP route");
+    auto impossible=snapshot;impossible.counters_saturated=true;impossible.evicted=0;
+    check(MockLocalUi::project(impossible).status==D::unavailable,"saturated counters cannot hide invalid evictions");
+    impossible=snapshot;impossible.count=7;impossible.retained_count=7;impossible.evicted=4;
+    for(std::size_t i=0;i<7;++i)impossible.entries[i]=snapshot.entries[i+1];
+    check(MockLocalUi::project(impossible).status==D::unavailable,"full history cannot silently omit retained event");
+    auto saved=r.diagnostics.snapshot();
+    check(r.clock.advance(5),"consumer advances");
+    display=MockLocalUi::project(saved);
+    check(display.status==D::timed_history&&display.snapshot_evaluated_at==saved.evaluated_at&&
+        display.capture_age==saved.entries[saved.count-1].age,"cached history never claims current consumer time");
     std::printf("THERMION_LOCAL_UI_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
