@@ -30,7 +30,9 @@ public:
     [[nodiscard]] WifiNetifMembership observe_netif(std::uint64_t now) noexcept;
     // Stable owner checkpoint only; no start/poll/netif query. Unexpected
     // local pending notices invalidate the start candidate, as in take().
-    [[nodiscard]] WifiDiagnosticCheckpoint diagnostic_checkpoint() noexcept;
+    // Reject diagnostic timestamps earlier than the owner's last start poll.
+    // This clock mismatch alone does not mutate the start owner.
+    [[nodiscard]] WifiDiagnosticCheckpoint diagnostic_checkpoint(std::uint64_t now) noexcept;
     [[nodiscard]] RawWifiSample take() noexcept;
     [[nodiscard]] WifiTeardownPhase begin(std::uint64_t attempt,std::uint64_t now,std::uint64_t deadline,
         bool exclusive_sta,bool publication_revoked) noexcept;

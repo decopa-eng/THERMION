@@ -75,6 +75,6 @@ add_executable(thm_sdk_wifi_diagnostic_tests wifi_diagnostic_tests.cpp fake_sdk.
   ../sdk_wifi_health.cpp ../sdk_wifi_stop_probe.cpp ../sdk_wifi_teardown.cpp)
 target_include_directories(thm_sdk_wifi_diagnostic_tests PRIVATE fake .. ../../network_mock/components/thm_wifi/include)
 target_compile_definitions(thm_sdk_wifi_diagnostic_tests PRIVATE THM_TEST_TASK_STATS=1)
-foreach(scenario RANGE 0 14)
+foreach(scenario RANGE 0 19)
   add_test(NAME sdk_wifi_diagnostic_${scenario} COMMAND thm_sdk_wifi_diagnostic_tests ${scenario})
 endforeach()

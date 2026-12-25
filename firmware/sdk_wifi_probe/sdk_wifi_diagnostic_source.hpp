@@ -19,7 +19,7 @@ class SdkWifiDiagnosticSource final {
     ResourcePhaseTracker* consumer_{};
     std::uint8_t recorded_{},published_{};
     bool lost_{};
-    [[nodiscard]] WifiDiagnosticCheckpoint current() noexcept;
+    [[nodiscard]] WifiDiagnosticCheckpoint current(std::uint64_t now) noexcept;
     static bool reconcile(void*,ResourcePhaseTracker&) noexcept;
     [[nodiscard]] bool reject() noexcept {lost_=true;return false;}
 public:

@@ -22,7 +22,7 @@ SESSION_IMPORTS = frozenset((
 ))
 HEAP_IMPORTS = frozenset(("heap_caps_get_info","esp_timer_get_time"))
 WIFI_DIAGNOSTIC_IMPORTS = frozenset((
-    "thm::SdkWifiPreparedSession::diagnostic_checkpoint()",
+    "thm::SdkWifiPreparedSession::diagnostic_checkpoint(unsigned long long)",
     "thm::ResourcePhaseTracker::observe(thm::ResourcePhase, unsigned long long, unsigned long long)",
     "esp_timer_get_time",
 ))
