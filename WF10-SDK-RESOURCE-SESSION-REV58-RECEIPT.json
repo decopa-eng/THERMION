@@ -1,0 +1,46 @@
+{
+  "status": "VERIFIED_HOST_RESOURCE_SESSION_REV58_TARGET_UNVERIFIED",
+  "tested_commit": "0bea01b4157a30733b84adea02b537abded5f1f2",
+  "host_run_id": 51800511863,
+  "host_jobs": {
+    "normal": 160142391207,
+    "sanitizer": 160142391682
+  },
+  "host_checks_per_profile": 24307,
+  "added_checks_per_profile": 83,
+  "session_checks_per_profile": {
+    "disabled": 1,
+    "enabled": 82
+  },
+  "ctest_per_profile": 84,
+  "warning_markers_per_profile": 0,
+  "matched_optimized_neutral_experiment": "passed_normal_job",
+  "comparator_negatives_per_profile": 28,
+  "other_successful_runs": [
+    51800511926,
+    51800511937,
+    51800511909,
+    51800511953
+  ],
+  "previous_receipt": "WF10-SDK-RESOURCE-CAPTURE-REV57-RECEIPT.json",
+  "target_experiment": {
+    "run_id": 51800511943,
+    "job_id": 160142391510,
+    "status": "completed",
+    "conclusion": "failure",
+    "receipt_verified": false,
+    "diagnostics": [
+      "2026-12-25T14:36:15.8998070Z Traceback (most recent call last):",
+      "2026-12-25T14:36:15.9003447Z ValueError: unexpected imports: ['         U thm::SdkTaskSampler::sample_since(thm::TaskSnapshot&, unsigned long long, unsigned long long, unsigned long long)', '         U thm::ResourcePhaseTracker::fail()', '         U thm::ResourcePhaseTracker::stamp(unsigned long long)', '         U thm::ResourceCaptureCoordinator::capture(thm::ResourceCapture&, thm::ResourceCapturePolicy, thm::ResourceCapturePort)', '         U thm::sample_internal_heap_pair_since(thm::HeapPairSample&, unsigned long long, unsigned long long)', '         U esp_timer_get_time', '         U memcpy']"
+    ]
+  },
+  "scope": "DEBUG_ONLY_CONCRETE_SDK_ADAPTER_BINDING_WITH_ANCHORED_STAGE_BUDGETS",
+  "limits": [
+    "The source is fixed for each diagnostic owner; actual Wi-Fi event producer, authentic boot identity, loss reconciliation and serialized nonreentrant access are caller prerequisites, not established by host fixtures.",
+    "The phase source reconciles before each fresh stamp. Initial reconciliation before the first stamp is outside the measurement bracket. Anchored budget checks charge delays before the first heap/task query and inter-query gaps, but cannot prevent preemption after a check or bound SDK traversal duration.",
+    "Disabled host variant links without heap or timer SDK definitions; this is not a full product linked-image audit. The SDK diagnostic owner contains the workspace and must be placed outside the measured stack.",
+    "No actual SDK execution, physical measurement, linked product image, radio operation or product acceptance."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
