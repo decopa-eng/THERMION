@@ -83,7 +83,8 @@ WsResult MockWebSocket::frame(WsSessionId id,std::uint64_t sequence,WsKind kind,
     if(body_.size>body_.bytes.size()||bytes.size()>body_.bytes.size()-body_.size){
         retire();return WsResult::retired;
     }
-    std::copy(bytes.begin(),bytes.end(),body_.bytes.data()+body_.size);
+    // Empty decoded fragments carry framing semantics only.
+    if(!bytes.empty())std::copy(bytes.begin(),bytes.end(),body_.bytes.data()+body_.size);
     body_.size+=bytes.size();
     if(final){partial_=false;complete_=true;}
     return WsResult::accepted;

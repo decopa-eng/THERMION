@@ -1,0 +1,34 @@
+{
+  "status": "VERIFIED_SYNTHETIC_WEBSOCKET_REV07",
+  "tested_commit": "1e3637e669f6b6da97af77916844c13523ca1896",
+  "run_id": 51765395554,
+  "job_ids": [
+    160030016750,
+    160030017021
+  ],
+  "profiles": [
+    "normal",
+    "ASan/UBSan"
+  ],
+  "existing_host_checks_per_profile": 1667,
+  "wifi_checks_per_profile": 83,
+  "http_session_checks_per_profile": 93,
+  "http_request_checks_per_profile": 12951,
+  "mqtt_checks_per_profile": 2900,
+  "websocket_checks_per_profile": 2933,
+  "total_checks_per_profile": 20627,
+  "ctest_per_profile": 20,
+  "warning_markers": 0,
+  "other_successful_runs": [
+    51765395597,
+    51765395589,
+    51765395590
+  ],
+  "partition_cases": 561,
+  "scope": "SERIALIZED_DECODED_BINARY_FRAME_SYNTHETIC_ONLY",
+  "limits": [
+    "No actual RFC wire parser, TLS, HTTP upgrade, UTF-8, real outgoing control, physical radio or target measurements."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
