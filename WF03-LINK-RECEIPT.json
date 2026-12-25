@@ -1,5 +1,5 @@
 {
-  "status": "HOSTED_LINK_IN_PROGRESS",
+  "status": "SDK_ONLY_LINK_VERIFIED",
   "input_commit": "adb24009cb96cdd8d441cb56f9798ad4c943071f",
   "scope": "SDK-only paired ELF link, not product firmware or target execution",
   "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
@@ -12,9 +12,104 @@
   "tested_commit": "0d060068d70c19f92bbb6fdbca85f1c47b47bc68",
   "run_id": 51709716298,
   "job_id": 159850739374,
-  "observed_status": "in_progress",
-  "observed_conclusion": null,
-  "evidence": null,
+  "observed_status": "completed",
+  "observed_conclusion": "success",
+  "evidence": {
+    "checkout_verified": true,
+    "pair": {
+      "newlib": {
+        "effective_cpp_standard": "gnu++23",
+        "elf_class": "ELF32",
+        "elf_file_bytes": 3339548,
+        "elf_sha256": "cd8e97718230e19f0d8d955174b14e5bee9b33e54ce26e26148c7cc621db21bf",
+        "elf_size_categories": {
+          "bss": 103504,
+          "data": 6192,
+          "text": 122088
+        },
+        "elf_type": "EXEC",
+        "machine": "RISC-V",
+        "map_provider_examples": [
+          "esp-idf/esp_libc/libesp_libc.a(init.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(abort.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(assert.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(heap.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(locks.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(pthread.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(getentropy.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(stdatomic.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(time.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(init.c.obj) (esp_libc_time_init)",
+          "esp-idf/esp_libc/libesp_libc.a(timekeeping.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(time.c.obj) (esp_libc_timekeeping_get_realtime_us)",
+          "esp-idf/esp_libc/libesp_libc.a(syscalls.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(reent_syscalls.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(syscalls.c.obj) (_system_r)",
+          "esp-idf/esp_libc/libesp_libc.a(esp_time_impl.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(timekeeping.c.obj) (esp_time_impl_get_time_since_boot)",
+          "esp-idf/esp_libc/libesp_libc.a(memcpy.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(memmove.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(memcmp.c.obj)"
+        ],
+        "map_provider_match_count": 2503,
+        "map_sha256": "f8eb0a2028007b7ca94e47a876c1a6d7daf5677c04f55c978d01bc682e7044bc",
+        "probe_sha256": "26e97a37541bdc08c2e4c221cd96e48a7efadbe11b5d2ce6cc320727838902c1",
+        "product_image": false,
+        "profile": "NEWLIB",
+        "sdkconfig_sha256": "77270e21fcffb104cdf6f5dbb3247528d3d97ba68c7adb320e75dcd2847dd0b8",
+        "target_executed": false
+      },
+      "picolibc": {
+        "effective_cpp_standard": "gnu++23",
+        "elf_class": "ELF32",
+        "elf_file_bytes": 3114976,
+        "elf_sha256": "2d888c2319b72e2bced2263efac35f96204bba959efebb6b18d5a25760db8e2b",
+        "elf_size_categories": {
+          "bss": 101732,
+          "data": 6184,
+          "text": 105788
+        },
+        "elf_type": "EXEC",
+        "machine": "RISC-V",
+        "map_provider_examples": [
+          "esp-idf/esp_libc/libesp_libc.a(init.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(abort.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(assert.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(heap.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(locks.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(pthread.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(getentropy.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(stdatomic.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(time.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(init.c.obj) (esp_libc_time_init)",
+          "esp-idf/esp_libc/libesp_libc.a(timekeeping.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(time.c.obj) (esp_libc_timekeeping_get_realtime_us)",
+          "esp-idf/esp_libc/libesp_libc.a(syscalls.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(reent_syscalls.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(syscalls.c.obj) (_getpid_r)",
+          "esp-idf/esp_libc/libesp_libc.a(esp_time_impl.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(timekeeping.c.obj) (esp_time_impl_get_time_since_boot)",
+          "esp-idf/esp_libc/libesp_libc.a(memcpy.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(memmove.c.obj)",
+          "esp-idf/esp_libc/libesp_libc.a(memcmp.c.obj)"
+        ],
+        "map_provider_match_count": 1899,
+        "map_sha256": "04d6f0b28ed8ba27246b6f51d357c7445baebb41789826b1d18017fd7ecf8cb8",
+        "probe_sha256": "26e97a37541bdc08c2e4c221cd96e48a7efadbe11b5d2ce6cc320727838902c1",
+        "product_image": false,
+        "profile": "PICOLIBC",
+        "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+        "target_executed": false
+      },
+      "scope": "SDK-only ELF link; no application behavior, product resource claim or target execution"
+    },
+    "identity_log_excerpt": [
+      "2026-12-25T02:31:19.7968218Z IDF_COMMIT=051e4c4eb20346e043cdd47bc388fde75ff8af63",
+      "2026-12-25T02:31:22.9010514Z ESP-IDF v6.1.1",
+      "2026-12-25T02:31:22.9751005Z riscv32-esp-elf-g++ (crosstool-NG esp-15.2.0_20251204) 15.2.0"
+    ],
+    "warning_markers": 0
+  },
   "regressions": [
     {
       "run_id": 51709716241,
@@ -31,5 +126,19 @@
       "conclusion": "success",
       "scope": "neutral specification"
     }
-  ]
+  ],
+  "comparison": {
+    "picolibc_minus_newlib_bytes": {
+      "text": -16300,
+      "data": -8,
+      "bss": -1772
+    },
+    "relative_to_newlib_percent": {
+      "text": -13.351025489810628,
+      "data": -0.12919896640826872,
+      "bss": -1.7120111300046374
+    },
+    "elf_file_byte_delta": -224572,
+    "limits": "GNU size categories include SDK/startup and may include non-resident placement; not actual Flash image size, static RAM placement, peak heap/stack or runtime. Same source and explicit flags, separate generated configurations; no exhaustive normalized configuration comparison, exact final provider attribution or semantic/runtime validation. Map snippets include broad SDK libc-wrapper matches, not exclusive symbol provenance. No product optimization receipt closed."
+  }
 }

@@ -1,0 +1,196 @@
+{
+  "status": "DESK_PREPARATION_ONLY",
+  "baseline": "4727ac7afef88f5898bfab3758ed86ece416f2e1",
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0,
+  "source_records": [
+    {
+      "path": "research/hardware-protection-partition-boundary.md",
+      "git_blob": "bb60acdf16037c19320d1a74281d0be5d0c2336e",
+      "classification": "ANALYST_REFERENCE_NOT_ACTUAL_UNIT_EVIDENCE"
+    },
+    {
+      "path": "research/agent02/pin-audit-02.md",
+      "git_blob": "11fc992bf0798b65445a789324f2aee06cbabc7d",
+      "classification": "ANALYST_REFERENCE_NOT_ACTUAL_UNIT_EVIDENCE"
+    },
+    {
+      "path": "research/agent02/dragon-structure-r027.md",
+      "git_blob": "b85ac4ba5774812dc46cf675da8fb60286b9b7b3",
+      "classification": "ANALYST_REFERENCE_NOT_ACTUAL_UNIT_EVIDENCE"
+    },
+    {
+      "path": "research/open-issues.md",
+      "git_blob": "930b8a34398fa278dad442b1351d976de7852d0a",
+      "classification": "ANALYST_REFERENCE_NOT_ACTUAL_UNIT_EVIDENCE"
+    }
+  ],
+  "tasks": [
+    {
+      "task": "THM-WP-HAL-01",
+      "title": "Actual unit identity",
+      "required_evidence": "Actual model, hardware revision and module marking, authenticated record tied to the specific unit; manufacturer revision history is background only.",
+      "decisions": [
+        "D01"
+      ],
+      "domains": [
+        "AC01"
+      ],
+      "status": "AWAITING_QUALIFIED_EVIDENCE",
+      "actual_evidence": null
+    },
+    {
+      "task": "THM-WP-HAL-02",
+      "title": "Electrical role map",
+      "required_evidence": "Qualified revision-specific net and signal identity, namespace, direction, polarity and provenance for each applicable role; candidate pin lists cannot establish the map.",
+      "decisions": [
+        "D01"
+      ],
+      "domains": [
+        "AC01"
+      ],
+      "status": "AWAITING_QUALIFIED_EVIDENCE",
+      "actual_evidence": null
+    },
+    {
+      "task": "THM-WP-HAL-03",
+      "title": "Resource conflicts",
+      "required_evidence": "Qualified actual ownership record for debug, boot, console, reserved and application resources, with mutually exclusive capability disposition.",
+      "decisions": [
+        "D01"
+      ],
+      "domains": [
+        "AC01"
+      ],
+      "status": "AWAITING_QUALIFIED_EVIDENCE",
+      "actual_evidence": null
+    },
+    {
+      "task": "THM-WP-HAL-04",
+      "title": "Lifecycle safe state",
+      "required_evidence": "Independent qualified evidence for startup, reset, partial power and shutdown with isolation verified; no inference from software output state.",
+      "decisions": [
+        "D01",
+        "D02"
+      ],
+      "domains": [
+        "AC02"
+      ],
+      "status": "AWAITING_QUALIFIED_EVIDENCE",
+      "actual_evidence": null
+    },
+    {
+      "task": "THM-WP-HAL-14",
+      "title": "Variant applicability",
+      "required_evidence": "Actual revision and variant compatibility matrix; unsupported or unknown combinations unavailable by default.",
+      "decisions": [
+        "D01"
+      ],
+      "domains": [
+        "AC01"
+      ],
+      "status": "AWAITING_QUALIFIED_EVIDENCE",
+      "actual_evidence": null
+    },
+    {
+      "task": "THM-WP-SNS-01",
+      "title": "Sensor identity",
+      "required_evidence": "Qualified channel, physical role and reference-chain identity; distinguish swapped or duplicated sensors and common errors.",
+      "decisions": [
+        "D04"
+      ],
+      "domains": [
+        "AC04"
+      ],
+      "status": "AWAITING_QUALIFIED_EVIDENCE",
+      "actual_evidence": null
+    },
+    {
+      "task": "THM-WP-SNS-02",
+      "title": "Acquisition accuracy",
+      "required_evidence": "Traceable calibrated reference and uncertainty evidence for the actual acquisition chain, separately from conversion accuracy.",
+      "decisions": [
+        "D04"
+      ],
+      "domains": [
+        "AC04",
+        "AC05"
+      ],
+      "status": "AWAITING_QUALIFIED_EVIDENCE",
+      "actual_evidence": null
+    },
+    {
+      "task": "THM-WP-SNS-04",
+      "title": "Calibration",
+      "required_evidence": "Independent conversion/metrology record tied to actual sensor and board, with range, units, generation and traceable reference.",
+      "decisions": [
+        "D04"
+      ],
+      "domains": [
+        "AC05"
+      ],
+      "status": "AWAITING_QUALIFIED_EVIDENCE",
+      "actual_evidence": null
+    },
+    {
+      "task": "THM-WP-SNS-05",
+      "title": "Measurement uncertainty",
+      "required_evidence": "Qualified error/uncertainty envelope and applicability, including shared errors, range and approved protection margin.",
+      "decisions": [
+        "D02",
+        "D04"
+      ],
+      "domains": [
+        "AC05"
+      ],
+      "status": "AWAITING_QUALIFIED_EVIDENCE",
+      "actual_evidence": null
+    }
+  ],
+  "identity_fields": [
+    {
+      "field": "unit_reference",
+      "value": null
+    },
+    {
+      "field": "hardware_revision",
+      "value": null
+    },
+    {
+      "field": "module_marking",
+      "value": null
+    },
+    {
+      "field": "evidence_hash",
+      "value": null
+    },
+    {
+      "field": "evidence_date",
+      "value": null
+    },
+    {
+      "field": "qualified_reviewer",
+      "value": null
+    },
+    {
+      "field": "applicability",
+      "value": null
+    },
+    {
+      "field": "uncertainty",
+      "value": null
+    },
+    {
+      "field": "disposition",
+      "value": null
+    }
+  ],
+  "gates": [
+    "THM-OPEN-001",
+    "THM-OPEN-002",
+    "THM-OPEN-003",
+    "THM-OPEN-004",
+    "THM-OPEN-005"
+  ],
+  "limitations": "Desk-only intake; not a bench procedure, board configuration or qualified safety case. No live probing, energizing, flashing or bypass. Qualified isolated assessment under separately authorized professional procedure required. Owner recovery report does not prove actual installed revision or physical protection."
+}
