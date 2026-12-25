@@ -5,7 +5,7 @@ namespace {
 constexpr bool known(Job j) noexcept {
     switch(j){
         case Job::off:case Job::idle:case Job::printing:case Job::paused:
-        case Job::complete:case Job::fault:case Job::cancelled:return true;
+        case Job::complete:case Job::fault:case Job::cancelled:case Job::stopped:return true;
         default:return false;
     }
 }

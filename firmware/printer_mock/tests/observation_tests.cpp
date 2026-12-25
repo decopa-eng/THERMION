@@ -75,8 +75,8 @@ int main(){
         Observer x;check(x.begin(context,0),"enum start");
         auto p=both(1,0);p.job->value=static_cast<Job>(raw);
         auto r=x.apply(session,p,0);auto w=x.observe(0);
-        check((r.job==FieldResult::accepted)==(raw<=6),"closed job enum");
-        check((w.job.state==value)==(raw<=6),"closed job view");
+        check((r.job==FieldResult::accepted)==(raw<=7),"closed job enum");
+        check((w.job.state==value)==(raw<=7),"closed job view");
         Observer y;check(y.begin(context,0),"kind start");
         p=both(1,0);p.job->kind=static_cast<InputKind>(raw);
         r=y.apply(session,p,0);w=y.observe(0);

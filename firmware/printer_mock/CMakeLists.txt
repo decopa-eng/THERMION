@@ -30,3 +30,9 @@ add_test(NAME offline_moonraker_mapping COMMAND thm_moonraker_tests)
 # Test-only cross-language probe; no product or transport interface.
 add_executable(thm_printer_chain_probe tests/chain_probe.cpp)
 target_link_libraries(thm_printer_chain_probe PRIVATE thm_printer_klipper_mock)
+# PrusaLink public current-job mapping; predecoded host fixtures only.
+add_library(thm_printer_prusa_mock STATIC prusalink_mapping.cpp)
+target_link_libraries(thm_printer_prusa_mock PUBLIC thm_printer_common_mock)
+add_executable(thm_prusalink_tests tests/prusalink_tests.cpp)
+target_link_libraries(thm_prusalink_tests PRIVATE thm_printer_prusa_mock)
+add_test(NAME offline_prusalink_mapping COMMAND thm_prusalink_tests)

@@ -1,0 +1,24 @@
+{
+  "status": "VERIFIED_OFFLINE_CROSS_LANGUAGE_MOONRAKER_FIXTURE_ONLY",
+  "tested_commit": "953be4a51c58970935ea21603f708dce277946b2",
+  "run_id": 51850226807,
+  "jobs": {
+    "normal": 160301054457,
+    "sanitizer": 160301054968
+  },
+  "cpp_checks_per_profile": 2655,
+  "ctest_per_profile": 2,
+  "python_tests": 35,
+  "cross_language_tests": 8,
+  "python_skipped": 0,
+  "warning_markers_per_profile": 0,
+  "other_workflows": [
+    51850226890,
+    51850226814,
+    51850226856,
+    51850226864
+  ],
+  "physical_operation_authorized": false,
+  "provider_compatibility_verified": false,
+  "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE"
+}

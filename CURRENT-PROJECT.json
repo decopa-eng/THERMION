@@ -75854,9 +75854,9 @@
     "python_tests_verified": 59
   },
   "wf11": {
-    "status": "REV05_REQUEST_VERIFIED_REV06_CROSS_LANGUAGE_CI_PENDING",
+    "status": "REV06_MOONRAKER_CHAIN_VERIFIED_REV07_PRUSALINK_MAPPING_CI_PENDING",
     "scope": "SEPARATE_HOST_ONLY_NO_PROVIDER_OR_AUTHORITY",
-    "contract_revision": 2,
+    "contract_revision": 3,
     "paths": [
       "firmware/printer_mock/include/printer_observation.hpp",
       "firmware/printer_mock/printer_observation.cpp",
@@ -75873,7 +75873,10 @@
       "firmware/printer_mock/tests/test_moonraker_requests.py",
       "firmware/printer_mock/tests/chain_probe.cpp",
       "firmware/printer_mock/tests/chain_bridge.py",
-      "firmware/printer_mock/tests/test_cross_language.py"
+      "firmware/printer_mock/tests/test_cross_language.py",
+      "firmware/printer_mock/include/prusalink_mapping.hpp",
+      "firmware/printer_mock/prusalink_mapping.cpp",
+      "firmware/printer_mock/tests/prusalink_tests.cpp"
     ],
     "task_ids": [
       "THM-WP-INT-01",
@@ -75885,10 +75888,10 @@
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify offline cross-language integration; no actual acquisition clock or provider trust.",
-    "receipt": "WF11-REQUEST-OWNER-REV05-RECEIPT.json",
-    "tested_commit": "3af52285592fcfee1b510afacbd5a116e2d7147a",
-    "run_id": 51849656849,
+    "next": "Verify PrusaLink predecoded current-job mapping; no live compatibility or authority.",
+    "receipt": "WF11-MOONRAKER-CHAIN-REV06-RECEIPT.json",
+    "tested_commit": "953be4a51c58970935ea21603f708dce277946b2",
+    "run_id": 51850226807,
     "verified_checks_per_profile": 2655,
     "moonraker_mapping_revision": 1,
     "moonraker_mapping_checks_verified": 553,
@@ -75898,8 +75901,10 @@
     "rejection_receipt": "WF11-JSON-ENVELOPE-REV03-REJECTION-RECEIPT.json",
     "rejected_run_id": 51848527740,
     "json_max_depth": 32,
-    "python_tests_verified": 27,
+    "python_tests_verified": 35,
     "request_owner_revision": 2,
-    "cross_language_revision": 1
+    "cross_language_revision": 1,
+    "cross_language_tests_verified": 8,
+    "prusalink_mapping_revision": 1
   }
 }

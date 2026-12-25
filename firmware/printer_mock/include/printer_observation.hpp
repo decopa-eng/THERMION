@@ -3,7 +3,7 @@
 #include <optional>
 
 namespace thm::printer_mock {
-inline constexpr std::uint32_t contract_revision=2;
+inline constexpr std::uint32_t contract_revision=3;
 // Opaque fixture identity, no actual provider dialect or discovery trust.
 struct Session {
     std::uint64_t generation{},provider{},peer{},model{},firmware{};
@@ -17,7 +17,7 @@ struct Context {
     Capabilities supported{};
     std::uint64_t job_max_age{},temperature_max_age{};
 };
-enum class Job : std::uint8_t { off, idle, printing, paused, complete, fault, cancelled };
+enum class Job : std::uint8_t { off, idle, printing, paused, complete, fault, cancelled, stopped };
 enum class InputKind : std::uint8_t { value, null_value, invalid };
 enum class FieldState : std::uint8_t { unavailable, unsupported, missing, null_value, invalid, stale, value };
 template<class T> struct Sample {
