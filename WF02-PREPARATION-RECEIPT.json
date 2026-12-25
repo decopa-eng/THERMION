@@ -1,8 +1,8 @@
 {
   "status": "VERIFIED_REVIEW_PREPARATION_ONLY",
-  "tested_commit": "dcc5edc130e73a56c86eaed28543df9773f57983",
-  "run_id": 51713411965,
-  "job_id": 159862701302,
+  "tested_commit": "e7ae4ecb21bf63bc96a6f4b15d2ae17495d84cac",
+  "run_id": 51713920473,
+  "job_id": 159864313625,
   "checkout_verified": true,
   "result": {
     "passed": true,
@@ -127,11 +127,40 @@
       {
         "name": "false safety execution",
         "rejected": true
+      },
+      {
+        "name": "timing evidence omitted",
+        "rejected": true
+      },
+      {
+        "name": "wrong qualified tier substituted",
+        "rejected": true
+      },
+      {
+        "name": "forged per-tier receipt",
+        "rejected": true
+      },
+      {
+        "name": "row union drift",
+        "rejected": true
+      },
+      {
+        "name": "decision dependency omitted",
+        "rejected": true
+      },
+      {
+        "name": "rearm obligation omitted",
+        "rejected": true
+      },
+      {
+        "name": "contradiction commit omitted",
+        "rejected": true
       }
     ],
     "review_rows": 249,
     "safety_rows": 14,
     "safety_scenario_objectives": 31,
+    "safety_scenario_evidence_requirements": 103,
     "prior_blobs_verified": 6,
     "hash_records": [
       {
@@ -227,30 +256,30 @@
       },
       {
         "path": "spec/review/MANIFEST.json",
-        "git_blob": "c8aadf9c84b06bfca272f4e8615e5896036556c4",
-        "sha256": "687a6dd68471af89409c746597718f0815d224b3203c426ceb5fb31eb0961bdf",
-        "bytes": 3868,
+        "git_blob": "ecb07cb6b4a5cdba2be71a0840428e72956504c2",
+        "sha256": "886b0f0527ba6646f6a88a007c4d75590acefa04862f586e945fcecb098beea7",
+        "bytes": 3933,
         "access": "REVIEW_PREPARATION_ONLY"
       },
       {
         "path": "spec/review/README.md",
-        "git_blob": "f57ecaa994ff8616edf42f0b9c1f6411f1d7c88d",
-        "sha256": "bbf75f3d1d94a0f1c8b556a8c8987fddd6a1e2b73ddb495db455675098ac1800",
-        "bytes": 3910,
+        "git_blob": "76368816fd945815e383f159ab30752d5bdb10b9",
+        "sha256": "9cbc5a5248bb989fbe8f68eef45ffe09f5c05bfdf427dc33b3462b3f6eca963d",
+        "bytes": 4102,
         "access": "REVIEW_PREPARATION_ONLY"
       },
       {
         "path": "spec/review/SAFETY-TRACE.json",
-        "git_blob": "191d94c5a40e07d97b5bb9be03689229ee6d0fa9",
-        "sha256": "3032ddc657ba0e986f8bcdc7332cfdd0d4f48644c4c2907843274c9e9feb7eef",
-        "bytes": 20064,
+        "git_blob": "762f6fee86435da7a28c6a9c78e590e751654f2c",
+        "sha256": "4ef143d049c5fa87eafcc4de8343088ecbea64ff4ff4cabfc57388c7d22883ba",
+        "bytes": 37278,
         "access": "REVIEW_PREPARATION_ONLY"
       },
       {
         "path": "spec/review/SAFETY-TRACE.md",
-        "git_blob": "e061b389bbb4571adcbfd3c5b13ac48b15d0b4a2",
-        "sha256": "7b61dc035cdaf7f9b24db613b1d8ae9d5937fea4de27904906fa3afe243d1bfe",
-        "bytes": 9908,
+        "git_blob": "57a3fe7e4ed6087fb27d274e3ba512e8292ee2db",
+        "sha256": "482e0ade89cdf4303703d710f78f35c3ed09483876a4ff7bcfef0b211759d128",
+        "bytes": 13812,
         "access": "REVIEW_PREPARATION_ONLY"
       }
     ],
@@ -259,14 +288,14 @@
   "warning_markers": 0,
   "regression_runs": [
     {
-      "run_id": 51713412035,
-      "name": "Neutral specification consistency",
+      "run_id": 51713920382,
+      "name": "Documentation consistency",
       "conclusion": "success",
       "status": "completed"
     },
     {
-      "run_id": 51713412038,
-      "name": "Documentation consistency",
+      "run_id": 51713920486,
+      "name": "Neutral specification consistency",
       "conclusion": "success",
       "status": "completed"
     }
@@ -286,12 +315,12 @@
     }
   ],
   "scope": "Preparation and static integrity checks only.",
-  "packet_revision": "03",
+  "packet_revision": "04",
   "previous_revision": {
     "status": "VERIFIED_REVIEW_PREPARATION_ONLY",
-    "tested_commit": "746c734bca5404e16b78ac5a2b63760c56448ee9",
-    "run_id": 51712327519,
-    "job_id": 159859176303,
+    "tested_commit": "dcc5edc130e73a56c86eaed28543df9773f57983",
+    "run_id": 51713411965,
+    "job_id": 159862701302,
     "checkout_verified": true,
     "result": {
       "passed": true,
@@ -384,9 +413,43 @@
         {
           "name": "product link falsely promoted",
           "rejected": true
+        },
+        {
+          "name": "missing safety trace",
+          "rejected": true
+        },
+        {
+          "name": "wrong primary task",
+          "rejected": true
+        },
+        {
+          "name": "missing electrical fault requirement",
+          "rejected": true
+        },
+        {
+          "name": "merged sensor fault objective",
+          "rejected": true
+        },
+        {
+          "name": "watchdog objective omitted",
+          "rejected": true
+        },
+        {
+          "name": "physical evidence replaced with host",
+          "rejected": true
+        },
+        {
+          "name": "fabricated physical evidence",
+          "rejected": true
+        },
+        {
+          "name": "false safety execution",
+          "rejected": true
         }
       ],
       "review_rows": 249,
+      "safety_rows": 14,
+      "safety_scenario_objectives": 31,
       "prior_blobs_verified": 6,
       "hash_records": [
         {
@@ -482,16 +545,30 @@
         },
         {
           "path": "spec/review/MANIFEST.json",
-          "git_blob": "bf5362880a0ca9c0d1e12c792b34ab42ab56389b",
-          "sha256": "8a706a6ef022b0be870e5a1964f3bffbff288f55266f652855c4a6aaf21f9df3",
-          "bytes": 3665,
+          "git_blob": "c8aadf9c84b06bfca272f4e8615e5896036556c4",
+          "sha256": "687a6dd68471af89409c746597718f0815d224b3203c426ceb5fb31eb0961bdf",
+          "bytes": 3868,
           "access": "REVIEW_PREPARATION_ONLY"
         },
         {
           "path": "spec/review/README.md",
-          "git_blob": "d48c2d9038d8a24c730d664818e9ccc587cc20bf",
-          "sha256": "12a3f89fc90a52b87b756ecc864af62bec485138fff424baa379f74d724c7bc3",
-          "bytes": 3366,
+          "git_blob": "f57ecaa994ff8616edf42f0b9c1f6411f1d7c88d",
+          "sha256": "bbf75f3d1d94a0f1c8b556a8c8987fddd6a1e2b73ddb495db455675098ac1800",
+          "bytes": 3910,
+          "access": "REVIEW_PREPARATION_ONLY"
+        },
+        {
+          "path": "spec/review/SAFETY-TRACE.json",
+          "git_blob": "191d94c5a40e07d97b5bb9be03689229ee6d0fa9",
+          "sha256": "3032ddc657ba0e986f8bcdc7332cfdd0d4f48644c4c2907843274c9e9feb7eef",
+          "bytes": 20064,
+          "access": "REVIEW_PREPARATION_ONLY"
+        },
+        {
+          "path": "spec/review/SAFETY-TRACE.md",
+          "git_blob": "e061b389bbb4571adcbfd3c5b13ac48b15d0b4a2",
+          "sha256": "7b61dc035cdaf7f9b24db613b1d8ae9d5937fea4de27904906fa3afe243d1bfe",
+          "bytes": 9908,
           "access": "REVIEW_PREPARATION_ONLY"
         }
       ],
@@ -500,13 +577,13 @@
     "warning_markers": 0,
     "regression_runs": [
       {
-        "run_id": 51712327508,
+        "run_id": 51713412035,
         "name": "Neutral specification consistency",
         "conclusion": "success",
         "status": "completed"
       },
       {
-        "run_id": 51712327429,
+        "run_id": 51713412038,
         "name": "Documentation consistency",
         "conclusion": "success",
         "status": "completed"
@@ -527,12 +604,12 @@
       }
     ],
     "scope": "Preparation and static integrity checks only.",
-    "packet_revision": "02",
+    "packet_revision": "03",
     "previous_revision": {
       "status": "VERIFIED_REVIEW_PREPARATION_ONLY",
-      "tested_commit": "ec1ba5189b3ab82f26289bc6881e966337c5932f",
-      "run_id": 51709273202,
-      "job_id": 159849275916,
+      "tested_commit": "746c734bca5404e16b78ac5a2b63760c56448ee9",
+      "run_id": 51712327519,
+      "job_id": 159859176303,
       "checkout_verified": true,
       "result": {
         "passed": true,
@@ -609,6 +686,22 @@
           {
             "name": "review receipt fabricated",
             "rejected": true
+          },
+          {
+            "name": "SDK evidence omitted",
+            "rejected": true
+          },
+          {
+            "name": "SDK evidence replaced",
+            "rejected": true
+          },
+          {
+            "name": "raw ELF identity falsely promoted",
+            "rejected": true
+          },
+          {
+            "name": "product link falsely promoted",
+            "rejected": true
           }
         ],
         "review_rows": 249,
@@ -678,6 +771,20 @@
             "access": "ANALYST_EVIDENCE_ONLY"
           },
           {
+            "path": "WF03-LINK-RECEIPT.json",
+            "git_blob": "222c8d5c0b78f0a15e5c501276d5b19fbafb1200",
+            "sha256": "1f4b0cdd87825ee1971e5cb2f814188ef08b091ccdcab56edc61ee55040e1adc",
+            "bytes": 44738,
+            "access": "ANALYST_EVIDENCE_ONLY"
+          },
+          {
+            "path": "WF03-REPRO-RECEIPT.json",
+            "git_blob": "4484652ba5c5e43ac86566f2534fa87e1382961c",
+            "sha256": "95a57dd721f4f35b5a4ea5ce2bcec42bc954cb2b18fe4d49f66d209da292d48a",
+            "bytes": 7624,
+            "access": "ANALYST_EVIDENCE_ONLY"
+          },
+          {
             "path": "spec/review/CONTRACT-CANDIDATE.json",
             "git_blob": "bbdff4171fff388d52cbd89c7ba192c11c170e05",
             "sha256": "f20ead71bb6fbaa46aadbc389e94a2738134b4f5c7c336ea52f6f35e9f94d51b",
@@ -693,16 +800,16 @@
           },
           {
             "path": "spec/review/MANIFEST.json",
-            "git_blob": "33ec410a81c4edfaf827e254c95618c07c3340ba",
-            "sha256": "aea2c398e9dc1431b79ba4fb3f953e73914b5b3c258b92c1bc9bdf07353d732d",
-            "bytes": 2611,
+            "git_blob": "bf5362880a0ca9c0d1e12c792b34ab42ab56389b",
+            "sha256": "8a706a6ef022b0be870e5a1964f3bffbff288f55266f652855c4a6aaf21f9df3",
+            "bytes": 3665,
             "access": "REVIEW_PREPARATION_ONLY"
           },
           {
             "path": "spec/review/README.md",
-            "git_blob": "54eb3841119766578b4b438f48d0f53a50b5b628",
-            "sha256": "afaeff928eb3d9c2fe687c68a610f2c2827f111132d3522e78f0f53dd8307958",
-            "bytes": 2695,
+            "git_blob": "d48c2d9038d8a24c730d664818e9ccc587cc20bf",
+            "sha256": "12a3f89fc90a52b87b756ecc864af62bec485138fff424baa379f74d724c7bc3",
+            "bytes": 3366,
             "access": "REVIEW_PREPARATION_ONLY"
           }
         ],
@@ -711,19 +818,16 @@
       "warning_markers": 0,
       "regression_runs": [
         {
-          "name": "Documentation",
-          "run_id": 51709273182,
-          "conclusion": "success"
+          "run_id": 51712327508,
+          "name": "Neutral specification consistency",
+          "conclusion": "success",
+          "status": "completed"
         },
         {
-          "name": "Neutral specification",
-          "run_id": 51709273162,
-          "conclusion": "success"
-        },
-        {
-          "name": "Development workflow",
-          "run_id": 51709273233,
-          "conclusion": "success"
+          "run_id": 51712327429,
+          "name": "Documentation consistency",
+          "conclusion": "success",
+          "status": "completed"
         }
       ],
       "independent_review": false,
@@ -740,7 +844,222 @@
           "status": "BLOCKED_PENDING_ACTUAL_ADMISSION_AND_APPROVED_SUBSET"
         }
       ],
-      "scope": "Preparation and static integrity checks only."
+      "scope": "Preparation and static integrity checks only.",
+      "packet_revision": "02",
+      "previous_revision": {
+        "status": "VERIFIED_REVIEW_PREPARATION_ONLY",
+        "tested_commit": "ec1ba5189b3ab82f26289bc6881e966337c5932f",
+        "run_id": 51709273202,
+        "job_id": 159849275916,
+        "checkout_verified": true,
+        "result": {
+          "passed": true,
+          "errors": [],
+          "negative_cases": [
+            {
+              "name": "fake reviewer",
+              "rejected": true
+            },
+            {
+              "name": "false approval",
+              "rejected": true
+            },
+            {
+              "name": "physical authorization",
+              "rejected": true
+            },
+            {
+              "name": "export claimed",
+              "rejected": true
+            },
+            {
+              "name": "decision omission",
+              "rejected": true
+            },
+            {
+              "name": "duplicate decision",
+              "rejected": true
+            },
+            {
+              "name": "decision accepted",
+              "rejected": true
+            },
+            {
+              "name": "analyst source added",
+              "rejected": true
+            },
+            {
+              "name": "review-only promoted",
+              "rejected": true
+            },
+            {
+              "name": "wrong profile",
+              "rejected": true
+            },
+            {
+              "name": "widen actuator consumer",
+              "rejected": true
+            },
+            {
+              "name": "change module dependency",
+              "rejected": true
+            },
+            {
+              "name": "fabricated test",
+              "rejected": true
+            },
+            {
+              "name": "unqualified SDK claim",
+              "rejected": true
+            },
+            {
+              "name": "skip WF02",
+              "rejected": true
+            },
+            {
+              "name": "source pointer introduced",
+              "rejected": true
+            },
+            {
+              "name": "candidate identity changed",
+              "rejected": true
+            },
+            {
+              "name": "review receipt fabricated",
+              "rejected": true
+            }
+          ],
+          "review_rows": 249,
+          "prior_blobs_verified": 6,
+          "hash_records": [
+            {
+              "path": "spec/neutral/BEHAVIORAL-SPECIFICATION.json",
+              "git_blob": "01ae56d235b3c8a1e372375cc26d1439da7c3ad3",
+              "sha256": "eb98e646ef3d5fade9f5d3b63f3c973ce31353639be222bc7eb92a34ebe611da",
+              "bytes": 63313,
+              "access": "REVIEW_CANDIDATE_NOT_ADMITTED"
+            },
+            {
+              "path": "spec/neutral/RISK-REGISTER.json",
+              "git_blob": "c3450260394011fbcb349b0a157dedc03e0abd92",
+              "sha256": "5458ee4e6744e81f70f6db0638971549325bfcbb000f746a66533c7c0f9bba50",
+              "bytes": 7650,
+              "access": "REVIEW_CANDIDATE_NOT_ADMITTED"
+            },
+            {
+              "path": "spec/neutral/BEHAVIORAL-SPECIFICATION.md",
+              "git_blob": "e8c3fcefbca20278c927d122f50f078696126568",
+              "sha256": "1736b9b1f1e1f01b28be71ea07432cdb23c106941634bb5c2296e31eee7b2e19",
+              "bytes": 42528,
+              "access": "REVIEW_CANDIDATE_NOT_ADMITTED"
+            },
+            {
+              "path": "spec/neutral/RISK-REGISTER.md",
+              "git_blob": "1a3bccac5a91a564b31e9460f4f2d3901dfe5ed3",
+              "sha256": "03e08ec997548012d1529b065d1ecb2142401116d68b0a8e4316c9e9732aa577",
+              "bytes": 4303,
+              "access": "REVIEW_CANDIDATE_NOT_ADMITTED"
+            },
+            {
+              "path": "spec/neutral/VERIFICATION-PLAN.json",
+              "git_blob": "b8ebea422c2a86f1cb2061f3bd7dc883a249dcac",
+              "sha256": "0390f547b9435db1659ed8f98f1f25c525f73a6c089bfc7d793be3bb31e0e9c3",
+              "bytes": 571072,
+              "access": "REVIEWER_ONLY_NEVER_WHOLESALE_EXPORT"
+            },
+            {
+              "path": "spec/WF01-SOURCE-TRACE.json",
+              "git_blob": "f89c69418b3efc787329a2ea29572c9d83d58018",
+              "sha256": "9057d66c11b64e388f0abae96bc7832e1b21c3729d0e0777d34683cd499b1284",
+              "bytes": 112871,
+              "access": "REVIEWER_ONLY_NEVER_WHOLESALE_EXPORT"
+            },
+            {
+              "path": "spec/WF02-REVIEW-SUBMISSION.md",
+              "git_blob": "67aaed18b77f4ac0881b688a833f65f015da3bb0",
+              "sha256": "f7bb8e87b0348fa98a1b0b6587fe5804cf907045377f6eb5f18d20231a69b24f",
+              "bytes": 1815,
+              "access": "REVIEWER_ONLY_NEVER_WHOLESALE_EXPORT"
+            },
+            {
+              "path": "research/agent02/components-r026-evidence.json",
+              "git_blob": "724fb140066de7356497af568b81388c88ce3a61",
+              "sha256": "548cf7910dd815c7564228f50b1bfb5a5b74c6b0e3f928f9b2d1ee5a8233ef4e",
+              "bytes": 1244,
+              "access": "ANALYST_EVIDENCE_ONLY"
+            },
+            {
+              "path": "research/agent98/R062-final-receipt-verification.md",
+              "git_blob": "44199cf927ceda2b5d0f09fc12cbc433592d68d2",
+              "sha256": "0ecd6b71dc77eb1aa693912a9065edf69f778e25193271fdd90473f9f85a3815",
+              "bytes": 4223,
+              "access": "ANALYST_EVIDENCE_ONLY"
+            },
+            {
+              "path": "spec/review/CONTRACT-CANDIDATE.json",
+              "git_blob": "bbdff4171fff388d52cbd89c7ba192c11c170e05",
+              "sha256": "f20ead71bb6fbaa46aadbc389e94a2738134b4f5c7c336ea52f6f35e9f94d51b",
+              "bytes": 67982,
+              "access": "REVIEW_PREPARATION_ONLY"
+            },
+            {
+              "path": "spec/review/DECISIONS.json",
+              "git_blob": "692718c7921cf82e24e045fcd643fbddcadf8923",
+              "sha256": "b3ad79bf538cef0a41a654c51c5dd889374b0516be88d949a391f00dea0da841",
+              "bytes": 99401,
+              "access": "REVIEW_PREPARATION_ONLY"
+            },
+            {
+              "path": "spec/review/MANIFEST.json",
+              "git_blob": "33ec410a81c4edfaf827e254c95618c07c3340ba",
+              "sha256": "aea2c398e9dc1431b79ba4fb3f953e73914b5b3c258b92c1bc9bdf07353d732d",
+              "bytes": 2611,
+              "access": "REVIEW_PREPARATION_ONLY"
+            },
+            {
+              "path": "spec/review/README.md",
+              "git_blob": "54eb3841119766578b4b438f48d0f53a50b5b628",
+              "sha256": "afaeff928eb3d9c2fe687c68a610f2c2827f111132d3522e78f0f53dd8307958",
+              "bytes": 2695,
+              "access": "REVIEW_PREPARATION_ONLY"
+            }
+          ],
+          "scope": "Review packet integrity only; no independent reviewer, approval, export or physical operation."
+        },
+        "warning_markers": 0,
+        "regression_runs": [
+          {
+            "name": "Documentation",
+            "run_id": 51709273182,
+            "conclusion": "success"
+          },
+          {
+            "name": "Neutral specification",
+            "run_id": 51709273162,
+            "conclusion": "success"
+          },
+          {
+            "name": "Development workflow",
+            "run_id": 51709273233,
+            "conclusion": "success"
+          }
+        ],
+        "independent_review": false,
+        "approved_export": false,
+        "product_tasks_closed": 0,
+        "physical_operation_authorized": false,
+        "remaining": [
+          {
+            "task": "THM-WP-CR-04",
+            "status": "BLOCKED_PENDING_ACTUAL_INDEPENDENT_REVIEW"
+          },
+          {
+            "task": "THM-WP-CR-08",
+            "status": "BLOCKED_PENDING_ACTUAL_ADMISSION_AND_APPROVED_SUBSET"
+          }
+        ],
+        "scope": "Preparation and static integrity checks only."
+      }
     }
   }
 }
