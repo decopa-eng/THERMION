@@ -1,0 +1,1653 @@
+{
+  "schema_version": 1,
+  "revision": "01",
+  "status": "DRAFT_FOR_INDEPENDENT_REVIEW",
+  "implementation_admitted": false,
+  "physical_operation_authorized": false,
+  "scope": "Neutral behavioral requirements; no implementation or numerical product settings.",
+  "requirements": [
+    {
+      "id": "THM-NR-01-01",
+      "ac": "AC01",
+      "title": "Board identity",
+      "shall": "The system shall reject physical-output admission unless a qualified descriptor matches the actual board revision and verified capability set.",
+      "acceptance": "Unknown or mismatched identity yields unavailable outputs and a diagnostic; qualified identity still requires supervisor admission.",
+      "evidence": [
+        "host",
+        "qualified board"
+      ],
+      "decisions": [
+        "D01"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-01-02",
+      "ac": "AC01",
+      "title": "Pin namespace",
+      "shall": "The board descriptor shall distinguish silicon signal identifiers, module contacts and electrical net roles, including reserved and mutually exclusive functions.",
+      "acceptance": "Duplicate resource, wrong namespace, unavailable capability and conflicting ownership are rejected before binding.",
+      "evidence": [
+        "host",
+        "qualified board"
+      ],
+      "decisions": [
+        "D01"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-01-03",
+      "ac": "AC01",
+      "title": "Electrical lifecycle",
+      "shall": "Pin ownership shall account for pre-application, reset, boot/debug/console and active application contexts; unsupported interfaces shall not silently claim shared resources.",
+      "acceptance": "Conflict fixtures reject concurrent claims; qualified observations cover each relevant lifecycle without inferring polarity.",
+      "evidence": [
+        "host",
+        "qualified board"
+      ],
+      "decisions": [
+        "D01"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-02-01",
+      "ac": "AC02",
+      "title": "Startup inhibition",
+      "shall": "No heater authorization shall survive a reset, power transition, unknown boot state or invalid configuration.",
+      "acceptance": "Cold/warm reset and interruption cases start inhibited; old requests cannot regain authority.",
+      "evidence": [
+        "host",
+        "qualified board"
+      ],
+      "decisions": [
+        "D01",
+        "D02"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-02-02",
+      "ac": "AC02",
+      "title": "Physical isolation",
+      "shall": "Application state shall not be presented as evidence that a load is electrically isolated; independent protection shall remain effective when software fails.",
+      "acceptance": "Independent qualified protection and load-state evidence, not an output mirror; unresolved failure prevents product acceptance.",
+      "evidence": [
+        "qualified protection"
+      ],
+      "decisions": [
+        "D02"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-02-03",
+      "ac": "AC02",
+      "title": "Partial power",
+      "shall": "Brownout, partial supply, ROM and bootloader behavior shall be treated separately from application restart.",
+      "acceptance": "Each applicable condition has an independently reviewed safe-state observation; missing observations remain open.",
+      "evidence": [
+        "qualified board"
+      ],
+      "decisions": [
+        "D01",
+        "D02"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-03-01",
+      "ac": "AC03",
+      "title": "Time validity",
+      "shall": "Control and safety decisions shall use an explicit valid monotonic timebase; discontinuity, wrap ambiguity and unavailable time shall invalidate affected authority.",
+      "acceptance": "Injected discontinuity, late event and invalid time cannot extend a permit or falsely refresh a sample.",
+      "evidence": [
+        "host",
+        "target timing"
+      ],
+      "decisions": [
+        "D03"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-03-02",
+      "ac": "AC03",
+      "title": "Independent revoke",
+      "shall": "Loss, delay, duplication or backlog of external events shall not prevent independent inhibition within the qualified protection deadline.",
+      "acceptance": "Under lost events, flash/radio pressure and scheduler failure, qualified response remains within approved deadline; unknown deadline blocks heat admission.",
+      "evidence": [
+        "host",
+        "target timing",
+        "qualified protection"
+      ],
+      "decisions": [
+        "D02",
+        "D03"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-03-03",
+      "ac": "AC03",
+      "title": "Quiescence",
+      "shall": "Stopping a timer, interrupt source or task shall not be equated with completion of work already in flight.",
+      "acceptance": "Retired callbacks and queued completions cannot act on a new generation; actual quiescence separately observed.",
+      "evidence": [
+        "host",
+        "target timing"
+      ],
+      "decisions": [
+        "D03"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-03-04",
+      "ac": "AC03",
+      "title": "Context safety",
+      "shall": "The complete reachable execution context and code/data availability shall satisfy the selected SDK's interrupt, cache and synchronization constraints.",
+      "acceptance": "Generated call/link evidence plus adverse workload timing; no claim based solely on a function attribute.",
+      "evidence": [
+        "build",
+        "target timing"
+      ],
+      "decisions": [
+        "D03",
+        "D07"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-04-01",
+      "ac": "AC04",
+      "title": "Channel identity",
+      "shall": "Every required measurement shall retain physical role, channel identity, mapping and calibration generation; plausible equal values alone shall not establish identity.",
+      "acceptance": "Swapped, duplicated, stuck and wrong-generation observations remain invalid for safety.",
+      "evidence": [
+        "host",
+        "qualified metrology"
+      ],
+      "decisions": [
+        "D01",
+        "D04"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-04-02",
+      "ac": "AC04",
+      "title": "Common error",
+      "shall": "The system shall account for shared reference and calibration faults that can make multiple channels agree incorrectly.",
+      "acceptance": "Independent reference observations and uncertainty evaluation distinguish common error from actual agreement.",
+      "evidence": [
+        "qualified metrology"
+      ],
+      "decisions": [
+        "D04"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-04-03",
+      "ac": "AC04",
+      "title": "Observation provenance",
+      "shall": "Raw acquisition status and calibrated/filtered status shall remain distinguishable and traceable to the same qualified source.",
+      "acceptance": "An acquisition error or missing channel cannot be represented as a successful temperature.",
+      "evidence": [
+        "host",
+        "qualified metrology"
+      ],
+      "decisions": [
+        "D04"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-05-01",
+      "ac": "AC05",
+      "title": "Independent conversion",
+      "shall": "Temperature conversion shall use independently established metrology for the actual sensor and acquisition chain, with range, units and calibration version explicit.",
+      "acceptance": "Reference-point and boundary evidence with error and uncertainty; no inherited conversion table.",
+      "evidence": [
+        "qualified metrology"
+      ],
+      "decisions": [
+        "D04"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-05-02",
+      "ac": "AC05",
+      "title": "Protection margin",
+      "shall": "Protection decisions shall account for validated uncertainty, invalid conversion and out-of-range values rather than assume perfect readings.",
+      "acceptance": "Reviewed protection limits and uncertainty demonstrate adequate margin; unqualified calibration prevents heat admission.",
+      "evidence": [
+        "host",
+        "qualified protection"
+      ],
+      "decisions": [
+        "D02",
+        "D04"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-06-01",
+      "ac": "AC06",
+      "title": "Per-channel freshness",
+      "shall": "Each channel shall carry its own observation time, acquisition success and validity; receipt time or another channel's update shall not refresh it.",
+      "acceptance": "Missing, delayed, duplicate and out-of-order samples cannot falsely satisfy freshness.",
+      "evidence": [
+        "host",
+        "target timing"
+      ],
+      "decisions": [
+        "D03",
+        "D04"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-06-02",
+      "ac": "AC06",
+      "title": "Coherence",
+      "shall": "A combined snapshot shall state required channel identities, generation and coherence status; invalid or incomplete combinations shall be rejected for their intended use.",
+      "acceptance": "Mixed generations and partial updates cannot produce a valid safety snapshot.",
+      "evidence": [
+        "host"
+      ],
+      "decisions": [
+        "D04"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-06-03",
+      "ac": "AC06",
+      "title": "Separate filtering",
+      "shall": "Raw safety evaluation shall remain available independently of regulation smoothing; invalid input shall not become valid through filtering.",
+      "acceptance": "Injected invalid and rapid adverse input produce the specified safe disposition without waiting for filter convergence.",
+      "evidence": [
+        "host",
+        "qualified protection"
+      ],
+      "decisions": [
+        "D02",
+        "D04"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-07-01",
+      "ac": "AC07",
+      "title": "Capability qualification",
+      "shall": "Fan request, applied electrical output, observed rotation and airflow shall remain distinct; feedback and variable control are available only if qualified.",
+      "acceptance": "Unsupported speed or tach capability remains unavailable; no successful command is reported as measured airflow.",
+      "evidence": [
+        "host",
+        "qualified board"
+      ],
+      "decisions": [
+        "D01",
+        "D05"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-07-02",
+      "ac": "AC07",
+      "title": "Interlock",
+      "shall": "Heater authority shall require the independently qualified cooling/protection prerequisites and remain revocable when those prerequisites become invalid.",
+      "acceptance": "Missing, stale, failed or contradictory feedback inhibits heat as required by qualified protection policy.",
+      "evidence": [
+        "host",
+        "qualified protection"
+      ],
+      "decisions": [
+        "D02",
+        "D05"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-07-03",
+      "ac": "AC07",
+      "title": "Residual energy",
+      "shall": "Protective cooling shall be determined separately from user fan intent and remain subject to qualified power, fault and thermal conditions.",
+      "acceptance": "STOP removes heating authorization; necessary cooling is not suppressed by user mode change; inability to cool is explicitly handled.",
+      "evidence": [
+        "host",
+        "qualified protection"
+      ],
+      "decisions": [
+        "D02",
+        "D05"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-07-04",
+      "ac": "AC07",
+      "title": "Single fault",
+      "shall": "Stuck output, unavailable independent protection and unsafe heat behavior shall not be treated as resolved by a software command.",
+      "acceptance": "Qualified fault/protection evidence and explicit acceptance of applicable single-fault analysis; no live tests authorized by this draft.",
+      "evidence": [
+        "qualified protection"
+      ],
+      "decisions": [
+        "D02"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-08-01",
+      "ac": "AC08",
+      "title": "Permission boundary",
+      "shall": "Only the safety supervisor shall issue a current bounded permission for heating; regulation, UI, printer and transport produce requests or observations only.",
+      "acceptance": "All other sources fail to mint permission; independent inhibit works with unavailable regulation or network.",
+      "evidence": [
+        "host",
+        "build",
+        "target timing"
+      ],
+      "decisions": [
+        "D02",
+        "D03"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-08-02",
+      "ac": "AC08",
+      "title": "Commit check",
+      "shall": "The exclusive output gate shall revalidate current permission and matching authority, configuration and sensor generations at the actual application boundary.",
+      "acceptance": "A revoked, expired or mismatched request cannot be applied even after prior successful validation.",
+      "evidence": [
+        "host",
+        "target timing"
+      ],
+      "decisions": [
+        "D02",
+        "D03"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-08-03",
+      "ac": "AC08",
+      "title": "Backend ownership",
+      "shall": "Physical load access shall be exclusive to the qualified output boundary; generic I/O, test hooks and application clients shall not expose an alternate route.",
+      "acceptance": "Generated dependencies, final symbol/link and negative interface tests establish absence of bypass.",
+      "evidence": [
+        "build",
+        "qualified board"
+      ],
+      "decisions": [
+        "D01",
+        "D07"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-08-04",
+      "ac": "AC08",
+      "title": "Fault precedence",
+      "shall": "Safety inhibition shall dominate all normal requests; its decision shall not wait for persistence, reporting or transport completion.",
+      "acceptance": "Storage/diagnostic/network failure cannot postpone the required inhibit; fault reporting may be degraded explicitly.",
+      "evidence": [
+        "host",
+        "target timing"
+      ],
+      "decisions": [
+        "D02",
+        "D03"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-09-01",
+      "ac": "AC09",
+      "title": "Numerical domain",
+      "shall": "Regulation shall operate only on finite, range-validated input, state, configuration and elapsed time with explicit units.",
+      "acceptance": "Nonfinite, overflow-prone, invalid duration and range violations fail safely; no undefined numeric state is accepted.",
+      "evidence": [
+        "host",
+        "cross build"
+      ],
+      "decisions": [
+        "D06"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-09-02",
+      "ac": "AC09",
+      "title": "Bounded request",
+      "shall": "Regulation shall produce a bounded request, not a permit; saturation and inhibition shall not accumulate hidden unsafe state.",
+      "acceptance": "Saturation, anti-windup, reset and denied-output fixtures show bounded state and output request.",
+      "evidence": [
+        "host"
+      ],
+      "decisions": [
+        "D06"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-09-03",
+      "ac": "AC09",
+      "title": "Transitions",
+      "shall": "Setpoint/mode changes, interruption and resumption shall have a reviewed state-transition contract and avoid unqualified output discontinuities.",
+      "acceptance": "Boundary, mode switch and reinitialization tests satisfy approved transition envelope, with independent output permission unchanged.",
+      "evidence": [
+        "host",
+        "qualified plant"
+      ],
+      "decisions": [
+        "D06"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-10-01",
+      "ac": "AC10",
+      "title": "Original plant model",
+      "shall": "Thermal evaluation shall use a separately identified plant model and independently obtained calibration/gain candidates.",
+      "acceptance": "Model assumptions and uncertainty documented; simulation is not a substitute for qualified plant evidence.",
+      "evidence": [
+        "host model",
+        "qualified plant"
+      ],
+      "decisions": [
+        "D04",
+        "D06"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-10-02",
+      "ac": "AC10",
+      "title": "Matched comparison",
+      "shall": "Control alternatives shall be compared under equivalent initial state, load, environment, requested behavior and measurement method.",
+      "acceptance": "Report overshoot, settling, steady error, disturbance response, switching and safety outcomes under matched conditions; acceptance envelope approved before comparison.",
+      "evidence": [
+        "qualified plant"
+      ],
+      "decisions": [
+        "D02",
+        "D06"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-10-03",
+      "ac": "AC10",
+      "title": "Timing and actuation limits",
+      "shall": "Actual control cadence, reliable actuator capability and qualified switching constraints shall be validated together without trading away protection.",
+      "acceptance": "Measured cadence and actual feedback meet reviewed constraints; missing plant or timing evidence remains open.",
+      "evidence": [
+        "target timing",
+        "qualified plant"
+      ],
+      "decisions": [
+        "D03",
+        "D05",
+        "D06"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-11-01",
+      "ac": "AC11",
+      "title": "Exclusive intent",
+      "shall": "At any moment only the admitted control source and mode may issue valid intent for its scope; selection is distinct from live permission.",
+      "acceptance": "Conflicting local/remote requests, stale lease, source switch and duplicates have deterministic reviewed outcomes.",
+      "evidence": [
+        "host"
+      ],
+      "decisions": [
+        "D08"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-11-02",
+      "ac": "AC11",
+      "title": "STOP precedence",
+      "shall": "Local STOP shall invalidate normal authority without waiting behind network, storage or log delivery; independent protection remains operative.",
+      "acceptance": "STOP under queue pressure and connection loss revokes obsolete generations within qualified deadline.",
+      "evidence": [
+        "host",
+        "target timing"
+      ],
+      "decisions": [
+        "D02",
+        "D03"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-11-03",
+      "ac": "AC11",
+      "title": "Restart and rearm",
+      "shall": "Restart, source loss, expiry or safety latch shall not restore previous heating or user fan intent; a fresh authorized decision and current prerequisites are required.",
+      "acceptance": "Replayed, retained, pre-reset or expired commands cannot resume operation; protective cooling remains separately qualified.",
+      "evidence": [
+        "host",
+        "qualified protection"
+      ],
+      "decisions": [
+        "D02",
+        "D05",
+        "D08"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-11-04",
+      "ac": "AC11",
+      "title": "Acknowledgement",
+      "shall": "Fault acknowledgement shall request reevaluation, not clear protection or grant permission by itself.",
+      "acceptance": "Fault persists if prerequisites remain invalid; a successful acknowledgement does not itself start heating.",
+      "evidence": [
+        "host"
+      ],
+      "decisions": [
+        "D02"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-12-01",
+      "ac": "AC12",
+      "title": "Identity and capability",
+      "shall": "Printer observations shall be associated with verified provider, model, firmware, session, supported fields and units.",
+      "acceptance": "Discovery or a claimed version cannot establish compatibility; unsupported capabilities remain unknown.",
+      "evidence": [
+        "host",
+        "authorized provider"
+      ],
+      "decisions": [
+        "D09"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-12-02",
+      "ac": "AC12",
+      "title": "Field semantics",
+      "shall": "Missing, null, invalid, stale, explicit zero and explicit off shall remain distinct; job, machine, maintenance and UI state shall not be conflated.",
+      "acceptance": "Partial/out-of-order updates preserve per-field freshness and cannot silently infer a state transition.",
+      "evidence": [
+        "host",
+        "authorized provider"
+      ],
+      "decisions": [
+        "D08",
+        "D09"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-12-03",
+      "ac": "AC12",
+      "title": "Advisory boundary",
+      "shall": "Printer observations shall not directly authorize heating or replace local safety sensors; associated modes require explicit admitted policy.",
+      "acceptance": "Untrusted, stale or unavailable observation cannot bypass local protection or obtain authority.",
+      "evidence": [
+        "host"
+      ],
+      "decisions": [
+        "D08",
+        "D09"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-13-01",
+      "ac": "AC13",
+      "title": "Durable distinction",
+      "shall": "Persistent preferences and fault records shall be distinct from transient control intent and applied effect.",
+      "acceptance": "Restart restores only valid allowed data, never previous live heat intent; unavailable fault record yields reviewed conservative behavior.",
+      "evidence": [
+        "host",
+        "target persistence"
+      ],
+      "decisions": [
+        "D02",
+        "D10"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-13-02",
+      "ac": "AC13",
+      "title": "Outcome truth",
+      "shall": "Acceptance, persistence requested, committed durable state and notification delivery shall be separately observable.",
+      "acceptance": "Interrupted or failed commit is not reported as durable success; notification failure cannot undo a completed transaction or grant authority.",
+      "evidence": [
+        "host",
+        "target persistence"
+      ],
+      "decisions": [
+        "D10"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-14-01",
+      "ac": "AC14",
+      "title": "Typed versioned state",
+      "shall": "Configuration shall have explicit schema, units, ranges, generation and cross-field validation; the accepted generation is immutable to consumers.",
+      "acceptance": "Invalid partial or cross-field update is rejected without changing unrelated valid fields.",
+      "evidence": [
+        "host"
+      ],
+      "decisions": [
+        "D10"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-14-02",
+      "ac": "AC14",
+      "title": "Atomic transition",
+      "shall": "Interrupted update, migration or restore shall retain a last valid state or explicit safe unavailability; per-key success alone is insufficient.",
+      "acceptance": "Fault injection at transaction boundaries checks consistent restart and no automatic destructive reset.",
+      "evidence": [
+        "host",
+        "target persistence"
+      ],
+      "decisions": [
+        "D10"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-14-03",
+      "ac": "AC14",
+      "title": "Reset and wear",
+      "shall": "Factory reset, backup and restore shall be explicitly authorized and scoped; minimize unnecessary writes without misrepresenting durability.",
+      "acceptance": "Scope and preservation rules, interrupted migration and matched write-count evidence; credentials and faults handled under reviewed policy.",
+      "evidence": [
+        "host",
+        "target persistence"
+      ],
+      "decisions": [
+        "D10",
+        "D11"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-15-01",
+      "ac": "AC15",
+      "title": "Image admission",
+      "shall": "Maintenance shall distinguish intended image type, actual target compatibility, integrity, authorization and verified partition/boot identity.",
+      "acceptance": "Incompatible, corrupt, unauthorized or ambiguous images are rejected; checksums alone do not authenticate.",
+      "evidence": [
+        "host",
+        "build",
+        "qualified recovery"
+      ],
+      "decisions": [
+        "D07",
+        "D11",
+        "D12"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-15-02",
+      "ac": "AC15",
+      "title": "Lifecycle",
+      "shall": "Transfer, selection, boot, running identity, validation, confirmation and rollback shall be distinct; no transfer completion implies acceptance.",
+      "acceptance": "Interruption/repeated request and boot mismatch fixtures preserve recoverability; exact candidate identities verified.",
+      "evidence": [
+        "host",
+        "qualified recovery"
+      ],
+      "decisions": [
+        "D12"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-15-03",
+      "ac": "AC15",
+      "title": "Safe maintenance",
+      "shall": "Update and recovery shall require separately validated safe state, revoked heat authority and serialized flash ownership.",
+      "acceptance": "Stale maintenance request or unsafe state cannot admit operation; flash/cache disruption cannot bypass protection.",
+      "evidence": [
+        "host",
+        "target timing",
+        "qualified recovery"
+      ],
+      "decisions": [
+        "D02",
+        "D03",
+        "D12"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-15-04",
+      "ac": "AC15",
+      "title": "Recovery package",
+      "shall": "USB/OTA artifacts shall state exact image identity and compatible context; no speculative address, destructive default or unverified write.",
+      "acceptance": "Package and readback evidence in separately authorized context; ambiguous port, board or image prevents operation.",
+      "evidence": [
+        "build",
+        "qualified recovery"
+      ],
+      "decisions": [
+        "D12"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-16-01",
+      "ac": "AC16",
+      "title": "Trust",
+      "shall": "Discovery, reachability, checksum and transport establishment shall not establish identity or authorization; selected TLS trust shall be verified.",
+      "acceptance": "Wrong peer, certificate, expiry and authorization scope are rejected without insecure fallback.",
+      "evidence": [
+        "host",
+        "authorized network"
+      ],
+      "decisions": [
+        "D11"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-16-02",
+      "ac": "AC16",
+      "title": "Scoped mutation",
+      "shall": "Every external mutation shall be authenticated and authorized for operation, role, session and current scope; authorization is not heater permission.",
+      "acceptance": "Unauthenticated, wrong-scope, replayed or stale request rejected; local STOP and protection independent.",
+      "evidence": [
+        "host",
+        "security"
+      ],
+      "decisions": [
+        "D08",
+        "D11"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-16-03",
+      "ac": "AC16",
+      "title": "Credential handling",
+      "shall": "Credentials shall be scoped, protected at rest and in transit, redacted from status/logs, and retired on authorized lifecycle changes.",
+      "acceptance": "Provisioning, reset and session revocation tests demonstrate no secret exposure or retained unauthorized access.",
+      "evidence": [
+        "host",
+        "security"
+      ],
+      "decisions": [
+        "D10",
+        "D11"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-17-01",
+      "ac": "AC17",
+      "title": "Readiness",
+      "shall": "Association, IP, transport connection, trusted session, application readiness and observation freshness shall be independently represented.",
+      "acceptance": "Link/IP changes retire affected sessions; reconnect does not renew prior commands or omitted fields.",
+      "evidence": [
+        "host",
+        "authorized network"
+      ],
+      "decisions": [
+        "D08",
+        "D09",
+        "D13"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-17-02",
+      "ac": "AC17",
+      "title": "Bounded radio behavior",
+      "shall": "Scanning, retry and reconnect shall have reviewed resource/time budgets and preserve local service during outage.",
+      "acceptance": "Controlled weak signal, outage and recovery show bounded work and measured service availability without local safety regression.",
+      "evidence": [
+        "target measurement"
+      ],
+      "decisions": [
+        "D03",
+        "D13"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-17-03",
+      "ac": "AC17",
+      "title": "Measured service",
+      "shall": "Radio alternatives shall be measured under matched AP, channel, security, signal and useful workload conditions.",
+      "acceptance": "Record useful throughput, delivery/loss, latency, reconnect, CPU/RAM and stability; no claim from configuration alone.",
+      "evidence": [
+        "target measurement"
+      ],
+      "decisions": [
+        "D13"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-18-01",
+      "ac": "AC18",
+      "title": "Ownership",
+      "shall": "Every asynchronous resource shall have one explicit owner and retirement contract; success, consumption, completion and notification may differ.",
+      "acceptance": "Cancellation, error-after-consumption, late callback and repeated teardown cannot resurrect or double-release retired ownership.",
+      "evidence": [
+        "host",
+        "target stress"
+      ],
+      "decisions": [
+        "D14"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-18-02",
+      "ac": "AC18",
+      "title": "Bounded ingress",
+      "shall": "Fragment/message assembly, queues, parsing and retry shall enforce size, lifetime, concurrency and backpressure bounds.",
+      "acceptance": "Oversized, malformed, incomplete and interrupted inputs fail without unbounded accumulation or safety starvation.",
+      "evidence": [
+        "host",
+        "target stress"
+      ],
+      "decisions": [
+        "D03",
+        "D14"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-18-03",
+      "ac": "AC18",
+      "title": "Allocation failure",
+      "shall": "Partial allocation and provider initialization failures shall release owned resources exactly once and enter a defined degraded or unavailable state.",
+      "acceptance": "Fault injection on each admitted allocation/ownership boundary verifies cleanup and bounded behavior, including selected SDK paths.",
+      "evidence": [
+        "host",
+        "target stress"
+      ],
+      "decisions": [
+        "D14"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-19-01",
+      "ac": "AC19",
+      "title": "Budget ledger",
+      "shall": "Each selected module and shared provider shall identify execution context, owners, maximum occupancy, lifetime, queue bounds and resource budget.",
+      "acceptance": "Ledger covers simultaneous residency and retained providers without double counting; unknown bounds explicitly open.",
+      "evidence": [
+        "build",
+        "target measurement"
+      ],
+      "decisions": [
+        "D14",
+        "D15"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-19-02",
+      "ac": "AC19",
+      "title": "Flash comparison",
+      "shall": "Firmware-size claims shall use exact final ELF/MAP/BIN, effective flags, partition fit and equivalent selected behavior.",
+      "acceptance": "Repeat matched builds, attribute section/provider changes and verify functional regression; isolated archive size is not final savings.",
+      "evidence": [
+        "build"
+      ],
+      "decisions": [
+        "D07",
+        "D12",
+        "D15"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-19-03",
+      "ac": "AC19",
+      "title": "RAM comparison",
+      "shall": "Measure static placement, capability heap total/free/min/largest block, concurrent peaks and per-task stack under matched workloads.",
+      "acceptance": "Startup, idle, traffic, reconnect, maintenance and fault phases included; report allocation failure, cleanup and measurement overhead.",
+      "evidence": [
+        "target measurement"
+      ],
+      "decisions": [
+        "D14",
+        "D15"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-19-04",
+      "ac": "AC19",
+      "title": "CPU comparison",
+      "shall": "Measure useful work, task/context timing, valid counter/timebase and instrumentation overhead under matched workloads.",
+      "acceptance": "Report distributions, deadline misses and resource coupling under adverse load; optimize only with preserved protection.",
+      "evidence": [
+        "target measurement"
+      ],
+      "decisions": [
+        "D03",
+        "D15"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-20-01",
+      "ac": "AC20",
+      "title": "Passive observation",
+      "shall": "Diagnostics shall not own safety authority or block required control/protection progress; queues and capture are bounded.",
+      "acceptance": "Log saturation, missing consumer and low memory show bounded loss indication while required control remains valid.",
+      "evidence": [
+        "host",
+        "target timing"
+      ],
+      "decisions": [
+        "D03",
+        "D14"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-20-02",
+      "ac": "AC20",
+      "title": "Truthful telemetry",
+      "shall": "Diagnostic values shall include validity, age, identity, units and loss status; unsupported data shall not be invented.",
+      "acceptance": "Reset, stale snapshot, counter wrap and unavailable measurements render explicit unknown or degraded status.",
+      "evidence": [
+        "host",
+        "target measurement"
+      ],
+      "decisions": [
+        "D15"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-20-03",
+      "ac": "AC20",
+      "title": "Privacy and cost",
+      "shall": "Diagnostics and optional crash capture shall have reviewed confidentiality, retention and resource overhead policy.",
+      "acceptance": "No credential disclosure; actual overhead measured with equivalent instrumentation on/off and bounded capture.",
+      "evidence": [
+        "host",
+        "security",
+        "target measurement"
+      ],
+      "decisions": [
+        "D11",
+        "D15"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-21-01",
+      "ac": "AC21",
+      "title": "State truth",
+      "shall": "UI shall distinguish requested intent, admitted mode, permitted request, applied output, observed effect and fault/unknown state.",
+      "acceptance": "Rejected, pending, stale and unsupported actions are never shown as successful physical effects.",
+      "evidence": [
+        "host UI"
+      ],
+      "decisions": [
+        "D05",
+        "D08"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-21-02",
+      "ac": "AC21",
+      "title": "Capability and identity",
+      "shall": "Local/browser controls shall reflect admitted capabilities and current boot/schema/config identity; unavailable capabilities shall not expose unverified controls.",
+      "acceptance": "Cache mismatch, reconnect, absent provider and invalid data fixtures reject stale state and disable unavailable actions.",
+      "evidence": [
+        "host UI"
+      ],
+      "decisions": [
+        "D08",
+        "D09",
+        "D16"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-21-03",
+      "ac": "AC21",
+      "title": "Local accessibility",
+      "shall": "Physical controls and indicators shall be revision-qualified; STOP remains available locally, independent of remote services.",
+      "acceptance": "Debounce, gestures, overflow/lost events, indicator and accessibility tests use qualified board and approved UI contract.",
+      "evidence": [
+        "host UI",
+        "qualified board"
+      ],
+      "decisions": [
+        "D01",
+        "D03",
+        "D16"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-21-04",
+      "ac": "AC21",
+      "title": "Original design",
+      "shall": "Browser and local presentation shall use independently authored assets, approved visual identity and bounded data display.",
+      "acceptance": "Responsive, readable, accessible views and verified asset provenance/size; no vendor asset transfer.",
+      "evidence": [
+        "host UI",
+        "build"
+      ],
+      "decisions": [
+        "D15",
+        "D16"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-22-01",
+      "ac": "AC22",
+      "title": "Exact toolchain",
+      "shall": "The project shall target ESP32-C3 and ESP-IDF 6.1.1 with effective GNU C++23 for first-party application C++ and verified toolchain/dependency identity.",
+      "acceptance": "Generated compile commands, resolved SDK/lock, final link and reproducible artifacts establish actual configuration.",
+      "evidence": [
+        "build"
+      ],
+      "decisions": [
+        "D07"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-22-02",
+      "ac": "AC22",
+      "title": "Provider policy",
+      "shall": "Libc, exception/RTTI policy, SDK providers and optimization settings shall be independently evaluated and admitted with ABI and semantic compatibility.",
+      "acceptance": "Feature-equivalent link and applicable runtime comparison including Picolibc; no isolated probe promoted to full-link evidence.",
+      "evidence": [
+        "build",
+        "target measurement"
+      ],
+      "decisions": [
+        "D07",
+        "D15"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-22-03",
+      "ac": "AC22",
+      "title": "Modularity",
+      "shall": "Each module shall own private state behind explicit versioned contracts; only selected dependencies are linked; a compatible private change shall not require unrelated module source edits.",
+      "acceptance": "Generated graph, independent contract tests, whole-image link, dependency and applicable resource/timing regression; no cyclic/private-state bypass.",
+      "evidence": [
+        "build",
+        "host"
+      ],
+      "decisions": [
+        "D07"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-22-04",
+      "ac": "AC22",
+      "title": "Frozen identity",
+      "shall": "Release candidate shall bind source, toolchain, dependencies, feature set, board compatibility and artifact hashes; changed bytes invalidate affected acceptance.",
+      "acceptance": "Independent review of exact frozen candidate; publish only identical authorized bytes and provenance/SBOM.",
+      "evidence": [
+        "build",
+        "independent review"
+      ],
+      "decisions": [
+        "D07",
+        "D12"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-23-01",
+      "ac": "AC23",
+      "title": "Mock separation",
+      "shall": "Host and non-actuating target test profiles shall not bind physical load output or grant operational permission; fixtures shall be distinguishable from real observations.",
+      "acceptance": "Generated dependency and final artifact inspection, negative binding tests; no physical claim from mocks.",
+      "evidence": [
+        "build",
+        "host"
+      ],
+      "decisions": [
+        "D07"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-23-02",
+      "ac": "AC23",
+      "title": "Production exclusion",
+      "shall": "Test-only command interfaces, synthetic providers and generic development-board I/O shall not leak into an admitted production profile.",
+      "acceptance": "Profile-specific final symbols/roots and interface reachability evidence; any separate devboard profile independently reviewed.",
+      "evidence": [
+        "build",
+        "host"
+      ],
+      "decisions": [
+        "D01",
+        "D07"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-23-03",
+      "ac": "AC23",
+      "title": "Evidence tiers",
+      "shall": "Host, model, cross-compile, full link, target runtime, qualified physical and independent review evidence shall remain distinct.",
+      "acceptance": "Receipt rejects wrong evidence tier or changed artifact; actual tests report failures and limitations without inferring product acceptance.",
+      "evidence": [
+        "independent review"
+      ],
+      "decisions": [
+        "D07",
+        "D17"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-24-01",
+      "ac": "AC24",
+      "title": "Selected capabilities",
+      "shall": "The feature manifest shall explicitly identify required, conditional, omitted and future capabilities, with required dependencies and trust constraints.",
+      "acceptance": "Unsupported or unselected capability is unavailable; selection cannot weaken local safety or admit unverified provider dialects.",
+      "evidence": [
+        "host",
+        "independent review"
+      ],
+      "decisions": [
+        "D09",
+        "D11",
+        "D16"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-24-02",
+      "ac": "AC24",
+      "title": "Optional integrations",
+      "shall": "External controller helpers, home automation, peer/family services and extra hardware shall remain unselected unless separately reviewed for scope, authority and cost.",
+      "acceptance": "No such integration is required by reference presence; remote observations cannot become independent safety evidence.",
+      "evidence": [
+        "independent review"
+      ],
+      "decisions": [
+        "D08",
+        "D09"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-24-03",
+      "ac": "AC24",
+      "title": "Applicability",
+      "shall": "A non-applicable requirement shall have reviewed rationale and scope; omitted feature is not a passing implementation.",
+      "acceptance": "Review each applicable task and acceptance domain; retain unresolved evidence and no silent closure.",
+      "evidence": [
+        "independent review"
+      ],
+      "decisions": [
+        "D17"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-25-01",
+      "ac": "AC25",
+      "title": "Role separation",
+      "shall": "Source-exposed analysts shall produce only implementation-neutral submissions; independent reviewers and implementers shall have separately attested exposure and permitted inputs.",
+      "acceptance": "Actual independent review and staffing evidence; agent name, session or owner preference alone cannot establish independence.",
+      "evidence": [
+        "independent review"
+      ],
+      "decisions": [
+        "D17"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-25-02",
+      "ac": "AC25",
+      "title": "Provenance",
+      "shall": "Reference source, private schemas, derived implementation, calibration, binary and vendor assets shall not enter product inputs; public SDK and licensed generic dependencies require separate admission.",
+      "acceptance": "Reviewed allowed-input manifest, licenses, original authorship and provenance; unknown items quarantined.",
+      "evidence": [
+        "independent review"
+      ],
+      "decisions": [
+        "D07",
+        "D17"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-25-03",
+      "ac": "AC25",
+      "title": "Traceability",
+      "shall": "Each requirement shall retain stable ID, applicable tasks, contract, test objective and evidence disposition; analyst-only source mapping stays separate from neutral package.",
+      "acceptance": "Coverage and change-impact review, supersession and exact receipt identity; no unreviewed source links in implementation handoff.",
+      "evidence": [
+        "independent review"
+      ],
+      "decisions": [
+        "D17"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    }
+  ],
+  "safety_requirements": [
+    {
+      "id": "THM-SAF-001",
+      "requirement": "Default to safe output state; verify actual board-level off behavior under reset and partial power.",
+      "domains": [
+        "AC01",
+        "AC02"
+      ],
+      "state": "DRAFT_OPEN"
+    },
+    {
+      "id": "THM-SAF-002",
+      "requirement": "Detect sensor open circuit.",
+      "domains": [
+        "AC04",
+        "AC05"
+      ],
+      "state": "DRAFT_OPEN"
+    },
+    {
+      "id": "THM-SAF-003",
+      "requirement": "Detect sensor short circuit.",
+      "domains": [
+        "AC04",
+        "AC05"
+      ],
+      "state": "DRAFT_OPEN"
+    },
+    {
+      "id": "THM-SAF-004",
+      "requirement": "Independently supervise PTC overtemperature.",
+      "domains": [
+        "AC05",
+        "AC07"
+      ],
+      "state": "DRAFT_OPEN"
+    },
+    {
+      "id": "THM-SAF-005",
+      "requirement": "Independently supervise chamber overtemperature.",
+      "domains": [
+        "AC05",
+        "AC07"
+      ],
+      "state": "DRAFT_OPEN"
+    },
+    {
+      "id": "THM-SAF-006",
+      "requirement": "Detect inadequate heat rise or contradictory actuator/sensor behavior.",
+      "domains": [
+        "AC07",
+        "AC10"
+      ],
+      "state": "DRAFT_OPEN"
+    },
+    {
+      "id": "THM-SAF-007",
+      "requirement": "Reject stale, invalid and implausible samples; separate raw safety checks from smoothing.",
+      "domains": [
+        "AC04",
+        "AC05",
+        "AC06"
+      ],
+      "state": "DRAFT_OPEN"
+    },
+    {
+      "id": "THM-SAF-008",
+      "requirement": "Watchdog and fault state must lead to safe behavior.",
+      "domains": [
+        "AC02",
+        "AC03",
+        "AC08"
+      ],
+      "state": "DRAFT_OPEN"
+    },
+    {
+      "id": "THM-SAF-009",
+      "requirement": "Power interruption must not cause unsafe automatic heating.",
+      "domains": [
+        "AC02",
+        "AC11",
+        "AC13"
+      ],
+      "state": "DRAFT_OPEN"
+    },
+    {
+      "id": "THM-SAF-010",
+      "requirement": "Enforce heater/fan interlocks based on verified physical needs.",
+      "domains": [
+        "AC07",
+        "AC08"
+      ],
+      "state": "DRAFT_OPEN"
+    },
+    {
+      "id": "THM-SAF-011",
+      "requirement": "Safety supervisor independent of regulation algorithm and network control.",
+      "domains": [
+        "AC03",
+        "AC08",
+        "AC11"
+      ],
+      "state": "DRAFT_OPEN"
+    },
+    {
+      "id": "THM-SAF-012",
+      "requirement": "Safe update, recovery and configuration-failure behavior.",
+      "domains": [
+        "AC13",
+        "AC14",
+        "AC15"
+      ],
+      "state": "DRAFT_OPEN"
+    },
+    {
+      "id": "THM-SAF-013",
+      "requirement": "Verify independent physical thermal protection.",
+      "domains": [
+        "AC02",
+        "AC07"
+      ],
+      "state": "DRAFT_OPEN"
+    },
+    {
+      "id": "THM-SAF-014",
+      "requirement": "Evaluate switch stuck-on and other single-point failures.",
+      "domains": [
+        "AC02",
+        "AC07"
+      ],
+      "state": "DRAFT_OPEN"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D01",
+      "question": "Board revision, pin/net roles, polarity, variants and peripheral lifecycle",
+      "stage": "WF-05/WF-17",
+      "gates": "THM-OPEN-001/007",
+      "closure": "Qualified isolated board and revision evidence",
+      "blocked": "No physical binding or output admission",
+      "status": "OPEN"
+    },
+    {
+      "id": "D02",
+      "question": "Independent protection, allowable thermal envelope, fault/revoke thresholds and deadline",
+      "stage": "WF-07/WF-17/WF-18",
+      "gates": "THM-OPEN-001/002/004",
+      "closure": "Qualified protection and independently reviewed limits",
+      "blocked": "No heat authorization",
+      "status": "OPEN"
+    },
+    {
+      "id": "D03",
+      "question": "Monotonic clock, timing, watchdog, interrupt and response budgets",
+      "stage": "WF-06/WF-07/WF-17/WF-19",
+      "gates": "THM-OPEN-002/006",
+      "closure": "Effective timebase and measured worst-case service",
+      "blocked": "Mock timing only; no qualified deadline",
+      "status": "OPEN"
+    },
+    {
+      "id": "D04",
+      "question": "Sensor identities, reference chain, range, calibration, uncertainty and freshness limits",
+      "stage": "WF-05/WF-06/WF-17",
+      "gates": "THM-OPEN-003",
+      "closure": "Independent metrology and approved validity envelope",
+      "blocked": "Measurements unavailable for heat",
+      "status": "OPEN"
+    },
+    {
+      "id": "D05",
+      "question": "Fan/load capabilities, feedback and protective cooling conditions",
+      "stage": "WF-07/WF-08/WF-17/WF-18",
+      "gates": "THM-OPEN-002/004",
+      "closure": "Qualified actual feedback and protection review",
+      "blocked": "No unsupported speed/airflow or heat admission",
+      "status": "OPEN"
+    },
+    {
+      "id": "D06",
+      "question": "Regulation algorithm parameters, plant model, switching and performance envelope",
+      "stage": "WF-08/WF-18",
+      "gates": "THM-OPEN-002/003",
+      "closure": "Independent model and qualified matched plant",
+      "blocked": "Mock-only parameters, not product settings",
+      "status": "OPEN"
+    },
+    {
+      "id": "D07",
+      "question": "Effective SDK, toolchain, libc, ABI, build roots, dependency lock and test profiles",
+      "stage": "WF-03/WF-04/WF-15/WF-16",
+      "gates": "THM-OPEN-009",
+      "closure": "Actual generated and linked evidence",
+      "blocked": "No product build acceptance",
+      "status": "OPEN"
+    },
+    {
+      "id": "D08",
+      "question": "Control modes, source precedence, session lease, re-arm and associated AUTO policy",
+      "stage": "WF-01/WF-08/WF-10/WF-11",
+      "gates": "THM-OPEN-002/008",
+      "closure": "Reviewed behavioral policy and original tests",
+      "blocked": "No unselected remote control or autonomous restart",
+      "status": "OPEN"
+    },
+    {
+      "id": "D09",
+      "question": "Printer models, dialects, supported fields, optional integration scope",
+      "stage": "WF-01/WF-11/WF-23",
+      "gates": "THM-OPEN-008",
+      "closure": "Authorized provider-specific evidence and selection",
+      "blocked": "No compatibility or optional capability claim",
+      "status": "OPEN"
+    },
+    {
+      "id": "D10",
+      "question": "Config schema, defaults, migration, durable fault and reset preservation",
+      "stage": "WF-09",
+      "gates": "THM-OPEN-005/008",
+      "closure": "Reviewed neutral schema and fault/transaction tests",
+      "blocked": "No unsafe default or destructive fallback",
+      "status": "OPEN"
+    },
+    {
+      "id": "D11",
+      "question": "Authentication, trust roots, credential lifecycle, exposure and provisioning policy",
+      "stage": "WF-01/WF-10/WF-14",
+      "gates": "THM-OPEN-008/010",
+      "closure": "Threat review and security/ownership evidence",
+      "blocked": "External mutation unavailable until admitted",
+      "status": "OPEN"
+    },
+    {
+      "id": "D12",
+      "question": "Actual flash/boot identity, layout, rollback, security state and compatible recovery",
+      "stage": "WF-14/WF-16/WF-20",
+      "gates": "THM-OPEN-005",
+      "closure": "Qualified identity, link and recovery evidence",
+      "blocked": "No installation, flash or security-state changes",
+      "status": "OPEN"
+    },
+    {
+      "id": "D13",
+      "question": "RF profile, reconnect/scan policy, service and workload envelope",
+      "stage": "WF-10/WF-17/WF-19",
+      "gates": "THM-OPEN-006/008",
+      "closure": "Matched radio measurements and control continuity",
+      "blocked": "No measured Wi-Fi claim",
+      "status": "OPEN"
+    },
+    {
+      "id": "D14",
+      "question": "Resource bounds, ownership, queue/parser limits and failure policy",
+      "stage": "WF-04/WF-10/WF-13/WF-19",
+      "gates": "THM-OPEN-006/009",
+      "closure": "Original resource ledger, measured peaks and failure tests",
+      "blocked": "Bounded fixture only; no unmeasured limits accepted",
+      "status": "OPEN"
+    },
+    {
+      "id": "D15",
+      "question": "Flash, RAM, CPU and Wi-Fi baseline and acceptance budgets",
+      "stage": "WF-13/WF-15/WF-19/WF-21",
+      "gates": "THM-OPEN-006/009",
+      "closure": "Eight fixed product optimization receipts",
+      "blocked": "No claimed savings",
+      "status": "OPEN"
+    },
+    {
+      "id": "D16",
+      "question": "Original logo asset, local gestures, UI contract and accessibility",
+      "stage": "WF-08/WF-12/WF-17",
+      "gates": "THM-OPEN-007/011",
+      "closure": "Approved assets, revision and accessibility review",
+      "blocked": "No vendor assets or assumed gesture mapping",
+      "status": "OPEN"
+    },
+    {
+      "id": "D17",
+      "question": "Independent reviewer/implementer, allowed inputs, licenses and scope admission",
+      "stage": "WF-02",
+      "gates": "THM-OPEN-010",
+      "closure": "Actual separate role/provenance review",
+      "blocked": "No product implementation admission",
+      "status": "OPEN"
+    }
+  ],
+  "features": [
+    {
+      "id": "CORE",
+      "capability": "Local measurement, regulation, supervision, output boundary, STOP, durable config, maintenance and passive diagnostics",
+      "disposition": "REQUIRED_DESIGN_SCOPE",
+      "condition": "Physical actuation remains unqualified"
+    },
+    {
+      "id": "MODES",
+      "capability": "Manual heat, automatic regulation, filter/fan, drying, timer",
+      "disposition": "PLANNED_REVIEW_REQUIRED",
+      "condition": "Mode contract and board capability; no numeric defaults"
+    },
+    {
+      "id": "RADIO",
+      "capability": "Wi-Fi AP/STA, network status and reconnect",
+      "disposition": "PLANNED_REVIEW_REQUIRED",
+      "condition": "Trust, resource and local-control separation"
+    },
+    {
+      "id": "WEB",
+      "capability": "Original responsive web UI and validated application API",
+      "disposition": "PLANNED_REVIEW_REQUIRED",
+      "condition": "Auth, scope, asset and cache identity"
+    },
+    {
+      "id": "PRINTER-BAMBU",
+      "capability": "Bambu Lab adapter",
+      "disposition": "CONDITIONAL_PROVIDER",
+      "condition": "Actual selected model/firmware/dialect evidence"
+    },
+    {
+      "id": "PRINTER-KLIPPER",
+      "capability": "Klipper/Moonraker adapter",
+      "disposition": "CONDITIONAL_PROVIDER",
+      "condition": "Actual selected model/configured objects and dialect"
+    },
+    {
+      "id": "PRINTER-SNAPMAKER",
+      "capability": "Snapmaker adapter",
+      "disposition": "CONDITIONAL_PROVIDER",
+      "condition": "Actual selected model/dialect evidence"
+    },
+    {
+      "id": "PRINTER-PRUSA",
+      "capability": "Prusa adapter",
+      "disposition": "CONDITIONAL_PROVIDER",
+      "condition": "Actual selected model/firmware/provider evidence"
+    },
+    {
+      "id": "NET-TRANSPORT",
+      "capability": "HTTP/MQTT/WebSocket/TLS, discovery",
+      "disposition": "CONDITIONAL_SELECTION",
+      "condition": "Select explicit transports and trust; no mandatory all-protocol build"
+    },
+    {
+      "id": "BLE",
+      "capability": "BLE provisioning",
+      "disposition": "CONDITIONAL_SELECTION",
+      "condition": "Security and resource review"
+    },
+    {
+      "id": "FAN-VARIABLE",
+      "capability": "Variable fan speed or RPM feedback",
+      "disposition": "CONDITIONAL_HARDWARE",
+      "condition": "No presumed capability"
+    },
+    {
+      "id": "AUTO-MATERIAL",
+      "capability": "Printer material and external helper policies",
+      "disposition": "UNSELECTED",
+      "condition": "Separate owner scope and authority review"
+    },
+    {
+      "id": "HA",
+      "capability": "Home automation integration",
+      "disposition": "UNSELECTED",
+      "condition": "Separate scope and security review"
+    },
+    {
+      "id": "PEER",
+      "capability": "Peer/family dashboard, extra remote sensors and ESP-NOW",
+      "disposition": "FUTURE_NOT_ADMITTED",
+      "condition": "Advisory only; no remote safety authority"
+    },
+    {
+      "id": "SAFETY-MCU",
+      "capability": "Separate wired safety MCU/hardware redesign",
+      "disposition": "FUTURE_NOT_ADMITTED",
+      "condition": "Not a retrofit instruction"
+    },
+    {
+      "id": "DEVBOARD",
+      "capability": "Separate generic development-board HIL",
+      "disposition": "CONDITIONAL_SELECTION",
+      "condition": "Separate profile, no product I/O; production exclusion"
+    },
+    {
+      "id": "OTA-USB",
+      "capability": "Authorized update/recovery utilities",
+      "disposition": "PLANNED_REVIEW_REQUIRED",
+      "condition": "Qualified exact image/board identity, no operation authorized"
+    }
+  ]
+}
