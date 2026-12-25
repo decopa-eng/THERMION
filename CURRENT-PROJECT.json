@@ -596,16 +596,25 @@
       }
     },
     "extension_link": {
-      "candidate_commit": "8c6f738c1ba4b2fb35ead6ccf13e4d6eb69bc864",
-      "run_id": 51859608523,
-      "status": "CI_PENDING_AT_OBSERVATION",
+      "candidate_commit": "ea39d0a4ef504dbbf4bfc760e68da5804d511005",
+      "run_id": 51859919086,
+      "status": "REV154_MATCHED_BACKEND_AUDIT_PENDING",
       "scope": "UNAVAILABLE_FOUNDATION_PRINTER_UPDATE_STATIC_RETENTION_ONLY",
       "first_party_units_declared": 34,
       "extension_owner_units_declared": 15,
       "public_apis_declared": 42,
       "physical_operation_authorized": false,
       "runtime_measured": false,
-      "product_image_measured": false
+      "product_image_measured": false,
+      "previous_attempt": {
+        "tested_commit": "8c6f738c1ba4b2fb35ead6ccf13e4d6eb69bc864",
+        "run_id": 51859608523,
+        "job_id": 160331255239,
+        "conclusion": "failure",
+        "elf_link_completed": true,
+        "reason": "ABSOLUTE_BACKEND_SYMBOL_CHECK_REJECTED"
+      },
+      "backend_negative_cases_declared": 6
     },
     "combined_link": {
       "status": "REV151_PACKED_CEILINGS_VERIFIED",
