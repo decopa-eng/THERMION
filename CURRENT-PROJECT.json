@@ -195,10 +195,17 @@
     "bounded_feasibility": "VERIFIED",
     "remaining": "Product final link, actual resolved providers, dependency/ABI policy, matched feature-equivalent runtime/resource measurements and independent admission remain open.",
     "detail_audit": {
-      "status": "PENDING_HOSTED_DETAIL_EVIDENCE",
+      "status": "DETAIL_RUN_IN_PROGRESS",
       "scope": "SDK-only effective config and linked artifact evidence, no product acceptance",
       "script": "tools/wf03-sdk-link/details.py",
-      "prior_repeat_run": 51710248298
+      "prior_repeat_run": 51710248298,
+      "run_id": 51710718531,
+      "tested_commit": "d5d4aa64e39320cf8636dd36a78ef2bbe23899a7"
+    },
+    "repeat_verification": {
+      "status": "SIZE_CONFIG_MAP_REPEATED_ELF_HASH_DIFFERENT",
+      "run_id": 51710248298,
+      "deterministic_elf": false
     }
   },
   "wf05": {
