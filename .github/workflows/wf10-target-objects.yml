@@ -6,6 +6,7 @@ on:
       - 'firmware/network_mock/target_object_experiment.py'
       - 'firmware/network_mock/sdk_wifi_object_experiment.py'
       - 'firmware/network_mock/sdk_wifi_config_compare.py'
+      - 'firmware/network_mock/sdk_task_object_experiment.py'
       - 'firmware/sdk_wifi_probe/**'
       - 'firmware/host/components/thm_contracts/include/**'
       - '.github/workflows/wf10-target-objects.yml'
@@ -15,6 +16,7 @@ on:
       - 'firmware/network_mock/target_object_experiment.py'
       - 'firmware/network_mock/sdk_wifi_object_experiment.py'
       - 'firmware/network_mock/sdk_wifi_config_compare.py'
+      - 'firmware/network_mock/sdk_task_object_experiment.py'
       - 'firmware/sdk_wifi_probe/**'
       - 'firmware/host/components/thm_contracts/include/**'
       - '.github/workflows/wf10-target-objects.yml'
@@ -46,4 +48,5 @@ jobs:
             export CCACHE_DISABLE=1
             python3 /work/network_mock/target_object_experiment.py /work/objects
             python3 /work/network_mock/sdk_wifi_object_experiment.py /work/sdk_wifi
+            python3 /work/network_mock/sdk_task_object_experiment.py /work/sdk_task_diag
           '
