@@ -2,11 +2,26 @@
 #include "web_lifecycle.hpp"
 #include "web_transport.hpp"
 #include "web_wire.hpp"
+#include "web_provider.hpp"
 #include <array>
 #include <cstdint>
 namespace {
 volatile std::uint32_t fixture_sink{};
-#if THM_WEB_RETAIN >= 3
+#if THM_WEB_RETAIN == 5
+// Fake raw provider only: no socket, hardware, authorization or SDK calls.
+bool raw_guard(void*,thm::WebTransferScope scope) noexcept {
+    return scope==thm::WebTransferScope{1,1};
+}
+thm::WebRawWrite raw_send(void*,thm::WebTransferScope,std::span<std::byte const> bytes) noexcept {
+    std::uint32_t checksum=0;
+    for(auto b:bytes)checksum=checksum*33U+std::to_integer<unsigned char>(b);
+    fixture_sink=checksum;
+    return {thm::WebRawOutcome::accepted,bytes.size()};
+}
+thm::WebProviderRelease raw_release(void*,thm::WebTransferScope,thm::WebClose) noexcept {
+    return thm::WebProviderRelease::confirmed;
+}
+#elif THM_WEB_RETAIN >= 3
 // Deliberately fake provider, no network or device API. Link witness only.
 thm::WebIo headers(void*,thm::WebTransferScope,thm::WebPreviewPlan const& plan) noexcept {
 #if THM_WEB_RETAIN == 4
@@ -36,7 +51,12 @@ extern "C" void app_main(){
     constexpr auto admission=WebAdmission::admitted;
     auto const plan=plan_web_preview({admission,WebMethod::get,WebRoute::preview,true,"gzip"});
     WebTransferObservation const observation{{1,1},0,admission};
+#if THM_WEB_RETAIN == 5
+    WebPreviewProvider provider({nullptr,raw_guard,raw_send,raw_release},observation.scope);
+    WebPreviewTransport transport(provider.bind(),plan,observation,{100,10});
+#else
     WebPreviewTransport transport({nullptr,headers,body,close},plan,observation,{100,10});
+#endif
     auto const first=transport.step(observation);
     auto const second=transport.step(observation);
     transport.cancel(observation.scope);

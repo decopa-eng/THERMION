@@ -8,10 +8,11 @@ import subprocess
 import sys
 
 ROOT=pathlib.Path(__file__).resolve().parent
-OWNERS=("web_asset","web_response","web_transfer","web_lifecycle","web_transport","web_wire")
+OWNERS=("web_asset","web_response","web_transfer","web_lifecycle","web_transport","web_wire","web_provider")
 OWNER_DEPENDENCIES={"web_asset":(), "web_response":("web_asset",),
                     "web_transfer":("web_asset","web_response"), "web_lifecycle":("web_transfer",),
-                    "web_transport":("web_lifecycle",), "web_wire":("web_asset","web_response")}
+                    "web_transport":("web_lifecycle",), "web_wire":("web_asset","web_response"),
+                    "web_provider":("web_wire",)}
 MEMORY_HELPERS={"memcmp","memcpy","memmove","memset","strlen"}
 sys.path.insert(0,str(ROOT.parent/"target_mock"))
 from measure_elf import summarize
@@ -171,8 +172,12 @@ def inspect(root,profile,gzip):
                  "thm::WebPreviewTransport::~WebPreviewTransport("):
         require(any(line.startswith(name) for line in symbols.splitlines())==(profile>=3),
                 "transport retained API inventory: "+name)
-    require(any(line.startswith("thm::write_web_preview_header(") for line in symbols.splitlines())==(profile==4),
+    require(any(line.startswith("thm::write_web_preview_header(") for line in symbols.splitlines())==(profile>=4),
             "wire encoder retained API inventory")
+    for name in ("thm::WebPreviewProvider::bind(","thm::WebPreviewProvider::headers(",
+                 "thm::WebPreviewProvider::body(","thm::WebPreviewProvider::close("):
+        require(any(line.startswith(name) for line in symbols.splitlines())==(profile==5),
+                "provider retained API inventory: "+name)
     if profile:
         address,size=asset[0]
         require(size==len(gzip) and retained_bytes(data,resources["load_segments"],address,size)==gzip,
@@ -220,20 +225,20 @@ def main():
     measure_source=ROOT.parent/"target_mock/measure_elf.py"
     measure_hash=sha(measure_source.read_bytes())
     results=[]
-    for profile in (0,1,2,3,4):
+    for profile in (0,1,2,3,4,5):
         print(run("idf.py","-B","build","-DIDF_TARGET=esp32c3",f"-DTHM_WEB_RETAIN={profile}","reconfigure",cwd=work),flush=True)
         print(run("ninja","-C","build","thm_web_target.elf",cwd=work),flush=True)
         results.append(inspect(ROOT,profile,gzip))
         require(all(sha((ROOT/p).read_bytes())==digest for p,digest in inputs.items()),"source drift")
         require(sha(measure_source.read_bytes())==measure_hash,"measurement helper drift")
-    a,b,c,d,e=results
+    a,b,c,d,e,f=results
     for key in ("sdkconfig_sha256","normalized_command_sha256","owner","modules"):
         require(all(p[key]==a[key] for p in results),"profile drift: "+key)
     keys=("allocated_file_backed_section_bytes","allocated_nobits_section_bytes","load_file_bytes_unique")
     print("THERMION_WEB_LINK_EXPERIMENT "+json.dumps({
-        "scope":"FIVE_PROFILE_STATIC_WEB_WIRE_LINK_ONLY_NOT_FEATURE_EQUIVALENT_PRODUCT",
+        "scope":"SIX_PROFILE_STATIC_WEB_PROVIDER_LINK_ONLY_NOT_FEATURE_EQUIVALENT_PRODUCT",
         "asset":packed,"source_inventory":inputs,"measurement_helper_sha256":measure_hash,
-        "baseline":a,"retained":b,"composition":c,"transport":d,"wire":e,
+        "baseline":a,"retained":b,"composition":c,"transport":d,"wire":e,"provider":f,
         "delta":{k:b["resources"][k]-a["resources"][k] for k in keys},
         "composition_delta_from_asset":{k:c["resources"][k]-b["resources"][k] for k in keys},
         "composition_delta_from_baseline":{k:c["resources"][k]-a["resources"][k] for k in keys},
@@ -241,6 +246,8 @@ def main():
         "transport_delta_from_baseline":{k:d["resources"][k]-a["resources"][k] for k in keys},
         "wire_delta_from_transport":{k:e["resources"][k]-d["resources"][k] for k in keys},
         "wire_delta_from_baseline":{k:e["resources"][k]-a["resources"][k] for k in keys},
+        "provider_delta_from_wire":{k:f["resources"][k]-e["resources"][k] for k in keys},
+        "provider_delta_from_baseline":{k:f["resources"][k]-a["resources"][k] for k in keys},
         "actual_flash_image_measured":False,"runtime_measured":False,"physical_operation_authorized":False
     },sort_keys=True),flush=True)
 
@@ -250,8 +257,8 @@ def selftest():
         return [{"directory":str(root),"file":str(root/p),"arguments":["riscv32-esp-elf-g++",
                 "-Os","-std=gnu++23","-Werror","-fstack-usage",f"-DTHM_WEB_RETAIN={profile}",p]}
                 for p in tuple(name+".cpp" for name in OWNERS)+("target/main/entry.cpp",)]
-    a,b,c,d,e=rows(0),rows(1),rows(2),rows(3),rows(4)
-    require(normalized_commands(a,0,root)==normalized_commands(b,1,root)==normalized_commands(c,2,root)==normalized_commands(d,3,root)==normalized_commands(e,4,root),"normalized fixture")
+    a,b,c,d,e,f=rows(0),rows(1),rows(2),rows(3),rows(4),rows(5)
+    require(normalized_commands(a,0,root)==normalized_commands(b,1,root)==normalized_commands(c,2,root)==normalized_commands(d,3,root)==normalized_commands(e,4,root)==normalized_commands(f,5,root),"normalized fixture")
     data=b"abcd1234"
     seg={"virtual_address":"0x1000","offset":4,"file_bytes":4}
     require(retained_bytes(data,[seg],0x1001,2)==b"23","retained range fixture")
@@ -262,7 +269,11 @@ def selftest():
     require(parse_stack_rows("f\t16\tstatic\ng\t32\tdynamic,bounded")[0]["bytes"]==32,"stack positive fixture")
     check_module_imports("web_transport",{"web_lifecycle_symbol","memcpy"},definitions)
     check_module_imports("web_wire",{"web_asset_symbol","web_response_symbol","memcpy"},definitions)
+    check_module_imports("web_provider",{"web_wire_symbol","memset"},definitions)
     negatives=[
+        lambda:check_module_imports("web_provider",{"web_asset_symbol"},definitions),
+        lambda:check_module_imports("web_wire",{"web_provider_symbol"},definitions),
+        lambda:normalized_commands(f,4,root),
         lambda:check_module_imports("web_wire",{"web_transport_symbol"},definitions),
         lambda:check_module_imports("web_asset",{"web_wire_symbol"},definitions),
         lambda:normalized_commands(e,3,root),

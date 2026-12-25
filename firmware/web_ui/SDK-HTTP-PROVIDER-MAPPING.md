@@ -58,3 +58,7 @@ or access policy selected here.
 ## Rev79 bridge
 
 Host-only WebPreviewProvider maps a qualified raw provider to WebTransportPort. Positive partial header, uncertain outcome, invalid counts or failed live guard abort. Only proven zero-byte backpressure retries. The raw guard must enforce actual identity, authorization and deadline before and after each call; the bridge does not establish them. Release confirmation is distinct from deferred queue acceptance. Deferred cleanup is still backend-owned, and the caller must witness closure before reusing resources. No SDK backend admitted or called.
+
+## Rev80 pinned public declaration evidence
+
+[esp_http_server.h](https://github.com/espressif/esp-idf/blob/051e4c4eb20346e043cdd47bc388fde75ff8af63/components/esp_http_server/include/esp_http_server.h), blob `f03a5cf95f30b57fc029162c1ea8f824fd69ad67`: send override (line 852), request to socket descriptor (929), raw request send (1543), session trigger close (1687). Source declarations verified; no SDK compile or live provider qualification claimed. The upcoming compile-only SDK witness must remain separate from the matched no-network ELF profiles, and may check types without invoking functions. Actual send disposition, scope generations, pre/post guard clock and admission, nonblocking bounds, closure witness and safe server ownership are still open.
