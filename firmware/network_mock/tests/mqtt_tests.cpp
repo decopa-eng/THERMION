@@ -137,6 +137,40 @@ int main(){
     wifi.notify_loss();
     check(live.acknowledge(m1,token(),1)==retired,"loss before ack");empty_retired(live.observe(token(),1));
     check(live.cleanup_complete(s1,token(),1)==ok,"live cleanup");
+    MockMqtt duplicate(policy);check(ready(duplicate,s1,0),"duplicate setup");
+    check(duplicate.inbound_begin(m1,4,1,0)==ok&&duplicate.inbound_append(m1,0,a,1,0)==ok,"duplicate partial");
+    check(duplicate.inbound_begin(m1,4,1,0)==ignored,"exact duplicate header");
+    check(duplicate.inbound_append(m1,2,b,1,0)==ok&&duplicate.inbound_complete(m1,1,0)==ok,"duplicate did not reset offset");
+    check(duplicate.inbound_begin(m1,3,1,0)==retired,"contradictory completed header");
+    empty_retired(duplicate.observe(1,0));
+    check(!duplicate.take_inbound(s1,1,0),"conflict revokes complete body");
+    MockMqtt conflict(policy);check(ready(conflict,s1,0)&&conflict.inbound_begin(m1,4,1,0)==ok,"conflict setup");
+    check(conflict.inbound_begin(m1,3,1,0)==retired,"contradictory partial header");
+    empty_retired(conflict.observe(1,0));
+    constexpr MqttMessageId zero{s1,0};
+    for(unsigned mode=0;mode<3;++mode){
+        MockMqtt x(policy);check(ready(x,s1,0),"zero sequence setup");
+        if(mode==0)check(x.inbound_begin(zero,0,1,0)==retired,"zero header");
+        if(mode==1)check(x.inbound_append(zero,0,a,1,0)==retired,"zero fragment");
+        if(mode==2)check(x.inbound_complete(zero,1,0)==retired,"zero completion");
+        empty_retired(x.observe(1,0));
+    }
+    MockMqtt full_body(policy);check(ready(full_body,s1,0),"full body setup");
+    check(full_body.enqueue(s1,pattern,1,0)==ok&&full_body.enqueue(s1,a,1,0)==ok,"full body queue");
+    auto historical=full_body.dispatch(s1,1,0);
+    check(historical&&historical->size==pattern.size()&&historical->bytes==pattern,"exact capacity outbound");
+    check(full_body.acknowledge(m1,1,0)==ok,"ack pending consumption");
+    full_body.cancel();empty_retired(full_body.observe(1,0));
+    check(!full_body.take_delivery(s1,1,0),"cancel revokes unconsumed delivery");
+    check(full_body.cleanup_complete(s1,1,0)==ok&&historical&&historical->bytes==pattern,"historical copy not live authority");
+    MockMqtt rotated(policy);check(ready(rotated,s1,0),"rotation setup");
+    check(rotated.enqueue(s1,a,1,0)==ok&&rotated.dispatch(s1,1,0).has_value(),"rotation inflight");
+    check(rotated.acknowledge(m1,2,1)==retired,"link changed before ack");
+    empty_retired(rotated.observe(2,1));
+    check(rotated.cleanup_complete(s1,2,1)==ok&&ready(rotated,s2,1),"rotate exact cleanup");
+    check(rotated.enqueue(s2,b,2,1)==ok&&rotated.dispatch(s2,2,1).has_value(),"new inflight");
+    check(rotated.acknowledge(m1,2,1)==ignored&&!rotated.take_delivery(s2,2,1),"old ack cannot satisfy new");
+    check(rotated.acknowledge({s2,1},2,1)==ok&&rotated.take_delivery(s2,2,1)==MqttMessageId{s2,1},"new exact ack");
     std::printf("THERMION_MQTT_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

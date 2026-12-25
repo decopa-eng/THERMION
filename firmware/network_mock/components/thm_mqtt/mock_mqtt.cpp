@@ -79,7 +79,16 @@ std::optional<MqttMessageId> MockMqtt::take_delivery(MqttSessionId id,std::optio
 }
 MqttResult MockMqtt::inbound_begin(MqttMessageId id,std::size_t size,std::optional<std::uint64_t> link,Tick t) noexcept {
     auto r=correlate(id.session,link,t,true);if(r!=MqttResult::accepted)return r;
-    if(!id.sequence||id.sequence<=inbound_high_)return MqttResult::ignored;
+    if(!id.sequence){retire();return MqttResult::retired;}
+    if(id.sequence<inbound_high_)return MqttResult::ignored;
+    if(id.sequence==inbound_high_) {
+        // A duplicate active header is harmless only if its length agrees.
+        // Completed-and-consumed identities remain retired.
+        if((assembling_||complete_)&&size!=incoming_.size) {
+            retire();return MqttResult::retired;
+        }
+        return MqttResult::ignored;
+    }
     if(assembling_||complete_)return MqttResult::full;
     if(size>mqtt_mock_capacity||id.sequence>policy_.maximum_messages)return MqttResult::rejected;
     // Synthetic producer sequence is contiguous; lost or skipped input retires.
@@ -89,6 +98,7 @@ MqttResult MockMqtt::inbound_begin(MqttMessageId id,std::size_t size,std::option
 }
 MqttResult MockMqtt::inbound_append(MqttMessageId id,std::size_t offset,std::span<std::uint8_t const> body,std::optional<std::uint64_t> link,Tick t) noexcept {
     auto r=correlate(id.session,link,t,true);if(r!=MqttResult::accepted)return r;
+    if(!id.sequence){retire();return MqttResult::retired;}
     if(id.sequence<inbound_high_||(!assembling_&&!complete_&&id.sequence==inbound_high_))return MqttResult::ignored;
     if(!assembling_||id!=incoming_.id||offset!=received_||body.empty()||
        received_>incoming_.size||body.size()>incoming_.size-received_) {retire();return MqttResult::retired;}
@@ -97,6 +107,7 @@ MqttResult MockMqtt::inbound_append(MqttMessageId id,std::size_t offset,std::spa
 }
 MqttResult MockMqtt::inbound_complete(MqttMessageId id,std::optional<std::uint64_t> link,Tick t) noexcept {
     auto r=correlate(id.session,link,t,true);if(r!=MqttResult::accepted)return r;
+    if(!id.sequence){retire();return MqttResult::retired;}
     if(id.sequence<inbound_high_||(!assembling_&&!complete_&&id.sequence==inbound_high_))return MqttResult::ignored;
     if(!assembling_||id!=incoming_.id||received_!=incoming_.size){retire();return MqttResult::retired;}
     assembling_=false;complete_=true;return MqttResult::accepted;

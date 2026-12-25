@@ -1,0 +1,34 @@
+{
+  "status": "VERIFIED_SYNTHETIC_MQTT_REV05",
+  "tested_commit": "6a0cc70016b1103e1e8cdd86b5da0c6ee4cba7cd",
+  "run_id": 51764820291,
+  "job_ids": [
+    160028178601,
+    160028178927
+  ],
+  "profiles": [
+    "normal",
+    "ASan/UBSan"
+  ],
+  "existing_host_checks_per_profile": 1667,
+  "wifi_checks_per_profile": 83,
+  "http_session_checks_per_profile": 93,
+  "http_request_checks_per_profile": 12951,
+  "mqtt_checks_per_profile": 2859,
+  "total_checks_per_profile": 17653,
+  "ctest_per_profile": 19,
+  "warning_markers": 0,
+  "other_successful_runs": [
+    51764820397,
+    51764820355,
+    51764820289
+  ],
+  "partition_cases": 561,
+  "scope": "SERIALIZED_SYNTHETIC_MQTT_ONLY",
+  "limits": [
+    "No actual MQTT packet ID mapping, QoS, broker, TLS/authentication, physical Wi-Fi or measured target resource budget.",
+    "Inbound and outbound callback entrypoints are separate synthetic lanes; sequences are not actual MQTT wire IDs."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
