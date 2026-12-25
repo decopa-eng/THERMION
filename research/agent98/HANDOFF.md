@@ -1,5 +1,10 @@
 # THERMION — Agent 98 | Research mandate and blind-spot register
 
+## Current continuation — 2026-12-25
+
+[Agent-neutral handover](../../AGENT-HANDOVER.md), [current manifest](../../CURRENT-PROJECT.json), [workflow Rev04](../../DEVELOPMENT-WORKFLOW.md), [research master Rev10](../CONSOLIDATED-RESEARCH.md) and [task application](../../spec/RESEARCH-APPLICATION.md) govern current continuation. RP01–RP12 desk dispositions and R062 receipt remain historical evidence. Optimization coverage is still 8/16, not product progress; eight product-level receipts require matched measurements. This file is an analyst history, not exclusive agent ownership or independent implementation admission. Original evidence and physical gates are unchanged.
+
+
 **Date:** 2026-12-24  
 **Owner assignment:** Agent 98, proactive research of relevant questions the owner may not yet know to ask.  
 **Baseline:** [`557955c5e2fb79b329b73e628c0cace1084eb713`](https://github.com/decopa-eng/THERMION/tree/557955c5e2fb79b329b73e628c0cace1084eb713)  

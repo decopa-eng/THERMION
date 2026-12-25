@@ -1,4 +1,9 @@
 # THERMION — Ajan 01 / Agent 01
+
+## Current continuation — 2026-12-25
+
+[Agent-neutral handover](../../AGENT-HANDOVER.md), [current manifest](../../CURRENT-PROJECT.json), [workflow Rev04](../../DEVELOPMENT-WORKFLOW.md), [research master Rev10](../CONSOLIDATED-RESEARCH.md) and [task application](../../spec/RESEARCH-APPLICATION.md) govern current continuation. Agent 01 discovery is bounded complete; Bambu, Klipper, Snapmaker and Prusa actual provider compatibility remains open. Earlier sequencing notes are historical; review current task-specific scope rather than restarting broad discovery. This file is an analyst history, not exclusive agent ownership or independent implementation admission. Original evidence and physical gates are unchanged.
+
 Owner instruction 24/12/2026: this complementary research workstream is Ajan 01; preserve identity when moving to another conversation.
 Canonical repository: decopa-eng/THERMION. Read current HEAD first; do not overwrite other work.
 Scope: auxiliary BIGTREETECH and Bambu Lab public sources, independent protocol research and tests, relevant upstream technology. Primary Panda Breath reverse engineering belongs to the other workstream; EmberCore and EmberBase are excluded. No device commands, security bypass, physical deployment or relaxation of safety gates.

@@ -1,5 +1,10 @@
 # THERMION — Ajan 02 / Agent 02 continuity
 
+## Current continuation — 2026-12-25
+
+[Agent-neutral handover](../../AGENT-HANDOVER.md), [current manifest](../../CURRENT-PROJECT.json), [workflow Rev04](../../DEVELOPMENT-WORKFLOW.md), [research master Rev10](../CONSOLIDATED-RESEARCH.md) and [task application](../../spec/RESEARCH-APPLICATION.md) govern current continuation. R027 supplements R001–R026; see [structural audit](dragon-structure-r027.md). Earlier experiment status and Snapmaker/Prusa sequencing notes are historical. Do not resume a previously recorded pending experiment without checking later receipts. This file is an analyst history, not exclusive agent ownership or independent implementation admission. Original evidence and physical gates are unchanged.
+
+
 ## Owner mandate — 24/12/2026
 The owner assigns this workstream the persistent project-scoped identity **Ajan 02**, authorizes participation in general GitHub research for THERMION, requires all findings to be recorded in the canonical GitHub repository, and instructs continuation from a replacement chat when the current chat fills.
 
