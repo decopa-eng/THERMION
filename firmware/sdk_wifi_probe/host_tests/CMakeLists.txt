@@ -47,3 +47,7 @@ foreach(mode IN ITEMS disabled enabled)
   endif()
   add_test(NAME sdk_task_${mode} COMMAND thm_sdk_task_${mode}_tests)
 endforeach()
+
+add_executable(thm_sdk_correlation_tests correlation_tests.cpp ../sdk_resource_correlation.cpp ../sdk_task_sample.cpp)
+target_include_directories(thm_sdk_correlation_tests PRIVATE fake ..)
+add_test(NAME sdk_resource_correlation COMMAND thm_sdk_correlation_tests)

@@ -14,6 +14,7 @@ def main(work):
     require(not work.exists() and work.parent==pathlib.Path("/work"),"not fresh diagnostic root")
     sdk=ROOT.parent/"sdk_wifi_probe"
     src=sdk/"sdk_task_sample.cpp"
+    correlation=sdk/"sdk_resource_correlation.cpp"
     probe=work/"components/task_probe/abi.cpp"
     write(work/"CMakeLists.txt",'cmake_minimum_required(VERSION 3.22)\ninclude($ENV{IDF_PATH}/tools/cmake/project.cmake)\nidf_build_set_property(MINIMAL_BUILD ON)\nproject(thm_task_probe)\n')
     settings={"CONFIG_LIBC_PICOLIBC":"y","CONFIG_COMPILER_OPTIMIZATION_SIZE":"y",
@@ -22,9 +23,9 @@ def main(work):
     write(work/"sdkconfig.defaults","".join(f"{k}={v}\n" for k,v in settings.items()))
     write(work/"main/main.cpp",'extern "C" void app_main() {}\n')
     write(work/"main/CMakeLists.txt",'idf_component_register(SRCS "main.cpp" PRIV_REQUIRES task_probe)\n')
-    write(probe,'#include "sdk_task_sampler.hpp"\n#include "freertos/FreeRTOS.h"\n#include "freertos/task.h"\nextern "C" { unsigned char thm_task_snapshot_abi[sizeof(thm::TaskSnapshot)]{}; unsigned char thm_task_delta_abi[sizeof(thm::TaskDelta)]{}; unsigned char thm_task_sdk_row_abi[sizeof(TaskStatus_t)]{}; unsigned char thm_task_workspace_abi[sizeof(thm::SdkTaskSampler)]{}; }\n')
+    write(probe,'#include "sdk_task_sampler.hpp"\n#include "sdk_resource_correlation.hpp"\n#include "freertos/FreeRTOS.h"\n#include "freertos/task.h"\nextern "C" { unsigned char thm_task_snapshot_abi[sizeof(thm::TaskSnapshot)]{}; unsigned char thm_task_delta_abi[sizeof(thm::TaskDelta)]{}; unsigned char thm_task_sdk_row_abi[sizeof(TaskStatus_t)]{}; unsigned char thm_task_workspace_abi[sizeof(thm::SdkTaskSampler)]{}; unsigned char thm_task_capture_abi[sizeof(thm::ResourceCapture)]{}; unsigned char thm_task_interval_abi[sizeof(thm::ResourceInterval)]{}; }\n')
     write(work/"components/task_probe/CMakeLists.txt",
-          "idf_component_register(SRCS "+quote(src)+' "abi.cpp" INCLUDE_DIRS '+quote(sdk)+
+          "idf_component_register(SRCS "+quote(src)+" "+quote(correlation)+' "abi.cpp" INCLUDE_DIRS '+quote(sdk)+
           " PRIV_REQUIRES freertos esp_timer)\ntarget_compile_options(${COMPONENT_LIB} PRIVATE "+FLAGS+")\n")
     run("idf.py","-B","build","-DIDF_TARGET=esp32c3","reconfigure",cwd=work)
     build=work/"build"
@@ -36,7 +37,7 @@ def main(work):
     records={}
     for row in json.loads((build/"compile_commands.json").read_text()):
         cwd=pathlib.Path(row["directory"]).resolve();path=(cwd/row["file"]).resolve()
-        if path not in {src,probe}:continue
+        if path not in {src,correlation,probe}:continue
         require(path not in records,"duplicate command")
         args,meta=compile_args(row.get("arguments") or shlex.split(row["command"]),cwd,build)
         require([a for a in args if a.startswith("-std=")][-1]=="-std=gnu++23" and
@@ -50,7 +51,7 @@ def main(work):
         require("warning:" not in run(*args,cwd=cwd).lower(),"warning")
         validate_elf(run("riscv32-esp-elf-readelf","-h",str(obj)))
         records[path]=(obj,meta)
-    require(set(records)=={src,probe} and image_inventory(build)==before,"object inventory")
+    require(set(records)=={src,correlation,probe} and image_inventory(build)==before,"object inventory")
     obj,meta=records[src];t,d,b,total=map(int,run("riscv32-esp-elf-size","-B",str(obj)).splitlines()[-1].split()[:4])
     require(t+d+b==total,"size arithmetic")
     imports=run("riscv32-esp-elf-nm","-P","-u",str(obj)).splitlines()
@@ -62,15 +63,27 @@ def main(work):
     require(all(x["qualifier"]!="dynamic" for x in rows),"unbounded stack")
     symbols=run("riscv32-esp-elf-nm","-P","-S",str(records[probe][0])).splitlines()
     sizes={}
-    for key in ("snapshot","delta","sdk_row","workspace"):
+    for key in ("snapshot","delta","sdk_row","workspace","capture","interval"):
         matches=[x.split() for x in symbols if x.startswith("thm_task_"+key+"_abi ")]
         require(len(matches)==1 and len(matches[0])==4 and matches[0][1] in {"B","D"},"ABI symbol")
         sizes[key]=int(matches[0][3],16)
     require(sizes["workspace"]==16*sizes["sdk_row"],"workspace ABI not exact scratch capacity")
+    co,cm=records[correlation]
+    ct,cd,cb,cs=map(int,run("riscv32-esp-elf-size","-B",str(co)).splitlines()[-1].split()[:4])
+    require(ct+cd+cb==cs,"correlation size arithmetic")
+    ci=run("riscv32-esp-elf-nm","-P","-u",str(co)).splitlines()
+    cn={x.split()[0] for x in ci}
+    demangled=run("riscv32-esp-elf-nm","-C","-u",str(co)).splitlines()
+    require(sum("thm::compare_task_counters(" in x for x in demangled)==1 and
+            all("thm::compare_task_counters(" in x or x.split()[-1] in {"memset","memcpy","memmove"} for x in demangled),
+            "unexpected correlation imports: "+str(cn))
+    cr=parse_stack(co.with_suffix(".su").read_text().replace(str(sdk)+"/",""))
+    require(all(x["qualifier"]!="dynamic" for x in cr),"unbounded correlation stack")
     print("THERMION_SDK_TASK_OBJECT "+json.dumps({"scope":"ISOLATED_DEBUG_STATS_OBJECTS_ONLY",
           "compiler":run("riscv32-esp-elf-g++","--version").splitlines()[0],
           "config":{k:config[k] for k in settings},"sdkconfig_sha256":sha(raw.encode()),
-          "source_sha256":sha(src.read_bytes()),"metadata":meta,"direct_compile_commands":2,
+          "source_sha256":sha(src.read_bytes()),"metadata":meta,"direct_compile_commands":3,
+          "correlation":{"text":ct,"data":cd,"bss":cb,"source_sha256":sha(correlation.read_bytes()),"metadata":cm,"undefined_symbols":ci,"stack_rows":len(cr),"max_frame":max(cr,key=lambda x:x["bytes"]),"unbounded_dynamic_rows":0},
           "text":t,"data":d,"bss":b,"abi":sizes,"stack_rows":len(rows),
           "max_frame":max(rows,key=lambda x:x["bytes"]),"undefined_symbols":imports,
           "linked_image":False,"runtime_measured":False},sort_keys=True),flush=True)

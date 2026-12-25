@@ -819,7 +819,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "VERIFIED_HOST_AND_TARGET_DMA_PREQUERY_REV55",
+    "status": "DMA_PREQUERY_REV55_VERIFIED_PHASE_CORRELATION_REV56_CI_PENDING",
     "scope": "SEPARATE_HOST_AND_TARGET_OBJECT_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -906,11 +906,14 @@
       "firmware/sdk_wifi_probe/sdk_task_sample.cpp",
       "firmware/network_mock/sdk_task_object_experiment.py",
       "firmware/sdk_wifi_probe/host_tests/task_tests.cpp",
-      "firmware/sdk_wifi_probe/sdk_task_sampler.hpp"
+      "firmware/sdk_wifi_probe/sdk_task_sampler.hpp",
+      "firmware/sdk_wifi_probe/sdk_resource_correlation.hpp",
+      "firmware/sdk_wifi_probe/sdk_resource_correlation.cpp",
+      "firmware/sdk_wifi_probe/host_tests/correlation_tests.cpp"
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Use Agent03 E013/E017/E022 resource obligations to correlate CPU and separate heap samples with qualified boot/phase/epoch identity; keep exact phase continuity and elapsed budgets, no physical execution or product admission.",
+    "next": "Verify pure phase-correlated heap/task capture validation and adjacent-interval comparison, exact target overhead. Actual phase producer and capture scheduling remain separate; no physical execution.",
     "receipt": "WF10-SDK-DMA-HEAP-PREQUERY-REV55-RECEIPT.json",
     "tested_commit": "d5bdbc5e938902259eba9ab9bf2306295127a8fa",
     "run_id": 51796110746,
