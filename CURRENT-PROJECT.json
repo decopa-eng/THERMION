@@ -819,7 +819,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "VERIFIED_HOST_AND_TARGET_RESOURCE_CAPTURE_REV57",
+    "status": "RESOURCE_CAPTURE_REV57_VERIFIED_SDK_SESSION_REV58_CI_PENDING",
     "scope": "SEPARATE_HOST_AND_TARGET_OBJECT_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -912,11 +912,14 @@
       "firmware/sdk_wifi_probe/host_tests/correlation_tests.cpp",
       "firmware/sdk_wifi_probe/sdk_resource_capture.hpp",
       "firmware/sdk_wifi_probe/sdk_resource_capture.cpp",
-      "firmware/sdk_wifi_probe/host_tests/capture_tests.cpp"
+      "firmware/sdk_wifi_probe/host_tests/capture_tests.cpp",
+      "firmware/sdk_wifi_probe/sdk_resource_session.hpp",
+      "firmware/sdk_wifi_probe/sdk_resource_session.cpp",
+      "firmware/sdk_wifi_probe/host_tests/session_tests.cpp"
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Bind existing concrete heap and task samplers to the diagnostic capture port in the isolated debug profile, exercise actual adapter source with host doubles and qualified phase-source/loss reconciliation; review measured code/stack costs. No real radio, product admission or runtime claim.",
+    "next": "Verify concrete SDK diagnostic binding with anchored heap/task budgets, phase reconciliation and disabled profile; measure target overhead. Actual Wi-Fi producer and hardware runtime remain external.",
     "receipt": "WF10-SDK-RESOURCE-CAPTURE-REV57-RECEIPT.json",
     "tested_commit": "ae73e213f630befcdcff914ffa4126a29dff9086",
     "run_id": 51798873507,

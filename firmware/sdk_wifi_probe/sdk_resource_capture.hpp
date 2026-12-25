@@ -16,6 +16,7 @@ public:
     ResourcePhaseTracker& operator=(ResourcePhaseTracker const&)=delete;
     [[nodiscard]] bool observe(ResourcePhase phase,std::uint64_t source_sequence,std::uint64_t now) noexcept;
     void lose() noexcept {fail();}
+    [[nodiscard]] bool terminal() const noexcept {return terminal_;}
     [[nodiscard]] ResourcePhaseStamp stamp(std::uint64_t now) noexcept;
 };
 // All callbacks are synchronous and serialized, non-reentrant. Phase

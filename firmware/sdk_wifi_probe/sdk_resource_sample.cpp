@@ -30,10 +30,9 @@ ResourceSample sample_internal_heap(std::uint64_t max_elapsed_us) noexcept {
 ResourceSample sample_internal_dma_heap(std::uint64_t max_elapsed_us) noexcept {
     return sample_heap(MALLOC_CAP_INTERNAL|MALLOC_CAP_DMA|MALLOC_CAP_8BIT,max_elapsed_us);
 }
-HeapPairStatus sample_internal_heap_pair(HeapPairSample& out,std::uint64_t max_elapsed_us) noexcept {
-    out={};
-    if(!max_elapsed_us)return out.status;
-    auto const internal=sample_internal_heap(max_elapsed_us);
+namespace {
+HeapPairStatus pair_at(HeapPairSample& out,std::uint64_t max_elapsed_us,std::int64_t first) noexcept {
+    auto const internal=sample_heap_at(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT,max_elapsed_us,first);
     if(internal.status!=ResourceSampleStatus::sampled){
         out.detail=internal.status;return out.status=HeapPairStatus::internal_failed;
     }
@@ -65,5 +64,25 @@ HeapPairStatus sample_internal_heap_pair(HeapPairSample& out,std::uint64_t max_e
     }
     out.internal=internal;out.dma=dma;out.detail=ResourceSampleStatus::sampled;
     return out.status=HeapPairStatus::sampled;
+}
+} // namespace
+HeapPairStatus sample_internal_heap_pair(HeapPairSample& out,std::uint64_t max_elapsed_us) noexcept {
+    out={};
+    if(!max_elapsed_us)return out.status;
+    return pair_at(out,max_elapsed_us,esp_timer_get_time());
+}
+HeapPairStatus sample_internal_heap_pair_since(HeapPairSample& out,
+    std::uint64_t anchor_us,std::uint64_t max_elapsed_us) noexcept {
+    out={};
+    if(!max_elapsed_us)return out.status;
+    auto const begin=esp_timer_get_time();
+    if(begin<0||static_cast<std::uint64_t>(begin)<anchor_us){
+        out.detail=ResourceSampleStatus::invalid_clock;return out.status=HeapPairStatus::invalid_clock;
+    }
+    auto const spent=static_cast<std::uint64_t>(begin)-anchor_us;
+    if(spent>=max_elapsed_us){
+        out.detail=ResourceSampleStatus::too_slow;return out.status=HeapPairStatus::too_slow;
+    }
+    return pair_at(out,max_elapsed_us-spent,begin);
 }
 }

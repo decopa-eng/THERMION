@@ -35,4 +35,8 @@ struct HeapPairSample {
 // Output contains no partial metrics on failure.
 [[nodiscard]] HeapPairStatus sample_internal_heap_pair(HeapPairSample& out,
     std::uint64_t max_elapsed_us) noexcept;
+// Absolute stage anchor in the same ESP Timer domain. Charge any delay
+// before the first traversal; no traversal at an exhausted deadline.
+[[nodiscard]] HeapPairStatus sample_internal_heap_pair_since(HeapPairSample& out,
+    std::uint64_t anchor_us,std::uint64_t max_elapsed_us) noexcept;
 }

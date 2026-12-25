@@ -15,6 +15,14 @@ bool valid_roster(TaskSnapshot const& s) noexcept {
 }
 TaskSampleStatus SdkTaskSampler::sample(TaskSnapshot& out,
     std::uint64_t boot_tag,std::uint64_t max_elapsed_us) noexcept {
+    return sample_impl(out,boot_tag,max_elapsed_us,false,0);
+}
+TaskSampleStatus SdkTaskSampler::sample_since(TaskSnapshot& out,std::uint64_t boot_tag,
+    std::uint64_t anchor_us,std::uint64_t max_elapsed_us) noexcept {
+    return sample_impl(out,boot_tag,max_elapsed_us,true,anchor_us);
+}
+TaskSampleStatus SdkTaskSampler::sample_impl(TaskSnapshot& out,
+    std::uint64_t boot_tag,std::uint64_t max_elapsed_us,bool anchored,std::uint64_t anchor_us) noexcept {
     out={};
 #if defined(THM_TASK_STATS)
     static_assert(sizeof(configRUN_TIME_COUNTER_TYPE)==8);
@@ -23,6 +31,13 @@ TaskSampleStatus SdkTaskSampler::sample(TaskSnapshot& out,
     if(!boot_tag||!max_elapsed_us)return out.status=TaskSampleStatus::invalid_request;
     auto const begin=esp_timer_get_time();
     if(begin<0)return out.status=TaskSampleStatus::invalid_clock;
+    if(anchored){
+        auto const start=static_cast<std::uint64_t>(begin);
+        if(start<anchor_us)return out.status=TaskSampleStatus::invalid_clock;
+        auto const spent=start-anchor_us;
+        if(spent>=max_elapsed_us)return out.status=TaskSampleStatus::too_slow;
+        max_elapsed_us-=spent;
+    }
     // Clear typed scratch before and after SDK use. No task name/handle
     // is retained as a member value after return, even on rejected samples.
     raw_.fill(TaskStatus_t{});
@@ -50,7 +65,7 @@ TaskSampleStatus SdkTaskSampler::sample(TaskSnapshot& out,
     out.boot_tag=boot_tag;out.began_us=first;out.ended_us=last;
     return out.status=TaskSampleStatus::sampled;
 #else
-    (void)boot_tag;(void)max_elapsed_us;
+    (void)boot_tag;(void)max_elapsed_us;(void)anchored;(void)anchor_us;
     return out.status;
 #endif
 }

@@ -18,11 +18,14 @@ class SdkTaskSampler final {
 #if defined(THM_TASK_STATS)
     std::array<TaskStatus_t,task_sample_capacity> raw_{};
 #endif
+    [[nodiscard]] TaskSampleStatus sample_impl(TaskSnapshot&,std::uint64_t,std::uint64_t,bool,std::uint64_t) noexcept;
 public:
     SdkTaskSampler() noexcept=default;
     SdkTaskSampler(SdkTaskSampler const&)=delete;
     SdkTaskSampler& operator=(SdkTaskSampler const&)=delete;
     [[nodiscard]] TaskSampleStatus sample(TaskSnapshot& out,
         std::uint64_t boot_tag,std::uint64_t max_elapsed_us) noexcept;
+    [[nodiscard]] TaskSampleStatus sample_since(TaskSnapshot& out,std::uint64_t boot_tag,
+        std::uint64_t anchor_us,std::uint64_t max_elapsed_us) noexcept;
 };
 }
