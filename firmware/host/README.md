@@ -41,3 +41,5 @@ WF-08 heater/fan diagnostic witnesses, [scope](../THERMAL-INTENT-MOCK-SCOPE.md);
 Thermal intent Rev02 and numeric Rev04 verified: [receipt](../../WF08-THERMAL-INTENT-REV02-RECEIPT.json). 1138 assertions per profile. Separate protective assessment time and explicit unknown feedback; no physical output.
 
 WF-09 original host preference owner and test-only storage: [scope](../CONFIG-MOCK-SCOPE.md). Actual host build audit enforces profile source/include boundaries; no physical backend. CI pending.
+
+Config Rev02 verified: [receipt](../../WF09-CONFIG-REV02-RECEIPT.json), 1211 assertions per profile and eight compiler-audit negative fixtures. Physical-only actuator provider excluded. Twelve module directories started, ten compiled component modules plus two header-only modules; no full product acceptance.

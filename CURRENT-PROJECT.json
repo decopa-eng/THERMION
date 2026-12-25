@@ -354,8 +354,8 @@
     },
     "foundation_rev02_receipt": "WF04-FOUNDATION-REV02-RECEIPT.json",
     "latest_host_regression": {
-      "tested_commit": "0d63130216b0b497ce42e1b1ffd23a7f74fe1221",
-      "run_id": 51746130310,
+      "tested_commit": "38b4911a5af77757d62c8ce5e24d725eea3b1136",
+      "run_id": 51747358960,
       "runtime_checks": 127,
       "sensor_checks": 176,
       "safety_checks": 239,
@@ -365,7 +365,9 @@
       "mode_chain_checks": 108,
       "regulation_checks": 122,
       "thermal_intent_checks": 85,
-      "ctest_cases": 10
+      "config_checks": 73,
+      "ctest_cases": 11,
+      "build_audit_negative_cases": 8
     },
     "target_regression": {
       "status": "VERIFIED_FOUNDATION_REGRESSION",
@@ -571,7 +573,7 @@
       "firmware/host/components/thm_modes/mock_modes.cpp",
       "firmware/host/tests/mode_tests.cpp"
     ],
-    "next": "Preserve verified thermal host evidence; physical-only actuator provider excluded by host architecture; host build boundary audit pending.",
+    "next": "Preserve verified non-actuating thermal modules; physical-only actuator backend excluded. No physical binding.",
     "receipt": "WF08-MODES-REV01-RECEIPT.json",
     "tested_commit": "bab4a2bcfd9185497e45dc813e9d1b0a7c676f08",
     "run_id": 51742670284,
@@ -644,14 +646,17 @@
     }
   },
   "wf09": {
-    "status": "CONFIG_REV02_CI_PENDING",
+    "status": "VERIFIED_CONFIG_REV02_HOST_ONLY",
     "scope": "HOST_ONLY_PREFERENCES_TEST_STORAGE",
     "module": "thm_config",
     "contract_revision": 2,
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify no-op readback and expanded host include-path rejection fixtures; no real storage.",
+    "next": "Implement separate host fault-record validation/restore witness and deterministic interrupted transaction evidence; keep fixture storage distinct from target thm_storage. No physical acceptance.",
     "rev01_receipt": "WF09-CONFIG-REV01-RECEIPT.json",
-    "checks_per_profile": 67
+    "checks_per_profile": 73,
+    "tested_commit": "38b4911a5af77757d62c8ce5e24d725eea3b1136",
+    "run_id": 51747358960,
+    "receipt": "WF09-CONFIG-REV02-RECEIPT.json"
   }
 }

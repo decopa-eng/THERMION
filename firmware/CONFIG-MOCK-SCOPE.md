@@ -5,3 +5,5 @@ Original thm_config owner, synthetic schema 1, immutable copies, explicit load, 
 ## Rev02 — no-op confirmation and stricter build audit
 
 [Rev01 receipt](../WF09-CONFIG-REV01-RECEIPT.json). Unchanged request re-reads the complete record before claiming unchanged; mismatch or unavailable read yields uncertainty and removes current view without writing. Returned confirmed copies are last confirmed records, not leases against external mutation. Build audit now also rejects undeclared but host-selected includes, forced include and non-host target roots. This is compiler inventory/search-path evidence, not full symbol/link/physical proof. CI pending.
+
+Rev02 verified: [receipt](../WF09-CONFIG-REV02-RECEIPT.json), 73/73 configuration assertions and eight rejected compile-audit negative fixtures per normal and sanitizer profile. No actual storage durability or physical qualification.
