@@ -28,6 +28,7 @@ public:
     explicit SdkWifiTeardown(esp_netif_t* netif) noexcept:registration_(netif),stop_(netif){}
     SdkWifiTeardown(SdkWifiTeardown const&)=delete;
     SdkWifiTeardown& operator=(SdkWifiTeardown const&)=delete;
+    [[nodiscard]] WifiTeardownPhase phase() const noexcept {return state_.phase();}
     [[nodiscard]] WifiRegistrationPhase attach() noexcept;
     [[nodiscard]] RawWifiSample take() noexcept;
     [[nodiscard]] WifiTeardownPhase begin(std::uint64_t attempt,std::uint64_t now,std::uint64_t deadline,

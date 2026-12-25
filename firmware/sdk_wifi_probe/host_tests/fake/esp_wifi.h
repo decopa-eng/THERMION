@@ -12,5 +12,6 @@ esp_err_t esp_wifi_set_storage(wifi_storage_t);
 esp_err_t esp_wifi_set_mode(wifi_mode_t);
 esp_err_t esp_wifi_get_mode(wifi_mode_t*);
 esp_err_t esp_wifi_stop();
+esp_err_t esp_wifi_start();
 esp_err_t esp_wifi_sta_get_aid(std::uint16_t*);
 }

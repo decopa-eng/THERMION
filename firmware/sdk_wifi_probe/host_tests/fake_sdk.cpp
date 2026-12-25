@@ -104,3 +104,12 @@ extern "C" esp_err_t esp_netif_attach_wifi_station(esp_netif_t* p){
 extern "C" esp_err_t esp_wifi_set_default_wifi_sta_handlers(){
     return boot_step(fake::Call::default_handlers,8)?ESP_OK:ESP_FAIL;
 }
+
+extern "C" esp_err_t esp_wifi_start(){
+    fake::record(fake::Call::start);
+    if(fake::state.start_emit_ip){
+        ip_event_got_ip_t ip{&fake::state.boot_netif,{{1},{2},{3}},true};
+        fake::deliver(IP_EVENT,IP_EVENT_STA_GOT_IP,&ip);
+    }
+    return fake::state.start_ok?ESP_OK:ESP_FAIL;
+}

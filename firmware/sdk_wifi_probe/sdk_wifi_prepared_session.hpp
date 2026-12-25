@@ -1,15 +1,18 @@
 #pragma once
 #include "sdk_wifi_boot_preparation.hpp"
 #include "sdk_wifi_teardown.hpp"
+#include "sdk_wifi_start_probe.hpp"
 #include <optional>
 namespace thm {
 enum class WifiSessionBinding : std::uint8_t { fresh, bound, unavailable, quarantined };
 // Isolated, boot-lifetime composition. One serialized control task and
-// stable context; no radio start, attempt attribution or readiness.
+// stable context; isolated first STA start candidate, no connect, attempt
+// attribution or readiness. No positive raw observation before connect.
 // A failed binding retains its callback context, never retries or releases.
 // Caller must keep the object alive through independent callback quiescence.
 class SdkWifiPreparedSession final {
     std::optional<SdkWifiTeardown> teardown_{};
+    SdkWifiStartProbe start_{};
     WifiSessionBinding binding_{WifiSessionBinding::fresh};
 public:
     SdkWifiPreparedSession() noexcept=default;
@@ -17,6 +20,9 @@ public:
     SdkWifiPreparedSession& operator=(SdkWifiPreparedSession const&)=delete;
     [[nodiscard]] WifiSessionBinding bind(SdkWifiBootPreparation& boot) noexcept;
     [[nodiscard]] WifiSessionBinding binding() const noexcept {return binding_;}
+    [[nodiscard]] WifiStartPhase request_start(std::uint64_t now,std::uint64_t deadline,
+        bool exclusive_sta,bool initial_producers_quiescent,bool upstream_loss_accounted) noexcept;
+    [[nodiscard]] WifiStartPhase poll_start(std::uint64_t now) noexcept;
     [[nodiscard]] RawWifiSample take() noexcept;
     [[nodiscard]] WifiTeardownPhase begin(std::uint64_t attempt,std::uint64_t now,std::uint64_t deadline,
         bool exclusive_sta,bool publication_revoked) noexcept;
