@@ -639,3 +639,132 @@ Classification records static presence, partial behavior, contextual evidence or
 ### Review and progress
 
 Recomputed all five E016 slot-occupation values; all agree to five decimal places. No need to redo solved CRC or compression checks in subsequent turns. Criteria 2 (unique relevant binaries analyzed), 3 (region coverage disposition), 4 (systematic hardware findings) and 5 (relevant capability classification) close for desk scope with the explicit uncertainty ledger above; no claim that every function or hardware signal is resolved. Criteria 1–10 and 13–17 closed: 15/26 = 57.69%. Remaining 11/12 and 18–26, eleven criteria. Existing product/physical gates unchanged. Next: use existing protocol/security evidence and qualified independent alternative comparisons to complete criteria 11/12/18, then consolidate priorities, evidence and residual issues without inventing additional scope. No new CI, device activity, paid resources, proprietary artifact upload or main write.
+
+
+## A03-E021 — Protocol/security residual disposition and independent technology selection matrix
+
+2026-12-25 | Source-exposed analyst; same-agent review | Input blob 4015d1932c268dd929e04a53aab69b2134051136 | Dedicated branch only.
+
+### Actual verification in this checkpoint
+
+Read owner directive sections 16–18, 24, 32–33 from the mounted text. Reopened the original ZIP and nested ZIP and extracted one application occurrence into memory. Computed SHA-256 dff7b17f1366da40e551246ea4813b050d7d0753bf4688a18e9c0c6db8efd79a, 1318176 B; parsed six segment headers. This checkpoint does not claim a new full archive CRC or executable decoding run. Repeated the case-insensitive printable-ASCII-span screen (minimum 5 B) on the mapped read-only segment, separated at the first complete HTML marker span: 194404 B HTML and 176444 B remainder. No raw vendor content printed or exported.
+
+| Marker category | HTML spans | Non-HTML spans |
+|---|---:|---:|
+| WebSocket | 10 | 39 |
+| HTTPD (generic) | 0 | 33 |
+| Authorization | 0 | 5 |
+| Certificate | 0 | 9 |
+| MQTT | 0 | 25 |
+| DHCP | 0 | 44 |
+| DNS | 0 | 17 |
+| mDNS | 0 | 8 |
+| Captive | 0 | 1 |
+| Wi-Fi (wifi substring) | 95 | 95 |
+| TLS (generic) | 0 | 122 |
+| SHA256 | 0 | 30 |
+| NimBLE | 0 | 0 |
+
+Counts overlap. The generic HTTPD and TLS predicates are not E015's narrower HTTPD-WebSocket and E013's ESP-TLS predicates; do not compare counts under different predicates. Generic BLE substring matches are too ambiguous for capability attribution and are not included. Positive strings do not establish active services, trust settings or protocol reachability. Rechecked all five E016 slot occupancy calculations independently; five-decimal outputs agree. No new savings claim.
+
+### Protocol evidence ledger and cross-source comparison
+
+Reviewed the branch's [unified master](../CONSOLIDATED-RESEARCH.md), blob 1048b3c633ffa43a434c1f85116f6def24d2cfc6, sections B/C, including provider research groups and AC16/17. Reuse E010/E013/E014/E015/E020 and existing version-scoped sources; do not transfer behavior from 04.x or auxiliary products.
+
+| Surface | Factory V1.0.3 evidence | Residual and independent action |
+|---|---|---|
+| Wi-Fi, IP, DHCP/DNS, discovery | Selected initialization configuration and resource arguments; startup Wi-Fi and DNS-labelled roles; diagnostic markers | Actual STA/AP transition, DHCP ownership, DNS/mDNS, discovery and reconnect semantics unknown; retain bounded onboarding, offline operation, link/session retirement and measured reconnect obligations AC17/18 |
+| Local web and application ingress | Embedded HTML inventory and WebSocket/HTTPD evidence; selected web task request; separate mode/activation observations | Actual HTTP method/routes, server registration, frame admission, authentication, access scope, polling/retry and state synchronization not established; implement original versioned interface and verify bounded authenticated admission |
+| Bambu MQTT/UDP | Selected printer startup pair, numeric-field table and prior report/request anchors | Validate authorized model/version/dialect, complete versus delta baseline, separate actual/target/fan observations; never elevate connection or telemetry to heat permission |
+| Klipper/Moonraker | Embedded object-query categories and alternate startup pair | Independently validate JSON-RPC result/correlation, subscriptions, readiness, field age and cache semantics; no proof of live session or supported printer |
+| Snapmaker and Prusa | No exact-image support established | Existing Agent 01 provider contracts remain conditional candidates only; do not reuse raw ordinals, assume U1 equals upstream Moonraker, or infer actual chamber/fan capability from catalogue |
+| BLE, HA, cloud | Detailed evidence attributed to different release families | No V1.0.3 support or absence claim; local-first design does not require proprietary cloud replication; optional provisioning method must be independently admitted |
+| TLS, update, durable settings | Selected TLS allocation/lifecycle edges and erased supplied storage; simple image digests and layout | No installed trust policy, key protection, authenticated update, boot confirmation or rollback proof; maintain AC13–16 and P0 evidence gates |
+
+Agent 01 BBL-02/03 corroborate the need for semantic field identity and full/delta baseline separation; KLP-03/04 support session, source-time and observation separation; SMK-06 flags the conditional cached-field versus global-eventtime distinction, not a reproduced product failure; PRU-02/03 separate local API, job, tool and server identities. Existing provider principles and module ports are sufficient for this supplement. No new provider or service approved. Detailed provider source code was not reread in this checkpoint; conclusions are scoped to the master and existing evidence references.
+
+### Defensive security assessment — upstream sources checked 2026-12-25
+
+Read Espressif's [ESP32-C3 v6.1.1 Security Overview](https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32c3/security/security.html) and [maintainer advisory index](https://github.com/espressif/esp-idf/security/advisories), plus three individual network advisories. The platform guide supports authenticated boot, confidential storage, verified TLS, secure onboarding and signed/authenticated maintenance with rollback verification. These are independent engineering requirements, not authorization to change eFuses, alter the physical device or adopt a production provisioning workflow.
+
+| Upstream record | Scope / disposition for THERMION |
+|---|---|
+| [GHSA-g764-gwc3-75m5](https://github.com/espressif/esp-idf/security/advisories/GHSA-g764-gwc3-75m5), 2026-05-21 | DHCP-server parser robustness; affected role is DHCP server, not station-only operation. Listed affected and patched release branches do not resolve the exact 6.1.1 linked artifact. Require feature/patch-lineage check and bounded local onboarding regression. |
+| [GHSA-3j8v-xgrq-5vg8](https://github.com/espressif/esp-idf/security/advisories/GHSA-3j8v-xgrq-5vg8), 2026-05-15 | WebSocket server handshake parser defect under a conditional configuration. Require retained-server feature and fixed-source verification, negative handshake tests before application authorization, and safe reset containment. Do not equate transport encryption with parser safety. |
+| [GHSA-ch63-jxm5-vmvf](https://github.com/espressif/esp-idf/security/advisories/GHSA-ch63-jxm5-vmvf), 2026-10-30 | DNS cached-address handling defect under optional multi-address configuration; maintainer lists a release/v6.1 fix commit 98e6e7a. Verify inclusion in the exact pinned checkout and actual resolver configuration; keep default bounded behavior unless a tested need exists. No claim that v6.1.1 contains or lacks this fix. |
+
+None of these is established as an exploitable condition in the supplied dirty OEM build or the independent product. The advisory index is not an exhaustive SBOM audit. Exact generated sdkconfig, final linked component versions/submodules, enabled features, license notices and patch ancestry are absent from this research supplement. Route their verification to AC16/18/22/25, THM-OPEN-008/009 and final build/release evidence. No new SDK version selected; maintain owner-selected 6.1.1 pending specific applicable correction evidence. Do not use the vendor dirty SDK descriptor to infer dependency patch status. No live service, exploit, malformed network packet, credential search, protected endpoint access or device test performed.
+
+Threat/containment mapping: untrusted discovery and telemetry -> identity/scope and current-session observation before advisory use; malformed/oversized/duplicate input -> bounded parsing and explicit rejection before commit; stale/replayed sessions -> generation and correlation validation, idempotency or defined duplicate policy; resource exhaustion -> capped admission/queues, cleanup and backpressure isolated from local control; credential disclosure -> restricted storage and redacted logs; unauthorized maintenance -> verified transport/image/authority, staged activation and qualified rollback; dependency failure/reset -> independent safe output protection. Cover each with synthetic negative fixtures first; actual driver/protocol, memory-safety and hardware fault containment require isolated verification. Preserve all prior open physical P0 gates.
+
+### Actual independent host oracle
+
+Executed a Python standard-library synthetic JSON admission model (not OEM format, not a production parser or network test). Arbitrary test-only limits: 128 bytes, exact keys epoch/seq/sample, integer-only values, current epoch 2, sequence 5..255 and sample -100..100. Strict UTF-8/JSON, reject duplicate keys, nonfinite constants, unknown/missing fields and boolean-as-integer values. No vendor samples, secrets, endpoint or real thermal units. Actual output: **22/22 fixture cases, 100/100 grid cases (6 admitted), 88/88 authority consistency checks**. The latter are a deliberately simple Boolean invariant, not an implementation-security proof. The standalone host script is stored as a reproduction appendix below, not a product dependency. Limitations: JSON materialization is acceptable only for this small host model, no production heap/timing bound; transport fragmentation, session establishment, authentication implementation, sequence wrap, concurrent publication and physical safety require separate validation.
+
+```python
+# Synthetic requirements oracle, not production parser or OEM format.
+import json,itertools
+MAX_BYTES=128
+
+def unique(pairs):
+    d={}
+    for k,v in pairs:
+        if k in d: raise ValueError('duplicate')
+        d[k]=v
+    return d
+
+def reject_constant(_): raise ValueError('nonfinite')
+
+def admit(raw,current_epoch=2,last_seq=4):
+    if len(raw)>MAX_BYTES: return False
+    try:
+        d=json.loads(raw.decode('utf-8','strict'),object_pairs_hook=unique,parse_constant=reject_constant)
+        return type(d) is dict and set(d)=={'epoch','seq','sample'} and all(type(v) is int for v in d.values()) and d['epoch']==current_epoch and last_seq<d['seq']<=255 and -100<=d['sample']<=100
+    except (ValueError,UnicodeError,RecursionError): return False
+
+valid=b'{"epoch":2,"seq":5,"sample":0}'
+fixtures=[(valid,True),(b'',False),(b'null',False),(b'[]',False),(b'{',False),(b'\xff',False),(valid+b' '+b' '*128,False),(valid+b'{}',False),(b'{"epoch":2,"seq":5,"sample":0,"sample":1}',False),(b'{"epoch":2,"seq":5,"sample":NaN}',False),(b'{"epoch":2,"seq":5,"sample":Infinity}',False),(b'{"epoch":2,"seq":5,"sample":true}',False),(b'{"epoch":2,"seq":5,"sample":0.0}',False),(b'{"epoch":2,"seq":5,"sample":{}}',False),(b'{"epoch":2,"seq":5}',False),(b'{"epoch":2,"seq":5,"sample":0,"unknown":1}',False),(b'{"epoch":1,"seq":5,"sample":0}',False),(b'{"epoch":2,"seq":4,"sample":0}',False),(b'{"epoch":2,"seq":256,"sample":0}',False),(b'{"epoch":2,"seq":5,"sample":101}',False),(b'{"epoch":2,"seq":5,"sample":-100}',True),(valid+b' '*(128-len(valid)),True)]
+assert all(admit(x)==want for x,want in fixtures)
+# Test normalized, synthetic input with oracle expressed separately.
+rows=0; accepted=0
+for epoch,seq,sample in itertools.product(range(4),[0,4,5,255,256],[-101,-100,0,100,101]):
+    raw=json.dumps(dict(epoch=epoch,seq=seq,sample=sample)).encode()
+    expected=epoch==2 and seq in (5,255) and sample in (-100,0,100)
+    got=admit(raw); assert got==expected
+    accepted+=got;rows+=1
+# Separately check that valid observation can never grant missing permit.
+checks=0
+for raw,_ in fixtures:
+    for auth,permit in itertools.product([False,True],repeat=2):
+        authorized_observation=auth and admit(raw)
+        request_eligible=authorized_observation and permit
+        assert not request_eligible or (auth and permit)
+        checks+=1
+print('fixtures',len(fixtures),'grid',rows,'grid accepted',accepted,'authority checks',checks)
+```
+
+### Independent alternatives matrix (qualitative, not a product selection)
+
+Apply directive section 24 across the existing architecture and resource studies. Hardware compatibility means suitability as a candidate for C3, not qualification of the owned board. Cost/determinism columns are expected trade-offs, not measured savings; no arbitrary numerical scores. All original algorithms/interfaces are to be independently authored. For SDK components use only the pinned public contracts with a verified dependency manifest, license/notice and maintained version; third-party candidates require explicit provenance, licensing, patch maintenance and retained-build checks. No license or maintenance certification from a component's presence in the catalogue.
+
+| Domain and alternatives | Functional fit / C3 / modularity | Flash / RAM / CPU / timing trade-off | Reliability, safety, security and verification | Decision / value |
+|---|---|---|---|---|
+| Direct typed bounded ports vs dynamic plugins/event bus | Static composition preserves module substitution and private state | Avoid per-module task/queue overhead; direct calls need bounded execution | Verify graph, ABI, lifetimes, authority and whole-image budgets | Prefer existing static composition; high |
+| Threshold/hysteresis, original PID or hybrid regulation | All candidates subject to qualified plant and actuator capabilities | Simple policy may be cheaper; PID/state/calibration overhead depends on implementation | Compare matched plant response, disturbance, saturation and independent supervision; no inherited gains or switching topology | Benchmark, no winner; high |
+| Recomputed mean vs widened rolling sum vs median/other filters | Independently selected measurement/response contract | Rolling sum bounds repeated work but widening/division costs remain; median may reject spikes at additional work | E018 integer oracle only; require numerical and fault/age/response agreement | Compare rolling sum first; high |
+| Relative polling vs deadline/event-driven bounded work | One C3 core; no new task per module | Events can reduce idle work, queue bursts/backlog can worsen tails | Loss/coalescing semantics, independent deadlines, STOP and cache-off closure | Retain explicit deadline and bounded event paths; high |
+| Fixed-capacity values/queues vs dynamic/zero-copy | Choose ownership and lifetime at each port | Static budgets consume reserved space; heap or borrows vary with load | Measure overflow, allocation failure, fragmentation and retired callbacks; reject unsafe borrowing | Prefer bounded values at critical boundaries; high |
+| JSON whole-message vs bounded parser/streaming; binary internal representation | Provider wire formats constrain boundary; independent internal types | Streaming may lower peak and copies, raises state-machine complexity; compact binary is not automatic wire compatibility | Require complete message admission, type/range/duplicate/fragment validation and bounded work; do not invent proprietary format | Retain JSON where required, compare bounded parser; high |
+| Local HTTP/WebSocket vs MQTT vs polling | Different provider/delivery semantics; no universal transport | Persistent sessions trade steady heap for latency; polling cost and traffic can rise | Auth, version, ordering, per-field age, backpressure and offline control | Selected adapters only; benchmark feature-matched; high |
+| Versioned whole-record vs multi-key or dual-generation NVS publication | Use public SDK storage through one owning service | Coalescing can reduce writes; whole records or dual generations increase transient storage | E012 durability boundary; interruption, wear, migration and explicit fault persistence tests | Choose only after durable-state contract and fault model; high |
+| Native SDK HAL vs additional abstraction framework | Typed board-specific HAL with isolated raw output authority | Thin boundary can reduce dependencies; interface cost must be measured | Qualified board revision, pin conflict/reset and cache-safe closure | Existing architecture; high |
+| Release compiler profile, save/restore, logging/libc and precompressed UI | E016 and pinned Agent 98 SDK constraints | Feature-equivalent map comparison; speed, stack, logging and streaming trade-offs | Retain safety checks, useful diagnostics, trust and reproducible artifact identity; no forced unsupported ISA/LTO | Ranked independent A/B experiments; high |
+| Passive snapshots/counters vs unbounded tracing | Separate diagnostic and control contexts | Bounded capture avoids unnecessary formatting; tracing perturbs CPU/heap | Loss/age explicit, no mutable safety pointers; compare clean and instrumented builds | Prefer bounded production diagnostics; high |
+| Public SDK security primitives vs bespoke crypto/provisioning | Maintained standard provider preferred where applicable | Verify actual linked crypto/TLS memory and flash | Peer/owner authentication, storage, release signing and recovery qualification; never reduce trust for optimization | Reject bespoke crypto absent justified requirement; high |
+| Host oracle/contract tests vs isolated target stress vs physical acceptance | Complementary test layers, not interchangeable | Host cheapest; isolated target required for resource/timing; physical fixture for plant/barrier effects | Negative inputs, mutation, allocation failures, reset/rollback, independent qualified hardware verification | All applicable tiers; high |
+
+Maintainability is favored through one owner per state, versioned interfaces and explicit decision receipts; avoid a separate framework or dependency unless it solves a demonstrated need. No new code in the product, adopted numerical parameters, provider admission, or build optimization result. All selected alternatives remain conditional on exact SDK/hardware, generated profile, licensing and matched verification. Historical Agent 98/99 and Agent 01 research already gives source routes; no duplicate research denominator.
+
+### Progress and next action
+
+Desk criteria 11 (relevant network/protocol investigation), 12 (defensive security implications), 18 (relevant alternatives assessed) close for bounded research only. Protocol support, complete implementation trust, SBOM/fix ancestry, actual target timing, performance and physical deployment acceptance remain explicitly unresolved. Criteria 1–18 closed: 18/26 = 69.23%. Remaining 19–26: consolidate cross-source corrections, priorities, applicable regression evidence, reproducibility, canonical branch integration and residual/final review. The historical main master is not changed. Do not merge this branch without owner authorization. Actual local checks in E021 include 22+100+88 = 210 synthetic cases and selected image/accounting rechecks; no CI run or hardware action. Keep separate from earlier case counts.
