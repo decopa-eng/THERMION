@@ -14,7 +14,7 @@
         "AC25"
       ],
       "source": "research/agent00-primary-catalogue.md",
-      "anchor": "Domain A"
+      "anchor": "A. Primary image and provenance"
     },
     {
       "id": "A00-B",
@@ -27,7 +27,7 @@
         "AC11"
       ],
       "source": "research/agent00-primary-catalogue.md",
-      "anchor": "Domain B"
+      "anchor": "B. Thermal request, fault and safety control"
     },
     {
       "id": "A00-C",
@@ -39,7 +39,7 @@
         "AC10"
       ],
       "source": "research/agent00-primary-catalogue.md",
-      "anchor": "Domain C"
+      "anchor": "C. Sensor acquisition, calibration and freshness"
     },
     {
       "id": "A00-D",
@@ -52,7 +52,7 @@
         "AC23"
       ],
       "source": "research/agent00-primary-catalogue.md",
-      "anchor": "Domain D"
+      "anchor": "D. Startup, interrupts, reset and independent physical protection"
     },
     {
       "id": "A00-E",
@@ -62,7 +62,7 @@
         "AC21"
       ],
       "source": "research/agent00-primary-catalogue.md",
-      "anchor": "Domain E"
+      "anchor": "E. Operating modes, local inputs and indicators"
     },
     {
       "id": "A00-F",
@@ -74,7 +74,7 @@
         "AC24"
       ],
       "source": "research/agent00-primary-catalogue.md",
-      "anchor": "Domain F"
+      "anchor": "F. Printer telemetry, AUTO freshness and public protocol boundaries"
     },
     {
       "id": "A00-G",
@@ -85,7 +85,7 @@
         "AC24"
       ],
       "source": "research/agent00-primary-catalogue.md",
-      "anchor": "Domain G"
+      "anchor": "G. BLE provisioning and radio lifecycle"
     },
     {
       "id": "A00-H",
@@ -97,7 +97,7 @@
         "AC22"
       ],
       "source": "research/agent00-primary-catalogue.md",
-      "anchor": "Domain H"
+      "anchor": "H. OTA integrity, journal and recovery"
     },
     {
       "id": "A00-I",
@@ -107,7 +107,7 @@
         "AC15"
       ],
       "source": "research/agent00-primary-catalogue.md",
-      "anchor": "Domain I"
+      "anchor": "I. Persistent schema, deferred writes and migration"
     },
     {
       "id": "A00-J",
@@ -118,7 +118,7 @@
         "AC19"
       ],
       "source": "research/agent00-primary-catalogue.md",
-      "anchor": "Domain J"
+      "anchor": "J. Network and crypto resource lifecycle"
     },
     {
       "id": "A00-K",
@@ -129,7 +129,7 @@
         "AC22"
       ],
       "source": "research/agent00-primary-catalogue.md",
-      "anchor": "Domain K"
+      "anchor": "K. Heap, SRAM and power budget"
     },
     {
       "id": "A00-L",
@@ -144,7 +144,7 @@
         "AC20"
       ],
       "source": "research/agent00-primary-catalogue.md",
-      "anchor": "Domain L"
+      "anchor": "L. Scheduler, timers and synchronization"
     },
     {
       "id": "A99-W01",
@@ -1052,7 +1052,7 @@
         "AC25"
       ],
       "source": "research/CONSOLIDATED-RESEARCH.md",
-      "anchor": "B.2 domain register and M"
+      "anchor": "B.2 Domain register"
     },
     {
       "id": "A01-BAMBU",

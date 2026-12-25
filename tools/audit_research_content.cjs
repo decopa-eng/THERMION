@@ -52,10 +52,16 @@ function audit(w,m,inv,policy,files,readBytes){
   // Exact links only; basename fallback is separately labelled, never proof of use.
   for(const line of lines){for(const hit of line.matchAll(/\]\(([^)\n]+)\)|<(https?:\/\/[^>\s]+)>/g)){const to=resolve(p,hit[1]||hit[2]);if(to&&to!==p)linked(p,to);}}
   const ids=unique((bytes.toString("utf8").match(/\b(?:THM-[A-Z][A-Z0-9-]*-\d{2,4}|AC(?:0[1-9]|1\d|2[0-5])|A01-ORTAK-\d{2}|DF-\d{2}|RP\d{2}|(?:FW|RAM|CPU|WIFI)-0[1-4])\b/g)||[])).sort();
-  const gs=unique([...groups,...prior.groups]),domains=unique(rules.filter(r=>gs.includes(r.id)).flatMap(r=>r.domains));
-  const tasks=m.tasks.filter(t=>t.domains.some(x=>domains.includes(x))).map(t=>t.id);
-  const stages=unique(tasks.map(id=>m.tasks.find(t=>t.id===id).stage)).sort();
-  reports.push({path:p,sha256:crypto.createHash("sha256").update(bytes).digest("hex"),bytes:bytes.length,lines:lines.length,groups:gs,content_groups:groups,anchors,explicit_ids:ids,domain_candidates:domains,task_candidates:tasks,stage_candidates:stages,status:"REVIEW_REQUIRED"});
+  // Distinguish prior subject routing from incidental content. Neither is independent admission.
+  const corroborated=prior.groups.filter(x=>groups.includes(x)),unconfirmed=prior.groups.filter(x=>!groups.includes(x)),context=groups.filter(x=>!prior.groups.includes(x));
+  const routeGroups=inv.groups.filter(x=>prior.groups.includes(x.id));
+  const routeStages=unique(routeGroups.flatMap(x=>x.stages)),representatives=unique(routeGroups.flatMap(x=>x.tasks));
+  const domains=unique(rules.filter(r=>prior.groups.includes(r.id)).flatMap(r=>r.domains));
+  const directPackages=m.source_packages.filter(x=>x.source===p);
+  const directPackageIds=directPackages.map(x=>x.id);
+  const tasks=m.tasks.filter(t=>representatives.includes(t.id)|| (routeStages.includes(t.stage)&&t.domains.some(x=>domains.includes(x)))||t.research_sources.some(x=>directPackageIds.includes(x))).map(t=>t.id);
+  const stages=unique([...routeStages,...tasks.map(id=>m.tasks.find(t=>t.id===id).stage)]).sort();
+  reports.push({path:p,sha256:crypto.createHash("sha256").update(bytes).digest("hex"),bytes:bytes.length,lines:lines.length,groups:prior.groups,content_groups:groups,corroborated_groups:corroborated,unconfirmed_groups:unconfirmed,context_groups:context,anchors,explicit_ids:ids,domain_candidates:domains,source_package_ids:directPackageIds,task_candidates:tasks,stage_candidates:stages,status:"REVIEW_REQUIRED"});
  }
  const byReport=new Map(reports.map(x=>[x.path,x])),artifacts=[];
  for(const p of files.filter(x=>!reportSet.has(x)&&!policy.report_exclusion.includes(x)).sort()){
@@ -68,9 +74,19 @@ function audit(w,m,inv,policy,files,readBytes){
  const summary={reports:reports.length,content_scanned:reports.filter(x=>x.content_groups.length).length,report_lines:reports.reduce((n,x)=>n+x.lines,0),report_bytes:reports.reduce((n,x)=>n+x.bytes,0),content_anchor_count:reports.reduce((n,x)=>n+x.anchors.length,0),explicit_id_occurrences:reports.reduce((n,x)=>n+x.explicit_ids.length,0),artifacts:artifacts.length,tracked_research_files:files.length,excluded_navigation:files.filter(x=>policy.report_exclusion.includes(x)).length,artifact_basis:Object.fromEntries(unique(artifacts.map(x=>x.basis)).map(k=>[k,artifacts.filter(x=>x.basis===k).length]))};
  return {summary,reports,artifacts};
 }
+function routeFixture(){
+ const files=["research/example.md","research/sample.json","research/unlinked.json"];
+ const raw={"research/example.md":"# Prusa observations\n\nThe hardware safety disclaimer mentions GPIO and heater.\n\n[fixture](sample.json)\n","research/sample.json":"{}","research/unlinked.json":"{}"};
+ const w={phases:[]},m={tasks:[{id:"printer_task",stage:"WF-11",domains:["AC12"],research_sources:[]},{id:"hardware_task",stage:"WF-05",domains:["AC01"],research_sources:[]}],source_packages:[]};
+ const inv={entries:[{path:files[0],groups:["printer"]}],groups:[{id:"printer",stages:["WF-11"],tasks:["printer_task"]}]};
+ const policy={rules:[{id:"printer",domains:["AC12"],pattern:"Prusa"},{id:"hardware",domains:["AC01"],pattern:"GPIO"}],report_exclusion:[]};
+ const a=audit(w,m,inv,policy,files,p=>Buffer.from(raw[p]));
+ return {context_only:a.reports[0].context_groups.includes("hardware")&&!a.reports[0].task_candidates.includes("hardware_task"),direct_link:a.artifacts.find(x=>x.path===files[1]).basis==="EXPLICIT_REPORT_LINK",unlinked_not_promoted:a.artifacts.find(x=>x.path===files[2]).basis==="UNIFIED_CATALOGUE_TRIAGE",preserved_subject:a.reports[0].task_candidates.includes("printer_task")};
+}
 if(require.main===module){
  const w=read("DEVELOPMENT-WORKFLOW.json"),m=read("spec/RESEARCH-APPLICATION.json"),g=read("spec/MODULE-GRAPH.json"),c=read("spec/MODULAR-RESEARCH-CROSSWALK.json"),d=read("research/agent02/dragon-structure-r027.json"),inv=read("research/RESEARCH-TO-WORKFLOW.json"),pol=read("spec/RESEARCH-CONTENT-POLICY.json");
  const backlog=[...fs.readFileSync(path.join(root,"DEVELOPMENT-BACKLOG.md"),"utf8").matchAll(/^- \[[ xX]\] (THM-WP-[A-Z0-9]+-\d{2}) — (.+)$/gm)].map(x=>({id:x[1],title:x[2]}));
+ const fixture=routeFixture();console.log("THERMION_ROUTE_FIXTURE "+JSON.stringify(fixture));if(Object.values(fixture).some(x=>x!==true))throw Error("route fixture failed");
  const test=negativeTests(w,m,g,backlog,c,d);console.log(JSON.stringify(test));if(!test.passed)process.exitCode=1;
  for(const s of m.source_packages)if(!fs.existsSync(path.join(root,s.source)))throw Error("source file missing "+s.id);
  const files=cp.execFileSync("git",["ls-files","-z","research"],{cwd:root}).toString("utf8").split("\0").filter(Boolean);
@@ -79,6 +95,10 @@ if(require.main===module){
  console.log("THERMION_CONTENT_SUMMARY "+JSON.stringify(result.summary));
  const out=process.argv[2];if(out){fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,JSON.stringify(result,null,2)+"\n");}
  // Compact content-index receipt, one report per line; no raw source text.
- for(const x of result.reports)console.log("THERMION_REPORT "+JSON.stringify([x.path,x.sha256,x.bytes,x.lines,x.content_groups,x.anchors.map(a=>[a.group,a.line,a.basis]),x.explicit_ids.length]));
+ for(const x of result.reports)console.log("THERMION_REPORT "+JSON.stringify([x.path,x.sha256,x.bytes,x.lines,x.groups,x.corroborated_groups,x.unconfirmed_groups,x.context_groups,x.anchors.map(a=>[a.group,a.line,a.basis]),x.explicit_ids,x.source_package_ids,x.stage_candidates,x.task_candidates]));
+ for(const x of result.artifacts)console.log("THERMION_ARTIFACT "+JSON.stringify([x.path,x.sha256,x.bytes,x.report_candidates,x.basis]));
+ const sourceAnchors=m.source_packages.map(s=>{const lines=fs.readFileSync(path.join(root,s.source),"utf8").split(/\r?\n/);const lower=s.anchor.toLowerCase();let line=lines.findIndex(x=>/^#{1,6}\s/.test(x)&&x.toLowerCase().includes(lower));if(line<0)line=lines.findIndex(x=>x.toLowerCase().includes(lower));return [s.id,s.source,line+1,s.anchor];});
+ for(const x of sourceAnchors)console.log("THERMION_PACKAGE "+JSON.stringify(x));
+ console.log("THERMION_ROUTE_SUMMARY "+JSON.stringify({corroborated_groups:result.reports.reduce((n,x)=>n+x.corroborated_groups.length,0),unconfirmed_groups:result.reports.reduce((n,x)=>n+x.unconfirmed_groups.length,0),context_groups:result.reports.reduce((n,x)=>n+x.context_groups.length,0),packages_anchored:sourceAnchors.filter(x=>x[2]>0).length,packages_total:sourceAnchors.length}));
 }
 module.exports={validate,negativeTests,audit};

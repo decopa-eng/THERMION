@@ -141,5 +141,8 @@
     "research/RESEARCH-TO-WORKFLOW.md"
   ],
   "generated_exclusion": [],
-  "source_packages": 98
+  "source_packages": 98,
+  "primary_route_policy": "Previously reviewed topic route intersected with actual content signals where available; exact source-package domain routes retained. Incidental body signals are context only. Prior topic without a signal is a review candidate, not confirmed direct use. Every direct task belongs to an applicable routed stage and domain, unless an explicit source-package/task route supplies it.",
+  "supporting_artifacts_policy": "Hash and report-owner candidates; direct link is evidence navigation only. Unlinked or same-stem/catalogue candidate requires analyst review before use.",
+  "revision": "02"
 }

@@ -1,6 +1,6 @@
 # THERMION — Unified Research and Evidence Catalogue
 
-**Document:** THM-RESEARCH-MASTER · **Revision:** 09 · **Date:** 2026-12-25  
+**Document:** THM-RESEARCH-MASTER · **Revision:** 10 · **Date:** 2026-12-25  
 **Scope:** Agents 00, 01, 02, 98 and 99 · **Language:** Technical English  
 **Pinned source snapshot:** [`d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc`](https://github.com/decopa-eng/THERMION/tree/d7b76a44b1fd2165427cc053aa5bb0bfe4f8a3bc)  
 **Current inventory snapshot:** `1b6554d11a9c50ed2daf06710a7459ee06b28a08` (see Sections K–P)  
@@ -3359,3 +3359,8 @@ Full component mapping and exact task IDs in R027. No physical or implementation
 [Complete report-to-stage routing (Workflow Rev03)](RESEARCH-TO-WORKFLOW.md) includes all 360 source Markdown records; see exact task and component mapping, source identity and navigation limitations.
 
 Routing recheck: five formerly ambiguous report topics directly reviewed; task-owner stages included and release provenance mapped. The index remains navigation, not full corpus semantic review.
+
+
+## R. Research application workflow (Rev10)
+
+[Task-level application](../spec/RESEARCH-APPLICATION.md) binds all 342 original tasks to 25 acceptance domains, all 33 component candidates and 98 canonical research package pointers across the five agents. [Content policy](../spec/RESEARCH-CONTENT-POLICY.json) and [audit tool](../tools/audit_research_content.cjs) scan each tracked source Markdown and supporting artifact, retain exact content anchors and separate subject routes from incidental contextual signals. Original evidence, corrections, provider scope and independent reviewed neutral handoff remain controlling. This is not independent semantic admission, product implementation or physical evidence.

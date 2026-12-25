@@ -1,12 +1,12 @@
 # Research application by development task
 
-Revision 02 | Analyst planning only. All 342 original tasks map to candidate research sources, acceptance domains, modules and evidence. Domain association is a reading pointer, not automatic applicability. Independent reviewed neutral handoff, selected scope and physical gates remain mandatory.
+Revision 03 | Analyst planning only. All 342 original tasks map to candidate research sources, acceptance domains, modules and evidence. Domain association is a reading pointer, not automatic applicability. Independent reviewed neutral handoff, selected scope and physical gates remain mandatory.
 
 ## Source packages
 
 | ID | Source | Domains |
 |---|---|---|
-| A00-A | [research/agent00-primary-catalogue.md](../research/agent00-primary-catalogue.md) (Domain A) | AC01, AC02, AC15, AC22, AC25 |
+| A00-A | [research/agent00-primary-catalogue.md](../research/agent00-primary-catalogue.md) (A. Primary image and provenance) | AC01, AC02, AC15, AC22, AC25 |
 | A00-B | [research/agent00-primary-catalogue.md](../research/agent00-primary-catalogue.md) (Domain B) | AC03, AC07, AC08, AC09, AC10, AC11 |
 | A00-C | [research/agent00-primary-catalogue.md](../research/agent00-primary-catalogue.md) (Domain C) | AC04, AC05, AC06, AC07, AC10 |
 | A00-D | [research/agent00-primary-catalogue.md](../research/agent00-primary-catalogue.md) (Domain D) | AC01, AC02, AC03, AC07, AC08, AC23 |
@@ -453,3 +453,5 @@ Revision 02 | Analyst planning only. All 342 original tasks map to candidate res
 | THM-WP-RES-05 — Investigate unresolved indirect calls only for a concrete product requirement | WF-23 | AC08, AC22, AC24, AC25 | thm_app, thm_contracts, thm_output_gate, thm_platform, thm_printer_common, thm_provisioning, thm_regulation, thm_safety | Concrete unresolved flow question only; preserve uncertainty and independence. |
 
 [Complete task-to-source pointers](RESEARCH-APPLICATION.json). No completed tasks implied.
+
+Source package anchors use actual catalogue headings; exact line receipts are produced by the content audit. Context signals must not become direct task dependencies.
