@@ -1,8 +1,16 @@
 #include "web_wire.hpp"
 #include <array>
+#include <cstring>
 #include <limits>
 namespace thm {
 namespace {
+constexpr std::string_view length_prefix="Content-Length: ";
+constexpr std::string_view newline="\r\n";
+constexpr std::string_view representation_fields="Content-Type: text/html; charset=utf-8\r\nContent-Encoding: gzip\r\n";
+constexpr std::string_view cache_field="Cache-Control: no-store\r\n";
+constexpr std::string_view vary_field="Vary: Accept-Encoding\r\n";
+constexpr std::string_view allow_field="Allow: GET, HEAD\r\n";
+constexpr std::string_view close_field="Connection: close\r\n\r\n";
 std::string_view status_line(unsigned status) noexcept {
     switch(status){
     case 200:return "HTTP/1.1 200 OK\r\n";
@@ -14,45 +22,54 @@ std::string_view status_line(unsigned status) noexcept {
     default:return {};
     }
 }
+// All parts are fixed bounded strings, except the bounded decimal length.
+// Capacity is proven once before this helper is called.
+void append(char*& dest,std::string_view part) noexcept {
+    if(part.empty())return;
+    std::memcpy(dest,part.data(),part.size());
+    dest+=part.size();
+}
 }
 std::size_t write_web_preview_header(WebPreviewPlan const& plan,std::span<char> output) noexcept {
-    auto const status=status_line(plan.status());
+    auto const code=plan.status();
+    auto const status=status_line(code);
     if(status.empty())return 0;
     auto const length=plan.content_length();
-    auto const type=plan.content_type(),encoding=plan.content_encoding();
-    auto const vary=plan.vary(),allow=plan.allow();
-    // Only immutable planner-owned values; no external header interpolation.
-    if(plan.status()==200){
-        if(!length||type!="text/html; charset=utf-8"||encoding!="gzip"||
-           vary!="Accept-Encoding"||!allow.empty())return 0;
-    }else if(length||plan.send_body()||!type.empty()||!encoding.empty()||
-             vary!=(plan.status()==406?"Accept-Encoding":"")||
-             allow!=(plan.status()==405?"GET, HEAD":""))return 0;
-    if(plan.cache_control()!="no-store")return 0;
+    // Validate the same immutable planner metadata as the previous encoder.
+    // Emit only fixed literals; no request-controlled header interpolation.
+    bool const success=code==200;
+    bool const vary=success||code==406;
+    bool const allow=code==405;
+    if(success){
+        if(!length||plan.content_type()!="text/html; charset=utf-8"||
+           plan.content_encoding()!="gzip"||!plan.allow().empty())return 0;
+    }else if(length||plan.send_body()||!plan.content_type().empty()||
+             !plan.content_encoding().empty()||
+             plan.allow()!=(allow?"GET, HEAD":""))return 0;
+    if(plan.vary()!=(vary?"Accept-Encoding":"")||plan.cache_control()!="no-store")return 0;
     std::array<char,std::numeric_limits<std::size_t>::digits10+1> digits{};
     auto n=length;
     std::size_t pos=digits.size();
     do{digits[--pos]=static_cast<char>('0'+n%10);n/=10;}while(n);
     std::string_view const decimal{digits.data()+pos,digits.size()-pos};
-    // Fixed array of bounded views. First calculate exact required capacity;
-    // only then write, so insufficient capacity never emits a partial header.
-    std::string_view const parts[]={
-        status,"Content-Length: ",decimal,"\r\n",
-        type.empty()?"":"Content-Type: ",type,type.empty()?"":"\r\n",
-        encoding.empty()?"":"Content-Encoding: ",encoding,encoding.empty()?"":"\r\n",
-        "Cache-Control: no-store\r\n",
-        vary.empty()?"":"Vary: ",vary,vary.empty()?"":"\r\n",
-        allow.empty()?"":"Allow: ",allow,allow.empty()?"":"\r\n",
-        "Connection: close\r\n\r\n"
-    };
-    std::size_t total=0;
-    for(auto part:parts){
-        if(part.size()>web_wire_header_limit-total)return 0;
-        total+=part.size();
-    }
-    if(output.size()<total)return 0;
-    std::size_t written=0;
-    for(auto part:parts)for(char c:part)output[written++]=c;
-    return written;
+    // The maximum sum is statically bounded (all literals plus size_t digits).
+    // No per-call array of header views is necessary.
+    constexpr std::size_t bound=sizeof("HTTP/1.1 405 Method Not Allowed\r\n")-1+
+        length_prefix.size()+std::numeric_limits<std::size_t>::digits10+1+
+        newline.size()+representation_fields.size()+cache_field.size()+
+        vary_field.size()+allow_field.size()+close_field.size();
+    static_assert(bound<=web_wire_header_limit);
+    auto const total=status.size()+length_prefix.size()+decimal.size()+newline.size()+
+        (success?representation_fields.size():0U)+cache_field.size()+
+        (vary?vary_field.size():0U)+(allow?allow_field.size():0U)+close_field.size();
+    if(total>web_wire_header_limit||output.size()<total)return 0;
+    auto dest=output.data();
+    append(dest,status);append(dest,length_prefix);append(dest,decimal);append(dest,newline);
+    if(success)append(dest,representation_fields);
+    append(dest,cache_field);
+    if(vary)append(dest,vary_field);
+    if(allow)append(dest,allow_field);
+    append(dest,close_field);
+    return total;
 }
 }

@@ -41,6 +41,24 @@ int main(){
             check(unchanged,"no partial output or tail write");
         }
         check(expected.size()<=web_wire_header_limit,"bounded fixture");
+        check(write_web_preview_header(p,{})==0,"null empty span");
+        // Nonzero subspan offsets: writes must stay within the supplied view.
+        for(std::size_t offset:{1U,7U,31U}){
+            std::array<char,web_wire_header_limit+32> guarded{};
+            for(bool short_buffer:{false,true}){
+                guarded.fill('!');
+                auto cap=expected.size()-(short_buffer?1U:0U);
+                auto n=write_web_preview_header(p,{guarded.data()+offset,cap});
+                check(n==(short_buffer?0U:expected.size()),"subspan exact length");
+                if(!short_buffer)
+                    check(std::string_view(guarded.data()+offset,n)==expected,"subspan exact bytes");
+                bool intact=true;
+                for(std::size_t i=0;i<guarded.size();++i){
+                    if(short_buffer||i<offset||i>=offset+n)intact=intact&&guarded[i]=='!';
+                }
+                check(intact,"subspan guard bytes");
+            }
+        }
         if(c.request.method==M::get&&c.code==200)get_header=expected;
         if(c.request.method==M::head)check(expected==get_header&&!p.send_body(),"HEAD metadata parity");
     }
