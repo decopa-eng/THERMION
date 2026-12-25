@@ -9,3 +9,5 @@ Under THM-POL-001, a bounded host-only original thm_modes library owns instance-
 Verified integration: [receipt](../WF08-MODE-CHAIN-RECEIPT.json), 37/37 mode-chain checks in both host profiles. The separate chain Rev03 covers terminal gate failure/local provider loss; mode owner integration of those cases remains open. No physical or product acceptance.
 
 Rev02 integration: terminal gate result is reconciled into mode readiness and local provider loss is explicitly modeled. Local safety continues after terminal gate failure; acknowledgement cannot restore terminal gate availability. CI pending.
+
+Rev02 verified: [receipt](../WF08-REGULATION-REV01-RECEIPT.json), 64/64 integrated assertions per profile. Terminal clock failure and local provider loss revoke intent; identity regression uses the same reconciliation branch, not separately exercised in this mode-chain test. No physical acceptance.
