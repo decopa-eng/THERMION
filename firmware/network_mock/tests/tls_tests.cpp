@@ -86,8 +86,11 @@ int main(){
     MockTlsPolicy overflow(policy);check(!overflow.begin(http,1,std::numeric_limits<Tick>::max()-1),"deadline overflow");
     check(!overflow.begin(mqtt,1,std::numeric_limits<Tick>::max()),"overflow latched");
     for(unsigned i=0;i<4;++i){
-        auto bad=policy;if(i==0)bad.revision=0;if(i==1)bad.challenge_lifetime=0;
-        if(i==2)bad.rules[1].anchor=0;if(i==3)bad.rules[2].peer=0;
+        auto bad=policy;
+        if(i==0) {bad.revision=0;}
+        if(i==1) {bad.challenge_lifetime=0;}
+        if(i==2) {bad.rules[1].anchor=0;}
+        if(i==3) {bad.rules[2].peer=0;}
         MockTlsPolicy x(bad);check(!x.begin(http,1,0),"invalid policy");
     }
     // Test-only composition supplies current tokens and maps one-time
@@ -112,6 +115,39 @@ int main(){
     no_grant(tls.evaluate(good(*w,44,13),link(),1));
     check(hs.observe(link(),1).phase==HttpPhase::retiring&&ms.observe(link(),1).phase==MqttPhase::retiring&&zs.observe(link(),1).phase==WsPhase::retiring,"link loss retires all owners");
     check(hs.cleanup_complete({1,1},link(),1)==HttpResult::accepted&&ms.cleanup_complete({1,1},link(),1)==MqttResult::accepted&&zs.cleanup_complete({1,1},link(),1)==WsResult::accepted,"independent cleanup");
+    // Reconnect cannot reuse a challenge from a retired connection.
+    check(wifi.cleanup_complete(1,1)==LinkResult::accepted&&wifi.poll(3)==LinkResult::accepted,"wifi retry");
+    check(wifi.event({2,1,LinkEventKind::associated},3)==LinkResult::accepted&&
+          wifi.event({2,2,LinkEventKind::ip_ready},3)==LinkResult::accepted,"new link");
+    check(hs.begin(link(),3)==HttpResult::accepted&&ms.begin(link(),3)==MqttResult::accepted&&
+          zs.begin(link(),3)==WsResult::accepted,"new transport generations");
+    check(hs.event({{2,2},1,HttpEventKind::connected},link(),3)==HttpResult::accepted&&
+          ms.step({2,2},MqttStep::connected,0,link(),3)==MqttResult::accepted&&
+          zs.step({2,2},WsStep::connected,0,link(),3)==WsResult::accepted,"new connected");
+    constexpr TrustScope http2{TrustTransport::http,2,2},mqtt2{TrustTransport::mqtt,2,2},ws2{TrustTransport::websocket,2,2};
+    auto h2=tls.begin(http2,link(),3),m2=tls.begin(mqtt2,link(),3),w2=tls.begin(ws2,link(),3);
+    check(h2&&m2&&w2,"new scoped challenges");
+    if(!h2||!m2||!w2)return 1;
+    no_grant(tls.evaluate(good(*w,44,13),link(),3));
+    hd=tls.evaluate(good(*h2),link(),3);
+    md=tls.evaluate(good(*m2,43,12),link(),3);
+    auto wd=tls.evaluate(good(*w2,44,13),link(),3);
+    check(hd.status==verified&&hd.scope==http2&&md.status==verified&&md.scope==mqtt2&&
+          wd.status==verified&&wd.scope==ws2,"new scoped decisions");
+    check(hs.event({{2,2},2,HttpEventKind::trust_result,PeerVerdict::verified,hd.peer},link(),3)==HttpResult::accepted&&
+          hs.event({{2,2},3,HttpEventKind::application_ready},link(),3)==HttpResult::accepted,"new http ready");
+    check(ms.step({2,2},MqttStep::peer_verified,md.peer,link(),3)==MqttResult::accepted&&
+          ms.step({2,2},MqttStep::ready,0,link(),3)==MqttResult::accepted,"new mqtt ready");
+    check(zs.step({2,2},WsStep::peer_verified,wd.peer,link(),3)==WsResult::accepted&&
+          zs.step({2,2},WsStep::ready,0,link(),3)==WsResult::accepted,"new ws ready");
+    // A policy revocation is a composition responsibility, not an automatic
+    // cross-module dependency. Historical results are not revocable leases.
+    tls.revoke_all();hs.cancel();ms.cancel();zs.cancel();
+    check(!tls.begin({TrustTransport::http,2,3},link(),3),"revoked policy unavailable");
+    check(hs.observe(link(),3).phase==HttpPhase::retiring&&ms.observe(link(),3).phase==MqttPhase::retiring&&
+          zs.observe(link(),3).phase==WsPhase::retiring,"explicit composition retirement");
+    check(hs.cleanup_complete({2,2},link(),3)==HttpResult::accepted&&ms.cleanup_complete({2,2},link(),3)==MqttResult::accepted&&
+          zs.cleanup_complete({2,2},link(),3)==WsResult::accepted,"revocation cleanup");
     std::printf("THERMION_TLS_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

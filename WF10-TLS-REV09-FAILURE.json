@@ -1,0 +1,20 @@
+{
+  "status": "FAILED_COMPILE_TEST_FIXTURE",
+  "tested_commit": "81f30a332c33ddae7c1bfbeedc7d9447e230f018",
+  "run_id": 51765972010,
+  "normal_job": 160031884322,
+  "sanitizer_job": 160031884714,
+  "normal_conclusion": "failure",
+  "sanitizer_conclusion": "cancelled",
+  "diagnostic": "tls_tests.cpp:90: -Werror=misleading-indentation",
+  "existing_host_ctest_normal": "15/15",
+  "new_tls_tests_executed": false,
+  "other_successful_runs": [
+    51765971927,
+    51765971989,
+    51765971943
+  ],
+  "remediation": "Separate and brace invalid-policy fixture branches; retain -Werror. Add reconnect and explicit composition policy retirement coverage.",
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

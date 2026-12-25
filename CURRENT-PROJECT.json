@@ -803,7 +803,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "WEBSOCKET_REV08_VERIFIED_TLS_REV09_CI_PENDING",
+    "status": "TLS_REV09_COMPILE_FAILED_REV10_CI_PENDING",
     "scope": "HOST_ONLY_SEPARATE_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -836,7 +836,7 @@
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify independent synthetic trust policy and cross-transport composition; inspect policy revocation, challenge correlation and dependency audit.",
+    "next": "Verify corrected TLS fixture, reconnect and explicit policy retirement; retain strict warning policy. No real provider trust or hardware acceptance.",
     "receipt": "WF10-WEBSOCKET-REV08-RECEIPT.json",
     "tested_commit": "aab6567f05509a99b8b75dbb92d9afb4873179b0",
     "run_id": 51765589245,
@@ -848,6 +848,7 @@
     "previous_verified_receipt": "WF10-HTTP-SESSION-REV02-RECEIPT.json",
     "http_request_checks_per_profile": 12951,
     "mqtt_checks_per_profile": 2900,
-    "websocket_checks_per_profile": 2955
+    "websocket_checks_per_profile": 2955,
+    "failure_receipt": "WF10-TLS-REV09-FAILURE.json"
   }
 }
