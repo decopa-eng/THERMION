@@ -1,0 +1,3763 @@
+{
+  "schema_version": 1,
+  "status": "ANALYST_NAVIGATION_ONLY",
+  "input_commit": "e0987f1ebdf3ceca616ce47258f88d1a95899137",
+  "source_report_count": 360,
+  "groups": [
+    {
+      "id": "continuity",
+      "topic": "Catalogue, provenance, handover",
+      "stages": [
+        "WF-00",
+        "WF-01",
+        "WF-02",
+        "WF-21",
+        "WF-23"
+      ],
+      "tasks": [
+        "THM-WP-CR-01",
+        "THM-WP-CR-05",
+        "THM-WP-CR-06",
+        "THM-WP-CR-08"
+      ]
+    },
+    {
+      "id": "hardware",
+      "topic": "Board, pins, startup and reset",
+      "stages": [
+        "WF-05",
+        "WF-06",
+        "WF-07",
+        "WF-16",
+        "WF-17"
+      ],
+      "tasks": [
+        "THM-WP-HAL-01",
+        "THM-WP-HAL-02",
+        "THM-WP-HAL-03",
+        "THM-WP-HAL-04",
+        "THM-WP-P0-01"
+      ]
+    },
+    {
+      "id": "sensor",
+      "topic": "ADC, metrology and sample quality",
+      "stages": [
+        "WF-05",
+        "WF-06",
+        "WF-07",
+        "WF-17",
+        "WF-18"
+      ],
+      "tasks": [
+        "THM-WP-SNS-01",
+        "THM-WP-SNS-03",
+        "THM-WP-SNS-04",
+        "THM-WP-SNS-08",
+        "THM-WP-P0-03"
+      ]
+    },
+    {
+      "id": "control",
+      "topic": "Authority, timing, thermal control",
+      "stages": [
+        "WF-06",
+        "WF-07",
+        "WF-08",
+        "WF-13",
+        "WF-17",
+        "WF-18"
+      ],
+      "tasks": [
+        "THM-WP-SAF-08",
+        "THM-WP-SAF-11",
+        "THM-WP-PID-02",
+        "THM-WP-MOD-12",
+        "THM-WP-P0-02"
+      ]
+    },
+    {
+      "id": "storage",
+      "topic": "Persistence and durable faults",
+      "stages": [
+        "WF-07",
+        "WF-09",
+        "WF-14",
+        "WF-17",
+        "WF-21"
+      ],
+      "tasks": [
+        "THM-WP-NVS-04",
+        "THM-WP-NVS-05",
+        "THM-WP-NVS-08",
+        "THM-WP-NVS-12"
+      ]
+    },
+    {
+      "id": "update",
+      "topic": "Image, boot, OTA, recovery",
+      "stages": [
+        "WF-04",
+        "WF-14",
+        "WF-16",
+        "WF-17",
+        "WF-20",
+        "WF-21"
+      ],
+      "tasks": [
+        "THM-WP-SDK-09",
+        "THM-WP-SDK-10",
+        "THM-WP-OTA-02",
+        "THM-WP-USB-04",
+        "THM-WP-P0-05"
+      ]
+    },
+    {
+      "id": "network",
+      "topic": "Network, security, ownership",
+      "stages": [
+        "WF-10",
+        "WF-13",
+        "WF-15",
+        "WF-17",
+        "WF-19",
+        "WF-21"
+      ],
+      "tasks": [
+        "THM-WP-NET-08",
+        "THM-WP-NET-12",
+        "THM-WP-NET-15",
+        "THM-WP-SEC-06",
+        "THM-WP-WFO-16"
+      ]
+    },
+    {
+      "id": "printer",
+      "topic": "Provider and advisory observations",
+      "stages": [
+        "WF-01",
+        "WF-10",
+        "WF-11",
+        "WF-12",
+        "WF-17",
+        "WF-21",
+        "WF-23"
+      ],
+      "tasks": [
+        "THM-WP-INT-01",
+        "THM-WP-INT-06",
+        "THM-WP-INT-09",
+        "THM-WP-INT-12"
+      ]
+    },
+    {
+      "id": "ui",
+      "topic": "Local/web and diagnostics",
+      "stages": [
+        "WF-08",
+        "WF-12",
+        "WF-13",
+        "WF-15",
+        "WF-19",
+        "WF-21"
+      ],
+      "tasks": [
+        "THM-WP-LOC-07",
+        "THM-WP-UI-14",
+        "THM-WP-DIA-01",
+        "THM-WP-DIA-11"
+      ]
+    },
+    {
+      "id": "build",
+      "topic": "SDK, toolchain, link",
+      "stages": [
+        "WF-03",
+        "WF-04",
+        "WF-15",
+        "WF-16",
+        "WF-19",
+        "WF-21"
+      ],
+      "tasks": [
+        "THM-WP-SDK-01",
+        "THM-WP-SDK-02",
+        "THM-WP-SDK-07",
+        "THM-WP-TST-19"
+      ]
+    },
+    {
+      "id": "resource",
+      "topic": "Flash, RAM, CPU and Wi-Fi measurement",
+      "stages": [
+        "WF-03",
+        "WF-04",
+        "WF-13",
+        "WF-15",
+        "WF-17",
+        "WF-19",
+        "WF-21"
+      ],
+      "tasks": [
+        "THM-WP-FWO-01",
+        "THM-WP-RAM-16",
+        "THM-WP-CPU-15",
+        "THM-WP-WFO-14",
+        "THM-WP-REL-04"
+      ]
+    },
+    {
+      "id": "verification",
+      "topic": "Original tests and acceptance",
+      "stages": [
+        "WF-01",
+        "WF-02",
+        "WF-04",
+        "WF-15",
+        "WF-17",
+        "WF-21",
+        "WF-23"
+      ],
+      "tasks": [
+        "THM-WP-CR-04",
+        "THM-WP-TST-02",
+        "THM-WP-TST-13",
+        "THM-WP-REL-02"
+      ]
+    },
+    {
+      "id": "dragon",
+      "topic": "Dragon family evidence",
+      "stages": [
+        "WF-01",
+        "WF-02",
+        "WF-04",
+        "WF-05",
+        "WF-06",
+        "WF-07",
+        "WF-08",
+        "WF-09",
+        "WF-10",
+        "WF-11",
+        "WF-12",
+        "WF-13",
+        "WF-14",
+        "WF-15",
+        "WF-16",
+        "WF-17",
+        "WF-18",
+        "WF-19",
+        "WF-21",
+        "WF-23"
+      ],
+      "tasks": [
+        "THM-WP-CR-03",
+        "THM-WP-CR-05",
+        "THM-WP-CR-06",
+        "THM-WP-AC-25"
+      ]
+    },
+    {
+      "id": "conditional",
+      "topic": "Conditional source and feature gaps",
+      "stages": [
+        "WF-01",
+        "WF-23"
+      ],
+      "tasks": [
+        "THM-WP-CR-03",
+        "THM-WP-RES-05"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "path": "research/AGENT98-CONSOLIDATED-RESEARCH.md",
+      "blob": "5095161139e45d58aca4e2410621774665b5dda6",
+      "bytes": 41272,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/CONSOLIDATED-RESEARCH.md",
+      "blob": "3eb4863d561899cb44f292a9486d7f21b2ae456c",
+      "bytes": 507309,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/README.md",
+      "blob": "f84bb0c736f201c22656ceba0855ccde9ee05c79",
+      "bytes": 72963,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/adc-calibration-arithmetic.md",
+      "blob": "4de720e874d6a7344e456310f0b2d9fbea246d7e",
+      "bytes": 4552,
+      "groups": [
+        "sensor"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/adc-calibration-cross-version.md",
+      "blob": "e52f3b435135b6f76f46f515abeb6f16b5e1ec66",
+      "bytes": 4137,
+      "groups": [
+        "sensor",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/adc-filter-workload.md",
+      "blob": "0a9e197fc4778c9160efd5e342c28d36a6bb242c",
+      "bytes": 5489,
+      "groups": [
+        "sensor",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent00-primary-catalogue.md",
+      "blob": "8862802a07540c663a5d20fc7abe680b913f794d",
+      "bytes": 35683,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent00-primary-supplement.md",
+      "blob": "c01449fc67621ebf4ffcd871dc0bafb84ebfeba8",
+      "bytes": 7846,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent01/CONSOLIDATED-RESEARCH.md",
+      "blob": "1b8a72fea3a12e5f84c1b5754f20873147c664c8",
+      "bytes": 82448,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent01/HANDOFF.md",
+      "blob": "722423baa4876ea3ca22d6a52b4f39ba0cfac038",
+      "bytes": 12060,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent01/README.md",
+      "blob": "5a0d14e66ad0eebc9c1152a9fcdde510544b82fc",
+      "bytes": 2618,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent01/blocker-triage-01.md",
+      "blob": "9339c62ac5e1e7feef12224c01e179d0cd2c3844",
+      "bytes": 2967,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/klipper-01.md",
+      "blob": "7d15aac5fb1d5c8d1654e2ea997c7a0e6c4d4299",
+      "bytes": 3396,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/klipper-02.md",
+      "blob": "84a21cab4a0a61b75c413560b7647c88efbd3cf8",
+      "bytes": 5495,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/klipper-03.md",
+      "blob": "a8e9ff4ad63b105b6b8673327db45f9d9dfaea68",
+      "bytes": 5128,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/klipper-04.md",
+      "blob": "d8e27eecb69789f9ffd7dab1326f24d94072a45d",
+      "bytes": 3098,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/moonraker-contract-01.md",
+      "blob": "72fe68e4a0adba37d252c574b0b3058cd86b8bf2",
+      "bytes": 4151,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/provider-metadata-01.md",
+      "blob": "4be9360f87996cc0c77c8644b59eb61a1e74d1ea",
+      "bytes": 2738,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/prusa-01.md",
+      "blob": "ed0d30d002d09a6eb7e94d49d09f9d83794d3805",
+      "bytes": 4635,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/prusa-03.md",
+      "blob": "d8ecddc9d400c4f533d2b4ae36112dc746810630",
+      "bytes": 4015,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/prusa-04.md",
+      "blob": "23556b9ede5e5e69ebbd481c7c4eb32c4860cc29",
+      "bytes": 2709,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/prusa-05.md",
+      "blob": "b69e42a473d7f4ee791c43583b8b77067d4f2f2b",
+      "bytes": 1966,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/prusa-06.md",
+      "blob": "bd36589098f780e2bebf50c7a27c4dded72d3281",
+      "bytes": 4051,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/prusa-07.md",
+      "blob": "572ea2eed562bbfd07fbbf435e942a9636c4bcb8",
+      "bytes": 3632,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/prusa-08.md",
+      "blob": "8cb3d2fdb76f63b3e65fedef3841d1da2fa8d2e1",
+      "bytes": 2360,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/prusa-09.md",
+      "blob": "d5e046de0fc93ff4c3fe953e90bd655aa78d7af0",
+      "bytes": 4315,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/prusa-10.md",
+      "blob": "e68ff5ba0b5b42438510caa63d4ad2ead2e79d81",
+      "bytes": 4713,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/snapmaker-01.md",
+      "blob": "e27149e46bb64fce50ec95d24d14543b4058f5e4",
+      "bytes": 7578,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/snapmaker-02.md",
+      "blob": "a137cfd86e2b398b774ac401b97a3ecbd741fc36",
+      "bytes": 6647,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/snapmaker-03.md",
+      "blob": "1023f8f0a72736a627fc109b90faa5d6302c3ed3",
+      "bytes": 6008,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/snapmaker-04.md",
+      "blob": "a94c8f3607c12ca14de56f86dea3676f9c43aee0",
+      "bytes": 5445,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/snapmaker-05.md",
+      "blob": "1872e22f321bce2069b0b7c9b4290e3eff6d3ef6",
+      "bytes": 5274,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/snapmaker-06.md",
+      "blob": "3fb7efd5b9193ac0cf0ca776c31655bb71f19dc2",
+      "bytes": 3260,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/snapmaker-07.md",
+      "blob": "47e28eada88f86cf656c44036a612f8af2c2b4b8",
+      "bytes": 3604,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/snapmaker-08.md",
+      "blob": "47cc139a289e3bfb96a88e177e2961d37e877f90",
+      "bytes": 3758,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/snapmaker-09.md",
+      "blob": "9502c8879a768c50b68e0b2193484b3b792d3e07",
+      "bytes": 4044,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent01/traceability-01.md",
+      "blob": "961d444fd11ef09c36c08d3116b2c95d2374ba8f",
+      "bytes": 5487,
+      "groups": [
+        "build",
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "blob": "272e564c3f0f8e8e0f8014e84a4ada6d7d0f68d8",
+      "bytes": 120157,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent02/HANDOFF.md",
+      "blob": "ae59728af30bf03fb2b7d7867ec6f87af272e8fb",
+      "bytes": 28086,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent02/acceptance-matrix-01.md",
+      "blob": "3684083f1c89a7d4f0542427e015e1a4f745b5b9",
+      "bytes": 11849,
+      "groups": [
+        "verification",
+        "continuity"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/components-r024.md",
+      "blob": "fbc7bc0b0281504f6b506e89ed80bb74d94d5abf",
+      "bytes": 5736,
+      "groups": [
+        "build",
+        "network",
+        "resource"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/components-r026.md",
+      "blob": "e1c1ffec8a88313e04963d7ea6a7957f552ad4ec",
+      "bytes": 2416,
+      "groups": [
+        "build",
+        "network",
+        "resource"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/config-r019.md",
+      "blob": "4a209de3c94bd01b5f2f5596d1a067c29a734f22",
+      "bytes": 6810,
+      "groups": [
+        "storage"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/crypto-r025.md",
+      "blob": "a1ce9a67eb9ab5502a2587b98dffcd0e44776b71",
+      "bytes": 3594,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/dependencies-r023.md",
+      "blob": "d7238ef9c3ad4b1d86a1d7a2b7e4bcd078cefaff",
+      "bytes": 7329,
+      "groups": [
+        "build"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/dragon-family-02.md",
+      "blob": "d7b395aa6730e8d3ee4fa80fd15d57561003b6d5",
+      "bytes": 12499,
+      "groups": [
+        "dragon",
+        "build",
+        "update"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/dragon-family-03.md",
+      "blob": "48204dd84ccecb1c3e6e620113cbe7e1ff701613",
+      "bytes": 11102,
+      "groups": [
+        "control",
+        "verification"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/dragon-family-04.md",
+      "blob": "471e55b2fa60fdff670a54b8e839b6d39360b0f8",
+      "bytes": 11144,
+      "groups": [
+        "resource",
+        "ui",
+        "network"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/dragon-family-05.md",
+      "blob": "6a907c481934b5b9e1f37fa9dcec8307a0f0afbc",
+      "bytes": 8407,
+      "groups": [
+        "network",
+        "resource",
+        "build"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/dragon-structure-r027.md",
+      "blob": "0f29afdbc59d68c861f99307701ae09defa845aa",
+      "bytes": 19704,
+      "groups": [
+        "dragon",
+        "hardware",
+        "verification"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/dragonbreath-01.md",
+      "blob": "e6da60476a17737641de7c8a317f97f47809b079",
+      "bytes": 9176,
+      "groups": [
+        "dragon",
+        "hardware",
+        "control"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/dragonbreath-02.md",
+      "blob": "5ab549cde3596982b2766c5899ee941792ca156e",
+      "bytes": 12836,
+      "groups": [
+        "dragon",
+        "update"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/dragonbreath-03.md",
+      "blob": "7bbbd73a7965fd926291193e874a481972d6fc29",
+      "bytes": 9768,
+      "groups": [
+        "dragon",
+        "control",
+        "verification"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/dragoncore-01.md",
+      "blob": "685a9b056f6ffa192525ed030f5311e03bb1bf38",
+      "bytes": 11945,
+      "groups": [
+        "dragon",
+        "build",
+        "network"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/fragment-r017.md",
+      "blob": "b3d4b7e21bf0698dd4185889ab92f3aca214a6de",
+      "bytes": 7110,
+      "groups": [
+        "network"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/libc-r020.md",
+      "blob": "d87f642f89ab57f4132c1d9d04c1e7e8c5670fe1",
+      "bytes": 6963,
+      "groups": [
+        "build",
+        "resource"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/libc-r022.md",
+      "blob": "e285faf6c55f0a8da5d75513eb535efde8a26441",
+      "bytes": 6103,
+      "groups": [
+        "build",
+        "resource"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/observation-r016.md",
+      "blob": "b3cd0c64cec01c2c59023d4f492c7d7d30d1a312",
+      "bytes": 6503,
+      "groups": [
+        "printer",
+        "control"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/ownership-r021.md",
+      "blob": "f6c42eef52b59f3a4677db7daa274798235b478c",
+      "bytes": 5302,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/pin-audit-01.md",
+      "blob": "f20872c849710e4e735c4178a6ce8303636dea21",
+      "bytes": 12845,
+      "groups": [
+        "hardware",
+        "sensor"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/pin-audit-02.md",
+      "blob": "11fc992bf0798b65445a789324f2aee06cbabc7d",
+      "bytes": 9913,
+      "groups": [
+        "hardware",
+        "sensor",
+        "control"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/resource-r015.md",
+      "blob": "658ad87a183ce98cdb619f82f3aec82f2d9348da",
+      "bytes": 7956,
+      "groups": [
+        "resource",
+        "build"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/resource-r018.md",
+      "blob": "cd58cb6ff8e383e2688c59ec4fb5e46f3e5e4a3e",
+      "bytes": 5302,
+      "groups": [
+        "resource",
+        "network"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/sdk-r006.md",
+      "blob": "02a72f0dc565ae70335c017aab70a0662bafb399",
+      "bytes": 8038,
+      "groups": [
+        "build"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/sdk-r012.md",
+      "blob": "99e05e1baf902d9acbbf37eea9caa55a1c1d1bf2",
+      "bytes": 8468,
+      "groups": [
+        "build"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent02/sdk-r013.md",
+      "blob": "e0edb82017f163b31fd64a838cdf1897e1775008",
+      "bytes": 9761,
+      "groups": [
+        "build",
+        "update"
+      ],
+      "basis": "AGENT02_TOPIC_ROUTE"
+    },
+    {
+      "path": "research/agent98-c3-adc-oneshot-continuous-dma-calibration-monitor-budget-43.md",
+      "blob": "65e0db212647728598066b262aa61a5ed41ac713",
+      "bytes": 24128,
+      "groups": [
+        "sensor",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-adc-pwm-sampling-control-peripheral-budget-31.md",
+      "blob": "888ad853bee6e466b0210312af13a249e9d0582a",
+      "bytes": 18082,
+      "groups": [
+        "sensor",
+        "control",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-capability-heap-wifi-dma-allocation-measurement-26.md",
+      "blob": "b1f8f2259d4cb320c04aa3103af48863edee6e7e",
+      "bytes": 13803,
+      "groups": [
+        "network",
+        "build",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-compiler-linker-logging-libc-firmware-size-budget-28.md",
+      "blob": "d1dc51f718c61cfab12259c8ac9a0af931d2dd43",
+      "bytes": 17610,
+      "groups": [
+        "ui",
+        "build",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-dfs-pm-lock-light-sleep-timer-budget-32.md",
+      "blob": "265dd8b5fa9d7be00d824850beaee53ed89a8a69",
+      "bytes": 16697,
+      "groups": [
+        "control",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-dhcp-dns-tcpip-ipc-lifecycle-18.md",
+      "blob": "939894c6f7ea66b9034eb570931697314789d2cb",
+      "bytes": 16164,
+      "groups": [
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-eco-rom-symbol-delta-07.md",
+      "blob": "4174e3a6ccaad97805c6631e7e2872278dd69b86",
+      "bytes": 11354,
+      "groups": [
+        "hardware",
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-event-loop-queue-payload-lifecycle-17.md",
+      "blob": "231627d8ee3ffcc5715a548f593a2b04bcaa1e89",
+      "bytes": 14084,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-event-loop-wifi-netif-queue-callback-budget-36.md",
+      "blob": "b9164e404f9396adcf8c636c268e57af1301f41b",
+      "bytes": 18008,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-flash-cache-critical-window-09.md",
+      "blob": "13fbe2c87cf85aa8612f7157664dda021e379af7",
+      "bytes": 12396,
+      "groups": [
+        "update",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-flash-ota-cache-window-control-budget-22.md",
+      "blob": "a0c37567f36dc6033b3b4f79d21fbaaf118e8880",
+      "bytes": 12373,
+      "groups": [
+        "control",
+        "update",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-freertos-scheduler-stack-watchdog-budget-34.md",
+      "blob": "73dbda272a43a7eae12d5ecfef4cff3eeb7d915f",
+      "bytes": 17031,
+      "groups": [
+        "control",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-freertos-scheduler-stack-watermark-watchdog-cpu-budget-46.md",
+      "blob": "9425bb5f6aab1c367eafda04f8abd6b43044c032",
+      "bytes": 19671,
+      "groups": [
+        "control",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-gptimer-gpio-isr-cache-off-control-loop-budget-41.md",
+      "blob": "068eedf06fac1a0641f4bd47f89f8915a089f9f5",
+      "bytes": 22953,
+      "groups": [
+        "hardware",
+        "control",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-heap-capabilities-fragmentation-allocation-diagnostics-budget-42.md",
+      "blob": "1d9cc1288d8bbca90a849822e1b430e20397c31f",
+      "bytes": 21309,
+      "groups": [
+        "network",
+        "ui",
+        "build",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-i2c-master-fifo-async-iram-bus-recovery-budget-45.md",
+      "blob": "b6b55573e69288ca53fa69e5963c34c90d6138e9",
+      "bytes": 22958,
+      "groups": [
+        "update",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-i2c-sensor-bus-buffer-ownership-isr-pm-budget-33.md",
+      "blob": "c928afa743fc6ce321c5a3bddec958695cd17fcc",
+      "bytes": 18064,
+      "groups": [
+        "sensor",
+        "control",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-iram-dram-flash-placement-rom-revision-budget-29.md",
+      "blob": "497b493bdcb5201a631e8850368d676f8dfb8a71",
+      "bytes": 15638,
+      "groups": [
+        "hardware",
+        "update",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-ledc-pwm-clock-sleep-fade-output-control-budget-44.md",
+      "blob": "20b9d03a4799f5e13cc1266260d69fea6feb1d0d",
+      "bytes": 19696,
+      "groups": [
+        "control",
+        "ui",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-lwip-tcp-buffer-memory-deep-dive-10.md",
+      "blob": "f1642f3ab61f0427c5d0c4e7816314873b5e1dc9",
+      "bytes": 13906,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-mbedtls-tls-https-ota-peak-memory-security-budget-37.md",
+      "blob": "41e456f0e0652f489118e6884d45cd92f14377ae",
+      "bytes": 19107,
+      "groups": [
+        "update",
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-nvs-append-atomicity-powerloss-flash-yield-wear-budget-49.md",
+      "blob": "6cd07b0dae1e3634c29bb7d192117ebe631c1be8",
+      "bytes": 23792,
+      "groups": [
+        "storage",
+        "update",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-nvs-hmac-efuse-key-provisioning-credential-protection-budget-50.md",
+      "blob": "e3819c7284210f2a504cfd1396e8c62efe4c57ee",
+      "bytes": 20599,
+      "groups": [
+        "storage",
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-nvs-ram-init-wear-commit-23.md",
+      "blob": "f539cf58ec06f81e204d9ab52dee5f0c69603af0",
+      "bytes": 11533,
+      "groups": [
+        "storage",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-ota-slot-atomicity-rollback-antirollback-update-recovery-budget-51.md",
+      "blob": "c7477a91e9e4634ac71cc8b83077ed4abcb13676",
+      "bytes": 21976,
+      "groups": [
+        "update",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-panic-brownout-reset-reason-coredump-recovery-budget-48.md",
+      "blob": "5d4e01dd2574a667a2de4265434ba1e41c5f8c3d",
+      "bytes": 21517,
+      "groups": [
+        "hardware",
+        "update",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-pbuf-fragmentation-arp-nd6-memory-20.md",
+      "blob": "efe992caa831e3428f206b9ed4c421380ba96442",
+      "bytes": 14405,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-pm-dfs-lock-lifecycle-tickless-sleep-integration-budget-47.md",
+      "blob": "e7462860006ae19e613475a3626a7131491cefc6",
+      "bytes": 22756,
+      "groups": [
+        "control",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-riscv-save-restore-lto-zcmp-compiler-30.md",
+      "blob": "13566307d72c3d85feca36a2897af271169ba5a5",
+      "bytes": 10553,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-rom-services-crypto-crc-audit-08.md",
+      "blob": "3104d82918e76a53119ffd97f5a7f6e869b6e00d",
+      "bytes": 13418,
+      "groups": [
+        "hardware",
+        "network",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-secure-boot-v2-image-verification-ota-rollback-antiro-39.md",
+      "blob": "5603ebe1daaa46b2cb4580cb146dc9337e4f8cce",
+      "bytes": 23985,
+      "groups": [
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-spi-flash-nvs-ota-cache-blackout-wear-budget-38.md",
+      "blob": "f61deda66ef03fdc985636acd3994e729ce3028d",
+      "bytes": 21541,
+      "groups": [
+        "storage",
+        "update",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-tcp-pcb-window-mailbox-budget-19.md",
+      "blob": "2888b916167afe009e362302566836162a07fc47",
+      "bytes": 13456,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-tcpip-window-mailbox-ooseq-retransmission-budget-35.md",
+      "blob": "440887264dfad0527d1dd8defa52de777cb6f330",
+      "bytes": 21376,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-tls-mbedtls-https-ota-memory-security-budget-24.md",
+      "blob": "62887020a5112bdd6a3dec10778341649c4efce1",
+      "bytes": 14445,
+      "groups": [
+        "update",
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-wifi-ampdu-iram-modem-sleep-cross-layer-budget-40.md",
+      "blob": "4179d7cdccefc82885ee595d8d0ae4952113f080",
+      "bytes": 19922,
+      "groups": [
+        "control",
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-wifi-buffer-ownership-aggregation-power-save-budget-25.md",
+      "blob": "1202f5fa385cc6213cdfbdbace0b1da40b3fc840",
+      "bytes": 15447,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-wifi-cpu-priority-watchdog-control-budget-21.md",
+      "blob": "c7ac30397c0ebb9fbf3fc282f752df7963e3f3aa",
+      "bytes": 11790,
+      "groups": [
+        "control",
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-wifi-feature-capability-mask-15.md",
+      "blob": "0462cb1244403681aa5da23ffb5eb6c1a9b926f6",
+      "bytes": 5771,
+      "groups": [
+        "network",
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-wifi-feature-pruning-security-size-matrix-14.md",
+      "blob": "0db4847545394019853fa32fbe93e5732cbd3e86",
+      "bytes": 14920,
+      "groups": [
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-wifi-lwip-pbuf-pool-zero-copy-ownership-27.md",
+      "blob": "9794e163de33f7cff95edc4d125adf358d2372e2",
+      "bytes": 18342,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-wifi-power-rx-buffer-budget-12.md",
+      "blob": "fb53c026070651cb0f3d833dc4ea57e94e459c8b",
+      "bytes": 18845,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-wifi-scan-lifetime-reconnect-budget-16.md",
+      "blob": "13d941a7887cb39da997d9f4d0242bad009266f8",
+      "bytes": 5196,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-c3-wifi-task-stack-security-feature-budget-13.md",
+      "blob": "a8c1ae660ceee761adc21cf8477299a3dbeeb8d7",
+      "bytes": 11199,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-cpu-flash-profiling-deep-dive-03.md",
+      "blob": "86718afa769d416674a1f9420f94453a64b19f49",
+      "bytes": 25411,
+      "groups": [
+        "update",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-esp32c3-64bit-division-cost-05.md",
+      "blob": "9b3b8f93acd4a54152231a0a548e534481921b2d",
+      "bytes": 10362,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-esp32c3-revision-and-release-build-profile-06.md",
+      "blob": "cecb52156a8fd19fb582d519cbedc9634cef0c16",
+      "bytes": 16802,
+      "groups": [
+        "ui"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-esp32c3-soft-float-rom-proof-04.md",
+      "blob": "5e076dbe0788fc954df7052cd48c40286f14db3b",
+      "bytes": 11767,
+      "groups": [
+        "hardware"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-optimization-research-01.md",
+      "blob": "9d8eb2989f2dff3fdc671e68bf9ccff6196b5f62",
+      "bytes": 16836,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-panda-breath-stock-layout-recovery-audit-52.md",
+      "blob": "ad8b9e21a0e962b0e97c2e8dbde6509e03fbde25",
+      "bytes": 11843,
+      "groups": [
+        "update",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-tls-mqtt-ota-peak-memory-11.md",
+      "blob": "921a9e4a896afff461e7a97e78e64553e3d109ac",
+      "bytes": 16977,
+      "groups": [
+        "update",
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98-wifi-memory-power-contracts-02.md",
+      "blob": "3268465028e914e38594cffb8635999ac2d71c50",
+      "bytes": 18619,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/CONSOLIDATED-RESEARCH.md",
+      "blob": "2a3d06165d6cdd6f9d12b42f5732ef51e68a82e4",
+      "bytes": 62934,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent98/HANDOFF.md",
+      "blob": "ac2896e8d4373d880035c2d615e5106082ba354a",
+      "bytes": 113617,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent98/OPTIMIZATION-PROGRESS.md",
+      "blob": "97f16f2ed0f184f6d4c1ea17c1b6395c8605c1fb",
+      "bytes": 5018,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent98/R001-virtual-target-clean-room.md",
+      "blob": "c11b01920c5cfcebf24f51879b1f2c77dcc94586",
+      "bytes": 11052,
+      "groups": [
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R002-repro-crash-lifetime.md",
+      "blob": "f3d4ba60553406920da489379582f67fe19b9ecf",
+      "bytes": 13970,
+      "groups": [
+        "resource",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R003-thermal-observability.md",
+      "blob": "91b0a54ef9da1180ae1575658a2491e86e2ad9d2",
+      "bytes": 9191,
+      "groups": [
+        "control",
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R004-resource-measurement.md",
+      "blob": "c6a3155f9206b51f8ff6fdb4f8a18bfbb31383ad",
+      "bytes": 10236,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R005-image-capacity.md",
+      "blob": "3b67adb08574be0eafd6e62e4aa5b88f51382b71",
+      "bytes": 11909,
+      "groups": [
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R006-link-reachability.md",
+      "blob": "f312c43407666aaebac5c86f0e01fc80d1c8e0ab",
+      "bytes": 9585,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R007-cache-closure.md",
+      "blob": "2c3f59e337521b502c4705de9c1276f23d69f6a7",
+      "bytes": 12409,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent98/R008-relocation-graph.md",
+      "blob": "fad78bf7dfa71886b4f63b21326505952bce4d0a",
+      "bytes": 7925,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R009-indirect-transfer.md",
+      "blob": "e79897d8c502b3629489f0be3124b3253ccc0d17",
+      "bytes": 8987,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R010-storage-lifecycle.md",
+      "blob": "cc26cb8ecfd6293bc900173544b3d06d3a6bb670",
+      "bytes": 13205,
+      "groups": [
+        "storage"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R011-official-compiler.md",
+      "blob": "54dc1f85c7d41a153d56031d53d86a6645e2da10",
+      "bytes": 6937,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R012-sdk-providers.md",
+      "blob": "576adf707c6f356ce0f706daab066ea421471e4c",
+      "bytes": 11026,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R013-provider-closure.md",
+      "blob": "96ef414833ea1f8f426fb2cb5bd2594d4997c2be",
+      "bytes": 9581,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent98/R014-helper-attribution.md",
+      "blob": "6cafb08d3c66c4ea357c327ff8f3487e32a0b66b",
+      "bytes": 8725,
+      "groups": [
+        "conditional",
+        "continuity"
+      ],
+      "basis": "GENERAL_TRIAGE_REQUIRED"
+    },
+    {
+      "path": "research/agent98/R015-measured-helper-costs.md",
+      "blob": "c37d724482715970f97285174423207e9316af5c",
+      "bytes": 6993,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R016-retained-relocations.md",
+      "blob": "0760f1d2c75772cdf8d7c8e2c2c2fdb41ad8a98f",
+      "bytes": 6620,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R017-measured-relocations.md",
+      "blob": "30a5295ba7c4f8d17818612c5e823b9a75f3c6c8",
+      "bytes": 6587,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R018-versioned-persistence.md",
+      "blob": "130c143f687ca6067007a12b978bdfaa40d54c77",
+      "bytes": 9120,
+      "groups": [
+        "storage"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R019-time-domain-boundaries.md",
+      "blob": "b3d0e70c1955c170f167866ee166ff6302048a57",
+      "bytes": 10171,
+      "groups": [
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R020-numeric-validity.md",
+      "blob": "a2d13002130a070b1292fd6f9d999d40b85566cd",
+      "bytes": 6632,
+      "groups": [
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R021-numeric-codegen.md",
+      "blob": "5faf1e9799fee7d3210c7e2d8854ad228d0d77a6",
+      "bytes": 9742,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R021-sdk-result.md",
+      "blob": "cc494d791f4e1d2d25caf5e08dd7b3a0eb18d29a",
+      "bytes": 5245,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R022-binary-layout.md",
+      "blob": "15af1c9ed9f84d3d5d5faf459901a39339ca654b",
+      "bytes": 7034,
+      "groups": [
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R023-mixed-language-abi.md",
+      "blob": "c97e567aae81f6ddc9851cc872284eb4d74a4703",
+      "bytes": 6419,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R023-sdk-result.md",
+      "blob": "af93bb45bd3d793c73b9267123b2a342dbdb52a1",
+      "bytes": 4941,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R024-snapshot-coherency.md",
+      "blob": "f199906e5f6f582bb7331e50cd9f6e493780e3a0",
+      "bytes": 9279,
+      "groups": [
+        "sensor"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R025-progress-priority.md",
+      "blob": "1610df8a0b71f268233060ce3da295e2ba654eab",
+      "bytes": 7553,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent98/R026-notification-loss.md",
+      "blob": "f65093d7d5646998b756c20b1afea42b842c3c94",
+      "bytes": 7820,
+      "groups": [
+        "control",
+        "ui"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R027-boot-identity.md",
+      "blob": "7fc32b6a1da4fee16995980dbae876644585aa87",
+      "bytes": 8904,
+      "groups": [
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R028-diagnostic-reentry.md",
+      "blob": "06c11b677ec0780f96728cccecf4dfe45ed2f655",
+      "bytes": 7122,
+      "groups": [
+        "ui"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R029-lifetime-termination.md",
+      "blob": "1d99d9238bd0fb413f6be3e0d767d190b6cc7447",
+      "bytes": 7128,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R030-startup-order.md",
+      "blob": "16d9bdc6b3da9f447a7f931e50e2ec0dbdb7003e",
+      "bytes": 6691,
+      "groups": [
+        "hardware"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R031-constructor-retention.md",
+      "blob": "b191e03008affd861924246baf2d7c7fce7fbdaf",
+      "bytes": 8428,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R032-integer-range.md",
+      "blob": "578361e1d894302452426609f21d923e31ff9829",
+      "bytes": 7121,
+      "groups": [
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R033-rounding-quantization.md",
+      "blob": "8b2e95cb684338aa723b797cb638b81939898eea",
+      "bytes": 7437,
+      "groups": [
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R034-sdk-rounding.md",
+      "blob": "a4bb511bf5096ee6afa51c826dccca5e951b50e3",
+      "bytes": 6466,
+      "groups": [
+        "control",
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R035-constant-divisor-sdk.md",
+      "blob": "2066651e9e5d7f198fe84e834df22b7fc7f9ab34",
+      "bytes": 6882,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R036-mixed-signedness.md",
+      "blob": "d3fad8b9ddfb03910a8aeb034e882a8b560b21a3",
+      "bytes": 6947,
+      "groups": [
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R037-closeout-optimization-priorities.md",
+      "blob": "0c5b89800293c580533ab8cbadeeb37f7cb55a71",
+      "bytes": 13872,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent98/R038-wifi-resource-baseline.md",
+      "blob": "42b231726efd034e9053e02eb26c1a8b00c8195f",
+      "bytes": 14020,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R039-wifi-archive-placement.md",
+      "blob": "24b04b4bd74d4b92db4357a1b0cab7f0ee2ff6b5",
+      "bytes": 11747,
+      "groups": [
+        "network",
+        "build",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R040-wifi-dependency-inventory.md",
+      "blob": "d59412a721fca0f1cd6457610065e0fbc8e9db45",
+      "bytes": 7334,
+      "groups": [
+        "network",
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R041-bounded-payload-storage.md",
+      "blob": "1068a32d06cebd7ee73f6f357fc5220063230359",
+      "bytes": 6327,
+      "groups": [
+        "storage"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R042-fifo-stack-codegen.md",
+      "blob": "4b81a09f80605fe4ea29fe6b7d9870fd5fd4f966",
+      "bytes": 6342,
+      "groups": [
+        "build",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R043-memcpy-provider.md",
+      "blob": "806f2d7cee886e3b33ad77bd83f2e451565f3973",
+      "bytes": 7678,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R044-memory-group-inventory.md",
+      "blob": "2f83f70897d26f8d2f84145c70de618ef688aeb5",
+      "bytes": 9401,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R045-pm-lock-residency.md",
+      "blob": "c3735cd81fa734780a03efdc5967b0d9f7f19d42",
+      "bytes": 8574,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R046-wifi-scan-ownership.md",
+      "blob": "3825036f434b80a9a1a9e858a78bc197b7483fee",
+      "bytes": 5440,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R047-runtime-measurement.md",
+      "blob": "33cfadb0fa0ad3f2395f42dba5f289ba11b01823",
+      "bytes": 8735,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R048-runtime-stats-cost.md",
+      "blob": "9da34f1f62160f1c5fdfe5dcecb5d98812fc3a3d",
+      "bytes": 8113,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R049-counter-formatting.md",
+      "blob": "f8966f1b1bbe24293596937c5ace5e374653e61f",
+      "bytes": 5471,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R050-tcp-backpressure.md",
+      "blob": "06e07c24d0f958c53b5b645ab5f0069c606a1d29",
+      "bytes": 6020,
+      "groups": [
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R051-socket-readiness.md",
+      "blob": "4138e203e300a1f9b7db1f7838843c5e9405edba",
+      "bytes": 5618,
+      "groups": [
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R052-tcp-wait-cost.md",
+      "blob": "b5f9681d64c4adaa12d9cd2556e96426b5f956eb",
+      "bytes": 6317,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R053-descriptor-readiness-cost.md",
+      "blob": "671729a42e634cb02229f3768fd4ab1184627033",
+      "bytes": 8378,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R054-vfs-source-audit.md",
+      "blob": "f6fc17fc1f415188e9b85dd1b99376d306d843fe",
+      "bytes": 8175,
+      "groups": [
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R055-vfs-dispatch-ownership.md",
+      "blob": "97e9dad7da951c0fe232151ce259fecb964c4467",
+      "bytes": 5721,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R056-optimization-closeout.md",
+      "blob": "276347824d2e662e2de2c11821a39115784c438a",
+      "bytes": 12123,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent98/R057-transition-recheck.md",
+      "blob": "51c85c97483c6e0cba1cc5be5fc4a68161acdd86",
+      "bytes": 5231,
+      "groups": [
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R058-cross-agent-admission.md",
+      "blob": "28ccc4423e958a709ce3cf1e88d1b2c3de71170e",
+      "bytes": 6470,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent98/R059-final-receipt-preflight.md",
+      "blob": "7b589e230e6f19d3e192a2da9702db404fe04b37",
+      "bytes": 4943,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent98/R060-provider-reconciliation.md",
+      "blob": "24eafe7d95e4c7f20dc322cf87757be542c8105e",
+      "bytes": 4521,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/R062-final-receipt-verification.md",
+      "blob": "44199cf927ceda2b5d0f09fc12cbc433592d68d2",
+      "bytes": 4223,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent98/RESIDUAL-RESEARCH-PLAN.md",
+      "blob": "81007d33fa37d7238eaddb7e58ee19e9d480e77e",
+      "bytes": 11205,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent98/RP01-flow-coverage.md",
+      "blob": "41bc601ffb2c79156b612db7c93093878957361a",
+      "bytes": 7743,
+      "groups": [
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/RP02-gpio-lifecycle.md",
+      "blob": "9c4887c0d4ef60f564893efb1ee8e91bc877f4b2",
+      "bytes": 7734,
+      "groups": [
+        "hardware"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/RP03-sensor-uncertainty.md",
+      "blob": "0bcd0a7d9427040839630574c14607d8732abd9b",
+      "bytes": 5222,
+      "groups": [
+        "sensor"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/RP04-authority-continuity.md",
+      "blob": "a71c2bfcc00880ac803ab1ae35e761d377e4a3d8",
+      "bytes": 4528,
+      "groups": [
+        "control",
+        "network",
+        "ui"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/RP05-blackout-backlog.md",
+      "blob": "30486eb522bb9ba00d2a07052007b0f8df0eb6c9",
+      "bytes": 3652,
+      "groups": [
+        "ui"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/RP06-local-action-diagnostics.md",
+      "blob": "e7a5399aa44c003994a48980571f9a3b3707ae30",
+      "bytes": 4472,
+      "groups": [
+        "ui"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/RP07-network-ownership.md",
+      "blob": "f601ade03d7636fa47be0f32df1dbca9dea90e64",
+      "bytes": 6322,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/RP08-persistence-recovery.md",
+      "blob": "a67ca6b063718e782a4c12408a5b028fa1569e98",
+      "bytes": 3499,
+      "groups": [
+        "storage",
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/RP09-interoperability-boundary.md",
+      "blob": "b756c98b76adcb1502dc1cca89c682d550ae0e4a",
+      "bytes": 2389,
+      "groups": [
+        "printer",
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/RP10-sdk-integration.md",
+      "blob": "d5f25ada41bc835545adc2cb5d4d405788b21037",
+      "bytes": 3648,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/RP11-coupled-optimization.md",
+      "blob": "79964b57f40583cf6aa30e3c190df1f076cc055b",
+      "bytes": 3261,
+      "groups": [
+        "ui",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent98/RP12-final-research-closure.md",
+      "blob": "2256ae6ef9adc3d1cade10064a9eb796a1f83dff",
+      "bytes": 5139,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent99/R001-intake.md",
+      "blob": "fd8f5a5096e8e9e3a14f4e7524798b90f1e86f79",
+      "bytes": 11375,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent99/R002-pinned-evidence.md",
+      "blob": "fcdf71f217e0d71ffbd15f65727f933b78e8f8f7",
+      "bytes": 8477,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent99/R003-thermal-authority.md",
+      "blob": "5c771aaf10c270280d6e4ea814ec886226623e7a",
+      "bytes": 10538,
+      "groups": [
+        "control",
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent99/R004-measurement-resources.md",
+      "blob": "d475a645ba9fc9b833c00fd43b2c8c06e79b70b7",
+      "bytes": 10662,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent99/R005-network-lifetime.md",
+      "blob": "aa0f0190c3309b96ee3da7d10cef85f69f1033e2",
+      "bytes": 10664,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent99/R006-persistence-ota.md",
+      "blob": "630235a089aa4e217c0d80f36ec1c20c1dda5ad2",
+      "bytes": 11388,
+      "groups": [
+        "storage",
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent99/R007-consolidation-diagnostics.md",
+      "blob": "1b5cd902200db5862d36aa234d289167fe410b9b",
+      "bytes": 9777,
+      "groups": [
+        "ui"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent99/R008-admission-performance.md",
+      "blob": "9352bd208a4ffaa4933ff9226af8c31ef53fe6bd",
+      "bytes": 13686,
+      "groups": [
+        "resource",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent99/R009-provenance-measurement.md",
+      "blob": "983c6dae7c32543398fbb22fa6ccaada43564539",
+      "bytes": 9398,
+      "groups": [
+        "resource",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent99/R010-link-evidence.md",
+      "blob": "01d91b7f4d007ca1d39b8c701714d3a9e1020a8e",
+      "bytes": 7752,
+      "groups": [
+        "build",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent99/R011-libc-provider-evidence.md",
+      "blob": "3aa9c464b893e4202fcaf742c0f3c6dfbf49a0db",
+      "bytes": 8136,
+      "groups": [
+        "build",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent99/R012-linker-script-isolation.md",
+      "blob": "14586592d2193f0b2d80abb094ef441234e06de7",
+      "bytes": 6774,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent99/R013-riscv-symbol-evidence.md",
+      "blob": "b3c92cb536809256d80ad84e22d1e8cb2cb26b98",
+      "bytes": 9185,
+      "groups": [
+        "build",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/agent99/R014-research-closure.md",
+      "blob": "8ff588b9b5730bebd93b9d4e10afbf76f29a6033",
+      "bytes": 9632,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent99/R015-closure-delta.md",
+      "blob": "24004ccd753c5dc1e89caf822085fbf9634d83c6",
+      "bytes": 3839,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/agent99/RESEARCH-MASTER.md",
+      "blob": "b7c405bf083014cc8ce53f8543e101db5baa3b32",
+      "bytes": 77306,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/auto-observation-acceptance.md",
+      "blob": "314402f69c55bb6c6a9069cc09e91306bfdd6ae8",
+      "bytes": 3385,
+      "groups": [
+        "ui",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/auto-observation-order.md",
+      "blob": "d86dbba1246aadfb202665132a5c828516f403dc",
+      "bytes": 3920,
+      "groups": [
+        "ui"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/auto-source-freshness.md",
+      "blob": "6337be58aee9d1fc39ad8ab0e22250b8c3cb4111",
+      "bytes": 4356,
+      "groups": [
+        "control",
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/auxiliary-final.md",
+      "blob": "cf630cedc316d06d84b5ae0c265b7ea1a015ffef",
+      "bytes": 4243,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/bambulab-01.md",
+      "blob": "3f72ed85c58c10f6ea3a9e8c2abe338ada6705de",
+      "bytes": 4625,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/bambulab-02.md",
+      "blob": "c44c422cfe70e8d59c0f02b2815449573b082238",
+      "bytes": 5606,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/bambulab-03.md",
+      "blob": "50d6e9296098b40db53ed025e5ba66851aefa48a",
+      "bytes": 3952,
+      "groups": [
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ble-app-auto-cross-version.md",
+      "blob": "75b195cd9c8a843407066cd93da801e10eb227a5",
+      "bytes": 6332,
+      "groups": [
+        "network",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ble-lifecycle.md",
+      "blob": "f22af2b2965a1ee56957fff2c8758264a1313052",
+      "bytes": 4384,
+      "groups": [
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ble-parser-admission.md",
+      "blob": "fd33fc568c3e5674999ccb8e688cc6795f88c479",
+      "bytes": 4268,
+      "groups": [
+        "network",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ble-provisioning-cross-version.md",
+      "blob": "1408582d287301b85b29de1ec03f6fbe55b489b1",
+      "bytes": 6083,
+      "groups": [
+        "network",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/brownout-shutdown.md",
+      "blob": "12cf6d52b633b0a0834d2d121e9afa4840550735",
+      "bytes": 5125,
+      "groups": [
+        "hardware"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/button-event-lifetime.md",
+      "blob": "27ccbf6b80cd2e2859960017d7a516c7243f2125",
+      "bytes": 5628,
+      "groups": [
+        "control",
+        "ui",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/button-mode-cross-version.md",
+      "blob": "88eae3c685098f5f878f40e2dc5c4f1789417c95",
+      "bytes": 5588,
+      "groups": [
+        "control",
+        "ui",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/clock-power-saving.md",
+      "blob": "dd0442e54e0f0cbc2e5f438c59a097a1bf90c164",
+      "bytes": 4695,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/cloud-mqtt-session-lifetime.md",
+      "blob": "c658882f839a6a7d001c61d092532abc231d1971",
+      "bytes": 4809,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/control-startup-order.md",
+      "blob": "9acabb3fc02cb55953f9858846542155944f438a",
+      "bytes": 5277,
+      "groups": [
+        "hardware",
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/crypto-allocator-resource.md",
+      "blob": "817f629993f9b748771ca03475fd91e792520df1",
+      "bytes": 5306,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/crypto-gdma-lock.md",
+      "blob": "ab3417d8057fb7037816497d810493375f29335e",
+      "bytes": 4329,
+      "groups": [
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/drying-cross-version.md",
+      "blob": "52738ac668f1e6814d4c584aa862133a2a28ad9d",
+      "bytes": 4346,
+      "groups": [
+        "control",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/drying-legacy-profile.md",
+      "blob": "99c52bc73423828ac345bb22954e46bb70c5c22d",
+      "bytes": 3959,
+      "groups": [
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/drying-material-cancellation.md",
+      "blob": "1fff90b06d9df8c9a93948c9912abde19eb738b8",
+      "bytes": 4907,
+      "groups": [
+        "control",
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/drying-session-lifetime.md",
+      "blob": "d5e7af1e17786bffc80625fd6acb6e6d4a305963",
+      "bytes": 4459,
+      "groups": [
+        "control",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ecc-curve-resource.md",
+      "blob": "7dc55fa6d34dd6567748254d117ecb5213da685a",
+      "bytes": 5380,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/esp-timer-dispatch.md",
+      "blob": "7d0dc18bd8211764d6c98532c2e6a8a888e921b1",
+      "bytes": 5342,
+      "groups": [
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/expansion-01.md",
+      "blob": "8192cbfc172503e53c0378d7946dab7ea999068d",
+      "bytes": 4783,
+      "groups": [
+        "conditional",
+        "continuity"
+      ],
+      "basis": "GENERAL_TRIAGE_REQUIRED"
+    },
+    {
+      "path": "research/expansion-02.md",
+      "blob": "36052fc26423e0f1fbe79dbc7fd45c8dbc5f5526",
+      "bytes": 4613,
+      "groups": [
+        "conditional",
+        "continuity"
+      ],
+      "basis": "GENERAL_TRIAGE_REQUIRED"
+    },
+    {
+      "path": "research/fault-work-gate-acceptance.md",
+      "blob": "62ff06fab5a6ac38fca5f71f3b3789b819b0e824",
+      "bytes": 4479,
+      "groups": [
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/gpio-driver-service.md",
+      "blob": "f00b53f398e486e0562ef7135b5bd4273d8f72ef",
+      "bytes": 4443,
+      "groups": [
+        "hardware"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/gpio-request-mirror.md",
+      "blob": "4d380d4d4e144b593a6d9f816457563b8f3aec6a",
+      "bytes": 4155,
+      "groups": [
+        "hardware"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/hardware-protection-partition-boundary.md",
+      "blob": "bb60acdf16037c19320d1a74281d0be5d0c2336e",
+      "bytes": 5198,
+      "groups": [
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/heap-aggregate-accounting.md",
+      "blob": "baa4f7d7fcbcf575281e495c27cce60cadb5eed3",
+      "bytes": 3852,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/heap-api-cross-metric.md",
+      "blob": "170e655aa4a19f54f84b706585bcf3a64a0964e0",
+      "bytes": 3585,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/heap-diagnostic-accounting.md",
+      "blob": "760ecf9e630de690c7098ce36c6dc037cf483377",
+      "bytes": 5493,
+      "groups": [
+        "ui",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/heap-monitor-lifetime.md",
+      "blob": "886a9544e47eb777366e366a6a1e2f7e69036932",
+      "bytes": 4792,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/heap-realloc-coalescing.md",
+      "blob": "ae2a807b5b85c50e845f6d5eb78c87fa3d736cf4",
+      "bytes": 4696,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/heap-telemetry-largest-fit.md",
+      "blob": "a294888446bf000766ba4e1dd5fc8d371a05db5c",
+      "bytes": 4527,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/heap-tlsf-resource.md",
+      "blob": "28de1b3f9ae2341ea42861fbc87781fe3ddb663d",
+      "bytes": 5549,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/interrupt-context-resume.md",
+      "blob": "db6e1d12f05a2693177abba3c785ba3e9ec9c52c",
+      "bytes": 4870,
+      "groups": [
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/interrupt-watchdog-event.md",
+      "blob": "7d43ab0ddbcd43f4d7502da057a91888fbe4e5f3",
+      "bytes": 4921,
+      "groups": [
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/irq-persistence-cross-version.md",
+      "blob": "fb33f818d7a6875a5cf07cfd040aecc7218be7f7",
+      "bytes": 5925,
+      "groups": [
+        "control",
+        "storage",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/irq-timing-cross-version.md",
+      "blob": "44bee7e0278e4c4084cdfa816e171977ba887219",
+      "bytes": 7533,
+      "groups": [
+        "control",
+        "resource",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/legacy-dirty-producers.md",
+      "blob": "bbfaa2e97f79ef1e70b5a535a24f821b6ae2d04a",
+      "bytes": 3039,
+      "groups": [
+        "conditional",
+        "continuity"
+      ],
+      "basis": "GENERAL_TRIAGE_REQUIRED"
+    },
+    {
+      "path": "research/legacy-fault-report-durability.md",
+      "blob": "8d37816136f8c8788837aa67c84542486dc477f3",
+      "bytes": 4309,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/legacy-websocket-lifetime.md",
+      "blob": "c0d8acba3a3ab9f13c41dd5b47c4f6fe833fc2db",
+      "bytes": 5362,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/legacy-websocket-shutdown.md",
+      "blob": "9c95949c7b6786a2bd876e6eddb1374c5d007c64",
+      "bytes": 4714,
+      "groups": [
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/local-action-address-provenance.md",
+      "blob": "5a294c29927b5c5d36d5cb44cb21da10730c1ac7",
+      "bytes": 3782,
+      "groups": [
+        "ui",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/local-action-indicator.md",
+      "blob": "513306716c02a42fbda86a25a5ad29ee3596211b",
+      "bytes": 4391,
+      "groups": [
+        "ui"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/local-action-record-ownership.md",
+      "blob": "3a7421e06d80807197527cc782bf9557beaa2e5c",
+      "bytes": 4351,
+      "groups": [
+        "ui",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/lwip-mailbox-resource.md",
+      "blob": "b214f0bc5d553b62ca84807caa9bfe01dc2fd9d1",
+      "bytes": 5009,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/mode-change-recovery.md",
+      "blob": "1d52583a5afb8418db9e23a438be3800958c45c5",
+      "bytes": 4128,
+      "groups": [
+        "control",
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/mode-ota-cross-version.md",
+      "blob": "c22b4d13fc9fa04fffbeaa67821de771aa6fa2fc",
+      "bytes": 6673,
+      "groups": [
+        "control",
+        "update",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/mode-restore-rearm.md",
+      "blob": "3f4e076d277a89dded0f6f228a285e26ed7d3d8a",
+      "bytes": 5012,
+      "groups": [
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/mqtt-event-projection.md",
+      "blob": "a3b20d87d45e7d3b815a44034c566269fff77c24",
+      "bytes": 3865,
+      "groups": [
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/mqtt-finalization-lifecycle.md",
+      "blob": "34f5a45801fa7c9c7d62a8466f25859574d46148",
+      "bytes": 3539,
+      "groups": [
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/mqtt-fragment-lifecycle.md",
+      "blob": "95bcdf7dbb8d56d9cd385c786bb9eb87b1cc6002",
+      "bytes": 3716,
+      "groups": [
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/mqtt-memory-lifecycle.md",
+      "blob": "2981b145997a792ecca45929df8630c068babe2e",
+      "bytes": 5158,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/mqtt-publish-queue-consumer.md",
+      "blob": "1fe3a6cbbb58003b0b3b1e87a9a4047f7fd04692",
+      "bytes": 7312,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/mqtt-reconnect-lifetime.md",
+      "blob": "2220aeda2d1e09021fe491b9cbfcc18b6fd01ab4",
+      "bytes": 4623,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/mqtt-tls-verification.md",
+      "blob": "4333813fd94c6042fd9786a5a61030f4ceffba90",
+      "bytes": 4051,
+      "groups": [
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/mqtt-topic-namespace.md",
+      "blob": "c92430151fdf9e6319480bc8e188bce7ef40cfb1",
+      "bytes": 5762,
+      "groups": [
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/mutex-timeout-event-group.md",
+      "blob": "968bae44212f3c9d06dc69f5978c09b5388a5064",
+      "bytes": 5965,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/netconn-pbuf-resource.md",
+      "blob": "ebc4caae974afb8cbec2c0a77fc689f01cfd300c",
+      "bytes": 5051,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/notification-producer-inventory.md",
+      "blob": "56f92d8e84af5e244aba9f162240c0bc4ec88a59",
+      "bytes": 4042,
+      "groups": [
+        "control",
+        "ui"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/nvs-cross-version-migration.md",
+      "blob": "52c8318e9ea47e933f8915773b52f517c8b62aad",
+      "bytes": 5037,
+      "groups": [
+        "storage",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/nvs-migration-fault-model.md",
+      "blob": "69bc915d5290bb35380917e963eb727ff1efbf21",
+      "bytes": 6074,
+      "groups": [
+        "control",
+        "storage",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/nvs-pending-marker-producers-and-worker-sweep.md",
+      "blob": "9c30bbff27a4749201b17afbc2c9ad641253ec70",
+      "bytes": 6179,
+      "groups": [
+        "storage"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/nvs-restore-error.md",
+      "blob": "7847d08912434e4e505bc47f72d936e45c88261f",
+      "bytes": 4731,
+      "groups": [
+        "storage"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/nvs-schema-deferred-write.md",
+      "blob": "c864a6caf5c1a0e65d1688bd3c0b60c92b3fe82a",
+      "bytes": 5039,
+      "groups": [
+        "storage"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/nvs-worker-puback-guard-origin.md",
+      "blob": "7d3880e62459d0ff70fa6962d7345d9f14cc28e2",
+      "bytes": 5406,
+      "groups": [
+        "storage",
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/observations.md",
+      "blob": "be65ba6702834fd4ef322eea37f3f4ed334be3e5",
+      "bytes": 5812,
+      "groups": [
+        "ui"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/open-issues.md",
+      "blob": "930b8a34398fa278dad442b1351d976de7852d0a",
+      "bytes": 1892,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/ota-ack-queue-trace.md",
+      "blob": "8ad8b0c78a27bbc5b804824b6bb574cbe6adc236",
+      "bytes": 4189,
+      "groups": [
+        "update",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ota-command-puback-compound-gate.md",
+      "blob": "5925528c2e35e9623486357acfc2632f2cf0620d",
+      "bytes": 6879,
+      "groups": [
+        "update",
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ota-envelope-builder.md",
+      "blob": "803342ec58bb3677b5fc8079f464534ff9930357",
+      "bytes": 4798,
+      "groups": [
+        "update",
+        "ui"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ota-event-schema-validation.md",
+      "blob": "400cae015b94b8fdbb9296f07f6c4142d6222716",
+      "bytes": 4317,
+      "groups": [
+        "storage",
+        "update",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ota-generation-delta.md",
+      "blob": "13abdf8fa7632bdfd29b8c9922cdf8f9b08fd954",
+      "bytes": 3949,
+      "groups": [
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ota-integrity-cross-version.md",
+      "blob": "369c6007e22553c4e06aa0257b049dfddde33db0",
+      "bytes": 5991,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/ota-journal-helper-xrefs.md",
+      "blob": "db47e11dbf27b6fa6d84f5d63a70233e788a683f",
+      "bytes": 5416,
+      "groups": [
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ota-journal-puback-clear-validation.md",
+      "blob": "0a02afe7590c3c1b6ca98487f70620ac52176c54",
+      "bytes": 7641,
+      "groups": [
+        "update",
+        "network",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ota-journal-schema-integrity.md",
+      "blob": "53998a3b16a20e223ad13601dc04ecd73b068ffd",
+      "bytes": 5945,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/ota-journal-write-order.md",
+      "blob": "5339263207e41190e257636744da6e13650d7a0e",
+      "bytes": 3868,
+      "groups": [
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ota-mqtt-publish.md",
+      "blob": "e58eec548d8f2e879bfa9fdfa33089e89812b3c2",
+      "bytes": 2813,
+      "groups": [
+        "update",
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ota-nvs-2288-entry-budget.md",
+      "blob": "b183156592df667b13dc4e98f7cef0c466717030",
+      "bytes": 4336,
+      "groups": [
+        "storage",
+        "update",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ota-nvs-533-target-contract.md",
+      "blob": "7cc628e78093ef7cd613a0daa10608e94394a880",
+      "bytes": 4733,
+      "groups": [
+        "storage",
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ota-nvs-api-abi-binding.md",
+      "blob": "c5bbad12f177e94448c99877f83dd437f9feb5aa",
+      "bytes": 6207,
+      "groups": [
+        "storage",
+        "update",
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ota-nvs-blob-transaction.md",
+      "blob": "263ec952c45660dcbbbe1ff5c2856fe6f4b3ec30",
+      "bytes": 7927,
+      "groups": [
+        "storage",
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ota-nvs-page-manager-recovery.md",
+      "blob": "f416fb008533e3169a8fc9aaad2f1cb4a53f3cee",
+      "bytes": 3721,
+      "groups": [
+        "storage",
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ota-recovery-validation.md",
+      "blob": "d5094966300fedd8298f5c098bcd17baa971c39e",
+      "bytes": 5959,
+      "groups": [
+        "update",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ota-sequence-event-trace.md",
+      "blob": "5bdfdd35856409f43ee3799763102123ab6df962",
+      "bytes": 5080,
+      "groups": [
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ota-sequence-reservation.md",
+      "blob": "9d37eb187fab31f563347cd53d1054e87ec01785",
+      "bytes": 5471,
+      "groups": [
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ota-task-result-schema.md",
+      "blob": "f7657643a96e632b25f73d1d240d77ce1bbe8bce",
+      "bytes": 4394,
+      "groups": [
+        "storage",
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/ota-worker-puback-id-correlation.md",
+      "blob": "fd025105569048447b354e9447933d6bfd8505ae",
+      "bytes": 4929,
+      "groups": [
+        "update",
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/panda-breath-v1-0-5-image-and-usb-flash-boundary.md",
+      "blob": "c6f577b557e2d227e736e00d10e853dc6db79a56",
+      "bytes": 6721,
+      "groups": [
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/panda-breath-v1x-usb-slot-map-crosscheck.md",
+      "blob": "1bbfa31373c4d18198341f2b13e5e2db88a60dc9",
+      "bytes": 4172,
+      "groups": [
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/previous-result-puback-admission-guard.md",
+      "blob": "aaa11a02ad6483783d210335b663cbc1aaddfa89",
+      "bytes": 4095,
+      "groups": [
+        "network",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/primary-fingerprints.md",
+      "blob": "deb6e117d1649b1fc2aa11b68bbc617e1e0b7a77",
+      "bytes": 4562,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/primary-resource-ledger.md",
+      "blob": "9d7febc22d90cb9f254d6589494dfe35b6880c91",
+      "bytes": 7709,
+      "groups": [
+        "ui",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/printer-telemetry-cross-version.md",
+      "blob": "b396f306b45991162d852bee41551d1d01f33e77",
+      "bytes": 5280,
+      "groups": [
+        "printer",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/protocol-observations.md",
+      "blob": "9bfd5a28adeaf5cbfd31362decfafb010cdc4689",
+      "bytes": 2755,
+      "groups": [
+        "ui"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/puback-guard-rearm-lifecycle.md",
+      "blob": "a287f17d6371b78ebba14880af1080998405ea33",
+      "bytes": 4668,
+      "groups": [
+        "control",
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/puback-guard-sequence-reservation-link.md",
+      "blob": "30bcdfc783dd4bfa1d8bc5c309f1f2a0dee9bc4f",
+      "bytes": 5025,
+      "groups": [
+        "network",
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/puback-setter-ota-guard-timer.md",
+      "blob": "f3d042427e24d4254fa2b61d0f135d89f9382205",
+      "bytes": 6453,
+      "groups": [
+        "control",
+        "update",
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/queue-mutex-resource.md",
+      "blob": "06afd9629a442e8bd4d058df5a18ff890c8350da",
+      "bytes": 5199,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/related-integrity/README.md",
+      "blob": "a6d52ea8cba43b93248df5478cda3f963fcfe686",
+      "bytes": 2316,
+      "groups": [
+        "continuity",
+        "verification"
+      ],
+      "basis": "CATALOGUE_NAVIGATION"
+    },
+    {
+      "path": "research/related-products.md",
+      "blob": "8720f17b5bf827d35ef4523c8e6ecf0f9c1da010",
+      "bytes": 4738,
+      "groups": [
+        "conditional",
+        "continuity"
+      ],
+      "basis": "GENERAL_TRIAGE_REQUIRED"
+    },
+    {
+      "path": "research/reset-recovery.md",
+      "blob": "bf7a9b670904fc43637cc1d58bd2819eade921f1",
+      "bytes": 4867,
+      "groups": [
+        "hardware",
+        "update"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/restart-output-admission.md",
+      "blob": "863e320eb9fc47a651971d539a0a34700d457cec",
+      "bytes": 4050,
+      "groups": [
+        "control",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/rtc-watchdog-lifecycle.md",
+      "blob": "feb970e0e88676fb5ba5b5ef9aa6ad99bae1f7d1",
+      "bytes": 4770,
+      "groups": [
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/scheduler-selection.md",
+      "blob": "713874bbd2468738c3ef1979fcd03e65f779014c",
+      "bytes": 4731,
+      "groups": [
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/sensor-publication-coherency.md",
+      "blob": "3fa4b19057c7ee01e8a9d78af512b93ed13d064a",
+      "bytes": 4736,
+      "groups": [
+        "sensor"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/sensor-status-freshness.md",
+      "blob": "23329cfcdd076f0a13923b2d10e01c1d0e5fc913",
+      "bytes": 4800,
+      "groups": [
+        "sensor",
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/source-field-freshness.md",
+      "blob": "7e2bfaf13936e8c4c6d42ec15c2d4ff16ad2dca6",
+      "bytes": 4446,
+      "groups": [
+        "control",
+        "printer"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/sram-cache-boundary.md",
+      "blob": "bea88002436d788db3e892fac57c6eb2a45ce6eb",
+      "bytes": 5616,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/stage-07-thermal-timing.md",
+      "blob": "3cf200b996d8ab100649dd1291606389dd942314",
+      "bytes": 4903,
+      "groups": [
+        "control",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/stage-08-architecture.md",
+      "blob": "ec022f1d9ee43dc668c6a57ee6e121197c7e0841",
+      "bytes": 5992,
+      "groups": [
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/stage-09-control-flow.md",
+      "blob": "6e1f768d4a82d76037cd5420f4be0e9a16d637e2",
+      "bytes": 3680,
+      "groups": [
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/stage-09-delay-refinement.md",
+      "blob": "e585794e42fced1c11eac499d7f7c18670079674",
+      "bytes": 1641,
+      "groups": [
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/stage-11-resolved-cfg.md",
+      "blob": "e6e16183197ed0c87fc9339cab4cb99caa0cddbc",
+      "bytes": 6019,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/startup-heap-reclaim.md",
+      "blob": "9ccc269d0e3b79669881a81e678af38d1c08588d",
+      "bytes": 5233,
+      "groups": [
+        "hardware",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/startup-request-initialization.md",
+      "blob": "c36aaee269bdb6f2037bc42ef38372de67f5d1a2",
+      "bytes": 4195,
+      "groups": [
+        "hardware"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/startup-watchdog.md",
+      "blob": "1878aaa2ac9dc76c31e98191826d9eb147af088d",
+      "bytes": 4830,
+      "groups": [
+        "hardware",
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/static-sram-budget-cross-version.md",
+      "blob": "13e06bd3de8056e3685eca357ff3a0d968a158b2",
+      "bytes": 4186,
+      "groups": [
+        "resource",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/systimer-tick.md",
+      "blob": "90da78878ff1e35b42b177e69487fcb554dcb713",
+      "bytes": 4791,
+      "groups": [
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/task-context-tls-boundary.md",
+      "blob": "1811cb563c77b0e30984fbcfafbf3f1c602c90b1",
+      "bytes": 3652,
+      "groups": [
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/task-cpp23-destructor-provider.md",
+      "blob": "9424612ab9824ff6643292fa8b72855f6d930b36",
+      "bytes": 6409,
+      "groups": [
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/task-cpp23-tls-object-experiment.md",
+      "blob": "5e688ede418a977535c9ad6a28cb38057441d73c",
+      "bytes": 4212,
+      "groups": [
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/task-creation-rollback-ownership.md",
+      "blob": "b5ee86539f4e247c9b42dcd5b799466047a1198d",
+      "bytes": 5268,
+      "groups": [
+        "update",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/task-delay-timeout.md",
+      "blob": "4e4dac415935b983206dfa73ba9ae80006de31ee",
+      "bytes": 4659,
+      "groups": [
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/task-initialization-admission.md",
+      "blob": "ceb0b4a5c83027c929dcc01a3ecc18d4c51917e0",
+      "bytes": 4126,
+      "groups": [
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/task-notification-resource.md",
+      "blob": "7665c0f57ba0531c7b21a7f9337aec979d164675",
+      "bytes": 4479,
+      "groups": [
+        "control",
+        "ui",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/task-resource-inventory.md",
+      "blob": "aeb0b6c106675f2bbe6cb0fd060676ab06d9ed44",
+      "bytes": 4108,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/task-stack-target-contract.md",
+      "blob": "e7e4d1ab3b51198ec4879f4cdc3dd40812ad8d71",
+      "bytes": 4070,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/task-termination-reclaim.md",
+      "blob": "72ea3d05b059f5be4a3962e1395a25ca56367ac2",
+      "bytes": 4197,
+      "groups": [
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/task-tls-archive-attribution.md",
+      "blob": "e2025cf546970a6f01c5046e03a766dd614f0874",
+      "bytes": 2837,
+      "groups": [
+        "network",
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/task-tls-cleanup-lifetime.md",
+      "blob": "6f1eb2e65d32a58bc150a882d5f181e2dbcfbc31",
+      "bytes": 4963,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/task-tls-first-use-publication.md",
+      "blob": "5de61fa9b316669c66cb9ae7c3ee885944c457b6",
+      "bytes": 5191,
+      "groups": [
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/task-tls-placement-compatibility.md",
+      "blob": "b845aed5ece1a10140d6b0ca46929989bf5912b1",
+      "bytes": 5137,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/task-tls-residual-dependencies.md",
+      "blob": "d150bfaacafee90b8c8d122765cc94d9cb1c59a0",
+      "bytes": 6155,
+      "groups": [
+        "network",
+        "build"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/task-tls-return-flow.md",
+      "blob": "5ca3dc45ae978423a0eea90d2e87c5ca5bf05b12",
+      "bytes": 3940,
+      "groups": [
+        "network"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/tcp-pbuf-allocation.md",
+      "blob": "ed7af78918fd6af22ec63824a7a377b38e28b483",
+      "bytes": 4873,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/thermal-control-cross-version.md",
+      "blob": "c36339586f6ff51eb6c889a54f91e4c61381e374",
+      "bytes": 8341,
+      "groups": [
+        "control",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/thermal-fault-routing.md",
+      "blob": "adcfd935556bce3f10a9dc4668c4d0e615e8e3ff",
+      "bytes": 4801,
+      "groups": [
+        "control"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/thermal-state-persistence.md",
+      "blob": "6e26fb660171f85c4fa3500d622f97b9f81cdc5f",
+      "bytes": 3884,
+      "groups": [
+        "control",
+        "storage"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/tls-record-allocation.md",
+      "blob": "f28d9e8c04b9278f40ebd302b092cefb0e057ff7",
+      "bytes": 5482,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/update-admission-lifetime.md",
+      "blob": "5ced6f52206418151bcd0d36cc0e799da8c29b0d",
+      "bytes": 4457,
+      "groups": [
+        "resource",
+        "verification"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    },
+    {
+      "path": "research/wifi-outbox-resource.md",
+      "blob": "be4bdcf5d33e2c8e58291205cd6572304e7975b5",
+      "bytes": 5525,
+      "groups": [
+        "network",
+        "resource"
+      ],
+      "basis": "TITLE_TOPIC_VERIFY_BEFORE_USE"
+    }
+  ],
+  "dragon_report": "research/agent02/dragon-structure-r027.json",
+  "limits": "Complete Markdown path inventory; title routes require actual report verification. Raw artifacts remain linked via pinned master and originating reports. No new approved requirement or code transfer."
+}

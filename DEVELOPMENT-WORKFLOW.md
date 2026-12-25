@@ -1,6 +1,6 @@
 # THERMION — Master execution workflow
 
-Revision 02 | 2026-12-25 | Baseline `5cd01a1b5f707346fd86f1d675101de651efe9a6` | Architecture Rev 02.4. **PLAN ONLY — no product task or safety gate closed.**
+Revision 03 | 2026-12-25 | Baseline `e0987f1ebdf3ceca616ce47258f88d1a95899137` | Architecture Rev 02.4. **PLAN ONLY — no product task or safety gate closed.**
 
 This is the authoritative execution sequence for [DEVELOPMENT-BACKLOG.md](DEVELOPMENT-BACKLOG.md), not another backlog. All 342 existing entries have exactly one primary execution owner among 24 stages. Ownership means a stage, not an agent. Stages may overlap and run on different agents when their actual prerequisites and permitted roles are satisfied. No exclusively assigned agent. Use English canonical evidence; preserve independent clean-room and physical safety policy. No scope expansion, time estimate, or measured saving is implied.
 
@@ -52,7 +52,8 @@ Immediately available planning lanes: WF-00 then WF-01, WF-03, WF-05 (desk prepa
 **Milestone output:** Live HEAD, existing work, role, selected package, evidence and conflicts recorded.  
 **Limits / conditions:** No exclusive agent. No stale claims, force push or repeated completed research.  
 **Related acceptance:** Continuity only  
-**Related components:** Cross-cutting
+**Related components:** Cross-cutting  
+**Research:** continuity; Dragon: DF-14. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 No separately counted backlog item; this is a sequencing/evidence checkpoint.
 
@@ -60,9 +61,10 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 
 **Prerequisites:** WF-00  
 **Milestone output:** Reviewed-for-submission neutral requirement/contract drafts, feature scope matrix, risk and provenance register; unresolved decisions explicit.  
-**Limits / conditions:** Authorized analyst lane only; do not expose raw research to independent implementer. No borrowed settings. Threat model begins here.  
+**Limits / conditions:** Authorized analyst lane only; do not expose raw research to independent implementer. No borrowed settings. Threat model begins here. Research review: Explicitly disposition optional HA/helper/material-zone/peer/family/RFC scope; do not assume variable-speed fan.  
 **Related acceptance:** AC24, AC25  
-**Related components:** thm_contracts, thm_app
+**Related components:** thm_contracts, thm_app  
+**Research:** continuity, printer, verification, dragon, conditional; Dragon: DF-01, DF-03, DF-05, DF-06, DF-11, DF-12, DF-14. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-CR-01` — Separate analyst and independent implementer roles
 - `THM-WP-CR-02` — Prepare implementation-neutral behavioral specification
@@ -78,7 +80,8 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 **Milestone output:** Actual independent review, permitted handoff and role/provenance attestation; admitted scope identified.  
 **Limits / conditions:** Mandatory THM-OPEN-010 review; no self-attestation or source-exposed implementation role. Gate applies to product source, not separately permitted public SDK research.  
 **Related acceptance:** AC22, AC23, AC25  
-**Related components:** thm_contracts, thm_app
+**Related components:** thm_contracts, thm_app  
+**Research:** continuity, verification, dragon; Dragon: DF-01, DF-12, DF-14. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-CR-04` — Independent requirements review
 - `THM-WP-CR-08` — Document development admission
@@ -89,7 +92,8 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 **Milestone output:** Reusable existing receipts or specific non-actuating public-SDK feasibility evidence; no redundant compile.  
 **Limits / conditions:** Can proceed parallel to WF-01/02 within research-only scope. No product app, hardware run or claimed closure of SDK tasks.  
 **Related acceptance:** AC22, AC23  
-**Related components:** thm_platform
+**Related components:** thm_platform  
+**Research:** build, resource; Dragon: DF-08. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 No separately counted backlog item; this is a sequencing/evidence checkpoint.
 
@@ -97,9 +101,10 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 
 **Prerequisites:** WF-02, WF-03  
 **Milestone output:** Original mock-only skeleton, exact toolchain and dependency provenance, explicit component roots, C++23 checks, CI and unit/contract harness.  
-**Limits / conditions:** Start from no-actuator host/target mock; no inherited hardware values. Verify actual generated CMake/include graph and ELF/map; actual target execution separate.  
+**Limits / conditions:** Start from no-actuator host/target mock; no inherited hardware values. Verify actual generated CMake/include graph and ELF/map; actual target execution separate. Research review: Generic development-board HIL, if selected, requires separate proof of all product-specific I/O exclusion; production test-command interfaces must be absent.  
 **Related acceptance:** AC22, AC23  
-**Related components:** thm_contracts, thm_platform, thm_app, thm_runtime
+**Related components:** thm_contracts, thm_platform, thm_app, thm_runtime  
+**Research:** update, build, resource, verification, dragon; Dragon: DF-01, DF-07, DF-08, DF-09. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-SDK-02` — GNU C++23 compiler settings
 - `THM-WP-SDK-05` — CMake and component architecture
@@ -120,9 +125,10 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 
 **Prerequisites:** WF-00  
 **Milestone output:** Board-specific evidence plan and qualified identity/map/calibration evidence as available; unresolved fields remain unknown.  
-**Limits / conditions:** Desk plan may run in parallel. Physical inspection only within separate authorization and isolated qualified context. Never assume OEM mapping, calibration or reset behavior. No heat.  
+**Limits / conditions:** Desk plan may run in parallel. Physical inspection only within separate authorization and isolated qualified context. Never assume OEM mapping, calibration or reset behavior. No heat. Research review: R004/R005/R027 candidate mapping is not board configuration; resolve pad/GPIO, USB/JTAG/UART/strap and actual revision.  
 **Related acceptance:** AC01, AC02, AC04, AC05  
-**Related components:** thm_board, thm_hal, thm_actuator_hal, thm_sensor
+**Related components:** thm_board, thm_hal, thm_actuator_hal, thm_sensor  
+**Research:** hardware, sensor, dragon; Dragon: DF-02, DF-03, DF-04. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-HAL-01` — Verify PCB revisions
 - `THM-WP-HAL-02` — Definitive GPIO map
@@ -140,7 +146,8 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 **Milestone output:** Host sensor and monotonic-time contracts pass invalid/stale/identity/epoch/coherence tests with fake inputs.  
 **Limits / conditions:** Hardware adapter binding is conditional on WF-05 verified details; mock work does not wait. Raw independent safety sample separate from filter; no fabricated physical values.  
 **Related acceptance:** AC03, AC04, AC05, AC06  
-**Related components:** thm_platform, thm_hal, thm_sensor
+**Related components:** thm_platform, thm_hal, thm_sensor  
+**Research:** hardware, sensor, control, dragon; Dragon: DF-02, DF-04. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-HAL-05` — ADC driver
 - `THM-WP-HAL-09` — External events and interrupt management
@@ -159,9 +166,10 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 
 **Prerequisites:** WF-06  
 **Milestone output:** Mock supervisor/gate contracts and fault/revoke witnesses; exclusive private backend boundary; output backend not present in mock.  
-**Limits / conditions:** No actuation or physical thresholds. SAF/P0 remain open until relevant evidence; verify independent protection separately. Physical adapter only after qualified board evidence; no bypass.  
+**Limits / conditions:** No actuation or physical thresholds. SAF/P0 remain open until relevant evidence; verify independent protection separately. Physical adapter only after qualified board evidence; no bypass. Research review: No inferred PWM, tach, airflow or safety from fan demand; independent event-loss and protective evidence.  
 **Related acceptance:** AC02, AC03, AC07, AC08, AC11  
-**Related components:** thm_safety, thm_output_gate, thm_actuator_hal
+**Related components:** thm_safety, thm_output_gate, thm_actuator_hal  
+**Research:** hardware, sensor, control, storage, dragon; Dragon: DF-02, DF-03, DF-04, DF-06. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-HAL-06` — PWM driver
 - `THM-WP-HAL-07` — Heater output driver
@@ -185,9 +193,10 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 
 **Prerequisites:** WF-07  
 **Milestone output:** Original pure regulation/policy/state machine and local I/O contract tests; deterministic fake plant and authority transitions.  
-**Limits / conditions:** PID never grants permission; local STOP independent of transport/persistence; fresh authorized re-arm, no restored heat intent. Optional modes need approved scope; physical gains/airflow remain open.  
+**Limits / conditions:** PID never grants permission; local STOP independent of transport/persistence; fresh authorized re-arm, no restored heat intent. Optional modes need approved scope; physical gains/airflow remain open. Research review: Source vs mode/lease, retained command, local gestures and cooling behavior reviewed independently.  
 **Related acceptance:** AC07, AC08, AC09, AC10, AC11, AC21  
-**Related components:** thm_regulation, thm_heater, thm_fan, thm_modes, thm_local_ui, thm_runtime
+**Related components:** thm_regulation, thm_heater, thm_fan, thm_modes, thm_local_ui, thm_runtime  
+**Research:** control, ui, dragon; Dragon: DF-03, DF-05, DF-06, DF-13. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-PID-01` — Independent PID implementation
 - `THM-WP-PID-02` — Control-loop timing
@@ -250,7 +259,8 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 **Milestone output:** Mock transactional schema, validation/migration, durable-fault versus volatile-intent tests; failure/restore semantics.  
 **Limits / conditions:** Do not assume multi-key atomicity, auto erase or persisted heat intent. Actual NVS interruption/rollback evidence in later qualified stages. Schema and safety contracts jointly reviewed.  
 **Related acceptance:** AC13, AC14, AC15  
-**Related components:** thm_config, thm_storage, thm_safety
+**Related components:** thm_config, thm_storage, thm_safety  
+**Research:** storage, dragon; Dragon: DF-06, DF-09, DF-13. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-NVS-01` — Independent configuration model
 - `THM-WP-NVS-02` — Versioned schema
@@ -270,9 +280,10 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 
 **Prerequisites:** WF-04  
 **Milestone output:** Admitted selected network/protocol/auth/API/provisioning contracts and host failure tests; unselected features have reviewed disposition.  
-**Limits / conditions:** Do not enable every protocol by default. Link/IP/session/field validity separate; authentication not reachability; bounded fragments, callbacks, cleanup and authorization. No physical control through network.  
+**Limits / conditions:** Do not enable every protocol by default. Link/IP/session/field validity separate; authentication not reachability; bounded fragments, callbacks, cleanup and authorization. No physical control through network. Research review: HA/helper/peer optional; no remote safety authority.  
 **Related acceptance:** AC12, AC16, AC17, AC18  
-**Related components:** thm_wifi, thm_tls, thm_http, thm_mqtt, thm_websocket, thm_auth, thm_api, thm_provisioning
+**Related components:** thm_wifi, thm_tls, thm_http, thm_mqtt, thm_websocket, thm_auth, thm_api, thm_provisioning  
+**Research:** network, printer, dragon; Dragon: DF-05, DF-10, DF-11, DF-12, DF-13. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-WFO-01` — Connection manager
 - `THM-WP-WFO-02` — AP and STA modes
@@ -311,9 +322,10 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 
 **Prerequisites:** WF-08, WF-10  
 **Milestone output:** Selected provider adapters meet normalized observation, freshness and capability contract using original fixtures; unselected providers dispositioned.  
-**Limits / conditions:** Read-only authorized observation; no provider-private schemas, copied implementation or unsupported interoperability. Actual installed-device validation later.  
+**Limits / conditions:** Read-only authorized observation; no provider-private schemas, copied implementation or unsupported interoperability. Actual installed-device validation later. Research review: Separate advisory observation from external control; actual provider dialect, no imported helper.  
 **Related acceptance:** AC12, AC16, AC17, AC24  
-**Related components:** thm_printer_common, thm_printer_bambu, thm_printer_klipper, thm_printer_snapmaker, thm_printer_prusa, thm_modes
+**Related components:** thm_printer_common, thm_printer_bambu, thm_printer_klipper, thm_printer_snapmaker, thm_printer_prusa, thm_modes  
+**Research:** printer, dragon; Dragon: DF-05, DF-11, DF-12. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-INT-01` — Common adapter architecture
 - `THM-WP-INT-02` — Bambu Lab adapter
@@ -331,9 +343,10 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 
 **Prerequisites:** WF-08, WF-10  
 **Milestone output:** Selected responsive UI and original assets, bounded view models, host API tests; unavailable capability and stale data explicit.  
-**Limits / conditions:** UI is not controller. Intent, admission, applied state, measured feedback and firmware/boot identity distinct; optional web UI may be excluded with recorded scope.  
+**Limits / conditions:** UI is not controller. Intent, admission, applied state, measured feedback and firmware/boot identity distinct; optional web UI may be excluded with recorded scope. Research review: Capability absence, boot/schema/cache, authorized console and privacy.  
 **Related acceptance:** AC20, AC21, AC24  
-**Related components:** thm_web_ui, thm_local_ui, thm_api
+**Related components:** thm_web_ui, thm_local_ui, thm_api  
+**Research:** printer, ui, dragon; Dragon: DF-06, DF-10, DF-11. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-UI-01` — Import approved original logo
 - `THM-WP-UI-02` — Palette and design system
@@ -359,7 +372,8 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 **Milestone output:** Bounded passive diagnostics and resource/ownership measurement plan, instrumentation-off comparison fixtures and allocation failure tests.  
 **Limits / conditions:** No blocking safety-path logs; secrets redacted, loss/age explicit. Actual overhead, counters, peak residency measured later.  
 **Related acceptance:** AC03, AC18, AC19, AC20  
-**Related components:** thm_diagnostics, thm_platform, thm_runtime
+**Related components:** thm_diagnostics, thm_platform, thm_runtime  
+**Research:** control, network, ui, resource, dragon; Dragon: DF-07, DF-10. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-DIA-01` — Central logs
 - `THM-WP-DIA-02` — Error codes
@@ -378,9 +392,10 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 
 **Prerequisites:** WF-04, WF-08, WF-09  
 **Milestone output:** Host image/compatibility and interruption/rollback tests, candidate partition and package specifications, USB utility tests; exact hardware-dependent items flagged.  
-**Limits / conditions:** No guessed flash offsets, eFuse changes, mass erase or target writes. Verified geometry/security/boot identity needed before any physical write plan. Prior incident closure is not THERMION proof.  
+**Limits / conditions:** No guessed flash offsets, eFuse changes, mass erase or target writes. Verified geometry/security/boot identity needed before any physical write plan. Prior incident closure is not THERMION proof. Research review: App-only vs full image, actual boot/table/NVS/rollback identity; no upstream offsets.  
 **Related acceptance:** AC13, AC14, AC15, AC22  
-**Related components:** thm_update, thm_storage, thm_config, thm_platform, thm_app
+**Related components:** thm_update, thm_storage, thm_config, thm_platform, thm_app  
+**Research:** storage, update, dragon; Dragon: DF-09, DF-13. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-SDK-09` — Bootloader configuration
 - `THM-WP-SDK-10` — Flash partition design
@@ -412,9 +427,10 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 
 **Prerequisites:** WF-06, WF-07, WF-08, WF-09, WF-10, WF-11, WF-12, WF-13, WF-14  
 **Milestone output:** Admitted feature selection, complete non-actuating target mock link, generated dependency/include/link and ELF/MAP/BIN evidence, original host/integration/fault regression. Record candidate build preparation and unresolved board inputs separately.  
-**Limits / conditions:** Mock link is not the full product application receipt. SDK-01, REL-01 and FWO-01–03 stay partial until complete admitted product link/map exists. Optional provider/UI lanes use reviewed scope disposition. No target run.  
+**Limits / conditions:** Mock link is not the full product application receipt. SDK-01, REL-01 and FWO-01–03 stay partial until complete admitted product link/map exists. Optional provider/UI lanes use reviewed scope disposition. No target run. Research review: Actual retained provider closure, exact profile and release/HIL interface exclusion.  
 **Related acceptance:** AC08, AC11, AC18, AC19, AC22, AC23, AC24  
-**Related components:** thm_app, thm_runtime, thm_output_gate
+**Related components:** thm_app, thm_runtime, thm_output_gate  
+**Research:** network, ui, build, resource, verification, dragon; Dragon: DF-01, DF-07, DF-08, DF-10. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-SDK-01` — Complete ESP-IDF 6.1.1 application build
 - `THM-WP-REL-01` — First complete THERMION build
@@ -427,9 +443,10 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 
 **Prerequisites:** WF-05, WF-15  
 **Milestone output:** Qualified bench dossier: actual board and isolated-load context; independently reviewed exact non-actuating image and any separately admitted product-candidate full-link ELF/MAP/BIN, verified boot/partition/recovery context; specific permitted actions, reviewer and stop conditions.  
-**Limits / conditions:** Full candidate build is permitted only after independent admission and verified hardware/profile inputs; do not wait for full product runtime acceptance to prepare it. A full link is not authorization to install. If exact board/fixture/operation authorization is absent, no physical execution. Offline build and testing remain available within admitted scope.  
+**Limits / conditions:** Full candidate build is permitted only after independent admission and verified hardware/profile inputs; do not wait for full product runtime acceptance to prepare it. A full link is not authorization to install. If exact board/fixture/operation authorization is absent, no physical execution. Offline build and testing remain available within admitted scope. Research review: Generic devboard, native USB and real board are distinct; exact artifact and qualified authorization.  
 **Related acceptance:** AC01, AC02, AC15, AC23  
-**Related components:** thm_board, thm_hal, thm_app, thm_update
+**Related components:** thm_board, thm_hal, thm_app, thm_update  
+**Research:** hardware, update, build, dragon; Dragon: DF-02, DF-07, DF-08, DF-09. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 No separately counted backlog item; this is a sequencing/evidence checkpoint.
 
@@ -437,9 +454,10 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 
 **Prerequisites:** WF-16  
 **Milestone output:** Authorized isolated target and board evidence, qualified independent feedback, sensor and protection checks, verified THERMION image/rollback evidence as applicable, provider compatibility and actual timing. Establish non-actuating Flash/RAM/CPU/Wi-Fi baseline evidence where possible.  
-**Limits / conditions:** No heater energization. Qualified personnel and specific authorization. No physical flash or other operation without reviewed exact artifact/recovery plan. Actual fan/airflow and independent protection prerequisites must be verified before heat qualification; no mock, recovery anecdote or logical state as substitute.  
+**Limits / conditions:** No heater energization. Qualified personnel and specific authorization. No physical flash or other operation without reviewed exact artifact/recovery plan. Actual fan/airflow and independent protection prerequisites must be verified before heat qualification; no mock, recovery anecdote or logical state as substitute. Research review: Actual physical feedback and protection independently qualified; upstream smoke is not proof.  
 **Related acceptance:** AC01, AC02, AC03, AC04, AC05, AC06, AC12, AC15, AC16, AC17, AC18, AC23  
-**Related components:** thm_board, thm_hal, thm_actuator_hal, thm_sensor, thm_safety, thm_update
+**Related components:** thm_board, thm_hal, thm_actuator_hal, thm_sensor, thm_safety, thm_update  
+**Research:** hardware, sensor, control, storage, update, network, printer, resource, verification, dragon; Dragon: DF-02, DF-03, DF-04, DF-06, DF-07, DF-09, DF-13. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-P0-01` — PCB GPIO polarity reset ROM brownout isolated bench
 - `THM-WP-P0-03` — NTC topology calibration tolerances invalid readings
@@ -453,7 +471,8 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 **Milestone output:** Reviewed controlled physical evidence for thermal/fan behavior, independent shutdown and matched plant baseline; exact artifact, configuration and instrumentation identity.  
 **Limits / conditions:** Separate qualified authorization; require independently verified board, sensors, airflow/fan, physical protection, output authority and recovery prerequisites; no heater-on test when any prerequisite unknown. No instructions for hazardous bench procedure. Product deployment still prohibited.  
 **Related acceptance:** AC02, AC03, AC05, AC07, AC08, AC09, AC10, AC11  
-**Related components:** thm_safety, thm_output_gate, thm_sensor, thm_regulation, thm_heater, thm_fan
+**Related components:** thm_safety, thm_output_gate, thm_sensor, thm_regulation, thm_heater, thm_fan  
+**Research:** sensor, control, dragon; Dragon: DF-03, DF-04, DF-06. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-P0-02` — Heater-fan coordination shutdown latency fault latch
 - `THM-WP-PID-10` — Physically validate gains
@@ -465,9 +484,10 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 
 **Prerequisites:** WF-15, WF-17, WF-18  
 **Milestone output:** Feature-equivalent matched baseline, measured Flash/RAM/CPU/Wi-Fi deltas and eight product receipt obligations; requalify all affected safety/functional behavior against the actual final candidate.  
-**Limits / conditions:** Start static link/host optimization and measurement setup as early as WF-04/13/15 allow; use WF-17 for authorized non-actuating target comparisons, without waiting for heat tests. Final thermal-load/deadline/plant and product optimization closure needs WF-18 and matched actual evidence. If any change invalidates board/thermal/boot evidence, revisit affected qualification with exact candidate and approved scope. No feature or security loss, unmeasured savings, or silent conditional VFS/TLS dismissal.  
+**Limits / conditions:** Start static link/host optimization and measurement setup as early as WF-04/13/15 allow; use WF-17 for authorized non-actuating target comparisons, without waiting for heat tests. Final thermal-load/deadline/plant and product optimization closure needs WF-18 and matched actual evidence. If any change invalidates board/thermal/boot evidence, revisit affected qualification with exact candidate and approved scope. No feature or security loss, unmeasured savings, or silent conditional VFS/TLS dismissal. Research review: Matched resources, no upstream savings or defaults assumed.  
 **Related acceptance:** AC03, AC10, AC17, AC18, AC19, AC20, AC22  
-**Related components:** thm_platform, thm_runtime, thm_wifi, thm_diagnostics, thm_app
+**Related components:** thm_platform, thm_runtime, thm_wifi, thm_diagnostics, thm_app  
+**Research:** network, ui, build, resource, dragon; Dragon: DF-08, DF-10. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-SDK-03` — Picolibc final link and runtime verification
 - `THM-WP-SDK-04` — Matched Newlib/Picolibc product resource comparison
@@ -534,7 +554,8 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 **Milestone output:** Exact artifact manifest, BIN/OTA/USB packages, SHA-256, SBOM/licenses, instructions and recovery docs; candidate explicitly not released.  
 **Limits / conditions:** All artifacts bound to exact source/toolchain/feature/partition identity. Packaging can prepare offline earlier but frozen hashes are inputs to final acceptance. No installation or publication as approved product.  
 **Related acceptance:** AC15, AC22, AC25  
-**Related components:** thm_app, thm_update
+**Related components:** thm_app, thm_update  
+**Research:** update; Dragon: DF-09. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-REL-07` — Firmware BIN packages
 - `THM-WP-REL-08` — USB installation package
@@ -548,9 +569,10 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 
 **Prerequisites:** WF-17, WF-18, WF-19, WF-20  
 **Milestone output:** Independent acceptance of exact frozen artifact; five physical P0, THM-OPEN-010, 14 SAF, 25 AC, eight product optimization obligations and every other open issue/task individually reviewed for required evidence or expressly approved applicability; final safety/security/stability/provenance and matched feature assessment.  
-**Limits / conditions:** No required task silently deferred. Review THM-OPEN-006–009 and 011 explicitly; P0 and independent admission require actual evidence, not an applicability waiver. If bytes/config/board/features/toolchain or relevant environment change, invalidate affected receipts and return to responsible stage; re-freeze candidate before reacceptance. Acceptance is not release/publication or deployment authorization.  
+**Limits / conditions:** No required task silently deferred. Review THM-OPEN-006–009 and 011 explicitly; P0 and independent admission require actual evidence, not an applicability waiver. If bytes/config/board/features/toolchain or relevant environment change, invalidate affected receipts and return to responsible stage; re-freeze candidate before reacceptance. Acceptance is not release/publication or deployment authorization. Research review: Disposition optional features, release test interface exclusion and source/provenance.  
 **Related acceptance:** AC01, AC02, AC03, AC04, AC05, AC06, AC07, AC08, AC09, AC10, AC11, AC12, AC13, AC14, AC15, AC16, AC17, AC18, AC19, AC20, AC21, AC22, AC23, AC24, AC25  
-**Related components:** thm_app, thm_runtime, thm_safety, thm_output_gate
+**Related components:** thm_app, thm_runtime, thm_safety, thm_output_gate  
+**Research:** continuity, storage, update, network, printer, ui, build, resource, verification, dragon; Dragon: DF-05, DF-07, DF-08, DF-09, DF-10, DF-11, DF-13, DF-14. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-AC-01` — Physical board identity pad/strap and pin ownership
 - `THM-WP-AC-02` — Reset partial power and physical isolation
@@ -589,7 +611,8 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 **Milestone output:** Publish exact accepted artifact only under authorized release scope; verify release hashes/links, update continuity state and rollback/service documentation.  
 **Limits / conditions:** No new build after acceptance without requalification. Release publication does not authorize physical installation or operation beyond owner-approved scope. Preserve independent review and evidence.  
 **Related acceptance:** AC15, AC22, AC25  
-**Related components:** thm_app
+**Related components:** thm_app  
+**Research:** ; Dragon: —. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-REL-14` — GitHub Release
 
@@ -597,9 +620,10 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 
 **Prerequisites:** WF-00  
 **Milestone output:** Disposition per concrete new evidence or selected product path; link original receipts and correction history.  
-**Limits / conditions:** Not a global prerequisite; RES-03/04 must be resolved or reviewed for applicable RAM-04/CPU-04/WIFI-04 if path selected. Historical archive gaps do not block unrelated work. No repeated negative scans.  
+**Limits / conditions:** Not a global prerequisite; RES-03/04 must be resolved or reviewed for applicable RAM-04/CPU-04/WIFI-04 if path selected. Historical archive gaps do not block unrelated work. No repeated negative scans. Research review: Future wired safety spine, ESP-NOW, remote peers, family dashboard and lighting are conditional proposals, not retrofit or current scope.  
 **Related acceptance:** AC18, AC19, AC24, AC25  
-**Related components:** Cross-cutting
+**Related components:** Cross-cutting  
+**Research:** continuity, printer, verification, dragon, conditional; Dragon: DF-11, DF-12, DF-14. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-RES-01` — Recover historical Prusa Stage 02 archive only with authorized evidence
 - `THM-WP-RES-02` — Verify Prusa 0.8.2 provenance only on new authorized evidence
@@ -650,3 +674,6 @@ A milestone approval is not an authorization to energize, flash or release. The 
 ## 8. Revision 02 — evidence handoff and early optimization refinement
 
 Read [WORKFLOW-EVIDENCE.md](WORKFLOW-EVIDENCE.md) before accepting any milestone or task receipt. All eleven THM-OPEN issues have an explicit final review disposition: 001–005 and 010 hard gates; 006–009 and 011 must be reviewed against admitted scope, not silently ignored. Every original task must be individually dispositioned before final acceptance. Use the earliest useful offline link/host baseline and permitted isolated target measurements; physical thermal qualification is a prerequisite to final product optimization acceptance, not to all static optimization work. WF-15 mock link, WF-16 full candidate build/preflight, WF-17 isolated runtime and WF-18 controlled thermal qualification are separate evidence tiers. No hardware or release action follows from a workflow status. Run both `node tools/check_development_workflow.cjs` and `node tools/check_workflow_evidence_policy.cjs` after material plan changes.
+## 9. Rev03 research placement
+
+[Research register](research/RESEARCH-TO-WORKFLOW.md) and [R027](research/agent02/dragon-structure-r027.md) map source, stage and existing task use. All 360 research Markdown paths at the pinned input are indexed. Title routes require source verification; use only reviewed neutral contracts in implementation. No changed stage edges or task count. Run the research workflow checker in addition to prior workflow checks.

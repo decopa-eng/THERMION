@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": "02",
+  "revision": "03",
   "status": "PLAN_ONLY",
-  "input_commit": "5cd01a1b5f707346fd86f1d675101de651efe9a6",
+  "input_commit": "e0987f1ebdf3ceca616ce47258f88d1a95899137",
   "architecture_revision": "02.4",
   "task_count": 342,
   "phases": [
@@ -15,7 +15,13 @@
       "exit": "Live HEAD, existing work, role, selected package, evidence and conflicts recorded.",
       "conditions": "No exclusive agent. No stale claims, force push or repeated completed research.",
       "ac": [],
-      "modules": []
+      "modules": [],
+      "research_groups": [
+        "continuity"
+      ],
+      "dragon_findings": [
+        "DF-14"
+      ]
     },
     {
       "id": "WF-01",
@@ -34,7 +40,7 @@
         "THM-WP-SEC-01"
       ],
       "exit": "Reviewed-for-submission neutral requirement/contract drafts, feature scope matrix, risk and provenance register; unresolved decisions explicit.",
-      "conditions": "Authorized analyst lane only; do not expose raw research to independent implementer. No borrowed settings. Threat model begins here.",
+      "conditions": "Authorized analyst lane only; do not expose raw research to independent implementer. No borrowed settings. Threat model begins here. Research review: Explicitly disposition optional HA/helper/material-zone/peer/family/RFC scope; do not assume variable-speed fan.",
       "ac": [
         "AC24",
         "AC25"
@@ -42,6 +48,22 @@
       "modules": [
         "thm_contracts",
         "thm_app"
+      ],
+      "research_groups": [
+        "continuity",
+        "printer",
+        "verification",
+        "dragon",
+        "conditional"
+      ],
+      "dragon_findings": [
+        "DF-01",
+        "DF-03",
+        "DF-05",
+        "DF-06",
+        "DF-11",
+        "DF-12",
+        "DF-14"
       ]
     },
     {
@@ -65,6 +87,16 @@
       "modules": [
         "thm_contracts",
         "thm_app"
+      ],
+      "research_groups": [
+        "continuity",
+        "verification",
+        "dragon"
+      ],
+      "dragon_findings": [
+        "DF-01",
+        "DF-12",
+        "DF-14"
       ]
     },
     {
@@ -83,6 +115,13 @@
       ],
       "modules": [
         "thm_platform"
+      ],
+      "research_groups": [
+        "build",
+        "resource"
+      ],
+      "dragon_findings": [
+        "DF-08"
       ]
     },
     {
@@ -110,7 +149,7 @@
         "THM-WP-TST-19"
       ],
       "exit": "Original mock-only skeleton, exact toolchain and dependency provenance, explicit component roots, C++23 checks, CI and unit/contract harness.",
-      "conditions": "Start from no-actuator host/target mock; no inherited hardware values. Verify actual generated CMake/include graph and ELF/map; actual target execution separate.",
+      "conditions": "Start from no-actuator host/target mock; no inherited hardware values. Verify actual generated CMake/include graph and ELF/map; actual target execution separate. Research review: Generic development-board HIL, if selected, requires separate proof of all product-specific I/O exclusion; production test-command interfaces must be absent.",
       "ac": [
         "AC22",
         "AC23"
@@ -120,6 +159,19 @@
         "thm_platform",
         "thm_app",
         "thm_runtime"
+      ],
+      "research_groups": [
+        "update",
+        "build",
+        "resource",
+        "verification",
+        "dragon"
+      ],
+      "dragon_findings": [
+        "DF-01",
+        "DF-07",
+        "DF-08",
+        "DF-09"
       ]
     },
     {
@@ -141,7 +193,7 @@
         "THM-WP-SNS-05"
       ],
       "exit": "Board-specific evidence plan and qualified identity/map/calibration evidence as available; unresolved fields remain unknown.",
-      "conditions": "Desk plan may run in parallel. Physical inspection only within separate authorization and isolated qualified context. Never assume OEM mapping, calibration or reset behavior. No heat.",
+      "conditions": "Desk plan may run in parallel. Physical inspection only within separate authorization and isolated qualified context. Never assume OEM mapping, calibration or reset behavior. No heat. Research review: R004/R005/R027 candidate mapping is not board configuration; resolve pad/GPIO, USB/JTAG/UART/strap and actual revision.",
       "ac": [
         "AC01",
         "AC02",
@@ -153,6 +205,16 @@
         "thm_hal",
         "thm_actuator_hal",
         "thm_sensor"
+      ],
+      "research_groups": [
+        "hardware",
+        "sensor",
+        "dragon"
+      ],
+      "dragon_findings": [
+        "DF-02",
+        "DF-03",
+        "DF-04"
       ]
     },
     {
@@ -188,6 +250,16 @@
         "thm_platform",
         "thm_hal",
         "thm_sensor"
+      ],
+      "research_groups": [
+        "hardware",
+        "sensor",
+        "control",
+        "dragon"
+      ],
+      "dragon_findings": [
+        "DF-02",
+        "DF-04"
       ]
     },
     {
@@ -217,7 +289,7 @@
         "THM-WP-SAF-14"
       ],
       "exit": "Mock supervisor/gate contracts and fault/revoke witnesses; exclusive private backend boundary; output backend not present in mock.",
-      "conditions": "No actuation or physical thresholds. SAF/P0 remain open until relevant evidence; verify independent protection separately. Physical adapter only after qualified board evidence; no bypass.",
+      "conditions": "No actuation or physical thresholds. SAF/P0 remain open until relevant evidence; verify independent protection separately. Physical adapter only after qualified board evidence; no bypass. Research review: No inferred PWM, tach, airflow or safety from fan demand; independent event-loss and protective evidence.",
       "ac": [
         "AC02",
         "AC03",
@@ -229,6 +301,19 @@
         "thm_safety",
         "thm_output_gate",
         "thm_actuator_hal"
+      ],
+      "research_groups": [
+        "hardware",
+        "sensor",
+        "control",
+        "storage",
+        "dragon"
+      ],
+      "dragon_findings": [
+        "DF-02",
+        "DF-03",
+        "DF-04",
+        "DF-06"
       ]
     },
     {
@@ -295,7 +380,7 @@
         "THM-WP-TST-12"
       ],
       "exit": "Original pure regulation/policy/state machine and local I/O contract tests; deterministic fake plant and authority transitions.",
-      "conditions": "PID never grants permission; local STOP independent of transport/persistence; fresh authorized re-arm, no restored heat intent. Optional modes need approved scope; physical gains/airflow remain open.",
+      "conditions": "PID never grants permission; local STOP independent of transport/persistence; fresh authorized re-arm, no restored heat intent. Optional modes need approved scope; physical gains/airflow remain open. Research review: Source vs mode/lease, retained command, local gestures and cooling behavior reviewed independently.",
       "ac": [
         "AC07",
         "AC08",
@@ -311,6 +396,17 @@
         "thm_modes",
         "thm_local_ui",
         "thm_runtime"
+      ],
+      "research_groups": [
+        "control",
+        "ui",
+        "dragon"
+      ],
+      "dragon_findings": [
+        "DF-03",
+        "DF-05",
+        "DF-06",
+        "DF-13"
       ]
     },
     {
@@ -346,6 +442,15 @@
         "thm_config",
         "thm_storage",
         "thm_safety"
+      ],
+      "research_groups": [
+        "storage",
+        "dragon"
+      ],
+      "dragon_findings": [
+        "DF-06",
+        "DF-09",
+        "DF-13"
       ]
     },
     {
@@ -390,7 +495,7 @@
         "THM-WP-TST-15"
       ],
       "exit": "Admitted selected network/protocol/auth/API/provisioning contracts and host failure tests; unselected features have reviewed disposition.",
-      "conditions": "Do not enable every protocol by default. Link/IP/session/field validity separate; authentication not reachability; bounded fragments, callbacks, cleanup and authorization. No physical control through network.",
+      "conditions": "Do not enable every protocol by default. Link/IP/session/field validity separate; authentication not reachability; bounded fragments, callbacks, cleanup and authorization. No physical control through network. Research review: HA/helper/peer optional; no remote safety authority.",
       "ac": [
         "AC12",
         "AC16",
@@ -406,6 +511,18 @@
         "thm_auth",
         "thm_api",
         "thm_provisioning"
+      ],
+      "research_groups": [
+        "network",
+        "printer",
+        "dragon"
+      ],
+      "dragon_findings": [
+        "DF-05",
+        "DF-10",
+        "DF-11",
+        "DF-12",
+        "DF-13"
       ]
     },
     {
@@ -430,7 +547,7 @@
         "THM-WP-INT-11"
       ],
       "exit": "Selected provider adapters meet normalized observation, freshness and capability contract using original fixtures; unselected providers dispositioned.",
-      "conditions": "Read-only authorized observation; no provider-private schemas, copied implementation or unsupported interoperability. Actual installed-device validation later.",
+      "conditions": "Read-only authorized observation; no provider-private schemas, copied implementation or unsupported interoperability. Actual installed-device validation later. Research review: Separate advisory observation from external control; actual provider dialect, no imported helper.",
       "ac": [
         "AC12",
         "AC16",
@@ -444,6 +561,15 @@
         "thm_printer_snapmaker",
         "thm_printer_prusa",
         "thm_modes"
+      ],
+      "research_groups": [
+        "printer",
+        "dragon"
+      ],
+      "dragon_findings": [
+        "DF-05",
+        "DF-11",
+        "DF-12"
       ]
     },
     {
@@ -474,7 +600,7 @@
         "THM-WP-UI-17"
       ],
       "exit": "Selected responsive UI and original assets, bounded view models, host API tests; unavailable capability and stale data explicit.",
-      "conditions": "UI is not controller. Intent, admission, applied state, measured feedback and firmware/boot identity distinct; optional web UI may be excluded with recorded scope.",
+      "conditions": "UI is not controller. Intent, admission, applied state, measured feedback and firmware/boot identity distinct; optional web UI may be excluded with recorded scope. Research review: Capability absence, boot/schema/cache, authorized console and privacy.",
       "ac": [
         "AC20",
         "AC21",
@@ -484,6 +610,16 @@
         "thm_web_ui",
         "thm_local_ui",
         "thm_api"
+      ],
+      "research_groups": [
+        "printer",
+        "ui",
+        "dragon"
+      ],
+      "dragon_findings": [
+        "DF-06",
+        "DF-10",
+        "DF-11"
       ]
     },
     {
@@ -519,6 +655,17 @@
         "thm_diagnostics",
         "thm_platform",
         "thm_runtime"
+      ],
+      "research_groups": [
+        "control",
+        "network",
+        "ui",
+        "resource",
+        "dragon"
+      ],
+      "dragon_findings": [
+        "DF-07",
+        "DF-10"
       ]
     },
     {
@@ -558,7 +705,7 @@
         "THM-WP-TST-09"
       ],
       "exit": "Host image/compatibility and interruption/rollback tests, candidate partition and package specifications, USB utility tests; exact hardware-dependent items flagged.",
-      "conditions": "No guessed flash offsets, eFuse changes, mass erase or target writes. Verified geometry/security/boot identity needed before any physical write plan. Prior incident closure is not THERMION proof.",
+      "conditions": "No guessed flash offsets, eFuse changes, mass erase or target writes. Verified geometry/security/boot identity needed before any physical write plan. Prior incident closure is not THERMION proof. Research review: App-only vs full image, actual boot/table/NVS/rollback identity; no upstream offsets.",
       "ac": [
         "AC13",
         "AC14",
@@ -571,6 +718,15 @@
         "thm_config",
         "thm_platform",
         "thm_app"
+      ],
+      "research_groups": [
+        "storage",
+        "update",
+        "dragon"
+      ],
+      "dragon_findings": [
+        "DF-09",
+        "DF-13"
       ]
     },
     {
@@ -597,7 +753,7 @@
         "THM-WP-TST-16"
       ],
       "exit": "Admitted feature selection, complete non-actuating target mock link, generated dependency/include/link and ELF/MAP/BIN evidence, original host/integration/fault regression. Record candidate build preparation and unresolved board inputs separately.",
-      "conditions": "Mock link is not the full product application receipt. SDK-01, REL-01 and FWO-01–03 stay partial until complete admitted product link/map exists. Optional provider/UI lanes use reviewed scope disposition. No target run.",
+      "conditions": "Mock link is not the full product application receipt. SDK-01, REL-01 and FWO-01–03 stay partial until complete admitted product link/map exists. Optional provider/UI lanes use reviewed scope disposition. No target run. Research review: Actual retained provider closure, exact profile and release/HIL interface exclusion.",
       "ac": [
         "AC08",
         "AC11",
@@ -611,6 +767,20 @@
         "thm_app",
         "thm_runtime",
         "thm_output_gate"
+      ],
+      "research_groups": [
+        "network",
+        "ui",
+        "build",
+        "resource",
+        "verification",
+        "dragon"
+      ],
+      "dragon_findings": [
+        "DF-01",
+        "DF-07",
+        "DF-08",
+        "DF-10"
       ]
     },
     {
@@ -623,7 +793,7 @@
       ],
       "tasks": [],
       "exit": "Qualified bench dossier: actual board and isolated-load context; independently reviewed exact non-actuating image and any separately admitted product-candidate full-link ELF/MAP/BIN, verified boot/partition/recovery context; specific permitted actions, reviewer and stop conditions.",
-      "conditions": "Full candidate build is permitted only after independent admission and verified hardware/profile inputs; do not wait for full product runtime acceptance to prepare it. A full link is not authorization to install. If exact board/fixture/operation authorization is absent, no physical execution. Offline build and testing remain available within admitted scope.",
+      "conditions": "Full candidate build is permitted only after independent admission and verified hardware/profile inputs; do not wait for full product runtime acceptance to prepare it. A full link is not authorization to install. If exact board/fixture/operation authorization is absent, no physical execution. Offline build and testing remain available within admitted scope. Research review: Generic devboard, native USB and real board are distinct; exact artifact and qualified authorization.",
       "ac": [
         "AC01",
         "AC02",
@@ -635,6 +805,18 @@
         "thm_hal",
         "thm_app",
         "thm_update"
+      ],
+      "research_groups": [
+        "hardware",
+        "update",
+        "build",
+        "dragon"
+      ],
+      "dragon_findings": [
+        "DF-02",
+        "DF-07",
+        "DF-08",
+        "DF-09"
       ]
     },
     {
@@ -652,7 +834,7 @@
         "THM-WP-INT-12"
       ],
       "exit": "Authorized isolated target and board evidence, qualified independent feedback, sensor and protection checks, verified THERMION image/rollback evidence as applicable, provider compatibility and actual timing. Establish non-actuating Flash/RAM/CPU/Wi-Fi baseline evidence where possible.",
-      "conditions": "No heater energization. Qualified personnel and specific authorization. No physical flash or other operation without reviewed exact artifact/recovery plan. Actual fan/airflow and independent protection prerequisites must be verified before heat qualification; no mock, recovery anecdote or logical state as substitute.",
+      "conditions": "No heater energization. Qualified personnel and specific authorization. No physical flash or other operation without reviewed exact artifact/recovery plan. Actual fan/airflow and independent protection prerequisites must be verified before heat qualification; no mock, recovery anecdote or logical state as substitute. Research review: Actual physical feedback and protection independently qualified; upstream smoke is not proof.",
       "ac": [
         "AC01",
         "AC02",
@@ -674,6 +856,27 @@
         "thm_sensor",
         "thm_safety",
         "thm_update"
+      ],
+      "research_groups": [
+        "hardware",
+        "sensor",
+        "control",
+        "storage",
+        "update",
+        "network",
+        "printer",
+        "resource",
+        "verification",
+        "dragon"
+      ],
+      "dragon_findings": [
+        "DF-02",
+        "DF-03",
+        "DF-04",
+        "DF-06",
+        "DF-07",
+        "DF-09",
+        "DF-13"
       ]
     },
     {
@@ -709,6 +912,16 @@
         "thm_regulation",
         "thm_heater",
         "thm_fan"
+      ],
+      "research_groups": [
+        "sensor",
+        "control",
+        "dragon"
+      ],
+      "dragon_findings": [
+        "DF-03",
+        "DF-04",
+        "DF-06"
       ]
     },
     {
@@ -781,7 +994,7 @@
         "THM-WP-REL-04"
       ],
       "exit": "Feature-equivalent matched baseline, measured Flash/RAM/CPU/Wi-Fi deltas and eight product receipt obligations; requalify all affected safety/functional behavior against the actual final candidate.",
-      "conditions": "Start static link/host optimization and measurement setup as early as WF-04/13/15 allow; use WF-17 for authorized non-actuating target comparisons, without waiting for heat tests. Final thermal-load/deadline/plant and product optimization closure needs WF-18 and matched actual evidence. If any change invalidates board/thermal/boot evidence, revisit affected qualification with exact candidate and approved scope. No feature or security loss, unmeasured savings, or silent conditional VFS/TLS dismissal.",
+      "conditions": "Start static link/host optimization and measurement setup as early as WF-04/13/15 allow; use WF-17 for authorized non-actuating target comparisons, without waiting for heat tests. Final thermal-load/deadline/plant and product optimization closure needs WF-18 and matched actual evidence. If any change invalidates board/thermal/boot evidence, revisit affected qualification with exact candidate and approved scope. No feature or security loss, unmeasured savings, or silent conditional VFS/TLS dismissal. Research review: Matched resources, no upstream savings or defaults assumed.",
       "ac": [
         "AC03",
         "AC10",
@@ -797,6 +1010,17 @@
         "thm_wifi",
         "thm_diagnostics",
         "thm_app"
+      ],
+      "research_groups": [
+        "network",
+        "ui",
+        "build",
+        "resource",
+        "dragon"
+      ],
+      "dragon_findings": [
+        "DF-08",
+        "DF-10"
       ]
     },
     {
@@ -826,6 +1050,12 @@
       "modules": [
         "thm_app",
         "thm_update"
+      ],
+      "research_groups": [
+        "update"
+      ],
+      "dragon_findings": [
+        "DF-09"
       ]
     },
     {
@@ -871,7 +1101,7 @@
         "THM-WP-REL-15"
       ],
       "exit": "Independent acceptance of exact frozen artifact; five physical P0, THM-OPEN-010, 14 SAF, 25 AC, eight product optimization obligations and every other open issue/task individually reviewed for required evidence or expressly approved applicability; final safety/security/stability/provenance and matched feature assessment.",
-      "conditions": "No required task silently deferred. Review THM-OPEN-006–009 and 011 explicitly; P0 and independent admission require actual evidence, not an applicability waiver. If bytes/config/board/features/toolchain or relevant environment change, invalidate affected receipts and return to responsible stage; re-freeze candidate before reacceptance. Acceptance is not release/publication or deployment authorization.",
+      "conditions": "No required task silently deferred. Review THM-OPEN-006–009 and 011 explicitly; P0 and independent admission require actual evidence, not an applicability waiver. If bytes/config/board/features/toolchain or relevant environment change, invalidate affected receipts and return to responsible stage; re-freeze candidate before reacceptance. Acceptance is not release/publication or deployment authorization. Research review: Disposition optional features, release test interface exclusion and source/provenance.",
       "ac": [
         "AC01",
         "AC02",
@@ -904,6 +1134,28 @@
         "thm_runtime",
         "thm_safety",
         "thm_output_gate"
+      ],
+      "research_groups": [
+        "continuity",
+        "storage",
+        "update",
+        "network",
+        "printer",
+        "ui",
+        "build",
+        "resource",
+        "verification",
+        "dragon"
+      ],
+      "dragon_findings": [
+        "DF-05",
+        "DF-07",
+        "DF-08",
+        "DF-09",
+        "DF-10",
+        "DF-11",
+        "DF-13",
+        "DF-14"
       ]
     },
     {
@@ -925,7 +1177,9 @@
       ],
       "modules": [
         "thm_app"
-      ]
+      ],
+      "research_groups": [],
+      "dragon_findings": []
     },
     {
       "id": "WF-23",
@@ -942,14 +1196,26 @@
         "THM-WP-RES-05"
       ],
       "exit": "Disposition per concrete new evidence or selected product path; link original receipts and correction history.",
-      "conditions": "Not a global prerequisite; RES-03/04 must be resolved or reviewed for applicable RAM-04/CPU-04/WIFI-04 if path selected. Historical archive gaps do not block unrelated work. No repeated negative scans.",
+      "conditions": "Not a global prerequisite; RES-03/04 must be resolved or reviewed for applicable RAM-04/CPU-04/WIFI-04 if path selected. Historical archive gaps do not block unrelated work. No repeated negative scans. Research review: Future wired safety spine, ESP-NOW, remote peers, family dashboard and lighting are conditional proposals, not retrofit or current scope.",
       "ac": [
         "AC18",
         "AC19",
         "AC24",
         "AC25"
       ],
-      "modules": []
+      "modules": [],
+      "research_groups": [
+        "continuity",
+        "printer",
+        "verification",
+        "dragon",
+        "conditional"
+      ],
+      "dragon_findings": [
+        "DF-11",
+        "DF-12",
+        "DF-14"
+      ]
     }
   ],
   "policy": {
@@ -1073,5 +1339,28 @@
     "A phase exit may be accepted as bounded deliverable while its product-level tasks remain PARTIAL or BLOCKED; never mark them done on milestone alone. For a deferred feature, reviewed disposition is not PASS.",
     "No product source or physical work performed by this plan.",
     "WF-16 separates full candidate build/preflight from WF-15 mock link; actual physical execution requires separate qualified authorization. Early non-actuating optimization work is not blocked by final thermal tests; final acceptance is."
-  ]
+  ],
+  "research_use": {
+    "register": "research/RESEARCH-TO-WORKFLOW.json",
+    "source_report_count": 360,
+    "reference_component_count": 27,
+    "findings": [
+      "DF-01",
+      "DF-02",
+      "DF-03",
+      "DF-04",
+      "DF-05",
+      "DF-06",
+      "DF-07",
+      "DF-08",
+      "DF-09",
+      "DF-10",
+      "DF-11",
+      "DF-12",
+      "DF-13",
+      "DF-14"
+    ],
+    "navigation_only": true,
+    "independent_handoff_required": true
+  }
 }

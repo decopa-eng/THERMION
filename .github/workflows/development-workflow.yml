@@ -3,6 +3,10 @@ on:
   push:
     paths:
       - 'DEVELOPMENT-WORKFLOW.json'
+      - 'research/**/*.md'
+      - 'research/RESEARCH-TO-WORKFLOW.json'
+      - 'research/agent02/dragon-structure-r027.json'
+      - 'tools/check_research_workflow.cjs'
       - 'WORKFLOW-EVIDENCE.md'
       - 'research/open-issues.md'
       - 'tools/check_workflow_evidence_policy.cjs'
@@ -14,6 +18,10 @@ on:
   pull_request:
     paths:
       - 'DEVELOPMENT-WORKFLOW.json'
+      - 'research/**/*.md'
+      - 'research/RESEARCH-TO-WORKFLOW.json'
+      - 'research/agent02/dragon-structure-r027.json'
+      - 'tools/check_research_workflow.cjs'
       - 'WORKFLOW-EVIDENCE.md'
       - 'research/open-issues.md'
       - 'tools/check_workflow_evidence_policy.cjs'
@@ -36,3 +44,5 @@ jobs:
         run: node tools/check_development_workflow.cjs
       - name: Validate evidence policy and issue coverage
         run: node tools/check_workflow_evidence_policy.cjs
+      - name: Validate research use and source routing
+        run: node tools/check_research_workflow.cjs

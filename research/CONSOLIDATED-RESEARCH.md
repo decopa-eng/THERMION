@@ -3355,3 +3355,5 @@ GPIO11 unresolved; GPIO12–17 reserved/flash-related; not exposed on candidate 
 | DF-14 | Evidence limits | Pinned upstream heads unchanged from R001/R007. MIT metadata not admission. Features document v1.1.16 differs from HEAD; plans, CI declarations and reported bench results not THERMION proof. Analyst saw limited board source and build declarations; not unexposed implementer. | WF-00, WF-01, WF-02, WF-21, WF-23 |
 
 Full component mapping and exact task IDs in R027. No physical or implementation admission. Rev08 raw inventory remains its pinned snapshot.
+
+[Complete report-to-stage routing (Workflow Rev03)](RESEARCH-TO-WORKFLOW.md) includes all 360 source Markdown records; see exact task and component mapping, source identity and navigation limitations.

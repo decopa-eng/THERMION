@@ -1,0 +1,163 @@
+{
+  "input_commit": "e0987f1ebdf3ceca616ce47258f88d1a95899137",
+  "revision": "03",
+  "result": {
+    "baseline": {
+      "errors": [],
+      "stats": {
+        "reports": 360,
+        "groups": 14,
+        "findings": 14,
+        "components": 27,
+        "anchors": 36,
+        "stages": 24
+      }
+    },
+    "negative_cases": [
+      {
+        "name": "missing report",
+        "rejected": true,
+        "errors": [
+          "coverage"
+        ]
+      },
+      {
+        "name": "duplicate report",
+        "rejected": true,
+        "errors": [
+          "coverage"
+        ]
+      },
+      {
+        "name": "unmapped report",
+        "rejected": true,
+        "errors": [
+          "route research/AGENT98-CONSOLIDATED-RESEARCH.md"
+        ]
+      },
+      {
+        "name": "unknown group",
+        "rejected": true,
+        "errors": [
+          "route research/AGENT98-CONSOLIDATED-RESEARCH.md"
+        ]
+      },
+      {
+        "name": "unpinned source",
+        "rejected": true,
+        "errors": [
+          "source research/AGENT98-CONSOLIDATED-RESEARCH.md"
+        ]
+      },
+      {
+        "name": "unknown stage",
+        "rejected": true,
+        "errors": [
+          "bad stage/task continuity"
+        ]
+      },
+      {
+        "name": "unknown task",
+        "rejected": true,
+        "errors": [
+          "bad stage/task DF-01"
+        ]
+      },
+      {
+        "name": "missing finding",
+        "rejected": true,
+        "errors": [
+          "group/finding identity",
+          "handoff boundary",
+          "stage crosswalk WF-00"
+        ]
+      },
+      {
+        "name": "false acceptance",
+        "rejected": true,
+        "errors": [
+          "false acceptance DF-01"
+        ]
+      },
+      {
+        "name": "missing component",
+        "rejected": true,
+        "errors": [
+          "component coverage"
+        ]
+      },
+      {
+        "name": "unknown module",
+        "rejected": true,
+        "errors": [
+          "component route db_klipper_mqtt"
+        ]
+      },
+      {
+        "name": "missing stage route",
+        "rejected": true,
+        "errors": [
+          "stage crosswalk WF-05"
+        ]
+      },
+      {
+        "name": "missing DF route",
+        "rejected": true,
+        "errors": [
+          "stage crosswalk WF-05"
+        ]
+      },
+      {
+        "name": "bypass clean-room",
+        "rejected": true,
+        "errors": [
+          "handoff boundary"
+        ]
+      },
+      {
+        "name": "navigation promoted",
+        "rejected": true,
+        "errors": [
+          "handoff boundary"
+        ]
+      },
+      {
+        "name": "unversioned anchor",
+        "rejected": true,
+        "errors": [
+          "source anchors"
+        ]
+      },
+      {
+        "name": "missing anchor",
+        "rejected": true,
+        "errors": [
+          "source anchors"
+        ]
+      },
+      {
+        "name": "duplicate candidate pad",
+        "rejected": true,
+        "errors": [
+          "candidate pin inventory"
+        ]
+      },
+      {
+        "name": "false physical confirmation",
+        "rejected": true,
+        "errors": [
+          "handoff boundary"
+        ]
+      }
+    ],
+    "passed": true
+  },
+  "stats": {
+    "CATALOGUE_NAVIGATION": 34,
+    "TITLE_TOPIC_VERIFY_BEFORE_USE": 294,
+    "AGENT02_TOPIC_ROUTE": 27,
+    "GENERAL_TRIAGE_REQUIRED": 5
+  },
+  "scope": "Design routing only",
+  "hosted_ci": "PENDING"
+}
