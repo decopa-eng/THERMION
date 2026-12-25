@@ -15,17 +15,9 @@ IngressResult validate_mock_ingress(std::span<std::uint8_t const> body,TrustScop
        (op==FixtureOperation::display_preference&&body[2]>100))return {IngressStatus::malformed};
     if(!live||!port.authorize||!observation||!observation->application_ready||
        observation->scope!=scope||now>=observation->deadline)return {IngressStatus::unavailable};
-    // Snapshot the value before the synchronous callback. The provider may
-    // share the caller's mutable input storage; never reread it afterwards.
-    auto const value=body[2];
-    auto const decision=port.authorize(port.context,
-        AuthRequest{scope,principal,sequence,op,value},observation,now);
-    // Correlate every field against the original scalars, without keeping
-    // a complete second request alive across the returned decision.
-    if(decision.status!=AuthStatus::allowed_fixture||!decision.request)return {IngressStatus::denied};
-    auto const& r=*decision.request;
-    if(r.scope!=scope||r.principal!=principal||r.sequence!=sequence||
-       r.operation!=op||r.value!=value)return {IngressStatus::denied};
-    return {IngressStatus::validated_fixture,decision.request};
+    AuthRequest const request{scope,principal,sequence,op,body[2]};
+    auto const decision=port.authorize(port.context,request,observation,now);
+    if(decision.status!=AuthStatus::allowed_fixture||decision.request!=request)return {IngressStatus::denied};
+    return {IngressStatus::validated_fixture,std::optional<AuthRequest>{std::in_place,request}};
 }
 }

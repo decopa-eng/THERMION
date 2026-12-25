@@ -1,0 +1,165 @@
+{
+  "status": "REV105_HOST_PASS_STATIC_STACK_REGRESSION_REJECTED",
+  "tested_commit": "3ab7ab7f43d598f2048eda4c3e587b03cfa01694",
+  "host_run_id": 51833399946,
+  "host_jobs": [
+    160247195571,
+    160247195815
+  ],
+  "host_checks_per_profile": 53417,
+  "auth_api_checks_per_profile": 441,
+  "ctest_per_profile": 113,
+  "warnings": 0,
+  "combined_run_id": 51833399931,
+  "combined_job_id": 160247195517,
+  "combined_budget": {
+    "checked_metrics": 837,
+    "improvements": [
+      {
+        "baseline": 570,
+        "delta": -12,
+        "metric": "profile/0/objects/network/mock_ingress.cpp/text",
+        "observed": 558
+      },
+      {
+        "baseline": 570,
+        "delta": -12,
+        "metric": "profile/5/objects/network/mock_ingress.cpp/text",
+        "observed": 558
+      },
+      {
+        "baseline": 570,
+        "delta": -12,
+        "metric": "profile/6/objects/network/mock_ingress.cpp/text",
+        "observed": 558
+      },
+      {
+        "baseline": 570,
+        "delta": -12,
+        "metric": "profile/7/objects/network/mock_ingress.cpp/text",
+        "observed": 558
+      },
+      {
+        "baseline": 570,
+        "delta": -12,
+        "metric": "profile/8/objects/network/mock_ingress.cpp/text",
+        "observed": 558
+      },
+      {
+        "baseline": 570,
+        "delta": -12,
+        "metric": "profile/9/objects/network/mock_ingress.cpp/text",
+        "observed": 558
+      },
+      {
+        "baseline": 570,
+        "delta": -12,
+        "metric": "profile/10/objects/network/mock_ingress.cpp/text",
+        "observed": 558
+      },
+      {
+        "baseline": 570,
+        "delta": -12,
+        "metric": "profile/11/objects/network/mock_ingress.cpp/text",
+        "observed": 558
+      },
+      {
+        "baseline": 155400,
+        "delta": -12,
+        "metric": "profile/12/file_backed_bytes",
+        "observed": 155388
+      },
+      {
+        "baseline": 570,
+        "delta": -12,
+        "metric": "profile/12/objects/network/mock_ingress.cpp/text",
+        "observed": 558
+      }
+    ],
+    "product_budget": false,
+    "reference_commit": "70fdafe428eff5c29ea94dd8f254d18d71000639",
+    "regressions": [
+      {
+        "baseline": 240,
+        "delta": 16,
+        "metric": "profile/0/frames/network_mock/components/thm_api/mock_ingress.cpp",
+        "observed": 256
+      },
+      {
+        "baseline": 240,
+        "delta": 16,
+        "metric": "profile/5/frames/network_mock/components/thm_api/mock_ingress.cpp",
+        "observed": 256
+      },
+      {
+        "baseline": 240,
+        "delta": 16,
+        "metric": "profile/6/frames/network_mock/components/thm_api/mock_ingress.cpp",
+        "observed": 256
+      },
+      {
+        "baseline": 240,
+        "delta": 16,
+        "metric": "profile/7/frames/network_mock/components/thm_api/mock_ingress.cpp",
+        "observed": 256
+      },
+      {
+        "baseline": 240,
+        "delta": 16,
+        "metric": "profile/8/frames/network_mock/components/thm_api/mock_ingress.cpp",
+        "observed": 256
+      },
+      {
+        "baseline": 240,
+        "delta": 16,
+        "metric": "profile/9/frames/network_mock/components/thm_api/mock_ingress.cpp",
+        "observed": 256
+      },
+      {
+        "baseline": 240,
+        "delta": 16,
+        "metric": "profile/10/frames/network_mock/components/thm_api/mock_ingress.cpp",
+        "observed": 256
+      },
+      {
+        "baseline": 240,
+        "delta": 16,
+        "metric": "profile/11/frames/network_mock/components/thm_api/mock_ingress.cpp",
+        "observed": 256
+      },
+      {
+        "baseline": 240,
+        "delta": 16,
+        "metric": "profile/12/frames/network_mock/components/thm_api/mock_ingress.cpp",
+        "observed": 256
+      }
+    ],
+    "runtime_measured": false,
+    "scope": "MATCHED_MOCK_STATIC_REGRESSION_REFERENCE_NOT_PRODUCT_BUDGET"
+  },
+  "object_run_id": 51833399968,
+  "object_job_id": 160247195817,
+  "api_object": {
+    "bss": 0,
+    "command_sha256": "2d45f99608dcbaef3dfab79636b02387469fc7ce184ecab8a89edd02446c15ea",
+    "data": 0,
+    "max_frame": {
+      "bytes": 256,
+      "function": "components/thm_api/mock_ingress.cpp:3:15:thm::IngressResult thm::validate_mock_ingress(std::span<const unsigned char>, TrustScope, uint32_t, uint64_t, std::optional<AuthObservation>, AuthPort, Tick)",
+      "qualifier": "static"
+    },
+    "owner": "thm_api",
+    "source_sha256": "d493ac754e91087161c2906d33a52cd0e927ce3be14f2b1ec0c31f75b326346a",
+    "stack_rows": 1,
+    "text": 558,
+    "unbounded_dynamic_rows": 0
+  },
+  "restored_source_commit": "bd15e77472b2bf6f64d48d5642c1e6df935a403c",
+  "restored_source_blob": "956cf5395cee9da31f50d78208acded93146c57e",
+  "limits": [
+    "Static frames not runtime peak; rejected candidate not admitted.",
+    "No physical operation."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

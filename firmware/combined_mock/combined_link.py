@@ -44,6 +44,7 @@ from measure_elf import summarize
 from layout_accounting import compare as compare_layout, PINNED_LAYOUT, selftest as layout_selftest
 from compiler_experiment import stack_rows
 from resource_budget import verify as verify_resource_budget, selftest as budget_selftest
+from function_budget import verify as verify_function_budget, selftest as function_selftest
 
 def require(ok,msg):
     if not ok: raise ValueError(msg)
@@ -254,6 +255,7 @@ def main_component_selftest():
 def selftest():
     main_component_selftest()
     budget_selftest()
+    function_selftest()
     root=pathlib.Path("/fixture")
     a=root/"a.cpp";b=root/"b.cpp";sdk=root/"sdk";c=sdk/"c.c"
     def rows(p):
@@ -375,7 +377,7 @@ def inventory():
             if p.is_file() and not any(x in ("build","__pycache__",".git") for x in p.relative_to(base).parts) and (
                     p.suffix in (".cpp",".hpp",".py",".html") or p.name in ("CMakeLists.txt","sdkconfig.defaults")):
                 paths.append(p)
-    paths.extend((ROOT/"combined_link.py",ROOT/"layout_accounting.py",ROOT/"resource_budget.py",ROOT/"resource-baseline-rev103.json",ROOT/"wifi_witness.cpp",ROOT/"http_witness.cpp",ROOT/"mqtt_witness.cpp",ROOT/"websocket_witness.cpp",ROOT/"tls_witness.cpp",ROOT/"auth_witness.cpp",ROOT/"api_witness.cpp"))
+    paths.extend((ROOT/"combined_link.py",ROOT/"layout_accounting.py",ROOT/"resource_budget.py",ROOT/"resource-baseline-rev103.json",ROOT/"function_budget.py",ROOT/"function-baseline-rev104.json",ROOT/"wifi_witness.cpp",ROOT/"http_witness.cpp",ROOT/"mqtt_witness.cpp",ROOT/"websocket_witness.cpp",ROOT/"tls_witness.cpp",ROOT/"auth_witness.cpp",ROOT/"api_witness.cpp"))
     return {str(p.relative_to(WORK)):sha(p.read_bytes()) for p in sorted(paths)}
 
 def prepare():
@@ -576,12 +578,14 @@ def main():
         require(all(p["all_first_party_frames"][key]==a["all_first_party_frames"][key] for p in result),
                 "network frame drift: "+key)
     budget=verify_resource_budget(result)
+    functions=verify_function_budget(result)
     layout=compare_layout(a["resources"],b["resources"],a["mmu_page_bytes"])
     keys=("allocated_file_backed_section_bytes","allocated_nobits_section_bytes","load_file_bytes_unique")
     print("THERMION_COMBINED_LINK "+json.dumps({
         "scope":"UNAVAILABLE_FOUNDATION_FAKE_WEB_ALL_NETWORK_MOCK_OWNERS_NINE_PROFILE_LINK_ONLY",
         "network_owner_inventory":sorted(str(x.relative_to(WORK)) for x in NETWORK_OWNERS),
         "resource_regression_budget":budget,
+        "function_regression_budget":functions,
         "source_inventory_before":before,"disposable_source_inventory":after,
         "baseline":a,"combined":b,"wifi_combined":c,"http_combined":d,"mqtt_combined":m,"websocket_combined":w,"tls_combined":t,"auth_combined":u,"api_combined":v,"layout_attribution":layout,
         "api_layout_attribution":compare_layout(u["resources"],v["resources"],a["mmu_page_bytes"]),
