@@ -209,6 +209,12 @@
       "status": "SIZE_CONFIG_MAP_REPEATED_ELF_HASH_DIFFERENT",
       "run_id": 51710248298,
       "deterministic_elf": false
+    },
+    "reproducibility": {
+      "status": "PENDING_HOSTED_REPRODUCIBILITY",
+      "receipt": "WF03-REPRO-RECEIPT.json",
+      "fixture": "tools/wf03-sdk-link/repro.sh",
+      "product_reproducibility_accepted": false
     }
   },
   "wf05": {

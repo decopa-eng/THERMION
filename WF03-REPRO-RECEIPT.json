@@ -1,0 +1,24 @@
+{
+  "status": "PENDING_HOSTED_REPRODUCIBILITY",
+  "input_commit": "1b069676d8d4d4700a5de50d8cbb3c4ea1761bea",
+  "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "sdk_policy_sources": [
+    {
+      "path": "Kconfig",
+      "blob": "0ccdeb5cc6ef0aa9b844268467acb4d2de4a9cd3",
+      "lines": "344-350"
+    },
+    {
+      "path": "components/esp_app_format/Kconfig.projbuild",
+      "blob": "635a49784ef05ebcaf5989d5df85346980ca813b",
+      "lines": "3-10"
+    },
+    {
+      "path": "components/esp_app_format/esp_app_desc.c",
+      "blob": "4b53fdc702aeca279e3b5a905db636bc163309eb",
+      "lines": "53-58"
+    }
+  ],
+  "scope": "Same-path fresh SDK-only ELF links with reproducibility policy. No firmware image, physical operation, product acceptance or cross-runner claim.",
+  "expected_attempts": 4
+}
