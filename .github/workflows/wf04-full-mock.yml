@@ -1,0 +1,49 @@
+name: WF04 full bounded mock integration link
+on:
+  push:
+    paths:
+      - 'firmware/full_mock/**'
+      - 'firmware/extended_mock/**'
+      - 'firmware/combined_mock/**'
+      - 'firmware/host/components/**'
+      - 'firmware/target_mock/**'
+      - 'firmware/web_ui/**'
+      - 'firmware/network_mock/components/**'
+      - 'firmware/printer_mock/**'
+      - 'firmware/update_mock/**'
+      - '.github/workflows/wf04-full-mock.yml'
+  pull_request:
+    paths:
+      - 'firmware/full_mock/**'
+      - 'firmware/extended_mock/**'
+      - 'firmware/combined_mock/**'
+      - 'firmware/host/components/**'
+      - 'firmware/target_mock/**'
+      - 'firmware/web_ui/**'
+      - 'firmware/network_mock/components/**'
+      - 'firmware/printer_mock/**'
+      - 'firmware/update_mock/**'
+      - '.github/workflows/wf04-full-mock.yml'
+permissions:
+  contents: read
+jobs:
+  full-static:
+    if: github.repository == 'decopa-eng/THERMION' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Matched profile 12 and full static link only
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/full"
+          cp -a firmware/host firmware/target_mock firmware/web_ui firmware/network_mock firmware/combined_mock firmware/printer_mock firmware/update_mock firmware/extended_mock firmware/full_mock "$RUNNER_TEMP/full/"
+          image="espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91"
+          docker pull "$image"
+          docker run --rm --network none -v "$RUNNER_TEMP/full:/work" -w /work/full_mock "$image" bash -ec '
+            git config --global --add safe.directory "$IDF_PATH"
+            python3 full_link.py
+          '
