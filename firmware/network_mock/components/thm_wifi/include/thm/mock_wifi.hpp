@@ -25,6 +25,11 @@ public:
     void notify_loss() noexcept;
     void stop() noexcept;
     [[nodiscard]] LinkResult cleanup_complete(std::uint64_t attempt, Tick now) noexcept;
+    // Scalar owner observations for serialized internal ingress decisions.
+    // These do not publish a link token or establish observation freshness.
+    [[nodiscard]] LinkPhase phase() const noexcept {return phase_;}
+    [[nodiscard]] std::uint64_t attempt() const noexcept {return attempts_;}
+    [[nodiscard]] bool cleanup_required() const noexcept {return cleanup_;}
     [[nodiscard]] LinkView view() const noexcept;
 };
 }

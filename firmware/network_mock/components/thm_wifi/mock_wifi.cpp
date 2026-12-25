@@ -120,21 +120,24 @@ void MockWifiIngress::lose() noexcept {
 }
 LinkResult MockWifiIngress::start(Tick now) noexcept {
     auto const result=owner_.start(now);
-    if(owner_.view().phase==LinkPhase::retiring)clear();
+    if(owner_.phase()==LinkPhase::retiring)clear();
     return result;
 }
 WifiIngressResult MockWifiIngress::post(LinkEvent e) noexcept {
-    auto const v=owner_.view();
-    if(!v.cleanup_required||v.phase==LinkPhase::retiring)return WifiIngressResult::unavailable;
-    if(e.attempt&&e.attempt<v.attempt)return WifiIngressResult::ignored;
-    if(e.attempt!=v.attempt||!e.sequence||
+    // Serialized owner state: no callbacks or intervening mutations between
+    // these reads. Avoid materializing the public readiness snapshot.
+    auto const phase=owner_.phase();
+    auto const attempt=owner_.attempt();
+    if(!owner_.cleanup_required()||phase==LinkPhase::retiring)return WifiIngressResult::unavailable;
+    if(e.attempt&&e.attempt<attempt)return WifiIngressResult::ignored;
+    if(e.attempt!=attempt||!e.sequence||
        (e.kind!=LinkEventKind::associated&&e.kind!=LinkEventKind::ip_ready)){
         lose();return WifiIngressResult::lost;
     }
     // A published ready interval must never disappear and reappear just
     // because an exact positive callback was replayed. The ready phase
     // already establishes sequence 2; older positive events are historical.
-    if(v.phase==LinkPhase::ip_ready){
+    if(phase==LinkPhase::ip_ready){
         if(e.sequence<2||(e.sequence==2&&e.kind==LinkEventKind::ip_ready))
             return WifiIngressResult::ignored;
         lose();return WifiIngressResult::lost;
@@ -149,14 +152,14 @@ void MockWifiIngress::notify_loss() noexcept {lose();}
 LinkResult MockWifiIngress::service(Tick now) noexcept {
     auto const result=owner_.poll(now);
     if(result==LinkResult::retired||result==LinkResult::unavailable||
-       owner_.view().phase==LinkPhase::retiring){
+       owner_.phase()==LinkPhase::retiring){
         clear();return result;
     }
     if(!count_)return result;
     auto const e=pending_[head_];
     pending_[head_]={};head_=(head_+1)%capacity_;--count_;
     auto const delivered=owner_.event(e,now);
-    if(owner_.view().phase==LinkPhase::retiring||delivered==LinkResult::unavailable)clear();
+    if(owner_.phase()==LinkPhase::retiring||delivered==LinkResult::unavailable)clear();
     return delivered;
 }
 std::optional<LinkView> MockWifiIngress::observation() const noexcept {
@@ -166,7 +169,7 @@ std::optional<LinkView> MockWifiIngress::observation() const noexcept {
 LinkResult MockWifiIngress::cleanup_complete(std::uint64_t attempt,bool quiescent,Tick now) noexcept {
     if(!quiescent)return LinkResult::rejected;
     auto const result=owner_.cleanup_complete(attempt,now);
-    if(owner_.view().phase==LinkPhase::retiring||result==LinkResult::accepted)clear();
+    if(owner_.phase()==LinkPhase::retiring||result==LinkResult::accepted)clear();
     return result;
 }
 void MockWifiIngress::stop() noexcept {clear();owner_.stop();}

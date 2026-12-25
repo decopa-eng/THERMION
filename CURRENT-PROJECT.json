@@ -594,16 +594,16 @@
       }
     },
     "combined_link": {
-      "status": "REV94_TARGET_GAIN_HOST_FAILED_REV95_TEST_CORRECTION_CI_PENDING",
+      "status": "VERIFIED_COMBINED_REV95_WEB_ASSET_GAIN",
       "paths": [
         "firmware/combined_mock/combined_link.py",
         "firmware/combined_mock/README.md",
         ".github/workflows/wf04-wf12-combined-link.yml",
         "firmware/combined_mock/layout_accounting.py"
       ],
-      "next": "Verify corrected Rev95 full host and target evidence before retaining optimization.",
-      "tested_commit": "d97151d2b7c51410cc1247639e313d5ad46ff706",
-      "receipt": "WF04-WF12-WEB-ASSET-REV94-RECEIPT.json",
+      "next": "Continue measured network resource integration; no runtime claim.",
+      "tested_commit": "33fcc9f597d107ae3d44f76815c4b279bf24d2b7",
+      "receipt": "WF04-WF12-WEB-ASSET-REV95-RECEIPT.json",
       "baseline_file_backed_bytes": 126678,
       "combined_file_backed_bytes": 133312,
       "delta_file_backed_bytes": 6626,
@@ -23255,7 +23255,15 @@
         }
       }
     },
-    "upstream_loss_accounting_status": "BLOCKED_NO_COMPLETE_PUBLIC_PRODUCER_LEDGER"
+    "upstream_loss_accounting_status": "BLOCKED_NO_COMPLETE_PUBLIC_PRODUCER_LEDGER",
+    "resource_refinement": {
+      "status": "REV96_SCALAR_WIFI_OWNER_OBSERVATION_CI_PENDING",
+      "tested_baseline": "33fcc9f597d107ae3d44f76815c4b279bf24d2b7",
+      "receipt": "WF04-WF12-WEB-ASSET-REV95-RECEIPT.json",
+      "historical_target_frame_bytes": 160,
+      "historical_target_text_bytes": 3298,
+      "next": "Verify Rev96 host and ESP32-C3 compile-only owner cost and ABI; no radio admission."
+    }
   },
   "wf12": {
     "status": "VERIFIED_HOST_CONTEXT_REV86_LIVE_BACKEND_BLOCKED",
@@ -75691,12 +75699,12 @@
       }
     },
     "asset_optimization": {
-      "status": "REV94_HOST_FAILED_REV95_DELIMITER_EXPECTATION_FIX_CI_PENDING",
+      "status": "VERIFIED_REV95_HOST_AND_TARGET",
       "prior_frame_bytes": 112,
       "observed_frame_bytes": 96,
       "combined_file_backed_delta": 8,
-      "receipt": "WF04-WF12-WEB-ASSET-REV94-RECEIPT.json",
-      "next": "Verify corrected full-field delimiter matrix and target. No provider admission."
+      "receipt": "WF04-WF12-WEB-ASSET-REV95-RECEIPT.json",
+      "next": "Hold live provider pending authentic closure/drain, bounded I/O, admission."
     }
   }
 }

@@ -26,7 +26,7 @@ public:
     // publishable observation while queued events remain; consumers must
     // not reuse a cached observation. Exact ready replay never queues.
     [[nodiscard]] std::optional<LinkView> observation() const noexcept;
-    [[nodiscard]] LinkPhase phase() const noexcept {return owner_.view().phase;}
+    [[nodiscard]] LinkPhase phase() const noexcept {return owner_.phase();}
     [[nodiscard]] std::size_t pending() const noexcept {return count_;}
     // Synthetic witness, not proof of actual SDK drain.
     [[nodiscard]] LinkResult cleanup_complete(std::uint64_t attempt,bool quiescent,Tick now) noexcept;

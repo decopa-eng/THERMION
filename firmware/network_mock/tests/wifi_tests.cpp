@@ -640,6 +640,66 @@ int main(){
         check(unexpected.post(non_start)&&unexpected.take_start_only()==RawWifiRead::lost,"singleton non-start rejected");
         check(!unexpected.post(raw_start)&&unexpected.take_start_only()==RawWifiRead::lost,"non-start cannot revive");
     }
+    // The scalar accessors are equivalent to the serialized owner's view,
+    // including stopped/faulted ownership and all retry generations.
+    auto parity=[](MockWifi const& owner){
+        auto const view=owner.view();
+        check(owner.phase()==view.phase&&owner.attempt()==view.attempt&&
+            owner.cleanup_required()==view.cleanup_required,"scalar owner parity");
+    };
+    for(bool expire:{false,true}){
+        MockWifi owner(policy);
+        parity(owner);
+        check(owner.start(0)==ok,"scalar start");parity(owner);
+        check(owner.event({1,1,assoc},1)==ok,"scalar associated");parity(owner);
+        if(expire)check(owner.poll(10)==retired,"scalar expiry");
+        else{
+            check(owner.event({1,2,ip},2)==ok,"scalar IP");parity(owner);
+            owner.notify_loss();
+        }
+        parity(owner);
+        check(owner.cleanup_complete(1,10)==ok,"scalar cleanup");parity(owner);
+        check(owner.poll(12)==ok,"scalar retry");parity(owner);
+        owner.stop();parity(owner);
+        check(owner.cleanup_complete(2,12)==ok,"scalar stop cleanup");parity(owner);
+    }
+    MockWifi scalar_fault(policy);
+    check(scalar_fault.start(5)==ok,"scalar fault start");parity(scalar_fault);
+    check(scalar_fault.poll(4)==LinkResult::unavailable,"scalar clock fault");parity(scalar_fault);
+    check(scalar_fault.cleanup_complete(1,5)==ok,"scalar fault cleanup");parity(scalar_fault);
+    // Independently enumerate whole-width attempt, sequence and kind at
+    // each ingress stage. Publication remains blocked until queue drain.
+    for(unsigned stage=0;stage<5;++stage){
+        for(auto a:{std::uint64_t{0},std::uint64_t{1},std::uint64_t{2},wide}){
+            for(auto seq:{std::uint64_t{0},std::uint64_t{1},std::uint64_t{2},wide}){
+                for(auto kind:{assoc,ip,LinkEventKind::disconnected,static_cast<LinkEventKind>(255)}){
+                    MockWifiIngress x(policy);
+                    if(stage>0)check(x.start(0)==ok,"scalar matrix start");
+                    if(stage>=2)check(x.post({1,1,assoc})==queued&&x.service(0)==ok,"scalar matrix assoc");
+                    if(stage>=3)check(x.post({1,2,ip})==queued&&x.service(0)==ok,"scalar matrix ready");
+                    if(stage==4)x.notify_loss();
+                    auto const before=x.observation();
+                    check(before.has_value(),"scalar matrix initially drained");
+                    auto expected=WifiIngressResult::unavailable;
+                    if(stage>=1&&stage<=3){
+                        if(a!=1||!seq||(kind!=assoc&&kind!=ip))expected=lost;
+                        else if(stage==3)expected=(seq<2||(seq==2&&kind==ip))?
+                            WifiIngressResult::ignored:lost;
+                        else expected=queued;
+                    }
+                    check(x.post({a,seq,kind})==expected,"scalar matrix disposition");
+                    check(x.pending()==(expected==queued?1U:0U),"scalar matrix queue count");
+                    auto const after=x.observation();
+                    if(expected==queued)check(!after,"scalar matrix no publication with pending");
+                    else if(expected==lost)check(after&&after->phase==LinkPhase::retiring&&
+                        !after->link_token&&after->cleanup_required,"scalar matrix loss revokes");
+                    else check(after&&before&&after->phase==before->phase&&
+                        after->attempt==before->attempt&&after->link_token==before->link_token&&
+                        after->cleanup_required==before->cleanup_required,"scalar matrix no mutation");
+                }
+            }
+        }
+    }
     std::printf("THERMION_NETWORK_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
