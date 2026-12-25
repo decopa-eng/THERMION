@@ -1,21 +1,25 @@
 #include "thm/mock_fan.hpp"
 namespace thm {
 FanIntentView MockFan::evaluate(ThermalMockContext const& c,
-                               ProtectiveCoolingAssessment const& p) const noexcept {
+                               ProtectiveCoolingAssessment const& p,
+                               std::optional<Tick> protective_now) const noexcept {
     using D=IntentDisposition;
     using P=CoolingDisposition;
     FanIntentView out{};
     // Protective assessment does not depend on user mode, user authority,
     // the user STOP flag, user fault latch, or gate context availability.
-    if(valid_identity(expected_) && c.now && p.evaluated_at==c.now &&
+    if(valid_identity(expected_) && protective_now && p.evaluated_at==protective_now &&
        p.config==expected_.config && p.epoch==expected_.epoch &&
        p.thermal_basis==MockEvidence::satisfied) {
-        if(p.need==CoolingNeed::not_required_mock)
+        if(p.need==CoolingNeed::not_required_mock) {
+            out.observed_need=p.need;
             out.protective=P::not_required_mock;
-        else if(p.need==CoolingNeed::required_mock)
+        } else if(p.need==CoolingNeed::required_mock) {
+            out.observed_need=p.need;
             out.protective=p.power==MockEvidence::satisfied &&
                 p.fault_compatibility==MockEvidence::satisfied ?
                 P::recorded_denied:P::prerequisites_missing;
+        }
     }
     if(!current_context(expected_,c)) return out;
     if(c.mode.stop_asserted()) out.user=D::stopped;

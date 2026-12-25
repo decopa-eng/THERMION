@@ -18,9 +18,11 @@ constexpr ProtectiveCoolingAssessment assessment{7,identity.epoch,1,CoolingNeed:
 void verify(ThermalMockContext const& c,ProtectiveCoolingAssessment const& p,
             D heater,D user,P protective,char const* label) {
     auto const h=MockHeater(identity).evaluate(c);
-    auto const f=MockFan(identity).evaluate(c,p);
+    auto const f=MockFan(identity).evaluate(c,p,c.now);
     check(h.disposition==heater&&f.user==user&&f.protective==protective&&
-        !h.applied()&&!f.applied()&&
+        !h.applied()&&!f.applied()&&!f.observed_rotation()&&!f.observed_airflow()&&
+        f.observed_need==(protective==P::assessment_required?CoolingNeed::unknown:
+            protective==P::not_required_mock?CoolingNeed::not_required_mock:CoolingNeed::required_mock)&&
         (h.disposition==D::recorded_denied?h.observed_intent==c.mode.intent:!h.observed_intent),label);
 }
 }
@@ -103,7 +105,29 @@ int main() {
     auto p=assessment;p.need=CoolingNeed::not_required_mock;
     verify(context(MockIntent::user_fan),p,D::mode_ineligible,D::recorded_denied,P::not_required_mock,"no protective demand does not clear user intent");
     check(MockHeater({}).evaluate(context()).disposition==D::invalid_context,"invalid heater config");
-    check(MockFan({}).evaluate(context(),assessment).protective==P::assessment_required,"invalid fan config");
+    check(MockFan({}).evaluate(context(),assessment,1).protective==P::assessment_required,"invalid fan config");
+    MockFan independent(identity);
+    auto user=context(MockIntent::user_fan);
+    user.now.reset();
+    auto view=independent.evaluate(user,assessment,1);
+    check(view.user==D::invalid_context&&view.protective==P::recorded_denied&&
+        view.observed_need==CoolingNeed::required_mock&&!view.applied(),"missing user time does not suppress local assessment");
+    user=context(MockIntent::user_fan);
+    view=independent.evaluate(user,assessment,std::nullopt);
+    check(view.user==D::recorded_denied&&view.protective==P::assessment_required&&
+        view.observed_need==CoolingNeed::unknown,"missing local time cannot be replaced by user time");
+    view=independent.evaluate(user,assessment,2);
+    check(view.user==D::recorded_denied&&view.observed_need==CoolingNeed::unknown&&
+        view.protective==P::assessment_required,"stale local assessment despite current user time");
+    auto demand=assessment;demand.evaluated_at=2;
+    demand.power=MockEvidence::failed;
+    view=independent.evaluate(user,demand,2);
+    check(view.user==D::recorded_denied&&view.protective==P::prerequisites_missing&&
+        view.observed_need==CoolingNeed::required_mock,"power failure does not erase known demand");
+    demand.power=good;demand.need=CoolingNeed::not_required_mock;
+    view=independent.evaluate(user,demand,2);
+    check(view.protective==P::not_required_mock&&view.observed_need==CoolingNeed::not_required_mock&&
+        !view.observed_rotation()&&!view.observed_airflow(),"no need is not physical feedback");
     std::printf("THERMION_THERMAL_INTENT_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

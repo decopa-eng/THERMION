@@ -123,7 +123,7 @@ public:
         auto const denied=inspect();
         auto const now=clock_.port().now();
         ThermalMockContext ctx{now,now,identity(),modes_.view(),last_,denied,cooling_,good};
-        return {heater_.evaluate(ctx),fan_.evaluate(ctx,protective)};
+        return {heater_.evaluate(ctx),fan_.evaluate(ctx,protective,now)};
     }
     void fail_gate_clock() noexcept {gate_clock_fault_=true;(void)inspect();}
     void cooling(MockEvidence value) noexcept {cooling_=value;(void)inspect();}
@@ -279,6 +279,10 @@ int main() {
     witness(D::stopped,D::stopped,P::prerequisites_missing,"protective fault condition unqualified");
     thermal.available(false);
     witness(D::stopped,D::stopped,P::prerequisites_missing,"source loss does not erase protective need");
+    auto unavailable_view=thermal.thermal(need);
+    check(unavailable_view.second.observed_need==CoolingNeed::required_mock&&
+        !unavailable_view.second.observed_rotation()&&!unavailable_view.second.observed_airflow()&&
+        !unavailable_view.second.applied(),"unavailable context retains known need without invented feedback");
     std::printf("THERMION_MODE_CHAIN_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

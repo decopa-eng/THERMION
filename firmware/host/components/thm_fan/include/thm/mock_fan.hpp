@@ -7,6 +7,7 @@ class MockFan final {
 public:
     explicit constexpr MockFan(ThermalMockIdentity expected) noexcept:expected_(expected){}
     [[nodiscard]] FanIntentView evaluate(ThermalMockContext const& c,
-                                         ProtectiveCoolingAssessment const& p) const noexcept;
+                                         ProtectiveCoolingAssessment const& p,
+                                         std::optional<Tick> protective_now) const noexcept;
 };
 }

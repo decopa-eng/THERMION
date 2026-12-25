@@ -2,7 +2,7 @@
 #include "thm/gate_contracts.hpp"
 #include "thm/mode_contracts.hpp"
 namespace thm {
-inline constexpr std::uint32_t thermal_intent_mock_revision=1;
+inline constexpr std::uint32_t thermal_intent_mock_revision=2;
 // Diagnostic fixture only. No output values, electrical signals or permits.
 struct ThermalMockIdentity {
     std::uint64_t config{};
@@ -45,6 +45,10 @@ struct ProtectiveCoolingAssessment {
 struct FanIntentView {
     IntentDisposition user{IntentDisposition::invalid_context};
     CoolingDisposition protective{CoolingDisposition::assessment_required};
+    CoolingNeed observed_need{CoolingNeed::unknown};
+    // This host witness has no feedback provider: absence is not a stopped fan.
+    [[nodiscard]] constexpr std::optional<bool> observed_rotation() const noexcept {return std::nullopt;}
+    [[nodiscard]] constexpr std::optional<bool> observed_airflow() const noexcept {return std::nullopt;}
     [[nodiscard]] constexpr bool applied() const noexcept {return false;}
 };
 [[nodiscard]] constexpr bool valid_identity(ThermalMockIdentity i) noexcept {

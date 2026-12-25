@@ -569,7 +569,7 @@
       "firmware/host/components/thm_modes/mock_modes.cpp",
       "firmware/host/tests/mode_tests.cpp"
     ],
-    "next": "Verify separate heater/user fan/protective assessment witnesses, actual mode-chain regression and invalid sample generation isolation.",
+    "next": "Verify independent protective assessment clock, explicit need and unavailable feedback contract; no physical operation.",
     "receipt": "WF08-MODES-REV01-RECEIPT.json",
     "tested_commit": "bab4a2bcfd9185497e45dc813e9d1b0a7c676f08",
     "run_id": 51742670284,
@@ -591,7 +591,7 @@
       }
     },
     "regulation": {
-      "status": "REV04_CI_PENDING",
+      "status": "VERIFIED_NUMERIC_REV04_HOST_ONLY",
       "scope": "DIMENSIONLESS_HOST_ONLY_NO_PHYSICAL_REQUEST",
       "module": "thm_regulation",
       "contract_revision": 4,
@@ -603,17 +603,17 @@
         "firmware/host/components/thm_regulation/mock_regulation.cpp",
         "firmware/host/tests/regulation_tests.cpp"
       ],
-      "tested_commit": "9e9751ecbe4e9cdf5746521ad3e1269fc7aeeb4d",
-      "run_id": 51744921063,
-      "checks_per_profile": 119,
-      "receipt": "WF08-REGULATION-REV03-RECEIPT.json",
+      "tested_commit": "4151401f56ff44a80127de4c2f52485d0238d655",
+      "run_id": 51745792414,
+      "checks_per_profile": 122,
+      "receipt": "WF08-THERMAL-INTENT-REV01-RECEIPT.json",
       "rev01_receipt": "WF08-REGULATION-REV01-RECEIPT.json",
       "rev02_receipt": "WF08-REGULATION-REV02-RECEIPT.json",
       "rev03_receipt": "WF08-REGULATION-REV03-RECEIPT.json"
     },
     "thermal_intent": {
-      "status": "HEATER_FAN_HOST_CI_PENDING",
-      "contract_revision": 1,
+      "status": "THERMAL_INTENT_REV02_CI_PENDING",
+      "contract_revision": 2,
       "modules": [
         "thm_heater",
         "thm_fan"
@@ -628,7 +628,9 @@
         "firmware/host/components/thm_fan/include/thm/mock_fan.hpp",
         "firmware/host/components/thm_fan/mock_fan.cpp",
         "firmware/host/tests/thermal_intent_tests.cpp"
-      ]
+      ],
+      "rev01_receipt": "WF08-THERMAL-INTENT-REV01-RECEIPT.json",
+      "checks_per_profile": 80
     }
   }
 }

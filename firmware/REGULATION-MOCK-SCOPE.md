@@ -13,3 +13,5 @@ Reference changes reset integral and cadence baseline; negative error drains non
 Rev03 verified: [receipt](../WF08-REGULATION-REV03-RECEIPT.json), 119/119 numeric and 90/90 mode-chain assertions per host profile. No positive permit, physical controller or target binding.
 
 Rev04: move outer generation commitment after complete pair validation; rejected malformed or replayed samples cannot advance the generation. CI pending.
+
+Rev04 verified: [receipt](../WF08-THERMAL-INTENT-REV01-RECEIPT.json), 122/122 numeric checks per normal and sanitizer profile. No physical binding.
