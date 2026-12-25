@@ -322,3 +322,41 @@ For thm_printer_common, selected printer providers, thm_wifi, thm_auth, thm_mqtt
 ### Progress and continuation
 
 Bounded exact-image telemetry evidence check: ten table entries and six query object categories checked (16/16, 100%). Criteria 1/9/10/16 remain closed (4/26 = 15.38%); criterion 11 is partial pending broader local HTTP/provisioning, session/security and lifecycle evidence reconciliation. No new acceptance criterion closed by the truth table. Next: inspect the relevant web/provisioning and security reports, distinguishing exact-version evidence from other release families, and route residual protocol requirements into existing verification tasks. No CI, target execution, paid infrastructure or main write.
+
+
+## A03-E015 — Exact-image web resource inventory and TLS allocation boundary
+
+2026-12-25 | Source-exposed analyst; same-agent review | Input research blob 059104eddce4f22bccacf39d8567332b5be5631a | Dedicated branch only.
+
+### Actual local checks
+
+Reopened owner ZIP and nested ZIP. Both CRC tests passed. Outer SHA-256 e0a51b80fba2af2ee82b10e599f02e2eb200c94690cda4a68a1c0d4e617b3c5f; both application occurrences have SHA-256 dff7b17f1366da40e551246ea4813b050d7d0753bf4688a18e9c0c6db8efd79a. The mapped read-only segment contains one case-insensitive opening-doctype-to-closing-html span, 194404 B, consistent with E007. Strict UTF-8 decode succeeds. Remaining mapped read-only payload: 176444 B. No HTML, source, credential, URL, or proprietary asset reproduced.
+
+Python HTMLParser (convert_charrefs=False), two independent runs of the same parser, identical results:
+
+| Selected markup inventory | Count |
+|---|---:|
+| Script start tags | 8 |
+| Script tags with src attribute | 0 |
+| Style start tags | 4 |
+| Link tags with href attribute | 1 |
+| Input tags | 21 |
+| Button tags | 26 |
+| Form and iframe tags | 0 each |
+| Attributes beginning with on | 35 |
+
+Parser-reported script data byte lengths in encounter order: 1516, 1701, 1703, 1737, 2358, 4317, 2924, 120514. Style data lengths: 30374, 566, 332, 296. These are decoded markup parser data lengths, not independent resource sizes, source complexity, browser runtime allocations or compression contributions. No claim that a document is fully offline, safe or standards-conforming solely from its tag inventory; the link target and scripts' behavior are outside this check. Do not infer application features or vulnerability from attributes alone.
+
+Rechecked generic marker counts by splitting the single HTML span from the remaining mapped read-only bytes, inserting a NUL separator to avoid accidental cross-boundary runs, then counting printable ASCII spans >=5 B containing case-insensitive substrings. WebSocket: 10 spans in HTML, 39 outside; HTTPD WebSocket marker: 0/7; authorization: 0/5; certificate: 0/9; captive: 0/1; DNS server: 0/1; DHCP: 0/44. These overlap and include diagnostics; no endpoints or handlers reconstructed. Absent cookie/CSRF markers in both sets do not establish security controls or their absence. The separate substring occurrence count of 12 WebSocket mentions within HTML is not the same metric as 10 matching printable spans. This reconciles the earlier E013 whole-segment count of 49 without interpreting all 49 as server-side code. Embedded interface evidence and server/library diagnostics are distinct from actual protocol reachability or authorization.
+
+### Independent TLS operand reread
+
+Reviewed [Stage 38 report](../tls-record-allocation.md), blob f28d9e8c04b9278f40ebd302b092cefb0e057ff7, and [structured evidence](../tls-record-allocation-evidence.json), blob 3280c52a5611e722e0c782192e50cd67f824f1a6. Direct bounds-checked virtual-address reads of original V1.0.3 bytes (no vendor execution) verified the six selected JAL target edges: two allocation calls, two error-cleanup calls and two normal-cleanup calls (6/6). Independently reconstructed both allocation arguments from C.LUI plus ADDI and C.LI: count one and sizes 16717 B and 4429 B (2/2). Checked both result-store offsets and source/base register agreement (2/2). Initial verification assumed ordinary 32-bit SW encoding and correctly failed on the first store. Added the RV32 compressed C.SW operand decoder, retaining standard SW support; rerun passed both offsets 96 and 156. This corrects verifier coverage, not the historical allocation evidence. All ten selected TLS groups verified.
+
+Selected two-request sum 21146 B, not total TLS memory, not measured heap use or a production configuration. The separate error and normal cleanup targets are consistent with historical lifecycle observations but this reread does not prove their complete semantics, credential erasure, all-path cleanup, trust policy or negotiation. Historical detailed 04.x handshake-object sizes must not be attributed to V1.0.3. No need to repeat exact-image record allocation scans.
+
+### Requirements crosswalk and disposition
+
+Reviewed [BLE provisioning evidence](../ble-provisioning-cross-version.md), blob 1408582d287301b85b29de1ec03f6fbe55b489b1: detailed GATT/provisioning findings apply to 04.x, not the factory V1.0.3 binary. E013 generic absence screens cannot rule BLE in or out. Existing [module ports](../../spec/MODULE-PORTS.md), blob 0b2544ba2857e63ce10230a09aa751271ba29840, separate credential storage, authentication decision, trust policy, link/session generation, provisioning and application ingress. Retain these boundaries. Independent UI assets and bounded HTTP/WebSocket framing, input validation, origin/session checks where applicable, authenticated configuration admission, bounded provisioning lifecycle and retirement of stale sessions should be verified using the existing AC16/WF network/security test obligations. TLS peer identity/verification and credential lifetime must remain independent of resource optimization. For RAM budgeting, measure per-session and concurrent handshake/steady-state allocations, not just record buffers. No evidence supports removal of security features, a proprietary provisioning implementation, or a live service test.
+
+Current bounded task: HTML inventory reproduced twice; TLS anchors 10/10 checked (100% of these selected checks). Network/protocol and security criteria 11/12 remain partial because actual V1.0.3 service registration, complete authentication/session lifecycles and protocol semantics are not established. Criteria 1/9/10/16 remain closed: 4/26 = 15.38%. Next: reconcile remaining protocol/security gaps with canonical acceptance obligations and prioritize independent flash/RAM/CPU optimization evidence; avoid repeated marker scans. No CI, target or physical operation, private artifact upload, or main write.
