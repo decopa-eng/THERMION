@@ -1,0 +1,41 @@
+name: WF04 WF11 WF14 extended mock link
+on:
+  push:
+    paths:
+      - 'firmware/extended_mock/**'
+      - 'firmware/printer_mock/**'
+      - 'firmware/update_mock/**'
+      - 'firmware/target_mock/**'
+      - 'firmware/host/components/**'
+      - '.github/workflows/wf04-extended-mock.yml'
+  pull_request:
+    paths:
+      - 'firmware/extended_mock/**'
+      - 'firmware/printer_mock/**'
+      - 'firmware/update_mock/**'
+      - 'firmware/target_mock/**'
+      - 'firmware/host/components/**'
+      - '.github/workflows/wf04-extended-mock.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-extension:
+    if: github.repository == 'decopa-eng/THERMION' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Link only, no packaging or execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/extension"
+          cp -a firmware/host firmware/target_mock firmware/printer_mock firmware/update_mock firmware/extended_mock "$RUNNER_TEMP/extension/"
+          image="espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91"
+          docker pull "$image"
+          docker run --rm --network none -v "$RUNNER_TEMP/extension:/work" -w /work/extended_mock "$image" bash -ec '
+            git config --global --add safe.directory "$IDF_PATH"
+            python3 extension_link.py
+          '
