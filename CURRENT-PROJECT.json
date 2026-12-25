@@ -81,9 +81,8 @@
   "next": {
     "stage": "WF-02",
     "parallel": [
-      "WF-03",
-      "WF-05 desk only",
-      "WF-23 conditional"
+      "WF-05 qualified evidence only in separately authorized context",
+      "WF-23 conditional on concrete selected path"
     ],
     "blocked": "Independent review and role admission before product implementation; analyst draft corrections remain WF-01"
   },
@@ -179,11 +178,17 @@
     "independent_review": false,
     "approved_export": false,
     "receipt": "WF02-PREPARATION-RECEIPT.json",
-    "verification": "SUCCESS",
+    "verification": "REFRESH_PENDING",
     "tested_commit": "ec1ba5189b3ab82f26289bc6881e966337c5932f",
     "run_id": 51709273202,
     "negative_cases": 18,
-    "hash_records": 13
+    "hash_records": 13,
+    "packet_revision": "02",
+    "historical_verified_receipt": {
+      "tested_commit": "ec1ba5189b3ab82f26289bc6881e966337c5932f",
+      "run_id": 51709273202
+    },
+    "remaining": "Actual independent reviewer and implementer role attestations, disposition and exact approved subset; no self-approval or automatic export."
   },
   "wf03": {
     "status": "SDK_ONLY_LINK_VERIFIED",
@@ -223,7 +228,15 @@
       "parser_tested_commit": "52718137ddcc6d8640e341a2fe6ed9e6fb6e7332"
     },
     "desk_disposition": "BOUNDED_SDK_FEASIBILITY_COMPLETE_WITH_EXPLICIT_LIMITS",
-    "next": "No more repeated SDK baseline/fixture builds without a concrete requirement. Recheck exact raw linker identity with corrected parser at applicable admitted build/release stage."
+    "next": "No more repeated SDK baseline/fixture builds without a concrete requirement. Recheck exact raw linker identity with corrected parser at applicable admitted build/release stage.",
+    "last_baseline_regression": {
+      "run_id": 51711841319,
+      "job_id": 159857595010,
+      "tested_commit": "52718137ddcc6d8640e341a2fe6ed9e6fb6e7332",
+      "conclusion": "success",
+      "both_profiles_source_config_map_size_match": true,
+      "scope": "Unintended repeat; do not repeat again"
+    }
   },
   "wf05": {
     "status": "DESK_EVIDENCE_INTAKE_PREPARED",

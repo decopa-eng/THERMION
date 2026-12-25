@@ -1,5 +1,5 @@
 {
-  "revision": "01",
+  "revision": "02",
   "status": "REVIEW_PREPARATION_ONLY",
   "input_commit": "15d82102b89008e729bea96633512d5e3f598f67",
   "previous_receipt": "WF01-RECEIPT.json",
@@ -61,8 +61,35 @@
       {
         "path": "research/agent98/R062-final-receipt-verification.md",
         "blob": "44199cf927ceda2b5d0f09fc12cbc433592d68d2"
+      },
+      {
+        "path": "WF03-LINK-RECEIPT.json",
+        "blob": "222c8d5c0b78f0a15e5c501276d5b19fbafb1200"
+      },
+      {
+        "path": "WF03-REPRO-RECEIPT.json",
+        "blob": "4484652ba5c5e43ac86566f2534fa87e1382961c"
       }
     ],
-    "remaining": "Effective full product link, selected dependency admission and runtime resource measurement await applicable admitted stage; no redundant isolated archive compile."
+    "remaining": "Exact admitted product build, resolved providers and ABI/license policy, raw release reproducibility, matched feature-equivalent runtime/resource evidence and applicable physical acceptance remain open. SDK-only evidence is reviewer context, not approved implementation input.",
+    "findings": {
+      "sdk_only_final_link": true,
+      "effective_cpp_standard": "gnu++23",
+      "normalized_config_differences": 5,
+      "non_libc_named_differences": 0,
+      "copied_elf_same_path_equal": true,
+      "raw_link_identity_verified": false,
+      "read_only_parser_checks": 12,
+      "product_link_accepted": false,
+      "product_reproducibility_accepted": false
+    },
+    "last_baseline_regression": {
+      "run_id": 51711841319,
+      "job_id": 159857595010,
+      "tested_commit": "52718137ddcc6d8640e341a2fe6ed9e6fb6e7332",
+      "conclusion": "success",
+      "both_profiles_source_config_map_size_match": true,
+      "scope": "Unintended repeat; do not repeat again"
+    }
   }
 }

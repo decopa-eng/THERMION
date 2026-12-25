@@ -1,10 +1,10 @@
 # THERMION — Current project state and continuity ledger
 
-Last updated: 2026-12-25 | Input baseline: `afa76e7bbe32b065935e6723168c1404338882b9` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
+Last updated: 2026-12-25 | Input baseline: `7ece1b96e74ee45f76abb9aa484b7c7e8c0b787d` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
 
 ## Current phase
 
-WF-01 analyst draft submitted for independent review (see current manifest). Next WF-02 actual independent review; no product implementation admission. Earlier phase notes below are historical context.
+WF-01 draft and WF-02 review preparation verified. WF-03 bounded SDK feasibility complete; WF-05 desk intake prepared (0/9 qualified actual-unit observations); WF-23 conditional only. Next: actual independent WF-02 reviewer disposition and permitted handoff. No product implementation admission. Earlier phase notes below are historical context.
 
 Targeted desk research complete in bounded scopes; research master Rev10 and workflow Rev04 are current. See [current project manifest](CURRENT-PROJECT.json). Transition to independent implementation admission. No independent product application tree, full target link, measured product optimization or deployment established at input baseline. Prior owner-reported separate bootloader recovery incident closed; last reported installed firmware before closure was DragonBreath, post-recovery identity/readback not supplied. No implication of THERMION recovery gate closure or hardware authorization.
 
@@ -27,7 +27,7 @@ Targeted desk research complete in bounded scopes; research master Rev10 and wor
 | ID | State | Exact next action |
 |---|---|---|
 | THM-OPEN-010 / CR-01–08 | OPEN; role separation not yet attested | Identify actual analyst/reviewer/implementer exposure and separate roles; draft reviewed neutral handoff, architecture and traceability without importing reference implementation. Owner may assign a different agent without notice. |
-| THM-OPEN-009 / SDK | PARTIAL isolated compile/archive evidence | Prepare original public-SDK-only non-actuating build/host feasibility baseline; after admission produce complete target ELF/MAP/BIN, toolchain and dependency receipts. |
+| THM-OPEN-009 / SDK | Bounded SDK-only final link, detailed audit and copied-ELF repeat verified | After admission produce exact product ELF/MAP/BIN and dependency/ABI/license receipts, raw artifact reproducibility and matched runtime evidence. Do not repeat SDK baseline. |
 | THM-OPEN-001–005 | OPEN P0 deployment gates | Qualified isolated physical evidence and reviews; no heater-on testing until fan/airflow and protections verified. |
 | THM-OPEN-006–008/011 | OPEN | Close relevant functional, timing, hardware and UI gaps during scoped development. |
 | FW/RAM/CPU/WIFI product receipts | 8 open | Obtain matched full link, runtime and physical evidence after admitted implementation. |
@@ -40,7 +40,7 @@ Targeted desk research complete in bounded scopes; research master Rev10 and wor
 ## Current execution receipt
 
 - Documentation synchronization: input `afa76e7bbe32b065935e6723168c1404338882b9`. No product tasks closed. Existing architecture and research snapshots retained. See [document review](DOCUMENTATION-REVIEW.md) and [current project manifest](CURRENT-PROJECT.json).
-- Next: WF-01 neutral requirements, role/provenance and relevant correction review; WF-03 on concrete public SDK gaps, WF-05 desk preparation and WF-23 conditional. WF-02 independent admission remains open before product code.
+- Historical next action at that input: WF-01 neutral requirements and public SDK/desk preparation. Superseded by current phase and manifest above.
 
 ## Historical execution receipt — original backlog transcription
 
@@ -178,3 +178,7 @@ Fourth baseline run 51711319367 matched source/config/MAP/size in both profiles.
 ## WF-03 bounded SDK research closeout
 
 [Repro run 51711319413](https://github.com/decopa-eng/THERMION/actions/runs/51711319413) tested 6560565417f5ed129e1b58d0bf04544dd37dc80d. Both pairs of inspected ELF copies, MAP, sdkconfig and descriptor hashes match; zero differing byte positions or section records. TEXT 105694/121994 B, DATA 6184/6192 B, BSS 101732/103504 B (Picolibc/Newlib). `size.txt` file hashes differ due to path-dependent report text; numeric size rows identical. Raw pre-objcopy identity was not captured; prior cause of ELF divergence not proven. [Read-only parser run 51711841358](https://github.com/decopa-eng/THERMION/actions/runs/51711841358) tested `52718137ddcc6d8640e341a2fe6ed9e6fb6e7332`: shell syntax PASS, 12/12 synthetic checks PASS, zero warnings. Future inspections preserve and verify raw linker bytes; new full raw SDK pair not run. Baseline workflow narrowed, reproducibility explicit dispatch, parser-only CI verified. [Receipt](WF03-REPRO-RECEIPT.json). Bounded WF-03 desk work complete with explicit limits; no repeat builds without concrete need. WF-02 actual independent admission still absent, WF-05 qualified evidence 0/9, WF-23 conditional only. Product tasks remain unchecked; optimization evidence 8/16, all five physical gates open. No product or raw release reproducibility claim.
+
+## WF-02 review packet Rev02 — SDK evidence refresh
+
+Three regressions at input `7ece1b96e74ee45f76abb9aa484b7c7e8c0b787d` passed: documentation 51711967040, review preparation 51711967064, neutral specification 51711967118. The last unintended baseline run 51711841319 also passed; source/config/MAP/size match both original profiles, zero warnings. Manifest Rev02 pins the completed WF-03 receipts alongside earlier research, reviewer-only. Exact evidence-set and interpretation guards reject missing/replaced records or false raw/product acceptance. All 249 decision rows, neutral files, 342 tasks, 33 modules and 62 bindings unchanged. Historical WF-02 preparation receipt retained until refreshed verification. No independent reviewer or permitted handoff; WF-02 remains the critical path. No additional SDK build commissioned.
