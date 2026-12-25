@@ -803,7 +803,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "SDK_COLLECTOR_REV27_HOST_AND_TARGET_OBJECT_VERIFIED",
+    "status": "SDK_COLLECTOR_REV27_VERIFIED_REGISTRATION_REV28_CI_PENDING",
     "scope": "SEPARATE_HOST_AND_TARGET_OBJECT_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -851,11 +851,14 @@
       "firmware/sdk_wifi_probe/sdk_wifi_inbox.hpp",
       "firmware/sdk_wifi_probe/sdk_wifi_inbox.cpp",
       "firmware/network_mock/sdk_wifi_object_experiment.py",
-      "firmware/sdk_wifi_probe/PROVIDER-BOUNDARY.md"
+      "firmware/sdk_wifi_probe/PROVIDER-BOUNDARY.md",
+      "firmware/network_mock/components/thm_wifi/include/thm/wifi_registration.hpp",
+      "firmware/sdk_wifi_probe/sdk_wifi_registration.hpp",
+      "firmware/sdk_wifi_probe/sdk_wifi_registration.cpp"
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Design actual producer attribution and quiescence binding against pinned event-loop semantics, test interleavings and keep product admission separate.",
+    "next": "Verify one-shot SDK registration witness, exhaustive synthetic partial-failure/rollback cases and three C3 object commands. Producer stop/drain and upstream loss supervision remain open.",
     "receipt": "WF10-SDK-WIFI-REV27-RECEIPT.json",
     "tested_commit": "9358d8e5021ce34d4e6340e3b7c4399aa064571f",
     "run_id": 51772842326,

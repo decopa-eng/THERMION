@@ -1,6 +1,7 @@
 #include "thm/mock_wifi.hpp"
 #include "thm/mock_wifi_ingress.hpp"
 #include "thm/wifi_raw_inbox.hpp"
+#include "thm/wifi_registration.hpp"
 #include <cstdio>
 #include <limits>
 #include <type_traits>
@@ -191,6 +192,65 @@ int main(){
     WifiRawInbox closed;check(closed.post(raw_assoc)&&closed.post(raw_ip),"raw queued before external loss");
     closed.retire();sample=closed.take();
     check(sample.status==RawWifiRead::lost&&sample.notice==RawWifiNotice{},"external loss discards pending records");
+    static_assert(!std::is_copy_constructible_v<WifiRegistration>);
+    // Enumerate success, known failure, missing handle, contradictory
+    // handle and alias receipts, crossed with all removal outcomes.
+    struct RegistrationFake {
+        std::array<unsigned,2> mode{};
+        std::array<bool,2> remove_ok{};
+        std::array<int,2> tokens{};
+        std::array<unsigned,2> added{},removed{};
+        std::array<unsigned,2> removal_order{};
+        unsigned removes{},retire_calls{};
+        bool violation{};
+        WifiAttachReceipt add(WifiHandlerLane lane) noexcept {
+            auto const i=static_cast<std::size_t>(lane);
+            ++added[i];
+            if(mode[i]==1)return {};
+            if(mode[i]==2)return {true,nullptr};
+            if(mode[i]==3)return {false,&tokens[i]};
+            if(mode[i]==4)return {true,&tokens[0]};
+            return {true,&tokens[i]};
+        }
+        bool remove(WifiHandlerLane lane,void* handle) noexcept {
+            auto const i=static_cast<std::size_t>(lane);
+            if(!retire_calls||handle!=&tokens[i]||removed[i]||removes>=2)violation=true;
+            else removal_order[removes]=static_cast<unsigned>(i);
+            ++removed[i];++removes;
+            return remove_ok[i];
+        }
+        void retire() noexcept {++retire_calls;}
+    };
+    constexpr auto attached=WifiRegistrationPhase::attached,closed_phase=WifiRegistrationPhase::closed,
+        quarantine=WifiRegistrationPhase::quarantined;
+    for(unsigned first_mode=0;first_mode<4;++first_mode){
+        for(unsigned second_mode=0;second_mode<5;++second_mode){
+            for(unsigned mask=0;mask<4;++mask){
+                RegistrationFake f{{first_mode,second_mode},{(mask&1U)!=0,(mask&2U)!=0}};
+                WifiRegistration owner;
+                auto phase=owner.attach(f);
+                bool const full_success=first_mode==0&&second_mode==0;
+                bool const alias=first_mode==0&&second_mode==4;
+                bool const remove_first=first_mode==0&&!alias;
+                bool const remove_second=full_success;
+                bool const ambiguous=first_mode>=2||(first_mode==0&&second_mode>=2);
+                bool const failed_remove=(remove_first&&!f.remove_ok[0])||(remove_second&&!f.remove_ok[1]);
+                check((phase==attached)==full_success,"registration exact acquisition");
+                check(f.added[0]==1&&f.added[1]==(first_mode==0?1U:0U),"no second add after first failure");
+                check(owner.attach(f)==phase&&f.added[0]==1,"one-shot attach");
+                phase=owner.close(f);
+                check(phase==(ambiguous||failed_remove?quarantine:closed_phase),"registration terminal disposition");
+                check(f.removed[0]==(remove_first?1U:0U)&&f.removed[1]==(remove_second?1U:0U)&&!f.violation,"exact known handles and retire before removal");
+                check(!full_success||(f.removal_order[0]==1&&f.removal_order[1]==0),"reverse removal order");
+                auto const count=f.removes;
+                check(owner.close(f)==phase&&owner.attach(f)==phase&&f.removes==count&&f.retire_calls==1,"terminal no retry");
+            }
+        }
+    }
+    RegistrationFake never_started{};
+    WifiRegistration unused;
+    check(unused.close(never_started)==closed_phase&&unused.attach(never_started)==closed_phase&&
+          never_started.added[0]==0&&never_started.retire_calls==1,"close before attach");
     std::printf("THERMION_NETWORK_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
