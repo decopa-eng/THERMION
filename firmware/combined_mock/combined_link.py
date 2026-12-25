@@ -1,4 +1,4 @@
-"""Matched foundation + web + Wi-Fi + HTTP mock link only."""
+"""Matched foundation + web + Wi-Fi + HTTP + MQTT + WebSocket mock link only."""
 import ast
 import hashlib
 import json
@@ -16,6 +16,14 @@ WEB=WORK/"web_ui"
 NETWORK=WORK/"network_mock"
 WIFI=NETWORK/"components/thm_wifi/mock_wifi.cpp"
 HTTP=(NETWORK/"components/thm_http/mock_http_session.cpp",NETWORK/"components/thm_http/mock_http_request.cpp")
+MQTT=NETWORK/"components/thm_mqtt/mock_mqtt.cpp"
+WS=NETWORK/"components/thm_websocket/mock_websocket.cpp"
+PROTOCOLS={
+    "mqtt":(MQTT,8,"MockMqtt",("begin","step","enqueue","dispatch","acknowledge","take_delivery",
+                              "inbound_begin","inbound_append","inbound_complete","take_inbound",
+                              "observe","cancel","cleanup_complete")),
+    "websocket":(WS,9,"MockWebSocket",("begin","step","frame","take","observe","cancel","cleanup_complete")),
+}
 HTTP_APIS=tuple("thm::MockHttpSession::"+x+"(" for x in ("begin","event","observe","cancel","cleanup_complete"))+tuple(
     "thm::MockHttpRequest::"+x+"(" for x in ("begin","response","append","complete","copy_response","decide","observe","cancel","cleanup_complete"))
 WIFI_APIS=("thm::MockWifiSupervision::start(", "thm::MockWifiSupervision::post(",
@@ -129,6 +137,16 @@ def audit_mbedtls_match(baseline,observed):
     require(baseline==observed,"mbedTLS inventory drift: baseline="+repr(baseline)+
             " observed="+repr(observed))
 
+def audit_protocol_symbols(lines,profile):
+    for name,(_,minimum,owner,methods) in PROTOCOLS.items():
+        for method in methods:
+            prefix="thm::"+owner+"::"+method+"("
+            require(any(line.startswith(prefix) for line in lines)==(profile>=minimum),
+                    name+" retention mismatch: "+prefix)
+    forbidden=("esp_mqtt_", "esp_websocket_", "mqtt_client_", "websocket_client_")
+    offenders=[line for line in lines if line.startswith(forbidden)]
+    require(not offenders,"real messaging transport retained: "+repr(offenders))
+
 def selftest():
     root=pathlib.Path("/fixture")
     a=root/"a.cpp";b=root/"b.cpp";sdk=root/"sdk";c=sdk/"c.c"
@@ -152,6 +170,18 @@ def selftest():
         raise ValueError("negative command fixture accepted")
     print("THERMION_COMBINED_LINK_SELFTEST "+json.dumps({"negative_cases":len(bad)}),flush=True)
     layout_selftest()
+    mqtt=["thm::MockMqtt::"+m+"(fixture) T 0 4" for m in PROTOCOLS["mqtt"][3]]
+    ws=["thm::MockWebSocket::"+m+"(fixture) T 0 4" for m in PROTOCOLS["websocket"][3]]
+    audit_protocol_symbols([],7)
+    audit_protocol_symbols(mqtt,8)
+    audit_protocol_symbols(mqtt+ws,9)
+    for lines,profile in ((mqtt,7),(mqtt[:-1],8),(mqtt+ws,8),(mqtt+ws[:-1],9),
+                          (["esp_mqtt_client_start T 0 4"],7),
+                          (mqtt+ws+["esp_websocket_client_start T 0 4"],9)):
+        try: audit_protocol_symbols(lines,profile)
+        except ValueError: continue
+        raise ValueError("invalid messaging retention accepted")
+    print("THERMION_COMBINED_MESSAGING_SELFTEST "+json.dumps({"negative_cases":6}),flush=True)
     symbols=[name+"fixture) T 0 4" for name in WIFI_APIS]
     audit_wifi_symbols([],False)
     audit_wifi_symbols(symbols,True)
@@ -209,7 +239,7 @@ def inventory():
             if p.is_file() and not any(x in ("build","__pycache__",".git") for x in p.relative_to(base).parts) and (
                     p.suffix in (".cpp",".hpp",".py",".html") or p.name in ("CMakeLists.txt","sdkconfig.defaults")):
                 paths.append(p)
-    paths.extend((ROOT/"combined_link.py",ROOT/"layout_accounting.py",ROOT/"wifi_witness.cpp",ROOT/"http_witness.cpp"))
+    paths.extend((ROOT/"combined_link.py",ROOT/"layout_accounting.py",ROOT/"wifi_witness.cpp",ROOT/"http_witness.cpp",ROOT/"mqtt_witness.cpp",ROOT/"websocket_witness.cpp"))
     return {str(p.relative_to(WORK)):sha(p.read_bytes()) for p in sorted(paths)}
 
 def prepare():
@@ -219,9 +249,9 @@ def prepare():
     entry=MOCK/"main/entry.cpp"
     original=entry.read_text()
     entry.write_text(replace_once(replace_once(original,"int unavailable_composition() noexcept;",
-        "int unavailable_composition() noexcept;\nvoid combined_web_witness();\nvoid combined_wifi_witness();\nvoid combined_http_witness();"),
+        "int unavailable_composition() noexcept;\nvoid combined_web_witness();\nvoid combined_wifi_witness();\nvoid combined_http_witness();\nvoid combined_mqtt_witness();\nvoid combined_websocket_witness();"),
         "if(unavailable_composition()!=0) std::abort();",
-        "if(unavailable_composition()!=0) std::abort();\n    combined_web_witness();\n    combined_wifi_witness();\n    combined_http_witness();"))
+        "if(unavailable_composition()!=0) std::abort();\n    combined_web_witness();\n    combined_wifi_witness();\n    combined_http_witness();\n    combined_mqtt_witness();\n    combined_websocket_witness();"))
     # Exact original isolated web witness, only rename app_main to avoid
     # competing entry points. This is a static retention experiment.
     witness=MOCK/"main/web_witness.cpp"
@@ -254,19 +284,34 @@ def prepare():
         'INCLUDE_DIRS "../../../network_mock/components/thm_http/include" '
         '"../../../network_mock/components/thm_contracts/include" REQUIRES thm_contracts)\n'
         'target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror)\n')
+    protocol_witnesses=set()
+    for name,(source,_,_,_) in PROTOCOLS.items():
+        dst=MOCK/"main"/(name+"_witness.cpp")
+        require(not dst.exists(),"messaging witness already present")
+        dst.write_bytes((ROOT/dst.name).read_bytes())
+        protocol_witnesses.add(dst)
+        component=MOCK/"components"/("thm_"+name+"_fixture")
+        require(not component.exists(),"messaging component already present")
+        component.mkdir()
+        rel=str(source.relative_to(WORK))
+        (component/"CMakeLists.txt").write_text(
+            'idf_component_register(SRCS "../../../'+rel+'" '
+            'INCLUDE_DIRS "../../../'+str(source.parent.relative_to(WORK))+'/include" '
+            '"../../../network_mock/components/thm_contracts/include" REQUIRES thm_contracts)\n'
+            'target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror)\n')
     cmake=MOCK/"main/CMakeLists.txt"
     sources=" ".join('"../../web_ui/'+x+'.cpp"' for x in OWNERS)
-    text=replace_once(cmake.read_text(),'SRCS "entry.cpp"', 'SRCS "entry.cpp" "web_witness.cpp" "wifi_witness.cpp" "http_witness.cpp" '+sources)
-    text=replace_once(text,'PRIV_REQUIRES thm_contracts','PRIV_REQUIRES thm_wifi_fixture thm_http_fixture thm_contracts')
+    text=replace_once(cmake.read_text(),'SRCS "entry.cpp"', 'SRCS "entry.cpp" "web_witness.cpp" "wifi_witness.cpp" "http_witness.cpp" "mqtt_witness.cpp" "websocket_witness.cpp" '+sources)
+    text=replace_once(text,'PRIV_REQUIRES thm_contracts','PRIV_REQUIRES thm_wifi_fixture thm_http_fixture thm_mqtt_fixture thm_websocket_fixture thm_contracts')
     text=replace_once(text,'PRIV_INCLUDE_DIRS ', 'PRIV_INCLUDE_DIRS "../../web_ui/include" "../../web_ui/generated" ')
-    cmake.write_text(text+'\nif(NOT THM_WEB_RETAIN MATCHES "^(0|5|6|7)$")\n'
+    cmake.write_text(text+'\nif(NOT THM_WEB_RETAIN MATCHES "^(0|5|6|7|8|9)$")\n'
         '  message(FATAL_ERROR "invalid combined profile")\nendif()\n'
         'target_compile_definitions(${COMPONENT_LIB} PRIVATE THM_WEB_RETAIN=${THM_WEB_RETAIN})\n'
         'target_compile_options(${COMPONENT_LIB} PRIVATE -fstack-usage)\n')
     expected={WORK/p for p in literal_manifest(MOCK/"verify_link.py","EXPECTED")}
     require(len(expected)==18,"foundation inventory drift")
     generated={WORK/p for p in literal_manifest(MOCK/"verify_link.py","GENERATED")}
-    web={WEB/(x+".cpp") for x in OWNERS}|{witness,wifi_witness,http_witness}
+    web={WEB/(x+".cpp") for x in OWNERS}|{witness,wifi_witness,http_witness}|protocol_witnesses
     marked=web|{entry,MOCK/"main/unavailable_composition.cpp",WORK/"host/components/thm_app/foundation.cpp"}
     # Instrument all compiled foundation components in the disposable copy.
     for path in sorted((MOCK/"components").glob("*/CMakeLists.txt")):
@@ -275,7 +320,7 @@ def prepare():
         require(original.count("target_compile_options(")==1 and "-std=gnu++23" in original,
                 "unexpected foundation component flags")
         path.write_text(original+'\ntarget_compile_options(${COMPONENT_LIB} PRIVATE -fstack-usage)\n')
-    return expected|web|{WIFI}|set(HTTP),marked,generated
+    return expected|web|{WIFI,MQTT,WS}|set(HTTP),marked,generated
 
 def inspect(profile,expected,marked,generated,sdk,gzip):
     build=MOCK/"build"
@@ -286,7 +331,8 @@ def inspect(profile,expected,marked,generated,sdk,gzip):
     symbols=run("riscv32-esp-elf-nm","-C","-P","-S","--defined-only",str(elf))
     lines=symbols.splitlines()
     audit_wifi_symbols(lines,profile>=6)
-    crypto=audit_http_symbols(lines,profile==7)
+    crypto=audit_http_symbols(lines,profile>=7)
+    audit_protocol_symbols(lines,profile)
     print("THERMION_COMBINED_MBEDTLS_INVENTORY "+json.dumps(
         {"profile":profile,"symbols":crypto},sort_keys=True),flush=True)
     for name in ("app_main ","combined_web_witness() ","unavailable_composition() ",
@@ -329,7 +375,7 @@ def inspect(profile,expected,marked,generated,sdk,gzip):
     wifi={"text":wifi_values[0],"data":wifi_values[1],"bss":wifi_values[2],
           "imports":sorted(wifi_imports),"object_sha256":sha(wifi_obj.read_bytes())}
     http={}
-    for source in HTTP:
+    for source in (*HTTP,MQTT,WS):
         paths=list(build.rglob(source.name+".obj"))
         require(len(paths)==1,"HTTP object inventory")
         obj=paths[0]
@@ -379,27 +425,31 @@ def main():
     after=inventory()
     gzip=encode((WEB/"assets/index.html").read_bytes())
     result=[]
-    for p in (0,5,6,7):
+    for p in (0,5,6,7,8,9):
         print(run("idf.py","-B","build","-DIDF_TARGET=esp32c3",f"-DTHM_WEB_RETAIN={p}","reconfigure"),flush=True)
         print(run("ninja","-C","build","thm_target_mock.elf"),flush=True)
         observed=inspect(p,expected,marked,generated,sdk,gzip)
         if result:audit_mbedtls_match(result[0]["mbedtls_symbols"],observed["mbedtls_symbols"])
         result.append(observed)
         require(inventory()==after,"source drift")
-    a,b,c,d=result
+    a,b,c,d,m,w=result
     for key in ("normalized_command_sha256","sdkconfig_sha256","modules","wifi_object","http_objects","mmu_page_bytes"):
         require(all(p[key]==a[key] for p in result),"profile drift: "+key)
-    require(all(p["first_party_units"]==31 for p in result),"first-party inventory")
-    for source in (WIFI,*HTTP):
+    require(all(p["first_party_units"]==35 for p in result),"first-party inventory")
+    for source in (WIFI,*HTTP,MQTT,WS):
         key=str(source.relative_to(WORK))
         require(all(p["all_first_party_frames"][key]==a["all_first_party_frames"][key] for p in result),
                 "network frame drift: "+key)
     layout=compare_layout(a["resources"],b["resources"],a["mmu_page_bytes"])
     keys=("allocated_file_backed_section_bytes","allocated_nobits_section_bytes","load_file_bytes_unique")
     print("THERMION_COMBINED_LINK "+json.dumps({
-        "scope":"UNAVAILABLE_FOUNDATION_FAKE_WEB_WIFI_HTTP_MOCK_FOUR_PROFILE_LINK_ONLY",
+        "scope":"UNAVAILABLE_FOUNDATION_FAKE_WEB_WIFI_HTTP_MQTT_WS_MOCK_SIX_PROFILE_LINK_ONLY",
         "source_inventory_before":before,"disposable_source_inventory":after,
-        "baseline":a,"combined":b,"wifi_combined":c,"http_combined":d,"layout_attribution":layout,
+        "baseline":a,"combined":b,"wifi_combined":c,"http_combined":d,"mqtt_combined":m,"websocket_combined":w,"layout_attribution":layout,
+        "mqtt_layout_attribution":compare_layout(d["resources"],m["resources"],a["mmu_page_bytes"]),
+        "websocket_layout_attribution":compare_layout(m["resources"],w["resources"],a["mmu_page_bytes"]),
+        "mqtt_delta_from_http":{k:m["resources"][k]-d["resources"][k] for k in keys},
+        "websocket_delta_from_mqtt":{k:w["resources"][k]-m["resources"][k] for k in keys},
         "http_layout_attribution":compare_layout(c["resources"],d["resources"],a["mmu_page_bytes"]),
         "http_delta_from_wifi":{k:d["resources"][k]-c["resources"][k] for k in keys},
         "http_delta_from_baseline":{k:d["resources"][k]-a["resources"][k] for k in keys},

@@ -5,12 +5,12 @@
 // Static retention only. Synthetic link token and peer result are not
 // authentic network or trust evidence. Never run or flash this witness.
 namespace {
-#if THM_WEB_RETAIN == 7
+#if THM_WEB_RETAIN >= 7
 volatile std::uint32_t http_sink{};
 #endif
 }
 void combined_http_witness(){
-#if THM_WEB_RETAIN == 7
+#if THM_WEB_RETAIN >= 7
     using namespace thm;
     constexpr std::uint64_t link=1;
     constexpr HttpSessionIdentity sid{link,1};
