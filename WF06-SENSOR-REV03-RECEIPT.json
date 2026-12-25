@@ -1,0 +1,102 @@
+{
+  "status": "VERIFIED_SENSOR_REV03_HOST_ONLY",
+  "tested_commit": "50d153601b21ba2c76b2bf1fa09ad8fcbe476d85",
+  "run_id": 51739024546,
+  "host_jobs": [
+    {
+      "job_id": 159945334829,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "ctest_cases": 3,
+      "translation_units": 6,
+      "sanitized": false,
+      "effective_cpp_standard": "gnu++23",
+      "warning_markers": 0
+    },
+    {
+      "job_id": 159945335143,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "ctest_cases": 3,
+      "translation_units": 6,
+      "sanitized": true,
+      "effective_cpp_standard": "gnu++23",
+      "warning_markers": 0
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51739024588,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51739024577,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51739024590,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    }
+  ],
+  "target_foundation_regression": {
+    "tested_commit": "fe537390002aa69f1d473551674b3c0b4ed19ad2",
+    "run_id": 51738724720,
+    "job_id": 159944381890,
+    "checkout_verified": true,
+    "result": {
+      "elf_bytes": 3137896,
+      "elf_sha256": "6549854433bf0fde62ce77d8a5ca6b80b1ff4f8c9837cc8e424ca55b2b2d151f",
+      "first_party": {
+        "host/components/thm_app/foundation.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "d81deea2bb042cf715eb3683b2bbb2dc02b4ed8db7a4f0842e5743eacb8b2101"
+        },
+        "host/components/thm_runtime/runtime.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "4e39819c26243e251fd707cd09eb76b15aeb63c03ae0ebfe84f8a342ffe6c266"
+        },
+        "target/main/entry.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "ca591f8c058657312e4c05c43a095bc6743f225fd63c39c2b136cc685375a63c"
+        }
+      },
+      "libc": "Picolibc",
+      "map_bytes": 2238824,
+      "map_sha256": "5a866ba287e80094d04f816c2f90c7c0c736244f025f3e3496e5862504647c67",
+      "passed": true,
+      "physical_operation_authorized": false,
+      "product_link_accepted": false,
+      "scope": "NON_ACTUATING_LINK_ONLY",
+      "sdk_generated": {
+        "target/build/project_elf_src_esp32c3.c": {
+          "classification": "SDK_GENERATED_LINK_STUB",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "target/build/x509_crt_bundle.S": {
+          "classification": "SDK_GENERATED_CERTIFICATE_BUNDLE_ASSEMBLY",
+          "sha256": "eb13a04be6af95131ae19b80837f96466ef13852b70e0bbe02a7431c3d7cfb9f"
+        }
+      },
+      "sdk_source_inventory": {
+        "relative_path_inventory_sha256": "4fec1347fc54dde5deefbc534faf279c587cda9dc58a5b8ada9c0f62e438e0da",
+        "unique_sources": 456
+      },
+      "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+      "target": "esp32c3"
+    },
+    "warning_markers": 0,
+    "target_inputs_unchanged_at": "50d153601b21ba2c76b2bf1fa09ad8fcbe476d85",
+    "target_input_count": 17,
+    "elf_hash_equal_to_initial": false,
+    "scope": "Four-module foundation only; no sensor target binding. No redundant target build triggered for Rev03."
+  },
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "scope": "Rev03 adds raw/control snapshot evaluation metadata, not a lease; Rev02 restart and synthetic mean preserved. No actual sensor or physical qualification.",
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

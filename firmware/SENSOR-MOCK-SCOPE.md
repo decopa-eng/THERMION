@@ -15,3 +15,5 @@ The revision-1 limitations above are historical. `restart` requires a strictly g
 ## Revision 3 — snapshot evaluation context
 
 Raw and control snapshots now carry identical optional current epoch and evaluation tick. Invalid configuration supplies neither; a clock fault may preserve the configured epoch but never a successful evaluation tick. Missing/stale/incoherent observations still retain a valid evaluation tick when the timebase is valid. Observation timestamps are not changed. Copied snapshots are historical immutable values, not leases: future safety consumers must revalidate epoch, age, current validity and authority; metadata alone cannot prevent stale use. Prior Rev02 host verification: [receipt](../WF06-SENSOR-REV02-RECEIPT.json). Rev03 tests pending.
+
+Rev03 verified: [receipt](../WF06-SENSOR-REV03-RECEIPT.json), 176/176 sensor and 127/127 runtime assertions per host profile, no physical permission. Target sensor binding remains absent.
