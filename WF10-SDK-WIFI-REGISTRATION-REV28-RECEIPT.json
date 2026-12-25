@@ -1,0 +1,29 @@
+{
+  "status": "VERIFIED_HOST_REGISTRATION_REV28",
+  "tested_commit": "dfe1eb63ca1f5ac42593c874fef923573641fa04",
+  "host_run_id": 51773424235,
+  "host_jobs": {
+    "normal": 160056009111,
+    "sanitizer": 160056009509
+  },
+  "other_successful_runs": [
+    51773424227,
+    51773424093,
+    51773424106
+  ],
+  "host_checks_per_profile": 21602,
+  "wifi_checks_per_profile": 780,
+  "ctest_per_profile": 23,
+  "warning_markers_per_profile": 0,
+  "registration_outcome_combinations": 80,
+  "target_experiment": {
+    "run_id": 51773424149,
+    "job_id": 160056008923,
+    "status": "in_progress",
+    "conclusion": null,
+    "receipt_verified": false
+  },
+  "scope": "HOST_LEDGER_AND_SEPARATE_SDK_OBJECTS_NOT_RUNTIME",
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

@@ -4,6 +4,8 @@
 namespace thm {
 // Registration-only witness for an externally owned default event loop.
 // Call attach/close/take from ONE control task outside SDK callbacks;
+// SDK registration/removal may wait on the loop mutex. Never call from
+// a thermal-control, safety/output or other deadline-critical task;
 // caller owns loop/netif lifetime and must retain this nonmoving object
 // through independent producer stop, unregister and quiescence evidence.
 // No automatic destructor teardown, restart, radio operation or link token.
@@ -25,5 +27,6 @@ public:
     [[nodiscard]] WifiRegistrationPhase close() noexcept;
     [[nodiscard]] RawWifiSample take() noexcept;
     [[nodiscard]] WifiRegistrationPhase phase() const noexcept {return registration_.phase();}
+    [[nodiscard]] std::uint8_t uncertain_lanes() const noexcept {return registration_.uncertain_lanes();}
 };
 }

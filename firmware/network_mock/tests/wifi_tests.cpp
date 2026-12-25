@@ -210,6 +210,7 @@ int main(){
             if(mode[i]==2)return {true,nullptr};
             if(mode[i]==3)return {false,&tokens[i]};
             if(mode[i]==4)return {true,&tokens[0]};
+            if(mode[i]==5)return {false,&tokens[0]};
             return {true,&tokens[i]};
         }
         bool remove(WifiHandlerLane lane,void* handle) noexcept {
@@ -224,13 +225,13 @@ int main(){
     constexpr auto attached=WifiRegistrationPhase::attached,closed_phase=WifiRegistrationPhase::closed,
         quarantine=WifiRegistrationPhase::quarantined;
     for(unsigned first_mode=0;first_mode<4;++first_mode){
-        for(unsigned second_mode=0;second_mode<5;++second_mode){
+        for(unsigned second_mode=0;second_mode<6;++second_mode){
             for(unsigned mask=0;mask<4;++mask){
                 RegistrationFake f{{first_mode,second_mode},{(mask&1U)!=0,(mask&2U)!=0}};
                 WifiRegistration owner;
                 auto phase=owner.attach(f);
                 bool const full_success=first_mode==0&&second_mode==0;
-                bool const alias=first_mode==0&&second_mode==4;
+                bool const alias=first_mode==0&&second_mode>=4;
                 bool const remove_first=first_mode==0&&!alias;
                 bool const remove_second=full_success;
                 bool const ambiguous=first_mode>=2||(first_mode==0&&second_mode>=2);
@@ -240,10 +241,13 @@ int main(){
                 check(owner.attach(f)==phase&&f.added[0]==1,"one-shot attach");
                 phase=owner.close(f);
                 check(phase==(ambiguous||failed_remove?quarantine:closed_phase),"registration terminal disposition");
+                auto const expected_mask=((first_mode>=2||alias||(remove_first&&!f.remove_ok[0]))?1U:0U)|
+                    (((first_mode==0&&second_mode>=2)||(remove_second&&!f.remove_ok[1]))?2U:0U);
+                check(owner.uncertain_lanes()==expected_mask,"precise permanent uncertainty mask");
                 check(f.removed[0]==(remove_first?1U:0U)&&f.removed[1]==(remove_second?1U:0U)&&!f.violation,"exact known handles and retire before removal");
                 check(!full_success||(f.removal_order[0]==1&&f.removal_order[1]==0),"reverse removal order");
                 auto const count=f.removes;
-                check(owner.close(f)==phase&&owner.attach(f)==phase&&f.removes==count&&f.retire_calls==1,"terminal no retry");
+                check(owner.close(f)==phase&&owner.attach(f)==phase&&f.removes==count&&f.retire_calls==1&&owner.uncertain_lanes()==expected_mask,"terminal no retry");
             }
         }
     }
