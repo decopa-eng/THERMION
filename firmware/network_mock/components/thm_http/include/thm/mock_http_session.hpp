@@ -8,11 +8,12 @@ class MockHttpSession final {
     HttpSessionPolicy policy_;
     HttpPhase phase_{HttpPhase::idle};
     std::optional<Tick> last_now_{}, deadline_{};
-    std::optional<std::uint64_t> current_link_{};
+    bool link_live_{};
     std::uint64_t highest_link_{};
     std::uint32_t sessions_{};
     std::optional<HttpSessionIdentity> owned_{};
-    std::optional<HttpEvent> last_event_{};
+    // Accepted events are uniquely determined by phase and immutable policy.
+    // No extra event identity or peer snapshot is required.
     bool terminal_{};
     void retire(bool terminal=false) noexcept;
     bool time(Tick now) noexcept;

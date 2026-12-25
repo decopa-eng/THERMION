@@ -13,27 +13,27 @@ void MockHttpRequest::retire(bool terminal) noexcept {
 }
 bool MockHttpRequest::refresh(HttpSessionView const& s,Tick t) noexcept {
     if(terminal_) return false;
-    if(now_&&t<*now_) {current_session_.reset();session_deadline_.reset();retire(true);return false;}
+    if(now_&&t<*now_) {session_deadline_.reset();retire(true);return false;}
     now_=t;
     auto const ready=s.phase==HttpPhase::application_ready&&s.cleanup_required&&
         s.transport_connected&&s.peer_verified&&s.application_ready&&s.identity&&
         s.identity->link&&s.identity->session&&s.deadline&&t<*s.deadline;
     if(!ready) {
-        current_session_.reset();session_deadline_.reset();
+        session_deadline_.reset();
         if(owned_) retire();
         return false;
     }
     auto const id=*s.identity;
     if(id.session<highest_session_||id.link<highest_link_||
-       (id.session==highest_session_&&(!current_session_||id!=*current_session_||
+       (id.session==highest_session_&&(!session_deadline_||id.link!=highest_link_||
           s.deadline!=session_deadline_))) {
-        current_session_.reset();session_deadline_.reset();
+        session_deadline_.reset();
         if(owned_) retire();
         return false;
     }
     if(id.session>highest_session_) {
         highest_session_=id.session;highest_link_=id.link;
-        current_session_=id;session_deadline_=s.deadline;
+        session_deadline_=s.deadline;
         if(owned_) retire();
     }
     if(deadline_&&t>=*deadline_) retire();
@@ -53,7 +53,7 @@ RequestResult MockHttpRequest::begin(HttpSessionView const& s,Tick t) noexcept {
     if(requests_>=policy_.maximum_requests||policy_.lifetime>std::numeric_limits<Tick>::max()-t) {
         retire(true);return RequestResult::unavailable;
     }
-    ++requests_;owned_=RequestIdentity{*current_session_,requests_};
+    ++requests_;owned_=RequestIdentity{HttpSessionIdentity{highest_link_,highest_session_},requests_};
     deadline_=std::min(t+policy_.lifetime,*session_deadline_);
     phase_=RequestPhase::waiting_response;
     return RequestResult::accepted;
@@ -61,17 +61,17 @@ RequestResult MockHttpRequest::begin(HttpSessionView const& s,Tick t) noexcept {
 RequestResult MockHttpRequest::response(RequestIdentity id,std::size_t size,HttpSessionView const& s,Tick t) noexcept {
     auto const r=correlate(id,s,t);if(r!=RequestResult::accepted) return r;
     if(phase_!=RequestPhase::waiting_response||size>policy_.response_limit) {retire();return RequestResult::retired;}
-    declared_=size;phase_=RequestPhase::collecting;return RequestResult::accepted;
+    declared_=static_cast<std::uint8_t>(size);phase_=RequestPhase::collecting;return RequestResult::accepted;
 }
 RequestResult MockHttpRequest::append(RequestIdentity id,std::size_t offset,std::span<std::uint8_t const> bytes,HttpSessionView const& s,Tick t) noexcept {
     auto const r=correlate(id,s,t);if(r!=RequestResult::accepted) return r;
     if(phase_!=RequestPhase::collecting||!declared_||offset!=received_||
-       bytes.empty()||received_>*declared_||bytes.size()>*declared_-received_) {
+       bytes.empty()||received_>*declared_||bytes.size()>static_cast<std::size_t>(*declared_-received_)) {
         retire();return RequestResult::retired;
     }
     // All bounds checked before the copy, including offset and remaining size.
     std::copy(bytes.begin(),bytes.end(),buffer_.data()+received_);
-    received_+=bytes.size();return RequestResult::accepted;
+    received_=static_cast<std::uint8_t>(received_+bytes.size());return RequestResult::accepted;
 }
 RequestResult MockHttpRequest::complete(RequestIdentity id,HttpSessionView const& s,Tick t) noexcept {
     auto const r=correlate(id,s,t);if(r!=RequestResult::accepted) return r;

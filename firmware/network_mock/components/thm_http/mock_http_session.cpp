@@ -7,26 +7,25 @@ MockHttpSession::MockHttpSession(HttpSessionPolicy p) noexcept : policy_(p) {
 void MockHttpSession::retire(bool terminal) noexcept {
     terminal_=terminal_||terminal;
     deadline_.reset();
-    last_event_.reset();
     phase_=owned_?HttpPhase::retiring:(terminal_?HttpPhase::faulted:HttpPhase::idle);
 }
 bool MockHttpSession::time(Tick t) noexcept {
     if(terminal_) return false;
     if(last_now_&&t<*last_now_) {
-        current_link_.reset(); retire(true); return false;
+        link_live_=false; retire(true); return false;
     }
     last_now_=t; return true;
 }
 bool MockHttpSession::refresh(std::optional<std::uint64_t> link,Tick t) noexcept {
     if(!time(t)) return false;
     if(!link||!*link||*link<highest_link_||
-       (*link==highest_link_&&!current_link_)) {
-        current_link_.reset();
+       (*link==highest_link_&&!link_live_)) {
+        link_live_=false;
         if(owned_) retire();
         return false;
     }
     if(*link>highest_link_) {
-        highest_link_=*link; current_link_=link;
+        highest_link_=*link; link_live_=true;
         if(owned_) retire();
     }
     if(deadline_&&t>=*deadline_) retire();
@@ -40,9 +39,8 @@ HttpResult MockHttpSession::begin(std::optional<std::uint64_t> link,Tick t) noex
         retire(true);return HttpResult::unavailable;
     }
     ++sessions_;
-    owned_=HttpSessionIdentity{*current_link_,sessions_};
+    owned_=HttpSessionIdentity{highest_link_,sessions_};
     deadline_=t+policy_.lifetime;
-    last_event_.reset();
     phase_=HttpPhase::connecting;
     return HttpResult::accepted;
 }
@@ -52,29 +50,41 @@ HttpResult MockHttpSession::event(HttpEvent e,std::optional<std::uint64_t> link,
     if(phase_==HttpPhase::retiring&&was_active) return HttpResult::retired;
     if(!current) return HttpResult::unavailable;
     if(!owned_||phase_==HttpPhase::retiring||e.identity!=*owned_) return HttpResult::ignored;
-    auto const sequence=last_event_?last_event_->sequence:0;
+    // Only these three transitions can be accepted. The last accepted
+    // event is reconstructible exactly from phase and the fixed peer policy.
+    std::uint64_t sequence=0;
+    switch(phase_) {
+    case HttpPhase::connected: sequence=1; break;
+    case HttpPhase::peer_verified: sequence=2; break;
+    case HttpPhase::application_ready: sequence=3; break;
+    default: break;
+    }
+    auto const plain=e.verdict==PeerVerdict::absent&&e.peer==0;
     if(e.sequence && e.sequence<sequence) return HttpResult::ignored;
-    if(last_event_&&e.sequence==sequence) {
-        if(e==*last_event_) return HttpResult::ignored;
+    if(sequence&&e.sequence==sequence) {
+        auto const exact=(sequence==1&&e.kind==HttpEventKind::connected&&plain)||
+            (sequence==2&&e.kind==HttpEventKind::trust_result&&
+                e.verdict==PeerVerdict::verified&&e.peer==policy_.expected_peer)||
+            (sequence==3&&e.kind==HttpEventKind::application_ready&&plain);
+        if(exact)return HttpResult::ignored;
         retire();return HttpResult::retired;
     }
     if(!e.sequence||e.sequence-sequence!=1) {retire();return HttpResult::retired;}
-    auto const plain=e.verdict==PeerVerdict::absent&&e.peer==0;
     switch(e.kind) {
     case HttpEventKind::connected:
         if(phase_==HttpPhase::connecting&&plain) {
-            last_event_=e;phase_=HttpPhase::connected;return HttpResult::accepted;
+            phase_=HttpPhase::connected;return HttpResult::accepted;
         }
         break;
     case HttpEventKind::trust_result:
         if(phase_==HttpPhase::connected&&e.verdict==PeerVerdict::verified&&
            e.peer==policy_.expected_peer) {
-            last_event_=e;phase_=HttpPhase::peer_verified;return HttpResult::accepted;
+            phase_=HttpPhase::peer_verified;return HttpResult::accepted;
         }
         break;
     case HttpEventKind::application_ready:
         if(phase_==HttpPhase::peer_verified&&plain) {
-            last_event_=e;phase_=HttpPhase::application_ready;return HttpResult::accepted;
+            phase_=HttpPhase::application_ready;return HttpResult::accepted;
         }
         break;
     case HttpEventKind::failed: break;

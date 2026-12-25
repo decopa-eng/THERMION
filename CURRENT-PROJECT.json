@@ -803,7 +803,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "VERIFIED_HOST_AUTH_TLS_COMPACT_REV16",
+    "status": "AUTH_TLS_REV16_VERIFIED_HTTP_COMPACT_REV17_CI_PENDING",
     "scope": "HOST_ONLY_SEPARATE_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -845,7 +845,7 @@
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Review HTTP session/request and remaining redundant private state against matched host evidence; add bounded operation-work/stack measurements if useful, without claiming target CPU/RF or product admission.",
+    "next": "Verify HTTP private state compaction against Rev16 matched host baseline, preserve exact duplicate and old ownership semantics; then collect compiler stack evidence.",
     "receipt": "WF10-AUTH-TLS-COMPACT-REV16-RECEIPT.json",
     "tested_commit": "c75a0f34b6f17bcf13485efcad415c7ef43afa72",
     "run_id": 51768030111,

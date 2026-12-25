@@ -180,6 +180,31 @@ int main(){
     auto history=copied.copy_response(first,s,0);
     check(copied.decide(first,ApplicationVerdict::accepted,s,0)==ok,"body consumed");
     check(!copied.copy_response(first,s,0)&&history&&history->bytes[0]==1,"historical copy not a live lease");
+    // Private byte counters and high-water scope must not truncate
+    // public size, offset or identity before validation.
+    constexpr auto wide=std::uint64_t{1}+(std::uint64_t{1}<<32);
+    auto wide_session=session(wide,wide,20);
+    constexpr RequestIdentity wide_id{{wide,wide},1};
+    MockHttpRequest compact({8,2,mock_response_capacity});
+    check(compact.begin(wide_session,0)==ok&&compact.observe(wide_session,0).identity==wide_id,"wide session reconstructed");
+    check(compact.response(first,4,wide_session,0)==ignored,"narrow identity not aliased");
+    check(compact.response(wide_id,pattern.size(),wide_session,0)==ok&&
+          compact.append(wide_id,0,pattern,wide_session,0)==ok&&compact.complete(wide_id,wide_session,0)==ok,"wide exact capacity");
+    auto wide_copy=compact.copy_response(wide_id,wide_session,0);
+    check(wide_copy&&wide_copy->identity==wide_id&&wide_copy->size==pattern.size()&&wide_copy->bytes==pattern,"public full-width copy");
+    auto changed=session(wide+1,wide+1,20);
+    check(compact.observe(changed,1).phase==RequestPhase::retiring,"rotation retains old ownership");
+    check(compact.cleanup_complete({{wide+1,wide+1},1},changed,1)==ignored,"new observation not old ownership");
+    check(compact.cleanup_complete(wide_id,changed,1)==ok&&compact.begin(changed,1)==ok,"matching old cleanup then new begin");
+    constexpr RequestIdentity newer_id{{wide+1,wide+1},2};
+    check(compact.observe(changed,1).identity==newer_id,"new identity");
+    check(compact.response(newer_id,256,changed,1)==retired,"length cannot truncate to zero");
+    MockHttpRequest offset_limit(policy);check(offset_limit.begin(s,0)==ok&&offset_limit.response(first,4,s,0)==ok,"offset setup");
+    check(offset_limit.append(first,256,a,s,0)==retired,"offset cannot truncate");
+    MockHttpRequest zero_bound({8,1,0});
+    check(zero_bound.begin(s,0)==ok&&zero_bound.response(first,0,s,0)==ok&&zero_bound.complete(first,s,0)==ok,"zero declared size remains engaged");
+    auto zero_copy=zero_bound.copy_response(first,s,0);
+    check(zero_copy&&zero_copy->size==0,"zero response preserved");
     std::printf("THERMION_HTTP_REQUEST_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

@@ -123,6 +123,24 @@ int main(){
     v=live.observe(wifi.view().link_token,5);
     check(v.identity==HttpSessionIdentity{2,2},"new composite identity");
     unavailable(v);
+    // Reconstruct exact accepted event semantics at every phase, with
+    // full-width external sequence and link identifiers.
+    constexpr auto wide=std::uint64_t{1}+(std::uint64_t{1}<<32);
+    constexpr HttpSessionIdentity wide_id{wide,1};
+    MockHttpSession compact(policy);
+    check(compact.begin(wide,0)==ok,"wide link");
+    check(compact.event(event(wide_id,1,connected),wide,0)==ok,"wide connected");
+    check(compact.event(event(wide_id,1,connected),wide,0)==ignored,"exact connected replay");
+    check(compact.event(event(wide_id,2,trust,PeerVerdict::verified,42),wide,0)==ok,"wide verified");
+    check(compact.event(event(wide_id,2,trust,PeerVerdict::verified,42),wide,0)==ignored,"exact trust replay");
+    check(compact.event(event(wide_id,2,trust,PeerVerdict::verified,43),wide,0)==retired,"conflicting trust replay");
+    check(compact.cleanup_complete(first,wide,0)==ignored,"narrow cleanup cannot alias");
+    check(compact.cleanup_complete(wide_id,wide,0)==ok,"wide cleanup");
+    constexpr HttpSessionIdentity wide_next{wide,2};
+    check(compact.begin(wide,0)==ok&&ready(compact,wide_next,0),"fresh wide session");
+    check(compact.event(event(wide_next,3,app),wide,0)==ignored,"exact ready replay");
+    check(compact.event(event(wide_id,3,app),wide,0)==ignored,"old generation ignored");
+    check(compact.event(event(wide_next,wide,app),wide,0)==retired,"wide sequence cannot alias");
     std::printf("THERMION_HTTP_SESSION_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
