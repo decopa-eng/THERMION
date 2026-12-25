@@ -31,4 +31,5 @@ jobs:
           cmake -S firmware/host -B "$RUNNER_TEMP/host" -G Ninja -DTHM_SANITIZERS=${{ matrix.sanitizer }} -DCMAKE_BUILD_TYPE=Debug
           cmake --build "$RUNNER_TEMP/host" --verbose
           python3 firmware/host/audit_host_build.py "$RUNNER_TEMP/host/compile_commands.json"
+          python3 firmware/host/audit_full_host_link.py "$RUNNER_TEMP/host/full_host.map"
           ctest --test-dir "$RUNNER_TEMP/host" --output-on-failure -V

@@ -484,6 +484,12 @@
       "target_input_count": 17,
       "elf_hash_equal_to_initial": false,
       "scope": "Four-module foundation only; no sensor target binding. No redundant target build triggered for Rev03."
+    },
+    "full_host": {
+      "status": "FULL_HOST_REV01_CI_PENDING",
+      "scope": "SERIALIZED_TEST_ONLY_ALL_14_HOST_MODULES",
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0
     }
   },
   "wf06": {
@@ -585,7 +591,7 @@
       "firmware/host/components/thm_modes/mock_modes.cpp",
       "firmware/host/tests/mode_tests.cpp"
     ],
-    "next": "Compose all host modules in an explicit non-actuating test root, audit actual link dependencies and verify end-to-end fault/STOP/config/diagnostic interactions. No full product acceptance.",
+    "next": "Verify all-host composition and actual archive extraction audit; no product or target acceptance.",
     "receipt": "WF08-MODES-REV01-RECEIPT.json",
     "tested_commit": "bab4a2bcfd9185497e45dc813e9d1b0a7c676f08",
     "run_id": 51742670284,

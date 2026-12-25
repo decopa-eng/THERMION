@@ -126,3 +126,11 @@ target_link_libraries(thm_local_ui PUBLIC thm_contracts)
 add_executable(thm_local_ui_tests tests/local_ui_tests.cpp)
 target_link_libraries(thm_local_ui_tests PRIVATE thm_local_ui thm_modes thm_diagnostics thm_platform)
 add_test(NAME host_local_ui_intent_projection COMMAND thm_local_ui_tests)
+
+# All admitted host modules in one explicit test-only executable.
+add_executable(thm_full_host_tests tests/full_host_tests.cpp)
+target_link_libraries(thm_full_host_tests PRIVATE thm_foundation thm_platform thm_runtime
+    thm_sensor thm_safety thm_output_gate thm_modes thm_regulation thm_heater thm_fan
+    thm_config thm_diagnostics thm_local_ui)
+target_link_options(thm_full_host_tests PRIVATE "-Wl,-Map,${CMAKE_CURRENT_BINARY_DIR}/full_host.map")
+add_test(NAME host_full_non_actuating_composition COMMAND thm_full_host_tests)
