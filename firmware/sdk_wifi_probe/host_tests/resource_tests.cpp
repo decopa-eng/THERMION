@@ -72,7 +72,7 @@ int main(){
     }
     }
     using P=HeapPairStatus;
-    for(unsigned mode=0;mode<14;++mode){
+    for(unsigned mode=0;mode<18;++mode){
         reset();pair_mode=true;
         std::uint64_t budget=21;
         P expected=P::sampled;S detail=S::sampled;
@@ -85,12 +85,17 @@ int main(){
         case 4:budget=10;expected=P::too_slow;detail=S::too_slow;expected_calls=3;expected_heap=1;break;
         case 5:clocks[2]=-1;expected=P::dma_failed;detail=S::invalid_clock;expected_calls=4;expected_heap=1;break;
         case 6:clocks[3]=110;expected=P::dma_failed;detail=S::invalid_clock;break;
-        case 7:clocks[3]=123;expected=P::dma_failed;detail=S::too_slow;break;
+        case 7:clocks[3]=123;expected=P::too_slow;detail=S::too_slow;break;
         case 8:infos[1].minimum_free_bytes=501;expected=P::dma_failed;detail=S::inconsistent;break;
-        case 9:clocks[2]=109;clocks[3]=110;expected=P::invalid_clock;detail=S::invalid_clock;break;
+        case 9:clocks[2]=109;clocks[3]=110;expected=P::invalid_clock;detail=S::invalid_clock;expected_calls=4;expected_heap=1;break;
         case 10:clocks[2]=120;clocks[3]=122;expected=P::too_slow;detail=S::too_slow;break;
         case 11:infos[1].total_free_bytes=1500;break; // Sequential, not simultaneous.
         case 12:clocks[2]=110;clocks[3]=110;break;
+        case 14:clocks[2]=121;expected=P::too_slow;detail=S::too_slow;expected_calls=4;expected_heap=1;break;
+        case 15:clocks[2]=122;expected=P::too_slow;detail=S::too_slow;expected_calls=4;expected_heap=1;break;
+        case 16:clocks[0]=0;clocks[1]=1;clocks[2]=std::numeric_limits<std::int64_t>::max()-1;
+            clocks[3]=std::numeric_limits<std::int64_t>::max();budget=static_cast<std::uint64_t>(clocks[3]);break;
+        case 17:clocks[2]=120;clocks[3]=121;break;
         default:break;
         }
         HeapPairSample pair{};pair.internal.free_bytes=99;pair.dma.free_bytes=88;

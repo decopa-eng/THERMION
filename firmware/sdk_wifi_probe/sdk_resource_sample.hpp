@@ -30,8 +30,9 @@ struct HeapPairSample {
     ResourceSample internal{};
     ResourceSample dma{};
 };
-// Whole-pair budget is checked after SDK calls; neither SDK query is
-// preempted by this budget. Output contains no partial metrics on failure.
+// Check the remaining whole-pair budget before the second heap query,
+// and detect an overrun after SDK return. Neither query is preempted.
+// Output contains no partial metrics on failure.
 [[nodiscard]] HeapPairStatus sample_internal_heap_pair(HeapPairSample& out,
     std::uint64_t max_elapsed_us) noexcept;
 }

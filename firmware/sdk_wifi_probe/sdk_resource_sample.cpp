@@ -3,9 +3,8 @@
 #include "esp_timer.h"
 namespace thm {
 namespace {
-ResourceSample sample_heap(std::uint32_t caps,std::uint64_t max_elapsed_us) noexcept {
-    if(!max_elapsed_us)return {};
-    auto const begin=esp_timer_get_time();
+ResourceSample sample_heap_at(std::uint32_t caps,std::uint64_t max_elapsed_us,
+                              std::int64_t begin) noexcept {
     if(begin<0)return {ResourceSampleStatus::invalid_clock};
     multi_heap_info_t info{};
     heap_caps_get_info(&info,caps);
@@ -19,6 +18,10 @@ ResourceSample sample_heap(std::uint32_t caps,std::uint64_t max_elapsed_us) noex
         return {ResourceSampleStatus::inconsistent,first,last};
     return {ResourceSampleStatus::sampled,first,last,info.total_free_bytes,
         info.total_allocated_bytes,info.largest_free_block,info.minimum_free_bytes};
+}
+ResourceSample sample_heap(std::uint32_t caps,std::uint64_t max_elapsed_us) noexcept {
+    if(!max_elapsed_us)return {};
+    return sample_heap_at(caps,max_elapsed_us,esp_timer_get_time());
 }
 }
 ResourceSample sample_internal_heap(std::uint64_t max_elapsed_us) noexcept {
@@ -39,15 +42,26 @@ HeapPairStatus sample_internal_heap_pair(HeapPairSample& out,std::uint64_t max_e
     if(consumed>=max_elapsed_us){
         out.detail=ResourceSampleStatus::too_slow;return out.status=HeapPairStatus::too_slow;
     }
-    auto const dma=sample_internal_dma_heap(max_elapsed_us-consumed);
-    if(dma.status!=ResourceSampleStatus::sampled){
-        out.detail=dma.status;return out.status=HeapPairStatus::dma_failed;
+    auto const start=esp_timer_get_time();
+    if(start<0){
+        out.detail=ResourceSampleStatus::invalid_clock;return out.status=HeapPairStatus::dma_failed;
     }
-    if(dma.began_us<internal.ended_us){
+    auto const second=static_cast<std::uint64_t>(start);
+    if(second<internal.ended_us){
         out.detail=ResourceSampleStatus::invalid_clock;return out.status=HeapPairStatus::invalid_clock;
     }
-    if(dma.ended_us-internal.began_us>max_elapsed_us){
+    auto const spent=second-internal.began_us;
+    // A preemption or scheduling gap counts against the shared budget.
+    // Do not begin heap traversal when the deadline has already arrived.
+    if(spent>=max_elapsed_us){
         out.detail=ResourceSampleStatus::too_slow;return out.status=HeapPairStatus::too_slow;
+    }
+    auto const dma=sample_heap_at(MALLOC_CAP_INTERNAL|MALLOC_CAP_DMA|MALLOC_CAP_8BIT,
+                                  max_elapsed_us-spent,start);
+    if(dma.status!=ResourceSampleStatus::sampled){
+        out.detail=dma.status;
+        return out.status=dma.status==ResourceSampleStatus::too_slow?
+            HeapPairStatus::too_slow:HeapPairStatus::dma_failed;
     }
     out.internal=internal;out.dma=dma;out.detail=ResourceSampleStatus::sampled;
     return out.status=HeapPairStatus::sampled;
