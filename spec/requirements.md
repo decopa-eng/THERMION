@@ -35,3 +35,8 @@ Rev 02.3 design refinement: [research crosswalk](MODULAR-RESEARCH-CROSSWALK.md) 
 ## Current document coordination (workflow Rev04)
 
 The requirements remain draft. Workflow Rev04 links all tasks to candidate research sources and evidence in [research application](RESEARCH-APPLICATION.md). Authorized analysts/reviewers verify applicability and corrections before proposing neutral requirements; independent implementers receive separately reviewed neutral contracts only. No change to the 14 SAF requirements, thresholds, scope or admission. [Current project manifest](../CURRENT-PROJECT.json).
+
+
+## WF-01 neutral specification candidate
+
+[Behavioral specification Rev02](neutral/BEHAVIORAL-SPECIFICATION.md) extends the draft into observable obligations without changing the 14 SAF. [Risk register](neutral/RISK-REGISTER.md) and [review submission](WF02-REVIEW-SUBMISSION.md). No independent acceptance or physical values. Current analyst trace is separately restricted from implementer use.

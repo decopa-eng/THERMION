@@ -693,3 +693,8 @@ Rev04 route refinement: direct use is the previously classified subject with cor
 ### Verified research-use index
 
 [Content audit index](spec/RESEARCH-CONTENT-INDEX.md) stores actual report-level candidate task/stage routes and supporting artifact pointers. [Residual routing exceptions](spec/research-index/EXCEPTIONS.json) preserve uncertain links; resolve relevant ones during analyst neutral specification review, not as global blockers. [CI receipt](DEVELOPMENT-WORKFLOW-RESEARCH-RECEIPT.json). No source report has been silently promoted to an approved requirement.
+
+
+## WF-01 — Neutral specification draft submitted for independent review (2026-12-25)
+
+[Behavioral specification Rev02](spec/neutral/BEHAVIORAL-SPECIFICATION.md), [risk and threat register](spec/neutral/RISK-REGISTER.md), [reviewer verification plan](spec/neutral/VERIFICATION-PLAN.md), [analyst-only source trace](spec/WF01-SOURCE-TRACE.md), [independent review submission](spec/WF02-REVIEW-SUBMISSION.md). 89 behavioral requirements in 25 domains; unchanged 14 SAF; 17 open decisions, 18 feature dispositions, 16 open risks, 342 task objectives, 89 requirement-level test objectives, 33 module roles, 62 binding records and 98 source package pointers. No product code, executed firmware test, approved parameter, actual independent review or P0 closure. WF-01 draft milestone submitted, seven primary task dispositions remain partial/review-required, not checkbox completion. WF-02 is the next review step; no product coding before actual admission. Read [receipt](WF01-RECEIPT.json); run `node tools/check_neutral_specification.cjs`. Scope remains conditional, no exclusive agent. Prior historical next-action statements are superseded by current manifest.

@@ -1,0 +1,31 @@
+name: Neutral specification consistency
+on:
+  push:
+    paths:
+      - 'spec/**'
+      - 'CURRENT-PROJECT.json'
+      - 'DEVELOPMENT-WORKFLOW.json'
+      - 'DEVELOPMENT-BACKLOG.md'
+      - 'WF01-RECEIPT.json'
+      - 'tools/check_neutral_specification.cjs'
+      - '.github/workflows/neutral-specification.yml'
+  pull_request:
+    paths:
+      - 'spec/**'
+      - 'CURRENT-PROJECT.json'
+      - 'DEVELOPMENT-WORKFLOW.json'
+      - 'DEVELOPMENT-BACKLOG.md'
+      - 'WF01-RECEIPT.json'
+      - 'tools/check_neutral_specification.cjs'
+      - '.github/workflows/neutral-specification.yml'
+permissions:
+  contents: read
+jobs:
+  neutral-specification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: node tools/check_neutral_specification.cjs

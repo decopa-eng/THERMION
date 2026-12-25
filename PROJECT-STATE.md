@@ -4,6 +4,8 @@ Last updated: 2026-12-25 | Input baseline: `afa76e7bbe32b065935e6723168c14043388
 
 ## Current phase
 
+WF-01 analyst draft submitted for independent review (see current manifest). Next WF-02 actual independent review; no product implementation admission. Earlier phase notes below are historical context.
+
 Targeted desk research complete in bounded scopes; research master Rev10 and workflow Rev04 are current. See [current project manifest](CURRENT-PROJECT.json). Transition to independent implementation admission. No independent product application tree, full target link, measured product optimization or deployment established at input baseline. Prior owner-reported separate bootloader recovery incident closed; last reported installed firmware before closure was DragonBreath, post-recovery identity/readback not supplied. No implication of THERMION recovery gate closure or hardware authorization.
 
 ## Progress
@@ -126,3 +128,8 @@ Date / agent and role / input HEAD / branch or PR / task IDs / status / changed 
 ## Verified documentation closeout
 
 [Documentation CI](https://github.com/decopa-eng/THERMION/actions/runs/51707042131) tested `56dbe564d1550c6c402d06cac28eb1c41f07e877`: PASS, 13/13 negative fixtures rejected, 236 local link targets checked across 15 active documents, 912 pinned report/supporting records checked (907 unchanged, five exact recorded editorial deltas), zero errors/warnings. Architecture regression [51706817877](https://github.com/decopa-eng/THERMION/actions/runs/51706817877) and workflow regression [51706936759](https://github.com/decopa-eng/THERMION/actions/runs/51706936759) completed successfully after their respective document updates. See [receipt](DOCUMENTATION-RECEIPT.json). These checks are editorial and design/plan regressions, not independent product acceptance. Original historical snapshots are retained. Next work remains WF-01; no product task or gate closed.
+
+
+## WF-01 — Neutral specification draft submitted for independent review (2026-12-25)
+
+[Behavioral specification Rev02](spec/neutral/BEHAVIORAL-SPECIFICATION.md), [risk and threat register](spec/neutral/RISK-REGISTER.md), [reviewer verification plan](spec/neutral/VERIFICATION-PLAN.md), [analyst-only source trace](spec/WF01-SOURCE-TRACE.md), [independent review submission](spec/WF02-REVIEW-SUBMISSION.md). 89 behavioral requirements in 25 domains; unchanged 14 SAF; 17 open decisions, 18 feature dispositions, 16 open risks, 342 task objectives, 89 requirement-level test objectives, 33 module roles, 62 binding records and 98 source package pointers. No product code, executed firmware test, approved parameter, actual independent review or P0 closure. WF-01 draft milestone submitted, seven primary task dispositions remain partial/review-required, not checkbox completion. WF-02 is the next review step; no product coding before actual admission. Read [receipt](WF01-RECEIPT.json); run `node tools/check_neutral_specification.cjs`. Scope remains conditional, no exclusive agent. Prior historical next-action statements are superseded by current manifest.
