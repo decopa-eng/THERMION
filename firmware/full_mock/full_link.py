@@ -1,7 +1,7 @@
 """Full bounded mock static link; baseline profile 12 plus printer/update.
 
 Reuse existing original source registration and inspections without modifying
-the nine accepted profiles. No BIN generation, device execution or providers.
+the nine accepted profiles. Disposable app BIN measurement only; no execution or providers.
 """
 import hashlib
 import json
@@ -40,6 +40,50 @@ def build():
 def symbols():
     elf=c.MOCK/"build/thm_target_mock.elf"
     return c.run("riscv32-esp-elf-nm","-C","-P","-S","--defined-only",str(elf)).splitlines()
+
+def compare_static(full,layout):
+    ref=json.loads((ROOT/"static-baseline-rev160.json").read_text())
+    require(ref["tested_commit"]=="dfd2108e670dcc945708021c3a4692fb6f252831" and
+            ref["scope"]=="FULL_BOUNDED_MOCK_STATIC_REGRESSION_NOT_PRODUCT_BUDGET","reference identity")
+    require(full["sdkconfig_sha256"]==ref["config_sha256"],"static reference config drift")
+    resources=full["resources"]
+    actual={r["name"]:r for r in resources["sections"] if r["allocated"]}
+    expected={r["name"]:r for r in ref["sections"]}
+    require(len(expected)==14 and len(actual)==14 and set(actual)==set(expected),"section inventory drift")
+    limits=0
+    for name,old in expected.items():
+        row=actual[name]
+        require(row["nobits"] is old["nobits"] and type(row["bytes"]) is int and row["bytes"]>=0,
+                "section kind or size drift "+name)
+        # Virtual mapping reservation and shared IRAM tail are classified by
+        # pinned layout geometry, not treated as independent payload costs.
+        if name in (".flash_rodata_dummy",".iram0.text_end"): continue
+        require(row["bytes"]<=old["bytes"],"section growth "+name)
+        limits+=1
+    require(resources["allocated_file_backed_section_bytes"]<=ref["file_backed_bytes"],
+            "full ELF file-backed growth")
+    # Tail growth may accompany IRAM code savings. Bound the shared region
+    # using its alias section; never count the dummy as physical RAM.
+    require(layout["combined"]["shared_dram_alias_bytes"]<=expected[".dram0.dummy"]["bytes"],
+            "shared alias region growth")
+    records=full["all_first_party_frames"]
+    extension={k for k in records if k.startswith(("printer_mock/","update_mock/","extended_mock/"))}
+    require(extension==set(ref["frames"]) and len(extension)==16,"extension frame owner inventory")
+    rows=0
+    for name,old in ref["frames"].items():
+        observed=records[name]["rows"]
+        by={re.sub(r":\d+:\d+:",":",x["function"],count=1):x for x in observed}
+        require(len(by)==len(observed)==len(old) and set(by)=={x["function"] for x in old},
+                "function inventory drift "+name)
+        for x in old:
+            row=by[x["function"]]
+            require(row["kind"]==x["kind"] and type(row["bytes"]) is int and 0<=row["bytes"]<=x["bytes"],
+                    "function frame growth "+name+" "+x["function"])
+            rows+=1
+    require(rows==109 and limits==12,"reference metric inventory")
+    return {"reference_commit":ref["tested_commit"],"section_limits":limits,
+            "extension_function_limits":rows,"file_backed_limit":ref["file_backed_bytes"],
+            "regressions":0,"product_budget":False,"runtime_measured":False}
 
 def main():
     require(ROOT==Path("/work/full_mock"),"not disposable")
@@ -93,6 +137,18 @@ def main():
         prefix="thm::"+("printer_mock" if ns=="p" else "update_mock")+"::"+name+"("
         require(any(line.startswith(prefix) for line in lines),"missing API "+prefix)
     layout=c.compare_layout(base["resources"],full["resources"],base["mmu_page_bytes"])
+    budget=compare_static(full,layout)
+    print("THERMION_FULL_MOCK_STATIC_BUDGET "+json.dumps(budget,sort_keys=True),flush=True)
+    # Same pinned SDK packing path already accepted for nine profiles.
+    # Bind generated image to the exact full ELF; delete it immediately.
+    packed=c.measure_packed_image(12,full["elf_sha256"])
+    require(inventory()==prepared_full,"source drift during packaging")
+    print("THERMION_FULL_MOCK_PACKED_IMAGE "+json.dumps({
+        "scope":"DISPOSABLE_FULL_BOUNDED_MOCK_APP_BIN_ONLY","packed":packed,
+        "profile12_reference_bytes":156288,
+        "delta_from_verified_profile12_bytes":packed["image_bytes"]-156288,
+        "product_image_measured":False,"runtime_measured":False,
+        "physical_operation_authorized":False,"artifacts_retained":False},sort_keys=True),flush=True)
     keys=("allocated_file_backed_section_bytes","allocated_nobits_section_bytes","load_file_bytes_unique")
     print("THERMION_FULL_MOCK_LINK "+json.dumps({
         "scope":"FULL_BOUNDED_NETWORK_WEB_PRINTER_UPDATE_STATIC_RETENTION_ONLY",
