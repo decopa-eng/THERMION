@@ -15,3 +15,5 @@ WF-07: isolated `thm_safety` host observer and tests, always inhibits, no permit
 Safety Rev02: distinct synthetic acquisition reasons and incident-bound acknowledgement; [verified host receipt](../../WF07-SAFETY-REV02-RECEIPT.json). Always inhibited; no product output gate or target safety binding.
 
 WF-07 isolated output boundary denial witness: [scope](../GATE-MOCK-SCOPE.md). No permit, backend or physical output; tests use only synthetic provider and logical time.
+
+Gate Rev02 retires observed interrupted authority; [verified host receipt](../../WF07-GATE-REV02-RECEIPT.json). All requests remain denied. Next: bounded host composition tests.

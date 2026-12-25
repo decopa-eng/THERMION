@@ -1,0 +1,67 @@
+{
+  "status": "VERIFIED_INHIBIT_ONLY_GATE_REV02_HOST_ONLY",
+  "tested_commit": "4ac53c4a22e7c7231c3474bc1ddc2829635539e1",
+  "run_id": 51740942015,
+  "host_jobs": [
+    {
+      "job_id": 159951455976,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "safety_checks": 239,
+      "gate_checks": 113,
+      "ctest_cases": 5,
+      "translation_units": 10,
+      "sanitized": false,
+      "effective_cpp_standard": "gnu++23",
+      "warning_markers": 0
+    },
+    {
+      "job_id": 159951456305,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "safety_checks": 239,
+      "gate_checks": 113,
+      "ctest_cases": 5,
+      "translation_units": 10,
+      "sanitized": true,
+      "effective_cpp_standard": "gnu++23",
+      "warning_markers": 0
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51740942403,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51740942017,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51740942047,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    }
+  ],
+  "target_foundation_reuse": {
+    "tested_commit": "fe537390002aa69f1d473551674b3c0b4ed19ad2",
+    "run_id": 51738724720,
+    "unchanged_input_paths": 17,
+    "compared_at": "4ac53c4a22e7c7231c3474bc1ddc2829635539e1",
+    "scope": "Four-module foundation only; sensor, safety and gate excluded."
+  },
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "scope": "Host-only denial witness; always inhibited, no positive permit or physical backend. Observed STOP/fault/context/feedback interruption retires authority; expiry, replay and clock regressions tested.",
+  "limitations": [
+    "Borrowed synthetic context provider is not authenticated, atomic, or actual live physical state; caller lifetime and single-thread serialization required.",
+    "Unobserved between-read changes are not detected; no real commit boundary or output effect.",
+    "Authority retirement and incident ownership are instance-local, not durable across reboot.",
+    "No qualified physical limits, timing, sensor, cooling or protection evidence."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

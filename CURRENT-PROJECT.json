@@ -352,12 +352,13 @@
     },
     "foundation_rev02_receipt": "WF04-FOUNDATION-REV02-RECEIPT.json",
     "latest_host_regression": {
-      "tested_commit": "4dcccd76548fb6a0e0001e8407fa10c3a28307aa",
-      "run_id": 51739931658,
+      "tested_commit": "4ac53c4a22e7c7231c3474bc1ddc2829635539e1",
+      "run_id": 51740942015,
       "runtime_checks": 127,
       "sensor_checks": 176,
       "safety_checks": 239,
-      "ctest_cases": 4
+      "gate_checks": 113,
+      "ctest_cases": 5
     },
     "target_regression": {
       "status": "VERIFIED_FOUNDATION_REGRESSION",
@@ -506,12 +507,12 @@
     ],
     "rev01_receipt": "WF07-SAFETY-REV01-RECEIPT.json",
     "safety_checks_per_profile": 239,
-    "next": "Verify retirement after STOP/fault/feedback or context interruption and clock revalidation, no backend or permit.",
+    "next": "Compose original host sensor/safety/gate witnesses through explicit ports; test same-tick fault/STOP and retired observations end to end without a permit/backend. No physical authority.",
     "receipt": "WF07-SAFETY-REV02-RECEIPT.json",
     "tested_commit": "4dcccd76548fb6a0e0001e8407fa10c3a28307aa",
     "run_id": 51739931658,
     "gate": {
-      "status": "GATE_REV02_CI_PENDING",
+      "status": "VERIFIED_INHIBIT_ONLY_GATE_REV02_HOST_ONLY",
       "module": "thm_output_gate",
       "contract_revision": 2,
       "scope": "HOST_ONLY_DENIAL_WITNESS",
@@ -524,7 +525,10 @@
         "firmware/host/tests/gate_tests.cpp"
       ],
       "rev01_receipt": "WF07-GATE-REV01-RECEIPT.json",
-      "checks_per_profile": 61
+      "checks_per_profile": 113,
+      "receipt": "WF07-GATE-REV02-RECEIPT.json",
+      "tested_commit": "4ac53c4a22e7c7231c3474bc1ddc2829635539e1",
+      "run_id": 51740942015
     }
   }
 }

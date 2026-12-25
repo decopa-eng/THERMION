@@ -5,3 +5,5 @@ Under THM-POL-001, after verified sensor and inhibit-only safety slices, introdu
 ## Rev02 — interruption retirement
 
 [Rev01 receipt](../WF07-GATE-REV01-RECEIPT.json). STOP, active/latched fault, unavailable/invalid feedback or unavailable/invalid context retire the last observed authority generation; an interruption before any valid identity retires the first recovered generation. Same generation remains retired even when context/configuration changes; only a greater authority can reach the no-permit disposition. The second clock read occurs even if context is absent. Terminal time/identity faults remain. This is an instance-local synthetic witness of observed interruption, not an authenticated owner, durable epoch allocator or proof that unobserved changes are detected. No actuation, release or physical qualification. Rev02 CI pending.
+
+Rev02 verified: [receipt](../WF07-GATE-REV02-RECEIPT.json), 113/113 gate assertions per host profile; full runtime/sensor/safety regressions passed. No target or physical binding.
