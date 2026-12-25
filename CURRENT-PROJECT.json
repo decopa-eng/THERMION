@@ -75789,7 +75789,7 @@
     }
   },
   "wf14": {
-    "status": "REV145_PARTITION_INSPECTION_VERIFIED_REV146_SDK_CROSSCHECK_PENDING",
+    "status": "REV147_OFFLINE_SLOT_FIT_VERIFIED_REAL_PROVIDERS_OPEN",
     "scope": "SEPARATE_HOST_ONLY_NO_OPERATION_OR_PROVIDER_SELECTION",
     "contract_revision": 1,
     "paths": [
@@ -75824,7 +75824,9 @@
       "firmware/update_mock/inspect_partition_table.py",
       "firmware/update_mock/tests/test_partition_table.py",
       "firmware/update_mock/crosscheck_sdk_partitions.py",
-      ".github/workflows/wf14-sdk-partition-crosscheck.yml"
+      ".github/workflows/wf14-sdk-partition-crosscheck.yml",
+      "firmware/update_mock/assess_slot_fit.py",
+      "firmware/update_mock/tests/test_slot_fit.py"
     ],
     "task_ids": [
       "THM-WP-OTA-02",
@@ -75880,7 +75882,26 @@
     "cross_language_revision": 1,
     "cross_language_tests_declared": 8,
     "cross_language_tests_verified": 8,
-    "python_tests_verified": 71,
+    "python_tests_verified": 80,
+    "slot_fit": {
+      "revision": 1,
+      "tested_commit": "9283606692e0787091176f07dbccb3e934d9f1c3",
+      "run_id": 51858210703,
+      "jobs": [
+        160326771017,
+        160326771625
+      ],
+      "unit_methods_verified": 9,
+      "scope": "EXACT_IMMUTABLE_BYTES_EXPLICIT_UNFLAGGED_OTA_SLOT_CAPACITY_ONLY",
+      "task_ids_partial": [
+        "THM-WP-USB-04",
+        "THM-WP-OTA-04",
+        "THM-WP-OTA-03"
+      ],
+      "active_slot_verified": false,
+      "device_geometry_verified": false,
+      "write_authorized": false
+    },
     "partition_inspection": {
       "revision": 1,
       "tested_commit": "ee920eb0afe7571bca9c1ea98d8e1c0d4557caa4",
@@ -75898,9 +75919,12 @@
       "sdk_crosscheck": {
         "candidate_commit": "5da41862d02cae9864316fb33f89a692090d2e50",
         "run_id": 51857871251,
-        "status": "CI_PENDING_AT_OBSERVATION",
+        "status": "SUCCESS",
+        "job_id": 160325699852,
         "fixture_count": 2,
-        "negative_outcomes_declared": 6
+        "negative_outcomes_declared": 6,
+        "negative_outcomes_verified": 6,
+        "table_sha256": ["4d02417ef1902b866e90e7d2e4a5824aa415d01561e70d71c5bb62541716cee0", "445d7a0b5d228d240404942f7301a5bce22e14bf07fd309f3b9bf30c702ab430"]
       },
       "device_geometry_verified": false,
       "write_authorized": false
