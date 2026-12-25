@@ -4,9 +4,11 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/wf03-sdk-link.yml'
-      - 'tools/wf03-sdk-link/**'
-      - '!tools/wf03-sdk-link/**/*.md'
-      - '!tools/wf03-sdk-link/*.md'
+      - 'tools/wf03-sdk-link/CMakeLists.txt'
+      - 'tools/wf03-sdk-link/main/**'
+      - 'tools/wf03-sdk-link/compare.sh'
+      - 'tools/wf03-sdk-link/inspect.py'
+      - 'tools/wf03-sdk-link/details.py'
   workflow_dispatch:
 permissions:
   contents: read

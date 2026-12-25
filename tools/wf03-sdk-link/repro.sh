@@ -21,10 +21,12 @@ for profile in PICOLIBC NEWLIB; do
     dest="/project/evidence/${profile}_$attempt"
     mkdir -p "$dest"
     cp /project/repro_config "$dest/sdkconfig"
+    sha256sum /project/repro_build/thm_wf03_probe.elf | cut -d " " -f 1 > "$dest/linked-elf.sha256"
     cp /project/repro_build/thm_wf03_probe.elf "$dest/app.elf"
+    test "$(sha256sum "$dest/app.elf" | cut -d " " -f 1)" = "$(cat "$dest/linked-elf.sha256")"
     cp /project/repro_build/thm_wf03_probe.map "$dest/app.map"
     riscv32-esp-elf-size "$dest/app.elf" > "$dest/size.txt"
-    riscv32-esp-elf-objcopy --dump-section .flash.appdesc="$dest/appdesc.bin" "$dest/app.elf"
+    # No object-copy rewrite: Python reads the original verified ELF copy.
   done
 done
 python3 /project/repro_inspect.py

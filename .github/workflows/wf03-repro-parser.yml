@@ -1,0 +1,24 @@
+name: WF03 read-only ELF parser
+on:
+  push:
+    paths:
+      - 'tools/wf03-sdk-link/repro_inspect.py'
+      - 'tools/wf03-sdk-link/repro.sh'
+      - '.github/workflows/wf03-repro-parser.yml'
+  pull_request:
+    paths:
+      - 'tools/wf03-sdk-link/repro_inspect.py'
+      - 'tools/wf03-sdk-link/repro.sh'
+      - '.github/workflows/wf03-repro-parser.yml'
+permissions:
+  contents: read
+jobs:
+  parser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash -n tools/wf03-sdk-link/repro.sh
+      - run: python3 tools/wf03-sdk-link/repro_inspect.py --selftest

@@ -1047,5 +1047,26 @@
       ],
       "limits": "Allocated section bytes, especially padding/dummy/NOBITS or overlapping mappings, cannot be summed into physical RAM or actual image size. .dram0.bss is larger in Picolibc despite lower GNU size BSS category."
     }
+  },
+  "additional_repeat": {
+    "run_id": 51711319367,
+    "job_id": 159855932051,
+    "tested_commit": "6560565417f5ed129e1b58d0bf04544dd37dc80d",
+    "conclusion": "success",
+    "matches": {
+      "picolibc": {
+        "config": true,
+        "map": true,
+        "source": true,
+        "size": true
+      },
+      "newlib": {
+        "config": true,
+        "map": true,
+        "source": true,
+        "size": true
+      }
+    },
+    "scope": "Unintended additional baseline run; no further baseline reruns necessary."
   }
 }

@@ -1,11 +1,5 @@
 name: WF03 bounded reproducible ELF experiment
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/wf03-reproducibility.yml'
-      - 'tools/wf03-sdk-link/repro.sh'
-      - 'tools/wf03-sdk-link/repro_inspect.py'
   workflow_dispatch:
 permissions:
   contents: read

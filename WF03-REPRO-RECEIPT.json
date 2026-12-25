@@ -1,5 +1,5 @@
 {
-  "status": "HOSTED_REPRODUCIBILITY_IN_PROGRESS",
+  "status": "COPIED_ELF_SAME_PATH_EQUAL",
   "input_commit": "1b069676d8d4d4700a5de50d8cbb3c4ea1761bea",
   "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
   "sdk_policy_sources": [
@@ -24,15 +24,107 @@
   "tested_commit": "6560565417f5ed129e1b58d0bf04544dd37dc80d",
   "run_id": 51711319413,
   "job_id": 159855932017,
-  "observed_status": "in_progress",
-  "observed_conclusion": null,
-  "evidence": null,
+  "observed_status": "completed",
+  "observed_conclusion": "success",
+  "evidence": {
+    "checkout_verified": true,
+    "result": {
+      "all_elf_equal": true,
+      "fixed_source_date_epoch": 1798156800,
+      "probe_sha256": "26e97a37541bdc08c2e4c221cd96e48a7efadbe11b5d2ce6cc320727838902c1",
+      "profiles": {
+        "NEWLIB": {
+          "appdesc_equal": true,
+          "different_file_byte_positions": 0,
+          "different_section_records": [],
+          "elf_equal": true,
+          "hashes": {
+            "app.elf": [
+              "71ba1ab5962db36745859bbd833c13f5ea300bcdcb1fa05741fc4ef7bb766ef9",
+              "71ba1ab5962db36745859bbd833c13f5ea300bcdcb1fa05741fc4ef7bb766ef9"
+            ],
+            "app.map": [
+              "b9ab9003b77afdbd172a7fde811ae588f1f9da15615fa78a0b2e453437a3291d",
+              "b9ab9003b77afdbd172a7fde811ae588f1f9da15615fa78a0b2e453437a3291d"
+            ],
+            "appdesc.bin": [
+              "38d34225370e422dd203f11fd1669bc05c82ccd7c7311055b78cdba4c8453926",
+              "38d34225370e422dd203f11fd1669bc05c82ccd7c7311055b78cdba4c8453926"
+            ],
+            "sdkconfig": [
+              "bab3cde811631967a9a1102557c84799384f7932e21263c74319e2de3d5fa0c1",
+              "bab3cde811631967a9a1102557c84799384f7932e21263c74319e2de3d5fa0c1"
+            ],
+            "size.txt": [
+              "c4170e65c95cadc0ac0ccc68fb4fde6fc9f13eaa440ab64930786822a4ac3719",
+              "4032570f74f224c0040336afe65290358cb82278ca60fee4565cf96caaa524c7"
+            ]
+          },
+          "size_output": [
+            [
+              "121994",
+              "6192",
+              "103504"
+            ],
+            [
+              "121994",
+              "6192",
+              "103504"
+            ]
+          ]
+        },
+        "PICOLIBC": {
+          "appdesc_equal": true,
+          "different_file_byte_positions": 0,
+          "different_section_records": [],
+          "elf_equal": true,
+          "hashes": {
+            "app.elf": [
+              "afd77b754eed67ad36eafd99e85dec5e4b014248c23992db87610d6e41edc6fc",
+              "afd77b754eed67ad36eafd99e85dec5e4b014248c23992db87610d6e41edc6fc"
+            ],
+            "app.map": [
+              "fb3c4dadd0aa47e9ac1c6fd66909599f19193554f0ea8e47b35c29123a40e4fc",
+              "fb3c4dadd0aa47e9ac1c6fd66909599f19193554f0ea8e47b35c29123a40e4fc"
+            ],
+            "appdesc.bin": [
+              "38d34225370e422dd203f11fd1669bc05c82ccd7c7311055b78cdba4c8453926",
+              "38d34225370e422dd203f11fd1669bc05c82ccd7c7311055b78cdba4c8453926"
+            ],
+            "sdkconfig": [
+              "fa5b774087107900991215979c3592d18ffd57adcb9fe5a09e3c0ac5df302a43",
+              "fa5b774087107900991215979c3592d18ffd57adcb9fe5a09e3c0ac5df302a43"
+            ],
+            "size.txt": [
+              "d3b6b2f41af0d4127199e52e6abab5764a47af1fc4dd5bebfe821ec4a6182f56",
+              "753af11cf81edac52a9b944d12d44448f5a156db104bb142d75f30e2a7e7744e"
+            ]
+          },
+          "size_output": [
+            [
+              "105694",
+              "6184",
+              "101732"
+            ],
+            [
+              "105694",
+              "6184",
+              "101732"
+            ]
+          ]
+        }
+      },
+      "scope": "Two same-path clean links per libc in one isolated runner with explicit reproducibility policy; not cross-runner or product evidence. Original non-reproducible ELFs not retained for causal byte comparison."
+    },
+    "errors": [],
+    "warning_markers": 0
+  },
   "regressions": [
     {
       "id": 51711319367,
       "name": "WF03 isolated SDK final-link feasibility",
-      "status": "in_progress",
-      "conclusion": null
+      "status": "completed",
+      "conclusion": "success"
     },
     {
       "id": 51711319369,
@@ -53,5 +145,11 @@
       "conclusion": "success"
     }
   ],
-  "inspection_limit": "Section extraction uses the toolchain objcopy dump-section operation on an ELF copy; no before/after identity was captured for that extraction. If exact original bytes are required, verify original linked ELF hash before inspection; do not overclaim bit identity of raw original outputs. Earlier ELFs not retained. Same-runner fixed-path experiment only."
+  "inspection_limit": "Section extraction uses the toolchain objcopy dump-section operation on an ELF copy; no before/after identity was captured for that extraction. If exact original bytes are required, verify original linked ELF hash before inspection; do not overclaim bit identity of raw original outputs. Earlier ELFs not retained. Same-runner fixed-path experiment only.",
+  "read_only_inspection_refinement": {
+    "status": "HOST_PARSER_VALIDATION_PENDING",
+    "expected_fixtures": 12,
+    "raw_build_evidence": "NOT_YET_RUN",
+    "scope": "Future clean links capture original ELF hash before copying; app descriptor read directly; no modification. Full SDK reruns now explicit dispatch only; previous run remains historical."
+  }
 }
