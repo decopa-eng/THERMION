@@ -58,3 +58,8 @@ target_link_libraries(thm_output_gate PUBLIC thm_contracts)
 add_executable(thm_gate_tests tests/gate_tests.cpp)
 target_link_libraries(thm_gate_tests PRIVATE thm_output_gate thm_platform)
 add_test(NAME host_output_gate_contracts COMMAND thm_gate_tests)
+
+# WF-07 serialized end-to-end host fixture, not the target composition root.
+add_executable(thm_chain_tests tests/chain_tests.cpp)
+target_link_libraries(thm_chain_tests PRIVATE thm_sensor thm_safety thm_output_gate thm_platform)
+add_test(NAME host_sensor_safety_gate_chain COMMAND thm_chain_tests)

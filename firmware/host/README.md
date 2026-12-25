@@ -17,3 +17,5 @@ Safety Rev02: distinct synthetic acquisition reasons and incident-bound acknowle
 WF-07 isolated output boundary denial witness: [scope](../GATE-MOCK-SCOPE.md). No permit, backend or physical output; tests use only synthetic provider and logical time.
 
 Gate Rev02 retires observed interrupted authority; [verified host receipt](../../WF07-GATE-REV02-RECEIPT.json). All requests remain denied. Next: bounded host composition tests.
+
+WF-07 serialized chain test composes the actual sensor, safety and gate instances through the test-only root. Gate Rev03 observes mutations without a request, all outputs denied. [Scope](../CHAIN-MOCK-SCOPE.md).

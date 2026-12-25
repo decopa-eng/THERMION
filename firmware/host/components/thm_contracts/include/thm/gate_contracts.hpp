@@ -1,7 +1,7 @@
 #pragma once
 #include "thm/safety_contracts.hpp"
 namespace thm {
-inline constexpr std::uint32_t gate_mock_revision=2;
+inline constexpr std::uint32_t gate_mock_revision=3;
 // Identity only: not a permit, not a physical request or electrical value.
 struct MockGateIdentity {
     std::uint64_t config{};

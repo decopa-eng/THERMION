@@ -14,11 +14,14 @@ class MockOutputGate final {
     std::optional<std::uint64_t> retired_authority_{};
     bool retire_first_valid_{};
     void retire_current_authority() noexcept;
+    [[nodiscard]] MockGateResult evaluate(MockGateRequest const* request) noexcept;
 public:
     explicit MockOutputGate(ClockPort clock, MockGatePort context) noexcept
         : clock_(clock), context_(context) {}
     MockOutputGate(MockOutputGate const&)=delete;
     MockOutputGate& operator=(MockOutputGate const&)=delete;
     [[nodiscard]] MockGateResult submit(MockGateRequest const& request) noexcept;
+    // Observe an interruption even without an output request; never consumes a sequence.
+    [[nodiscard]] MockGateResult observe() noexcept;
 };
 }

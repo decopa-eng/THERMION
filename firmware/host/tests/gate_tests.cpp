@@ -69,6 +69,8 @@ int main() {
     p.available=false;expect(gate,req,R::context_unavailable,"provider unavailable");
     p.available=true;
     ++p.value.identity.revision;++p.value.identity.authority;
+    expect(gate,req,R::retired_authority,"first recovered generation retired even if newer");
+    ++p.value.identity.revision;++p.value.identity.authority;
     expect(gate,req,R::retired_identity,"revoked request");
     req.identity=p.value.identity;req.sequence=1;
     expect(gate,req,R::no_permit,"new identity denied");
@@ -195,6 +197,29 @@ int main() {
     expect(loss_gate,request,R::clock_invalid,"rollback during unavailable provider read");
     loss_time.value=20;
     expect(loss_gate,request,R::clock_invalid,"unavailable rollback terminal");
+    // Observation does not require an output request and consumes no sequence.
+    ManualClock event_clock; Provider event_source;
+    MockOutputGate event_gate(event_clock.port(),event_source.port());
+    auto observed=event_gate.observe();
+    check(observed.reason==R::no_permit && observed.inhibited() && !observed.applied(),"healthy observation denies");
+    expect(event_gate,request,R::no_permit,"observation did not consume sequence");
+    event_source.value.safety.stop_asserted=true;
+    check(event_gate.observe().reason==R::stop_asserted,"STOP observed without request");
+    event_source.value.safety.stop_asserted=false;
+    expect(event_gate,request,R::retired_authority,"unrequested STOP retires authority");
+    ++event_source.value.identity.authority;++event_source.value.identity.revision;
+    auto newer=request;newer.identity=event_source.value.identity;
+    expect(event_gate,newer,R::no_permit,"explicit newer generation");
+    event_source.available=false;
+    check(event_gate.observe().reason==R::context_unavailable,"loss observed without request");
+    event_source.available=true;
+    ++event_source.value.identity.authority;++event_source.value.identity.revision;
+    newer.identity=event_source.value.identity;
+    check(event_gate.observe().reason==R::retired_authority,"unobserved recovery generation retired");
+    expect(event_gate,newer,R::retired_authority,"recovery generation cannot be reused");
+    ++event_source.value.identity.authority;++event_source.value.identity.revision;
+    newer.identity=event_source.value.identity;
+    expect(event_gate,newer,R::no_permit,"post-recovery generation still denied");
     std::printf("THERMION_GATE_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

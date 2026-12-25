@@ -25,3 +25,7 @@ Following verified synthetic sensor Rev03, add an isolated thm_safety host libra
 ## WF-07 staged output boundary witness
 
 After verified safety Rev02, add an isolated host-only thm_output_gate denial witness. Read current synthetic context, verify identity/time/STOP/fault/replay; no positive permit or backend, no physical operation. [Scope](firmware/GATE-MOCK-SCOPE.md). All physical and product gates remain open.
+
+## WF-07 staged serialized chain witness
+
+Compose only the verified host mock modules through a test-only root. Permit no physical backend or operational command, no full target/product acceptance; [scope](firmware/CHAIN-MOCK-SCOPE.md). Gate observation and conservative unknown-interval retirement are bounded engineering refinements under THM-POL-001.

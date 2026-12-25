@@ -23,6 +23,12 @@ void MockOutputGate::retire_current_authority() noexcept {
         retired_authority_=generation;
 }
 MockGateResult MockOutputGate::submit(MockGateRequest const& request) noexcept {
+    return evaluate(&request);
+}
+MockGateResult MockOutputGate::observe() noexcept {
+    return evaluate(nullptr);
+}
+MockGateResult MockOutputGate::evaluate(MockGateRequest const* request) noexcept {
     using R=MockGateReason;
     auto const now=clock_.now();
     if(!now || (last_now_ && *now<*last_now_)) time_fault_=true;
@@ -37,10 +43,12 @@ MockGateResult MockOutputGate::submit(MockGateRequest const& request) noexcept {
     last_now_=after;
     if(!ctx) {
         retire_current_authority();
+        retire_first_valid_=true;
         return {R::context_unavailable};
     }
     if(!valid(ctx->identity) || !ctx->evaluated_at || *ctx->evaluated_at!=*after) {
         retire_current_authority();
+        retire_first_valid_=true;
         return {R::context_invalid};
     }
     if(last_identity_ && regressed(*last_identity_,ctx->identity)) {
@@ -69,11 +77,12 @@ MockGateResult MockOutputGate::submit(MockGateRequest const& request) noexcept {
     }
     if(retired_authority_ && ctx->identity.authority<=*retired_authority_)
         return {R::retired_authority};
-    if(!valid(request.identity) || request.sequence==0) return {R::malformed_request};
-    if(request.identity!=ctx->identity) return {R::retired_identity};
-    if(*after>=request.expires_at) return {R::expired_request};
-    if(last_sequence_ && request.sequence<=*last_sequence_) return {R::replay};
-    last_sequence_=request.sequence;
+    if(!request) return {R::no_permit};
+    if(!valid(request->identity) || request->sequence==0) return {R::malformed_request};
+    if(request->identity!=ctx->identity) return {R::retired_identity};
+    if(*after>=request->expires_at) return {R::expired_request};
+    if(last_sequence_ && request->sequence<=*last_sequence_) return {R::replay};
+    last_sequence_=request->sequence;
     // A consistent request is still denied. No backend exists.
     return {R::no_permit};
 }
