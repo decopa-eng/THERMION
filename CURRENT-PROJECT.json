@@ -349,10 +349,25 @@
       ],
       "receipt": "WF04-TARGET-LINK-RECEIPT.json"
     },
-    "foundation_rev02_receipt": "WF04-FOUNDATION-REV02-RECEIPT.json"
+    "foundation_rev02_receipt": "WF04-FOUNDATION-REV02-RECEIPT.json",
+    "latest_host_regression": {
+      "tested_commit": "bc1a922a7dc59e552797c6c15d1a6c717be16245",
+      "run_id": 51737946154,
+      "runtime_checks": 127,
+      "sensor_checks": 122,
+      "ctest_cases": 3
+    },
+    "target_regression": {
+      "run_id": 51737946401,
+      "job_id": 159941903117,
+      "status": "in_progress",
+      "conclusion": null,
+      "verified": false,
+      "scope": "Four-module foundation only, sensor not included"
+    }
   },
   "wf06": {
-    "status": "SYNTHETIC_SENSOR_SLICE_CI_PENDING",
+    "status": "VERIFIED_SYNTHETIC_HOST_SENSOR_SLICE",
     "scope": "HOST_ONLY_ISOLATED_SENSOR_LIBRARY",
     "module": "thm_sensor",
     "contract_revision": 1,
@@ -363,6 +378,11 @@
       "firmware/host/tests/sensor_tests.cpp"
     ],
     "physical_operation_authorized": false,
-    "product_tasks_closed": 0
+    "product_tasks_closed": 0,
+    "receipt": "WF06-HOST-SENSOR-RECEIPT.json",
+    "tested_commit": "bc1a922a7dc59e552797c6c15d1a6c717be16245",
+    "run_id": 51737946154,
+    "sensor_checks_per_profile": 122,
+    "next": "Review epoch ownership and integrate qualified mock provenance and raw/filter separation before safety mock; no physical binding."
   }
 }

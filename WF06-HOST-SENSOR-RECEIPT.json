@@ -1,0 +1,66 @@
+{
+  "status": "VERIFIED_SYNTHETIC_HOST_SENSOR_SLICE",
+  "tested_commit": "bc1a922a7dc59e552797c6c15d1a6c717be16245",
+  "run_id": 51737946154,
+  "host_jobs": [
+    {
+      "job_id": 159941903069,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 122,
+      "ctest_cases": 3,
+      "translation_units": 6,
+      "sanitized": true,
+      "effective_cpp_standard": "gnu++23",
+      "warning_markers": 0
+    },
+    {
+      "job_id": 159941903383,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 122,
+      "ctest_cases": 3,
+      "translation_units": 6,
+      "sanitized": false,
+      "effective_cpp_standard": "gnu++23",
+      "warning_markers": 0
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51737946177,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51737946138,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51737946088,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    }
+  ],
+  "target_foundation_regression": {
+    "run_id": 51737946401,
+    "job_id": 159941903117,
+    "status": "in_progress",
+    "conclusion": null,
+    "verified": false,
+    "scope": "Four-module foundation only, sensor not included"
+  },
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "scope": "Synthetic two-channel host library and tests; no physical measurement, calibration, filtering, actuator, product or target sensor link.",
+  "requirements_partial": [
+    "THM-NR-03-01",
+    "THM-NR-04-01",
+    "THM-NR-04-03",
+    "THM-NR-06-01",
+    "THM-NR-06-02",
+    "THM-NR-06-04"
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
