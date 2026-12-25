@@ -43,3 +43,11 @@ target_link_libraries(thm_mqtt PUBLIC thm_network_contracts)
 add_executable(thm_mqtt_tests tests/mqtt_tests.cpp)
 target_link_libraries(thm_mqtt_tests PRIVATE thm_mqtt thm_wifi)
 add_test(NAME network_mock_mqtt COMMAND thm_mqtt_tests)
+
+# Independent synthetic WebSocket frame/message owner.
+add_library(thm_websocket STATIC components/thm_websocket/mock_websocket.cpp)
+target_include_directories(thm_websocket PUBLIC components/thm_websocket/include)
+target_link_libraries(thm_websocket PUBLIC thm_network_contracts)
+add_executable(thm_websocket_tests tests/websocket_tests.cpp)
+target_link_libraries(thm_websocket_tests PRIVATE thm_websocket thm_wifi)
+add_test(NAME network_mock_websocket COMMAND thm_websocket_tests)

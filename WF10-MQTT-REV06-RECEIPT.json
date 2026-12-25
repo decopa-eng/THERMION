@@ -1,0 +1,29 @@
+{
+  "status": "VERIFIED_SYNTHETIC_MQTT_REV06",
+  "tested_commit": "c3afb17311bf6b14d405c21915c6b700f16ecf5c",
+  "run_id": 51764993772,
+  "job_ids": [
+    160028736451,
+    160028736862
+  ],
+  "profiles": [
+    "normal",
+    "ASan/UBSan"
+  ],
+  "existing_host_checks_per_profile": 1667,
+  "wifi_checks_per_profile": 83,
+  "http_session_checks_per_profile": 93,
+  "http_request_checks_per_profile": 12951,
+  "mqtt_checks_per_profile": 2900,
+  "total_checks_per_profile": 17694,
+  "ctest_per_profile": 19,
+  "warning_markers": 0,
+  "other_successful_runs": [
+    51764993915,
+    51764993749,
+    51764993741
+  ],
+  "scope": "SERIALIZED_SYNTHETIC_MQTT_ONLY",
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
