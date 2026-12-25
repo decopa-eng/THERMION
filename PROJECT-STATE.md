@@ -366,3 +366,5 @@ All-host Rev03 verified at `b97f010399fc85556bb6f83a6ff7c3f62498494a`: [host CI 
 ## WF-04 target mock unavailable-provider composition
 
 All four prior receipt workflows succeeded at `49377fb240ca2ba4e6963b9faa6d28c5f062d1f8`. Separate 17-module target mock project with unresolved board, unavailable HAL/storage, actual existing synthetic owners and native composition checks. No physical resources selected. Pinned SDK ELF-only link and exact first-party inventory; prior foundation inputs unchanged. [Scope](firmware/target_mock/README.md). CI pending; 0/9 qualified WF-05 evidence, no product task closure or physical authorization.
+
+Target mock Rev02 corrects initial verifier input mix-up detected by readback. Verifier derives exact 18 first-party source inventory, checks Picolibc and effective C++23, ELF symbols, excludes physical backend, preserves old foundation. CI pending.
