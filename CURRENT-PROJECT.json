@@ -594,14 +594,15 @@
       }
     },
     "combined_link": {
-      "status": "VERIFIED_COMBINED_REV95_WEB_ASSET_GAIN",
+      "status": "REV97_FOUNDATION_WEB_WIFI_MATCHED_LINK_CI_PENDING",
       "paths": [
         "firmware/combined_mock/combined_link.py",
         "firmware/combined_mock/README.md",
         ".github/workflows/wf04-wf12-combined-link.yml",
-        "firmware/combined_mock/layout_accounting.py"
+        "firmware/combined_mock/layout_accounting.py",
+        "firmware/combined_mock/wifi_witness.cpp"
       ],
-      "next": "Continue measured network resource integration; no runtime claim.",
+      "next": "Verify 28-unit three-profile static retention; do not sum separate ELF costs.",
       "tested_commit": "33fcc9f597d107ae3d44f76815c4b279bf24d2b7",
       "receipt": "WF04-WF12-WEB-ASSET-REV95-RECEIPT.json",
       "baseline_file_backed_bytes": 126678,
@@ -23257,12 +23258,17 @@
     },
     "upstream_loss_accounting_status": "BLOCKED_NO_COMPLETE_PUBLIC_PRODUCER_LEDGER",
     "resource_refinement": {
-      "status": "REV96_SCALAR_WIFI_OWNER_OBSERVATION_CI_PENDING",
-      "tested_baseline": "33fcc9f597d107ae3d44f76815c4b279bf24d2b7",
-      "receipt": "WF04-WF12-WEB-ASSET-REV95-RECEIPT.json",
-      "historical_target_frame_bytes": 160,
-      "historical_target_text_bytes": 3298,
-      "next": "Verify Rev96 host and ESP32-C3 compile-only owner cost and ABI; no radio admission."
+      "status": "VERIFIED_WIFI_SCALAR_REV96_COMBINED_WIFI_REV97_CI_PENDING",
+      "tested_commit": "53faf764a5386fbb0bf86aa1c62949fc87ae9d1b",
+      "receipt": "WF10-WIFI-SCALAR-REV96-RECEIPT.json",
+      "wifi_text_bytes": 3172,
+      "wifi_frame_bytes": 112,
+      "abi_bytes": [
+        96,
+        200,
+        264
+      ],
+      "next": "Verify three-profile Wi-Fi mock link, no real radio admission."
     }
   },
   "wf12": {
