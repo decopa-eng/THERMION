@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "revision": 163,
+  "tested_commit": "68a0ed0eb3da6acc8e2dbf560c891aa45534b524",
+  "run_id": 51861525910,
+  "job_id": 160337396944,
+  "conclusion": "success",
+  "checkout_verified": true,
+  "packed": {
+    "artifacts_retained": false,
+    "delta_from_verified_profile12_bytes": 13904,
+    "packed": {
+      "appended_hash_verified": true,
+      "elf_sha256": "eb637bd5448b439d26018485e1dfbca71971100e7ac0b5484b90c41f84f65c3d",
+      "embedded_elf_sha256_verified": true,
+      "image_bytes": 170192,
+      "image_sha256": "b1b2e83467cd045ad5233f60657e321e6d1576ea13aa687424223b7cc450c3a1",
+      "profile": 12,
+      "segments": 6
+    },
+    "physical_operation_authorized": false,
+    "product_image_measured": false,
+    "profile12_reference_bytes": 156288,
+    "runtime_measured": false,
+    "scope": "DISPOSABLE_FULL_BOUNDED_MOCK_APP_BIN_ONLY"
+  },
+  "budget": {
+    "extension_function_limits": 109,
+    "file_backed_limit": 169264,
+    "product_budget": false,
+    "reference_commit": "dfd2108e670dcc945708021c3a4692fb6f252831",
+    "regressions": 0,
+    "runtime_measured": false,
+    "section_limits": 12
+  },
+  "warning_markers": 0,
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0,
+  "same_agent_review": true
+}
