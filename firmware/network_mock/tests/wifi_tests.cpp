@@ -7,6 +7,7 @@
 #include "thm/wifi_health.hpp"
 #include "thm/mock_wifi_supervision.hpp"
 #include "thm/wifi_stop_witness.hpp"
+#include "thm/wifi_teardown.hpp"
 #include <cstdio>
 #include <limits>
 #include <type_traits>
@@ -514,6 +515,80 @@ int main(){
     WifiStopWitness bad_deadline;
     auto const before_stops=timed.stops;
     check(bad_deadline.request(timed,10,10,true)==stop_failed&&timed.stops==before_stops,"no stop for invalid deadline");
+    static_assert(!std::is_copy_constructible_v<WifiTeardown>);
+    struct TeardownFake {
+        bool attached{true},close_ok{true},marker_close_ok{true};
+        WifiStopPhase stop_request{WifiStopPhase::waiting},stop_poll{WifiStopPhase::observed_down};
+        WifiFencePhase marker_begin{WifiFencePhase::pending},marker_poll{WifiFencePhase::observed};
+        unsigned closes{},requests{},stop_polls{},begins{},marker_polls{},marker_closes{};
+        bool order_bad{};
+        bool handlers_attached() noexcept {return attached;}
+        WifiRegistrationPhase close_handlers() noexcept {
+            ++closes;attached=false;return close_ok?WifiRegistrationPhase::closed:WifiRegistrationPhase::quarantined;
+        }
+        WifiStopPhase request_stop(std::uint64_t,std::uint64_t) noexcept {
+            if(closes!=1||!close_ok||attached)order_bad=true;
+            ++requests;return stop_request;
+        }
+        WifiStopPhase poll_stop(std::uint64_t) noexcept {++stop_polls;return stop_poll;}
+        WifiFencePhase begin_marker(std::uint64_t,std::uint64_t) noexcept {
+            if(!stop_polls||stop_poll!=WifiStopPhase::observed_down)order_bad=true;
+            ++begins;return marker_begin;
+        }
+        WifiFencePhase poll_marker(std::uint64_t) noexcept {++marker_polls;return marker_poll;}
+        bool close_marker() noexcept {++marker_closes;return marker_close_ok;}
+    };
+    using TP=WifiTeardownPhase;
+    for(unsigned bits=0;bits<64;++bits){
+        TeardownFake f;f.attached=(bits&1U)!=0;f.close_ok=(bits&2U)!=0;
+        f.stop_request=(bits&4U)?WifiStopPhase::waiting:WifiStopPhase::failed;
+        WifiTeardown t;
+        auto const phase=t.begin(f,(bits&8U)?1U:0U,0,10,(bits&16U)!=0,(bits&32U)!=0);
+        check(phase==(bits==63?TP::stopping:TP::failed),"teardown initial gates");
+        check(f.closes==1&&f.requests==((bits&59U)==59U?1U:0U)&&!f.order_bad,"exact close then stop");
+        check(t.begin(f,1,0,10,true,true)==phase&&f.closes==1,"no repeated teardown request");
+    }
+    for(unsigned bits=0;bits<16;++bits){
+        TeardownFake f;WifiTeardown t;
+        check(t.begin(f,7,0,10,true,true)==TP::stopping,"receipt setup");
+        check(t.confirm_producers(f,{7,0,true,true},0)==TP::stopping&&f.begins==0,"cannot skip stop observation");
+        check(t.poll(f,1)==TP::awaiting_producers,"stop observation not drain");
+        auto const phase=t.confirm_producers(f,{(bits&1U)?7U:8U,(bits&2U)?2U:1U,
+            (bits&4U)!=0,(bits&8U)!=0},2);
+        check(phase==(bits==15?TP::draining:TP::failed)&&f.begins==(bits==15?1U:0U),"receipt gates");
+        check(t.confirm_producers(f,{7,2,true,true},2)==phase,"receipt cannot restart");
+    }
+    for(unsigned bits=0;bits<8;++bits){
+        TeardownFake f;WifiTeardown t;
+        f.marker_begin=(bits&1U)?WifiFencePhase::pending:WifiFencePhase::failed;
+        f.marker_poll=(bits&2U)?WifiFencePhase::observed:WifiFencePhase::failed;
+        f.marker_close_ok=(bits&4U)!=0;
+        check(t.begin(f,1,0,10,true,true)==TP::stopping&&t.poll(f,1)==TP::awaiting_producers,"marker setup");
+        auto phase=t.confirm_producers(f,{1,2,true,true},2);
+        if(phase==TP::draining)phase=t.poll(f,3);
+        check(phase==(bits==7?TP::checking_close:TP::failed)&&f.marker_closes==1,"marker close on all outcomes");
+        phase=t.poll(f,4);
+        check(phase==(bits==7?TP::sequence_complete:TP::failed)&&f.marker_closes==1&&!f.order_bad,"post-close check");
+        t.cancel(f);check(t.poll(f,10)==phase&&f.marker_closes==1,"terminal no retry");
+    }
+    for(unsigned stage=0;stage<5;++stage){
+        TeardownFake f;WifiTeardown t;
+        if(stage>0)check(t.begin(f,1,0,10,true,true)==TP::stopping,"cancel begin");
+        if(stage>1)check(t.poll(f,1)==TP::awaiting_producers,"cancel down");
+        if(stage>2)check(t.confirm_producers(f,{1,2,true,true},2)==TP::draining,"cancel drain");
+        if(stage>3)check(t.poll(f,3)==TP::checking_close,"cancel closed");
+        t.cancel(f);t.cancel(f);
+        check(t.poll(f,4)==TP::failed&&f.closes==1&&f.marker_closes==(stage>=3?1U:0U),"cancel terminal at each stage");
+    }
+    TeardownFake late_close;WifiTeardown tlate;
+    check(tlate.begin(late_close,1,0,10,true,true)==TP::stopping&&tlate.poll(late_close,1)==TP::awaiting_producers,"late close setup");
+    check(tlate.confirm_producers(late_close,{1,2,true,true},2)==TP::draining&&tlate.poll(late_close,9)==TP::checking_close,"late close observation");
+    check(tlate.poll(late_close,10)==TP::failed&&late_close.marker_closes==1,"post-close deadline");
+    TeardownFake clock_teardown;WifiTeardown tclock;
+    check(tclock.begin(clock_teardown,1,4,10,true,true)==TP::stopping&&tclock.poll(clock_teardown,3)==TP::failed,"teardown clock regression");
+    TeardownFake expired_producer;WifiTeardown texpired;
+    check(texpired.begin(expired_producer,1,0,10,true,true)==TP::stopping&&texpired.poll(expired_producer,1)==TP::awaiting_producers,"producer expiry setup");
+    check(texpired.confirm_producers(expired_producer,{1,10,true,true},10)==TP::failed&&expired_producer.begins==0,"producer expiry no marker");
     std::printf("THERMION_NETWORK_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

@@ -803,7 +803,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "STA_STOP_REV34_HOST_AND_TARGET_OBJECT_VERIFIED",
+    "status": "STA_STOP_REV34_VERIFIED_TEARDOWN_REV35_CI_PENDING",
     "scope": "SEPARATE_HOST_AND_TARGET_OBJECT_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -865,11 +865,14 @@
       "firmware/network_mock/components/thm_wifi/include/thm/mock_wifi_supervision.hpp",
       "firmware/network_mock/components/thm_wifi/include/thm/wifi_stop_witness.hpp",
       "firmware/sdk_wifi_probe/sdk_wifi_stop_probe.hpp",
-      "firmware/sdk_wifi_probe/sdk_wifi_stop_probe.cpp"
+      "firmware/sdk_wifi_probe/sdk_wifi_stop_probe.cpp",
+      "firmware/network_mock/components/thm_wifi/include/thm/wifi_teardown.hpp",
+      "firmware/sdk_wifi_probe/sdk_wifi_teardown.hpp",
+      "firmware/sdk_wifi_probe/sdk_wifi_teardown.cpp"
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Select and substantiate exclusive STA provider lifecycle ownership, actual producer cessation and ordered callback drain; compose only with explicit evidence. No automatic reconnect or product admission.",
+    "next": "Verify one-shot composed teardown, independent producer receipt gates, cancellation and post-unregister deadline, C3 ABI/stack; do not infer producer cessation or actual reconnect.",
     "receipt": "WF10-SDK-WIFI-STOP-REV34-RECEIPT.json",
     "tested_commit": "7c8a81764920588235223fc8bbdc64fea4e0b122",
     "run_id": 51777209251,

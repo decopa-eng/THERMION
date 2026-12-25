@@ -23,14 +23,15 @@ def main():
     write(work/"main/main.cpp",'extern "C" void app_main() {}\n')
     write(work/"main/CMakeLists.txt",'idf_component_register(SRCS "main.cpp" PRIV_REQUIRES wifi_probe)\n')
     probe=work/"components/wifi_probe/abi.cpp"
-    write(probe,'#include "sdk_wifi_registration.hpp"\n#include "sdk_wifi_drain_probe.hpp"\n#include "sdk_wifi_stop_probe.hpp"\nextern "C" { unsigned char thm_sdk_inbox_abi[sizeof(thm::SdkWifiInbox)]{}; unsigned char thm_sdk_registration_abi[sizeof(thm::SdkWifiRegistration)]{}; unsigned char thm_sdk_drain_abi[sizeof(thm::SdkWifiDrainProbe)]{}; unsigned char thm_sdk_stop_abi[sizeof(thm::SdkWifiStopProbe)]{}; }\n')
+    write(probe,'#include "sdk_wifi_registration.hpp"\n#include "sdk_wifi_drain_probe.hpp"\n#include "sdk_wifi_stop_probe.hpp"\n#include "sdk_wifi_teardown.hpp"\nextern "C" { unsigned char thm_sdk_inbox_abi[sizeof(thm::SdkWifiInbox)]{}; unsigned char thm_sdk_registration_abi[sizeof(thm::SdkWifiRegistration)]{}; unsigned char thm_sdk_drain_abi[sizeof(thm::SdkWifiDrainProbe)]{}; unsigned char thm_sdk_stop_abi[sizeof(thm::SdkWifiStopProbe)]{}; unsigned char thm_sdk_teardown_abi[sizeof(thm::SdkWifiTeardown)]{}; }\n')
     source=SDK/"sdk_wifi_inbox.cpp"
     registration=SDK/"sdk_wifi_registration.cpp"
     drain=SDK/"sdk_wifi_drain_probe.cpp"
     health=SDK/"sdk_wifi_health.cpp"
     stop=SDK/"sdk_wifi_stop_probe.cpp"
+    teardown=SDK/"sdk_wifi_teardown.cpp"
     write(work/"components/wifi_probe/CMakeLists.txt",
-          "idf_component_register(SRCS "+quote(source)+" "+quote(registration)+" "+quote(drain)+" "+quote(health)+" "+quote(stop)+" \"abi.cpp\" INCLUDE_DIRS "+quote(SDK)+" "+quote(WIFI)+
+          "idf_component_register(SRCS "+quote(source)+" "+quote(registration)+" "+quote(drain)+" "+quote(health)+" "+quote(stop)+" "+quote(teardown)+" \"abi.cpp\" INCLUDE_DIRS "+quote(SDK)+" "+quote(WIFI)+
           " PRIV_REQUIRES esp_wifi esp_event esp_netif freertos)\n"+
           "target_compile_options(${COMPONENT_LIB} PRIVATE "+FLAGS+")\n")
     run("idf.py","-B","build","-DIDF_TARGET=esp32c3","reconfigure",cwd=work)
@@ -43,7 +44,7 @@ def main():
     for row in json.loads((build/"compile_commands.json").read_text()):
         cwd=pathlib.Path(row["directory"]).resolve()
         path=(cwd/row["file"]).resolve()
-        if path not in {source,registration,drain,health,stop,probe}:continue
+        if path not in {source,registration,drain,health,stop,teardown,probe}:continue
         require(path not in records,"duplicate")
         args,metadata=compile_args(row.get("arguments") or shlex.split(row["command"]),cwd,build)
         std=[a for a in args if a.startswith("-std=")]
@@ -58,7 +59,7 @@ def main():
         require("warning:" not in output.lower(),"warning: "+output)
         validate_elf(run("riscv32-esp-elf-readelf","-h",str(obj)))
         records[path]=(obj,metadata)
-    require(set(records)=={source,registration,drain,health,stop,probe},"source inventory")
+    require(set(records)=={source,registration,drain,health,stop,teardown,probe},"source inventory")
     require(image_inventory(build)==before,"new linked image")
     obj,meta=records[source]
     fields=run("riscv32-esp-elf-size","-B",str(obj)).splitlines()[-1].split()
@@ -108,13 +109,25 @@ def main():
     require(se=={"esp_wifi_get_mode","esp_wifi_stop","esp_netif_is_netif_up","esp_netif_dhcpc_get_status"},"unexpected stop imports: "+str(se))
     sa=[x.split() for x in symbols if x.startswith("thm_sdk_stop_abi ")]
     require(len(sa)==1 and len(sa[0])==4 and sa[0][1] in {"B","D"},"stop ABI symbol")
+    teardown_obj,teardown_meta=records[teardown]
+    tv=run("riscv32-esp-elf-size","-B",str(teardown_obj)).splitlines()[-1].split()
+    tt,td,tb,ts=map(int,tv[:4])
+    require(tt+td+tb==ts,"teardown size arithmetic")
+    tr=parse_stack(teardown_obj.with_suffix(".su").read_text().replace(str(SDK)+"/",""))
+    ti=run("riscv32-esp-elf-nm","-P","-u",str(teardown_obj)).splitlines()
+    require(not any(re.search(r"\b(?:esp_wifi_|esp_event_|esp_netif_)",x) for x in ti),"direct SDK lifecycle import in coordinator")
+    ta=[x.split() for x in symbols if x.startswith("thm_sdk_teardown_abi ")]
+    require(len(ta)==1 and len(ta[0])==4 and ta[0][1] in {"B","D"},"teardown ABI symbol")
     print("THERMION_SDK_WIFI_OBJECT "+json.dumps({"scope":"sdk_callback_collector_compile_only",
           "text":text,"data":data,"bss":bss,"abi_bytes":int(abi[0][3],16),
           "stack_rows":len(rows),"max_frame":max(rows,key=lambda x:x["bytes"]),
           "unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in rows),
           "undefined_symbols":undefined,"compiler":run("riscv32-esp-elf-g++","--version").splitlines()[0],
           "sdkconfig_sha256":sha(config.encode()),"source_sha256":sha(source.read_bytes()),
-          "metadata":meta,"configure_probes":before,"direct_compile_commands":6,"linked_image":False,
+          "metadata":meta,"configure_probes":before,"direct_compile_commands":7,"linked_image":False,
+          "teardown":{"text":tt,"data":td,"bss":tb,"abi_including_registration_stop_drain_bytes":int(ta[0][3],16),"stack_rows":len(tr),
+          "max_frame":max(tr,key=lambda x:x["bytes"]),"unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in tr),
+          "undefined_symbols":ti,"source_sha256":sha(teardown.read_bytes()),"metadata":teardown_meta},
           "stop":{"text":st,"data":sd,"bss":sb,"abi_bytes":int(sa[0][3],16),"stack_rows":len(sr),
           "max_frame":max(sr,key=lambda x:x["bytes"]),"unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in sr),
           "undefined_symbols":si,"source_sha256":sha(stop.read_bytes()),"metadata":stop_meta},
