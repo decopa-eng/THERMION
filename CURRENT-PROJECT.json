@@ -208,6 +208,15 @@
       "weak_artifact_links_unreviewed": 0,
       "supporting_links_reviewed": 15,
       "scope": "ANALYST_CLASSIFICATION_COMPLETE_INDEPENDENT_DISPOSITION_PENDING"
+    },
+    "response_submission": {
+      "status": "BLANK_TEMPLATE_NOT_REVIEWED",
+      "template": "spec/review/REVIEW-RESPONSE-TEMPLATE.json",
+      "guide": "spec/review/REVIEW-RESPONSE.md",
+      "packet_commit": "362aa7280b58cb1884bf8b9095907c4da6266e94",
+      "preparation_receipt_blob": "ed05c25808400cc014ddbd017ad59edd431104e9",
+      "rows": 249,
+      "verification": "PENDING"
     }
   },
   "wf03": {

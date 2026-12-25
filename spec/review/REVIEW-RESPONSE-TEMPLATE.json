@@ -1,0 +1,1884 @@
+{
+  "schema_version": 1,
+  "status": "BLANK_TEMPLATE_NOT_REVIEWED",
+  "packet_revision": "08",
+  "packet_commit": "362aa7280b58cb1884bf8b9095907c4da6266e94",
+  "preparation_receipt": {
+    "path": "WF02-PREPARATION-RECEIPT.json",
+    "git_blob": "ed05c25808400cc014ddbd017ad59edd431104e9"
+  },
+  "verified_candidate_files": [
+    {
+      "path": "spec/neutral/BEHAVIORAL-SPECIFICATION.json",
+      "git_blob": "01ae56d235b3c8a1e372375cc26d1439da7c3ad3",
+      "sha256": "eb98e646ef3d5fade9f5d3b63f3c973ce31353639be222bc7eb92a34ebe611da"
+    },
+    {
+      "path": "spec/neutral/RISK-REGISTER.json",
+      "git_blob": "c3450260394011fbcb349b0a157dedc03e0abd92",
+      "sha256": "5458ee4e6744e81f70f6db0638971549325bfcbb000f746a66533c7c0f9bba50"
+    },
+    {
+      "path": "spec/neutral/BEHAVIORAL-SPECIFICATION.md",
+      "git_blob": "e8c3fcefbca20278c927d122f50f078696126568",
+      "sha256": "1736b9b1f1e1f01b28be71ea07432cdb23c106941634bb5c2296e31eee7b2e19"
+    },
+    {
+      "path": "spec/neutral/RISK-REGISTER.md",
+      "git_blob": "1a3bccac5a91a564b31e9460f4f2d3901dfe5ed3",
+      "sha256": "03e08ec997548012d1529b065d1ecb2142401116d68b0a8e4316c9e9732aa577"
+    },
+    {
+      "path": "spec/neutral/VERIFICATION-PLAN.json",
+      "git_blob": "b8ebea422c2a86f1cb2061f3bd7dc883a249dcac",
+      "sha256": "0390f547b9435db1659ed8f98f1f25c525f73a6c089bfc7d793be3bb31e0e9c3"
+    },
+    {
+      "path": "spec/WF01-SOURCE-TRACE.json",
+      "git_blob": "f89c69418b3efc787329a2ea29572c9d83d58018",
+      "sha256": "9057d66c11b64e388f0abae96bc7832e1b21c3729d0e0777d34683cd499b1284"
+    },
+    {
+      "path": "spec/WF02-REVIEW-SUBMISSION.md",
+      "git_blob": "67aaed18b77f4ac0881b688a833f65f015da3bb0",
+      "sha256": "f7bb8e87b0348fa98a1b0b6587fe5804cf907045377f6eb5f18d20231a69b24f"
+    },
+    {
+      "path": "research/agent02/components-r026-evidence.json",
+      "git_blob": "724fb140066de7356497af568b81388c88ce3a61",
+      "sha256": "548cf7910dd815c7564228f50b1bfb5a5b74c6b0e3f928f9b2d1ee5a8233ef4e"
+    },
+    {
+      "path": "research/agent98/R062-final-receipt-verification.md",
+      "git_blob": "44199cf927ceda2b5d0f09fc12cbc433592d68d2",
+      "sha256": "0ecd6b71dc77eb1aa693912a9065edf69f778e25193271fdd90473f9f85a3815"
+    },
+    {
+      "path": "WF03-LINK-RECEIPT.json",
+      "git_blob": "222c8d5c0b78f0a15e5c501276d5b19fbafb1200",
+      "sha256": "1f4b0cdd87825ee1971e5cb2f814188ef08b091ccdcab56edc61ee55040e1adc"
+    },
+    {
+      "path": "WF03-REPRO-RECEIPT.json",
+      "git_blob": "4484652ba5c5e43ac86566f2534fa87e1382961c",
+      "sha256": "95a57dd721f4f35b5a4ea5ce2bcec42bc954cb2b18fe4d49f66d209da292d48a"
+    },
+    {
+      "path": "spec/review/CONTRACT-CANDIDATE.json",
+      "git_blob": "bbdff4171fff388d52cbd89c7ba192c11c170e05",
+      "sha256": "f20ead71bb6fbaa46aadbc389e94a2738134b4f5c7c336ea52f6f35e9f94d51b"
+    },
+    {
+      "path": "spec/review/DECISIONS.json",
+      "git_blob": "692718c7921cf82e24e045fcd643fbddcadf8923",
+      "sha256": "b3ad79bf538cef0a41a654c51c5dd889374b0516be88d949a391f00dea0da841"
+    },
+    {
+      "path": "spec/review/MANIFEST.json",
+      "git_blob": "34073c305aefbd62a6ae564b8180bba9a8d73277",
+      "sha256": "8621c266097e0d2af2dfc771fa19a894d56620a3d1499cd6099179ea2d2f0d99"
+    },
+    {
+      "path": "spec/review/README.md",
+      "git_blob": "5b0b207de4946c19bf6a01fab489d8e9ffc86e7e",
+      "sha256": "b621445ea4a96e902914f47dd211af1b048a702d9c64f1642fedfd7b1ee21290"
+    },
+    {
+      "path": "spec/review/SAFETY-TRACE.json",
+      "git_blob": "a1bb3f71036fea60b107c3994613070827cdd15b",
+      "sha256": "2f43fbdfad5c63e9dbf276a3cb4dee009abb55c5d961176f81af4db3304b12e0"
+    },
+    {
+      "path": "spec/review/SAFETY-TRACE.md",
+      "git_blob": "e08e6212c911812ccfab9fb76ca7928472adcf3e",
+      "sha256": "0a6b2452f01d752c92c841903d2dce2710ed7814f927f8fa45ee5f1c5b1ecb19"
+    },
+    {
+      "path": "spec/review/TARGETED-SOURCE-REVIEW.json",
+      "git_blob": "4e0fcc15a4d7055a5e023c754a239f0b96e70bad",
+      "sha256": "1e230c4a167994d67151f85a9d8d41ce7a50bb9ff5e9ae05455c944da3874d06"
+    },
+    {
+      "path": "spec/review/TARGETED-SOURCE-REVIEW.md",
+      "git_blob": "7d292044e20da0f9f5c4759487e4832bba76f6d0",
+      "sha256": "b7c0d3b48982777560c05fc7efde8601fe424aa2e5e47dd900cbcb5c46ba6490"
+    }
+  ],
+  "reviewer": {
+    "identity": null,
+    "role": null,
+    "independence_statement": null,
+    "exposure_statement": null,
+    "conflicts": null,
+    "attestation_reference": null,
+    "date": null
+  },
+  "implementer": {
+    "identity": null,
+    "role": null,
+    "exposure_statement": null,
+    "attestation_reference": null
+  },
+  "decisions": [
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-01-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-01-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-01-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-02-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-02-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-02-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-03-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-03-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-03-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-03-04",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-04-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-04-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-04-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-05-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-05-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-06-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-06-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-06-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-06-04",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-07-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-07-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-07-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-07-04",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-07-05",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-08-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-08-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-08-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-08-04",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-09-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-09-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-09-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-09-04",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-10-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-10-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-10-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-11-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-11-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-11-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-11-04",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-11-05",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-11-06",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-12-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-12-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-12-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-13-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-13-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-14-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-14-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-14-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-15-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-15-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-15-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-15-04",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-16-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-16-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-16-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-17-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-17-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-17-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-18-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-18-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-18-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-18-04",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-19-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-19-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-19-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-19-04",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-20-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-20-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-20-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-21-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-21-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-21-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-21-04",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-22-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-22-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-22-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-22-04",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-22-05",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-23-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-23-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-23-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-24-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-24-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-24-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-24-04",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-25-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-25-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "REQUIREMENT",
+      "id": "THM-NR-25-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-001",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-002",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-003",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-004",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-005",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-006",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-007",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-008",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-009",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-010",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-011",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-012",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-013",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "SAFETY",
+      "id": "THM-SAF-014",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "FEATURE",
+      "id": "CORE",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "FEATURE",
+      "id": "MODES",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "FEATURE",
+      "id": "RADIO",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "FEATURE",
+      "id": "WEB",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "FEATURE",
+      "id": "PRINTER-BAMBU",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "FEATURE",
+      "id": "PRINTER-KLIPPER",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "FEATURE",
+      "id": "PRINTER-SNAPMAKER",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "FEATURE",
+      "id": "PRINTER-PRUSA",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "FEATURE",
+      "id": "NET-TRANSPORT",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "FEATURE",
+      "id": "BLE",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "FEATURE",
+      "id": "FAN-VARIABLE",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "FEATURE",
+      "id": "AUTO-MATERIAL",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "FEATURE",
+      "id": "HA",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "FEATURE",
+      "id": "PEER",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "FEATURE",
+      "id": "SAFETY-MCU",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "FEATURE",
+      "id": "DEVBOARD",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "FEATURE",
+      "id": "OTA-USB",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "FEATURE",
+      "id": "POST-PRINT-HEAT",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D04",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D05",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D06",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D07",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D08",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D09",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D10",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D11",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D12",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D13",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D14",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D15",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D16",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "OPEN_DECISION",
+      "id": "D17",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "RISK",
+      "id": "R01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "RISK",
+      "id": "R02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "RISK",
+      "id": "R03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "RISK",
+      "id": "R04",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "RISK",
+      "id": "R05",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "RISK",
+      "id": "R06",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "RISK",
+      "id": "R07",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "RISK",
+      "id": "R08",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "RISK",
+      "id": "R09",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "RISK",
+      "id": "R10",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "RISK",
+      "id": "R11",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "RISK",
+      "id": "R12",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "RISK",
+      "id": "R13",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "RISK",
+      "id": "R14",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "RISK",
+      "id": "R15",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "RISK",
+      "id": "R16",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_contracts",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_platform",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_board",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_hal",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_actuator_hal",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_sensor",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_safety",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_output_gate",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_regulation",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_heater",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_fan",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_modes",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_runtime",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_config",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_storage",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_wifi",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_tls",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_http",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_mqtt",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_websocket",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_auth",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_api",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_provisioning",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_printer_common",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_printer_bambu",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_printer_klipper",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_printer_snapmaker",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_printer_prusa",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_local_ui",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_web_ui",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_update",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_diagnostics",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "MODULE",
+      "id": "thm_app",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-01",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-02",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-03",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-04",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-05",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-06",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-07",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-08",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-09",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-10",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-11",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-12",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-13",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-14",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-15",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-16",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-17",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-18",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-19",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-20",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-21",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-22",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-23",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-24",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-25",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-26",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-27",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-28",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-29",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-30",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-31",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-32",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-33",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-34",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-35",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-36",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-37",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-38",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-39",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-40",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-41",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-42",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-43",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-44",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-45",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-46",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-47",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-48",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-49",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-50",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-51",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-52",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-53",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-54",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-55",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-56",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-57",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-58",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-59",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-60",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-61",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    },
+    {
+      "type": "PORT",
+      "id": "BIND-62",
+      "disposition": null,
+      "rationale": null,
+      "evidence_references": []
+    }
+  ],
+  "proposed_scope": {
+    "selected_features": [],
+    "excluded_or_deferred_features": [],
+    "unresolved_decisions": [],
+    "approved_neutral_files": [],
+    "allowed_public_contracts": [],
+    "allowed_dependencies": [],
+    "scope_rationale": null
+  },
+  "review_signature_reference": null,
+  "owner_admission_reference": null,
+  "authority": {
+    "independent_review": false,
+    "product_implementation_admitted": false,
+    "physical_operation_authorized": false
+  },
+  "policy": "Blank reviewer-only template. Copy into a separate reviewer response; never edit this template or the frozen analyst decisions to represent actual review. No automatic approval. Actual independently authenticated attestations, reviewed exact subset and owner-recorded admission required; never transfer reviewer records or research links to the implementer."
+}

@@ -85,3 +85,7 @@ For the current checker inventory and receipts use [CURRENT-PROJECT.json](CURREN
 ## WF-02 — Review preparation (2026-12-25)
 
 [Review packet](spec/review/README.md), [manifest](spec/review/MANIFEST.json), [decision inventory](spec/review/DECISIONS.json), [preparation receipt](WF02-PREPARATION-RECEIPT.json). All six prior WF-01 pinned blobs checked; 249 decision rows cover the existing 89 requirements, 14 SAF, 18 features, 17 open decisions, 16 risks, 33 modules and 62 bindings. This is not a new task denominator. Role-gated reading order corrects earlier broad repository reading directions; an unexposed implementer must receive only separately approved exact neutral inputs and allowed public contracts, not this repo or reviewer material. Product-candidate profile is a design superset, not feature selection or physical permission. CR-04/CR-08 and WF-02 remain open, no actual independent reviewer or approved export. Existing WF-03 bounded receipts reusable, no duplicate compile or measured product claim. Run `node tools/check_review_preparation.cjs`; current manifest controls continuity.
+
+### Actual independent reviewer response
+
+Use [separate response instructions](spec/review/REVIEW-RESPONSE.md) and [blank response template](spec/review/REVIEW-RESPONSE-TEMPLATE.json). The pending analyst matrix and the pinned Rev08 packet remain immutable. Actual reviewer decisions and authenticated attestations are returned separately; no self-approval or automatic admission. Do not expose the unexposed implementer to this repository or reviewer material.
