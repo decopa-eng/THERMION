@@ -262,13 +262,790 @@
     "scope": "Repeated SDK fixture link metrics only; no product reproducibility or performance acceptance."
   },
   "detail_audit": {
-    "status": "DETAIL_RUN_IN_PROGRESS",
+    "status": "SDK_DETAIL_EVIDENCE_VERIFIED",
     "tested_commit": "d5d4aa64e39320cf8636dd36a78ef2bbe23899a7",
     "run_id": 51710718531,
     "job_id": 159853980510,
-    "observed_status": "in_progress",
-    "observed_conclusion": null,
-    "evidence": null,
-    "parser_fixture_step": "success"
+    "observed_status": "completed",
+    "observed_conclusion": "success",
+    "evidence": {
+      "checkout_verified": true,
+      "details": {
+        "newlib": {
+          "allocated_sections": [
+            {
+              "address_hex": "50000000",
+              "bytes": 36,
+              "file_offset_hex": "03b000",
+              "flags": "WA",
+              "index": 4,
+              "name": ".rtc.force_slow",
+              "type": "PROGBITS"
+            },
+            {
+              "address_hex": "50001fe8",
+              "bytes": 24,
+              "file_offset_hex": "03bfe8",
+              "flags": "WA",
+              "index": 5,
+              "name": ".rtc_reserved",
+              "type": "NOBITS"
+            },
+            {
+              "address_hex": "40380000",
+              "bytes": 33496,
+              "file_offset_hex": "022000",
+              "flags": "AX",
+              "index": 6,
+              "name": ".iram0.text",
+              "type": "PROGBITS"
+            },
+            {
+              "address_hex": "403882d8",
+              "bytes": 296,
+              "file_offset_hex": "02a2d8",
+              "flags": "WA",
+              "index": 7,
+              "name": ".iram0.text_end",
+              "type": "NOBITS"
+            },
+            {
+              "address_hex": "3fc80000",
+              "bytes": 33792,
+              "file_offset_hex": "018000",
+              "flags": "WA",
+              "index": 11,
+              "name": ".dram0.dummy",
+              "type": "NOBITS"
+            },
+            {
+              "address_hex": "3fc88400",
+              "bytes": 5972,
+              "file_offset_hex": "020400",
+              "flags": "WA",
+              "index": 12,
+              "name": ".dram0.data",
+              "type": "PROGBITS"
+            },
+            {
+              "address_hex": "3fc89b54",
+              "bytes": 0,
+              "file_offset_hex": "000000",
+              "flags": "WA",
+              "index": 13,
+              "name": ".noinit",
+              "type": "NOBITS"
+            },
+            {
+              "address_hex": "3fc89b60",
+              "bytes": 3848,
+              "file_offset_hex": "021b54",
+              "flags": "WA",
+              "index": 14,
+              "name": ".dram0.bss",
+              "type": "NOBITS"
+            },
+            {
+              "address_hex": "42000020",
+              "bytes": 63720,
+              "file_offset_hex": "02b020",
+              "flags": "AX",
+              "index": 15,
+              "name": ".flash.text",
+              "type": "PROGBITS"
+            },
+            {
+              "address_hex": "3c000020",
+              "bytes": 65536,
+              "file_offset_hex": "001020",
+              "flags": "WA",
+              "index": 16,
+              "name": ".flash_rodata_dummy",
+              "type": "NOBITS"
+            },
+            {
+              "address_hex": "3c010020",
+              "bytes": 256,
+              "file_offset_hex": "011020",
+              "flags": "A",
+              "index": 17,
+              "name": ".flash.appdesc",
+              "type": "PROGBITS"
+            },
+            {
+              "address_hex": "3c010120",
+              "bytes": 24616,
+              "file_offset_hex": "011120",
+              "flags": "A",
+              "index": 18,
+              "name": ".flash.rodata",
+              "type": "PROGBITS"
+            },
+            {
+              "address_hex": "3c016148",
+              "bytes": 184,
+              "file_offset_hex": "017148",
+              "flags": "WA",
+              "index": 19,
+              "name": ".flash.init_array",
+              "type": "INIT_ARRAY"
+            },
+            {
+              "address_hex": "3fc8aa68",
+              "bytes": 8,
+              "file_offset_hex": "021b54",
+              "flags": "WA",
+              "index": 21,
+              "name": ".dram0.heap_start",
+              "type": "NOBITS"
+            }
+          ],
+          "config_key_count": 932,
+          "defined_symbols": {
+            "app_main": [
+              {
+                "address_hex": "420056f0",
+                "nm_type": "T"
+              }
+            ],
+            "strlen": [
+              {
+                "address_hex": "40000374",
+                "nm_type": "A"
+              }
+            ],
+            "strtoul": [
+              {
+                "address_hex": "40000458",
+                "nm_type": "A"
+              }
+            ],
+            "wf03_probe": [
+              {
+                "address_hex": "420056c0",
+                "nm_type": "T"
+              }
+            ]
+          },
+          "elf_sha256": "cc792f07034b99fec9134350e23d2f5570eabc92b4dfcfd7e58e7c0402a142e1",
+          "link_command_candidate_count": 1,
+          "link_command_candidate_sha256": "babd1c308dd39b0c0076d530edefa78a75a880ea329c275f85b6e0b4cd172204",
+          "load_program_headers": [
+            "LOAD           0x001020 0x3c000020 0x3c000020 0x161e0 0x161e0 RW  0x1000",
+            "LOAD           0x018000 0x3fc80000 0x3fc80000 0x09b54 0x0aa70 RW  0x1000",
+            "LOAD           0x022000 0x40380000 0x40380000 0x082d8 0x08400 RWE 0x1000",
+            "LOAD           0x02b020 0x42000020 0x42000020 0x0f8e8 0x0f8e8 R E 0x1000",
+            "LOAD           0x03b000 0x50000000 0x50000000 0x00024 0x00024 RW  0x1000",
+            "LOAD           0x000fe8 0x50001fe8 0x50001fe8 0x00000 0x00018 RW  0x1000"
+          ],
+          "map_archive_candidates": [
+            {
+              "map_path": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/../../../../riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+              "sha256": "233ba870ed9e95f1f665541be24e4492ace40d41c0f263eaf91adb996d574442"
+            },
+            {
+              "map_path": "esp-idf/esp_libc/libesp_libc.a",
+              "sha256": "0116f5ee3a679a04b7272159d24bc3beae625cb3bea8675fed63d3ee32e13cc1"
+            }
+          ],
+          "map_sha256": "f8eb0a2028007b7ca94e47a876c1a6d7daf5677c04f55c978d01bc682e7044bc",
+          "ninja_command_list_sha256": "b6061dfa4cfae739250f613ab490c7ec514c8d25c496a1efa1479b666d6ad9f7",
+          "probe_disassembly": [
+            "",
+            "build_NEWLIB/thm_wf03_probe.elf:     file format elf32-littleriscv",
+            "",
+            "",
+            "Disassembly of section .iram0.text:",
+            "",
+            "Disassembly of section .flash.text:",
+            "",
+            "420056c0 <wf03_probe>:",
+            "420056c0:\t1101                \taddi\tsp,sp,-32",
+            "420056c2:\t006c                \taddi\ta1,sp,12",
+            "420056c4:\t4629                \tli\ta2,10",
+            "420056c6:\tce06                \tsw\tra,28(sp)",
+            "420056c8:\tcc22                \tsw\ts0,24(sp)",
+            "420056ca:\tca26                \tsw\ts1,20(sp)",
+            "420056cc:\t842a                \tmv\ts0,a0",
+            "420056ce:\tc602                \tsw\tzero,12(sp)",
+            "420056d0:\tfdffb097          \tauipc\tra,0xfdffb",
+            "420056d4:\td88080e7          \tjalr\t-632(ra) # 40000458 <strtoul>",
+            "420056d8:\t84aa                \tmv\ts1,a0",
+            "420056da:\t8522                \tmv\ta0,s0",
+            "420056dc:\tfdffb097          \tauipc\tra,0xfdffb",
+            "420056e0:\tc98080e7          \tjalr\t-872(ra) # 40000374 <strlen>",
+            "420056e4:\t40f2                \tlw\tra,28(sp)",
+            "420056e6:\t4462                \tlw\ts0,24(sp)",
+            "420056e8:\t9526                \tadd\ta0,a0,s1",
+            "420056ea:\t44d2                \tlw\ts1,20(sp)",
+            "420056ec:\t6105                \taddi\tsp,sp,32",
+            "420056ee:\t8082                \tret"
+          ],
+          "profile": "NEWLIB",
+          "sdkconfig_sha256": "77270e21fcffb104cdf6f5dbb3247528d3d97ba68c7adb320e75dcd2847dd0b8",
+          "symbol_map_context": {
+            "strlen": {
+              "context": [
+                {
+                  "line": 643,
+                  "text": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/../../../../riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a(libc_a-strlen.o)"
+                },
+                {
+                  "line": 644,
+                  "text": "esp-idf/esp_system/libesp_system.a(panic.c.obj) (strlen)"
+                },
+                {
+                  "line": 645,
+                  "text": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/../../../../riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a(libc_a-memchr.o)"
+                },
+                {
+                  "line": 12815,
+                  "text": "0x40000354                        memset = 0x40000354"
+                },
+                {
+                  "line": 12816,
+                  "text": "0x40000374                        strlen = 0x40000374"
+                },
+                {
+                  "line": 12817,
+                  "text": "0x40000378                        strstr = 0x40000378"
+                },
+                {
+                  "line": 25929,
+                  "text": "esp-idf/esp_common/libesp_common.a(esp_err_to_name.c.obj)"
+                },
+                {
+                  "line": 25930,
+                  "text": "strlen                                            /opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/../../../../riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a(libc_a-strlen.o)"
+                },
+                {
+                  "line": 25931,
+                  "text": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/../../../../riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a(libc_a-svfiprintf.o)"
+                }
+              ],
+              "matched_line_count": 3
+            },
+            "strtoul": {
+              "context": [
+                {
+                  "line": 571,
+                  "text": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/../../../../riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a(libc_a-strtoul.o)"
+                },
+                {
+                  "line": 572,
+                  "text": "esp-idf/main/libmain.a(probe.cpp.obj) (strtoul)"
+                },
+                {
+                  "line": 573,
+                  "text": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/../../../../riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a(libc_a-utoa.o)"
+                },
+                {
+                  "line": 12860,
+                  "text": "0x40000454                        strtol = 0x40000454"
+                },
+                {
+                  "line": 12861,
+                  "text": "0x40000458                        strtoul = 0x40000458"
+                },
+                {
+                  "line": 12862,
+                  "text": "[!provide]                        PROVIDE (fflush = 0x4000045c)"
+                },
+                {
+                  "line": 25955,
+                  "text": "esp-idf/bootloader_support/libbootloader_support.a(bootloader_common.c.obj)"
+                },
+                {
+                  "line": 25956,
+                  "text": "strtoul                                           /opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../lib/gcc/riscv32-esp-elf/15.2.0/../../../../riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a(libc_a-strtoul.o)"
+                },
+                {
+                  "line": 25957,
+                  "text": "esp-idf/main/libmain.a(probe.cpp.obj)"
+                }
+              ],
+              "matched_line_count": 3
+            }
+          }
+        },
+        "normalized_config_differences": [
+          {
+            "class": "LIBC_NAMED",
+            "key": "CONFIG_LIBC_NEWLIB",
+            "newlib": "y",
+            "picolibc": "n"
+          },
+          {
+            "class": "LIBC_NAMED",
+            "key": "CONFIG_LIBC_NEWLIB_NANO_FORMAT",
+            "newlib": "n",
+            "picolibc": null
+          },
+          {
+            "class": "LIBC_NAMED",
+            "key": "CONFIG_LIBC_PICOLIBC",
+            "newlib": "n",
+            "picolibc": "y"
+          },
+          {
+            "class": "LIBC_NAMED",
+            "key": "CONFIG_LIBC_PICOLIBC_NEWLIB_COMPATIBILITY",
+            "newlib": null,
+            "picolibc": "y"
+          },
+          {
+            "class": "LIBC_NAMED",
+            "key": "CONFIG_NEWLIB_NANO_FORMAT",
+            "newlib": "n",
+            "picolibc": null
+          }
+        ],
+        "picolibc": {
+          "allocated_sections": [
+            {
+              "address_hex": "50000000",
+              "bytes": 36,
+              "file_offset_hex": "036000",
+              "flags": "WA",
+              "index": 4,
+              "name": ".rtc.force_slow",
+              "type": "PROGBITS"
+            },
+            {
+              "address_hex": "50001fe8",
+              "bytes": 24,
+              "file_offset_hex": "036fe8",
+              "flags": "WA",
+              "index": 5,
+              "name": ".rtc_reserved",
+              "type": "NOBITS"
+            },
+            {
+              "address_hex": "40380000",
+              "bytes": 31316,
+              "file_offset_hex": "021000",
+              "flags": "AX",
+              "index": 6,
+              "name": ".iram0.text",
+              "type": "PROGBITS"
+            },
+            {
+              "address_hex": "40387a54",
+              "bytes": 428,
+              "file_offset_hex": "028a54",
+              "flags": "WA",
+              "index": 7,
+              "name": ".iram0.text_end",
+              "type": "NOBITS"
+            },
+            {
+              "address_hex": "3fc80000",
+              "bytes": 31744,
+              "file_offset_hex": "017000",
+              "flags": "WA",
+              "index": 11,
+              "name": ".dram0.dummy",
+              "type": "NOBITS"
+            },
+            {
+              "address_hex": "3fc87c00",
+              "bytes": 5948,
+              "file_offset_hex": "01ec00",
+              "flags": "WA",
+              "index": 12,
+              "name": ".dram0.data",
+              "type": "PROGBITS"
+            },
+            {
+              "address_hex": "3fc8933c",
+              "bytes": 0,
+              "file_offset_hex": "000000",
+              "flags": "WA",
+              "index": 13,
+              "name": ".noinit",
+              "type": "NOBITS"
+            },
+            {
+              "address_hex": "3fc89340",
+              "bytes": 4000,
+              "file_offset_hex": "02033c",
+              "flags": "WA",
+              "index": 14,
+              "name": ".dram0.bss",
+              "type": "NOBITS"
+            },
+            {
+              "address_hex": "42000020",
+              "bytes": 50980,
+              "file_offset_hex": "029020",
+              "flags": "AX",
+              "index": 15,
+              "name": ".flash.text",
+              "type": "PROGBITS"
+            },
+            {
+              "address_hex": "3c000020",
+              "bytes": 65536,
+              "file_offset_hex": "001020",
+              "flags": "WA",
+              "index": 16,
+              "name": ".flash_rodata_dummy",
+              "type": "NOBITS"
+            },
+            {
+              "address_hex": "3c010020",
+              "bytes": 256,
+              "file_offset_hex": "011020",
+              "flags": "A",
+              "index": 17,
+              "name": ".flash.appdesc",
+              "type": "PROGBITS"
+            },
+            {
+              "address_hex": "3c010120",
+              "bytes": 23236,
+              "file_offset_hex": "011120",
+              "flags": "A",
+              "index": 18,
+              "name": ".flash.rodata",
+              "type": "PROGBITS"
+            },
+            {
+              "address_hex": "3c015be4",
+              "bytes": 184,
+              "file_offset_hex": "016be4",
+              "flags": "WA",
+              "index": 19,
+              "name": ".flash.init_array",
+              "type": "INIT_ARRAY"
+            },
+            {
+              "address_hex": "3c015c9c",
+              "bytes": 16,
+              "file_offset_hex": "016c9c",
+              "flags": "WAT",
+              "index": 20,
+              "name": ".flash.tdata",
+              "type": "PROGBITS"
+            }
+          ],
+          "config_key_count": 931,
+          "defined_symbols": {
+            "app_main": [
+              {
+                "address_hex": "42005690",
+                "nm_type": "T"
+              }
+            ],
+            "strlen": [
+              {
+                "address_hex": "40000374",
+                "nm_type": "A"
+              }
+            ],
+            "strtoul": [
+              {
+                "address_hex": "420085d4",
+                "nm_type": "T"
+              }
+            ],
+            "wf03_probe": [
+              {
+                "address_hex": "42005664",
+                "nm_type": "T"
+              }
+            ]
+          },
+          "elf_sha256": "2829a4502984f2ba03d3af9e118b268e451163f57daaaacef5380607100c0918",
+          "link_command_candidate_count": 1,
+          "link_command_candidate_sha256": "9b66c83e0a9c5e7e12c1edd8e59e46b05c8a11f4eca0529680e39710faee7be7",
+          "load_program_headers": [
+            "LOAD           0x001020 0x3c000020 0x3c000020 0x15c8c 0x15c8c RW  0x1000",
+            "LOAD           0x017000 0x3fc80000 0x3fc80000 0x0933c 0x0a2e0 RW  0x1000",
+            "LOAD           0x021000 0x40380000 0x40380000 0x07a54 0x07c00 RWE 0x1000",
+            "LOAD           0x029020 0x42000020 0x42000020 0x0c724 0x0c724 R E 0x1000",
+            "LOAD           0x036000 0x50000000 0x50000000 0x00024 0x00024 RW  0x1000",
+            "LOAD           0x000fe8 0x50001fe8 0x50001fe8 0x00000 0x00018 RW  0x1000"
+          ],
+          "map_archive_candidates": [
+            {
+              "map_path": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../riscv32-esp-elf/../picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a",
+              "sha256": "586c29ebc3968fabe65aec8253db372b016edf3bf79986e8a87ceed61633d07c"
+            },
+            {
+              "map_path": "esp-idf/esp_libc/libesp_libc.a",
+              "sha256": "6bb7cfc3bb51080792c68acadc4e845173ab5bc1ae5cbe0a5c1f8e053a8f33ce"
+            }
+          ],
+          "map_sha256": "04d6f0b28ed8ba27246b6f51d357c7445baebb41789826b1d18017fd7ecf8cb8",
+          "ninja_command_list_sha256": "54425bb110e582997eb27ea82abc24c7cbfadcd55bcd449b52f75eef7ef583aa",
+          "probe_disassembly": [
+            "",
+            "build_PICOLIBC/thm_wf03_probe.elf:     file format elf32-littleriscv",
+            "",
+            "",
+            "Disassembly of section .iram0.text:",
+            "",
+            "Disassembly of section .flash.text:",
+            "",
+            "42005664 <wf03_probe>:",
+            "42005664:\t1101                \taddi\tsp,sp,-32",
+            "42005666:\t006c                \taddi\ta1,sp,12",
+            "42005668:\t4629                \tli\ta2,10",
+            "4200566a:\tce06                \tsw\tra,28(sp)",
+            "4200566c:\tcc22                \tsw\ts0,24(sp)",
+            "4200566e:\tca26                \tsw\ts1,20(sp)",
+            "42005670:\t842a                \tmv\ts0,a0",
+            "42005672:\tc602                \tsw\tzero,12(sp)",
+            "42005674:\t761020ef          \tjal\t420085d4 <strtoul>",
+            "42005678:\t84aa                \tmv\ts1,a0",
+            "4200567a:\t8522                \tmv\ta0,s0",
+            "4200567c:\tfdffb097          \tauipc\tra,0xfdffb",
+            "42005680:\tcf8080e7          \tjalr\t-776(ra) # 40000374 <strlen>",
+            "42005684:\t40f2                \tlw\tra,28(sp)",
+            "42005686:\t4462                \tlw\ts0,24(sp)",
+            "42005688:\t9526                \tadd\ta0,a0,s1",
+            "4200568a:\t44d2                \tlw\ts1,20(sp)",
+            "4200568c:\t6105                \taddi\tsp,sp,32",
+            "4200568e:\t8082                \tret"
+          ],
+          "profile": "PICOLIBC",
+          "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+          "symbol_map_context": {
+            "strlen": {
+              "context": [
+                {
+                  "line": 569,
+                  "text": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../riscv32-esp-elf/../picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a(strlen.c.o)"
+                },
+                {
+                  "line": 570,
+                  "text": "esp-idf/esp_system/libesp_system.a(panic.c.obj) (strlen)"
+                },
+                {
+                  "line": 571,
+                  "text": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../riscv32-esp-elf/../picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a(libc_misc_init.c.o)"
+                },
+                {
+                  "line": 12267,
+                  "text": "0x40000354                        memset = 0x40000354"
+                },
+                {
+                  "line": 12268,
+                  "text": "0x40000374                        strlen = 0x40000374"
+                },
+                {
+                  "line": 12269,
+                  "text": "0x40000378                        strstr = 0x40000378"
+                },
+                {
+                  "line": 24770,
+                  "text": "esp-idf/esp_common/libesp_common.a(esp_err_to_name.c.obj)"
+                },
+                {
+                  "line": 24771,
+                  "text": "strlen                                            /opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../riscv32-esp-elf/../picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a(strlen.c.o)"
+                },
+                {
+                  "line": 24772,
+                  "text": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../riscv32-esp-elf/../picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a(libc_string_strlcat.c.o)"
+                }
+              ],
+              "matched_line_count": 3
+            },
+            "strtoul": {
+              "context": [
+                {
+                  "line": 619,
+                  "text": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../riscv32-esp-elf/../picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a(libc_tinystdio_strtoul.c.o)"
+                },
+                {
+                  "line": 620,
+                  "text": "esp-idf/main/libmain.a(probe.cpp.obj) (strtoul)"
+                },
+                {
+                  "line": 621,
+                  "text": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../riscv32-esp-elf/../picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a(libc_tinystdio_vfprintf.c.o)"
+                },
+                {
+                  "line": 15072,
+                  "text": ".text.strtoul  0x420085d4       0xf4 /opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../riscv32-esp-elf/../picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a(libc_tinystdio_strtoul.c.o)"
+                },
+                {
+                  "line": 15073,
+                  "text": "0x420085d4                strtoul"
+                },
+                {
+                  "line": 15074,
+                  "text": ".text.__ultoa_invert"
+                },
+                {
+                  "line": 24790,
+                  "text": "esp-idf/bootloader_support/libbootloader_support.a(bootloader_common.c.obj)"
+                },
+                {
+                  "line": 24791,
+                  "text": "strtoul                                           /opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/bin/../riscv32-esp-elf/../picolibc/riscv32-esp-elf/lib/rv32imc_zicsr_zifencei/ilp32/no-rtti/libc.a(libc_tinystdio_strtoul.c.o)"
+                },
+                {
+                  "line": 24792,
+                  "text": "esp-idf/main/libmain.a(probe.cpp.obj)"
+                }
+              ],
+              "matched_line_count": 3
+            }
+          }
+        },
+        "scope": "Observed SDK-only link details; configuration differences not automatically equivalent, symbol and archive candidates not exclusive provider attribution, allocated sections and LOAD segments not physical memory measurements. No target execution or product acceptance."
+      },
+      "fixture": {
+        "allocated_section_filter": true,
+        "config_disabled_vs_missing": true,
+        "conflicting_config_rejected": true,
+        "libc_change_classified": true,
+        "map_exact_token": true,
+        "non_libc_change_retained": true,
+        "symbol_exact_name": true
+      },
+      "pair": {
+        "newlib": {
+          "effective_cpp_standard": "gnu++23",
+          "elf_class": "ELF32",
+          "elf_file_bytes": 3339548,
+          "elf_sha256": "cc792f07034b99fec9134350e23d2f5570eabc92b4dfcfd7e58e7c0402a142e1",
+          "elf_size_categories": {
+            "bss": 103504,
+            "data": 6192,
+            "text": 122088
+          },
+          "elf_type": "EXEC",
+          "machine": "RISC-V",
+          "map_provider_examples": [
+            "esp-idf/esp_libc/libesp_libc.a(init.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(abort.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(assert.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(heap.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(locks.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(pthread.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(getentropy.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(stdatomic.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(time.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(init.c.obj) (esp_libc_time_init)",
+            "esp-idf/esp_libc/libesp_libc.a(timekeeping.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(time.c.obj) (esp_libc_timekeeping_get_realtime_us)",
+            "esp-idf/esp_libc/libesp_libc.a(syscalls.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(reent_syscalls.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(syscalls.c.obj) (_system_r)",
+            "esp-idf/esp_libc/libesp_libc.a(esp_time_impl.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(timekeeping.c.obj) (esp_time_impl_get_time_since_boot)",
+            "esp-idf/esp_libc/libesp_libc.a(memcpy.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(memmove.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(memcmp.c.obj)"
+          ],
+          "map_provider_match_count": 2503,
+          "map_sha256": "f8eb0a2028007b7ca94e47a876c1a6d7daf5677c04f55c978d01bc682e7044bc",
+          "probe_sha256": "26e97a37541bdc08c2e4c221cd96e48a7efadbe11b5d2ce6cc320727838902c1",
+          "product_image": false,
+          "profile": "NEWLIB",
+          "sdkconfig_sha256": "77270e21fcffb104cdf6f5dbb3247528d3d97ba68c7adb320e75dcd2847dd0b8",
+          "target_executed": false
+        },
+        "picolibc": {
+          "effective_cpp_standard": "gnu++23",
+          "elf_class": "ELF32",
+          "elf_file_bytes": 3114976,
+          "elf_sha256": "2829a4502984f2ba03d3af9e118b268e451163f57daaaacef5380607100c0918",
+          "elf_size_categories": {
+            "bss": 101732,
+            "data": 6184,
+            "text": 105788
+          },
+          "elf_type": "EXEC",
+          "machine": "RISC-V",
+          "map_provider_examples": [
+            "esp-idf/esp_libc/libesp_libc.a(init.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(abort.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(assert.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(heap.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(locks.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(pthread.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(getentropy.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(stdatomic.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(time.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(init.c.obj) (esp_libc_time_init)",
+            "esp-idf/esp_libc/libesp_libc.a(timekeeping.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(time.c.obj) (esp_libc_timekeeping_get_realtime_us)",
+            "esp-idf/esp_libc/libesp_libc.a(syscalls.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(reent_syscalls.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(syscalls.c.obj) (_getpid_r)",
+            "esp-idf/esp_libc/libesp_libc.a(esp_time_impl.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(timekeeping.c.obj) (esp_time_impl_get_time_since_boot)",
+            "esp-idf/esp_libc/libesp_libc.a(memcpy.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(memmove.c.obj)",
+            "esp-idf/esp_libc/libesp_libc.a(memcmp.c.obj)"
+          ],
+          "map_provider_match_count": 1899,
+          "map_sha256": "04d6f0b28ed8ba27246b6f51d357c7445baebb41789826b1d18017fd7ecf8cb8",
+          "probe_sha256": "26e97a37541bdc08c2e4c221cd96e48a7efadbe11b5d2ce6cc320727838902c1",
+          "product_image": false,
+          "profile": "PICOLIBC",
+          "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+          "target_executed": false
+        },
+        "scope": "SDK-only ELF link; no application behavior, product resource claim or target execution"
+      },
+      "warning_markers": 0
+    },
+    "repeat_against_first": {
+      "picolibc": {
+        "config": true,
+        "map": true,
+        "metrics": true,
+        "source": true
+      },
+      "newlib": {
+        "config": true,
+        "map": true,
+        "metrics": true,
+        "source": true
+      }
+    },
+    "interpretation": {
+      "configuration": "Five changed normalized keys, all LIBC_NAMED, no other differences detected by parser. Not a semantic-equivalence or complete toolchain proof.",
+      "symbols": "Both probe disassemblies call strlen at the same absolute symbol. Picolibc strtoul is a defined text symbol in the linked flash.text address range, with exact map member/section; Newlib strtoul is an absolute linker symbol. Archive extraction/cross-reference does not prove that implementation runs. No runtime execution or latency claim.",
+      "sections": [
+        {
+          "name": ".iram0.text",
+          "picolibc": 31316,
+          "newlib": 33496,
+          "delta": -2180
+        },
+        {
+          "name": ".flash.text",
+          "picolibc": 50980,
+          "newlib": 63720,
+          "delta": -12740
+        },
+        {
+          "name": ".flash.rodata",
+          "picolibc": 23236,
+          "newlib": 24616,
+          "delta": -1380
+        },
+        {
+          "name": ".dram0.data",
+          "picolibc": 5948,
+          "newlib": 5972,
+          "delta": -24
+        },
+        {
+          "name": ".dram0.bss",
+          "picolibc": 4000,
+          "newlib": 3848,
+          "delta": 152
+        }
+      ],
+      "limits": "Allocated section bytes, especially padding/dummy/NOBITS or overlapping mappings, cannot be summed into physical RAM or actual image size. .dram0.bss is larger in Picolibc despite lower GNU size BSS category."
+    }
   }
 }
