@@ -1,0 +1,355 @@
+{
+  "revision": "01",
+  "status": "ANALYST_ONLY_REVIEW_CANDIDATE",
+  "snapshot": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+  "exception_inventory_blob": "5ecff67271fd8c95678096c74299d591b2929a69",
+  "reviewed_topic_count": 8,
+  "remaining_topic_routes": 28,
+  "weak_artifact_links_unreviewed": 15,
+  "independent_review": false,
+  "product_implementation_admitted": false,
+  "physical_operation_authorized": false,
+  "rows": [
+    {
+      "path": "research/agent98/R024-snapshot-coherency.md",
+      "git_blob": "f199906e5f6f582bb7331e50cd9f6e493780e3a0",
+      "line_ranges": [
+        [
+          11,
+          25
+        ],
+        [
+          50,
+          77
+        ]
+      ],
+      "prior_groups": [
+        "sensor"
+      ],
+      "reviewed_candidate_groups": [
+        "sensor",
+        "control",
+        "resource"
+      ],
+      "evidence_class": "ABSTRACT_MODEL_AND_PUBLIC_CONTRACT",
+      "conclusion": "Equal tokens or indices do not establish coherent, race-free, current observations when publication can wrap, overlap or reuse storage. The model is sequential and abstract; no real memory-model or timing proof.",
+      "requirement_ids": [
+        "THM-NR-03-03",
+        "THM-NR-06-01",
+        "THM-NR-06-02",
+        "THM-NR-18-01"
+      ],
+      "task_ids": [
+        "THM-WP-SNS-08",
+        "THM-WP-SNS-09",
+        "THM-WP-SNS-12",
+        "THM-WP-SAF-07",
+        "THM-WP-TST-12"
+      ],
+      "review_objective": "Review independently authored tests for delayed readers, repeated generation identity, concurrent producers and retirement. Check actual language/SDK synchronization and bounded completion separately; no implementation selected.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
+    },
+    {
+      "path": "research/agent98/R025-progress-priority.md",
+      "git_blob": "1610df8a0b71f268233060ce3da295e2ba654eab",
+      "line_ranges": [
+        [
+          11,
+          20
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          50,
+          63
+        ]
+      ],
+      "prior_groups": [
+        "continuity"
+      ],
+      "reviewed_candidate_groups": [
+        "control",
+        "resource",
+        "verification"
+      ],
+      "evidence_class": "ABSTRACT_MODEL_AND_PUBLIC_CONTRACT",
+      "conclusion": "Coherent data can still arrive too late. Strict-priority synthetic schedules show that retry/yield need not establish producer progress; retained inheritance can alter latency. No actual scheduler or target deadline was measured.",
+      "requirement_ids": [
+        "THM-NR-03-01",
+        "THM-NR-03-02",
+        "THM-NR-03-04",
+        "THM-NR-10-03",
+        "THM-NR-19-04"
+      ],
+      "task_ids": [
+        "THM-WP-PID-02",
+        "THM-WP-SAF-08",
+        "THM-WP-SAF-11",
+        "THM-WP-CPU-02",
+        "THM-WP-CPU-06",
+        "THM-WP-CPU-14",
+        "THM-WP-TST-12"
+      ],
+      "review_objective": "Review producer/consumer completion, retry exhaustion and priority/ownership interactions; verify actual timing and independent inhibit on qualified target. No priority, mutex or deadline selected.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
+    },
+    {
+      "path": "research/agent98/R032-integer-range.md",
+      "git_blob": "578361e1d894302452426609f21d923e31ff9829",
+      "line_ranges": [
+        [
+          9,
+          32
+        ],
+        [
+          66,
+          73
+        ]
+      ],
+      "prior_groups": [
+        "control"
+      ],
+      "reviewed_candidate_groups": [
+        "control",
+        "resource",
+        "verification"
+      ],
+      "evidence_class": "HOST_AND_GENERIC_OBJECT",
+      "conclusion": "Defined narrowing or unsigned wrap can violate a mathematical range/capacity predicate without a sanitizer diagnostic. Host grid and selected full-width boundaries do not prove application-wide validity; generic relocatable object costs are not final linked costs.",
+      "requirement_ids": [
+        "THM-NR-09-01",
+        "THM-NR-09-02",
+        "THM-NR-18-02",
+        "THM-NR-19-02"
+      ],
+      "task_ids": [
+        "THM-WP-PID-03",
+        "THM-WP-PID-06",
+        "THM-WP-NET-10",
+        "THM-WP-TST-05",
+        "THM-WP-TST-14"
+      ],
+      "review_objective": "Review actual intermediate ranges, representability and boundary oracles for numeric and capacity decisions; compare feature-equivalent official target results. No arithmetic formulation selected.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
+    },
+    {
+      "path": "research/agent98/R033-rounding-quantization.md",
+      "git_blob": "8b2e95cb684338aa723b797cb638b81939898eea",
+      "line_ranges": [
+        [
+          9,
+          24
+        ],
+        [
+          39,
+          52
+        ],
+        [
+          73,
+          74
+        ]
+      ],
+      "prior_groups": [
+        "control"
+      ],
+      "reviewed_candidate_groups": [
+        "sensor",
+        "control",
+        "verification"
+      ],
+      "evidence_class": "HOST_GENERIC_OBJECT_AND_ABSTRACT_MODEL",
+      "conclusion": "Rounding policy and accumulation order change individual outcomes; zero aggregate signed error does not establish individual validity. Generic scalar and abstract sequence results are not a thermal control model or product error budget.",
+      "requirement_ids": [
+        "THM-NR-05-01",
+        "THM-NR-05-02",
+        "THM-NR-09-01",
+        "THM-NR-09-02",
+        "THM-NR-10-02"
+      ],
+      "task_ids": [
+        "THM-WP-SNS-03",
+        "THM-WP-SNS-05",
+        "THM-WP-SNS-06",
+        "THM-WP-PID-03",
+        "THM-WP-PID-04",
+        "THM-WP-TST-05"
+      ],
+      "review_objective": "Review explicit units, signed rounding, accumulation range, saturation and bounded error against independent mathematical and metrology oracles. No production rounding mode or coefficient selected.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
+    },
+    {
+      "path": "research/agent98/R036-mixed-signedness.md",
+      "git_blob": "d3fad8b9ddfb03910a8aeb034e882a8b560b21a3",
+      "line_ranges": [
+        [
+          9,
+          27
+        ],
+        [
+          44,
+          48
+        ]
+      ],
+      "prior_groups": [
+        "control"
+      ],
+      "reviewed_candidate_groups": [
+        "control",
+        "verification"
+      ],
+      "evidence_class": "HOST_AND_GENERIC_OBJECT",
+      "conclusion": "Mathematical ordering and membership of a valid application domain are different predicates. Mixed signedness conversions can yield unintended results even when behavior is defined. No exhaustive full-width or official SDK/product proof.",
+      "requirement_ids": [
+        "THM-NR-05-02",
+        "THM-NR-06-04",
+        "THM-NR-09-01",
+        "THM-NR-18-02"
+      ],
+      "task_ids": [
+        "THM-WP-SNS-08",
+        "THM-WP-SNS-10",
+        "THM-WP-SNS-11",
+        "THM-WP-PID-03",
+        "THM-WP-TST-05",
+        "THM-WP-TST-06"
+      ],
+      "review_objective": "Review negative, invalid and upper-bound inputs separately from the intended mathematical ordering; preserve an explicit validity state. No threshold or implementation selected.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
+    },
+    {
+      "path": "research/source-field-freshness.md",
+      "git_blob": "7e2bfaf13936e8c4c6d42ec15c2d4ff16ad2dca6",
+      "line_ranges": [
+        [
+          5,
+          21
+        ],
+        [
+          23,
+          25
+        ]
+      ],
+      "prior_groups": [
+        "control"
+      ],
+      "reviewed_candidate_groups": [
+        "network",
+        "printer",
+        "control"
+      ],
+      "evidence_class": "BOUNDED_REFERENCE_STATIC_ONLY",
+      "conclusion": "Selected static reference observations distinguish report acceptance from individual field publication and session readiness. No full dominance, actual stale acceptance, authentication or physical effect established.",
+      "requirement_ids": [
+        "THM-NR-11-01",
+        "THM-NR-11-03",
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03"
+      ],
+      "task_ids": [
+        "THM-WP-INT-06",
+        "THM-WP-INT-08",
+        "THM-WP-INT-09",
+        "THM-WP-INT-10",
+        "THM-WP-SAF-11",
+        "THM-WP-TST-10"
+      ],
+      "review_objective": "Review original partial, missing, duplicate, stale and reconnected-session field cases; transport/session readiness cannot renew old observations or confer heater permission. No private layout or protocol implementation transferred.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
+    },
+    {
+      "path": "research/stage-09-control-flow.md",
+      "git_blob": "6e1f768d4a82d76037cd5420f4be0e9a16d637e2",
+      "line_ranges": [
+        [
+          5,
+          20
+        ],
+        [
+          34,
+          35
+        ]
+      ],
+      "prior_groups": [
+        "control"
+      ],
+      "reviewed_candidate_groups": [
+        "sensor",
+        "control",
+        "verification"
+      ],
+      "evidence_class": "BOUNDED_REFERENCE_STATIC_LIMIT_ONLY",
+      "conclusion": "Bounded control-flow counts are not runtime counts or safety measures. Candidate lookup monotonicity is not physical calibration. The delay addendum refines incomplete direct-call coverage.",
+      "requirement_ids": [
+        "THM-NR-03-01",
+        "THM-NR-05-01",
+        "THM-NR-05-02",
+        "THM-NR-10-03"
+      ],
+      "task_ids": [
+        "THM-WP-SNS-03",
+        "THM-WP-SNS-04",
+        "THM-WP-SNS-05",
+        "THM-WP-PID-02",
+        "THM-WP-SAF-07"
+      ],
+      "review_objective": "Require independent sensor metrology and measured actual timing; do not adopt reference table, call count or implied period. Read paired delay addendum before using timing context.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
+    },
+    {
+      "path": "research/stage-09-delay-refinement.md",
+      "git_blob": "e585794e42fced1c11eac499d7f7c18670079674",
+      "line_ranges": [
+        [
+          3,
+          5
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "prior_groups": [
+        "control"
+      ],
+      "reviewed_candidate_groups": [
+        "control",
+        "verification"
+      ],
+      "evidence_class": "BOUNDED_REFERENCE_STATIC_LIMIT_ONLY",
+      "conclusion": "Earlier direct-call walker could miss PC-relative call forms; zero reported matches was not evidence of absent delay. Revalidated nominal anchors still do not prove runtime reachability, cadence or time units.",
+      "requirement_ids": [
+        "THM-NR-03-01",
+        "THM-NR-03-02",
+        "THM-NR-10-03"
+      ],
+      "task_ids": [
+        "THM-WP-HAL-12",
+        "THM-WP-PID-02",
+        "THM-WP-SAF-08",
+        "THM-WP-CPU-06"
+      ],
+      "review_objective": "Use explicit timebase and measured deadline/cadence evidence for independently designed control; no reference delay argument, tick rate or timing imported.",
+      "disposition": "ANALYST_ROUTE_REVIEWED_INDEPENDENT_DISPOSITION_PENDING",
+      "direct_product_evidence": false,
+      "independent_approval": false
+    }
+  ],
+  "policy": "Eight historical uncertain topic routes read at the pinned source snapshot. Corrected candidate routing and task-specific review objectives, not actual acceptance or direct product evidence. Historical exception inventory is immutable; remaining 28 topic routes and 15 weak artifact links stay conditional on relevance. Never forward this analyst-only trace to an unexposed implementer."
+}

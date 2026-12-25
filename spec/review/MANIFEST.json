@@ -1,5 +1,5 @@
 {
-  "revision": "05",
+  "revision": "06",
   "status": "REVIEW_PREPARATION_ONLY",
   "input_commit": "15d82102b89008e729bea96633512d5e3f598f67",
   "previous_receipt": "WF01-RECEIPT.json",
@@ -101,5 +101,13 @@
     "revision": "03",
     "scenario_evidence_requirements": 103,
     "workflow_routes": 103
+  },
+  "targeted_source_review": {
+    "path": "spec/review/TARGETED-SOURCE-REVIEW.json",
+    "narrative": "spec/review/TARGETED-SOURCE-REVIEW.md",
+    "access": "ANALYST_ONLY_NEVER_IMPLEMENTER_EXPORT",
+    "reviewed_topic_count": 8,
+    "remaining_topic_routes": 28,
+    "weak_artifact_links_unreviewed": 15
   }
 }

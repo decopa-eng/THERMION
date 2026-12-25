@@ -178,12 +178,12 @@
     "independent_review": false,
     "approved_export": false,
     "receipt": "WF02-PREPARATION-RECEIPT.json",
-    "verification": "SUCCESS",
+    "verification": "REFRESH_PENDING",
     "tested_commit": "eee3c49e8a0ae22f5af2e6a40fc2412bea2d516b",
     "run_id": 51714416279,
     "negative_cases": 43,
     "hash_records": 17,
-    "packet_revision": "05",
+    "packet_revision": "06",
     "historical_verified_receipt": {
       "tested_commit": "ec1ba5189b3ab82f26289bc6881e966337c5932f",
       "run_id": 51709273202
@@ -198,6 +198,14 @@
       "revision": "03",
       "scenario_evidence_requirements": 103,
       "workflow_routes": 103
+    },
+    "targeted_source_review": {
+      "path": "spec/review/TARGETED-SOURCE-REVIEW.json",
+      "narrative": "spec/review/TARGETED-SOURCE-REVIEW.md",
+      "access": "ANALYST_ONLY_NEVER_IMPLEMENTER_EXPORT",
+      "reviewed_topic_count": 8,
+      "remaining_topic_routes": 28,
+      "weak_artifact_links_unreviewed": 15
     }
   },
   "wf03": {

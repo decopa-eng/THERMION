@@ -3,6 +3,15 @@ on:
   push:
     paths:
       - 'spec/review/**'
+      - 'spec/research-index/EXCEPTIONS.json'
+      - 'research/agent98/R024-snapshot-coherency.md'
+      - 'research/agent98/R025-progress-priority.md'
+      - 'research/agent98/R032-integer-range.md'
+      - 'research/agent98/R033-rounding-quantization.md'
+      - 'research/agent98/R036-mixed-signedness.md'
+      - 'research/source-field-freshness.md'
+      - 'research/stage-09-control-flow.md'
+      - 'research/stage-09-delay-refinement.md'
       - 'spec/neutral/**'
       - 'spec/WF0*.md'
       - 'spec/WF01-SOURCE-TRACE.json'
@@ -20,6 +29,15 @@ on:
   pull_request:
     paths:
       - 'spec/review/**'
+      - 'spec/research-index/EXCEPTIONS.json'
+      - 'research/agent98/R024-snapshot-coherency.md'
+      - 'research/agent98/R025-progress-priority.md'
+      - 'research/agent98/R032-integer-range.md'
+      - 'research/agent98/R033-rounding-quantization.md'
+      - 'research/agent98/R036-mixed-signedness.md'
+      - 'research/source-field-freshness.md'
+      - 'research/stage-09-control-flow.md'
+      - 'research/stage-09-delay-refinement.md'
       - 'spec/neutral/**'
       - 'spec/WF0*.md'
       - 'spec/WF01-SOURCE-TRACE.json'
