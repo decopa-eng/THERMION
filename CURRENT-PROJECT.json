@@ -698,8 +698,12 @@
         "packed_ceiling_candidate": {
           "candidate_commit": "b0c102df70568c6bbf9e8b58a0cf3ab3047dc54a",
           "run_id": 51861883247,
-          "status": "CI_PENDING_AT_OBSERVATION",
-          "limit_bytes": 170192
+          "status": "SUCCESS",
+          "limit_bytes": 170192,
+          "job_id": 160338536396,
+          "observed_bytes": 170192,
+          "regressions": 0,
+          "warning_markers": 0
         }
       }
     },
@@ -76094,14 +76098,35 @@
     },
     "checkpoint_encode_optimization": {
       "candidate_commit": "83b6737940b738ee783d8a52a7fc5bfbe20870a2",
-      "status": "CI_PENDING_AT_OBSERVATION",
+      "status": "ISOLATED_SAVING_FULL_INVENTORY_REJECTED_CORRECTION_PENDING",
       "host_run_id": 51861899091,
       "full_run_id": 51861899148,
       "extension_run_id": 51861899107,
       "baseline_put_image_frame_bytes": 112,
       "baseline_full_elf_bytes": 169264,
       "baseline_full_bin_bytes": 170192,
-      "physical_operation_authorized": false
+      "physical_operation_authorized": false,
+      "host_jobs": [
+        160338585032,
+        160338585407
+      ],
+      "checks_per_profile_verified": 166686,
+      "python_methods_verified": 80,
+      "extension_job_id": 160338584991,
+      "isolated_elf_before": 140990,
+      "isolated_elf_after": 140944,
+      "isolated_elf_saving_bytes": 46,
+      "full_job_id": 160338585130,
+      "full_conclusion": "failure",
+      "full_failure": "CHECKPOINT_FUNCTION_INVENTORY_DRIFT",
+      "correction": {
+        "candidate_commit": "18f278d8ac2d51090d905149de44c42a00610b3e",
+        "run_id": 51862269287,
+        "status": "CI_PENDING_AT_OBSERVATION",
+        "existing_function_limits_preserved": 109,
+        "new_helper_limit_bytes": 32,
+        "put_image_limit_bytes": 80
+      }
     },
     "slot_fit": {
       "revision": 1,
