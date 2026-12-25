@@ -1,0 +1,92 @@
+#include "thm/mock_auth.hpp"
+#include "thm/mock_ingress.hpp"
+#include <array>
+#include <cstdio>
+#include <limits>
+#include <type_traits>
+using namespace thm;
+namespace {
+unsigned checks{},failures{};
+void check(bool v,char const* s){++checks;if(!v){++failures;std::fprintf(stderr,"FAIL %s\n",s);}}
+constexpr AuthPolicy policy{{AuthRule{11,FixtureRole::viewer},AuthRule{22,FixtureRole::editor}},5};
+constexpr TrustScope http{TrustTransport::http,1,1},mqtt{TrustTransport::mqtt,1,1},http2{TrustTransport::http,2,2};
+constexpr AuthObservation h{http,20,true},m{mqtt,20,true},h2{http2,20,true};
+constexpr std::array<std::uint8_t,3> read{1,1,0},edit{1,2,50};
+constexpr auto valid=IngressStatus::validated_fixture,denied=IngressStatus::denied,malformed=IngressStatus::malformed;
+AuthRequest req(TrustScope s,std::uint32_t principal,std::uint64_t seq,FixtureOperation op=FixtureOperation::read_status,std::uint8_t value=0){return {s,principal,seq,op,value};}
+}
+int main(){
+    static_assert(!std::is_copy_constructible_v<MockAuth>);
+    MockAuth a(policy);
+    check(!a.bind(h,11,false,0),"unverified identity denied");
+    check(!a.bind(h,11,true,0),"failed generation cannot renew");
+    check(a.bind(h2,11,true,0).has_value(),"new viewer generation");
+    check(a.bind(m,22,true,0).has_value(),"independent editor");
+    auto port=a.port();
+    auto call=[&](auto const& body,TrustScope s,std::uint32_t p,std::uint64_t n,std::optional<AuthObservation> o,Tick t){
+        return validate_mock_ingress(body,s,p,n,o,port,t);
+    };
+    auto r=call(read,http2,11,1,h2,0);
+    check(r.status==valid&&r.candidate==req(http2,11,1),"viewer read");
+    check(call(read,http2,11,1,h2,0).status==denied,"replay");
+    check(call(edit,http2,11,2,h2,0).status==denied,"viewer mutation denied");
+    check(call(read,http2,11,2,h2,0).status==denied,"denied sequence consumed");
+    check(call(edit,mqtt,22,1,m,0).status==valid,"editor fixture candidate");
+    check(call(edit,mqtt,11,2,m,0).status==denied,"wrong principal");
+    check(call(read,mqtt,22,2,m,0).status==valid,"wrong principal not consuming");
+    check(call(read,http2,11,3,m,0).status==IngressStatus::unavailable,"cross scope rejected");
+    check(call(read,http2,11,3,h2,0).status==valid,"other lane unaffected");
+    check(call(read,http2,11,0,h2,0).status==malformed,"zero sequence");
+    for(auto bad:{std::array<std::uint8_t,3>{2,1,0},{1,0,0},{1,1,1},{1,2,101},{1,255,0}}){
+        check(call(bad,http2,11,4,h2,0).status==malformed,"invalid body");
+    }
+    std::array<std::uint8_t,4> extra{1,1,0,0};
+    check(call(extra,http2,11,4,h2,0).status==malformed,"extra bytes");
+    check(validate_mock_ingress({},http2,11,4,h2,port,0).status==malformed,"empty input");
+    check(call(read,http2,11,4,h2,0).status==valid,"malformed input not admitted");
+    check(validate_mock_ingress(read,http2,11,5,h2,{},0).status==IngressStatus::unavailable,"missing service");
+    int dummy=0;
+    AuthPort mismatch{&dummy,[](void*,AuthRequest const& r,std::optional<AuthObservation>,Tick) noexcept{
+        auto other=r;++other.sequence;return AuthDecision{AuthStatus::allowed_fixture,other};
+    }};
+    check(validate_mock_ingress(read,http2,11,5,h2,mismatch,0).status==denied,"wrong returned correlation");
+    check(call(read,http2,11,5,h2,5).status==denied,"inclusive auth expiry");
+    check(!a.bind(h2,11,true,5),"expired generation cannot renew");
+    MockAuth changed(policy);check(changed.bind(h,22,true,0).has_value(),"deadline setup");
+    auto altered=h;altered.deadline=21;
+    check(changed.authorize(req(http,22,1),altered,1).status==AuthStatus::unavailable,"deadline cannot extend");
+    check(changed.authorize(req(http,22,2),h,1).status==AuthStatus::unavailable,"no resurrection");
+    MockAuth rotate(policy);check(rotate.bind(h,22,true,0).has_value(),"rotation setup");
+    check(!rotate.bind(h2,22,false,1),"new denied generation retires old");
+    check(rotate.authorize(req(http,22,1),h,1).status==AuthStatus::unavailable,"old binding retired");
+    check(!rotate.bind(h2,22,true,1),"failed new generation not renewable");
+    MockAuth lost(policy);check(lost.bind(h,22,true,0).has_value(),"loss setup");
+    check(lost.authorize(req(http,22,1),std::nullopt,1).status==AuthStatus::unavailable,"loss clears binding");
+    check(lost.authorize(req(http,22,2),h,1).status==AuthStatus::unavailable,"old observation cannot revive");
+    check(lost.bind(h2,22,true,1).has_value(),"new binding");
+    lost.revoke(http,1);
+    check(lost.authorize(req(http2,22,1),h2,1).status==AuthStatus::allowed_fixture,"old revoke no effect");
+    lost.revoke(http2,1);
+    check(lost.authorize(req(http2,22,2),h2,1).status==AuthStatus::unavailable,"scope revoked");
+    MockAuth clock(policy);check(clock.bind(h,22,true,2).has_value(),"clock setup");
+    check(clock.authorize(req(http,22,1),h,1).status==AuthStatus::unavailable&&!clock.bind(h2,22,true,3),"clock fault latched");
+    MockAuth max(policy);constexpr auto end=std::numeric_limits<Tick>::max();
+    auto near=h;near.deadline=end;
+    auto binding=max.bind(near,22,true,end-2);
+    check(binding&&binding->deadline==end,"deadline clamps before addition");
+    check(max.authorize(req(http,22,1),near,end).status==AuthStatus::unavailable,"max deadline expires");
+    MockAuth revoke(policy);check(revoke.bind(h,22,true,0).has_value()&&revoke.bind(m,22,true,0).has_value(),"all lanes");
+    revoke.revoke_all();
+    check(revoke.authorize(req(http,22,1),h,0).status==AuthStatus::unavailable&&
+          revoke.authorize(req(mqtt,22,1),m,0).status==AuthStatus::unavailable,"all lanes retired");
+    for(unsigned i=0;i<4;++i){
+        auto bad=policy;
+        if(i==0){bad.lifetime=0;}
+        if(i==1){bad.rules[0].principal=0;}
+        if(i==2){bad.rules[1].principal=11;}
+        if(i==3){bad.rules[0].role=static_cast<FixtureRole>(255);}
+        MockAuth x(bad);check(!x.bind(h,22,true,0),"invalid policy");
+    }
+    std::printf("THERMION_AUTH_API_CHECKS %u/%u\n",checks-failures,checks);
+    return failures?1:0;
+}

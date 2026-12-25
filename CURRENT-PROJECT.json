@@ -803,7 +803,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "VERIFIED_SYNTHETIC_TLS_REV10",
+    "status": "TLS_REV10_VERIFIED_AUTH_API_REV11_CI_PENDING",
     "scope": "HOST_ONLY_SEPARATE_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -832,11 +832,17 @@
       "firmware/network_mock/components/thm_contracts/include/thm/tls_mock_contracts.hpp",
       "firmware/network_mock/components/thm_tls/include/thm/mock_tls_policy.hpp",
       "firmware/network_mock/components/thm_tls/mock_tls_policy.cpp",
-      "firmware/network_mock/tests/tls_tests.cpp"
+      "firmware/network_mock/tests/tls_tests.cpp",
+      "firmware/network_mock/components/thm_contracts/include/thm/auth_mock_contracts.hpp",
+      "firmware/network_mock/components/thm_auth/include/thm/mock_auth.hpp",
+      "firmware/network_mock/components/thm_auth/mock_auth.cpp",
+      "firmware/network_mock/components/thm_api/include/thm/mock_ingress.hpp",
+      "firmware/network_mock/components/thm_api/mock_ingress.cpp",
+      "firmware/network_mock/tests/auth_api_tests.cpp"
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Review WF10 resource ownership and compile/link isolation, then bounded scoped authentication/authorization and application ingress contracts. No physical or product promotion.",
+    "next": "Verify synthetic auth/API service boundary, scope/replay/expiry and review live observation loss handling; no real authentication or mutation.",
     "receipt": "WF10-TLS-REV10-RECEIPT.json",
     "tested_commit": "c759788f7df98d5f85b4a585cd5fe50d7408a7d9",
     "run_id": 51766147098,

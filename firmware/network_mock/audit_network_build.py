@@ -12,7 +12,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent
 GRAPH = json.loads((ROOT.parent.parent / "spec/MODULE-GRAPH.json").read_text())
 MODULES = {x["id"]: x for x in GRAPH["modules"]}
-OWNERS = {"thm_wifi", "thm_http", "thm_mqtt", "thm_websocket", "thm_tls"}
+OWNERS = {"thm_wifi", "thm_http", "thm_mqtt", "thm_websocket", "thm_tls", "thm_auth", "thm_api"}
 CONTRACT_ROOTS = {
     (ROOT / "components/thm_contracts/include").resolve(),
     (ROOT.parent / "host/components/thm_contracts/include").resolve(),
@@ -25,7 +25,8 @@ TEST_OWNERS = {
     "http_request_tests.cpp": {"thm_http", "thm_wifi"},
     "mqtt_tests.cpp": {"thm_mqtt", "thm_wifi"},
     "websocket_tests.cpp": {"thm_websocket", "thm_wifi"},
-    "tls_tests.cpp": OWNERS,
+    "tls_tests.cpp": {"thm_wifi", "thm_http", "thm_mqtt", "thm_websocket", "thm_tls"},
+    "auth_api_tests.cpp": {"thm_auth", "thm_api"},
 }
 
 
