@@ -1,0 +1,35 @@
+{
+  "status": "VERIFIED_WEBSOCKET_REV08_AND_NETWORK_COMPILE_AUDIT",
+  "tested_commit": "aab6567f05509a99b8b75dbb92d9afb4873179b0",
+  "run_id": 51765589245,
+  "job_ids": [
+    160030640244,
+    160030640398
+  ],
+  "profiles": [
+    "normal",
+    "ASan/UBSan"
+  ],
+  "existing_host_checks_per_profile": 1667,
+  "wifi_checks_per_profile": 83,
+  "http_session_checks_per_profile": 93,
+  "http_request_checks_per_profile": 12951,
+  "mqtt_checks_per_profile": 2900,
+  "websocket_checks_per_profile": 2955,
+  "total_checks_per_profile": 20649,
+  "ctest_per_profile": 20,
+  "warning_markers": 0,
+  "other_successful_runs": [
+    51765589266,
+    51765589170,
+    51765589134
+  ],
+  "network_compile_audit": {
+    "translation_units": 10,
+    "owners": 4,
+    "negative_cases": 8
+  },
+  "scope": "HOST_ONLY_SYNTHETIC",
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

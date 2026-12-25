@@ -52,3 +52,11 @@ target_link_libraries(thm_websocket PUBLIC thm_network_contracts)
 add_executable(thm_websocket_tests tests/websocket_tests.cpp)
 target_link_libraries(thm_websocket_tests PRIVATE thm_websocket thm_wifi)
 add_test(NAME network_mock_websocket COMMAND thm_websocket_tests)
+
+# Synthetic trust-policy service; only the test composes independent owners.
+add_library(thm_tls STATIC components/thm_tls/mock_tls_policy.cpp)
+target_include_directories(thm_tls PUBLIC components/thm_tls/include)
+target_link_libraries(thm_tls PUBLIC thm_network_contracts)
+add_executable(thm_tls_tests tests/tls_tests.cpp)
+target_link_libraries(thm_tls_tests PRIVATE thm_tls thm_wifi thm_http thm_mqtt thm_websocket)
+add_test(NAME network_mock_tls_policy COMMAND thm_tls_tests)
