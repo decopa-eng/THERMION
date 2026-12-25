@@ -75772,7 +75772,7 @@
     }
   },
   "wf14": {
-    "status": "REV01_VERIFIED_REV02_LIFECYCLE_CI_PENDING",
+    "status": "REV02_VERIFIED_REV03_CHECKPOINT_CODEC_CI_PENDING",
     "scope": "SEPARATE_HOST_ONLY_NO_OPERATION_OR_PROVIDER_SELECTION",
     "contract_revision": 1,
     "paths": [
@@ -75784,7 +75784,10 @@
       "firmware/update_mock/README.md",
       "firmware/update_mock/include/update_lifecycle.hpp",
       "firmware/update_mock/update_lifecycle.cpp",
-      "firmware/update_mock/tests/lifecycle_tests.cpp"
+      "firmware/update_mock/tests/lifecycle_tests.cpp",
+      "firmware/update_mock/include/update_checkpoint.hpp",
+      "firmware/update_mock/update_checkpoint.cpp",
+      "firmware/update_mock/tests/checkpoint_tests.cpp"
     ],
     "task_ids": [
       "THM-WP-OTA-02",
@@ -75799,11 +75802,13 @@
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
     "declared_checks_per_profile": 5153,
-    "next": "Verify one-shot lifecycle CI; no actual operation or durable generation claim.",
-    "receipt": "WF14-IMAGE-COMPATIBILITY-REV01-RECEIPT.json",
-    "tested_commit": "ee3772a4c887b93ba91dd3b539a7dad75b114ea6",
-    "run_id": 51841849056,
-    "verified_checks_per_profile": 5153,
-    "lifecycle_revision": 1
+    "next": "Verify checkpoint codec CI; valid historical record requires fresh reconciliation; no real storage or operation.",
+    "receipt": "WF14-LIFECYCLE-REV02-RECEIPT.json",
+    "tested_commit": "8dc9efe46cf51806bd509b947f1b0f2fa832cfbd",
+    "run_id": 51842649920,
+    "verified_checks_per_profile": 27203,
+    "lifecycle_revision": 1,
+    "checkpoint_revision": 1,
+    "checkpoint_bytes": 166
   }
 }

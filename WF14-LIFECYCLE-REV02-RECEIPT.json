@@ -1,0 +1,23 @@
+{
+  "status": "VERIFIED_ONE_SHOT_HOST_FIXTURE",
+  "tested_commit": "8dc9efe46cf51806bd509b947f1b0f2fa832cfbd",
+  "run_id": 51842649920,
+  "jobs": {
+    "normal": 160276756526,
+    "sanitizer": 160276756275
+  },
+  "image_checks_per_profile": 5153,
+  "lifecycle_checks_per_profile": 22050,
+  "checks_per_profile": 27203,
+  "ctest_per_profile": 2,
+  "warning_markers_per_profile": 0,
+  "other_workflows": [
+    51842649893,
+    51842649890,
+    51842649947,
+    51842649956
+  ],
+  "physical_operation_authorized": false,
+  "durable_storage_verified": false,
+  "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE"
+}

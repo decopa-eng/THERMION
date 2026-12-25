@@ -26,3 +26,8 @@ target_sources(thm_update_mock PRIVATE update_lifecycle.cpp)
 add_executable(thm_update_lifecycle_tests tests/lifecycle_tests.cpp)
 target_link_libraries(thm_update_lifecycle_tests PRIVATE thm_update_mock)
 add_test(NAME offline_update_lifecycle COMMAND thm_update_lifecycle_tests)
+# Historical byte record, not a storage backend or boot resume token.
+target_sources(thm_update_mock PRIVATE update_checkpoint.cpp)
+add_executable(thm_update_checkpoint_tests tests/checkpoint_tests.cpp)
+target_link_libraries(thm_update_checkpoint_tests PRIVATE thm_update_mock)
+add_test(NAME offline_update_checkpoint COMMAND thm_update_checkpoint_tests)
