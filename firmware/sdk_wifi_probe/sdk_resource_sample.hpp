@@ -16,4 +16,22 @@ struct ResourceSample {
 // it does not bound SDK heap traversal or scheduling delays. No allocation,
 // log, timer creation, min reset, or control authority in this adapter.
 [[nodiscard]] ResourceSample sample_internal_heap(std::uint64_t max_elapsed_us) noexcept;
+// Exact INTERNAL & DMA & 8BIT capability intersection. This is a subset
+// of the internal 8-bit pool, NOT additional memory.
+[[nodiscard]] ResourceSample sample_internal_dma_heap(std::uint64_t max_elapsed_us) noexcept;
+enum class HeapPairStatus : std::uint8_t {
+    invalid_budget, internal_failed, dma_failed, invalid_clock, too_slow, sampled
+};
+// Sequential observations with separate brackets, never an atomic snapshot.
+// Do not sum these overlapping pools or require simultaneous subset totals.
+struct HeapPairSample {
+    HeapPairStatus status{HeapPairStatus::invalid_budget};
+    ResourceSampleStatus detail{ResourceSampleStatus::invalid_budget};
+    ResourceSample internal{};
+    ResourceSample dma{};
+};
+// Whole-pair budget is checked after SDK calls; neither SDK query is
+// preempted by this budget. Output contains no partial metrics on failure.
+[[nodiscard]] HeapPairStatus sample_internal_heap_pair(HeapPairSample& out,
+    std::uint64_t max_elapsed_us) noexcept;
 }

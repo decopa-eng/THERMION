@@ -57,7 +57,7 @@ ABI_FIELDS = {
     "boot": {"abi_bytes"},
     "binding": {"abi_including_teardown_bytes"},
     "activation": {"abi_bytes"},
-    "resource": {"abi_bytes"},
+    "resource": {"abi_bytes","abi_pair_bytes"},
 }
 
 def abi_sizes(owner, receipt):

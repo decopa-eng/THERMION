@@ -24,7 +24,7 @@ def build_profile(work, requested):
     write(work/"main/main.cpp",'extern "C" void app_main() {}\n')
     write(work/"main/CMakeLists.txt",'idf_component_register(SRCS "main.cpp" PRIV_REQUIRES wifi_probe)\n')
     probe=work/"components/wifi_probe/abi.cpp"
-    write(probe,'#include "sdk_wifi_registration.hpp"\n#include "sdk_wifi_drain_probe.hpp"\n#include "sdk_wifi_stop_probe.hpp"\n#include "sdk_wifi_teardown.hpp"\n#include "sdk_wifi_boot_preparation.hpp"\n#include "sdk_wifi_prepared_session.hpp"\n#include "sdk_wifi_start_probe.hpp"\n#include "sdk_resource_sample.hpp"\nextern "C" { unsigned char thm_sdk_inbox_abi[sizeof(thm::SdkWifiInbox)]{}; unsigned char thm_sdk_registration_abi[sizeof(thm::SdkWifiRegistration)]{}; unsigned char thm_sdk_drain_abi[sizeof(thm::SdkWifiDrainProbe)]{}; unsigned char thm_sdk_stop_abi[sizeof(thm::SdkWifiStopProbe)]{}; unsigned char thm_sdk_teardown_abi[sizeof(thm::SdkWifiTeardown)]{}; unsigned char thm_sdk_boot_abi[sizeof(thm::SdkWifiBootPreparation)]{}; unsigned char thm_sdk_binding_abi[sizeof(thm::SdkWifiPreparedSession)]{}; unsigned char thm_sdk_start_abi[sizeof(thm::SdkWifiStartProbe)]{}; unsigned char thm_sdk_resource_abi[sizeof(thm::ResourceSample)]{}; }\n')
+    write(probe,'#include "sdk_wifi_registration.hpp"\n#include "sdk_wifi_drain_probe.hpp"\n#include "sdk_wifi_stop_probe.hpp"\n#include "sdk_wifi_teardown.hpp"\n#include "sdk_wifi_boot_preparation.hpp"\n#include "sdk_wifi_prepared_session.hpp"\n#include "sdk_wifi_start_probe.hpp"\n#include "sdk_resource_sample.hpp"\nextern "C" { unsigned char thm_sdk_inbox_abi[sizeof(thm::SdkWifiInbox)]{}; unsigned char thm_sdk_registration_abi[sizeof(thm::SdkWifiRegistration)]{}; unsigned char thm_sdk_drain_abi[sizeof(thm::SdkWifiDrainProbe)]{}; unsigned char thm_sdk_stop_abi[sizeof(thm::SdkWifiStopProbe)]{}; unsigned char thm_sdk_teardown_abi[sizeof(thm::SdkWifiTeardown)]{}; unsigned char thm_sdk_boot_abi[sizeof(thm::SdkWifiBootPreparation)]{}; unsigned char thm_sdk_binding_abi[sizeof(thm::SdkWifiPreparedSession)]{}; unsigned char thm_sdk_start_abi[sizeof(thm::SdkWifiStartProbe)]{}; unsigned char thm_sdk_resource_abi[sizeof(thm::ResourceSample)]{}; unsigned char thm_sdk_heap_pair_abi[sizeof(thm::HeapPairSample)]{}; }\n')
     source=SDK/"sdk_wifi_inbox.cpp"
     registration=SDK/"sdk_wifi_registration.cpp"
     drain=SDK/"sdk_wifi_drain_probe.cpp"
@@ -167,6 +167,8 @@ def build_profile(work, requested):
             xnames<={"heap_caps_get_info","esp_timer_get_time","memset","memcpy"},"unexpected resource imports: "+str(xnames))
     xa=[x.split() for x in symbols if x.startswith("thm_sdk_resource_abi ")]
     require(len(xa)==1 and len(xa[0])==4 and xa[0][1] in {"B","D"},"resource ABI symbol")
+    xp=[x.split() for x in symbols if x.startswith("thm_sdk_heap_pair_abi ")]
+    require(len(xp)==1 and len(xp[0])==4 and xp[0][1] in {"B","D"},"heap pair ABI symbol")
     receipt={"scope":"sdk_callback_collector_compile_only",
           "text":text,"data":data,"bss":bss,"abi_bytes":int(abi[0][3],16),
           "stack_rows":len(rows),"max_frame":max(rows,key=lambda x:x["bytes"]),
@@ -174,7 +176,7 @@ def build_profile(work, requested):
           "undefined_symbols":undefined,"compiler":run("riscv32-esp-elf-g++","--version").splitlines()[0],
           "sdkconfig_sha256":sha(config.encode()),"source_sha256":sha(source.read_bytes()),
           "metadata":meta,"configure_probes":before,"direct_compile_commands":11,"linked_image":False,
-          "resource":{"text":xt,"data":xd,"bss":xb,"abi_bytes":int(xa[0][3],16),"stack_rows":len(xr),"max_frame":max(xr,key=lambda x:x["bytes"]),"unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in xr),"undefined_symbols":xi,"source_sha256":sha(resource.read_bytes()),"metadata":resource_meta},
+          "resource":{"text":xt,"data":xd,"bss":xb,"abi_bytes":int(xa[0][3],16),"abi_pair_bytes":int(xp[0][3],16),"stack_rows":len(xr),"max_frame":max(xr,key=lambda x:x["bytes"]),"unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in xr),"undefined_symbols":xi,"source_sha256":sha(resource.read_bytes()),"metadata":resource_meta},
           "abi_probe":{"source_sha256":sha(probe.read_bytes()),"metadata":records[probe][1],"symbols":symbols},
           "activation":{"text":at,"data":ad,"bss":ab,"abi_bytes":int(aa[0][3],16),"stack_rows":len(ar),
           "max_frame":max(ar,key=lambda x:x["bytes"]),"unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in ar),
