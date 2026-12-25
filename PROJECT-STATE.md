@@ -1,6 +1,6 @@
 # THERMION — Current project state and continuity ledger
 
-Last updated: 2026-12-25 | Input baseline: `b3f9213fbf1fba05cab09032ff414acdefc93e23` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
+Last updated: 2026-12-25 | Input baseline: `6631745f2f3622365fa39520fcaa51f35259e4a5` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
 
 ## Current phase
 
@@ -64,3 +64,10 @@ Date / agent and role / input HEAD / branch or PR / task IDs / status / changed 
 - Rev 02.1 follow-up: committed graph independently rechecked using topological elimination (3/3 acyclic, exclusive raw backend). Added [runtime ports](spec/MODULE-PORTS.md) and declarative checker; 26/26 negative runtime-binding cases rejected. Total 57/57 design mutations rejected; not product tests. CI run for combined checks not yet verified. No changes to backlog counts or acceptance gates.
 
 - Rev 02.2: graph + port CI verified at `b3f9213fbf1fba05cab09032ff414acdefc93e23`: [run 51700700905](https://github.com/decopa-eng/THERMION/actions/runs/51700700905), 57/57 rejected mutations, two passing checkers. Added exact reviewed dependency/profile policy and 17 essential port rules (20/20 additional negative cases rejected in review environment); pinned official checkout v7.0.1 Node24 action. Combined 77 declared design mutations; combined CI not yet verified. No product acceptance or new hardware/target execution.
+
+## 2026-12-25 — Rev 02.2 final design verification
+
+- [Final CI run 51700953136](https://github.com/decopa-eng/THERMION/actions/runs/51700953136), job 159821959931, tested commit `6631745f2f3622365fa39520fcaa51f35259e4a5`: completed SUCCESS. Verified actual checkout and log: three passing suites, 77/77 negative mutations rejected, zero warning markers (50,541 characters). Pinned checkout v7.0.1 Node24 resolved previous deprecation warning. This supersedes earlier CI-pending status.
+- [Architecture receipt](spec/MODULAR-ARCHITECTURE-RECEIPT.json) records seven review/refinement passes and final CI verification. 33 logical modules, three profiles, 39 proposed runtime binding records. Three declared graphs acyclic; raw actuator backend excluded from both mocks, only output gate consumes it in candidate. No product-code or deployment claim.
+- Bounded design review closed; no further concrete design-level defect found within these checks. No perfection claim; actual independent review, contract implementation, generated dependency/include/link checks, runtime timing/resource measurements and physical safety validation remain open. Preserve 342 backlog entries, 8/16 optimization checkpoints and P0/clean-room gates.
+- Next action: independently reviewed implementation-neutral contract and non-actuating SDK/host feasibility, then actual admitted component implementation and measured evidence; avoid redundant design-only replay.

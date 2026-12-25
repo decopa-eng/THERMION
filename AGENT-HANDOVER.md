@@ -34,3 +34,9 @@ If interrupted, leave a reproducible next step. A replacement agent may resume o
 
 
 Architecture Rev 02: inspect the declared graph, review receipt and proposed 33-component structure before design changes. Run the design validator; actual build/link and safety evidence remain mandatory. Do not confuse design-only profiles with authorization to execute hardware.
+
+
+## Current modular architecture (Rev 02.2)
+
+- [Architecture](spec/MODULAR-ARCHITECTURE.md), [compile graph](spec/MODULE-GRAPH.json), [runtime port contract](spec/MODULE-PORTS.md), [binding registry](spec/MODULE-PORTS.json), [review record](spec/MODULAR-ARCHITECTURE-REVIEW.md), [verified receipt](spec/MODULAR-ARCHITECTURE-RECEIPT.json).
+- Run all three design checkers: `node tools/check_modular_architecture.cjs`, `node tools/check_modular_ports.cjs`, `node tools/check_modular_policy.cjs`. Latest verified [CI](https://github.com/decopa-eng/THERMION/actions/runs/51700953136): 77/77 negative scenarios rejected, 3/3 suites passed, no warning markers. Do not treat these design checks as actual firmware or hardware evidence. 33 logical components are proposed, not implemented. Independent admission and actual generated graph, runtime and physical checks remain open.
