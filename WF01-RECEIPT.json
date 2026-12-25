@@ -1,6 +1,209 @@
 {
-  "status": "PENDING",
-  "input_commit": "390b0e07ec0b4110ed87223311de64d5f4034fd9",
-  "scope": "Analyst draft submission, no independent review, no product task closure",
-  "workflow_stage": "WF-01"
+  "status": "VERIFIED_DRAFT_SUBMISSION",
+  "stage": "WF-01",
+  "tested_commit": "a9f1423ed24f4032abff6a10fffc6a283b42e1a0",
+  "run_id": 51708503971,
+  "job_id": 159846705176,
+  "checkout_verified": true,
+  "warning_markers": 0,
+  "result": {
+    "passed": true,
+    "errors": [],
+    "negative_cases": [
+      {
+        "name": "missing requirement",
+        "rejected": true
+      },
+      {
+        "name": "duplicate requirement",
+        "rejected": true
+      },
+      {
+        "name": "false approval",
+        "rejected": true
+      },
+      {
+        "name": "physical permission",
+        "rejected": true
+      },
+      {
+        "name": "borrowed pin",
+        "rejected": true
+      },
+      {
+        "name": "missing oracle",
+        "rejected": true
+      },
+      {
+        "name": "invented limit",
+        "rejected": true
+      },
+      {
+        "name": "decision prematurely closed",
+        "rejected": true
+      },
+      {
+        "name": "optional heat auto admitted",
+        "rejected": true
+      },
+      {
+        "name": "fan feedback presumed",
+        "rejected": true
+      },
+      {
+        "name": "SAF wording changed",
+        "rejected": true
+      },
+      {
+        "name": "missing task",
+        "rejected": true
+      },
+      {
+        "name": "task result fabricated",
+        "rejected": true
+      },
+      {
+        "name": "wrong task owner",
+        "rejected": true
+      },
+      {
+        "name": "source-sensitive task handed off",
+        "rejected": true
+      },
+      {
+        "name": "missing module",
+        "rejected": true
+      },
+      {
+        "name": "raw port widened",
+        "rejected": true
+      },
+      {
+        "name": "test falsely run",
+        "rejected": true
+      },
+      {
+        "name": "unpinned source",
+        "rejected": true
+      },
+      {
+        "name": "missing package",
+        "rejected": true
+      },
+      {
+        "name": "independence fabricated",
+        "rejected": true
+      },
+      {
+        "name": "exception promoted",
+        "rejected": true
+      },
+      {
+        "name": "optimization accepted",
+        "rejected": true
+      },
+      {
+        "name": "risk closed",
+        "rejected": true
+      },
+      {
+        "name": "bypass WF02",
+        "rejected": true
+      }
+    ],
+    "counts": {
+      "requirements": 89,
+      "domains": 25,
+      "safety": 14,
+      "decisions": 17,
+      "features": 18,
+      "risks": 16,
+      "tasks": 342,
+      "modules": 33,
+      "ports": 62,
+      "requirement_tests": 89,
+      "sources": 98,
+      "corrections": 10
+    },
+    "scope": "Static draft consistency only; not independent semantic review or actual firmware tests."
+  },
+  "regression": {
+    "workflow": {
+      "run_id": 51708392374,
+      "tested_commit": "8e8d7f47d1e58ef018f59ea10fa1282492371442",
+      "conclusion": "success"
+    },
+    "documentation": {
+      "run_id": 51708503974,
+      "tested_commit": "a9f1423ed24f4032abff6a10fffc6a283b42e1a0",
+      "conclusion": "success"
+    }
+  },
+  "candidate_files": [
+    {
+      "path": "spec/neutral/BEHAVIORAL-SPECIFICATION.md",
+      "git_blob": "e8c3fcefbca20278c927d122f50f078696126568"
+    },
+    {
+      "path": "spec/neutral/BEHAVIORAL-SPECIFICATION.json",
+      "git_blob": "01ae56d235b3c8a1e372375cc26d1439da7c3ad3"
+    },
+    {
+      "path": "spec/neutral/RISK-REGISTER.json",
+      "git_blob": "c3450260394011fbcb349b0a157dedc03e0abd92"
+    },
+    {
+      "path": "spec/neutral/VERIFICATION-PLAN.json",
+      "git_blob": "b8ebea422c2a86f1cb2061f3bd7dc883a249dcac"
+    },
+    {
+      "path": "spec/WF01-SOURCE-TRACE.json",
+      "git_blob": "f89c69418b3efc787329a2ea29572c9d83d58018"
+    },
+    {
+      "path": "spec/WF02-REVIEW-SUBMISSION.md",
+      "git_blob": "67aaed18b77f4ac0881b688a833f65f015da3bb0"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "THM-WP-CR-01",
+      "state": "PARTIAL_REVIEW_REQUIRED",
+      "detail": "Role separation defined; actual independent reviewer and implementer not attested."
+    },
+    {
+      "id": "THM-WP-CR-02",
+      "state": "PARTIAL_REVIEW_REQUIRED",
+      "detail": "89 neutral behavioral requirements drafted; independent disposition pending."
+    },
+    {
+      "id": "THM-WP-CR-03",
+      "state": "PARTIAL_REVIEW_REQUIRED",
+      "detail": "98 package pointers and correction trace linked; relevant raw semantic verification remains required."
+    },
+    {
+      "id": "THM-WP-CR-05",
+      "state": "PARTIAL_REVIEW_REQUIRED",
+      "detail": "Input categories and provenance pointers documented; selected dependency license admission/SBOM pending."
+    },
+    {
+      "id": "THM-WP-CR-06",
+      "state": "PARTIAL_REVIEW_REQUIRED",
+      "detail": "342 task and 89 requirement test objectives linked; code and executed results absent."
+    },
+    {
+      "id": "THM-WP-CR-07",
+      "state": "PARTIAL_REVIEW_REQUIRED",
+      "detail": "33 module roles and 62 bindings reviewed as proposal; independent architecture admission and generated graph pending."
+    },
+    {
+      "id": "THM-WP-SEC-01",
+      "state": "PARTIAL_REVIEW_REQUIRED",
+      "detail": "16 open risk/threat controls drafted; residual risk unassessed."
+    }
+  ],
+  "independent_review": false,
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false,
+  "scope": "Verified static draft submission only, not independent review or product test."
 }

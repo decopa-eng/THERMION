@@ -161,6 +161,9 @@
     "source_packages": 98,
     "independent_review": false,
     "receipt": "WF01-RECEIPT.json",
-    "verification": "PENDING"
+    "verification": "SUCCESS",
+    "tested_commit": "a9f1423ed24f4032abff6a10fffc6a283b42e1a0",
+    "run_id": 51708503971,
+    "negative_cases": 25
   }
 }
