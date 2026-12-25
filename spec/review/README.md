@@ -5,10 +5,14 @@ Status: REVIEW PREPARATION ONLY. No actual reviewer, independent attestation, ap
 ## Review order
 
 1. Establish the reviewer's actual independent status and exposure before reviewing the candidate. Record any conflicts. The source-exposed preparer cannot supply the independent decision.
-2. Verify the pinned input and exact candidate hashes. Review [behavioral specification](../neutral/BEHAVIORAL-SPECIFICATION.md), [risk register](../neutral/RISK-REGISTER.md), and [contract candidate](CONTRACT-CANDIDATE.json). The [decision inventory](DECISIONS.json) has 249 review rows, not new tasks. Manifest Rev02 refreshes SDK evidence without changing any decision row or neutral candidate. Cross-check against reviewer-only material as permitted; never forward raw source or the whole repository to the implementer.
+2. Verify the pinned input and exact candidate hashes. Review [behavioral specification](../neutral/BEHAVIORAL-SPECIFICATION.md), [risk register](../neutral/RISK-REGISTER.md), and [contract candidate](CONTRACT-CANDIDATE.json). The [decision inventory](DECISIONS.json) has 249 review rows, not new tasks. Manifest Rev03 adds the safety-specific review supplement, retaining Rev02 SDK evidence and the same decision rows and pinned neutral candidate. Cross-check against reviewer-only material as permitted; never forward raw source or the whole repository to the implementer.
 3. Review each applicable requirement, original SAF, feature, unknown, risk, module and binding. Group rationale where sensible; explicitly reject or defer unresolved scope. A reviewed unknown stays unknown. No numeric values, board map, algorithm parameters or product evidence are admitted by this packet.
 4. Establish a separate implementer exposure/role statement and approved exact neutral subset. Include only independently approved neutral requirements, contracts and test objectives; explicit public SDK and dependency allowlist with versions/licenses. Hash the actual exported files. Do not forward reviewer-only trace, task plan, research history, or the full candidate indiscriminately.
 5. Record actual independent decision with exact scope, evidence, rationale, reviewer identity/role, date, and receipt. CR-04 and CR-08 remain OPEN until this occurs. Independent development admission is not physical authorization. No checker can generate or substitute for the attestation.
+
+## Safety-specific review supplement
+
+Review [SAFETY-TRACE.md](SAFETY-TRACE.md) and its [machine-readable trace](SAFETY-TRACE.json) alongside the 14 existing SAF decisions. Direct requirement links distinguish open/short circuit, independent element/chamber limits, watchdog progress and physical protection evidence. 31 scenario objectives are not executed tests or new backlog tasks. Review all open decisions and qualified evidence tiers; no host-only replacement for physical acceptance.
 
 ## Scope counts
 

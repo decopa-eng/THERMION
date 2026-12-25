@@ -178,17 +178,24 @@
     "independent_review": false,
     "approved_export": false,
     "receipt": "WF02-PREPARATION-RECEIPT.json",
-    "verification": "SUCCESS",
+    "verification": "REFRESH_PENDING",
     "tested_commit": "746c734bca5404e16b78ac5a2b63760c56448ee9",
     "run_id": 51712327519,
     "negative_cases": 22,
     "hash_records": 15,
-    "packet_revision": "02",
+    "packet_revision": "03",
     "historical_verified_receipt": {
       "tested_commit": "ec1ba5189b3ab82f26289bc6881e966337c5932f",
       "run_id": 51709273202
     },
-    "remaining": "Actual independent reviewer and implementer role attestations, disposition and exact approved subset; no self-approval or automatic export."
+    "remaining": "Actual independent reviewer and implementer role attestations, disposition and exact approved subset; no self-approval or automatic export.",
+    "safety_trace": {
+      "path": "spec/review/SAFETY-TRACE.json",
+      "narrative": "spec/review/SAFETY-TRACE.md",
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "rows": 14,
+      "scenario_objectives": 31
+    }
   },
   "wf03": {
     "status": "SDK_ONLY_LINK_VERIFIED",

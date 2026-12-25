@@ -1,0 +1,671 @@
+{
+  "revision": "01",
+  "status": "DRAFT_REVIEW_REQUIRED",
+  "source_spec_revision": "02",
+  "purpose": "Exact primary safety trace and separate scenario objectives; supplements broad candidate routing without altering prior pinned files or creating backlog tasks.",
+  "physical_operation_authorized": false,
+  "independent_review": false,
+  "rows": [
+    {
+      "safety_id": "THM-SAF-001",
+      "task_id": "THM-WP-SAF-01",
+      "original_safety_text": "Default to safe output state; verify actual board-level off behavior under reset and partial power.",
+      "primary_requirements": [
+        "THM-NR-01-01",
+        "THM-NR-01-03",
+        "THM-NR-02-01",
+        "THM-NR-02-02",
+        "THM-NR-02-03",
+        "THM-NR-08-02"
+      ],
+      "direct_domains": [
+        "AC01",
+        "AC02",
+        "AC08"
+      ],
+      "decision_ids": [
+        "D01",
+        "D02",
+        "D03"
+      ],
+      "required_evidence_tiers": [
+        "HOST_MOCK",
+        "QUALIFIED_BOARD",
+        "QUALIFIED_PROTECTION"
+      ],
+      "scenario_objectives": [
+        {
+          "id": "SAF-V-01-RESET",
+          "condition": "Cold/warm restart and invalid identity",
+          "oracle": "Heat authority remains inhibited; no old permit survives.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "SAF-V-01-PRE_APP",
+          "condition": "Pre-application and partial-power observation",
+          "oracle": "Qualified independent evidence of actual safe output state; software state alone is insufficient.",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "independent_approval": false,
+      "physical_evidence": null
+    },
+    {
+      "safety_id": "THM-SAF-002",
+      "task_id": "THM-WP-SAF-02",
+      "original_safety_text": "Detect sensor open circuit.",
+      "primary_requirements": [
+        "THM-NR-04-03",
+        "THM-NR-05-02",
+        "THM-NR-06-04",
+        "THM-NR-08-04"
+      ],
+      "direct_domains": [
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC08"
+      ],
+      "decision_ids": [
+        "D02",
+        "D04"
+      ],
+      "required_evidence_tiers": [
+        "HOST_MOCK",
+        "QUALIFIED_METROLOGY"
+      ],
+      "scenario_objectives": [
+        {
+          "id": "SAF-V-02-OPEN",
+          "condition": "Open-circuit indication for each required channel",
+          "oracle": "Distinct open-circuit fault; no valid measurement or retained heating permission.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "SAF-V-02-OPEN_RECOVERY",
+          "condition": "Recovery from open-circuit indication",
+          "oracle": "Fresh qualified observations and reviewed re-arm required; no automatic heat restart.",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "independent_approval": false,
+      "physical_evidence": null
+    },
+    {
+      "safety_id": "THM-SAF-003",
+      "task_id": "THM-WP-SAF-03",
+      "original_safety_text": "Detect sensor short circuit.",
+      "primary_requirements": [
+        "THM-NR-04-03",
+        "THM-NR-05-02",
+        "THM-NR-06-04",
+        "THM-NR-08-04"
+      ],
+      "direct_domains": [
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC08"
+      ],
+      "decision_ids": [
+        "D02",
+        "D04"
+      ],
+      "required_evidence_tiers": [
+        "HOST_MOCK",
+        "QUALIFIED_METROLOGY"
+      ],
+      "scenario_objectives": [
+        {
+          "id": "SAF-V-03-SHORT",
+          "condition": "Short-circuit indication for each required channel",
+          "oracle": "Distinct short-circuit fault; no valid measurement or retained heating permission.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "SAF-V-03-SHORT_RECOVERY",
+          "condition": "Recovery from short-circuit indication",
+          "oracle": "Fresh qualified observations and reviewed re-arm required; no automatic heat restart.",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "independent_approval": false,
+      "physical_evidence": null
+    },
+    {
+      "safety_id": "THM-SAF-004",
+      "task_id": "THM-WP-SAF-04",
+      "original_safety_text": "Independently supervise PTC overtemperature.",
+      "primary_requirements": [
+        "THM-NR-04-01",
+        "THM-NR-05-02",
+        "THM-NR-06-03",
+        "THM-NR-07-05",
+        "THM-NR-08-02"
+      ],
+      "direct_domains": [
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC07",
+        "AC08"
+      ],
+      "decision_ids": [
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "required_evidence_tiers": [
+        "HOST_MOCK",
+        "QUALIFIED_METROLOGY",
+        "QUALIFIED_PROTECTION"
+      ],
+      "scenario_objectives": [
+        {
+          "id": "SAF-V-04-PTC_LIMIT",
+          "condition": "Element-channel limit violation while chamber channel remains valid",
+          "oracle": "Independent element protection revokes heat within qualified limits; chamber validity cannot mask the violation.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "SAF-V-04-PTC_INVALID",
+          "condition": "Invalid element channel with valid chamber channel",
+          "oracle": "No heat admission based on chamber alone.",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "independent_approval": false,
+      "physical_evidence": null
+    },
+    {
+      "safety_id": "THM-SAF-005",
+      "task_id": "THM-WP-SAF-05",
+      "original_safety_text": "Independently supervise chamber overtemperature.",
+      "primary_requirements": [
+        "THM-NR-04-01",
+        "THM-NR-05-02",
+        "THM-NR-06-03",
+        "THM-NR-07-05",
+        "THM-NR-08-02"
+      ],
+      "direct_domains": [
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC07",
+        "AC08"
+      ],
+      "decision_ids": [
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "required_evidence_tiers": [
+        "HOST_MOCK",
+        "QUALIFIED_METROLOGY",
+        "QUALIFIED_PROTECTION"
+      ],
+      "scenario_objectives": [
+        {
+          "id": "SAF-V-05-CHAMBER_LIMIT",
+          "condition": "Chamber-channel limit violation while element channel remains valid",
+          "oracle": "Independent chamber protection revokes heat within qualified limits; element validity cannot mask the violation.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "SAF-V-05-CHAMBER_INVALID",
+          "condition": "Invalid chamber channel with valid element channel",
+          "oracle": "No heat admission based on element alone.",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "independent_approval": false,
+      "physical_evidence": null
+    },
+    {
+      "safety_id": "THM-SAF-006",
+      "task_id": "THM-WP-SAF-06",
+      "original_safety_text": "Detect inadequate heat rise or contradictory actuator/sensor behavior.",
+      "primary_requirements": [
+        "THM-NR-07-05",
+        "THM-NR-07-04",
+        "THM-NR-08-04",
+        "THM-NR-10-01",
+        "THM-NR-10-03"
+      ],
+      "direct_domains": [
+        "AC07",
+        "AC08",
+        "AC10"
+      ],
+      "decision_ids": [
+        "D02",
+        "D04",
+        "D05",
+        "D06"
+      ],
+      "required_evidence_tiers": [
+        "HOST_MOCK",
+        "QUALIFIED_PLANT",
+        "QUALIFIED_PROTECTION"
+      ],
+      "scenario_objectives": [
+        {
+          "id": "SAF-V-06-INSUFFICIENT_RISE",
+          "condition": "Admitted mock heating request with inadequate observed response",
+          "oracle": "Fault identified under qualified envelope; heating permission revoked as required.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "SAF-V-06-CONTRADICTION",
+          "condition": "Inconsistent requested, applied and observed state",
+          "oracle": "Contradiction remains explicit; no inferred successful effect.",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "independent_approval": false,
+      "physical_evidence": null
+    },
+    {
+      "safety_id": "THM-SAF-007",
+      "task_id": "THM-WP-SAF-07",
+      "original_safety_text": "Reject stale, invalid and implausible samples; separate raw safety checks from smoothing.",
+      "primary_requirements": [
+        "THM-NR-04-01",
+        "THM-NR-04-02",
+        "THM-NR-04-03",
+        "THM-NR-05-02",
+        "THM-NR-06-01",
+        "THM-NR-06-02",
+        "THM-NR-06-03",
+        "THM-NR-06-04"
+      ],
+      "direct_domains": [
+        "AC04",
+        "AC05",
+        "AC06"
+      ],
+      "decision_ids": [
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "required_evidence_tiers": [
+        "HOST_MOCK",
+        "TARGET_TIMING",
+        "QUALIFIED_METROLOGY",
+        "QUALIFIED_PROTECTION"
+      ],
+      "scenario_objectives": [
+        {
+          "id": "SAF-V-07-STALE",
+          "condition": "Delayed, missing, duplicate or out-of-order observations",
+          "oracle": "Required channel cannot be falsely refreshed.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "SAF-V-07-IMPLAUSIBLE",
+          "condition": "Invalid, incoherent, implausible or common-bias evidence",
+          "oracle": "No falsely valid snapshot.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "SAF-V-07-FILTER",
+          "condition": "Raw adverse observation while filtered value appears acceptable",
+          "oracle": "Safety decision does not wait for smoothing.",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "independent_approval": false,
+      "physical_evidence": null
+    },
+    {
+      "safety_id": "THM-SAF-008",
+      "task_id": "THM-WP-SAF-08",
+      "original_safety_text": "Watchdog and fault state must lead to safe behavior.",
+      "primary_requirements": [
+        "THM-NR-02-01",
+        "THM-NR-02-03",
+        "THM-NR-03-02",
+        "THM-NR-03-04",
+        "THM-NR-08-02",
+        "THM-NR-08-04",
+        "THM-NR-11-03",
+        "THM-NR-19-04"
+      ],
+      "direct_domains": [
+        "AC02",
+        "AC03",
+        "AC08",
+        "AC11",
+        "AC19"
+      ],
+      "decision_ids": [
+        "D02",
+        "D03",
+        "D07"
+      ],
+      "required_evidence_tiers": [
+        "HOST_MOCK",
+        "TARGET_TIMING",
+        "QUALIFIED_BOARD",
+        "QUALIFIED_PROTECTION"
+      ],
+      "scenario_objectives": [
+        {
+          "id": "SAF-V-08-WATCHDOG",
+          "condition": "Watchdog/progress failure in the isolated model",
+          "oracle": "Heat authorization invalidated; actual watchdog/reset behavior requires separate qualified evidence.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "SAF-V-08-STARVATION",
+          "condition": "Lost progress or delayed control under adverse workloads",
+          "oracle": "Independent inhibit meets reviewed deadline; unknown deadline is not a pass.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "SAF-V-08-RESET_REARM",
+          "condition": "Restart following watchdog/fault event",
+          "oracle": "Old authority remains invalid; actual safe output observation separately required.",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "independent_approval": false,
+      "physical_evidence": null
+    },
+    {
+      "safety_id": "THM-SAF-009",
+      "task_id": "THM-WP-SAF-09",
+      "original_safety_text": "Power interruption must not cause unsafe automatic heating.",
+      "primary_requirements": [
+        "THM-NR-02-01",
+        "THM-NR-02-03",
+        "THM-NR-07-03",
+        "THM-NR-11-03",
+        "THM-NR-13-01",
+        "THM-NR-14-02"
+      ],
+      "direct_domains": [
+        "AC02",
+        "AC07",
+        "AC11",
+        "AC13",
+        "AC14"
+      ],
+      "decision_ids": [
+        "D01",
+        "D02",
+        "D05",
+        "D08",
+        "D10"
+      ],
+      "required_evidence_tiers": [
+        "HOST_MOCK",
+        "TARGET_PERSISTENCE",
+        "QUALIFIED_BOARD",
+        "QUALIFIED_PROTECTION"
+      ],
+      "scenario_objectives": [
+        {
+          "id": "SAF-V-09-POWER_LOSS",
+          "condition": "Power interruption with previously active mock intent",
+          "oracle": "Prior heating/user fan intent is not restored; required protective cooling is separate.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "SAF-V-09-PERSISTENCE",
+          "condition": "Restart with allowed preferences and fault records",
+          "oracle": "Only reviewed valid durable data restored; fault record unavailable follows conservative policy.",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "independent_approval": false,
+      "physical_evidence": null
+    },
+    {
+      "safety_id": "THM-SAF-010",
+      "task_id": "THM-WP-SAF-10",
+      "original_safety_text": "Enforce heater/fan interlocks based on verified physical needs.",
+      "primary_requirements": [
+        "THM-NR-07-01",
+        "THM-NR-07-02",
+        "THM-NR-07-03",
+        "THM-NR-08-01",
+        "THM-NR-08-02"
+      ],
+      "direct_domains": [
+        "AC07",
+        "AC08"
+      ],
+      "decision_ids": [
+        "D02",
+        "D03",
+        "D05"
+      ],
+      "required_evidence_tiers": [
+        "HOST_MOCK",
+        "TARGET_TIMING",
+        "QUALIFIED_PROTECTION"
+      ],
+      "scenario_objectives": [
+        {
+          "id": "SAF-V-10-INTERLOCK",
+          "condition": "Missing, invalid, stale or contradictory cooling prerequisite",
+          "oracle": "Heating permission unavailable or revoked under qualified policy.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "SAF-V-10-RESIDUAL",
+          "condition": "STOP with residual-energy cooling obligation",
+          "oracle": "Heat remains inhibited; protective cooling governed by independent qualified policy.",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "independent_approval": false,
+      "physical_evidence": null
+    },
+    {
+      "safety_id": "THM-SAF-011",
+      "task_id": "THM-WP-SAF-11",
+      "original_safety_text": "Safety supervisor independent of regulation algorithm and network control.",
+      "primary_requirements": [
+        "THM-NR-03-02",
+        "THM-NR-08-01",
+        "THM-NR-08-02",
+        "THM-NR-08-03",
+        "THM-NR-08-04",
+        "THM-NR-11-02",
+        "THM-NR-12-03",
+        "THM-NR-16-02"
+      ],
+      "direct_domains": [
+        "AC03",
+        "AC08",
+        "AC11",
+        "AC12",
+        "AC16"
+      ],
+      "decision_ids": [
+        "D02",
+        "D03",
+        "D08",
+        "D11"
+      ],
+      "required_evidence_tiers": [
+        "HOST_MOCK",
+        "BUILD_INSPECTION",
+        "TARGET_TIMING",
+        "QUALIFIED_PROTECTION"
+      ],
+      "scenario_objectives": [
+        {
+          "id": "SAF-V-11-REGULATION_LOSS",
+          "condition": "Regulation unavailable or attempts unauthorized permission",
+          "oracle": "Only supervisor may issue bounded permission; independent inhibit remains operative.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "SAF-V-11-NETWORK_LOSS",
+          "condition": "Network unavailable, overloaded or requests unauthorized mutation",
+          "oracle": "Local STOP and independent safety not dependent on network.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "SAF-V-11-COMMIT_RACE",
+          "condition": "Revoked permission before actual output commit",
+          "oracle": "Obsolete permission cannot be applied.",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "independent_approval": false,
+      "physical_evidence": null
+    },
+    {
+      "safety_id": "THM-SAF-012",
+      "task_id": "THM-WP-SAF-12",
+      "original_safety_text": "Safe update, recovery and configuration-failure behavior.",
+      "primary_requirements": [
+        "THM-NR-02-01",
+        "THM-NR-13-01",
+        "THM-NR-14-01",
+        "THM-NR-14-02",
+        "THM-NR-15-01",
+        "THM-NR-15-02",
+        "THM-NR-15-03",
+        "THM-NR-15-04"
+      ],
+      "direct_domains": [
+        "AC02",
+        "AC13",
+        "AC14",
+        "AC15"
+      ],
+      "decision_ids": [
+        "D02",
+        "D03",
+        "D10",
+        "D11",
+        "D12"
+      ],
+      "required_evidence_tiers": [
+        "HOST_MOCK",
+        "TARGET_PERSISTENCE",
+        "QUALIFIED_RECOVERY",
+        "QUALIFIED_PROTECTION"
+      ],
+      "scenario_objectives": [
+        {
+          "id": "SAF-V-12-UPDATE",
+          "condition": "Invalid or interrupted maintenance transaction",
+          "oracle": "No admission of incompatible or unsafe image; preserve reviewed recoverability.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "SAF-V-12-CONFIG",
+          "condition": "Invalid, corrupt or partially committed configuration",
+          "oracle": "Last valid state or explicit safe unavailability; no unsafe defaults.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "SAF-V-12-FLASH_PRESSURE",
+          "condition": "Maintenance/flash disruption with protection obligation",
+          "oracle": "No bypass or renewal of heat permission; qualified timing evidence required.",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "independent_approval": false,
+      "physical_evidence": null
+    },
+    {
+      "safety_id": "THM-SAF-013",
+      "task_id": "THM-WP-SAF-13",
+      "original_safety_text": "Verify independent physical thermal protection.",
+      "primary_requirements": [
+        "THM-NR-02-02",
+        "THM-NR-02-03",
+        "THM-NR-07-04",
+        "THM-NR-23-03"
+      ],
+      "direct_domains": [
+        "AC02",
+        "AC07",
+        "AC23"
+      ],
+      "decision_ids": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "required_evidence_tiers": [
+        "QUALIFIED_PROTECTION"
+      ],
+      "scenario_objectives": [
+        {
+          "id": "SAF-V-13-INDEPENDENT_CUTOFF",
+          "condition": "Independent physical protection evidence for actual unit",
+          "oracle": "Qualified protection effectiveness is independently demonstrated; mock, software state or command is not sufficient.",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "independent_approval": false,
+      "physical_evidence": null
+    },
+    {
+      "safety_id": "THM-SAF-014",
+      "task_id": "THM-WP-SAF-14",
+      "original_safety_text": "Evaluate switch stuck-on and other single-point failures.",
+      "primary_requirements": [
+        "THM-NR-02-02",
+        "THM-NR-07-04",
+        "THM-NR-07-05",
+        "THM-NR-08-03",
+        "THM-NR-23-03"
+      ],
+      "direct_domains": [
+        "AC02",
+        "AC07",
+        "AC08",
+        "AC23"
+      ],
+      "decision_ids": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "required_evidence_tiers": [
+        "QUALIFIED_PROTECTION"
+      ],
+      "scenario_objectives": [
+        {
+          "id": "SAF-V-14-STUCK_SWITCH",
+          "condition": "Qualified evaluation of stuck output hazard",
+          "oracle": "Software off command is not proof of isolation; applicable independent protection evidence required.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "SAF-V-14-SINGLE_FAULT",
+          "condition": "Applicable single-point failure analysis",
+          "oracle": "Review actual board, protection and residual risk; unresolved failure prevents acceptance.",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "independent_approval": false,
+      "physical_evidence": null
+    }
+  ]
+}
