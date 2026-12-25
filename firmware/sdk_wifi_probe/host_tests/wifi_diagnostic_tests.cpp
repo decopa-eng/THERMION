@@ -31,7 +31,7 @@ int main(int argc,char** argv){
     static_assert(!std::is_move_constructible_v<SdkWifiDiagnosticSource>);
     if(argc!=2)return 2;
     char* end=nullptr;auto const mode=std::strtoul(argv[1],&end,10);
-    if(!end||*end||mode>12)return 2;
+    if(!end||*end||mode>14)return 2;
     fake::reset();
     SdkWifiBootPreparation boot;
     SdkWifiPreparedSession wifi;
@@ -47,7 +47,8 @@ int main(int argc,char** argv){
         check(fake::state.count==before&&fake::state.lock_depth==0,"capture makes no lifecycle SDK calls");
     };
     auto reject_capture=[&]{
-        auto const h=heap_calls,t=task_calls,c=clock_calls,b=fake::state.count;
+        auto const h=heap_calls,t=task_calls,c=clock_calls;
+        auto const b=fake::state.count;
         out.sequence=99;out.task.count=16;
         check(diagnostic.capture(out,policy)==S::phase_invalid,"unqualified capture rejected");
         check(!out.sequence&&!out.task.count&&heap_calls==h&&task_calls==t&&clock_calls==c,"no SDK sampling on invalid phase");
@@ -63,10 +64,10 @@ int main(int argc,char** argv){
         check(source.record_boundary(),"explicit pre-init boundary");
         if(mode==4){
             check(!source.record_boundary(),"duplicate boundary rejected");reject_capture();
-        }else if(mode==5){
-            tick=-1;
+        }else if(mode==5||mode==13){
+            tick=mode==5?-1:99;
             check(boot.prepare(true)==WifiBootResult::prepared&&wifi.bind(boot)==WifiSessionBinding::bound,"prepared before clock failure");
-            check(!source.record_boundary(),"negative boundary clock rejected");reject_capture();
+            check(!source.record_boundary(),"negative or regressed boundary clock rejected");reject_capture();
         }else{
             if(mode==0)capture_phase(P::pre_init,1,1);
             if(mode==6)fake::state.boot_fail_at=1;
@@ -80,6 +81,12 @@ int main(int argc,char** argv){
                 fake::deliver(WIFI_EVENT,WIFI_EVENT_STA_START);
                 check(!source.record_boundary(),"pending pre-start notice rejected");reject_capture();
                 check(wifi.request_start(200,300,true,true,true)==WifiStartPhase::failed,"contradiction remains latched");
+            }else if(mode==14){
+                check(wifi.request_start(200,300,true,true,true)==WifiStartPhase::checked_mode,"skip preparation setup");
+                check(wifi.poll_start(201)==WifiStartPhase::checking_return,"explicit start setup");
+                fake::deliver(WIFI_EVENT,WIFI_EVENT_STA_START);
+                check(wifi.poll_start(202)==WifiStartPhase::start_observed,"raw start setup");
+                check(!source.record_boundary(),"skipped prepared boundary rejected");reject_capture();
             }else{
                 check(source.record_boundary(),"explicit bound preparation");
                 if(mode==0)capture_phase(P::prepared,2,2);

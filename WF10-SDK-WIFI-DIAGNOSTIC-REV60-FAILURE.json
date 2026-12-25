@@ -1,0 +1,205 @@
+{
+  "status": "FAILED_HOST_TEST_COMPILATION_REV60",
+  "tested_commit": "93753c8b87bf4268b8b373be63f67ed4a5375a4a",
+  "host_run_id": 51802323118,
+  "host_jobs": {
+    "normal": 160148158645,
+    "sanitizer": 160148159110
+  },
+  "diagnostic": "wifi_diagnostic_tests.cpp:50: inconsistent deduction for auto: unsigned int and long unsigned int",
+  "host_assertions_before_failure_per_profile": 22598,
+  "normal_conclusion": "failure",
+  "sanitizer_conclusion": "cancelled",
+  "target_experiment": {
+    "run_id": 51802323385,
+    "job_id": 160148159494,
+    "status": "completed",
+    "conclusion": "success",
+    "receipt_verified": false,
+    "diagnostics": [],
+    "emitted_task_receipt": {
+      "abi": {
+        "capture": 456,
+        "coordinator": 24,
+        "delta": 296,
+        "interval": 304,
+        "phase_tracker": 40,
+        "sdk_row": 40,
+        "session": 720,
+        "snapshot": 296,
+        "wifi_diagnostic": 48,
+        "workspace": 640
+      },
+      "bss": 0,
+      "capture_owner": {
+        "bss": 0,
+        "data": 0,
+        "max_frame": {
+          "bytes": 128,
+          "function": "sdk_resource_capture.cpp:50:22:thm::CaptureAttemptStatus thm::ResourceCaptureCoordinator::capture(thm::ResourceCapture&, thm::ResourceCapturePolicy, thm::ResourceCapturePort)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "b1ff9d475000f44bbf054e03b689e34e39b38a9be5096dd0636cca7417ad0574",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_task_diag/build/toolchain/cxxflags": "c144d38a956e5f51f733877dfceb197bb9b8ce91253008528bc7108e4ba99df8"
+          }
+        },
+        "source_sha256": "aa9127e6936ae5c0efc3414d0115ca432b6a532edb7716ca870869f31d1ae3cc",
+        "stack_rows": 4,
+        "text": 1388,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "_ZN3thm25validate_resource_captureERKNS_15ResourceCaptureENS_21ResourceCapturePolicyE U         ",
+          "memcpy U         ",
+          "memset U         "
+        ]
+      },
+      "compiler": "riscv32-esp-elf-g++ (crosstool-NG esp-15.2.0_20251204) 15.2.0",
+      "config": {
+        "CONFIG_COMPILER_OPTIMIZATION_SIZE": "y",
+        "CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS": "y",
+        "CONFIG_FREERTOS_RUN_TIME_COUNTER_TYPE_U64": "y",
+        "CONFIG_FREERTOS_RUN_TIME_STATS_USING_ESP_TIMER": "y",
+        "CONFIG_LIBC_PICOLIBC": "y"
+      },
+      "correlation": {
+        "bss": 0,
+        "data": 0,
+        "max_frame": {
+          "bytes": 48,
+          "function": "sdk_resource_correlation.cpp:45:24:thm::ResourceIntervalStatus thm::compare_resource_captures(const ResourceCapture&, const ResourceCapture&, ResourceCapturePolicy, ResourceInterval&)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "3b8788c4a111dfff793350dd186c18b302a885399d655622dc9bd044768577f9",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_task_diag/build/toolchain/cxxflags": "c144d38a956e5f51f733877dfceb197bb9b8ce91253008528bc7108e4ba99df8"
+          }
+        },
+        "source_sha256": "f80f4a4240fbdf0297d44812250010ad7de1e838f5ec3bd663619b0c4b933776",
+        "stack_rows": 2,
+        "text": 910,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "_ZN3thm21compare_task_countersERKNS_12TaskSnapshotES2_RNS_9TaskDeltaE U         ",
+          "memcpy U         ",
+          "memset U         "
+        ]
+      },
+      "data": 0,
+      "direct_compile_commands": 7,
+      "extra_import_audit_negatives": 7,
+      "heap_owner": {
+        "bss": 0,
+        "data": 0,
+        "max_frame": {
+          "bytes": 128,
+          "function": "sdk_resource_sample.cpp:34:16:thm::HeapPairStatus thm::{anonymous}::pair_at(thm::HeapPairSample&, uint64_t, int64_t)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "06b1f32b96d34d7c6364d14a0e17dd91d87d45b995e9c52f3fb0090842cde306",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_task_diag/build/toolchain/cxxflags": "c144d38a956e5f51f733877dfceb197bb9b8ce91253008528bc7108e4ba99df8"
+          }
+        },
+        "source_sha256": "dab519a3dcca09d882c827681b807fde461e132f5a4508c9ea70768c17b78f25",
+        "stack_rows": 6,
+        "text": 990,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "esp_timer_get_time U         ",
+          "heap_caps_get_info U         ",
+          "memcpy U         ",
+          "memset U         "
+        ]
+      },
+      "linked_image": false,
+      "max_frame": {
+        "bytes": 144,
+        "function": "sdk_task_sample.cpp:24:18:thm::TaskSampleStatus thm::SdkTaskSampler::sample_impl(thm::TaskSnapshot&, uint64_t, uint64_t, bool, uint64_t)",
+        "qualifier": "static"
+      },
+      "metadata": {
+        "expanded_command_sha256": "79058ebcb1b88b11c2cbc6464f56816ff1972e0e70fb9975ae08802d070a3f22",
+        "removed_temp_flags": [],
+        "response_sha256": {
+          "/work/sdk_task_diag/build/toolchain/cxxflags": "c144d38a956e5f51f733877dfceb197bb9b8ce91253008528bc7108e4ba99df8"
+        }
+      },
+      "runtime_measured": false,
+      "scope": "ISOLATED_DEBUG_STATS_OBJECTS_ONLY",
+      "sdkconfig_sha256": "63dc9f191f650e7e679f5d24094be412ef2f8d34d63aea8984455e470040a3e5",
+      "session_owner": {
+        "bss": 0,
+        "data": 0,
+        "max_frame": {
+          "bytes": 80,
+          "function": "sdk_resource_session.cpp:29:22:thm::CaptureAttemptStatus thm::SdkResourceCaptureSession::capture(thm::ResourceCapture&, thm::ResourceCapturePolicy)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "ba31c80a357860b4750fe4b2e6fe181080ef673f61bc12c83b6531fa1a055655",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_task_diag/build/toolchain/cxxflags": "c144d38a956e5f51f733877dfceb197bb9b8ce91253008528bc7108e4ba99df8"
+          }
+        },
+        "source_sha256": "130ab217b72431b35b39d10836182dcd029aa676d18f4c1bb83d34bf40ff1337",
+        "stack_rows": 4,
+        "text": 334,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "_ZN3thm14SdkTaskSampler12sample_sinceERNS_12TaskSnapshotEyyy U         ",
+          "_ZN3thm20ResourcePhaseTracker4failEv U         ",
+          "_ZN3thm20ResourcePhaseTracker5stampEy U         ",
+          "_ZN3thm26ResourceCaptureCoordinator7captureERNS_15ResourceCaptureENS_21ResourceCapturePolicyENS_19ResourceCapturePortE U         ",
+          "_ZN3thm31sample_internal_heap_pair_sinceERNS_14HeapPairSampleEyy U         ",
+          "esp_timer_get_time U         ",
+          "memcpy U         "
+        ]
+      },
+      "source_sha256": "9ebecf066d51736b854bd70d6334fe10980879c296e332abefc6cc7d6dd369ff",
+      "stack_rows": 5,
+      "text": 1252,
+      "undefined_symbols": [
+        "esp_timer_get_time U         ",
+        "memcpy U         ",
+        "memset U         ",
+        "uxTaskGetSystemState U         "
+      ],
+      "wifi_diagnostic_owner": {
+        "bss": 0,
+        "data": 0,
+        "max_frame": {
+          "bytes": 32,
+          "function": "sdk_wifi_diagnostic_source.cpp:22:6:static bool thm::SdkWifiDiagnosticSource::reconcile(void*, thm::ResourcePhaseTracker&)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "bcc2d16cc131e2abbcd5643aec62921d5fd7441c8bed164e2642dd8d10be901f",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_task_diag/build/toolchain/cxxflags": "c144d38a956e5f51f733877dfceb197bb9b8ce91253008528bc7108e4ba99df8"
+          }
+        },
+        "source_sha256": "34717c5b5ab4d1e610fa5d1bace97ba421ea5bf3a9a27125d076d29837fc106e",
+        "stack_rows": 3,
+        "text": 394,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "_ZN3thm20ResourcePhaseTracker7observeENS_13ResourcePhaseEyy U         ",
+          "_ZN3thm22SdkWifiPreparedSession21diagnostic_checkpointEv U         ",
+          "esp_timer_get_time U         "
+        ]
+      }
+    }
+  },
+  "decision": "Separate mixed type auto declaration; add regression for regressed boundary clock and skipped preparation. No production adapter change.",
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
