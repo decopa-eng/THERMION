@@ -2,7 +2,7 @@
 
 2026-12-25 | Revision 02 | Source-exposed analyst / same-agent review | Input main: 974acf7e145460b56a8538d341a7772c6bf34eaf
 
-**Current status:** bounded desk research completed against the owner's 26 criteria, subject to the final read-back check; see A03-E022. This is not exhaustive firmware semantics, independent staffing, implementation acceptance, measured product performance or physical acceptance. The 21 prior checkpoint sections are retained as historical evidence; use E022's reconciliation and current disposition, not their historical progress percentages or superseded qualifications. No main merge. Original development under THM-POL-001 remains separate.
+**Current status:** bounded desk research complete, 26/26 acceptance criteria (100%); see A03-E022. This is not exhaustive firmware semantics, independent staffing, implementation acceptance, measured product performance or physical acceptance. The 21 prior checkpoint sections are retained as historical evidence; use E022's reconciliation and current disposition, not their historical progress percentages or superseded qualifications. No main merge. Original development under THM-POL-001 remains separate.
 
 **Navigation:** E001–008 package, identity, region/boot/storage evidence; E009–012 control, tasks, sensing, persistence; E013–015 network/UI/TLS; E016–018 flash/RAM/CPU; E019 safety/timing/module crosswalk; E020 binary coverage/hardware/function inventory; E021 protocol, defensive security and alternatives; E022 final evidence synthesis, actionable priorities, regression and residual register.
 
@@ -786,7 +786,7 @@ Reread the complete E001–E021 checkpoint record through the GitHub connector. 
 
 ### Material additions and correction ledger
 
-A final cross-source review identified useful existing exact-legacy evidence that previous Agent 03 summaries had not sufficiently connected. All five following records were directly fetched on this branch and read; they are historical primary evidence for the same V1.0.3 image (not new local code discovery).
+A final cross-source review identified useful existing exact-legacy evidence that previous Agent 03 summaries had not sufficiently connected. All seven following reports were directly fetched on this branch and read; they are historical primary evidence for the same V1.0.3 image (not new local code discovery).
 
 | Source / identity | Corrected or refined interpretation | Development disposition |
 |---|---|---|
@@ -903,7 +903,7 @@ assert all(map(math.isfinite,f)) and all(x>y for x,y in zip(f,f[1:]))
 print('PASS bounded package replay')
 ```
 
-Run the appendix with assertions enabled (not python -O); use the stated Python/zlib version for exact compressed-size reproduction. No raw data printed. The compact appendix must be replayed on read-back to complete final QA. It is not an installer or firmware validator for arbitrary future packages.
+Run the appendix with assertions enabled (not python -O); use the stated Python/zlib version for exact compressed-size reproduction. No raw data printed. The compact appendix was replayed from the exact committed text during final QA: PASS. It is not an installer or firmware validator for arbitrary future packages.
 
 ### Preserved historical regression evidence
 
@@ -954,8 +954,8 @@ No unresolved repository access blocker. No actual target/hardware execution, cr
 | 21 | Reproducible verification | E006/E008/E012/E016–021 and actual E022 local checks; appendix |
 | 22 | Applicable regression preserved | E022 historical receipt reread, no changed tests/receipts |
 | 23 | Duplicate/obsolete/conflicting evidence corrected | E022 controlling correction ledger; history retained |
-| 24 | Canonical integration | Dedicated canonical branch record; pending exact final read-back |
+| 24 | Canonical integration | Dedicated canonical branch; commit c377345f7c1a18670ad4b4ad4d67d1ed1917ca3c read back and verified |
 | 25 | Material unresolved issue disposition | E022 residual register, all existing product gates retained |
-| 26 | Final review | E022 actual review and corrected checks; pending final appendix/read-back verification |
+| 26 | Final review | E022 actual review, corrected checks, final appendix replay and 55/55 relative-source path/hash checks |
 
-The content audit resolves 24/26 desk criteria before final integration/read-back; 24 and 26 close only after successful exact commit and appendix replay. No change to main, current development stage, product acceptance or physical safety gate. This branch is the final owner-authorized research supplement; merging or modifying the canonical main master is not authorized by the branch instruction.
+The final content audit, committed read-back and appendix replay close 26/26 desk criteria (100%). Initial content commit c377345f7c1a18670ad4b4ad4d67d1ed1917ca3c, blob 7063b7f4c54176d3edf43c84c90fe6c6fb8c1cab, verified by direct commit read-back. The exact published compact appendix was reproduced locally and executed successfully (PASS bounded package replay; script SHA-256 1bef2eacf336f38da80d9bc00eec0984a679c3f6a6c89d1cac30b2744b07e8c4). The 45 prior and 10 new relative-source links resolved, with all 55 referenced blob identities present. The acceptance matrix has exactly rows 1–26, and E001–E022 remain present. The final status receipt does not introduce a new technical claim or change the verified appendix. No change to main, current development stage, product acceptance or physical safety gate. This branch is the final owner-authorized research supplement; merging or modifying the canonical main master is not authorized by the branch instruction.
