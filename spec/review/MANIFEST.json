@@ -1,5 +1,5 @@
 {
-  "revision": "03",
+  "revision": "04",
   "status": "REVIEW_PREPARATION_ONLY",
   "input_commit": "15d82102b89008e729bea96633512d5e3f598f67",
   "previous_receipt": "WF01-RECEIPT.json",
@@ -97,6 +97,8 @@
     "narrative": "spec/review/SAFETY-TRACE.md",
     "status": "DRAFT_REVIEW_REQUIRED",
     "rows": 14,
-    "scenario_objectives": 31
+    "scenario_objectives": 31,
+    "revision": "02",
+    "scenario_evidence_requirements": 103
   }
 }

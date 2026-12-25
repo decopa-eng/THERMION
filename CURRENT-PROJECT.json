@@ -178,12 +178,12 @@
     "independent_review": false,
     "approved_export": false,
     "receipt": "WF02-PREPARATION-RECEIPT.json",
-    "verification": "SUCCESS",
+    "verification": "REFRESH_PENDING",
     "tested_commit": "dcc5edc130e73a56c86eaed28543df9773f57983",
     "run_id": 51713411965,
     "negative_cases": 30,
     "hash_records": 17,
-    "packet_revision": "03",
+    "packet_revision": "04",
     "historical_verified_receipt": {
       "tested_commit": "ec1ba5189b3ab82f26289bc6881e966337c5932f",
       "run_id": 51709273202
@@ -194,7 +194,9 @@
       "narrative": "spec/review/SAFETY-TRACE.md",
       "status": "DRAFT_REVIEW_REQUIRED",
       "rows": 14,
-      "scenario_objectives": 31
+      "scenario_objectives": 31,
+      "revision": "02",
+      "scenario_evidence_requirements": 103
     }
   },
   "wf03": {
