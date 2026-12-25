@@ -75854,7 +75854,7 @@
     "python_tests_verified": 59
   },
   "wf11": {
-    "status": "REV14_STREAM_VERIFIED_REV15_BED_REQUEST_CI_PENDING",
+    "status": "REV15_BED_REQUEST_VERIFIED_PROVIDER_EVIDENCE_REQUIRED",
     "scope": "SEPARATE_HOST_ONLY_NO_PROVIDER_OR_AUTHORITY",
     "contract_revision": 3,
     "paths": [
@@ -75910,11 +75910,11 @@
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify SACP bed response correlation and stream-to-decode chain; actual authorized transport, acquisition and physical compatibility remain open.",
-    "receipt": "WF11-SACP-STREAM-REV14-RECEIPT.json",
-    "tested_commit": "44abe7a4f8cf36513bbb2d8152d32845acd25ef1",
-    "run_id": 51854645914,
-    "verified_checks_per_profile": 278950,
+    "next": "Select highest-value unblocked original host task in another stage. Actual authorized provider transport, identity, acquisition and compatibility remain open; no equivalent fixture expansion.",
+    "receipt": "WF11-SACP-BED-REQUEST-REV15-RECEIPT.json",
+    "tested_commit": "5cd84c512d36cb19b1caf4f9ae224ecf81611056",
+    "run_id": 51855231954,
+    "verified_checks_per_profile": 279531,
     "moonraker_mapping_revision": 1,
     "moonraker_mapping_checks_verified": 553,
     "moonraker_envelope_revision": 2,
@@ -75941,6 +75941,7 @@
     "sacp_frame_checks_verified": 1653,
     "sacp_stream_revision": 1,
     "sacp_stream_checks_verified": 6483,
-    "sacp_bed_request_revision": 1
+    "sacp_bed_request_revision": 1,
+    "sacp_bed_request_checks_verified": 581
   }
 }
