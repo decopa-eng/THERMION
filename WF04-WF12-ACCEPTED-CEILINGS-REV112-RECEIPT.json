@@ -1,0 +1,679 @@
+{
+  "status": "VERIFIED_REV112_ACCEPTED_SAVINGS_GATE",
+  "tested_commit": "ce8f0cecdd22011e63963ec94f2b9395e794c403",
+  "accepted_reference_commit": "8e7a01881483085c675f01f80f531c5f6c30be81",
+  "host_run_id": 51839584072,
+  "host_jobs": {
+    "normal": 160266999377,
+    "sanitizer": 160266999989
+  },
+  "host_checks_per_profile": 55214,
+  "ctest_per_profile": 113,
+  "documentation_run_id": 51839584117,
+  "combined_run_id": 51839584143,
+  "combined_job_id": 160266999697,
+  "negative_cases": 180,
+  "selftests": [
+    {
+      "marker": "THERMION_COMBINED_CMAKE_SELFTEST",
+      "negative_cases": 6,
+      "positive_profiles": 9
+    },
+    {
+      "marker": "THERMION_COMBINED_BUDGET_SELFTEST",
+      "negative_cases": 51,
+      "checked_metrics": 837,
+      "accepted_limits": 35
+    },
+    {
+      "marker": "THERMION_COMBINED_FUNCTION_SELFTEST",
+      "negative_cases": 66,
+      "shared_variants_checked": 47,
+      "checked_functions": 2103,
+      "accepted_limits": 45
+    },
+    {
+      "marker": "THERMION_COMBINED_LINK_SELFTEST",
+      "negative_cases": 7
+    },
+    {
+      "marker": "THERMION_COMBINED_LAYOUT_SELFTEST",
+      "negative_cases": 8
+    },
+    {
+      "marker": "THERMION_COMBINED_MESSAGING_SELFTEST",
+      "negative_cases": 6
+    },
+    {
+      "marker": "THERMION_COMBINED_TRUST_AUTH_SELFTEST",
+      "negative_cases": 6
+    },
+    {
+      "marker": "THERMION_COMBINED_API_INVENTORY_SELFTEST",
+      "negative_cases": 8
+    },
+    {
+      "marker": "THERMION_COMBINED_WIFI_SELFTEST",
+      "negative_cases": 4
+    },
+    {
+      "marker": "THERMION_COMBINED_HTTP_SELFTEST",
+      "negative_cases": 4
+    },
+    {
+      "marker": "THERMION_COMBINED_MBEDTLS_SELFTEST",
+      "negative_cases": 9
+    },
+    {
+      "marker": "THERMION_COMBINED_MMU_SELFTEST",
+      "negative_cases": 5
+    }
+  ],
+  "resource_budget": {
+    "checked_metrics": 837,
+    "improvements": [
+      {
+        "baseline": 3266,
+        "delta": -66,
+        "metric": "profile/0/objects/network/mock_mqtt.cpp/text",
+        "observed": 3200
+      },
+      {
+        "baseline": 3172,
+        "delta": -110,
+        "metric": "profile/0/objects/network/mock_wifi.cpp/text",
+        "observed": 3062
+      },
+      {
+        "baseline": 648,
+        "delta": -22,
+        "metric": "profile/0/objects/web/web_provider/text",
+        "observed": 626
+      },
+      {
+        "baseline": 133342,
+        "delta": -22,
+        "metric": "profile/5/file_backed_bytes",
+        "observed": 133320
+      },
+      {
+        "baseline": 3266,
+        "delta": -66,
+        "metric": "profile/5/objects/network/mock_mqtt.cpp/text",
+        "observed": 3200
+      },
+      {
+        "baseline": 3172,
+        "delta": -110,
+        "metric": "profile/5/objects/network/mock_wifi.cpp/text",
+        "observed": 3062
+      },
+      {
+        "baseline": 648,
+        "delta": -22,
+        "metric": "profile/5/objects/web/web_provider/text",
+        "observed": 626
+      },
+      {
+        "baseline": 136962,
+        "delta": -122,
+        "metric": "profile/6/file_backed_bytes",
+        "observed": 136840
+      },
+      {
+        "baseline": 3266,
+        "delta": -66,
+        "metric": "profile/6/objects/network/mock_mqtt.cpp/text",
+        "observed": 3200
+      },
+      {
+        "baseline": 3172,
+        "delta": -110,
+        "metric": "profile/6/objects/network/mock_wifi.cpp/text",
+        "observed": 3062
+      },
+      {
+        "baseline": 648,
+        "delta": -22,
+        "metric": "profile/6/objects/web/web_provider/text",
+        "observed": 626
+      },
+      {
+        "baseline": 141914,
+        "delta": -122,
+        "metric": "profile/7/file_backed_bytes",
+        "observed": 141792
+      },
+      {
+        "baseline": 3266,
+        "delta": -66,
+        "metric": "profile/7/objects/network/mock_mqtt.cpp/text",
+        "observed": 3200
+      },
+      {
+        "baseline": 3172,
+        "delta": -110,
+        "metric": "profile/7/objects/network/mock_wifi.cpp/text",
+        "observed": 3062
+      },
+      {
+        "baseline": 648,
+        "delta": -22,
+        "metric": "profile/7/objects/web/web_provider/text",
+        "observed": 626
+      },
+      {
+        "baseline": 146442,
+        "delta": -188,
+        "metric": "profile/8/file_backed_bytes",
+        "observed": 146254
+      },
+      {
+        "baseline": 3266,
+        "delta": -66,
+        "metric": "profile/8/objects/network/mock_mqtt.cpp/text",
+        "observed": 3200
+      },
+      {
+        "baseline": 3172,
+        "delta": -110,
+        "metric": "profile/8/objects/network/mock_wifi.cpp/text",
+        "observed": 3062
+      },
+      {
+        "baseline": 648,
+        "delta": -22,
+        "metric": "profile/8/objects/web/web_provider/text",
+        "observed": 626
+      },
+      {
+        "baseline": 149304,
+        "delta": -188,
+        "metric": "profile/9/file_backed_bytes",
+        "observed": 149116
+      },
+      {
+        "baseline": 3266,
+        "delta": -66,
+        "metric": "profile/9/objects/network/mock_mqtt.cpp/text",
+        "observed": 3200
+      },
+      {
+        "baseline": 3172,
+        "delta": -110,
+        "metric": "profile/9/objects/network/mock_wifi.cpp/text",
+        "observed": 3062
+      },
+      {
+        "baseline": 648,
+        "delta": -22,
+        "metric": "profile/9/objects/web/web_provider/text",
+        "observed": 626
+      },
+      {
+        "baseline": 151260,
+        "delta": -188,
+        "metric": "profile/10/file_backed_bytes",
+        "observed": 151072
+      },
+      {
+        "baseline": 3266,
+        "delta": -66,
+        "metric": "profile/10/objects/network/mock_mqtt.cpp/text",
+        "observed": 3200
+      },
+      {
+        "baseline": 3172,
+        "delta": -110,
+        "metric": "profile/10/objects/network/mock_wifi.cpp/text",
+        "observed": 3062
+      },
+      {
+        "baseline": 648,
+        "delta": -22,
+        "metric": "profile/10/objects/web/web_provider/text",
+        "observed": 626
+      },
+      {
+        "baseline": 153844,
+        "delta": -188,
+        "metric": "profile/11/file_backed_bytes",
+        "observed": 153656
+      },
+      {
+        "baseline": 3266,
+        "delta": -66,
+        "metric": "profile/11/objects/network/mock_mqtt.cpp/text",
+        "observed": 3200
+      },
+      {
+        "baseline": 3172,
+        "delta": -110,
+        "metric": "profile/11/objects/network/mock_wifi.cpp/text",
+        "observed": 3062
+      },
+      {
+        "baseline": 648,
+        "delta": -22,
+        "metric": "profile/11/objects/web/web_provider/text",
+        "observed": 626
+      },
+      {
+        "baseline": 155400,
+        "delta": -188,
+        "metric": "profile/12/file_backed_bytes",
+        "observed": 155212
+      },
+      {
+        "baseline": 3266,
+        "delta": -66,
+        "metric": "profile/12/objects/network/mock_mqtt.cpp/text",
+        "observed": 3200
+      },
+      {
+        "baseline": 3172,
+        "delta": -110,
+        "metric": "profile/12/objects/network/mock_wifi.cpp/text",
+        "observed": 3062
+      },
+      {
+        "baseline": 648,
+        "delta": -22,
+        "metric": "profile/12/objects/web/web_provider/text",
+        "observed": 626
+      }
+    ],
+    "product_budget": false,
+    "reference_commit": "70fdafe428eff5c29ea94dd8f254d18d71000639",
+    "regressions": [],
+    "runtime_measured": false,
+    "scope": "MATCHED_MOCK_STATIC_REGRESSION_REFERENCE_NOT_PRODUCT_BUDGET"
+  },
+  "function_budget": {
+    "checked_functions": 2103,
+    "improvements": [
+      {
+        "baseline": 96,
+        "delta": -16,
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::enqueue(thm::MqttSessionId, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",
+        "observed": 80,
+        "profile": "0",
+        "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      },
+      {
+        "baseline": 96,
+        "delta": -16,
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_begin(thm::MqttMessageId, std::size_t, std::optional<long long unsigned int>, thm::Tick)",
+        "observed": 80,
+        "profile": "0",
+        "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      },
+      {
+        "baseline": 16,
+        "delta": -16,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",
+        "observed": 0,
+        "profile": "0",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",
+        "observed": 0,
+        "profile": "0",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",
+        "observed": 0,
+        "profile": "0",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 96,
+        "delta": -16,
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::enqueue(thm::MqttSessionId, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",
+        "observed": 80,
+        "profile": "5",
+        "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      },
+      {
+        "baseline": 96,
+        "delta": -16,
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_begin(thm::MqttMessageId, std::size_t, std::optional<long long unsigned int>, thm::Tick)",
+        "observed": 80,
+        "profile": "5",
+        "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      },
+      {
+        "baseline": 16,
+        "delta": -16,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",
+        "observed": 0,
+        "profile": "5",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",
+        "observed": 0,
+        "profile": "5",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",
+        "observed": 0,
+        "profile": "5",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 96,
+        "delta": -16,
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::enqueue(thm::MqttSessionId, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",
+        "observed": 80,
+        "profile": "6",
+        "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      },
+      {
+        "baseline": 96,
+        "delta": -16,
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_begin(thm::MqttMessageId, std::size_t, std::optional<long long unsigned int>, thm::Tick)",
+        "observed": 80,
+        "profile": "6",
+        "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      },
+      {
+        "baseline": 16,
+        "delta": -16,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",
+        "observed": 0,
+        "profile": "6",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",
+        "observed": 0,
+        "profile": "6",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",
+        "observed": 0,
+        "profile": "6",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 96,
+        "delta": -16,
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::enqueue(thm::MqttSessionId, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",
+        "observed": 80,
+        "profile": "7",
+        "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      },
+      {
+        "baseline": 96,
+        "delta": -16,
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_begin(thm::MqttMessageId, std::size_t, std::optional<long long unsigned int>, thm::Tick)",
+        "observed": 80,
+        "profile": "7",
+        "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      },
+      {
+        "baseline": 16,
+        "delta": -16,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",
+        "observed": 0,
+        "profile": "7",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",
+        "observed": 0,
+        "profile": "7",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",
+        "observed": 0,
+        "profile": "7",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 96,
+        "delta": -16,
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::enqueue(thm::MqttSessionId, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",
+        "observed": 80,
+        "profile": "8",
+        "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      },
+      {
+        "baseline": 96,
+        "delta": -16,
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_begin(thm::MqttMessageId, std::size_t, std::optional<long long unsigned int>, thm::Tick)",
+        "observed": 80,
+        "profile": "8",
+        "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      },
+      {
+        "baseline": 16,
+        "delta": -16,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",
+        "observed": 0,
+        "profile": "8",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",
+        "observed": 0,
+        "profile": "8",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",
+        "observed": 0,
+        "profile": "8",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 96,
+        "delta": -16,
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::enqueue(thm::MqttSessionId, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",
+        "observed": 80,
+        "profile": "9",
+        "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      },
+      {
+        "baseline": 96,
+        "delta": -16,
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_begin(thm::MqttMessageId, std::size_t, std::optional<long long unsigned int>, thm::Tick)",
+        "observed": 80,
+        "profile": "9",
+        "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      },
+      {
+        "baseline": 16,
+        "delta": -16,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",
+        "observed": 0,
+        "profile": "9",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",
+        "observed": 0,
+        "profile": "9",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",
+        "observed": 0,
+        "profile": "9",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 96,
+        "delta": -16,
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::enqueue(thm::MqttSessionId, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",
+        "observed": 80,
+        "profile": "10",
+        "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      },
+      {
+        "baseline": 96,
+        "delta": -16,
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_begin(thm::MqttMessageId, std::size_t, std::optional<long long unsigned int>, thm::Tick)",
+        "observed": 80,
+        "profile": "10",
+        "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      },
+      {
+        "baseline": 16,
+        "delta": -16,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",
+        "observed": 0,
+        "profile": "10",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",
+        "observed": 0,
+        "profile": "10",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",
+        "observed": 0,
+        "profile": "10",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 96,
+        "delta": -16,
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::enqueue(thm::MqttSessionId, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",
+        "observed": 80,
+        "profile": "11",
+        "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      },
+      {
+        "baseline": 96,
+        "delta": -16,
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_begin(thm::MqttMessageId, std::size_t, std::optional<long long unsigned int>, thm::Tick)",
+        "observed": 80,
+        "profile": "11",
+        "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      },
+      {
+        "baseline": 16,
+        "delta": -16,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",
+        "observed": 0,
+        "profile": "11",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",
+        "observed": 0,
+        "profile": "11",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",
+        "observed": 0,
+        "profile": "11",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 96,
+        "delta": -16,
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::enqueue(thm::MqttSessionId, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",
+        "observed": 80,
+        "profile": "12",
+        "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      },
+      {
+        "baseline": 96,
+        "delta": -16,
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_begin(thm::MqttMessageId, std::size_t, std::optional<long long unsigned int>, thm::Tick)",
+        "observed": 80,
+        "profile": "12",
+        "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      },
+      {
+        "baseline": 16,
+        "delta": -16,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",
+        "observed": 0,
+        "profile": "12",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",
+        "observed": 0,
+        "profile": "12",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",
+        "observed": 0,
+        "profile": "12",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      }
+    ],
+    "reference_commit": "bd15e77472b2bf6f64d48d5642c1e6df935a403c",
+    "regressions": [],
+    "runtime_measured": false,
+    "scope": "MATCHED_STATIC_COMPILER_FUNCTION_FRAMES_NOT_CALL_CHAIN_PEAK"
+  },
+  "accepted_resource_budget": {
+    "accepted_commit": "8e7a01881483085c675f01f80f531c5f6c30be81",
+    "checked_limits": 35,
+    "product_budget": false,
+    "regressions": [],
+    "runtime_measured": false
+  },
+  "accepted_function_budget": {
+    "accepted_commit": "8e7a01881483085c675f01f80f531c5f6c30be81",
+    "checked_limits": 45,
+    "regressions": [],
+    "runtime_measured": false
+  },
+  "combined_warning_markers": 0,
+  "product_budget": false,
+  "runtime_measured": false,
+  "physical_operation_authorized": false,
+  "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE"
+}
