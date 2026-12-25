@@ -52,15 +52,22 @@ ConfigOutcome MockConfig::update(ConfigUpdate const& request) noexcept {
     // Compare entire prior record at the fixture transaction boundary.
     current_.reset();
     auto const result=storage_.commit(storage_.context,prior,next);
-    auto const read=storage_.read(storage_.context);
-    if(result==ConfigCommit::committed && matches(read,next)) {
-        current_=next;
-        watermark_=next;
-        return outcome(ConfigStatus::committed,true,true);
-    }
-    if(result==ConfigCommit::not_committed && matches(read,prior)) {
-        current_=prior;
-        return outcome(ConfigStatus::not_committed,true,true);
+    // Always perform exactly one fresh read, including unknown outcomes.
+    // Only the outcome-specific complete record can establish confirmation.
+    // Keep both comparison records as local copies across the callback.
+    auto const committed=result==ConfigCommit::committed;
+    auto const& expected=committed?next:prior;
+    auto const confirmed=matches(storage_.read(storage_.context),expected);
+    if(confirmed) {
+        if(committed) {
+            current_=expected;
+            watermark_=expected;
+            return outcome(ConfigStatus::committed,true,true);
+        }
+        if(result==ConfigCommit::not_committed) {
+            current_=expected;
+            return outcome(ConfigStatus::not_committed,true,true);
+        }
     }
     // Unknown, contradictory or unconfirmed outcome: no advertised current
     // record until an explicit reload. Never silently erase or retry.

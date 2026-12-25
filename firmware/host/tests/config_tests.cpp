@@ -114,6 +114,63 @@ int main(){
     stale_noop.data={ConfigReadStatus::unavailable,{}};
     expect(noop.update({2,updated.preferences,true}),S::uncertain,false,false,{},"no-op read loss unknown");
     check(stale_noop.writes==0,"unavailable no-op no write");
+    // Independently vary commit disposition and readback status/value.
+    // Verify exact callback count, ordering, full-record CAS and hidden
+    // current state during both commit and fresh readback.
+    struct MatrixStore {
+        ConfigRead data{ConfigReadStatus::record,initial};
+        ConfigRead after{};
+        ConfigCommit disposition{};
+        MockConfig* owner{};
+        unsigned reads{},writes{};
+        bool valid{true};
+        static ConfigRead read(void* p) noexcept {
+            auto& m=*static_cast<MatrixStore*>(p);
+            ++m.reads;
+            if(m.writes!=0)
+                m.valid=m.valid&&m.reads==2&&m.owner&&!m.owner->view();
+            return m.data;
+        }
+        static ConfigCommit commit(void* p,MockConfigRecord const& before,
+                                   MockConfigRecord const& next) noexcept {
+            auto& m=*static_cast<MatrixStore*>(p);
+            ++m.writes;
+            m.valid=m.valid&&m.reads==1&&m.writes==1&&m.owner&&
+                !m.owner->view()&&before==initial&&next==updated;
+            m.data=m.after;
+            return m.disposition;
+        }
+        ConfigStoragePort port() noexcept {return {this,read,commit};}
+    };
+    for(auto disposition:{ConfigCommit::not_committed,ConfigCommit::committed,
+                          ConfigCommit::unknown,static_cast<ConfigCommit>(255)}){
+        for(auto status:{ConfigReadStatus::unavailable,ConfigReadStatus::absent,
+                         ConfigReadStatus::corrupt,ConfigReadStatus::record,
+                         static_cast<ConfigReadStatus>(255)}){
+            for(unsigned variant=0;variant<6;++variant){
+                MatrixStore m;
+                m.disposition=disposition;m.after.status=status;
+                if(variant==1)m.after.value=initial;
+                if(variant>=2)m.after.value=updated;
+                if(variant==3)m.after.value->schema=9;
+                if(variant==4)m.after.value->generation=3;
+                if(variant==5)m.after.value->preferences={false,0};
+                MockConfig obj(m.port());m.owner=&obj;
+                expect(obj.reload(),S::loaded,false,false,initial,"matrix loaded");
+                auto const result=obj.update({1,updated.preferences,true});
+                bool const committed=disposition==ConfigCommit::committed&&
+                    status==ConfigReadStatus::record&&variant==2;
+                bool const unchanged=disposition==ConfigCommit::not_committed&&
+                    status==ConfigReadStatus::record&&variant==1;
+                auto const expected=committed?std::optional<MockConfigRecord>{updated}:
+                    unchanged?std::optional<MockConfigRecord>{initial}:std::nullopt;
+                expect(result,committed?S::committed:unchanged?S::not_committed:S::uncertain,
+                       true,true,expected,"matrix exact transaction outcome");
+                check(obj.view()==expected,"matrix exact public view");
+                check(m.valid&&m.writes==1&&m.reads==2,"matrix one commit then one read");
+            }
+        }
+    }
     std::printf("THERMION_CONFIG_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
