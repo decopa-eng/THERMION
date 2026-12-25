@@ -42,3 +42,6 @@ jobs:
           python3 firmware/network_mock/audit_network_build.py "$RUNNER_TEMP/network_mock/compile_commands.json"
           python3 firmware/network_mock/audit_network_link.py "$RUNNER_TEMP/network_mock"
           ctest --test-dir "$RUNNER_TEMP/network_mock" --output-on-failure -V
+      - name: Matched isolated WF10 optimization experiment
+        if: matrix.sanitizer == 'OFF'
+        run: python3 firmware/network_mock/compare_network_optimization.py "$RUNNER_TEMP/network_opt"

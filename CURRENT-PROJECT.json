@@ -803,7 +803,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "VERIFIED_HOST_MQTT_COMPACT_REV14",
+    "status": "MQTT_REV14_VERIFIED_OPTIMIZATION_REV15_CI_PENDING",
     "scope": "HOST_ONLY_SEPARATE_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -840,11 +840,12 @@
       "firmware/network_mock/components/thm_api/mock_ingress.cpp",
       "firmware/network_mock/tests/auth_api_tests.cpp",
       "firmware/network_mock/tests/network_resource_tests.cpp",
-      "firmware/network_mock/audit_network_link.py"
+      "firmware/network_mock/audit_network_link.py",
+      "firmware/network_mock/compare_network_optimization.py"
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Compare matched -Os/-O2 host network archive and retained link evidence; investigate compact-slot code-size tradeoff and next largest owner only from observed results. No actual target savings or product promotion.",
+    "next": "Verify matched actual -Os/-O2 compile commands, source inventory, tests, archive and whole test executable sections; then compare private Auth/TLS slot compaction against measured optimized baseline.",
     "receipt": "WF10-MQTT-COMPACT-REV14-RECEIPT.json",
     "tested_commit": "a56c741b90fdc08132bfd83dfcab2a0cebe2e674",
     "run_id": 51767318309,
