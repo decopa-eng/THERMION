@@ -128,8 +128,18 @@ WifiIngressResult MockWifiIngress::post(LinkEvent e) noexcept {
     if(!v.cleanup_required||v.phase==LinkPhase::retiring)return WifiIngressResult::unavailable;
     if(e.attempt&&e.attempt<v.attempt)return WifiIngressResult::ignored;
     if(e.attempt!=v.attempt||!e.sequence||
-       (e.kind!=LinkEventKind::associated&&e.kind!=LinkEventKind::ip_ready)||
-       count_==capacity_){
+       (e.kind!=LinkEventKind::associated&&e.kind!=LinkEventKind::ip_ready)){
+        lose();return WifiIngressResult::lost;
+    }
+    // A published ready interval must never disappear and reappear just
+    // because an exact positive callback was replayed. The ready phase
+    // already establishes sequence 2; older positive events are historical.
+    if(v.phase==LinkPhase::ip_ready){
+        if(e.sequence<2||(e.sequence==2&&e.kind==LinkEventKind::ip_ready))
+            return WifiIngressResult::ignored;
+        lose();return WifiIngressResult::lost;
+    }
+    if(count_==capacity_){
         lose();return WifiIngressResult::lost;
     }
     pending_[(head_+count_)%capacity_]=e;

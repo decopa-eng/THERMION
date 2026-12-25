@@ -106,8 +106,11 @@ int main(){
     check(ingress.service(1)==ok&&ingress.pending()==1&&!ingress.observation(),"bounded one event service");
     check(ingress.service(2)==ok&&ingress.pending()==0,"drain IP");
     auto iv=ingress.observation();check(iv&&iv->link_token==1,"publish after drain");
-    check(ingress.post({1,2,ip})==queued&&!ingress.observation(),"pending replay conservative");
-    check(ingress.service(2)==ignored,"exact replay");
+    check(ingress.post({1,2,ip})==WifiIngressResult::ignored&&ingress.pending()==0,"exact ready replay not queued");
+    iv=ingress.observation();check(iv&&iv->link_token==1,"replay preserves ready token");
+    check(ingress.post({1,1,assoc})==WifiIngressResult::ignored&&ingress.pending()==0,"old positive replay not queued");
+    check(ingress.service(2)==ignored,"no replay work");
+    iv=ingress.observation();check(iv&&iv->link_token==1,"service preserves ready token");
     check(ingress.post({1,3,LinkEventKind::disconnected})==lost,"loss immediate");
     iv=ingress.observation();check(iv&&!iv->link_token&&iv->phase==LinkPhase::retiring,"loss revokes");
     check(ingress.cleanup_complete(1,false,3)==LinkResult::rejected,"no quiescence no release");
@@ -145,6 +148,21 @@ int main(){
     MockWifiIngress ambiguous(policy);check(ambiguous.start(0)==ok&&ambiguous.post({0,1,assoc})==lost,"zero attribution retires");
     MockWifiIngress clock_queue(policy);check(clock_queue.start(2)==ok&&clock_queue.post({1,1,assoc})==queued,"clock queue setup");
     check(clock_queue.start(1)==LinkResult::unavailable&&clock_queue.pending()==0&&clock_queue.phase()==LinkPhase::retiring,"clock fault clears queued events");
+    MockWifiIngress ready_conflict(policy);
+    check(ready_conflict.start(0)==ok&&ready_conflict.post({1,1,assoc})==queued&&
+          ready_conflict.post({1,2,ip})==queued,"ready conflict setup");
+    check(ready_conflict.service(0)==ok&&ready_conflict.service(0)==ok,"ready conflict drain");
+    check(ready_conflict.post({1,2,assoc})==lost&&ready_conflict.pending()==0,"conflicting ready replay revokes immediately");
+    iv=ready_conflict.observation();check(iv&&!iv->link_token&&iv->phase==LinkPhase::retiring,"conflict never republishes");
+    MockWifiIngress ready_gap(policy);
+    check(ready_gap.start(0)==ok&&ready_gap.post({1,1,assoc})==queued&&ready_gap.post({1,2,ip})==queued,"ready gap setup");
+    check(ready_gap.service(0)==ok&&ready_gap.service(0)==ok,"ready gap drain");
+    check(ready_gap.post({1,wide,ip})==lost&&ready_gap.phase()==LinkPhase::retiring,"wide ready sequence revokes immediately");
+    MockWifiIngress backlog(policy);
+    check(backlog.start(0)==ok&&backlog.post({1,1,assoc})==queued&&
+          backlog.post({1,2,ip})==queued&&backlog.post({1,2,assoc})==queued,"queued conflicting tail");
+    check(backlog.service(0)==ok&&backlog.service(0)==ok&&!backlog.observation(),"never publish before queued tail validated");
+    check(backlog.service(0)==retired&&backlog.pending()==0,"queued conflict revokes before publication");
     std::printf("THERMION_NETWORK_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

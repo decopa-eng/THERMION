@@ -22,7 +22,9 @@ public:
     void notify_loss() noexcept;
     // Process at most one event after evaluating timeout.
     [[nodiscard]] LinkResult service(Tick now) noexcept;
-    // No publishable observation while queued events remain.
+    // Service with the current monotonic tick before publishing. No
+    // publishable observation while queued events remain; consumers must
+    // not reuse a cached observation. Exact ready replay never queues.
     [[nodiscard]] std::optional<LinkView> observation() const noexcept;
     [[nodiscard]] LinkPhase phase() const noexcept {return owner_.view().phase;}
     [[nodiscard]] std::size_t pending() const noexcept {return count_;}
