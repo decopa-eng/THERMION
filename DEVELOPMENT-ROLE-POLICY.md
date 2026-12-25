@@ -45,3 +45,7 @@ Add isolated original thm_heater and thm_fan host witnesses with independent pro
 ## WF-09 staged host preference witness
 
 Begin isolated original thm_config with test-only transaction port after verified WF-04 foundation. thm_actuator_hal remains physical-only, excluded from host and target mock; no physical implementation or target storage authority. [Scope](firmware/CONFIG-MOCK-SCOPE.md). No task closure or independent acceptance.
+
+## WF-09 staged fault restore witness
+
+Separate original append-only synthetic fault record and restore-aware safety observer. [Scope](firmware/FAULT-JOURNAL-MOCK-SCOPE.md). No real storage, durable clear, product acceptance or physical operation.

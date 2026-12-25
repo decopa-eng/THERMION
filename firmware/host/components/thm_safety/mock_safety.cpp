@@ -29,6 +29,15 @@ MockSafety::MockSafety(MockSafetyConfig c) noexcept
         c.sensor.chamber_id!=c.sensor.element_id &&
         c.sensor.epoch.mapping!=0 && c.sensor.epoch.calibration!=0 &&
         c.sensor.epoch.timebase!=0) {}
+MockSafety::MockSafety(MockSafetyConfig c,std::uint64_t domain,FaultRestoreView restore) noexcept
+    :MockSafety(c) {
+    restore_lane_=true;
+    restore_valid_=restore.record && valid_fault_record(*restore.record,domain) && !restore.pending;
+    if(restore.record && valid_fault_record(*restore.record,domain))
+        latched_=restore.record->reasons;
+    if(!restore_valid_) latched_|=fault_bit(MockFault::restore);
+    if(latched_!=0) incident_=1;
+}
 MockSafetyDecision MockSafety::evaluate(MockSafetyInput const& in) noexcept {
     MockFaultMask current{};
     auto add=[&current](MockFault f) noexcept { current |= fault_bit(f); };
@@ -45,7 +54,7 @@ MockSafetyDecision MockSafety::evaluate(MockSafetyInput const& in) noexcept {
     if(in.cooling!=MockEvidence::satisfied) add(MockFault::cooling);
     if(in.protection!=MockEvidence::satisfied) add(MockFault::protection);
     if(in.consistency!=MockEvidence::satisfied) add(MockFault::contradiction);
-    if(in.fault_restore!=MockEvidence::satisfied) add(MockFault::restore);
+    if((restore_lane_ && !restore_valid_) || in.fault_restore!=MockEvidence::satisfied) add(MockFault::restore);
     if(in.maintenance_clear!=MockEvidence::satisfied) add(MockFault::maintenance);
     auto const& raw=in.raw;
     // Same-tick evaluation is necessary, not proof of live producer freshness.
@@ -102,7 +111,7 @@ MockSafetyDecision MockSafety::evaluate(MockSafetyInput const& in) noexcept {
 MockAcknowledge MockSafety::acknowledge(MockSafetyInput const& in,
                                         std::uint64_t expected_incident) noexcept {
     auto const decision=evaluate(in);
-    if(!decision.stop_asserted || decision.current!=0 || decision.latched==0 ||
+    if(restore_lane_ || !decision.stop_asserted || decision.current!=0 || decision.latched==0 ||
        expected_incident==0 || decision.incident!=expected_incident)
         return MockAcknowledge::refused;
     latched_=0;

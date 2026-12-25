@@ -104,3 +104,9 @@ target_link_libraries(thm_config PUBLIC thm_contracts)
 add_executable(thm_config_tests tests/config_tests.cpp)
 target_link_libraries(thm_config_tests PRIVATE thm_config)
 add_test(NAME host_config_transactions COMMAND thm_config_tests)
+
+# WF-09 separate append-only fault record and restore-only safety lane.
+target_sources(thm_config PRIVATE components/thm_config/mock_fault_journal.cpp)
+add_executable(thm_fault_journal_tests tests/fault_journal_tests.cpp)
+target_link_libraries(thm_fault_journal_tests PRIVATE thm_config thm_safety thm_sensor)
+add_test(NAME host_fault_record_restore COMMAND thm_fault_journal_tests)

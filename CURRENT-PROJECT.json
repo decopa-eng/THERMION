@@ -652,11 +652,18 @@
     "contract_revision": 2,
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Implement separate host fault-record validation/restore witness and deterministic interrupted transaction evidence; keep fixture storage distinct from target thm_storage. No physical acceptance.",
+    "next": "Verify separate append-only reason journal and restore-only safety lane; no durable clear or target storage.",
     "rev01_receipt": "WF09-CONFIG-REV01-RECEIPT.json",
     "checks_per_profile": 73,
     "tested_commit": "38b4911a5af77757d62c8ce5e24d725eea3b1136",
     "run_id": 51747358960,
-    "receipt": "WF09-CONFIG-REV02-RECEIPT.json"
+    "receipt": "WF09-CONFIG-REV02-RECEIPT.json",
+    "fault_journal": {
+      "status": "FAULT_JOURNAL_REV01_CI_PENDING",
+      "contract_revision": 1,
+      "scope": "HOST_ONLY_APPEND_ONLY_RESTORE_WITNESS",
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0
+    }
   }
 }
