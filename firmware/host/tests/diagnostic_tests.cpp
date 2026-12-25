@@ -116,6 +116,52 @@ int main() {
     check(stream.snapshot().rejected==0&&stream.snapshot().evicted==4,"reader does not change capture counters");
     page=backwards.snapshot(DiagnosticCursor{8,0});
     check(page.status==R::incremental&&page.terminal&&page.count==1&&!page.entries[0].age,"terminal historical read without fabricated age");
+    // Independent expected sequence arithmetic across empty, filling and
+    // repeatedly wrapped rings. Include rejected records between successes.
+    for(std::size_t n=0;n<=3*diagnostic_capacity;++n){
+        ManualClock ticks;MockDiagnostics history(ticks.port(),55);
+        for(std::size_t i=0;i<n;++i){
+            check(ticks.advance(1),"matrix tick");
+            check(history.record(E::startup,open)==S::invalid_event,"matrix rejected");
+            check(history.record(E::stop_observed)==S::recorded,"matrix recorded");
+        }
+        auto const retained=n<diagnostic_capacity?n:diagnostic_capacity;
+        auto const evictions=n-retained;
+        for(std::size_t after=0;after<=n+1;++after){
+            auto const snapshot=history.snapshot(DiagnosticCursor{55,after});
+            bool const invalid=after>n;
+            auto const gap=!invalid&&after<evictions?evictions-after:0U;
+            auto const start=after>evictions?after:evictions;
+            auto const expected=invalid?0U:n-start;
+            check(snapshot.status==(invalid?R::invalid_cursor:gap?R::gap:R::incremental)&&
+                snapshot.count==expected&&snapshot.retained_count==retained&&
+                snapshot.missing_after_cursor==gap&&snapshot.latest_sequence==n,
+                "matrix cursor disposition");
+            check(snapshot.session==55&&snapshot.evicted==evictions&&snapshot.rejected==n&&
+                snapshot.evaluated_at==n&&!snapshot.terminal&&!snapshot.counters_saturated,
+                "matrix counters and time");
+            for(std::size_t i=0;i<diagnostic_capacity;++i){
+                auto const& entry=snapshot.entries[i];
+                if(i<expected){
+                    auto const seq=start+i+1;
+                    check(entry.event==DiagnosticEvent{55,seq,seq,E::stop_observed,0}&&
+                        entry.age==n-seq,"matrix exact suffix");
+                }else check(entry.event==DiagnosticEvent{}&&!entry.age,"matrix unused entry cleared");
+            }
+        }
+    }
+    // Rollback preserves the suffix and makes capture ages explicitly unknown.
+    Adjustable clock2{10};MockDiagnostics old({&clock2,Adjustable::read},62);
+    for(std::size_t i=0;i<diagnostic_capacity+2;++i){
+        check(old.record(E::startup)==S::recorded,"rollback suffix record");
+    }
+    clock2.value=9;
+    auto const stale=old.snapshot(DiagnosticCursor{62,diagnostic_capacity});
+    check(stale.terminal&&!stale.evaluated_at&&stale.count==2&&stale.status==R::incremental,
+        "rollback suffix retained");
+    check(stale.entries[0].event.sequence==diagnostic_capacity+1&&
+        stale.entries[1].event.sequence==diagnostic_capacity+2&&
+        !stale.entries[0].age&&!stale.entries[1].age,"rollback suffix ages absent");
     std::printf("THERMION_DIAGNOSTIC_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

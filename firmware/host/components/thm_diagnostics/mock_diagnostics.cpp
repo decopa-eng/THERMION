@@ -48,6 +48,7 @@ DiagnosticSnapshot MockDiagnostics::snapshot(std::optional<DiagnosticCursor> cur
     out.session=session_;out.retained_count=count_;out.latest_sequence=sequence_;
     out.evicted=evicted_;out.rejected=rejected_;
     out.counters_saturated=saturated_;out.terminal=terminal_;out.evaluated_at=now;
+    std::size_t first=0;
     if(cursor) {
         if(session_==0 || cursor->session!=session_ || cursor->after_sequence>sequence_) {
             out.status=DiagnosticReadStatus::invalid_cursor;
@@ -56,16 +57,27 @@ DiagnosticSnapshot MockDiagnostics::snapshot(std::optional<DiagnosticCursor> cur
         out.status=DiagnosticReadStatus::incremental;
         if(count_!=0) {
             auto const oldest=events_[head_].sequence;
-            if(cursor->after_sequence<oldest-1) {
+            auto const before_oldest=oldest-1;
+            if(cursor->after_sequence<before_oldest) {
                 out.status=DiagnosticReadStatus::gap;
-                out.missing_after_cursor=oldest-1-cursor->after_sequence;
+                out.missing_after_cursor=before_oldest-cursor->after_sequence;
+            } else {
+                // Retained sequences are contiguous: record() increments
+                // only on success, never wraps, and evicts only the oldest.
+                // after_sequence <= sequence_ was checked above. Clamp
+                // before narrowing, even if the private invariant changes.
+                auto const skip=cursor->after_sequence-before_oldest;
+                first=skip>=count_?count_:static_cast<std::size_t>(skip);
             }
         }
     }
-    for(std::size_t i=0;i<count_;++i) {
+    // Copy just the requested contiguous suffix. Write fields into the
+    // already value-initialized destination; no DiagnosticEntry temporary.
+    for(std::size_t i=first;i<count_;++i) {
         auto const& event=events_[(head_+i)%diagnostic_capacity];
-        if(cursor && event.sequence<=cursor->after_sequence) continue;
-        out.entries[out.count++]={event,now?std::optional<Tick>{*now-event.captured_at}:std::nullopt};
+        auto& entry=out.entries[out.count++];
+        entry.event=event;
+        if(now) entry.age.emplace(*now-event.captured_at);
     }
     return out;
 }
