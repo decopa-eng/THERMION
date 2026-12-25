@@ -1,0 +1,35 @@
+{
+  "status": "VERIFIED_HOST_MARKER_HEALTH_REV31",
+  "tested_commit": "6da1c0a6d331cfdf075b7d6066c37201587f6b03",
+  "host_run_id": 51774860030,
+  "host_jobs": {
+    "normal": 160060559430,
+    "sanitizer": 160060559859
+  },
+  "other_successful_runs": [
+    51774860037,
+    51774859998,
+    51774859988
+  ],
+  "host_checks_per_profile": 21897,
+  "wifi_checks_per_profile": 1075,
+  "ctest_per_profile": 23,
+  "warning_markers_per_profile": 0,
+  "matched_optimized_host_experiment": "passed",
+  "added_host_assertions": 36,
+  "target_experiment": {
+    "run_id": 51774860019,
+    "job_id": 160060559363,
+    "status": "in_progress",
+    "conclusion": null,
+    "receipt_verified": false
+  },
+  "scope": "UNIQUE_MARKER_AND_NEGATIVE_ONLY_HEALTH_QUERY_NOT_RUNTIME",
+  "limits": [
+    "Marker allocator is boot-lifetime, not proof of event-loop producer cessation.",
+    "Health query compares non-atomic SDK observations, can miss inter-sample transitions, and cannot establish readiness or continuous liveness.",
+    "No executed SDK operations, physical radio, product image or reconnect authority."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
