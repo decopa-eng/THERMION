@@ -1,0 +1,58 @@
+{
+  "status": "VERIFIED_HOST_FIFO_REV39",
+  "tested_commit": "073ada830fe173d1bcc8e0e5c1df830ea0545de0",
+  "host_run_id": 51780546609,
+  "host_jobs": {
+    "normal": 160078753721,
+    "sanitizer": 160078754023
+  },
+  "host_checks_per_profile": 22691,
+  "sdk_adapter_checks_per_profile": 148,
+  "neutral_checks_per_profile": 22543,
+  "wifi_checks_per_profile": 1721,
+  "added_host_assertions": 31,
+  "ctest_per_profile": 24,
+  "warning_markers_per_profile": 0,
+  "matched_optimized_neutral_experiment": "passed",
+  "documentation": {
+    "run_id": 51780546598,
+    "job_id": 160078753452,
+    "negative_cases_rejected": 23,
+    "links": 438,
+    "pinned_records": 912,
+    "unchanged_records": 907
+  },
+  "development_workflow": {
+    "run_id": 51780546663,
+    "job_id": 160078753817,
+    "conclusion": "success",
+    "historical_reports": 360,
+    "historical_artifacts": 552,
+    "excluded_navigation": 1,
+    "source_packages_anchored": 98,
+    "source_packages_total": 98,
+    "unadmitted_supplements": [
+      "research/agent03/CONSOLIDATED-RESEARCH.md"
+    ],
+    "remaining_unconfirmed_routes": 36
+  },
+  "other_successful_runs": [
+    51780546654,
+    51780546576
+  ],
+  "target_experiment": {
+    "run_id": 51780546582,
+    "job_id": 160078753638,
+    "status": "in_progress",
+    "conclusion": null,
+    "receipt_verified": false
+  },
+  "scope": "ACTUAL_ADAPTER_SOURCES_WITH_DETERMINISTIC_HOST_FIFO_AND_HISTORICAL_RESEARCH_INVENTORY_PARTITION",
+  "limits": [
+    "Fake FIFO is not ESP-IDF scheduler emulation or evidence of real producer cessation, loss accounting or timing.",
+    "Old raw notices can reach newly registered callbacks; no generation attribution or reconnect authority inferred.",
+    "Live research supplement paths are checked but contents are not admitted to historical evidence. First-commit field format is validated, not independently authenticated in shallow CI."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
