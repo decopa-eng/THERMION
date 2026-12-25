@@ -9,11 +9,13 @@ class MockWebSocket final {
     WsPolicy policy_;
     WsPhase phase_{WsPhase::idle};
     std::optional<Tick> now_{},session_deadline_{},message_deadline_{};
-    std::optional<std::uint64_t> link_{};
-    std::uint64_t highest_link_{},frames_{};
-    std::uint32_t sessions_{};
+    std::uint64_t highest_link_{};
+    std::uint32_t sessions_{},frames_{},first_frame_{};
+    bool link_live_{};
     std::optional<WsSessionId> owned_{};
-    WsMessage body_{};
+    static_assert(ws_mock_capacity<=255U);
+    std::array<std::uint8_t,ws_mock_capacity> body_{};
+    std::uint8_t received_{};
     bool partial_{},complete_{},terminal_{};
     void clear_body() noexcept;
     void retire(bool terminal=false) noexcept;

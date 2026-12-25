@@ -85,6 +85,17 @@ int main(){
     MockWifi backoff(policy);check(backoff.start(0)==ok,"backoff setup");
     backoff.notify_loss();check(backoff.cleanup_complete(1,0)==ok,"backoff cleanup");
     backoff.stop();check(backoff.poll(2)==ignored&&backoff.view().phase==LinkPhase::stopped,"stop cancels retry");
+    constexpr auto wide=std::uint64_t{1}+(std::uint64_t{1}<<32);
+    MockWifi compact(policy);
+    check(compact.start(0)==ok&&compact.view().attempt==1,"compact attempt");
+    check(compact.event({wide,1,assoc},0)==ignored,"wide attempt not aliased");
+    check(compact.event({1,1,assoc},0)==ok&&compact.event({1,1,assoc},0)==ignored,"exact association replay");
+    check(compact.event({1,2,ip},0)==ok&&compact.event({1,2,ip},0)==ignored,"exact IP replay");
+    check(compact.event({1,wide,ip},0)==retired,"wide sequence not aliased");
+    check(compact.cleanup_complete(wide,0)==ignored&&compact.cleanup_complete(1,0)==ok,"full-width cleanup");
+    check(compact.poll(2)==ok&&compact.view().attempt==2&&compact.view().attempts_started==2,"count and attempt remain equal");
+    check(compact.event({1,1,assoc},2)==ignored&&compact.event({2,1,assoc},2)==ok,"old attempt ignored");
+    check(compact.event({2,1,ip},2)==retired,"conflicting association replay");
     std::printf("THERMION_NETWORK_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

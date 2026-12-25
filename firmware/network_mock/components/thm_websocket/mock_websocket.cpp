@@ -7,7 +7,7 @@ MockWebSocket::MockWebSocket(WsPolicy p) noexcept : policy_(p) {
        !p.maximum_frames||!p.expected_peer)retire(true);
 }
 void MockWebSocket::clear_body() noexcept {
-    body_={};partial_=false;complete_=false;message_deadline_.reset();
+    body_.fill(0);received_=0;first_frame_=0;partial_=false;complete_=false;message_deadline_.reset();
 }
 void MockWebSocket::retire(bool terminal) noexcept {
     terminal_=terminal_||terminal;
@@ -16,13 +16,13 @@ void MockWebSocket::retire(bool terminal) noexcept {
 }
 bool MockWebSocket::refresh(std::optional<std::uint64_t> link,Tick t) noexcept {
     if(terminal_)return false;
-    if(now_&&t<*now_){link_.reset();retire(true);return false;}
+    if(now_&&t<*now_){link_live_=false;retire(true);return false;}
     now_=t;
-    if(!link||!*link||*link<highest_link_||(*link==highest_link_&&!link_)){
-        link_.reset();if(owned_)retire();return false;
+    if(!link||!*link||*link<highest_link_||(*link==highest_link_&&!link_live_)){
+        link_live_=false;if(owned_)retire();return false;
     }
     if(*link>highest_link_){
-        highest_link_=*link;link_=link;if(owned_)retire();
+        highest_link_=*link;link_live_=true;if(owned_)retire();
     }
     if((session_deadline_&&t>=*session_deadline_)||(message_deadline_&&t>=*message_deadline_))retire();
     return true;
@@ -41,7 +41,7 @@ WsResult MockWebSocket::begin(std::optional<std::uint64_t> link,Tick t) noexcept
     if(sessions_>=policy_.maximum_sessions||policy_.session_lifetime>std::numeric_limits<Tick>::max()-t){
         retire(true);return WsResult::unavailable;
     }
-    ++sessions_;owned_=WsSessionId{*link_,sessions_};frames_=0;
+    ++sessions_;owned_=WsSessionId{highest_link_,sessions_};frames_=0;
     session_deadline_=t+policy_.session_lifetime;phase_=WsPhase::connecting;
     return WsResult::accepted;
 }
@@ -61,7 +61,7 @@ WsResult MockWebSocket::frame(WsSessionId id,std::uint64_t sequence,WsKind kind,
     if(!sequence||sequence<=frames_||sequence-frames_!=1||sequence>policy_.maximum_frames){
         retire();return WsResult::retired;
     }
-    frames_=sequence;
+    frames_=static_cast<std::uint32_t>(sequence);
     if(kind==WsKind::ping||kind==WsKind::pong||kind==WsKind::close){
         if(!final||bytes.size()>ws_mock_control_capacity||kind==WsKind::close){
             retire();return WsResult::retired;
@@ -75,27 +75,27 @@ WsResult MockWebSocket::frame(WsSessionId id,std::uint64_t sequence,WsKind kind,
         retire();return WsResult::retired;
     }
     if(kind==WsKind::binary){
-        body_={};body_.id={id,sequence};
+        body_.fill(0);received_=0;first_frame_=frames_;
         // Clamp before addition: no overflow even near max tick.
         message_deadline_=t+std::min(policy_.message_lifetime,*session_deadline_-t);
         partial_=true;
     }
-    if(body_.size>body_.bytes.size()||bytes.size()>body_.bytes.size()-body_.size){
+    if(received_>body_.size()||bytes.size()>body_.size()-received_){
         retire();return WsResult::retired;
     }
     // Empty decoded fragments carry framing semantics only.
-    if(!bytes.empty())std::copy(bytes.begin(),bytes.end(),body_.bytes.data()+body_.size);
-    body_.size+=bytes.size();
+    if(!bytes.empty())std::copy(bytes.begin(),bytes.end(),body_.data()+received_);
+    received_=static_cast<std::uint8_t>(received_+bytes.size());
     if(final){partial_=false;complete_=true;}
     return WsResult::accepted;
 }
 std::optional<WsMessage> MockWebSocket::take(WsSessionId id,std::optional<std::uint64_t> link,Tick t) noexcept {
     if(correlate(id,link,t)!=WsResult::accepted||!complete_)return std::nullopt;
-    auto result=body_;clear_body();return result;
+    WsMessage result{{id,first_frame_},body_,received_};clear_body();return result;
 }
 WsView MockWebSocket::observe(std::optional<std::uint64_t> link,Tick t) noexcept {
     (void)refresh(link,t);
-    return {phase_,owned_,session_deadline_,message_deadline_,owned_.has_value(),partial_,complete_,body_.size,frames_};
+    return {phase_,owned_,session_deadline_,message_deadline_,owned_.has_value(),partial_,complete_,received_,frames_};
 }
 void MockWebSocket::cancel() noexcept {retire();}
 WsResult MockWebSocket::cleanup_complete(WsSessionId id,std::optional<std::uint64_t> link,Tick t) noexcept {

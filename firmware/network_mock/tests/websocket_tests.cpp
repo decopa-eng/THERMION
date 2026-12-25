@@ -146,6 +146,25 @@ int main(){
     check(rotated.frame(s2,1,WsKind::binary,true,b,2,1)==ok,"new generation frame");
     auto fresh=rotated.take(s2,2,1);
     check(fresh&&fresh->id==WsMessageId{s2,1}&&fresh->bytes[0]==3,"new generation payload");
+    constexpr auto wide=std::uint64_t{1}+(std::uint64_t{1}<<32);
+    constexpr WsSessionId wide_id{wide,1};
+    MockWebSocket compact(policy);
+    check(ready(compact,wide_id,0),"wide link");
+    check(compact.frame(s1,1,WsKind::binary,true,a,wide,0)==ignored,"narrow link not aliased");
+    check(compact.frame(wide_id,1,WsKind::binary,false,a,wide,0)==ok,"wide scope partial");
+    check(compact.frame(wide_id,2,WsKind::ping,true,{},wide,0)==control,"interleaved control");
+    check(compact.frame(wide_id,3,WsKind::continuation,true,b,wide,0)==ok,"wide scope complete");
+    auto compact_body=compact.take(wide_id,wide,0);
+    check(compact_body&&compact_body->id==WsMessageId{wide_id,1}&&compact_body->size==4&&compact_body->bytes[3]==4,"reconstructed message identity");
+    check(compact.frame(wide_id,4,WsKind::binary,true,{},wide,0)==ok,"empty subsequent message");
+    compact_body=compact.take(wide_id,wide,0);
+    check(compact_body&&compact_body->id==WsMessageId{wide_id,4}&&compact_body->size==0&&
+          std::all_of(compact_body->bytes.begin(),compact_body->bytes.end(),[](auto q){return q==0;}),"clear body and reconstruct new frame");
+    check(compact.frame(wide_id,wide+4,WsKind::binary,true,a,wide,0)==retired,"wide sequence not truncated");
+    check(compact.cleanup_complete(s1,wide,0)==ignored&&compact.cleanup_complete(wide_id,wide,0)==ok,"full-width cleanup");
+    MockWebSocket length(policy);check(ready(length,s1,0),"length setup");
+    std::array<std::uint8_t,256> long_body{};
+    check(length.frame(s1,1,WsKind::binary,true,long_body,1,0)==retired,"length not truncated");
     std::printf("THERMION_WEBSOCKET_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

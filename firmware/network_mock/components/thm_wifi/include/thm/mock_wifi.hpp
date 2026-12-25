@@ -7,8 +7,7 @@ class MockWifi final {
     LinkPolicy policy_;
     LinkPhase phase_{LinkPhase::idle};
     std::optional<Tick> now_{}, deadline_{};
-    std::uint64_t attempt_{}, sequence_{};
-    std::optional<LinkEventKind> last_kind_{};
+    // Attempt identity is the bounded attempt count; accepted event is phase-derived.
     std::uint32_t attempts_{};
     Tick next_delay_{};
     bool cleanup_{}, terminal_{}, bad_clock_{};

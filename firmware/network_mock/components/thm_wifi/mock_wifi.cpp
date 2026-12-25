@@ -30,7 +30,7 @@ bool MockWifi::schedule(Tick t, Tick delay) noexcept {
 LinkResult MockWifi::begin(Tick t) noexcept {
     if(cleanup_||terminal_||attempts_>=policy_.maximum_attempts) return LinkResult::unavailable;
     if(!schedule(t,policy_.connect_timeout)) return LinkResult::unavailable;
-    ++attempts_; ++attempt_; sequence_=0; last_kind_.reset();
+    ++attempts_;
     cleanup_=true; phase_=LinkPhase::connecting;
     return LinkResult::accepted;
 }
@@ -52,15 +52,18 @@ LinkResult MockWifi::event(LinkEvent e, Tick t) noexcept {
     if(!time(t)) return LinkResult::unavailable;
     if((phase_==LinkPhase::connecting||phase_==LinkPhase::associated) &&
        deadline_ && t>=*deadline_) { retire(false); return LinkResult::retired; }
-    if(!cleanup_ || phase_==LinkPhase::retiring || e.attempt!=attempt_) return LinkResult::ignored;
+    if(!cleanup_ || phase_==LinkPhase::retiring || e.attempt!=attempts_) return LinkResult::ignored;
     if(e.sequence==0) { retire(false); return LinkResult::retired; }
-    if(e.sequence<sequence_) return LinkResult::ignored;
-    if(e.sequence==sequence_) {
-        if(last_kind_&&*last_kind_==e.kind) return LinkResult::ignored;
+    // Only association and IP-ready transitions can be accepted.
+    std::uint64_t const sequence=phase_==LinkPhase::ip_ready?2U:
+        (phase_==LinkPhase::associated?1U:0U);
+    if(e.sequence<sequence) return LinkResult::ignored;
+    if(e.sequence==sequence) {
+        if((sequence==1&&e.kind==LinkEventKind::associated)||
+           (sequence==2&&e.kind==LinkEventKind::ip_ready)) return LinkResult::ignored;
         retire(false); return LinkResult::retired;
     }
-    if(e.sequence-sequence_!=1) { retire(false); return LinkResult::retired; }
-    sequence_=e.sequence; last_kind_=e.kind;
+    if(e.sequence-sequence!=1) { retire(false); return LinkResult::retired; }
     switch(e.kind) {
     case LinkEventKind::associated:
         if(phase_==LinkPhase::connecting) { phase_=LinkPhase::associated; return LinkResult::accepted; }
@@ -85,7 +88,7 @@ void MockWifi::stop() noexcept {
 LinkResult MockWifi::cleanup_complete(std::uint64_t a, Tick t) noexcept {
     // Clock failure cannot prevent a matching cleanup acknowledgement from
     // retiring ownership, but must prevent reconnect.
-    auto const matching=cleanup_&&phase_==LinkPhase::retiring&&a==attempt_;
+    auto const matching=cleanup_&&phase_==LinkPhase::retiring&&a==attempts_;
     auto const clock_ok=time(t);
     if(!matching) return LinkResult::ignored;
     cleanup_=false;
@@ -102,8 +105,8 @@ LinkResult MockWifi::cleanup_complete(std::uint64_t a, Tick t) noexcept {
 }
 LinkView MockWifi::view() const noexcept {
     auto const ip=phase_==LinkPhase::ip_ready;
-    return {phase_,attempt_,attempts_,deadline_,
+    return {phase_,attempts_,attempts_,deadline_,
             phase_==LinkPhase::associated||ip,ip,cleanup_,
-            ip?std::optional<std::uint64_t>{attempt_}:std::nullopt};
+            ip?std::optional<std::uint64_t>{attempts_}:std::nullopt};
 }
 }

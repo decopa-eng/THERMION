@@ -1,0 +1,549 @@
+{
+  "status": "VERIFIED_HOST_COMPILER_STACK_REV18",
+  "tested_commit": "a498df6bcef4e7bd548dc8ae15e9458215656aa3",
+  "run_id": 51768709881,
+  "job_ids": {
+    "normal": 160040685247,
+    "sanitizer": 160040684855
+  },
+  "other_successful_runs": [
+    51768709921,
+    51768709898,
+    51768709953
+  ],
+  "total_checks_per_profile": 20862,
+  "ctest_per_profile": 23,
+  "warning_markers_per_profile": 0,
+  "experiment": {
+    "O2": {
+      "archives": {
+        "thm_api": {
+          "bss": 0,
+          "data": 0,
+          "text": 829
+        },
+        "thm_auth": {
+          "bss": 0,
+          "data": 0,
+          "text": 2474
+        },
+        "thm_http": {
+          "bss": 0,
+          "data": 0,
+          "text": 4881
+        },
+        "thm_mqtt": {
+          "bss": 0,
+          "data": 0,
+          "text": 4983
+        },
+        "thm_tls": {
+          "bss": 0,
+          "data": 0,
+          "text": 1629
+        },
+        "thm_websocket": {
+          "bss": 0,
+          "data": 0,
+          "text": 2750
+        },
+        "thm_wifi": {
+          "bss": 0,
+          "data": 0,
+          "text": 1711
+        }
+      },
+      "checks": {
+        "AUTH_API": 69,
+        "HTTP_REQUEST": 12964,
+        "HTTP_SESSION": 105,
+        "MQTT_MOCK": 2914,
+        "NETWORK_MOCK": 83,
+        "NETWORK_RESOURCE": 1,
+        "TLS_MOCK": 104,
+        "WEBSOCKET_MOCK": 2955
+      },
+      "compile_audit_negatives": 8,
+      "ctest": 8,
+      "link_audit_negatives": 6,
+      "object_bytes": {
+        "auth": 192,
+        "http_request": 208,
+        "http_session": 120,
+        "mqtt": 288,
+        "sum": 1312,
+        "tls": 168,
+        "websocket": 224,
+        "wifi": 112
+      },
+      "stack": {
+        "inventory_sha256": "e9a8c4f3eab8f0a9d22f6afb7ca5a3a31f8d6c8b8c80d881311da3856f7e3862",
+        "negative_cases": 4,
+        "owners": {
+          "thm_api": {
+            "bounded_dynamic_rows": 1,
+            "largest_frames": [
+              {
+                "bytes": 272,
+                "function": "components/thm_api/mock_ingress.cpp:3:15:thm::IngressResult thm::validate_mock_ingress(std::span<const unsigned char>, TrustScope, uint32_t, uint64_t, std::optional<AuthObservation>, AuthPort, Tick)",
+                "qualifier": "dynamic,bounded"
+              }
+            ],
+            "rows": 1,
+            "unbounded_dynamic_rows": 0
+          },
+          "thm_auth": {
+            "bounded_dynamic_rows": 2,
+            "largest_frames": [
+              {
+                "bytes": 128,
+                "function": "components/thm_auth/mock_auth.cpp:85:18:static constexpr bool thm::MockAuth::port()::<lambda(void*, thm::TrustTransport, std::optional<thm::AuthObservation>, thm::Tick)>::_FUN(void*, thm::TrustTransport, std::optional<thm::AuthObservation>, thm::Tick)",
+                "qualifier": "static"
+              },
+              {
+                "bytes": 128,
+                "function": "components/thm_auth/mock_auth.cpp:87:7:static constexpr thm::AuthDecision thm::MockAuth::port()::<lambda(void*, const thm::AuthRequest&, std::optional<thm::AuthObservation>, thm::Tick)>::_FUN(void*, const thm::AuthRequest&, std::optional<thm::AuthObservation>, thm::Tick)",
+                "qualifier": "dynamic,bounded"
+              },
+              {
+                "bytes": 80,
+                "function": "components/thm_auth/mock_auth.cpp:51:14:thm::AuthDecision thm::MockAuth::authorize(const thm::AuthRequest&, std::optional<thm::AuthObservation>, thm::Tick)",
+                "qualifier": "dynamic,bounded"
+              }
+            ],
+            "rows": 13,
+            "unbounded_dynamic_rows": 0
+          },
+          "thm_http": {
+            "bounded_dynamic_rows": 1,
+            "largest_frames": [
+              {
+                "bytes": 160,
+                "function": "components/thm_http/mock_http_request.cpp:94:29:std::optional<thm::ResponseCopy> thm::MockHttpRequest::copy_response(thm::RequestIdentity, const thm::HttpSessionView&, thm::Tick)",
+                "qualifier": "static"
+              },
+              {
+                "bytes": 80,
+                "function": "components/thm_http/mock_http_request.cpp:66:15:thm::RequestResult thm::MockHttpRequest::append(thm::RequestIdentity, std::size_t, std::span<const unsigned char>, const thm::HttpSessionView&, thm::Tick)",
+                "qualifier": "dynamic,bounded"
+              },
+              {
+                "bytes": 48,
+                "function": "components/thm_http/mock_http_request.cpp:14:6:bool thm::MockHttpRequest::refresh(const thm::HttpSessionView&, thm::Tick)",
+                "qualifier": "static"
+              }
+            ],
+            "rows": 22,
+            "unbounded_dynamic_rows": 0
+          },
+          "thm_mqtt": {
+            "bounded_dynamic_rows": 2,
+            "largest_frames": [
+              {
+                "bytes": 128,
+                "function": "components/thm_mqtt/mock_mqtt.cpp:120:28:std::optional<thm::MqttPayload> thm::MockMqtt::take_inbound(thm::MqttSessionId, std::optional<long unsigned int>, thm::Tick)",
+                "qualifier": "static"
+              },
+              {
+                "bytes": 128,
+                "function": "components/thm_mqtt/mock_mqtt.cpp:66:28:std::optional<thm::MqttPayload> thm::MockMqtt::dispatch(thm::MqttSessionId, std::optional<long unsigned int>, thm::Tick)",
+                "qualifier": "static"
+              },
+              {
+                "bytes": 96,
+                "function": "components/thm_mqtt/mock_mqtt.cpp:104:12:thm::MqttResult thm::MockMqtt::inbound_append(thm::MqttMessageId, std::size_t, std::span<const unsigned char>, std::optional<long unsigned int>, thm::Tick)",
+                "qualifier": "dynamic,bounded"
+              }
+            ],
+            "rows": 18,
+            "unbounded_dynamic_rows": 0
+          },
+          "thm_tls": {
+            "bounded_dynamic_rows": 0,
+            "largest_frames": [
+              {
+                "bytes": 48,
+                "function": "components/thm_tls/mock_tls_policy.cpp:30:31:std::optional<thm::TrustChallenge> thm::MockTlsPolicy::begin(thm::TrustScope, std::optional<long unsigned int>, thm::Tick)",
+                "qualifier": "static"
+              },
+              {
+                "bytes": 48,
+                "function": "components/thm_tls/mock_tls_policy.cpp:45:15:thm::TrustDecision thm::MockTlsPolicy::evaluate(const thm::TrustEvidence&, std::optional<long unsigned int>, thm::Tick)",
+                "qualifier": "static"
+              },
+              {
+                "bytes": 48,
+                "function": "components/thm_tls/mock_tls_policy.cpp:60:6:void thm::MockTlsPolicy::cancel(thm::TrustScope, std::optional<long unsigned int>, thm::Tick)",
+                "qualifier": "static"
+              }
+            ],
+            "rows": 8,
+            "unbounded_dynamic_rows": 0
+          },
+          "thm_websocket": {
+            "bounded_dynamic_rows": 0,
+            "largest_frames": [
+              {
+                "bytes": 128,
+                "function": "components/thm_websocket/mock_websocket.cpp:92:26:std::optional<thm::WsMessage> thm::MockWebSocket::take(thm::WsSessionId, std::optional<long unsigned int>, thm::Tick)",
+                "qualifier": "static"
+              },
+              {
+                "bytes": 96,
+                "function": "components/thm_websocket/mock_websocket.cpp:56:10:thm::WsResult thm::MockWebSocket::frame(thm::WsSessionId, uint64_t, thm::WsKind, bool, std::span<const unsigned char>, std::optional<long unsigned int>, thm::Tick)",
+                "qualifier": "static"
+              },
+              {
+                "bytes": 32,
+                "function": "components/thm_websocket/mock_websocket.cpp:101:10:thm::WsResult thm::MockWebSocket::cleanup_complete(thm::WsSessionId, std::optional<long unsigned int>, thm::Tick)",
+                "qualifier": "static"
+              }
+            ],
+            "rows": 12,
+            "unbounded_dynamic_rows": 0
+          },
+          "thm_wifi": {
+            "bounded_dynamic_rows": 0,
+            "largest_frames": [
+              {
+                "bytes": 8,
+                "function": "components/thm_wifi/mock_wifi.cpp:103:10:thm::LinkView thm::MockWifi::view() const",
+                "qualifier": "static"
+              },
+              {
+                "bytes": 8,
+                "function": "components/thm_wifi/mock_wifi.cpp:10:6:void thm::MockWifi::retire(bool)",
+                "qualifier": "static"
+              },
+              {
+                "bytes": 8,
+                "function": "components/thm_wifi/mock_wifi.cpp:16:6:bool thm::MockWifi::time(thm::Tick)",
+                "qualifier": "static"
+              }
+            ],
+            "rows": 12,
+            "unbounded_dynamic_rows": 0
+          }
+        },
+        "rows": 86,
+        "scope": "compiler_per_function_host_frame_estimates_not_peak",
+        "section_size_matches": 8,
+        "translation_units": 8
+      },
+      "whole_test_executables": {
+        "thm_auth_api_tests": {
+          "bss": 24,
+          "data": 608,
+          "text": 20178
+        },
+        "thm_http_request_tests": {
+          "bss": 24,
+          "data": 632,
+          "text": 28120
+        },
+        "thm_http_session_tests": {
+          "bss": 24,
+          "data": 608,
+          "text": 18244
+        },
+        "thm_mqtt_tests": {
+          "bss": 24,
+          "data": 624,
+          "text": 34031
+        },
+        "thm_network_resource_tests": {
+          "bss": 8,
+          "data": 608,
+          "text": 9885
+        },
+        "thm_tls_tests": {
+          "bss": 24,
+          "data": 608,
+          "text": 29994
+        },
+        "thm_websocket_tests": {
+          "bss": 24,
+          "data": 624,
+          "text": 25343
+        },
+        "thm_wifi_tests": {
+          "bss": 24,
+          "data": 608,
+          "text": 10128
+        }
+      }
+    },
+    "Os": {
+      "archives": {
+        "thm_api": {
+          "bss": 0,
+          "data": 0,
+          "text": 775
+        },
+        "thm_auth": {
+          "bss": 0,
+          "data": 0,
+          "text": 1891
+        },
+        "thm_http": {
+          "bss": 0,
+          "data": 0,
+          "text": 3679
+        },
+        "thm_mqtt": {
+          "bss": 0,
+          "data": 0,
+          "text": 3739
+        },
+        "thm_tls": {
+          "bss": 0,
+          "data": 0,
+          "text": 1361
+        },
+        "thm_websocket": {
+          "bss": 0,
+          "data": 0,
+          "text": 2330
+        },
+        "thm_wifi": {
+          "bss": 0,
+          "data": 0,
+          "text": 1192
+        }
+      },
+      "checks": {
+        "AUTH_API": 69,
+        "HTTP_REQUEST": 12964,
+        "HTTP_SESSION": 105,
+        "MQTT_MOCK": 2914,
+        "NETWORK_MOCK": 83,
+        "NETWORK_RESOURCE": 1,
+        "TLS_MOCK": 104,
+        "WEBSOCKET_MOCK": 2955
+      },
+      "compile_audit_negatives": 8,
+      "ctest": 8,
+      "link_audit_negatives": 6,
+      "object_bytes": {
+        "auth": 192,
+        "http_request": 208,
+        "http_session": 120,
+        "mqtt": 288,
+        "sum": 1312,
+        "tls": 168,
+        "websocket": 224,
+        "wifi": 112
+      },
+      "stack": {
+        "inventory_sha256": "056556492436d0eda60e5deaff221d123dd27bf8b5aebb9715270aad8b12c4f8",
+        "negative_cases": 4,
+        "owners": {
+          "thm_api": {
+            "bounded_dynamic_rows": 1,
+            "largest_frames": [
+              {
+                "bytes": 272,
+                "function": "components/thm_api/mock_ingress.cpp:3:15:thm::IngressResult thm::validate_mock_ingress(std::span<const unsigned char>, TrustScope, uint32_t, uint64_t, std::optional<AuthObservation>, AuthPort, Tick)",
+                "qualifier": "dynamic,bounded"
+              }
+            ],
+            "rows": 1,
+            "unbounded_dynamic_rows": 0
+          },
+          "thm_auth": {
+            "bounded_dynamic_rows": 2,
+            "largest_frames": [
+              {
+                "bytes": 128,
+                "function": "components/thm_auth/mock_auth.cpp:87:7:static constexpr thm::AuthDecision thm::MockAuth::port()::<lambda(void*, const thm::AuthRequest&, std::optional<thm::AuthObservation>, thm::Tick)>::_FUN(void*, const thm::AuthRequest&, std::optional<thm::AuthObservation>, thm::Tick)",
+                "qualifier": "dynamic,bounded"
+              },
+              {
+                "bytes": 112,
+                "function": "components/thm_auth/mock_auth.cpp:37:28:std::optional<thm::AuthBinding> thm::MockAuth::bind(thm::AuthObservation, uint32_t, bool, thm::Tick)",
+                "qualifier": "static"
+              },
+              {
+                "bytes": 96,
+                "function": "components/thm_auth/mock_auth.cpp:51:14:thm::AuthDecision thm::MockAuth::authorize(const thm::AuthRequest&, std::optional<thm::AuthObservation>, thm::Tick)",
+                "qualifier": "dynamic,bounded"
+              }
+            ],
+            "rows": 13,
+            "unbounded_dynamic_rows": 0
+          },
+          "thm_http": {
+            "bounded_dynamic_rows": 5,
+            "largest_frames": [
+              {
+                "bytes": 176,
+                "function": "components/thm_http/mock_http_request.cpp:94:29:std::optional<thm::ResponseCopy> thm::MockHttpRequest::copy_response(thm::RequestIdentity, const thm::HttpSessionView&, thm::Tick)",
+                "qualifier": "dynamic,bounded"
+              },
+              {
+                "bytes": 80,
+                "function": "components/thm_http/mock_http_request.cpp:66:15:thm::RequestResult thm::MockHttpRequest::append(thm::RequestIdentity, std::size_t, std::span<const unsigned char>, const thm::HttpSessionView&, thm::Tick)",
+                "qualifier": "dynamic,bounded"
+              },
+              {
+                "bytes": 64,
+                "function": "components/thm_http/mock_http_request.cpp:61:15:thm::RequestResult thm::MockHttpRequest::response(thm::RequestIdentity, std::size_t, const thm::HttpSessionView&, thm::Tick)",
+                "qualifier": "dynamic,bounded"
+              }
+            ],
+            "rows": 24,
+            "unbounded_dynamic_rows": 0
+          },
+          "thm_mqtt": {
+            "bounded_dynamic_rows": 9,
+            "largest_frames": [
+              {
+                "bytes": 160,
+                "function": "components/thm_mqtt/mock_mqtt.cpp:120:28:std::optional<thm::MqttPayload> thm::MockMqtt::take_inbound(thm::MqttSessionId, std::optional<long unsigned int>, thm::Tick)",
+                "qualifier": "dynamic,bounded"
+              },
+              {
+                "bytes": 160,
+                "function": "components/thm_mqtt/mock_mqtt.cpp:66:28:std::optional<thm::MqttPayload> thm::MockMqtt::dispatch(thm::MqttSessionId, std::optional<long unsigned int>, thm::Tick)",
+                "qualifier": "dynamic,bounded"
+              },
+              {
+                "bytes": 96,
+                "function": "components/thm_mqtt/mock_mqtt.cpp:104:12:thm::MqttResult thm::MockMqtt::inbound_append(thm::MqttMessageId, std::size_t, std::span<const unsigned char>, std::optional<long unsigned int>, thm::Tick)",
+                "qualifier": "dynamic,bounded"
+              }
+            ],
+            "rows": 18,
+            "unbounded_dynamic_rows": 0
+          },
+          "thm_tls": {
+            "bounded_dynamic_rows": 0,
+            "largest_frames": [
+              {
+                "bytes": 112,
+                "function": "components/thm_tls/mock_tls_policy.cpp:30:31:std::optional<thm::TrustChallenge> thm::MockTlsPolicy::begin(thm::TrustScope, std::optional<long unsigned int>, thm::Tick)",
+                "qualifier": "static"
+              },
+              {
+                "bytes": 48,
+                "function": "components/thm_tls/mock_tls_policy.cpp:45:15:thm::TrustDecision thm::MockTlsPolicy::evaluate(const thm::TrustEvidence&, std::optional<long unsigned int>, thm::Tick)",
+                "qualifier": "static"
+              },
+              {
+                "bytes": 48,
+                "function": "components/thm_tls/mock_tls_policy.cpp:60:6:void thm::MockTlsPolicy::cancel(thm::TrustScope, std::optional<long unsigned int>, thm::Tick)",
+                "qualifier": "static"
+              }
+            ],
+            "rows": 8,
+            "unbounded_dynamic_rows": 0
+          },
+          "thm_websocket": {
+            "bounded_dynamic_rows": 0,
+            "largest_frames": [
+              {
+                "bytes": 128,
+                "function": "components/thm_websocket/mock_websocket.cpp:92:26:std::optional<thm::WsMessage> thm::MockWebSocket::take(thm::WsSessionId, std::optional<long unsigned int>, thm::Tick)",
+                "qualifier": "static"
+              },
+              {
+                "bytes": 96,
+                "function": "components/thm_websocket/mock_websocket.cpp:56:10:thm::WsResult thm::MockWebSocket::frame(thm::WsSessionId, uint64_t, thm::WsKind, bool, std::span<const unsigned char>, std::optional<long unsigned int>, thm::Tick)",
+                "qualifier": "static"
+              },
+              {
+                "bytes": 64,
+                "function": "components/thm_websocket/mock_websocket.cpp:30:10:thm::WsResult thm::MockWebSocket::correlate(thm::WsSessionId, std::optional<long unsigned int>, thm::Tick)",
+                "qualifier": "static"
+              }
+            ],
+            "rows": 13,
+            "unbounded_dynamic_rows": 0
+          },
+          "thm_wifi": {
+            "bounded_dynamic_rows": 0,
+            "largest_frames": [
+              {
+                "bytes": 16,
+                "function": "components/thm_wifi/mock_wifi.cpp:37:12:thm::LinkResult thm::MockWifi::start(thm::Tick)",
+                "qualifier": "static"
+              },
+              {
+                "bytes": 16,
+                "function": "components/thm_wifi/mock_wifi.cpp:42:12:thm::LinkResult thm::MockWifi::poll(thm::Tick)",
+                "qualifier": "static"
+              },
+              {
+                "bytes": 8,
+                "function": "components/thm_wifi/mock_wifi.cpp:103:10:thm::LinkView thm::MockWifi::view() const",
+                "qualifier": "static"
+              }
+            ],
+            "rows": 12,
+            "unbounded_dynamic_rows": 0
+          }
+        },
+        "rows": 89,
+        "scope": "compiler_per_function_host_frame_estimates_not_peak",
+        "section_size_matches": 8,
+        "translation_units": 8
+      },
+      "whole_test_executables": {
+        "thm_auth_api_tests": {
+          "bss": 24,
+          "data": 608,
+          "text": 16953
+        },
+        "thm_http_request_tests": {
+          "bss": 24,
+          "data": 624,
+          "text": 23858
+        },
+        "thm_http_session_tests": {
+          "bss": 24,
+          "data": 608,
+          "text": 17747
+        },
+        "thm_mqtt_tests": {
+          "bss": 24,
+          "data": 624,
+          "text": 30372
+        },
+        "thm_network_resource_tests": {
+          "bss": 8,
+          "data": 600,
+          "text": 9477
+        },
+        "thm_tls_tests": {
+          "bss": 24,
+          "data": 608,
+          "text": 26597
+        },
+        "thm_websocket_tests": {
+          "bss": 24,
+          "data": 624,
+          "text": 22908
+        },
+        "thm_wifi_tests": {
+          "bss": 24,
+          "data": 608,
+          "text": 9177
+        }
+      }
+    },
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "negative_cases": 3,
+    "normalized_command_sha256": "4e2696d7acd829d7c21ef46fd91c1d66ccd7daf02c816338ee774ca77076fb6e",
+    "scope": "matched_host_gnu_debug_with_gc_sections_no_sanitizers",
+    "source_files": 43,
+    "source_inventory_sha256": "3a108dbb2d7b7ff8288b00abd04ca3e263bb82bf8f3317143ca75785cd9e29c9",
+    "translation_units": 16
+  },
+  "scope": "HOST_COMPILER_SINGLE_FUNCTION_ESTIMATES_ONLY",
+  "limits": [
+    "Not call-chain or task peak, CPU timing, target stack or actual RF measurements.",
+    "Replay section-size equality is not byte identity."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
