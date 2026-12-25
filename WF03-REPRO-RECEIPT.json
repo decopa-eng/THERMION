@@ -1,5 +1,5 @@
 {
-  "status": "PENDING_HOSTED_REPRODUCIBILITY",
+  "status": "HOSTED_REPRODUCIBILITY_IN_PROGRESS",
   "input_commit": "1b069676d8d4d4700a5de50d8cbb3c4ea1761bea",
   "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
   "sdk_policy_sources": [
@@ -20,5 +20,38 @@
     }
   ],
   "scope": "Same-path fresh SDK-only ELF links with reproducibility policy. No firmware image, physical operation, product acceptance or cross-runner claim.",
-  "expected_attempts": 4
+  "expected_attempts": 4,
+  "tested_commit": "6560565417f5ed129e1b58d0bf04544dd37dc80d",
+  "run_id": 51711319413,
+  "job_id": 159855932017,
+  "observed_status": "in_progress",
+  "observed_conclusion": null,
+  "evidence": null,
+  "regressions": [
+    {
+      "id": 51711319367,
+      "name": "WF03 isolated SDK final-link feasibility",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 51711319369,
+      "name": "Documentation consistency",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51711319372,
+      "name": "Independent review preparation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51711319379,
+      "name": "Neutral specification consistency",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "inspection_limit": "Section extraction uses the toolchain objcopy dump-section operation on an ELF copy; no before/after identity was captured for that extraction. If exact original bytes are required, verify original linked ELF hash before inspection; do not overclaim bit identity of raw original outputs. Earlier ELFs not retained. Same-runner fixed-path experiment only."
 }

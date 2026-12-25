@@ -211,10 +211,12 @@
       "deterministic_elf": false
     },
     "reproducibility": {
-      "status": "PENDING_HOSTED_REPRODUCIBILITY",
+      "status": "HOSTED_REPRODUCIBILITY_IN_PROGRESS",
       "receipt": "WF03-REPRO-RECEIPT.json",
       "fixture": "tools/wf03-sdk-link/repro.sh",
-      "product_reproducibility_accepted": false
+      "product_reproducibility_accepted": false,
+      "run_id": 51711319413,
+      "tested_commit": "6560565417f5ed129e1b58d0bf04544dd37dc80d"
     }
   },
   "wf05": {
