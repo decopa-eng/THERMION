@@ -1,0 +1,47 @@
+{
+  "status": "VERIFIED_HOST_RESOURCE_SESSION_REV59_TARGET_UNVERIFIED",
+  "tested_commit": "0fe528a488f50509a1808b070dd4994700333373",
+  "implementation_commit": "0bea01b4157a30733b84adea02b537abded5f1f2",
+  "host_run_id": 51801146139,
+  "host_jobs": {
+    "normal": 160144435263,
+    "sanitizer": 160144434926
+  },
+  "host_checks_per_profile": 24307,
+  "added_checks_since_rev57_per_profile": 83,
+  "session_checks_per_profile": {
+    "disabled": 1,
+    "enabled": 82
+  },
+  "ctest_per_profile": 84,
+  "warning_markers_per_profile": 0,
+  "matched_optimized_neutral_experiment": "passed_normal_job",
+  "comparator_negatives_per_profile": 28,
+  "import_audit_selftest": {
+    "negative_cases_rejected_per_profile": 7,
+    "rev58_inventory_replay": true
+  },
+  "other_successful_runs": [
+    51801146236,
+    51801146171,
+    51801146155,
+    51801146142
+  ],
+  "previous_receipt": "WF10-SDK-RESOURCE-SESSION-REV58-RECEIPT.json",
+  "target_experiment": {
+    "run_id": 51801146189,
+    "job_id": 160144435029,
+    "status": "in_progress",
+    "conclusion": null,
+    "receipt_verified": false
+  },
+  "scope": "DEBUG_ONLY_CONCRETE_SDK_ADAPTER_BINDING_WITH_ANCHORED_STAGE_BUDGETS_AND_EXACT_IMPORT_AUDIT",
+  "limits": [
+    "The source is fixed for each diagnostic owner; actual Wi-Fi event producer, authentic boot identity, loss reconciliation and serialized nonreentrant access are caller prerequisites, not established by host fixtures.",
+    "The phase source reconciles before each fresh stamp. Initial reconciliation before the first stamp is outside the measurement bracket. Anchored budget checks charge delays before the first heap/task query and inter-query gaps, but cannot prevent preemption after a check or bound SDK traversal duration.",
+    "Disabled host variant links without heap or timer SDK definitions; this is not a full product linked-image audit. The SDK diagnostic owner contains the workspace and must be placed outside the measured stack.",
+    "No actual SDK execution, physical measurement, linked product image, radio operation or product acceptance."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
