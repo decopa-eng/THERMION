@@ -1,5 +1,6 @@
 #include "thm/mock_wifi.hpp"
 #include "thm/mock_wifi_ingress.hpp"
+#include "thm/wifi_raw_inbox.hpp"
 #include <cstdio>
 #include <limits>
 #include <type_traits>
@@ -163,6 +164,33 @@ int main(){
           backlog.post({1,2,ip})==queued&&backlog.post({1,2,assoc})==queued,"queued conflicting tail");
     check(backlog.service(0)==ok&&backlog.service(0)==ok&&!backlog.observation(),"never publish before queued tail validated");
     check(backlog.service(0)==retired&&backlog.pending()==0,"queued conflict revokes before publication");
+    static_assert(!std::is_copy_constructible_v<WifiRawInbox>);
+    constexpr RawWifiNotice raw_assoc{RawWifiKind::association};
+    constexpr RawWifiNotice raw_ip{RawWifiKind::ipv4,0x01020304U,0x00ffffffU,0x01020301U,true};
+    WifiRawInbox raw;
+    check(raw.take().status==RawWifiRead::empty,"raw empty");
+    check(raw.post(raw_assoc)&&raw.post(raw_ip),"raw copied records");
+    auto sample=raw.take();
+    check(sample.status==RawWifiRead::notice&&sample.notice==raw_assoc,"raw association first");
+    sample=raw.take();
+    check(sample.status==RawWifiRead::notice&&sample.notice==raw_ip,"raw IPv4 tuple preserved");
+    check(raw.take().status==RawWifiRead::empty,"raw drain");
+    for(unsigned i=0;i<12;++i){
+        check(raw.post(raw_ip),"raw wrap post");
+        sample=raw.take();check(sample.status==RawWifiRead::notice&&sample.notice==raw_ip,"raw wrap read");
+    }
+    for(unsigned i=0;i<4;++i)check(raw.post(raw_assoc),"raw capacity");
+    check(!raw.post(raw_ip)&&raw.take().status==RawWifiRead::lost,"raw overflow prioritizes loss");
+    check(!raw.post(raw_assoc)&&raw.take().status==RawWifiRead::lost,"raw loss sticky");
+    raw.retire();check(raw.take().status==RawWifiRead::lost,"raw retirement idempotent");
+    for(auto invalid:{RawWifiNotice{RawWifiKind::loss},RawWifiNotice{RawWifiKind::ipv4},
+        RawWifiNotice{RawWifiKind::association,1},RawWifiNotice{static_cast<RawWifiKind>(255)}}){
+        WifiRawInbox x;check(x.post(raw_assoc)&&!x.post(invalid),"invalid raw notice retires");
+        check(x.take().status==RawWifiRead::lost&&!x.post(raw_ip),"invalid cannot revive");
+    }
+    WifiRawInbox closed;check(closed.post(raw_assoc)&&closed.post(raw_ip),"raw queued before external loss");
+    closed.retire();sample=closed.take();
+    check(sample.status==RawWifiRead::lost&&sample.notice==RawWifiNotice{},"external loss discards pending records");
     std::printf("THERMION_NETWORK_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
