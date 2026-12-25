@@ -1,0 +1,2034 @@
+{
+  "schema": 1,
+  "scope": "MATCHED_MOCK_STATIC_REGRESSION_REFERENCE_NOT_PRODUCT_BUDGET",
+  "tested_commit": "70fdafe428eff5c29ea94dd8f254d18d71000639",
+  "run_id": 51831504368,
+  "job_id": 160241162484,
+  "profiles": {
+    "0": {
+      "context": {
+        "first_party_units": 41,
+        "compile_commands": 499,
+        "normalized_command_sha256": "93c558d406cadcc5b93133e8c8a0d170fb433f14bb0c5c337aae59a052f1f3e0",
+        "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+        "mmu_page_bytes": 65536,
+        "mbedtls_symbols": [
+          [
+            "mbedtls_calloc",
+            "T",
+            6
+          ],
+          [
+            "mbedtls_calloc_func",
+            "d",
+            4
+          ],
+          [
+            "mbedtls_free",
+            "T",
+            6
+          ],
+          [
+            "mbedtls_free_func",
+            "d",
+            4
+          ],
+          [
+            "mbedtls_mutex_lock",
+            "T",
+            16
+          ],
+          [
+            "mbedtls_mutex_lock_ptr",
+            "D",
+            4
+          ],
+          [
+            "mbedtls_mutex_unlock",
+            "T",
+            16
+          ],
+          [
+            "mbedtls_mutex_unlock_ptr",
+            "D",
+            4
+          ],
+          [
+            "mbedtls_platform_zeroize",
+            "T",
+            34
+          ],
+          [
+            "mbedtls_psa_crypto_free",
+            "T",
+            148
+          ],
+          [
+            "mbedtls_psa_crypto_init_include_impl",
+            "T",
+            2
+          ],
+          [
+            "mbedtls_threading_psa_globaldata_mutex",
+            "D",
+            8
+          ],
+          [
+            "mbedtls_threading_psa_rngdata_mutex",
+            "D",
+            8
+          ],
+          [
+            "mbedtls_zeroize_and_free",
+            "T",
+            26
+          ]
+        ]
+      },
+      "metrics": {
+        "file_backed_bytes": 126706,
+        "ram_sections": {
+          ".rtc.force_slow": 36,
+          ".rtc_reserved": 24,
+          ".iram0.text": 31316,
+          ".dram0.data": 5952,
+          ".noinit": 0,
+          ".dram0.bss": 4000
+        },
+        "frames": {
+          "host/components/thm_app/foundation.cpp": 64,
+          "host/components/thm_config/mock_config.cpp": 144,
+          "host/components/thm_config/mock_fault_journal.cpp": 160,
+          "host/components/thm_diagnostics/mock_diagnostics.cpp": 64,
+          "host/components/thm_fan/mock_fan.cpp": 16,
+          "host/components/thm_heater/mock_heater.cpp": 16,
+          "host/components/thm_local_ui/mock_local_ui.cpp": 64,
+          "host/components/thm_modes/mock_modes.cpp": 96,
+          "host/components/thm_output_gate/mock_output_gate.cpp": 192,
+          "host/components/thm_regulation/mock_regulation.cpp": 144,
+          "host/components/thm_runtime/runtime.cpp": 48,
+          "host/components/thm_safety/mock_safety.cpp": 112,
+          "host/components/thm_sensor/mock_sensor.cpp": 112,
+          "network_mock/components/thm_api/mock_ingress.cpp": 240,
+          "network_mock/components/thm_auth/mock_auth.cpp": 128,
+          "network_mock/components/thm_http/mock_http_request.cpp": 80,
+          "network_mock/components/thm_http/mock_http_session.cpp": 48,
+          "network_mock/components/thm_mqtt/mock_mqtt.cpp": 112,
+          "network_mock/components/thm_tls/mock_tls_policy.cpp": 144,
+          "network_mock/components/thm_websocket/mock_websocket.cpp": 96,
+          "network_mock/components/thm_wifi/mock_wifi.cpp": 112,
+          "target_mock/components/thm_board/mock_board.cpp": 16,
+          "target_mock/components/thm_hal/mock_hal.cpp": 48,
+          "target_mock/components/thm_storage/mock_unavailable_storage.cpp": 16,
+          "target_mock/main/api_witness.cpp": 0,
+          "target_mock/main/auth_witness.cpp": 0,
+          "target_mock/main/entry.cpp": 16,
+          "target_mock/main/http_witness.cpp": 0,
+          "target_mock/main/mqtt_witness.cpp": 0,
+          "target_mock/main/tls_witness.cpp": 0,
+          "target_mock/main/unavailable_composition.cpp": 3456,
+          "target_mock/main/web_witness.cpp": 0,
+          "target_mock/main/websocket_witness.cpp": 0,
+          "target_mock/main/wifi_witness.cpp": 0,
+          "web_ui/web_asset.cpp": 96,
+          "web_ui/web_lifecycle.cpp": 48,
+          "web_ui/web_provider.cpp": 224,
+          "web_ui/web_response.cpp": 16,
+          "web_ui/web_transfer.cpp": 32,
+          "web_ui/web_transport.cpp": 96,
+          "web_ui/web_wire.cpp": 80
+        },
+        "objects": {
+          "web/web_asset": {
+            "text": 2369,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_lifecycle": {
+            "text": 714,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_provider": {
+            "text": 648,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_response": {
+            "text": 144,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_transfer": {
+            "text": 418,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_transport": {
+            "text": 984,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_wire": {
+            "text": 1364,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_wifi.cpp": {
+            "text": 3172,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_auth.cpp": {
+            "text": 1802,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_http_request.cpp": {
+            "text": 2022,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_http_session.cpp": {
+            "text": 1330,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_ingress.cpp": {
+            "text": 570,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_mqtt.cpp": {
+            "text": 3266,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_tls_policy.cpp": {
+            "text": 1426,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_websocket.cpp": {
+            "text": 1998,
+            "data": 0,
+            "bss": 0
+          }
+        }
+      },
+      "allocated_section_kinds": {
+        ".rtc.force_slow": false,
+        ".rtc_reserved": true,
+        ".iram0.text": false,
+        ".dram0.data": false,
+        ".noinit": true,
+        ".dram0.bss": true,
+        ".flash.text": false,
+        ".flash.appdesc": false,
+        ".flash.rodata": false,
+        ".flash.init_array": false,
+        ".flash.tdata": false
+      }
+    },
+    "5": {
+      "context": {
+        "first_party_units": 41,
+        "compile_commands": 499,
+        "normalized_command_sha256": "93c558d406cadcc5b93133e8c8a0d170fb433f14bb0c5c337aae59a052f1f3e0",
+        "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+        "mmu_page_bytes": 65536,
+        "mbedtls_symbols": [
+          [
+            "mbedtls_calloc",
+            "T",
+            6
+          ],
+          [
+            "mbedtls_calloc_func",
+            "d",
+            4
+          ],
+          [
+            "mbedtls_free",
+            "T",
+            6
+          ],
+          [
+            "mbedtls_free_func",
+            "d",
+            4
+          ],
+          [
+            "mbedtls_mutex_lock",
+            "T",
+            16
+          ],
+          [
+            "mbedtls_mutex_lock_ptr",
+            "D",
+            4
+          ],
+          [
+            "mbedtls_mutex_unlock",
+            "T",
+            16
+          ],
+          [
+            "mbedtls_mutex_unlock_ptr",
+            "D",
+            4
+          ],
+          [
+            "mbedtls_platform_zeroize",
+            "T",
+            34
+          ],
+          [
+            "mbedtls_psa_crypto_free",
+            "T",
+            148
+          ],
+          [
+            "mbedtls_psa_crypto_init_include_impl",
+            "T",
+            2
+          ],
+          [
+            "mbedtls_threading_psa_globaldata_mutex",
+            "D",
+            8
+          ],
+          [
+            "mbedtls_threading_psa_rngdata_mutex",
+            "D",
+            8
+          ],
+          [
+            "mbedtls_zeroize_and_free",
+            "T",
+            26
+          ]
+        ]
+      },
+      "metrics": {
+        "file_backed_bytes": 133342,
+        "ram_sections": {
+          ".rtc.force_slow": 36,
+          ".rtc_reserved": 24,
+          ".iram0.text": 31316,
+          ".dram0.data": 5952,
+          ".noinit": 0,
+          ".dram0.bss": 4000
+        },
+        "frames": {
+          "host/components/thm_app/foundation.cpp": 64,
+          "host/components/thm_config/mock_config.cpp": 144,
+          "host/components/thm_config/mock_fault_journal.cpp": 160,
+          "host/components/thm_diagnostics/mock_diagnostics.cpp": 64,
+          "host/components/thm_fan/mock_fan.cpp": 16,
+          "host/components/thm_heater/mock_heater.cpp": 16,
+          "host/components/thm_local_ui/mock_local_ui.cpp": 64,
+          "host/components/thm_modes/mock_modes.cpp": 96,
+          "host/components/thm_output_gate/mock_output_gate.cpp": 192,
+          "host/components/thm_regulation/mock_regulation.cpp": 144,
+          "host/components/thm_runtime/runtime.cpp": 48,
+          "host/components/thm_safety/mock_safety.cpp": 112,
+          "host/components/thm_sensor/mock_sensor.cpp": 112,
+          "network_mock/components/thm_api/mock_ingress.cpp": 240,
+          "network_mock/components/thm_auth/mock_auth.cpp": 128,
+          "network_mock/components/thm_http/mock_http_request.cpp": 80,
+          "network_mock/components/thm_http/mock_http_session.cpp": 48,
+          "network_mock/components/thm_mqtt/mock_mqtt.cpp": 112,
+          "network_mock/components/thm_tls/mock_tls_policy.cpp": 144,
+          "network_mock/components/thm_websocket/mock_websocket.cpp": 96,
+          "network_mock/components/thm_wifi/mock_wifi.cpp": 112,
+          "target_mock/components/thm_board/mock_board.cpp": 16,
+          "target_mock/components/thm_hal/mock_hal.cpp": 48,
+          "target_mock/components/thm_storage/mock_unavailable_storage.cpp": 16,
+          "target_mock/main/api_witness.cpp": 0,
+          "target_mock/main/auth_witness.cpp": 0,
+          "target_mock/main/entry.cpp": 16,
+          "target_mock/main/http_witness.cpp": 0,
+          "target_mock/main/mqtt_witness.cpp": 0,
+          "target_mock/main/tls_witness.cpp": 0,
+          "target_mock/main/unavailable_composition.cpp": 3456,
+          "target_mock/main/web_witness.cpp": 368,
+          "target_mock/main/websocket_witness.cpp": 0,
+          "target_mock/main/wifi_witness.cpp": 0,
+          "web_ui/web_asset.cpp": 96,
+          "web_ui/web_lifecycle.cpp": 48,
+          "web_ui/web_provider.cpp": 224,
+          "web_ui/web_response.cpp": 16,
+          "web_ui/web_transfer.cpp": 32,
+          "web_ui/web_transport.cpp": 96,
+          "web_ui/web_wire.cpp": 80
+        },
+        "objects": {
+          "web/web_asset": {
+            "text": 2369,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_lifecycle": {
+            "text": 714,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_provider": {
+            "text": 648,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_response": {
+            "text": 144,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_transfer": {
+            "text": 418,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_transport": {
+            "text": 984,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_wire": {
+            "text": 1364,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_wifi.cpp": {
+            "text": 3172,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_auth.cpp": {
+            "text": 1802,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_http_request.cpp": {
+            "text": 2022,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_http_session.cpp": {
+            "text": 1330,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_ingress.cpp": {
+            "text": 570,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_mqtt.cpp": {
+            "text": 3266,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_tls_policy.cpp": {
+            "text": 1426,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_websocket.cpp": {
+            "text": 1998,
+            "data": 0,
+            "bss": 0
+          }
+        }
+      },
+      "allocated_section_kinds": {
+        ".rtc.force_slow": false,
+        ".rtc_reserved": true,
+        ".iram0.text": false,
+        ".dram0.data": false,
+        ".noinit": true,
+        ".dram0.bss": true,
+        ".flash.text": false,
+        ".flash.appdesc": false,
+        ".flash.rodata": false,
+        ".flash.init_array": false,
+        ".flash.tdata": false
+      }
+    },
+    "6": {
+      "context": {
+        "first_party_units": 41,
+        "compile_commands": 499,
+        "normalized_command_sha256": "93c558d406cadcc5b93133e8c8a0d170fb433f14bb0c5c337aae59a052f1f3e0",
+        "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+        "mmu_page_bytes": 65536,
+        "mbedtls_symbols": [
+          [
+            "mbedtls_calloc",
+            "T",
+            6
+          ],
+          [
+            "mbedtls_calloc_func",
+            "d",
+            4
+          ],
+          [
+            "mbedtls_free",
+            "T",
+            6
+          ],
+          [
+            "mbedtls_free_func",
+            "d",
+            4
+          ],
+          [
+            "mbedtls_mutex_lock",
+            "T",
+            16
+          ],
+          [
+            "mbedtls_mutex_lock_ptr",
+            "D",
+            4
+          ],
+          [
+            "mbedtls_mutex_unlock",
+            "T",
+            16
+          ],
+          [
+            "mbedtls_mutex_unlock_ptr",
+            "D",
+            4
+          ],
+          [
+            "mbedtls_platform_zeroize",
+            "T",
+            34
+          ],
+          [
+            "mbedtls_psa_crypto_free",
+            "T",
+            148
+          ],
+          [
+            "mbedtls_psa_crypto_init_include_impl",
+            "T",
+            2
+          ],
+          [
+            "mbedtls_threading_psa_globaldata_mutex",
+            "D",
+            8
+          ],
+          [
+            "mbedtls_threading_psa_rngdata_mutex",
+            "D",
+            8
+          ],
+          [
+            "mbedtls_zeroize_and_free",
+            "T",
+            26
+          ]
+        ]
+      },
+      "metrics": {
+        "file_backed_bytes": 136962,
+        "ram_sections": {
+          ".rtc.force_slow": 36,
+          ".rtc_reserved": 24,
+          ".iram0.text": 31316,
+          ".dram0.data": 5952,
+          ".noinit": 0,
+          ".dram0.bss": 4008
+        },
+        "frames": {
+          "host/components/thm_app/foundation.cpp": 64,
+          "host/components/thm_config/mock_config.cpp": 144,
+          "host/components/thm_config/mock_fault_journal.cpp": 160,
+          "host/components/thm_diagnostics/mock_diagnostics.cpp": 64,
+          "host/components/thm_fan/mock_fan.cpp": 16,
+          "host/components/thm_heater/mock_heater.cpp": 16,
+          "host/components/thm_local_ui/mock_local_ui.cpp": 64,
+          "host/components/thm_modes/mock_modes.cpp": 96,
+          "host/components/thm_output_gate/mock_output_gate.cpp": 192,
+          "host/components/thm_regulation/mock_regulation.cpp": 144,
+          "host/components/thm_runtime/runtime.cpp": 48,
+          "host/components/thm_safety/mock_safety.cpp": 112,
+          "host/components/thm_sensor/mock_sensor.cpp": 112,
+          "network_mock/components/thm_api/mock_ingress.cpp": 240,
+          "network_mock/components/thm_auth/mock_auth.cpp": 128,
+          "network_mock/components/thm_http/mock_http_request.cpp": 80,
+          "network_mock/components/thm_http/mock_http_session.cpp": 48,
+          "network_mock/components/thm_mqtt/mock_mqtt.cpp": 112,
+          "network_mock/components/thm_tls/mock_tls_policy.cpp": 144,
+          "network_mock/components/thm_websocket/mock_websocket.cpp": 96,
+          "network_mock/components/thm_wifi/mock_wifi.cpp": 112,
+          "target_mock/components/thm_board/mock_board.cpp": 16,
+          "target_mock/components/thm_hal/mock_hal.cpp": 48,
+          "target_mock/components/thm_storage/mock_unavailable_storage.cpp": 16,
+          "target_mock/main/api_witness.cpp": 0,
+          "target_mock/main/auth_witness.cpp": 0,
+          "target_mock/main/entry.cpp": 16,
+          "target_mock/main/http_witness.cpp": 0,
+          "target_mock/main/mqtt_witness.cpp": 0,
+          "target_mock/main/tls_witness.cpp": 0,
+          "target_mock/main/unavailable_composition.cpp": 3456,
+          "target_mock/main/web_witness.cpp": 368,
+          "target_mock/main/websocket_witness.cpp": 0,
+          "target_mock/main/wifi_witness.cpp": 704,
+          "web_ui/web_asset.cpp": 96,
+          "web_ui/web_lifecycle.cpp": 48,
+          "web_ui/web_provider.cpp": 224,
+          "web_ui/web_response.cpp": 16,
+          "web_ui/web_transfer.cpp": 32,
+          "web_ui/web_transport.cpp": 96,
+          "web_ui/web_wire.cpp": 80
+        },
+        "objects": {
+          "web/web_asset": {
+            "text": 2369,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_lifecycle": {
+            "text": 714,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_provider": {
+            "text": 648,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_response": {
+            "text": 144,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_transfer": {
+            "text": 418,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_transport": {
+            "text": 984,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_wire": {
+            "text": 1364,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_wifi.cpp": {
+            "text": 3172,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_auth.cpp": {
+            "text": 1802,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_http_request.cpp": {
+            "text": 2022,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_http_session.cpp": {
+            "text": 1330,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_ingress.cpp": {
+            "text": 570,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_mqtt.cpp": {
+            "text": 3266,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_tls_policy.cpp": {
+            "text": 1426,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_websocket.cpp": {
+            "text": 1998,
+            "data": 0,
+            "bss": 0
+          }
+        }
+      },
+      "allocated_section_kinds": {
+        ".rtc.force_slow": false,
+        ".rtc_reserved": true,
+        ".iram0.text": false,
+        ".dram0.data": false,
+        ".noinit": true,
+        ".dram0.bss": true,
+        ".flash.text": false,
+        ".flash.appdesc": false,
+        ".flash.rodata": false,
+        ".flash.init_array": false,
+        ".flash.tdata": false
+      }
+    },
+    "7": {
+      "context": {
+        "first_party_units": 41,
+        "compile_commands": 499,
+        "normalized_command_sha256": "93c558d406cadcc5b93133e8c8a0d170fb433f14bb0c5c337aae59a052f1f3e0",
+        "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+        "mmu_page_bytes": 65536,
+        "mbedtls_symbols": [
+          [
+            "mbedtls_calloc",
+            "T",
+            6
+          ],
+          [
+            "mbedtls_calloc_func",
+            "d",
+            4
+          ],
+          [
+            "mbedtls_free",
+            "T",
+            6
+          ],
+          [
+            "mbedtls_free_func",
+            "d",
+            4
+          ],
+          [
+            "mbedtls_mutex_lock",
+            "T",
+            16
+          ],
+          [
+            "mbedtls_mutex_lock_ptr",
+            "D",
+            4
+          ],
+          [
+            "mbedtls_mutex_unlock",
+            "T",
+            16
+          ],
+          [
+            "mbedtls_mutex_unlock_ptr",
+            "D",
+            4
+          ],
+          [
+            "mbedtls_platform_zeroize",
+            "T",
+            34
+          ],
+          [
+            "mbedtls_psa_crypto_free",
+            "T",
+            148
+          ],
+          [
+            "mbedtls_psa_crypto_init_include_impl",
+            "T",
+            2
+          ],
+          [
+            "mbedtls_threading_psa_globaldata_mutex",
+            "D",
+            8
+          ],
+          [
+            "mbedtls_threading_psa_rngdata_mutex",
+            "D",
+            8
+          ],
+          [
+            "mbedtls_zeroize_and_free",
+            "T",
+            26
+          ]
+        ]
+      },
+      "metrics": {
+        "file_backed_bytes": 141914,
+        "ram_sections": {
+          ".rtc.force_slow": 36,
+          ".rtc_reserved": 24,
+          ".iram0.text": 31522,
+          ".dram0.data": 5952,
+          ".noinit": 0,
+          ".dram0.bss": 4008
+        },
+        "frames": {
+          "host/components/thm_app/foundation.cpp": 64,
+          "host/components/thm_config/mock_config.cpp": 144,
+          "host/components/thm_config/mock_fault_journal.cpp": 160,
+          "host/components/thm_diagnostics/mock_diagnostics.cpp": 64,
+          "host/components/thm_fan/mock_fan.cpp": 16,
+          "host/components/thm_heater/mock_heater.cpp": 16,
+          "host/components/thm_local_ui/mock_local_ui.cpp": 64,
+          "host/components/thm_modes/mock_modes.cpp": 96,
+          "host/components/thm_output_gate/mock_output_gate.cpp": 192,
+          "host/components/thm_regulation/mock_regulation.cpp": 144,
+          "host/components/thm_runtime/runtime.cpp": 48,
+          "host/components/thm_safety/mock_safety.cpp": 112,
+          "host/components/thm_sensor/mock_sensor.cpp": 112,
+          "network_mock/components/thm_api/mock_ingress.cpp": 240,
+          "network_mock/components/thm_auth/mock_auth.cpp": 128,
+          "network_mock/components/thm_http/mock_http_request.cpp": 80,
+          "network_mock/components/thm_http/mock_http_session.cpp": 48,
+          "network_mock/components/thm_mqtt/mock_mqtt.cpp": 112,
+          "network_mock/components/thm_tls/mock_tls_policy.cpp": 144,
+          "network_mock/components/thm_websocket/mock_websocket.cpp": 96,
+          "network_mock/components/thm_wifi/mock_wifi.cpp": 112,
+          "target_mock/components/thm_board/mock_board.cpp": 16,
+          "target_mock/components/thm_hal/mock_hal.cpp": 48,
+          "target_mock/components/thm_storage/mock_unavailable_storage.cpp": 16,
+          "target_mock/main/api_witness.cpp": 0,
+          "target_mock/main/auth_witness.cpp": 0,
+          "target_mock/main/entry.cpp": 16,
+          "target_mock/main/http_witness.cpp": 1056,
+          "target_mock/main/mqtt_witness.cpp": 0,
+          "target_mock/main/tls_witness.cpp": 0,
+          "target_mock/main/unavailable_composition.cpp": 3456,
+          "target_mock/main/web_witness.cpp": 368,
+          "target_mock/main/websocket_witness.cpp": 0,
+          "target_mock/main/wifi_witness.cpp": 704,
+          "web_ui/web_asset.cpp": 96,
+          "web_ui/web_lifecycle.cpp": 48,
+          "web_ui/web_provider.cpp": 224,
+          "web_ui/web_response.cpp": 16,
+          "web_ui/web_transfer.cpp": 32,
+          "web_ui/web_transport.cpp": 96,
+          "web_ui/web_wire.cpp": 80
+        },
+        "objects": {
+          "web/web_asset": {
+            "text": 2369,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_lifecycle": {
+            "text": 714,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_provider": {
+            "text": 648,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_response": {
+            "text": 144,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_transfer": {
+            "text": 418,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_transport": {
+            "text": 984,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_wire": {
+            "text": 1364,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_wifi.cpp": {
+            "text": 3172,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_auth.cpp": {
+            "text": 1802,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_http_request.cpp": {
+            "text": 2022,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_http_session.cpp": {
+            "text": 1330,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_ingress.cpp": {
+            "text": 570,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_mqtt.cpp": {
+            "text": 3266,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_tls_policy.cpp": {
+            "text": 1426,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_websocket.cpp": {
+            "text": 1998,
+            "data": 0,
+            "bss": 0
+          }
+        }
+      },
+      "allocated_section_kinds": {
+        ".rtc.force_slow": false,
+        ".rtc_reserved": true,
+        ".iram0.text": false,
+        ".dram0.data": false,
+        ".noinit": true,
+        ".dram0.bss": true,
+        ".flash.text": false,
+        ".flash.appdesc": false,
+        ".flash.rodata": false,
+        ".flash.init_array": false,
+        ".flash.tdata": false
+      }
+    },
+    "8": {
+      "context": {
+        "first_party_units": 41,
+        "compile_commands": 499,
+        "normalized_command_sha256": "93c558d406cadcc5b93133e8c8a0d170fb433f14bb0c5c337aae59a052f1f3e0",
+        "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+        "mmu_page_bytes": 65536,
+        "mbedtls_symbols": [
+          [
+            "mbedtls_calloc",
+            "T",
+            6
+          ],
+          [
+            "mbedtls_calloc_func",
+            "d",
+            4
+          ],
+          [
+            "mbedtls_free",
+            "T",
+            6
+          ],
+          [
+            "mbedtls_free_func",
+            "d",
+            4
+          ],
+          [
+            "mbedtls_mutex_lock",
+            "T",
+            16
+          ],
+          [
+            "mbedtls_mutex_lock_ptr",
+            "D",
+            4
+          ],
+          [
+            "mbedtls_mutex_unlock",
+            "T",
+            16
+          ],
+          [
+            "mbedtls_mutex_unlock_ptr",
+            "D",
+            4
+          ],
+          [
+            "mbedtls_platform_zeroize",
+            "T",
+            34
+          ],
+          [
+            "mbedtls_psa_crypto_free",
+            "T",
+            148
+          ],
+          [
+            "mbedtls_psa_crypto_init_include_impl",
+            "T",
+            2
+          ],
+          [
+            "mbedtls_threading_psa_globaldata_mutex",
+            "D",
+            8
+          ],
+          [
+            "mbedtls_threading_psa_rngdata_mutex",
+            "D",
+            8
+          ],
+          [
+            "mbedtls_zeroize_and_free",
+            "T",
+            26
+          ]
+        ]
+      },
+      "metrics": {
+        "file_backed_bytes": 146442,
+        "ram_sections": {
+          ".rtc.force_slow": 36,
+          ".rtc_reserved": 24,
+          ".iram0.text": 31522,
+          ".dram0.data": 5952,
+          ".noinit": 0,
+          ".dram0.bss": 4016
+        },
+        "frames": {
+          "host/components/thm_app/foundation.cpp": 64,
+          "host/components/thm_config/mock_config.cpp": 144,
+          "host/components/thm_config/mock_fault_journal.cpp": 160,
+          "host/components/thm_diagnostics/mock_diagnostics.cpp": 64,
+          "host/components/thm_fan/mock_fan.cpp": 16,
+          "host/components/thm_heater/mock_heater.cpp": 16,
+          "host/components/thm_local_ui/mock_local_ui.cpp": 64,
+          "host/components/thm_modes/mock_modes.cpp": 96,
+          "host/components/thm_output_gate/mock_output_gate.cpp": 192,
+          "host/components/thm_regulation/mock_regulation.cpp": 144,
+          "host/components/thm_runtime/runtime.cpp": 48,
+          "host/components/thm_safety/mock_safety.cpp": 112,
+          "host/components/thm_sensor/mock_sensor.cpp": 112,
+          "network_mock/components/thm_api/mock_ingress.cpp": 240,
+          "network_mock/components/thm_auth/mock_auth.cpp": 128,
+          "network_mock/components/thm_http/mock_http_request.cpp": 80,
+          "network_mock/components/thm_http/mock_http_session.cpp": 48,
+          "network_mock/components/thm_mqtt/mock_mqtt.cpp": 112,
+          "network_mock/components/thm_tls/mock_tls_policy.cpp": 144,
+          "network_mock/components/thm_websocket/mock_websocket.cpp": 96,
+          "network_mock/components/thm_wifi/mock_wifi.cpp": 112,
+          "target_mock/components/thm_board/mock_board.cpp": 16,
+          "target_mock/components/thm_hal/mock_hal.cpp": 48,
+          "target_mock/components/thm_storage/mock_unavailable_storage.cpp": 16,
+          "target_mock/main/api_witness.cpp": 0,
+          "target_mock/main/auth_witness.cpp": 0,
+          "target_mock/main/entry.cpp": 16,
+          "target_mock/main/http_witness.cpp": 1056,
+          "target_mock/main/mqtt_witness.cpp": 912,
+          "target_mock/main/tls_witness.cpp": 0,
+          "target_mock/main/unavailable_composition.cpp": 3456,
+          "target_mock/main/web_witness.cpp": 368,
+          "target_mock/main/websocket_witness.cpp": 0,
+          "target_mock/main/wifi_witness.cpp": 704,
+          "web_ui/web_asset.cpp": 96,
+          "web_ui/web_lifecycle.cpp": 48,
+          "web_ui/web_provider.cpp": 224,
+          "web_ui/web_response.cpp": 16,
+          "web_ui/web_transfer.cpp": 32,
+          "web_ui/web_transport.cpp": 96,
+          "web_ui/web_wire.cpp": 80
+        },
+        "objects": {
+          "web/web_asset": {
+            "text": 2369,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_lifecycle": {
+            "text": 714,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_provider": {
+            "text": 648,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_response": {
+            "text": 144,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_transfer": {
+            "text": 418,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_transport": {
+            "text": 984,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_wire": {
+            "text": 1364,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_wifi.cpp": {
+            "text": 3172,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_auth.cpp": {
+            "text": 1802,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_http_request.cpp": {
+            "text": 2022,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_http_session.cpp": {
+            "text": 1330,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_ingress.cpp": {
+            "text": 570,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_mqtt.cpp": {
+            "text": 3266,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_tls_policy.cpp": {
+            "text": 1426,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_websocket.cpp": {
+            "text": 1998,
+            "data": 0,
+            "bss": 0
+          }
+        }
+      },
+      "allocated_section_kinds": {
+        ".rtc.force_slow": false,
+        ".rtc_reserved": true,
+        ".iram0.text": false,
+        ".dram0.data": false,
+        ".noinit": true,
+        ".dram0.bss": true,
+        ".flash.text": false,
+        ".flash.appdesc": false,
+        ".flash.rodata": false,
+        ".flash.init_array": false,
+        ".flash.tdata": false
+      }
+    },
+    "9": {
+      "context": {
+        "first_party_units": 41,
+        "compile_commands": 499,
+        "normalized_command_sha256": "93c558d406cadcc5b93133e8c8a0d170fb433f14bb0c5c337aae59a052f1f3e0",
+        "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+        "mmu_page_bytes": 65536,
+        "mbedtls_symbols": [
+          [
+            "mbedtls_calloc",
+            "T",
+            6
+          ],
+          [
+            "mbedtls_calloc_func",
+            "d",
+            4
+          ],
+          [
+            "mbedtls_free",
+            "T",
+            6
+          ],
+          [
+            "mbedtls_free_func",
+            "d",
+            4
+          ],
+          [
+            "mbedtls_mutex_lock",
+            "T",
+            16
+          ],
+          [
+            "mbedtls_mutex_lock_ptr",
+            "D",
+            4
+          ],
+          [
+            "mbedtls_mutex_unlock",
+            "T",
+            16
+          ],
+          [
+            "mbedtls_mutex_unlock_ptr",
+            "D",
+            4
+          ],
+          [
+            "mbedtls_platform_zeroize",
+            "T",
+            34
+          ],
+          [
+            "mbedtls_psa_crypto_free",
+            "T",
+            148
+          ],
+          [
+            "mbedtls_psa_crypto_init_include_impl",
+            "T",
+            2
+          ],
+          [
+            "mbedtls_threading_psa_globaldata_mutex",
+            "D",
+            8
+          ],
+          [
+            "mbedtls_threading_psa_rngdata_mutex",
+            "D",
+            8
+          ],
+          [
+            "mbedtls_zeroize_and_free",
+            "T",
+            26
+          ]
+        ]
+      },
+      "metrics": {
+        "file_backed_bytes": 149304,
+        "ram_sections": {
+          ".rtc.force_slow": 36,
+          ".rtc_reserved": 24,
+          ".iram0.text": 31522,
+          ".dram0.data": 5952,
+          ".noinit": 0,
+          ".dram0.bss": 4016
+        },
+        "frames": {
+          "host/components/thm_app/foundation.cpp": 64,
+          "host/components/thm_config/mock_config.cpp": 144,
+          "host/components/thm_config/mock_fault_journal.cpp": 160,
+          "host/components/thm_diagnostics/mock_diagnostics.cpp": 64,
+          "host/components/thm_fan/mock_fan.cpp": 16,
+          "host/components/thm_heater/mock_heater.cpp": 16,
+          "host/components/thm_local_ui/mock_local_ui.cpp": 64,
+          "host/components/thm_modes/mock_modes.cpp": 96,
+          "host/components/thm_output_gate/mock_output_gate.cpp": 192,
+          "host/components/thm_regulation/mock_regulation.cpp": 144,
+          "host/components/thm_runtime/runtime.cpp": 48,
+          "host/components/thm_safety/mock_safety.cpp": 112,
+          "host/components/thm_sensor/mock_sensor.cpp": 112,
+          "network_mock/components/thm_api/mock_ingress.cpp": 240,
+          "network_mock/components/thm_auth/mock_auth.cpp": 128,
+          "network_mock/components/thm_http/mock_http_request.cpp": 80,
+          "network_mock/components/thm_http/mock_http_session.cpp": 48,
+          "network_mock/components/thm_mqtt/mock_mqtt.cpp": 112,
+          "network_mock/components/thm_tls/mock_tls_policy.cpp": 144,
+          "network_mock/components/thm_websocket/mock_websocket.cpp": 96,
+          "network_mock/components/thm_wifi/mock_wifi.cpp": 112,
+          "target_mock/components/thm_board/mock_board.cpp": 16,
+          "target_mock/components/thm_hal/mock_hal.cpp": 48,
+          "target_mock/components/thm_storage/mock_unavailable_storage.cpp": 16,
+          "target_mock/main/api_witness.cpp": 0,
+          "target_mock/main/auth_witness.cpp": 0,
+          "target_mock/main/entry.cpp": 16,
+          "target_mock/main/http_witness.cpp": 1056,
+          "target_mock/main/mqtt_witness.cpp": 912,
+          "target_mock/main/tls_witness.cpp": 0,
+          "target_mock/main/unavailable_composition.cpp": 3456,
+          "target_mock/main/web_witness.cpp": 368,
+          "target_mock/main/websocket_witness.cpp": 608,
+          "target_mock/main/wifi_witness.cpp": 704,
+          "web_ui/web_asset.cpp": 96,
+          "web_ui/web_lifecycle.cpp": 48,
+          "web_ui/web_provider.cpp": 224,
+          "web_ui/web_response.cpp": 16,
+          "web_ui/web_transfer.cpp": 32,
+          "web_ui/web_transport.cpp": 96,
+          "web_ui/web_wire.cpp": 80
+        },
+        "objects": {
+          "web/web_asset": {
+            "text": 2369,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_lifecycle": {
+            "text": 714,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_provider": {
+            "text": 648,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_response": {
+            "text": 144,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_transfer": {
+            "text": 418,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_transport": {
+            "text": 984,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_wire": {
+            "text": 1364,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_wifi.cpp": {
+            "text": 3172,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_auth.cpp": {
+            "text": 1802,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_http_request.cpp": {
+            "text": 2022,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_http_session.cpp": {
+            "text": 1330,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_ingress.cpp": {
+            "text": 570,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_mqtt.cpp": {
+            "text": 3266,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_tls_policy.cpp": {
+            "text": 1426,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_websocket.cpp": {
+            "text": 1998,
+            "data": 0,
+            "bss": 0
+          }
+        }
+      },
+      "allocated_section_kinds": {
+        ".rtc.force_slow": false,
+        ".rtc_reserved": true,
+        ".iram0.text": false,
+        ".dram0.data": false,
+        ".noinit": true,
+        ".dram0.bss": true,
+        ".flash.text": false,
+        ".flash.appdesc": false,
+        ".flash.rodata": false,
+        ".flash.init_array": false,
+        ".flash.tdata": false
+      }
+    },
+    "10": {
+      "context": {
+        "first_party_units": 41,
+        "compile_commands": 499,
+        "normalized_command_sha256": "93c558d406cadcc5b93133e8c8a0d170fb433f14bb0c5c337aae59a052f1f3e0",
+        "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+        "mmu_page_bytes": 65536,
+        "mbedtls_symbols": [
+          [
+            "mbedtls_calloc",
+            "T",
+            6
+          ],
+          [
+            "mbedtls_calloc_func",
+            "d",
+            4
+          ],
+          [
+            "mbedtls_free",
+            "T",
+            6
+          ],
+          [
+            "mbedtls_free_func",
+            "d",
+            4
+          ],
+          [
+            "mbedtls_mutex_lock",
+            "T",
+            16
+          ],
+          [
+            "mbedtls_mutex_lock_ptr",
+            "D",
+            4
+          ],
+          [
+            "mbedtls_mutex_unlock",
+            "T",
+            16
+          ],
+          [
+            "mbedtls_mutex_unlock_ptr",
+            "D",
+            4
+          ],
+          [
+            "mbedtls_platform_zeroize",
+            "T",
+            34
+          ],
+          [
+            "mbedtls_psa_crypto_free",
+            "T",
+            148
+          ],
+          [
+            "mbedtls_psa_crypto_init_include_impl",
+            "T",
+            2
+          ],
+          [
+            "mbedtls_threading_psa_globaldata_mutex",
+            "D",
+            8
+          ],
+          [
+            "mbedtls_threading_psa_rngdata_mutex",
+            "D",
+            8
+          ],
+          [
+            "mbedtls_zeroize_and_free",
+            "T",
+            26
+          ]
+        ]
+      },
+      "metrics": {
+        "file_backed_bytes": 151260,
+        "ram_sections": {
+          ".rtc.force_slow": 36,
+          ".rtc_reserved": 24,
+          ".iram0.text": 31522,
+          ".dram0.data": 5952,
+          ".noinit": 0,
+          ".dram0.bss": 4024
+        },
+        "frames": {
+          "host/components/thm_app/foundation.cpp": 64,
+          "host/components/thm_config/mock_config.cpp": 144,
+          "host/components/thm_config/mock_fault_journal.cpp": 160,
+          "host/components/thm_diagnostics/mock_diagnostics.cpp": 64,
+          "host/components/thm_fan/mock_fan.cpp": 16,
+          "host/components/thm_heater/mock_heater.cpp": 16,
+          "host/components/thm_local_ui/mock_local_ui.cpp": 64,
+          "host/components/thm_modes/mock_modes.cpp": 96,
+          "host/components/thm_output_gate/mock_output_gate.cpp": 192,
+          "host/components/thm_regulation/mock_regulation.cpp": 144,
+          "host/components/thm_runtime/runtime.cpp": 48,
+          "host/components/thm_safety/mock_safety.cpp": 112,
+          "host/components/thm_sensor/mock_sensor.cpp": 112,
+          "network_mock/components/thm_api/mock_ingress.cpp": 240,
+          "network_mock/components/thm_auth/mock_auth.cpp": 128,
+          "network_mock/components/thm_http/mock_http_request.cpp": 80,
+          "network_mock/components/thm_http/mock_http_session.cpp": 48,
+          "network_mock/components/thm_mqtt/mock_mqtt.cpp": 112,
+          "network_mock/components/thm_tls/mock_tls_policy.cpp": 144,
+          "network_mock/components/thm_websocket/mock_websocket.cpp": 96,
+          "network_mock/components/thm_wifi/mock_wifi.cpp": 112,
+          "target_mock/components/thm_board/mock_board.cpp": 16,
+          "target_mock/components/thm_hal/mock_hal.cpp": 48,
+          "target_mock/components/thm_storage/mock_unavailable_storage.cpp": 16,
+          "target_mock/main/api_witness.cpp": 0,
+          "target_mock/main/auth_witness.cpp": 0,
+          "target_mock/main/entry.cpp": 16,
+          "target_mock/main/http_witness.cpp": 1056,
+          "target_mock/main/mqtt_witness.cpp": 912,
+          "target_mock/main/tls_witness.cpp": 576,
+          "target_mock/main/unavailable_composition.cpp": 3456,
+          "target_mock/main/web_witness.cpp": 368,
+          "target_mock/main/websocket_witness.cpp": 608,
+          "target_mock/main/wifi_witness.cpp": 704,
+          "web_ui/web_asset.cpp": 96,
+          "web_ui/web_lifecycle.cpp": 48,
+          "web_ui/web_provider.cpp": 224,
+          "web_ui/web_response.cpp": 16,
+          "web_ui/web_transfer.cpp": 32,
+          "web_ui/web_transport.cpp": 96,
+          "web_ui/web_wire.cpp": 80
+        },
+        "objects": {
+          "web/web_asset": {
+            "text": 2369,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_lifecycle": {
+            "text": 714,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_provider": {
+            "text": 648,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_response": {
+            "text": 144,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_transfer": {
+            "text": 418,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_transport": {
+            "text": 984,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_wire": {
+            "text": 1364,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_wifi.cpp": {
+            "text": 3172,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_auth.cpp": {
+            "text": 1802,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_http_request.cpp": {
+            "text": 2022,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_http_session.cpp": {
+            "text": 1330,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_ingress.cpp": {
+            "text": 570,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_mqtt.cpp": {
+            "text": 3266,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_tls_policy.cpp": {
+            "text": 1426,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_websocket.cpp": {
+            "text": 1998,
+            "data": 0,
+            "bss": 0
+          }
+        }
+      },
+      "allocated_section_kinds": {
+        ".rtc.force_slow": false,
+        ".rtc_reserved": true,
+        ".iram0.text": false,
+        ".dram0.data": false,
+        ".noinit": true,
+        ".dram0.bss": true,
+        ".flash.text": false,
+        ".flash.appdesc": false,
+        ".flash.rodata": false,
+        ".flash.init_array": false,
+        ".flash.tdata": false
+      }
+    },
+    "11": {
+      "context": {
+        "first_party_units": 41,
+        "compile_commands": 499,
+        "normalized_command_sha256": "93c558d406cadcc5b93133e8c8a0d170fb433f14bb0c5c337aae59a052f1f3e0",
+        "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+        "mmu_page_bytes": 65536,
+        "mbedtls_symbols": [
+          [
+            "mbedtls_calloc",
+            "T",
+            6
+          ],
+          [
+            "mbedtls_calloc_func",
+            "d",
+            4
+          ],
+          [
+            "mbedtls_free",
+            "T",
+            6
+          ],
+          [
+            "mbedtls_free_func",
+            "d",
+            4
+          ],
+          [
+            "mbedtls_mutex_lock",
+            "T",
+            16
+          ],
+          [
+            "mbedtls_mutex_lock_ptr",
+            "D",
+            4
+          ],
+          [
+            "mbedtls_mutex_unlock",
+            "T",
+            16
+          ],
+          [
+            "mbedtls_mutex_unlock_ptr",
+            "D",
+            4
+          ],
+          [
+            "mbedtls_platform_zeroize",
+            "T",
+            34
+          ],
+          [
+            "mbedtls_psa_crypto_free",
+            "T",
+            148
+          ],
+          [
+            "mbedtls_psa_crypto_init_include_impl",
+            "T",
+            2
+          ],
+          [
+            "mbedtls_threading_psa_globaldata_mutex",
+            "D",
+            8
+          ],
+          [
+            "mbedtls_threading_psa_rngdata_mutex",
+            "D",
+            8
+          ],
+          [
+            "mbedtls_zeroize_and_free",
+            "T",
+            26
+          ]
+        ]
+      },
+      "metrics": {
+        "file_backed_bytes": 153844,
+        "ram_sections": {
+          ".rtc.force_slow": 36,
+          ".rtc_reserved": 24,
+          ".iram0.text": 31522,
+          ".dram0.data": 5952,
+          ".noinit": 0,
+          ".dram0.bss": 4024
+        },
+        "frames": {
+          "host/components/thm_app/foundation.cpp": 64,
+          "host/components/thm_config/mock_config.cpp": 144,
+          "host/components/thm_config/mock_fault_journal.cpp": 160,
+          "host/components/thm_diagnostics/mock_diagnostics.cpp": 64,
+          "host/components/thm_fan/mock_fan.cpp": 16,
+          "host/components/thm_heater/mock_heater.cpp": 16,
+          "host/components/thm_local_ui/mock_local_ui.cpp": 64,
+          "host/components/thm_modes/mock_modes.cpp": 96,
+          "host/components/thm_output_gate/mock_output_gate.cpp": 192,
+          "host/components/thm_regulation/mock_regulation.cpp": 144,
+          "host/components/thm_runtime/runtime.cpp": 48,
+          "host/components/thm_safety/mock_safety.cpp": 112,
+          "host/components/thm_sensor/mock_sensor.cpp": 112,
+          "network_mock/components/thm_api/mock_ingress.cpp": 240,
+          "network_mock/components/thm_auth/mock_auth.cpp": 128,
+          "network_mock/components/thm_http/mock_http_request.cpp": 80,
+          "network_mock/components/thm_http/mock_http_session.cpp": 48,
+          "network_mock/components/thm_mqtt/mock_mqtt.cpp": 112,
+          "network_mock/components/thm_tls/mock_tls_policy.cpp": 144,
+          "network_mock/components/thm_websocket/mock_websocket.cpp": 96,
+          "network_mock/components/thm_wifi/mock_wifi.cpp": 112,
+          "target_mock/components/thm_board/mock_board.cpp": 16,
+          "target_mock/components/thm_hal/mock_hal.cpp": 48,
+          "target_mock/components/thm_storage/mock_unavailable_storage.cpp": 16,
+          "target_mock/main/api_witness.cpp": 0,
+          "target_mock/main/auth_witness.cpp": 768,
+          "target_mock/main/entry.cpp": 16,
+          "target_mock/main/http_witness.cpp": 1056,
+          "target_mock/main/mqtt_witness.cpp": 912,
+          "target_mock/main/tls_witness.cpp": 576,
+          "target_mock/main/unavailable_composition.cpp": 3456,
+          "target_mock/main/web_witness.cpp": 368,
+          "target_mock/main/websocket_witness.cpp": 608,
+          "target_mock/main/wifi_witness.cpp": 704,
+          "web_ui/web_asset.cpp": 96,
+          "web_ui/web_lifecycle.cpp": 48,
+          "web_ui/web_provider.cpp": 224,
+          "web_ui/web_response.cpp": 16,
+          "web_ui/web_transfer.cpp": 32,
+          "web_ui/web_transport.cpp": 96,
+          "web_ui/web_wire.cpp": 80
+        },
+        "objects": {
+          "web/web_asset": {
+            "text": 2369,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_lifecycle": {
+            "text": 714,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_provider": {
+            "text": 648,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_response": {
+            "text": 144,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_transfer": {
+            "text": 418,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_transport": {
+            "text": 984,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_wire": {
+            "text": 1364,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_wifi.cpp": {
+            "text": 3172,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_auth.cpp": {
+            "text": 1802,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_http_request.cpp": {
+            "text": 2022,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_http_session.cpp": {
+            "text": 1330,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_ingress.cpp": {
+            "text": 570,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_mqtt.cpp": {
+            "text": 3266,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_tls_policy.cpp": {
+            "text": 1426,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_websocket.cpp": {
+            "text": 1998,
+            "data": 0,
+            "bss": 0
+          }
+        }
+      },
+      "allocated_section_kinds": {
+        ".rtc.force_slow": false,
+        ".rtc_reserved": true,
+        ".iram0.text": false,
+        ".dram0.data": false,
+        ".noinit": true,
+        ".dram0.bss": true,
+        ".flash.text": false,
+        ".flash.appdesc": false,
+        ".flash.rodata": false,
+        ".flash.init_array": false,
+        ".flash.tdata": false
+      }
+    },
+    "12": {
+      "context": {
+        "first_party_units": 41,
+        "compile_commands": 499,
+        "normalized_command_sha256": "93c558d406cadcc5b93133e8c8a0d170fb433f14bb0c5c337aae59a052f1f3e0",
+        "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+        "mmu_page_bytes": 65536,
+        "mbedtls_symbols": [
+          [
+            "mbedtls_calloc",
+            "T",
+            6
+          ],
+          [
+            "mbedtls_calloc_func",
+            "d",
+            4
+          ],
+          [
+            "mbedtls_free",
+            "T",
+            6
+          ],
+          [
+            "mbedtls_free_func",
+            "d",
+            4
+          ],
+          [
+            "mbedtls_mutex_lock",
+            "T",
+            16
+          ],
+          [
+            "mbedtls_mutex_lock_ptr",
+            "D",
+            4
+          ],
+          [
+            "mbedtls_mutex_unlock",
+            "T",
+            16
+          ],
+          [
+            "mbedtls_mutex_unlock_ptr",
+            "D",
+            4
+          ],
+          [
+            "mbedtls_platform_zeroize",
+            "T",
+            34
+          ],
+          [
+            "mbedtls_psa_crypto_free",
+            "T",
+            148
+          ],
+          [
+            "mbedtls_psa_crypto_init_include_impl",
+            "T",
+            2
+          ],
+          [
+            "mbedtls_threading_psa_globaldata_mutex",
+            "D",
+            8
+          ],
+          [
+            "mbedtls_threading_psa_rngdata_mutex",
+            "D",
+            8
+          ],
+          [
+            "mbedtls_zeroize_and_free",
+            "T",
+            26
+          ]
+        ]
+      },
+      "metrics": {
+        "file_backed_bytes": 155400,
+        "ram_sections": {
+          ".rtc.force_slow": 36,
+          ".rtc_reserved": 24,
+          ".iram0.text": 31522,
+          ".dram0.data": 5952,
+          ".noinit": 0,
+          ".dram0.bss": 4032
+        },
+        "frames": {
+          "host/components/thm_app/foundation.cpp": 64,
+          "host/components/thm_config/mock_config.cpp": 144,
+          "host/components/thm_config/mock_fault_journal.cpp": 160,
+          "host/components/thm_diagnostics/mock_diagnostics.cpp": 64,
+          "host/components/thm_fan/mock_fan.cpp": 16,
+          "host/components/thm_heater/mock_heater.cpp": 16,
+          "host/components/thm_local_ui/mock_local_ui.cpp": 64,
+          "host/components/thm_modes/mock_modes.cpp": 96,
+          "host/components/thm_output_gate/mock_output_gate.cpp": 192,
+          "host/components/thm_regulation/mock_regulation.cpp": 144,
+          "host/components/thm_runtime/runtime.cpp": 48,
+          "host/components/thm_safety/mock_safety.cpp": 112,
+          "host/components/thm_sensor/mock_sensor.cpp": 112,
+          "network_mock/components/thm_api/mock_ingress.cpp": 240,
+          "network_mock/components/thm_auth/mock_auth.cpp": 128,
+          "network_mock/components/thm_http/mock_http_request.cpp": 80,
+          "network_mock/components/thm_http/mock_http_session.cpp": 48,
+          "network_mock/components/thm_mqtt/mock_mqtt.cpp": 112,
+          "network_mock/components/thm_tls/mock_tls_policy.cpp": 144,
+          "network_mock/components/thm_websocket/mock_websocket.cpp": 96,
+          "network_mock/components/thm_wifi/mock_wifi.cpp": 112,
+          "target_mock/components/thm_board/mock_board.cpp": 16,
+          "target_mock/components/thm_hal/mock_hal.cpp": 48,
+          "target_mock/components/thm_storage/mock_unavailable_storage.cpp": 16,
+          "target_mock/main/api_witness.cpp": 992,
+          "target_mock/main/auth_witness.cpp": 768,
+          "target_mock/main/entry.cpp": 16,
+          "target_mock/main/http_witness.cpp": 1056,
+          "target_mock/main/mqtt_witness.cpp": 912,
+          "target_mock/main/tls_witness.cpp": 576,
+          "target_mock/main/unavailable_composition.cpp": 3456,
+          "target_mock/main/web_witness.cpp": 368,
+          "target_mock/main/websocket_witness.cpp": 608,
+          "target_mock/main/wifi_witness.cpp": 704,
+          "web_ui/web_asset.cpp": 96,
+          "web_ui/web_lifecycle.cpp": 48,
+          "web_ui/web_provider.cpp": 224,
+          "web_ui/web_response.cpp": 16,
+          "web_ui/web_transfer.cpp": 32,
+          "web_ui/web_transport.cpp": 96,
+          "web_ui/web_wire.cpp": 80
+        },
+        "objects": {
+          "web/web_asset": {
+            "text": 2369,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_lifecycle": {
+            "text": 714,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_provider": {
+            "text": 648,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_response": {
+            "text": 144,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_transfer": {
+            "text": 418,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_transport": {
+            "text": 984,
+            "data": 0,
+            "bss": 0
+          },
+          "web/web_wire": {
+            "text": 1364,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_wifi.cpp": {
+            "text": 3172,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_auth.cpp": {
+            "text": 1802,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_http_request.cpp": {
+            "text": 2022,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_http_session.cpp": {
+            "text": 1330,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_ingress.cpp": {
+            "text": 570,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_mqtt.cpp": {
+            "text": 3266,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_tls_policy.cpp": {
+            "text": 1426,
+            "data": 0,
+            "bss": 0
+          },
+          "network/mock_websocket.cpp": {
+            "text": 1998,
+            "data": 0,
+            "bss": 0
+          }
+        }
+      },
+      "allocated_section_kinds": {
+        ".rtc.force_slow": false,
+        ".rtc_reserved": true,
+        ".iram0.text": false,
+        ".dram0.data": false,
+        ".noinit": true,
+        ".dram0.bss": true,
+        ".flash.text": false,
+        ".flash.appdesc": false,
+        ".flash.rodata": false,
+        ".flash.init_array": false,
+        ".flash.tdata": false
+      }
+    }
+  }
+}

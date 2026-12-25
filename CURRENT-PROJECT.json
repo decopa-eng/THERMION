@@ -594,7 +594,7 @@
       }
     },
     "combined_link": {
-      "status": "REV102_CMAKE_GENERATION_FAILED_REV103_PARSER_PREFLIGHT_CI_PENDING",
+      "status": "VERIFIED_ALL_NETWORK_REV103_STATIC_BUDGET_REV104_CI_PENDING",
       "paths": [
         "firmware/combined_mock/combined_link.py",
         "firmware/combined_mock/README.md",
@@ -606,17 +606,19 @@
         "firmware/combined_mock/websocket_witness.cpp",
         "firmware/combined_mock/tls_witness.cpp",
         "firmware/combined_mock/auth_witness.cpp",
-        "firmware/combined_mock/api_witness.cpp"
+        "firmware/combined_mock/api_witness.cpp",
+        "firmware/combined_mock/resource_budget.py",
+        "firmware/combined_mock/resource-baseline-rev103.json"
       ],
-      "next": "Verify generated CMake arguments and complete nine-profile link; use Rev101 as last verified resource result.",
-      "tested_commit": "8c1d8fa6064ab534a1f4b2aba806fc2a559f1192",
-      "receipt": "WF04-WF10-WF12-API-LINK-REV102-FAILURE-RECEIPT.json",
-      "baseline_file_backed_bytes": 126702,
-      "combined_file_backed_bytes": 133338,
+      "next": "Verify Rev104 static regression gate; review real provider integration gaps and API ingress frame candidate.",
+      "tested_commit": "70fdafe428eff5c29ea94dd8f254d18d71000639",
+      "receipt": "WF04-WF10-WF12-ALL-NETWORK-LINK-REV103-RECEIPT.json",
+      "baseline_file_backed_bytes": 126706,
+      "combined_file_backed_bytes": 133342,
       "delta_file_backed_bytes": 6636,
       "flash_virtual_dummy_delta": 65536,
       "other_nobits_delta": 0,
-      "first_party_frame_units": 39,
+      "first_party_frame_units": 41,
       "unbounded_dynamic_rows": 0,
       "local_ui_prior_frame_bytes": 192,
       "local_ui_frame_bytes": 64,
@@ -629,19 +631,22 @@
       "fault_journal_frame_bytes": 160,
       "web_asset_prior_frame_bytes": 112,
       "web_asset_frame_bytes": 96,
-      "wifi_combined_file_backed_bytes": 136958,
+      "wifi_combined_file_backed_bytes": 136962,
       "wifi_increment_bytes": 3620,
-      "last_verified_combined_receipt": "WF04-WF10-WF12-TRUST-AUTH-LINK-REV101-RECEIPT.json",
-      "http_combined_file_backed_bytes": 141908,
-      "http_increment_bytes": 4950,
-      "mqtt_combined_file_backed_bytes": 146436,
-      "websocket_combined_file_backed_bytes": 149298,
+      "last_verified_combined_receipt": "WF04-WF10-WF12-ALL-NETWORK-LINK-REV103-RECEIPT.json",
+      "http_combined_file_backed_bytes": 141914,
+      "http_increment_bytes": 4952,
+      "mqtt_combined_file_backed_bytes": 146442,
+      "websocket_combined_file_backed_bytes": 149304,
       "mqtt_increment_bytes": 4528,
       "websocket_increment_bytes": 2862,
-      "tls_combined_file_backed_bytes": 151254,
+      "tls_combined_file_backed_bytes": 151260,
       "tls_increment_bytes": 1956,
-      "auth_combined_file_backed_bytes": 153838,
-      "auth_increment_bytes": 2584
+      "auth_combined_file_backed_bytes": 153844,
+      "auth_increment_bytes": 2584,
+      "api_combined_file_backed_bytes": 155400,
+      "api_increment_bytes": 1556,
+      "all_network_web_increment_bytes": 28694
     }
   },
   "wf06": {
@@ -23277,7 +23282,7 @@
     },
     "upstream_loss_accounting_status": "BLOCKED_NO_COMPLETE_PUBLIC_PRODUCER_LEDGER",
     "resource_refinement": {
-      "status": "REV102_CMAKE_GENERATION_FAILED_REV103_CORRECTION_CI_PENDING",
+      "status": "VERIFIED_ALL_EIGHT_NETWORK_OWNERS_REV103_STATIC_BUDGET_REV104_CI_PENDING",
       "tested_commit": "53faf764a5386fbb0bf86aa1c62949fc87ae9d1b",
       "receipt": "WF10-WIFI-SCALAR-REV96-RECEIPT.json",
       "wifi_text_bytes": 3172,
@@ -23287,7 +23292,7 @@
         200,
         264
       ],
-      "next": "Verify complete all-eight-owner static link; no live admission.",
+      "next": "Use verified static regression baseline, then target real provider gaps; no live admission.",
       "wifi_combined_receipt": "WF04-WF10-WF12-WIFI-LINK-REV97-RECEIPT.json"
     }
   },

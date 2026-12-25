@@ -1,0 +1,277 @@
+{
+  "status": "VERIFIED_NINE_PROFILE_ALL_NETWORK_MOCK_LINK_REV103",
+  "tested_commit": "70fdafe428eff5c29ea94dd8f254d18d71000639",
+  "target_run_id": 51831504368,
+  "target_job_id": 160241162484,
+  "negative_audits": 63,
+  "first_party_units": 41,
+  "matched_commands": 499,
+  "network_owner_inventory": [
+    "network_mock/components/thm_api/mock_ingress.cpp",
+    "network_mock/components/thm_auth/mock_auth.cpp",
+    "network_mock/components/thm_http/mock_http_request.cpp",
+    "network_mock/components/thm_http/mock_http_session.cpp",
+    "network_mock/components/thm_mqtt/mock_mqtt.cpp",
+    "network_mock/components/thm_tls/mock_tls_policy.cpp",
+    "network_mock/components/thm_websocket/mock_websocket.cpp",
+    "network_mock/components/thm_wifi/mock_wifi.cpp"
+  ],
+  "profiles": [
+    {
+      "profile": 0,
+      "file_backed_bytes": 126706,
+      "elf_sha256": "4ce1e7c085ad9511cb2a040fe4b459c888a281065fb47994ce244f99dca54864",
+      "map_sha256": "9e288886a63120d3d2fb7b1f16bac35faee9f5fb24e2d8c3f5937932239b869b",
+      "allocated_nobits_section_bytes": 101732
+    },
+    {
+      "profile": 5,
+      "file_backed_bytes": 133342,
+      "elf_sha256": "7798019fc31420a52443ecf869d8e257858b9fc58a37239ff7100806d56cc4a2",
+      "map_sha256": "25b733c05d6e91e4aa07135b3b77e9eb79993ebb4497a9d936209755a8d2ace1",
+      "allocated_nobits_section_bytes": 167268
+    },
+    {
+      "profile": 6,
+      "file_backed_bytes": 136962,
+      "elf_sha256": "222b70eccc483a932830f8be4f0a8ba2e3a55fc56b8d0eeb0d217dfc7915a293",
+      "map_sha256": "d0b7dad8aff449b694014b4d245407a628306e88c78c56a265d63df53ef448d8",
+      "allocated_nobits_section_bytes": 167284
+    },
+    {
+      "profile": 7,
+      "file_backed_bytes": 141914,
+      "elf_sha256": "a79605e2397635211123ed1a224e6c4a47febeec8d0964101b0acfeb1b94ecca",
+      "map_sha256": "4ef3b0fa9ca962c521b5acb89f4871c8229441727d08f1c82fba9caf49a5f181",
+      "allocated_nobits_section_bytes": 167078
+    },
+    {
+      "profile": 8,
+      "file_backed_bytes": 146442,
+      "elf_sha256": "ef38770fb921c1a7e1ac415c9b653bad30a7c59d8d04a47c604039413ff6713b",
+      "map_sha256": "1fb3367254eca0882286623593a117774e8d6a9f6dc5feab1a76a81461154c34",
+      "allocated_nobits_section_bytes": 167078
+    },
+    {
+      "profile": 9,
+      "file_backed_bytes": 149304,
+      "elf_sha256": "cb76ba278c4cac61501d71ab8b993211d4771fd8b9ae600b8d7045abd909fdd6",
+      "map_sha256": "130359c4e88805762fb1effe9b9128f34682126dcb58d74231d2e8d3d521d6d0",
+      "allocated_nobits_section_bytes": 167078
+    },
+    {
+      "profile": 10,
+      "file_backed_bytes": 151260,
+      "elf_sha256": "145fa7c79f4fb67a62a9daedce0deb251fcc6553da4c2974dc4eeb36b352c752",
+      "map_sha256": "6f6714661c730681ee3317ee4cfa9e596961720b58cb9ef231c31ef0bbfa6351",
+      "allocated_nobits_section_bytes": 167094
+    },
+    {
+      "profile": 11,
+      "file_backed_bytes": 153844,
+      "elf_sha256": "94b16a3bf9a7c36c4d5103f4f073e9d6df6860507e2e95fac32a16d4bf0f454f",
+      "map_sha256": "877718eed208d91e957800f167fe486fc98e5c951c2720d0b39e20e37ce2353a",
+      "allocated_nobits_section_bytes": 167094
+    },
+    {
+      "profile": 12,
+      "file_backed_bytes": 155400,
+      "elf_sha256": "0952ca47ae8296dbfe2ada969b133edc80f937c028718b26ecae1b53cd7e377d",
+      "map_sha256": "76f508e4b94d36153b836971c9d652c33bcdb6c54d1b872792aacb277636bb5d",
+      "allocated_nobits_section_bytes": 167094
+    }
+  ],
+  "api_delta": {
+    "allocated_file_backed_section_bytes": 1556,
+    "allocated_nobits_section_bytes": 0,
+    "load_file_bytes_unique": 1556
+  },
+  "all_network_and_web_delta": {
+    "allocated_file_backed_section_bytes": 28694,
+    "allocated_nobits_section_bytes": 65362,
+    "load_file_bytes_unique": 94230
+  },
+  "api_layout": {
+    "actual_flash_image_measured": false,
+    "baseline": {
+      "actual_flash_image_measured": false,
+      "flash_rodata_bytes": 26476,
+      "flash_text_bytes": 89402,
+      "flash_text_page_count": 2,
+      "flash_virtual_dummy_bytes": 131072,
+      "mapping_page_bytes": 65536,
+      "nobits_excluding_flash_dummy": 36022,
+      "peak_runtime_ram_measured": false,
+      "ram_named_nonalias_sections": {
+        ".dram0.bss": 4024,
+        ".dram0.data": 5952,
+        ".dram0.heap_start": 8,
+        ".iram0.text": 31522,
+        ".iram0.text_end": 222,
+        ".rtc.force_slow": 36,
+        ".rtc_reserved": 24
+      },
+      "shared_dram_alias_bytes": 31744,
+      "text_growth_before_next_mapping_page": 41638
+    },
+    "combined": {
+      "actual_flash_image_measured": false,
+      "flash_rodata_bytes": 26564,
+      "flash_text_bytes": 90870,
+      "flash_text_page_count": 2,
+      "flash_virtual_dummy_bytes": 131072,
+      "mapping_page_bytes": 65536,
+      "nobits_excluding_flash_dummy": 36022,
+      "peak_runtime_ram_measured": false,
+      "ram_named_nonalias_sections": {
+        ".dram0.bss": 4032,
+        ".dram0.data": 5952,
+        ".iram0.text": 31522,
+        ".iram0.text_end": 222,
+        ".rtc.force_slow": 36,
+        ".rtc_reserved": 24
+      },
+      "shared_dram_alias_bytes": 31744,
+      "text_growth_before_next_mapping_page": 40170
+    },
+    "flash_virtual_dummy_delta": 0,
+    "layout_source": {
+      "components/esp_system/ld/ld.common": "a4a19c54fe174790c75d0762ece80aab35aeccdd",
+      "components/esp_system/ld/ld.dram.sections": "1a14460deda076eb129237c6b43a26b09f32bb26",
+      "components/esp_system/ld/ld.flash.sections": "22cc9e2ae47a55f5ff3d9c13da6c72fc88ae752b",
+      "components/esp_system/ld/ld.iram.sections": "42f1b50d7525678e2a8d90aec3da9ee37d92bb02",
+      "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63"
+    },
+    "other_nobits_delta": 0,
+    "peak_runtime_ram_measured": false,
+    "ram_named_nonalias_unchanged": false,
+    "scope": "PINNED_STATIC_SECTION_ATTRIBUTION_NOT_BIN_OR_RUNTIME",
+    "section_deltas": [
+      {
+        "baseline": 4024,
+        "combined": 4032,
+        "delta": 8,
+        "name": ".dram0.bss",
+        "nobits": true
+      },
+      {
+        "baseline": 5952,
+        "combined": 5952,
+        "delta": 0,
+        "name": ".dram0.data",
+        "nobits": false
+      },
+      {
+        "baseline": 31744,
+        "combined": 31744,
+        "delta": 0,
+        "name": ".dram0.dummy",
+        "nobits": true
+      },
+      {
+        "baseline": 8,
+        "combined": 0,
+        "delta": -8,
+        "name": ".dram0.heap_start",
+        "nobits": true
+      },
+      {
+        "baseline": 256,
+        "combined": 256,
+        "delta": 0,
+        "name": ".flash.appdesc",
+        "nobits": false
+      },
+      {
+        "baseline": 184,
+        "combined": 184,
+        "delta": 0,
+        "name": ".flash.init_array",
+        "nobits": false
+      },
+      {
+        "baseline": 26476,
+        "combined": 26564,
+        "delta": 88,
+        "name": ".flash.rodata",
+        "nobits": false
+      },
+      {
+        "baseline": 16,
+        "combined": 16,
+        "delta": 0,
+        "name": ".flash.tdata",
+        "nobits": false
+      },
+      {
+        "baseline": 89402,
+        "combined": 90870,
+        "delta": 1468,
+        "name": ".flash.text",
+        "nobits": false
+      },
+      {
+        "baseline": 131072,
+        "combined": 131072,
+        "delta": 0,
+        "name": ".flash_rodata_dummy",
+        "nobits": true
+      },
+      {
+        "baseline": 31522,
+        "combined": 31522,
+        "delta": 0,
+        "name": ".iram0.text",
+        "nobits": false
+      },
+      {
+        "baseline": 222,
+        "combined": 222,
+        "delta": 0,
+        "name": ".iram0.text_end",
+        "nobits": true
+      },
+      {
+        "baseline": 0,
+        "combined": 0,
+        "delta": 0,
+        "name": ".noinit",
+        "nobits": true
+      },
+      {
+        "baseline": 36,
+        "combined": 36,
+        "delta": 0,
+        "name": ".rtc.force_slow",
+        "nobits": false
+      },
+      {
+        "baseline": 24,
+        "combined": 24,
+        "delta": 0,
+        "name": ".rtc_reserved",
+        "nobits": true
+      }
+    ]
+  },
+  "api_object": {
+    "bss": 0,
+    "data": 0,
+    "imports": [
+      "memcpy U         ",
+      "memset U         "
+    ],
+    "object_sha256": "10a8e31faf5215e7c353d003f7503181d53e73b910ed46381422e62890d88777",
+    "text": 570
+  },
+  "api_frame": 240,
+  "reference": "firmware/combined_mock/resource-baseline-rev103.json",
+  "prior_host_receipt": "WF04-WF10-WF12-MESSAGING-LINK-REV100-RECEIPT.json",
+  "host_reexecuted": false,
+  "limits": [
+    "Static matched link-only mock evidence, not product BIN or runtime memory/CPU/Wi-Fi.",
+    "No actual credentials, transport, physical operation or product admission."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
