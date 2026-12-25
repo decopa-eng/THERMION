@@ -6,6 +6,7 @@
 #include "thm/wifi_marker_ids.hpp"
 #include "thm/wifi_health.hpp"
 #include "thm/mock_wifi_supervision.hpp"
+#include "thm/wifi_stop_witness.hpp"
 #include <cstdio>
 #include <limits>
 #include <type_traits>
@@ -460,6 +461,59 @@ int main(){
         queued_positive.post({1,2,ip},expected_ip)==queued&&queued_positive.post({1,1,assoc})==queued,"queued positive setup");
     check(!queued_positive.service(0,evidence(1,0))&&!queued_positive.service(0,evidence(1,0)),"positive not banked before drain");
     check(no_token(queued_positive.service(0)),"requires new sample when publishable");
+    static_assert(!std::is_copy_constructible_v<WifiStopWitness>);
+    struct StopFake {
+        bool sta{true},stop_ok{true},down_first{true},down_second{true};
+        WifiDhcpObservation status{WifiDhcpObservation::initial};
+        unsigned modes{},stops{},downs{},dhcps{};
+        bool sta_only() noexcept {++modes;return sta;}
+        bool stop() noexcept {++stops;return stop_ok;}
+        bool netif_down() noexcept {return (++downs%2U)?down_first:down_second;}
+        WifiDhcpObservation dhcp() noexcept {++dhcps;return status;}
+    };
+    constexpr auto waiting=WifiStopPhase::waiting,observed_down=WifiStopPhase::observed_down,
+        stop_failed=WifiStopPhase::failed;
+    for(unsigned mask=0;mask<8;++mask){
+        StopFake f;f.sta=(mask&2U)!=0;f.stop_ok=(mask&4U)!=0;
+        WifiStopWitness stop;
+        bool const exclusive=(mask&1U)!=0;
+        auto phase=stop.request(f,1,10,exclusive);
+        check(phase==(mask==7?waiting:stop_failed),"exclusive STA successful stop only");
+        check(f.modes==(exclusive?1U:0U)&&f.stops==((mask&3U)==3U?1U:0U),"no unexpected stop side effect");
+        check(stop.request(f,2,10,true)==phase&&f.stops<=1,"no duplicate stop request");
+    }
+    for(unsigned mask=0;mask<4;++mask){
+        for(auto dhcp:{WifiDhcpObservation::initial,WifiDhcpObservation::started,
+                      WifiDhcpObservation::stopped,WifiDhcpObservation::unknown,
+                      static_cast<WifiDhcpObservation>(255)}){
+            StopFake f;f.down_first=(mask&1U)!=0;f.down_second=(mask&2U)!=0;f.status=dhcp;
+            WifiStopWitness stop;check(stop.request(f,0,10,true)==waiting,"down state setup");
+            bool const inactive=dhcp==WifiDhcpObservation::initial||dhcp==WifiDhcpObservation::stopped;
+            auto const expected=!(mask&1U)?waiting:
+                inactive?(mask==3?observed_down:waiting):
+                dhcp==WifiDhcpObservation::started?waiting:stop_failed;
+            check(stop.poll(f,1)==expected,"down and DHCP observation only");
+            check(f.dhcps==((mask&1U)?1U:0U)&&f.downs==(!(mask&1U)?1U:inactive?2U:1U),"bounded read order");
+        }
+    }
+    StopFake eventual;eventual.status=WifiDhcpObservation::started;
+    WifiStopWitness draining;check(draining.request(eventual,0,10,true)==waiting,"stop wait setup");
+    check(draining.poll(eventual,1)==waiting,"DHCP still running");
+    eventual.status=WifiDhcpObservation::initial;
+    eventual.downs=0;
+    check(draining.poll(eventual,2)==observed_down,"default netif stop resets DHCP to INIT");
+    auto const reads=eventual.downs;
+    check(draining.poll(eventual,10)==observed_down&&eventual.downs==reads,"terminal historical observation");
+    StopFake timed;WifiStopWitness deadline_stop;
+    check(deadline_stop.request(timed,0,10,true)==waiting&&deadline_stop.poll(timed,10)==stop_failed&&timed.downs==0,"inclusive stop deadline");
+    WifiStopWitness regressed_stop;
+    check(regressed_stop.request(timed,5,10,true)==waiting&&regressed_stop.poll(timed,4)==stop_failed,"stop time regression");
+    WifiStopWitness cancelled_stop;
+    check(cancelled_stop.request(timed,0,10,true)==waiting,"cancel setup");
+    cancelled_stop.cancel();check(cancelled_stop.poll(timed,1)==stop_failed,"cancel never revives");
+    WifiStopWitness bad_deadline;
+    auto const before_stops=timed.stops;
+    check(bad_deadline.request(timed,10,10,true)==stop_failed&&timed.stops==before_stops,"no stop for invalid deadline");
     std::printf("THERMION_NETWORK_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
