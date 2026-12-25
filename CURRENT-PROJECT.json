@@ -103,7 +103,9 @@
       "WF-07 isolated inhibit-only host observer; no permit or backend",
       "WF-08 isolated synthetic local intent owner; no physical mode binding",
       "WF-09 bounded host configuration under WF-04 staged original development",
-      "WF-13 bounded host diagnostics under staged original development"
+      "WF-13 bounded host diagnostics under staged original development",
+      "WF-14 bounded offline chain verified; real providers/physical gates open",
+      "WF-11 isolated provider-neutral advisory observation fixture; no actual provider or output authority"
     ],
     "blocked": "None for bounded non-actuating original host slices; live provenance, qualified hardware/protection, complete product link and physical acceptance remain open."
   },
@@ -75772,7 +75774,7 @@
     }
   },
   "wf14": {
-    "status": "REV09_MAINTENANCE_VERIFIED_REV10_CROSS_LANGUAGE_CI_PENDING",
+    "status": "REV10_OFFLINE_CHAIN_VERIFIED_REAL_PROVIDERS_OPEN",
     "scope": "SEPARATE_HOST_ONLY_NO_OPERATION_OR_PROVIDER_SELECTION",
     "contract_revision": 1,
     "paths": [
@@ -75821,10 +75823,10 @@
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
     "declared_checks_per_profile": 5153,
-    "next": "Verify actual cross-language test-only correlation; no product authority or real storage.",
-    "receipt": "WF14-MAINTENANCE-REV09-RECEIPT.json",
-    "tested_commit": "28b2fefc0290ad08e379537794f8935bc4b75692",
-    "run_id": 51846308253,
+    "next": "Preserve bounded evidence; actual durable storage, trust/authority, boot context, USB/OTA providers and physical acceptance remain open.",
+    "receipt": "WF14-CROSS-LANGUAGE-REV10-RECEIPT.json",
+    "tested_commit": "869e85cc7b74f6352cf9c625e1c4ac106981d388",
+    "run_id": 51846793536,
     "verified_checks_per_profile": 162700,
     "lifecycle_revision": 1,
     "checkpoint_revision": 1,
@@ -75847,6 +75849,31 @@
     "maintenance_checks_declared": 1696,
     "maintenance_checks_verified": 1696,
     "cross_language_revision": 1,
-    "cross_language_tests_declared": 8
+    "cross_language_tests_declared": 8,
+    "cross_language_tests_verified": 8,
+    "python_tests_verified": 59
+  },
+  "wf11": {
+    "status": "REV01_ADVISORY_OBSERVATION_CI_PENDING",
+    "scope": "SEPARATE_HOST_ONLY_NO_PROVIDER_OR_AUTHORITY",
+    "contract_revision": 1,
+    "paths": [
+      "firmware/printer_mock/include/printer_observation.hpp",
+      "firmware/printer_mock/printer_observation.cpp",
+      "firmware/printer_mock/tests/observation_tests.cpp",
+      "firmware/printer_mock/CMakeLists.txt",
+      ".github/workflows/wf11-printer-mock.yml",
+      "firmware/printer_mock/README.md"
+    ],
+    "task_ids": [
+      "THM-WP-INT-01",
+      "THM-WP-INT-06",
+      "THM-WP-INT-07",
+      "THM-WP-INT-08",
+      "THM-WP-INT-09"
+    ],
+    "physical_operation_authorized": false,
+    "product_tasks_closed": 0,
+    "next": "Verify isolated advisory observation normal and sanitizer CI; no actual provider selection."
   }
 }

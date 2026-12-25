@@ -1,0 +1,9 @@
+# WF11 original offline printer observation witness — Rev01
+
+THM-POL-001 source-exposed original development, same-agent technical review. WF08 and WF10 bounded foundations permit this isolated host-only fixture, not actual provider selection or an admitted product profile. Trace THM-NR-12-01/02/03 and THM-WP-INT-01/06/07/08/09 (partial only).
+
+Synthetic verified identity and capability inputs; opaque provider, peer, model and firmware tokens, monotonic session generation. No discovery, TLS, network I/O, vendor schema, credentials, live devices or claimed Bambu/Klipper/Snapmaker/Prusa interoperability. Two separately timestamped fields: job state and signed chamber temperature in millidegrees Celsius. Missing patch retains the previous sample and does not refresh it. Unsupported, missing, null, invalid, stale and value remain separate; explicit off and zero are valid values. Each field rejects duplicate/out-of-order sequence, older observation and future time independently. Malformed newer current sample becomes invalid and cannot expose the previous value. Exclusive expiry, clock regression retires all data, session retirement clears data and generation floor survives within one instance only. No wrap, persistence or actual clock provenance. No product temperature ranges, no machine/maintenance/UI state inferred from job state, no local safety input, no mode intent or output authority. Positive fixture observations are advisory only.
+
+Separate GNU C++23 host build with normal and ASan/UBSan CI. Tests verify capability combinations, independent freshness, stale/unknown context, malformed values, session rotation, all enum values and uint64 boundaries. No product resource or physical acceptance.
+
+Next: verify actual CI, then add independently sourced provider-specific public contract mapping only when supported; do not claim interoperability based on the fixture.

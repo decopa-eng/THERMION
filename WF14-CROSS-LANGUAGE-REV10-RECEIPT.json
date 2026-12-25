@@ -1,0 +1,25 @@
+{
+  "status": "VERIFIED_OFFLINE_CROSS_LANGUAGE_FIXTURE_ONLY",
+  "tested_commit": "869e85cc7b74f6352cf9c625e1c4ac106981d388",
+  "run_id": 51846793536,
+  "jobs": {
+    "normal": 160290091934,
+    "sanitizer": 160290092181
+  },
+  "cpp_checks_per_profile": 162700,
+  "ctest_per_profile": 5,
+  "python_tests": 59,
+  "cross_language_tests": 8,
+  "python_skipped": 0,
+  "warning_markers_per_profile": 0,
+  "other_workflows": [
+    51846793469,
+    51846793459,
+    51846793497,
+    51846793521
+  ],
+  "physical_operation_authorized": false,
+  "production_trust_bridge": false,
+  "durable_storage_verified": false,
+  "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE"
+}
