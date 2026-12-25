@@ -42,3 +42,11 @@ target_link_libraries(thm_sensor PUBLIC thm_contracts)
 add_executable(thm_sensor_tests tests/sensor_tests.cpp)
 target_link_libraries(thm_sensor_tests PRIVATE thm_sensor)
 add_test(NAME host_sensor_contracts COMMAND thm_sensor_tests)
+
+# WF-07 inhibit-only observer; no target backend or permit.
+add_library(thm_safety STATIC components/thm_safety/mock_safety.cpp)
+target_include_directories(thm_safety PUBLIC components/thm_safety/include)
+target_link_libraries(thm_safety PUBLIC thm_contracts)
+add_executable(thm_safety_tests tests/safety_tests.cpp)
+target_link_libraries(thm_safety_tests PRIVATE thm_safety thm_sensor)
+add_test(NAME host_safety_contracts COMMAND thm_safety_tests)

@@ -2,7 +2,7 @@
 
 **Current owner policy (25 December 2026):** [THM-POL-001](DEVELOPMENT-ROLE-POLICY.md) supersedes the separate-agent staffing gate for original software development. The same agent may switch functional roles; same-agent review is not independent review. Historical clean-room records remain unapproved. Current WF-04 foundation host and isolated target link verified; staged WF-06 synthetic host work is active; no product or physical acceptance.
 
-Last updated: 2026-12-25 | Input baseline: `ba4236684dc56cc8dc7ee31df9699e7b238f799a` | Acting role: Ajan 00, source-exposed analyst/developer/technical self-review. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
+Last updated: 2026-12-25 | Input baseline: `a1b0de14b87eef3cf2700fd77efb62256083581c` | Acting role: Ajan 00, source-exposed analyst/developer/technical self-review. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
 
 ## Current phase
 
@@ -266,3 +266,7 @@ Input `474a49f22f20b61aa09044c6d11fae86b160a58d`: prior record CI 51738195613/51
 WF-06 Rev02 host verification [51738724630](https://github.com/decopa-eng/THERMION/actions/runs/51738724630) at `fe537390002aa69f1d473551674b3c0b4ed19ad2`: normal and ASan/UBSan 127/127 runtime plus 164/164 sensor checks, 3/3 CTest, six GNU C++23 units, zero warnings. All three applicable document/neutral/review regressions succeeded. [Rev02 receipt](WF06-SENSOR-REV02-RECEIPT.json). Re-review identified missing evaluation context in copied raw and control snapshots. Rev03 adds optional validated epoch/evaluation time separately from observation time; no false time on clock fault or false epoch on invalid configuration. Twelve new checks; CI pending. Metadata is not freshness enforcement after copying; consuming supervisor must revalidate. No physical or product admission.
 
 WF-06 Rev03 verified at `50d153601b21ba2c76b2bf1fa09ad8fcbe476d85`: [host CI](https://github.com/decopa-eng/THERMION/actions/runs/51739024546) normal and ASan/UBSan each 127/127 runtime, 176/176 sensor assertions and 3/3 CTest, zero warnings, all three document/neutral/review regressions successful. [Receipt](WF06-SENSOR-REV03-RECEIPT.json). Last repeated four-module target job 51738724720 passed; 17 target-input paths unchanged at Rev03 and no redundant target build triggered. Map/config and ELF size preserved, ELF hash still differs; reproducibility not closed. Next bounded mock safety supervisor, raw context revalidation; all physical gates, durable epoch ownership and full product admission open.
+
+## WF-07 inhibit-only safety observer start
+
+Input a1b0de14b87eef3cf2700fd77efb62256083581c: documentation, neutral and review CI 51739201485/51739201391/51739201478 succeeded. Added original thm_safety isolated host library and test suite; raw snapshot revalidation, explicit synthetic prerequisites, independent channel upper-bound checks, conservative fault latch and STOP-gated acknowledgement. No permit, output backend, physical thresholds or execution. [Scope](firmware/SAFETY-MOCK-SCOPE.md). Same-agent review, no product or independent acceptance; all SAF/P0 and task receipts open. CI pending.

@@ -17,3 +17,7 @@ Following the verified four-module host foundation, the same four original modul
 ## WF-06 staged host sensor slice
 
 After verified WF-04 foundation host and isolated target link evidence, add thm_sensor as an isolated non-actuating synthetic host library/test only, per [scope](firmware/SENSOR-MOCK-SCOPE.md). Historical initial four-module scope record stays intact. Remaining WF-04 task evidence is open; WF-06 mock work does not authorize physical binding, full product or other modules. No independent review claim.
+
+## WF-07 staged inhibit-only observer
+
+Following verified synthetic sensor Rev03, add an isolated thm_safety host library and tests with raw revalidation, fault latch and STOP-gated acknowledgement. [Scope](firmware/SAFETY-MOCK-SCOPE.md). No permit minting, output backend or physical operation; initial policy scope record remains historical, no independent acceptance. All SAF/P0 and actual qualification remain open.

@@ -83,7 +83,8 @@
     "parallel": [
       "WF-05 qualified evidence only in separately authorized context",
       "WF-23 concrete selected path only",
-      "WF-06 isolated host sensor slice under staged original development; no target sensor binding"
+      "WF-06 isolated host sensor slice under staged original development; no target sensor binding",
+      "WF-07 isolated inhibit-only host observer; no permit or backend"
     ],
     "blocked": "No blocker for staged original host sensor tests; remaining WF-04 evidence, actual board, calibration, safety and product/physical admission remain open."
   },
@@ -486,7 +487,21 @@
     "tested_commit": "50d153601b21ba2c76b2bf1fa09ad8fcbe476d85",
     "run_id": 51739024546,
     "sensor_checks_per_profile": 176,
-    "next": "Begin bounded WF-07 safety supervisor mock with raw snapshot epoch/age revalidation, inhibit-only until verified permissions; durable epoch ownership and physical qualification remain open.",
+    "next": "WF-07 raw revalidation mock started; durable generation and physical metrology remain open.",
     "rev02_receipt": "WF06-SENSOR-REV02-RECEIPT.json"
+  },
+  "wf07": {
+    "status": "INHIBIT_ONLY_HOST_OBSERVER_CI_PENDING",
+    "scope": "HOST_ONLY_NO_PERMIT_OR_BACKEND",
+    "module": "thm_safety",
+    "contract_revision": 1,
+    "physical_operation_authorized": false,
+    "product_tasks_closed": 0,
+    "paths": [
+      "firmware/host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "firmware/host/components/thm_safety/include/thm/mock_safety.hpp",
+      "firmware/host/components/thm_safety/mock_safety.cpp",
+      "firmware/host/tests/safety_tests.cpp"
+    ]
   }
 }
