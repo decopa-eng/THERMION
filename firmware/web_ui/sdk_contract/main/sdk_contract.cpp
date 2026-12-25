@@ -39,3 +39,10 @@ static_assert(std::is_same_v<httpd_open_func_t,OpenCallback>);
 static_assert(std::is_same_v<httpd_close_func_t,CloseCallback>);
 static_assert(std::is_same_v<httpd_work_fn_t,WorkCallback>);
 static_assert(std::is_same_v<decltype(&httpd_queue_work),QueueWork>);
+
+using FreeContext = void (*)(void*);
+using GetTransportContext = void* (*)(httpd_handle_t,int);
+using SetTransportContext = void (*)(httpd_handle_t,int,void*,httpd_free_ctx_fn_t);
+static_assert(std::is_same_v<httpd_free_ctx_fn_t,FreeContext>);
+static_assert(std::is_same_v<decltype(&httpd_sess_get_transport_ctx),GetTransportContext>);
+static_assert(std::is_same_v<decltype(&httpd_sess_set_transport_ctx),SetTransportContext>);

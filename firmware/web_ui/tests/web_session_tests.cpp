@@ -135,6 +135,44 @@ int main(){
         check(f.ledger.observe_teardown_entered(f.lease)&&!f.ledger.observe_drained(f.lease),"callback alone insufficient");
         check(f.ledger.observe_closed(f.lease)&&f.ledger.observe_drained(f.lease)&&f.ledger.claim(5).valid(),"witnessed reuse");
     }
+    {
+        using Ctx=WebSessionContext;
+        WebSessionLedger<2> l;auto a=l.claim(4),b=l.claim(5);
+        check(l.live(a)&&!l.context_live(a)&&l.context_state(a)==Ctx::none,"unattached fixture only");
+        auto* ap=l.begin_context_attach(a);auto* bp=l.begin_context_attach(b);
+        check(ap&&bp&&ap!=bp,"distinct stable context addresses");
+        check(!l.live(a)&&!l.context_live(a)&&l.context_state(a)==Ctx::pending,"pending no writes");
+        check(!l.begin_context_attach(a)&&!l.observe_context_released(a,bp),"duplicate or foreign context");
+        check(l.confirm_context_attach(a,ap)&&l.context_live(a)&&l.live(a),"exact readback");
+        check(!l.confirm_context_attach(a,ap)&&!l.confirm_context_attach(b,ap),"readback mismatch");
+        check(l.phase(b)==P::quarantined&&l.context_state(b)==Ctx::uncertain&&!l.live(b),"uncertain quarantine");
+        check(l.observe_closed(b)&&!l.observe_drained(b),"uncertain context pins slot");
+        check(l.observe_context_released(b,bp)&&l.observe_drained(b),"context release after closure");
+        check(l.observe_context_released(a,ap)&&!l.live(a)&&l.phase(a)==P::quarantined,"replacement revokes");
+        check(!l.observe_context_released(a,ap)&&!l.observe_drained(a)&&!l.claim(4).valid(),"release not closure");
+        check(l.observe_closed(a)&&l.observe_drained(a),"independent closure and drain");
+        auto c=l.claim(4);auto* cp=l.begin_context_attach(c);
+        check(c.valid()&&cp&&c.scope!=a.scope,"new generation");
+        check(!l.observe_context_released(a,ap)&&!l.confirm_context_attach(a,ap),"old lease rejected");
+        check(l.confirm_context_attach(c,cp)&&l.context_live(c),"new context unaffected");
+        check(l.begin_handler_exit(c)&&l.observe_teardown_entered(c),"handler teardown");
+        check(l.observe_context_released(c,cp)&&l.phase(c)==P::teardown_entered,"callback is not closed");
+        check(!l.observe_drained(c)&&l.observe_closed(c)&&l.observe_drained(c),"drain follows closure");
+    }
+    {
+        WebSessionLedger<1> l;auto a=l.claim(6);
+        auto* p=l.begin_context_attach(a);
+        check(p&&!l.confirm_context_attach(a,nullptr),"null readback fails");
+        check(l.observe_closed(a)&&!l.observe_drained(a)&&!l.claim(6).valid(),"uncertain not reusable");
+        check(l.observe_context_released(a,p)&&l.observe_drained(a),"authenticated detach and drain");
+    }
+    {
+        WebSessionLedger<1> l;auto a=l.claim(8);
+        auto* p=l.begin_context_attach(a);
+        check(p&&l.observe_context_released(a,p),"release during attach");
+        check(!l.confirm_context_attach(a,p)&&!l.context_live(a),"late readback not resurrection");
+        check(l.observe_closed(a)&&l.observe_drained(a),"released pending context cleanup");
+    }
     std::printf("THERMION_WEB_SESSION_CHECKS %u/%u\n",checks-failed,checks);
     return failed?1:0;
 }
