@@ -45,5 +45,41 @@ const rejected=mutations.map(([name,mut])=>{const x=JSON.parse(JSON.stringify(m)
 const linksDocs=["README.md","AGENTS.md","AGENT-HANDOVER.md","PROJECT-STATE.md","DEVELOPMENT-BACKLOG.md","WORKFLOW-EVIDENCE.md","DEVELOPMENT-WORKFLOW.md","spec/requirements.md","spec/MODULAR-ARCHITECTURE.md","spec/MODULAR-SELECTION.md","spec/MODULAR-RESEARCH-CROSSWALK.md","spec/MODULE-PORTS.md","spec/RESEARCH-APPLICATION.md","spec/RESEARCH-CONTENT-INDEX.md","DOCUMENTATION-REVIEW.md"];
 let linkCount=0;for(const p of linksDocs){for(const hit of read(p).matchAll(/\]\(([^)\n]+)\)/g)){let target=hit[1].trim().split("#")[0];if(!target||/^[a-z]+:/i.test(target))continue;const resolved=path.posix.normalize(path.posix.join(path.posix.dirname(p),target));linkCount++;if(!exists(resolved))errors.push("broken local link "+p+" -> "+target);}}
 const indexed=[],reportReceipt=data.workflowReceipt;for(const shard of reportReceipt.index_shards){const q=json(shard.path);if(q.tested_commit!==m.research_snapshot.tested_commit||q.records.length!==shard.records)errors.push("index shard identity "+shard.path);if(shard.kind==="reports"||shard.kind==="artifacts")indexed.push(...q.records.map(x=>({path:x[0],sha:x[1],bytes:x[2]})));}const deltas=new Map(m.research_snapshot.editorial_deltas.map(x=>[x.path,x.current_blob]));const drift=[],seen=new Set();for(const x of indexed){if(seen.has(x.path)||!files.has(x.path)){errors.push("index path "+x.path);continue;}seen.add(x.path);const b=fs.readFileSync(path.join(root,x.path)),sha=crypto.createHash("sha256").update(b).digest("hex");if(sha!==x.sha||b.length!==x.bytes){drift.push(x.path);const blob=crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");if(deltas.get(x.path)!==blob)errors.push("unrecorded research source drift "+x.path);}}
-if(indexed.length!==m.research_snapshot.reports+m.research_snapshot.supporting_files||drift.length!==deltas.size||drift.some(x=>!deltas.has(x)))errors.push("snapshot inventory mismatch");if([...files].filter(x=>x.startsWith("research/")).length!==m.research_snapshot.tracked_files)errors.push("research tree count mismatch");
+if(indexed.length!==m.research_snapshot.reports+m.research_snapshot.supporting_files||drift.length!==deltas.size||drift.some(x=>!deltas.has(x)))errors.push("snapshot inventory mismatch");
+// Keep the historical inventory immutable. Explicit new research paths are
+// live, unadmitted supplements; their contents are not validated by this audit.
+// Require exact set equality, not just a matching count.
+function liveResearchErrors(snapshot,paths,indexedPaths){
+ const errors=[],allowed=new Set(indexedPaths);
+ allowed.add("research/RESEARCH-TO-WORKFLOW.md");
+ const additions=snapshot.post_snapshot_additions??[];
+ if(!Array.isArray(additions))return ["invalid research supplements"];
+ for(const item of additions){
+  if(!item||typeof item.path!=="string"||!item.path.startsWith("research/")||
+     path.posix.normalize(item.path)!==item.path||allowed.has(item.path)||
+     !/^[0-9a-f]{40}$/.test(item.first_commit??"")||
+     item.scope!=="UNADMITTED_POST_SNAPSHOT_SUPPLEMENT"){
+   errors.push("invalid research supplement");continue;
+  }
+  allowed.add(item.path);
+ }
+ const actual=new Set([...paths].filter(x=>x.startsWith("research/")));
+ if(allowed.size!==snapshot.tracked_files+additions.length||
+    actual.size!==allowed.size||[...allowed].some(x=>!actual.has(x)))
+  errors.push("research tree identity mismatch");
+ return errors;
+}
+errors.push(...liveResearchErrors(m.research_snapshot,files,seen));
+const supplementNegatives=[
+ ["unlisted new research",m.research_snapshot,new Set([...files,"research/unlisted.md"])],
+ ["removed historical navigation",m.research_snapshot,new Set([...files].filter(x=>x!=="research/RESEARCH-TO-WORKFLOW.md"))],
+ ["duplicate indexed research",{...m.research_snapshot,post_snapshot_additions:[{path:indexed[0].path,first_commit:m.research_snapshot.tested_commit,scope:"UNADMITTED_POST_SNAPSHOT_SUPPLEMENT"}]},files],
+ ["promoted supplement",{...m.research_snapshot,post_snapshot_additions:[{path:"research/agent03/CONSOLIDATED-RESEARCH.md",first_commit:m.research_snapshot.tested_commit,scope:"PRODUCT_ACCEPTANCE"}]},files],
+ ["missing supplement",{...m.research_snapshot,post_snapshot_additions:[]},files]
+];
+for(const [name,snapshot,paths] of supplementNegatives){
+ const bad=liveResearchErrors(snapshot,paths,seen).length>0;
+ rejected.push({name,rejected:bad});if(!bad)errors.push("research supplement negative accepted: "+name);
+}
+
 const result={passed:errors.length===0,errors,negative_cases:rejected,document_link_count:linkCount,documents_checked:linksDocs.length,pinned_records:indexed.length,unchanged_records:indexed.length-drift.length,recorded_editorial_deltas:drift,scope:"Documentation consistency only; not product or independent evidence."};console.log("THERMION_DOC_RESULT "+JSON.stringify(result));if(!result.passed)process.exitCode=1;
