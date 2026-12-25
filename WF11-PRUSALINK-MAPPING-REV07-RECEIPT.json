@@ -1,0 +1,24 @@
+{
+  "status": "VERIFIED_PREDECODED_PRUSALINK_JOB_FIXTURE_ONLY",
+  "tested_commit": "1158e96114028f8aa2467fe187319c58ceec1feb",
+  "run_id": 51850686778,
+  "jobs": {
+    "normal": 160302576467,
+    "sanitizer": 160302576244
+  },
+  "cpp_checks_per_profile": 68762,
+  "prusalink_checks_per_profile": 66107,
+  "ctest_per_profile": 3,
+  "python_tests": 35,
+  "python_skipped": 0,
+  "warning_markers_per_profile": 0,
+  "other_workflows": [
+    51850686810,
+    51850686775,
+    51850686753,
+    51850686797
+  ],
+  "provider_compatibility_verified": false,
+  "physical_operation_authorized": false,
+  "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE"
+}

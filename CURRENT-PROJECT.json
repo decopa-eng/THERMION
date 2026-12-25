@@ -75854,7 +75854,7 @@
     "python_tests_verified": 59
   },
   "wf11": {
-    "status": "REV06_MOONRAKER_CHAIN_VERIFIED_REV07_PRUSALINK_MAPPING_CI_PENDING",
+    "status": "REV07_PRUSALINK_VERIFIED_REV08_BAMBU_LEGACY_CI_PENDING",
     "scope": "SEPARATE_HOST_ONLY_NO_PROVIDER_OR_AUTHORITY",
     "contract_revision": 3,
     "paths": [
@@ -75876,7 +75876,10 @@
       "firmware/printer_mock/tests/test_cross_language.py",
       "firmware/printer_mock/include/prusalink_mapping.hpp",
       "firmware/printer_mock/prusalink_mapping.cpp",
-      "firmware/printer_mock/tests/prusalink_tests.cpp"
+      "firmware/printer_mock/tests/prusalink_tests.cpp",
+      "firmware/printer_mock/include/bambu_mapping.hpp",
+      "firmware/printer_mock/bambu_mapping.cpp",
+      "firmware/printer_mock/tests/bambu_tests.cpp"
     ],
     "task_ids": [
       "THM-WP-INT-01",
@@ -75888,11 +75891,11 @@
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify PrusaLink predecoded current-job mapping; no live compatibility or authority.",
-    "receipt": "WF11-MOONRAKER-CHAIN-REV06-RECEIPT.json",
-    "tested_commit": "953be4a51c58970935ea21603f708dce277946b2",
-    "run_id": 51850226807,
-    "verified_checks_per_profile": 2655,
+    "next": "Verify Bambu legacy fixture; actual continuity/transport/dialect qualification and Snapmaker model-specific evidence remain open.",
+    "receipt": "WF11-PRUSALINK-MAPPING-REV07-RECEIPT.json",
+    "tested_commit": "1158e96114028f8aa2467fe187319c58ceec1feb",
+    "run_id": 51850686778,
+    "verified_checks_per_profile": 68762,
     "moonraker_mapping_revision": 1,
     "moonraker_mapping_checks_verified": 553,
     "moonraker_envelope_revision": 2,
@@ -75905,6 +75908,8 @@
     "request_owner_revision": 2,
     "cross_language_revision": 1,
     "cross_language_tests_verified": 8,
-    "prusalink_mapping_revision": 1
+    "prusalink_mapping_revision": 1,
+    "prusalink_checks_verified": 66107,
+    "bambu_mapping_revision": 1
   }
 }
