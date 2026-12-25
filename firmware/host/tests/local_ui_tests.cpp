@@ -176,6 +176,31 @@ int main() {
         display.latest==saved.entries[saved.count-1].event&&
         display.capture_age==saved.entries[saved.count-1].age&&display.snapshot_evaluated_at==saved.evaluated_at,
         "valid saturated counters retain exact projection");
+    // Exercise both conditional aggregate branches with a full independent
+    // inventory of empty, one-entry and saturated ring projections.
+    for(bool timed:{false,true}){
+        for(std::size_t count=0;count<=diagnostic_capacity;++count){
+            DiagnosticSnapshot candidate{};
+            candidate.session=91;candidate.count=count;candidate.retained_count=count;
+            candidate.latest_sequence=count;candidate.rejected=7;
+            if(timed)candidate.evaluated_at=100;
+            for(std::size_t i=0;i<count;++i){
+                candidate.entries[i].event={91,i+1,static_cast<Tick>(i),E::startup,0};
+                if(timed)candidate.entries[i].age=100-i;
+            }
+            // Unused storage is not a retained event.
+            if(count<diagnostic_capacity)candidate.entries[count].event.session=999;
+            auto const result=MockLocalUi::project(candidate);
+            check(result.status==(timed?D::timed_history:D::historical)&&
+                result.session==91&&result.retained==count&&result.evicted==0&&
+                result.rejected==7&&result.loss_known&&!result.counters_saturated&&
+                result.snapshot_evaluated_at==candidate.evaluated_at,"aggregate metadata");
+            check(count?(result.latest==candidate.entries[count-1].event&&
+                result.capture_age==candidate.entries[count-1].age):
+                (!result.latest&&!result.capture_age),"aggregate conditional fields");
+            check(!result.heater_applied()&&!result.fan_rotation(),"aggregate no physical inference");
+        }
+    }
     std::printf("THERMION_LOCAL_UI_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

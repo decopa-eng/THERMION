@@ -67,7 +67,10 @@ namespace {
 LocalDisplay MockLocalUi::project(DiagnosticSnapshot const& s) noexcept {
     // Do not construct display state until the entire history is validated.
     if(!valid_history(s))return {};
-    LocalDisplay out{
+    // Return the aggregate directly rather than rely on optional NRVO for
+    // a named output with a separate early-rejection return. Conditional
+    // expressions avoid indexing the ring for an empty history.
+    return LocalDisplay{
         .status=s.evaluated_at?LocalDisplayStatus::timed_history:LocalDisplayStatus::historical,
         .session=s.session,
         .retained=s.count,
@@ -75,12 +78,9 @@ LocalDisplay MockLocalUi::project(DiagnosticSnapshot const& s) noexcept {
         .rejected=s.rejected,
         .loss_known=true,
         .counters_saturated=s.counters_saturated,
+        .latest=s.count?std::optional<DiagnosticEvent>{s.entries[s.count-1].event}:std::nullopt,
+        .capture_age=s.count?s.entries[s.count-1].age:std::nullopt,
         .snapshot_evaluated_at=s.evaluated_at
     };
-    if(s.count!=0) {
-        out.latest=s.entries[s.count-1].event;
-        out.capture_age=s.entries[s.count-1].age;
-    }
-    return out;
 }
 }
