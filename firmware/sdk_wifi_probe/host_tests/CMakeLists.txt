@@ -51,3 +51,7 @@ endforeach()
 add_executable(thm_sdk_correlation_tests correlation_tests.cpp ../sdk_resource_correlation.cpp ../sdk_task_sample.cpp)
 target_include_directories(thm_sdk_correlation_tests PRIVATE fake ..)
 add_test(NAME sdk_resource_correlation COMMAND thm_sdk_correlation_tests)
+
+add_executable(thm_sdk_capture_tests capture_tests.cpp ../sdk_resource_capture.cpp ../sdk_resource_correlation.cpp ../sdk_task_sample.cpp)
+target_include_directories(thm_sdk_capture_tests PRIVATE fake ..)
+add_test(NAME sdk_resource_capture COMMAND thm_sdk_capture_tests)
