@@ -1,0 +1,47 @@
+{
+  "status": "VERIFIED_HOST_RESOURCE_CORRELATION_REV56_TARGET_UNVERIFIED",
+  "tested_commit": "243aabb5d27c6a5cc0a1a691d64143e43fc4ac4a",
+  "research_source": "research/agent03/CONSOLIDATED-RESEARCH.md",
+  "research_commit": "7ae33ab2ad79283bd98d3b26ef651b67a1abf424",
+  "research_sections": [
+    "A03-E013",
+    "A03-E017",
+    "A03-E022"
+  ],
+  "host_run_id": 51797892384,
+  "host_jobs": {
+    "normal": 160134045727,
+    "sanitizer": 160134045425
+  },
+  "host_checks_per_profile": 24061,
+  "resource_checks_per_profile": 204,
+  "task_checks_per_profile": 167,
+  "correlation_checks_per_profile": 101,
+  "added_checks_per_profile": 101,
+  "ctest_per_profile": 81,
+  "warning_markers_per_profile": 0,
+  "matched_optimized_neutral_experiment": "passed_normal_job",
+  "comparator_negatives_per_profile": 28,
+  "other_successful_runs": [
+    51797892524,
+    51797892445,
+    51797892487,
+    51797892512
+  ],
+  "previous_receipt": "WF10-SDK-DMA-HEAP-PREQUERY-REV55-RECEIPT.json",
+  "target_experiment": {
+    "run_id": 51797892411,
+    "job_id": 160134045664,
+    "status": "in_progress",
+    "conclusion": null,
+    "receipt_verified": false
+  },
+  "scope": "PURE_HISTORICAL_RESOURCE_CAPTURE_CORRELATION_AND_ADJACENT_PHASE_INTERVALS",
+  "limits": [
+    "Externally authenticated nonreused boot identity, epoch advance on every transition or loss, and task identity continuity are prerequisites; equality of supplied stamps cannot independently prove continuity.",
+    "Heap capability pools overlap and are sampled sequentially, not atomically. Scheduler accounting does not establish exact CPU cycles or ISR attribution.",
+    "No actual capture scheduler or phase producer integration, real SDK execution, physical samples, linked product image or product acceptance."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
