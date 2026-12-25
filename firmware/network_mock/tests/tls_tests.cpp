@@ -148,6 +148,29 @@ int main(){
           zs.observe(link(),3).phase==WsPhase::retiring,"explicit composition retirement");
     check(hs.cleanup_complete({2,2},link(),3)==HttpResult::accepted&&ms.cleanup_complete({2,2},link(),3)==MqttResult::accepted&&
           zs.cleanup_complete({2,2},link(),3)==WsResult::accepted,"revocation cleanup");
+    constexpr auto wide=std::uint64_t{1}+(std::uint64_t{1}<<32);
+    constexpr TrustScope wide_http{TrustTransport::http,wide,wide};
+    constexpr TrustScope wide_mqtt{TrustTransport::mqtt,wide,wide};
+    MockTlsPolicy compact(policy);
+    auto ch=compact.begin(wide_http,wide,0),cm=compact.begin(wide_mqtt,wide,0);
+    check(ch&&cm,"compact full-width challenges");
+    if(!ch||!cm)return 1;
+    check(ch->scope==wide_http&&cm->scope==wide_mqtt&&ch->nonce!=cm->nonce&&ch->policy_revision==policy.revision,"complete public identities reconstructed");
+    auto narrow=good(*ch);narrow.challenge.scope.session=1;
+    check(compact.evaluate(narrow,wide,0).status==stale,"narrow session not aliased");
+    narrow=good(*ch);narrow.challenge.scope.link=1;
+    check(compact.evaluate(narrow,wide,0).status==stale,"narrow link not aliased");
+    narrow=good(*ch);narrow.challenge.nonce+=std::uint64_t{1}<<32;
+    check(compact.evaluate(narrow,wide,0).status==stale,"wide nonce mismatch");
+    compact.cancel({TrustTransport::http,wide,1},wide,0);
+    check(compact.evaluate(good(*ch),wide,0).status==verified,"narrow cancel cannot alias");
+    check(compact.evaluate(good(*cm,43,12),wide,0).status==verified,"other lane unaffected");
+    check(compact.evaluate(good(*ch),wide,0).status==stale,"zero pending sentinel cannot replay");
+    auto next=compact.begin({TrustTransport::http,wide,wide+1},wide,0);
+    check(next&&next->nonce>ch->nonce,"next compact identity");
+    if(!next)return 1;
+    compact.cancel(next->scope,wide,0);
+    check(compact.evaluate(good(*next),wide,0).status==stale,"cancel clears nonce");
     std::printf("THERMION_TLS_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

@@ -105,6 +105,27 @@ int main(){
     MockAuth stale_request(policy);check(stale_request.bind(h2,22,true,0).has_value(),"stale request setup");
     check(validate_mock_ingress(read,http,22,1,h2,stale_request.port(),0).status==IngressStatus::unavailable,"old request with current observation");
     check(validate_mock_ingress(read,http2,22,1,h2,stale_request.port(),0).status==valid,"old request cannot revoke current observed scope");
+    // Full-width identifiers are retained even though redundant bindings
+    // are no longer stored in each lane.
+    constexpr auto wide=std::uint64_t{1}+(std::uint64_t{1}<<32);
+    constexpr TrustScope wide_scope{TrustTransport::http,wide,wide};
+    constexpr AuthObservation wide_obs{wide_scope,20,true};
+    constexpr TrustScope ws_scope{TrustTransport::websocket,1,1};
+    constexpr AuthObservation ws_obs{ws_scope,20,true};
+    MockAuth compact(policy);
+    auto bound=compact.bind(wide_obs,22,true,0);
+    check(bound&&bound->scope==wide_scope&&bound->principal==22&&bound->deadline==5,"reconstructed full binding");
+    check(compact.bind(m,11,true,0).has_value()&&compact.bind(ws_obs,22,true,0).has_value(),"three lanes independent");
+    compact.revoke(http,0);
+    check(compact.authorize(req(wide_scope,22,wide),wide_obs,0).status==AuthStatus::allowed_fixture,"old narrow revoke cannot alias");
+    check(compact.authorize(req(wide_scope,22,1),wide_obs,0).status==AuthStatus::stale,"full replay sequence");
+    check(compact.authorize(req(http,22,wide+1),wide_obs,0).status==AuthStatus::denied,"full scope comparison");
+    check(compact.authorize(req(wide_scope,22,wide+1),wide_obs,0).status==AuthStatus::allowed_fixture,"wrong scope not consumed");
+    compact.revoke(wide_scope,0);
+    check(compact.authorize(req(wide_scope,22,wide+2),wide_obs,0).status==AuthStatus::unavailable,"cleared principal cannot authorize");
+    check(compact.authorize(req(mqtt,11,1),m,0).status==AuthStatus::allowed_fixture&&
+          compact.authorize(req(ws_scope,22,1),ws_obs,0).status==AuthStatus::allowed_fixture,"other lanes survive");
+    check(!compact.bind(wide_obs,22,true,0),"revoked full generation cannot revive");
     std::printf("THERMION_AUTH_API_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

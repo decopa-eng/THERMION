@@ -8,7 +8,10 @@ class MockTlsPolicy final {
     TrustPolicy policy_;
     struct Lane {
         std::uint64_t highest_session{};
-        std::optional<TrustChallenge> pending{};
+        // Nonce zero is never issued. Link, lane and policy are owner state.
+        std::uint64_t pending_nonce{};
+        Tick deadline{};
+        void clear() noexcept {pending_nonce=0;deadline=0;}
     };
     std::array<Lane,3> lanes_{};
     std::optional<Tick> now_{};

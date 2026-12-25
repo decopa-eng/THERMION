@@ -7,8 +7,10 @@ class MockAuth final {
     AuthPolicy policy_;
     struct Lane {
         std::uint64_t highest_session{}, highest_link{}, sequence{};
-        std::optional<AuthBinding> active{};
-        std::optional<Tick> observed_deadline{};
+        // The lane index and generation high-water marks already identify
+        // the active scope. A nonzero principal denotes a live binding.
+        Tick deadline{}, observed_deadline{};
+        std::uint32_t principal{};
     };
     std::array<Lane,3> lanes_{};
     std::optional<Tick> now_{};
@@ -16,7 +18,7 @@ class MockAuth final {
     static std::optional<std::size_t> index(TrustTransport) noexcept;
     bool time(Tick now) noexcept;
     void clear(Lane& lane) noexcept;
-    bool live(Lane& lane,std::optional<AuthObservation> obs,Tick now) noexcept;
+    bool live(Lane& lane,TrustTransport transport,std::optional<AuthObservation> obs,Tick now) noexcept;
 public:
     explicit MockAuth(AuthPolicy policy) noexcept;
     MockAuth(MockAuth const&)=delete;
