@@ -3,6 +3,8 @@
 #include "thm/wifi_raw_inbox.hpp"
 #include "thm/wifi_registration.hpp"
 #include "thm/wifi_drain_fence.hpp"
+#include "thm/wifi_marker_ids.hpp"
+#include "thm/wifi_health.hpp"
 #include <cstdio>
 #include <limits>
 #include <type_traits>
@@ -307,6 +309,33 @@ int main(){
     check(cancelled_fence.arm(1,0,10,true,true),"cancel fence setup");
     cancelled_fence.cancel();cancelled_fence.marker(1);cancelled_fence.post_result(true);
     check(cancelled_fence.poll(1)==fence_failed,"late callback after cancel cannot revive");
+    static_assert(!std::is_copy_constructible_v<WifiMarkerIds<3>>);
+    WifiMarkerIds<3> ids;
+    auto const marker1=ids.reserve(),marker2=ids.reserve(),marker3=ids.reserve();
+    check(marker1==1&&marker2==2&&marker3==3,"positive distinct marker IDs");
+    for(unsigned i=0;i<8;++i)check(ids.reserve()==0,"exhaustion permanent");
+    WifiDrainFence old_marker,new_marker,failed_marker;
+    check(old_marker.arm(marker1,0,10,true,true),"old marker arm");
+    old_marker.post_result(false);
+    check(new_marker.arm(marker2,0,10,true,true),"new marker arm");
+    new_marker.marker(marker1);new_marker.post_result(true);
+    check(new_marker.poll(1)==fence_pending,"old marker cannot alias");
+    new_marker.marker(marker2);
+    check(new_marker.poll(2)==fence_observed,"new exact marker");
+    check(failed_marker.arm(marker3,0,10,true,true),"last marker arm");
+    failed_marker.cancel();
+    WifiDrainFence exhausted;
+    check(!exhausted.arm(ids.reserve(),0,10,true,true)&&exhausted.phase()==fence_failed,"exhausted allocator fails closed");
+    constexpr WifiIpv4Tuple expected_ip{0x01020304U,0x00ffffffU,0x01020301U};
+    for(unsigned mask=0;mask<16;++mask){
+        WifiHealthSample health{(mask&1U)!=0,(mask&2U)!=0,(mask&4U)!=0,(mask&8U)!=0,expected_ip};
+        check(inspect_wifi_health(expected_ip,health)==(mask==15?WifiHealthVerdict::no_contradiction:WifiHealthVerdict::revoke),"all health observations necessary");
+    }
+    for(auto tuple:{WifiIpv4Tuple{},WifiIpv4Tuple{1,expected_ip.netmask,expected_ip.gateway},
+        WifiIpv4Tuple{expected_ip.address,1,expected_ip.gateway},WifiIpv4Tuple{expected_ip.address,expected_ip.netmask,1}}){
+        check(inspect_wifi_health(expected_ip,{true,true,true,true,tuple})==WifiHealthVerdict::revoke,"changed IP tuple retires");
+    }
+    check(inspect_wifi_health({},{true,true,true,true,{}})==WifiHealthVerdict::revoke,"zero expected IP not live");
     std::printf("THERMION_NETWORK_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

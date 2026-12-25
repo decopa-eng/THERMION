@@ -1,8 +1,17 @@
 #include "sdk_wifi_drain_probe.hpp"
+#include "thm/wifi_marker_ids.hpp"
 #include <type_traits>
 namespace thm {
 namespace {
 ESP_EVENT_DEFINE_BASE(THM_WIFI_DRAIN_MARKER);
+constinit WifiMarkerIds<> marker_ids{};
+constinit portMUX_TYPE marker_lock=portMUX_INITIALIZER_UNLOCKED;
+std::int32_t reserve_marker() noexcept {
+    portENTER_CRITICAL(&marker_lock);
+    auto const id=marker_ids.reserve();
+    portEXIT_CRITICAL(&marker_lock);
+    return id;
+}
 }
 void SdkWifiDrainProbe::callback(void* context,esp_event_base_t base,std::int32_t id,void*) noexcept {
     if(!context||base!=THM_WIFI_DRAIN_MARKER)return;
@@ -11,9 +20,19 @@ void SdkWifiDrainProbe::callback(void* context,esp_event_base_t base,std::int32_
     self.fence_.marker(id);
     portEXIT_CRITICAL(&self.lock_);
 }
-WifiFencePhase SdkWifiDrainProbe::begin(std::int32_t id,std::uint64_t now,std::uint64_t deadline,
+WifiFencePhase SdkWifiDrainProbe::begin(std::uint64_t now,std::uint64_t deadline,
     bool producers_quiescent,bool handlers_closed) noexcept {
     static_assert(std::is_convertible_v<decltype(&SdkWifiDrainProbe::callback),esp_event_handler_t>);
+    portENTER_CRITICAL(&lock_);
+    if(fence_.phase()!=WifiFencePhase::fresh){
+        auto const phase=fence_.phase();
+        portEXIT_CRITICAL(&lock_);
+        return phase;
+    }
+    portEXIT_CRITICAL(&lock_);
+    // One control task per instance; global allocator lock is separate.
+    // Failed operations burn their reservation; no lock is nested.
+    auto const id=reserve_marker();
     portENTER_CRITICAL(&lock_);
     bool const armed=fence_.arm(id,now,deadline,producers_quiescent,handlers_closed);
     auto const phase=fence_.phase();

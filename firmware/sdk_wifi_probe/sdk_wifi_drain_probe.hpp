@@ -4,7 +4,7 @@
 #include "freertos/FreeRTOS.h"
 namespace thm {
 // One-shot ordered marker on externally owned default loop. Does not stop
-// producers or prove they stopped. Caller reserves ID uniquely, establishes
+// producers or prove they stopped. Boot-lifetime marker allocator reserves IDs; caller establishes
 // producer/handler prerequisites, keeps object alive through actual callback
 // quiescence. Control task only, not callbacks or deadline-critical tasks.
 // No retry of an ambiguous handle; no automatic destructor cleanup.
@@ -18,7 +18,7 @@ public:
     SdkWifiDrainProbe() noexcept=default;
     SdkWifiDrainProbe(SdkWifiDrainProbe const&)=delete;
     SdkWifiDrainProbe& operator=(SdkWifiDrainProbe const&)=delete;
-    [[nodiscard]] WifiFencePhase begin(std::int32_t id,std::uint64_t now,std::uint64_t deadline,
+    [[nodiscard]] WifiFencePhase begin(std::uint64_t now,std::uint64_t deadline,
         bool producers_quiescent,bool handlers_closed) noexcept;
     [[nodiscard]] WifiFencePhase poll(std::uint64_t now) noexcept;
     // Successful removal only, NOT permission to destroy or reconnect.

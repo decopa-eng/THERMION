@@ -1,4 +1,4 @@
-"""Compile the ESP-IDF collector, registration, ordered marker and ABI probe only.
+"""Compile the ESP-IDF collector, registration, marker, health query and ABI probe only.
 
 Separate SDK configuration from the neutral owner baseline. No executed registration,
 driver start, link, flash, or runtime. SDK headers are pinned by workflow.
@@ -27,8 +27,9 @@ def main():
     source=SDK/"sdk_wifi_inbox.cpp"
     registration=SDK/"sdk_wifi_registration.cpp"
     drain=SDK/"sdk_wifi_drain_probe.cpp"
+    health=SDK/"sdk_wifi_health.cpp"
     write(work/"components/wifi_probe/CMakeLists.txt",
-          "idf_component_register(SRCS "+quote(source)+" "+quote(registration)+" "+quote(drain)+" \"abi.cpp\" INCLUDE_DIRS "+quote(SDK)+" "+quote(WIFI)+
+          "idf_component_register(SRCS "+quote(source)+" "+quote(registration)+" "+quote(drain)+" "+quote(health)+" \"abi.cpp\" INCLUDE_DIRS "+quote(SDK)+" "+quote(WIFI)+
           " PRIV_REQUIRES esp_wifi esp_event esp_netif freertos)\n"+
           "target_compile_options(${COMPONENT_LIB} PRIVATE "+FLAGS+")\n")
     run("idf.py","-B","build","-DIDF_TARGET=esp32c3","reconfigure",cwd=work)
@@ -41,7 +42,7 @@ def main():
     for row in json.loads((build/"compile_commands.json").read_text()):
         cwd=pathlib.Path(row["directory"]).resolve()
         path=(cwd/row["file"]).resolve()
-        if path not in {source,registration,drain,probe}:continue
+        if path not in {source,registration,drain,health,probe}:continue
         require(path not in records,"duplicate")
         args,metadata=compile_args(row.get("arguments") or shlex.split(row["command"]),cwd,build)
         std=[a for a in args if a.startswith("-std=")]
@@ -56,7 +57,7 @@ def main():
         require("warning:" not in output.lower(),"warning: "+output)
         validate_elf(run("riscv32-esp-elf-readelf","-h",str(obj)))
         records[path]=(obj,metadata)
-    require(set(records)=={source,registration,drain,probe},"source inventory")
+    require(set(records)=={source,registration,drain,health,probe},"source inventory")
     require(image_inventory(build)==before,"new linked image")
     obj,meta=records[source]
     fields=run("riscv32-esp-elf-size","-B",str(obj)).splitlines()[-1].split()
@@ -88,13 +89,24 @@ def main():
     require(de=={"esp_event_handler_instance_register","esp_event_handler_instance_unregister","esp_event_post"},"unexpected drain imports: "+str(de))
     da=[x.split() for x in symbols if x.startswith("thm_sdk_drain_abi ")]
     require(len(da)==1 and len(da[0])==4 and da[0][1] in {"B","D"},"drain ABI symbol")
+    health_obj,health_meta=records[health]
+    hv=run("riscv32-esp-elf-size","-B",str(health_obj)).splitlines()[-1].split()
+    ht,hd,hb,hs=map(int,hv[:4])
+    require(ht+hd+hb==hs,"health size arithmetic")
+    hr=parse_stack(health_obj.with_suffix(".su").read_text().replace(str(SDK)+"/",""))
+    hi=run("riscv32-esp-elf-nm","-P","-u",str(health_obj)).splitlines()
+    he={x.split()[0] for x in hi if re.search(r"\b(?:esp_wifi_|esp_event_|esp_netif_)",x)}
+    require(he=={"esp_wifi_sta_get_ap_info","esp_netif_is_netif_up","esp_netif_get_ip_info"},"unexpected health imports: "+str(he))
     print("THERMION_SDK_WIFI_OBJECT "+json.dumps({"scope":"sdk_callback_collector_compile_only",
           "text":text,"data":data,"bss":bss,"abi_bytes":int(abi[0][3],16),
           "stack_rows":len(rows),"max_frame":max(rows,key=lambda x:x["bytes"]),
           "unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in rows),
           "undefined_symbols":undefined,"compiler":run("riscv32-esp-elf-g++","--version").splitlines()[0],
           "sdkconfig_sha256":sha(config.encode()),"source_sha256":sha(source.read_bytes()),
-          "metadata":meta,"configure_probes":before,"direct_compile_commands":4,"linked_image":False,
+          "metadata":meta,"configure_probes":before,"direct_compile_commands":5,"linked_image":False,
+          "health":{"text":ht,"data":hd,"bss":hb,"stack_rows":len(hr),"max_frame":max(hr,key=lambda x:x["bytes"]),
+          "unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in hr),"undefined_symbols":hi,
+          "source_sha256":sha(health.read_bytes()),"metadata":health_meta},
           "drain":{"text":dt,"data":dd,"bss":db,"abi_bytes":int(da[0][3],16),"stack_rows":len(dr),
           "max_frame":max(dr,key=lambda x:x["bytes"]),"unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in dr),
           "undefined_symbols":di,"source_sha256":sha(drain.read_bytes()),"metadata":drain_meta},
