@@ -23,3 +23,5 @@ WF-07 serialized chain test composes the actual sensor, safety and gate instance
 Chain Rev02: [verified receipt](../../WF07-CHAIN-REV02-RECEIPT.json), 65/65 integration assertions per profile. Explicit local observation while gate context unavailable; every request denied. Single-threaded test fixture only.
 
 Chain Rev03 adds local evaluation independent of terminal gate disposition. WF-08 isolated synthetic local intent owner: [scope](../MODES-MOCK-SCOPE.md). No real authority/permit, target or physical mode binding.
+
+WF-08 mode Rev01 and chain Rev03 verified: [receipt](../../WF08-MODES-REV01-RECEIPT.json). Separate actual mode owner chain fixture added; no target binding or physical output.

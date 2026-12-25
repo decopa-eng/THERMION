@@ -11,3 +11,5 @@ Rev02 verified: [receipt](../WF07-CHAIN-REV02-RECEIPT.json), 65/65 chain asserti
 ## Rev03 — unconditional local evaluation
 
 Local safety evaluation now precedes every gate call, not only unavailable-context cases. Test separate terminal gate clock regression while local clock/sensor remain valid and explicit local provider loss/recovery. No real scheduling, physical deadlines or provider qualification. CI pending.
+
+Rev03 verified in [receipt](../WF08-MODES-REV01-RECEIPT.json), 85/85 chain assertions in both host profiles. A separate actual thm_modes composition is added for WF-08; no backend or positive permit.

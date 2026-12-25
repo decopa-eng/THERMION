@@ -71,3 +71,8 @@ target_link_libraries(thm_modes PUBLIC thm_contracts)
 add_executable(thm_mode_tests tests/mode_tests.cpp)
 target_link_libraries(thm_mode_tests PRIVATE thm_modes)
 add_test(NAME host_mode_intent_contracts COMMAND thm_mode_tests)
+
+# WF-08 actual mock mode owner composed with the existing host safety chain.
+add_executable(thm_mode_chain_tests tests/mode_chain_tests.cpp)
+target_link_libraries(thm_mode_chain_tests PRIVATE thm_modes thm_sensor thm_safety thm_output_gate thm_platform)
+add_test(NAME host_mode_safety_gate_chain COMMAND thm_mode_chain_tests)

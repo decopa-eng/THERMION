@@ -539,22 +539,22 @@
       }
     },
     "chain": {
-      "status": "CHAIN_REV03_CI_PENDING",
+      "status": "CHAIN_REV03_VERIFIED_HOST_ONLY",
       "scope": "SERIALIZED_NON_ACTUATING_TEST_ONLY",
       "path": "firmware/host/tests/chain_tests.cpp",
       "physical_operation_authorized": false,
       "product_tasks_closed": 0,
       "revision": 3,
       "rev01_receipt": "WF07-CHAIN-REV01-RECEIPT.json",
-      "receipt": "WF07-CHAIN-REV02-RECEIPT.json",
-      "tested_commit": "6b6a93f454d1b5c3a0c39d30a0b885bb29b2fe86",
-      "run_id": 51741967267,
-      "checks_per_profile": 65,
+      "receipt": "WF08-MODES-REV01-RECEIPT.json",
+      "tested_commit": "bab4a2bcfd9185497e45dc813e9d1b0a7c676f08",
+      "run_id": 51742670284,
+      "checks_per_profile": 85,
       "rev02_receipt": "WF07-CHAIN-REV02-RECEIPT.json"
     }
   },
   "wf08": {
-    "status": "SYNTHETIC_MODES_HOST_CI_PENDING",
+    "status": "MODES_REV01_VERIFIED_INTEGRATION_CI_PENDING",
     "scope": "HOST_ONLY_LOCAL_INTENT_NO_PERMIT",
     "module": "thm_modes",
     "contract_revision": 1,
@@ -566,6 +566,16 @@
       "firmware/host/components/thm_modes/mock_modes.cpp",
       "firmware/host/tests/mode_tests.cpp"
     ],
-    "next": "Verify host mode semantics, review and compose only after applicable evidence."
+    "next": "Verify actual mode owner composition with sensor/safety/gate; all outputs denied.",
+    "receipt": "WF08-MODES-REV01-RECEIPT.json",
+    "tested_commit": "bab4a2bcfd9185497e45dc813e9d1b0a7c676f08",
+    "run_id": 51742670284,
+    "checks_per_profile": 73,
+    "integration": {
+      "status": "CI_PENDING",
+      "path": "firmware/host/tests/mode_chain_tests.cpp",
+      "scope": "SERIALIZED_HOST_ONLY",
+      "physical_operation_authorized": false
+    }
   }
 }

@@ -1,0 +1,56 @@
+{
+  "status": "VERIFIED_MODE_REV01_AND_CHAIN_REV03_HOST_ONLY",
+  "tested_commit": "bab4a2bcfd9185497e45dc813e9d1b0a7c676f08",
+  "run_id": 51742670284,
+  "host_jobs": [
+    {
+      "job_id": 159956995889,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "safety_checks": 239,
+      "gate_checks": 123,
+      "chain_checks": 85,
+      "mode_checks": 73,
+      "ctest_cases": 7,
+      "translation_units": 13,
+      "sanitized": true,
+      "warning_markers": 0
+    },
+    {
+      "job_id": 159956996074,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "safety_checks": 239,
+      "gate_checks": 123,
+      "chain_checks": 85,
+      "mode_checks": 73,
+      "ctest_cases": 7,
+      "translation_units": 13,
+      "sanitized": false,
+      "warning_markers": 0
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51742670354,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51742670271,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51742670248,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    }
+  ],
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "scope": "Isolated local synthetic intent owner and independent serialized local safety observation through terminal gate fault and local provider loss. No actual mode, permit, backend or target link.",
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0
+}
