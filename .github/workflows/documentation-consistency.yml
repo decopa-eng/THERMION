@@ -1,0 +1,31 @@
+name: Documentation consistency
+on:
+  push:
+    paths:
+      - '*.md'
+      - '*.json'
+      - 'spec/**'
+      - 'research/**'
+      - 'tools/check_*.cjs'
+      - 'tools/audit_research_content.cjs'
+      - '.github/workflows/documentation-consistency.yml'
+  pull_request:
+    paths:
+      - '*.md'
+      - '*.json'
+      - 'spec/**'
+      - 'research/**'
+      - 'tools/check_*.cjs'
+      - 'tools/audit_research_content.cjs'
+      - '.github/workflows/documentation-consistency.yml'
+permissions:
+  contents: read
+jobs:
+  docs-consistency:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: node tools/check_documentation_consistency.cjs

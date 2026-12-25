@@ -49,7 +49,34 @@
     "tracked_files": 913,
     "unconfirmed_topic_routes": 36,
     "weak_supporting_links": 15,
-    "scope": "Pinned historical audit, not live file hashes. Subsequent editorial navigation changes do not rewrite receipts."
+    "scope": "Pinned historical audit, not live file hashes. Subsequent editorial navigation changes do not rewrite receipts.",
+    "editorial_deltas": [
+      {
+        "path": "research/README.md",
+        "current_blob": "4c3c3fde4819945fd0122a322e14d1a855df44a2",
+        "reason": "Current navigation and historical-status clarification only"
+      },
+      {
+        "path": "research/CONSOLIDATED-RESEARCH.md",
+        "current_blob": "1048b3c633ffa43a434c1f85116f6def24d2cfc6",
+        "reason": "Current navigation and historical-status clarification only"
+      },
+      {
+        "path": "research/agent01/HANDOFF.md",
+        "current_blob": "1539a09b4f63dcfe5c1c9943775cbb8537a354ec",
+        "reason": "Current navigation and historical-status clarification only"
+      },
+      {
+        "path": "research/agent02/HANDOFF.md",
+        "current_blob": "9e47c1316f0606bb4e94feca69c6e940fd9a6603",
+        "reason": "Current navigation and historical-status clarification only"
+      },
+      {
+        "path": "research/agent98/HANDOFF.md",
+        "current_blob": "35f3dc3268c6bd03397ae047835d565359cb0e45",
+        "reason": "Current navigation and historical-status clarification only"
+      }
+    ]
   },
   "next": {
     "stage": "WF-01",
@@ -95,10 +122,16 @@
     "research_master": "research/CONSOLIDATED-RESEARCH.md",
     "research_application": "spec/RESEARCH-APPLICATION.md",
     "research_index": "spec/RESEARCH-CONTENT-INDEX.md",
-    "exceptions": "spec/research-index/EXCEPTIONS.json"
+    "exceptions": "spec/research-index/EXCEPTIONS.json",
+    "documentation_review": "DOCUMENTATION-REVIEW.md"
   },
   "historical_receipts": [
     "DEVELOPMENT-WORKFLOW-RECEIPT.json"
   ],
-  "note": "Live HEAD and actual receipts take precedence; this is an index, not an authorization or new product evidence."
+  "note": "Live HEAD and actual receipts take precedence; this is an index, not an authorization or new product evidence.",
+  "documentation_verification": {
+    "receipt": "DOCUMENTATION-RECEIPT.json",
+    "status": "PENDING",
+    "review": "DOCUMENTATION-REVIEW.md"
+  }
 }
