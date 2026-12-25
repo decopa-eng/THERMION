@@ -1,4 +1,4 @@
-"""Matched foundation and synthetic network/trust/auth mock link only."""
+"""Matched non-actuating mock ELF and disposable SDK application image evidence."""
 import ast
 import hashlib
 import json
@@ -45,6 +45,8 @@ from layout_accounting import compare as compare_layout, PINNED_LAYOUT, selftest
 from compiler_experiment import stack_rows
 from resource_budget import verify as verify_resource_budget, selftest as budget_selftest
 from function_budget import verify as verify_function_budget, selftest as function_selftest
+sys.path.insert(0,str(WORK/"update_mock"))
+from inspect_esp_image import inspect_image, MAX_INSPECTION_BYTES
 
 def require(ok,msg):
     if not ok: raise ValueError(msg)
@@ -377,6 +379,7 @@ def inventory():
             if p.is_file() and not any(x in ("build","__pycache__",".git") for x in p.relative_to(base).parts) and (
                     p.suffix in (".cpp",".hpp",".py",".html") or p.name in ("CMakeLists.txt","sdkconfig.defaults")):
                 paths.append(p)
+    paths.append(WORK/"update_mock/inspect_esp_image.py")
     paths.extend((ROOT/"combined_link.py",ROOT/"layout_accounting.py",ROOT/"resource_budget.py",ROOT/"resource-baseline-rev103.json",ROOT/"function_budget.py",ROOT/"function-baseline-rev104.json",ROOT/"wifi_witness.cpp",ROOT/"http_witness.cpp",ROOT/"mqtt_witness.cpp",ROOT/"websocket_witness.cpp",ROOT/"tls_witness.cpp",ROOT/"auth_witness.cpp",ROOT/"api_witness.cpp"))
     return {str(p.relative_to(WORK)):sha(p.read_bytes()) for p in sorted(paths)}
 
@@ -550,6 +553,40 @@ def inspect(profile,expected,marked,generated,sdk,gzip):
             "all_first_party_frames":frames,"mmu_page_bytes":page,
             "asset_bytes_verified":bool(assets)}
 
+def measure_packed_image(profile,expected_elf_sha):
+    # Existing verified ELF is the only input. SDK gen_project_binary invokes
+    # elf2image, not a serial/flash target. Never retain or publish the BIN.
+    build=MOCK/"build"
+    elf=build/"thm_target_mock.elf"
+    image=build/"thm_target_mock.bin"
+    stamp=build/".bin_timestamp"
+    require(not image.exists() and not stamp.exists(),"stale image or timestamp")
+    require(sha(elf.read_bytes())==expected_elf_sha,"ELF changed before packaging")
+    try:
+        print(run("ninja","-C","build","gen_project_binary"),flush=True)
+        require(image.is_file() and stamp.is_file(),"missing SDK image output")
+        require(sha(elf.read_bytes())==expected_elf_sha,"ELF changed during packaging")
+        size=image.stat().st_size
+        require(0<size<=MAX_INSPECTION_BYTES,"image evidence size limit")
+        raw=image.read_bytes()
+        require(len(raw)==size,"image length changed")
+        structure=inspect_image(raw)
+        require(structure.status=="structure_matches" and structure.appended_hash,
+                "SDK generated image structure: "+str(structure))
+        # ESP-IDF pinned generator passes --elf-sha256-offset 0xb0.
+        # Check application descriptor magic and exact full ELF digest, not
+        # merely matching the size or trusting a stale generated filename.
+        require(raw[32:36]==bytes.fromhex("3254cdab"),"application descriptor magic")
+        require(raw[0xb0:0xd0].hex()==expected_elf_sha,"embedded ELF digest mismatch")
+        return {"profile":profile,"image_bytes":size,"image_sha256":sha(raw),
+                "elf_sha256":expected_elf_sha,"segments":structure.segments,
+                "appended_hash_verified":True,"embedded_elf_sha256_verified":True}
+    finally:
+        # Remove both SDK products so every profile must generate anew.
+        image.unlink(missing_ok=True)
+        stamp.unlink(missing_ok=True)
+
+
 def main():
     sdk=pathlib.Path(os.environ["IDF_PATH"]).resolve()
     require(run("git","-C",str(sdk),"rev-parse","HEAD").strip()==
@@ -562,13 +599,18 @@ def main():
     after=inventory()
     gzip=encode((WEB/"assets/index.html").read_bytes())
     result=[]
+    packed=[]
     for p in PROFILES:
         print(run("idf.py","-B","build","-DIDF_TARGET=esp32c3",f"-DTHM_WEB_RETAIN={p}","reconfigure"),flush=True)
         print(run("ninja","-C","build","thm_target_mock.elf"),flush=True)
         observed=inspect(p,expected,marked,generated,sdk,gzip)
         if result:audit_mbedtls_match(result[0]["mbedtls_symbols"],observed["mbedtls_symbols"])
         result.append(observed)
+        packed.append(measure_packed_image(p,observed["elf_sha256"]))
         require(inventory()==after,"source drift")
+    require(tuple(x["profile"] for x in packed)==PROFILES,"packed image profile inventory")
+    require(len({x["elf_sha256"] for x in packed})==len(PROFILES),"duplicate ELF identity")
+    require(len({x["image_sha256"] for x in packed})==len(PROFILES),"duplicate image identity")
     a,b,c,d,m,w,t,u,v=result
     for key in ("normalized_command_sha256","sdkconfig_sha256","modules","wifi_object","network_objects","mmu_page_bytes"):
         require(all(p[key]==a[key] for p in result),"profile drift: "+key)
@@ -580,6 +622,13 @@ def main():
     budget=verify_resource_budget(result)
     functions=verify_function_budget(result)
     layout=compare_layout(a["resources"],b["resources"],a["mmu_page_bytes"])
+    print("THERMION_COMBINED_PACKED_IMAGES "+json.dumps({
+        "scope":"DISPOSABLE_SDK_GENERATED_NON_ACTUATING_MOCK_APP_IMAGES_ONLY",
+        "profiles":packed,"delta_bytes":packed[-1]["image_bytes"]-packed[0]["image_bytes"],
+        "sdk_commit":PINNED_LAYOUT["sdk_commit"],"actual_mock_app_bin_measured":True,
+        "full_flash_dump_measured":False,"product_image_measured":False,
+        "runtime_measured":False,"physical_operation_authorized":False,
+        "artifacts_retained":False},sort_keys=True),flush=True)
     keys=("allocated_file_backed_section_bytes","allocated_nobits_section_bytes","load_file_bytes_unique")
     print("THERMION_COMBINED_LINK "+json.dumps({
         "scope":"UNAVAILABLE_FOUNDATION_FAKE_WEB_ALL_NETWORK_MOCK_OWNERS_NINE_PROFILE_LINK_ONLY",
