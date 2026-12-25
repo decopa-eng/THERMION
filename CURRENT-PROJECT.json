@@ -539,7 +539,7 @@
       },
       "next": "Use static mock baseline for bounded compiler/resource investigation; separate measured stack/call-path evidence from runtime peak; begin network contract work under WF-10 without physical Wi-Fi operation.",
       "compiler_experiment": {
-        "status": "REV02_CI_PENDING_REV01_VERIFIED",
+        "status": "REV03_CI_PENDING_REV02_COMPARISON_REJECTED",
         "scope": "ISOLATED_FIRST_PARTY_ONLY_OS_O2_STATIC_STACK_AND_ELF",
         "physical_operation_authorized": false,
         "product_tasks_closed": 0,
@@ -550,7 +550,10 @@
         "os_file_backed": 127042,
         "o2_file_backed": 132104,
         "os_max_single_frame": 3456,
-        "o2_max_single_frame": 3424
+        "o2_max_single_frame": 3424,
+        "rev02_failure": "WF04-COMPILER-EXPERIMENT-REV02-FAILURE.json",
+        "rev02_failed_run": 51757351127,
+        "rev02_mismatched_units": 18
       }
     }
   },

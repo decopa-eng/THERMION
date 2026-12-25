@@ -7,6 +7,7 @@ import shlex
 import sys
 from collections import defaultdict
 import copy
+import difflib
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PROFILES = ("Os", "O2")
@@ -38,7 +39,7 @@ def prepare(root):
             'if(NOT THM_MOCK_EXPERIMENT_OPT MATCHES "^(Os|O2)$")\n'
             '  message(FATAL_ERROR "invalid experiment option")\n'
             'endif()\n'
-            'target_compile_options(${COMPONENT_LIB} PRIVATE "-${THM_MOCK_EXPERIMENT_OPT}" -fstack-usage)\n')
+            'target_compile_options(${COMPONENT_LIB} PRIVATE "SHELL:-${THM_MOCK_EXPERIMENT_OPT} -fstack-usage")\n')
     print("THERMION_COMPILER_EXPERIMENT_REGISTRATIONS 15/15")
 
 def stack_rows(content):
@@ -105,6 +106,7 @@ def inspect(root,profile):
         records=stack_rows(raw.decode())
         entries[rel]={"effective_opt":effective_opt(args),"source_sha256":digest(source.read_bytes()),
                       "stack_report_sha256":digest(raw),"rows":records,
+                      "command":{"directory":row["directory"],"args":args},
                       "normalized_command_sha256":digest(json.dumps(
                           {"directory":row["directory"],"args":normalized_args(args)},sort_keys=True).encode())}
     require(set(entries)==expected,"incomplete first-party inventory")
@@ -119,6 +121,7 @@ def inspect(root,profile):
          "top_frames":sorted(all_rows,key=lambda r:(-r["bytes"],r["source"],r["function"]))[:12],
          "all_frames":sorted(all_rows,key=lambda r:(r["source"],r["function"],r["kind"],r["bytes"])),
          "normalized_first_party_commands":{k:v["normalized_command_sha256"] for k,v in sorted(entries.items())},
+         "first_party_commands":{k:v["command"] for k,v in sorted(entries.items())},
          "source_inventory":{k:v["source_sha256"] for k,v in sorted(entries.items())},
          "stack_reports":{k:{"sha256":v["stack_report_sha256"],"rows":len(v["rows"])} for k,v in sorted(entries.items())},
          "other_compile_commands_sha256":digest(json.dumps(sdk_rows,sort_keys=True).encode()),
@@ -130,13 +133,27 @@ def inspect(root,profile):
 
 def compare(a,b):
     require((a["profile"],b["profile"])==PROFILES,"profile identity/order")
+    if a["normalized_first_party_commands"]!=b["normalized_first_party_commands"]:
+        differences=[]
+        for path in sorted(a["first_party_commands"].keys() & b["first_party_commands"].keys()):
+            x,y=a["first_party_commands"][path],b["first_party_commands"][path]
+            xa,ya=normalized_args(x["args"]),normalized_args(y["args"])
+            if x["directory"]!=y["directory"] or xa!=ya:
+                differences.append({"source":path,"os_directory":x["directory"],"o2_directory":y["directory"],
+                    "argument_diff":list(difflib.ndiff(xa,ya))})
+        print("THERMION_COMPILER_COMMAND_MISMATCH "+json.dumps(differences,sort_keys=True),flush=True)
     for key in ("source_inventory","normalized_first_party_commands","sdkconfig_sha256","other_compile_commands_sha256"):
         require(a[key]==b[key],"experiment mismatch: "+key)
     for p in (a,b):
         require(p["source_units"]==SOURCE_COUNT and p["stack_report_files"]==SOURCE_COUNT and
                 len(p["source_inventory"])==SOURCE_COUNT and
-                set(p["source_inventory"])==set(p["normalized_first_party_commands"])==set(p["stack_reports"]),
+                set(p["source_inventory"])==set(p["normalized_first_party_commands"])==set(p["stack_reports"])==set(p["first_party_commands"]),
                 "incomplete inventory")
+        for path,command in p["first_party_commands"].items():
+            args=command["args"]
+            require(effective_opt(args)=="-"+p["profile"] and "-fstack-usage" in args,"profile command mismatch")
+            require(digest(json.dumps({"directory":command["directory"],"args":normalized_args(args)},sort_keys=True).encode())==
+                    p["normalized_first_party_commands"][path],"command fingerprint mismatch")
         grouped=defaultdict(list)
         for r in p["all_frames"]:
             require(r["source"] in p["source_inventory"] and isinstance(r["bytes"],int) and
@@ -168,6 +185,13 @@ def compare(a,b):
             "allocated_file_backed_delta":b["resources"]["allocated_file_backed_section_bytes"]-a["resources"]["allocated_file_backed_section_bytes"],
             "runtime_stack_measured":False,"cpu_measured":False,"physical_operation_authorized":False}
 
+def reset_stack_reports(root):
+    # Prevent a successful comparison from reusing stale .su files.
+    # Build flags must cause recompilation; otherwise inspect fails closed.
+    require(root==pathlib.Path("/work/target_mock"),"not isolated experiment root")
+    for report in (root/"build").rglob("*.su"):
+        report.unlink()
+
 def compare_files(root):
     a,b=(json.loads((root/f"experiment-{p}.json").read_text()) for p in PROFILES)
     print("THERMION_COMPILER_EXPERIMENT_COMPARISON "+json.dumps(compare(a,b),sort_keys=True))
@@ -175,7 +199,10 @@ def compare_files(root):
 def compare_selftest():
     inventory={str(i):str(i) for i in range(SOURCE_COUNT)}
     a={"profile":"Os","source_units":SOURCE_COUNT,"stack_report_files":SOURCE_COUNT,
-       "source_inventory":inventory,"normalized_first_party_commands":inventory,
+       "source_inventory":inventory,
+       "first_party_commands":{k:{"directory":"/fixture","args":["g++","-Os","-Os","-fstack-usage",k]} for k in inventory},
+       "normalized_first_party_commands":{k:digest(json.dumps({"directory":"/fixture",
+          "args":normalized_args(["g++","-Os","-Os","-fstack-usage",k])},sort_keys=True).encode()) for k in inventory},
        "sdkconfig_sha256":"fixture","other_compile_commands_sha256":"fixture",
        "stack_reports":{k:{"rows":1} for k in inventory},
        "all_frames":[{"source":k,"function":"f","bytes":32,"kind":"static"} for k in inventory],
@@ -184,6 +211,7 @@ def compare_selftest():
        "runtime_stack_measured":False,"cpu_measured":False,"wifi_measured":False,
        "physical_operation_authorized":False}
     b=copy.deepcopy(a);b["profile"]="O2";b["all_frames"][0]["function"]="g"
+    for command in b["first_party_commands"].values(): command["args"][2]="-O2"
     b["all_frames"][1]["bytes"]=16;b["resources"]["allocated_file_backed_section_bytes"]=12
     result=compare(a,b)
     require(len(result["matched_frames"])==17 and len(result["unmatched_frames"])==2 and
@@ -196,6 +224,8 @@ def compare_selftest():
                       ("normalized_first_party_commands",{}),("functions_reported",0),
                       ("all_frames",[]),("cpu_measured",True)):
         bad=copy.deepcopy(b);bad[key]=value;bads.append(bad)
+    for key,value in (("args",["g++","-O2","-fstack-usage"]),("directory","/different")):
+        bad=copy.deepcopy(b);bad["first_party_commands"]["0"][key]=value;bads.append(bad)
     for bad in bads:
         try: compare(a,bad)
         except ValueError: continue
@@ -221,4 +251,5 @@ if __name__=="__main__":
     if sys.argv[1]=="--selftest": selftest()
     elif sys.argv[1]=="--prepare": prepare(ROOT)
     elif sys.argv[1]=="--compare": compare_files(ROOT)
+    elif sys.argv[1]=="--reset-stack": reset_stack_reports(ROOT)
     else: inspect(ROOT,sys.argv[1])

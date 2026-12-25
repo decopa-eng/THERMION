@@ -41,10 +41,12 @@ jobs:
             test "$actual" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
             idf.py --version
             riscv32-esp-elf-g++ --version
+            export CCACHE_DISABLE=1
             python3 compiler_experiment.py --prepare
             for opt in Os O2; do
               echo "THERMION_EXPERIMENT_PROFILE=$opt"
               idf.py -B build -DIDF_TARGET=esp32c3 -DTHM_MOCK_EXPERIMENT_OPT="$opt" reconfigure
+              python3 compiler_experiment.py --reset-stack
               ninja -C build thm_target_mock.elf
               python3 verify_link.py /work/target_mock
               python3 compiler_experiment.py "$opt"
