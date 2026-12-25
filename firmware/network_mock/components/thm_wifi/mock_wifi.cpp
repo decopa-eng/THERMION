@@ -113,7 +113,9 @@ LinkView MockWifi::view() const noexcept {
 
 namespace thm {
 void MockWifiIngress::clear() noexcept {
-    pending_={};head_=0;count_=0;
+    // Private ring records contain only attribution metadata, not credentials.
+    // Reset logical occupancy; post overwrites each slot before it is readable.
+    head_=0;count_=0;
 }
 void MockWifiIngress::lose() noexcept {
     clear();owner_.notify_loss();
@@ -157,7 +159,7 @@ LinkResult MockWifiIngress::service(Tick now) noexcept {
     }
     if(!count_)return result;
     auto const e=pending_[head_];
-    pending_[head_]={};head_=(head_+1)%capacity_;--count_;
+    head_=(head_+1)%capacity_;--count_;
     auto const delivered=owner_.event(e,now);
     if(owner_.phase()==LinkPhase::retiring||delivered==LinkResult::unavailable)clear();
     return delivered;

@@ -147,6 +147,39 @@ int main(){
     }
     check(ring.post({1,2,ip})==queued&&ring.service(0)==ok,"ring wrap IP");
     ring.notify_loss();check(ring.phase()==LinkPhase::retiring&&ring.pending()==0,"unattributed loss");
+    // Every physical head position and nonempty occupancy, with both
+    // explicit loss and deadline retirement. Old slots must never be
+    // consumed after logical clear, including across an attempt change.
+    for(unsigned offset=0;offset<4;++offset){
+        for(unsigned occupancy=1;occupancy<=4;++occupancy){
+            for(bool deadline:{false,true}){
+                MockWifiIngress x(policy);
+                check(x.start(0)==ok,"discard matrix start");
+                for(unsigned i=0;i<offset;++i){
+                    check(x.post({1,1,assoc})==queued,"discard matrix advance");
+                    check(x.service(0)==(i==0?ok:ignored),"discard matrix advance consume");
+                }
+                for(unsigned i=0;i<occupancy;++i)
+                    check(x.post({1,1,assoc})==queued,"discard matrix fill");
+                check(x.pending()==occupancy&&!x.observation(),"discard matrix occupied");
+                if(deadline)check(x.service(10)==retired,"discard matrix deadline");
+                else{x.notify_loss();check(x.phase()==LinkPhase::retiring,"discard matrix loss");}
+                check(x.pending()==0&&x.phase()==LinkPhase::retiring,"discard matrix empty");
+                check(x.service(10)==ignored&&x.pending()==0,"discard matrix no stale delivery");
+                check(x.cleanup_complete(1,true,10)==ok,"discard matrix cleanup");
+                check(x.service(12)==ok&&x.pending()==0&&x.phase()==LinkPhase::connecting,
+                      "discard matrix new attempt");
+                check(x.post({1,2,ip})==WifiIngressResult::ignored,"discard matrix old IP");
+                check(x.service(12)==ignored&&x.phase()==LinkPhase::connecting,"discard matrix no phantom event");
+                check(x.post({2,1,assoc})==queued&&x.post({2,2,ip})==queued,"discard matrix new events");
+                check(x.service(12)==ok&&!x.observation()&&x.pending()==1,"discard matrix first new event");
+                check(x.service(12)==ok&&x.pending()==0,"discard matrix last new event");
+                auto const v=x.observation();
+                check(v&&v->link_token==2&&v->attempt==2,"discard matrix only new token");
+                check(x.service(12)==ignored&&x.pending()==0,"discard matrix no residual event");
+            }
+        }
+    }
     MockWifiIngress ordering_queue(policy);check(ordering_queue.start(0)==ok,"conflict setup");
     check(ordering_queue.post({1,1,ip})==queued&&ordering_queue.post({1,1,assoc})==queued,"out of order queue");
     check(ordering_queue.service(0)==retired&&ordering_queue.pending()==0,"bad order retires and clears");
