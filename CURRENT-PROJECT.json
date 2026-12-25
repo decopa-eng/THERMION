@@ -598,7 +598,7 @@
     "extension_link": {
       "candidate_commit": "ea39d0a4ef504dbbf4bfc760e68da5804d511005",
       "run_id": 51859919086,
-      "status": "REV154_MATCHED_BACKEND_AUDIT_PENDING",
+      "status": "SUCCESS",
       "scope": "UNAVAILABLE_FOUNDATION_PRINTER_UPDATE_STATIC_RETENTION_ONLY",
       "first_party_units_declared": 34,
       "extension_owner_units_declared": 15,
@@ -614,7 +614,42 @@
         "elf_link_completed": true,
         "reason": "ABSOLUTE_BACKEND_SYMBOL_CHECK_REJECTED"
       },
-      "backend_negative_cases_declared": 6
+      "backend_negative_cases_declared": 6,
+      "job_id": 160332255692,
+      "receipt": "WF04-EXTENSION-LINK-REV155-RECEIPT.json",
+      "first_party_units_verified": 34,
+      "extension_owner_units_verified": 15,
+      "public_apis_verified": 42,
+      "stack_rows_verified": 66,
+      "backend_negative_cases_verified": 6,
+      "backend_symbol_inventory": [
+        [
+          "esp_ota_get_running_partition",
+          "T",
+          180
+        ]
+      ],
+      "baseline_static_file_backed_bytes": 126668,
+      "extension_static_file_backed_bytes": 141072,
+      "static_file_backed_delta": 14404,
+      "warning_markers": 0,
+      "registration_refactor": {
+        "candidate_commit": "8b3eb7135c183ca7d40f21b81a8605d549050372",
+        "run_id": 51860275748,
+        "status": "CI_PENDING_AT_OBSERVATION"
+      }
+    },
+    "full_mock_link": {
+      "candidate_commit": "56ae205c81cab6d47532a503d4a335c98e229dbc",
+      "run_id": 51860354986,
+      "status": "CI_PENDING_AT_OBSERVATION",
+      "scope": "FULL_BOUNDED_NETWORK_WEB_PRINTER_UPDATE_STATIC_RETENTION_ONLY",
+      "baseline_units_declared": 41,
+      "full_units_declared": 57,
+      "extension_apis_declared": 42,
+      "product_image_measured": false,
+      "runtime_measured": false,
+      "physical_operation_authorized": false
     },
     "combined_link": {
       "status": "REV151_PACKED_CEILINGS_VERIFIED",
