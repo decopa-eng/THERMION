@@ -18,3 +18,10 @@ add_executable(thm_sdk_adapter_tests adapter_tests.cpp fake_sdk.cpp
 target_include_directories(thm_sdk_adapter_tests PRIVATE fake .. ../../network_mock/components/thm_wifi/include)
 enable_testing()
 add_test(NAME sdk_wifi_adapters COMMAND thm_sdk_adapter_tests)
+
+# Each scenario has a fresh process, not a test-only reset of boot ownership.
+add_executable(thm_sdk_boot_tests boot_tests.cpp ../sdk_wifi_boot_preparation.cpp)
+target_include_directories(thm_sdk_boot_tests PRIVATE fake .. ../../network_mock/components/thm_wifi/include)
+foreach(scenario RANGE 0 8)
+  add_test(NAME sdk_wifi_boot_${scenario} COMMAND thm_sdk_boot_tests ${scenario})
+endforeach()
