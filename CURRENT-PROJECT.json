@@ -76008,7 +76008,7 @@
     "reconciliation_optimization": {
       "candidate_commit": "e3943a1a09df4d2c4c1fc5a66b324e118eb3a83c",
       "source_commit": "ad4c7d77e7394420406accc78f7c9df280573d96",
-      "status": "CI_PENDING_AT_OBSERVATION",
+      "status": "HOST_VERIFIED_TARGET_MEASUREMENT_PENDING",
       "full_run_id": 51860707780,
       "extension_run_id": 51860707829,
       "host_run_id": 51860707822,
@@ -76016,7 +76016,15 @@
       "additional_checks_declared": 3986,
       "checks_per_profile_declared": 166686,
       "product_budget": false,
-      "physical_operation_authorized": false
+      "physical_operation_authorized": false,
+      "host_jobs": [
+        160334785915,
+        160334786230
+      ],
+      "checks_per_profile_verified": 166686,
+      "reconciliation_checks_verified": 5168,
+      "python_methods_verified": 80,
+      "warning_markers": 0
     },
     "slot_fit": {
       "revision": 1,
