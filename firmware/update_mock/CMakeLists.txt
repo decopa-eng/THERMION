@@ -36,3 +36,8 @@ target_sources(thm_update_mock PRIVATE update_reconciliation.cpp)
 add_executable(thm_update_reconciliation_tests tests/reconciliation_tests.cpp)
 target_link_libraries(thm_update_reconciliation_tests PRIVATE thm_update_mock)
 add_test(NAME offline_update_reconciliation COMMAND thm_update_reconciliation_tests)
+# Independent synthetic maintenance observations; never an authority provider.
+target_sources(thm_update_mock PRIVATE update_maintenance.cpp)
+add_executable(thm_update_maintenance_tests tests/maintenance_tests.cpp)
+target_link_libraries(thm_update_maintenance_tests PRIVATE thm_update_mock)
+add_test(NAME offline_update_maintenance COMMAND thm_update_maintenance_tests)

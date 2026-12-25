@@ -1,0 +1,24 @@
+{
+  "status": "VERIFIED_ED25519_OFFLINE_FIXTURE_ONLY",
+  "tested_commit": "bbee4bef8336e384a06342e66a6359f56b6a3b59",
+  "run_id": 51845879714,
+  "jobs": {
+    "normal": 160287144094,
+    "sanitizer": 160287144366
+  },
+  "cpp_checks_per_profile": 161004,
+  "ctest_per_profile": 4,
+  "python_tests": 51,
+  "signed_fixture_tests": 15,
+  "python_skipped": 0,
+  "warning_markers_per_profile": 0,
+  "other_workflows": [
+    51845879675,
+    51845879795,
+    51845879713,
+    51845879704
+  ],
+  "physical_operation_authorized": false,
+  "product_trust_store_verified": false,
+  "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE"
+}
