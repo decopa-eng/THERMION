@@ -6,6 +6,7 @@
 #include <optional>
 namespace thm {
 enum class WifiSessionBinding : std::uint8_t { fresh, bound, unavailable, quarantined };
+enum class WifiDiagnosticCheckpoint : std::uint8_t { unavailable, pre_init, prepared, start_observed };
 // Isolated, boot-lifetime composition. One serialized control task and
 // stable context; isolated first STA start candidate, no connect, attempt
 // attribution or readiness. No positive raw observation before connect.
@@ -27,6 +28,9 @@ public:
     [[nodiscard]] WifiStartPhase poll_start(std::uint64_t now) noexcept;
     // Diagnostic only, after an observed start. May block; no readiness.
     [[nodiscard]] WifiNetifMembership observe_netif(std::uint64_t now) noexcept;
+    // Stable owner checkpoint only; no start/poll/netif query. Unexpected
+    // local pending notices invalidate the start candidate, as in take().
+    [[nodiscard]] WifiDiagnosticCheckpoint diagnostic_checkpoint() noexcept;
     [[nodiscard]] RawWifiSample take() noexcept;
     [[nodiscard]] WifiTeardownPhase begin(std::uint64_t attempt,std::uint64_t now,std::uint64_t deadline,
         bool exclusive_sta,bool publication_revoked) noexcept;

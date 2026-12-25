@@ -21,6 +21,11 @@ SESSION_IMPORTS = frozenset((
     "esp_timer_get_time",
 ))
 HEAP_IMPORTS = frozenset(("heap_caps_get_info","esp_timer_get_time"))
+WIFI_DIAGNOSTIC_IMPORTS = frozenset((
+    "thm::SdkWifiPreparedSession::diagnostic_checkpoint()",
+    "thm::ResourcePhaseTracker::observe(thm::ResourcePhase, unsigned long long, unsigned long long)",
+    "esp_timer_get_time",
+))
 MEMORY_HELPERS = frozenset(("memcpy","memset","memmove"))
 
 def audit_extra_imports(lines,required):
@@ -65,6 +70,8 @@ def main(work):
     capture=sdk/"sdk_resource_capture.cpp"
     session=sdk/"sdk_resource_session.cpp"
     heap=sdk/"sdk_resource_sample.cpp"
+    wifi_diagnostic=sdk/"sdk_wifi_diagnostic_source.cpp"
+    wifi_include=ROOT/"components/thm_wifi/include"
     probe=work/"components/task_probe/abi.cpp"
     write(work/"CMakeLists.txt",'cmake_minimum_required(VERSION 3.22)\ninclude($ENV{IDF_PATH}/tools/cmake/project.cmake)\nidf_build_set_property(MINIMAL_BUILD ON)\nproject(thm_task_probe)\n')
     settings={"CONFIG_LIBC_PICOLIBC":"y","CONFIG_COMPILER_OPTIMIZATION_SIZE":"y",
@@ -73,10 +80,10 @@ def main(work):
     write(work/"sdkconfig.defaults","".join(f"{k}={v}\n" for k,v in settings.items()))
     write(work/"main/main.cpp",'extern "C" void app_main() {}\n')
     write(work/"main/CMakeLists.txt",'idf_component_register(SRCS "main.cpp" PRIV_REQUIRES task_probe)\n')
-    write(probe,'#include "sdk_resource_session.hpp"\n#include "freertos/FreeRTOS.h"\n#include "freertos/task.h"\nextern "C" { unsigned char thm_task_snapshot_abi[sizeof(thm::TaskSnapshot)]{}; unsigned char thm_task_delta_abi[sizeof(thm::TaskDelta)]{}; unsigned char thm_task_sdk_row_abi[sizeof(TaskStatus_t)]{}; unsigned char thm_task_workspace_abi[sizeof(thm::SdkTaskSampler)]{}; unsigned char thm_task_capture_abi[sizeof(thm::ResourceCapture)]{}; unsigned char thm_task_interval_abi[sizeof(thm::ResourceInterval)]{}; unsigned char thm_task_phase_tracker_abi[sizeof(thm::ResourcePhaseTracker)]{}; unsigned char thm_task_coordinator_abi[sizeof(thm::ResourceCaptureCoordinator)]{}; unsigned char thm_task_session_abi[sizeof(thm::SdkResourceCaptureSession)]{}; }\n')
+    write(probe,'#include "sdk_resource_session.hpp"\n#include "sdk_wifi_diagnostic_source.hpp"\n#include "freertos/FreeRTOS.h"\n#include "freertos/task.h"\nextern "C" { unsigned char thm_task_snapshot_abi[sizeof(thm::TaskSnapshot)]{}; unsigned char thm_task_delta_abi[sizeof(thm::TaskDelta)]{}; unsigned char thm_task_sdk_row_abi[sizeof(TaskStatus_t)]{}; unsigned char thm_task_workspace_abi[sizeof(thm::SdkTaskSampler)]{}; unsigned char thm_task_capture_abi[sizeof(thm::ResourceCapture)]{}; unsigned char thm_task_interval_abi[sizeof(thm::ResourceInterval)]{}; unsigned char thm_task_phase_tracker_abi[sizeof(thm::ResourcePhaseTracker)]{}; unsigned char thm_task_coordinator_abi[sizeof(thm::ResourceCaptureCoordinator)]{}; unsigned char thm_task_session_abi[sizeof(thm::SdkResourceCaptureSession)]{}; unsigned char thm_task_wifi_diagnostic_abi[sizeof(thm::SdkWifiDiagnosticSource)]{}; }\n')
     write(work/"components/task_probe/CMakeLists.txt",
-          "idf_component_register(SRCS "+quote(src)+" "+quote(correlation)+" "+quote(capture)+" "+quote(session)+" "+quote(heap)+' "abi.cpp" INCLUDE_DIRS '+quote(sdk)+
-          " PRIV_REQUIRES freertos esp_timer heap)\ntarget_compile_options(${COMPONENT_LIB} PRIVATE "+FLAGS+")\n")
+          "idf_component_register(SRCS "+quote(src)+" "+quote(correlation)+" "+quote(capture)+" "+quote(session)+" "+quote(heap)+" "+quote(wifi_diagnostic)+' "abi.cpp" INCLUDE_DIRS '+quote(sdk)+" "+quote(wifi_include)+
+          " PRIV_REQUIRES freertos esp_timer heap esp_wifi esp_event esp_netif lwip)\ntarget_compile_options(${COMPONENT_LIB} PRIVATE "+FLAGS+")\n")
     run("idf.py","-B","build","-DIDF_TARGET=esp32c3","reconfigure",cwd=work)
     build=work/"build"
     raw=(work/"sdkconfig").read_text();config=parse(raw)
@@ -87,7 +94,7 @@ def main(work):
     records={}
     for row in json.loads((build/"compile_commands.json").read_text()):
         cwd=pathlib.Path(row["directory"]).resolve();path=(cwd/row["file"]).resolve()
-        if path not in {src,correlation,capture,session,heap,probe}:continue
+        if path not in {src,correlation,capture,session,heap,wifi_diagnostic,probe}:continue
         require(path not in records,"duplicate command")
         args,meta=compile_args(row.get("arguments") or shlex.split(row["command"]),cwd,build)
         require([a for a in args if a.startswith("-std=")][-1]=="-std=gnu++23" and
@@ -101,7 +108,7 @@ def main(work):
         require("warning:" not in run(*args,cwd=cwd).lower(),"warning")
         validate_elf(run("riscv32-esp-elf-readelf","-h",str(obj)))
         records[path]=(obj,meta)
-    require(set(records)=={src,correlation,capture,session,heap,probe} and image_inventory(build)==before,"object inventory")
+    require(set(records)=={src,correlation,capture,session,heap,wifi_diagnostic,probe} and image_inventory(build)==before,"object inventory")
     obj,meta=records[src];t,d,b,total=map(int,run("riscv32-esp-elf-size","-B",str(obj)).splitlines()[-1].split()[:4])
     require(t+d+b==total,"size arithmetic")
     imports=run("riscv32-esp-elf-nm","-P","-u",str(obj)).splitlines()
@@ -113,7 +120,7 @@ def main(work):
     require(all(x["qualifier"]!="dynamic" for x in rows),"unbounded stack")
     symbols=run("riscv32-esp-elf-nm","-P","-S",str(records[probe][0])).splitlines()
     sizes={}
-    for key in ("snapshot","delta","sdk_row","workspace","capture","interval","phase_tracker","coordinator","session"):
+    for key in ("snapshot","delta","sdk_row","workspace","capture","interval","phase_tracker","coordinator","session","wifi_diagnostic"):
         matches=[x.split() for x in symbols if x.startswith("thm_task_"+key+"_abi ")]
         require(len(matches)==1 and len(matches[0])==4 and matches[0][1] in {"B","D"},"ABI symbol")
         sizes[key]=int(matches[0][3],16)
@@ -154,10 +161,12 @@ def main(work):
                 "unbounded_dynamic_rows":0}
     so=measure_extra(session,SESSION_IMPORTS)
     ho=measure_extra(heap,HEAP_IMPORTS)
+    wo=measure_extra(wifi_diagnostic,WIFI_DIAGNOSTIC_IMPORTS)
     print("THERMION_SDK_TASK_OBJECT "+json.dumps({"scope":"ISOLATED_DEBUG_STATS_OBJECTS_ONLY",
           "compiler":run("riscv32-esp-elf-g++","--version").splitlines()[0],
           "config":{k:config[k] for k in settings},"sdkconfig_sha256":sha(raw.encode()),
-          "source_sha256":sha(src.read_bytes()),"metadata":meta,"direct_compile_commands":6,
+          "source_sha256":sha(src.read_bytes()),"metadata":meta,"direct_compile_commands":7,
+          "wifi_diagnostic_owner":wo,
           "session_owner":so,"heap_owner":ho,"extra_import_audit_negatives":audit_negatives,
           "capture_owner":{"text":xt,"data":xd,"bss":xb,"source_sha256":sha(capture.read_bytes()),"metadata":xm,"undefined_symbols":xi,"stack_rows":len(xr),"max_frame":max(xr,key=lambda x:x["bytes"]),"unbounded_dynamic_rows":0},
           "correlation":{"text":ct,"data":cd,"bss":cb,"source_sha256":sha(correlation.read_bytes()),"metadata":cm,"undefined_symbols":ci,"stack_rows":len(cr),"max_frame":max(cr,key=lambda x:x["bytes"]),"unbounded_dynamic_rows":0},

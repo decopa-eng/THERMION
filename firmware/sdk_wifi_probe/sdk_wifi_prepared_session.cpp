@@ -48,6 +48,17 @@ WifiNetifMembership SdkWifiPreparedSession::observe_netif(std::uint64_t now) noe
     if(result!=WifiNetifMembership::listed)start_.invalidate();
     return result;
 }
+WifiDiagnosticCheckpoint SdkWifiPreparedSession::diagnostic_checkpoint() noexcept {
+    using C=WifiDiagnosticCheckpoint;
+    auto const phase=start_.phase();
+    if(binding_==WifiSessionBinding::fresh&&phase==WifiStartPhase::fresh)return C::pre_init;
+    if(binding_!=WifiSessionBinding::bound||teardown_->phase()!=WifiTeardownPhase::fresh||
+       (phase!=WifiStartPhase::fresh&&phase!=WifiStartPhase::start_observed))return C::unavailable;
+    if(teardown_->take_start_only()!=RawWifiRead::empty){
+        start_.invalidate();return C::unavailable;
+    }
+    return phase==WifiStartPhase::fresh?C::prepared:C::start_observed;
+}
 RawWifiSample SdkWifiPreparedSession::take() noexcept {
     if(binding_!=WifiSessionBinding::bound||teardown_->phase()!=WifiTeardownPhase::fresh||
        start_.phase()!=WifiStartPhase::start_observed)return {RawWifiRead::lost,{}};

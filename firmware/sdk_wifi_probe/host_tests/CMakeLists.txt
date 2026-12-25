@@ -66,3 +66,15 @@ foreach(mode IN ITEMS disabled enabled)
   endif()
   add_test(NAME sdk_resource_session_${mode} COMMAND thm_sdk_session_${mode}_tests)
 endforeach()
+
+add_executable(thm_sdk_wifi_diagnostic_tests wifi_diagnostic_tests.cpp fake_sdk.cpp
+  ../sdk_wifi_diagnostic_source.cpp ../sdk_resource_session.cpp ../sdk_resource_capture.cpp
+  ../sdk_resource_correlation.cpp ../sdk_task_sample.cpp ../sdk_resource_sample.cpp
+  ../sdk_wifi_boot_preparation.cpp ../sdk_wifi_prepared_session.cpp ../sdk_wifi_start_probe.cpp
+  ../sdk_wifi_inbox.cpp ../sdk_wifi_registration.cpp ../sdk_wifi_drain_probe.cpp
+  ../sdk_wifi_health.cpp ../sdk_wifi_stop_probe.cpp ../sdk_wifi_teardown.cpp)
+target_include_directories(thm_sdk_wifi_diagnostic_tests PRIVATE fake .. ../../network_mock/components/thm_wifi/include)
+target_compile_definitions(thm_sdk_wifi_diagnostic_tests PRIVATE THM_TEST_TASK_STATS=1)
+foreach(scenario RANGE 0 12)
+  add_test(NAME sdk_wifi_diagnostic_${scenario} COMMAND thm_sdk_wifi_diagnostic_tests ${scenario})
+endforeach()
