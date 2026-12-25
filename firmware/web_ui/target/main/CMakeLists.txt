@@ -1,5 +1,5 @@
-idf_component_register(SRCS "entry.cpp" "../../web_asset.cpp" "../../web_response.cpp" "../../web_transfer.cpp" "../../web_lifecycle.cpp" PRIV_INCLUDE_DIRS "../../include" "../../generated")
-if(NOT THM_WEB_RETAIN MATCHES "^[012]$")
+idf_component_register(SRCS "entry.cpp" "../../web_asset.cpp" "../../web_response.cpp" "../../web_transfer.cpp" "../../web_lifecycle.cpp" "../../web_transport.cpp" PRIV_INCLUDE_DIRS "../../include" "../../generated")
+if(NOT THM_WEB_RETAIN MATCHES "^[0123]$")
   message(FATAL_ERROR "invalid retention profile")
 endif()
 target_compile_definitions(${COMPONENT_LIB} PRIVATE THM_WEB_RETAIN=${THM_WEB_RETAIN})

@@ -23228,7 +23228,7 @@
     "upstream_loss_accounting_status": "BLOCKED_NO_COMPLETE_PUBLIC_PRODUCER_LEDGER"
   },
   "wf12": {
-    "status": "VERIFIED_TRANSFER_REFINEMENT_REV73_TRANSPORT_SEAM_REV74_CI_PENDING",
+    "status": "VERIFIED_HOST_TRANSPORT_REV74_TARGET_TRANSPORT_REV75_CI_PENDING",
     "scope": "ISOLATED_HOST_ONLY_STATIC_DIAGNOSTIC_PREVIEW",
     "paths": [
       "firmware/web_ui/README.md",
@@ -23258,13 +23258,13 @@
     ],
     "product_tasks_closed": 0,
     "physical_operation_authorized": false,
-    "next": "Verify Rev74 host transport seam; target resource and SDK mapping remain separate.",
-    "receipt": "WF12-WEB-TRANSFER-REV73-RECEIPT.json",
-    "tested_commit": "9e37909dd93e2d62e8a3e4550881c798efef4db9",
-    "host_run_id": 51813084501,
-    "host_checks_per_profile": 34741,
+    "next": "Verify Rev75 five-owner target resource and exact dependency audit; map real SDK provider contract separately.",
+    "receipt": "WF12-WEB-TRANSPORT-REV74-RECEIPT.json",
+    "tested_commit": "fb015cc9f28a9184ff17e55ec95b20eac4fa7921",
+    "host_run_id": 51813735495,
+    "host_checks_per_profile": 37301,
     "web_checks_per_profile": 1338,
-    "ctest_per_profile": 109,
+    "ctest_per_profile": 110,
     "asset": {
       "raw_bytes": 2527,
       "gzip_bytes": 1224,
@@ -23275,8 +23275,8 @@
       "identical_profiles": true
     },
     "target_experiment": {
-      "run_id": 51813084472,
-      "job_id": 160182388805,
+      "run_id": 51813735501,
+      "job_id": 160184457129,
       "status": "completed",
       "conclusion": "success",
       "receipt_verified": true,
@@ -23514,7 +23514,7 @@
             "cpu_measured": false,
             "debug_named_section_bytes": 2756242,
             "elf_file_bytes": 3114780,
-            "elf_sha256": "31dc36c2db94476f273a0c796c47ee3b5ebcf4271dfbca14caf3886886636033",
+            "elf_sha256": "1f1ab64356cd96b1378450848d7f797fdccd28e488480053624be8913f3a8f23",
             "load_file_bytes_sum": 208938,
             "load_file_bytes_unique": 208938,
             "load_memory_bytes_sum": 213394,
@@ -24144,7 +24144,7 @@
             "cpu_measured": false,
             "debug_named_section_bytes": 2864179,
             "elf_file_bytes": 3229192,
-            "elf_sha256": "871702641985599d79f3b379a6ef82bd3f9a018bcc1242cb6fc3451bf58f08fa",
+            "elf_sha256": "95330bbbeb94c0598117cb15f863d8dded7cb9a3380ebba70ee5ef952ade7e66",
             "load_file_bytes_sum": 212510,
             "load_file_bytes_unique": 212510,
             "load_memory_bytes_sum": 216966,
@@ -24791,7 +24791,7 @@
             "cpu_measured": false,
             "debug_named_section_bytes": 2803667,
             "elf_file_bytes": 3166872,
-            "elf_sha256": "2c012c2f3e4d5f08ef52902019edaf0ffc94badf4ccd78ad196c79de42566fe1",
+            "elf_sha256": "bef0e5d4f44e1b30e7cac0b1a450232f308719fb167b6be6085fb7bb45a6caed",
             "load_file_bytes_sum": 211260,
             "load_file_bytes_unique": 211260,
             "load_memory_bytes_sum": 215716,
@@ -27967,6 +27967,7 @@
       "status": "completed",
       "conclusion": "success",
       "receipt_verified": true
-    }
+    },
+    "web_transport_checks_per_profile": 2560
   }
 }
