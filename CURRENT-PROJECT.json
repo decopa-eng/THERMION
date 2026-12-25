@@ -23228,7 +23228,7 @@
     "upstream_loss_accounting_status": "BLOCKED_NO_COMPLETE_PUBLIC_PRODUCER_LEDGER"
   },
   "wf12": {
-    "status": "WEB_RETENTION_REV65_VERIFIED_BOUNDED_PARSER_REV66_CI_PENDING",
+    "status": "VERIFIED_WEB_RETENTION_REV66_RESPONSE_PLAN_REV67_CI_PENDING",
     "scope": "ISOLATED_HOST_ONLY_STATIC_DIAGNOSTIC_PREVIEW",
     "paths": [
       "firmware/web_ui/README.md",
@@ -23242,16 +23242,19 @@
       "firmware/web_ui/target/CMakeLists.txt",
       "firmware/web_ui/target/sdkconfig.defaults",
       "firmware/web_ui/target/main/CMakeLists.txt",
-      "firmware/web_ui/target/main/entry.cpp"
+      "firmware/web_ui/target/main/entry.cpp",
+      "firmware/web_ui/include/web_response.hpp",
+      "firmware/web_ui/web_response.cpp",
+      "firmware/web_ui/tests/web_response_tests.cpp"
     ],
     "product_tasks_closed": 0,
     "physical_operation_authorized": false,
-    "next": "Verify bounded parser preserves encoding/chunk behavior, exact owner imports, matched link delta versus Rev65. Do not trade validation for size; HTTP response planning follows.",
-    "receipt": "WF12-WEB-LINK-REV65-RECEIPT.json",
-    "tested_commit": "a61a8d8d9e6585afa656993d7a0367e8cc7f1b84",
-    "host_run_id": 51808222194,
-    "host_checks_per_profile": 24597,
-    "web_checks_per_profile": 79,
+    "next": "Verify Rev67 host response planning matrix and lifecycle boundary; no product/physical admission.",
+    "receipt": "WF12-WEB-LINK-REV66-RECEIPT.json",
+    "tested_commit": "f43bc0951c3fd4fee8d05f20a6cdde8dcd243176",
+    "host_run_id": 51809832402,
+    "host_checks_per_profile": 25856,
+    "web_checks_per_profile": 1338,
     "ctest_per_profile": 106,
     "asset": {
       "raw_bytes": 2527,
@@ -23263,8 +23266,8 @@
       "identical_profiles": true
     },
     "target_experiment": {
-      "run_id": 51808222198,
-      "job_id": 160166914292,
+      "run_id": 51809832390,
+      "job_id": 160172014104,
       "status": "completed",
       "conclusion": "success",
       "receipt_verified": true,
@@ -23285,6 +23288,15 @@
           "compile_commands": 460,
           "map_sha256": "21f25f6d497a9f6a4b4a2e5db8ae83c091f1dc8fd9bc40b191daeb023d560929",
           "normalized_command_sha256": "cd6cdedb8f99943f9816ea979e2f3aa88fe96ee0aecdadd8b9ec2779b5e3b453",
+          "owner": {
+            "bss": 0,
+            "data": 0,
+            "text": 2263,
+            "undefined_symbols": [
+              "memcpy",
+              "memset"
+            ]
+          },
           "resources": {
             "actual_flash_image_measured": false,
             "allocated_file_backed_section_bytes": 111658,
@@ -23300,7 +23312,7 @@
             "cpu_measured": false,
             "debug_named_section_bytes": 2756052,
             "elf_file_bytes": 3114584,
-            "elf_sha256": "75f1ade9712dd99fbf009a301fc563de7b5d59a17623a47600dffb4b300b1804",
+            "elf_sha256": "66173f075c1136dbb61761f37afebc208622d5406745a2dbb2a95960e88e82c9",
             "load_file_bytes_sum": 208938,
             "load_file_bytes_unique": 208938,
             "load_memory_bytes_sum": 213394,
@@ -23704,58 +23716,68 @@
             "wifi_measured": false
           },
           "retention_profile": 0,
-          "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5"
+          "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+          "selected_linked_support_symbols": []
         },
         "delta": {
-          "allocated_file_backed_section_bytes": 9654,
-          "allocated_nobits_section_bytes": 366,
-          "load_file_bytes_unique": 9654
+          "allocated_file_backed_section_bytes": 2284,
+          "allocated_nobits_section_bytes": 0,
+          "load_file_bytes_unique": 2284
         },
         "physical_operation_authorized": false,
         "retained": {
           "asset_bytes_verified": true,
           "asset_symbol_bytes": 1224,
           "compile_commands": 460,
-          "map_sha256": "9e99055d1f747031fda3ebf1442d080f0a3e85b6462d5ba42f49b8fe0eea1287",
+          "map_sha256": "7b4b9726677ea06b8ffc18c5330a2ace04eecdeb8d5d32dab4af0a63d91eb6f9",
           "normalized_command_sha256": "cd6cdedb8f99943f9816ea979e2f3aa88fe96ee0aecdadd8b9ec2779b5e3b453",
+          "owner": {
+            "bss": 0,
+            "data": 0,
+            "text": 2263,
+            "undefined_symbols": [
+              "memcpy",
+              "memset"
+            ]
+          },
           "resources": {
             "actual_flash_image_measured": false,
-            "allocated_file_backed_section_bytes": 121312,
+            "allocated_file_backed_section_bytes": 113942,
             "allocated_name_buckets": {
-              "dram_named": 42180,
-              "flash_named": 149426,
+              "dram_named": 41692,
+              "flash_named": 142178,
               "iram_named": 31744,
               "other_allocated": 0,
               "rtc_named": 60
             },
-            "allocated_nobits_section_bytes": 102098,
-            "allocated_section_bytes": 223410,
+            "allocated_nobits_section_bytes": 101732,
+            "allocated_section_bytes": 215674,
             "cpu_measured": false,
-            "debug_named_section_bytes": 3253952,
-            "elf_file_bytes": 3634888,
-            "elf_sha256": "c3d4da2f5a1de2f7fded3e98bae0ad4d2a3c17f1a8ba71b6e028cd3f36eb2ef0",
-            "load_file_bytes_sum": 218592,
-            "load_file_bytes_unique": 218592,
-            "load_memory_bytes_sum": 223422,
+            "debug_named_section_bytes": 2802614,
+            "elf_file_bytes": 3165708,
+            "elf_sha256": "c95fa9022da2fbac22be87da318b84df44bbf8089a975236f3101770314940c3",
+            "load_file_bytes_sum": 211222,
+            "load_file_bytes_unique": 211222,
+            "load_memory_bytes_sum": 215678,
             "load_segments": [
               {
-                "file_bytes": 92084,
+                "file_bytes": 90564,
                 "flags": 6,
-                "memory_bytes": 92084,
+                "memory_bytes": 90564,
                 "offset": 4128,
                 "physical_address": "0x3c000020",
                 "virtual_address": "0x3c000020"
               },
               {
-                "file_bytes": 37700,
+                "file_bytes": 37692,
                 "flags": 6,
-                "memory_bytes": 42192,
+                "memory_bytes": 41696,
                 "offset": 98304,
                 "physical_address": "0x3fc80000",
                 "virtual_address": "0x3fc80000"
               },
               {
-                "file_bytes": 31430,
+                "file_bytes": 31316,
                 "flags": 7,
                 "memory_bytes": 31744,
                 "offset": 139264,
@@ -23763,9 +23785,9 @@
                 "virtual_address": "0x40380000"
               },
               {
-                "file_bytes": 57342,
+                "file_bytes": 51614,
                 "flags": 5,
-                "memory_bytes": 57342,
+                "memory_bytes": 51614,
                 "offset": 172064,
                 "physical_address": "0x42000020",
                 "virtual_address": "0x42000020"
@@ -23774,7 +23796,7 @@
                 "file_bytes": 36,
                 "flags": 6,
                 "memory_bytes": 36,
-                "offset": 233472,
+                "offset": 225280,
                 "physical_address": "0x50000000",
                 "virtual_address": "0x50000000"
               },
@@ -23787,7 +23809,7 @@
                 "virtual_address": "0x50001fe8"
               }
             ],
-            "nonallocated_file_backed_section_bytes": 3399813,
+            "nonallocated_file_backed_section_bytes": 2938827,
             "peak_runtime_ram_measured": false,
             "scope": "STATIC_LINKED_MOCK_ELF_ONLY",
             "sections": [
@@ -23839,16 +23861,16 @@
               {
                 "address": "0x40380000",
                 "allocated": true,
-                "bytes": 31430,
+                "bytes": 31316,
                 "executable": true,
                 "name": ".iram0.text",
                 "nobits": false,
                 "writable": false
               },
               {
-                "address": "0x40387ac6",
+                "address": "0x40387a54",
                 "allocated": true,
-                "bytes": 314,
+                "bytes": 428,
                 "executable": false,
                 "name": ".iram0.text_end",
                 "nobits": true,
@@ -23893,14 +23915,14 @@
               {
                 "address": "0x3fc87c00",
                 "allocated": true,
-                "bytes": 5956,
+                "bytes": 5948,
                 "executable": false,
                 "name": ".dram0.data",
                 "nobits": false,
                 "writable": true
               },
               {
-                "address": "0x3fc89344",
+                "address": "0x3fc8933c",
                 "allocated": true,
                 "bytes": 0,
                 "executable": false,
@@ -23909,9 +23931,9 @@
                 "writable": true
               },
               {
-                "address": "0x3fc89350",
+                "address": "0x3fc89340",
                 "allocated": true,
-                "bytes": 4480,
+                "bytes": 4000,
                 "executable": false,
                 "name": ".dram0.bss",
                 "nobits": true,
@@ -23920,7 +23942,7 @@
               {
                 "address": "0x42000020",
                 "allocated": true,
-                "bytes": 57342,
+                "bytes": 51614,
                 "executable": true,
                 "name": ".flash.text",
                 "nobits": false,
@@ -23947,23 +23969,23 @@
               {
                 "address": "0x3c010120",
                 "allocated": true,
-                "bytes": 26076,
+                "bytes": 24572,
                 "executable": false,
                 "name": ".flash.rodata",
                 "nobits": false,
                 "writable": false
               },
               {
-                "address": "0x3c0166fc",
+                "address": "0x3c01611c",
                 "allocated": true,
-                "bytes": 200,
+                "bytes": 184,
                 "executable": false,
                 "name": ".flash.init_array",
                 "nobits": false,
                 "writable": true
               },
               {
-                "address": "0x3c0167c4",
+                "address": "0x3c0161d4",
                 "allocated": true,
                 "bytes": 16,
                 "executable": false,
@@ -23972,7 +23994,7 @@
                 "writable": true
               },
               {
-                "address": "0x3fc8a4d0",
+                "address": "0x3fc8a2e0",
                 "allocated": false,
                 "bytes": 0,
                 "executable": false,
@@ -23992,7 +24014,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 23448,
+                "bytes": 19336,
                 "executable": false,
                 "name": ".debug_aranges",
                 "nobits": false,
@@ -24001,7 +24023,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 1449573,
+                "bytes": 1225362,
                 "executable": false,
                 "name": ".debug_info",
                 "nobits": false,
@@ -24010,7 +24032,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 168542,
+                "bytes": 136165,
                 "executable": false,
                 "name": ".debug_abbrev",
                 "nobits": false,
@@ -24019,7 +24041,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 705739,
+                "bytes": 637009,
                 "executable": false,
                 "name": ".debug_line",
                 "nobits": false,
@@ -24028,7 +24050,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 61868,
+                "bytes": 60964,
                 "executable": false,
                 "name": ".debug_frame",
                 "nobits": false,
@@ -24037,7 +24059,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 254863,
+                "bytes": 198111,
                 "executable": false,
                 "name": ".debug_str",
                 "nobits": false,
@@ -24046,7 +24068,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 456996,
+                "bytes": 455171,
                 "executable": false,
                 "name": ".debug_loc",
                 "nobits": false,
@@ -24055,7 +24077,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 54848,
+                "bytes": 54432,
                 "executable": false,
                 "name": ".debug_ranges",
                 "nobits": false,
@@ -24064,7 +24086,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 6713,
+                "bytes": 2043,
                 "executable": false,
                 "name": ".debug_line_str",
                 "nobits": false,
@@ -24073,7 +24095,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 63752,
+                "bytes": 12958,
                 "executable": false,
                 "name": ".debug_loclists",
                 "nobits": false,
@@ -24082,7 +24104,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 7610,
+                "bytes": 1063,
                 "executable": false,
                 "name": ".debug_rnglists",
                 "nobits": false,
@@ -24109,7 +24131,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 72640,
+                "bytes": 68112,
                 "executable": false,
                 "name": ".symtab",
                 "nobits": false,
@@ -24118,7 +24140,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 72593,
+                "bytes": 67473,
                 "executable": false,
                 "name": ".strtab",
                 "nobits": false,
@@ -24137,7 +24159,8 @@
             "wifi_measured": false
           },
           "retention_profile": 1,
-          "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5"
+          "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+          "selected_linked_support_symbols": []
         },
         "runtime_measured": false,
         "scope": "ADDITIVE_STATIC_RETENTION_LINK_ONLY_NOT_FEATURE_EQUIVALENT_PRODUCT",
@@ -24150,7 +24173,7 @@
           "target/main/CMakeLists.txt": "a1ea88045d8b2befad7934be49e15a44e034fe7d9fd713228288b58b3a5e9a99",
           "target/main/entry.cpp": "41069f8f53aa27732131e91a7a3bc68b34461a830aa33b57052dfb6f3d64a4e2",
           "target/sdkconfig.defaults": "06de121a1aadd0ad1b970e94a8d6656b2f2f962418877cde2c4e647b0d882501",
-          "web_asset.cpp": "0505eb21aaf595237a8b7b54d4c930961962c9c3dc0c378d21f997c5eda4a8f7"
+          "web_asset.cpp": "968f95163d75929d95f44a39568f831b7c066f7bd13b8b0573cf63e2a0bf889e"
         }
       }
     }
