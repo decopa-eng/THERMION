@@ -577,3 +577,65 @@ Abstract admission model executed locally: 12 independent boolean prerequisite l
 The branch [AGENT-HANDOVER](../../AGENT-HANDOVER.md) blob 9bdc2d9020dd69eadd4599e855db5564470a0dfd explicitly supersedes historical separate-agent staffing for original development via THM-POL-001. Preserve historical catalogue/backlog wording, apply current policy, never call this independently staffed review. No modification of the shared master or product requirements. Existing [open issues](../open-issues.md) blob 930b8a34398fa278dad442b1351d976de7852d0a remain open; current handover policy controls the historical staffing qualifier.
 
 Close desk criteria 6 (thermal investigation with residual dispositions), 7 (actionable safety obligations), 8 (real-time investigation with explicit execution and timing boundaries), 17 (modular implications identified). No product AC/SAF/optimization receipt, implementation task or physical P0 closed. Total desk criteria 1/6/7/8/9/10/13/14/15/16/17 = 11/26 = 42.31%; 15 remain open. Selected local rechecks and abstract model completed; no claim of exhaustive binary semantics. Next high-value work: complete region-coverage and unique-image disposition, hardware interface and functional capability inventory, then alternative-technology evaluation and security/protocol residual dispositions. Preserve exact pinned evidence and do not reopen solved checks merely to increase test counts. No CI, physical operation, private artifact upload or main write.
+
+
+## A03-E020 — Unique binary disposition, byte coverage and hardware/function inventory
+
+2026-12-25 | Source-exposed analyst, same-agent review | Input blob ce5e2f7ff466c3f1055649ec64f8dfc0986fe985 | Dedicated branch only.
+
+### Acceptance basis and actual local rechecks
+
+Read the original mounted owner directive, section 33, directly. Criteria 2–5 require appropriate available analysis of unique relevant binaries, documented disposition of executable/data regions, systematic hardware-interface documentation, and classified relevant functionality. They do not require full source recovery or physical acceptance. Reopened the original nested ZIP; both archive CRC checks passed. Independently enumerated all binary occurrences by SHA-256, obtaining seven unique identities, and checked all four ESP image XOR checksums, aligned digest boundaries and appended SHA-256 values. Rechecked six partition records, nonoverlap, MD5 and erased tail; final address 0x400000. Both selected NVS and OTA images are entirely erased. These checks are not signature verification or installed-device evidence.
+
+New local bootloader analysis: all three distinct bootloader envelopes have identical executable-region payloads. Used a temporary private ELF32 RISC-V view of both executable sections of the selected bootloader; LLVM objdump with M/C/Zicsr/Zifencei and zero disassembly enabled. Compared each reported instruction encoding, in address order, with original payload bytes. The initial output parser expected individual spaced bytes, whereas this LLVM build prints little-endian instruction words in hexadecimal; it found zero records and failed the coverage assertion. Corrected the parser to recognize 4/8 hexadecimal digits and reconstruct little-endian bytes. Rerun passed both section interval checks. Reproduced the E006 application result using the corrected parser, joining the contiguous IRAM spans before decoding.
+
+| Unique executable payload / region | Bytes | Linear records | 16-bit records | Unknown decoder records |
+|---|---:|---:|---:|---:|
+| Application internal executable span | 55756 | 20177 | 12476 | 0 |
+| Application mapped executable span | 880272 | 310257 | 180378 | 0 |
+| Shared bootloader executable span A | 2868 | 933 | 432 | 0 |
+| Shared bootloader executable span B | 12428 | 4458 | 2702 | 0 |
+
+All records contiguous within their section and byte-matched, no missing or duplicated bytes. Application 936028 B / 330434 records; shared bootloader 15296 B / 5391 records. Count bootloader payload once, not three times. Linear decode covers the declared executable-address intervals, not actual reachable instructions, indirect destinations, complete function boundaries, embedded data distinction or all security/control semantics. No vendor disassembly, binary or implementation published. Temporary ELF files and analysis helper removed.
+
+### Unique binary and region coverage ledger
+
+| Identity / region | Byte extent | Disposition / evidence |
+|---|---:|---|
+| Application mapped read-only data | 370848 | Descriptor, UI span, lookup/field tables, strings and selected cross-references investigated (E002/E007/E013–016/E018). 194404 B selected HTML span; remaining 176444 B includes mixed constants, strings and other data, not fully semantically classified. No raw data published. |
+| Application initialized DRAM | 11180 | Mapped/interval verified; selected table and publication-related records in E011/E014/E017. Full object layout and lifetimes unqualified. |
+| Application internal executable (two contiguous segments) | 55756 | Complete byte-matched linear decode, selected startup/RTOS/IRQ edges; reachable CFG open. |
+| Application mapped executable | 880272 | Complete byte-matched linear decode, selected domain anchors E009–E019. No exhaustive call graph or proprietary source reconstruction. |
+| Application RTC initial data | 4 | Region mapped and counted separately; runtime retained-state semantics not established. |
+| Application format overhead | 116 | Header, segment headers, alignment, checksum and digest; E002/E008. All bytes accounted for. |
+| Three bootloader identities | 21648 each | 6268 B data, 15296 B executable, 84 B overhead each; E004/E008 plus new decode. Executable identity shared; data delta and checksum/digest differ with compile-time text. Boot selection, authentication, rollback and reset effects remain conditional, not runtime evidence. |
+| Partition identity | 3072 | Six 32-byte records, one 32-byte MD5 marker, erased remainder. All bytes disposed. |
+| NVS identity | 20480 | All erased; no persisted values to interpret; selected schema/lifecycle E012. |
+| OTA metadata identity | 8192 | All erased; actual installed slot selection/rollback state unknown. |
+
+The application payload categories total 1318060 B; plus 116 B overhead exactly 1318176 B. Each bootloader sum is 21648 B. Distinguish byte disposition, decoded instruction candidates and behavioral confidence. The non-runtime data regions are not automatically executable. No need to independently decode identical executable payloads or treat erased bytes as unknown firmware instructions. The original factory utility, configuration, screenshots, installation and logs remain restricted to the relevance classification in E001; do not reproduce excluded flasher/recovery procedures.
+
+### Hardware and relevant functional coverage
+
+Reviewed exact branch [manufacturer protection report](../hardware-protection-partition-boundary.md), blob bb60acdf16037c19320d1a74281d0be5d0c2336e; [control startup structured evidence](../control-startup-order-evidence.json), blob 28a48ce625e1766f694d735dcef8d37f26a3ba28; [button and mode study](../button-mode-cross-version.md), blob 88eae3c685098f5f878f40e2dc5c4f1789417c95; [mode/OTA study](../mode-ota-cross-version.md), blob c22b4d13fc9fa04fffbeaa67821de771aa6fa2fc. Reuse their historical public-contract observations with exact version scope; no claim of new manufacturer-page retrieval.
+
+New direct local bounds-checked unpack of the exact V1.0.3 two 24-byte output configuration records and four 12-byte mode-selection records matched all six selected records. Both output records have single-bit GPIO masks, output mode value 2, zero pull requests and zero interrupt request. Four mode records have matching ordinal fields and pin columns, corroborating Stage 17. A pin or mode table is not a verified PCB net, active level, LED color or actual heat/fan assignment. Pin values already recorded in the historical sources; no new production board descriptor admitted.
+
+| Relevant capability / interface family | Static evidence / confidence | Material open disposition |
+|---|---|---|
+| MCU, boot, flash and retention | Direct package header/chip/layout plus region checks; E002–008/E017/E020 | Installed board revision, physical flash, eFuse, reset/ROM/brownout and independently safe boot; OPEN-001/005 |
+| Thermal sensing / calibration | Selected two-channel acquisition, lookup and filter, validity/generation concern E009/E011/E018 | Physical sensor identity/topology, tolerances, calibration, open/short/common cause; OPEN-003 |
+| Output drivers / external event | Selected logical request-to-output edges and static config records, E009/E011/E019/E020; historical IRQ timing | Electrical source, polarity, actual load and feedback, independent cutout, stuck switch, residual heat; OPEN-001–004/006 |
+| Local inputs and indicators | Selected historical exact-version initialization and mode table; six records locally corroborated | Button gesture delivery, boot-held state, actual indicator colors/polarity/board revisions; OPEN-007. Do not transfer 1.0.5/04.x event bodies to 1.0.3 |
+| User-facing operation | Three named operating categories and separate activation evidenced by historical exact-version embedded UI; E015 inventory; E019 safety crosswalk | Complete transition/timer semantics, safe restart/re-arm, qualified drying/automatic policy; OPEN-002/008 |
+| Persistent configuration and diagnostics | E012 selected schema/lifecycle; E008 coredump partition and E015 diagnostic strings | Real write durability, error propagation, access control, complete diagnostic semantics; OPEN-005/008 |
+| Web UI, Wi-Fi, printer telemetry and transport | E013–015 exact-version resource/field/markup evidence; selected printer branch topology E010 | Service registration, endpoint authorization, framing, freshness and reconnect; OPEN-008, AC12/16–18. BLE detailed evidence is 04.x-only; HA evidence for 1.0.4/1.0.5 does not establish V1.0.3 support/absence |
+| Boot/update and storage coordination | E008 partition/erased metadata; historical other-version update coordination only where attributed | Actual authenticated update/rollback, safe maintenance, recovery verification; OPEN-005. Factory programming reproduction excluded |
+| Timebase, scheduling, supervision | E009/E010/E019, historical version-specific SDK paths | Measured deadlines, event loss, cache-off closure, watchdog and priority/stack behavior; OPEN-002/006/009 |
+| Board power, mechanical and independent protection | Historical manufacturer envelope and manual switch evidence, no verified schematic | Actual PCB/load rating, isolation, protective earth where applicable, independent thermal cutoff, qualified enclosure and protection. OPEN-001/004. No energized test authorized |
+
+Classification records static presence, partial behavior, contextual evidence or explicitly unknown capability. No inferred absence from a negative string screen, no feature-parity guarantee, no copied pinout, thresholds or user assets. Distinguish manufacturer-documented envelope from independent safety limits. The fan malfunction and factory flashing/recovery tasks remain excluded per owner. Keep normal fan/thermal control and safe update requirements in scope.
+
+### Review and progress
+
+Recomputed all five E016 slot-occupation values; all agree to five decimal places. No need to redo solved CRC or compression checks in subsequent turns. Criteria 2 (unique relevant binaries analyzed), 3 (region coverage disposition), 4 (systematic hardware findings) and 5 (relevant capability classification) close for desk scope with the explicit uncertainty ledger above; no claim that every function or hardware signal is resolved. Criteria 1–10 and 13–17 closed: 15/26 = 57.69%. Remaining 11/12 and 18–26, eleven criteria. Existing product/physical gates unchanged. Next: use existing protocol/security evidence and qualified independent alternative comparisons to complete criteria 11/12/18, then consolidate priorities, evidence and residual issues without inventing additional scope. No new CI, device activity, paid resources, proprietary artifact upload or main write.
