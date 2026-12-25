@@ -23228,7 +23228,7 @@
     "upstream_loss_accounting_status": "BLOCKED_NO_COMPLETE_PUBLIC_PRODUCER_LEDGER"
   },
   "wf12": {
-    "status": "HOST_WEB_ASSET_REV64_VERIFIED_TARGET_RETENTION_REV65_CI_PENDING",
+    "status": "VERIFIED_HOST_WEB_RETENTION_REV65_TARGET_UNVERIFIED",
     "scope": "ISOLATED_HOST_ONLY_STATIC_DIAGNOSTIC_PREVIEW",
     "paths": [
       "firmware/web_ui/README.md",
@@ -23246,10 +23246,10 @@
     ],
     "product_tasks_closed": 0,
     "physical_operation_authorized": false,
-    "next": "Verify additive link retention experiment, same source/config and normalized commands, exact compressed bytes in read-only allocated ELF section; no actual product Flash or runtime claim.",
-    "receipt": "WF12-WEB-ASSET-REV64-RECEIPT.json",
-    "tested_commit": "4e3f036de14e71c150c22121af547fa34a27ef07",
-    "host_run_id": 51807672771,
+    "next": "Verify exact Rev65 target job result, resolve concrete failure if any, then static HTTP response planning and browser/accessibility checks.",
+    "receipt": "WF12-WEB-LINK-REV65-RECEIPT.json",
+    "tested_commit": "a61a8d8d9e6585afa656993d7a0367e8cc7f1b84",
+    "host_run_id": 51808222194,
     "host_checks_per_profile": 24597,
     "web_checks_per_profile": 79,
     "ctest_per_profile": 106,
@@ -23261,6 +23261,13 @@
       "zlib": "1.3",
       "identity_fallback_stored": false,
       "identical_profiles": true
+    },
+    "target_experiment": {
+      "run_id": 51808222198,
+      "job_id": 160166914292,
+      "status": "in_progress",
+      "conclusion": null,
+      "receipt_verified": false
     }
   }
 }
