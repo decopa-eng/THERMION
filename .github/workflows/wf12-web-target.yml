@@ -37,4 +37,5 @@ jobs:
             idf.py --version
             riscv32-esp-elf-g++ --version
             python3 target_link.py
+            python3 sdk_contract/verify.py
           '

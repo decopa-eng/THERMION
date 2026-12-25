@@ -1,0 +1,4694 @@
+{
+  "status": "VERIFIED_HOST_AND_SEVEN_OWNER_TARGET_REV80",
+  "tested_commit": "d563baf4ca1b7407ffb56ac3c40155b0867ca5c5",
+  "host_run_id": 51816566039,
+  "host_jobs": {
+    "normal": 160193543537,
+    "sanitizer": 160193543752
+  },
+  "host_checks_per_profile": 42069,
+  "ctest_per_profile": 112,
+  "web_checks_per_profile": 17551,
+  "web_provider_checks_per_profile": 76,
+  "pack_negatives_per_profile": 3,
+  "warning_markers_per_profile": 0,
+  "target_experiment": {
+    "run_id": 51816566000,
+    "job_id": 160193543228,
+    "status": "completed",
+    "conclusion": "success",
+    "receipt_verified": true,
+    "experiment": {
+      "actual_flash_image_measured": false,
+      "asset": {
+        "gzip_bytes": 1224,
+        "gzip_sha256": "2e5549e9f4abd3eb48494f03fba9048cb93ccd1b01922480d83dea6b998732d9",
+        "identity_fallback_stored": false,
+        "level": 9,
+        "raw_bytes": 2527,
+        "raw_sha256": "6d10c874ac0e70202683ff265498d5bfe13b29884b26c7f6bef591114a0c22a1",
+        "zlib": "1.3"
+      },
+      "baseline": {
+        "asset_bytes_verified": false,
+        "asset_symbol_bytes": 0,
+        "compile_commands": 466,
+        "entry_stack": {
+          "bounded_dynamic_rows": 0,
+          "maximum_frame_bytes": 0,
+          "rows": [
+            {
+              "bytes": 0,
+              "function": "target/main/entry.cpp:47:17:void app_main()",
+              "qualifier": "static"
+            }
+          ],
+          "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+        },
+        "map_sha256": "b75b82ec1807f4f55bd261fc253c863ab9d1db232b260c14570d1ac67263f263",
+        "modules": {
+          "web_asset": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 112,
+              "rows": [
+                {
+                  "bytes": 112,
+                  "function": "web_asset.cpp:53:16:thm::WebAssetStatus thm::select_web_asset_status(bool, std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_asset.cpp:81:18:thm::WebAssetResponse thm::select_web_asset(bool, std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:20:6:bool thm::{anonymous}::eq(std::string_view, std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:52:25:const thm::WebAssetResponse& thm::web_asset_representation()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:7:18:std::string_view thm::{anonymous}::trim(std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:85:31:std::span<const unsigned char> thm::web_asset_chunk(const WebAssetResponse&, std::size_t, std::size_t)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 2361,
+            "undefined_symbols": [
+              "memcpy"
+            ]
+          },
+          "web_lifecycle": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 48,
+              "rows": [
+                {
+                  "bytes": 48,
+                  "function": "web_lifecycle.cpp:37:16:thm::WebScopedOffer thm::WebPreviewLifecycle::offer(const thm::WebTransferObservation&, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_lifecycle.cpp:12:6:void thm::WebPreviewLifecycle::finish(thm::WebLifecycleEnd)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_lifecycle.cpp:3:1:thm::WebPreviewLifecycle::WebPreviewLifecycle(const thm::WebPreviewPlan&, thm::WebHeaderCommit, const thm::WebTransferObservation&, thm::WebTransferBudget)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_lifecycle.cpp:43:6:bool thm::WebPreviewLifecycle::acknowledge(const thm::WebTransferObservation&, uint32_t, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_lifecycle.cpp:24:6:bool thm::WebPreviewLifecycle::validate(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:15:6:0()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:15:6:void thm::WebPreviewLifecycle::reconcile()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:34:6:bool thm::WebPreviewLifecycle::poll(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:51:6:void thm::WebPreviewLifecycle::cancel(thm::WebTransferScope)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 714,
+            "undefined_symbols": [
+              "_ZN3thm18WebPreviewTransfer11acknowledgeENS_12WebAdmissionEmj",
+              "_ZN3thm18WebPreviewTransfer5offerENS_12WebAdmissionEj",
+              "_ZN3thm18WebPreviewTransfer6cancelEv",
+              "_ZN3thm18WebPreviewTransferC1ERKNS_14WebPreviewPlanENS_15WebHeaderCommitENS_12WebAdmissionE",
+              "memcpy"
+            ]
+          },
+          "web_provider": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 288,
+              "rows": [
+                {
+                  "bytes": 288,
+                  "function": "web_provider.cpp:23:7:static thm::WebIo thm::WebPreviewProvider::headers(void*, thm::WebTransferScope, const thm::WebPreviewPlan&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 48,
+                  "function": "web_provider.cpp:10:14:thm::WebBodyWrite thm::WebPreviewProvider::transmit(std::span<const std::byte>, bool)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_provider.cpp:39:6:static bool thm::WebPreviewProvider::close(void*, thm::WebTransferScope, thm::WebClose)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_provider.cpp:33:14:static thm::WebBodyWrite thm::WebPreviewProvider::body(void*, thm::WebTransferScope, std::span<const unsigned char>)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_provider.cpp:4:18:thm::WebTransportPort thm::WebPreviewProvider::bind()",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 660,
+            "undefined_symbols": [
+              "_ZN3thm24write_web_preview_headerERKNS_14WebPreviewPlanESt4spanIcLj4294967295EE",
+              "memcpy",
+              "memset"
+            ]
+          },
+          "web_response": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 16,
+              "rows": [
+                {
+                  "bytes": 16,
+                  "function": "web_response.cpp:3:16:thm::WebPreviewPlan thm::plan_web_preview(const WebPreviewRequest&)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 144,
+            "undefined_symbols": [
+              "_ZN3thm23select_web_asset_statusEbSt17basic_string_viewIcSt11char_traitsIcEE"
+            ]
+          },
+          "web_transfer": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 32,
+              "rows": [
+                {
+                  "bytes": 32,
+                  "function": "web_transfer.cpp:24:18:thm::WebTransferOffer thm::WebPreviewTransfer::offer(thm::WebAdmission, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_transfer.cpp:34:6:bool thm::WebPreviewTransfer::acknowledge(thm::WebAdmission, uint32_t, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_transfer.cpp:13:6:bool thm::WebPreviewTransfer::admit(thm::WebAdmission)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:10:6:bool thm::WebPreviewTransfer::active() const",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:18:6:void thm::WebPreviewTransfer::fault()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:21:6:void thm::WebPreviewTransfer::cancel()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:4:1:thm::WebPreviewTransfer::WebPreviewTransfer(const thm::WebPreviewPlan&, thm::WebHeaderCommit, thm::WebAdmission)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 418,
+            "undefined_symbols": [
+              "_ZN3thm15web_asset_chunkERKNS_16WebAssetResponseEjj",
+              "_ZN3thm24web_asset_representationEv"
+            ]
+          },
+          "web_transport": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 96,
+              "rows": [
+                {
+                  "bytes": 96,
+                  "function": "web_transport.cpp:39:9:thm::WebStep thm::WebPreviewTransport::step(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_transport.cpp:17:6:void thm::WebPreviewTransport::finish(thm::WebLifecycleEnd)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_transport.cpp:3:1:thm::WebPreviewTransport::WebPreviewTransport(thm::WebTransportPort, const thm::WebPreviewPlan&, const thm::WebTransferObservation&, thm::WebTransferBudget)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_transport.cpp:26:6:bool thm::WebPreviewTransport::validate(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_transport.cpp:71:6:void thm::WebPreviewTransport::cancel(thm::WebTransferScope)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "include/web_lifecycle.hpp:10:20:constexpr bool thm::WebTransferScope::operator==(const thm::WebTransferScope&) const",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transport.cpp:14:1:thm::WebPreviewTransport::~WebPreviewTransport()",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 984,
+            "undefined_symbols": [
+              "_ZN3thm19WebPreviewLifecycle11acknowledgeERKNS_22WebTransferObservationEmj",
+              "_ZN3thm19WebPreviewLifecycle4pollERKNS_22WebTransferObservationE",
+              "_ZN3thm19WebPreviewLifecycle5offerERKNS_22WebTransferObservationEj",
+              "_ZN3thm19WebPreviewLifecycle6cancelENS_16WebTransferScopeE",
+              "_ZN3thm19WebPreviewLifecycleC1ERKNS_14WebPreviewPlanENS_15WebHeaderCommitERKNS_22WebTransferObservationENS_17WebTransferBudgetE",
+              "memcpy",
+              "memset"
+            ]
+          },
+          "web_wire": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 80,
+              "rows": [
+                {
+                  "bytes": 80,
+                  "function": "web_wire.cpp:33:13:std::size_t thm::write_web_preview_header(const WebPreviewPlan&, std::span<char>)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/string_view:616:5:constexpr bool std::operator==(basic_string_view<_CharT, _Traits>, type_identity_t<basic_string_view<_CharT, _Traits> >) [with _CharT = char; _Traits = char_traits<char>]",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 1356,
+            "undefined_symbols": [
+              "_ZN3thm24web_asset_representationEv",
+              "memcmp",
+              "memcpy",
+              "strlen"
+            ]
+          }
+        },
+        "normalized_command_sha256": "5099aa8e86faeeb9c217e301e528143fe22685061d87aefb4be5fb534a54fd96",
+        "owner": {
+          "bss": 0,
+          "data": 0,
+          "text": 2361,
+          "undefined_symbols": [
+            "memcpy"
+          ]
+        },
+        "resources": {
+          "actual_flash_image_measured": false,
+          "allocated_file_backed_section_bytes": 111658,
+          "allocated_name_buckets": {
+            "dram_named": 41692,
+            "flash_named": 139894,
+            "iram_named": 31744,
+            "other_allocated": 0,
+            "rtc_named": 60
+          },
+          "allocated_nobits_section_bytes": 101732,
+          "allocated_section_bytes": 213390,
+          "cpu_measured": false,
+          "debug_named_section_bytes": 2777293,
+          "elf_file_bytes": 3135828,
+          "elf_sha256": "d266de0cb5dc8ed89b36f36befa24b5ec0f72c6e2fb3ef0112f2752e444bbeae",
+          "load_file_bytes_sum": 208938,
+          "load_file_bytes_unique": 208938,
+          "load_memory_bytes_sum": 213394,
+          "load_segments": [
+            {
+              "file_bytes": 89220,
+              "flags": 6,
+              "memory_bytes": 89220,
+              "offset": 4128,
+              "physical_address": "0x3c000020",
+              "virtual_address": "0x3c000020"
+            },
+            {
+              "file_bytes": 37692,
+              "flags": 6,
+              "memory_bytes": 41696,
+              "offset": 94208,
+              "physical_address": "0x3fc80000",
+              "virtual_address": "0x3fc80000"
+            },
+            {
+              "file_bytes": 31316,
+              "flags": 7,
+              "memory_bytes": 31744,
+              "offset": 135168,
+              "physical_address": "0x40380000",
+              "virtual_address": "0x40380000"
+            },
+            {
+              "file_bytes": 50674,
+              "flags": 5,
+              "memory_bytes": 50674,
+              "offset": 167968,
+              "physical_address": "0x42000020",
+              "virtual_address": "0x42000020"
+            },
+            {
+              "file_bytes": 36,
+              "flags": 6,
+              "memory_bytes": 36,
+              "offset": 221184,
+              "physical_address": "0x50000000",
+              "virtual_address": "0x50000000"
+            },
+            {
+              "file_bytes": 0,
+              "flags": 6,
+              "memory_bytes": 24,
+              "offset": 4072,
+              "physical_address": "0x50001fe8",
+              "virtual_address": "0x50001fe8"
+            }
+          ],
+          "nonallocated_file_backed_section_bytes": 2913043,
+          "peak_runtime_ram_measured": false,
+          "scope": "STATIC_LINKED_MOCK_ELF_ONLY",
+          "sections": [
+            {
+              "address": "0x50000000",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".rtc.text",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50000000",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".rtc.force_fast",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50000000",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".rtc_noinit",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50000000",
+              "allocated": true,
+              "bytes": 36,
+              "executable": false,
+              "name": ".rtc.force_slow",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50001fe8",
+              "allocated": true,
+              "bytes": 24,
+              "executable": false,
+              "name": ".rtc_reserved",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x40380000",
+              "allocated": true,
+              "bytes": 31316,
+              "executable": true,
+              "name": ".iram0.text",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x40387a54",
+              "allocated": true,
+              "bytes": 428,
+              "executable": false,
+              "name": ".iram0.text_end",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x40387c00",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".iram0.data",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x40387c00",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".iram0.bss",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x40387c00",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".iram0.end",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3fc80000",
+              "allocated": true,
+              "bytes": 31744,
+              "executable": false,
+              "name": ".dram0.dummy",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x3fc87c00",
+              "allocated": true,
+              "bytes": 5948,
+              "executable": false,
+              "name": ".dram0.data",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3fc8933c",
+              "allocated": true,
+              "bytes": 0,
+              "executable": false,
+              "name": ".noinit",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x3fc89340",
+              "allocated": true,
+              "bytes": 4000,
+              "executable": false,
+              "name": ".dram0.bss",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x42000020",
+              "allocated": true,
+              "bytes": 50674,
+              "executable": true,
+              "name": ".flash.text",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x3c000020",
+              "allocated": true,
+              "bytes": 65536,
+              "executable": false,
+              "name": ".flash_rodata_dummy",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x3c010020",
+              "allocated": true,
+              "bytes": 256,
+              "executable": false,
+              "name": ".flash.appdesc",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x3c010120",
+              "allocated": true,
+              "bytes": 23228,
+              "executable": false,
+              "name": ".flash.rodata",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x3c015bdc",
+              "allocated": true,
+              "bytes": 184,
+              "executable": false,
+              "name": ".flash.init_array",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3c015c94",
+              "allocated": true,
+              "bytes": 16,
+              "executable": false,
+              "name": ".flash.tdata",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3fc8a2e0",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".dram0.heap_start",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 4,
+              "executable": false,
+              "name": ".noload",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 19280,
+              "executable": false,
+              "name": ".debug_aranges",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 1210663,
+              "executable": false,
+              "name": ".debug_info",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 134025,
+              "executable": false,
+              "name": ".debug_abbrev",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 632576,
+              "executable": false,
+              "name": ".debug_line",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 60808,
+              "executable": false,
+              "name": ".debug_frame",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 197911,
+              "executable": false,
+              "name": ".debug_str",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 451942,
+              "executable": false,
+              "name": ".debug_loc",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 54024,
+              "executable": false,
+              "name": ".debug_ranges",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 2043,
+              "executable": false,
+              "name": ".debug_line_str",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 12958,
+              "executable": false,
+              "name": ".debug_loclists",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 1063,
+              "executable": false,
+              "name": ".debug_rnglists",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 47,
+              "executable": false,
+              "name": ".comment",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 81,
+              "executable": false,
+              "name": ".riscv.attributes",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 67952,
+              "executable": false,
+              "name": ".symtab",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 67170,
+              "executable": false,
+              "name": ".strtab",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 496,
+              "executable": false,
+              "name": ".shstrtab",
+              "nobits": false,
+              "writable": false
+            }
+          ],
+          "wifi_measured": false
+        },
+        "retention_profile": 0,
+        "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+        "selected_linked_support_symbols": []
+      },
+      "composition": {
+        "asset_bytes_verified": true,
+        "asset_symbol_bytes": 1224,
+        "compile_commands": 466,
+        "entry_stack": {
+          "bounded_dynamic_rows": 0,
+          "maximum_frame_bytes": 224,
+          "rows": [
+            {
+              "bytes": 224,
+              "function": "target/main/entry.cpp:47:17:void app_main()",
+              "qualifier": "static"
+            }
+          ],
+          "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+        },
+        "map_sha256": "1ff5229b47411a198dd06db7ae1d0b6681d350a5052435a0dfb0cf68ac389d4d",
+        "modules": {
+          "web_asset": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 112,
+              "rows": [
+                {
+                  "bytes": 112,
+                  "function": "web_asset.cpp:53:16:thm::WebAssetStatus thm::select_web_asset_status(bool, std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_asset.cpp:81:18:thm::WebAssetResponse thm::select_web_asset(bool, std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:20:6:bool thm::{anonymous}::eq(std::string_view, std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:52:25:const thm::WebAssetResponse& thm::web_asset_representation()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:7:18:std::string_view thm::{anonymous}::trim(std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:85:31:std::span<const unsigned char> thm::web_asset_chunk(const WebAssetResponse&, std::size_t, std::size_t)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 2361,
+            "undefined_symbols": [
+              "memcpy"
+            ]
+          },
+          "web_lifecycle": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 48,
+              "rows": [
+                {
+                  "bytes": 48,
+                  "function": "web_lifecycle.cpp:37:16:thm::WebScopedOffer thm::WebPreviewLifecycle::offer(const thm::WebTransferObservation&, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_lifecycle.cpp:12:6:void thm::WebPreviewLifecycle::finish(thm::WebLifecycleEnd)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_lifecycle.cpp:3:1:thm::WebPreviewLifecycle::WebPreviewLifecycle(const thm::WebPreviewPlan&, thm::WebHeaderCommit, const thm::WebTransferObservation&, thm::WebTransferBudget)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_lifecycle.cpp:43:6:bool thm::WebPreviewLifecycle::acknowledge(const thm::WebTransferObservation&, uint32_t, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_lifecycle.cpp:24:6:bool thm::WebPreviewLifecycle::validate(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:15:6:0()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:15:6:void thm::WebPreviewLifecycle::reconcile()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:34:6:bool thm::WebPreviewLifecycle::poll(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:51:6:void thm::WebPreviewLifecycle::cancel(thm::WebTransferScope)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 714,
+            "undefined_symbols": [
+              "_ZN3thm18WebPreviewTransfer11acknowledgeENS_12WebAdmissionEmj",
+              "_ZN3thm18WebPreviewTransfer5offerENS_12WebAdmissionEj",
+              "_ZN3thm18WebPreviewTransfer6cancelEv",
+              "_ZN3thm18WebPreviewTransferC1ERKNS_14WebPreviewPlanENS_15WebHeaderCommitENS_12WebAdmissionE",
+              "memcpy"
+            ]
+          },
+          "web_provider": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 288,
+              "rows": [
+                {
+                  "bytes": 288,
+                  "function": "web_provider.cpp:23:7:static thm::WebIo thm::WebPreviewProvider::headers(void*, thm::WebTransferScope, const thm::WebPreviewPlan&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 48,
+                  "function": "web_provider.cpp:10:14:thm::WebBodyWrite thm::WebPreviewProvider::transmit(std::span<const std::byte>, bool)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_provider.cpp:39:6:static bool thm::WebPreviewProvider::close(void*, thm::WebTransferScope, thm::WebClose)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_provider.cpp:33:14:static thm::WebBodyWrite thm::WebPreviewProvider::body(void*, thm::WebTransferScope, std::span<const unsigned char>)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_provider.cpp:4:18:thm::WebTransportPort thm::WebPreviewProvider::bind()",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 660,
+            "undefined_symbols": [
+              "_ZN3thm24write_web_preview_headerERKNS_14WebPreviewPlanESt4spanIcLj4294967295EE",
+              "memcpy",
+              "memset"
+            ]
+          },
+          "web_response": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 16,
+              "rows": [
+                {
+                  "bytes": 16,
+                  "function": "web_response.cpp:3:16:thm::WebPreviewPlan thm::plan_web_preview(const WebPreviewRequest&)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 144,
+            "undefined_symbols": [
+              "_ZN3thm23select_web_asset_statusEbSt17basic_string_viewIcSt11char_traitsIcEE"
+            ]
+          },
+          "web_transfer": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 32,
+              "rows": [
+                {
+                  "bytes": 32,
+                  "function": "web_transfer.cpp:24:18:thm::WebTransferOffer thm::WebPreviewTransfer::offer(thm::WebAdmission, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_transfer.cpp:34:6:bool thm::WebPreviewTransfer::acknowledge(thm::WebAdmission, uint32_t, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_transfer.cpp:13:6:bool thm::WebPreviewTransfer::admit(thm::WebAdmission)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:10:6:bool thm::WebPreviewTransfer::active() const",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:18:6:void thm::WebPreviewTransfer::fault()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:21:6:void thm::WebPreviewTransfer::cancel()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:4:1:thm::WebPreviewTransfer::WebPreviewTransfer(const thm::WebPreviewPlan&, thm::WebHeaderCommit, thm::WebAdmission)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 418,
+            "undefined_symbols": [
+              "_ZN3thm15web_asset_chunkERKNS_16WebAssetResponseEjj",
+              "_ZN3thm24web_asset_representationEv"
+            ]
+          },
+          "web_transport": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 96,
+              "rows": [
+                {
+                  "bytes": 96,
+                  "function": "web_transport.cpp:39:9:thm::WebStep thm::WebPreviewTransport::step(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_transport.cpp:17:6:void thm::WebPreviewTransport::finish(thm::WebLifecycleEnd)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_transport.cpp:3:1:thm::WebPreviewTransport::WebPreviewTransport(thm::WebTransportPort, const thm::WebPreviewPlan&, const thm::WebTransferObservation&, thm::WebTransferBudget)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_transport.cpp:26:6:bool thm::WebPreviewTransport::validate(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_transport.cpp:71:6:void thm::WebPreviewTransport::cancel(thm::WebTransferScope)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "include/web_lifecycle.hpp:10:20:constexpr bool thm::WebTransferScope::operator==(const thm::WebTransferScope&) const",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transport.cpp:14:1:thm::WebPreviewTransport::~WebPreviewTransport()",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 984,
+            "undefined_symbols": [
+              "_ZN3thm19WebPreviewLifecycle11acknowledgeERKNS_22WebTransferObservationEmj",
+              "_ZN3thm19WebPreviewLifecycle4pollERKNS_22WebTransferObservationE",
+              "_ZN3thm19WebPreviewLifecycle5offerERKNS_22WebTransferObservationEj",
+              "_ZN3thm19WebPreviewLifecycle6cancelENS_16WebTransferScopeE",
+              "_ZN3thm19WebPreviewLifecycleC1ERKNS_14WebPreviewPlanENS_15WebHeaderCommitERKNS_22WebTransferObservationENS_17WebTransferBudgetE",
+              "memcpy",
+              "memset"
+            ]
+          },
+          "web_wire": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 80,
+              "rows": [
+                {
+                  "bytes": 80,
+                  "function": "web_wire.cpp:33:13:std::size_t thm::write_web_preview_header(const WebPreviewPlan&, std::span<char>)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/string_view:616:5:constexpr bool std::operator==(basic_string_view<_CharT, _Traits>, type_identity_t<basic_string_view<_CharT, _Traits> >) [with _CharT = char; _Traits = char_traits<char>]",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 1356,
+            "undefined_symbols": [
+              "_ZN3thm24web_asset_representationEv",
+              "memcmp",
+              "memcpy",
+              "strlen"
+            ]
+          }
+        },
+        "normalized_command_sha256": "5099aa8e86faeeb9c217e301e528143fe22685061d87aefb4be5fb534a54fd96",
+        "owner": {
+          "bss": 0,
+          "data": 0,
+          "text": 2361,
+          "undefined_symbols": [
+            "memcpy"
+          ]
+        },
+        "resources": {
+          "actual_flash_image_measured": false,
+          "allocated_file_backed_section_bytes": 115230,
+          "allocated_name_buckets": {
+            "dram_named": 41692,
+            "flash_named": 143466,
+            "iram_named": 31744,
+            "other_allocated": 0,
+            "rtc_named": 60
+          },
+          "allocated_nobits_section_bytes": 101732,
+          "allocated_section_bytes": 216962,
+          "cpu_measured": false,
+          "debug_named_section_bytes": 2866911,
+          "elf_file_bytes": 3231924,
+          "elf_sha256": "b249fa922dd5a16b27d970f9afd50f08645bb5817e09ea6e3598769dac8e5c72",
+          "load_file_bytes_sum": 212510,
+          "load_file_bytes_unique": 212510,
+          "load_memory_bytes_sum": 216966,
+          "load_segments": [
+            {
+              "file_bytes": 90620,
+              "flags": 6,
+              "memory_bytes": 90620,
+              "offset": 4128,
+              "physical_address": "0x3c000020",
+              "virtual_address": "0x3c000020"
+            },
+            {
+              "file_bytes": 37692,
+              "flags": 6,
+              "memory_bytes": 41696,
+              "offset": 98304,
+              "physical_address": "0x3fc80000",
+              "virtual_address": "0x3fc80000"
+            },
+            {
+              "file_bytes": 31316,
+              "flags": 7,
+              "memory_bytes": 31744,
+              "offset": 139264,
+              "physical_address": "0x40380000",
+              "virtual_address": "0x40380000"
+            },
+            {
+              "file_bytes": 52846,
+              "flags": 5,
+              "memory_bytes": 52846,
+              "offset": 172064,
+              "physical_address": "0x42000020",
+              "virtual_address": "0x42000020"
+            },
+            {
+              "file_bytes": 36,
+              "flags": 6,
+              "memory_bytes": 36,
+              "offset": 225280,
+              "physical_address": "0x50000000",
+              "virtual_address": "0x50000000"
+            },
+            {
+              "file_bytes": 0,
+              "flags": 6,
+              "memory_bytes": 24,
+              "offset": 4072,
+              "physical_address": "0x50001fe8",
+              "virtual_address": "0x50001fe8"
+            }
+          ],
+          "nonallocated_file_backed_section_bytes": 3005047,
+          "peak_runtime_ram_measured": false,
+          "scope": "STATIC_LINKED_MOCK_ELF_ONLY",
+          "sections": [
+            {
+              "address": "0x50000000",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".rtc.text",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50000000",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".rtc.force_fast",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50000000",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".rtc_noinit",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50000000",
+              "allocated": true,
+              "bytes": 36,
+              "executable": false,
+              "name": ".rtc.force_slow",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50001fe8",
+              "allocated": true,
+              "bytes": 24,
+              "executable": false,
+              "name": ".rtc_reserved",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x40380000",
+              "allocated": true,
+              "bytes": 31316,
+              "executable": true,
+              "name": ".iram0.text",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x40387a54",
+              "allocated": true,
+              "bytes": 428,
+              "executable": false,
+              "name": ".iram0.text_end",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x40387c00",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".iram0.data",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x40387c00",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".iram0.bss",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x40387c00",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".iram0.end",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3fc80000",
+              "allocated": true,
+              "bytes": 31744,
+              "executable": false,
+              "name": ".dram0.dummy",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x3fc87c00",
+              "allocated": true,
+              "bytes": 5948,
+              "executable": false,
+              "name": ".dram0.data",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3fc8933c",
+              "allocated": true,
+              "bytes": 0,
+              "executable": false,
+              "name": ".noinit",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x3fc89340",
+              "allocated": true,
+              "bytes": 4000,
+              "executable": false,
+              "name": ".dram0.bss",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x42000020",
+              "allocated": true,
+              "bytes": 52846,
+              "executable": true,
+              "name": ".flash.text",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x3c000020",
+              "allocated": true,
+              "bytes": 65536,
+              "executable": false,
+              "name": ".flash_rodata_dummy",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x3c010020",
+              "allocated": true,
+              "bytes": 256,
+              "executable": false,
+              "name": ".flash.appdesc",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x3c010120",
+              "allocated": true,
+              "bytes": 24628,
+              "executable": false,
+              "name": ".flash.rodata",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x3c016154",
+              "allocated": true,
+              "bytes": 184,
+              "executable": false,
+              "name": ".flash.init_array",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3c01620c",
+              "allocated": true,
+              "bytes": 16,
+              "executable": false,
+              "name": ".flash.tdata",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3fc8a2e0",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".dram0.heap_start",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 4,
+              "executable": false,
+              "name": ".noload",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 19560,
+              "executable": false,
+              "name": ".debug_aranges",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 1267440,
+              "executable": false,
+              "name": ".debug_info",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 142199,
+              "executable": false,
+              "name": ".debug_abbrev",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 644633,
+              "executable": false,
+              "name": ".debug_line",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 61576,
+              "executable": false,
+              "name": ".debug_frame",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 202257,
+              "executable": false,
+              "name": ".debug_str",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 458422,
+              "executable": false,
+              "name": ".debug_loc",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 54760,
+              "executable": false,
+              "name": ".debug_ranges",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 2043,
+              "executable": false,
+              "name": ".debug_line_str",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 12958,
+              "executable": false,
+              "name": ".debug_loclists",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 1063,
+              "executable": false,
+              "name": ".debug_rnglists",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 47,
+              "executable": false,
+              "name": ".comment",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 81,
+              "executable": false,
+              "name": ".riscv.attributes",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 68720,
+              "executable": false,
+              "name": ".symtab",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 68788,
+              "executable": false,
+              "name": ".strtab",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 496,
+              "executable": false,
+              "name": ".shstrtab",
+              "nobits": false,
+              "writable": false
+            }
+          ],
+          "wifi_measured": false
+        },
+        "retention_profile": 2,
+        "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+        "selected_linked_support_symbols": []
+      },
+      "composition_delta_from_asset": {
+        "allocated_file_backed_section_bytes": 1250,
+        "allocated_nobits_section_bytes": 0,
+        "load_file_bytes_unique": 1250
+      },
+      "composition_delta_from_baseline": {
+        "allocated_file_backed_section_bytes": 3572,
+        "allocated_nobits_section_bytes": 0,
+        "load_file_bytes_unique": 3572
+      },
+      "delta": {
+        "allocated_file_backed_section_bytes": 2322,
+        "allocated_nobits_section_bytes": 0,
+        "load_file_bytes_unique": 2322
+      },
+      "measurement_helper_sha256": "8a878e4fc245d6484ced984b1afa563239f4e8da259853559d268bab2eb771f6",
+      "physical_operation_authorized": false,
+      "provider": {
+        "asset_bytes_verified": true,
+        "asset_symbol_bytes": 1224,
+        "compile_commands": 466,
+        "entry_stack": {
+          "bounded_dynamic_rows": 0,
+          "maximum_frame_bytes": 368,
+          "rows": [
+            {
+              "bytes": 368,
+              "function": "target/main/entry.cpp:47:17:void app_main()",
+              "qualifier": "static"
+            },
+            {
+              "bytes": 0,
+              "function": "target/main/entry.cpp:12:6:bool {anonymous}::raw_guard(void*, thm::WebTransferScope)",
+              "qualifier": "static"
+            },
+            {
+              "bytes": 0,
+              "function": "target/main/entry.cpp:15:18:thm::WebRawWrite {anonymous}::raw_send(void*, thm::WebTransferScope, std::span<const std::byte>)",
+              "qualifier": "static"
+            },
+            {
+              "bytes": 0,
+              "function": "target/main/entry.cpp:21:25:thm::WebProviderRelease {anonymous}::raw_release(void*, thm::WebTransferScope, thm::WebClose)",
+              "qualifier": "static"
+            }
+          ],
+          "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+        },
+        "map_sha256": "2dfcacee616a714830cfc5855bb2998190b5738c5873c44c2c6222a405c97f48",
+        "modules": {
+          "web_asset": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 112,
+              "rows": [
+                {
+                  "bytes": 112,
+                  "function": "web_asset.cpp:53:16:thm::WebAssetStatus thm::select_web_asset_status(bool, std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_asset.cpp:81:18:thm::WebAssetResponse thm::select_web_asset(bool, std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:20:6:bool thm::{anonymous}::eq(std::string_view, std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:52:25:const thm::WebAssetResponse& thm::web_asset_representation()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:7:18:std::string_view thm::{anonymous}::trim(std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:85:31:std::span<const unsigned char> thm::web_asset_chunk(const WebAssetResponse&, std::size_t, std::size_t)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 2361,
+            "undefined_symbols": [
+              "memcpy"
+            ]
+          },
+          "web_lifecycle": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 48,
+              "rows": [
+                {
+                  "bytes": 48,
+                  "function": "web_lifecycle.cpp:37:16:thm::WebScopedOffer thm::WebPreviewLifecycle::offer(const thm::WebTransferObservation&, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_lifecycle.cpp:12:6:void thm::WebPreviewLifecycle::finish(thm::WebLifecycleEnd)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_lifecycle.cpp:3:1:thm::WebPreviewLifecycle::WebPreviewLifecycle(const thm::WebPreviewPlan&, thm::WebHeaderCommit, const thm::WebTransferObservation&, thm::WebTransferBudget)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_lifecycle.cpp:43:6:bool thm::WebPreviewLifecycle::acknowledge(const thm::WebTransferObservation&, uint32_t, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_lifecycle.cpp:24:6:bool thm::WebPreviewLifecycle::validate(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:15:6:0()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:15:6:void thm::WebPreviewLifecycle::reconcile()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:34:6:bool thm::WebPreviewLifecycle::poll(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:51:6:void thm::WebPreviewLifecycle::cancel(thm::WebTransferScope)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 714,
+            "undefined_symbols": [
+              "_ZN3thm18WebPreviewTransfer11acknowledgeENS_12WebAdmissionEmj",
+              "_ZN3thm18WebPreviewTransfer5offerENS_12WebAdmissionEj",
+              "_ZN3thm18WebPreviewTransfer6cancelEv",
+              "_ZN3thm18WebPreviewTransferC1ERKNS_14WebPreviewPlanENS_15WebHeaderCommitENS_12WebAdmissionE",
+              "memcpy"
+            ]
+          },
+          "web_provider": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 288,
+              "rows": [
+                {
+                  "bytes": 288,
+                  "function": "web_provider.cpp:23:7:static thm::WebIo thm::WebPreviewProvider::headers(void*, thm::WebTransferScope, const thm::WebPreviewPlan&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 48,
+                  "function": "web_provider.cpp:10:14:thm::WebBodyWrite thm::WebPreviewProvider::transmit(std::span<const std::byte>, bool)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_provider.cpp:39:6:static bool thm::WebPreviewProvider::close(void*, thm::WebTransferScope, thm::WebClose)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_provider.cpp:33:14:static thm::WebBodyWrite thm::WebPreviewProvider::body(void*, thm::WebTransferScope, std::span<const unsigned char>)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_provider.cpp:4:18:thm::WebTransportPort thm::WebPreviewProvider::bind()",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 660,
+            "undefined_symbols": [
+              "_ZN3thm24write_web_preview_headerERKNS_14WebPreviewPlanESt4spanIcLj4294967295EE",
+              "memcpy",
+              "memset"
+            ]
+          },
+          "web_response": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 16,
+              "rows": [
+                {
+                  "bytes": 16,
+                  "function": "web_response.cpp:3:16:thm::WebPreviewPlan thm::plan_web_preview(const WebPreviewRequest&)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 144,
+            "undefined_symbols": [
+              "_ZN3thm23select_web_asset_statusEbSt17basic_string_viewIcSt11char_traitsIcEE"
+            ]
+          },
+          "web_transfer": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 32,
+              "rows": [
+                {
+                  "bytes": 32,
+                  "function": "web_transfer.cpp:24:18:thm::WebTransferOffer thm::WebPreviewTransfer::offer(thm::WebAdmission, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_transfer.cpp:34:6:bool thm::WebPreviewTransfer::acknowledge(thm::WebAdmission, uint32_t, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_transfer.cpp:13:6:bool thm::WebPreviewTransfer::admit(thm::WebAdmission)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:10:6:bool thm::WebPreviewTransfer::active() const",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:18:6:void thm::WebPreviewTransfer::fault()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:21:6:void thm::WebPreviewTransfer::cancel()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:4:1:thm::WebPreviewTransfer::WebPreviewTransfer(const thm::WebPreviewPlan&, thm::WebHeaderCommit, thm::WebAdmission)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 418,
+            "undefined_symbols": [
+              "_ZN3thm15web_asset_chunkERKNS_16WebAssetResponseEjj",
+              "_ZN3thm24web_asset_representationEv"
+            ]
+          },
+          "web_transport": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 96,
+              "rows": [
+                {
+                  "bytes": 96,
+                  "function": "web_transport.cpp:39:9:thm::WebStep thm::WebPreviewTransport::step(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_transport.cpp:17:6:void thm::WebPreviewTransport::finish(thm::WebLifecycleEnd)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_transport.cpp:3:1:thm::WebPreviewTransport::WebPreviewTransport(thm::WebTransportPort, const thm::WebPreviewPlan&, const thm::WebTransferObservation&, thm::WebTransferBudget)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_transport.cpp:26:6:bool thm::WebPreviewTransport::validate(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_transport.cpp:71:6:void thm::WebPreviewTransport::cancel(thm::WebTransferScope)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "include/web_lifecycle.hpp:10:20:constexpr bool thm::WebTransferScope::operator==(const thm::WebTransferScope&) const",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transport.cpp:14:1:thm::WebPreviewTransport::~WebPreviewTransport()",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 984,
+            "undefined_symbols": [
+              "_ZN3thm19WebPreviewLifecycle11acknowledgeERKNS_22WebTransferObservationEmj",
+              "_ZN3thm19WebPreviewLifecycle4pollERKNS_22WebTransferObservationE",
+              "_ZN3thm19WebPreviewLifecycle5offerERKNS_22WebTransferObservationEj",
+              "_ZN3thm19WebPreviewLifecycle6cancelENS_16WebTransferScopeE",
+              "_ZN3thm19WebPreviewLifecycleC1ERKNS_14WebPreviewPlanENS_15WebHeaderCommitERKNS_22WebTransferObservationENS_17WebTransferBudgetE",
+              "memcpy",
+              "memset"
+            ]
+          },
+          "web_wire": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 80,
+              "rows": [
+                {
+                  "bytes": 80,
+                  "function": "web_wire.cpp:33:13:std::size_t thm::write_web_preview_header(const WebPreviewPlan&, std::span<char>)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/string_view:616:5:constexpr bool std::operator==(basic_string_view<_CharT, _Traits>, type_identity_t<basic_string_view<_CharT, _Traits> >) [with _CharT = char; _Traits = char_traits<char>]",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 1356,
+            "undefined_symbols": [
+              "_ZN3thm24web_asset_representationEv",
+              "memcmp",
+              "memcpy",
+              "strlen"
+            ]
+          }
+        },
+        "normalized_command_sha256": "5099aa8e86faeeb9c217e301e528143fe22685061d87aefb4be5fb534a54fd96",
+        "owner": {
+          "bss": 0,
+          "data": 0,
+          "text": 2361,
+          "undefined_symbols": [
+            "memcpy"
+          ]
+        },
+        "resources": {
+          "actual_flash_image_measured": false,
+          "allocated_file_backed_section_bytes": 118256,
+          "allocated_name_buckets": {
+            "dram_named": 41692,
+            "flash_named": 146492,
+            "iram_named": 31744,
+            "other_allocated": 0,
+            "rtc_named": 60
+          },
+          "allocated_nobits_section_bytes": 101732,
+          "allocated_section_bytes": 219988,
+          "cpu_measured": false,
+          "debug_named_section_bytes": 2990054,
+          "elf_file_bytes": 3361172,
+          "elf_sha256": "1230b179825b583b0b242b77d5e106c7b2347b439f41fcee9fb64dc9ce363cc8",
+          "load_file_bytes_sum": 215536,
+          "load_file_bytes_unique": 215536,
+          "load_memory_bytes_sum": 219992,
+          "load_segments": [
+            {
+              "file_bytes": 91004,
+              "flags": 6,
+              "memory_bytes": 91004,
+              "offset": 4128,
+              "physical_address": "0x3c000020",
+              "virtual_address": "0x3c000020"
+            },
+            {
+              "file_bytes": 37692,
+              "flags": 6,
+              "memory_bytes": 41696,
+              "offset": 98304,
+              "physical_address": "0x3fc80000",
+              "virtual_address": "0x3fc80000"
+            },
+            {
+              "file_bytes": 31316,
+              "flags": 7,
+              "memory_bytes": 31744,
+              "offset": 139264,
+              "physical_address": "0x40380000",
+              "virtual_address": "0x40380000"
+            },
+            {
+              "file_bytes": 55488,
+              "flags": 5,
+              "memory_bytes": 55488,
+              "offset": 172064,
+              "physical_address": "0x42000020",
+              "virtual_address": "0x42000020"
+            },
+            {
+              "file_bytes": 36,
+              "flags": 6,
+              "memory_bytes": 36,
+              "offset": 229376,
+              "physical_address": "0x50000000",
+              "virtual_address": "0x50000000"
+            },
+            {
+              "file_bytes": 0,
+              "flags": 6,
+              "memory_bytes": 24,
+              "offset": 4072,
+              "physical_address": "0x50001fe8",
+              "virtual_address": "0x50001fe8"
+            }
+          ],
+          "nonallocated_file_backed_section_bytes": 3130193,
+          "peak_runtime_ram_measured": false,
+          "scope": "STATIC_LINKED_MOCK_ELF_ONLY",
+          "sections": [
+            {
+              "address": "0x50000000",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".rtc.text",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50000000",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".rtc.force_fast",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50000000",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".rtc_noinit",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50000000",
+              "allocated": true,
+              "bytes": 36,
+              "executable": false,
+              "name": ".rtc.force_slow",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50001fe8",
+              "allocated": true,
+              "bytes": 24,
+              "executable": false,
+              "name": ".rtc_reserved",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x40380000",
+              "allocated": true,
+              "bytes": 31316,
+              "executable": true,
+              "name": ".iram0.text",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x40387a54",
+              "allocated": true,
+              "bytes": 428,
+              "executable": false,
+              "name": ".iram0.text_end",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x40387c00",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".iram0.data",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x40387c00",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".iram0.bss",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x40387c00",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".iram0.end",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3fc80000",
+              "allocated": true,
+              "bytes": 31744,
+              "executable": false,
+              "name": ".dram0.dummy",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x3fc87c00",
+              "allocated": true,
+              "bytes": 5948,
+              "executable": false,
+              "name": ".dram0.data",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3fc8933c",
+              "allocated": true,
+              "bytes": 0,
+              "executable": false,
+              "name": ".noinit",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x3fc89340",
+              "allocated": true,
+              "bytes": 4000,
+              "executable": false,
+              "name": ".dram0.bss",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x42000020",
+              "allocated": true,
+              "bytes": 55488,
+              "executable": true,
+              "name": ".flash.text",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x3c000020",
+              "allocated": true,
+              "bytes": 65536,
+              "executable": false,
+              "name": ".flash_rodata_dummy",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x3c010020",
+              "allocated": true,
+              "bytes": 256,
+              "executable": false,
+              "name": ".flash.appdesc",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x3c010120",
+              "allocated": true,
+              "bytes": 25012,
+              "executable": false,
+              "name": ".flash.rodata",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x3c0162d4",
+              "allocated": true,
+              "bytes": 184,
+              "executable": false,
+              "name": ".flash.init_array",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3c01638c",
+              "allocated": true,
+              "bytes": 16,
+              "executable": false,
+              "name": ".flash.tdata",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3fc8a2e0",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".dram0.heap_start",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 4,
+              "executable": false,
+              "name": ".noload",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 19768,
+              "executable": false,
+              "name": ".debug_aranges",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 1337592,
+              "executable": false,
+              "name": ".debug_info",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 150181,
+              "executable": false,
+              "name": ".debug_abbrev",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 656096,
+              "executable": false,
+              "name": ".debug_line",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 62208,
+              "executable": false,
+              "name": ".debug_frame",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 226486,
+              "executable": false,
+              "name": ".debug_str",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 465883,
+              "executable": false,
+              "name": ".debug_loc",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 55776,
+              "executable": false,
+              "name": ".debug_ranges",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 2043,
+              "executable": false,
+              "name": ".debug_line_str",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 12958,
+              "executable": false,
+              "name": ".debug_loclists",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 1063,
+              "executable": false,
+              "name": ".debug_rnglists",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 47,
+              "executable": false,
+              "name": ".comment",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 81,
+              "executable": false,
+              "name": ".riscv.attributes",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 69344,
+              "executable": false,
+              "name": ".symtab",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 70167,
+              "executable": false,
+              "name": ".strtab",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 496,
+              "executable": false,
+              "name": ".shstrtab",
+              "nobits": false,
+              "writable": false
+            }
+          ],
+          "wifi_measured": false
+        },
+        "retention_profile": 5,
+        "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+        "selected_linked_support_symbols": []
+      },
+      "provider_delta_from_baseline": {
+        "allocated_file_backed_section_bytes": 6598,
+        "allocated_nobits_section_bytes": 0,
+        "load_file_bytes_unique": 6598
+      },
+      "provider_delta_from_wire": {
+        "allocated_file_backed_section_bytes": 680,
+        "allocated_nobits_section_bytes": 0,
+        "load_file_bytes_unique": 680
+      },
+      "retained": {
+        "asset_bytes_verified": true,
+        "asset_symbol_bytes": 1224,
+        "compile_commands": 466,
+        "entry_stack": {
+          "bounded_dynamic_rows": 0,
+          "maximum_frame_bytes": 64,
+          "rows": [
+            {
+              "bytes": 64,
+              "function": "target/main/entry.cpp:47:17:void app_main()",
+              "qualifier": "static"
+            }
+          ],
+          "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+        },
+        "map_sha256": "cc017e8d42de2104ab670b924566b29ab028f12af1e5acefc55257ea58e24dc3",
+        "modules": {
+          "web_asset": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 112,
+              "rows": [
+                {
+                  "bytes": 112,
+                  "function": "web_asset.cpp:53:16:thm::WebAssetStatus thm::select_web_asset_status(bool, std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_asset.cpp:81:18:thm::WebAssetResponse thm::select_web_asset(bool, std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:20:6:bool thm::{anonymous}::eq(std::string_view, std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:52:25:const thm::WebAssetResponse& thm::web_asset_representation()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:7:18:std::string_view thm::{anonymous}::trim(std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:85:31:std::span<const unsigned char> thm::web_asset_chunk(const WebAssetResponse&, std::size_t, std::size_t)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 2361,
+            "undefined_symbols": [
+              "memcpy"
+            ]
+          },
+          "web_lifecycle": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 48,
+              "rows": [
+                {
+                  "bytes": 48,
+                  "function": "web_lifecycle.cpp:37:16:thm::WebScopedOffer thm::WebPreviewLifecycle::offer(const thm::WebTransferObservation&, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_lifecycle.cpp:12:6:void thm::WebPreviewLifecycle::finish(thm::WebLifecycleEnd)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_lifecycle.cpp:3:1:thm::WebPreviewLifecycle::WebPreviewLifecycle(const thm::WebPreviewPlan&, thm::WebHeaderCommit, const thm::WebTransferObservation&, thm::WebTransferBudget)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_lifecycle.cpp:43:6:bool thm::WebPreviewLifecycle::acknowledge(const thm::WebTransferObservation&, uint32_t, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_lifecycle.cpp:24:6:bool thm::WebPreviewLifecycle::validate(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:15:6:0()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:15:6:void thm::WebPreviewLifecycle::reconcile()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:34:6:bool thm::WebPreviewLifecycle::poll(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:51:6:void thm::WebPreviewLifecycle::cancel(thm::WebTransferScope)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 714,
+            "undefined_symbols": [
+              "_ZN3thm18WebPreviewTransfer11acknowledgeENS_12WebAdmissionEmj",
+              "_ZN3thm18WebPreviewTransfer5offerENS_12WebAdmissionEj",
+              "_ZN3thm18WebPreviewTransfer6cancelEv",
+              "_ZN3thm18WebPreviewTransferC1ERKNS_14WebPreviewPlanENS_15WebHeaderCommitENS_12WebAdmissionE",
+              "memcpy"
+            ]
+          },
+          "web_provider": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 288,
+              "rows": [
+                {
+                  "bytes": 288,
+                  "function": "web_provider.cpp:23:7:static thm::WebIo thm::WebPreviewProvider::headers(void*, thm::WebTransferScope, const thm::WebPreviewPlan&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 48,
+                  "function": "web_provider.cpp:10:14:thm::WebBodyWrite thm::WebPreviewProvider::transmit(std::span<const std::byte>, bool)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_provider.cpp:39:6:static bool thm::WebPreviewProvider::close(void*, thm::WebTransferScope, thm::WebClose)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_provider.cpp:33:14:static thm::WebBodyWrite thm::WebPreviewProvider::body(void*, thm::WebTransferScope, std::span<const unsigned char>)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_provider.cpp:4:18:thm::WebTransportPort thm::WebPreviewProvider::bind()",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 660,
+            "undefined_symbols": [
+              "_ZN3thm24write_web_preview_headerERKNS_14WebPreviewPlanESt4spanIcLj4294967295EE",
+              "memcpy",
+              "memset"
+            ]
+          },
+          "web_response": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 16,
+              "rows": [
+                {
+                  "bytes": 16,
+                  "function": "web_response.cpp:3:16:thm::WebPreviewPlan thm::plan_web_preview(const WebPreviewRequest&)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 144,
+            "undefined_symbols": [
+              "_ZN3thm23select_web_asset_statusEbSt17basic_string_viewIcSt11char_traitsIcEE"
+            ]
+          },
+          "web_transfer": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 32,
+              "rows": [
+                {
+                  "bytes": 32,
+                  "function": "web_transfer.cpp:24:18:thm::WebTransferOffer thm::WebPreviewTransfer::offer(thm::WebAdmission, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_transfer.cpp:34:6:bool thm::WebPreviewTransfer::acknowledge(thm::WebAdmission, uint32_t, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_transfer.cpp:13:6:bool thm::WebPreviewTransfer::admit(thm::WebAdmission)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:10:6:bool thm::WebPreviewTransfer::active() const",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:18:6:void thm::WebPreviewTransfer::fault()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:21:6:void thm::WebPreviewTransfer::cancel()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:4:1:thm::WebPreviewTransfer::WebPreviewTransfer(const thm::WebPreviewPlan&, thm::WebHeaderCommit, thm::WebAdmission)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 418,
+            "undefined_symbols": [
+              "_ZN3thm15web_asset_chunkERKNS_16WebAssetResponseEjj",
+              "_ZN3thm24web_asset_representationEv"
+            ]
+          },
+          "web_transport": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 96,
+              "rows": [
+                {
+                  "bytes": 96,
+                  "function": "web_transport.cpp:39:9:thm::WebStep thm::WebPreviewTransport::step(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_transport.cpp:17:6:void thm::WebPreviewTransport::finish(thm::WebLifecycleEnd)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_transport.cpp:3:1:thm::WebPreviewTransport::WebPreviewTransport(thm::WebTransportPort, const thm::WebPreviewPlan&, const thm::WebTransferObservation&, thm::WebTransferBudget)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_transport.cpp:26:6:bool thm::WebPreviewTransport::validate(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_transport.cpp:71:6:void thm::WebPreviewTransport::cancel(thm::WebTransferScope)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "include/web_lifecycle.hpp:10:20:constexpr bool thm::WebTransferScope::operator==(const thm::WebTransferScope&) const",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transport.cpp:14:1:thm::WebPreviewTransport::~WebPreviewTransport()",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 984,
+            "undefined_symbols": [
+              "_ZN3thm19WebPreviewLifecycle11acknowledgeERKNS_22WebTransferObservationEmj",
+              "_ZN3thm19WebPreviewLifecycle4pollERKNS_22WebTransferObservationE",
+              "_ZN3thm19WebPreviewLifecycle5offerERKNS_22WebTransferObservationEj",
+              "_ZN3thm19WebPreviewLifecycle6cancelENS_16WebTransferScopeE",
+              "_ZN3thm19WebPreviewLifecycleC1ERKNS_14WebPreviewPlanENS_15WebHeaderCommitERKNS_22WebTransferObservationENS_17WebTransferBudgetE",
+              "memcpy",
+              "memset"
+            ]
+          },
+          "web_wire": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 80,
+              "rows": [
+                {
+                  "bytes": 80,
+                  "function": "web_wire.cpp:33:13:std::size_t thm::write_web_preview_header(const WebPreviewPlan&, std::span<char>)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/string_view:616:5:constexpr bool std::operator==(basic_string_view<_CharT, _Traits>, type_identity_t<basic_string_view<_CharT, _Traits> >) [with _CharT = char; _Traits = char_traits<char>]",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 1356,
+            "undefined_symbols": [
+              "_ZN3thm24web_asset_representationEv",
+              "memcmp",
+              "memcpy",
+              "strlen"
+            ]
+          }
+        },
+        "normalized_command_sha256": "5099aa8e86faeeb9c217e301e528143fe22685061d87aefb4be5fb534a54fd96",
+        "owner": {
+          "bss": 0,
+          "data": 0,
+          "text": 2361,
+          "undefined_symbols": [
+            "memcpy"
+          ]
+        },
+        "resources": {
+          "actual_flash_image_measured": false,
+          "allocated_file_backed_section_bytes": 113980,
+          "allocated_name_buckets": {
+            "dram_named": 41692,
+            "flash_named": 142216,
+            "iram_named": 31744,
+            "other_allocated": 0,
+            "rtc_named": 60
+          },
+          "allocated_nobits_section_bytes": 101732,
+          "allocated_section_bytes": 215712,
+          "cpu_measured": false,
+          "debug_named_section_bytes": 2807369,
+          "elf_file_bytes": 3170572,
+          "elf_sha256": "b3169e192fa501697e4f0dd6c91f09ac3fdec37101e5731f41ec20c9619ee6e1",
+          "load_file_bytes_sum": 211260,
+          "load_file_bytes_unique": 211260,
+          "load_memory_bytes_sum": 215716,
+          "load_segments": [
+            {
+              "file_bytes": 90564,
+              "flags": 6,
+              "memory_bytes": 90564,
+              "offset": 4128,
+              "physical_address": "0x3c000020",
+              "virtual_address": "0x3c000020"
+            },
+            {
+              "file_bytes": 37692,
+              "flags": 6,
+              "memory_bytes": 41696,
+              "offset": 98304,
+              "physical_address": "0x3fc80000",
+              "virtual_address": "0x3fc80000"
+            },
+            {
+              "file_bytes": 31316,
+              "flags": 7,
+              "memory_bytes": 31744,
+              "offset": 139264,
+              "physical_address": "0x40380000",
+              "virtual_address": "0x40380000"
+            },
+            {
+              "file_bytes": 51652,
+              "flags": 5,
+              "memory_bytes": 51652,
+              "offset": 172064,
+              "physical_address": "0x42000020",
+              "virtual_address": "0x42000020"
+            },
+            {
+              "file_bytes": 36,
+              "flags": 6,
+              "memory_bytes": 36,
+              "offset": 225280,
+              "physical_address": "0x50000000",
+              "virtual_address": "0x50000000"
+            },
+            {
+              "file_bytes": 0,
+              "flags": 6,
+              "memory_bytes": 24,
+              "offset": 4072,
+              "physical_address": "0x50001fe8",
+              "virtual_address": "0x50001fe8"
+            }
+          ],
+          "nonallocated_file_backed_section_bytes": 2943691,
+          "peak_runtime_ram_measured": false,
+          "scope": "STATIC_LINKED_MOCK_ELF_ONLY",
+          "sections": [
+            {
+              "address": "0x50000000",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".rtc.text",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50000000",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".rtc.force_fast",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50000000",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".rtc_noinit",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50000000",
+              "allocated": true,
+              "bytes": 36,
+              "executable": false,
+              "name": ".rtc.force_slow",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50001fe8",
+              "allocated": true,
+              "bytes": 24,
+              "executable": false,
+              "name": ".rtc_reserved",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x40380000",
+              "allocated": true,
+              "bytes": 31316,
+              "executable": true,
+              "name": ".iram0.text",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x40387a54",
+              "allocated": true,
+              "bytes": 428,
+              "executable": false,
+              "name": ".iram0.text_end",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x40387c00",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".iram0.data",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x40387c00",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".iram0.bss",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x40387c00",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".iram0.end",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3fc80000",
+              "allocated": true,
+              "bytes": 31744,
+              "executable": false,
+              "name": ".dram0.dummy",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x3fc87c00",
+              "allocated": true,
+              "bytes": 5948,
+              "executable": false,
+              "name": ".dram0.data",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3fc8933c",
+              "allocated": true,
+              "bytes": 0,
+              "executable": false,
+              "name": ".noinit",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x3fc89340",
+              "allocated": true,
+              "bytes": 4000,
+              "executable": false,
+              "name": ".dram0.bss",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x42000020",
+              "allocated": true,
+              "bytes": 51652,
+              "executable": true,
+              "name": ".flash.text",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x3c000020",
+              "allocated": true,
+              "bytes": 65536,
+              "executable": false,
+              "name": ".flash_rodata_dummy",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x3c010020",
+              "allocated": true,
+              "bytes": 256,
+              "executable": false,
+              "name": ".flash.appdesc",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x3c010120",
+              "allocated": true,
+              "bytes": 24572,
+              "executable": false,
+              "name": ".flash.rodata",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x3c01611c",
+              "allocated": true,
+              "bytes": 184,
+              "executable": false,
+              "name": ".flash.init_array",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3c0161d4",
+              "allocated": true,
+              "bytes": 16,
+              "executable": false,
+              "name": ".flash.tdata",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3fc8a2e0",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".dram0.heap_start",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 4,
+              "executable": false,
+              "name": ".noload",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 19352,
+              "executable": false,
+              "name": ".debug_aranges",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 1227574,
+              "executable": false,
+              "name": ".debug_info",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 136457,
+              "executable": false,
+              "name": ".debug_abbrev",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 637238,
+              "executable": false,
+              "name": ".debug_line",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 61032,
+              "executable": false,
+              "name": ".debug_frame",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 199735,
+              "executable": false,
+              "name": ".debug_str",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 455437,
+              "executable": false,
+              "name": ".debug_loc",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 54480,
+              "executable": false,
+              "name": ".debug_ranges",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 2043,
+              "executable": false,
+              "name": ".debug_line_str",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 12958,
+              "executable": false,
+              "name": ".debug_loclists",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 1063,
+              "executable": false,
+              "name": ".debug_rnglists",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 47,
+              "executable": false,
+              "name": ".comment",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 81,
+              "executable": false,
+              "name": ".riscv.attributes",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 68144,
+              "executable": false,
+              "name": ".symtab",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 67550,
+              "executable": false,
+              "name": ".strtab",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 496,
+              "executable": false,
+              "name": ".shstrtab",
+              "nobits": false,
+              "writable": false
+            }
+          ],
+          "wifi_measured": false
+        },
+        "retention_profile": 1,
+        "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+        "selected_linked_support_symbols": []
+      },
+      "runtime_measured": false,
+      "scope": "SIX_PROFILE_STATIC_WEB_PROVIDER_LINK_ONLY_NOT_FEATURE_EQUIVALENT_PRODUCT",
+      "source_inventory": {
+        "assets/index.html": "6d10c874ac0e70202683ff265498d5bfe13b29884b26c7f6bef591114a0c22a1",
+        "generated/web_asset_data.hpp": "40628037541b2708e1502098ec029a00e97b51520a2357b6d78ab92e6e76f0bc",
+        "include/web_asset.hpp": "e417979e3300535c68ef915c0a3457b863066b43ffdae5f077b38007149d0eeb",
+        "include/web_lifecycle.hpp": "7e69004a4a99bcf9e52eb73d2c1d1123d62531c66b21542b79bd6ff0fd5883e3",
+        "include/web_provider.hpp": "76b998ffecb351c6d6f21d7138f63a477aaa4a89471b46c87acfb9cb269a29f2",
+        "include/web_response.hpp": "03061a953b02ad502aa55925b2652d56ea930793383d831311947083133a66bd",
+        "include/web_transfer.hpp": "18d60d7367aacf84add91533d34c1b75118ebacc3f491f68d763ce65440266d8",
+        "include/web_transport.hpp": "ba5ce1efffee95555b6a2b757da56432ef7a284b93b2a3f837878a75a98c2d94",
+        "include/web_wire.hpp": "d7c07decc181fdf05e6df7e739591770b9fbb39e93e7bec4df47b92dbb22bc95",
+        "pack_asset.py": "631ea02da694a09ff15da1df2f953386ca57c68b75cce9c57d7c681419bbe7fb",
+        "target/CMakeLists.txt": "d2fa09a97e1d3fcafecddeea0c266f2db95ea77a1ce48c740ddcf03369b2fae9",
+        "target/main/CMakeLists.txt": "3021f9d1f5a1dcfc1e6b5be6f749c46f23ba89394a02313260df55d20ea94fd8",
+        "target/main/entry.cpp": "4759e83f8b0d9c1988c2b510f929a5fb99d10579f8c8aeade5a6317f71699f63",
+        "target/sdkconfig.defaults": "06de121a1aadd0ad1b970e94a8d6656b2f2f962418877cde2c4e647b0d882501",
+        "target_link.py": "f13ce2e210f952762243819770d164accc0d5dc7fa2b420da8e468ee2ad2f4f5",
+        "web_asset.cpp": "eb5f08e3866ccbb29bd441b972e2ab970de8320fd1d67fa1e191e1b55127408a",
+        "web_lifecycle.cpp": "0f5dda5e66f4feee413098ba466c1d39916d23cc3b87b16993c02139c4bd07e2",
+        "web_provider.cpp": "13ea17d21faa259086c4e1f728baf33a89b49b67cb53c71c0975a3f71f22af11",
+        "web_response.cpp": "4be452121a2481a59f21157dd9682e6cb0811fc0a6c9ff41e8930372743169d4",
+        "web_transfer.cpp": "f035ca28eb7c92ca758caea49768e526c17eb6405290389b618de6b02049417b",
+        "web_transport.cpp": "6b7ce7455cc8aa6dba8e349182940d1574392e30a19cd6b22310ae945e58f27c",
+        "web_wire.cpp": "6ec573b11c3e8d769417735df4ac9f8ce30545c6e09e668eeb467dd6764d9e10"
+      },
+      "transport": {
+        "asset_bytes_verified": true,
+        "asset_symbol_bytes": 1224,
+        "compile_commands": 466,
+        "entry_stack": {
+          "bounded_dynamic_rows": 0,
+          "maximum_frame_bytes": 320,
+          "rows": [
+            {
+              "bytes": 320,
+              "function": "target/main/entry.cpp:47:17:void app_main()",
+              "qualifier": "static"
+            },
+            {
+              "bytes": 0,
+              "function": "target/main/entry.cpp:26:12:thm::WebIo {anonymous}::headers(void*, thm::WebTransferScope, const thm::WebPreviewPlan&)",
+              "qualifier": "static"
+            },
+            {
+              "bytes": 0,
+              "function": "target/main/entry.cpp:41:19:thm::WebBodyWrite {anonymous}::body(void*, thm::WebTransferScope, std::span<const unsigned char>)",
+              "qualifier": "static"
+            },
+            {
+              "bytes": 0,
+              "function": "target/main/entry.cpp:44:6:bool {anonymous}::close(void*, thm::WebTransferScope, thm::WebClose)",
+              "qualifier": "static"
+            }
+          ],
+          "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+        },
+        "map_sha256": "0a5fcb1f1f72e832cd27ceb50dc25023155edca9d0a9d208faaf47caa071ae21",
+        "modules": {
+          "web_asset": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 112,
+              "rows": [
+                {
+                  "bytes": 112,
+                  "function": "web_asset.cpp:53:16:thm::WebAssetStatus thm::select_web_asset_status(bool, std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_asset.cpp:81:18:thm::WebAssetResponse thm::select_web_asset(bool, std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:20:6:bool thm::{anonymous}::eq(std::string_view, std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:52:25:const thm::WebAssetResponse& thm::web_asset_representation()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:7:18:std::string_view thm::{anonymous}::trim(std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:85:31:std::span<const unsigned char> thm::web_asset_chunk(const WebAssetResponse&, std::size_t, std::size_t)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 2361,
+            "undefined_symbols": [
+              "memcpy"
+            ]
+          },
+          "web_lifecycle": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 48,
+              "rows": [
+                {
+                  "bytes": 48,
+                  "function": "web_lifecycle.cpp:37:16:thm::WebScopedOffer thm::WebPreviewLifecycle::offer(const thm::WebTransferObservation&, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_lifecycle.cpp:12:6:void thm::WebPreviewLifecycle::finish(thm::WebLifecycleEnd)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_lifecycle.cpp:3:1:thm::WebPreviewLifecycle::WebPreviewLifecycle(const thm::WebPreviewPlan&, thm::WebHeaderCommit, const thm::WebTransferObservation&, thm::WebTransferBudget)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_lifecycle.cpp:43:6:bool thm::WebPreviewLifecycle::acknowledge(const thm::WebTransferObservation&, uint32_t, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_lifecycle.cpp:24:6:bool thm::WebPreviewLifecycle::validate(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:15:6:0()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:15:6:void thm::WebPreviewLifecycle::reconcile()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:34:6:bool thm::WebPreviewLifecycle::poll(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:51:6:void thm::WebPreviewLifecycle::cancel(thm::WebTransferScope)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 714,
+            "undefined_symbols": [
+              "_ZN3thm18WebPreviewTransfer11acknowledgeENS_12WebAdmissionEmj",
+              "_ZN3thm18WebPreviewTransfer5offerENS_12WebAdmissionEj",
+              "_ZN3thm18WebPreviewTransfer6cancelEv",
+              "_ZN3thm18WebPreviewTransferC1ERKNS_14WebPreviewPlanENS_15WebHeaderCommitENS_12WebAdmissionE",
+              "memcpy"
+            ]
+          },
+          "web_provider": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 288,
+              "rows": [
+                {
+                  "bytes": 288,
+                  "function": "web_provider.cpp:23:7:static thm::WebIo thm::WebPreviewProvider::headers(void*, thm::WebTransferScope, const thm::WebPreviewPlan&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 48,
+                  "function": "web_provider.cpp:10:14:thm::WebBodyWrite thm::WebPreviewProvider::transmit(std::span<const std::byte>, bool)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_provider.cpp:39:6:static bool thm::WebPreviewProvider::close(void*, thm::WebTransferScope, thm::WebClose)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_provider.cpp:33:14:static thm::WebBodyWrite thm::WebPreviewProvider::body(void*, thm::WebTransferScope, std::span<const unsigned char>)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_provider.cpp:4:18:thm::WebTransportPort thm::WebPreviewProvider::bind()",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 660,
+            "undefined_symbols": [
+              "_ZN3thm24write_web_preview_headerERKNS_14WebPreviewPlanESt4spanIcLj4294967295EE",
+              "memcpy",
+              "memset"
+            ]
+          },
+          "web_response": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 16,
+              "rows": [
+                {
+                  "bytes": 16,
+                  "function": "web_response.cpp:3:16:thm::WebPreviewPlan thm::plan_web_preview(const WebPreviewRequest&)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 144,
+            "undefined_symbols": [
+              "_ZN3thm23select_web_asset_statusEbSt17basic_string_viewIcSt11char_traitsIcEE"
+            ]
+          },
+          "web_transfer": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 32,
+              "rows": [
+                {
+                  "bytes": 32,
+                  "function": "web_transfer.cpp:24:18:thm::WebTransferOffer thm::WebPreviewTransfer::offer(thm::WebAdmission, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_transfer.cpp:34:6:bool thm::WebPreviewTransfer::acknowledge(thm::WebAdmission, uint32_t, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_transfer.cpp:13:6:bool thm::WebPreviewTransfer::admit(thm::WebAdmission)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:10:6:bool thm::WebPreviewTransfer::active() const",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:18:6:void thm::WebPreviewTransfer::fault()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:21:6:void thm::WebPreviewTransfer::cancel()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:4:1:thm::WebPreviewTransfer::WebPreviewTransfer(const thm::WebPreviewPlan&, thm::WebHeaderCommit, thm::WebAdmission)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 418,
+            "undefined_symbols": [
+              "_ZN3thm15web_asset_chunkERKNS_16WebAssetResponseEjj",
+              "_ZN3thm24web_asset_representationEv"
+            ]
+          },
+          "web_transport": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 96,
+              "rows": [
+                {
+                  "bytes": 96,
+                  "function": "web_transport.cpp:39:9:thm::WebStep thm::WebPreviewTransport::step(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_transport.cpp:17:6:void thm::WebPreviewTransport::finish(thm::WebLifecycleEnd)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_transport.cpp:3:1:thm::WebPreviewTransport::WebPreviewTransport(thm::WebTransportPort, const thm::WebPreviewPlan&, const thm::WebTransferObservation&, thm::WebTransferBudget)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_transport.cpp:26:6:bool thm::WebPreviewTransport::validate(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_transport.cpp:71:6:void thm::WebPreviewTransport::cancel(thm::WebTransferScope)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "include/web_lifecycle.hpp:10:20:constexpr bool thm::WebTransferScope::operator==(const thm::WebTransferScope&) const",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transport.cpp:14:1:thm::WebPreviewTransport::~WebPreviewTransport()",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 984,
+            "undefined_symbols": [
+              "_ZN3thm19WebPreviewLifecycle11acknowledgeERKNS_22WebTransferObservationEmj",
+              "_ZN3thm19WebPreviewLifecycle4pollERKNS_22WebTransferObservationE",
+              "_ZN3thm19WebPreviewLifecycle5offerERKNS_22WebTransferObservationEj",
+              "_ZN3thm19WebPreviewLifecycle6cancelENS_16WebTransferScopeE",
+              "_ZN3thm19WebPreviewLifecycleC1ERKNS_14WebPreviewPlanENS_15WebHeaderCommitERKNS_22WebTransferObservationENS_17WebTransferBudgetE",
+              "memcpy",
+              "memset"
+            ]
+          },
+          "web_wire": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 80,
+              "rows": [
+                {
+                  "bytes": 80,
+                  "function": "web_wire.cpp:33:13:std::size_t thm::write_web_preview_header(const WebPreviewPlan&, std::span<char>)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/string_view:616:5:constexpr bool std::operator==(basic_string_view<_CharT, _Traits>, type_identity_t<basic_string_view<_CharT, _Traits> >) [with _CharT = char; _Traits = char_traits<char>]",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 1356,
+            "undefined_symbols": [
+              "_ZN3thm24web_asset_representationEv",
+              "memcmp",
+              "memcpy",
+              "strlen"
+            ]
+          }
+        },
+        "normalized_command_sha256": "5099aa8e86faeeb9c217e301e528143fe22685061d87aefb4be5fb534a54fd96",
+        "owner": {
+          "bss": 0,
+          "data": 0,
+          "text": 2361,
+          "undefined_symbols": [
+            "memcpy"
+          ]
+        },
+        "resources": {
+          "actual_flash_image_measured": false,
+          "allocated_file_backed_section_bytes": 116228,
+          "allocated_name_buckets": {
+            "dram_named": 41692,
+            "flash_named": 144464,
+            "iram_named": 31744,
+            "other_allocated": 0,
+            "rtc_named": 60
+          },
+          "allocated_nobits_section_bytes": 101732,
+          "allocated_section_bytes": 217960,
+          "cpu_measured": false,
+          "debug_named_section_bytes": 2908280,
+          "elf_file_bytes": 3278608,
+          "elf_sha256": "0549733167ceda9fe0c091ed68812d8814df0096415f191d6d6af2e93e4d203c",
+          "load_file_bytes_sum": 213508,
+          "load_file_bytes_unique": 213508,
+          "load_memory_bytes_sum": 217964,
+          "load_segments": [
+            {
+              "file_bytes": 90636,
+              "flags": 6,
+              "memory_bytes": 90636,
+              "offset": 4128,
+              "physical_address": "0x3c000020",
+              "virtual_address": "0x3c000020"
+            },
+            {
+              "file_bytes": 37692,
+              "flags": 6,
+              "memory_bytes": 41696,
+              "offset": 98304,
+              "physical_address": "0x3fc80000",
+              "virtual_address": "0x3fc80000"
+            },
+            {
+              "file_bytes": 31316,
+              "flags": 7,
+              "memory_bytes": 31744,
+              "offset": 139264,
+              "physical_address": "0x40380000",
+              "virtual_address": "0x40380000"
+            },
+            {
+              "file_bytes": 53828,
+              "flags": 5,
+              "memory_bytes": 53828,
+              "offset": 172064,
+              "physical_address": "0x42000020",
+              "virtual_address": "0x42000020"
+            },
+            {
+              "file_bytes": 36,
+              "flags": 6,
+              "memory_bytes": 36,
+              "offset": 229376,
+              "physical_address": "0x50000000",
+              "virtual_address": "0x50000000"
+            },
+            {
+              "file_bytes": 0,
+              "flags": 6,
+              "memory_bytes": 24,
+              "offset": 4072,
+              "physical_address": "0x50001fe8",
+              "virtual_address": "0x50001fe8"
+            }
+          ],
+          "nonallocated_file_backed_section_bytes": 3047630,
+          "peak_runtime_ram_measured": false,
+          "scope": "STATIC_LINKED_MOCK_ELF_ONLY",
+          "sections": [
+            {
+              "address": "0x50000000",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".rtc.text",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50000000",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".rtc.force_fast",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50000000",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".rtc_noinit",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50000000",
+              "allocated": true,
+              "bytes": 36,
+              "executable": false,
+              "name": ".rtc.force_slow",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50001fe8",
+              "allocated": true,
+              "bytes": 24,
+              "executable": false,
+              "name": ".rtc_reserved",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x40380000",
+              "allocated": true,
+              "bytes": 31316,
+              "executable": true,
+              "name": ".iram0.text",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x40387a54",
+              "allocated": true,
+              "bytes": 428,
+              "executable": false,
+              "name": ".iram0.text_end",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x40387c00",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".iram0.data",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x40387c00",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".iram0.bss",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x40387c00",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".iram0.end",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3fc80000",
+              "allocated": true,
+              "bytes": 31744,
+              "executable": false,
+              "name": ".dram0.dummy",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x3fc87c00",
+              "allocated": true,
+              "bytes": 5948,
+              "executable": false,
+              "name": ".dram0.data",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3fc8933c",
+              "allocated": true,
+              "bytes": 0,
+              "executable": false,
+              "name": ".noinit",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x3fc89340",
+              "allocated": true,
+              "bytes": 4000,
+              "executable": false,
+              "name": ".dram0.bss",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x42000020",
+              "allocated": true,
+              "bytes": 53828,
+              "executable": true,
+              "name": ".flash.text",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x3c000020",
+              "allocated": true,
+              "bytes": 65536,
+              "executable": false,
+              "name": ".flash_rodata_dummy",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x3c010020",
+              "allocated": true,
+              "bytes": 256,
+              "executable": false,
+              "name": ".flash.appdesc",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x3c010120",
+              "allocated": true,
+              "bytes": 24644,
+              "executable": false,
+              "name": ".flash.rodata",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x3c016164",
+              "allocated": true,
+              "bytes": 184,
+              "executable": false,
+              "name": ".flash.init_array",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3c01621c",
+              "allocated": true,
+              "bytes": 16,
+              "executable": false,
+              "name": ".flash.tdata",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3fc8a2e0",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".dram0.heap_start",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 4,
+              "executable": false,
+              "name": ".noload",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 19664,
+              "executable": false,
+              "name": ".debug_aranges",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 1291333,
+              "executable": false,
+              "name": ".debug_info",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 145464,
+              "executable": false,
+              "name": ".debug_abbrev",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 648733,
+              "executable": false,
+              "name": ".debug_line",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 61904,
+              "executable": false,
+              "name": ".debug_frame",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 209172,
+              "executable": false,
+              "name": ".debug_str",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 460946,
+              "executable": false,
+              "name": ".debug_loc",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 55000,
+              "executable": false,
+              "name": ".debug_ranges",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 2043,
+              "executable": false,
+              "name": ".debug_line_str",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 12958,
+              "executable": false,
+              "name": ".debug_loclists",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 1063,
+              "executable": false,
+              "name": ".debug_rnglists",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 47,
+              "executable": false,
+              "name": ".comment",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 81,
+              "executable": false,
+              "name": ".riscv.attributes",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 69088,
+              "executable": false,
+              "name": ".symtab",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 69634,
+              "executable": false,
+              "name": ".strtab",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 496,
+              "executable": false,
+              "name": ".shstrtab",
+              "nobits": false,
+              "writable": false
+            }
+          ],
+          "wifi_measured": false
+        },
+        "retention_profile": 3,
+        "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+        "selected_linked_support_symbols": []
+      },
+      "transport_delta_from_baseline": {
+        "allocated_file_backed_section_bytes": 4570,
+        "allocated_nobits_section_bytes": 0,
+        "load_file_bytes_unique": 4570
+      },
+      "transport_delta_from_composition": {
+        "allocated_file_backed_section_bytes": 998,
+        "allocated_nobits_section_bytes": 0,
+        "load_file_bytes_unique": 998
+      },
+      "wire": {
+        "asset_bytes_verified": true,
+        "asset_symbol_bytes": 1224,
+        "compile_commands": 466,
+        "entry_stack": {
+          "bounded_dynamic_rows": 0,
+          "maximum_frame_bytes": 320,
+          "rows": [
+            {
+              "bytes": 320,
+              "function": "target/main/entry.cpp:47:17:void app_main()",
+              "qualifier": "static"
+            },
+            {
+              "bytes": 272,
+              "function": "target/main/entry.cpp:26:12:thm::WebIo {anonymous}::headers(void*, thm::WebTransferScope, const thm::WebPreviewPlan&)",
+              "qualifier": "static"
+            },
+            {
+              "bytes": 0,
+              "function": "target/main/entry.cpp:41:19:thm::WebBodyWrite {anonymous}::body(void*, thm::WebTransferScope, std::span<const unsigned char>)",
+              "qualifier": "static"
+            },
+            {
+              "bytes": 0,
+              "function": "target/main/entry.cpp:44:6:bool {anonymous}::close(void*, thm::WebTransferScope, thm::WebClose)",
+              "qualifier": "static"
+            }
+          ],
+          "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+        },
+        "map_sha256": "57a092e9e949f570311f8de8fe79d3cb89db20c4e5d4a9d0fbcdd822457870f4",
+        "modules": {
+          "web_asset": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 112,
+              "rows": [
+                {
+                  "bytes": 112,
+                  "function": "web_asset.cpp:53:16:thm::WebAssetStatus thm::select_web_asset_status(bool, std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_asset.cpp:81:18:thm::WebAssetResponse thm::select_web_asset(bool, std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:20:6:bool thm::{anonymous}::eq(std::string_view, std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:52:25:const thm::WebAssetResponse& thm::web_asset_representation()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:7:18:std::string_view thm::{anonymous}::trim(std::string_view)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_asset.cpp:85:31:std::span<const unsigned char> thm::web_asset_chunk(const WebAssetResponse&, std::size_t, std::size_t)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 2361,
+            "undefined_symbols": [
+              "memcpy"
+            ]
+          },
+          "web_lifecycle": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 48,
+              "rows": [
+                {
+                  "bytes": 48,
+                  "function": "web_lifecycle.cpp:37:16:thm::WebScopedOffer thm::WebPreviewLifecycle::offer(const thm::WebTransferObservation&, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_lifecycle.cpp:12:6:void thm::WebPreviewLifecycle::finish(thm::WebLifecycleEnd)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_lifecycle.cpp:3:1:thm::WebPreviewLifecycle::WebPreviewLifecycle(const thm::WebPreviewPlan&, thm::WebHeaderCommit, const thm::WebTransferObservation&, thm::WebTransferBudget)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_lifecycle.cpp:43:6:bool thm::WebPreviewLifecycle::acknowledge(const thm::WebTransferObservation&, uint32_t, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_lifecycle.cpp:24:6:bool thm::WebPreviewLifecycle::validate(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:15:6:0()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:15:6:void thm::WebPreviewLifecycle::reconcile()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:34:6:bool thm::WebPreviewLifecycle::poll(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_lifecycle.cpp:51:6:void thm::WebPreviewLifecycle::cancel(thm::WebTransferScope)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 714,
+            "undefined_symbols": [
+              "_ZN3thm18WebPreviewTransfer11acknowledgeENS_12WebAdmissionEmj",
+              "_ZN3thm18WebPreviewTransfer5offerENS_12WebAdmissionEj",
+              "_ZN3thm18WebPreviewTransfer6cancelEv",
+              "_ZN3thm18WebPreviewTransferC1ERKNS_14WebPreviewPlanENS_15WebHeaderCommitENS_12WebAdmissionE",
+              "memcpy"
+            ]
+          },
+          "web_provider": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 288,
+              "rows": [
+                {
+                  "bytes": 288,
+                  "function": "web_provider.cpp:23:7:static thm::WebIo thm::WebPreviewProvider::headers(void*, thm::WebTransferScope, const thm::WebPreviewPlan&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 48,
+                  "function": "web_provider.cpp:10:14:thm::WebBodyWrite thm::WebPreviewProvider::transmit(std::span<const std::byte>, bool)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_provider.cpp:39:6:static bool thm::WebPreviewProvider::close(void*, thm::WebTransferScope, thm::WebClose)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_provider.cpp:33:14:static thm::WebBodyWrite thm::WebPreviewProvider::body(void*, thm::WebTransferScope, std::span<const unsigned char>)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_provider.cpp:4:18:thm::WebTransportPort thm::WebPreviewProvider::bind()",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 660,
+            "undefined_symbols": [
+              "_ZN3thm24write_web_preview_headerERKNS_14WebPreviewPlanESt4spanIcLj4294967295EE",
+              "memcpy",
+              "memset"
+            ]
+          },
+          "web_response": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 16,
+              "rows": [
+                {
+                  "bytes": 16,
+                  "function": "web_response.cpp:3:16:thm::WebPreviewPlan thm::plan_web_preview(const WebPreviewRequest&)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 144,
+            "undefined_symbols": [
+              "_ZN3thm23select_web_asset_statusEbSt17basic_string_viewIcSt11char_traitsIcEE"
+            ]
+          },
+          "web_transfer": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 32,
+              "rows": [
+                {
+                  "bytes": 32,
+                  "function": "web_transfer.cpp:24:18:thm::WebTransferOffer thm::WebPreviewTransfer::offer(thm::WebAdmission, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_transfer.cpp:34:6:bool thm::WebPreviewTransfer::acknowledge(thm::WebAdmission, uint32_t, std::size_t)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_transfer.cpp:13:6:bool thm::WebPreviewTransfer::admit(thm::WebAdmission)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:10:6:bool thm::WebPreviewTransfer::active() const",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:18:6:void thm::WebPreviewTransfer::fault()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:21:6:void thm::WebPreviewTransfer::cancel()",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transfer.cpp:4:1:thm::WebPreviewTransfer::WebPreviewTransfer(const thm::WebPreviewPlan&, thm::WebHeaderCommit, thm::WebAdmission)",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 418,
+            "undefined_symbols": [
+              "_ZN3thm15web_asset_chunkERKNS_16WebAssetResponseEjj",
+              "_ZN3thm24web_asset_representationEv"
+            ]
+          },
+          "web_transport": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 96,
+              "rows": [
+                {
+                  "bytes": 96,
+                  "function": "web_transport.cpp:39:9:thm::WebStep thm::WebPreviewTransport::step(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_transport.cpp:17:6:void thm::WebPreviewTransport::finish(thm::WebLifecycleEnd)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 32,
+                  "function": "web_transport.cpp:3:1:thm::WebPreviewTransport::WebPreviewTransport(thm::WebTransportPort, const thm::WebPreviewPlan&, const thm::WebTransferObservation&, thm::WebTransferBudget)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_transport.cpp:26:6:bool thm::WebPreviewTransport::validate(const thm::WebTransferObservation&)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "web_transport.cpp:71:6:void thm::WebPreviewTransport::cancel(thm::WebTransferScope)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "include/web_lifecycle.hpp:10:20:constexpr bool thm::WebTransferScope::operator==(const thm::WebTransferScope&) const",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 0,
+                  "function": "web_transport.cpp:14:1:thm::WebPreviewTransport::~WebPreviewTransport()",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 984,
+            "undefined_symbols": [
+              "_ZN3thm19WebPreviewLifecycle11acknowledgeERKNS_22WebTransferObservationEmj",
+              "_ZN3thm19WebPreviewLifecycle4pollERKNS_22WebTransferObservationE",
+              "_ZN3thm19WebPreviewLifecycle5offerERKNS_22WebTransferObservationEj",
+              "_ZN3thm19WebPreviewLifecycle6cancelENS_16WebTransferScopeE",
+              "_ZN3thm19WebPreviewLifecycleC1ERKNS_14WebPreviewPlanENS_15WebHeaderCommitERKNS_22WebTransferObservationENS_17WebTransferBudgetE",
+              "memcpy",
+              "memset"
+            ]
+          },
+          "web_wire": {
+            "bss": 0,
+            "data": 0,
+            "stack": {
+              "bounded_dynamic_rows": 0,
+              "maximum_frame_bytes": 80,
+              "rows": [
+                {
+                  "bytes": 80,
+                  "function": "web_wire.cpp:33:13:std::size_t thm::write_web_preview_header(const WebPreviewPlan&, std::span<char>)",
+                  "qualifier": "static"
+                },
+                {
+                  "bytes": 16,
+                  "function": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/string_view:616:5:constexpr bool std::operator==(basic_string_view<_CharT, _Traits>, type_identity_t<basic_string_view<_CharT, _Traits> >) [with _CharT = char; _Traits = char_traits<char>]",
+                  "qualifier": "static"
+                }
+              ],
+              "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+            },
+            "text": 1356,
+            "undefined_symbols": [
+              "_ZN3thm24web_asset_representationEv",
+              "memcmp",
+              "memcpy",
+              "strlen"
+            ]
+          }
+        },
+        "normalized_command_sha256": "5099aa8e86faeeb9c217e301e528143fe22685061d87aefb4be5fb534a54fd96",
+        "owner": {
+          "bss": 0,
+          "data": 0,
+          "text": 2361,
+          "undefined_symbols": [
+            "memcpy"
+          ]
+        },
+        "resources": {
+          "actual_flash_image_measured": false,
+          "allocated_file_backed_section_bytes": 117576,
+          "allocated_name_buckets": {
+            "dram_named": 41692,
+            "flash_named": 145812,
+            "iram_named": 31744,
+            "other_allocated": 0,
+            "rtc_named": 60
+          },
+          "allocated_nobits_section_bytes": 101732,
+          "allocated_section_bytes": 219308,
+          "cpu_measured": false,
+          "debug_named_section_bytes": 2948001,
+          "elf_file_bytes": 3318588,
+          "elf_sha256": "66cc877139a38805af5810a746a1ccb24f462eeaee75bba60588f8dc1c2fa09c",
+          "load_file_bytes_sum": 214856,
+          "load_file_bytes_unique": 214856,
+          "load_memory_bytes_sum": 219312,
+          "load_segments": [
+            {
+              "file_bytes": 91004,
+              "flags": 6,
+              "memory_bytes": 91004,
+              "offset": 4128,
+              "physical_address": "0x3c000020",
+              "virtual_address": "0x3c000020"
+            },
+            {
+              "file_bytes": 37692,
+              "flags": 6,
+              "memory_bytes": 41696,
+              "offset": 98304,
+              "physical_address": "0x3fc80000",
+              "virtual_address": "0x3fc80000"
+            },
+            {
+              "file_bytes": 31316,
+              "flags": 7,
+              "memory_bytes": 31744,
+              "offset": 139264,
+              "physical_address": "0x40380000",
+              "virtual_address": "0x40380000"
+            },
+            {
+              "file_bytes": 54808,
+              "flags": 5,
+              "memory_bytes": 54808,
+              "offset": 172064,
+              "physical_address": "0x42000020",
+              "virtual_address": "0x42000020"
+            },
+            {
+              "file_bytes": 36,
+              "flags": 6,
+              "memory_bytes": 36,
+              "offset": 229376,
+              "physical_address": "0x50000000",
+              "virtual_address": "0x50000000"
+            },
+            {
+              "file_bytes": 0,
+              "flags": 6,
+              "memory_bytes": 24,
+              "offset": 4072,
+              "physical_address": "0x50001fe8",
+              "virtual_address": "0x50001fe8"
+            }
+          ],
+          "nonallocated_file_backed_section_bytes": 3087610,
+          "peak_runtime_ram_measured": false,
+          "scope": "STATIC_LINKED_MOCK_ELF_ONLY",
+          "sections": [
+            {
+              "address": "0x50000000",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".rtc.text",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50000000",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".rtc.force_fast",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50000000",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".rtc_noinit",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50000000",
+              "allocated": true,
+              "bytes": 36,
+              "executable": false,
+              "name": ".rtc.force_slow",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x50001fe8",
+              "allocated": true,
+              "bytes": 24,
+              "executable": false,
+              "name": ".rtc_reserved",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x40380000",
+              "allocated": true,
+              "bytes": 31316,
+              "executable": true,
+              "name": ".iram0.text",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x40387a54",
+              "allocated": true,
+              "bytes": 428,
+              "executable": false,
+              "name": ".iram0.text_end",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x40387c00",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".iram0.data",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x40387c00",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".iram0.bss",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x40387c00",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".iram0.end",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3fc80000",
+              "allocated": true,
+              "bytes": 31744,
+              "executable": false,
+              "name": ".dram0.dummy",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x3fc87c00",
+              "allocated": true,
+              "bytes": 5948,
+              "executable": false,
+              "name": ".dram0.data",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3fc8933c",
+              "allocated": true,
+              "bytes": 0,
+              "executable": false,
+              "name": ".noinit",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x3fc89340",
+              "allocated": true,
+              "bytes": 4000,
+              "executable": false,
+              "name": ".dram0.bss",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x42000020",
+              "allocated": true,
+              "bytes": 54808,
+              "executable": true,
+              "name": ".flash.text",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x3c000020",
+              "allocated": true,
+              "bytes": 65536,
+              "executable": false,
+              "name": ".flash_rodata_dummy",
+              "nobits": true,
+              "writable": true
+            },
+            {
+              "address": "0x3c010020",
+              "allocated": true,
+              "bytes": 256,
+              "executable": false,
+              "name": ".flash.appdesc",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x3c010120",
+              "allocated": true,
+              "bytes": 25012,
+              "executable": false,
+              "name": ".flash.rodata",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x3c0162d4",
+              "allocated": true,
+              "bytes": 184,
+              "executable": false,
+              "name": ".flash.init_array",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3c01638c",
+              "allocated": true,
+              "bytes": 16,
+              "executable": false,
+              "name": ".flash.tdata",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x3fc8a2e0",
+              "allocated": false,
+              "bytes": 0,
+              "executable": false,
+              "name": ".dram0.heap_start",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 4,
+              "executable": false,
+              "name": ".noload",
+              "nobits": false,
+              "writable": true
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 19704,
+              "executable": false,
+              "name": ".debug_aranges",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 1314010,
+              "executable": false,
+              "name": ".debug_info",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 147788,
+              "executable": false,
+              "name": ".debug_abbrev",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 653038,
+              "executable": false,
+              "name": ".debug_line",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 62044,
+              "executable": false,
+              "name": ".debug_frame",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 216043,
+              "executable": false,
+              "name": ".debug_str",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 463662,
+              "executable": false,
+              "name": ".debug_loc",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 55648,
+              "executable": false,
+              "name": ".debug_ranges",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 2043,
+              "executable": false,
+              "name": ".debug_line_str",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 12958,
+              "executable": false,
+              "name": ".debug_loclists",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 1063,
+              "executable": false,
+              "name": ".debug_rnglists",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 47,
+              "executable": false,
+              "name": ".comment",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 81,
+              "executable": false,
+              "name": ".riscv.attributes",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 69168,
+              "executable": false,
+              "name": ".symtab",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 69813,
+              "executable": false,
+              "name": ".strtab",
+              "nobits": false,
+              "writable": false
+            },
+            {
+              "address": "0x00000000",
+              "allocated": false,
+              "bytes": 496,
+              "executable": false,
+              "name": ".shstrtab",
+              "nobits": false,
+              "writable": false
+            }
+          ],
+          "wifi_measured": false
+        },
+        "retention_profile": 4,
+        "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+        "selected_linked_support_symbols": []
+      },
+      "wire_delta_from_baseline": {
+        "allocated_file_backed_section_bytes": 5918,
+        "allocated_nobits_section_bytes": 0,
+        "load_file_bytes_unique": 5918
+      },
+      "wire_delta_from_transport": {
+        "allocated_file_backed_section_bytes": 1348,
+        "allocated_nobits_section_bytes": 0,
+        "load_file_bytes_unique": 1348
+      }
+    }
+  },
+  "limits": [
+    "Static retention, not real provider or runtime measurement.",
+    "No SDK API calls, physical operation or product admission."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

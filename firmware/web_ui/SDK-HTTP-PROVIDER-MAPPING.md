@@ -62,3 +62,7 @@ Host-only WebPreviewProvider maps a qualified raw provider to WebTransportPort. 
 ## Rev80 pinned public declaration evidence
 
 [esp_http_server.h](https://github.com/espressif/esp-idf/blob/051e4c4eb20346e043cdd47bc388fde75ff8af63/components/esp_http_server/include/esp_http_server.h), blob `f03a5cf95f30b57fc029162c1ea8f824fd69ad67`: send override (line 852), request to socket descriptor (929), raw request send (1543), session trigger close (1687). Source declarations verified; no SDK compile or live provider qualification claimed. The upcoming compile-only SDK witness must remain separate from the matched no-network ELF profiles, and may check types without invoking functions. Actual send disposition, scope generations, pre/post guard clock and admission, nonblocking bounds, closure witness and safe server ownership are still open.
+
+## Rev81 compile-only boundary
+
+The separate `sdk_contract` project checks five pinned public API/callback types and distinct negative socket-error constants. Its selected object must have zero TEXT/DATA/BSS and no undefined imports; the workflow does not link the SDK witness or call any SDK API. This is compile evidence only, not a real provider. `httpd_send` is valid in a live URI handler; a send override applies to the session, and trigger-close success indicates initiation rather than observed closure. Those lifecycle and timing semantics remain backend qualification gates.
