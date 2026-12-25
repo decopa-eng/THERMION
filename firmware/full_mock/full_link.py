@@ -143,6 +143,13 @@ def main():
     # Bind generated image to the exact full ELF; delete it immediately.
     packed=c.measure_packed_image(12,full["elf_sha256"])
     require(inventory()==prepared_full,"source drift during packaging")
+    # Rev163 actual SDK-generated full app receipt; independent of ELF sums.
+    require(type(packed["image_bytes"]) is int and 0<packed["image_bytes"]<=170192,
+            "full packed mock image growth")
+    print("THERMION_FULL_MOCK_PACKED_BUDGET "+json.dumps({
+        "reference_commit":"68a0ed0eb3da6acc8e2dbf560c891aa45534b524",
+        "limit_bytes":170192,"observed_bytes":packed["image_bytes"],
+        "regressions":0,"product_budget":False},sort_keys=True),flush=True)
     print("THERMION_FULL_MOCK_PACKED_IMAGE "+json.dumps({
         "scope":"DISPOSABLE_FULL_BOUNDED_MOCK_APP_BIN_ONLY","packed":packed,
         "profile12_reference_bytes":156288,
