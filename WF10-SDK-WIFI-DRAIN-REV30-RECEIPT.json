@@ -1,0 +1,36 @@
+{
+  "status": "VERIFIED_HOST_ORDERED_MARKER_REV30",
+  "tested_commit": "d4a455cee8fb9aeb93e80e2199f4396905cad9e3",
+  "host_run_id": 51774197934,
+  "host_jobs": {
+    "normal": 160058505803,
+    "sanitizer": 160058505434
+  },
+  "other_successful_runs": [
+    51774197932,
+    51774197976,
+    51774198022
+  ],
+  "host_checks_per_profile": 21861,
+  "wifi_checks_per_profile": 1039,
+  "ctest_per_profile": 23,
+  "warning_markers_per_profile": 0,
+  "matched_optimized_host_experiment": "passed",
+  "added_host_assertions": 51,
+  "target_experiment": {
+    "run_id": 51774198003,
+    "job_id": 160058505783,
+    "status": "in_progress",
+    "conclusion": null,
+    "receipt_verified": false
+  },
+  "scope": "ORDERED_MARKER_CORRELATION_ONLY_NOT_PRODUCER_QUIESCENCE",
+  "limits": [
+    "External producer cessation and handler closure are prerequisites, not inferred from the marker.",
+    "Never-reused positive marker ID must be reserved by the event-loop lifetime owner; not yet implemented by an admitted provider.",
+    "Zero post queue wait does not bound SDK registration/removal or scheduling latency.",
+    "No executed SDK operations, physical radio, product image or reconnect authority."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
