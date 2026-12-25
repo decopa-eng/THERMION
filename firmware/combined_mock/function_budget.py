@@ -36,7 +36,9 @@ def expand(reference):
             for profile in variant["profiles"]:
                 require(profile in result and unit not in result[profile],
                         "duplicate or unknown reference profile/TU")
-                result[profile][unit]=variant["rows"]
+                # Profiles may share compressed reference variants, but
+                # expanded snapshots must not alias across profiles.
+                result[profile][unit]=copy.deepcopy(variant["rows"])
     require(all(set(units)==set(reference["units"]) for units in result.values()),
             "incomplete function reference")
     return result
