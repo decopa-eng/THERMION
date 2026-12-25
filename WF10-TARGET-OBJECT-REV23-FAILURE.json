@@ -1,0 +1,30 @@
+{
+  "status": "FAILED_TARGET_OBJECT_REPLAY_GUARD_REV23",
+  "tested_commit": "9b9af8878a80924f5b2a2db223d8c6102e7e2c88",
+  "run_id": 51770717993,
+  "job_id": 160047210842,
+  "conclusion": "failure",
+  "idf_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "idf_version": "6.1.1",
+  "configure_probes": {
+    "CMakeFiles/4.0.3/CMakeDetermineCompilerABI_C.bin": "c040a9719d4e95cd84bf6b85d56b98307b08ffc51051b892bc13b37661bc778a",
+    "CMakeFiles/4.0.3/CMakeDetermineCompilerABI_CXX.bin": "711cd9ea0ba4bf3f7ea0ab516535b3a5d1641abf52729d5d036ec67ccf40ede7"
+  },
+  "diagnostic": "ValueError: unreviewed compiler side output",
+  "cause_limit": "Guard checked both response-file arguments and save-temps flags; exact triggering argument was not logged. No object evidence accepted.",
+  "host_run_id": 51770717968,
+  "host_jobs": [
+    160047210635,
+    160047210944
+  ],
+  "host_checks_per_profile": 20914,
+  "ctest_per_profile": 23,
+  "warning_markers_per_profile": 0,
+  "other_successful_runs": [
+    51770718037,
+    51770717966,
+    51770717934
+  ],
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0
+}

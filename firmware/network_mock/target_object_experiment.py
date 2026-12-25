@@ -121,6 +121,82 @@ def probe_selftest():
     return len(negatives)
 
 
+def expand_response(args, cwd, roots, seen=None, depth=0):
+    """Expand GCC response-file inputs, not arbitrary shell expressions."""
+    require(depth<=4,"response nesting limit")
+    seen = {} if seen is None else seen
+    result = []
+    for arg in args:
+        if not arg.startswith("@"):
+            result.append(arg)
+            continue
+        path = (cwd / arg[1:]).resolve()
+        require(any(path.is_relative_to(root) for root in roots) and path.is_file(),
+                "unreviewed response input: " + str(path))
+        require(path not in seen and len(seen)<32 and path.stat().st_size<=262144,
+                "response cycle or size limit: " + str(path))
+        raw = path.read_bytes()
+        seen[path] = sha(raw)
+        result.extend(expand_response(shlex.split(raw.decode(),posix=True),cwd,roots,seen,depth+1))
+    require(len(result)<=16384,"expanded argument limit")
+    return result
+
+
+def compile_args(args, cwd, build):
+    roots = (build.resolve(), pathlib.Path("/opt/esp/idf").resolve(),
+             pathlib.Path("/opt/esp/tools").resolve())
+    hashes = {}
+    expanded = expand_response(args,cwd,roots,hashes)
+    # Remove only explicitly recognized temporary-output requests, if any.
+    # Their removal does not change optimization or source semantics.
+    temp_flags = {"-save-temps","-save-temps=obj","-save-temps=cwd"}
+    removed = [a for a in expanded if a in temp_flags]
+    result = [a for a in expanded if a not in temp_flags]
+    require(result.count("-c")==1 and result.count("-o")==1,"not an object compile")
+    forbidden = ("-Wl,","-Xlinker","-fplugin","-wrapper","-save-temps",
+                 "-dumpdir","-dumpbase","-aux-info","-fuse-ld","-flto")
+    require(not any(a.startswith(forbidden) or a in {"-E","-S","-shared","-r","-M","-MM","-###","--help","--version"} for a in result),
+            "forbidden compile option: " + str([a for a in result if a.startswith(forbidden) or a in {"-E","-S","-shared","-r","-M","-MM","-###","--help","--version"}]))
+    # GCC dependency output, when present, must remain within the disposable build.
+    for i,a in enumerate(result):
+        if a in {"-MF","-MJ"}:
+            require(i+1<len(result) and (cwd/result[i+1]).resolve().is_relative_to(build),"dependency output outside build")
+        elif a.startswith(("-MF","-MJ")):
+            require((cwd/a[3:]).resolve().is_relative_to(build),"dependency output outside build")
+    return result, {"response_sha256":{str(p):v for p,v in sorted(hashes.items())},
+                    "removed_temp_flags":removed,
+                    "expanded_command_sha256":sha(json.dumps(result).encode())}
+
+
+def response_selftest():
+    import tempfile
+    with tempfile.TemporaryDirectory() as directory:
+        root = pathlib.Path(directory).resolve()
+        (root/"flags").write_text('-DVALUE=1 -I"some path" @nested')
+        (root/"nested").write_text("-Os")
+        args = ["cc","@flags","-c","-o","owner.o"]
+        actual, metadata = compile_args(args,root,root)
+        require(actual==["cc","-DVALUE=1","-Isome path","-Os","-c","-o","owner.o"] and len(metadata["response_sha256"])==2,"response expansion")
+        count=0
+        for bad in (["cc","@/etc/passwd","-c","-o","x"],["cc","-Wl,foo","-c","-o","x"],
+                    ["cc","-E","-c","-o","x"],["cc","-c","-o","x","-MF","../bad.d"],
+                    ["cc","-o","x"],["cc","-c","-o","x","-fplugin=x"]):
+            try:
+                compile_args(bad,root,root)
+            except ValueError:
+                count+=1
+            else:
+                raise ValueError("response/compile negative accepted")
+        (root/"cycle").write_text("@cycle")
+        try:
+            compile_args(["cc","@cycle","-c","-o","x"],root,root)
+        except ValueError:
+            count+=1
+        else:
+            raise ValueError("response cycle accepted")
+        return count
+
+
 def inspect(work):
     build = work / "build"
     config = (work / "sdkconfig").read_text()
@@ -137,7 +213,9 @@ def inspect(work):
         if path not in expected:
             continue
         require(path not in records, "duplicate object source")
-        args = row.get("arguments") or shlex.split(row["command"])
+        raw_args = row.get("arguments") or shlex.split(row["command"])
+        args, replay = compile_args(raw_args,cwd,build)
+        replay["generated_command_sha256"] = sha(json.dumps(raw_args).encode())
         owner = expected[path]
         require(any("riscv32-esp-elf-g++" in pathlib.Path(a).name for a in args[:3]), "wrong compiler")
         std = [a for a in args if a.startswith("-std=")]
@@ -159,7 +237,8 @@ def inspect(work):
         require(args.count("-o")==1 and args.count("-c")==1, "not a compile command")
         output = (cwd / args[args.index("-o")+1]).resolve()
         require(output.is_relative_to(build), "object outside build")
-        records[path] = (owner, output, args, cwd)
+        require(sum((cwd / a).resolve()==path for a in args[1:] if not a.startswith("-"))==1,"source operand mismatch")
+        records[path] = (owner, output, args, cwd, replay)
     require(set(records)==set(expected), "source inventory mismatch")
     # Configuration may produce compiler-detection binaries. Admit only
     # precisely named CMake ABI probes, not an app, bootloader or partition image.
@@ -169,9 +248,9 @@ def inspect(work):
     print("THERMION_NETWORK_CONFIGURE_PROBES " + json.dumps(before,sort_keys=True),flush=True)
     # Execute the actual generated compiler commands directly. No Ninja
     # dependency build, link rule, archive, binary generation or flash target.
-    for path, (owner, obj, args, cwd) in records.items():
+    for path, (owner, obj, args, cwd, replay) in records.items():
         require(not obj.exists(), "object exists before replay")
-        require(not any(a.startswith("@") or a in {"-save-temps","-save-temps=obj","-save-temps=cwd"} for a in args), "unreviewed compiler side output")
+        print("THERMION_NETWORK_REPLAY " + json.dumps({"source":str(path),"metadata":replay},sort_keys=True),flush=True)
         obj.parent.mkdir(parents=True,exist_ok=True)
         output = run(*args,cwd=cwd)
         require("warning:" not in output.lower(), "compile warning: " + str(path))
@@ -180,7 +259,7 @@ def inspect(work):
     print("THERMION_NETWORK_POST_COMPILE_PROBES " + json.dumps(after,sort_keys=True),flush=True)
     data = {}
     objects = {}
-    for path, (owner, obj, args, cwd) in records.items():
+    for path, (owner, obj, args, cwd, replay) in records.items():
         require(obj.is_file(), "missing object")
         validate_elf(run("riscv32-esp-elf-readelf", "-h", str(obj)))
         symbols = run("riscv32-esp-elf-nm", "-P", "-S", str(obj))
@@ -209,11 +288,13 @@ def inspect(work):
             "sdkconfig_sha256":sha(config.encode()),"object_units":len(data),"abi_probe_units":1,"abi_bytes":objects,
             "owners":data,"text_sum":sum(x["text"] for x in data.values()),
             "unbounded_dynamic_rows":sum(x["unbounded_dynamic_rows"] for x in data.values()),
-            "configure_probe_inventory":before,"post_compile_probe_inventory":after,"image_classifier_negative_cases":probe_selftest(),"direct_compile_commands":len(records),"linked_image":False,"physical_operation_authorized":False}
+            "configure_probe_inventory":before,"post_compile_probe_inventory":after,"image_classifier_negative_cases":probe_selftest(),"response_compile_negative_cases":response_selftest(),"replay_metadata":{str(p):v[4] for p,v in records.items()},"direct_compile_commands":len(records),"linked_image":False,"physical_operation_authorized":False}
 
 
 def main():
     work = pathlib.Path(sys.argv[1]).resolve()
+    response_selftest()
+    probe_selftest()
     prepare(work)
     run("idf.py","-B","build","-DIDF_TARGET=esp32c3","reconfigure",cwd=work)
     result = inspect(work)
