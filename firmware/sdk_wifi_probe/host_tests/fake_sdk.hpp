@@ -4,7 +4,7 @@
 #include <array>
 namespace fake {
 enum class Call : unsigned { add_wifi,add_ip,add_marker,remove_wifi,remove_ip,remove_marker,
-    mode,stop,up,dhcp,aid,ip,post };
+    mode,stop,up,dhcp,aid,ip,post,netif_init,loop_create,driver_init,storage,mode_set,netif_new,netif_attach,default_handlers };
 struct Handler {esp_event_base_t base{};std::int32_t id{};esp_event_handler_t fn{};void* ctx{};bool active{};};
 // Minimal bounded FIFO with dispatch-time handler selection.
 // Explicit single-thread scheduling; no actual SDK scheduling guarantees.
@@ -30,6 +30,8 @@ struct State {
     esp_event_base_t posted_base{};
     std::int32_t posted_id{};
     unsigned lock_depth{};
+    unsigned boot_fail_at{},boot_calls{};
+    esp_netif_t boot_netif{7};
 };
 extern State state;
 void reset();

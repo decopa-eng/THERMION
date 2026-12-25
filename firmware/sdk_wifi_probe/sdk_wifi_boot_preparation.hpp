@@ -12,17 +12,24 @@ enum class WifiBootResult : std::uint8_t {
 // No adoption, start, credentials, connect, retry or destructive rollback.
 // On failure retain any acquired global resources for boot lifetime.
 // A prepared netif is NOT an attributed link or publication authority.
+class SdkWifiPreparedSession;
 class SdkWifiBootPreparation final {
+    friend class SdkWifiPreparedSession;
     esp_netif_t* netif_{};
     WifiBootResult result_{WifiBootResult::fresh};
+    // Only the nonmoving session composition may consume the resource.
+    [[nodiscard]] esp_netif_t* consume() noexcept {
+        if(result_!=WifiBootResult::prepared)return nullptr;
+        auto* p=netif_;netif_=nullptr;return p;
+    }
 public:
     SdkWifiBootPreparation() noexcept=default;
     SdkWifiBootPreparation(SdkWifiBootPreparation const&)=delete;
     SdkWifiBootPreparation& operator=(SdkWifiBootPreparation const&)=delete;
     [[nodiscard]] WifiBootResult prepare(bool exclusive_boot_owner) noexcept;
     [[nodiscard]] WifiBootResult result() const noexcept {return result_;}
-    [[nodiscard]] esp_netif_t* prepared_netif() const noexcept {
-        return result_==WifiBootResult::prepared?netif_:nullptr;
+    [[nodiscard]] bool available() const noexcept {
+        return result_==WifiBootResult::prepared&&netif_!=nullptr;
     }
 };
 }

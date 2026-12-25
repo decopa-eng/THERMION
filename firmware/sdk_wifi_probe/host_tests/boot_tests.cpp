@@ -36,15 +36,15 @@ int main(int argc,char** argv){
     constexpr R expected[]{R::prepared,R::netif_init_failed,R::loop_failed,R::driver_failed,
         R::storage_failed,R::mode_failed,R::allocation_failed,R::attach_failed,R::handlers_failed};
     SdkWifiBootPreparation denied,owner,second;
-    check(denied.prepare(false)==R::denied&&calls==0&&denied.prepared_netif()==nullptr,"unauthorized no SDK call");
+    check(denied.prepare(false)==R::denied&&calls==0&&!denied.available(),"unauthorized no SDK call");
     check(denied.prepare(true)==R::denied&&calls==0,"denied object cannot rearm");
-    check(owner.result()==R::fresh&&owner.prepared_netif()==nullptr,"before preparation");
+    check(owner.result()==R::fresh&&!owner.available(),"before preparation");
     check(owner.prepare(true)==expected[fail_at],"exact failure or preparation");
     check(calls==(fail_at?fail_at:8U),"short circuit exact operation count");
-    check(owner.prepared_netif()==(fail_at?nullptr:&netif),"no partial netif publication");
+    check(owner.available()==(fail_at==0),"no partial netif publication");
     auto const count=calls;
     check(owner.prepare(true)==expected[fail_at]&&calls==count,"no retry even after success");
-    check(second.prepare(true)==R::already_claimed&&second.prepared_netif()==nullptr&&calls==count,"boot lifetime exclusive claim");
+    check(second.prepare(true)==R::already_claimed&&!second.available()&&calls==count,"boot lifetime exclusive claim");
     check(lock_depth==0,"balanced critical section");
     std::printf("THERMION_SDK_BOOT_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;

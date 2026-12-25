@@ -810,7 +810,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "BOOT_PREPARATION_REV40_HOST_AND_TARGET_VERIFIED",
+    "status": "BOOT_REV40_VERIFIED_BINDING_REV41_CI_PENDING",
     "scope": "SEPARATE_HOST_AND_TARGET_OBJECT_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -883,11 +883,14 @@
       "tools/check_research_inventory.cjs",
       "firmware/sdk_wifi_probe/sdk_wifi_boot_preparation.hpp",
       "firmware/sdk_wifi_probe/sdk_wifi_boot_preparation.cpp",
-      "firmware/sdk_wifi_probe/host_tests/boot_tests.cpp"
+      "firmware/sdk_wifi_probe/host_tests/boot_tests.cpp",
+      "firmware/sdk_wifi_probe/sdk_wifi_prepared_session.hpp",
+      "firmware/sdk_wifi_probe/sdk_wifi_prepared_session.cpp",
+      "firmware/sdk_wifi_probe/host_tests/binding_tests.cpp"
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Review boot preparation actual object resource/import evidence; choose provider binding, initial event attribution and failure quarantine/recovery boundary before radio start. Producer loss and cessation require real evidence. No product or physical admission.",
+    "next": "Verify one-shot boot resource consumption and concrete binding/teardown integration across twelve fresh processes and nine target objects. No radio start or attribution.",
     "receipt": "WF10-SDK-WIFI-BOOT-REV40-RECEIPT.json",
     "tested_commit": "b5d4b9f7f73d716bb13011750c46887cbd4c51d6",
     "run_id": 51781406709,

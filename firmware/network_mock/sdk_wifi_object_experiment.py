@@ -23,7 +23,7 @@ def main():
     write(work/"main/main.cpp",'extern "C" void app_main() {}\n')
     write(work/"main/CMakeLists.txt",'idf_component_register(SRCS "main.cpp" PRIV_REQUIRES wifi_probe)\n')
     probe=work/"components/wifi_probe/abi.cpp"
-    write(probe,'#include "sdk_wifi_registration.hpp"\n#include "sdk_wifi_drain_probe.hpp"\n#include "sdk_wifi_stop_probe.hpp"\n#include "sdk_wifi_teardown.hpp"\n#include "sdk_wifi_boot_preparation.hpp"\nextern "C" { unsigned char thm_sdk_inbox_abi[sizeof(thm::SdkWifiInbox)]{}; unsigned char thm_sdk_registration_abi[sizeof(thm::SdkWifiRegistration)]{}; unsigned char thm_sdk_drain_abi[sizeof(thm::SdkWifiDrainProbe)]{}; unsigned char thm_sdk_stop_abi[sizeof(thm::SdkWifiStopProbe)]{}; unsigned char thm_sdk_teardown_abi[sizeof(thm::SdkWifiTeardown)]{}; unsigned char thm_sdk_boot_abi[sizeof(thm::SdkWifiBootPreparation)]{}; }\n')
+    write(probe,'#include "sdk_wifi_registration.hpp"\n#include "sdk_wifi_drain_probe.hpp"\n#include "sdk_wifi_stop_probe.hpp"\n#include "sdk_wifi_teardown.hpp"\n#include "sdk_wifi_boot_preparation.hpp"\n#include "sdk_wifi_prepared_session.hpp"\nextern "C" { unsigned char thm_sdk_inbox_abi[sizeof(thm::SdkWifiInbox)]{}; unsigned char thm_sdk_registration_abi[sizeof(thm::SdkWifiRegistration)]{}; unsigned char thm_sdk_drain_abi[sizeof(thm::SdkWifiDrainProbe)]{}; unsigned char thm_sdk_stop_abi[sizeof(thm::SdkWifiStopProbe)]{}; unsigned char thm_sdk_teardown_abi[sizeof(thm::SdkWifiTeardown)]{}; unsigned char thm_sdk_boot_abi[sizeof(thm::SdkWifiBootPreparation)]{}; unsigned char thm_sdk_binding_abi[sizeof(thm::SdkWifiPreparedSession)]{}; }\n')
     source=SDK/"sdk_wifi_inbox.cpp"
     registration=SDK/"sdk_wifi_registration.cpp"
     drain=SDK/"sdk_wifi_drain_probe.cpp"
@@ -31,8 +31,9 @@ def main():
     stop=SDK/"sdk_wifi_stop_probe.cpp"
     teardown=SDK/"sdk_wifi_teardown.cpp"
     boot=SDK/"sdk_wifi_boot_preparation.cpp"
+    binding=SDK/"sdk_wifi_prepared_session.cpp"
     write(work/"components/wifi_probe/CMakeLists.txt",
-          "idf_component_register(SRCS "+quote(source)+" "+quote(registration)+" "+quote(drain)+" "+quote(health)+" "+quote(stop)+" "+quote(teardown)+" "+quote(boot)+" \"abi.cpp\" INCLUDE_DIRS "+quote(SDK)+" "+quote(WIFI)+
+          "idf_component_register(SRCS "+quote(source)+" "+quote(registration)+" "+quote(drain)+" "+quote(health)+" "+quote(stop)+" "+quote(teardown)+" "+quote(boot)+" "+quote(binding)+" \"abi.cpp\" INCLUDE_DIRS "+quote(SDK)+" "+quote(WIFI)+
           " PRIV_REQUIRES esp_wifi esp_event esp_netif freertos)\n"+
           "target_compile_options(${COMPONENT_LIB} PRIVATE "+FLAGS+")\n")
     run("idf.py","-B","build","-DIDF_TARGET=esp32c3","reconfigure",cwd=work)
@@ -45,7 +46,7 @@ def main():
     for row in json.loads((build/"compile_commands.json").read_text()):
         cwd=pathlib.Path(row["directory"]).resolve()
         path=(cwd/row["file"]).resolve()
-        if path not in {source,registration,drain,health,stop,teardown,boot,probe}:continue
+        if path not in {source,registration,drain,health,stop,teardown,boot,binding,probe}:continue
         require(path not in records,"duplicate")
         args,metadata=compile_args(row.get("arguments") or shlex.split(row["command"]),cwd,build)
         std=[a for a in args if a.startswith("-std=")]
@@ -60,7 +61,7 @@ def main():
         require("warning:" not in output.lower(),"warning: "+output)
         validate_elf(run("riscv32-esp-elf-readelf","-h",str(obj)))
         records[path]=(obj,metadata)
-    require(set(records)=={source,registration,drain,health,stop,teardown,boot,probe},"source inventory")
+    require(set(records)=={source,registration,drain,health,stop,teardown,boot,binding,probe},"source inventory")
     require(image_inventory(build)==before,"new linked image")
     obj,meta=records[source]
     fields=run("riscv32-esp-elf-size","-B",str(obj)).splitlines()[-1].split()
@@ -130,13 +131,25 @@ def main():
                 "esp_netif_new","esp_netif_attach_wifi_station","esp_wifi_set_default_wifi_sta_handlers"},"unexpected boot imports: "+str(be))
     ba=[x.split() for x in symbols if x.startswith("thm_sdk_boot_abi ")]
     require(len(ba)==1 and len(ba[0])==4 and ba[0][1] in {"B","D"},"boot ABI symbol")
+    binding_obj,binding_meta=records[binding]
+    cv=run("riscv32-esp-elf-size","-B",str(binding_obj)).splitlines()[-1].split()
+    ct,cd,cb,cs=map(int,cv[:4])
+    require(ct+cd+cb==cs,"binding size arithmetic")
+    cr=parse_stack(binding_obj.with_suffix(".su").read_text().replace(str(SDK)+"/",""))
+    ci=run("riscv32-esp-elf-nm","-P","-u",str(binding_obj)).splitlines()
+    require(not any(re.search(r"\b(?:esp_wifi_|esp_event_|esp_netif_)",x) for x in ci),"direct SDK import in binding")
+    ca=[x.split() for x in symbols if x.startswith("thm_sdk_binding_abi ")]
+    require(len(ca)==1 and len(ca[0])==4 and ca[0][1] in {"B","D"},"binding ABI symbol")
     print("THERMION_SDK_WIFI_OBJECT "+json.dumps({"scope":"sdk_callback_collector_compile_only",
           "text":text,"data":data,"bss":bss,"abi_bytes":int(abi[0][3],16),
           "stack_rows":len(rows),"max_frame":max(rows,key=lambda x:x["bytes"]),
           "unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in rows),
           "undefined_symbols":undefined,"compiler":run("riscv32-esp-elf-g++","--version").splitlines()[0],
           "sdkconfig_sha256":sha(config.encode()),"source_sha256":sha(source.read_bytes()),
-          "metadata":meta,"configure_probes":before,"direct_compile_commands":8,"linked_image":False,
+          "metadata":meta,"configure_probes":before,"direct_compile_commands":9,"linked_image":False,
+          "binding":{"text":ct,"data":cd,"bss":cb,"abi_including_teardown_bytes":int(ca[0][3],16),"stack_rows":len(cr),
+          "max_frame":max(cr,key=lambda x:x["bytes"]),"unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in cr),
+          "undefined_symbols":ci,"source_sha256":sha(binding.read_bytes()),"metadata":binding_meta},
           "boot":{"text":bt,"data":bd,"bss":bb,"abi_bytes":int(ba[0][3],16),"stack_rows":len(br),
           "max_frame":max(br,key=lambda x:x["bytes"]),"unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in br),
           "undefined_symbols":bi,"source_sha256":sha(boot.read_bytes()),"metadata":boot_meta},

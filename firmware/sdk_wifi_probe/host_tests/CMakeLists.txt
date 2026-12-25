@@ -25,3 +25,12 @@ target_include_directories(thm_sdk_boot_tests PRIVATE fake .. ../../network_mock
 foreach(scenario RANGE 0 8)
   add_test(NAME sdk_wifi_boot_${scenario} COMMAND thm_sdk_boot_tests ${scenario})
 endforeach()
+
+add_executable(thm_sdk_binding_tests binding_tests.cpp fake_sdk.cpp
+  ../sdk_wifi_boot_preparation.cpp ../sdk_wifi_prepared_session.cpp
+  ../sdk_wifi_inbox.cpp ../sdk_wifi_registration.cpp ../sdk_wifi_drain_probe.cpp
+  ../sdk_wifi_health.cpp ../sdk_wifi_stop_probe.cpp ../sdk_wifi_teardown.cpp)
+target_include_directories(thm_sdk_binding_tests PRIVATE fake .. ../../network_mock/components/thm_wifi/include)
+foreach(scenario RANGE 0 11)
+  add_test(NAME sdk_wifi_binding_${scenario} COMMAND thm_sdk_binding_tests ${scenario})
+endforeach()

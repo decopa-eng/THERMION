@@ -71,3 +71,36 @@ extern "C" esp_err_t esp_wifi_sta_get_aid(std::uint16_t* aid){fake::record(fake:
 extern "C" bool esp_netif_is_netif_up(esp_netif_t* n){if(!n)std::abort();fake::record(fake::Call::up);return fake::state.up;}
 extern "C" esp_err_t esp_netif_get_ip_info(esp_netif_t* n,esp_netif_ip_info_t* ip){if(!n)std::abort();fake::record(fake::Call::ip);*ip=fake::state.info;if(fake::state.flip_up_after_ip)fake::state.up=false;return fake::state.ip_ok?ESP_OK:ESP_FAIL;}
 extern "C" esp_err_t esp_netif_dhcpc_get_status(esp_netif_t* n,esp_netif_dhcp_status_t* dhcp){if(!n)std::abort();fake::record(fake::Call::dhcp);*dhcp=fake::state.dhcp;return fake::state.dhcp_ok?ESP_OK:ESP_FAIL;}
+
+namespace {
+bool boot_step(fake::Call call,unsigned expected){
+    fake::record(call);
+    if(++fake::state.boot_calls!=expected)std::abort();
+    return fake::state.boot_fail_at!=expected;
+}
+}
+extern "C" esp_err_t esp_netif_init(){return boot_step(fake::Call::netif_init,1)?ESP_OK:ESP_FAIL;}
+extern "C" esp_err_t esp_event_loop_create_default(){return boot_step(fake::Call::loop_create,2)?ESP_OK:ESP_FAIL;}
+extern "C" esp_err_t esp_wifi_init(wifi_init_config_t const* cfg){
+    if(!cfg||cfg->nvs_enable!=0)std::abort();
+    return boot_step(fake::Call::driver_init,3)?ESP_OK:ESP_FAIL;
+}
+extern "C" esp_err_t esp_wifi_set_storage(wifi_storage_t s){
+    if(s!=WIFI_STORAGE_RAM)std::abort();
+    return boot_step(fake::Call::storage,4)?ESP_OK:ESP_FAIL;
+}
+extern "C" esp_err_t esp_wifi_set_mode(wifi_mode_t m){
+    if(m!=WIFI_MODE_STA)std::abort();
+    return boot_step(fake::Call::mode_set,5)?ESP_OK:ESP_FAIL;
+}
+extern "C" esp_netif_t* esp_netif_new(esp_netif_config_t const* cfg){
+    if(!cfg)std::abort();
+    return boot_step(fake::Call::netif_new,6)?&fake::state.boot_netif:nullptr;
+}
+extern "C" esp_err_t esp_netif_attach_wifi_station(esp_netif_t* p){
+    if(p!=&fake::state.boot_netif)std::abort();
+    return boot_step(fake::Call::netif_attach,7)?ESP_OK:ESP_FAIL;
+}
+extern "C" esp_err_t esp_wifi_set_default_wifi_sta_handlers(){
+    return boot_step(fake::Call::default_handlers,8)?ESP_OK:ESP_FAIL;
+}
