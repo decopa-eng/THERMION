@@ -1,0 +1,38 @@
+{
+  "status": "VERIFIED_HOST_RESOURCE_SAMPLE_REV51_TARGET_UNVERIFIED",
+  "tested_commit": "68312d4c19741f689dcff9c67d5b3eea1f44c8dc",
+  "host_run_id": 51790448730,
+  "host_jobs": {
+    "normal": 160110332813,
+    "sanitizer": 160110333419
+  },
+  "host_checks_per_profile": 23637,
+  "added_checks_per_profile": 48,
+  "resource_checks_per_profile": 48,
+  "ctest_per_profile": 78,
+  "warning_markers_per_profile": 0,
+  "matched_optimized_neutral_experiment": "passed",
+  "comparator_negatives_per_profile": 28,
+  "other_successful_runs": [
+    51790448769,
+    51790448782,
+    51790448705,
+    51790448699
+  ],
+  "previous_receipt": "WF10-SDK-WIFI-BOUNDED-REV50-RECEIPT.json",
+  "target_experiment": {
+    "run_id": 51790448697,
+    "job_id": 160110332788,
+    "status": "in_progress",
+    "conclusion": null,
+    "receipt_verified": false
+  },
+  "scope": "READ_ONLY_INTERNAL_8BIT_GLOBAL_HEAP_DIAGNOSTICS_HOST_DOUBLES_AND_TARGET_OBJECTS_ONLY",
+  "limits": [
+    "Snapshot aggregates multiple heaps and is not Wi-Fi-specific or globally atomic. Historical minimum is sum of per-heap minima.",
+    "Elapsed duration is wall time, not CPU utilization; budget checked after query, does not bound blocking or preemption. No use on deadline-critical task, ISR or callback.",
+    "No real SDK execution, runtime samples, linked image, radio or physical acceptance."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
