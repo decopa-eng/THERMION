@@ -454,3 +454,82 @@ Reviewed Agent 98 SRAM/IRAM contract (blob 497b493bdcb5201a631e8850368d676f8dfb8
 ### Review and progress
 
 Current bounded RAM desk investigation: 4/4 reservation records, 3/3 aliased payload intervals, 18/18 conditional arithmetic cases checked; five E016 slot rows also rechecked. Criterion 14 (RAM optimization opportunities evaluated) closes for desk scope. This does not assert completed per-component product budgets, measured RAM reduction, physical acceptance or target verification. Criteria 1/9/10/13/14/16 closed: 6/26 = 23.08%. Next: CPU workload and real-time optimization reconciliation, prioritizing measurable original implementation alternatives and explicit timing gates. No CI, physical operation, private artifact upload, main write or paid resources.
+
+
+## A03-E018 — Exact-image CPU workload and independent filter arithmetic experiment
+
+2026-12-25 | Source-exposed analyst, same-agent review | Input research blob fbc73876a51b83377a1f953f00f9107d7fb1ed8f | Dedicated branch only.
+
+### Actual local inspection
+
+Reopened the mounted owner ZIP and nested ZIP using Python zipfile. Both CRC tests returned no error; outer SHA-256 e0a51b80fba2af2ee82b10e599f02e2eb200c94690cda4a68a1c0d4e617b3c5f. Both application occurrences are byte-identical, length 1318176 B and SHA-256 dff7b17f1366da40e551246ea4813b050d7d0753bf4688a18e9c0c6db8efd79a. Parsed six segment headers and bounds-checked the selected 116-word float32 lookup region. All 116 values finite and all 115 adjacent comparisons strictly descending. No values distributed or adopted.
+
+Constructed a private temporary ELF32 executable-section view of the mapped code segment, disassembled the selected lookup/filter functions and adjacent acquisition windows with LLVM objdump (RV32 M/C); temporary directory automatically removed. In this exact image, the selected lookup starts with indices 0 and 115, repeatedly narrows to adjacent indices, and performs endpoint comparison. The selected filter uses five slots, a modulo-five index, saturated populated count, channel stride 60 B and a populated-sample accumulation loop with final count conversion and division. This matches the legacy family structure previously traced in 1.0.4, not the 04.x 28-byte stride. Stride is not proof of an entire object allocation, and the lookup's numerical table does not establish physical calibration. Selected acquisition windows call lookup/filter candidates; no complete control-flow or cycle attribution claimed.
+
+Reviewed [Stage 55](../adc-calibration-cross-version.md), blob e52f3b435135b6f76f46f515abeb6f16b5e1ec66, and [Agent 98 CPU/flash profiling](../agent98-cpu-flash-profiling-deep-dive-03.md), blob 86718afa769d416674a1f9420f94453a64b19f49. The 230 floating-helper calls plus two conversions estimate pertains to the selected 04.x workload, not a newly derived V1.0.3 total. No runtime latency, CPU utilization or physical accuracy measured here.
+
+### Independently authored numerical experiment (actually executed, host only)
+
+Evaluated a synthetic moving-average reference against an independent constant-work rolling integer sum. No vendor samples, constants, physical units, thresholds, calibration or implementation used; window five chosen to compare algorithmic complexity only. At each update remove the oldest sample if full, add new sample, compare accumulator against direct sum of the current window. Compute nearest integer mean with ties away from zero and compare with Python Fraction exact rational reference. The model uses Python arbitrary-precision integers but explicitly checks signed-width bounds. Exhaustively enumerated all 5^6 sequences of length six over {-2,-1,0,1,2}, then a separate seeded signed-32-bit stress stream of 100000 updates. No sample validity/fault policy modeled; passing arithmetic cannot admit any physical measurement.
+
+| Check | Result |
+|---|---:|
+| Exhaustive synthetic sequences | 15625/15625 |
+| All sequence prefix/update checks | 93750/93750 |
+| Signed-32-bit stress updates (seed 20261225, extreme and random values) | 100000/100000 |
+| Maximum observed absolute error in exhaustive domain | 1/2 integer unit |
+| Maximum observed absolute accumulator in boundary stress | 10737418240 |
+| Abstract binary-search split positions (116 items) | 116/116 |
+| Midpoint tests across split positions | 6–7 |
+
+A full five-sample signed-32-bit sum can require magnitude 10737418240, so a signed-32-bit accumulator is insufficient. A widened signed-64-bit accumulator has ample arithmetic range for this synthetic domain, including the tested rounding formula. No C++ implementation or target compiler behavior tested. The selected binary-search bound covers an ideal monotone comparison, not invalid floating-point inputs or actual OEM execution.
+
+Reproduction of the independent model (Python standard library; pseudophysical integer units only):
+
+```python
+from collections import deque
+from fractions import Fraction
+from itertools import product
+import random
+
+def verify(stream):
+    q, total, checked = deque(), 0, 0
+    for x in stream:
+        if len(q) == 5:
+            total -= q.popleft()
+        q.append(x)
+        total += x
+        assert total == sum(q)
+        assert -(2**63) <= total < 2**63
+        n = len(q)
+        rounded = (1 if total >= 0 else -1) * ((2*abs(total)+n)//(2*n))
+        assert -(2**31) <= rounded < 2**31
+        assert abs(Fraction(total, n)-rounded) <= Fraction(1,2)
+        checked += 1
+    return checked
+
+assert sum(verify(xs) for xs in product(range(-2,3), repeat=6)) == 93750
+rng = random.Random(20261225)
+assert verify(rng.choice([-(2**31), 2**31-1,
+    rng.randint(-(2**31),2**31-1)]) for _ in range(100000)) == 100000
+for split in range(116):
+    lo, hi, comparisons = 0, 115, 0
+    while hi-lo > 1:
+        mid = (hi+lo)//2
+        if mid <= split:
+            lo = mid
+        else:
+            hi = mid
+        comparisons += 1
+    assert 6 <= comparisons <= 7
+```
+
+These are independently reproducible arithmetic checks, not a production filter. The alternative eliminates repeated summation work in principle, but integer conversion, widening and division can cost CPU cycles on RV32; no speedup asserted. Independently define numerical units, rounding, overflow, invalid-input/reset semantics and physical response before implementation; preserve coherent validity separate from arithmetic. Benchmark original independent algorithms, not the vendor implementation.
+
+### CPU optimization acceptance
+
+Cross-referenced [Agent 98 single-core scheduling/watchdog study](../agent98-c3-wifi-cpu-priority-watchdog-control-budget-21.md), blob c7ac30397c0ebb9fbf3fc282f752df7963e3f3aa. Its documented SDK default 100 Hz is distinct from E009/E010's historical selected OEM 1 kHz inference. No tick/priority change or watchdog relaxation authorized by this evidence.
+
+Prioritize matched-profile profiling of sensor/calibration/filter workloads, direct bounded module interfaces and reduced redundant copying, event/coalescing work without loss of fault/STOP intent, network parser and TLS work outside critical paths, and compiler size/speed variants from E016. Do not raise task priorities, replace all floating point, or move code out of IRAM by assumption. Separate short cycle-count measurements with known clock/cache conditions, elapsed latency including waits, task utilization, and diagnostic traces. Characterize release jitter, deadline misses, maximum critical sections, stack and capability-heap under reconnect/scan, TLS, flash/cache contention and fault workloads. Actual physical deadlines, independent calibration/error bounds, target build, power-state behavior and performance acceptance remain open. Existing WF-15/19 and safety obligations unchanged.
+
+Current bounded CPU desk investigation: exact-image selected filter/lookup review, 93750 exhaustive prefix and 100000 boundary stress checks, 116 abstract lookup cases. Criterion 15 (CPU optimization opportunities evaluated) closes for desk scope, not measured speed or complete real-time behavior. Criteria 1/9/10/13/14/15/16 closed: 7/26 = 26.92%. Criterion 8 remains open for real-time architecture evidence reconciliation. Next: map remaining acceptance criteria to existing exact-version functional/hardware/real-time and security evidence, resolve gaps without repeating completed optimization scans. No physical operation, CI, proprietary artifact upload, main write or paid resources.
