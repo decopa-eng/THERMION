@@ -5,3 +5,5 @@ Original host-only thm_heater and thm_fan witnesses. Neither is a physical state
 ## Rev02 — independent evaluation time and explicit unknown feedback
 
 [Rev01 receipt](../WF08-THERMAL-INTENT-REV01-RECEIPT.json). Protective assessment takes a separate local evaluation tick, not the user context tick. Missing or stale local time remains unknown even if user time is valid; loss of user time does not erase a valid independent assessment. This is interface separation, not evidence of two qualified clocks; the current serialized fixture supplies both from the same local logical clock. Validated need is explicit and survives unsatisfied power/fault prerequisites; no need is not a physical fan observation. Rotation and airflow are absent, not false, because no feedback provider exists. Every result remains denied. CI pending.
+
+Rev02 verified: [receipt](../WF08-THERMAL-INTENT-REV02-RECEIPT.json), 85/85 thermal intent and 108/108 mode-chain assertions in each host profile. No actual feedback or physical controller.

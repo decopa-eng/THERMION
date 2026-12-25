@@ -15,3 +15,5 @@ Rev03 verified: [receipt](../WF08-REGULATION-REV03-RECEIPT.json), 119/119 numeri
 Rev04: move outer generation commitment after complete pair validation; rejected malformed or replayed samples cannot advance the generation. CI pending.
 
 Rev04 verified: [receipt](../WF08-THERMAL-INTENT-REV01-RECEIPT.json), 122/122 numeric checks per normal and sanitizer profile. No physical binding.
+
+Latest thermal Rev02 regression [receipt](../WF08-THERMAL-INTENT-REV02-RECEIPT.json): 122/122 numeric checks per profile.

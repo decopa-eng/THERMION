@@ -37,3 +37,5 @@ Numeric Rev02 resets on reference change and drains lower saturation; actual fil
 Numeric Rev03 verified: [receipt](../../WF08-REGULATION-REV03-RECEIPT.json). 1032 checks per profile. Rejected-context isolation and all gate denial outcomes tested; no product output binding.
 
 WF-08 heater/fan diagnostic witnesses, [scope](../THERMAL-INTENT-MOCK-SCOPE.md); independent protective assessment and actual serialized mode-chain tests. No actuator binding. Numeric Rev04 isolates rejected sample generation. CI pending.
+
+Thermal intent Rev02 and numeric Rev04 verified: [receipt](../../WF08-THERMAL-INTENT-REV02-RECEIPT.json). 1138 assertions per profile. Separate protective assessment time and explicit unknown feedback; no physical output.

@@ -1,0 +1,77 @@
+{
+  "status": "VERIFIED_THERMAL_INTENT_REV02_REGULATION_REV04_HOST_ONLY",
+  "tested_commit": "0d63130216b0b497ce42e1b1ffd23a7f74fe1221",
+  "run_id": 51746130310,
+  "host_jobs": [
+    {
+      "job_id": 159968108904,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "safety_checks": 239,
+      "gate_checks": 123,
+      "chain_checks": 85,
+      "mode_checks": 73,
+      "mode_chain_checks": 108,
+      "regulation_checks": 122,
+      "thermal_intent_checks": 85,
+      "ctest_cases": 10,
+      "translation_units": 19,
+      "sanitized": true,
+      "effective_cpp_standard": "gnu++23",
+      "warning_markers": 0
+    },
+    {
+      "job_id": 159968109389,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "safety_checks": 239,
+      "gate_checks": 123,
+      "chain_checks": 85,
+      "mode_checks": 73,
+      "mode_chain_checks": 108,
+      "regulation_checks": 122,
+      "thermal_intent_checks": 85,
+      "ctest_cases": 10,
+      "translation_units": 19,
+      "sanitized": false,
+      "effective_cpp_standard": "gnu++23",
+      "warning_markers": 0
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51746130214,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51746130259,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51746130272,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    }
+  ],
+  "target_foundation_reuse": {
+    "tested_commit": "fe537390002aa69f1d473551674b3c0b4ed19ad2",
+    "run_id": 51738724720,
+    "unchanged_input_paths": 17,
+    "compared_at": "0d63130216b0b497ce42e1b1ffd23a7f74fe1221",
+    "scope": "Four-module foundation only; added host modules excluded."
+  },
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "scope": "Heater and fan diagnostic intent observers, independent protective assessment input and time, explicit unknown feedback, numeric rejected-sample generation isolation and serialized mode-chain regression. All results deny physical output.",
+  "limitations": [
+    "Stateless diagnostic witnesses are not actual heater/fan controllers; no switching, power coordinate, PWM/RPM, feedback provider or positive permit.",
+    "Separate local protective evaluation time is an interface distinction, not qualified independent clocks; fixture uses the same local clock. Synthetic thermal/power/fault evidence is not physical proof.",
+    "Fixed config/epoch, no authenticated context, persistent identity, concurrency, real timing or actual target binding for these modules.",
+    "No product task closure or physical acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0
+}

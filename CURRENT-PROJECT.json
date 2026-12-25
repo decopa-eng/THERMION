@@ -353,17 +353,18 @@
     },
     "foundation_rev02_receipt": "WF04-FOUNDATION-REV02-RECEIPT.json",
     "latest_host_regression": {
-      "tested_commit": "9e9751ecbe4e9cdf5746521ad3e1269fc7aeeb4d",
-      "run_id": 51744921063,
+      "tested_commit": "0d63130216b0b497ce42e1b1ffd23a7f74fe1221",
+      "run_id": 51746130310,
       "runtime_checks": 127,
       "sensor_checks": 176,
       "safety_checks": 239,
       "gate_checks": 123,
       "chain_checks": 85,
       "mode_checks": 73,
-      "mode_chain_checks": 90,
-      "regulation_checks": 119,
-      "ctest_cases": 9
+      "mode_chain_checks": 108,
+      "regulation_checks": 122,
+      "thermal_intent_checks": 85,
+      "ctest_cases": 10
     },
     "target_regression": {
       "status": "VERIFIED_FOUNDATION_REGRESSION",
@@ -557,7 +558,7 @@
     }
   },
   "wf08": {
-    "status": "VERIFIED_NUMERIC_REV03_MODE_CHAIN_REV03_HOST_ONLY",
+    "status": "VERIFIED_THERMAL_INTENT_REV02_REGULATION_REV04_HOST_ONLY",
     "scope": "HOST_ONLY_LOCAL_INTENT_NO_PERMIT",
     "module": "thm_modes",
     "contract_revision": 1,
@@ -569,7 +570,7 @@
       "firmware/host/components/thm_modes/mock_modes.cpp",
       "firmware/host/tests/mode_tests.cpp"
     ],
-    "next": "Verify independent protective assessment clock, explicit need and unavailable feedback contract; no physical operation.",
+    "next": "Review host module selection/actual composition and remaining mock interface gaps; next bounded non-actuating backend boundary or configuration/storage work only under applicable workflow prerequisites. No physical output, target operation or product acceptance.",
     "receipt": "WF08-MODES-REV01-RECEIPT.json",
     "tested_commit": "bab4a2bcfd9185497e45dc813e9d1b0a7c676f08",
     "run_id": 51742670284,
@@ -585,9 +586,9 @@
       "receipt": "WF08-REGULATION-REV02-RECEIPT.json",
       "rev01_receipt": "WF08-MODE-CHAIN-RECEIPT.json",
       "latest_regression": {
-        "tested_commit": "9e9751ecbe4e9cdf5746521ad3e1269fc7aeeb4d",
-        "run_id": 51744921063,
-        "checks_per_profile": 90
+        "tested_commit": "0d63130216b0b497ce42e1b1ffd23a7f74fe1221",
+        "run_id": 51746130310,
+        "checks_per_profile": 108
       }
     },
     "regulation": {
@@ -609,10 +610,15 @@
       "receipt": "WF08-THERMAL-INTENT-REV01-RECEIPT.json",
       "rev01_receipt": "WF08-REGULATION-REV01-RECEIPT.json",
       "rev02_receipt": "WF08-REGULATION-REV02-RECEIPT.json",
-      "rev03_receipt": "WF08-REGULATION-REV03-RECEIPT.json"
+      "rev03_receipt": "WF08-REGULATION-REV03-RECEIPT.json",
+      "latest_regression": {
+        "tested_commit": "0d63130216b0b497ce42e1b1ffd23a7f74fe1221",
+        "run_id": 51746130310,
+        "checks_per_profile": 122
+      }
     },
     "thermal_intent": {
-      "status": "THERMAL_INTENT_REV02_CI_PENDING",
+      "status": "VERIFIED_THERMAL_INTENT_REV02_HOST_ONLY",
       "contract_revision": 2,
       "modules": [
         "thm_heater",
@@ -630,7 +636,10 @@
         "firmware/host/tests/thermal_intent_tests.cpp"
       ],
       "rev01_receipt": "WF08-THERMAL-INTENT-REV01-RECEIPT.json",
-      "checks_per_profile": 80
+      "checks_per_profile": 85,
+      "tested_commit": "0d63130216b0b497ce42e1b1ffd23a7f74fe1221",
+      "run_id": 51746130310,
+      "receipt": "WF08-THERMAL-INTENT-REV02-RECEIPT.json"
     }
   }
 }
