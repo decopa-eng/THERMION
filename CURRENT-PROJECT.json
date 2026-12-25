@@ -287,7 +287,7 @@
     "source_exposed": true
   },
   "wf04": {
-    "status": "HOST_FOUNDATION_IMPLEMENTED_PENDING_CI",
+    "status": "HOST_FOUNDATION_REFINED_PENDING_CI",
     "scope": "HOST_MOCK_FOUNDATION_ONLY",
     "paths": [
       "firmware/host/CMakeLists.txt",
@@ -299,6 +299,19 @@
       "firmware/host/tests/runtime_tests.cpp"
     ],
     "product_tasks_closed": 0,
-    "physical_operation_authorized": false
+    "physical_operation_authorized": false,
+    "initial_test_receipt": {
+      "tested_commit": "e347acccb06e768b450928d5f5ef55cf9b1bf5a2",
+      "run_id": 51735058025,
+      "jobs": [
+        159932675075,
+        159932675474
+      ],
+      "normal_and_sanitized": true,
+      "checks_per_profile": 22,
+      "ctest_cases_per_profile": 2,
+      "conclusion": "success",
+      "scope": "Host only"
+    }
   }
 }

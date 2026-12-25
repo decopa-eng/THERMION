@@ -40,6 +40,26 @@ int main() {
     check(bad.start()==Result::invalid_transition,"no restart after fault");
     Runtime missing({nullptr,nullptr});
     check(missing.initialize()==Result::invalid_transition && missing.state()==Lifecycle::faulted,"missing clock");
+    // Separate transition boundaries and instance isolation.
+    MutableClock before_start{20};
+    Runtime pre({&before_start,MutableClock::read});
+    check(pre.initialize()==Result::ok && pre.prepare()==Result::ok,"ready before rollback");
+    before_start.value=19;
+    check(pre.start()==Result::clock_regressed && pre.state()==Lifecycle::faulted,"reject regressed clock at start");
+    Runtime early(clock.port());
+    check(early.initialize()==Result::ok && early.request_stop()==Result::ok,"stop before prepare");
+    check(early.finish_stop()==Result::ok && early.state()==Lifecycle::stopped,"early stop final state");
+    check(early.prepare()==Result::invalid_transition && early.steps()==0,"no restart after early stop");
+    Runtime no_read({&mc,nullptr});
+    check(no_read.initialize()==Result::invalid_transition && no_read.state()==Lifecycle::faulted,"null read callback");
+    Runtime no_context({nullptr,MutableClock::read});
+    check(no_context.initialize()==Result::invalid_transition && no_context.state()==Lifecycle::faulted,"null context");
+    ManualClock separate;
+    Runtime isolated(separate.port());
+    check(isolated.initialize()==Result::ok && isolated.prepare()==Result::ok && isolated.start()==Result::ok,"separate instance");
+    check(isolated.step()==Result::ok && isolated.steps()==1 && r.state()==Lifecycle::stopped,"instance isolation");
+    check(isolated.finish_stop()==Result::invalid_transition && isolated.state()==Lifecycle::running,"no stop completion without quiesce");
+    check(isolated.request_stop()==Result::ok && isolated.finish_stop()==Result::ok,"separate stop");
     std::printf("THERMION_HOST_CHECKS %u/%u\n",checks-failures,checks);
     return failures ? 1 : 0;
 }

@@ -178,5 +178,16 @@ function checkBlankResponse(t){
 errors.push(...checkBlankResponse(response));
 const responseFixtures=[["response stale commit",x=>x.packet_commit="unknown"],["response missing row",x=>x.decisions.pop()],["response fabricated decision",x=>x.decisions[0].disposition="ACCEPT_NEUTRAL_OBLIGATION"],["response fabricated reviewer",x=>x.reviewer.identity="self"],["response invented export",x=>x.proposed_scope.approved_neutral_files.push("research/CONSOLIDATED-RESEARCH.md")],["response false admission",x=>x.authority.product_implementation_admitted=true],["response hash omitted",x=>x.verified_candidate_files.pop()]];
 for(const [name,mut] of responseFixtures){const x=clone(response);mut(x);negative_cases.push({name,rejected:checkBlankResponse(x).length>0});}
+const rolePolicy=j("DEVELOPMENT-ROLE-POLICY.json"),roleExpected={"id":"THM-POL-001","mode":"OWNER_AUTHORIZED_ORIGINAL_DEVELOPMENT_ROLE_SWITCHING","source_exposure":"SOURCE_EXPOSED","review_class":"SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT","independently_staffed_clean_room":false,"reference_implementation_copy_or_adaptation":false,"physical_operation_authorized":false,"full_product_admission":false,"active_stage":"WF-04","initial_scope":"HOST_MOCK_FOUNDATION_ONLY","allowed_modules":["thm_contracts","thm_platform","thm_runtime","thm_app"],"historical_independent_decisions_pending":249};
+function checkRolePolicy(q){
+ const e=[];
+ for(const k of Object.keys(roleExpected))if(!eq(q[k],roleExpected[k]))e.push("role policy drift "+k);
+ if(q.agent_exclusive!==false||q.decision_inventory!=="spec/review/DECISIONS.json"||q.owner_statement!=="bak tüm işi sen yapacaksın gerektiğinde o role bürün")e.push("owner directive identity");
+ return e;
+}
+errors.push(...checkRolePolicy(rolePolicy));
+for(const [name,mut] of [["independence falsely claimed",x=>x.independently_staffed_clean_room=true],["reference reuse authorized",x=>x.reference_implementation_copy_or_adaptation=true],["physical scope broadened",x=>x.physical_operation_authorized=true],["module scope broadened",x=>x.allowed_modules.push("thm_actuator_hal")],["owner directive changed",x=>x.owner_statement="unknown"]]){
+ const x=clone(rolePolicy);mut(x);negative_cases.push({name,rejected:checkRolePolicy(x).length>0});
+}
 if(negative_cases.some(x=>!x.rejected))errors.push("fixture accepted");
 const result={passed:errors.length===0,errors,negative_cases,review_rows:d.decisions.length,blank_response_rows:response.decisions.length,blank_response_candidate_files:response.verified_candidate_files.length,safety_rows:st.rows.length,safety_scenario_objectives:st.rows.reduce((n,x)=>n+x.scenario_objectives.length,0),safety_scenario_evidence_requirements:st.rows.flatMap(x=>x.scenario_objectives).reduce((n,x)=>n+x.evidence_requirements.length,0),safety_workflow_routes:Object.keys(expectedSafetyRoutes).length,targeted_topic_routes:sourceReview.rows.length,remaining_topic_routes:sourceReview.remaining_topic_routes,supporting_links_reviewed:sourceReview.supporting_links_reviewed,weak_artifact_links_unreviewed:sourceReview.weak_artifact_links_unreviewed,prior_blobs_verified:wf.candidate_files.length,hash_records:pinned,scope:"Review packet integrity only; no independent reviewer, approval, export or physical operation."};console.log("THERMION_WF02_PREP "+JSON.stringify(result));if(!result.passed)process.exitCode=1;
