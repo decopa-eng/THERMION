@@ -41,6 +41,14 @@ int main(){
             check(unchanged,"no partial output or tail write");
         }
         check(expected.size()<=web_wire_header_limit,"bounded fixture");
+        std::array<char,web_wire_scratch_capacity> compact{};
+        compact.fill('!');
+        auto const compact_n=write_web_preview_header(p,compact);
+        check(compact_n==expected.size(),"compact scratch length");
+        check(std::string_view(compact.data(),compact_n)==expected,"compact scratch wire parity");
+        bool compact_tail=true;
+        for(std::size_t i=compact_n;i<compact.size();++i)compact_tail=compact_tail&&compact[i]=='!';
+        check(compact_tail,"compact scratch tail");
         check(write_web_preview_header(p,{})==0,"null empty span");
         // Nonzero subspan offsets: writes must stay within the supplied view.
         for(std::size_t offset:{1U,7U,31U}){

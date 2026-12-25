@@ -11,7 +11,7 @@ constexpr std::string_view cache_field="Cache-Control: no-store\r\n";
 constexpr std::string_view vary_field="Vary: Accept-Encoding\r\n";
 constexpr std::string_view allow_field="Allow: GET, HEAD\r\n";
 constexpr std::string_view close_field="Connection: close\r\n\r\n";
-std::string_view status_line(unsigned status) noexcept {
+constexpr std::string_view status_line(unsigned status) noexcept {
     switch(status){
     case 200:return "HTTP/1.1 200 OK\r\n";
     case 400:return "HTTP/1.1 400 Bad Request\r\n";
@@ -22,6 +22,21 @@ std::string_view status_line(unsigned status) noexcept {
     default:return {};
     }
 }
+// Bound each supported status independently. Content-Length is zero for
+// every rejection; representation fields and Allow are mutually exclusive.
+constexpr std::size_t header_bound(unsigned code) noexcept {
+    auto const success=code==200;
+    return status_line(code).size()+length_prefix.size()+
+        (success?static_cast<std::size_t>(std::numeric_limits<std::size_t>::digits10+1):1U)+
+        newline.size()+(success?representation_fields.size():0U)+cache_field.size()+
+        (success||code==406?vary_field.size():0U)+(code==405?allow_field.size():0U)+close_field.size();
+}
+static_assert(header_bound(200)<=web_wire_scratch_capacity&&
+              header_bound(400)<=web_wire_scratch_capacity&&
+              header_bound(403)<=web_wire_scratch_capacity&&
+              header_bound(404)<=web_wire_scratch_capacity&&
+              header_bound(405)<=web_wire_scratch_capacity&&
+              header_bound(406)<=web_wire_scratch_capacity);
 // All parts are fixed bounded strings, except the bounded decimal length.
 // Capacity is proven once before this helper is called.
 void append(char*& dest,std::string_view part) noexcept {
@@ -52,17 +67,11 @@ std::size_t write_web_preview_header(WebPreviewPlan const& plan,std::span<char> 
     std::size_t pos=digits.size();
     do{digits[--pos]=static_cast<char>('0'+n%10);n/=10;}while(n);
     std::string_view const decimal{digits.data()+pos,digits.size()-pos};
-    // The maximum sum is statically bounded (all literals plus size_t digits).
-    // No per-call array of header views is necessary.
-    constexpr std::size_t bound=sizeof("HTTP/1.1 405 Method Not Allowed\r\n")-1+
-        length_prefix.size()+std::numeric_limits<std::size_t>::digits10+1+
-        newline.size()+representation_fields.size()+cache_field.size()+
-        vary_field.size()+allow_field.size()+close_field.size();
-    static_assert(bound<=web_wire_header_limit);
+    // The status-specific worst case is statically bounded above.
     auto const total=status.size()+length_prefix.size()+decimal.size()+newline.size()+
         (success?representation_fields.size():0U)+cache_field.size()+
         (vary?vary_field.size():0U)+(allow?allow_field.size():0U)+close_field.size();
-    if(total>web_wire_header_limit||output.size()<total)return 0;
+    if(total>web_wire_scratch_capacity||output.size()<total)return 0;
     auto dest=output.data();
     append(dest,status);append(dest,length_prefix);append(dest,decimal);append(dest,newline);
     if(success)append(dest,representation_fields);

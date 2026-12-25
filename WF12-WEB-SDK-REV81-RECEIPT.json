@@ -1,0 +1,30 @@
+{
+  "status": "VERIFIED_HOST_REV81_TARGET_AND_SDK_PENDING",
+  "tested_commit": "d4124198aec00cd8ed0781f9043c9d06e5036137",
+  "host_run_id": 51817042027,
+  "host_jobs": {
+    "normal": 160195051527,
+    "sanitizer": 160195051082
+  },
+  "host_checks_per_profile": 42069,
+  "ctest_per_profile": 112,
+  "web_checks_per_profile": 17551,
+  "pack_negatives_per_profile": 3,
+  "warning_markers_per_profile": 0,
+  "target_experiment": {
+    "run_id": 51817042074,
+    "job_id": 160195051372,
+    "status": "in_progress",
+    "conclusion": null,
+    "receipt_verified": false
+  },
+  "sdk_contract": {
+    "status": "NOT_VERIFIED"
+  },
+  "limits": [
+    "Type-only SDK witness does not qualify live backend.",
+    "No device, real network, runtime RAM or product acceptance."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

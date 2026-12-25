@@ -23228,7 +23228,7 @@
     "upstream_loss_accounting_status": "BLOCKED_NO_COMPLETE_PUBLIC_PRODUCER_LEDGER"
   },
   "wf12": {
-    "status": "VERIFIED_HOST_REV80_SDK_CONTRACT_REV81_CI_PENDING",
+    "status": "VERIFIED_HOST_REV81_COMPACT_PROVIDER_SCRATCH_REV82_CI_PENDING",
     "scope": "ISOLATED_HOST_ONLY_STATIC_DIAGNOSTIC_PREVIEW",
     "paths": [
       "firmware/web_ui/README.md",
@@ -23270,10 +23270,10 @@
     ],
     "product_tasks_closed": 0,
     "physical_operation_authorized": false,
-    "next": "Verify Rev81 separate type-only SDK compile marker; actual backend qualification remains open.",
-    "receipt": "WF12-WEB-PROVIDER-TARGET-REV80-RECEIPT.json",
-    "tested_commit": "d563baf4ca1b7407ffb56ac3c40155b0867ca5c5",
-    "host_run_id": 51816566039,
+    "next": "Verify Rev82 compact scratch and SDK type witness; actual backend still unqualified.",
+    "receipt": "WF12-WEB-SDK-REV81-RECEIPT.json",
+    "tested_commit": "d4124198aec00cd8ed0781f9043c9d06e5036137",
+    "host_run_id": 51817042027,
     "host_checks_per_profile": 42069,
     "web_checks_per_profile": 1338,
     "ctest_per_profile": 112,
@@ -47398,6 +47398,16 @@
           "load_file_bytes_unique": 1348
         }
       }
+    },
+    "rev81_target": {
+      "run_id": 51817042074,
+      "job_id": 160195051372,
+      "status": "in_progress",
+      "conclusion": null,
+      "receipt_verified": false
+    },
+    "rev81_sdk_contract": {
+      "status": "NOT_VERIFIED"
     }
   }
 }
