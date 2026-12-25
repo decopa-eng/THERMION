@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <optional>
 namespace thm {
-inline constexpr std::uint32_t sensor_contract_revision = 1;
+inline constexpr std::uint32_t sensor_contract_revision = 2;
 // All identifiers, limits and values below are synthetic fixture data,
 // not board channels, calibrated temperatures or qualified timing.
 enum class SensorRole : std::uint8_t { chamber, element };
@@ -14,7 +14,8 @@ enum class Acquisition : std::uint8_t {
 enum class SampleStatus : std::uint8_t {
     missing, valid, open_circuit, short_circuit, acquisition_failure, out_of_range,
     conversion_failure, identity_mismatch, epoch_mismatch, replay_or_order,
-    future_observation, stale, clock_invalid, malformed, configuration_invalid
+    future_observation, stale, clock_invalid, malformed, configuration_invalid,
+    before_epoch_start
 };
 struct SensorEpoch {
     std::uint64_t mapping{};
@@ -51,5 +52,25 @@ struct MockSnapshot {
     std::array<ChannelView,2> channels{};
     SnapshotStatus status{SnapshotStatus::incomplete_or_invalid};
     // A coherent mock never represents permission or a qualified measurement.
+};
+enum class RestartStatus : std::uint8_t {
+    restarted, configuration_invalid, invalid_epoch, clock_invalid
+};
+// Derived control-only mock value; provenance points to the newest raw sample.
+// No calibrated uncertainty or physical measurement is asserted.
+struct FilteredMockChannel {
+    SensorRole role{};
+    std::uint32_t channel_id{};
+    SensorEpoch epoch{};
+    std::uint64_t sequence{};
+    std::uint64_t cohort{};
+    Tick observed_at{};
+    std::int32_t synthetic_mean{};
+    std::optional<std::uint64_t> predecessor_sequence{};
+    std::optional<Tick> predecessor_time{};
+};
+struct MockControlSnapshot {
+    SnapshotStatus status{SnapshotStatus::incomplete_or_invalid};
+    std::array<std::optional<FilteredMockChannel>,2> channels{};
 };
 }

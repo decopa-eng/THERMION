@@ -116,6 +116,96 @@ int main() {
     check(boundary.snapshot(0).status==SnapshotStatus::clock_invalid,"wrap fails closed");
     MockSensor isolated(config);
     check(isolated.snapshot(10).status==SnapshotStatus::incomplete_or_invalid,"instance isolation");
+    // Raw and control are different contracts. The synthetic two-point mean
+    // is not a physical algorithm or temperature conversion.
+    MockSensor filtered(config);
+    check(pair(filtered),"filter setup");
+    auto first=filtered.control_snapshot(10);
+    check(first.status==coherent && first.channels[0] &&
+        first.channels[0]->synthetic_mean==17 && !first.channels[0]->predecessor_sequence,"first sample unfiltered");
+    auto p=obs(a,2,2,11); p.synthetic_value=31;
+    auto q=obs(b,2,2,11); q.synthetic_value=-8;
+    check(filtered.submit(p,11)==valid,"filter second a");
+    check(!filtered.control_snapshot(11).channels[0],"partial pair no control");
+    check(filtered.submit(q,11)==valid,"filter second b");
+    auto f=filtered.control_snapshot(11);
+    auto raw=filtered.snapshot(11);
+    check(f.channels[0] && f.channels[0]->synthetic_mean==24 &&
+        f.channels[0]->sequence==2 && f.channels[0]->predecessor_sequence==1 &&
+        f.channels[0]->predecessor_time==10 && f.channels[0]->observed_at==11,"mean provenance a");
+    check(f.channels[1] && f.channels[1]->synthetic_mean==4,"mean truncates toward zero");
+    check(raw.channels[0].raw && raw.channels[0].raw->synthetic_value==31 &&
+        raw.channels[1].raw && raw.channels[1].raw->synthetic_value==-8,"raw unchanged by filter");
+    auto expired=filtered.control_snapshot(21);
+    check(expired.channels[0] && expired.channels[0]->synthetic_mean==31 &&
+        !expired.channels[0]->predecessor_sequence,"old predecessor expires independently");
+    check(!filtered.control_snapshot(22).channels[0],"stale pair no control");
+    p=obs(a,3,3,22); p.synthetic_value=50;
+    q=obs(b,3,3,22); q.synthetic_value=50;
+    check(filtered.submit(p,22)==valid && filtered.submit(q,22)==valid,"fresh after gap");
+    check(filtered.control_snapshot(22).channels[0]->synthetic_mean==50,"no stale history");
+    p=obs(a,4,4,23); p.acquisition=Acquisition::open_circuit;
+    check(filtered.submit(p,23)==SampleStatus::open_circuit,"filter fault");
+    check(!filtered.control_snapshot(23).channels[0] &&
+        filtered.snapshot(23).channels[0].status==SampleStatus::open_circuit,"raw fault immediate");
+    p=obs(a,5,5,24); p.synthetic_value=-31;
+    q=obs(b,5,5,24); q.synthetic_value=-10;
+    check(filtered.submit(p,24)==valid && filtered.submit(q,24)==valid,"fault recovery samples");
+    check(filtered.control_snapshot(24).channels[0]->synthetic_mean==-31 &&
+        !filtered.control_snapshot(24).channels[1]->predecessor_sequence,"fault/gap reset filter");
+    // Rejected deliveries invalidate previous filter history too.
+    check(filtered.submit(p,24)==SampleStatus::replay_or_order,"replay invalidates filter");
+    check(!filtered.control_snapshot(24).channels[0],"replay no derived output");
+    p=obs(a,6,6,25); p.synthetic_value=-40;
+    q=obs(b,6,6,25); q.synthetic_value=20;
+    check(filtered.submit(p,25)==valid && filtered.submit(q,25)==valid,"after replay");
+    check(filtered.control_snapshot(25).channels[0]->synthetic_mean==-40,"history not resurrected");
+    // int32 endpoints and signed rounding without intermediate overflow.
+    MockSensor extremes(config);
+    p=obs(a); p.synthetic_value=std::numeric_limits<std::int32_t>::min();
+    q=obs(b); q.synthetic_value=std::numeric_limits<std::int32_t>::max();
+    check(extremes.submit(p,10)==valid && extremes.submit(q,10)==valid,"extreme setup");
+    p.sequence=p.cohort=2; p.observed_at=11;
+    q.sequence=q.cohort=2; q.observed_at=11;
+    check(extremes.submit(p,11)==valid && extremes.submit(q,11)==valid,"extreme second");
+    auto e=extremes.control_snapshot(11);
+    check(e.channels[0]->synthetic_mean==std::numeric_limits<std::int32_t>::min() &&
+        e.channels[1]->synthetic_mean==std::numeric_limits<std::int32_t>::max(),"mean full signed range");
+    p.sequence=p.cohort=3; p.observed_at=12; p.synthetic_value=std::numeric_limits<std::int32_t>::max();
+    q.sequence=q.cohort=3; q.observed_at=12; q.synthetic_value=std::numeric_limits<std::int32_t>::min();
+    check(extremes.submit(p,12)==valid && extremes.submit(q,12)==valid,"opposite extremes");
+    check(extremes.control_snapshot(12).channels[0]->synthetic_mean==0 &&
+        extremes.control_snapshot(12).channels[1]->synthetic_mean==0,"negative odd sum truncation");
+    // Explicit instance epoch rotation, including recovery after time fault.
+    MockSensor rotated(config);
+    check(pair(rotated),"restart setup");
+    check(rotated.snapshot(9).status==SnapshotStatus::clock_invalid,"restart fault setup");
+    check(rotated.restart(config.epoch,0)==RestartStatus::invalid_epoch,"same epoch forbidden");
+    auto next=config.epoch; ++next.timebase;
+    auto lower=next; --lower.mapping;
+    check(rotated.restart(lower,0)==RestartStatus::invalid_epoch,"mapping rollback forbidden");
+    lower=next; --lower.calibration;
+    check(rotated.restart(lower,0)==RestartStatus::invalid_epoch,"calibration rollback forbidden");
+    check(rotated.restart(next,std::nullopt)==RestartStatus::clock_invalid,"restart missing time");
+    check(rotated.snapshot(10).status==SnapshotStatus::clock_invalid,"failed restart retains fault");
+    check(rotated.restart(next,5)==RestartStatus::restarted,"explicit new epoch");
+    check(rotated.snapshot(5).channels[0].status==SampleStatus::missing &&
+        !rotated.control_snapshot(5).channels[0],"restart clears observations and filter");
+    check(rotated.submit(obs(a),10)==SampleStatus::epoch_mismatch,"retired event rejected");
+    p=obs(a,1,1,4); p.epoch=next;
+    check(rotated.submit(p,10)==SampleStatus::before_epoch_start,"pre-epoch observation rejected");
+    p.observed_at=5; q=obs(b,1,1,5); q.epoch=next;
+    check(rotated.submit(p,10)==valid && rotated.submit(q,10)==valid,"new epoch observations");
+    check(rotated.control_snapshot(10).channels[0] &&
+        rotated.control_snapshot(10).channels[0]->epoch==next &&
+        !rotated.control_snapshot(10).channels[0]->predecessor_sequence,"new epoch control no old history");
+    check(rotated.restart(next,10)==RestartStatus::invalid_epoch,"no repeated epoch rotation");
+    auto maximum=next; maximum.timebase=std::numeric_limits<std::uint64_t>::max();
+    check(rotated.restart(maximum,0)==RestartStatus::restarted,"maximum epoch allowed");
+    check(rotated.restart({maximum.mapping,maximum.calibration,0},0)==RestartStatus::invalid_epoch,"epoch wrap rejected");
+    auto invalid_config=config; invalid_config.element_id=invalid_config.chamber_id;
+    MockSensor invalid_restart(invalid_config);
+    check(invalid_restart.restart(next,0)==RestartStatus::configuration_invalid,"invalid configuration not restarted");
     std::printf("THERMION_SENSOR_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

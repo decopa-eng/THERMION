@@ -2,12 +2,18 @@ name: WF04 original target foundation link
 on:
   push:
     paths:
-      - 'firmware/host/components/**'
+      - 'firmware/host/components/thm_contracts/include/thm/contracts.hpp'
+      - 'firmware/host/components/thm_platform/**'
+      - 'firmware/host/components/thm_runtime/**'
+      - 'firmware/host/components/thm_app/**'
       - 'firmware/target/**'
       - '.github/workflows/wf04-target-link.yml'
   pull_request:
     paths:
-      - 'firmware/host/components/**'
+      - 'firmware/host/components/thm_contracts/include/thm/contracts.hpp'
+      - 'firmware/host/components/thm_platform/**'
+      - 'firmware/host/components/thm_runtime/**'
+      - 'firmware/host/components/thm_app/**'
       - 'firmware/target/**'
       - '.github/workflows/wf04-target-link.yml'
 permissions:

@@ -7,3 +7,5 @@ Contract revision 2: ClockPort defaults invalid and returns an empty optional fo
 ## WF-06 bounded host sensor slice
 
 [Sensor contract and limits](../SENSOR-MOCK-SCOPE.md). thm_sensor is an isolated synthetic library and host test executable; not yet composed into the target or a product safety path. The prior four-module target receipt is unchanged. All fixture IDs/ticks/values are synthetic. No physical thresholds or filtering/calibration implementation.
+
+Sensor Rev02 adds explicit in-instance generation rotation and a distinct control-only synthetic two-point mean with freshness and provenance. See [scope](../SENSOR-MOCK-SCOPE.md). This is not a selected physical filter or durable epoch allocator.
