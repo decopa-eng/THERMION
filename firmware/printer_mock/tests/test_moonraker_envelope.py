@@ -1,6 +1,6 @@
 import json
 import unittest
-from moonraker_envelope import Field, Response, MAX_RESPONSE, MAX_ID, parse_query_response
+from moonraker_envelope import Field, Response, MAX_RESPONSE, MAX_DEPTH, MAX_ID, parse_query_response
 
 SENSOR = "temperature_sensor chamber"
 
@@ -97,6 +97,42 @@ class EnvelopeTests(unittest.TestCase):
             self.assertEqual(self.parse(raw).status, "invalid_json")
         for raw in (b"", b"x"*(MAX_RESPONSE+1), bytearray(fixture())):
             self.assertEqual(self.parse(raw).status, "invalid_size_or_input")
+
+    def test_explicit_depth_boundary(self):
+        # Response/root/result/status have three open containers; an extra
+        # field below status consumes the remaining permitted depth.
+        for container in ("array", "object", "mixed"):
+            for depth in (MAX_DEPTH-1, MAX_DEPTH, MAX_DEPTH+1, 1000):
+                with self.subTest(container=container, depth=depth):
+                    opens = []
+                    closes = []
+                    for n in range(depth-3):
+                        obj = container == "object" or (container == "mixed" and n % 2 == 0)
+                        opens.append(b'{"x":' if obj else b'[')
+                        closes.append(b'}' if obj else b']')
+                    raw = (b'{"jsonrpc":"2.0","id":7,"result":{"eventtime":0,'
+                           b'"status":{"webhooks":{"state":"ready"},"extra":'
+                           + b''.join(opens) + b'0' + b''.join(reversed(closes)) + b'}}}')
+                    self.assertLessEqual(len(raw), MAX_RESPONSE)
+                    self.assertEqual(self.parse(raw).status,
+                                     "decoded_observation" if depth <= MAX_DEPTH else "invalid_json")
+
+    def test_quoted_delimiters_and_escapes(self):
+        for text in ("["*100, "}"*100, '"'*100, chr(92)*101,
+                     (chr(92)+'"'+"]{")*30, "雪"+"["*100):
+            with self.subTest(text=text):
+                status = {"webhooks": {"state": "ready"}, "extra": text}
+                self.assertEqual(self.parse(fixture(status)).status, "decoded_observation")
+
+    def test_depth_rejected_before_decoder(self):
+        from unittest.mock import patch
+        raw = b'['*(MAX_DEPTH+1) + b'0' + b']'*(MAX_DEPTH+1)
+        with patch("moonraker_envelope.json.loads", side_effect=AssertionError("decoder invoked")):
+            self.assertEqual(self.parse(raw).status, "invalid_json")
+
+    def test_unbalanced_and_unterminated(self):
+        for raw in (b']', b'{', b'["unfinished', b'{"x":[0}', b'{"x":1}}'):
+            self.assertEqual(self.parse(raw).status, "invalid_json")
 
 
 if __name__ == "__main__":

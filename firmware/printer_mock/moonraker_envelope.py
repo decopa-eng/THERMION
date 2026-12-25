@@ -4,6 +4,7 @@ import json
 import math
 
 MAX_RESPONSE = 8192
+MAX_DEPTH = 32
 MAX_ID = (1 << 64) - 1
 MAX_SENSOR_NAME = 96
 
@@ -20,6 +21,35 @@ class Response:
     remote_eventtime: float | None = None
     job: Field = Field()
     temperature: Field = Field()
+
+
+def _check_depth(text):
+    # Bound structural nesting before the runtime JSON decoder is invoked.
+    # Quoted delimiters and escaped quotes/backslashes are not structure.
+    # Full syntax checking remains the responsibility of json.loads.
+    depth = 0
+    quoted = False
+    escaped = False
+    for char in text:
+        if quoted:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                quoted = False
+        elif char == '"':
+            quoted = True
+        elif char in "[{":
+            depth += 1
+            if depth > MAX_DEPTH:
+                raise ValueError("nesting limit")
+        elif char in "]}":
+            depth -= 1
+            if depth < 0:
+                raise ValueError("unbalanced nesting")
+    if depth or quoted or escaped:
+        raise ValueError("incomplete JSON")
 
 
 def _unique(pairs):
@@ -91,7 +121,9 @@ def parse_query_response(raw, *, expected_id, expected_session,
     if type(raw) is not bytes or not 0 < len(raw) <= MAX_RESPONSE:
         return Response("invalid_size_or_input")
     try:
-        root = json.loads(raw.decode("utf-8", errors="strict"),
+        decoded = raw.decode("utf-8", errors="strict")
+        _check_depth(decoded)
+        root = json.loads(decoded,
                           object_pairs_hook=_unique, parse_float=_finite_float,
                           parse_constant=_reject_constant)
     except (ValueError, UnicodeError, RecursionError, OverflowError):

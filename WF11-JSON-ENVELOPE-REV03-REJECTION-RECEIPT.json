@@ -1,0 +1,27 @@
+{
+  "status": "REJECTED_RUNTIME_DEPENDENT_JSON_DEPTH",
+  "tested_commit": "2bcac4a53ba83d4b7c321890be9d88d4ac6b8d06",
+  "run_id": 51848527740,
+  "jobs": {
+    "normal": 160295644700,
+    "sanitizer": 160295644485
+  },
+  "cpp_checks_per_profile": 2655,
+  "ctest_per_profile": 2,
+  "python_tests": 12,
+  "python_failures": 1,
+  "failed_test": "test_duplicate_keys_and_json_limits",
+  "expected": "invalid_json",
+  "observed": "invalid_envelope",
+  "warning_markers_per_profile": 0,
+  "other_workflows": [
+    51848527751,
+    51848527901,
+    51848527948,
+    51848527810
+  ],
+  "root_cause": "No explicit structural nesting limit before JSON decoder; runtime-dependent recursion behavior.",
+  "decision": "Add bounded pre-decode depth check; retain original negative test and add boundary/escape tests.",
+  "physical_operation_authorized": false,
+  "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE"
+}
