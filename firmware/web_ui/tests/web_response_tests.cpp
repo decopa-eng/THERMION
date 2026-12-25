@@ -23,7 +23,7 @@ int main(){
         check(status==WebAssetStatus::available?legacy.body.data()==shared.body.data():legacy.body.empty(),"status-only body disposition");
     }
     auto copy=original;copy.body={};
-    check(!shared.body.empty(),"legacy value mutation isolated");
+    check(copy.body.empty()&&!shared.body.empty(),"legacy value mutation isolated");
     for(auto a:admissions)for(auto m:methods)for(auto r:routes)for(auto e:encodings){
         auto p=plan_web_preview({a,m,r,e.present,e.value});
         unsigned expected=e.status;
