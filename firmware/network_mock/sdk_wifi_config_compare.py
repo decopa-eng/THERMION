@@ -3,6 +3,7 @@ No production profile or driver runtime change. Exact generated config delta.
 """
 import json
 import re
+from copy import deepcopy
 from target_object_experiment import require, sha
 
 # R038 configuration receipt: baseline -> bounded, not a product decision.
@@ -43,6 +44,31 @@ EXTRA = ("CONFIG_ESP_WIFI_SOFTAP_SUPPORT","CONFIG_ESP_WIFI_ENABLE_ROAMING_APP",
          "CONFIG_ESP_EVENT_LOOP_PROFILING","CONFIG_ESP_SYSTEM_EVENT_QUEUE_SIZE",
          "CONFIG_ESP_SYSTEM_EVENT_TASK_STACK_SIZE","CONFIG_LWIP_TCPIP_TASK_STACK_SIZE")
 OWNERS = ("inbox","registration","drain","health","stop","teardown","boot","binding","activation")
+# The root receipt also contains an ABI probe *record*, not an ABI size.
+# Explicit owner schema prevents missing, renamed or newly introduced fields
+# from being silently ignored; nested metadata is compared separately.
+ABI_FIELDS = {
+    "inbox": {"abi_bytes"},
+    "registration": {"abi_including_inbox_bytes"},
+    "drain": {"abi_bytes"},
+    "health": set(),
+    "stop": {"abi_bytes"},
+    "teardown": {"abi_including_registration_stop_drain_bytes"},
+    "boot": {"abi_bytes"},
+    "binding": {"abi_including_teardown_bytes"},
+    "activation": {"abi_bytes"},
+}
+
+def abi_sizes(owner, receipt):
+    expected=ABI_FIELDS[owner]
+    found={k for k in receipt if k.startswith("abi_")}
+    if owner=="inbox":
+        found.discard("abi_probe")
+    require(found==expected,"ABI field inventory: "+owner)
+    require(all(type(receipt[k]) is int and receipt[k]>0 for k in expected),
+            "invalid ABI size: "+owner)
+    return {k:receipt[k] for k in sorted(expected)}
+
 
 def parse(text):
     result={}
@@ -127,10 +153,71 @@ def selftest():
                     list(reversed(command(bounded_root)))):
         require(normalize_command(changed,bounded_root)!=a,"command negative accepted")
         count+=1
-    return count
+    return count+compare_selftest(base,cand)
+
+def compare_selftest(base,cand):
+    # Exercise the entire comparator, not just config parsing/normalization.
+    # Representative root+nested receipt shapes, deliberately different raw
+    # command and response paths with equal normalized commands and symbols.
+    def fixture(root):
+        def owner(name):
+            return {"source_sha256":"source-"+name,
+                    "metadata":{"normalized_command_sha256":"command-"+name,
+                                "expanded_command_sha256":root+"/expanded",
+                                "response_sha256":{root+"/flags":"raw"}},
+                    "undefined_symbols":["fixture U"],"unbounded_dynamic_rows":0,
+                    "text":10,"data":0,"bss":1,"max_frame":{"bytes":16},
+                    **{k:8 for k in ABI_FIELDS[name]}}
+        result=owner("inbox")
+        result.update({name:owner(name) for name in OWNERS if name!="inbox"})
+        result.update(compiler="fixture",direct_compile_commands=10,linked_image=False,
+                      sdkconfig_sha256=root+"/config",
+                      abi_probe={"source_sha256":"probe","symbols":["size B 0 8"],
+                                 "metadata":{"normalized_command_sha256":"probe-command",
+                                             "expanded_command_sha256":root+"/probe"}})
+        return result
+    a=fixture("/work/sdk_wifi")
+    b=fixture("/work/sdk_wifi_bounded")
+    result=compare(base,cand,a,b,0)
+    require(result["source_and_command_matches"]==9 and result["abi_probe_command_match"]
+            and result["totals"]=={"baseline":{"text":90,"data":0,"bss":9},
+                                  "bounded":{"text":90,"data":0,"bss":9}}
+            and result["metrics"]["inbox"]["abi"]=={"abi_bytes":8},"complete positive comparison")
+    # A changed resource measurement is a result, not a reason to reject
+    # the matched experiment.
+    changed=deepcopy(b)
+    changed["boot"]["text"]=12
+    require(compare(base,cand,a,changed,0)["totals"]["bounded"]["text"]==92,
+            "measured text delta retained")
+    def reject(label, mutate):
+        bad=deepcopy(b)
+        mutate(bad)
+        try: compare(base,cand,a,bad,0)
+        except ValueError: return 1
+        raise ValueError("receipt negative accepted: "+label)
+    negatives=(
+        ("missing ABI",lambda x:x.pop("abi_bytes")),
+        ("unexpected ABI",lambda x:x.update(abi_extra=8)),
+        ("invalid ABI type",lambda x:x.update(abi_bytes=True)),
+        ("changed ABI",lambda x:x["binding"].update(abi_including_teardown_bytes=16)),
+        ("missing nested ABI",lambda x:x["boot"].pop("abi_bytes")),
+        ("unexpected health ABI",lambda x:x["health"].update(abi_bytes=8)),
+        ("changed source",lambda x:x["health"].update(source_sha256="different")),
+        ("changed command",lambda x:x["boot"]["metadata"].update(normalized_command_sha256="different")),
+        ("changed imports",lambda x:x["stop"].update(undefined_symbols=[])),
+        ("unbounded frame",lambda x:x["drain"].update(unbounded_dynamic_rows=1)),
+        ("changed probe symbols",lambda x:x["abi_probe"].update(symbols=[])),
+        ("changed probe source",lambda x:x["abi_probe"].update(source_sha256="different")),
+        ("changed probe command",lambda x:x["abi_probe"]["metadata"].update(normalized_command_sha256="different")),
+        ("changed compiler",lambda x:x.update(compiler="different")),
+        ("changed inventory",lambda x:x.update(direct_compile_commands=9)),
+        ("linked image",lambda x:x.update(linked_image=True)),
+    )
+    return sum(reject(name,mutate) for name,mutate in negatives)
 
 def compare(base,candidate,baseline,limited,negative_cases):
     changes=check_pair(base,candidate)
+    require(baseline["linked_image"] is False and limited["linked_image"] is False,"unexpected linked image")
     require(baseline["compiler"]==limited["compiler"],"compiler drift")
     require(baseline["direct_compile_commands"]==limited["direct_compile_commands"]==10,
             "compile inventory drift")
@@ -148,12 +235,12 @@ def compare(base,candidate,baseline,limited,negative_cases):
                 "command drift: "+name)
         require(a["undefined_symbols"]==b["undefined_symbols"],"import drift: "+name)
         require(not a["unbounded_dynamic_rows"] and not b["unbounded_dynamic_rows"],"unbounded frame")
-        abi=[k for k in a if k.startswith("abi_")]
-        require(all(a[k]==b[k] for k in abi),"ABI drift: "+name)
+        abi=abi_sizes(name,a)
+        require(abi==abi_sizes(name,b),"ABI drift: "+name)
         fields=("text","data","bss")
         metrics[name]={"baseline":{k:a[k] for k in fields},"bounded":{k:b[k] for k in fields},
                        "frame_baseline":a["max_frame"]["bytes"],"frame_bounded":b["max_frame"]["bytes"],
-                       "abi":{k:a[k] for k in abi},"normalized_command_sha256":a["metadata"]["normalized_command_sha256"]}
+                       "abi":abi,"normalized_command_sha256":a["metadata"]["normalized_command_sha256"]}
     totals={p:{k:sum(v[p][k] for v in metrics.values()) for k in ("text","data","bss")} for p in ("baseline","bounded")}
     return {"scope":"MATCHED_ADAPTER_OBJECTS_ONLY_NOT_DRIVER_HEAP_OR_IMAGE",
             "config_delta":changes,"config_keys":len(base),"negative_cases_rejected":negative_cases,
@@ -165,3 +252,7 @@ def compare(base,candidate,baseline,limited,negative_cases):
             "source_and_command_matches":len(metrics),"abi_probe_command_match":True,
             "compiler":baseline["compiler"],"linked_image":False,
             "runtime_measured":False}
+
+
+if __name__=="__main__":
+    print("THERMION_SDK_CONFIG_COMPARATOR_SELFTEST "+json.dumps({"negative_cases_rejected":selftest(),"complete_positive_comparison":True},sort_keys=True))

@@ -30,6 +30,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: SDK configuration comparator self-test before builds
+        run: python3 firmware/network_mock/sdk_wifi_config_compare.py
       - run: |
           g++ --version
           cmake -S firmware/host -B "$RUNNER_TEMP/host" -G Ninja -DTHM_SANITIZERS=${{ matrix.sanitizer }} -DCMAKE_BUILD_TYPE=Debug

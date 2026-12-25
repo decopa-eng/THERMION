@@ -810,7 +810,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "VERIFIED_HOST_BOUNDED_CONFIG_REV49_TARGET_UNVERIFIED",
+    "status": "BOUNDED_CONFIG_REV49_ABI_METADATA_FAILURE_REV50_CI_PENDING",
     "scope": "SEPARATE_HOST_AND_TARGET_OBJECT_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -893,7 +893,7 @@
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify exact Rev49 target job; if failure inspect exact command difference, do not weaken comparison. No product promotion.",
+    "next": "Verify explicit ABI size schema and full comparator positive/negative tests in host CI before matched target experiment; preserve all probe and exact config checks.",
     "receipt": "WF10-SDK-WIFI-BOUNDED-REV49-RECEIPT.json",
     "tested_commit": "ac8f50d51c263f877f0c774998fd350f2cd2c5c9",
     "run_id": 51788262439,
@@ -8835,9 +8835,10 @@
     "sdk_wifi_bounded_config_experiment": {
       "run_id": 51788262516,
       "job_id": 160103361806,
-      "status": "in_progress",
-      "conclusion": null,
-      "receipt_verified": false
+      "status": "completed",
+      "conclusion": "failure",
+      "receipt_verified": false,
+      "diagnostic": "ABI drift: inbox"
     }
   }
 }

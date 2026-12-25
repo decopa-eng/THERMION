@@ -1,5 +1,5 @@
 {
-  "status": "VERIFIED_HOST_BOUNDED_CONFIG_REV49_TARGET_UNVERIFIED",
+  "status": "VERIFIED_HOST_BOUNDED_CONFIG_REV49_TARGET_COMPARISON_FAILED",
   "tested_commit": "ac8f50d51c263f877f0c774998fd350f2cd2c5c9",
   "host_run_id": 51788262439,
   "host_jobs": {
@@ -21,9 +21,637 @@
   "target_experiment": {
     "run_id": 51788262516,
     "job_id": 160103361806,
-    "status": "in_progress",
-    "conclusion": null,
-    "receipt_verified": false
+    "status": "completed",
+    "conclusion": "failure",
+    "receipt_verified": false,
+    "diagnostic": "ValueError: ABI drift: inbox",
+    "baseline_object_receipt": {
+      "abi_bytes": 104,
+      "abi_probe": {
+        "metadata": {
+          "expanded_command_sha256": "a4a3c1161e51b4a4fcdfc0b1e4541f5b96dd12e273a1115cc4a2ee23146438aa",
+          "normalized_command_sha256": "4ab20f74eb2b08151f347f63fd20c0bdf866712d37451e7f7f2a8a34f7fcdc35",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_wifi/build/toolchain/cxxflags": "f3c8c3c18b9e2688b51baf711c7e0a92f750365ba894be92651855a45995120e"
+          }
+        },
+        "source_sha256": "6470719db1ef0528b95ab5be1f606742d9d118538b2c4a1444007e6f20300cd4",
+        "symbols": [
+          "thm_sdk_binding_abi B 0 110",
+          "thm_sdk_boot_abi B 0 8",
+          "thm_sdk_drain_abi B 0 30",
+          "thm_sdk_inbox_abi B 0 68",
+          "thm_sdk_registration_abi B 0 78",
+          "thm_sdk_start_abi B 0 18",
+          "thm_sdk_stop_abi B 0 20",
+          "thm_sdk_teardown_abi B 0 e8"
+        ]
+      },
+      "activation": {
+        "abi_bytes": 24,
+        "bss": 0,
+        "data": 0,
+        "max_frame": {
+          "bytes": 48,
+          "function": "sdk_wifi_start_probe.cpp:4:16:thm::WifiStartPhase thm::SdkWifiStartProbe::request(uint64_t, uint64_t, bool, bool, bool)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "4621418bb8b6ac37962b537029ad3dbd66a3bec8be3d85431d9cab494afadfc8",
+          "normalized_command_sha256": "80b3016de8a09ff2761ce5285243cfeddc2b4440f35ff8c5932ff198a09a932d",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_wifi/build/toolchain/cxxflags": "f3c8c3c18b9e2688b51baf711c7e0a92f750365ba894be92651855a45995120e"
+          }
+        },
+        "source_sha256": "ff7143fa4899f93f73ab49975141656cc0648bfa5bb9462c3718144588f785d0",
+        "stack_rows": 2,
+        "text": 236,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "esp_wifi_get_mode U         ",
+          "esp_wifi_start U         "
+        ]
+      },
+      "binding": {
+        "abi_including_teardown_bytes": 272,
+        "bss": 0,
+        "data": 0,
+        "max_frame": {
+          "bytes": 48,
+          "function": "sdk_wifi_prepared_session.cpp:14:16:thm::WifiStartPhase thm::SdkWifiPreparedSession::request_start(uint64_t, uint64_t, bool, bool, bool)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "aad22a3269fb71250bcf6e1a884f363f9902e416d7ec00b292f08e1361547c6e",
+          "normalized_command_sha256": "c2d26cdcae78088e04f244805e9d1a6bc18f4d9d5195115a770eaa39f829367f",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_wifi/build/toolchain/cxxflags": "f3c8c3c18b9e2688b51baf711c7e0a92f750365ba894be92651855a45995120e"
+          }
+        },
+        "source_sha256": "485ee50350d35f33d8932bc478b70434889f771ccdb1a9651016d3172433e5d7",
+        "stack_rows": 9,
+        "text": 796,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "_ZN3thm12SdkWifiInboxC1EP13esp_netif_obj U         ",
+          "_ZN3thm15SdkWifiTeardown15take_start_onlyEv U         ",
+          "_ZN3thm15SdkWifiTeardown17confirm_producersENS_19WifiProducerReceiptEy U         ",
+          "_ZN3thm15SdkWifiTeardown4pollEy U         ",
+          "_ZN3thm15SdkWifiTeardown5beginEyyybb U         ",
+          "_ZN3thm15SdkWifiTeardown6attachEv U         ",
+          "_ZN3thm15SdkWifiTeardown6cancelEv U         ",
+          "_ZN3thm17SdkWifiStartProbe4pollEyb U         ",
+          "_ZN3thm17SdkWifiStartProbe7requestEyybbb U         ",
+          "_ZN3thm25sdk_wifi_netif_membershipEP13esp_netif_obj U         ",
+          "memcpy U         ",
+          "memset U         "
+        ]
+      },
+      "boot": {
+        "abi_bytes": 8,
+        "bss": 1,
+        "data": 0,
+        "max_frame": {
+          "bytes": 208,
+          "function": "sdk_wifi_boot_preparation.cpp:18:16:thm::WifiBootResult thm::SdkWifiBootPreparation::prepare(bool)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "511e3d6500e45d202021c855e0de6c33e64fef3476f75cde49c894f985773657",
+          "normalized_command_sha256": "0c0557ab209c9fa0ce0ca0dc0f9218adbd1d0f06418cede835c9a62d061e4540",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_wifi/build/toolchain/cxxflags": "f3c8c3c18b9e2688b51baf711c7e0a92f750365ba894be92651855a45995120e"
+          }
+        },
+        "source_sha256": "5ad6002614c26c0142c3422f1f72a685e8e8899c46e74373b41d528babf8bd76",
+        "stack_rows": 1,
+        "text": 372,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "_g_esp_netif_inherent_sta_config U         ",
+          "_g_esp_netif_netstack_default_wifi_sta U         ",
+          "esp_event_loop_create_default U         ",
+          "esp_netif_attach_wifi_station U         ",
+          "esp_netif_init U         ",
+          "esp_netif_new U         ",
+          "esp_wifi_init U         ",
+          "esp_wifi_set_default_wifi_sta_handlers U         ",
+          "esp_wifi_set_mode U         ",
+          "esp_wifi_set_storage U         ",
+          "g_wifi_default_wpa_crypto_funcs U         ",
+          "g_wifi_osi_funcs U         ",
+          "memcpy U         ",
+          "memset U         ",
+          "vPortEnterCritical U         ",
+          "vPortExitCritical U         "
+        ]
+      },
+      "bss": 0,
+      "compiler": "riscv32-esp-elf-g++ (crosstool-NG esp-15.2.0_20251204) 15.2.0",
+      "configure_probes": {
+        "CMakeFiles/4.0.3/CMakeDetermineCompilerABI_C.bin": "c040a9719d4e95cd84bf6b85d56b98307b08ffc51051b892bc13b37661bc778a",
+        "CMakeFiles/4.0.3/CMakeDetermineCompilerABI_CXX.bin": "711cd9ea0ba4bf3f7ea0ab516535b3a5d1641abf52729d5d036ec67ccf40ede7"
+      },
+      "data": 0,
+      "direct_compile_commands": 10,
+      "drain": {
+        "abi_bytes": 48,
+        "bss": 4,
+        "data": 0,
+        "max_frame": {
+          "bytes": 80,
+          "function": "sdk_wifi_drain_probe.cpp:23:16:thm::WifiFencePhase thm::SdkWifiDrainProbe::begin(uint64_t, uint64_t, bool, bool)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "82f5a48e77d604bf3cda92d8e509291c3f73a69917b89aaecf22cb359443fd09",
+          "normalized_command_sha256": "03640897a422aa41c6ee8dd063964a82d77ff9acd071d3531cf79b3c38f2056d",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_wifi/build/toolchain/cxxflags": "f3c8c3c18b9e2688b51baf711c7e0a92f750365ba894be92651855a45995120e"
+          }
+        },
+        "source_sha256": "ef2d16a4696c9ac59f75f7ab65ed50d8f46660d3eca130e604a2d9517031292b",
+        "stack_rows": 4,
+        "text": 690,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "esp_event_handler_instance_register U         ",
+          "esp_event_handler_instance_unregister U         ",
+          "esp_event_post U         ",
+          "vPortEnterCritical U         ",
+          "vPortExitCritical U         "
+        ]
+      },
+      "health": {
+        "bss": 0,
+        "data": 0,
+        "max_frame": {
+          "bytes": 48,
+          "function": "sdk_wifi_health.cpp:31:19:thm::WifiHealthVerdict thm::sdk_wifi_health(esp_netif_t*, WifiIpv4Tuple)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "96d117b05d427f33efd15637b87c80a843f83558210ca032b7fdc5cae12731d0",
+          "normalized_command_sha256": "53efaf2dcef3238fd0c006bea88228c0a5f96512d3333378d6a96d3270cbe15c",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_wifi/build/toolchain/cxxflags": "f3c8c3c18b9e2688b51baf711c7e0a92f750365ba894be92651855a45995120e"
+          }
+        },
+        "source_sha256": "974463410a8ffd69bde6edba39c155b867bc61a5e4a5d28794490e31a868473f",
+        "stack_rows": 3,
+        "text": 268,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "esp_netif_get_ip_info U         ",
+          "esp_netif_get_netif_impl U         ",
+          "esp_netif_is_netif_up U         ",
+          "esp_netif_tcpip_exec U         ",
+          "esp_wifi_sta_get_aid U         ",
+          "netif_get_by_index U         "
+        ]
+      },
+      "linked_image": false,
+      "max_frame": {
+        "bytes": 112,
+        "function": "sdk_wifi_inbox.cpp:31:6:static void thm::SdkWifiInbox::callback(void*, esp_event_base_t, int32_t, void*)",
+        "qualifier": "static"
+      },
+      "metadata": {
+        "expanded_command_sha256": "8704a36fa3667703035c0f5eb1960d38e44e4ec6679ac6fcd86222b13cc5d8af",
+        "normalized_command_sha256": "9f1bca12d83771828b4b3769be1477ff0e4ddfb5a4b82268a734220dfcb166f7",
+        "removed_temp_flags": [],
+        "response_sha256": {
+          "/work/sdk_wifi/build/toolchain/cxxflags": "f3c8c3c18b9e2688b51baf711c7e0a92f750365ba894be92651855a45995120e"
+        }
+      },
+      "registration": {
+        "abi_including_inbox_bytes": 120,
+        "bss": 0,
+        "data": 0,
+        "max_frame": {
+          "bytes": 48,
+          "function": "sdk_wifi_registration.cpp:18:23:thm::WifiRegistrationPhase thm::SdkWifiRegistration::attach()",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "3c86d37856ea68e8819702925c8def535a3a9de8e4ef524204a37cf1a348af73",
+          "normalized_command_sha256": "1b8888ccd3681f0983fddb008d6c5b63ee343ab75964f5ff36d13880ad1d1ae2",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_wifi/build/toolchain/cxxflags": "f3c8c3c18b9e2688b51baf711c7e0a92f750365ba894be92651855a45995120e"
+          }
+        },
+        "source_sha256": "6cc938dd995b96fcd2445aafa1fa3c0b3761c84fcccbe1722c9ec62f495df1fd",
+        "stack_rows": 7,
+        "text": 606,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "IP_EVENT U         ",
+          "WIFI_EVENT U         ",
+          "_ZN3thm12SdkWifiInbox15take_start_onlyEv U         ",
+          "_ZN3thm12SdkWifiInbox4takeEv U         ",
+          "_ZN3thm12SdkWifiInbox6retireEv U         ",
+          "_ZN3thm12SdkWifiInbox8callbackEPvPKclS1_ U         ",
+          "esp_event_handler_instance_register U         ",
+          "esp_event_handler_instance_unregister U         "
+        ]
+      },
+      "scope": "sdk_callback_collector_compile_only",
+      "sdkconfig_sha256": "5e8d34d0d943b9478e6ec2f12023179a14a6e6a477a004068fe3b0a087ca3460",
+      "source_sha256": "86ab3ad08cd9366cc47aad964703ffe02e1bd29e777bd99f335429ea925cdc98",
+      "stack_rows": 7,
+      "stop": {
+        "abi_bytes": 32,
+        "bss": 0,
+        "data": 0,
+        "max_frame": {
+          "bytes": 48,
+          "function": "sdk_wifi_stop_probe.cpp:20:15:thm::WifiStopPhase thm::SdkWifiStopProbe::request(uint64_t, uint64_t, bool)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "e3939b854e552e46e8dc8baac5fc567f0884e48509fd735240fbedcd410b7778",
+          "normalized_command_sha256": "1b9abb22f1ac4818e92d9944058f387ec053ae1b766871c4976231a3e388064a",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_wifi/build/toolchain/cxxflags": "f3c8c3c18b9e2688b51baf711c7e0a92f750365ba894be92651855a45995120e"
+          }
+        },
+        "source_sha256": "fe2c3497b2ece886aacd24d6e821679b3b20c636477329edb9e2e08817bd0bc6",
+        "stack_rows": 6,
+        "text": 400,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "esp_netif_dhcpc_get_status U         ",
+          "esp_netif_is_netif_up U         ",
+          "esp_wifi_get_mode U         ",
+          "esp_wifi_stop U         "
+        ]
+      },
+      "teardown": {
+        "abi_including_registration_stop_drain_bytes": 232,
+        "bss": 0,
+        "data": 0,
+        "max_frame": {
+          "bytes": 64,
+          "function": "sdk_wifi_teardown.cpp:28:19:thm::WifiTeardownPhase thm::SdkWifiTeardown::begin(uint64_t, uint64_t, uint64_t, bool, bool)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "b77aab12eb168d64b4a2020413365ad87c3fcb99eea260248c08ee98bd290731",
+          "normalized_command_sha256": "07eba81b11287601580a383f1c6e1fd2465603d0dcb229367e443a62620f19a1",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_wifi/build/toolchain/cxxflags": "f3c8c3c18b9e2688b51baf711c7e0a92f750365ba894be92651855a45995120e"
+          }
+        },
+        "source_sha256": "89b0d7827f49869fe1488553cca2601ee97a2a877d5ab84452656be797d7af63",
+        "stack_rows": 16,
+        "text": 936,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "_ZN3thm16SdkWifiStopProbe4pollEy U         ",
+          "_ZN3thm16SdkWifiStopProbe7requestEyyb U         ",
+          "_ZN3thm17SdkWifiDrainProbe4pollEy U         ",
+          "_ZN3thm17SdkWifiDrainProbe5beginEyybb U         ",
+          "_ZN3thm17SdkWifiDrainProbe5closeEv U         ",
+          "_ZN3thm19SdkWifiRegistration15take_start_onlyEv U         ",
+          "_ZN3thm19SdkWifiRegistration4takeEv U         ",
+          "_ZN3thm19SdkWifiRegistration5closeEv U         ",
+          "_ZN3thm19SdkWifiRegistration6attachEv U         "
+        ]
+      },
+      "text": 806,
+      "unbounded_dynamic_rows": 0,
+      "undefined_symbols": [
+        "IP_EVENT U         ",
+        "WIFI_EVENT U         ",
+        "memcpy U         ",
+        "memset U         ",
+        "vPortEnterCritical U         ",
+        "vPortExitCritical U         "
+      ]
+    },
+    "bounded_object_receipt": {
+      "abi_bytes": 104,
+      "abi_probe": {
+        "metadata": {
+          "expanded_command_sha256": "7460c4b9344a998668493140c1ef2048b84fa9d0dd09e7beaea546446079f902",
+          "normalized_command_sha256": "4ab20f74eb2b08151f347f63fd20c0bdf866712d37451e7f7f2a8a34f7fcdc35",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_wifi_bounded/build/toolchain/cxxflags": "7bcdf606d29c81bcb81d8480ce6d81693332aff484e90114ceeca1162e60b28a"
+          }
+        },
+        "source_sha256": "6470719db1ef0528b95ab5be1f606742d9d118538b2c4a1444007e6f20300cd4",
+        "symbols": [
+          "thm_sdk_binding_abi B 0 110",
+          "thm_sdk_boot_abi B 0 8",
+          "thm_sdk_drain_abi B 0 30",
+          "thm_sdk_inbox_abi B 0 68",
+          "thm_sdk_registration_abi B 0 78",
+          "thm_sdk_start_abi B 0 18",
+          "thm_sdk_stop_abi B 0 20",
+          "thm_sdk_teardown_abi B 0 e8"
+        ]
+      },
+      "activation": {
+        "abi_bytes": 24,
+        "bss": 0,
+        "data": 0,
+        "max_frame": {
+          "bytes": 48,
+          "function": "sdk_wifi_start_probe.cpp:4:16:thm::WifiStartPhase thm::SdkWifiStartProbe::request(uint64_t, uint64_t, bool, bool, bool)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "e0ce575758105853f48b47d41d60e60a83123e40f90a433fb47507de8b58f5e6",
+          "normalized_command_sha256": "80b3016de8a09ff2761ce5285243cfeddc2b4440f35ff8c5932ff198a09a932d",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_wifi_bounded/build/toolchain/cxxflags": "7bcdf606d29c81bcb81d8480ce6d81693332aff484e90114ceeca1162e60b28a"
+          }
+        },
+        "source_sha256": "ff7143fa4899f93f73ab49975141656cc0648bfa5bb9462c3718144588f785d0",
+        "stack_rows": 2,
+        "text": 236,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "esp_wifi_get_mode U         ",
+          "esp_wifi_start U         "
+        ]
+      },
+      "binding": {
+        "abi_including_teardown_bytes": 272,
+        "bss": 0,
+        "data": 0,
+        "max_frame": {
+          "bytes": 48,
+          "function": "sdk_wifi_prepared_session.cpp:14:16:thm::WifiStartPhase thm::SdkWifiPreparedSession::request_start(uint64_t, uint64_t, bool, bool, bool)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "0c3a18d09c8b63fcdc83d9e770d80cd99e59e94a0c5d4878458c2eb783c457f0",
+          "normalized_command_sha256": "c2d26cdcae78088e04f244805e9d1a6bc18f4d9d5195115a770eaa39f829367f",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_wifi_bounded/build/toolchain/cxxflags": "7bcdf606d29c81bcb81d8480ce6d81693332aff484e90114ceeca1162e60b28a"
+          }
+        },
+        "source_sha256": "485ee50350d35f33d8932bc478b70434889f771ccdb1a9651016d3172433e5d7",
+        "stack_rows": 9,
+        "text": 796,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "_ZN3thm12SdkWifiInboxC1EP13esp_netif_obj U         ",
+          "_ZN3thm15SdkWifiTeardown15take_start_onlyEv U         ",
+          "_ZN3thm15SdkWifiTeardown17confirm_producersENS_19WifiProducerReceiptEy U         ",
+          "_ZN3thm15SdkWifiTeardown4pollEy U         ",
+          "_ZN3thm15SdkWifiTeardown5beginEyyybb U         ",
+          "_ZN3thm15SdkWifiTeardown6attachEv U         ",
+          "_ZN3thm15SdkWifiTeardown6cancelEv U         ",
+          "_ZN3thm17SdkWifiStartProbe4pollEyb U         ",
+          "_ZN3thm17SdkWifiStartProbe7requestEyybbb U         ",
+          "_ZN3thm25sdk_wifi_netif_membershipEP13esp_netif_obj U         ",
+          "memcpy U         ",
+          "memset U         "
+        ]
+      },
+      "boot": {
+        "abi_bytes": 8,
+        "bss": 1,
+        "data": 0,
+        "max_frame": {
+          "bytes": 208,
+          "function": "sdk_wifi_boot_preparation.cpp:18:16:thm::WifiBootResult thm::SdkWifiBootPreparation::prepare(bool)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "f28afc07e24ce6d33d78a9ed77a47107871c4bb10760e61f16466d14bb813f7b",
+          "normalized_command_sha256": "0c0557ab209c9fa0ce0ca0dc0f9218adbd1d0f06418cede835c9a62d061e4540",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_wifi_bounded/build/toolchain/cxxflags": "7bcdf606d29c81bcb81d8480ce6d81693332aff484e90114ceeca1162e60b28a"
+          }
+        },
+        "source_sha256": "5ad6002614c26c0142c3422f1f72a685e8e8899c46e74373b41d528babf8bd76",
+        "stack_rows": 1,
+        "text": 372,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "_g_esp_netif_inherent_sta_config U         ",
+          "_g_esp_netif_netstack_default_wifi_sta U         ",
+          "esp_event_loop_create_default U         ",
+          "esp_netif_attach_wifi_station U         ",
+          "esp_netif_init U         ",
+          "esp_netif_new U         ",
+          "esp_wifi_init U         ",
+          "esp_wifi_set_default_wifi_sta_handlers U         ",
+          "esp_wifi_set_mode U         ",
+          "esp_wifi_set_storage U         ",
+          "g_wifi_default_wpa_crypto_funcs U         ",
+          "g_wifi_osi_funcs U         ",
+          "memcpy U         ",
+          "memset U         ",
+          "vPortEnterCritical U         ",
+          "vPortExitCritical U         "
+        ]
+      },
+      "bss": 0,
+      "compiler": "riscv32-esp-elf-g++ (crosstool-NG esp-15.2.0_20251204) 15.2.0",
+      "configure_probes": {
+        "CMakeFiles/4.0.3/CMakeDetermineCompilerABI_C.bin": "c040a9719d4e95cd84bf6b85d56b98307b08ffc51051b892bc13b37661bc778a",
+        "CMakeFiles/4.0.3/CMakeDetermineCompilerABI_CXX.bin": "711cd9ea0ba4bf3f7ea0ab516535b3a5d1641abf52729d5d036ec67ccf40ede7"
+      },
+      "data": 0,
+      "direct_compile_commands": 10,
+      "drain": {
+        "abi_bytes": 48,
+        "bss": 4,
+        "data": 0,
+        "max_frame": {
+          "bytes": 80,
+          "function": "sdk_wifi_drain_probe.cpp:23:16:thm::WifiFencePhase thm::SdkWifiDrainProbe::begin(uint64_t, uint64_t, bool, bool)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "c34dfdbb9beffd9fff2a3d4b9eb9f33ba884a671a0552538878c297b431e5770",
+          "normalized_command_sha256": "03640897a422aa41c6ee8dd063964a82d77ff9acd071d3531cf79b3c38f2056d",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_wifi_bounded/build/toolchain/cxxflags": "7bcdf606d29c81bcb81d8480ce6d81693332aff484e90114ceeca1162e60b28a"
+          }
+        },
+        "source_sha256": "ef2d16a4696c9ac59f75f7ab65ed50d8f46660d3eca130e604a2d9517031292b",
+        "stack_rows": 4,
+        "text": 690,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "esp_event_handler_instance_register U         ",
+          "esp_event_handler_instance_unregister U         ",
+          "esp_event_post U         ",
+          "vPortEnterCritical U         ",
+          "vPortExitCritical U         "
+        ]
+      },
+      "health": {
+        "bss": 0,
+        "data": 0,
+        "max_frame": {
+          "bytes": 48,
+          "function": "sdk_wifi_health.cpp:31:19:thm::WifiHealthVerdict thm::sdk_wifi_health(esp_netif_t*, WifiIpv4Tuple)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "1607e2b03b81d3aaa748c3860336256a31b455e665804aada7aeb2c11d10e308",
+          "normalized_command_sha256": "53efaf2dcef3238fd0c006bea88228c0a5f96512d3333378d6a96d3270cbe15c",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_wifi_bounded/build/toolchain/cxxflags": "7bcdf606d29c81bcb81d8480ce6d81693332aff484e90114ceeca1162e60b28a"
+          }
+        },
+        "source_sha256": "974463410a8ffd69bde6edba39c155b867bc61a5e4a5d28794490e31a868473f",
+        "stack_rows": 3,
+        "text": 268,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "esp_netif_get_ip_info U         ",
+          "esp_netif_get_netif_impl U         ",
+          "esp_netif_is_netif_up U         ",
+          "esp_netif_tcpip_exec U         ",
+          "esp_wifi_sta_get_aid U         ",
+          "netif_get_by_index U         "
+        ]
+      },
+      "linked_image": false,
+      "max_frame": {
+        "bytes": 112,
+        "function": "sdk_wifi_inbox.cpp:31:6:static void thm::SdkWifiInbox::callback(void*, esp_event_base_t, int32_t, void*)",
+        "qualifier": "static"
+      },
+      "metadata": {
+        "expanded_command_sha256": "26f696d11ad4f02e10ec75c130be4d804a38c08f3b2a8c7c9663a7274a56e020",
+        "normalized_command_sha256": "9f1bca12d83771828b4b3769be1477ff0e4ddfb5a4b82268a734220dfcb166f7",
+        "removed_temp_flags": [],
+        "response_sha256": {
+          "/work/sdk_wifi_bounded/build/toolchain/cxxflags": "7bcdf606d29c81bcb81d8480ce6d81693332aff484e90114ceeca1162e60b28a"
+        }
+      },
+      "registration": {
+        "abi_including_inbox_bytes": 120,
+        "bss": 0,
+        "data": 0,
+        "max_frame": {
+          "bytes": 48,
+          "function": "sdk_wifi_registration.cpp:18:23:thm::WifiRegistrationPhase thm::SdkWifiRegistration::attach()",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "9d0f38061b0ec583e6c153ef761bf4f2ad268779526fecb251ddca672d650a16",
+          "normalized_command_sha256": "1b8888ccd3681f0983fddb008d6c5b63ee343ab75964f5ff36d13880ad1d1ae2",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_wifi_bounded/build/toolchain/cxxflags": "7bcdf606d29c81bcb81d8480ce6d81693332aff484e90114ceeca1162e60b28a"
+          }
+        },
+        "source_sha256": "6cc938dd995b96fcd2445aafa1fa3c0b3761c84fcccbe1722c9ec62f495df1fd",
+        "stack_rows": 7,
+        "text": 606,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "IP_EVENT U         ",
+          "WIFI_EVENT U         ",
+          "_ZN3thm12SdkWifiInbox15take_start_onlyEv U         ",
+          "_ZN3thm12SdkWifiInbox4takeEv U         ",
+          "_ZN3thm12SdkWifiInbox6retireEv U         ",
+          "_ZN3thm12SdkWifiInbox8callbackEPvPKclS1_ U         ",
+          "esp_event_handler_instance_register U         ",
+          "esp_event_handler_instance_unregister U         "
+        ]
+      },
+      "scope": "sdk_callback_collector_compile_only",
+      "sdkconfig_sha256": "e1a6527bdf5569ad29f4d9635170f4a88909e2139ad0d6eb0b64a87154432c99",
+      "source_sha256": "86ab3ad08cd9366cc47aad964703ffe02e1bd29e777bd99f335429ea925cdc98",
+      "stack_rows": 7,
+      "stop": {
+        "abi_bytes": 32,
+        "bss": 0,
+        "data": 0,
+        "max_frame": {
+          "bytes": 48,
+          "function": "sdk_wifi_stop_probe.cpp:20:15:thm::WifiStopPhase thm::SdkWifiStopProbe::request(uint64_t, uint64_t, bool)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "a5f3333f1f1d0485139cf89fc0d902d0fcc92f6fc72121a4f0bc255ad281940a",
+          "normalized_command_sha256": "1b9abb22f1ac4818e92d9944058f387ec053ae1b766871c4976231a3e388064a",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_wifi_bounded/build/toolchain/cxxflags": "7bcdf606d29c81bcb81d8480ce6d81693332aff484e90114ceeca1162e60b28a"
+          }
+        },
+        "source_sha256": "fe2c3497b2ece886aacd24d6e821679b3b20c636477329edb9e2e08817bd0bc6",
+        "stack_rows": 6,
+        "text": 400,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "esp_netif_dhcpc_get_status U         ",
+          "esp_netif_is_netif_up U         ",
+          "esp_wifi_get_mode U         ",
+          "esp_wifi_stop U         "
+        ]
+      },
+      "teardown": {
+        "abi_including_registration_stop_drain_bytes": 232,
+        "bss": 0,
+        "data": 0,
+        "max_frame": {
+          "bytes": 64,
+          "function": "sdk_wifi_teardown.cpp:28:19:thm::WifiTeardownPhase thm::SdkWifiTeardown::begin(uint64_t, uint64_t, uint64_t, bool, bool)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "8c6773a2484eac0540bd45cffcb88a3aa42e03c9ea9d98ddc172ee0c17d293e7",
+          "normalized_command_sha256": "07eba81b11287601580a383f1c6e1fd2465603d0dcb229367e443a62620f19a1",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_wifi_bounded/build/toolchain/cxxflags": "7bcdf606d29c81bcb81d8480ce6d81693332aff484e90114ceeca1162e60b28a"
+          }
+        },
+        "source_sha256": "89b0d7827f49869fe1488553cca2601ee97a2a877d5ab84452656be797d7af63",
+        "stack_rows": 16,
+        "text": 936,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "_ZN3thm16SdkWifiStopProbe4pollEy U         ",
+          "_ZN3thm16SdkWifiStopProbe7requestEyyb U         ",
+          "_ZN3thm17SdkWifiDrainProbe4pollEy U         ",
+          "_ZN3thm17SdkWifiDrainProbe5beginEyybb U         ",
+          "_ZN3thm17SdkWifiDrainProbe5closeEv U         ",
+          "_ZN3thm19SdkWifiRegistration15take_start_onlyEv U         ",
+          "_ZN3thm19SdkWifiRegistration4takeEv U         ",
+          "_ZN3thm19SdkWifiRegistration5closeEv U         ",
+          "_ZN3thm19SdkWifiRegistration6attachEv U         "
+        ]
+      },
+      "text": 806,
+      "unbounded_dynamic_rows": 0,
+      "undefined_symbols": [
+        "IP_EVENT U         ",
+        "WIFI_EVENT U         ",
+        "memcpy U         ",
+        "memset U         ",
+        "vPortEnterCritical U         ",
+        "vPortExitCritical U         "
+      ]
+    },
+    "decision": "Nine normalized owner commands and one ABI probe normalized command/source/symbol inventory match. Root ABI filter also selected the nested abi_probe metadata containing profile-specific raw paths. Compare explicit owner ABI size schema and retain separate probe checks. No matched final result claimed."
   },
   "scope": "MATCHED_BASELINE_AND_BOUNDED_CONFIG_ADAPTER_OBJECTS_ONLY",
   "limits": [
