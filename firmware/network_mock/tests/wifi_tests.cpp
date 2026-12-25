@@ -47,6 +47,10 @@ int main(){
     check(w.poll(117)==retired,"inclusive deadline");
     check(w.cleanup_complete(3,117)==ok&&w.view().phase==LinkPhase::stopped,"retry budget exhausted");
     check(w.poll(200)==ignored&&w.start(200)==LinkResult::rejected,"no automatic restart");
+    MockWifi conflict(policy);check(conflict.start(0)==ok&&ready(conflict,1,1),"duplicate conflict setup");
+    check(conflict.event({1,2,LinkEventKind::disconnected},1)==retired,"same sequence different event retires");
+    unavailable(conflict);
+    check(conflict.view().cleanup_required,"conflict retains ownership");
     MockWifi gap(policy);check(gap.start(0)==ok,"gap start");
     check(gap.event({1,2,assoc},0)==retired,"gap retires");unavailable(gap);
     MockWifi zero(policy);check(zero.start(0)==ok,"zero start");

@@ -1,0 +1,23 @@
+{
+  "status": "VERIFIED_ISOLATED_NETWORK_LIFECYCLE_REV01",
+  "tested_commit": "67c0d37d69afe00b24d555436551d16b28d238bf",
+  "run_id": 51762830753,
+  "job_ids": [
+    160021805110,
+    160021805431
+  ],
+  "normal_and_asan_ubsan": true,
+  "existing_host_assertions_per_profile": 1667,
+  "network_assertions_per_profile": 78,
+  "combined_assertions_per_profile": 1745,
+  "ctest_cases_per_profile": 16,
+  "warning_markers": 0,
+  "other_successful_runs": [
+    51762830755,
+    51762830720,
+    51762830678
+  ],
+  "scope": "SERIALIZED_SYNTHETIC_NETWORK_FIXTURE_ONLY",
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

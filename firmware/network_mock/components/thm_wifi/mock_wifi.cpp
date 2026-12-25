@@ -30,7 +30,7 @@ bool MockWifi::schedule(Tick t, Tick delay) noexcept {
 LinkResult MockWifi::begin(Tick t) noexcept {
     if(cleanup_||terminal_||attempts_>=policy_.maximum_attempts) return LinkResult::unavailable;
     if(!schedule(t,policy_.connect_timeout)) return LinkResult::unavailable;
-    ++attempts_; ++attempt_; sequence_=0;
+    ++attempts_; ++attempt_; sequence_=0; last_kind_.reset();
     cleanup_=true; phase_=LinkPhase::connecting;
     return LinkResult::accepted;
 }
@@ -54,9 +54,13 @@ LinkResult MockWifi::event(LinkEvent e, Tick t) noexcept {
        deadline_ && t>=*deadline_) { retire(false); return LinkResult::retired; }
     if(!cleanup_ || phase_==LinkPhase::retiring || e.attempt!=attempt_) return LinkResult::ignored;
     if(e.sequence==0) { retire(false); return LinkResult::retired; }
-    if(e.sequence<=sequence_) return LinkResult::ignored;
+    if(e.sequence<sequence_) return LinkResult::ignored;
+    if(e.sequence==sequence_) {
+        if(last_kind_&&*last_kind_==e.kind) return LinkResult::ignored;
+        retire(false); return LinkResult::retired;
+    }
     if(e.sequence-sequence_!=1) { retire(false); return LinkResult::retired; }
-    sequence_=e.sequence;
+    sequence_=e.sequence; last_kind_=e.kind;
     switch(e.kind) {
     case LinkEventKind::associated:
         if(phase_==LinkPhase::connecting) { phase_=LinkPhase::associated; return LinkResult::accepted; }

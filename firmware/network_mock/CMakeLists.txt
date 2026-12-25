@@ -21,3 +21,11 @@ enable_testing()
 add_executable(thm_wifi_tests tests/wifi_tests.cpp)
 target_link_libraries(thm_wifi_tests PRIVATE thm_wifi)
 add_test(NAME network_mock_lifecycle COMMAND thm_wifi_tests)
+
+# Isolated HTTP session ownership witness. Only tests compose Wi-Fi and HTTP.
+add_library(thm_http STATIC components/thm_http/mock_http_session.cpp)
+target_include_directories(thm_http PUBLIC components/thm_http/include)
+target_link_libraries(thm_http PUBLIC thm_network_contracts)
+add_executable(thm_http_session_tests tests/http_session_tests.cpp)
+target_link_libraries(thm_http_session_tests PRIVATE thm_http thm_wifi)
+add_test(NAME network_mock_http_session COMMAND thm_http_session_tests)
