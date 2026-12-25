@@ -1,13 +1,27 @@
 #include "web_asset.hpp"
 #include "web_lifecycle.hpp"
 #include "web_transport.hpp"
+#include "web_wire.hpp"
+#include <array>
 #include <cstdint>
 namespace {
 volatile std::uint32_t fixture_sink{};
-#if THM_WEB_RETAIN == 3
+#if THM_WEB_RETAIN >= 3
 // Deliberately fake provider, no network or device API. Link witness only.
 thm::WebIo headers(void*,thm::WebTransferScope,thm::WebPreviewPlan const& plan) noexcept {
+#if THM_WEB_RETAIN == 4
+    std::array<char,thm::web_wire_header_limit> buffer{};
+    auto const count=thm::write_web_preview_header(plan,buffer);
+    if(!count)return thm::WebIo::failed;
+    // Observe the entire bounded output without any network or device API.
+    std::uint32_t checksum=0;
+    for(std::size_t i=0;i<count;++i)
+        checksum=checksum*33U+static_cast<unsigned char>(buffer[i]);
+    fixture_sink=checksum;
+    return thm::WebIo::committed;
+#else
     return plan.status()==200?thm::WebIo::committed:thm::WebIo::failed;
+#endif
 }
 thm::WebBodyWrite body(void*,thm::WebTransferScope,std::span<std::uint8_t const> bytes) noexcept {
     return {thm::WebIo::committed,bytes.size()};
@@ -17,7 +31,7 @@ bool close(void*,thm::WebTransferScope,thm::WebClose) noexcept {return true;}
 }
 extern "C" void app_main(){
     // Retention witness only. Never run or flash this link experiment.
-#if THM_WEB_RETAIN == 3
+#if THM_WEB_RETAIN >= 3
     using namespace thm;
     constexpr auto admission=WebAdmission::admitted;
     auto const plan=plan_web_preview({admission,WebMethod::get,WebRoute::preview,true,"gzip"});
