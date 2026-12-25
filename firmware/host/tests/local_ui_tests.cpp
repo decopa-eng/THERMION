@@ -13,6 +13,11 @@ using D=LocalDisplayStatus;
 using M=ModeResult;
 using E=DiagnosticSignal;
 using S=LocalStopStatus;
+[[nodiscard]] bool empty_display(LocalDisplay const& d) noexcept {
+    return d.status==D::unavailable&&!d.session&&d.retained==0&&d.evicted==0&&d.rejected==0&&
+        !d.loss_known&&!d.counters_saturated&&!d.latest&&!d.capture_age&&!d.snapshot_evaluated_at&&
+        !d.heater_applied()&&!d.fan_rotation();
+}
 struct Root {
     ManualClock clock;
     MockModes modes{7};
@@ -108,7 +113,7 @@ int main() {
         case 11:bad.terminal=true;break;
         }
         display=MockLocalUi::project(bad);
-        check(display.status==D::unavailable&&!display.latest&&!display.loss_known,"invalid projection no invented data");
+        check(empty_display(display),"invalid projection clears every field");
     }
     check(MockLocalUi::project(r.diagnostics.snapshot(DiagnosticCursor{44,5})).status==D::unavailable,"partial page not full status");
     MockDiagnostics missing({},55);
@@ -138,6 +143,39 @@ int main() {
     display=MockLocalUi::project(saved);
     check(display.status==D::timed_history&&display.snapshot_evaluated_at==saved.evaluated_at&&
         display.capture_age==saved.entries[saved.count-1].age,"cached history never claims current consumer time");
+    // Corrupt the final retained event after every earlier event validates.
+    // No metadata from an otherwise valid prefix may leak into the display.
+    for(unsigned k=0;k<6;++k){
+        auto bad=saved;
+        auto& last=bad.entries[bad.count-1];
+        switch(k){
+        case 0:last.event.sequence=0;break;
+        case 1:last.event.session=0;break;
+        case 2:last.age.reset();break;
+        case 3:last.event.signal=static_cast<E>(255);break;
+        case 4:last.event.reasons=open;break;
+        case 5:last.event.captured_at=0;break;
+        }
+        check(empty_display(MockLocalUi::project(bad)),"late corruption returns entirely empty display");
+    }
+    auto historical=saved;
+    historical.evaluated_at.reset();
+    for(std::size_t i=0;i<historical.count;++i)historical.entries[i].age.reset();
+    display=MockLocalUi::project(historical);
+    check(display.status==D::historical&&display.session==historical.session&&
+        display.latest==historical.entries[historical.count-1].event&&
+        !display.capture_age&&!display.snapshot_evaluated_at&&display.retained==historical.count&&
+        display.evicted==historical.evicted&&display.rejected==historical.rejected&&display.loss_known,
+        "nonempty untimed history retains exact metadata");
+    historical.entries[historical.count-1].age=0;
+    check(empty_display(MockLocalUi::project(historical)),"age without evaluation rejected");
+    auto saturated=saved;saturated.counters_saturated=true;
+    display=MockLocalUi::project(saturated);
+    check(display.status==D::timed_history&&display.counters_saturated&&display.session==saved.session&&
+        display.retained==saved.count&&display.evicted==saved.evicted&&display.rejected==saved.rejected&&
+        display.latest==saved.entries[saved.count-1].event&&
+        display.capture_age==saved.entries[saved.count-1].age&&display.snapshot_evaluated_at==saved.evaluated_at,
+        "valid saturated counters retain exact projection");
     std::printf("THERMION_LOCAL_UI_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
