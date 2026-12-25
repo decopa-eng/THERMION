@@ -76236,6 +76236,20 @@
       },
       "device_geometry_verified": false,
       "write_authorized": false
+    },
+    "checkpoint_result_storage_experiment": {
+      "revision": 170,
+      "input_commit": "3a5805907d4e000593c83305492b02e9c76288e5",
+      "status": "CANDIDATE_PENDING_EXACT_CI",
+      "scope": "PRIVATE_CHECKPOINT_ENCODER_OPTIONAL_RETURN_STORAGE_ONLY",
+      "baseline_frame_bytes": 224,
+      "baseline_full_file_backed_bytes": 169264,
+      "baseline_packed_bytes": 170192,
+      "strict_function_limits": 109,
+      "strict_section_limits": 12,
+      "added_wire_comparisons": 16,
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0
     }
   },
   "wf11": {

@@ -59,7 +59,8 @@ static_assert(checksum_offset==8+8+2*(1+5*8+32));
 }
 std::optional<CheckpointBytes> encode_checkpoint(Checkpoint const& c) noexcept {
     if(!valid(c))return std::nullopt;
-    CheckpointBytes b{};
+    std::optional<CheckpointBytes> result{std::in_place};
+    auto& b=*result;
     std::copy(magic.begin(),magic.end(),b.begin());
     b[4]=checkpoint_revision;
     b[5]=static_cast<std::uint8_t>(c.phase);
@@ -71,7 +72,7 @@ std::optional<CheckpointBytes> encode_checkpoint(Checkpoint const& c) noexcept {
     if(pos!=checksum_offset)return std::nullopt;
     auto const sum=crc(std::span<std::uint8_t const>(b).first(checksum_offset));
     for(unsigned n=0;n<4;++n)b[pos++]=static_cast<std::uint8_t>(sum>>(n*8U));
-    return b;
+    return result;
 }
 std::optional<Checkpoint> decode_checkpoint(std::span<std::uint8_t const> b) noexcept {
     if(b.size()!=checkpoint_bytes||!std::equal(magic.begin(),magic.end(),b.begin())||

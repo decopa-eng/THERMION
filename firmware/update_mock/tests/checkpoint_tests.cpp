@@ -65,7 +65,10 @@ int main(){
         check(encoded.has_value()==expected,"closed phase and sequence");
         auto raw=*bytes;raw[5]=static_cast<std::uint8_t>(phase);raw[6]=static_cast<std::uint8_t>(sequence);reseal(raw);
         check(decode_checkpoint(raw).has_value()==expected,"semantic validation after valid CRC");
-        if(expected)check(decode_checkpoint(raw)==c&&inspect_restart(raw)==reconcile,"valid historical record only");
+        if(expected){
+            check(decode_checkpoint(raw)==c&&inspect_restart(raw)==reconcile,"valid historical record only");
+            check(encoded&&*encoded==raw,"exact independently resealed wire bytes");
+        }
     }
     for(auto offset:{std::size_t{0},std::size_t{4},std::size_t{7}}){
         auto raw=*bytes;raw[offset]^=1U;reseal(raw);
