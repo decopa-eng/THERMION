@@ -681,12 +681,14 @@
     }
   },
   "wf13": {
-    "status": "DIAGNOSTICS_REV01_CI_PENDING",
+    "status": "DIAGNOSTICS_REV02_CI_PENDING",
     "module": "thm_diagnostics",
-    "contract_revision": 1,
+    "contract_revision": 2,
     "scope": "HOST_ONLY_PASSIVE_TYPED_EVENT_WITNESS",
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify bounded typed event ring, loss counters, age and safety independence."
+    "next": "Verify incremental cursor, explicit reader-specific gap and capture-time semantics.",
+    "rev01_receipt": "WF13-DIAGNOSTICS-REV01-RECEIPT.json",
+    "checks_per_profile": 94
   }
 }

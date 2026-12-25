@@ -1,0 +1,110 @@
+{
+  "status": "VERIFIED_DIAGNOSTICS_REV01_HOST_ONLY",
+  "tested_commit": "3e43f1c046682f54a76db30ee98c32bb5e1b15c5",
+  "run_id": 51749366711,
+  "host_jobs": [
+    {
+      "job_id": 159978459573,
+      "checkout_verified": true,
+      "checks": {
+        "HOST": 127,
+        "SENSOR": 176,
+        "SAFETY": 239,
+        "GATE": 123,
+        "CHAIN": 85,
+        "MODE": 73,
+        "MODE_CHAIN": 108,
+        "REGULATION": 122,
+        "THERMAL_INTENT": 85,
+        "CONFIG": 73,
+        "FAULT_JOURNAL": 104,
+        "DIAGNOSTIC": 94
+      },
+      "ctest_cases": 13,
+      "translation_units": 25,
+      "sanitized": true,
+      "warning_markers": 0,
+      "audit": {
+        "compiled_component_modules": [
+          "thm_app",
+          "thm_config",
+          "thm_diagnostics",
+          "thm_fan",
+          "thm_heater",
+          "thm_modes",
+          "thm_output_gate",
+          "thm_regulation",
+          "thm_runtime",
+          "thm_safety",
+          "thm_sensor"
+        ],
+        "host_profile_modules": 14,
+        "negative_cases": 8,
+        "physical_backend_selected": false,
+        "translation_units": 25
+      }
+    },
+    {
+      "job_id": 159978459879,
+      "checkout_verified": true,
+      "checks": {
+        "HOST": 127,
+        "SENSOR": 176,
+        "SAFETY": 239,
+        "GATE": 123,
+        "CHAIN": 85,
+        "MODE": 73,
+        "MODE_CHAIN": 108,
+        "REGULATION": 122,
+        "THERMAL_INTENT": 85,
+        "CONFIG": 73,
+        "FAULT_JOURNAL": 104,
+        "DIAGNOSTIC": 94
+      },
+      "ctest_cases": 13,
+      "translation_units": 25,
+      "sanitized": false,
+      "warning_markers": 0,
+      "audit": {
+        "compiled_component_modules": [
+          "thm_app",
+          "thm_config",
+          "thm_diagnostics",
+          "thm_fan",
+          "thm_heater",
+          "thm_modes",
+          "thm_output_gate",
+          "thm_regulation",
+          "thm_runtime",
+          "thm_safety",
+          "thm_sensor"
+        ],
+        "host_profile_modules": 14,
+        "negative_cases": 8,
+        "physical_backend_selected": false,
+        "translation_units": 25
+      }
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51749366701,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51749366690,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51749366703,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Passive typed fixed ring and safety independence; no physical or product acceptance.",
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0
+}

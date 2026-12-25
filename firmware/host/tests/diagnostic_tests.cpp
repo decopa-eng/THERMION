@@ -86,6 +86,36 @@ int main() {
     check(safety.evaluate(in).latched==decision.latched,"logging cannot clear latch");
     check(missing.record(E::fault_observed,decision.latched)==S::unavailable,"diagnostic failure");
     check(safety.evaluate(in).latched==decision.latched,"diagnostic failure cannot clear latch");
+    // A reader must distinguish its own missing interval from the total
+    // lifetime evictions. A cursor cannot silently cross a session boundary.
+    ManualClock cursor_clock;MockDiagnostics stream(cursor_clock.port(),33);
+    using R=DiagnosticReadStatus;
+    auto page=stream.snapshot(DiagnosticCursor{33,0});
+    check(page.status==R::incremental&&page.count==0&&page.latest_sequence==0,"empty incremental read");
+    check(stream.snapshot(DiagnosticCursor{34,0}).status==R::invalid_cursor,"wrong session empty");
+    for(unsigned k=0;k<12;++k) {
+        check(cursor_clock.advance(1),"cursor tick");
+        check(stream.record(E::stop_observed)==S::recorded,"cursor fixture record");
+    }
+    page=stream.snapshot();
+    check(page.status==R::full&&page.retained_count==8&&page.count==8&&page.latest_sequence==12,"full history metadata");
+    page=stream.snapshot(DiagnosticCursor{33,2});
+    check(page.status==R::gap&&page.missing_after_cursor==2&&page.evicted==4&&page.count==8,"exact reader gap");
+    check(page.entries[0].event.sequence==5&&page.entries[0].event.captured_at==5&&page.entries[0].age==7,"capture provenance");
+    page=stream.snapshot(DiagnosticCursor{33,4});
+    check(page.status==R::incremental&&page.missing_after_cursor==0&&page.count==8,"cursor at retained boundary");
+    page=stream.snapshot(DiagnosticCursor{33,10});
+    check(page.status==R::incremental&&page.retained_count==8&&page.count==2&&
+        page.entries[0].event.sequence==11&&page.entries[1].event.sequence==12,"incremental suffix");
+    page=stream.snapshot(DiagnosticCursor{33,12});
+    check(page.status==R::incremental&&page.count==0&&page.retained_count==8,"up-to-date cursor");
+    for(auto invalid_cursor:{DiagnosticCursor{34,0},DiagnosticCursor{33,13},DiagnosticCursor{0,0}}) {
+        page=stream.snapshot(invalid_cursor);
+        check(page.status==R::invalid_cursor&&page.count==0&&page.retained_count==8&&page.latest_sequence==12,"invalid cursor no events");
+    }
+    check(stream.snapshot().rejected==0&&stream.snapshot().evicted==4,"reader does not change capture counters");
+    page=backwards.snapshot(DiagnosticCursor{8,0});
+    check(page.status==R::incremental&&page.terminal&&page.count==1&&!page.entries[0].age,"terminal historical read without fabricated age");
     std::printf("THERMION_DIAGNOSTIC_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

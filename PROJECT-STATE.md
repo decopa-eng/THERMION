@@ -340,3 +340,5 @@ WF-09 fault journal Rev02 verified at `22c6f42984f081087fed771acff306ffdbc3c057`
 ## WF-13 diagnostics start
 
 All four prior receipt workflows succeeded at `97b9fb08f5da45b336e1ae8e05d78f769a9827b5`. Added original passive typed fixed-capacity diagnostic ring, explicit loss/age/timebase and fault observation independent of the actual host safety latch. [Scope](firmware/DIAGNOSTICS-MOCK-SCOPE.md). No actual telemetry export, crash capture, target or physical permission. CI pending.
+
+WF-13 Rev01 verified at `3e43f1c046682f54a76db30ee98c32bb5e1b15c5`: host CI 51749366711 1409/1409 assertions per profile, 94 diagnostic assertions, 13/13 CTest, 25 GNU C++23 units, eight audit negatives per profile, zero warning markers; three document/spec/review regressions succeeded. [Receipt](WF13-DIAGNOSTICS-REV01-RECEIPT.json). Re-review: lifetime evictions alone cannot identify an individual reader's gap, and logger capture time is not producer observation time. Rev02 adds session-bound incremental cursor with explicit missing retained interval and names capture tick/age accurately. No export, physical operation or task closure. CI pending.

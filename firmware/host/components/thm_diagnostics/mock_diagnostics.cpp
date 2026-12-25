@@ -42,14 +42,30 @@ DiagnosticStatus MockDiagnostics::record(DiagnosticSignal signal,MockFaultMask r
     } else ++count_;
     return S::recorded;
 }
-DiagnosticSnapshot MockDiagnostics::snapshot() noexcept {
+DiagnosticSnapshot MockDiagnostics::snapshot(std::optional<DiagnosticCursor> cursor) noexcept {
     auto const now=time();
     DiagnosticSnapshot out{};
-    out.session=session_;out.count=count_;out.evicted=evicted_;out.rejected=rejected_;
+    out.session=session_;out.retained_count=count_;out.latest_sequence=sequence_;
+    out.evicted=evicted_;out.rejected=rejected_;
     out.counters_saturated=saturated_;out.terminal=terminal_;out.evaluated_at=now;
+    if(cursor) {
+        if(session_==0 || cursor->session!=session_ || cursor->after_sequence>sequence_) {
+            out.status=DiagnosticReadStatus::invalid_cursor;
+            return out;
+        }
+        out.status=DiagnosticReadStatus::incremental;
+        if(count_!=0) {
+            auto const oldest=events_[head_].sequence;
+            if(cursor->after_sequence<oldest-1) {
+                out.status=DiagnosticReadStatus::gap;
+                out.missing_after_cursor=oldest-1-cursor->after_sequence;
+            }
+        }
+    }
     for(std::size_t i=0;i<count_;++i) {
         auto const& event=events_[(head_+i)%diagnostic_capacity];
-        out.entries[i]={event,now?std::optional<Tick>{*now-event.observed_at}:std::nullopt};
+        if(cursor && event.sequence<=cursor->after_sequence) continue;
+        out.entries[out.count++]={event,now?std::optional<Tick>{*now-event.captured_at}:std::nullopt};
     }
     return out;
 }

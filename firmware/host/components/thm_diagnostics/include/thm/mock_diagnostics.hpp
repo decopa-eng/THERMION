@@ -19,6 +19,6 @@ public:
     MockDiagnostics(MockDiagnostics const&)=delete;
     MockDiagnostics& operator=(MockDiagnostics const&)=delete;
     [[nodiscard]] DiagnosticStatus record(DiagnosticSignal signal,MockFaultMask reasons=0) noexcept;
-    [[nodiscard]] DiagnosticSnapshot snapshot() noexcept;
+    [[nodiscard]] DiagnosticSnapshot snapshot(std::optional<DiagnosticCursor> cursor={}) noexcept;
 };
 }
