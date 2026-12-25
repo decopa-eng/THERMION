@@ -2,7 +2,7 @@
 
 Never register these owners in target_mock or product profiles. Generate a
 disposable SDK project solely to obtain actual compile commands and compile
-named relocatable object targets. No app link, image, flash, or execution.
+named relocatable object commands. No app link, image, flash, or execution.
 """
 import hashlib
 import json
@@ -102,6 +102,25 @@ def validate_elf(output):
             and re.search(r"Machine:\s+RISC-V\b", output), "not ELF32 RISC-V relocatable")
 
 
+def image_inventory(build):
+    return {str(p.relative_to(build)): sha(p.read_bytes())
+            for p in sorted(build.rglob("*")) if p.is_file() and p.suffix in {".elf",".bin"}}
+
+
+def is_configure_probe(path):
+    # CMake's compiler ABI detection output only, under its version directory.
+    return re.fullmatch(r"CMakeFiles/[0-9][0-9.]*[A-Za-z0-9._-]*/CMakeDetermineCompilerABI_(C|CXX|ASM)\.bin",path) is not None
+
+
+def probe_selftest():
+    require(is_configure_probe("CMakeFiles/3.30.2/CMakeDetermineCompilerABI_CXX.bin"),"expected compiler probe rejected")
+    negatives = ["thm_network_object_experiment.elf","bootloader/bootloader.elf",
+                 "partition_table/partition-table.bin","CMakeFiles/3.30.2/app.bin",
+                 "CMakeFiles/3.30.2/extra/CMakeDetermineCompilerABI_C.bin"]
+    require(all(not is_configure_probe(p) for p in negatives),"image classifier negative accepted")
+    return len(negatives)
+
+
 def inspect(work):
     build = work / "build"
     config = (work / "sdkconfig").read_text()
@@ -142,11 +161,23 @@ def inspect(work):
         require(output.is_relative_to(build), "object outside build")
         records[path] = (owner, output, args, cwd)
     require(set(records)==set(expected), "source inventory mismatch")
-    # Compile exactly the object targets, not all, app, or a component archive.
-    targets = [str(v[1].relative_to(build)) for v in records.values()]
-    output = run("ninja", "-C", str(build), *targets)
-    require("warning:" not in output.lower(), "compile warning")
-    require(not list(build.rglob("*.elf")) and not list(build.rglob("*.bin")), "unexpected linked image")
+    # Configuration may produce compiler-detection binaries. Admit only
+    # precisely named CMake ABI probes, not an app, bootloader or partition image.
+    before = image_inventory(build)
+    require(all(is_configure_probe(p) for p in before),
+            "unexpected configure image inventory: " + str(before))
+    print("THERMION_NETWORK_CONFIGURE_PROBES " + json.dumps(before,sort_keys=True),flush=True)
+    # Execute the actual generated compiler commands directly. No Ninja
+    # dependency build, link rule, archive, binary generation or flash target.
+    for path, (owner, obj, args, cwd) in records.items():
+        require(not obj.exists(), "object exists before replay")
+        require(not any(a.startswith("@") or a in {"-save-temps","-save-temps=obj","-save-temps=cwd"} for a in args), "unreviewed compiler side output")
+        obj.parent.mkdir(parents=True,exist_ok=True)
+        output = run(*args,cwd=cwd)
+        require("warning:" not in output.lower(), "compile warning: " + str(path))
+    after = image_inventory(build)
+    require(after == before, "new or changed image inventory: " + str(after))
+    print("THERMION_NETWORK_POST_COMPILE_PROBES " + json.dumps(after,sort_keys=True),flush=True)
     data = {}
     objects = {}
     for path, (owner, obj, args, cwd) in records.items():
@@ -178,7 +209,7 @@ def inspect(work):
             "sdkconfig_sha256":sha(config.encode()),"object_units":len(data),"abi_probe_units":1,"abi_bytes":objects,
             "owners":data,"text_sum":sum(x["text"] for x in data.values()),
             "unbounded_dynamic_rows":sum(x["unbounded_dynamic_rows"] for x in data.values()),
-            "linked_image":False,"physical_operation_authorized":False}
+            "configure_probe_inventory":before,"post_compile_probe_inventory":after,"image_classifier_negative_cases":probe_selftest(),"direct_compile_commands":len(records),"linked_image":False,"physical_operation_authorized":False}
 
 
 def main():

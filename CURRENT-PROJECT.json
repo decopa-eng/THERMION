@@ -803,7 +803,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "API_LIFECYCLE_REV22_HOST_VERIFIED_TARGET_OBJECT_CI_UNVERIFIED",
+    "status": "API_REV22_HOST_VERIFIED_TARGET_OBJECT_REV23_CI_PENDING",
     "scope": "HOST_ONLY_SEPARATE_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -849,7 +849,7 @@
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Inspect exact target object job 160045902750 logs and correct actual failure if present; no product admission or physical operation.",
+    "next": "Verify Rev23 direct compiler-only execution, exact unchanged configure probe inventory, C3 relocatable object ABI/stack evidence. Rev22 failure retained; do not claim target acceptance.",
     "receipt": "WF10-API-LIFECYCLE-REV22-RECEIPT.json",
     "tested_commit": "29b926209479221857ed3c5c4b200fbd890dd13b",
     "run_id": 51770330411,
