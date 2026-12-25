@@ -1,0 +1,14 @@
+{
+  "status": "FAILED_TARGET_CONFIG_PARSER_REV47",
+  "tested_commit": "7fe32d4b2edf51c4d554abd2c8b37886c442a854",
+  "run_id": 51787144691,
+  "job_id": 160099800807,
+  "conclusion": "failure",
+  "diagnostic": "ValueError: duplicate config: CONFIG_ESP32_WIFI_STATIC_RX_BUFFER_NUM",
+  "host_run_id": 51787144590,
+  "host_checks_per_profile": 23589,
+  "ctest_per_profile": 77,
+  "decision": "Accept only identical repeated generated config values, retain rejection of conflicting repeats and exact allowed delta. No adapter or product setting changed.",
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

@@ -53,7 +53,9 @@ def parse(text):
             continue
         key=m[1] if m else off[1]
         value=m[2] if m else "n"
-        require(key not in result,"duplicate config: "+key)
+        # Generated compatibility aliases may be repeated identically.
+        # Reject contradictory values, never silently take the last one.
+        require(key not in result or result[key]==value,"conflicting config: "+key)
         result[key]=value
     require(result,"empty config")
     return result
@@ -85,6 +87,7 @@ def selftest():
     base={**BASE,**FIXED}
     cand={**BOUNDED,**FIXED}
     require(len(check_pair(base,cand))==5,"positive profile")
+    require(parse("CONFIG_X=y\nCONFIG_X=y\n# CONFIG_Y is not set\n# CONFIG_Y is not set")=={"CONFIG_X":"y","CONFIG_Y":"n"},"identical generated repeats")
     bad=[{**cand,"CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM":"0"},
          {**cand,"CONFIG_ESP_WIFI_IRAM_OPT":"n"},
          {**cand,"CONFIG_ESP_WIFI_ENABLE_WPA3_SAE":"n"},
