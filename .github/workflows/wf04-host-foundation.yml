@@ -1,0 +1,31 @@
+name: WF04 original host foundation
+on:
+  push:
+    paths:
+      - 'firmware/host/**'
+      - 'DEVELOPMENT-ROLE-POLICY.json'
+      - '.github/workflows/wf04-host-foundation.yml'
+  pull_request:
+    paths:
+      - 'firmware/host/**'
+      - 'DEVELOPMENT-ROLE-POLICY.json'
+      - '.github/workflows/wf04-host-foundation.yml'
+permissions:
+  contents: read
+jobs:
+  host:
+    if: github.repository == 'decopa-eng/THERMION' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        sanitizer: ['OFF', 'ON']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: |
+          g++ --version
+          cmake -S firmware/host -B "$RUNNER_TEMP/host" -G Ninja -DTHM_SANITIZERS=${{ matrix.sanitizer }} -DCMAKE_BUILD_TYPE=Debug
+          cmake --build "$RUNNER_TEMP/host" --verbose
+          ctest --test-dir "$RUNNER_TEMP/host" --output-on-failure -V

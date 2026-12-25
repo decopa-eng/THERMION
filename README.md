@@ -1,8 +1,10 @@
 # THERMION
 
+**Current owner policy (25 December 2026):** [THM-POL-001](DEVELOPMENT-ROLE-POLICY.md) supersedes the separate-agent staffing gate for original software development. The same agent may switch functional roles; same-agent review is not independent review. Historical clean-room records remain unapproved. Current stage WF-04 starts with a host-only non-actuating foundation; no product or physical acceptance.
+
 **Precision Thermal Intelligence**
 
-Independent Clean-Room Firmware research and development for the BIGTREETECH / BIQU Panda Breath chamber heater and filter.
+Original firmware research and development for the BIGTREETECH / BIQU Panda Breath chamber heater and filter.
 
 ## Project baseline
 
@@ -10,7 +12,7 @@ Independent Clean-Room Firmware research and development for the BIGTREETECH / B
 - Required language: C++23.
 - Required SDK target: ESP-IDF 6.1.1 (official tag verified at 051e4c4eb20346e043cdd47bc388fde75ff8af63; exact toolchain and build compatibility not yet verified; project C++23 must be explicitly selected).
 - Research source: [official Panda_Breath repository](https://github.com/bigtreetech/Panda_Breath).
-- Owner decision (2026-12-24, latest and controlling): Independent Clean-Room Firmware is mandatory for THERMION. The prior permission for verbatim copying, direct reuse or adaptation of EmberCore/EmberBase implementation is revoked; a hybrid implementation is not authorized. Authorized analysts may examine Panda Breath, EmberCore, EmberBase and other permitted references, but only independently verified implementation-neutral behavioral specifications, public hardware/protocol/SDK contracts and original test evidence may pass to independent implementers. No reference firmware source, decompiled code, derived implementation, private schemas, vendor UI/assets, calibration tables or binary components may be incorporated into THERMION application code. Official SDK and independently reviewed, licensed general-purpose dependencies are a separate category; no reference-project implementation may be relabeled as a dependency. Preserve provenance, licensing, confidentiality, independent review and all safety gates. The mandatory clean-room process is not yet attested as independently staffed or fully demonstrated.
+- Historical owner decision (2026-12-24; staffing superseded by THM-POL-001): Independent Clean-Room Firmware is mandatory for THERMION. The prior permission for verbatim copying, direct reuse or adaptation of EmberCore/EmberBase implementation is revoked; a hybrid implementation is not authorized. Authorized analysts may examine Panda Breath, EmberCore, EmberBase and other permitted references, but only independently verified implementation-neutral behavioral specifications, public hardware/protocol/SDK contracts and original test evidence may pass to independent implementers. No reference firmware source, decompiled code, derived implementation, private schemas, vendor UI/assets, calibration tables or binary components may be incorporated into THERMION application code. Official SDK and independently reviewed, licensed general-purpose dependencies are a separate category; no reference-project implementation may be relabeled as a dependency. Preserve provenance, licensing, confidentiality, independent review and all safety gates. The mandatory clean-room process is not yet attested as independently staffed or fully demonstrated.
 - Do not distribute reference firmware binaries, extracted vendor UI, disassembly listings, copied implementation code, confidential material or credentials. Authorized research does not grant publication rights.
 - Separate analyst evidence, reviewed implementation-neutral specifications and implementation. Agent 99 research remains authorized in the analyst lane; source-exposed agents must not act as unexposed independent implementers for the same material. Require documented reviewer acceptance and source provenance before handoff. All acceptance gates remain in force.
 - Approved visual identity: brushed-metal hexagon, cyan and amber thermal accents, silver T, power-symbol O; tagline PRECISION THERMAL INTELLIGENCE. Logo asset not yet imported.
@@ -35,7 +37,7 @@ A standalone Windows x64 desktop utility is available at [tools/thermion_usb_fla
 - [PROJECT-STATE.md](PROJECT-STATE.md) — current state, blockers, evidence and next actions.
 - [DEVELOPMENT-BACKLOG.md](DEVELOPMENT-BACKLOG.md) — 342 enumerated development and acceptance entries across 27 packages.
 
-The owner may assign or replace agents without notice; no permanent single-agent exclusivity. Existing clean-room role separation and physical safety requirements remain in force.
+The owner may assign or replace agents without notice; no permanent single-agent exclusivity. THM-POL-001 permits same-agent development; provenance and physical safety requirements remain in force.
 
 ## Portable takeover and modular firmware
 

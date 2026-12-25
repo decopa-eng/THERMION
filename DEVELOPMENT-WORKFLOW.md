@@ -1,5 +1,7 @@
 # THERMION — Master execution workflow
 
+**Current owner policy (25 December 2026):** [THM-POL-001](DEVELOPMENT-ROLE-POLICY.md) supersedes the separate-agent staffing gate for original software development. The same agent may switch functional roles; same-agent review is not independent review. Historical clean-room records remain unapproved. Current stage WF-04 starts with a host-only non-actuating foundation; no product or physical acceptance.
+
 Revision 04 | 2026-12-25 | Baseline `482358760eb9e6096113ae0da7a3963564fd7c8f` | Architecture Rev 02.4. **PLAN ONLY — no product task or safety gate closed.**
 
 This is the authoritative execution sequence for [DEVELOPMENT-BACKLOG.md](DEVELOPMENT-BACKLOG.md), not another backlog. All 342 existing entries have exactly one primary execution owner among 24 stages. Ownership means a stage, not an agent. Stages may overlap and run on different agents when their actual prerequisites and permitted roles are satisfied. No exclusively assigned agent. Use English canonical evidence; preserve independent clean-room and physical safety policy. No scope expansion, time estimate, or measured saving is implied.

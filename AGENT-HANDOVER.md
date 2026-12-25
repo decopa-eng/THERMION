@@ -1,5 +1,7 @@
 # THERMION — Agent handover and execution directive
 
+**Current owner policy (25 December 2026):** [THM-POL-001](DEVELOPMENT-ROLE-POLICY.md) supersedes the separate-agent staffing gate for original software development. The same agent may switch functional roles; same-agent review is not independent review. Historical clean-room records remain unapproved. Current stage WF-04 starts with a host-only non-actuating foundation; no product or physical acceptance.
+
 Repository: https://github.com/decopa-eng/THERMION
 
 Take over THERMION from the actual current GitHub state. The owner may replace agents or transfer the project without notice. No agent, conversation, model or platform has exclusive ownership.

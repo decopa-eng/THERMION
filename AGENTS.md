@@ -1,8 +1,12 @@
 # THERMION — Instructions for any incoming agent
 
+**Current owner policy (25 December 2026):** [THM-POL-001](DEVELOPMENT-ROLE-POLICY.md) supersedes the separate-agent staffing gate for original software development. The same agent may switch functional roles; same-agent review is not independent review. Historical clean-room records remain unapproved. Current stage WF-04 starts with a host-only non-actuating foundation; no product or physical acceptance.
+
 Owner directive, 2026-12-25: the owner may use different agents and may transfer work without notice. No agent, chat, model or vendor is the permanent exclusive owner of development. Earlier assignment to Ajan 00 is a historical responsibility assignment, not an exclusivity rule. The repository is the durable source of project continuity. New agents do not require the prior conversation or permission from the previous agent to resume owner-authorized work.
 
-## Start here — establish role before access
+## Historical independent-lane entry (only if separately staffed)
+
+For the active role-switching lane, follow THM-POL-001 and record actual source exposure. The original role-separated route below remains historical, not a prerequisite for active software development.
 
 1. Determine your actual role and prior reference exposure **before reading repository content beyond this role-entry instruction**. If unexposed and intended to implement, do not browse or clone this research repository, its history, issues, source index or analyst handovers. Obtain a separate independently approved neutral package and explicitly allowed public contracts. If no package is approved, stop implementation and request the independent review decision. Opening a new chat or changing agent name does not establish independence.
 2. Authorized analysts, governance agents and qualified reviewers in their permitted review scope inspect live HEAD, working changes, branches, PRs and relevant commits; preserve concurrent work. Read [CURRENT-PROJECT.json](CURRENT-PROJECT.json), [PROJECT-STATE.md](PROJECT-STATE.md), [DEVELOPMENT-BACKLOG.md](DEVELOPMENT-BACKLOG.md) and applicable requirements/evidence. Review access is not automatically implementation access; do not expose an unexposed implementer to analyst materials.
@@ -31,7 +35,7 @@ Rev 02.3: read [research crosswalk](spec/MODULAR-RESEARCH-CROSSWALK.md) in autho
 
 Rev 02.4: also run `node tools/check_modular_selection.cjs` for design-only feature subsets. No projected graph constitutes an admitted product configuration; actual selected provider, SDK and hardware evidence remain mandatory.
 
-## Current execution workflow (Rev04; 2026-12-25)
+## Execution workflow (Rev04; active staffing overlay THM-POL-001)
 
 Use [DEVELOPMENT-WORKFLOW.md](DEVELOPMENT-WORKFLOW.md) and [stage graph](DEVELOPMENT-WORKFLOW.json) as the execution sequence for the existing backlog. Run `node tools/check_development_workflow.cjs` on plan changes. Milestone output is distinct from product task receipt; never fabricate PASS or waive independent/physical gates. Follow the highest-value ready stage, record exact next action, preserve other agents' work and conditional scope. No exclusive agent.
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "status": "PLANNING_ONLY",
-  "as_of_input": "afa76e7bbe32b065935e6723168c1404338882b9",
+  "status": "DEVELOPMENT_ACTIVE",
+  "as_of_input": "637cf830e5c65ac04ff0c75e3ac3083c36d2bcfa",
   "master_revision": "10",
   "architecture_revision": "02.4",
   "workflow_revision": "04",
@@ -79,18 +79,19 @@
     ]
   },
   "next": {
-    "stage": "WF-02",
+    "stage": "WF-04",
     "parallel": [
       "WF-05 qualified evidence only in separately authorized context",
-      "WF-23 conditional on concrete selected path"
+      "WF-23 concrete selected path only"
     ],
-    "blocked": "Independent review and role admission before product implementation; analyst draft corrections remain WF-01"
+    "blocked": "None for initial host-only foundation; actual board, safety limits, product profile and physical execution remain unadmitted."
   },
   "authority": {
     "independent_review": false,
     "product_implementation_admitted": false,
     "physical_operation_authorized": false,
-    "exclusive_agent": false
+    "exclusive_agent": false,
+    "original_development_authorized": true
   },
   "checkers": {
     "architecture": [
@@ -188,7 +189,7 @@
       "tested_commit": "ec1ba5189b3ab82f26289bc6881e966337c5932f",
       "run_id": 51709273202
     },
-    "remaining": "Actual independent reviewer and implementer role attestations, disposition and exact approved subset; no self-approval or automatic export.",
+    "remaining": "Historical independent review remains unperformed; it is not a staffing prerequisite for the active original development lane. No false third-party or product acceptance.",
     "safety_trace": {
       "path": "spec/review/SAFETY-TRACE.json",
       "narrative": "spec/review/SAFETY-TRACE.md",
@@ -220,7 +221,8 @@
       "receipt": "WF02-RESPONSE-TEMPLATE-RECEIPT.json",
       "tested_commit": "eefc75c62389af1002912de5e44d80431bb89e3f",
       "run_id": 51718134188
-    }
+    },
+    "active_lane_disposition": "OWNER_AUTHORIZED_ROLE_SWITCHING_STAFFING_GATE_SUPERSEDED"
   },
   "wf03": {
     "status": "SDK_ONLY_LINK_VERIFIED",
@@ -275,5 +277,28 @@
     "tasks": 9,
     "qualified_evidence_received": 0,
     "receipt": "spec/review/WF05-EVIDENCE-INTAKE.json"
+  },
+  "development_role_policy": {
+    "id": "THM-POL-001",
+    "path": "DEVELOPMENT-ROLE-POLICY.json",
+    "mode": "OWNER_AUTHORIZED_ORIGINAL_DEVELOPMENT_ROLE_SWITCHING",
+    "scope": "HOST_MOCK_FOUNDATION_ONLY",
+    "independent_review": false,
+    "source_exposed": true
+  },
+  "wf04": {
+    "status": "HOST_FOUNDATION_IMPLEMENTED_PENDING_CI",
+    "scope": "HOST_MOCK_FOUNDATION_ONLY",
+    "paths": [
+      "firmware/host/CMakeLists.txt",
+      "firmware/host/components/thm_contracts/include/thm/contracts.hpp",
+      "firmware/host/components/thm_platform/include/thm/manual_clock.hpp",
+      "firmware/host/components/thm_runtime/include/thm/runtime.hpp",
+      "firmware/host/components/thm_runtime/runtime.cpp",
+      "firmware/host/components/thm_app/main.cpp",
+      "firmware/host/tests/runtime_tests.cpp"
+    ],
+    "product_tasks_closed": 0,
+    "physical_operation_authorized": false
   }
 }

@@ -1,0 +1,11 @@
+# THM-POL-001 — Owner-authorized original development with role switching
+
+Owner decision, 25 December 2026: “bak tüm işi sen yapacaksın gerektiğinde o role bürün” (the assistant performs all work and assumes the necessary functional role). This is interpreted as removing the requirement for separately staffed agents before software development, not as a declaration of actual independence. The project is now original firmware development with explicit source exposure, not independently staffed clean-room development. No reference implementation copying, adaptation, derived code, private schemas, calibration, binary assets or vendor UI; preserve provenance and licenses.
+
+## Active development lane
+
+WF-02 staffing is no longer a blocker to the owner-authorized original development lane. Start WF-04 with the non-actuating host foundation (contracts, platform, runtime, composition root). Expand only through applicable staged engineering evidence; no product candidate admission or physical permission follows from this decision. Existing WF-01/02 draft, 249 pending independent decisions, blank reviewer response, all receipts, historical requirements and graph stay intact. THM-NR-25-01 and WF-02 staffing text are historical requirements superseded for this lane only. Independent acceptance, if claimed, still requires genuinely independent evidence. Do not mark CR-04 complete as independent review, nor close any task without actual evidence.
+
+## Retained boundaries
+
+All five physical P0 gates, 14 SAF, 25 AC, 103 safety evidence obligations, actual board/protection, thermal qualification, exact release identity and measured optimization requirements remain. No fabricated evidence, unsafe configurations, device flash, physical actuator operation or heater test. Original code must be independently checked against public contracts and neutral objectives through tests; label the technical review as same-agent. No exclusive ownership; owner can transfer work. Use only standard free public-repository GitHub runners. This policy is the live authority overlay on the historical workflow graph Rev04; graph task ownership/edges and prior receipts remain unchanged. See [current project](CURRENT-PROJECT.json) and [machine-readable policy](DEVELOPMENT-ROLE-POLICY.json).

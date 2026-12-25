@@ -1,5 +1,7 @@
 # THERMION — Master development backlog
 
+**Current owner policy (25 December 2026):** [THM-POL-001](DEVELOPMENT-ROLE-POLICY.md) supersedes the separate-agent staffing gate for original software development. The same agent may switch functional roles; same-agent review is not independent review. Historical clean-room records remain unapproved. Current stage WF-04 starts with a host-only non-actuating foundation; no product or physical acceptance.
+
 Revision 01 | 2026-12-25 | Owner-directed project continuity. Initial reviewed baseline: `9d5e5a336c7b81ae13fee81f74fd60864b741969`.
 
 This is the complete English transcription of the previously presented 27-package development/acceptance plan, normalized into stable THM-WP identifiers. Correct count: **342** checklist entries (the chat's 350 total was an arithmetic error). These entries overlap by design: implementation work, evidence, gates and release acceptance are not additive independent coding tasks or a project completion percentage. New identifiers do not replace existing THM-SAF, THM-OPEN, AC or Agent 98 optimization IDs. Unchecked means outstanding product-level work or evidence, not absence of prior research. Conditional feature choices (including BLE, modes, RTTI, LTO, libc and provider choices) must be reviewed; inclusion is not blanket approval of implementation settings or unverified scope. Preserve existing policy. Do not copy reference implementation. No deployment implied.
@@ -554,3 +556,7 @@ Rev04: Authorized analysts/reviewers use the [task application](spec/RESEARCH-AP
 ## WF-01 — Neutral specification draft submitted for independent review (2026-12-25)
 
 [Behavioral specification Rev02](spec/neutral/BEHAVIORAL-SPECIFICATION.md), [risk and threat register](spec/neutral/RISK-REGISTER.md), [reviewer verification plan](spec/neutral/VERIFICATION-PLAN.md), [analyst-only source trace](spec/WF01-SOURCE-TRACE.md), [independent review submission](spec/WF02-REVIEW-SUBMISSION.md). 89 behavioral requirements in 25 domains; unchanged 14 SAF; 17 open decisions, 18 feature dispositions, 16 open risks, 342 task objectives, 89 requirement-level test objectives, 33 module roles, 62 binding records and 98 source package pointers. No product code, executed firmware test, approved parameter, actual independent review or P0 closure. WF-01 draft milestone submitted, seven primary task dispositions remain partial/review-required, not checkbox completion. WF-02 is the next review step; no product coding before actual admission. Read [receipt](WF01-RECEIPT.json); run `node tools/check_neutral_specification.cjs`. Scope remains conditional, no exclusive agent. Prior historical next-action statements are superseded by current manifest.
+
+## Active WF-04 checkpoint (THM-POL-001)
+
+Partial work: SDK-02/05 and TST-01/02/03/13/17 host-only foundation and CI; target SDK evidence and remaining tasks open. CR-04 independent review not performed; active staffing requirement superseded by owner policy, not counted as PASS. All original 342 checkboxes retained until evidence warrants closure.

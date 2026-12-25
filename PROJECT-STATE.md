@@ -1,6 +1,8 @@
 # THERMION — Current project state and continuity ledger
 
-Last updated: 2026-12-25 | Input baseline: `763bbde840e2873cc8dd8411c22e885871c2741d` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
+**Current owner policy (25 December 2026):** [THM-POL-001](DEVELOPMENT-ROLE-POLICY.md) supersedes the separate-agent staffing gate for original software development. The same agent may switch functional roles; same-agent review is not independent review. Historical clean-room records remain unapproved. Current stage WF-04 starts with a host-only non-actuating foundation; no product or physical acceptance.
+
+Last updated: 2026-12-25 | Input baseline: `637cf830e5c65ac04ff0c75e3ac3083c36d2bcfa` | Acting role: Ajan 00, source-exposed analyst/developer/technical self-review. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
 
 ## Current phase
 
@@ -230,3 +232,7 @@ At input `763bbde840e2873cc8dd8411c22e885871c2741d`, independent review preparat
 The Rev08 preparation checker intentionally rejects non-pending analyst decisions. No separate response template existed. [Separate response instructions](spec/review/REVIEW-RESPONSE.md) and [blank template](spec/review/REVIEW-RESPONSE-TEMPLATE.json) preserve the immutable 19-file verified candidate and all 249 decision identities; actual reviewer fills a separate copy and returns authenticated evidence through owner-controlled review. Seven negative blank-template checks added. No actual review, approval, implementation, physical operation or new task. Prior receipt unchanged. CI pending.
 
 [Response template verification](https://github.com/decopa-eng/THERMION/actions/runs/51718134188) at `eefc75c62389af1002912de5e44d80431bb89e3f`: 64/64 rejected negative fixtures, 249 blank decisions, 19 exact candidate identities, zero errors/warnings. Documentation and neutral regressions passed. [Separate receipt](WF02-RESPONSE-TEMPLATE-RECEIPT.json) preserves the original pinned preparation receipt unchanged. Actual review and admission remain absent. No additional process work required without concrete new findings or actual reviewer response.
+
+## Owner role-switching decision and WF-04 start
+
+THM-POL-001 records the explicit owner directive. The active original software lane starts at WF-04 without separate staffing. Historical independent records remain unapproved. Initial host foundation implemented, CI pending; no product task marked closed, no full target link or operational authority. Scope: contracts, manual mock clock, bounded lifecycle runtime and composition root, with original host tests. Next: verify actual CI; extend the original mock foundation and target build only after applicable gates. Issue #1 was the historical staffing blocker, not an approval receipt.

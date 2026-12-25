@@ -1,0 +1,3 @@
+# WF-04 original host foundation
+Initial four-module subset of the design graph; not the complete host_mock profile. No actuator, GPIO, radio, storage, target SDK or operational command surface. The mock logical clock has no physical units. Runtime lifecycle witness is single-threaded and not the safety supervisor. Provider lifetime is explicit. No reference source used for these original files. Same-agent review, not independent evidence.
+Build with `cmake -S firmware/host -B build-host -G Ninja -DTHM_SANITIZERS=ON`, then `cmake --build build-host` and `ctest --test-dir build-host --output-on-failure -V`. Compiler/host tests do not establish target ABI, timing, stack, physical outputs or product acceptance.

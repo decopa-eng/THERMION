@@ -1,0 +1,31 @@
+{
+  "id": "THM-POL-001",
+  "date": "2026-12-25",
+  "owner_statement": "bak tüm işi sen yapacaksın gerektiğinde o role bürün",
+  "supersedes": "Separate-agent staffing requirement for software development, including prior WF-02 blocking dependency and THM-NR-25-01 role-staffing wording, only in the active development lane. Historical clean-room evidence remains unchanged.",
+  "mode": "OWNER_AUTHORIZED_ORIGINAL_DEVELOPMENT_ROLE_SWITCHING",
+  "agent_exclusive": false,
+  "source_exposure": "SOURCE_EXPOSED",
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "independently_staffed_clean_room": false,
+  "reference_implementation_copy_or_adaptation": false,
+  "physical_operation_authorized": false,
+  "full_product_admission": false,
+  "active_stage": "WF-04",
+  "initial_scope": "HOST_MOCK_FOUNDATION_ONLY",
+  "allowed_modules": [
+    "thm_contracts",
+    "thm_platform",
+    "thm_runtime",
+    "thm_app"
+  ],
+  "allowed_inputs": [
+    "Existing neutral behavioral obligations and declared architecture",
+    "Public language and official SDK contracts",
+    "Original first-party work"
+  ],
+  "retained": "All licensing/provenance obligations, original authorship, independent physical protection, five P0, 14 SAF, 25 AC, qualified physical evidence, exact artifact acceptance, and no unverified flashing or heating. Independent third-party acceptance cannot be manufactured by role switching.",
+  "historical_independent_decisions_pending": 249,
+  "decision_inventory": "spec/review/DECISIONS.json",
+  "review_tracking_issue": 1
+}

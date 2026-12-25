@@ -1,5 +1,7 @@
 # THERMION — Workflow evidence and handover contract
 
+**Current owner policy (25 December 2026):** [THM-POL-001](DEVELOPMENT-ROLE-POLICY.md) supersedes the separate-agent staffing gate for original software development. The same agent may switch functional roles; same-agent review is not independent review. Historical clean-room records remain unapproved. Current stage WF-04 starts with a host-only non-actuating foundation; no product or physical acceptance.
+
 Revision 03 | 2026-12-25 | Plan-only governance; no independent admission or physical authorization.
 
 ## 1. Stage readiness is not task completion or action authorization
