@@ -4,7 +4,7 @@
 #include "thm/wifi_drain_fence.hpp"
 namespace thm {
 enum class WifiTeardownPhase : std::uint8_t {
-    fresh, stopping, awaiting_producers, draining, checking_close, sequence_complete, failed
+    fresh, checking_handlers, stopping, awaiting_producers, draining, checking_close, sequence_complete, failed
 };
 struct WifiProducerReceipt {
     std::uint64_t attempt{},observed_at{};
@@ -40,14 +40,18 @@ public:
            !attempt||now>=deadline||!exclusive_sta||!publication_revoked)
             return fail(ops);
         attempt_=attempt;last_=now;deadline_=deadline;
-        if(ops.request_stop(now,deadline)!=WifiStopPhase::waiting)return fail(ops);
-        phase_=WifiTeardownPhase::stopping;return phase_;
+        // Unregister can block. Do not issue another SDK operation using
+        // the clock sample from before it; require a new control poll.
+        phase_=WifiTeardownPhase::checking_handlers;return phase_;
     }
     template<class Ops> [[nodiscard]] WifiTeardownPhase poll(Ops& ops,std::uint64_t now) noexcept {
         if(phase_==WifiTeardownPhase::fresh||phase_==WifiTeardownPhase::failed||
            phase_==WifiTeardownPhase::sequence_complete)return phase_;
         if(!current(now))return fail(ops);
-        if(phase_==WifiTeardownPhase::stopping){
+        if(phase_==WifiTeardownPhase::checking_handlers){
+            if(ops.request_stop(now,deadline_)!=WifiStopPhase::waiting)return fail(ops);
+            phase_=WifiTeardownPhase::stopping;
+        }else if(phase_==WifiTeardownPhase::stopping){
             auto const s=ops.poll_stop(now);
             if(s==WifiStopPhase::observed_down)phase_=WifiTeardownPhase::awaiting_producers;
             else if(s!=WifiStopPhase::waiting)return fail(ops);
