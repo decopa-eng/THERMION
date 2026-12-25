@@ -1,0 +1,661 @@
+{
+  "schema": 1,
+  "scope": "FULL_BOUNDED_MOCK_STATIC_REGRESSION_NOT_PRODUCT_BUDGET",
+  "tested_commit": "dfd2108e670dcc945708021c3a4692fb6f252831",
+  "run_id": 51861074495,
+  "job_id": 160335982803,
+  "config_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+  "file_backed_bytes": 169264,
+  "nobits_excluding_flash_dummy": 36022,
+  "sections": [
+    {
+      "name": ".rtc.force_slow",
+      "bytes": 36,
+      "nobits": false
+    },
+    {
+      "name": ".rtc_reserved",
+      "bytes": 24,
+      "nobits": true
+    },
+    {
+      "name": ".iram0.text",
+      "bytes": 31522,
+      "nobits": false
+    },
+    {
+      "name": ".iram0.text_end",
+      "bytes": 222,
+      "nobits": true
+    },
+    {
+      "name": ".dram0.dummy",
+      "bytes": 31744,
+      "nobits": true
+    },
+    {
+      "name": ".dram0.data",
+      "bytes": 5952,
+      "nobits": false
+    },
+    {
+      "name": ".noinit",
+      "bytes": 0,
+      "nobits": true
+    },
+    {
+      "name": ".dram0.bss",
+      "bytes": 4032,
+      "nobits": true
+    },
+    {
+      "name": ".flash.text",
+      "bytes": 104574,
+      "nobits": false
+    },
+    {
+      "name": ".flash_rodata_dummy",
+      "bytes": 131072,
+      "nobits": true
+    },
+    {
+      "name": ".flash.appdesc",
+      "bytes": 256,
+      "nobits": false
+    },
+    {
+      "name": ".flash.rodata",
+      "bytes": 26724,
+      "nobits": false
+    },
+    {
+      "name": ".flash.init_array",
+      "bytes": 184,
+      "nobits": false
+    },
+    {
+      "name": ".flash.tdata",
+      "bytes": 16,
+      "nobits": false
+    }
+  ],
+  "frames": {
+    "extended_mock/retention.cpp": [
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = bool (thm::printer_mock::Observer::*)(const thm::printer_mock::Context&, long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = void (thm::printer_mock::Observer::*)() noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::printer_mock::ApplyResult (thm::printer_mock::Observer::*)(const thm::printer_mock::Session&, const thm::printer_mock::Patch&, long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::printer_mock::View (thm::printer_mock::Observer::*)(long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::printer_mock::Patch (*)(const thm::printer_mock::MoonrakerPatch&, long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::printer_mock::PrusaObservation (*)(const thm::printer_mock::PrusaJobResponse&) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = bool (thm::printer_mock::BambuObserver::*)(const thm::printer_mock::Context&, long long unsigned int, thm::printer_mock::PackedUnits) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = void (thm::printer_mock::BambuObserver::*)() noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::printer_mock::BambuResult (thm::printer_mock::BambuObserver::*)(const thm::printer_mock::BambuReport&, long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::printer_mock::View (thm::printer_mock::BambuObserver::*)(long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = bool (thm::printer_mock::U1Observer::*)(const thm::printer_mock::Context&, const thm::printer_mock::U1Qualification&, long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = void (thm::printer_mock::U1Observer::*)() noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::printer_mock::U1Result (thm::printer_mock::U1Observer::*)(const thm::printer_mock::U1Query&, long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::printer_mock::View (thm::printer_mock::U1Observer::*)(long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = bool (thm::printer_mock::Sm2StatusObserver::*)(const thm::printer_mock::Sm2Scope&, long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = void (thm::printer_mock::Sm2StatusObserver::*)() noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::printer_mock::Sm2Result (thm::printer_mock::Sm2StatusObserver::*)(const thm::printer_mock::Sm2Sample&, long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::printer_mock::Sm2View (thm::printer_mock::Sm2StatusObserver::*)(long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::printer_mock::BedObservation (*)(const thm::printer_mock::BedScope&, const thm::printer_mock::BedEnvelope&, std::span<const unsigned char>) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::printer_mock::SacpPrefix (*)(std::span<const unsigned char>) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::printer_mock::SacpFrame (*)(std::span<const unsigned char>) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = bool (thm::printer_mock::SacpStream::*)(const thm::printer_mock::Session&, long long unsigned int, long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = void (thm::printer_mock::SacpStream::*)() noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::printer_mock::StreamState (thm::printer_mock::SacpStream::*)(const thm::printer_mock::Session&, long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::printer_mock::StreamFeed (thm::printer_mock::SacpStream::*)(const thm::printer_mock::Session&, std::span<const unsigned char>, long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = std::optional<unsigned int> (thm::printer_mock::SacpStream::*)(const thm::printer_mock::Session&, std::span<unsigned char>, long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = bool (thm::printer_mock::BedRequestOwner::*)(const thm::printer_mock::BedScope&, const thm::printer_mock::BedRoute&, long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = void (thm::printer_mock::BedRequestOwner::*)() noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::printer_mock::BedRequestStatus (thm::printer_mock::BedRequestOwner::*)(const thm::printer_mock::Session&, long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = bool (thm::printer_mock::BedRequestOwner::*)(const thm::printer_mock::Session&, short unsigned int, long long unsigned int, long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::printer_mock::BedDelivery (thm::printer_mock::BedRequestOwner::*)(const thm::printer_mock::Session&, std::span<const unsigned char>, long long unsigned int) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::update_mock::Assessment (*)(const thm::update_mock::Request&, const thm::update_mock::Context&, const thm::update_mock::Observation&, const thm::update_mock::Observation&) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::update_mock::Result (thm::update_mock::Lifecycle::*)(const thm::update_mock::Request&, const thm::update_mock::Context&, const thm::update_mock::Observation&, const thm::update_mock::Observation&, const thm::update_mock::PriorObservation&) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::update_mock::Result (thm::update_mock::Lifecycle::*)(const thm::update_mock::Event&) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = void (thm::update_mock::Lifecycle::*)() noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::update_mock::Result (thm::update_mock::Lifecycle::*)(const thm::update_mock::PriorObservation&) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::update_mock::View (thm::update_mock::Lifecycle::*)() const noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = std::optional<std::array<unsigned char, 166> > (*)(const thm::update_mock::Checkpoint&) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = std::optional<thm::update_mock::Checkpoint> (*)(std::span<const unsigned char>) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::update_mock::RestartDisposition (*)(std::span<const unsigned char>) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::update_mock::Reconciliation (*)(std::span<const unsigned char>, std::span<const unsigned char>, const thm::update_mock::RestartContext&, const thm::update_mock::BootObservation&) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void {anonymous}::retain(F) [with F = thm::update_mock::MaintenanceResult (*)(const thm::update_mock::MaintenanceContext&, const thm::update_mock::MaintenanceInputs&) noexcept]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "extended_mock/retention.cpp:void retain_extension()",
+        "bytes": 16,
+        "kind": "static"
+      }
+    ],
+    "printer_mock/bambu_mapping.cpp": [
+      {
+        "function": "printer_mock/bambu_mapping.cpp:void thm::printer_mock::BambuObserver::retire()",
+        "bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/bambu_mapping.cpp:bool thm::printer_mock::BambuObserver::begin(const thm::printer_mock::Context&, uint64_t, thm::printer_mock::PackedUnits)",
+        "bytes": 144,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/bambu_mapping.cpp:thm::printer_mock::View thm::printer_mock::BambuObserver::observe(uint64_t)",
+        "bytes": 128,
+        "kind": "static"
+      },
+      {
+        "function": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/string_view:constexpr bool std::operator==(basic_string_view<_CharT, _Traits>, type_identity_t<basic_string_view<_CharT, _Traits> >) [with _CharT = char; _Traits = char_traits<char>]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/bambu_mapping.cpp:thm::printer_mock::BambuResult thm::printer_mock::BambuObserver::apply(const thm::printer_mock::BambuReport&, uint64_t)",
+        "bytes": 256,
+        "kind": "static"
+      }
+    ],
+    "printer_mock/moonraker_mapping.cpp": [
+      {
+        "function": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/string_view:constexpr bool std::operator==(basic_string_view<_CharT, _Traits>, type_identity_t<basic_string_view<_CharT, _Traits> >) [with _CharT = char; _Traits = char_traits<char>]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/moonraker_mapping.cpp:thm::printer_mock::Patch thm::printer_mock::map_moonraker(const MoonrakerPatch&, uint64_t)",
+        "bytes": 128,
+        "kind": "static"
+      }
+    ],
+    "printer_mock/printer_observation.cpp": [
+      {
+        "function": "printer_mock/printer_observation.cpp:void thm::printer_mock::Observer::retire()",
+        "bytes": 0,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/printer_observation.cpp:bool thm::printer_mock::Observer::clock(uint64_t)",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/printer_observation.cpp:bool thm::printer_mock::Observer::begin(const thm::printer_mock::Context&, uint64_t)",
+        "bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/printer_observation.cpp:thm::printer_mock::ApplyResult thm::printer_mock::Observer::apply(const thm::printer_mock::Session&, const thm::printer_mock::Patch&, uint64_t)",
+        "bytes": 80,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/printer_observation.cpp:thm::printer_mock::View thm::printer_mock::Observer::observe(uint64_t)",
+        "bytes": 32,
+        "kind": "static"
+      }
+    ],
+    "printer_mock/prusalink_mapping.cpp": [
+      {
+        "function": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/string_view:constexpr bool std::operator==(basic_string_view<_CharT, _Traits>, type_identity_t<basic_string_view<_CharT, _Traits> >) [with _CharT = char; _Traits = char_traits<char>]",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/prusalink_mapping.cpp:thm::printer_mock::PrusaObservation thm::printer_mock::map_prusalink(const PrusaJobResponse&)",
+        "bytes": 64,
+        "kind": "static"
+      }
+    ],
+    "printer_mock/sacp_bed_request.cpp": [
+      {
+        "function": "printer_mock/sacp_bed_request.cpp:void thm::printer_mock::BedRequestOwner::retire()",
+        "bytes": 0,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/sacp_bed_request.cpp:bool thm::printer_mock::BedRequestOwner::advance(uint64_t)",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/sacp_bed_request.cpp:bool thm::printer_mock::BedRequestOwner::begin(const thm::printer_mock::BedScope&, const thm::printer_mock::BedRoute&, uint64_t)",
+        "bytes": 112,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/sacp_bed_request.cpp:thm::printer_mock::BedRequestStatus thm::printer_mock::BedRequestOwner::poll(const thm::printer_mock::Session&, uint64_t)",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/sacp_bed_request.cpp:bool thm::printer_mock::BedRequestOwner::expect(const thm::printer_mock::Session&, uint16_t, uint64_t, uint64_t)",
+        "bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/sacp_bed_request.cpp:thm::printer_mock::BedDelivery thm::printer_mock::BedRequestOwner::receive(const thm::printer_mock::Session&, std::span<const unsigned char>, uint64_t)",
+        "bytes": 144,
+        "kind": "static"
+      }
+    ],
+    "printer_mock/sacp_frame.cpp": [
+      {
+        "function": "printer_mock/sacp_frame.cpp:thm::printer_mock::SacpPrefix thm::printer_mock::inspect_sacp_prefix(std::span<const unsigned char>)",
+        "bytes": 0,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/sacp_frame.cpp:thm::printer_mock::SacpFrame thm::printer_mock::inspect_sacp(std::span<const unsigned char>)",
+        "bytes": 32,
+        "kind": "static"
+      }
+    ],
+    "printer_mock/sacp_stream.cpp": [
+      {
+        "function": "printer_mock/sacp_stream.cpp:void thm::printer_mock::SacpStream::clear_frame()",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/sacp_stream.cpp:void thm::printer_mock::SacpStream::retire()",
+        "bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/sacp_stream.cpp:bool thm::printer_mock::SacpStream::advance(uint64_t)",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/sacp_stream.cpp:bool thm::printer_mock::SacpStream::begin(const thm::printer_mock::Session&, uint64_t, uint64_t)",
+        "bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/sacp_stream.cpp:thm::printer_mock::StreamState thm::printer_mock::SacpStream::poll(const thm::printer_mock::Session&, uint64_t)",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/sacp_stream.cpp:thm::printer_mock::StreamFeed thm::printer_mock::SacpStream::feed(const thm::printer_mock::Session&, std::span<const unsigned char>, uint64_t)",
+        "bytes": 80,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/sacp_stream.cpp:std::optional<unsigned int> thm::printer_mock::SacpStream::take(const thm::printer_mock::Session&, std::span<unsigned char>, uint64_t)",
+        "bytes": 48,
+        "kind": "static"
+      }
+    ],
+    "printer_mock/snapmaker_bed.cpp": [
+      {
+        "function": "printer_mock/snapmaker_bed.cpp:thm::printer_mock::BedObservation thm::printer_mock::decode_bed(const BedScope&, const BedEnvelope&, std::span<const unsigned char>)",
+        "bytes": 96,
+        "kind": "static"
+      }
+    ],
+    "printer_mock/snapmaker_sm2_status.cpp": [
+      {
+        "function": "printer_mock/snapmaker_sm2_status.cpp:void thm::printer_mock::Sm2StatusObserver::retire()",
+        "bytes": 0,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/snapmaker_sm2_status.cpp:bool thm::printer_mock::Sm2StatusObserver::clock(uint64_t)",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/snapmaker_sm2_status.cpp:bool thm::printer_mock::Sm2StatusObserver::begin(const thm::printer_mock::Sm2Scope&, uint64_t)",
+        "bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/snapmaker_sm2_status.cpp:thm::printer_mock::Sm2Result thm::printer_mock::Sm2StatusObserver::apply(const thm::printer_mock::Sm2Sample&, uint64_t)",
+        "bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/snapmaker_sm2_status.cpp:thm::printer_mock::Sm2View thm::printer_mock::Sm2StatusObserver::observe(uint64_t)",
+        "bytes": 48,
+        "kind": "static"
+      }
+    ],
+    "printer_mock/snapmaker_u1.cpp": [
+      {
+        "function": "printer_mock/include/printer_observation.hpp:constexpr bool thm::printer_mock::Session::operator==(const thm::printer_mock::Session&) const",
+        "bytes": 0,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/snapmaker_u1.cpp:void thm::printer_mock::U1Observer::retire()",
+        "bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/snapmaker_u1.cpp:thm::printer_mock::U1Result thm::printer_mock::U1Observer::apply(const thm::printer_mock::U1Query&, uint64_t)",
+        "bytes": 144,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/snapmaker_u1.cpp:thm::printer_mock::View thm::printer_mock::U1Observer::observe(uint64_t)",
+        "bytes": 128,
+        "kind": "static"
+      },
+      {
+        "function": "printer_mock/snapmaker_u1.cpp:bool thm::printer_mock::U1Observer::begin(const thm::printer_mock::Context&, const thm::printer_mock::U1Qualification&, uint64_t)",
+        "bytes": 160,
+        "kind": "static"
+      }
+    ],
+    "update_mock/update_assessment.cpp": [
+      {
+        "function": "update_mock/include/update_contracts.hpp:constexpr bool thm::update_mock::TargetIdentity::operator==(const thm::update_mock::TargetIdentity&) const",
+        "bytes": 0,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/include/update_contracts.hpp:constexpr bool thm::update_mock::Request::operator==(const thm::update_mock::Request&) const",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/update_assessment.cpp:thm::update_mock::Assessment thm::update_mock::assess(const Request&, const Context&, const Observation&, const Observation&)",
+        "bytes": 32,
+        "kind": "static"
+      }
+    ],
+    "update_mock/update_checkpoint.cpp": [
+      {
+        "function": "update_mock/update_checkpoint.cpp:constprop(std::span<const unsigned char>)",
+        "bytes": 0,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/update_checkpoint.cpp:constexpr bool thm::update_mock::{anonymous}::valid_image(const thm::update_mock::ImageIdentity&)",
+        "bytes": 0,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/update_checkpoint.cpp:uint64_t thm::update_mock::{anonymous}::get64(std::span<const unsigned char>, std::size_t&)",
+        "bytes": 48,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/update_checkpoint.cpp:void thm::update_mock::{anonymous}::get_image(std::span<const unsigned char>, std::size_t&, thm::update_mock::ImageIdentity&)",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/update_checkpoint.cpp:void thm::update_mock::{anonymous}::put_image(thm::update_mock::CheckpointBytes&, std::size_t&, const thm::update_mock::ImageIdentity&)",
+        "bytes": 112,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/include/update_contracts.hpp:constexpr bool thm::update_mock::TargetIdentity::operator==(const thm::update_mock::TargetIdentity&) const",
+        "bytes": 0,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/update_checkpoint.cpp:constexpr bool thm::update_mock::{anonymous}::valid(const thm::update_mock::Checkpoint&)",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/update_checkpoint.cpp:std::optional<std::array<unsigned char, 166> > thm::update_mock::encode_checkpoint(const Checkpoint&)",
+        "bytes": 224,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/update_checkpoint.cpp:std::optional<thm::update_mock::Checkpoint> thm::update_mock::decode_checkpoint(std::span<const unsigned char>)",
+        "bytes": 240,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/update_checkpoint.cpp:thm::update_mock::RestartDisposition thm::update_mock::inspect_restart(std::span<const unsigned char>)",
+        "bytes": 208,
+        "kind": "static"
+      }
+    ],
+    "update_mock/update_lifecycle.cpp": [
+      {
+        "function": "update_mock/include/update_contracts.hpp:constexpr bool thm::update_mock::TargetIdentity::operator==(const thm::update_mock::TargetIdentity&) const",
+        "bytes": 0,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/include/update_contracts.hpp:constexpr bool thm::update_mock::ImageIdentity::operator==(const thm::update_mock::ImageIdentity&) const",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/include/update_contracts.hpp:constexpr bool thm::update_mock::Request::operator==(const thm::update_mock::Request&) const",
+        "bytes": 0,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/update_lifecycle.cpp:thm::update_mock::Result thm::update_mock::Lifecycle::fail()",
+        "bytes": 0,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/update_lifecycle.cpp:thm::update_mock::Result thm::update_mock::Lifecycle::begin(const thm::update_mock::Request&, const thm::update_mock::Context&, const thm::update_mock::Observation&, const thm::update_mock::Observation&, const thm::update_mock::PriorObservation&)",
+        "bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/update_lifecycle.cpp:thm::update_mock::Result thm::update_mock::Lifecycle::record(const thm::update_mock::Event&)",
+        "bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/update_lifecycle.cpp:void thm::update_mock::Lifecycle::interrupt()",
+        "bytes": 0,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/update_lifecycle.cpp:thm::update_mock::Result thm::update_mock::Lifecycle::observe_prior(const thm::update_mock::PriorObservation&)",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/update_lifecycle.cpp:thm::update_mock::View thm::update_mock::Lifecycle::view() const",
+        "bytes": 16,
+        "kind": "static"
+      }
+    ],
+    "update_mock/update_maintenance.cpp": [
+      {
+        "function": "update_mock/include/update_maintenance.hpp:constexpr bool thm::update_mock::MaintenanceScope::operator==(const thm::update_mock::MaintenanceScope&) const",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/update_maintenance.cpp:thm::update_mock::MaintenanceResult thm::update_mock::assess_maintenance(const MaintenanceContext&, const MaintenanceInputs&)",
+        "bytes": 80,
+        "kind": "static"
+      }
+    ],
+    "update_mock/update_reconciliation.cpp": [
+      {
+        "function": "update_mock/include/update_contracts.hpp:constexpr bool thm::update_mock::ImageIdentity::operator==(const thm::update_mock::ImageIdentity&) const",
+        "bytes": 16,
+        "kind": "static"
+      },
+      {
+        "function": "update_mock/update_reconciliation.cpp:thm::update_mock::Reconciliation thm::update_mock::reconcile_restart(std::span<const unsigned char>, std::span<const unsigned char>, const RestartContext&, const BootObservation&)",
+        "bytes": 224,
+        "kind": "static"
+      }
+    ]
+  }
+}
