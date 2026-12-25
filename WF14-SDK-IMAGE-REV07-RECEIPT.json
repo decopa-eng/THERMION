@@ -1,0 +1,89 @@
+{
+  "status": "VERIFIED_GENERATED_NON_ACTUATING_ARTIFACT_ONLY",
+  "tested_commit": "9a0cf183763e67936df3b3b2752fbbf6b7db4fec",
+  "host_run_id": 51845414070,
+  "host_jobs": {
+    "normal": 160285622170,
+    "sanitizer": 160285621973
+  },
+  "cpp_checks_per_profile": 161004,
+  "ctest_per_profile": 4,
+  "python_tests": 36,
+  "sdk_run_id": 51845414182,
+  "sdk_job_id": 160285621884,
+  "sdk_result": {
+    "authenticated": false,
+    "device_compatible": false,
+    "esptool_version": "5.6.0",
+    "image_bytes": 116944,
+    "image_sha256": "53bb8cad80b2ce8ed74a0a24af433cec47b2528c89ea1b4a4801ab3d9c4c1b95",
+    "mutations": {
+      "digest": "appended_hash_mismatch",
+      "header": "appended_hash_mismatch",
+      "trailing": "unsupported_trailing_data",
+      "truncation": "truncated_hash"
+    },
+    "physical_operation_authorized": false,
+    "read_correlation_only": true,
+    "scope": "GENERATED_NON_ACTUATING_ARTIFACT_ONLY",
+    "sdk_checksum_valid": true,
+    "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "sdk_segment_count_match": true,
+    "sdk_validation_hash_valid": true,
+    "structure": {
+      "appended_hash": true,
+      "segments": 6,
+      "status": "structure_matches"
+    }
+  },
+  "link_result": {
+    "elf_bytes": 3137896,
+    "elf_sha256": "ef40d1ee3c47311ab35e611e52bb0ca58d043bab8fce94b9f2130b80574e8622",
+    "first_party": {
+      "host/components/thm_app/foundation.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "d81deea2bb042cf715eb3683b2bbb2dc02b4ed8db7a4f0842e5743eacb8b2101"
+      },
+      "host/components/thm_runtime/runtime.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "4e39819c26243e251fd707cd09eb76b15aeb63c03ae0ebfe84f8a342ffe6c266"
+      },
+      "target/main/entry.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "ca591f8c058657312e4c05c43a095bc6743f225fd63c39c2b136cc685375a63c"
+      }
+    },
+    "libc": "Picolibc",
+    "map_bytes": 2238824,
+    "map_sha256": "5a866ba287e80094d04f816c2f90c7c0c736244f025f3e3496e5862504647c67",
+    "passed": true,
+    "physical_operation_authorized": false,
+    "product_link_accepted": false,
+    "scope": "NON_ACTUATING_LINK_ONLY",
+    "sdk_generated": {
+      "target/build/project_elf_src_esp32c3.c": {
+        "classification": "SDK_GENERATED_LINK_STUB",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target/build/x509_crt_bundle.S": {
+        "classification": "SDK_GENERATED_CERTIFICATE_BUNDLE_ASSEMBLY",
+        "sha256": "eb13a04be6af95131ae19b80837f96466ef13852b70e0bbe02a7431c3d7cfb9f"
+      }
+    },
+    "sdk_source_inventory": {
+      "relative_path_inventory_sha256": "4fec1347fc54dde5deefbc534faf279c587cda9dc58a5b8ada9c0f62e438e0da",
+      "unique_sources": 456
+    },
+    "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+    "target": "esp32c3"
+  },
+  "warning_markers": 0,
+  "other_workflows": [
+    51845414009,
+    51845414046,
+    51845414081,
+    51845414017
+  ],
+  "physical_operation_authorized": false,
+  "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE"
+}
