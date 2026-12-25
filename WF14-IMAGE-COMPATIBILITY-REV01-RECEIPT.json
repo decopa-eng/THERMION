@@ -1,0 +1,21 @@
+{
+  "status": "VERIFIED_OFFLINE_FIXTURE_ONLY",
+  "tested_commit": "ee3772a4c887b93ba91dd3b539a7dad75b114ea6",
+  "run_id": 51841849056,
+  "jobs": {
+    "normal": 160274208148,
+    "sanitizer": 160274208377
+  },
+  "checks_per_profile": 5153,
+  "ctest_per_profile": 1,
+  "warning_markers_per_profile": 0,
+  "other_workflows": [
+    51841849106,
+    51841849054,
+    51841849044,
+    51841849043
+  ],
+  "physical_operation_authorized": false,
+  "actual_authentication": false,
+  "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE"
+}

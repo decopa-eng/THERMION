@@ -21,3 +21,8 @@ add_executable(thm_update_tests tests/update_tests.cpp)
 target_link_libraries(thm_update_tests PRIVATE thm_update_mock)
 enable_testing()
 add_test(NAME offline_image_compatibility COMMAND thm_update_tests)
+# Separate one-shot lifecycle witness; no backend, selected profile or I/O.
+target_sources(thm_update_mock PRIVATE update_lifecycle.cpp)
+add_executable(thm_update_lifecycle_tests tests/lifecycle_tests.cpp)
+target_link_libraries(thm_update_lifecycle_tests PRIVATE thm_update_mock)
+add_test(NAME offline_update_lifecycle COMMAND thm_update_lifecycle_tests)
