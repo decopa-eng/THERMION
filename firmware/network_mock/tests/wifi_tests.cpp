@@ -1,4 +1,5 @@
 #include "thm/mock_wifi.hpp"
+#include "thm/mock_wifi_ingress.hpp"
 #include <cstdio>
 #include <limits>
 #include <type_traits>
@@ -96,6 +97,54 @@ int main(){
     check(compact.poll(2)==ok&&compact.view().attempt==2&&compact.view().attempts_started==2,"count and attempt remain equal");
     check(compact.event({1,1,assoc},2)==ignored&&compact.event({2,1,assoc},2)==ok,"old attempt ignored");
     check(compact.event({2,1,ip},2)==retired,"conflicting association replay");
+    static_assert(!std::is_copy_constructible_v<MockWifiIngress>);
+    constexpr auto queued=WifiIngressResult::queued,lost=WifiIngressResult::lost;
+    MockWifiIngress ingress(policy);
+    check(ingress.start(0)==ok,"ingress start");
+    check(ingress.post({1,1,assoc})==queued&&ingress.post({1,2,ip})==queued,"queue two observations");
+    check(!ingress.observation()&&ingress.pending()==2,"no stale observation while pending");
+    check(ingress.service(1)==ok&&ingress.pending()==1&&!ingress.observation(),"bounded one event service");
+    check(ingress.service(2)==ok&&ingress.pending()==0,"drain IP");
+    auto iv=ingress.observation();check(iv&&iv->link_token==1,"publish after drain");
+    check(ingress.post({1,2,ip})==queued&&!ingress.observation(),"pending replay conservative");
+    check(ingress.service(2)==ignored,"exact replay");
+    check(ingress.post({1,3,LinkEventKind::disconnected})==lost,"loss immediate");
+    iv=ingress.observation();check(iv&&!iv->link_token&&iv->phase==LinkPhase::retiring,"loss revokes");
+    check(ingress.cleanup_complete(1,false,3)==LinkResult::rejected,"no quiescence no release");
+    check(ingress.service(50)==ignored&&ingress.phase()==LinkPhase::retiring,"no retry before quiescence");
+    check(ingress.cleanup_complete(2,true,50)==ignored,"wrong cleanup");
+    check(ingress.cleanup_complete(1,true,50)==ok,"matching quiescent release");
+    check(ingress.service(52)==ok&&ingress.phase()==LinkPhase::connecting,"new attempt");
+    check(ingress.post({1,3,LinkEventKind::disconnected})==WifiIngressResult::ignored,"attributed old loss ignored");
+    check(ingress.post({1,2,ip})==WifiIngressResult::ignored,"old IP ignored");
+    check(ingress.post({2,1,assoc})==queued&&ingress.post({2,2,ip})==queued,"new generation events");
+    check(ingress.service(52)==ok&&ingress.service(52)==ok,"new generation drained");
+    iv=ingress.observation();check(iv&&iv->link_token==2,"new token");
+    check(ingress.post({wide,3,ip})==lost,"future wide attribution not aliased");
+    iv=ingress.observation();check(iv&&!iv->link_token,"future revokes");
+    MockWifiIngress full(policy);check(full.start(0)==ok,"overflow setup");
+    for(unsigned i=0;i<4;++i)check(full.post({1,1,assoc})==queued,"bounded queue capacity");
+    check(full.pending()==4&&full.post({1,2,ip})==lost&&full.pending()==0,"overflow drops all and retires");
+    check(full.phase()==LinkPhase::retiring&&full.service(1)==ignored,"no positive resurrection");
+    MockWifiIngress timeout(policy);check(timeout.start(0)==ok,"timeout setup");
+    check(timeout.post({1,1,assoc})==queued&&timeout.post({1,2,ip})==queued,"queue before timeout");
+    check(timeout.service(10)==retired&&timeout.pending()==0,"timeout evaluated first");
+    MockWifiIngress ring(policy);check(ring.start(0)==ok,"ring setup");
+    for(unsigned i=0;i<12;++i){
+        check(ring.post({1,1,assoc})==queued,"ring post");
+        check(ring.service(0)==(i==0?ok:ignored),"ring consume");
+    }
+    check(ring.post({1,2,ip})==queued&&ring.service(0)==ok,"ring wrap IP");
+    ring.notify_loss();check(ring.phase()==LinkPhase::retiring&&ring.pending()==0,"unattributed loss");
+    MockWifiIngress ordering_queue(policy);check(ordering_queue.start(0)==ok,"conflict setup");
+    check(ordering_queue.post({1,1,ip})==queued&&ordering_queue.post({1,1,assoc})==queued,"out of order queue");
+    check(ordering_queue.service(0)==retired&&ordering_queue.pending()==0,"bad order retires and clears");
+    MockWifiIngress stopped_queue(policy);check(stopped_queue.start(0)==ok&&stopped_queue.post({1,1,assoc})==queued,"stop setup");
+    stopped_queue.stop();check(stopped_queue.pending()==0&&stopped_queue.phase()==LinkPhase::retiring,"stop clears");
+    check(stopped_queue.cleanup_complete(1,true,0)==ok&&stopped_queue.phase()==LinkPhase::stopped,"stop quiescence");
+    MockWifiIngress ambiguous(policy);check(ambiguous.start(0)==ok&&ambiguous.post({0,1,assoc})==lost,"zero attribution retires");
+    MockWifiIngress clock_queue(policy);check(clock_queue.start(2)==ok&&clock_queue.post({1,1,assoc})==queued,"clock queue setup");
+    check(clock_queue.start(1)==LinkResult::unavailable&&clock_queue.pending()==0&&clock_queue.phase()==LinkPhase::retiring,"clock fault clears queued events");
     std::printf("THERMION_NETWORK_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

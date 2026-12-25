@@ -76,8 +76,10 @@ def prepare(work):
               " INCLUDE_DIRS " + " ".join(map(quote, includes)) + ")\n" +
               "target_compile_options(${COMPONENT_LIB} PRIVATE " + FLAGS + ")\n")
     probe = '#include <cstdint>\n' + "".join('#include "thm/' + header + '"\n' for header, _ in TYPES.values())
+    probe += '#include "thm/mock_wifi_ingress.hpp"\n'
     probe += 'static_assert(sizeof(void*)==4);\nstatic_assert(sizeof(std::uint64_t)==8);\nextern "C" {\n'
     probe += "".join("unsigned char thm_abi_" + key + "[sizeof(thm::" + name + ")]{};\n" for key, (_, name) in TYPES.items())
+    probe += "unsigned char thm_abi_wifi_ingress[sizeof(thm::MockWifiIngress)]{};\n"
     probe += '}\n'
     write(work / "components/abi_probe/abi_probe.cpp", probe)
     write(work / "components/abi_probe/CMakeLists.txt",
@@ -282,10 +284,11 @@ def inspect(work):
                      "source_sha256":sha(path.read_bytes()),"command_sha256":sha(json.dumps([str(cwd),args]).encode()),
                      "stack_rows":len(rows),"max_frame":max(rows,key=lambda x:x["bytes"]),
                      "unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in rows)}
-    require(set(objects)==set(TYPES) and all(v>0 for v in objects.values()) and len(data)==8, "resource inventory")
+    require(set(objects)==set(TYPES)|{"wifi_ingress"} and all(v>0 for v in objects.values()) and len(data)==8, "resource inventory")
+    ingress_bytes = objects.pop("wifi_ingress")
     objects["sum"] = sum(objects.values())
     return {"scope":"isolated_relocatable_compile_only_no_link_or_execution","compiler":run("riscv32-esp-elf-g++","--version").splitlines()[0],
-            "sdkconfig_sha256":sha(config.encode()),"object_units":len(data),"abi_probe_units":1,"abi_bytes":objects,
+            "sdkconfig_sha256":sha(config.encode()),"object_units":len(data),"abi_probe_units":1,"abi_bytes":objects,"wifi_ingress_including_owner_abi_bytes":ingress_bytes,
             "owners":data,"text_sum":sum(x["text"] for x in data.values()),
             "unbounded_dynamic_rows":sum(x["unbounded_dynamic_rows"] for x in data.values()),
             "configure_probe_inventory":before,"post_compile_probe_inventory":after,"image_classifier_negative_cases":probe_selftest(),"response_compile_negative_cases":response_selftest(),"replay_metadata":{str(p):v[4] for p,v in records.items()},"direct_compile_commands":len(records),"linked_image":False,"physical_operation_authorized":False}

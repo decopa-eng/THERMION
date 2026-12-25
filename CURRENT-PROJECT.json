@@ -803,8 +803,8 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "REV23_TARGET_REPLAY_GUARD_FAILED_REV24_CI_PENDING",
-    "scope": "HOST_ONLY_SEPARATE_FIXTURE_NOT_PROFILE_ADMISSION",
+    "status": "TARGET_OBJECT_REV24_VERIFIED_WIFI_INGRESS_REV25_CI_PENDING",
+    "scope": "SEPARATE_HOST_AND_TARGET_OBJECT_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
       "firmware/network_mock/CMakeLists.txt",
@@ -845,14 +845,15 @@
       "firmware/network_mock/collect_network_stack.py",
       "firmware/network_mock/target_object_experiment.py",
       ".github/workflows/wf10-target-objects.yml",
-      "firmware/network_mock/TARGET-INTEGRATION-READINESS.md"
+      "firmware/network_mock/TARGET-INTEGRATION-READINESS.md",
+      "firmware/network_mock/components/thm_wifi/include/thm/mock_wifi_ingress.hpp"
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Inspect Rev24 response expansion/compile guard CI; accept only validated relocatable objects and matching image inventory. No product or physical admission.",
-    "receipt": "WF10-API-LIFECYCLE-REV22-RECEIPT.json",
-    "tested_commit": "29b926209479221857ed3c5c4b200fbd890dd13b",
-    "run_id": 51770330411,
+    "next": "Verify serialized Wi-Fi provider ingress and target object/ABI costs; actual SDK attribution, concurrent queue and quiescence remain open.",
+    "receipt": "WF10-TARGET-OBJECT-REV24-RECEIPT.json",
+    "tested_commit": "818f8a02f9abdef967cea4a853bc22c68a2db5fb",
+    "run_id": 51771097527,
     "network_checks_per_profile": 92,
     "previous_receipt": "WF10-NETWORK-REV01-RECEIPT.json",
     "http_session_checks_per_profile": 105,
@@ -902,12 +903,23 @@
       }
     },
     "target_object_experiment": {
-      "run_id": 51770717993,
-      "job_id": 160047210842,
+      "run_id": 51771097541,
+      "job_id": 160048391060,
       "observed_status": "completed",
-      "observed_conclusion": "failure",
-      "receipt_verified": false,
-      "failure_receipt": "WF10-TARGET-OBJECT-REV23-FAILURE.json"
-    }
+      "observed_conclusion": "success",
+      "receipt_verified": true,
+      "receipt": "WF10-TARGET-OBJECT-REV24-RECEIPT.json"
+    },
+    "target_abi_object_bytes": {
+      "auth": 192,
+      "http_request": 200,
+      "http_session": 120,
+      "mqtt": 272,
+      "sum": 1224,
+      "tls": 168,
+      "websocket": 176,
+      "wifi": 96
+    },
+    "target_object_text_bytes": 13668
   }
 }

@@ -1,4 +1,4 @@
-#include "thm/mock_wifi.hpp"
+#include "thm/mock_wifi_ingress.hpp"
 #include <limits>
 namespace thm {
 MockWifi::MockWifi(LinkPolicy p) noexcept : policy_(p), next_delay_(p.initial_retry) {
@@ -109,4 +109,55 @@ LinkView MockWifi::view() const noexcept {
             phase_==LinkPhase::associated||ip,ip,cleanup_,
             ip?std::optional<std::uint64_t>{attempts_}:std::nullopt};
 }
+}
+
+namespace thm {
+void MockWifiIngress::clear() noexcept {
+    pending_={};head_=0;count_=0;
+}
+void MockWifiIngress::lose() noexcept {
+    clear();owner_.notify_loss();
+}
+LinkResult MockWifiIngress::start(Tick now) noexcept {
+    auto const result=owner_.start(now);
+    if(owner_.view().phase==LinkPhase::retiring)clear();
+    return result;
+}
+WifiIngressResult MockWifiIngress::post(LinkEvent e) noexcept {
+    auto const v=owner_.view();
+    if(!v.cleanup_required||v.phase==LinkPhase::retiring)return WifiIngressResult::unavailable;
+    if(e.attempt&&e.attempt<v.attempt)return WifiIngressResult::ignored;
+    if(e.attempt!=v.attempt||!e.sequence||
+       (e.kind!=LinkEventKind::associated&&e.kind!=LinkEventKind::ip_ready)||
+       count_==capacity_){
+        lose();return WifiIngressResult::lost;
+    }
+    pending_[(head_+count_)%capacity_]=e;
+    ++count_;return WifiIngressResult::queued;
+}
+void MockWifiIngress::notify_loss() noexcept {lose();}
+LinkResult MockWifiIngress::service(Tick now) noexcept {
+    auto const result=owner_.poll(now);
+    if(result==LinkResult::retired||result==LinkResult::unavailable||
+       owner_.view().phase==LinkPhase::retiring){
+        clear();return result;
+    }
+    if(!count_)return result;
+    auto const e=pending_[head_];
+    pending_[head_]={};head_=(head_+1)%capacity_;--count_;
+    auto const delivered=owner_.event(e,now);
+    if(owner_.view().phase==LinkPhase::retiring||delivered==LinkResult::unavailable)clear();
+    return delivered;
+}
+std::optional<LinkView> MockWifiIngress::observation() const noexcept {
+    if(count_)return std::nullopt;
+    return owner_.view();
+}
+LinkResult MockWifiIngress::cleanup_complete(std::uint64_t attempt,bool quiescent,Tick now) noexcept {
+    if(!quiescent)return LinkResult::rejected;
+    auto const result=owner_.cleanup_complete(attempt,now);
+    if(owner_.view().phase==LinkPhase::retiring||result==LinkResult::accepted)clear();
+    return result;
+}
+void MockWifiIngress::stop() noexcept {clear();owner_.stop();}
 }
