@@ -1,0 +1,38 @@
+{
+  "status": "VERIFIED_HOST_NETIF_MEMBERSHIP_REV46",
+  "tested_commit": "33086030907a2fd42b5e7629d9d4acf0d244f671",
+  "host_run_id": 51785998559,
+  "host_jobs": {
+    "normal": 160096139797,
+    "sanitizer": 160096140122
+  },
+  "host_checks_per_profile": 23589,
+  "added_checks_per_profile": 149,
+  "sdk_adapter_checks_per_profile": 177,
+  "sdk_binding_checks_per_profile": 733,
+  "ctest_per_profile": 77,
+  "warning_markers_per_profile": 0,
+  "matched_optimized_neutral_experiment": "passed",
+  "other_successful_runs": [
+    51785998596,
+    51785998577,
+    51785998566,
+    51785998623
+  ],
+  "previous_receipt": "WF10-SDK-WIFI-START-INBOX-REV45-RECEIPT.json",
+  "target_experiment": {
+    "run_id": 51785998592,
+    "job_id": 160096139532,
+    "status": "in_progress",
+    "conclusion": null,
+    "receipt_verified": false
+  },
+  "scope": "EXACT_LWIP_LIST_MEMBERSHIP_IN_TCPIP_CONTEXT_DIAGNOSTIC_ONLY",
+  "limits": [
+    "A netif implementation object is allocated before insertion; compare exact live list member. Membership is a historical snapshot, not proof of all default actions succeeding, event attribution, upstream loss accounting or readiness.",
+    "Synchronous TCPIP query can block; caller owns netif lifetime. No borrowed implementation pointer escapes. Local contradictions checked before and after query, not atomic with upstream event loop.",
+    "No actual SDK execution, credentials, connect, linked product image or physical acceptance."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
