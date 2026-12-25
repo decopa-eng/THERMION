@@ -147,6 +147,71 @@ int main(){
     check(incomplete.bind(h2,22,true,1).has_value(),"new binding");
     check(validate_mock_ingress(read,http2,22,1,std::nullopt,partial,2).status==IngressStatus::unavailable,"partial port forwards valid body loss");
     check(validate_mock_ingress(read,http2,22,1,h2,incomplete.port(),2).status==IngressStatus::unavailable,"lost generation cannot revive");
+    // Independent correlation matrix, including full-width scope/sequence
+    // values, every returned field, unknown verdict and missing request.
+    struct Probe {
+        AuthStatus status{};
+        unsigned variant{};
+        unsigned observations{},authorizations{};
+        bool ordered{true};
+        std::array<std::uint8_t,3> body{1,2,50};
+        bool mutate{};
+        static bool observe(void* p,TrustTransport transport,
+                            std::optional<AuthObservation> o,Tick tick) noexcept {
+            auto& x=*static_cast<Probe*>(p);
+            ++x.observations;
+            x.ordered=x.ordered&&x.observations==1&&x.authorizations==0&&
+                o&&o->scope.transport==transport&&tick==1;
+            return true;
+        }
+        static AuthDecision authorize(void* p,AuthRequest const& q,
+                                     std::optional<AuthObservation> o,Tick tick) noexcept {
+            auto& x=*static_cast<Probe*>(p);
+            ++x.authorizations;
+            x.ordered=x.ordered&&x.observations==1&&x.authorizations==1&&o&&
+                o->scope==q.scope&&q.principal==22&&q.operation==FixtureOperation::display_preference&&
+                q.value==50&&tick==1;
+            if(x.mutate)x.body[2]=99;
+            auto other=q;
+            switch(x.variant){
+            case 0:return {x.status};
+            case 1:break;
+            case 2:other.scope.transport=TrustTransport::mqtt;break;
+            case 3:other.scope.link=1;break;
+            case 4:other.scope.session=1;break;
+            case 5:other.principal=11;break;
+            case 6:other.sequence=1;break;
+            case 7:other.operation=FixtureOperation::read_status;break;
+            case 8:other.value=99;break;
+            default:break;
+            }
+            return {x.status,other};
+        }
+        AuthPort port() noexcept {return {this,observe,authorize};}
+    };
+    for(auto status:{AuthStatus::allowed_fixture,AuthStatus::denied,AuthStatus::stale,
+                     AuthStatus::unavailable,static_cast<AuthStatus>(255)}){
+        for(unsigned variant=0;variant<9;++variant){
+            for(bool mutate:{false,true}){
+                Probe x;x.status=status;x.variant=variant;x.mutate=mutate;
+                auto const result=validate_mock_ingress(x.body,wide_scope,22,wide,wide_obs,x.port(),1);
+                bool const allowed=status==AuthStatus::allowed_fixture&&variant==1;
+                check(result.status==(allowed?valid:denied),"matrix correlation verdict");
+                check(allowed?result.candidate==req(wide_scope,22,wide,FixtureOperation::display_preference,50):
+                    !result.candidate,"matrix exact candidate or absent");
+                check(x.ordered&&x.observations==1&&x.authorizations==1,"matrix callback order/count");
+                check(x.body[2]==(mutate?99:50),"matrix callback mutation fixture");
+            }
+        }
+    }
+    // The observation callback must run even for malformed input, but
+    // the authorizer must not receive it.
+    Probe malformed_probe;
+    malformed_probe.body[0]=2;
+    auto const invalid=validate_mock_ingress(malformed_probe.body,wide_scope,22,wide,wide_obs,malformed_probe.port(),1);
+    check(invalid.status==malformed&&!invalid.candidate,"matrix malformed withheld");
+    check(malformed_probe.ordered&&malformed_probe.observations==1&&
+          malformed_probe.authorizations==0,"matrix malformed observation only");
     std::printf("THERMION_AUTH_API_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

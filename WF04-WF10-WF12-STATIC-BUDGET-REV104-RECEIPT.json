@@ -1,0 +1,90 @@
+{
+  "status": "VERIFIED_STATIC_REGRESSION_REFERENCE_REV104",
+  "tested_commit": "bd15e77472b2bf6f64d48d5642c1e6df935a403c",
+  "target_run_id": 51832474938,
+  "target_job_id": 160244257273,
+  "reference_commit": "70fdafe428eff5c29ea94dd8f254d18d71000639",
+  "negative_audits": 79,
+  "budget": {
+    "checked_metrics": 837,
+    "improvements": [],
+    "product_budget": false,
+    "reference_commit": "70fdafe428eff5c29ea94dd8f254d18d71000639",
+    "regressions": [],
+    "runtime_measured": false,
+    "scope": "MATCHED_MOCK_STATIC_REGRESSION_REFERENCE_NOT_PRODUCT_BUDGET"
+  },
+  "profiles": [
+    {
+      "profile": 0,
+      "file_backed_bytes": 126706,
+      "elf_sha256": "2834a2a23ce3b436ba6d49220c4e35068c7e4f2bb1558150e21a13179de3c28f",
+      "map_sha256": "9e288886a63120d3d2fb7b1f16bac35faee9f5fb24e2d8c3f5937932239b869b"
+    },
+    {
+      "profile": 5,
+      "file_backed_bytes": 133342,
+      "elf_sha256": "ddc5e80492787092e670bfe467920f77f5b9d29069f96c0e8478b4c522633c7c",
+      "map_sha256": "25b733c05d6e91e4aa07135b3b77e9eb79993ebb4497a9d936209755a8d2ace1"
+    },
+    {
+      "profile": 6,
+      "file_backed_bytes": 136962,
+      "elf_sha256": "e1fc64b348e8a8d6ed5ddd72b4e14f6ec1f6b7e064b990f75620923354edd18f",
+      "map_sha256": "d0b7dad8aff449b694014b4d245407a628306e88c78c56a265d63df53ef448d8"
+    },
+    {
+      "profile": 7,
+      "file_backed_bytes": 141914,
+      "elf_sha256": "fa1ffa2ad8b0a0e0bd46256a3cf432f184eeb328ed1ec1319183cf2a78046836",
+      "map_sha256": "4ef3b0fa9ca962c521b5acb89f4871c8229441727d08f1c82fba9caf49a5f181"
+    },
+    {
+      "profile": 8,
+      "file_backed_bytes": 146442,
+      "elf_sha256": "7d0c743aa331b9e48cd7b94bf4a795bf9078bd5897f197fa4898849bb6faf785",
+      "map_sha256": "1fb3367254eca0882286623593a117774e8d6a9f6dc5feab1a76a81461154c34"
+    },
+    {
+      "profile": 9,
+      "file_backed_bytes": 149304,
+      "elf_sha256": "7f2dd27419f51b438cb8ae5545dbc92c991cdc4a58df57d57f745ecbfa5b0f09",
+      "map_sha256": "130359c4e88805762fb1effe9b9128f34682126dcb58d74231d2e8d3d521d6d0"
+    },
+    {
+      "profile": 10,
+      "file_backed_bytes": 151260,
+      "elf_sha256": "839c3adb26c95e19c653cbc39132f9f9f8a4b233be048547b7b6216ad51fac8f",
+      "map_sha256": "6f6714661c730681ee3317ee4cfa9e596961720b58cb9ef231c31ef0bbfa6351"
+    },
+    {
+      "profile": 11,
+      "file_backed_bytes": 153844,
+      "elf_sha256": "ba958317d5b8c0e6718189878aef394ffd1efd5d9313dfac7b8a7bf2d45d67b8",
+      "map_sha256": "877718eed208d91e957800f167fe486fc98e5c951c2720d0b39e20e37ce2353a"
+    },
+    {
+      "profile": 12,
+      "file_backed_bytes": 155400,
+      "elf_sha256": "c1cdc14c3e64e7ab5da98d0635ab40881e976365d3b4d45d034cf2d72ebe4d44",
+      "map_sha256": "76f508e4b94d36153b836971c9d652c33bcdb6c54d1b872792aacb277636bb5d"
+    }
+  ],
+  "api_frame_bytes": 240,
+  "api_object": {
+    "bss": 0,
+    "data": 0,
+    "imports": [
+      "memcpy U         ",
+      "memset U         "
+    ],
+    "object_sha256": "10a8e31faf5215e7c353d003f7503181d53e73b910ed46381422e62890d88777",
+    "text": 570
+  },
+  "limits": [
+    "Static mock ceilings only, not product budget, BIN, runtime or physical evidence.",
+    "No host rerun on measurement-only change."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

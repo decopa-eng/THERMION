@@ -594,7 +594,7 @@
       }
     },
     "combined_link": {
-      "status": "VERIFIED_ALL_NETWORK_REV103_STATIC_BUDGET_REV104_CI_PENDING",
+      "status": "VERIFIED_STATIC_BUDGET_REV104_API_CORRELATION_REV105_CI_PENDING",
       "paths": [
         "firmware/combined_mock/combined_link.py",
         "firmware/combined_mock/README.md",
@@ -610,9 +610,9 @@
         "firmware/combined_mock/resource_budget.py",
         "firmware/combined_mock/resource-baseline-rev103.json"
       ],
-      "next": "Verify Rev104 static regression gate; review real provider integration gaps and API ingress frame candidate.",
-      "tested_commit": "70fdafe428eff5c29ea94dd8f254d18d71000639",
-      "receipt": "WF04-WF10-WF12-ALL-NETWORK-LINK-REV103-RECEIPT.json",
+      "next": "Verify Rev105 exact host and target; preserve immutable Rev103 reference and reject regressions.",
+      "tested_commit": "bd15e77472b2bf6f64d48d5642c1e6df935a403c",
+      "receipt": "WF04-WF10-WF12-STATIC-BUDGET-REV104-RECEIPT.json",
       "baseline_file_backed_bytes": 126706,
       "combined_file_backed_bytes": 133342,
       "delta_file_backed_bytes": 6636,
@@ -633,7 +633,7 @@
       "web_asset_frame_bytes": 96,
       "wifi_combined_file_backed_bytes": 136962,
       "wifi_increment_bytes": 3620,
-      "last_verified_combined_receipt": "WF04-WF10-WF12-ALL-NETWORK-LINK-REV103-RECEIPT.json",
+      "last_verified_combined_receipt": "WF04-WF10-WF12-STATIC-BUDGET-REV104-RECEIPT.json",
       "http_combined_file_backed_bytes": 141914,
       "http_increment_bytes": 4952,
       "mqtt_combined_file_backed_bytes": 146442,
@@ -646,7 +646,10 @@
       "auth_increment_bytes": 2584,
       "api_combined_file_backed_bytes": 155400,
       "api_increment_bytes": 1556,
-      "all_network_web_increment_bytes": 28694
+      "all_network_web_increment_bytes": 28694,
+      "resource_metrics": 837,
+      "resource_regressions": 0,
+      "api_frame_bytes": 240
     }
   },
   "wf06": {
@@ -23282,7 +23285,7 @@
     },
     "upstream_loss_accounting_status": "BLOCKED_NO_COMPLETE_PUBLIC_PRODUCER_LEDGER",
     "resource_refinement": {
-      "status": "VERIFIED_ALL_EIGHT_NETWORK_OWNERS_REV103_STATIC_BUDGET_REV104_CI_PENDING",
+      "status": "VERIFIED_STATIC_BUDGET_REV104_API_CORRELATION_REV105_CI_PENDING",
       "tested_commit": "53faf764a5386fbb0bf86aa1c62949fc87ae9d1b",
       "receipt": "WF10-WIFI-SCALAR-REV96-RECEIPT.json",
       "wifi_text_bytes": 3172,
@@ -23292,7 +23295,7 @@
         200,
         264
       ],
-      "next": "Use verified static regression baseline, then target real provider gaps; no live admission.",
+      "next": "Verify API ingress full-field correlation and static cost. No live provider admission.",
       "wifi_combined_receipt": "WF04-WF10-WF12-WIFI-LINK-REV97-RECEIPT.json"
     }
   },
