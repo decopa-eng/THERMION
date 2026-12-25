@@ -75789,7 +75789,7 @@
     }
   },
   "wf14": {
-    "status": "REV143_ARTIFACT_CLOSE_FIX_VERIFIED_REAL_PROVIDERS_OPEN",
+    "status": "REV145_PARTITION_INSPECTION_VERIFIED_REV146_SDK_CROSSCHECK_PENDING",
     "scope": "SEPARATE_HOST_ONLY_NO_OPERATION_OR_PROVIDER_SELECTION",
     "contract_revision": 1,
     "paths": [
@@ -75820,7 +75820,11 @@
       "firmware/update_mock/update_maintenance.cpp",
       "firmware/update_mock/tests/maintenance_tests.cpp",
       "firmware/update_mock/tests/chain_probe.cpp",
-      "firmware/update_mock/tests/test_cross_language.py"
+      "firmware/update_mock/tests/test_cross_language.py",
+      "firmware/update_mock/inspect_partition_table.py",
+      "firmware/update_mock/tests/test_partition_table.py",
+      "firmware/update_mock/crosscheck_sdk_partitions.py",
+      ".github/workflows/wf14-sdk-partition-crosscheck.yml"
     ],
     "task_ids": [
       "THM-WP-OTA-02",
@@ -75848,7 +75852,7 @@
     "checkpoint_bytes": 166,
     "reconciliation_revision": 1,
     "artifact_verifier_revision": 1,
-    "artifact_unit_tests_declared": 20,
+    "artifact_unit_tests_declared": 22,
     "artifact_unit_tests_verified": 22,
     "artifact_close_fix": {
       "candidate_commit": "a27e3188d2bf24986d02d44298d9e84dc8fe3168",
@@ -75876,7 +75880,31 @@
     "cross_language_revision": 1,
     "cross_language_tests_declared": 8,
     "cross_language_tests_verified": 8,
-    "python_tests_verified": 61
+    "python_tests_verified": 71,
+    "partition_inspection": {
+      "revision": 1,
+      "tested_commit": "ee920eb0afe7571bca9c1ea98d8e1c0d4557caa4",
+      "run_id": 51857717354,
+      "jobs": [
+        160325223896,
+        160325224400
+      ],
+      "unit_methods_verified": 10,
+      "scope": "BOUNDED_STANDARD_APP_DATA_MD5_TABLE_ONLY",
+      "task_ids_partial": [
+        "THM-WP-USB-04",
+        "THM-WP-OTA-04"
+      ],
+      "sdk_crosscheck": {
+        "candidate_commit": "5da41862d02cae9864316fb33f89a692090d2e50",
+        "run_id": 51857871251,
+        "status": "CI_PENDING_AT_OBSERVATION",
+        "fixture_count": 2,
+        "negative_outcomes_declared": 6
+      },
+      "device_geometry_verified": false,
+      "write_authorized": false
+    }
   },
   "wf11": {
     "status": "REV15_BED_REQUEST_VERIFIED_PROVIDER_EVIDENCE_REQUIRED",
