@@ -1,0 +1,13 @@
+{
+  "status": "REV102_CMAKE_GENERATION_FAILED_BEFORE_LINK",
+  "tested_commit": "8c1d8fa6064ab534a1f4b2aba806fc2a559f1192",
+  "target_run_id": 51830698883,
+  "target_job_id": 160238618163,
+  "negative_audits_passed": 57,
+  "workflow_conclusion": "failure",
+  "failure": "CMake parse error in generated main/CMakeLists.txt: duplicated quote before auth_witness.cpp",
+  "complete_measurement": false,
+  "prior_verified_receipt": "WF04-WF10-WF12-TRUST-AUTH-LINK-REV101-RECEIPT.json",
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

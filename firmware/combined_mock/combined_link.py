@@ -8,6 +8,7 @@ import re
 import shlex
 import subprocess
 import sys
+import tempfile
 
 ROOT=pathlib.Path(__file__).resolve().parent
 WORK=ROOT.parent
@@ -52,7 +53,7 @@ def sha(data):
 def run(*args,cwd=MOCK):
     p=subprocess.run(args,cwd=cwd,text=True,stdout=subprocess.PIPE,
                      stderr=subprocess.STDOUT,check=False)
-    if p.returncode or "warning:" in p.stdout.lower():
+    if p.returncode or "warning:" in p.stdout.lower() or "cmake warning" in p.stdout.lower():
         print(p.stdout,flush=True)
         raise ValueError("command failed or warned: "+str(args))
     return p.stdout
@@ -163,7 +164,94 @@ def audit_network_inventory(actual,expected):
             "network owner inventory mismatch: missing="+repr(sorted(map(str,missing)))+
             " extra="+repr(sorted(map(str,extra))))
 
+
+PROFILES=(0,5,6,7,8,9,10,11,12)
+
+def main_component_lists():
+    witnesses=["web_witness.cpp","wifi_witness.cpp","http_witness.cpp"]+[
+        name+"_witness.cpp" for name in PROTOCOLS]
+    sources=witnesses+["../../web_ui/"+owner+".cpp" for owner in OWNERS]
+    dependencies=["thm_wifi_fixture","thm_http_fixture"]+[
+        "thm_"+name+"_fixture" for name in PROTOCOLS]
+    require(len(sources)==15 and len(set(sources))==len(sources),"main source inventory")
+    require(len(dependencies)==7 and len(set(dependencies))==len(dependencies),
+            "main dependency inventory")
+    return sources,dependencies
+
+def render_main_component(original):
+    sources,deps=main_component_lists()
+    # Each source is quoted once from the inventory, not a hand-edited
+    # concatenation of previously quoted arguments.
+    require(all(re.fullmatch(r"[A-Za-z0-9_./-]+",p) for p in sources),"unsafe source name")
+    text=replace_once(original,'SRCS "entry.cpp"',
+        'SRCS "entry.cpp" '+" ".join('"'+p+'"' for p in sources))
+    text=replace_once(text,'PRIV_REQUIRES thm_contracts',
+        'PRIV_REQUIRES '+" ".join(deps)+' thm_contracts')
+    text=replace_once(text,'PRIV_INCLUDE_DIRS ',
+        'PRIV_INCLUDE_DIRS "../../web_ui/include" "../../web_ui/generated" ')
+    pattern="^("+"|".join(map(str,PROFILES))+")$"
+    return text+'\nif(NOT THM_WEB_RETAIN MATCHES "'+pattern+'")\n'\
+        '  message(FATAL_ERROR "invalid combined profile")\nendif()\n'\
+        'target_compile_definitions(${COMPONENT_LIB} PRIVATE THM_WEB_RETAIN=${THM_WEB_RETAIN})\n'\
+        'target_compile_options(${COMPONENT_LIB} PRIVATE -fstack-usage)\n'
+
+def audit_main_component(original,generated,profile):
+    # Real CMake script parser, with registration/compile commands replaced
+    # by recording stubs. No SDK, toolchain, linking or device operation.
+    first=original.splitlines()[0]
+    require(first.startswith("idf_component_register(") and first.endswith(")"),
+            "unexpected main template")
+    base=shlex.split(first[len("idf_component_register("):-1])
+    sources,deps=main_component_lists()
+    require(base[:2]==["SRCS","entry.cpp"] and base.count("PRIV_INCLUDE_DIRS")==1 and
+            base.count("PRIV_REQUIRES")==1,"main template shape")
+    expected=base[:2]+sources+base[2:]
+    i=expected.index("PRIV_INCLUDE_DIRS")+1
+    expected[i:i]=["../../web_ui/include","../../web_ui/generated"]
+    i=expected.index("PRIV_REQUIRES")+1
+    expected[i:i]=deps
+    with tempfile.TemporaryDirectory(prefix="thm-cmake-") as directory:
+        script=pathlib.Path(directory)/"probe.cmake"
+        preamble='set(COMPONENT_LIB fixture)\nset(THM_WEB_RETAIN '+str(profile)+')\n'\
+            'function(idf_component_register)\nmessage(STATUS "THM_REGISTER=${ARGV}")\nendfunction()\n'\
+            'function(target_compile_options)\nmessage(STATUS "THM_OPTIONS=${ARGV}")\nendfunction()\n'\
+            'function(target_compile_definitions)\nmessage(STATUS "THM_DEFINITIONS=${ARGV}")\nendfunction()\n'
+        script.write_text(preamble+generated)
+        output=run("cmake","-P",str(script),cwd=directory)
+    def records(name):
+        prefix="-- THM_"+name+"="
+        return [line[len(prefix):].split(";") for line in output.splitlines() if line.startswith(prefix)]
+    require(records("REGISTER")==[expected],"CMake registration argument mismatch")
+    require(records("DEFINITIONS")==[["fixture","PRIVATE","THM_WEB_RETAIN="+str(profile)]],
+            "CMake retention definition mismatch")
+    require(records("OPTIONS")==[["fixture","PRIVATE","-std=gnu++23","-Wall","-Wextra",
+                                "-Wconversion","-Wsign-conversion","-Werror"],
+                               ["fixture","PRIVATE","-fstack-usage"]],
+            "CMake compile option mismatch")
+
+def main_component_selftest():
+    original=(MOCK/"main/CMakeLists.txt").read_text()
+    rendered=render_main_component(original)
+    for profile in PROFILES:
+        audit_main_component(original,rendered,profile)
+    bad=[
+        (rendered.replace('"auth_witness.cpp"','""auth_witness.cpp"'),12),
+        (rendered.replace('"api_witness.cpp" ',''),12),
+        (rendered.replace('"api_witness.cpp"','"api_witness.cpp" "api_witness.cpp"'),12),
+        (rendered.replace("thm_api_fixture ",""),12),
+        (rendered.replace("PRIVATE -fstack-usage","PRIVATE -O2"),12),
+        (rendered,13),
+    ]
+    for text,profile in bad:
+        require(text!=rendered or profile==13,"negative fixture ineffective")
+        try: audit_main_component(original,text,profile)
+        except ValueError: continue
+        raise ValueError("invalid generated CMake accepted")
+    print("THERMION_COMBINED_CMAKE_SELFTEST "+json.dumps(
+        {"negative_cases":len(bad),"positive_profiles":len(PROFILES)}),flush=True)
+
 def selftest():
+    main_component_selftest()
     root=pathlib.Path("/fixture")
     a=root/"a.cpp";b=root/"b.cpp";sdk=root/"sdk";c=sdk/"c.c"
     def rows(p):
@@ -347,14 +435,11 @@ def prepare():
             '"../../../network_mock/components/thm_contracts/include" REQUIRES thm_contracts)\n'
             'target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror)\n')
     cmake=MOCK/"main/CMakeLists.txt"
-    sources=" ".join('"../../web_ui/'+x+'.cpp"' for x in OWNERS)
-    text=replace_once(cmake.read_text(),'SRCS "entry.cpp"', 'SRCS "entry.cpp" "web_witness.cpp" "wifi_witness.cpp" "http_witness.cpp" "mqtt_witness.cpp" "websocket_witness.cpp" "tls_witness.cpp" ""auth_witness.cpp" "api_witness.cpp" '+sources)
-    text=replace_once(text,'PRIV_REQUIRES thm_contracts','PRIV_REQUIRES thm_wifi_fixture thm_http_fixture thm_mqtt_fixture thm_websocket_fixture thm_tls_fixture thm_auth_fixture thm_api_fixture thm_contracts')
-    text=replace_once(text,'PRIV_INCLUDE_DIRS ', 'PRIV_INCLUDE_DIRS "../../web_ui/include" "../../web_ui/generated" ')
-    cmake.write_text(text+'\nif(NOT THM_WEB_RETAIN MATCHES "^(0|5|6|7|8|9|10|11|12)$")\n'
-        '  message(FATAL_ERROR "invalid combined profile")\nendif()\n'
-        'target_compile_definitions(${COMPONENT_LIB} PRIVATE THM_WEB_RETAIN=${THM_WEB_RETAIN})\n'
-        'target_compile_options(${COMPONENT_LIB} PRIVATE -fstack-usage)\n')
+    original=cmake.read_text()
+    generated_main=render_main_component(original)
+    for profile in PROFILES:
+        audit_main_component(original,generated_main,profile)
+    cmake.write_text(generated_main)
     expected={WORK/p for p in literal_manifest(MOCK/"verify_link.py","EXPECTED")}
     require(len(expected)==18,"foundation inventory drift")
     generated={WORK/p for p in literal_manifest(MOCK/"verify_link.py","GENERATED")}
@@ -473,7 +558,7 @@ def main():
     after=inventory()
     gzip=encode((WEB/"assets/index.html").read_bytes())
     result=[]
-    for p in (0,5,6,7,8,9,10,11,12):
+    for p in PROFILES:
         print(run("idf.py","-B","build","-DIDF_TARGET=esp32c3",f"-DTHM_WEB_RETAIN={p}","reconfigure"),flush=True)
         print(run("ninja","-C","build","thm_target_mock.elf"),flush=True)
         observed=inspect(p,expected,marked,generated,sdk,gzip)
