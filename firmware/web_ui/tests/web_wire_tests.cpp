@@ -49,6 +49,15 @@ int main(){
         bool compact_tail=true;
         for(std::size_t i=compact_n;i<compact.size();++i)compact_tail=compact_tail&&compact[i]=='!';
         check(compact_tail,"compact scratch tail");
+        std::array<char,web_wire_provider_capacity> provider{};
+        provider.fill('!');
+        auto const provider_n=write_web_preview_header(p,provider);
+        check(provider_n==expected.size(),"provider scratch length");
+        check(provider_n<=provider.size()&&
+              std::string_view(provider.data(),provider_n)==expected,"provider scratch wire parity");
+        bool provider_tail=provider_n<=provider.size();
+        for(std::size_t i=provider_n;i<provider.size();++i)provider_tail=provider_tail&&provider[i]=='!';
+        check(provider_tail,"provider scratch tail");
         check(write_web_preview_header(p,{})==0,"null empty span");
         // Nonzero subspan offsets: writes must stay within the supplied view.
         for(std::size_t offset:{1U,7U,31U}){

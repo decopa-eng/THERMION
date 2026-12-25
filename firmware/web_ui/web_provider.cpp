@@ -23,7 +23,7 @@ WebBodyWrite WebPreviewProvider::transmit(std::span<std::byte const> bytes,bool 
 WebIo WebPreviewProvider::headers(void* context,WebTransferScope scope,WebPreviewPlan const& plan) noexcept {
     auto& p=*static_cast<WebPreviewProvider*>(context);
     if(scope!=p.scope_||p.phase_!=Phase::headers)return WebIo::failed;
-    std::array<char,web_wire_scratch_capacity> buffer{};
+    std::array<char,web_wire_provider_capacity> buffer{};
     auto const n=write_web_preview_header(plan,buffer);
     if(!n||n>buffer.size()){p.phase_=Phase::faulted;return WebIo::failed;}
     auto const r=p.transmit(std::as_bytes(std::span<char const>{buffer.data(),n}),true);

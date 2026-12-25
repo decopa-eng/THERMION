@@ -31,12 +31,12 @@ constexpr std::size_t header_bound(unsigned code) noexcept {
         newline.size()+(success?representation_fields.size():0U)+cache_field.size()+
         (success||code==406?vary_field.size():0U)+(code==405?allow_field.size():0U)+close_field.size();
 }
-static_assert(header_bound(200)<=web_wire_scratch_capacity&&
-              header_bound(400)<=web_wire_scratch_capacity&&
-              header_bound(403)<=web_wire_scratch_capacity&&
-              header_bound(404)<=web_wire_scratch_capacity&&
-              header_bound(405)<=web_wire_scratch_capacity&&
-              header_bound(406)<=web_wire_scratch_capacity);
+static_assert(header_bound(200)==web_wire_provider_capacity&&
+              header_bound(400)<=web_wire_provider_capacity&&
+              header_bound(403)<=web_wire_provider_capacity&&
+              header_bound(404)<=web_wire_provider_capacity&&
+              header_bound(405)<=web_wire_provider_capacity&&
+              header_bound(406)<=web_wire_provider_capacity);
 // All parts are fixed bounded strings, except the bounded decimal length.
 // Capacity is proven once before this helper is called.
 void append(char*& dest,std::string_view part) noexcept {
