@@ -3,12 +3,14 @@ on:
   push:
     paths:
       - 'firmware/host/**'
+      - 'firmware/network_mock/**'
       - 'spec/MODULE-GRAPH.json'
       - 'DEVELOPMENT-ROLE-POLICY.json'
       - '.github/workflows/wf04-host-foundation.yml'
   pull_request:
     paths:
       - 'firmware/host/**'
+      - 'firmware/network_mock/**'
       - 'spec/MODULE-GRAPH.json'
       - 'DEVELOPMENT-ROLE-POLICY.json'
       - '.github/workflows/wf04-host-foundation.yml'
@@ -33,3 +35,8 @@ jobs:
           python3 firmware/host/audit_host_build.py "$RUNNER_TEMP/host/compile_commands.json"
           python3 firmware/host/audit_full_host_link.py "$RUNNER_TEMP/host/full_host.map"
           ctest --test-dir "$RUNNER_TEMP/host" --output-on-failure -V
+      - name: Isolated WF10 network lifecycle fixture
+        run: |
+          cmake -S firmware/network_mock -B "$RUNNER_TEMP/network_mock" -G Ninja -DTHM_SANITIZERS=${{ matrix.sanitizer }} -DCMAKE_BUILD_TYPE=Debug
+          cmake --build "$RUNNER_TEMP/network_mock" --verbose
+          ctest --test-dir "$RUNNER_TEMP/network_mock" --output-on-failure -V

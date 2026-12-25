@@ -355,10 +355,10 @@
     },
     "foundation_rev02_receipt": "WF04-FOUNDATION-REV02-RECEIPT.json",
     "latest_host_regression": {
-      "tested_commit": "28a0317b460bf643a2af74cd167e0d13d8d418f7",
-      "run_id": 51759371688,
+      "tested_commit": "7f327c3f2ebd5de70dc70490761809f12dab1929",
+      "run_id": 51762321690,
       "runtime_checks": 127,
-      "sensor_checks": 245,
+      "sensor_checks": 274,
       "safety_checks": 239,
       "gate_checks": 123,
       "chain_checks": 85,
@@ -574,7 +574,7 @@
         "os_raw_frame_bytes": 48,
         "os_helper_frame_bytes": 48,
         "os_allocated_file_backed_bytes": 126898,
-        "follow_up": "Counter saturation, epoch reset, zero age/skew and guarded presence assertions added; host CI pending."
+        "follow_up": "Verified 274 sensor assertions / 1667 all host assertions per profile at 7f327c3f; 15/15 CTest, no warnings."
       }
     }
   },
@@ -801,5 +801,20 @@
     "tested_commit": "55c8aab2ab4c7070f5a2646eff16ea63e20307bc",
     "run_id": 51749675977,
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
+  },
+  "wf10": {
+    "status": "ISOLATED_NETWORK_LIFECYCLE_CI_PENDING",
+    "scope": "HOST_ONLY_SEPARATE_FIXTURE_NOT_PROFILE_ADMISSION",
+    "paths": [
+      "firmware/network_mock/README.md",
+      "firmware/network_mock/CMakeLists.txt",
+      "firmware/network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "firmware/network_mock/components/thm_wifi/include/thm/mock_wifi.hpp",
+      "firmware/network_mock/components/thm_wifi/mock_wifi.cpp",
+      "firmware/network_mock/tests/wifi_tests.cpp"
+    ],
+    "physical_operation_authorized": false,
+    "product_tasks_closed": 0,
+    "next": "Verify new host CI, review lifecycle and add bounded transport/session witness; no physical radio."
   }
 }
