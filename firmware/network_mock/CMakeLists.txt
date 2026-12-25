@@ -29,3 +29,9 @@ target_link_libraries(thm_http PUBLIC thm_network_contracts)
 add_executable(thm_http_session_tests tests/http_session_tests.cpp)
 target_link_libraries(thm_http_session_tests PRIVATE thm_http thm_wifi)
 add_test(NAME network_mock_http_session COMMAND thm_http_session_tests)
+
+# Separate bounded request/response owner within thm_http; no SDK transport.
+target_sources(thm_http PRIVATE components/thm_http/mock_http_request.cpp)
+add_executable(thm_http_request_tests tests/http_request_tests.cpp)
+target_link_libraries(thm_http_request_tests PRIVATE thm_http thm_wifi)
+add_test(NAME network_mock_http_request COMMAND thm_http_request_tests)

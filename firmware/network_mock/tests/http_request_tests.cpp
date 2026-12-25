@@ -1,0 +1,138 @@
+#include "thm/mock_http_request.hpp"
+#include "thm/mock_http_session.hpp"
+#include "thm/mock_wifi.hpp"
+#include <algorithm>
+#include <array>
+#include <cstdio>
+#include <limits>
+#include <type_traits>
+using namespace thm;
+namespace {
+unsigned checks{},failures{};
+void check(bool v,char const* s){++checks;if(!v){++failures;std::fprintf(stderr,"FAIL %s\n",s);}}
+constexpr RequestPolicy policy{8,4,4};
+constexpr auto ok=RequestResult::accepted,retired=RequestResult::retired,ignored=RequestResult::ignored;
+constexpr HttpSessionView session(std::uint64_t link=1,std::uint64_t id=1,Tick deadline=20){
+    return {HttpPhase::application_ready,HttpSessionIdentity{link,id},deadline,true,true,true,true};
+}
+constexpr RequestIdentity first{{1,1},1},second{{1,1},2};
+constexpr std::array<std::uint8_t,2> a{1,2},b{3,4};
+bool completed(MockHttpRequest& r,RequestIdentity id,HttpSessionView s,Tick t){
+    return r.response(id,4,s,t)==ok&&r.append(id,0,a,s,t)==ok&&
+        r.append(id,2,b,s,t)==ok&&r.complete(id,s,t)==ok;
+}
+void empty_retired(RequestView v){
+    check(v.phase==RequestPhase::retiring&&v.cleanup_required,"retired ownership retained");
+    check(!v.transport_completed&&!v.application_verdict&&!v.declared_size&&v.received==0&&!v.deadline,"retired data cleared");
+}
+}
+int main(){
+    static_assert(!std::is_copy_constructible_v<MockHttpRequest>);
+    MockHttpRequest r(policy);
+    check(r.begin({},0)==RequestResult::unavailable,"no session");
+    auto s=session();
+    check(r.begin(s,0)==ok,"begin");
+    auto v=r.observe(s,0);
+    check(v.identity==first&&v.deadline==8&&v.cleanup_required,"identity and bounded lifetime");
+    check(r.begin(s,0)==RequestResult::rejected,"single resource");
+    check(r.response(first,4,s,0)==ok,"declared response");
+    check(r.append(first,0,a,s,1)==ok,"first fragment");
+    check(!r.copy_response(first,s,1),"no partial exposure");
+    check(r.append(first,2,b,s,2)==ok,"second fragment");
+    check(!r.copy_response(first,s,2),"length alone is not completion");
+    check(r.complete(first,s,2)==ok,"explicit transport completion");
+    v=r.observe(s,2);
+    check(v.transport_completed&&!v.application_verdict,"transport not application decision");
+    auto payload=r.copy_response(first,s,2);
+    check(payload&&payload->identity==first&&payload->size==4&&
+          payload->bytes[0]==1&&payload->bytes[1]==2&&payload->bytes[2]==3&&payload->bytes[3]==4,"complete copied payload");
+    check(payload&&std::all_of(payload->bytes.begin()+4,payload->bytes.end(),[](auto x){return x==0;}),"unused tail zero");
+    check(r.decide(first,ApplicationVerdict::rejected,s,3)==ok,"explicit application rejection");
+    v=r.observe(s,3);
+    check(v.transport_completed&&v.application_verdict==ApplicationVerdict::rejected,"separate result");
+    check(!r.copy_response(first,s,3),"no payload after decision");
+    r.cancel();r.cancel();empty_retired(r.observe(s,3));
+    check(r.begin(s,3)==RequestResult::rejected,"no begin before ack");
+    check(r.cleanup_complete(second,s,3)==ignored,"wrong ack");
+    check(r.cleanup_complete(first,s,3)==ok,"release once");
+    check(r.cleanup_complete(first,s,3)==ignored,"duplicate release");
+    check(r.begin(s,3)==ok,"new request same session");
+    check(r.append(first,0,a,s,3)==ignored,"old fragment");
+    check(r.complete(first,s,3)==ignored,"old completion");
+    check(r.response(second,0,s,3)==ok&&r.complete(second,s,3)==ok,"empty response");
+    payload=r.copy_response(second,s,3);
+    check(payload&&payload->size==0&&std::all_of(payload->bytes.begin(),payload->bytes.end(),[](auto x){return x==0;}),"previous body not retained");
+    check(r.decide(second,ApplicationVerdict::accepted,s,3)==ok,"synthetic application acceptance");
+    check(r.observe(s,3).application_verdict==ApplicationVerdict::accepted,"accepted outcome");
+    check(r.decide(second,ApplicationVerdict::rejected,s,3)==retired,"contradictory second verdict retires");
+    empty_retired(r.observe(s,3));
+    for(unsigned scenario=0;scenario<8;++scenario){
+        MockHttpRequest x(policy);check(x.begin(s,0)==ok,"negative setup");
+        if(scenario==0)check(x.response(first,5,s,0)==retired,"oversize declared");
+        else if(scenario==1)check(x.response(first,std::numeric_limits<std::size_t>::max(),s,0)==retired,"size max");
+        else if(scenario==2)check(x.complete(first,s,0)==retired,"completion before response");
+        else if(scenario==3)check(x.decide(first,ApplicationVerdict::accepted,s,0)==retired,"decision before completion");
+        else {
+            check(x.response(first,4,s,0)==ok,"negative response");
+            if(scenario==4)check(x.append(first,std::numeric_limits<std::size_t>::max(),a,s,0)==retired,"offset max");
+            if(scenario==5)check(x.append(first,0,{},s,0)==retired,"empty fragment");
+            if(scenario==6){check(x.append(first,0,a,s,0)==ok,"partial");check(x.append(first,0,a,s,0)==retired,"duplicate fragment");}
+            if(scenario==7){check(x.append(first,0,a,s,0)==ok,"partial");check(x.complete(first,s,0)==retired,"truncated response");}
+        }
+        empty_retired(x.observe(s,0));check(!x.copy_response(first,s,0),"no failed response exposure");
+    }
+    MockHttpRequest excess(policy);check(excess.begin(s,0)==ok&&excess.response(first,1,s,0)==ok,"excess setup");
+    check(excess.append(first,0,a,s,0)==retired,"fragment over declared bound");
+    MockHttpRequest unknown(policy);check(unknown.begin(s,0)==ok&&completed(unknown,first,s,0),"unknown verdict setup");
+    check(unknown.decide(first,static_cast<ApplicationVerdict>(255),s,0)==retired,"unknown verdict");
+    MockHttpRequest expired(policy);auto short_session=session(1,1,3);
+    check(expired.begin(short_session,0)==ok&&expired.observe(short_session,0).deadline==3,"session clamps request");
+    check(expired.response(first,4,short_session,3)==retired,"inclusive expiry");empty_retired(expired.observe(short_session,3));
+    MockHttpRequest rotation(policy);check(rotation.begin(s,0)==ok&&completed(rotation,first,s,0),"rotation setup");
+    auto newer=session(2,2,20);
+    check(!rotation.copy_response(first,newer,1),"new session retires old completed response");
+    empty_retired(rotation.observe(newer,1));
+    check(rotation.cleanup_complete(first,newer,1)==ok,"rotated cleanup");
+    check(rotation.begin(s,1)==RequestResult::unavailable,"stale session");
+    check(rotation.begin(newer,1)==RequestResult::unavailable,"regressed observation invalidates same generation");
+    check(rotation.begin(session(2,3),1)==ok,"strictly new session");
+    MockHttpRequest renewed(policy);check(renewed.begin(s,0)==ok,"renew setup");
+    auto altered=s;altered.deadline=21;
+    check(renewed.response(first,4,altered,1)==retired,"same session deadline cannot mutate");
+    MockHttpRequest lost(policy);check(lost.begin(s,0)==ok,"loss setup");
+    check(lost.response(first,4,{},1)==retired,"loss retires");
+    check(lost.cleanup_complete(first,s,1)==ok,"cleanup after loss");
+    check(lost.begin(s,1)==RequestResult::unavailable,"lost generation not resurrected");
+    MockHttpRequest clock(policy);check(clock.begin(s,2)==ok,"clock setup");
+    check(clock.cleanup_complete(first,s,1)==ignored,"premature ack during regression");
+    empty_retired(clock.observe(s,3));
+    check(clock.cleanup_complete(first,s,3)==ok&&clock.observe(s,3).phase==RequestPhase::faulted,"fault cleanup");
+    MockHttpRequest budget({1,1,0});check(budget.begin(s,0)==ok&&budget.response(first,0,s,0)==ok&&budget.complete(first,s,0)==ok,"zero-capacity policy");
+    budget.cancel();check(budget.cleanup_complete(first,s,0)==ok&&budget.begin(s,0)==RequestResult::unavailable,"finite budget");
+    constexpr auto max=std::numeric_limits<Tick>::max();
+    MockHttpRequest overflow(policy);check(overflow.begin(session(1,1,max),max-1)==RequestResult::unavailable,"time overflow");
+    check(!overflow.observe(session(1,1,max),max-1).cleanup_required,"no phantom ownership");
+    for(auto p:{RequestPolicy{0,1,1},RequestPolicy{1,0,1},RequestPolicy{1,1,mock_response_capacity+1}}){
+        MockHttpRequest invalid(p);check(invalid.begin(s,0)==RequestResult::unavailable,"invalid policy");
+        check(invalid.observe(s,0).phase==RequestPhase::faulted,"invalid policy fault");
+    }
+    MockHttpRequest full({8,1,mock_response_capacity});
+    std::array<std::uint8_t,mock_response_capacity> all{};all.fill(9);
+    check(full.begin(s,0)==ok&&full.response(first,all.size(),s,0)==ok&&full.append(first,0,all,s,0)==ok&&full.complete(first,s,0)==ok,"exact capacity");
+    payload=full.copy_response(first,s,0);check(payload&&payload->bytes==all&&payload->size==all.size(),"exact capacity copy");
+    // Actual owners compose via current public observations only.
+    MockWifi wifi({10,2,3,3});MockHttpSession http({42,20,3});MockHttpRequest request(policy);
+    check(wifi.start(0)==LinkResult::accepted&&wifi.event({1,1,LinkEventKind::associated},0)==LinkResult::accepted&&wifi.event({1,2,LinkEventKind::ip_ready},0)==LinkResult::accepted,"live wifi");
+    auto live=[&](Tick t){return http.observe(wifi.view().link_token,t);};
+    check(http.begin(wifi.view().link_token,0)==HttpResult::accepted,"live http");
+    check(request.begin(live(0),0)==RequestResult::unavailable,"connecting not ready");
+    check(http.event({{1,1},1,HttpEventKind::connected},wifi.view().link_token,0)==HttpResult::accepted,"live connected");
+    check(http.event({{1,1},2,HttpEventKind::trust_result,PeerVerdict::verified,42},wifi.view().link_token,0)==HttpResult::accepted,"live trust");
+    check(http.event({{1,1},3,HttpEventKind::application_ready},wifi.view().link_token,0)==HttpResult::accepted,"live app");
+    check(request.begin(live(0),0)==ok&&completed(request,first,live(0),0),"live response");
+    wifi.notify_loss();empty_retired(request.observe(live(1),1));
+    check(request.decide(first,ApplicationVerdict::accepted,live(1),1)!=ok,"loss prevents application decision");
+    check(request.cleanup_complete(first,live(1),1)==ok,"live request cleanup");
+    std::printf("THERMION_HTTP_REQUEST_CHECKS %u/%u\n",checks-failures,checks);
+    return failures?1:0;
+}
