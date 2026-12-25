@@ -16,7 +16,7 @@ WifiStartPhase SdkWifiPreparedSession::request_start(std::uint64_t now,std::uint
         start_.invalidate();return start_.phase();
     }
     if(start_.phase()!=WifiStartPhase::fresh)return start_.phase();
-    // No connect has been issued. Unexpected association/IP, overflow or
+    // No connect has been issued. Any prior start/association/IP, overflow or
     // loss must not be consumed as evidence of a successful first start.
     if(teardown_->take().status!=RawWifiRead::empty){start_.invalidate();return start_.phase();}
     return start_.request(now,deadline,exclusive_sta,initial_producers_quiescent,upstream_loss_accounted);
@@ -26,12 +26,19 @@ WifiStartPhase SdkWifiPreparedSession::poll_start(std::uint64_t now) noexcept {
         start_.invalidate();return start_.phase();
     }
     if(start_.phase()==WifiStartPhase::fresh||start_.phase()==WifiStartPhase::failed)return start_.phase();
-    if(teardown_->take().status!=RawWifiRead::empty){start_.invalidate();return start_.phase();}
-    return start_.poll(now);
+    auto const sample=teardown_->take();
+    bool const seen=sample.status==RawWifiRead::notice&&sample.notice.kind==RawWifiKind::sta_start;
+    if(sample.status!=RawWifiRead::empty&&(!seen||
+       start_.phase()==WifiStartPhase::checked_mode||
+       start_.phase()==WifiStartPhase::start_observed||
+       teardown_->take().status!=RawWifiRead::empty)){
+        start_.invalidate();return start_.phase();
+    }
+    return start_.poll(now,seen);
 }
 RawWifiSample SdkWifiPreparedSession::take() noexcept {
     if(binding_!=WifiSessionBinding::bound||teardown_->phase()!=WifiTeardownPhase::fresh||
-       start_.phase()!=WifiStartPhase::start_returned)return {RawWifiRead::lost,{}};
+       start_.phase()!=WifiStartPhase::start_observed)return {RawWifiRead::lost,{}};
     // There is no connect API in this composition yet. Do not expose any
     // association or IP notice as a valid event stream. Latch contradiction.
     if(teardown_->take().status!=RawWifiRead::empty){start_.invalidate();return {RawWifiRead::lost,{}};}

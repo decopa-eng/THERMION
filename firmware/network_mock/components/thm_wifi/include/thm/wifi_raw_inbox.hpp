@@ -5,7 +5,7 @@
 namespace thm {
 // Unattributed provider observations, not LinkEvents or ready tokens.
 // Raw IPv4 fields retain SDK representation; no byte-order conversion.
-enum class RawWifiKind : std::uint8_t { association, ipv4, loss };
+enum class RawWifiKind : std::uint8_t { association, ipv4, loss, sta_start };
 struct RawWifiNotice {
     RawWifiKind kind{};
     std::uint32_t address{},netmask{},gateway{};
@@ -34,8 +34,8 @@ public:
     }
     [[nodiscard]] bool post(RawWifiNotice n) noexcept {
         if(lost_)return false;
-        if((n.kind!=RawWifiKind::association&&n.kind!=RawWifiKind::ipv4)||
-           (n.kind==RawWifiKind::association&&(n.address||n.netmask||n.gateway||n.changed))||
+        if((n.kind!=RawWifiKind::association&&n.kind!=RawWifiKind::ipv4&&n.kind!=RawWifiKind::sta_start)||
+           ((n.kind==RawWifiKind::association||n.kind==RawWifiKind::sta_start)&&(n.address||n.netmask||n.gateway||n.changed))||
            (n.kind==RawWifiKind::ipv4&&!n.address)||count_==capacity_){
             retire();return false;
         }

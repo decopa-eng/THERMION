@@ -613,6 +613,14 @@ int main(){
         wait_fake.begins==0,"still waiting cannot accept producer receipt");
     wait_fake.stop_poll=WifiStopPhase::observed_down;
     check(twait.poll(wait_fake,3)==TP::awaiting_producers,"later stop observation");
+    WifiRawInbox start_raw;
+    constexpr RawWifiNotice raw_start{RawWifiKind::sta_start};
+    check(start_raw.post(raw_start),"raw start accepted without payload");
+    check(start_raw.post(raw_assoc),"raw association after start");
+    auto start_sample=start_raw.take();
+    check(start_sample.status==RawWifiRead::notice&&start_sample.notice==raw_start,"raw start ordering");
+    check(start_raw.take().notice==raw_assoc,"raw association ordering retained");
+    check(!start_raw.post({RawWifiKind::sta_start,1})&&start_raw.take().status==RawWifiRead::lost,"malformed start sticky loss");
     std::printf("THERMION_NETWORK_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

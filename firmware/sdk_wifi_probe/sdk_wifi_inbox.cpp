@@ -29,6 +29,8 @@ void SdkWifiInbox::callback(void* context,esp_event_base_t base,std::int32_t eve
     auto& self=*static_cast<SdkWifiInbox*>(context);
     if(base==WIFI_EVENT){
         switch(event){
+        case WIFI_EVENT_STA_START:
+            self.publish({RawWifiKind::sta_start});break;
         case WIFI_EVENT_STA_CONNECTED:
             if(!data)self.retire();
             else self.publish({RawWifiKind::association});

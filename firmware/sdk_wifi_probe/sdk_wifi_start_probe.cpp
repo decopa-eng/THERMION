@@ -10,14 +10,21 @@ WifiStartPhase SdkWifiStartProbe::request(std::uint64_t now,std::uint64_t deadli
     if(esp_wifi_get_mode(&mode)!=ESP_OK||mode!=WIFI_MODE_STA)return phase_=WifiStartPhase::failed;
     last_=now;deadline_=deadline;return phase_=WifiStartPhase::checked_mode;
 }
-WifiStartPhase SdkWifiStartProbe::poll(std::uint64_t now) noexcept {
-    if(phase_!=WifiStartPhase::checked_mode&&phase_!=WifiStartPhase::checking_return)return phase_;
-    if(now<last_||now>=deadline_)return phase_=WifiStartPhase::failed;
+WifiStartPhase SdkWifiStartProbe::poll(std::uint64_t now,bool start_notice) noexcept {
+    if(phase_==WifiStartPhase::fresh||phase_==WifiStartPhase::failed)return phase_;
+    if(now<last_)return phase_=WifiStartPhase::failed;
     last_=now;
+    if(phase_==WifiStartPhase::start_observed){
+        if(start_notice)phase_=WifiStartPhase::failed;
+        return phase_;
+    }
+    if(now>=deadline_)return phase_=WifiStartPhase::failed;
     if(phase_==WifiStartPhase::checked_mode){
-        if(esp_wifi_start()!=ESP_OK)return phase_=WifiStartPhase::failed;
+        if(start_notice||esp_wifi_start()!=ESP_OK)return phase_=WifiStartPhase::failed;
         return phase_=WifiStartPhase::checking_return;
     }
-    return phase_=WifiStartPhase::start_returned;
+    // A callback may arrive inside esp_wifi_start. Only the successful
+    // return plus a fresh clock poll can admit the raw start observation.
+    return phase_=start_notice?WifiStartPhase::start_observed:WifiStartPhase::start_returned;
 }
 }

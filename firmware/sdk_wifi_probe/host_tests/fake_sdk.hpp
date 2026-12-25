@@ -22,7 +22,7 @@ struct State {
     std::size_t count{},used{};
     unsigned add_fail_at{},remove_fail_at{},adds{},removes{};
     bool post_ok{true},immediate{},mode_ok{true},stop_ok{true},aid_ok{true},ip_ok{true},dhcp_ok{true},up{true};
-    bool flip_up_after_ip{},start_ok{true},start_emit_ip{};
+    bool flip_up_after_ip{},start_ok{true},start_emit_ip{},start_emit_notice{};
     wifi_mode_t mode{WIFI_MODE_STA};
     esp_netif_dhcp_status_t dhcp{ESP_NETIF_DHCP_STARTED};
     std::uint16_t aid{1};

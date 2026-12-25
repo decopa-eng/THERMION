@@ -14,7 +14,7 @@ int main(int argc,char** argv){
     static_assert(!std::is_move_constructible_v<SdkWifiPreparedSession>);
     if(argc!=2)return 2;
     char* end=nullptr;auto const scenario=std::strtoul(argv[1],&end,10);
-    if(!end||*end||scenario>27)return 2;
+    if(!end||*end||scenario>37)return 2;
     fake::reset();
     SdkWifiBootPreparation boot;
     SdkWifiPreparedSession session,other,early,cancelled;
@@ -48,6 +48,46 @@ int main(int argc,char** argv){
         check(session.confirm_producers({1,3,true,true},3)==TP::draining&&fake::dispatch_one(),"external receipt and marker");
         check(session.poll(4)==TP::checking_close&&session.poll(5)==TP::sequence_complete,"historical completion");
         check(session.take().status==RawWifiRead::lost&&other.bind(boot)==B::unavailable,"no rebind after completion");
+        }else if(scenario>=28){
+            using S=WifiStartPhase;
+            auto const starts=[&]{return fake::count(fake::Call::start);};
+            if(scenario==28)fake::deliver(WIFI_EVENT,WIFI_EVENT_STA_START);
+            auto p=session.request_start(2,10,true,true,true);
+            check(p==(scenario==28?S::failed:S::checked_mode),"start observation initial gate");
+            if(scenario==29)fake::deliver(WIFI_EVENT,WIFI_EVENT_STA_START);
+            if(scenario==30||scenario==35)fake::state.start_emit_notice=true;
+            if(scenario==35)fake::state.start_ok=false;
+            p=session.poll_start(3);
+            bool const blocked=scenario==28||scenario==29;
+            check(starts()==(blocked?0U:1U),"start observation exact call count");
+            check(p==(blocked||scenario==35?S::failed:S::checking_return),"start request result");
+            if(p==S::checking_return){
+                if(scenario==31||scenario==32||scenario==33||scenario==36||scenario==37)
+                    fake::deliver(WIFI_EVENT,WIFI_EVENT_STA_START);
+                if(scenario==32)fake::deliver(WIFI_EVENT,WIFI_EVENT_STA_START);
+                if(scenario==33){
+                    ip_event_got_ip_t ip{&fake::state.boot_netif,{{1},{2},{3}},true};
+                    fake::deliver(IP_EVENT,IP_EVENT_STA_GOT_IP,&ip);
+                }
+                p=session.poll_start(scenario==36?10U:4U);
+                auto expected_phase=scenario==32||scenario==33||scenario==36?S::failed:
+                    scenario==34?S::start_returned:S::start_observed;
+                check(p==expected_phase,"exact start notice and deadline");
+                if(p==S::start_returned){
+                    check(session.take().status==RawWifiRead::lost,"return alone not observed");
+                    check(session.poll_start(9)==S::start_returned&&session.poll_start(10)==S::failed,"missing notice expires");
+                }else if(p==S::start_observed){
+                    check(session.take().status==RawWifiRead::empty,"start notice not link publication");
+                    if(scenario==37)check(session.poll_start(3)==S::failed,"regressed clock after observation");
+                    else{
+                        fake::deliver(WIFI_EVENT,WIFI_EVENT_STA_START);
+                        check(session.poll_start(5)==S::failed,"duplicate after observation");
+                    }
+                }
+            }
+            fake::deliver(WIFI_EVENT,WIFI_EVENT_STA_START);
+            check(session.poll_start(11)==S::failed&&session.take().status==RawWifiRead::lost,"late start never revives");
+            check(session.request_start(11,20,true,true,true)==S::failed&&starts()==(blocked?0U:1U),"never retry start");
         }else{
             using S=WifiStartPhase;
             auto const mode_count=[&]{return fake::count(fake::Call::mode);};
@@ -81,7 +121,9 @@ int main(int argc,char** argv){
                     p=session.poll_start(scenario==27?10U:4U);
                     check(p==(scenario==22||scenario==27?S::failed:S::start_returned),"post-call clock and unexpected notice");
                     if(p==S::start_returned){
-                        check(session.take().status==RawWifiRead::empty,"start is not connection");
+                        check(session.take().status==RawWifiRead::lost,"SDK return alone not observed");
+                        fake::deliver(WIFI_EVENT,WIFI_EVENT_STA_START);
+                        check(session.poll_start(5)==S::start_observed&&session.take().status==RawWifiRead::empty,"start observed is not connection");
                         fake::deliver(IP_EVENT,IP_EVENT_STA_GOT_IP,&ip);
                         check(session.take().status==RawWifiRead::lost&&session.poll_start(5)==S::failed,"unexpected post-start IP fails closed");
                     }
