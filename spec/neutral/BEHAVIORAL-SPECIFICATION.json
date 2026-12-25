@@ -550,7 +550,7 @@
       "id": "THM-NR-11-01",
       "ac": "AC11",
       "title": "Exclusive intent",
-      "shall": "At any moment only the admitted control source and mode may issue valid intent for its scope; selection is distinct from live permission.",
+      "shall": "The authority manager shall accept intent only from the currently admitted source and mode for the authorized scope; source selection remains distinct from live permission.",
       "acceptance": "Conflicting local/remote requests, stale lease, source switch and duplicates have deterministic reviewed outcomes.",
       "evidence": [
         "host"
@@ -1019,7 +1019,7 @@
       "id": "THM-NR-19-03",
       "ac": "AC19",
       "title": "RAM comparison",
-      "shall": "Measure static placement, capability heap total/free/min/largest block, concurrent peaks and per-task stack under matched workloads.",
+      "shall": "The measurement process shall measure static placement, capability heap total/free/min/largest block, concurrent peaks and per-task stack under matched workloads.",
       "acceptance": "Startup, idle, traffic, reconnect, maintenance and fault phases included; report allocation failure, cleanup and measurement overhead.",
       "evidence": [
         "target measurement"
@@ -1034,7 +1034,7 @@
       "id": "THM-NR-19-04",
       "ac": "AC19",
       "title": "CPU comparison",
-      "shall": "Measure useful work, task/context timing, valid counter/timebase and instrumentation overhead under matched workloads.",
+      "shall": "The measurement process shall measure useful work, task/context timing, valid counter/timebase and instrumentation overhead under matched workloads.",
       "acceptance": "Report distributions, deadline misses and resource coupling under adverse load; optimize only with preserved protection.",
       "evidence": [
         "target measurement"
@@ -1222,7 +1222,7 @@
       "id": "THM-NR-22-05",
       "ac": "AC22",
       "title": "Dependency policy",
-      "shall": "Prefer reviewed SDK-native providers where suitable; measure feature-equivalent libc, code-generation and linkage alternatives without disabling safety, trust or required diagnostics to gain size.",
+      "shall": "Dependency selection shall prefer reviewed SDK-native providers where suitable and require feature-equivalent evaluation of libc, code-generation and linkage alternatives without disabling safety, trust or required diagnostics for size.",
       "acceptance": "Resolved dependency and symbol/provider attribution, repeatable comparison, semantic regression and independent scope review.",
       "evidence": [
         "build",

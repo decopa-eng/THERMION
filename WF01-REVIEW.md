@@ -11,3 +11,5 @@ Input baseline: 1a340eae. Analyst author; no independent reviewer. Draft scope o
 | 5 | Added machine-checkable consistency/negative fixtures; independent review still required. |
 
 No full raw-corpus semantic reread, no actual independent staffing or license admission, no implementation/test receipts, and no physical authorization. All seven WF-01 primary tasks remain PARTIAL/REVIEW_REQUIRED; the submitted draft milestone is distinct from product task completion. WF-02 reviewer must decide actual admission; no self-attestation.
+
+Pass 6: first hosted neutral check [51708392567](https://github.com/decopa-eng/THERMION/actions/runs/51708392567) failed four normative wording checks (NR-11-01, NR-19-03, NR-19-04, NR-22-05). Corrected the actual SHALL statements in JSON and Markdown without relaxing the checker; rerun required. Workflow regression 51708392374 succeeded. Earlier failure retained.

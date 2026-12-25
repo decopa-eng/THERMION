@@ -242,7 +242,7 @@ Acceptance: Measured cadence and actual feedback meet reviewed constraints; miss
 
 **THM-NR-11-01 — Exclusive intent**
 
-At any moment only the admitted control source and mode may issue valid intent for its scope; selection is distinct from live permission.
+The authority manager shall accept intent only from the currently admitted source and mode for the authorized scope; source selection remains distinct from live permission.
 
 Acceptance: Conflicting local/remote requests, stale lease, source switch and duplicates have deterministic reviewed outcomes. Evidence: host. Open decisions: D08.
 
@@ -438,13 +438,13 @@ Acceptance: Repeat matched builds, attribute section/provider changes and verify
 
 **THM-NR-19-03 — RAM comparison**
 
-Measure static placement, capability heap total/free/min/largest block, concurrent peaks and per-task stack under matched workloads.
+The measurement process shall measure static placement, capability heap total/free/min/largest block, concurrent peaks and per-task stack under matched workloads.
 
 Acceptance: Startup, idle, traffic, reconnect, maintenance and fault phases included; report allocation failure, cleanup and measurement overhead. Evidence: target measurement. Open decisions: D14, D15.
 
 **THM-NR-19-04 — CPU comparison**
 
-Measure useful work, task/context timing, valid counter/timebase and instrumentation overhead under matched workloads.
+The measurement process shall measure useful work, task/context timing, valid counter/timebase and instrumentation overhead under matched workloads.
 
 Acceptance: Report distributions, deadline misses and resource coupling under adverse load; optimize only with preserved protection. Evidence: target measurement. Open decisions: D03, D15.
 
@@ -522,7 +522,7 @@ Acceptance: Independent review of exact frozen candidate; publish only identical
 
 **THM-NR-22-05 — Dependency policy**
 
-Prefer reviewed SDK-native providers where suitable; measure feature-equivalent libc, code-generation and linkage alternatives without disabling safety, trust or required diagnostics to gain size.
+Dependency selection shall prefer reviewed SDK-native providers where suitable and require feature-equivalent evaluation of libc, code-generation and linkage alternatives without disabling safety, trust or required diagnostics for size.
 
 Acceptance: Resolved dependency and symbol/provider attribution, repeatable comparison, semantic regression and independent scope review. Evidence: build / target measurement. Open decisions: D07, D15.
 
