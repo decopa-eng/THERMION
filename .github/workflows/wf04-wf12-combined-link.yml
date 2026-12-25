@@ -7,6 +7,7 @@ on:
       - 'firmware/target_mock/**'
       - 'firmware/web_ui/**'
       - 'firmware/network_mock/components/**'
+      - 'firmware/update_mock/inspect_esp_image.py'
       - '.github/workflows/wf04-wf12-combined-link.yml'
   pull_request:
     paths:
@@ -15,6 +16,7 @@ on:
       - 'firmware/target_mock/**'
       - 'firmware/web_ui/**'
       - 'firmware/network_mock/components/**'
+      - 'firmware/update_mock/inspect_esp_image.py'
       - '.github/workflows/wf04-wf12-combined-link.yml'
 permissions:
   contents: read
@@ -29,12 +31,14 @@ jobs:
           persist-credentials: false
       - name: Command audit fixtures
         run: python3 firmware/combined_mock/combined_link.py --selftest
-      - name: Matched ELF links only
+      - name: Matched ELF links and disposable offline image measurement
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/combined"
           cp -a firmware/host firmware/target_mock firmware/web_ui firmware/network_mock firmware/combined_mock "$RUNNER_TEMP/combined/"
+          mkdir -p "$RUNNER_TEMP/combined/update_mock"
+          cp firmware/update_mock/inspect_esp_image.py "$RUNNER_TEMP/combined/update_mock/"
           image="espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91"
           docker pull "$image"
           docker run --rm --network none -v "$RUNNER_TEMP/combined:/work" -w /work/combined_mock "$image" bash -ec '
