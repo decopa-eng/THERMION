@@ -11,7 +11,7 @@ import re
 from target_object_experiment import (compile_args, image_inventory, is_configure_probe,
     parse_stack, require, run, sha, validate_elf, write, quote, ROOT, FLAGS)
 
-from sdk_wifi_config_compare import BOUNDED, parse, check_pair, selftest, compare
+from sdk_wifi_config_compare import BOUNDED, parse, check_pair, selftest, compare, normalize_command
 
 SDK = ROOT.parent / "sdk_wifi_probe"
 WIFI = ROOT / "components/thm_wifi/include"
@@ -62,7 +62,7 @@ def build_profile(work, requested):
         output=run(*args,cwd=cwd)
         require("warning:" not in output.lower(),"warning: "+output)
         validate_elf(run("riscv32-esp-elf-readelf","-h",str(obj)))
-        metadata["normalized_command_sha256"]=sha(json.dumps([x.replace(str(work),"<profile>") for x in args]).encode())
+        metadata["normalized_command_sha256"]=sha(json.dumps(normalize_command(args,work)).encode())
         records[path]=(obj,metadata)
     require(set(records)=={source,registration,drain,health,stop,teardown,boot,binding,activation,probe},"source inventory")
     require(image_inventory(build)==before,"new linked image")
@@ -161,6 +161,7 @@ def build_profile(work, requested):
           "undefined_symbols":undefined,"compiler":run("riscv32-esp-elf-g++","--version").splitlines()[0],
           "sdkconfig_sha256":sha(config.encode()),"source_sha256":sha(source.read_bytes()),
           "metadata":meta,"configure_probes":before,"direct_compile_commands":10,"linked_image":False,
+          "abi_probe":{"source_sha256":sha(probe.read_bytes()),"metadata":records[probe][1],"symbols":symbols},
           "activation":{"text":at,"data":ad,"bss":ab,"abi_bytes":int(aa[0][3],16),"stack_rows":len(ar),
           "max_frame":max(ar,key=lambda x:x["bytes"]),"unbounded_dynamic_rows":sum(x["qualifier"]=="dynamic" for x in ar),
           "undefined_symbols":ai,"source_sha256":sha(activation.read_bytes()),"metadata":activation_meta},

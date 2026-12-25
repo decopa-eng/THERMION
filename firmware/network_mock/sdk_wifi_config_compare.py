@@ -83,6 +83,13 @@ def check_pair(base,candidate):
             require(int(values[key])>=2*int(values["CONFIG_LWIP_TCP_MSS"]),"TCP window below two MSS")
     return actual
 
+def normalize_command(args, work):
+    # A directory boundary is essential: /work/sdk_wifi_probe is a shared
+    # source root, not a descendant of /work/sdk_wifi. Preserve all suffixes,
+    # flags, order and unrelated paths. Do not normalize config values.
+    pattern=re.escape(str(work))+r"(?=/|=|$)"
+    return [re.sub(pattern,"<profile>",arg) for arg in args]
+
 def selftest():
     base={**BASE,**FIXED}
     cand={**BOUNDED,**FIXED}
@@ -103,6 +110,23 @@ def selftest():
         try: parse(raw)
         except ValueError: count+=1
         else: raise ValueError("config parser negative accepted")
+    base_root="/work/sdk_wifi"
+    bounded_root="/work/sdk_wifi_bounded"
+    shared="/work/sdk_wifi_probe/sdk_wifi_inbox.cpp"
+    def command(root):
+        return ["riscv32-esp-elf-g++","-I"+root+"/build/config","-I/work/sdk_wifi_probe",
+                "-fmacro-prefix-map="+root+"=.", "-c",shared,"-o",root+"/build/inbox.o"]
+    a=normalize_command(command(base_root),base_root)
+    b=normalize_command(command(bounded_root),bounded_root)
+    require(a==b and shared in a and "-I/work/sdk_wifi_probe" in a,"profile path identity")
+    require(normalize_command([base_root,base_root+"/x",shared],base_root)==
+            ["<profile>","<profile>/x",shared],"exact directory boundary")
+    for changed in (command(bounded_root)+["-DNEW=1"],
+                    [x.replace(shared,"/work/sdk_wifi_probe/other.cpp") for x in command(bounded_root)],
+                    [x.replace("/build/config","/build/other") for x in command(bounded_root)],
+                    list(reversed(command(bounded_root)))):
+        require(normalize_command(changed,bounded_root)!=a,"command negative accepted")
+        count+=1
     return count
 
 def compare(base,candidate,baseline,limited,negative_cases):
@@ -110,6 +134,11 @@ def compare(base,candidate,baseline,limited,negative_cases):
     require(baseline["compiler"]==limited["compiler"],"compiler drift")
     require(baseline["direct_compile_commands"]==limited["direct_compile_commands"]==10,
             "compile inventory drift")
+    require(baseline["abi_probe"]["source_sha256"]==limited["abi_probe"]["source_sha256"] and
+            baseline["abi_probe"]["metadata"]["normalized_command_sha256"]==
+            limited["abi_probe"]["metadata"]["normalized_command_sha256"],
+            "ABI probe command/source drift")
+    require(baseline["abi_probe"]["symbols"]==limited["abi_probe"]["symbols"],"ABI probe symbols drift")
     metrics={}
     for name in OWNERS:
         a=baseline if name=="inbox" else baseline[name]
@@ -133,6 +162,6 @@ def compare(base,candidate,baseline,limited,negative_cases):
             "baseline_sdkconfig_sha256":baseline["sdkconfig_sha256"],
             "bounded_sdkconfig_sha256":limited["sdkconfig_sha256"],
             "metrics":metrics,"totals":totals,
-            "source_and_command_matches":len(metrics),
+            "source_and_command_matches":len(metrics),"abi_probe_command_match":True,
             "compiler":baseline["compiler"],"linked_image":False,
             "runtime_measured":False}
