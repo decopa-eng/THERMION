@@ -354,8 +354,8 @@
     },
     "foundation_rev02_receipt": "WF04-FOUNDATION-REV02-RECEIPT.json",
     "latest_host_regression": {
-      "tested_commit": "38b4911a5af77757d62c8ce5e24d725eea3b1136",
-      "run_id": 51747358960,
+      "tested_commit": "22c6f42984f081087fed771acff306ffdbc3c057",
+      "run_id": 51748581659,
       "runtime_checks": 127,
       "sensor_checks": 176,
       "safety_checks": 239,
@@ -366,7 +366,8 @@
       "regulation_checks": 122,
       "thermal_intent_checks": 85,
       "config_checks": 73,
-      "ctest_cases": 11,
+      "fault_journal_checks": 104,
+      "ctest_cases": 12,
       "build_audit_negative_cases": 8
     },
     "target_regression": {
@@ -558,6 +559,13 @@
       "run_id": 51742670284,
       "checks_per_profile": 85,
       "rev02_receipt": "WF07-CHAIN-REV02-RECEIPT.json"
+    },
+    "latest_restore_regression": {
+      "tested_commit": "22c6f42984f081087fed771acff306ffdbc3c057",
+      "run_id": 51748581659,
+      "safety_contract_revision": 4,
+      "fault_journal_checks": 104,
+      "scope": "Restore-aware host lane only; legacy synthetic safety tests unchanged."
     }
   },
   "wf08": {
@@ -652,20 +660,23 @@
     "contract_revision": 2,
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify fresh restore read, historical and pending fault reason retention; no durable clear.",
+    "next": "Continue bounded host diagnostics (WF-13) and local UI intent (WF-08) after applicable prerequisites; retain separate open durable clear, schema migration and target storage work. No physical operation.",
     "rev01_receipt": "WF09-CONFIG-REV01-RECEIPT.json",
     "checks_per_profile": 73,
     "tested_commit": "38b4911a5af77757d62c8ce5e24d725eea3b1136",
     "run_id": 51747358960,
     "receipt": "WF09-CONFIG-REV02-RECEIPT.json",
     "fault_journal": {
-      "status": "FAULT_JOURNAL_REV02_CI_PENDING",
+      "status": "VERIFIED_FAULT_JOURNAL_REV02_HOST_ONLY",
       "contract_revision": 2,
       "scope": "HOST_ONLY_APPEND_ONLY_RESTORE_WITNESS",
       "physical_operation_authorized": false,
       "product_tasks_closed": 0,
       "rev01_receipt": "WF09-FAULT-JOURNAL-REV01-RECEIPT.json",
-      "checks_per_profile": 91
+      "checks_per_profile": 104,
+      "tested_commit": "22c6f42984f081087fed771acff306ffdbc3c057",
+      "run_id": 51748581659,
+      "receipt": "WF09-FAULT-JOURNAL-REV02-RECEIPT.json"
     }
   }
 }

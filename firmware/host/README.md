@@ -45,3 +45,5 @@ WF-09 original host preference owner and test-only storage: [scope](../CONFIG-MO
 Config Rev02 verified: [receipt](../../WF09-CONFIG-REV02-RECEIPT.json), 1211 assertions per profile and eight compiler-audit negative fixtures. Physical-only actuator provider excluded. Twelve module directories started, ten compiled component modules plus two header-only modules; no full product acceptance.
 
 WF-09 append-only fault journal and restore-aware safety witness: [scope](../FAULT-JOURNAL-MOCK-SCOPE.md). Host fixture only; no durable clear, target storage or output.
+
+Fault journal Rev02 verified: [receipt](../../WF09-FAULT-JOURNAL-REV02-RECEIPT.json), 1315 assertions per profile. Fresh boot read and pending/historical reason retention, restore-aware safety lane always inhibited. No actual NVS or product boot binding.

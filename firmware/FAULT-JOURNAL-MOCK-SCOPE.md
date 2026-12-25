@@ -5,3 +5,5 @@ Separate schema/domain/revision/reason record, no preferences, transient intent,
 ## Rev02 — fresh restore and conservative reason retention
 
 [Rev01 receipt](../WF09-FAULT-JOURNAL-REV01-RECEIPT.json). `restore_for_boot()` explicitly reloads without writes, preserving the known historical watermark and pending reason mask even if the current read fails or rolls back. Safety independently rejects an unresolved/contradictory view, retains known reasons and never accepts unknown reason bits. A committed-after-unknown write may reconcile on a fresh read, but its fault remains latched. Copied boot evidence is historical; no ongoing durable lease or cross-process pending recovery. No clear path. CI pending.
+
+Rev02 verified: [receipt](../WF09-FAULT-JOURNAL-REV02-RECEIPT.json), 104/104 fault journal assertions per profile and full host regression. No actual durable storage or clear operation.

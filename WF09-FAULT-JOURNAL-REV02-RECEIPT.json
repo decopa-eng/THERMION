@@ -1,0 +1,119 @@
+{
+  "status": "VERIFIED_FAULT_JOURNAL_REV02_HOST_ONLY",
+  "tested_commit": "22c6f42984f081087fed771acff306ffdbc3c057",
+  "run_id": 51748581659,
+  "host_jobs": [
+    {
+      "job_id": 159975940334,
+      "checkout_verified": true,
+      "checks": {
+        "HOST": 127,
+        "SENSOR": 176,
+        "SAFETY": 239,
+        "GATE": 123,
+        "CHAIN": 85,
+        "MODE": 73,
+        "MODE_CHAIN": 108,
+        "REGULATION": 122,
+        "THERMAL_INTENT": 85,
+        "CONFIG": 73,
+        "FAULT_JOURNAL": 104
+      },
+      "ctest_cases": 12,
+      "translation_units": 23,
+      "sanitized": true,
+      "warning_markers": 0,
+      "audit": {
+        "compiled_component_modules": [
+          "thm_app",
+          "thm_config",
+          "thm_fan",
+          "thm_heater",
+          "thm_modes",
+          "thm_output_gate",
+          "thm_regulation",
+          "thm_runtime",
+          "thm_safety",
+          "thm_sensor"
+        ],
+        "host_profile_modules": 14,
+        "negative_cases": 8,
+        "physical_backend_selected": false,
+        "translation_units": 23
+      }
+    },
+    {
+      "job_id": 159975940703,
+      "checkout_verified": true,
+      "checks": {
+        "HOST": 127,
+        "SENSOR": 176,
+        "SAFETY": 239,
+        "GATE": 123,
+        "CHAIN": 85,
+        "MODE": 73,
+        "MODE_CHAIN": 108,
+        "REGULATION": 122,
+        "THERMAL_INTENT": 85,
+        "CONFIG": 73,
+        "FAULT_JOURNAL": 104
+      },
+      "ctest_cases": 12,
+      "translation_units": 23,
+      "sanitized": false,
+      "warning_markers": 0,
+      "audit": {
+        "compiled_component_modules": [
+          "thm_app",
+          "thm_config",
+          "thm_fan",
+          "thm_heater",
+          "thm_modes",
+          "thm_output_gate",
+          "thm_regulation",
+          "thm_runtime",
+          "thm_safety",
+          "thm_sensor"
+        ],
+        "host_profile_modules": 14,
+        "negative_cases": 8,
+        "physical_backend_selected": false,
+        "translation_units": 23
+      }
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51748581744,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51748581670,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51748581634,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    }
+  ],
+  "target_foundation_reuse": {
+    "tested_commit": "fe537390002aa69f1d473551674b3c0b4ed19ad2",
+    "run_id": 51738724720,
+    "unchanged_input_paths": 17,
+    "compared_at": "22c6f42984f081087fed771acff306ffdbc3c057",
+    "scope": "Four-module foundation only."
+  },
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "scope": "Append-only fault union, interruption-injected whole-record test storage, fresh explicit boot restore, conservative historical and pending reason retention, restore-aware inhibit-only safety lane.",
+  "limitations": [
+    "No actual NVS/flash, byte-level power-cut recovery, durable antirollback or pending reason survival across process loss. Fixture clean record is preseeded, not auto-created.",
+    "Boot view is a copied observation, not an authenticated or continuously current lease; no durable clear or acknowledgement in restore-aware lane.",
+    "Legacy isolated safety constructor remains a synthetic test lane. Product boot integration, persistence scheduling, authorization, physical qualification and product acceptance remain open.",
+    "No product task closure or physical permission."
+  ],
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0
+}
