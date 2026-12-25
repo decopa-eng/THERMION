@@ -83,14 +83,35 @@ int main(){
         v[11]=static_cast<char>('0'+i%10);
         check(select_web_asset_status(true,v)==(i?S::invalid:S::available),"one quality grid");
     }
+    // Complete header fields, not isolated qvalue strings: comma
+    // terminates the qvalue and starts a valid unknown coding.
     for(unsigned i=0;i<256;++i){
         std::string v="gzip;q=0.0";v.push_back(static_cast<char>(i));v+='1';
-        // Exactly three decimal digits. Embedded whitespace and NUL
-        // cannot be accepted; outer whitespace is tested separately.
-        check(select_web_asset_status(true,v)==
-            (i>=static_cast<unsigned>('0')&&i<=static_cast<unsigned>('9')?S::available:S::invalid),
-            "quality byte domain");
+        bool const digit=i>=static_cast<unsigned>('0')&&i<=static_cast<unsigned>('9');
+        auto const expected=digit?S::available:i==static_cast<unsigned>(',')?
+            S::not_acceptable:S::invalid;
+        bool const ok=select_web_asset_status(true,v)==expected;
+        if(!ok)std::printf("zero-leading quality field byte: %u\n",i);
+        check(ok,"zero-leading quality byte domain");
+        std::string one="gzip;q=1.0";one.push_back(static_cast<char>(i));one+='0';
+        auto const one_expected=i==static_cast<unsigned>('0')||i==static_cast<unsigned>(',')?
+            S::available:S::invalid;
+        bool const one_ok=select_web_asset_status(true,one)==one_expected;
+        if(!one_ok)std::printf("one-leading quality field byte: %u\n",i);
+        check(one_ok,"one-leading quality byte domain");
     }
+    check(select_web_asset_status(true,"gzip;q=0.0,1")==S::not_acceptable,
+          "comma starts unknown coding after zero quality");
+    check(select_web_asset_status(true,"gzip;q=1.0,0")==S::available,
+          "comma starts unknown coding after positive quality");
+    check(select_web_asset_status(true,"gzip;q=0.0,")==S::invalid,
+          "comma without coding is malformed");
+    check(select_web_asset_status(true,"gzip;q=0.0, *;q=1")==S::not_acceptable,
+          "explicit zero survives comma and positive wildcard");
+    check(select_web_asset_status(true,"gzip;q=1.0, gzip")==S::invalid,
+          "comma does not bypass duplicate rejection");
+    check(select_web_asset_status(true,"gzip;q=0.0,1; q=2")==S::invalid,
+          "unknown coding after comma still validates quality");
     for(auto v:{"gzip, identity;q=0, IDENTITY;q=1","gzip, unknown;q=1.001",
                 "gzip, br;q=0.0000","gzip, br;q=0.x","gzip, br;q=1.01"})
         check(select_web_asset_status(true,v)==S::invalid,"late malformed or duplicate invalidates");

@@ -594,18 +594,18 @@
       }
     },
     "combined_link": {
-      "status": "VERIFIED_FAULT_JOURNAL_REV93_WEB_ASSET_QUALITY_REV94_CI_PENDING",
+      "status": "REV94_TARGET_GAIN_HOST_FAILED_REV95_TEST_CORRECTION_CI_PENDING",
       "paths": [
         "firmware/combined_mock/combined_link.py",
         "firmware/combined_mock/README.md",
         ".github/workflows/wf04-wf12-combined-link.yml",
         "firmware/combined_mock/layout_accounting.py"
       ],
-      "next": "Verify exact Rev94 quality grammar and precedence matrix plus isolated and combined resources.",
-      "tested_commit": "ec68a572225b9aed64f348d24bb96cd13f785e7d",
-      "receipt": "WF04-WF12-FAULT-JOURNAL-REV93-RECEIPT.json",
+      "next": "Verify corrected Rev95 full host and target evidence before retaining optimization.",
+      "tested_commit": "d97151d2b7c51410cc1247639e313d5ad46ff706",
+      "receipt": "WF04-WF12-WEB-ASSET-REV94-RECEIPT.json",
       "baseline_file_backed_bytes": 126678,
-      "combined_file_backed_bytes": 133304,
+      "combined_file_backed_bytes": 133312,
       "delta_file_backed_bytes": 6626,
       "flash_virtual_dummy_delta": 65536,
       "other_nobits_delta": 0,
@@ -620,7 +620,8 @@
       "fault_journal_prior_frame_bytes": 160,
       "config_frame_bytes": 144,
       "fault_journal_frame_bytes": 160,
-      "web_asset_prior_frame_bytes": 112
+      "web_asset_prior_frame_bytes": 112,
+      "web_asset_frame_bytes": 96
     }
   },
   "wf06": {
@@ -75690,9 +75691,12 @@
       }
     },
     "asset_optimization": {
-      "status": "REV94_QUALITY_BITSET_CI_PENDING",
+      "status": "REV94_HOST_FAILED_REV95_DELIMITER_EXPECTATION_FIX_CI_PENDING",
       "prior_frame_bytes": 112,
-      "next": "Verify strict existing negotiation behavior and target cost; no live provider admission."
+      "observed_frame_bytes": 96,
+      "combined_file_backed_delta": 8,
+      "receipt": "WF04-WF12-WEB-ASSET-REV94-RECEIPT.json",
+      "next": "Verify corrected full-field delimiter matrix and target. No provider admission."
     }
   }
 }
