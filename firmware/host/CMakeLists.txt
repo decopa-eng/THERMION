@@ -118,3 +118,11 @@ target_link_libraries(thm_diagnostics PUBLIC thm_contracts)
 add_executable(thm_diagnostic_tests tests/diagnostic_tests.cpp)
 target_link_libraries(thm_diagnostic_tests PRIVATE thm_diagnostics thm_platform thm_safety thm_sensor)
 add_test(NAME host_diagnostic_observation COMMAND thm_diagnostic_tests)
+
+# WF-08 host local input and bounded read-only display projection.
+add_library(thm_local_ui STATIC components/thm_local_ui/mock_local_ui.cpp)
+target_include_directories(thm_local_ui PUBLIC components/thm_local_ui/include)
+target_link_libraries(thm_local_ui PUBLIC thm_contracts)
+add_executable(thm_local_ui_tests tests/local_ui_tests.cpp)
+target_link_libraries(thm_local_ui_tests PRIVATE thm_local_ui thm_modes thm_diagnostics thm_platform)
+add_test(NAME host_local_ui_intent_projection COMMAND thm_local_ui_tests)

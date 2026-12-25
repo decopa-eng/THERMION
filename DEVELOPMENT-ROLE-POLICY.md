@@ -53,3 +53,7 @@ Separate original append-only synthetic fault record and restore-aware safety ob
 ## WF-13 staged diagnostic witness
 
 Original bounded typed host diagnostic observer only; [scope](firmware/DIAGNOSTICS-MOCK-SCOPE.md). No control authority, target telemetry or physical operation; all product gates remain open.
+
+## WF-08 staged local UI witness
+
+Original contracts-only host local intent and passive diagnostic projection, separate STOP port. [Scope](firmware/LOCAL-UI-MOCK-SCOPE.md). No physical UI binding, independent acceptance or product task closure.

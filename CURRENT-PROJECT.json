@@ -583,7 +583,7 @@
       "firmware/host/components/thm_modes/mock_modes.cpp",
       "firmware/host/tests/mode_tests.cpp"
     ],
-    "next": "Preserve verified non-actuating thermal modules; physical-only actuator backend excluded. No physical binding.",
+    "next": "Verify local UI separate STOP and local input stream loss with bounded diagnostic projection.",
     "receipt": "WF08-MODES-REV01-RECEIPT.json",
     "tested_commit": "bab4a2bcfd9185497e45dc813e9d1b0a7c676f08",
     "run_id": 51742670284,
@@ -653,6 +653,14 @@
       "tested_commit": "0d63130216b0b497ce42e1b1ffd23a7f74fe1221",
       "run_id": 51746130310,
       "receipt": "WF08-THERMAL-INTENT-REV02-RECEIPT.json"
+    },
+    "local_ui": {
+      "status": "LOCAL_UI_REV01_CI_PENDING",
+      "module": "thm_local_ui",
+      "contract_revision": 1,
+      "scope": "HOST_ONLY_SYNTHETIC_LOCAL_INPUT_AND_PASSIVE_PROJECTION",
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0
     }
   },
   "wf09": {
@@ -688,7 +696,7 @@
     "scope": "HOST_ONLY_PASSIVE_TYPED_EVENT_WITNESS",
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Continue bounded thm_local_ui host status projection and local intent handling; verify all 14 host profile modules without physical output. Full runtime diagnostics, target resource evidence and export remain open.",
+    "next": "Verify local UI full-history projection and actual mode owner intent port.",
     "rev01_receipt": "WF13-DIAGNOSTICS-REV01-RECEIPT.json",
     "checks_per_profile": 131,
     "tested_commit": "55c8aab2ab4c7070f5a2646eff16ea63e20307bc",

@@ -1,0 +1,120 @@
+#include "thm/mock_local_ui.hpp"
+#include "thm/mock_modes.hpp"
+#include "thm/mock_diagnostics.hpp"
+#include "thm/manual_clock.hpp"
+#include <cstdio>
+#include <type_traits>
+using namespace thm;
+namespace {
+unsigned checks{},failures{};
+void check(bool ok,char const* label){++checks;if(!ok){++failures;std::fprintf(stderr,"FAIL %s\n",label);}}
+using I=LocalInputStatus;
+using D=LocalDisplayStatus;
+using M=ModeResult;
+using E=DiagnosticSignal;
+using S=LocalStopStatus;
+struct Root {
+    ManualClock clock;
+    MockModes modes{7};
+    MockDiagnostics diagnostics{clock.port(),44};
+    unsigned submitted{},stopped{};
+    bool ready{true};
+    ModeEvidence evidence() const noexcept {return {clock.port().now(),7,true,ready};}
+    Root(){(void)modes.observe(evidence());}
+    static ModeResult submit(void* p,ModeRequest const& request) noexcept {
+        auto& self=*static_cast<Root*>(p);
+        ++self.submitted;
+        return self.modes.submit(request,self.evidence());
+    }
+    static void stop(void* p) noexcept {
+        auto& self=*static_cast<Root*>(p);++self.stopped;self.modes.stop();
+    }
+    LocalInputEvent event(std::uint64_t seq,MockIntent intent=MockIntent::manual_heat) const noexcept {
+        return {12,seq,modes.view().generation,intent,20,false};
+    }
+};
+}
+static_assert(!std::is_copy_constructible_v<MockLocalUi>);
+int main() {
+    Root r;MockLocalUi ui(12,{&r,Root::submit},{&r,Root::stop});
+    auto first=r.event(1);
+    auto result=ui.input(first);
+    check(result.status==I::forwarded&&result.mode_result==M::admitted_mock,"actual local intent owner");
+    check(r.modes.view().intent==MockIntent::manual_heat,"synthetic intent selected");
+    check(ui.input(first).status==I::replay&&r.submitted==1,"duplicate does not forward");
+    auto pending=r.event(2);
+    check(ui.stop()==S::delivered_mock&&r.modes.view().stop_asserted()&&r.stopped==1,"dedicated STOP");
+    result=ui.input(pending);
+    check(result.status==I::forwarded&&result.mode_result==M::stale_generation,"old queued intent retired by actual mode owner");
+    check(r.modes.view().stop_asserted(),"no restart");
+    check(ui.input(r.event(3,MockIntent::user_fan)).mode_result==M::admitted_mock,"fresh user intent");
+    check(ui.input(r.event(5)).status==I::stream_lost,"sequence gap stops");
+    check(r.modes.view().stop_asserted()&&r.stopped==2,"loss STOP");
+    check(ui.input(r.event(6)).status==I::stream_lost,"no implicit loss recovery");
+    check(ui.stop()==S::delivered_mock&&r.stopped==3,"STOP remains accessible after loss");
+    Root invalid;MockLocalUi input(12,{&invalid,Root::submit},{&invalid,Root::stop});
+    auto e=invalid.event(1);e.session=13;
+    check(input.input(e).status==I::invalid,"wrong input session");
+    e=invalid.event(0);check(input.input(e).status==I::invalid,"zero sequence");
+    e=invalid.event(1);e.authority=0;
+    check(input.input(e).status==I::invalid,"zero authority");
+    check(input.input(invalid.event(1)).status==I::replay,"invalid consumed sequence");
+    check(input.input(invalid.event(2,MockIntent::stopped)).status==I::invalid,"STOP not ordinary intent");
+    check(input.input(invalid.event(3,static_cast<MockIntent>(99))).status==I::invalid,"unknown intent");
+    check(invalid.submitted==0,"invalid events never forward");
+    e=invalid.event(4);e.expires_at=0;
+    check(input.input(e).mode_result==M::expired,"actual owner validates expiry");
+    check(input.input(invalid.event(5)).mode_result==M::admitted_mock,"valid next event");
+    e=invalid.event(5);e.loss=true;
+    check(input.input(e).status==I::stream_lost&&invalid.modes.view().stop_asserted(),"explicit loss even duplicate");
+    Root ports;
+    MockLocalUi no_intent(12,{}, {&ports,Root::stop});
+    check(no_intent.input(ports.event(1)).status==I::unavailable,"intent port missing");
+    check(no_intent.stop()==S::delivered_mock,"STOP independent of intent port");
+    MockLocalUi no_stop(12,{&ports,Root::submit},{});
+    check(no_stop.input(ports.event(1)).status==I::unavailable&&ports.submitted==0,"no intent without STOP route");
+    check(no_stop.stop()==S::unavailable,"no false STOP delivery");
+    MockLocalUi bad_session(0,{&ports,Root::submit},{&ports,Root::stop});
+    check(bad_session.input(ports.event(1)).status==I::stream_lost,"invalid input stream");
+    check(bad_session.stop()==S::delivered_mock,"STOP independent of input session");
+
+    auto display=MockLocalUi::project(r.diagnostics.snapshot());
+    check(display.status==D::current_capture&&display.retained==0&&!display.latest&&display.loss_known,"known empty capture");
+    constexpr auto open=fault_bit(MockFault::sensor_open);
+    check(r.diagnostics.record(E::fault_observed,open)==DiagnosticStatus::recorded,"actual diagnostic record");
+    check(r.clock.advance(1),"capture tick");
+    display=MockLocalUi::project(r.diagnostics.snapshot());
+    check(display.latest&&display.latest->reasons==open&&display.capture_age==1,"historical fault event with capture age");
+    check(!display.heater_applied()&&!display.fan_rotation(),"no physical inference");
+    for(unsigned k=0;k<10;++k)
+        check(r.diagnostics.record(E::gate_denied)==DiagnosticStatus::recorded,"bounded log");
+    auto snapshot=r.diagnostics.snapshot();
+    display=MockLocalUi::project(snapshot);
+    check(display.retained==8&&display.evicted==3&&display.latest->signal==E::gate_denied,"loss visible, no current fault inference");
+    for(unsigned k=0;k<12;++k) {
+        auto bad=snapshot;
+        switch(k) {
+        case 0:bad.count=diagnostic_capacity+1;break;
+        case 1:bad.retained_count=0;break;
+        case 2:bad.session=0;break;
+        case 3:bad.latest_sequence=0;break;
+        case 4:bad.entries[0].event.sequence=0;break;
+        case 5:bad.entries[0].event.session=99;break;
+        case 6:bad.entries[0].age=99;break;
+        case 7:bad.entries[0].event.captured_at=99;break;
+        case 8:bad.entries[0].event.reasons=open;break;
+        case 9:bad.entries[0].event.signal=static_cast<E>(99);break;
+        case 10:bad.evicted=0;break;
+        case 11:bad.terminal=true;break;
+        }
+        display=MockLocalUi::project(bad);
+        check(display.status==D::unavailable&&!display.latest&&!display.loss_known,"invalid projection no invented data");
+    }
+    check(MockLocalUi::project(r.diagnostics.snapshot(DiagnosticCursor{44,5})).status==D::unavailable,"partial page not full status");
+    MockDiagnostics missing({},55);
+    display=MockLocalUi::project(missing.snapshot());
+    check(display.status==D::historical&&!display.capture_age&&!display.latest,"unknown time not fresh");
+    check(ui.stop()==S::delivered_mock,"STOP independent of display failure");
+    std::printf("THERMION_LOCAL_UI_CHECKS %u/%u\n",checks-failures,checks);
+    return failures?1:0;
+}
