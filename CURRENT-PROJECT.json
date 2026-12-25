@@ -803,7 +803,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "VERIFIED_HOST_RETURN_STORAGE_REV21",
+    "status": "REV21_VERIFIED_API_LIFECYCLE_TARGET_OBJECT_REV22_CI_PENDING",
     "scope": "HOST_ONLY_SEPARATE_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -842,11 +842,13 @@
       "firmware/network_mock/tests/network_resource_tests.cpp",
       "firmware/network_mock/audit_network_link.py",
       "firmware/network_mock/compare_network_optimization.py",
-      "firmware/network_mock/collect_network_stack.py"
+      "firmware/network_mock/collect_network_stack.py",
+      "firmware/network_mock/target_object_experiment.py",
+      ".github/workflows/wf10-target-objects.yml"
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Review bounded API service-call value-copy overhead as a separate compatibility-preserving experiment; assess target integration readiness and remaining evidence gaps rather than indefinite host micro-optimization. No physical or product admission.",
+    "next": "Verify partial auth port lifecycle regression and direct result construction; verify separate C3 relocatable object compilation, SDK config, ABI and stack evidence. No product link or target execution.",
     "receipt": "WF10-RETURN-STORAGE-REV21-RECEIPT.json",
     "tested_commit": "b65db0e0b21081efb4e73ec221deab8dbc026f09",
     "run_id": 51769729169,

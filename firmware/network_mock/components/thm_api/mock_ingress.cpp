@@ -5,7 +5,7 @@ IngressResult validate_mock_ingress(std::span<std::uint8_t const> body,TrustScop
     AuthPort port,Tick now) noexcept {
     // Scope transport and observation are trusted composition metadata, not body fields.
     // Refresh the owner before rejecting malformed or unavailable ingress.
-    auto const live=port.context&&port.observe&&port.authorize&&
+    auto const live=port.context&&port.observe&&
         port.observe(port.context,scope.transport,observation,now);
     if(body.size()!=3||body[0]!=api_mock_revision||!principal||!sequence||
        !scope.link||!scope.session)return {IngressStatus::malformed};
@@ -13,11 +13,11 @@ IngressResult validate_mock_ingress(std::span<std::uint8_t const> body,TrustScop
     if((op!=FixtureOperation::read_status&&op!=FixtureOperation::display_preference)||
        (op==FixtureOperation::read_status&&body[2]!=0)||
        (op==FixtureOperation::display_preference&&body[2]>100))return {IngressStatus::malformed};
-    if(!live||!observation||!observation->application_ready||
+    if(!live||!port.authorize||!observation||!observation->application_ready||
        observation->scope!=scope||now>=observation->deadline)return {IngressStatus::unavailable};
     AuthRequest const request{scope,principal,sequence,op,body[2]};
     auto const decision=port.authorize(port.context,request,observation,now);
     if(decision.status!=AuthStatus::allowed_fixture||decision.request!=request)return {IngressStatus::denied};
-    return {IngressStatus::validated_fixture,request};
+    return {IngressStatus::validated_fixture,std::optional<AuthRequest>{std::in_place,request}};
 }
 }

@@ -137,6 +137,16 @@ int main(){
         [](void*,AuthRequest const&,std::optional<AuthObservation>,Tick) noexcept{return AuthDecision{AuthStatus::allowed_fixture};}};
     withheld=validate_mock_ingress(read,http,22,1,h,absent_port,0);
     check(withheld.status==IngressStatus::denied&&!withheld.candidate,"missing provider candidate removed");
+    MockAuth incomplete(policy);
+    check(incomplete.bind(h,22,true,0).has_value()&&incomplete.bind(m,22,true,0).has_value(),"partial port setup");
+    auto partial=incomplete.port();partial.authorize=nullptr;
+    check(validate_mock_ingress({},http,22,1,std::nullopt,partial,1).status==malformed,"partial port still forwards malformed loss");
+    check(validate_mock_ingress(read,http,22,1,h,incomplete.port(),1).status==IngressStatus::unavailable,"loss cannot revive after partial port");
+    check(validate_mock_ingress(read,mqtt,22,1,m,partial,1).status==IngressStatus::unavailable,"missing authorizer denies valid input");
+    check(validate_mock_ingress(read,mqtt,22,1,m,incomplete.port(),1).status==valid,"other lane and sequence intact");
+    check(incomplete.bind(h2,22,true,1).has_value(),"new binding");
+    check(validate_mock_ingress(read,http2,22,1,std::nullopt,partial,2).status==IngressStatus::unavailable,"partial port forwards valid body loss");
+    check(validate_mock_ingress(read,http2,22,1,h2,incomplete.port(),2).status==IngressStatus::unavailable,"lost generation cannot revive");
     std::printf("THERMION_AUTH_API_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
