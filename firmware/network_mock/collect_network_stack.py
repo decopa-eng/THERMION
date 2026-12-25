@@ -101,7 +101,22 @@ def collect(build, root):
             "bounded_dynamic_rows": sum(r["qualifier"] == "dynamic,bounded" for r in rows),
             "largest_frames": sorted(rows, key=lambda r: (-r["bytes"], r["function"]))[:3],
         }
+    # Explicit focus rows supplement the top-three lists; a missing or
+    # ambiguous function is a reporting failure, not a zero-byte estimate.
+    focus_names = {
+        "api_ingress": ("thm_api", "thm::validate_mock_ingress("),
+        "http_copy": ("thm_http", "thm::MockHttpRequest::copy_response("),
+        "mqtt_dispatch": ("thm_mqtt", "thm::MockMqtt::dispatch("),
+        "mqtt_take_inbound": ("thm_mqtt", "thm::MockMqtt::take_inbound("),
+        "websocket_take": ("thm_websocket", "thm::MockWebSocket::take("),
+    }
+    focus = {}
+    for name, (owner, token) in focus_names.items():
+        matches = [row for row in reports[owner] if token in row["function"]]
+        require(len(matches) == 1, "missing or ambiguous focus row: " + name)
+        focus[name] = matches[0]
     return {"scope": "compiler_per_function_host_frame_estimates_not_peak",
+            "focus_frames": focus,
             "translation_units": len(inventory), "owners": summary,
             "rows": sum(len(r) for r in inventory.values()), "negative_cases": negatives,
             "section_size_matches": len(inventory),

@@ -15,14 +15,9 @@ IngressResult validate_mock_ingress(std::span<std::uint8_t const> body,TrustScop
        (op==FixtureOperation::display_preference&&body[2]>100))return {IngressStatus::malformed};
     if(!live||!observation||!observation->application_ready||
        observation->scope!=scope||now>=observation->deadline)return {IngressStatus::unavailable};
-    IngressResult result{IngressStatus::denied};
-    result.candidate.emplace(scope,principal,sequence,op,body[2]);
-    auto const decision=port.authorize(port.context,*result.candidate,observation,now);
-    if(decision.status==AuthStatus::allowed_fixture&&decision.request==result.candidate){
-        result.status=IngressStatus::validated_fixture;
-    }else{
-        result.candidate.reset();
-    }
-    return result;
+    AuthRequest const request{scope,principal,sequence,op,body[2]};
+    auto const decision=port.authorize(port.context,request,observation,now);
+    if(decision.status!=AuthStatus::allowed_fixture||decision.request!=request)return {IngressStatus::denied};
+    return {IngressStatus::validated_fixture,request};
 }
 }
