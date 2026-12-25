@@ -33,4 +33,4 @@ jobs:
       - name: Actual offline byte verification tests
         if: matrix.sanitizer == 'OFF'
         working-directory: firmware/update_mock
-        run: python3 -m unittest discover -s tests -p test_artifact.py -v
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
