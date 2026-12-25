@@ -569,27 +569,27 @@
       "firmware/host/components/thm_modes/mock_modes.cpp",
       "firmware/host/tests/mode_tests.cpp"
     ],
-    "next": "Verify reference reset, saturation drain, consumer-side snapshot provenance and actual inhibit-only integration before heater/fan intent witnesses.",
+    "next": "Verify rejected-context isolation, atomic pair watermark and all gate denial dispositions; then staged heater/fan intent witnesses.",
     "receipt": "WF08-MODES-REV01-RECEIPT.json",
     "tested_commit": "bab4a2bcfd9185497e45dc813e9d1b0a7c676f08",
     "run_id": 51742670284,
     "checks_per_profile": 73,
     "integration": {
-      "status": "MODE_CHAIN_REV03_CI_PENDING",
+      "status": "REV03_VERIFIED_HOST_ONLY",
       "path": "firmware/host/tests/mode_chain_tests.cpp",
       "scope": "SERIALIZED_HOST_ONLY",
       "physical_operation_authorized": false,
-      "tested_commit": "5d7b81eed2b67ec5615bca2f430f67e4504e6bff",
-      "run_id": 51743666507,
-      "checks_per_profile": 64,
-      "receipt": "WF08-REGULATION-REV01-RECEIPT.json",
+      "tested_commit": "c097d6ebf8906ac61c43f0dc25b2169e2258537c",
+      "run_id": 51744646293,
+      "checks_per_profile": 90,
+      "receipt": "WF08-REGULATION-REV02-RECEIPT.json",
       "rev01_receipt": "WF08-MODE-CHAIN-RECEIPT.json"
     },
     "regulation": {
-      "status": "NUMERIC_REV02_CI_PENDING",
+      "status": "NUMERIC_REV03_CI_PENDING",
       "scope": "DIMENSIONLESS_HOST_ONLY_NO_PHYSICAL_REQUEST",
       "module": "thm_regulation",
-      "contract_revision": 2,
+      "contract_revision": 3,
       "physical_operation_authorized": false,
       "product_tasks_closed": 0,
       "paths": [
@@ -598,11 +598,12 @@
         "firmware/host/components/thm_regulation/mock_regulation.cpp",
         "firmware/host/tests/regulation_tests.cpp"
       ],
-      "tested_commit": "5d7b81eed2b67ec5615bca2f430f67e4504e6bff",
-      "run_id": 51743666507,
-      "checks_per_profile": 41,
+      "tested_commit": "c097d6ebf8906ac61c43f0dc25b2169e2258537c",
+      "run_id": 51744646293,
+      "checks_per_profile": 98,
       "receipt": "WF08-REGULATION-REV01-RECEIPT.json",
-      "rev01_receipt": "WF08-REGULATION-REV01-RECEIPT.json"
+      "rev01_receipt": "WF08-REGULATION-REV01-RECEIPT.json",
+      "rev02_receipt": "WF08-REGULATION-REV02-RECEIPT.json"
     }
   }
 }

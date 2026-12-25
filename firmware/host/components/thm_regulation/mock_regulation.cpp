@@ -66,11 +66,10 @@ MockRegulationBoundary::MockRegulationBoundary(NumericSnapshotConfig c) noexcept
         c.sensor.epoch.calibration!=0 && c.sensor.epoch.timebase!=0) {}
 NumericBoundaryResult MockRegulationBoundary::evaluate(NumericSnapshotInput const& in) noexcept {
     using B=NumericBoundaryStatus;
-    // Every outcome resets the arithmetic witness via a denied prior result.
-    // No caller-controlled boolean can turn this boundary into an applied output.
+    // Reject/reset using only the admitted generation, not an untrusted
+    // rejected command's generation or reference. Denial is unconditional.
     auto finish=[&](B status) noexcept {
-        auto const result=numeric_.evaluate({in.now,in.mode.generation,false,
-            !in.gate.applied(),in.reference,0});
+        auto const result=numeric_.evaluate({in.now,generation_.value_or(1),false,true,0,0});
         if(result.status==NumericStatus::invalid_config) status=B::invalid_config;
         return NumericBoundaryResult{status,result};
     };
@@ -80,7 +79,8 @@ NumericBoundaryResult MockRegulationBoundary::evaluate(NumericSnapshotInput cons
     last_now_=in.now;
     if(in.config_generation!=config_.config_generation || in.mode.generation==0 ||
        (generation_ && in.mode.generation<*generation_) ||
-       !coordinate_valid(in.reference)) return finish(B::invalid_context);
+       !coordinate_valid(in.reference) || in.gate.applied() || !in.gate.inhibited())
+        return finish(B::invalid_context);
     generation_=in.mode.generation;
     auto const& snapshot=in.control;
     if(snapshot.status!=SnapshotStatus::coherent_mock ||
@@ -125,7 +125,11 @@ NumericBoundaryResult MockRegulationBoundary::evaluate(NumericSnapshotInput cons
     // Pass the actual filtered coordinate to the numeric module, which resets
     // on denial. This branch never emits a nonzero diagnostic coordinate.
     auto const result=numeric_.evaluate({in.now,in.mode.generation,true,
-        !in.gate.applied(),in.reference,a.synthetic_mean});
-    return {result.status==NumericStatus::invalid_config?B::invalid_config:B::inhibited,result};
+        true,in.reference,a.synthetic_mean});
+    if(result.status==NumericStatus::invalid_config) return {B::invalid_config,result};
+    if(result.status==NumericStatus::terminal_clock) return {B::terminal_clock,result};
+    if(result.status!=NumericStatus::inhibited || result.bounded_coordinate!=0 || result.integral!=0)
+        return finish(B::invalid_context);
+    return {B::inhibited,result};
 }
 }

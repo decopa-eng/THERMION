@@ -4,7 +4,7 @@
 #include "thm/mode_contracts.hpp"
 #include "thm/gate_contracts.hpp"
 namespace thm {
-inline constexpr std::uint32_t regulation_mock_revision=2;
+inline constexpr std::uint32_t regulation_mock_revision=3;
 // Dimensionless synthetic arithmetic witness. No physical units, setpoint,
 // actuator scale, coefficients or control-loop cadence selected.
 struct NumericMockConfig {

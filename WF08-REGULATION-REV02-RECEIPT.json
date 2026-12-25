@@ -1,0 +1,60 @@
+{
+  "status": "VERIFIED_NUMERIC_REV02_AND_MODE_CHAIN_REV03_HOST_ONLY",
+  "tested_commit": "c097d6ebf8906ac61c43f0dc25b2169e2258537c",
+  "run_id": 51744646293,
+  "host_jobs": [
+    {
+      "job_id": 159963328633,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "safety_checks": 239,
+      "gate_checks": 123,
+      "chain_checks": 85,
+      "mode_checks": 73,
+      "mode_chain_checks": 90,
+      "regulation_checks": 98,
+      "ctest_cases": 9,
+      "translation_units": 16,
+      "sanitized": false,
+      "warning_markers": 0
+    },
+    {
+      "job_id": 159963328890,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "safety_checks": 239,
+      "gate_checks": 123,
+      "chain_checks": 85,
+      "mode_checks": 73,
+      "mode_chain_checks": 90,
+      "regulation_checks": 98,
+      "ctest_cases": 9,
+      "translation_units": 16,
+      "sanitized": true,
+      "warning_markers": 0
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51744646331,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51744646329,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51744646277,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Dimensionless arithmetic reference reset/lower saturation drainage and serialized filtered snapshot boundary under denial. Separate terminal identity regression. Re-review identified rejected-context generation contamination for correction.",
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0
+}

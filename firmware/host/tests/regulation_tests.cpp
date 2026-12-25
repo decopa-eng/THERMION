@@ -153,6 +153,47 @@ int main(){
     auto invalid_config=bc;invalid_config.sensor.element_id=11;
     MockRegulationBoundary invalid_boundary(invalid_config);
     boundary_check(invalid_boundary,sample(1,1),B::invalid_config,"boundary config");
+    // Rejected config/invalid reference must not poison the numeric
+    // generation high-water mark. Verify exact inner disposition, not just zero.
+    MockRegulationBoundary isolated_generation(bc);
+    auto clean=sample(1,1);
+    auto verified=isolated_generation.evaluate(clean);
+    check(verified.status==B::inhibited&&verified.numeric.status==S::inhibited,"inner denial baseline");
+    auto forged=sample(2,2);
+    forged.config_generation=8;
+    forged.mode.generation=std::numeric_limits<std::uint64_t>::max();
+    verified=isolated_generation.evaluate(forged);
+    check(verified.status==B::invalid_context&&verified.numeric.status==S::inhibited,"rejected config does not advance inner generation");
+    clean=sample(2,2);
+    verified=isolated_generation.evaluate(clean);
+    check(verified.status==B::inhibited&&verified.numeric.status==S::inhibited,"valid generation survives rejected config");
+    forged=sample(3,3);
+    forged.mode.generation=std::numeric_limits<std::uint64_t>::max();
+    forged.reference=10001;
+    verified=isolated_generation.evaluate(forged);
+    check(verified.status==B::invalid_context&&verified.numeric.status==S::inhibited,"rejected reference isolated");
+    clean=sample(3,3);
+    verified=isolated_generation.evaluate(clean);
+    check(verified.status==B::inhibited&&verified.numeric.status==S::inhibited,"valid generation survives invalid reference");
+    // Invalid second channel cannot advance the first channel watermark.
+    MockRegulationBoundary atomic_pair(bc);
+    boundary_check(atomic_pair,sample(1,1),B::inhibited,"pair baseline");
+    auto half=sample(2,2);half.control.channels[1]->sequence=1;
+    boundary_check(atomic_pair,half,B::replay_or_order,"second channel replay");
+    boundary_check(atomic_pair,sample(2,2),B::inhibited,"pair watermark atomic on rejection");
+    // Every gate disposition is a denial, not a positive numeric outcome.
+    constexpr MockGateReason reasons[]{MockGateReason::no_permit,MockGateReason::clock_invalid,
+        MockGateReason::context_unavailable,MockGateReason::context_invalid,MockGateReason::context_regressed,
+        MockGateReason::stop_asserted,MockGateReason::safety_fault,MockGateReason::feedback_invalid,
+        MockGateReason::retired_identity,MockGateReason::retired_authority,MockGateReason::malformed_request,
+        MockGateReason::expired_request,MockGateReason::replay};
+    for(auto reason:reasons) {
+        MockRegulationBoundary obj(bc);
+        auto v=sample(1,1);v.gate={reason};
+        auto const out=obj.evaluate(v);
+        check(out.status==B::inhibited&&out.numeric.status==S::inhibited&&
+            out.numeric.bounded_coordinate==0&&out.numeric.integral==0,"all gate reasons deny");
+    }
     std::printf("THERMION_REGULATION_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
