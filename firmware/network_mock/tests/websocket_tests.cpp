@@ -174,6 +174,45 @@ int main(){
     auto empty=returned.take(s1,1,0);
     check(empty&&empty->size==0&&std::all_of(empty->bytes.begin(),empty->bytes.end(),[](auto q){return q==0;}),"no residual bytes");
     check(saved&&saved->bytes==pattern,"earlier copy independent");
+    // Reuse storage after full nonzero data under each release path.
+    // Inspect all public bytes, not just the declared message prefix.
+    std::span<std::uint8_t const> full_pattern(pattern);
+    for(std::size_t n=0;n<=pattern.size();++n){
+        for(unsigned mode=0;mode<4;++mode){
+            MockWebSocket x(policy);
+            check(ready(x,s1,0),"reuse setup");
+            check(x.frame(s1,1,WsKind::binary,mode!=1,full_pattern,1,0)==ok,"reuse full body");
+            std::optional<WsMessage> old;
+            if(mode==0){
+                old=x.take(s1,1,0);
+                check(old&&old->bytes==pattern&&old->id==WsMessageId{s1,1},"reuse consume");
+                check(!x.take(s1,1,0),"reuse consumed once");
+            }else{
+                if(mode==3){
+                    check(!x.take(s1,1,5),"reuse expired complete");
+                }else{
+                    x.cancel();
+                    check(!x.take(s1,1,0),"reuse canceled body");
+                }
+                empty_retired(x.observe(1,5));
+                check(x.cleanup_complete(s1,1,5)==ok&&ready(x,s2,5),"reuse cleanup and restart");
+            }
+            auto const session=mode==0?s1:s2;
+            auto const seq=mode==0?2U:1U;
+            auto const tick=mode==0?Tick{0}:Tick{5};
+            auto const split=n/2;
+            std::array<std::uint8_t,ws_mock_capacity> expected{};
+            std::copy_n(pattern.begin(),n,expected.begin());
+            check(x.frame(session,seq,WsKind::binary,false,full_pattern.first(split),session.link,tick)==ok,"reuse prefix");
+            check(!x.take(session,session.link,tick),"reuse partial hidden");
+            check(x.frame(session,seq+1U,WsKind::ping,true,full_pattern.first(1),session.link,tick)==control,"reuse control");
+            check(x.frame(session,seq+2U,WsKind::continuation,true,full_pattern.subspan(split,n-split),session.link,tick)==ok,"reuse suffix");
+            auto const body=x.take(session,session.link,tick);
+            check(body&&body->id==WsMessageId{session,seq}&&body->size==n&&body->bytes==expected,"reuse exact full array");
+            check(!x.take(session,session.link,tick),"reuse no stale exposure");
+            if(mode==0)check(old&&old->bytes==pattern,"reuse historical copy independent");
+        }
+    }
     std::printf("THERMION_WEBSOCKET_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

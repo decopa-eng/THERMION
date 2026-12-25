@@ -75,7 +75,9 @@ WsResult MockWebSocket::frame(WsSessionId id,std::uint64_t sequence,WsKind kind,
         retire();return WsResult::retired;
     }
     if(kind==WsKind::binary){
-        body_.fill(0);received_=0;first_frame_=frames_;
+        // A new binary message requires neither partial nor complete data.
+        // Construction, take and retirement already clear inactive storage.
+        received_=0;first_frame_=frames_;
         // Clamp before addition: no overflow even near max tick.
         message_deadline_=t+std::min(policy_.message_lifetime,*session_deadline_-t);
         partial_=true;
