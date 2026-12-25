@@ -1,0 +1,24 @@
+{
+  "status": "VERIFIED_EXPLICIT_UNIT_PACKED_FIXTURE_ONLY",
+  "tested_commit": "57855ebd976c7cbdd32604c911c130c35b46aecf",
+  "run_id": 51851774782,
+  "jobs": {
+    "normal": 160306080588,
+    "sanitizer": 160306080275
+  },
+  "cpp_checks_per_profile": 265765,
+  "bambu_checks_per_profile": 197003,
+  "ctest_per_profile": 4,
+  "python_tests": 35,
+  "python_skipped": 0,
+  "warning_markers_per_profile": 0,
+  "other_workflows": [
+    51851774814,
+    51851774844,
+    51851774823,
+    51851774833
+  ],
+  "provider_compatibility_verified": false,
+  "physical_operation_authorized": false,
+  "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE"
+}

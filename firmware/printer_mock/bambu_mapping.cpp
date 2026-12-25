@@ -49,8 +49,9 @@ void BambuObserver::retire() noexcept {
     observer_.retire();context_.reset();ordinal_=0;units_=PackedUnits::unknown;
 }
 BambuResult BambuObserver::apply(BambuReport const& r,std::uint64_t now) noexcept {
-    if(!observer_.observe(now).session){retire();return BambuResult::ignored;}
+    // Unrelated-session input cannot advance or regress the current clock.
     if(!context_||r.session!=context_->session)return BambuResult::ignored;
+    if(!observer_.observe(now).session){retire();return BambuResult::retired;}
     auto const& cap=context_->supported;
     bool const full=r.kind==ReportKind::full;
     if((!full&&r.kind!=ReportKind::delta)||r.continuity!=Evidence::verified||

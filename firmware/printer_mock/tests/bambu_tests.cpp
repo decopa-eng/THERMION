@@ -34,6 +34,9 @@ int main(){
     auto c=context;c.session.generation=2;
     check(o.begin(c,18),"new session");
     check(o.apply(report(1,18),18)==BambuResult::ignored,"old session");
+    check(o.apply(report(1,17),17)==BambuResult::ignored,"old session cannot regress clock");
+    check(o.apply(report(1,99),99)==BambuResult::ignored,"old session cannot advance clock");
+    check(o.observe(18).session==c.session,"current session survives unrelated ticks");
     r=report(1,18,ReportKind::delta);r.session=c.session;
     check(o.apply(r,18)==retired,"new session needs full");
     for(unsigned mask=0;mask<4;++mask){
