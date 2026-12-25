@@ -76008,7 +76008,7 @@
     "reconciliation_optimization": {
       "candidate_commit": "e3943a1a09df4d2c4c1fc5a66b324e118eb3a83c",
       "source_commit": "ad4c7d77e7394420406accc78f7c9df280573d96",
-      "status": "HOST_VERIFIED_TARGET_MEASUREMENT_PENDING",
+      "status": "STATIC_SINGLE_FRAME_AND_ELF_SAVING_VERIFIED",
       "full_run_id": 51860707780,
       "extension_run_id": 51860707829,
       "host_run_id": 51860707822,
@@ -76024,7 +76024,32 @@
       "checks_per_profile_verified": 166686,
       "reconciliation_checks_verified": 5168,
       "python_methods_verified": 80,
-      "warning_markers": 0
+      "warning_markers": 0,
+      "full_job_id": 160334785934,
+      "extension_job_id": 160334786078,
+      "frame_bytes_verified": 224,
+      "frame_saving_bytes": 192,
+      "full_elf_before": 169346,
+      "full_elf_after": 169292,
+      "isolated_elf_before": 141072,
+      "isolated_elf_after": 141018,
+      "elf_saving_bytes": 54,
+      "total_call_chain_measured": false
+    },
+    "checkpoint_decode_optimization": {
+      "candidate_commit": "dfd2108e670dcc945708021c3a4692fb6f252831",
+      "status": "HOST_VERIFIED_TARGET_MEASUREMENT_PENDING",
+      "host_run_id": 51861074616,
+      "host_jobs": [
+        160335983045,
+        160335983159
+      ],
+      "full_run_id": 51861074495,
+      "extension_run_id": 51861074543,
+      "baseline_decode_frame_bytes": 240,
+      "checks_per_profile_verified": 166686,
+      "python_methods_verified": 80,
+      "physical_operation_authorized": false
     },
     "slot_fit": {
       "revision": 1,
