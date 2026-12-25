@@ -1,14 +1,14 @@
 # THERMION — Independent firmware behavioral specification
 
-Revision 01 | Draft for independent review; not admitted for implementation or physical operation.
+Revision 02 | Draft for independent review; not admitted for implementation or physical operation.
 
 ## Scope and interpretation
 
-The system is a modular ESP32-C3 thermal controller with independently supervised local operation, explicit optional capabilities, safe maintenance and measured resource requirements. Each SHALL is an observable obligation; acceptance is a test objective, not a test result. Unknown capability, identity, measurement, permission or evidence is not success. No numeric safety settings, actual GPIO assignments, private schema, code, calibration curve, or third-party implementation are included. Fixture values must be isolated and cannot become product defaults. A separate independent reviewer must approve the exact neutral package and scope before it is supplied to independent implementers. No physical test or deployment is authorized.
+Modular thermal controller, ESP32-C3, explicit qualified capabilities, local independent protection, safe maintenance and measured resource requirements. Every SHALL is an observable obligation; acceptance is a test objective, not a result. No numeric product safety settings, actual GPIO values, private schemas, code, vendor assets or calibration curves. Unknown is not success. Fixture settings cannot become product defaults. Actual independent review of exact neutral inputs remains mandatory.
 
 ## Behavioral requirements
 
-### AC01 — Board identity and ownership
+### AC01 — Board identity and typed pin ownership
 
 **THM-NR-01-01 — Board identity**
 
@@ -28,7 +28,7 @@ Pin ownership shall account for pre-application, reset, boot/debug/console and a
 
 Acceptance: Conflict fixtures reject concurrent claims; qualified observations cover each relevant lifecycle without inferring polarity. Evidence: host / qualified board. Open decisions: D01.
 
-### AC02 — Reset and isolation
+### AC02 — Reset and physical isolation
 
 **THM-NR-02-01 — Startup inhibition**
 
@@ -48,7 +48,7 @@ Brownout, partial supply, ROM and bootloader behavior shall be treated separatel
 
 Acceptance: Each applicable condition has an independently reviewed safe-state observation; missing observations remain open. Evidence: qualified board. Open decisions: D01, D02.
 
-### AC03 — Events and deadlines
+### AC03 — Event loss and independent deadlines
 
 **THM-NR-03-01 — Time validity**
 
@@ -74,7 +74,7 @@ The complete reachable execution context and code/data availability shall satisf
 
 Acceptance: Generated call/link evidence plus adverse workload timing; no claim based solely on a function attribute. Evidence: build / target timing. Open decisions: D03, D07.
 
-### AC04 — Sensor identity
+### AC04 — Sensor identity and common-mode bias
 
 **THM-NR-04-01 — Channel identity**
 
@@ -108,7 +108,7 @@ Protection decisions shall account for validated uncertainty, invalid conversion
 
 Acceptance: Reviewed protection limits and uncertainty demonstrate adequate margin; unqualified calibration prevents heat admission. Evidence: host / qualified protection. Open decisions: D02, D04.
 
-### AC06 — Validity and age
+### AC06 — Per-channel validity and age
 
 **THM-NR-06-01 — Per-channel freshness**
 
@@ -128,7 +128,13 @@ Raw safety evaluation shall remain available independently of regulation smoothi
 
 Acceptance: Injected invalid and rapid adverse input produce the specified safe disposition without waiting for filter convergence. Evidence: host / qualified protection. Open decisions: D02, D04.
 
-### AC07 — Physical protection and cooling
+**THM-NR-06-04 — Electrical sensor failures**
+
+The sensor service shall distinguish open circuit, short circuit, acquisition failure, out-of-range and stale observations; safety shall inhibit as required by the independently qualified fault policy.
+
+Acceptance: Original fault injection distinguishes each fault and prevents falsely valid readings; qualified electrical fault detection limits remain open. Evidence: host / qualified metrology. Open decisions: D02, D04.
+
+### AC07 — Residual heat and physical protection
 
 **THM-NR-07-01 — Capability qualification**
 
@@ -153,6 +159,12 @@ Acceptance: STOP removes heating authorization; necessary cooling is not suppres
 Stuck output, unavailable independent protection and unsafe heat behavior shall not be treated as resolved by a software command.
 
 Acceptance: Qualified fault/protection evidence and explicit acceptance of applicable single-fault analysis; no live tests authorized by this draft. Evidence: qualified protection. Open decisions: D02.
+
+**THM-NR-07-05 — Independent temperature limits**
+
+The safety supervisor shall evaluate each required local thermal channel against its independently approved protection envelope and detect inadequate heat rise or contradictory feedback.
+
+Acceptance: Separate chamber and element overtemperature, inadequate-rise and contradiction test objectives; protection thresholds and timing remain unqualified. Evidence: host / qualified protection. Open decisions: D02, D04, D05.
 
 ### AC08 — Independent supervision
 
@@ -180,7 +192,7 @@ Safety inhibition shall dominate all normal requests; its decision shall not wai
 
 Acceptance: Storage/diagnostic/network failure cannot postpone the required inhibit; fault reporting may be degraded explicitly. Evidence: host / target timing. Open decisions: D02, D03.
 
-### AC09 — Regulation numeric integrity
+### AC09 — Numerics and state integrity
 
 **THM-NR-09-01 — Numerical domain**
 
@@ -200,7 +212,13 @@ Setpoint/mode changes, interruption and resumption shall have a reviewed state-t
 
 Acceptance: Boundary, mode switch and reinitialization tests satisfy approved transition envelope, with independent output permission unchanged. Evidence: host / qualified plant. Open decisions: D06.
 
-### AC10 — Plant and performance
+**THM-NR-09-04 — Derivative and restored state**
+
+If a derivative term or filter is used, its disabled state, cadence dependency, initialization and interaction with saturation shall be explicit. Restored corrupt numeric state shall not be accepted.
+
+Acceptance: Original disabled/enabled, cadence-change, saturation and corrupt-state cases; no reference coefficients adopted. Evidence: host. Open decisions: D06.
+
+### AC10 — Matched plant response
 
 **THM-NR-10-01 — Original plant model**
 
@@ -220,7 +238,7 @@ Actual control cadence, reliable actuator capability and qualified switching con
 
 Acceptance: Measured cadence and actual feedback meet reviewed constraints; missing plant or timing evidence remains open. Evidence: target timing / qualified plant. Open decisions: D03, D05, D06.
 
-### AC11 — Authority and STOP
+### AC11 — Authority STOP and re-arm
 
 **THM-NR-11-01 — Exclusive intent**
 
@@ -246,7 +264,19 @@ Fault acknowledgement shall request reevaluation, not clear protection or grant 
 
 Acceptance: Fault persists if prerequisites remain invalid; a successful acknowledgement does not itself start heating. Evidence: host. Open decisions: D02.
 
-### AC12 — Source observation
+**THM-NR-11-05 — Mode semantics**
+
+STOP, manual heat, automatic local regulation, user fan/filter and drying/timed intent shall have separate entry, exit, expiry and conflict behavior. Printer-associated AUTO is conditional on an admitted provider and policy.
+
+Acceptance: State-transition matrix covers every selected mode, no unsafe automatic rearm, independent protective cooling remains separate. Unselected modes are unavailable. Evidence: host / independent review. Open decisions: D05, D08, D09.
+
+**THM-NR-11-06 — Time-limited session**
+
+A timed mode shall carry an explicit expiry and authority generation; a clock discontinuity or restart shall not extend an old session.
+
+Acceptance: Expiry at boundary, delayed callback, reboot and competing command fixtures cannot restart or extend expired authority. Evidence: host / target timing. Open decisions: D03, D08.
+
+### AC12 — Coherent source observations
 
 **THM-NR-12-01 — Identity and capability**
 
@@ -266,7 +296,7 @@ Printer observations shall not directly authorize heating or replace local safet
 
 Acceptance: Untrusted, stale or unavailable observation cannot bypass local protection or obtain authority. Evidence: host. Open decisions: D08, D09.
 
-### AC13 — Durability and intent
+### AC13 — Fault durability vs runtime intent
 
 **THM-NR-13-01 — Durable distinction**
 
@@ -280,7 +310,7 @@ Acceptance, persistence requested, committed durable state and notification deli
 
 Acceptance: Interrupted or failed commit is not reported as durable success; notification failure cannot undo a completed transaction or grant authority. Evidence: host / target persistence. Open decisions: D10.
 
-### AC14 — Configuration
+### AC14 — Non-destructive configuration
 
 **THM-NR-14-01 — Typed versioned state**
 
@@ -300,7 +330,7 @@ Factory reset, backup and restore shall be explicitly authorized and scoped; min
 
 Acceptance: Scope and preservation rules, interrupted migration and matched write-count evidence; credentials and faults handled under reviewed policy. Evidence: host / target persistence. Open decisions: D10, D11.
 
-### AC15 — Maintenance and boot
+### AC15 — Maintenance and boot evidence
 
 **THM-NR-15-01 — Image admission**
 
@@ -326,7 +356,7 @@ USB/OTA artifacts shall state exact image identity and compatible context; no sp
 
 Acceptance: Package and readback evidence in separately authorized context; ambiguous port, board or image prevents operation. Evidence: build / qualified recovery. Open decisions: D12.
 
-### AC16 — Trust and provisioning
+### AC16 — Transport trust and provisioning
 
 **THM-NR-16-01 — Trust**
 
@@ -346,7 +376,7 @@ Credentials shall be scoped, protected at rest and in transit, redacted from sta
 
 Acceptance: Provisioning, reset and session revocation tests demonstrate no secret exposure or retained unauthorized access. Evidence: host / security. Open decisions: D10, D11.
 
-### AC17 — Radio and reconnect
+### AC17 — Reconnect and radio profile
 
 **THM-NR-17-01 — Readiness**
 
@@ -366,7 +396,7 @@ Radio alternatives shall be measured under matched AP, channel, security, signal
 
 Acceptance: Record useful throughput, delivery/loss, latency, reconnect, CPU/RAM and stability; no claim from configuration alone. Evidence: target measurement. Open decisions: D13.
 
-### AC18 — Lifetime and teardown
+### AC18 — Resource lifetime and teardown
 
 **THM-NR-18-01 — Ownership**
 
@@ -386,7 +416,13 @@ Partial allocation and provider initialization failures shall release owned reso
 
 Acceptance: Fault injection on each admitted allocation/ownership boundary verifies cleanup and bounded behavior, including selected SDK paths. Evidence: host / target stress. Open decisions: D14.
 
-### AC19 — Resources
+**THM-NR-18-04 — Acknowledgement and event completion**
+
+Transport acknowledgement, application validation, queue admission, durable commit and physical effect shall be distinct outcomes. Retired or duplicate completions shall not advance a newer operation.
+
+Acceptance: Original correlation and duplicate/out-of-order completion tests under queue pressure and reconnect; no inferred durable or applied outcome. Evidence: host / target stress. Open decisions: D10, D14.
+
+### AC19 — RAM/stack/queue budget
 
 **THM-NR-19-01 — Budget ledger**
 
@@ -412,7 +448,7 @@ Measure useful work, task/context timing, valid counter/timebase and instrumenta
 
 Acceptance: Report distributions, deadline misses and resource coupling under adverse load; optimize only with preserved protection. Evidence: target measurement. Open decisions: D03, D15.
 
-### AC20 — Diagnostics
+### AC20 — Passive diagnostics
 
 **THM-NR-20-01 — Passive observation**
 
@@ -432,7 +468,7 @@ Diagnostics and optional crash capture shall have reviewed confidentiality, rete
 
 Acceptance: No credential disclosure; actual overhead measured with equivalent instrumentation on/off and bounded capture. Evidence: host / security / target measurement. Open decisions: D11, D15.
 
-### AC21 — User interface
+### AC21 — UI truth and cache
 
 **THM-NR-21-01 — State truth**
 
@@ -458,7 +494,7 @@ Browser and local presentation shall use independently authored assets, approved
 
 Acceptance: Responsive, readable, accessible views and verified asset provenance/size; no vendor asset transfer. Evidence: host UI / build. Open decisions: D15, D16.
 
-### AC22 — Build and provenance
+### AC22 — Build and artifact provenance
 
 **THM-NR-22-01 — Exact toolchain**
 
@@ -484,7 +520,13 @@ Release candidate shall bind source, toolchain, dependencies, feature set, board
 
 Acceptance: Independent review of exact frozen candidate; publish only identical authorized bytes and provenance/SBOM. Evidence: build / independent review. Open decisions: D07, D12.
 
-### AC23 — Test isolation
+**THM-NR-22-05 — Dependency policy**
+
+Prefer reviewed SDK-native providers where suitable; measure feature-equivalent libc, code-generation and linkage alternatives without disabling safety, trust or required diagnostics to gain size.
+
+Acceptance: Resolved dependency and symbol/provider attribution, repeatable comparison, semantic regression and independent scope review. Evidence: build / target measurement. Open decisions: D07, D15.
+
+### AC23 — Test separation
 
 **THM-NR-23-01 — Mock separation**
 
@@ -504,7 +546,7 @@ Host, model, cross-compile, full link, target runtime, qualified physical and in
 
 Acceptance: Receipt rejects wrong evidence tier or changed artifact; actual tests report failures and limitations without inferring product acceptance. Evidence: independent review. Open decisions: D07, D17.
 
-### AC24 — Scope
+### AC24 — Feature scope
 
 **THM-NR-24-01 — Selected capabilities**
 
@@ -524,7 +566,13 @@ A non-applicable requirement shall have reviewed rationale and scope; omitted fe
 
 Acceptance: Review each applicable task and acceptance domain; retain unresolved evidence and no silent closure. Evidence: independent review. Open decisions: D17.
 
-### AC25 — Clean-room
+**THM-NR-24-04 — Unselected heating extensions**
+
+Post-print automatic heating, external material-driven heat, and unsupported modulation shall not be included by default or inferred from a provider's data.
+
+Acceptance: No exposed control or implicit policy for these features absent separate owner scope, qualified evidence and independent review. Evidence: host / independent review. Open decisions: D05, D08, D09.
+
+### AC25 — Clean-room and provenance
 
 **THM-NR-25-01 — Role separation**
 
@@ -604,5 +652,6 @@ Acceptance: Coverage and change-impact review, supersession and exact receipt id
 | SAFETY-MCU | Separate wired safety MCU/hardware redesign | FUTURE_NOT_ADMITTED | Not a retrofit instruction |
 | DEVBOARD | Separate generic development-board HIL | CONDITIONAL_SELECTION | Separate profile, no product I/O; production exclusion |
 | OTA-USB | Authorized update/recovery utilities | PLANNED_REVIEW_REQUIRED | Qualified exact image/board identity, no operation authorized |
+| POST-PRINT-HEAT | Automatic post-print heating extension | UNSELECTED | Separate owner scope and qualified authority/protection review |
 
-All existing product acceptance remains open. Explicit independent review and subsequent applicable host, build, target, and qualified physical evidence are required.
+See the separate neutral risk register and task/test objectives. Independent review, all required product evidence and physical authorization remain open.

@@ -1,0 +1,286 @@
+{
+  "status": "DRAFT_OPEN",
+  "risks": [
+    {
+      "id": "R01",
+      "hazard": "Unverified board or pre-application output state",
+      "asset": "Safety/physical integrity",
+      "boundary": "Unknown board binding, reset or partial power",
+      "domains": [
+        "AC01",
+        "AC02"
+      ],
+      "decisions": [
+        "D01",
+        "D02"
+      ],
+      "mitigation": "Independent board/protection qualification; no output admission",
+      "status": "OPEN",
+      "residual_risk": "UNASSESSED_PENDING_EVIDENCE"
+    },
+    {
+      "id": "R02",
+      "hazard": "Sensor error including shared bias, stale or swapped observations",
+      "asset": "Safety",
+      "boundary": "Measurement chain to supervisor",
+      "domains": [
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC07"
+      ],
+      "decisions": [
+        "D02",
+        "D04"
+      ],
+      "mitigation": "Independent metrology and fault evidence",
+      "status": "OPEN",
+      "residual_risk": "UNASSESSED_PENDING_EVIDENCE"
+    },
+    {
+      "id": "R03",
+      "hazard": "Fan/airflow failure or residual heat",
+      "asset": "Safety",
+      "boundary": "Load, cooling, feedback and supervisor",
+      "domains": [
+        "AC07",
+        "AC08"
+      ],
+      "decisions": [
+        "D02",
+        "D05"
+      ],
+      "mitigation": "Qualified cooling/interlock and independent protection",
+      "status": "OPEN",
+      "residual_risk": "UNASSESSED_PENDING_EVIDENCE"
+    },
+    {
+      "id": "R04",
+      "hazard": "Stuck switch or lost independent protection",
+      "asset": "Safety",
+      "boundary": "Electrical load and physical protection",
+      "domains": [
+        "AC02",
+        "AC07",
+        "AC08"
+      ],
+      "decisions": [
+        "D02"
+      ],
+      "mitigation": "Qualified single-fault and independent cutoff evidence",
+      "status": "OPEN",
+      "residual_risk": "UNASSESSED_PENDING_EVIDENCE"
+    },
+    {
+      "id": "R05",
+      "hazard": "Deadline starvation or obsolete asynchronous work",
+      "asset": "Safety/availability",
+      "boundary": "Clock, scheduler, queues, flash/radio and output",
+      "domains": [
+        "AC03",
+        "AC08",
+        "AC18"
+      ],
+      "decisions": [
+        "D02",
+        "D03",
+        "D14"
+      ],
+      "mitigation": "Independent revoke and measured adverse-load regression",
+      "status": "OPEN",
+      "residual_risk": "UNASSESSED_PENDING_EVIDENCE"
+    },
+    {
+      "id": "R06",
+      "hazard": "Unauthorized remote heating or replay",
+      "asset": "Safety/authenticity",
+      "boundary": "External command to application intent",
+      "domains": [
+        "AC08",
+        "AC11",
+        "AC16"
+      ],
+      "decisions": [
+        "D08",
+        "D11"
+      ],
+      "mitigation": "Scoped authorization, generation and STOP precedence",
+      "status": "OPEN",
+      "residual_risk": "UNASSESSED_PENDING_EVIDENCE"
+    },
+    {
+      "id": "R07",
+      "hazard": "Untrusted or stale printer telemetry",
+      "asset": "Safety/data integrity",
+      "boundary": "Provider advisory boundary",
+      "domains": [
+        "AC11",
+        "AC12",
+        "AC24"
+      ],
+      "decisions": [
+        "D09"
+      ],
+      "mitigation": "Per-field validity, no provider authority",
+      "status": "OPEN",
+      "residual_risk": "UNASSESSED_PENDING_EVIDENCE"
+    },
+    {
+      "id": "R08",
+      "hazard": "Malicious/oversized input and resource exhaustion",
+      "asset": "Availability/integrity",
+      "boundary": "Untrusted transport/parser/session",
+      "domains": [
+        "AC16",
+        "AC18",
+        "AC19"
+      ],
+      "decisions": [
+        "D11",
+        "D14",
+        "D15"
+      ],
+      "mitigation": "Bounded parse, lifetime and allocation failure evidence",
+      "status": "OPEN",
+      "residual_risk": "UNASSESSED_PENDING_EVIDENCE"
+    },
+    {
+      "id": "R09",
+      "hazard": "Credential disclosure or impersonation",
+      "asset": "Confidentiality/authenticity",
+      "boundary": "Provisioning, storage, network and diagnostics",
+      "domains": [
+        "AC16",
+        "AC20"
+      ],
+      "decisions": [
+        "D10",
+        "D11"
+      ],
+      "mitigation": "Trust validation, credential isolation and redaction",
+      "status": "OPEN",
+      "residual_risk": "UNASSESSED_PENDING_EVIDENCE"
+    },
+    {
+      "id": "R10",
+      "hazard": "Interrupted config migration or restored transient intent",
+      "asset": "Safety/integrity",
+      "boundary": "Persistent store to live control",
+      "domains": [
+        "AC13",
+        "AC14"
+      ],
+      "decisions": [
+        "D10"
+      ],
+      "mitigation": "Transactional recovery and no intent restore",
+      "status": "OPEN",
+      "residual_risk": "UNASSESSED_PENDING_EVIDENCE"
+    },
+    {
+      "id": "R11",
+      "hazard": "Unauthorized image, incompatible layout or invalid boot confirmation",
+      "asset": "Integrity/recoverability",
+      "boundary": "Maintenance, package and boot chain",
+      "domains": [
+        "AC15",
+        "AC22"
+      ],
+      "decisions": [
+        "D07",
+        "D12"
+      ],
+      "mitigation": "Exact identity/authentication, rollback and isolated recovery qualification",
+      "status": "OPEN",
+      "residual_risk": "UNASSESSED_PENDING_EVIDENCE"
+    },
+    {
+      "id": "R12",
+      "hazard": "Test interface exposed in product",
+      "asset": "Safety/integrity",
+      "boundary": "Build profile to production runtime",
+      "domains": [
+        "AC08",
+        "AC23"
+      ],
+      "decisions": [
+        "D07"
+      ],
+      "mitigation": "Artifact/interface exclusion",
+      "status": "OPEN",
+      "residual_risk": "UNASSESSED_PENDING_EVIDENCE"
+    },
+    {
+      "id": "R13",
+      "hazard": "False UI success, cached schema or capability confusion",
+      "asset": "Safety/accuracy",
+      "boundary": "UI status and command boundaries",
+      "domains": [
+        "AC12",
+        "AC21"
+      ],
+      "decisions": [
+        "D08",
+        "D16"
+      ],
+      "mitigation": "State truth and negative cache/capability tests",
+      "status": "OPEN",
+      "residual_risk": "UNASSESSED_PENDING_EVIDENCE"
+    },
+    {
+      "id": "R14",
+      "hazard": "Supply chain/source contamination or unverifiable dependencies",
+      "asset": "Integrity/licensing",
+      "boundary": "External input to implementation/release",
+      "domains": [
+        "AC22",
+        "AC25"
+      ],
+      "decisions": [
+        "D07",
+        "D17"
+      ],
+      "mitigation": "Independent input manifest, license and actual final build/SBOM",
+      "status": "OPEN",
+      "residual_risk": "UNASSESSED_PENDING_EVIDENCE"
+    },
+    {
+      "id": "R15",
+      "hazard": "Optimization changes degrade control or trust",
+      "asset": "Safety/performance",
+      "boundary": "Build/resource configuration to runtime",
+      "domains": [
+        "AC03",
+        "AC10",
+        "AC17",
+        "AC19",
+        "AC22"
+      ],
+      "decisions": [
+        "D03",
+        "D07",
+        "D15"
+      ],
+      "mitigation": "Matched comparisons with protection/security regression",
+      "status": "OPEN",
+      "residual_risk": "UNASSESSED_PENDING_EVIDENCE"
+    },
+    {
+      "id": "R16",
+      "hazard": "Unapproved optional feature or scope creep",
+      "asset": "Safety/scope",
+      "boundary": "Feature selection and external services",
+      "domains": [
+        "AC24",
+        "AC25"
+      ],
+      "decisions": [
+        "D09",
+        "D17"
+      ],
+      "mitigation": "Explicit scope, omission rationale and independent review",
+      "status": "OPEN",
+      "residual_risk": "UNASSESSED_PENDING_EVIDENCE"
+    }
+  ]
+}

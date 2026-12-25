@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "01",
+  "revision": "02",
   "status": "DRAFT_FOR_INDEPENDENT_REVIEW",
   "implementation_admitted": false,
   "physical_operation_authorized": false,
@@ -281,6 +281,22 @@
       "state": "DRAFT_REVIEW_REQUIRED"
     },
     {
+      "id": "THM-NR-06-04",
+      "ac": "AC06",
+      "title": "Electrical sensor failures",
+      "shall": "The sensor service shall distinguish open circuit, short circuit, acquisition failure, out-of-range and stale observations; safety shall inhibit as required by the independently qualified fault policy.",
+      "acceptance": "Original fault injection distinguishes each fault and prevents falsely valid readings; qualified electrical fault detection limits remain open.",
+      "evidence": [
+        "host",
+        "qualified metrology"
+      ],
+      "decisions": [
+        "D02",
+        "D04"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
       "id": "THM-NR-07-01",
       "ac": "AC07",
       "title": "Capability qualification",
@@ -339,6 +355,23 @@
       ],
       "decisions": [
         "D02"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-07-05",
+      "ac": "AC07",
+      "title": "Independent temperature limits",
+      "shall": "The safety supervisor shall evaluate each required local thermal channel against its independently approved protection envelope and detect inadequate heat rise or contradictory feedback.",
+      "acceptance": "Separate chamber and element overtemperature, inadequate-rise and contradiction test objectives; protection thresholds and timing remain unqualified.",
+      "evidence": [
+        "host",
+        "qualified protection"
+      ],
+      "decisions": [
+        "D02",
+        "D04",
+        "D05"
       ],
       "state": "DRAFT_REVIEW_REQUIRED"
     },
@@ -452,6 +485,20 @@
       "state": "DRAFT_REVIEW_REQUIRED"
     },
     {
+      "id": "THM-NR-09-04",
+      "ac": "AC09",
+      "title": "Derivative and restored state",
+      "shall": "If a derivative term or filter is used, its disabled state, cadence dependency, initialization and interaction with saturation shall be explicit. Restored corrupt numeric state shall not be accepted.",
+      "acceptance": "Original disabled/enabled, cadence-change, saturation and corrupt-state cases; no reference coefficients adopted.",
+      "evidence": [
+        "host"
+      ],
+      "decisions": [
+        "D06"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
       "id": "THM-NR-10-01",
       "ac": "AC10",
       "title": "Original plant model",
@@ -557,6 +604,39 @@
       ],
       "decisions": [
         "D02"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-11-05",
+      "ac": "AC11",
+      "title": "Mode semantics",
+      "shall": "STOP, manual heat, automatic local regulation, user fan/filter and drying/timed intent shall have separate entry, exit, expiry and conflict behavior. Printer-associated AUTO is conditional on an admitted provider and policy.",
+      "acceptance": "State-transition matrix covers every selected mode, no unsafe automatic rearm, independent protective cooling remains separate. Unselected modes are unavailable.",
+      "evidence": [
+        "host",
+        "independent review"
+      ],
+      "decisions": [
+        "D05",
+        "D08",
+        "D09"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-11-06",
+      "ac": "AC11",
+      "title": "Time-limited session",
+      "shall": "A timed mode shall carry an explicit expiry and authority generation; a clock discontinuity or restart shall not extend an old session.",
+      "acceptance": "Expiry at boundary, delayed callback, reboot and competing command fixtures cannot restart or extend expired authority.",
+      "evidence": [
+        "host",
+        "target timing"
+      ],
+      "decisions": [
+        "D03",
+        "D08"
       ],
       "state": "DRAFT_REVIEW_REQUIRED"
     },
@@ -888,6 +968,22 @@
       "state": "DRAFT_REVIEW_REQUIRED"
     },
     {
+      "id": "THM-NR-18-04",
+      "ac": "AC18",
+      "title": "Acknowledgement and event completion",
+      "shall": "Transport acknowledgement, application validation, queue admission, durable commit and physical effect shall be distinct outcomes. Retired or duplicate completions shall not advance a newer operation.",
+      "acceptance": "Original correlation and duplicate/out-of-order completion tests under queue pressure and reconnect; no inferred durable or applied outcome.",
+      "evidence": [
+        "host",
+        "target stress"
+      ],
+      "decisions": [
+        "D10",
+        "D14"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
       "id": "THM-NR-19-01",
       "ac": "AC19",
       "title": "Budget ledger",
@@ -1123,6 +1219,22 @@
       "state": "DRAFT_REVIEW_REQUIRED"
     },
     {
+      "id": "THM-NR-22-05",
+      "ac": "AC22",
+      "title": "Dependency policy",
+      "shall": "Prefer reviewed SDK-native providers where suitable; measure feature-equivalent libc, code-generation and linkage alternatives without disabling safety, trust or required diagnostics to gain size.",
+      "acceptance": "Resolved dependency and symbol/provider attribution, repeatable comparison, semantic regression and independent scope review.",
+      "evidence": [
+        "build",
+        "target measurement"
+      ],
+      "decisions": [
+        "D07",
+        "D15"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
       "id": "THM-NR-23-01",
       "ac": "AC23",
       "title": "Mock separation",
@@ -1211,6 +1323,23 @@
       ],
       "decisions": [
         "D17"
+      ],
+      "state": "DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "THM-NR-24-04",
+      "ac": "AC24",
+      "title": "Unselected heating extensions",
+      "shall": "Post-print automatic heating, external material-driven heat, and unsupported modulation shall not be included by default or inferred from a provider's data.",
+      "acceptance": "No exposed control or implicit policy for these features absent separate owner scope, qualified evidence and independent review.",
+      "evidence": [
+        "host",
+        "independent review"
+      ],
+      "decisions": [
+        "D05",
+        "D08",
+        "D09"
       ],
       "state": "DRAFT_REVIEW_REQUIRED"
     },
@@ -1648,6 +1777,12 @@
       "capability": "Authorized update/recovery utilities",
       "disposition": "PLANNED_REVIEW_REQUIRED",
       "condition": "Qualified exact image/board identity, no operation authorized"
+    },
+    {
+      "id": "POST-PRINT-HEAT",
+      "capability": "Automatic post-print heating extension",
+      "disposition": "UNSELECTED",
+      "condition": "Separate owner scope and qualified authority/protection review"
     }
   ]
 }

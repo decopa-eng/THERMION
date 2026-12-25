@@ -1,0 +1,3740 @@
+{
+  "status": "ANALYST_ONLY_NOT_IMPLEMENTATION_INPUT",
+  "input_commit": "cde2da4c440b0beba862764c3e7f6a55b56f09f9",
+  "source_snapshot": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+  "source_packages": [
+    {
+      "id": "A00-A",
+      "source": "research/agent00-primary-catalogue.md",
+      "anchor": "A. Primary image and provenance",
+      "line": 83,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC01",
+        "AC02",
+        "AC15",
+        "AC22",
+        "AC25"
+      ],
+      "requirements": [
+        "THM-NR-01-01",
+        "THM-NR-01-02",
+        "THM-NR-01-03",
+        "THM-NR-02-01",
+        "THM-NR-02-02",
+        "THM-NR-02-03",
+        "THM-NR-15-01",
+        "THM-NR-15-02",
+        "THM-NR-15-03",
+        "THM-NR-15-04",
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05",
+        "THM-NR-25-01",
+        "THM-NR-25-02",
+        "THM-NR-25-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A00-B",
+      "source": "research/agent00-primary-catalogue.md",
+      "anchor": "B. Thermal request, fault and safety control",
+      "line": 92,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC03",
+        "AC07",
+        "AC08",
+        "AC09",
+        "AC10",
+        "AC11"
+      ],
+      "requirements": [
+        "THM-NR-03-01",
+        "THM-NR-03-02",
+        "THM-NR-03-03",
+        "THM-NR-03-04",
+        "THM-NR-07-01",
+        "THM-NR-07-02",
+        "THM-NR-07-03",
+        "THM-NR-07-04",
+        "THM-NR-07-05",
+        "THM-NR-08-01",
+        "THM-NR-08-02",
+        "THM-NR-08-03",
+        "THM-NR-08-04",
+        "THM-NR-09-01",
+        "THM-NR-09-02",
+        "THM-NR-09-03",
+        "THM-NR-09-04",
+        "THM-NR-10-01",
+        "THM-NR-10-02",
+        "THM-NR-10-03",
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A00-C",
+      "source": "research/agent00-primary-catalogue.md",
+      "anchor": "C. Sensor acquisition, calibration and freshness",
+      "line": 104,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC07",
+        "AC10"
+      ],
+      "requirements": [
+        "THM-NR-04-01",
+        "THM-NR-04-02",
+        "THM-NR-04-03",
+        "THM-NR-05-01",
+        "THM-NR-05-02",
+        "THM-NR-06-01",
+        "THM-NR-06-02",
+        "THM-NR-06-03",
+        "THM-NR-06-04",
+        "THM-NR-07-01",
+        "THM-NR-07-02",
+        "THM-NR-07-03",
+        "THM-NR-07-04",
+        "THM-NR-07-05",
+        "THM-NR-10-01",
+        "THM-NR-10-02",
+        "THM-NR-10-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A00-D",
+      "source": "research/agent00-primary-catalogue.md",
+      "anchor": "D. Startup, interrupts, reset and independent physical protection",
+      "line": 115,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC07",
+        "AC08",
+        "AC23"
+      ],
+      "requirements": [
+        "THM-NR-01-01",
+        "THM-NR-01-02",
+        "THM-NR-01-03",
+        "THM-NR-02-01",
+        "THM-NR-02-02",
+        "THM-NR-02-03",
+        "THM-NR-03-01",
+        "THM-NR-03-02",
+        "THM-NR-03-03",
+        "THM-NR-03-04",
+        "THM-NR-07-01",
+        "THM-NR-07-02",
+        "THM-NR-07-03",
+        "THM-NR-07-04",
+        "THM-NR-07-05",
+        "THM-NR-08-01",
+        "THM-NR-08-02",
+        "THM-NR-08-03",
+        "THM-NR-08-04",
+        "THM-NR-23-01",
+        "THM-NR-23-02",
+        "THM-NR-23-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A00-E",
+      "source": "research/agent00-primary-catalogue.md",
+      "anchor": "E. Operating modes, local inputs and indicators",
+      "line": 131,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC11",
+        "AC13",
+        "AC21"
+      ],
+      "requirements": [
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06",
+        "THM-NR-13-01",
+        "THM-NR-13-02",
+        "THM-NR-21-01",
+        "THM-NR-21-02",
+        "THM-NR-21-03",
+        "THM-NR-21-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A00-F",
+      "source": "research/agent00-primary-catalogue.md",
+      "anchor": "F. Printer telemetry, AUTO freshness and public protocol boundaries",
+      "line": 140,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC11",
+        "AC12",
+        "AC16",
+        "AC17",
+        "AC24"
+      ],
+      "requirements": [
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06",
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-16-01",
+        "THM-NR-16-02",
+        "THM-NR-16-03",
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-24-01",
+        "THM-NR-24-02",
+        "THM-NR-24-03",
+        "THM-NR-24-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A00-G",
+      "source": "research/agent00-primary-catalogue.md",
+      "anchor": "G. BLE provisioning and radio lifecycle",
+      "line": 150,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC16",
+        "AC17",
+        "AC18",
+        "AC24"
+      ],
+      "requirements": [
+        "THM-NR-16-01",
+        "THM-NR-16-02",
+        "THM-NR-16-03",
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-18-01",
+        "THM-NR-18-02",
+        "THM-NR-18-03",
+        "THM-NR-18-04",
+        "THM-NR-24-01",
+        "THM-NR-24-02",
+        "THM-NR-24-03",
+        "THM-NR-24-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A00-H",
+      "source": "research/agent00-primary-catalogue.md",
+      "anchor": "H. OTA integrity, journal and recovery",
+      "line": 157,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC02",
+        "AC13",
+        "AC14",
+        "AC15",
+        "AC22"
+      ],
+      "requirements": [
+        "THM-NR-02-01",
+        "THM-NR-02-02",
+        "THM-NR-02-03",
+        "THM-NR-13-01",
+        "THM-NR-13-02",
+        "THM-NR-14-01",
+        "THM-NR-14-02",
+        "THM-NR-14-03",
+        "THM-NR-15-01",
+        "THM-NR-15-02",
+        "THM-NR-15-03",
+        "THM-NR-15-04",
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A00-I",
+      "source": "research/agent00-primary-catalogue.md",
+      "anchor": "I. Persistent schema, deferred writes and migration",
+      "line": 164,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC13",
+        "AC14",
+        "AC15"
+      ],
+      "requirements": [
+        "THM-NR-13-01",
+        "THM-NR-13-02",
+        "THM-NR-14-01",
+        "THM-NR-14-02",
+        "THM-NR-14-03",
+        "THM-NR-15-01",
+        "THM-NR-15-02",
+        "THM-NR-15-03",
+        "THM-NR-15-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A00-J",
+      "source": "research/agent00-primary-catalogue.md",
+      "anchor": "J. Network and crypto resource lifecycle",
+      "line": 173,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC16",
+        "AC17",
+        "AC18",
+        "AC19"
+      ],
+      "requirements": [
+        "THM-NR-16-01",
+        "THM-NR-16-02",
+        "THM-NR-16-03",
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-18-01",
+        "THM-NR-18-02",
+        "THM-NR-18-03",
+        "THM-NR-18-04",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A00-K",
+      "source": "research/agent00-primary-catalogue.md",
+      "anchor": "K. Heap, SRAM and power budget",
+      "line": 188,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC17",
+        "AC19",
+        "AC20",
+        "AC22"
+      ],
+      "requirements": [
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04",
+        "THM-NR-20-01",
+        "THM-NR-20-02",
+        "THM-NR-20-03",
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A00-L",
+      "source": "research/agent00-primary-catalogue.md",
+      "anchor": "L. Scheduler, timers and synchronization",
+      "line": 198,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC03",
+        "AC06",
+        "AC08",
+        "AC09",
+        "AC10",
+        "AC18",
+        "AC19",
+        "AC20"
+      ],
+      "requirements": [
+        "THM-NR-03-01",
+        "THM-NR-03-02",
+        "THM-NR-03-03",
+        "THM-NR-03-04",
+        "THM-NR-06-01",
+        "THM-NR-06-02",
+        "THM-NR-06-03",
+        "THM-NR-06-04",
+        "THM-NR-08-01",
+        "THM-NR-08-02",
+        "THM-NR-08-03",
+        "THM-NR-08-04",
+        "THM-NR-09-01",
+        "THM-NR-09-02",
+        "THM-NR-09-03",
+        "THM-NR-09-04",
+        "THM-NR-10-01",
+        "THM-NR-10-02",
+        "THM-NR-10-03",
+        "THM-NR-18-01",
+        "THM-NR-18-02",
+        "THM-NR-18-03",
+        "THM-NR-18-04",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04",
+        "THM-NR-20-01",
+        "THM-NR-20-02",
+        "THM-NR-20-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A99-W01",
+      "source": "research/agent99/RESEARCH-MASTER.md",
+      "anchor": "W01",
+      "line": 68,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC07",
+        "AC08"
+      ],
+      "requirements": [
+        "THM-NR-01-01",
+        "THM-NR-01-02",
+        "THM-NR-01-03",
+        "THM-NR-02-01",
+        "THM-NR-02-02",
+        "THM-NR-02-03",
+        "THM-NR-03-01",
+        "THM-NR-03-02",
+        "THM-NR-03-03",
+        "THM-NR-03-04",
+        "THM-NR-07-01",
+        "THM-NR-07-02",
+        "THM-NR-07-03",
+        "THM-NR-07-04",
+        "THM-NR-07-05",
+        "THM-NR-08-01",
+        "THM-NR-08-02",
+        "THM-NR-08-03",
+        "THM-NR-08-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A99-W02",
+      "source": "research/agent99/RESEARCH-MASTER.md",
+      "anchor": "W02",
+      "line": 77,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC07"
+      ],
+      "requirements": [
+        "THM-NR-04-01",
+        "THM-NR-04-02",
+        "THM-NR-04-03",
+        "THM-NR-05-01",
+        "THM-NR-05-02",
+        "THM-NR-06-01",
+        "THM-NR-06-02",
+        "THM-NR-06-03",
+        "THM-NR-06-04",
+        "THM-NR-07-01",
+        "THM-NR-07-02",
+        "THM-NR-07-03",
+        "THM-NR-07-04",
+        "THM-NR-07-05"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A99-W03",
+      "source": "research/agent99/RESEARCH-MASTER.md",
+      "anchor": "W03",
+      "line": 88,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC03",
+        "AC08",
+        "AC09",
+        "AC10",
+        "AC11"
+      ],
+      "requirements": [
+        "THM-NR-03-01",
+        "THM-NR-03-02",
+        "THM-NR-03-03",
+        "THM-NR-03-04",
+        "THM-NR-08-01",
+        "THM-NR-08-02",
+        "THM-NR-08-03",
+        "THM-NR-08-04",
+        "THM-NR-09-01",
+        "THM-NR-09-02",
+        "THM-NR-09-03",
+        "THM-NR-09-04",
+        "THM-NR-10-01",
+        "THM-NR-10-02",
+        "THM-NR-10-03",
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A99-W04",
+      "source": "research/agent99/RESEARCH-MASTER.md",
+      "anchor": "W04",
+      "line": 99,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC13",
+        "AC14",
+        "AC15"
+      ],
+      "requirements": [
+        "THM-NR-13-01",
+        "THM-NR-13-02",
+        "THM-NR-14-01",
+        "THM-NR-14-02",
+        "THM-NR-14-03",
+        "THM-NR-15-01",
+        "THM-NR-15-02",
+        "THM-NR-15-03",
+        "THM-NR-15-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A99-W05",
+      "source": "research/agent99/RESEARCH-MASTER.md",
+      "anchor": "W05",
+      "line": 112,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC02",
+        "AC15"
+      ],
+      "requirements": [
+        "THM-NR-02-01",
+        "THM-NR-02-02",
+        "THM-NR-02-03",
+        "THM-NR-15-01",
+        "THM-NR-15-02",
+        "THM-NR-15-03",
+        "THM-NR-15-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A99-W06",
+      "source": "research/agent99/RESEARCH-MASTER.md",
+      "anchor": "W06",
+      "line": 119,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC06",
+        "AC12",
+        "AC17",
+        "AC21"
+      ],
+      "requirements": [
+        "THM-NR-06-01",
+        "THM-NR-06-02",
+        "THM-NR-06-03",
+        "THM-NR-06-04",
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-21-01",
+        "THM-NR-21-02",
+        "THM-NR-21-03",
+        "THM-NR-21-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A99-W07",
+      "source": "research/agent99/RESEARCH-MASTER.md",
+      "anchor": "W07",
+      "line": 130,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC11",
+        "AC15",
+        "AC16",
+        "AC25"
+      ],
+      "requirements": [
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06",
+        "THM-NR-15-01",
+        "THM-NR-15-02",
+        "THM-NR-15-03",
+        "THM-NR-15-04",
+        "THM-NR-16-01",
+        "THM-NR-16-02",
+        "THM-NR-16-03",
+        "THM-NR-25-01",
+        "THM-NR-25-02",
+        "THM-NR-25-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A99-W08",
+      "source": "research/agent99/RESEARCH-MASTER.md",
+      "anchor": "W08",
+      "line": 139,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC03",
+        "AC17",
+        "AC18",
+        "AC19"
+      ],
+      "requirements": [
+        "THM-NR-03-01",
+        "THM-NR-03-02",
+        "THM-NR-03-03",
+        "THM-NR-03-04",
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-18-01",
+        "THM-NR-18-02",
+        "THM-NR-18-03",
+        "THM-NR-18-04",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A99-W09",
+      "source": "research/agent99/RESEARCH-MASTER.md",
+      "anchor": "W09",
+      "line": 150,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC20",
+        "AC21"
+      ],
+      "requirements": [
+        "THM-NR-20-01",
+        "THM-NR-20-02",
+        "THM-NR-20-03",
+        "THM-NR-21-01",
+        "THM-NR-21-02",
+        "THM-NR-21-03",
+        "THM-NR-21-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A99-W10",
+      "source": "research/agent99/RESEARCH-MASTER.md",
+      "anchor": "W10",
+      "line": 159,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC10",
+        "AC19",
+        "AC20"
+      ],
+      "requirements": [
+        "THM-NR-10-01",
+        "THM-NR-10-02",
+        "THM-NR-10-03",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04",
+        "THM-NR-20-01",
+        "THM-NR-20-02",
+        "THM-NR-20-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A99-W11",
+      "source": "research/agent99/RESEARCH-MASTER.md",
+      "anchor": "W11",
+      "line": 168,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC22",
+        "AC23"
+      ],
+      "requirements": [
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05",
+        "THM-NR-23-01",
+        "THM-NR-23-02",
+        "THM-NR-23-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A99-W12",
+      "source": "research/agent99/RESEARCH-MASTER.md",
+      "anchor": "W12",
+      "line": 177,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC22",
+        "AC23",
+        "AC24",
+        "AC25"
+      ],
+      "requirements": [
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05",
+        "THM-NR-23-01",
+        "THM-NR-23-02",
+        "THM-NR-23-03",
+        "THM-NR-24-01",
+        "THM-NR-24-02",
+        "THM-NR-24-03",
+        "THM-NR-24-04",
+        "THM-NR-25-01",
+        "THM-NR-25-02",
+        "THM-NR-25-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A98-RP01",
+      "source": "research/agent98/RP01-flow-coverage.md",
+      "anchor": "RP01",
+      "line": 1,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC08",
+        "AC11",
+        "AC22",
+        "AC23",
+        "AC25"
+      ],
+      "requirements": [
+        "THM-NR-08-01",
+        "THM-NR-08-02",
+        "THM-NR-08-03",
+        "THM-NR-08-04",
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06",
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05",
+        "THM-NR-23-01",
+        "THM-NR-23-02",
+        "THM-NR-23-03",
+        "THM-NR-25-01",
+        "THM-NR-25-02",
+        "THM-NR-25-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A98-RP02",
+      "source": "research/agent98/RP02-gpio-lifecycle.md",
+      "anchor": "RP02",
+      "line": 1,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC07"
+      ],
+      "requirements": [
+        "THM-NR-01-01",
+        "THM-NR-01-02",
+        "THM-NR-01-03",
+        "THM-NR-02-01",
+        "THM-NR-02-02",
+        "THM-NR-02-03",
+        "THM-NR-03-01",
+        "THM-NR-03-02",
+        "THM-NR-03-03",
+        "THM-NR-03-04",
+        "THM-NR-07-01",
+        "THM-NR-07-02",
+        "THM-NR-07-03",
+        "THM-NR-07-04",
+        "THM-NR-07-05"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A98-RP03",
+      "source": "research/agent98/RP03-sensor-uncertainty.md",
+      "anchor": "RP03",
+      "line": 1,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC07",
+        "AC10"
+      ],
+      "requirements": [
+        "THM-NR-04-01",
+        "THM-NR-04-02",
+        "THM-NR-04-03",
+        "THM-NR-05-01",
+        "THM-NR-05-02",
+        "THM-NR-06-01",
+        "THM-NR-06-02",
+        "THM-NR-06-03",
+        "THM-NR-06-04",
+        "THM-NR-07-01",
+        "THM-NR-07-02",
+        "THM-NR-07-03",
+        "THM-NR-07-04",
+        "THM-NR-07-05",
+        "THM-NR-10-01",
+        "THM-NR-10-02",
+        "THM-NR-10-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A98-RP04",
+      "source": "research/agent98/RP04-authority-continuity.md",
+      "anchor": "RP04",
+      "line": 1,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC08",
+        "AC11",
+        "AC13"
+      ],
+      "requirements": [
+        "THM-NR-08-01",
+        "THM-NR-08-02",
+        "THM-NR-08-03",
+        "THM-NR-08-04",
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06",
+        "THM-NR-13-01",
+        "THM-NR-13-02"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A98-RP05",
+      "source": "research/agent98/RP05-blackout-backlog.md",
+      "anchor": "RP05",
+      "line": 1,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC03",
+        "AC08",
+        "AC18",
+        "AC19"
+      ],
+      "requirements": [
+        "THM-NR-03-01",
+        "THM-NR-03-02",
+        "THM-NR-03-03",
+        "THM-NR-03-04",
+        "THM-NR-08-01",
+        "THM-NR-08-02",
+        "THM-NR-08-03",
+        "THM-NR-08-04",
+        "THM-NR-18-01",
+        "THM-NR-18-02",
+        "THM-NR-18-03",
+        "THM-NR-18-04",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A98-RP06",
+      "source": "research/agent98/RP06-local-action-diagnostics.md",
+      "anchor": "RP06",
+      "line": 1,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC11",
+        "AC20",
+        "AC21"
+      ],
+      "requirements": [
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06",
+        "THM-NR-20-01",
+        "THM-NR-20-02",
+        "THM-NR-20-03",
+        "THM-NR-21-01",
+        "THM-NR-21-02",
+        "THM-NR-21-03",
+        "THM-NR-21-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A98-RP07",
+      "source": "research/agent98/RP07-network-ownership.md",
+      "anchor": "RP07",
+      "line": 1,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC12",
+        "AC16",
+        "AC17",
+        "AC18",
+        "AC19"
+      ],
+      "requirements": [
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-16-01",
+        "THM-NR-16-02",
+        "THM-NR-16-03",
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-18-01",
+        "THM-NR-18-02",
+        "THM-NR-18-03",
+        "THM-NR-18-04",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A98-RP08",
+      "source": "research/agent98/RP08-persistence-recovery.md",
+      "anchor": "RP08",
+      "line": 1,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC13",
+        "AC14",
+        "AC15"
+      ],
+      "requirements": [
+        "THM-NR-13-01",
+        "THM-NR-13-02",
+        "THM-NR-14-01",
+        "THM-NR-14-02",
+        "THM-NR-14-03",
+        "THM-NR-15-01",
+        "THM-NR-15-02",
+        "THM-NR-15-03",
+        "THM-NR-15-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A98-RP09",
+      "source": "research/agent98/RP09-interoperability-boundary.md",
+      "anchor": "RP09",
+      "line": 1,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC12",
+        "AC16",
+        "AC17",
+        "AC24"
+      ],
+      "requirements": [
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-16-01",
+        "THM-NR-16-02",
+        "THM-NR-16-03",
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-24-01",
+        "THM-NR-24-02",
+        "THM-NR-24-03",
+        "THM-NR-24-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A98-RP10",
+      "source": "research/agent98/RP10-sdk-integration.md",
+      "anchor": "RP10",
+      "line": 1,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC19",
+        "AC22",
+        "AC23"
+      ],
+      "requirements": [
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04",
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05",
+        "THM-NR-23-01",
+        "THM-NR-23-02",
+        "THM-NR-23-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A98-RP11",
+      "source": "research/agent98/RP11-coupled-optimization.md",
+      "anchor": "RP11",
+      "line": 1,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC10",
+        "AC17",
+        "AC18",
+        "AC19",
+        "AC20",
+        "AC22"
+      ],
+      "requirements": [
+        "THM-NR-10-01",
+        "THM-NR-10-02",
+        "THM-NR-10-03",
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-18-01",
+        "THM-NR-18-02",
+        "THM-NR-18-03",
+        "THM-NR-18-04",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04",
+        "THM-NR-20-01",
+        "THM-NR-20-02",
+        "THM-NR-20-03",
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A98-RP12",
+      "source": "research/agent98/RP12-final-research-closure.md",
+      "anchor": "RP12",
+      "line": 1,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC22",
+        "AC23",
+        "AC24",
+        "AC25"
+      ],
+      "requirements": [
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05",
+        "THM-NR-23-01",
+        "THM-NR-23-02",
+        "THM-NR-23-03",
+        "THM-NR-24-01",
+        "THM-NR-24-02",
+        "THM-NR-24-03",
+        "THM-NR-24-04",
+        "THM-NR-25-01",
+        "THM-NR-25-02",
+        "THM-NR-25-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC01",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC01",
+      "line": 19,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC01"
+      ],
+      "requirements": [
+        "THM-NR-01-01",
+        "THM-NR-01-02",
+        "THM-NR-01-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC02",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC02",
+      "line": 39,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC02"
+      ],
+      "requirements": [
+        "THM-NR-02-01",
+        "THM-NR-02-02",
+        "THM-NR-02-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC03",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC03",
+      "line": 50,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC03"
+      ],
+      "requirements": [
+        "THM-NR-03-01",
+        "THM-NR-03-02",
+        "THM-NR-03-03",
+        "THM-NR-03-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC04",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC04",
+      "line": 63,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC04"
+      ],
+      "requirements": [
+        "THM-NR-04-01",
+        "THM-NR-04-02",
+        "THM-NR-04-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC05",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC05",
+      "line": 75,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC05"
+      ],
+      "requirements": [
+        "THM-NR-05-01",
+        "THM-NR-05-02"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC06",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC06",
+      "line": 86,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC06"
+      ],
+      "requirements": [
+        "THM-NR-06-01",
+        "THM-NR-06-02",
+        "THM-NR-06-03",
+        "THM-NR-06-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC07",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC07",
+      "line": 97,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC07"
+      ],
+      "requirements": [
+        "THM-NR-07-01",
+        "THM-NR-07-02",
+        "THM-NR-07-03",
+        "THM-NR-07-04",
+        "THM-NR-07-05"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC08",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC08",
+      "line": 113,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC08"
+      ],
+      "requirements": [
+        "THM-NR-08-01",
+        "THM-NR-08-02",
+        "THM-NR-08-03",
+        "THM-NR-08-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC09",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC09",
+      "line": 124,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC09"
+      ],
+      "requirements": [
+        "THM-NR-09-01",
+        "THM-NR-09-02",
+        "THM-NR-09-03",
+        "THM-NR-09-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC10",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC10",
+      "line": 137,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC10"
+      ],
+      "requirements": [
+        "THM-NR-10-01",
+        "THM-NR-10-02",
+        "THM-NR-10-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC11",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC11",
+      "line": 152,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC11"
+      ],
+      "requirements": [
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC12",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC12",
+      "line": 166,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC12"
+      ],
+      "requirements": [
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC13",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC13",
+      "line": 178,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC13"
+      ],
+      "requirements": [
+        "THM-NR-13-01",
+        "THM-NR-13-02"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC14",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC14",
+      "line": 189,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC14"
+      ],
+      "requirements": [
+        "THM-NR-14-01",
+        "THM-NR-14-02",
+        "THM-NR-14-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC15",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC15",
+      "line": 199,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC15"
+      ],
+      "requirements": [
+        "THM-NR-15-01",
+        "THM-NR-15-02",
+        "THM-NR-15-03",
+        "THM-NR-15-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC16",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC16",
+      "line": 212,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC16"
+      ],
+      "requirements": [
+        "THM-NR-16-01",
+        "THM-NR-16-02",
+        "THM-NR-16-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC17",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC17",
+      "line": 224,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC17"
+      ],
+      "requirements": [
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC18",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC18",
+      "line": 237,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC18"
+      ],
+      "requirements": [
+        "THM-NR-18-01",
+        "THM-NR-18-02",
+        "THM-NR-18-03",
+        "THM-NR-18-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC19",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC19",
+      "line": 252,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC19"
+      ],
+      "requirements": [
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC20",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC20",
+      "line": 267,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC20"
+      ],
+      "requirements": [
+        "THM-NR-20-01",
+        "THM-NR-20-02",
+        "THM-NR-20-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC21",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC21",
+      "line": 280,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC21"
+      ],
+      "requirements": [
+        "THM-NR-21-01",
+        "THM-NR-21-02",
+        "THM-NR-21-03",
+        "THM-NR-21-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC22",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC22",
+      "line": 293,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC22"
+      ],
+      "requirements": [
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC23",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC23",
+      "line": 312,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC23"
+      ],
+      "requirements": [
+        "THM-NR-23-01",
+        "THM-NR-23-02",
+        "THM-NR-23-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC24",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC24",
+      "line": 322,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC24"
+      ],
+      "requirements": [
+        "THM-NR-24-01",
+        "THM-NR-24-02",
+        "THM-NR-24-03",
+        "THM-NR-24-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A02-AC25",
+      "source": "research/agent02/CONSOLIDATED-RESEARCH.md",
+      "anchor": "AC25",
+      "line": 332,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC25"
+      ],
+      "requirements": [
+        "THM-NR-25-01",
+        "THM-NR-25-02",
+        "THM-NR-25-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A01-ORTAK-01",
+      "source": "research/agent01/CONSOLIDATED-RESEARCH.md",
+      "anchor": "A01-ORTAK-01",
+      "line": 50,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC12",
+        "AC16",
+        "AC24"
+      ],
+      "requirements": [
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-16-01",
+        "THM-NR-16-02",
+        "THM-NR-16-03",
+        "THM-NR-24-01",
+        "THM-NR-24-02",
+        "THM-NR-24-03",
+        "THM-NR-24-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A01-ORTAK-02",
+      "source": "research/agent01/CONSOLIDATED-RESEARCH.md",
+      "anchor": "A01-ORTAK-02",
+      "line": 51,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC06",
+        "AC12",
+        "AC21"
+      ],
+      "requirements": [
+        "THM-NR-06-01",
+        "THM-NR-06-02",
+        "THM-NR-06-03",
+        "THM-NR-06-04",
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-21-01",
+        "THM-NR-21-02",
+        "THM-NR-21-03",
+        "THM-NR-21-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A01-ORTAK-03",
+      "source": "research/agent01/CONSOLIDATED-RESEARCH.md",
+      "anchor": "A01-ORTAK-03",
+      "line": 52,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC06",
+        "AC12",
+        "AC17"
+      ],
+      "requirements": [
+        "THM-NR-06-01",
+        "THM-NR-06-02",
+        "THM-NR-06-03",
+        "THM-NR-06-04",
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A01-ORTAK-04",
+      "source": "research/agent01/CONSOLIDATED-RESEARCH.md",
+      "anchor": "A01-ORTAK-04",
+      "line": 53,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC12",
+        "AC17",
+        "AC18"
+      ],
+      "requirements": [
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-18-01",
+        "THM-NR-18-02",
+        "THM-NR-18-03",
+        "THM-NR-18-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A01-ORTAK-05",
+      "source": "research/agent01/CONSOLIDATED-RESEARCH.md",
+      "anchor": "A01-ORTAK-05",
+      "line": 54,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC04",
+        "AC07",
+        "AC12"
+      ],
+      "requirements": [
+        "THM-NR-04-01",
+        "THM-NR-04-02",
+        "THM-NR-04-03",
+        "THM-NR-07-01",
+        "THM-NR-07-02",
+        "THM-NR-07-03",
+        "THM-NR-07-04",
+        "THM-NR-07-05",
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A01-ORTAK-06",
+      "source": "research/agent01/CONSOLIDATED-RESEARCH.md",
+      "anchor": "A01-ORTAK-06",
+      "line": 55,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC11",
+        "AC12",
+        "AC15"
+      ],
+      "requirements": [
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06",
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-15-01",
+        "THM-NR-15-02",
+        "THM-NR-15-03",
+        "THM-NR-15-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A01-ORTAK-07",
+      "source": "research/agent01/CONSOLIDATED-RESEARCH.md",
+      "anchor": "A01-ORTAK-07",
+      "line": 56,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC18",
+        "AC19",
+        "AC20"
+      ],
+      "requirements": [
+        "THM-NR-18-01",
+        "THM-NR-18-02",
+        "THM-NR-18-03",
+        "THM-NR-18-04",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04",
+        "THM-NR-20-01",
+        "THM-NR-20-02",
+        "THM-NR-20-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A01-ORTAK-08",
+      "source": "research/agent01/CONSOLIDATED-RESEARCH.md",
+      "anchor": "A01-ORTAK-08",
+      "line": 57,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC11",
+        "AC16",
+        "AC25"
+      ],
+      "requirements": [
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06",
+        "THM-NR-16-01",
+        "THM-NR-16-02",
+        "THM-NR-16-03",
+        "THM-NR-25-01",
+        "THM-NR-25-02",
+        "THM-NR-25-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A01-ORTAK-09",
+      "source": "research/agent01/CONSOLIDATED-RESEARCH.md",
+      "anchor": "A01-ORTAK-09",
+      "line": 58,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC08",
+        "AC11",
+        "AC12"
+      ],
+      "requirements": [
+        "THM-NR-08-01",
+        "THM-NR-08-02",
+        "THM-NR-08-03",
+        "THM-NR-08-04",
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06",
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A01-ORTAK-10",
+      "source": "research/agent01/CONSOLIDATED-RESEARCH.md",
+      "anchor": "A01-ORTAK-10",
+      "line": 59,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC22",
+        "AC23",
+        "AC24"
+      ],
+      "requirements": [
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05",
+        "THM-NR-23-01",
+        "THM-NR-23-02",
+        "THM-NR-23-03",
+        "THM-NR-24-01",
+        "THM-NR-24-02",
+        "THM-NR-24-03",
+        "THM-NR-24-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "FW-03",
+      "source": "research/agent98/OPTIMIZATION-PROGRESS.md",
+      "anchor": "FW-03",
+      "line": 14,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC19",
+        "AC22"
+      ],
+      "requirements": [
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04",
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "FW-04",
+      "source": "research/agent98/OPTIMIZATION-PROGRESS.md",
+      "anchor": "FW-04",
+      "line": 15,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC19",
+        "AC22",
+        "AC23"
+      ],
+      "requirements": [
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04",
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05",
+        "THM-NR-23-01",
+        "THM-NR-23-02",
+        "THM-NR-23-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "RAM-03",
+      "source": "research/agent98/OPTIMIZATION-PROGRESS.md",
+      "anchor": "RAM-03",
+      "line": 18,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC19"
+      ],
+      "requirements": [
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "RAM-04",
+      "source": "research/agent98/OPTIMIZATION-PROGRESS.md",
+      "anchor": "RAM-04",
+      "line": 19,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC18",
+        "AC19"
+      ],
+      "requirements": [
+        "THM-NR-18-01",
+        "THM-NR-18-02",
+        "THM-NR-18-03",
+        "THM-NR-18-04",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "CPU-03",
+      "source": "research/agent98/OPTIMIZATION-PROGRESS.md",
+      "anchor": "CPU-03",
+      "line": 22,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC10",
+        "AC19",
+        "AC20"
+      ],
+      "requirements": [
+        "THM-NR-10-01",
+        "THM-NR-10-02",
+        "THM-NR-10-03",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04",
+        "THM-NR-20-01",
+        "THM-NR-20-02",
+        "THM-NR-20-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "CPU-04",
+      "source": "research/agent98/OPTIMIZATION-PROGRESS.md",
+      "anchor": "CPU-04",
+      "line": 23,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC03",
+        "AC08",
+        "AC10",
+        "AC19",
+        "AC20"
+      ],
+      "requirements": [
+        "THM-NR-03-01",
+        "THM-NR-03-02",
+        "THM-NR-03-03",
+        "THM-NR-03-04",
+        "THM-NR-08-01",
+        "THM-NR-08-02",
+        "THM-NR-08-03",
+        "THM-NR-08-04",
+        "THM-NR-10-01",
+        "THM-NR-10-02",
+        "THM-NR-10-03",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04",
+        "THM-NR-20-01",
+        "THM-NR-20-02",
+        "THM-NR-20-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "WIFI-03",
+      "source": "research/agent98/OPTIMIZATION-PROGRESS.md",
+      "anchor": "WIFI-03",
+      "line": 26,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC17",
+        "AC19"
+      ],
+      "requirements": [
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "WIFI-04",
+      "source": "research/agent98/OPTIMIZATION-PROGRESS.md",
+      "anchor": "WIFI-04",
+      "line": 27,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC12",
+        "AC16",
+        "AC17",
+        "AC18",
+        "AC19"
+      ],
+      "requirements": [
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-16-01",
+        "THM-NR-16-02",
+        "THM-NR-16-03",
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-18-01",
+        "THM-NR-18-02",
+        "THM-NR-18-03",
+        "THM-NR-18-04",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "DF-01",
+      "source": "research/agent02/dragon-structure-r027.md",
+      "anchor": "DF-01",
+      "line": 63,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC22",
+        "AC23",
+        "AC24",
+        "AC25"
+      ],
+      "requirements": [
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05",
+        "THM-NR-23-01",
+        "THM-NR-23-02",
+        "THM-NR-23-03",
+        "THM-NR-24-01",
+        "THM-NR-24-02",
+        "THM-NR-24-03",
+        "THM-NR-24-04",
+        "THM-NR-25-01",
+        "THM-NR-25-02",
+        "THM-NR-25-03"
+      ],
+      "explicit_tasks": [
+        "THM-WP-CR-02",
+        "THM-WP-CR-03",
+        "THM-WP-CR-07",
+        "THM-WP-SDK-05",
+        "THM-WP-SDK-07"
+      ],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "DF-02",
+      "source": "research/agent02/dragon-structure-r027.md",
+      "anchor": "DF-02",
+      "line": 69,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC01",
+        "AC02",
+        "AC03"
+      ],
+      "requirements": [
+        "THM-NR-01-01",
+        "THM-NR-01-02",
+        "THM-NR-01-03",
+        "THM-NR-02-01",
+        "THM-NR-02-02",
+        "THM-NR-02-03",
+        "THM-NR-03-01",
+        "THM-NR-03-02",
+        "THM-NR-03-03",
+        "THM-NR-03-04"
+      ],
+      "explicit_tasks": [
+        "THM-WP-HAL-01",
+        "THM-WP-HAL-02",
+        "THM-WP-HAL-03",
+        "THM-WP-HAL-04",
+        "THM-WP-HAL-13",
+        "THM-WP-P0-01",
+        "THM-WP-P0-03"
+      ],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "DF-03",
+      "source": "research/agent02/dragon-structure-r027.md",
+      "anchor": "DF-03",
+      "line": 75,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC07",
+        "AC08",
+        "AC11"
+      ],
+      "requirements": [
+        "THM-NR-07-01",
+        "THM-NR-07-02",
+        "THM-NR-07-03",
+        "THM-NR-07-04",
+        "THM-NR-07-05",
+        "THM-NR-08-01",
+        "THM-NR-08-02",
+        "THM-NR-08-03",
+        "THM-NR-08-04",
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06"
+      ],
+      "explicit_tasks": [
+        "THM-WP-HAL-06",
+        "THM-WP-FAN-02",
+        "THM-WP-FAN-03",
+        "THM-WP-FAN-05",
+        "THM-WP-FAN-06",
+        "THM-WP-FAN-07",
+        "THM-WP-P0-02"
+      ],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "DF-04",
+      "source": "research/agent02/dragon-structure-r027.md",
+      "anchor": "DF-04",
+      "line": 81,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC04",
+        "AC05",
+        "AC06"
+      ],
+      "requirements": [
+        "THM-NR-04-01",
+        "THM-NR-04-02",
+        "THM-NR-04-03",
+        "THM-NR-05-01",
+        "THM-NR-05-02",
+        "THM-NR-06-01",
+        "THM-NR-06-02",
+        "THM-NR-06-03",
+        "THM-NR-06-04"
+      ],
+      "explicit_tasks": [
+        "THM-WP-SNS-01",
+        "THM-WP-SNS-03",
+        "THM-WP-SNS-04",
+        "THM-WP-SNS-05",
+        "THM-WP-SNS-08",
+        "THM-WP-SNS-12",
+        "THM-WP-P0-03"
+      ],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "DF-05",
+      "source": "research/agent02/dragon-structure-r027.md",
+      "anchor": "DF-05",
+      "line": 87,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC11",
+        "AC12",
+        "AC16"
+      ],
+      "requirements": [
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06",
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-16-01",
+        "THM-NR-16-02",
+        "THM-NR-16-03"
+      ],
+      "explicit_tasks": [
+        "THM-WP-MOD-04",
+        "THM-WP-MOD-09",
+        "THM-WP-MOD-10",
+        "THM-WP-MOD-11",
+        "THM-WP-MOD-12",
+        "THM-WP-NET-08",
+        "THM-WP-NET-12",
+        "THM-WP-INT-10"
+      ],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "DF-06",
+      "source": "research/agent02/dragon-structure-r027.md",
+      "anchor": "DF-06",
+      "line": 93,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC07",
+        "AC11",
+        "AC13",
+        "AC21"
+      ],
+      "requirements": [
+        "THM-NR-07-01",
+        "THM-NR-07-02",
+        "THM-NR-07-03",
+        "THM-NR-07-04",
+        "THM-NR-07-05",
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06",
+        "THM-NR-13-01",
+        "THM-NR-13-02",
+        "THM-NR-21-01",
+        "THM-NR-21-02",
+        "THM-NR-21-03",
+        "THM-NR-21-04"
+      ],
+      "explicit_tasks": [
+        "THM-WP-LOC-01",
+        "THM-WP-LOC-02",
+        "THM-WP-LOC-07",
+        "THM-WP-SAF-09",
+        "THM-WP-SAF-10",
+        "THM-WP-SAF-13",
+        "THM-WP-FAN-08",
+        "THM-WP-NVS-12"
+      ],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "DF-07",
+      "source": "research/agent02/dragon-structure-r027.md",
+      "anchor": "DF-07",
+      "line": 99,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC23"
+      ],
+      "requirements": [
+        "THM-NR-23-01",
+        "THM-NR-23-02",
+        "THM-NR-23-03"
+      ],
+      "explicit_tasks": [
+        "THM-WP-SDK-11",
+        "THM-WP-TST-03",
+        "THM-WP-TST-07",
+        "THM-WP-TST-13",
+        "THM-WP-TST-18",
+        "THM-WP-SAF-12",
+        "THM-WP-AC-23"
+      ],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "DF-08",
+      "source": "research/agent02/dragon-structure-r027.md",
+      "anchor": "DF-08",
+      "line": 105,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC22",
+        "AC19"
+      ],
+      "requirements": [
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04"
+      ],
+      "explicit_tasks": [
+        "THM-WP-SDK-01",
+        "THM-WP-SDK-02",
+        "THM-WP-SDK-07",
+        "THM-WP-SDK-12",
+        "THM-WP-TST-13",
+        "THM-WP-TST-18",
+        "THM-WP-TST-19",
+        "THM-WP-AC-22"
+      ],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "DF-09",
+      "source": "research/agent02/dragon-structure-r027.md",
+      "anchor": "DF-09",
+      "line": 111,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC15",
+        "AC22"
+      ],
+      "requirements": [
+        "THM-NR-15-01",
+        "THM-NR-15-02",
+        "THM-NR-15-03",
+        "THM-NR-15-04",
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05"
+      ],
+      "explicit_tasks": [
+        "THM-WP-SDK-09",
+        "THM-WP-SDK-10",
+        "THM-WP-OTA-02",
+        "THM-WP-OTA-03",
+        "THM-WP-OTA-06",
+        "THM-WP-USB-04",
+        "THM-WP-USB-05",
+        "THM-WP-USB-06",
+        "THM-WP-P0-05"
+      ],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "DF-10",
+      "source": "research/agent02/dragon-structure-r027.md",
+      "anchor": "DF-10",
+      "line": 117,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC20",
+        "AC21"
+      ],
+      "requirements": [
+        "THM-NR-20-01",
+        "THM-NR-20-02",
+        "THM-NR-20-03",
+        "THM-NR-21-01",
+        "THM-NR-21-02",
+        "THM-NR-21-03",
+        "THM-NR-21-04"
+      ],
+      "explicit_tasks": [
+        "THM-WP-UI-03",
+        "THM-WP-UI-13",
+        "THM-WP-UI-14",
+        "THM-WP-UI-15",
+        "THM-WP-UI-18",
+        "THM-WP-NET-13",
+        "THM-WP-DIA-01",
+        "THM-WP-DIA-11",
+        "THM-WP-AC-21"
+      ],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "DF-11",
+      "source": "research/agent02/dragon-structure-r027.md",
+      "anchor": "DF-11",
+      "line": 123,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC12",
+        "AC24"
+      ],
+      "requirements": [
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-24-01",
+        "THM-NR-24-02",
+        "THM-NR-24-03",
+        "THM-NR-24-04"
+      ],
+      "explicit_tasks": [
+        "THM-WP-CR-03",
+        "THM-WP-INT-01",
+        "THM-WP-INT-10",
+        "THM-WP-INT-11",
+        "THM-WP-INT-12",
+        "THM-WP-REL-12",
+        "THM-WP-AC-24"
+      ],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "DF-12",
+      "source": "research/agent02/dragon-structure-r027.md",
+      "anchor": "DF-12",
+      "line": 129,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC24"
+      ],
+      "requirements": [
+        "THM-NR-24-01",
+        "THM-NR-24-02",
+        "THM-NR-24-03",
+        "THM-NR-24-04"
+      ],
+      "explicit_tasks": [
+        "THM-WP-CR-03",
+        "THM-WP-CR-07",
+        "THM-WP-NET-07",
+        "THM-WP-INT-01",
+        "THM-WP-AC-24",
+        "THM-WP-RES-05"
+      ],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "DF-13",
+      "source": "research/agent02/dragon-structure-r027.md",
+      "anchor": "DF-13",
+      "line": 135,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC13",
+        "AC14",
+        "AC15",
+        "AC16"
+      ],
+      "requirements": [
+        "THM-NR-13-01",
+        "THM-NR-13-02",
+        "THM-NR-14-01",
+        "THM-NR-14-02",
+        "THM-NR-14-03",
+        "THM-NR-15-01",
+        "THM-NR-15-02",
+        "THM-NR-15-03",
+        "THM-NR-15-04",
+        "THM-NR-16-01",
+        "THM-NR-16-02",
+        "THM-NR-16-03"
+      ],
+      "explicit_tasks": [
+        "THM-WP-NVS-04",
+        "THM-WP-NVS-05",
+        "THM-WP-NVS-08",
+        "THM-WP-NVS-09",
+        "THM-WP-NVS-10",
+        "THM-WP-NVS-12",
+        "THM-WP-SEC-03",
+        "THM-WP-OTA-08"
+      ],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "DF-14",
+      "source": "research/agent02/dragon-structure-r027.md",
+      "anchor": "DF-14",
+      "line": 141,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC25"
+      ],
+      "requirements": [
+        "THM-NR-25-01",
+        "THM-NR-25-02",
+        "THM-NR-25-03"
+      ],
+      "explicit_tasks": [
+        "THM-WP-CR-01",
+        "THM-WP-CR-04",
+        "THM-WP-CR-05",
+        "THM-WP-CR-06",
+        "THM-WP-CR-08",
+        "THM-WP-AC-25"
+      ],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "MASTER",
+      "source": "research/CONSOLIDATED-RESEARCH.md",
+      "anchor": "B.2 Domain register",
+      "line": 60,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC07",
+        "AC08",
+        "AC09",
+        "AC10",
+        "AC11",
+        "AC12",
+        "AC13",
+        "AC14",
+        "AC15",
+        "AC16",
+        "AC17",
+        "AC18",
+        "AC19",
+        "AC20",
+        "AC21",
+        "AC22",
+        "AC23",
+        "AC24",
+        "AC25"
+      ],
+      "requirements": [
+        "THM-NR-01-01",
+        "THM-NR-01-02",
+        "THM-NR-01-03",
+        "THM-NR-02-01",
+        "THM-NR-02-02",
+        "THM-NR-02-03",
+        "THM-NR-03-01",
+        "THM-NR-03-02",
+        "THM-NR-03-03",
+        "THM-NR-03-04",
+        "THM-NR-04-01",
+        "THM-NR-04-02",
+        "THM-NR-04-03",
+        "THM-NR-05-01",
+        "THM-NR-05-02",
+        "THM-NR-06-01",
+        "THM-NR-06-02",
+        "THM-NR-06-03",
+        "THM-NR-06-04",
+        "THM-NR-07-01",
+        "THM-NR-07-02",
+        "THM-NR-07-03",
+        "THM-NR-07-04",
+        "THM-NR-07-05",
+        "THM-NR-08-01",
+        "THM-NR-08-02",
+        "THM-NR-08-03",
+        "THM-NR-08-04",
+        "THM-NR-09-01",
+        "THM-NR-09-02",
+        "THM-NR-09-03",
+        "THM-NR-09-04",
+        "THM-NR-10-01",
+        "THM-NR-10-02",
+        "THM-NR-10-03",
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06",
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-13-01",
+        "THM-NR-13-02",
+        "THM-NR-14-01",
+        "THM-NR-14-02",
+        "THM-NR-14-03",
+        "THM-NR-15-01",
+        "THM-NR-15-02",
+        "THM-NR-15-03",
+        "THM-NR-15-04",
+        "THM-NR-16-01",
+        "THM-NR-16-02",
+        "THM-NR-16-03",
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-18-01",
+        "THM-NR-18-02",
+        "THM-NR-18-03",
+        "THM-NR-18-04",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04",
+        "THM-NR-20-01",
+        "THM-NR-20-02",
+        "THM-NR-20-03",
+        "THM-NR-21-01",
+        "THM-NR-21-02",
+        "THM-NR-21-03",
+        "THM-NR-21-04",
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05",
+        "THM-NR-23-01",
+        "THM-NR-23-02",
+        "THM-NR-23-03",
+        "THM-NR-24-01",
+        "THM-NR-24-02",
+        "THM-NR-24-03",
+        "THM-NR-24-04",
+        "THM-NR-25-01",
+        "THM-NR-25-02",
+        "THM-NR-25-03"
+      ],
+      "explicit_tasks": [],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A01-BAMBU",
+      "source": "research/agent01/CONSOLIDATED-RESEARCH.md",
+      "anchor": "Bambu Lab",
+      "line": 145,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC12",
+        "AC16",
+        "AC17",
+        "AC24"
+      ],
+      "requirements": [
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-16-01",
+        "THM-NR-16-02",
+        "THM-NR-16-03",
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-24-01",
+        "THM-NR-24-02",
+        "THM-NR-24-03",
+        "THM-NR-24-04"
+      ],
+      "explicit_tasks": [
+        "THM-WP-INT-02",
+        "THM-WP-INT-06",
+        "THM-WP-INT-07",
+        "THM-WP-INT-08",
+        "THM-WP-INT-09",
+        "THM-WP-INT-10",
+        "THM-WP-INT-11",
+        "THM-WP-INT-12"
+      ],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A01-KLIPPER",
+      "source": "research/agent01/CONSOLIDATED-RESEARCH.md",
+      "anchor": "Klipper and Moonraker (upstream)",
+      "line": 232,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC12",
+        "AC16",
+        "AC17",
+        "AC24"
+      ],
+      "requirements": [
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-16-01",
+        "THM-NR-16-02",
+        "THM-NR-16-03",
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-24-01",
+        "THM-NR-24-02",
+        "THM-NR-24-03",
+        "THM-NR-24-04"
+      ],
+      "explicit_tasks": [
+        "THM-WP-INT-03",
+        "THM-WP-INT-06",
+        "THM-WP-INT-07",
+        "THM-WP-INT-08",
+        "THM-WP-INT-09",
+        "THM-WP-INT-10",
+        "THM-WP-INT-11",
+        "THM-WP-INT-12"
+      ],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A01-SNAPMAKER",
+      "source": "research/agent01/CONSOLIDATED-RESEARCH.md",
+      "anchor": "Snapmaker",
+      "line": 274,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC12",
+        "AC16",
+        "AC17",
+        "AC24"
+      ],
+      "requirements": [
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-16-01",
+        "THM-NR-16-02",
+        "THM-NR-16-03",
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-24-01",
+        "THM-NR-24-02",
+        "THM-NR-24-03",
+        "THM-NR-24-04"
+      ],
+      "explicit_tasks": [
+        "THM-WP-INT-04",
+        "THM-WP-INT-06",
+        "THM-WP-INT-07",
+        "THM-WP-INT-08",
+        "THM-WP-INT-09",
+        "THM-WP-INT-10",
+        "THM-WP-INT-11",
+        "THM-WP-INT-12"
+      ],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    },
+    {
+      "id": "A01-PRUSA",
+      "source": "research/agent01/CONSOLIDATED-RESEARCH.md",
+      "anchor": "Prusa",
+      "line": 361,
+      "pinned_commit": "aa8d55cb3445d5f042f51fdfcafd22d237ea325e",
+      "domains": [
+        "AC12",
+        "AC16",
+        "AC17",
+        "AC24"
+      ],
+      "requirements": [
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-16-01",
+        "THM-NR-16-02",
+        "THM-NR-16-03",
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-24-01",
+        "THM-NR-24-02",
+        "THM-NR-24-03",
+        "THM-NR-24-04"
+      ],
+      "explicit_tasks": [
+        "THM-WP-INT-05",
+        "THM-WP-INT-06",
+        "THM-WP-INT-07",
+        "THM-WP-INT-08",
+        "THM-WP-INT-09",
+        "THM-WP-INT-10",
+        "THM-WP-INT-11",
+        "THM-WP-INT-12"
+      ],
+      "disposition": "CONSOLIDATED_SCOPE_REVIEW_CANDIDATE",
+      "note": "Source pointer and domain route; analyst confirms individual claim, applicability and supersession before reviewer accepts a requirement."
+    }
+  ],
+  "provider_principles": [
+    {
+      "id": "A01-ORTAK-01",
+      "obligation": "Identity/version separate from discovery",
+      "requirements": [
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-16-01",
+        "THM-NR-16-02",
+        "THM-NR-16-03",
+        "THM-NR-24-01",
+        "THM-NR-24-02",
+        "THM-NR-24-03",
+        "THM-NR-24-04"
+      ],
+      "state": "PRODUCT_OPEN"
+    },
+    {
+      "id": "A01-ORTAK-02",
+      "obligation": "Unknown/null/invalid/zero/stale distinct",
+      "requirements": [
+        "THM-NR-06-01",
+        "THM-NR-06-02",
+        "THM-NR-06-03",
+        "THM-NR-06-04",
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-21-01",
+        "THM-NR-21-02",
+        "THM-NR-21-03",
+        "THM-NR-21-04"
+      ],
+      "state": "PRODUCT_OPEN"
+    },
+    {
+      "id": "A01-ORTAK-03",
+      "obligation": "Per-field sample versus receipt time",
+      "requirements": [
+        "THM-NR-06-01",
+        "THM-NR-06-02",
+        "THM-NR-06-03",
+        "THM-NR-06-04",
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03"
+      ],
+      "state": "PRODUCT_OPEN"
+    },
+    {
+      "id": "A01-ORTAK-04",
+      "obligation": "Session/baseline/correlation/coherence",
+      "requirements": [
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-18-01",
+        "THM-NR-18-02",
+        "THM-NR-18-03",
+        "THM-NR-18-04"
+      ],
+      "state": "PRODUCT_OPEN"
+    },
+    {
+      "id": "A01-ORTAK-05",
+      "obligation": "Thermal source and fan request/RPM/airflow distinction",
+      "requirements": [
+        "THM-NR-04-01",
+        "THM-NR-04-02",
+        "THM-NR-04-03",
+        "THM-NR-07-01",
+        "THM-NR-07-02",
+        "THM-NR-07-03",
+        "THM-NR-07-04",
+        "THM-NR-07-05",
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03"
+      ],
+      "state": "PRODUCT_OPEN"
+    },
+    {
+      "id": "A01-ORTAK-06",
+      "obligation": "Job/machine/UI/maintenance namespaces",
+      "requirements": [
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06",
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-15-01",
+        "THM-NR-15-02",
+        "THM-NR-15-03",
+        "THM-NR-15-04"
+      ],
+      "state": "PRODUCT_OPEN"
+    },
+    {
+      "id": "A01-ORTAK-07",
+      "obligation": "Bounded parser and measured cost",
+      "requirements": [
+        "THM-NR-18-01",
+        "THM-NR-18-02",
+        "THM-NR-18-03",
+        "THM-NR-18-04",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04",
+        "THM-NR-20-01",
+        "THM-NR-20-02",
+        "THM-NR-20-03"
+      ],
+      "state": "PRODUCT_OPEN"
+    },
+    {
+      "id": "A01-ORTAK-08",
+      "obligation": "Authorization independent of checksum/reachability",
+      "requirements": [
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06",
+        "THM-NR-16-01",
+        "THM-NR-16-02",
+        "THM-NR-16-03",
+        "THM-NR-25-01",
+        "THM-NR-25-02",
+        "THM-NR-25-03"
+      ],
+      "state": "PRODUCT_OPEN"
+    },
+    {
+      "id": "A01-ORTAK-09",
+      "obligation": "Advisory telemetry cannot authorize heat",
+      "requirements": [
+        "THM-NR-08-01",
+        "THM-NR-08-02",
+        "THM-NR-08-03",
+        "THM-NR-08-04",
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06",
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03"
+      ],
+      "state": "PRODUCT_OPEN"
+    },
+    {
+      "id": "A01-ORTAK-10",
+      "obligation": "Catalog/release/installed/physical evidence tiers",
+      "requirements": [
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05",
+        "THM-NR-23-01",
+        "THM-NR-23-02",
+        "THM-NR-23-03",
+        "THM-NR-24-01",
+        "THM-NR-24-02",
+        "THM-NR-24-03",
+        "THM-NR-24-04"
+      ],
+      "state": "PRODUCT_OPEN"
+    }
+  ],
+  "optimization": [
+    {
+      "id": "FW-03",
+      "obligation": "Matched full image/ELF/map/partition, retained provider attribution",
+      "requirements": [
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04",
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "FW-04",
+      "obligation": "Repeatable feature-equivalent builds and semantic regression",
+      "requirements": [
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04",
+        "THM-NR-22-01",
+        "THM-NR-22-02",
+        "THM-NR-22-03",
+        "THM-NR-22-04",
+        "THM-NR-22-05"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RAM-03",
+      "obligation": "Capability heap/largest block/minimum and per-task stack",
+      "requirements": [
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RAM-04",
+      "obligation": "Peak simultaneous residency, allocation failure cleanup, MQTT partial lifetime and conditional VFS/TLS paths",
+      "requirements": [
+        "THM-NR-18-01",
+        "THM-NR-18-02",
+        "THM-NR-18-03",
+        "THM-NR-18-04",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "CPU-03",
+      "obligation": "Matched cycles/wall time, valid counters and instrumentation overhead",
+      "requirements": [
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04",
+        "THM-NR-20-01",
+        "THM-NR-20-02",
+        "THM-NR-20-03"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "CPU-04",
+      "obligation": "Deadlines, jitter, adverse network/flash load, bounded parsing and independent safety",
+      "requirements": [
+        "THM-NR-03-01",
+        "THM-NR-03-02",
+        "THM-NR-03-03",
+        "THM-NR-03-04",
+        "THM-NR-08-01",
+        "THM-NR-08-02",
+        "THM-NR-08-03",
+        "THM-NR-08-04",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "WIFI-03",
+      "obligation": "Controlled RF, useful throughput, loss/RTT, reconnect, cost",
+      "requirements": [
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-19-01",
+        "THM-NR-19-02",
+        "THM-NR-19-03",
+        "THM-NR-19-04"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "WIFI-04",
+      "obligation": "Adverse sessions, partial cleanup, source freshness, local control isolation",
+      "requirements": [
+        "THM-NR-11-01",
+        "THM-NR-11-02",
+        "THM-NR-11-03",
+        "THM-NR-11-04",
+        "THM-NR-11-05",
+        "THM-NR-11-06",
+        "THM-NR-12-01",
+        "THM-NR-12-02",
+        "THM-NR-12-03",
+        "THM-NR-17-01",
+        "THM-NR-17-02",
+        "THM-NR-17-03",
+        "THM-NR-18-01",
+        "THM-NR-18-02",
+        "THM-NR-18-03",
+        "THM-NR-18-04"
+      ],
+      "status": "OPEN"
+    }
+  ],
+  "exceptions": {
+    "topic": [
+      {
+        "path": "research/agent01/README.md",
+        "groups": [
+          "continuity"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent01/traceability-01.md",
+        "groups": [
+          "build"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent98-c3-eco-rom-symbol-delta-07.md",
+        "groups": [
+          "hardware"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent98-esp32c3-soft-float-rom-proof-04.md",
+        "groups": [
+          "hardware"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent98/R003-thermal-observability.md",
+        "groups": [
+          "build"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent98/R024-snapshot-coherency.md",
+        "groups": [
+          "sensor"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent98/R025-progress-priority.md",
+        "groups": [
+          "continuity"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent98/R032-integer-range.md",
+        "groups": [
+          "control"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent98/R033-rounding-quantization.md",
+        "groups": [
+          "control"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent98/R036-mixed-signedness.md",
+        "groups": [
+          "control"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent98/R062-final-receipt-verification.md",
+        "groups": [
+          "continuity"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent98/RP04-authority-continuity.md",
+        "groups": [
+          "ui"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent98/RP09-interoperability-boundary.md",
+        "groups": [
+          "build"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent98/RP11-coupled-optimization.md",
+        "groups": [
+          "ui"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent99/R015-closure-delta.md",
+        "groups": [
+          "continuity"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/auto-observation-acceptance.md",
+        "groups": [
+          "ui"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/auto-observation-order.md",
+        "groups": [
+          "ui"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/expansion-01.md",
+        "groups": [
+          "build"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/legacy-dirty-producers.md",
+        "groups": [
+          "ui"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/local-action-address-provenance.md",
+        "groups": [
+          "ui"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/local-action-record-ownership.md",
+        "groups": [
+          "ui"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/notification-producer-inventory.md",
+        "groups": [
+          "ui"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/observations.md",
+        "groups": [
+          "ui"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/open-issues.md",
+        "groups": [
+          "continuity"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/ota-envelope-builder.md",
+        "groups": [
+          "ui"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/ota-integrity-cross-version.md",
+        "groups": [
+          "continuity"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/ota-journal-schema-integrity.md",
+        "groups": [
+          "continuity"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/primary-fingerprints.md",
+        "groups": [
+          "continuity"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/primary-resource-ledger.md",
+        "groups": [
+          "ui"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/puback-guard-sequence-reservation-link.md",
+        "groups": [
+          "build"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/related-products.md",
+        "groups": [
+          "conditional"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/source-field-freshness.md",
+        "groups": [
+          "control"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/stage-09-control-flow.md",
+        "groups": [
+          "control"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/stage-09-delay-refinement.md",
+        "groups": [
+          "control"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/startup-heap-reclaim.md",
+        "groups": [
+          "hardware"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      },
+      {
+        "path": "research/task-notification-resource.md",
+        "groups": [
+          "ui"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; REVIEW_IF_RELEVANT"
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "research/RESEARCH-TO-WORKFLOW.json",
+        "basis": "CATALOGUE_REVIEW_REQUIRED",
+        "candidate_reports": [
+          "research/AGENT98-CONSOLIDATED-RESEARCH.md",
+          "research/CONSOLIDATED-RESEARCH.md",
+          "research/README.md",
+          "research/agent00-primary-catalogue.md"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; VERIFY_OWNERSHIP_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent00-stage117-extension-ci-result.json",
+        "basis": "CATALOGUE_REVIEW_REQUIRED",
+        "candidate_reports": [
+          "research/AGENT98-CONSOLIDATED-RESEARCH.md",
+          "research/CONSOLIDATED-RESEARCH.md",
+          "research/README.md",
+          "research/agent00-primary-catalogue.md"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; VERIFY_OWNERSHIP_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent00-stage95-ci-result.json",
+        "basis": "CATALOGUE_REVIEW_REQUIRED",
+        "candidate_reports": [
+          "research/AGENT98-CONSOLIDATED-RESEARCH.md",
+          "research/CONSOLIDATED-RESEARCH.md",
+          "research/README.md",
+          "research/agent00-primary-catalogue.md"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; VERIFY_OWNERSHIP_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent00-stage96-ci-result.json",
+        "basis": "CATALOGUE_REVIEW_REQUIRED",
+        "candidate_reports": [
+          "research/AGENT98-CONSOLIDATED-RESEARCH.md",
+          "research/CONSOLIDATED-RESEARCH.md",
+          "research/README.md",
+          "research/agent00-primary-catalogue.md"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; VERIFY_OWNERSHIP_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent00-stage97-ci-result.json",
+        "basis": "CATALOGUE_REVIEW_REQUIRED",
+        "candidate_reports": [
+          "research/AGENT98-CONSOLIDATED-RESEARCH.md",
+          "research/CONSOLIDATED-RESEARCH.md",
+          "research/README.md",
+          "research/agent00-primary-catalogue.md"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; VERIFY_OWNERSHIP_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent02/dragon-structure-r027.json",
+        "basis": "SAME_STEM_CANDIDATE",
+        "candidate_reports": [
+          "research/agent02/dragon-structure-r027.md"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; VERIFY_OWNERSHIP_IF_RELEVANT"
+      },
+      {
+        "path": "research/agent98-tls-mqtt-ota-peak-memory-11.json",
+        "basis": "SAME_STEM_CANDIDATE",
+        "candidate_reports": [
+          "research/agent98-tls-mqtt-ota-peak-memory-11.md"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; VERIFY_OWNERSHIP_IF_RELEVANT"
+      },
+      {
+        "path": "research/heap-api-cross-metric-evidence.json",
+        "basis": "CATALOGUE_REVIEW_REQUIRED",
+        "candidate_reports": [
+          "research/AGENT98-CONSOLIDATED-RESEARCH.md",
+          "research/CONSOLIDATED-RESEARCH.md",
+          "research/README.md",
+          "research/agent00-primary-catalogue.md"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; VERIFY_OWNERSHIP_IF_RELEVANT"
+      },
+      {
+        "path": "research/ota-journal-order-evidence.json",
+        "basis": "CATALOGUE_REVIEW_REQUIRED",
+        "candidate_reports": [
+          "research/AGENT98-CONSOLIDATED-RESEARCH.md",
+          "research/CONSOLIDATED-RESEARCH.md",
+          "research/README.md",
+          "research/agent00-primary-catalogue.md"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; VERIFY_OWNERSHIP_IF_RELEVANT"
+      },
+      {
+        "path": "research/ota-mqtt-publish-evidence.json",
+        "basis": "CATALOGUE_REVIEW_REQUIRED",
+        "candidate_reports": [
+          "research/AGENT98-CONSOLIDATED-RESEARCH.md",
+          "research/CONSOLIDATED-RESEARCH.md",
+          "research/README.md",
+          "research/agent00-primary-catalogue.md"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; VERIFY_OWNERSHIP_IF_RELEVANT"
+      },
+      {
+        "path": "research/ota-nvs-page-manager-recovery-evidence.json",
+        "basis": "CATALOGUE_REVIEW_REQUIRED",
+        "candidate_reports": [
+          "research/AGENT98-CONSOLIDATED-RESEARCH.md",
+          "research/CONSOLIDATED-RESEARCH.md",
+          "research/README.md",
+          "research/agent00-primary-catalogue.md"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; VERIFY_OWNERSHIP_IF_RELEVANT"
+      },
+      {
+        "path": "research/related-integrity/batch-01.json",
+        "basis": "CATALOGUE_REVIEW_REQUIRED",
+        "candidate_reports": [
+          "research/related-integrity/README.md"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; VERIFY_OWNERSHIP_IF_RELEVANT"
+      },
+      {
+        "path": "research/related-integrity/batch-02.json",
+        "basis": "CATALOGUE_REVIEW_REQUIRED",
+        "candidate_reports": [
+          "research/related-integrity/README.md"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; VERIFY_OWNERSHIP_IF_RELEVANT"
+      },
+      {
+        "path": "research/related-integrity/batch-03.json",
+        "basis": "CATALOGUE_REVIEW_REQUIRED",
+        "candidate_reports": [
+          "research/related-integrity/README.md"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; VERIFY_OWNERSHIP_IF_RELEVANT"
+      },
+      {
+        "path": "research/related-integrity/batch-04.json",
+        "basis": "CATALOGUE_REVIEW_REQUIRED",
+        "candidate_reports": [
+          "research/related-integrity/README.md"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "disposition": "NOT_RELIED_ON_AS_DIRECT_EVIDENCE; VERIFY_OWNERSHIP_IF_RELEVANT"
+      }
+    ]
+  },
+  "role": {
+    "author": "Ajan 00, source-exposed analyst",
+    "independent_reviewer": null,
+    "independent_implementer": null,
+    "admission": false
+  },
+  "source_policy": [
+    {
+      "class": "Reference implementation / binary / private schema / vendor assets",
+      "disposition": "PROHIBITED_PRODUCT_INPUT"
+    },
+    {
+      "class": "Public SDK and reviewed licensed generic dependencies",
+      "disposition": "CANDIDATE_ONLY_EXACT_VERSION_LICENSE_AND_BUILD_REVIEW_PENDING"
+    },
+    {
+      "class": "Original neutral requirements and test objectives",
+      "disposition": "DRAFT_INDEPENDENT_REVIEW_REQUIRED"
+    },
+    {
+      "class": "Approved logo",
+      "disposition": "OWNER_APPROVED_DESIGN_ASSET_IMPORT_AND_PROVENANCE_PENDING"
+    }
+  ],
+  "limitations": "98 anchored consolidated package pointers, not individual raw-source semantic review. No actual product dependency license admission, role attestation, implementation, tests or physical acceptance."
+}
