@@ -5,7 +5,8 @@ import pathlib
 import re
 import shlex
 import sys
-import tempfile
+from collections import defaultdict
+import copy
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PROFILES = ("Os", "O2")
@@ -61,6 +62,14 @@ def effective_opt(args):
     require(flags,"missing optimization flag")
     return flags[-1]
 
+def normalized_args(args):
+    # Preserve all options and their order except the effective optimization.
+    result=list(args)
+    indexes=[i for i,x in enumerate(result) if re.fullmatch(r"-O(?:[0-3sgz]|fast)?",x)]
+    require(indexes,"missing optimization flag")
+    result[indexes[-1]]="<EXPERIMENT_OPT>"
+    return result
+
 def object_path(row,args):
     indexes=[i for i,x in enumerate(args) if x=="-o"]
     require(len(indexes)==1 and indexes[0]+1<len(args),"missing/ambiguous object output")
@@ -95,7 +104,9 @@ def inspect(root,profile):
         raw=su.read_bytes()
         records=stack_rows(raw.decode())
         entries[rel]={"effective_opt":effective_opt(args),"source_sha256":digest(source.read_bytes()),
-                      "stack_report_sha256":digest(raw),"rows":records}
+                      "stack_report_sha256":digest(raw),"rows":records,
+                      "normalized_command_sha256":digest(json.dumps(
+                          {"directory":row["directory"],"args":normalized_args(args)},sort_keys=True).encode())}
     require(set(entries)==expected,"incomplete first-party inventory")
     all_rows=[{**r,"source":s} for s,e in entries.items() for r in e["rows"]]
     from measure_elf import summarize
@@ -106,13 +117,90 @@ def inspect(root,profile):
          "dynamic_unbounded_rows":sum(r["kind"]=="dynamic" for r in all_rows),
          "dynamic_bounded_rows":sum(r["kind"]=="dynamic,bounded" for r in all_rows),
          "top_frames":sorted(all_rows,key=lambda r:(-r["bytes"],r["source"],r["function"]))[:12],
+         "all_frames":sorted(all_rows,key=lambda r:(r["source"],r["function"],r["kind"],r["bytes"])),
+         "normalized_first_party_commands":{k:v["normalized_command_sha256"] for k,v in sorted(entries.items())},
          "source_inventory":{k:v["source_sha256"] for k,v in sorted(entries.items())},
          "stack_reports":{k:{"sha256":v["stack_report_sha256"],"rows":len(v["rows"])} for k,v in sorted(entries.items())},
          "other_compile_commands_sha256":digest(json.dumps(sdk_rows,sort_keys=True).encode()),
          "sdkconfig_sha256":digest((root/"sdkconfig").read_bytes()),"resources":resource,
          "runtime_stack_measured":False,"cpu_measured":False,"wifi_measured":False,
          "physical_operation_authorized":False}
+    (root/f"experiment-{profile}.json").write_text(json.dumps(out,sort_keys=True)+"\n")
     print("THERMION_COMPILER_EXPERIMENT "+json.dumps(out,sort_keys=True))
+
+def compare(a,b):
+    require((a["profile"],b["profile"])==PROFILES,"profile identity/order")
+    for key in ("source_inventory","normalized_first_party_commands","sdkconfig_sha256","other_compile_commands_sha256"):
+        require(a[key]==b[key],"experiment mismatch: "+key)
+    for p in (a,b):
+        require(p["source_units"]==SOURCE_COUNT and p["stack_report_files"]==SOURCE_COUNT and
+                len(p["source_inventory"])==SOURCE_COUNT and
+                set(p["source_inventory"])==set(p["normalized_first_party_commands"])==set(p["stack_reports"]),
+                "incomplete inventory")
+        grouped=defaultdict(list)
+        for r in p["all_frames"]:
+            require(r["source"] in p["source_inventory"] and isinstance(r["bytes"],int) and
+                    r["bytes"]>=0 and r["kind"] in ("static","dynamic","dynamic,bounded"),"invalid frame")
+            grouped[r["source"]].append(r)
+        require(set(grouped)==set(p["stack_reports"]) and all(len(v)==p["stack_reports"][k]["rows"] for k,v in grouped.items()),"incomplete frame rows")
+        require(len(p["all_frames"])==p["functions_reported"] and
+                max(r["bytes"] for r in p["all_frames"])==p["max_reported_single_frame_bytes"],"inconsistent frame total")
+        require(not any(p[k] for k in ("runtime_stack_measured","cpu_measured","wifi_measured","physical_operation_authorized")),"unexpected runtime claim")
+    def group(rows):
+        result=defaultdict(list)
+        for r in rows: result[(r["source"],r["function"])].append(r)
+        return result
+    aa,bb=group(a["all_frames"]),group(b["all_frames"])
+    matched=[]; unmatched=[]
+    for source,function in sorted(aa.keys()|bb.keys()):
+        key=(source,function)
+        x,y=aa.get(key,[]),bb.get(key,[])
+        if len(x)==len(y)==1:
+            matched.append({"source":source,"function":function,"os_bytes":x[0]["bytes"],
+                            "o2_bytes":y[0]["bytes"],"delta":y[0]["bytes"]-x[0]["bytes"],
+                            "os_kind":x[0]["kind"],"o2_kind":y[0]["kind"]})
+        else:
+            unmatched.append({"source":source,"function":function,"os_rows":x,"o2_rows":y,
+                              "reason":"absent_or_ambiguous_compiler_record_not_zero"})
+    return {"scope":"STATIC_COMPARISON_ONLY","normalized_first_party_commands_equal":True,
+            "source_inventory_equal":True,"other_compile_commands_equal":True,"sdkconfig_equal":True,
+            "matched_frames":matched,"unmatched_frames":unmatched,
+            "allocated_file_backed_delta":b["resources"]["allocated_file_backed_section_bytes"]-a["resources"]["allocated_file_backed_section_bytes"],
+            "runtime_stack_measured":False,"cpu_measured":False,"physical_operation_authorized":False}
+
+def compare_files(root):
+    a,b=(json.loads((root/f"experiment-{p}.json").read_text()) for p in PROFILES)
+    print("THERMION_COMPILER_EXPERIMENT_COMPARISON "+json.dumps(compare(a,b),sort_keys=True))
+
+def compare_selftest():
+    inventory={str(i):str(i) for i in range(SOURCE_COUNT)}
+    a={"profile":"Os","source_units":SOURCE_COUNT,"stack_report_files":SOURCE_COUNT,
+       "source_inventory":inventory,"normalized_first_party_commands":inventory,
+       "sdkconfig_sha256":"fixture","other_compile_commands_sha256":"fixture",
+       "stack_reports":{k:{"rows":1} for k in inventory},
+       "all_frames":[{"source":k,"function":"f","bytes":32,"kind":"static"} for k in inventory],
+       "functions_reported":SOURCE_COUNT,"max_reported_single_frame_bytes":32,
+       "resources":{"allocated_file_backed_section_bytes":10},
+       "runtime_stack_measured":False,"cpu_measured":False,"wifi_measured":False,
+       "physical_operation_authorized":False}
+    b=copy.deepcopy(a);b["profile"]="O2";b["all_frames"][0]["function"]="g"
+    b["all_frames"][1]["bytes"]=16;b["resources"]["allocated_file_backed_section_bytes"]=12
+    result=compare(a,b)
+    require(len(result["matched_frames"])==17 and len(result["unmatched_frames"])==2 and
+            result["allocated_file_backed_delta"]==2,"compare fixture")
+    require(normalized_args(["g++","-Os","-O2","-Wall"])==normalized_args(["g++","-Os","-Os","-Wall"]),"normalize only effective flag")
+    require(normalized_args(["g++","-O1","-O2"])!=normalized_args(["g++","-Os","-Os"]),"preserve prior optimization")
+    bads=[]
+    for key,value in (("profile","Os"),("sdkconfig_sha256","different"),
+                      ("other_compile_commands_sha256","different"),("source_inventory",{}),
+                      ("normalized_first_party_commands",{}),("functions_reported",0),
+                      ("all_frames",[]),("cpu_measured",True)):
+        bad=copy.deepcopy(b);bad[key]=value;bads.append(bad)
+    for bad in bads:
+        try: compare(a,bad)
+        except ValueError: continue
+        raise ValueError("invalid comparison accepted")
+    print(f"THERMION_COMPILER_COMPARISON_PARSER {len(bads)}/{len(bads)} negative cases rejected")
 
 def selftest():
     require(effective_opt(["g++","-Os","-O2"])=="-O2","last option")
@@ -127,8 +215,10 @@ def selftest():
     except ValueError: count+=1
     else: raise ValueError("missing opt accepted")
     print(f"THERMION_COMPILER_EXPERIMENT_PARSER {count}/{count} negative cases rejected")
+    compare_selftest()
 
 if __name__=="__main__":
     if sys.argv[1]=="--selftest": selftest()
     elif sys.argv[1]=="--prepare": prepare(ROOT)
+    elif sys.argv[1]=="--compare": compare_files(ROOT)
     else: inspect(ROOT,sys.argv[1])

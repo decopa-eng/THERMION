@@ -49,4 +49,5 @@ jobs:
               python3 verify_link.py /work/target_mock
               python3 compiler_experiment.py "$opt"
             done
+            python3 compiler_experiment.py --compare
           '

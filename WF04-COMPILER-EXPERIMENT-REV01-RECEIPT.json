@@ -1,0 +1,1560 @@
+{
+  "status": "VERIFIED_ISOLATED_FIRST_PARTY_COMPILER_EXPERIMENT_REV01",
+  "tested_commit": "a78748b9785c8ecaa551fddb47f5e78493d203c8",
+  "run_id": 51756293093,
+  "job_id": 160000723030,
+  "checks": {
+    "exact_checkout": true,
+    "profiles": true,
+    "links": true,
+    "source_inventory": true,
+    "sdkconfig": true,
+    "sdk_commands": true,
+    "sdk_sources": true,
+    "stack_reports": true,
+    "elf_identity": true,
+    "native": true,
+    "parsers": true,
+    "sdk": true
+  },
+  "regressions": [
+    {
+      "run_id": 51756293163,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51756293145,
+      "name": "WF04 target mock unavailable-provider link",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51756293107,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51756293119,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    }
+  ],
+  "warning_markers": 0,
+  "profiles": [
+    {
+      "cpu_measured": false,
+      "dynamic_bounded_rows": 0,
+      "dynamic_unbounded_rows": 0,
+      "functions_reported": 77,
+      "max_reported_single_frame_bytes": 3456,
+      "other_compile_commands_sha256": "c2e4234b22ab79eaa1927bb2f7743d268a980410d92c537794c5808bc251817c",
+      "physical_operation_authorized": false,
+      "profile": "Os",
+      "resources": {
+        "actual_flash_image_measured": false,
+        "allocated_file_backed_section_bytes": 127042,
+        "allocated_name_buckets": {
+          "dram_named": 41696,
+          "flash_named": 155274,
+          "iram_named": 31744,
+          "other_allocated": 0,
+          "rtc_named": 60
+        },
+        "allocated_nobits_section_bytes": 101732,
+        "allocated_section_bytes": 228774,
+        "cpu_measured": false,
+        "debug_named_section_bytes": 3248301,
+        "elf_file_bytes": 3624908,
+        "elf_sha256": "7fbca969715dc9e2f933ca171cdfcc7baaebb2375a6b9e1b147421e7f7761db2",
+        "load_file_bytes_sum": 224322,
+        "load_file_bytes_unique": 224322,
+        "load_memory_bytes_sum": 228774,
+        "load_segments": [
+          {
+            "file_bytes": 90044,
+            "flags": 6,
+            "memory_bytes": 90044,
+            "offset": 4128,
+            "physical_address": "0x3c000020",
+            "virtual_address": "0x3c000020"
+          },
+          {
+            "file_bytes": 37696,
+            "flags": 6,
+            "memory_bytes": 41696,
+            "offset": 94208,
+            "physical_address": "0x3fc80000",
+            "virtual_address": "0x3fc80000"
+          },
+          {
+            "file_bytes": 31316,
+            "flags": 7,
+            "memory_bytes": 31744,
+            "offset": 135168,
+            "physical_address": "0x40380000",
+            "virtual_address": "0x40380000"
+          },
+          {
+            "file_bytes": 65230,
+            "flags": 5,
+            "memory_bytes": 65230,
+            "offset": 167968,
+            "physical_address": "0x42000020",
+            "virtual_address": "0x42000020"
+          },
+          {
+            "file_bytes": 36,
+            "flags": 6,
+            "memory_bytes": 36,
+            "offset": 233472,
+            "physical_address": "0x50000000",
+            "virtual_address": "0x50000000"
+          },
+          {
+            "file_bytes": 0,
+            "flags": 6,
+            "memory_bytes": 24,
+            "offset": 4072,
+            "physical_address": "0x50001fe8",
+            "virtual_address": "0x50001fe8"
+          }
+        ],
+        "nonallocated_file_backed_section_bytes": 3389835,
+        "peak_runtime_ram_measured": false,
+        "scope": "STATIC_LINKED_MOCK_ELF_ONLY",
+        "sections": [
+          {
+            "address": "0x50000000",
+            "allocated": false,
+            "bytes": 0,
+            "executable": false,
+            "name": ".rtc.text",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x50000000",
+            "allocated": false,
+            "bytes": 0,
+            "executable": false,
+            "name": ".rtc.force_fast",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x50000000",
+            "allocated": false,
+            "bytes": 0,
+            "executable": false,
+            "name": ".rtc_noinit",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x50000000",
+            "allocated": true,
+            "bytes": 36,
+            "executable": false,
+            "name": ".rtc.force_slow",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x50001fe8",
+            "allocated": true,
+            "bytes": 24,
+            "executable": false,
+            "name": ".rtc_reserved",
+            "nobits": true,
+            "writable": true
+          },
+          {
+            "address": "0x40380000",
+            "allocated": true,
+            "bytes": 31316,
+            "executable": true,
+            "name": ".iram0.text",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x40387a54",
+            "allocated": true,
+            "bytes": 428,
+            "executable": false,
+            "name": ".iram0.text_end",
+            "nobits": true,
+            "writable": true
+          },
+          {
+            "address": "0x40387c00",
+            "allocated": false,
+            "bytes": 0,
+            "executable": false,
+            "name": ".iram0.data",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x40387c00",
+            "allocated": false,
+            "bytes": 0,
+            "executable": false,
+            "name": ".iram0.bss",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x40387c00",
+            "allocated": false,
+            "bytes": 0,
+            "executable": false,
+            "name": ".iram0.end",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x3fc80000",
+            "allocated": true,
+            "bytes": 31744,
+            "executable": false,
+            "name": ".dram0.dummy",
+            "nobits": true,
+            "writable": true
+          },
+          {
+            "address": "0x3fc87c00",
+            "allocated": true,
+            "bytes": 5952,
+            "executable": false,
+            "name": ".dram0.data",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x3fc89340",
+            "allocated": true,
+            "bytes": 0,
+            "executable": false,
+            "name": ".noinit",
+            "nobits": true,
+            "writable": true
+          },
+          {
+            "address": "0x3fc89340",
+            "allocated": true,
+            "bytes": 4000,
+            "executable": false,
+            "name": ".dram0.bss",
+            "nobits": true,
+            "writable": true
+          },
+          {
+            "address": "0x42000020",
+            "allocated": true,
+            "bytes": 65230,
+            "executable": true,
+            "name": ".flash.text",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x3c000020",
+            "allocated": true,
+            "bytes": 65536,
+            "executable": false,
+            "name": ".flash_rodata_dummy",
+            "nobits": true,
+            "writable": true
+          },
+          {
+            "address": "0x3c010020",
+            "allocated": true,
+            "bytes": 256,
+            "executable": false,
+            "name": ".flash.appdesc",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x3c010120",
+            "allocated": true,
+            "bytes": 24052,
+            "executable": false,
+            "name": ".flash.rodata",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x3c015f14",
+            "allocated": true,
+            "bytes": 184,
+            "executable": false,
+            "name": ".flash.init_array",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x3c015fcc",
+            "allocated": true,
+            "bytes": 16,
+            "executable": false,
+            "name": ".flash.tdata",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x3fc8a2e0",
+            "allocated": false,
+            "bytes": 0,
+            "executable": false,
+            "name": ".dram0.heap_start",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 4,
+            "executable": false,
+            "name": ".noload",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 20296,
+            "executable": false,
+            "name": ".debug_aranges",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 1469219,
+            "executable": false,
+            "name": ".debug_info",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 164933,
+            "executable": false,
+            "name": ".debug_abbrev",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 690237,
+            "executable": false,
+            "name": ".debug_line",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 63844,
+            "executable": false,
+            "name": ".debug_frame",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 280707,
+            "executable": false,
+            "name": ".debug_str",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 485065,
+            "executable": false,
+            "name": ".debug_loc",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 57936,
+            "executable": false,
+            "name": ".debug_ranges",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 2043,
+            "executable": false,
+            "name": ".debug_line_str",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 12958,
+            "executable": false,
+            "name": ".debug_loclists",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 1063,
+            "executable": false,
+            "name": ".debug_rnglists",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 47,
+            "executable": false,
+            "name": ".comment",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 81,
+            "executable": false,
+            "name": ".riscv.attributes",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 70368,
+            "executable": false,
+            "name": ".symtab",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 70538,
+            "executable": false,
+            "name": ".strtab",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 496,
+            "executable": false,
+            "name": ".shstrtab",
+            "nobits": false,
+            "writable": false
+          }
+        ],
+        "wifi_measured": false
+      },
+      "runtime_stack_measured": false,
+      "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+      "source_inventory": {
+        "host/components/thm_app/foundation.cpp": "d81deea2bb042cf715eb3683b2bbb2dc02b4ed8db7a4f0842e5743eacb8b2101",
+        "host/components/thm_config/mock_config.cpp": "30650a1b06f5a2f24cf89c6080fbc16084552e315486ac7cb3446e2dbf284755",
+        "host/components/thm_config/mock_fault_journal.cpp": "3011b36cbef10f8b5905a90d0eb17dd99ad3ccfc9ffe86cf06cf739ecb5ba907",
+        "host/components/thm_diagnostics/mock_diagnostics.cpp": "0dc0118872d4e4084ed6a04acb9ebbb49528c6feb8b2195edb0584b0efc01222",
+        "host/components/thm_fan/mock_fan.cpp": "41180b97f36ae0864057ea5205b29c4c9cfb718c019305b9fa25f9dbc8cc783e",
+        "host/components/thm_heater/mock_heater.cpp": "080324e3f518af809e45cfde4c32b5ac0fd46db910017d9648f755cecf6c5815",
+        "host/components/thm_local_ui/mock_local_ui.cpp": "6d45fdb8cb81be75392a3803aa6ad840a1f97ad9d292eb3e6f415648688810de",
+        "host/components/thm_modes/mock_modes.cpp": "a6bd5f31c4fae997cb8064147169f500b5d8db709d41b1ce49bb54fdf45039dc",
+        "host/components/thm_output_gate/mock_output_gate.cpp": "c5d4eceee74c1aa9eb0709f79795206be2d5a971f7c6fd2309803886b89ef9f9",
+        "host/components/thm_regulation/mock_regulation.cpp": "f9428f83eac0706b20721ab03ef59221983feecfdb1b118003d4fed57baf472b",
+        "host/components/thm_runtime/runtime.cpp": "4e39819c26243e251fd707cd09eb76b15aeb63c03ae0ebfe84f8a342ffe6c266",
+        "host/components/thm_safety/mock_safety.cpp": "935e053d264f8f616ea401f87f124c7ab057c010fa17f611a488addb42ecf6e9",
+        "host/components/thm_sensor/mock_sensor.cpp": "dfed0a3c790ea97869b4188f8e9681df1aeeee0412e8e99eccd047b9c99bc9ef",
+        "target_mock/components/thm_board/mock_board.cpp": "0ced32b4c7f2e121849d8794387c82072c0e82cfa0d10c94a16ebde6d79d926f",
+        "target_mock/components/thm_hal/mock_hal.cpp": "c38fdefa7448448f51ccfa174300a7975ea9b92d9d7b1c4eca68ae0e71d8536d",
+        "target_mock/components/thm_storage/mock_unavailable_storage.cpp": "6762d22a02ce78649c72760d0bbf525b3fc9ddffe962669d79701b18746cb51a",
+        "target_mock/main/entry.cpp": "3dabb2584215bdc9e1c6fc6d29f3b19db4afe99a431d8019babfbc81cbb1fa7d",
+        "target_mock/main/unavailable_composition.cpp": "3b412b3bb50bfc42827d2e9bd2a29127ce1ae3d137f287a1d4e998b9e8719b18"
+      },
+      "source_units": 18,
+      "stack_report_files": 18,
+      "stack_reports": {
+        "host/components/thm_app/foundation.cpp": {
+          "rows": 2,
+          "sha256": "53fe1ff7d4a69565b287d8e05a4e534327a0eb1b073132901873fec946a4960b"
+        },
+        "host/components/thm_config/mock_config.cpp": {
+          "rows": 4,
+          "sha256": "aefab081e8af311217a2101abbaed13bf333a742f42999cb8f500fe987d2dc68"
+        },
+        "host/components/thm_config/mock_fault_journal.cpp": {
+          "rows": 5,
+          "sha256": "79b403452b7d7c973b9e691ddd28929885dfc07c731d5e578b8a928a8ccd8b0d"
+        },
+        "host/components/thm_diagnostics/mock_diagnostics.cpp": {
+          "rows": 4,
+          "sha256": "5fe02ce7ef1823a3c981ee56f77b8d04f9b87b6c3265ebe49dc549927a6949ab"
+        },
+        "host/components/thm_fan/mock_fan.cpp": {
+          "rows": 1,
+          "sha256": "6dc1ca525bd5563b5555f89c78c61737d8c157843ce70a2368b4717e118123bc"
+        },
+        "host/components/thm_heater/mock_heater.cpp": {
+          "rows": 1,
+          "sha256": "355e5a00712218db79a7967ed03c8f03a48eebcfb63e74d01d3285bed570ea60"
+        },
+        "host/components/thm_local_ui/mock_local_ui.cpp": {
+          "rows": 4,
+          "sha256": "7a67a5cf0dd985ce6715944d1d014ff86fce3da63b515287aa561f83b5f94bc0"
+        },
+        "host/components/thm_modes/mock_modes.cpp": {
+          "rows": 6,
+          "sha256": "2c2d569d6d33b0dfba8b93a20a5ce2c79d097444c0fddb8f7cab748a665adde9"
+        },
+        "host/components/thm_output_gate/mock_output_gate.cpp": {
+          "rows": 6,
+          "sha256": "746ebd4d7b426d7e4b4f6b392899688fb20d852dc99d2c9000f35810bdfc2be7"
+        },
+        "host/components/thm_regulation/mock_regulation.cpp": {
+          "rows": 7,
+          "sha256": "220ff2c4524ea1ba8b40dfc2d7e4aae8372d4c425f46603e0acee873561ac780"
+        },
+        "host/components/thm_runtime/runtime.cpp": {
+          "rows": 7,
+          "sha256": "0dedfa30e67604de2d969a1d924ed11333ec6d4b3a4ae4a01cdc14c3af2a3ce5"
+        },
+        "host/components/thm_safety/mock_safety.cpp": {
+          "rows": 5,
+          "sha256": "bfef00ddccbc1a39ae4ad841a94b8f1fef18f2a40fbc4e03349a5cb0aafc9e22"
+        },
+        "host/components/thm_sensor/mock_sensor.cpp": {
+          "rows": 8,
+          "sha256": "ba2c8bfd6f3e4ae04c29dbaa4ec5f0b4fb013b676f69ef37490b3d2894c2d46c"
+        },
+        "target_mock/components/thm_board/mock_board.cpp": {
+          "rows": 1,
+          "sha256": "0da5b5c67937bdc0358ec8e47d6e59a938b854cfab469588d87ffb2a67819930"
+        },
+        "target_mock/components/thm_hal/mock_hal.cpp": {
+          "rows": 5,
+          "sha256": "9f283953ceb5c36a1e1883301821155533d867ba0dfe0af30cc2993fe2461551"
+        },
+        "target_mock/components/thm_storage/mock_unavailable_storage.cpp": {
+          "rows": 6,
+          "sha256": "ce6ee0800926994b5a8eac267dca6121db6d67db0d54467d92b6d3fe6f371779"
+        },
+        "target_mock/main/entry.cpp": {
+          "rows": 1,
+          "sha256": "c7d270a3f4a44b908b24b0666399536c22aac5068f9c26a0df478ff27fe66229"
+        },
+        "target_mock/main/unavailable_composition.cpp": {
+          "rows": 4,
+          "sha256": "2f5b7b2fa534288ef7f83af8aff2859913ddfce8cac6dc0f9a76dbf4a9581d2a"
+        }
+      },
+      "top_frames": [
+        {
+          "bytes": 3456,
+          "function": "/work/target_mock/main/unavailable_composition.cpp:26:5:int unavailable_composition()",
+          "kind": "static",
+          "source": "target_mock/main/unavailable_composition.cpp"
+        },
+        {
+          "bytes": 400,
+          "function": "/work/host/components/thm_sensor/mock_sensor.cpp:118:21:thm::MockControlSnapshot thm::MockSensor::control_snapshot(std::optional<long long unsigned int>)",
+          "kind": "static",
+          "source": "host/components/thm_sensor/mock_sensor.cpp"
+        },
+        {
+          "bytes": 224,
+          "function": "/work/host/components/thm_sensor/mock_sensor.cpp:92:14:thm::MockSnapshot thm::MockSensor::snapshot(std::optional<long long unsigned int>)",
+          "kind": "static",
+          "source": "host/components/thm_sensor/mock_sensor.cpp"
+        },
+        {
+          "bytes": 192,
+          "function": "/work/host/components/thm_local_ui/mock_local_ui.cpp:34:14:static thm::LocalDisplay thm::MockLocalUi::project(const thm::DiagnosticSnapshot&)",
+          "kind": "static",
+          "source": "host/components/thm_local_ui/mock_local_ui.cpp"
+        },
+        {
+          "bytes": 192,
+          "function": "/work/host/components/thm_output_gate/mock_output_gate.cpp:31:16:thm::MockGateResult thm::MockOutputGate::evaluate(const thm::MockGateRequest*)",
+          "kind": "static",
+          "source": "host/components/thm_output_gate/mock_output_gate.cpp"
+        },
+        {
+          "bytes": 160,
+          "function": "/work/host/components/thm_config/mock_fault_journal.cpp:29:21:thm::FaultJournalOutcome thm::MockFaultJournal::record(thm::MockFaultMask)",
+          "kind": "static",
+          "source": "host/components/thm_config/mock_fault_journal.cpp"
+        },
+        {
+          "bytes": 144,
+          "function": "/work/host/components/thm_config/mock_config.cpp:34:15:thm::ConfigOutcome thm::MockConfig::update(const thm::ConfigUpdate&)",
+          "kind": "static",
+          "source": "host/components/thm_config/mock_config.cpp"
+        },
+        {
+          "bytes": 144,
+          "function": "/work/host/components/thm_diagnostics/mock_diagnostics.cpp:45:20:thm::DiagnosticSnapshot thm::MockDiagnostics::snapshot(std::optional<thm::DiagnosticCursor>)",
+          "kind": "static",
+          "source": "host/components/thm_diagnostics/mock_diagnostics.cpp"
+        },
+        {
+          "bytes": 144,
+          "function": "/work/host/components/thm_regulation/mock_regulation.cpp:67:23:thm::NumericBoundaryResult thm::MockRegulationBoundary::evaluate(const thm::NumericSnapshotInput&)",
+          "kind": "static",
+          "source": "host/components/thm_regulation/mock_regulation.cpp"
+        },
+        {
+          "bytes": 112,
+          "function": "/work/host/components/thm_safety/mock_safety.cpp:32:1:thm::MockSafety::MockSafety(thm::MockSafetyConfig, uint64_t, thm::FaultRestoreView)",
+          "kind": "static",
+          "source": "host/components/thm_safety/mock_safety.cpp"
+        },
+        {
+          "bytes": 112,
+          "function": "/work/host/components/thm_sensor/mock_sensor.cpp:37:14:thm::SampleStatus thm::MockSensor::submit(const thm::MockObservation&, std::optional<long long unsigned int>)",
+          "kind": "static",
+          "source": "host/components/thm_sensor/mock_sensor.cpp"
+        },
+        {
+          "bytes": 96,
+          "function": "/work/host/components/thm_config/mock_fault_journal.cpp:59:18:thm::FaultRestoreView thm::MockFaultJournal::restore_for_boot()",
+          "kind": "static",
+          "source": "host/components/thm_config/mock_fault_journal.cpp"
+        }
+      ],
+      "wifi_measured": false
+    },
+    {
+      "cpu_measured": false,
+      "dynamic_bounded_rows": 0,
+      "dynamic_unbounded_rows": 0,
+      "functions_reported": 72,
+      "max_reported_single_frame_bytes": 3424,
+      "other_compile_commands_sha256": "c2e4234b22ab79eaa1927bb2f7743d268a980410d92c537794c5808bc251817c",
+      "physical_operation_authorized": false,
+      "profile": "O2",
+      "resources": {
+        "actual_flash_image_measured": false,
+        "allocated_file_backed_section_bytes": 132104,
+        "allocated_name_buckets": {
+          "dram_named": 41696,
+          "flash_named": 225872,
+          "iram_named": 31744,
+          "other_allocated": 0,
+          "rtc_named": 60
+        },
+        "allocated_nobits_section_bytes": 167268,
+        "allocated_section_bytes": 299372,
+        "cpu_measured": false,
+        "debug_named_section_bytes": 3281864,
+        "elf_file_bytes": 3731408,
+        "elf_sha256": "68cffb6e8aeeb7fe8439f873b8f107bf2807f71c8743e65c2df3e4ed84744a21",
+        "load_file_bytes_sum": 294920,
+        "load_file_bytes_unique": 294920,
+        "load_memory_bytes_sum": 299372,
+        "load_segments": [
+          {
+            "file_bytes": 155564,
+            "flags": 6,
+            "memory_bytes": 155564,
+            "offset": 4128,
+            "physical_address": "0x3c000020",
+            "virtual_address": "0x3c000020"
+          },
+          {
+            "file_bytes": 37696,
+            "flags": 6,
+            "memory_bytes": 41696,
+            "offset": 159744,
+            "physical_address": "0x3fc80000",
+            "virtual_address": "0x3fc80000"
+          },
+          {
+            "file_bytes": 31316,
+            "flags": 7,
+            "memory_bytes": 31744,
+            "offset": 200704,
+            "physical_address": "0x40380000",
+            "virtual_address": "0x40380000"
+          },
+          {
+            "file_bytes": 70308,
+            "flags": 5,
+            "memory_bytes": 70308,
+            "offset": 233504,
+            "physical_address": "0x42000020",
+            "virtual_address": "0x42000020"
+          },
+          {
+            "file_bytes": 36,
+            "flags": 6,
+            "memory_bytes": 36,
+            "offset": 307200,
+            "physical_address": "0x50000000",
+            "virtual_address": "0x50000000"
+          },
+          {
+            "file_bytes": 0,
+            "flags": 6,
+            "memory_bytes": 24,
+            "offset": 4072,
+            "physical_address": "0x50001fe8",
+            "virtual_address": "0x50001fe8"
+          }
+        ],
+        "nonallocated_file_backed_section_bytes": 3422608,
+        "peak_runtime_ram_measured": false,
+        "scope": "STATIC_LINKED_MOCK_ELF_ONLY",
+        "sections": [
+          {
+            "address": "0x50000000",
+            "allocated": false,
+            "bytes": 0,
+            "executable": false,
+            "name": ".rtc.text",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x50000000",
+            "allocated": false,
+            "bytes": 0,
+            "executable": false,
+            "name": ".rtc.force_fast",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x50000000",
+            "allocated": false,
+            "bytes": 0,
+            "executable": false,
+            "name": ".rtc_noinit",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x50000000",
+            "allocated": true,
+            "bytes": 36,
+            "executable": false,
+            "name": ".rtc.force_slow",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x50001fe8",
+            "allocated": true,
+            "bytes": 24,
+            "executable": false,
+            "name": ".rtc_reserved",
+            "nobits": true,
+            "writable": true
+          },
+          {
+            "address": "0x40380000",
+            "allocated": true,
+            "bytes": 31316,
+            "executable": true,
+            "name": ".iram0.text",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x40387a54",
+            "allocated": true,
+            "bytes": 428,
+            "executable": false,
+            "name": ".iram0.text_end",
+            "nobits": true,
+            "writable": true
+          },
+          {
+            "address": "0x40387c00",
+            "allocated": false,
+            "bytes": 0,
+            "executable": false,
+            "name": ".iram0.data",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x40387c00",
+            "allocated": false,
+            "bytes": 0,
+            "executable": false,
+            "name": ".iram0.bss",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x40387c00",
+            "allocated": false,
+            "bytes": 0,
+            "executable": false,
+            "name": ".iram0.end",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x3fc80000",
+            "allocated": true,
+            "bytes": 31744,
+            "executable": false,
+            "name": ".dram0.dummy",
+            "nobits": true,
+            "writable": true
+          },
+          {
+            "address": "0x3fc87c00",
+            "allocated": true,
+            "bytes": 5952,
+            "executable": false,
+            "name": ".dram0.data",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x3fc89340",
+            "allocated": true,
+            "bytes": 0,
+            "executable": false,
+            "name": ".noinit",
+            "nobits": true,
+            "writable": true
+          },
+          {
+            "address": "0x3fc89340",
+            "allocated": true,
+            "bytes": 4000,
+            "executable": false,
+            "name": ".dram0.bss",
+            "nobits": true,
+            "writable": true
+          },
+          {
+            "address": "0x42000020",
+            "allocated": true,
+            "bytes": 70308,
+            "executable": true,
+            "name": ".flash.text",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x3c000020",
+            "allocated": true,
+            "bytes": 131072,
+            "executable": false,
+            "name": ".flash_rodata_dummy",
+            "nobits": true,
+            "writable": true
+          },
+          {
+            "address": "0x3c020020",
+            "allocated": true,
+            "bytes": 256,
+            "executable": false,
+            "name": ".flash.appdesc",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x3c020120",
+            "allocated": true,
+            "bytes": 24036,
+            "executable": false,
+            "name": ".flash.rodata",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x3c025f04",
+            "allocated": true,
+            "bytes": 184,
+            "executable": false,
+            "name": ".flash.init_array",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x3c025fbc",
+            "allocated": true,
+            "bytes": 16,
+            "executable": false,
+            "name": ".flash.tdata",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x3fc8a2e0",
+            "allocated": false,
+            "bytes": 0,
+            "executable": false,
+            "name": ".dram0.heap_start",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 4,
+            "executable": false,
+            "name": ".noload",
+            "nobits": false,
+            "writable": true
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 20256,
+            "executable": false,
+            "name": ".debug_aranges",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 1473644,
+            "executable": false,
+            "name": ".debug_info",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 165253,
+            "executable": false,
+            "name": ".debug_abbrev",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 702301,
+            "executable": false,
+            "name": ".debug_line",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 63544,
+            "executable": false,
+            "name": ".debug_frame",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 280711,
+            "executable": false,
+            "name": ".debug_str",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 497995,
+            "executable": false,
+            "name": ".debug_loc",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 62096,
+            "executable": false,
+            "name": ".debug_ranges",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 2043,
+            "executable": false,
+            "name": ".debug_line_str",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 12958,
+            "executable": false,
+            "name": ".debug_loclists",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 1063,
+            "executable": false,
+            "name": ".debug_rnglists",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 47,
+            "executable": false,
+            "name": ".comment",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 81,
+            "executable": false,
+            "name": ".riscv.attributes",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 69984,
+            "executable": false,
+            "name": ".symtab",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 70132,
+            "executable": false,
+            "name": ".strtab",
+            "nobits": false,
+            "writable": false
+          },
+          {
+            "address": "0x00000000",
+            "allocated": false,
+            "bytes": 496,
+            "executable": false,
+            "name": ".shstrtab",
+            "nobits": false,
+            "writable": false
+          }
+        ],
+        "wifi_measured": false
+      },
+      "runtime_stack_measured": false,
+      "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+      "source_inventory": {
+        "host/components/thm_app/foundation.cpp": "d81deea2bb042cf715eb3683b2bbb2dc02b4ed8db7a4f0842e5743eacb8b2101",
+        "host/components/thm_config/mock_config.cpp": "30650a1b06f5a2f24cf89c6080fbc16084552e315486ac7cb3446e2dbf284755",
+        "host/components/thm_config/mock_fault_journal.cpp": "3011b36cbef10f8b5905a90d0eb17dd99ad3ccfc9ffe86cf06cf739ecb5ba907",
+        "host/components/thm_diagnostics/mock_diagnostics.cpp": "0dc0118872d4e4084ed6a04acb9ebbb49528c6feb8b2195edb0584b0efc01222",
+        "host/components/thm_fan/mock_fan.cpp": "41180b97f36ae0864057ea5205b29c4c9cfb718c019305b9fa25f9dbc8cc783e",
+        "host/components/thm_heater/mock_heater.cpp": "080324e3f518af809e45cfde4c32b5ac0fd46db910017d9648f755cecf6c5815",
+        "host/components/thm_local_ui/mock_local_ui.cpp": "6d45fdb8cb81be75392a3803aa6ad840a1f97ad9d292eb3e6f415648688810de",
+        "host/components/thm_modes/mock_modes.cpp": "a6bd5f31c4fae997cb8064147169f500b5d8db709d41b1ce49bb54fdf45039dc",
+        "host/components/thm_output_gate/mock_output_gate.cpp": "c5d4eceee74c1aa9eb0709f79795206be2d5a971f7c6fd2309803886b89ef9f9",
+        "host/components/thm_regulation/mock_regulation.cpp": "f9428f83eac0706b20721ab03ef59221983feecfdb1b118003d4fed57baf472b",
+        "host/components/thm_runtime/runtime.cpp": "4e39819c26243e251fd707cd09eb76b15aeb63c03ae0ebfe84f8a342ffe6c266",
+        "host/components/thm_safety/mock_safety.cpp": "935e053d264f8f616ea401f87f124c7ab057c010fa17f611a488addb42ecf6e9",
+        "host/components/thm_sensor/mock_sensor.cpp": "dfed0a3c790ea97869b4188f8e9681df1aeeee0412e8e99eccd047b9c99bc9ef",
+        "target_mock/components/thm_board/mock_board.cpp": "0ced32b4c7f2e121849d8794387c82072c0e82cfa0d10c94a16ebde6d79d926f",
+        "target_mock/components/thm_hal/mock_hal.cpp": "c38fdefa7448448f51ccfa174300a7975ea9b92d9d7b1c4eca68ae0e71d8536d",
+        "target_mock/components/thm_storage/mock_unavailable_storage.cpp": "6762d22a02ce78649c72760d0bbf525b3fc9ddffe962669d79701b18746cb51a",
+        "target_mock/main/entry.cpp": "3dabb2584215bdc9e1c6fc6d29f3b19db4afe99a431d8019babfbc81cbb1fa7d",
+        "target_mock/main/unavailable_composition.cpp": "3b412b3bb50bfc42827d2e9bd2a29127ce1ae3d137f287a1d4e998b9e8719b18"
+      },
+      "source_units": 18,
+      "stack_report_files": 18,
+      "stack_reports": {
+        "host/components/thm_app/foundation.cpp": {
+          "rows": 2,
+          "sha256": "53fe1ff7d4a69565b287d8e05a4e534327a0eb1b073132901873fec946a4960b"
+        },
+        "host/components/thm_config/mock_config.cpp": {
+          "rows": 4,
+          "sha256": "0c59d49a15bfa4c04e142921d0820b177e5680865606ca515ceff2f5563b23bf"
+        },
+        "host/components/thm_config/mock_fault_journal.cpp": {
+          "rows": 4,
+          "sha256": "758c7dc7a273c558ddf76be936242d1efa5241313bd00669cc25fb6e3cdc913a"
+        },
+        "host/components/thm_diagnostics/mock_diagnostics.cpp": {
+          "rows": 4,
+          "sha256": "88e8b7b1cfd4be9aa4c4d861f43ad0341775e54a39c6159ee46327d0b0e0a6a4"
+        },
+        "host/components/thm_fan/mock_fan.cpp": {
+          "rows": 1,
+          "sha256": "6dc1ca525bd5563b5555f89c78c61737d8c157843ce70a2368b4717e118123bc"
+        },
+        "host/components/thm_heater/mock_heater.cpp": {
+          "rows": 1,
+          "sha256": "355e5a00712218db79a7967ed03c8f03a48eebcfb63e74d01d3285bed570ea60"
+        },
+        "host/components/thm_local_ui/mock_local_ui.cpp": {
+          "rows": 4,
+          "sha256": "5894c0cd5109002d77d1ed7dcd9599b345c7f11b643a8ed1a06e9f2c3a32e8bf"
+        },
+        "host/components/thm_modes/mock_modes.cpp": {
+          "rows": 6,
+          "sha256": "c2b2ca61339cf3f24ad097b8061a8b5db37b2fb1fa9adbb6a51ba212f90d6b3e"
+        },
+        "host/components/thm_output_gate/mock_output_gate.cpp": {
+          "rows": 6,
+          "sha256": "72d48c62f63efb87b5c71fa73cd6c08c04465c9edd8323399d23a85de1a545f1"
+        },
+        "host/components/thm_regulation/mock_regulation.cpp": {
+          "rows": 7,
+          "sha256": "c0249ce420c4f30dc4fd19d1344a4c98497bd2bce84f3b9bc2b3994eec58f216"
+        },
+        "host/components/thm_runtime/runtime.cpp": {
+          "rows": 6,
+          "sha256": "694966336c25e6709a0b1822a50ddd9e7a384ffa7f35aa76b40e1f0c2926e1ef"
+        },
+        "host/components/thm_safety/mock_safety.cpp": {
+          "rows": 4,
+          "sha256": "4d2d80f4326f166e2a2aebbab176dbe8bd3f19b7cbc0596d85d3e0510dc855a8"
+        },
+        "host/components/thm_sensor/mock_sensor.cpp": {
+          "rows": 7,
+          "sha256": "2894c9ef555957afb777eb58f0a1a3151e10a5ac8cb625d5f0d3af23f336a319"
+        },
+        "target_mock/components/thm_board/mock_board.cpp": {
+          "rows": 1,
+          "sha256": "7ee2b9084a7afecac533986fbbb8158b87c33d51923ad15c8c96185084c19460"
+        },
+        "target_mock/components/thm_hal/mock_hal.cpp": {
+          "rows": 5,
+          "sha256": "2422c3d943e6fd749cb61b9af3a6888b1c2a4301a9318dd5eaa954b9be205fcb"
+        },
+        "target_mock/components/thm_storage/mock_unavailable_storage.cpp": {
+          "rows": 6,
+          "sha256": "e4a53b7c646910b9263d74b235f5468df2d7364e0df2a27dc287a50b63339b6c"
+        },
+        "target_mock/main/entry.cpp": {
+          "rows": 1,
+          "sha256": "c7d270a3f4a44b908b24b0666399536c22aac5068f9c26a0df478ff27fe66229"
+        },
+        "target_mock/main/unavailable_composition.cpp": {
+          "rows": 3,
+          "sha256": "da1b01b9a08c781dc15ee0e26cab09a278a2e037b5e9dc2b9799575775da0975"
+        }
+      },
+      "top_frames": [
+        {
+          "bytes": 3424,
+          "function": "/work/target_mock/main/unavailable_composition.cpp:26:5:int unavailable_composition()",
+          "kind": "static",
+          "source": "target_mock/main/unavailable_composition.cpp"
+        },
+        {
+          "bytes": 416,
+          "function": "/work/host/components/thm_sensor/mock_sensor.cpp:118:21:thm::MockControlSnapshot thm::MockSensor::control_snapshot(std::optional<long long unsigned int>)",
+          "kind": "static",
+          "source": "host/components/thm_sensor/mock_sensor.cpp"
+        },
+        {
+          "bytes": 208,
+          "function": "/work/host/components/thm_output_gate/mock_output_gate.cpp:31:16:thm::MockGateResult thm::MockOutputGate::evaluate(const thm::MockGateRequest*)",
+          "kind": "static",
+          "source": "host/components/thm_output_gate/mock_output_gate.cpp"
+        },
+        {
+          "bytes": 208,
+          "function": "/work/host/components/thm_sensor/mock_sensor.cpp:92:14:thm::MockSnapshot thm::MockSensor::snapshot(std::optional<long long unsigned int>)",
+          "kind": "static",
+          "source": "host/components/thm_sensor/mock_sensor.cpp"
+        },
+        {
+          "bytes": 160,
+          "function": "/work/host/components/thm_regulation/mock_regulation.cpp:67:23:thm::NumericBoundaryResult thm::MockRegulationBoundary::evaluate(const thm::NumericSnapshotInput&)",
+          "kind": "static",
+          "source": "host/components/thm_regulation/mock_regulation.cpp"
+        },
+        {
+          "bytes": 144,
+          "function": "/work/host/components/thm_config/mock_config.cpp:34:15:thm::ConfigOutcome thm::MockConfig::update(const thm::ConfigUpdate&)",
+          "kind": "static",
+          "source": "host/components/thm_config/mock_config.cpp"
+        },
+        {
+          "bytes": 144,
+          "function": "/work/host/components/thm_config/mock_fault_journal.cpp:29:21:thm::FaultJournalOutcome thm::MockFaultJournal::record(thm::MockFaultMask)",
+          "kind": "static",
+          "source": "host/components/thm_config/mock_fault_journal.cpp"
+        },
+        {
+          "bytes": 144,
+          "function": "/work/host/components/thm_local_ui/mock_local_ui.cpp:34:14:static thm::LocalDisplay thm::MockLocalUi::project(const thm::DiagnosticSnapshot&)",
+          "kind": "static",
+          "source": "host/components/thm_local_ui/mock_local_ui.cpp"
+        },
+        {
+          "bytes": 96,
+          "function": "/work/host/components/thm_config/mock_fault_journal.cpp:59:18:thm::FaultRestoreView thm::MockFaultJournal::restore_for_boot()",
+          "kind": "static",
+          "source": "host/components/thm_config/mock_fault_journal.cpp"
+        },
+        {
+          "bytes": 96,
+          "function": "/work/host/components/thm_diagnostics/mock_diagnostics.cpp:45:20:thm::DiagnosticSnapshot thm::MockDiagnostics::snapshot(std::optional<thm::DiagnosticCursor>)",
+          "kind": "static",
+          "source": "host/components/thm_diagnostics/mock_diagnostics.cpp"
+        },
+        {
+          "bytes": 96,
+          "function": "/work/host/components/thm_regulation/mock_regulation.cpp:71:17:thm::MockRegulationBoundary::evaluate(const thm::NumericSnapshotInput&)::<lambda(B)>",
+          "kind": "static",
+          "source": "host/components/thm_regulation/mock_regulation.cpp"
+        },
+        {
+          "bytes": 96,
+          "function": "/work/host/components/thm_safety/mock_safety.cpp:32:1:thm::MockSafety::MockSafety(thm::MockSafetyConfig, uint64_t, thm::FaultRestoreView)",
+          "kind": "static",
+          "source": "host/components/thm_safety/mock_safety.cpp"
+        }
+      ],
+      "wifi_measured": false
+    }
+  ],
+  "links": [
+    {
+      "elf_bytes": 3624908,
+      "elf_sha256": "7fbca969715dc9e2f933ca171cdfcc7baaebb2375a6b9e1b147421e7f7761db2",
+      "first_party": {
+        "host/components/thm_app/foundation.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "d81deea2bb042cf715eb3683b2bbb2dc02b4ed8db7a4f0842e5743eacb8b2101"
+        },
+        "host/components/thm_config/mock_config.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "30650a1b06f5a2f24cf89c6080fbc16084552e315486ac7cb3446e2dbf284755"
+        },
+        "host/components/thm_config/mock_fault_journal.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "3011b36cbef10f8b5905a90d0eb17dd99ad3ccfc9ffe86cf06cf739ecb5ba907"
+        },
+        "host/components/thm_diagnostics/mock_diagnostics.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "0dc0118872d4e4084ed6a04acb9ebbb49528c6feb8b2195edb0584b0efc01222"
+        },
+        "host/components/thm_fan/mock_fan.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "41180b97f36ae0864057ea5205b29c4c9cfb718c019305b9fa25f9dbc8cc783e"
+        },
+        "host/components/thm_heater/mock_heater.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "080324e3f518af809e45cfde4c32b5ac0fd46db910017d9648f755cecf6c5815"
+        },
+        "host/components/thm_local_ui/mock_local_ui.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "6d45fdb8cb81be75392a3803aa6ad840a1f97ad9d292eb3e6f415648688810de"
+        },
+        "host/components/thm_modes/mock_modes.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "a6bd5f31c4fae997cb8064147169f500b5d8db709d41b1ce49bb54fdf45039dc"
+        },
+        "host/components/thm_output_gate/mock_output_gate.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "c5d4eceee74c1aa9eb0709f79795206be2d5a971f7c6fd2309803886b89ef9f9"
+        },
+        "host/components/thm_regulation/mock_regulation.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "f9428f83eac0706b20721ab03ef59221983feecfdb1b118003d4fed57baf472b"
+        },
+        "host/components/thm_runtime/runtime.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "4e39819c26243e251fd707cd09eb76b15aeb63c03ae0ebfe84f8a342ffe6c266"
+        },
+        "host/components/thm_safety/mock_safety.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "935e053d264f8f616ea401f87f124c7ab057c010fa17f611a488addb42ecf6e9"
+        },
+        "host/components/thm_sensor/mock_sensor.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "dfed0a3c790ea97869b4188f8e9681df1aeeee0412e8e99eccd047b9c99bc9ef"
+        },
+        "target_mock/components/thm_board/mock_board.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "0ced32b4c7f2e121849d8794387c82072c0e82cfa0d10c94a16ebde6d79d926f"
+        },
+        "target_mock/components/thm_hal/mock_hal.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "c38fdefa7448448f51ccfa174300a7975ea9b92d9d7b1c4eca68ae0e71d8536d"
+        },
+        "target_mock/components/thm_storage/mock_unavailable_storage.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "6762d22a02ce78649c72760d0bbf525b3fc9ddffe962669d79701b18746cb51a"
+        },
+        "target_mock/main/entry.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "3dabb2584215bdc9e1c6fc6d29f3b19db4afe99a431d8019babfbc81cbb1fa7d"
+        },
+        "target_mock/main/unavailable_composition.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "3b412b3bb50bfc42827d2e9bd2a29127ce1ae3d137f287a1d4e998b9e8719b18"
+        }
+      },
+      "libc": "Picolibc",
+      "map_bytes": 2298021,
+      "map_sha256": "18dad21bba5ba423207f12b0db1b9330c6cceb1b4e79e3edea955eb9ae2e171f",
+      "passed": true,
+      "physical_operation_authorized": false,
+      "product_link_accepted": false,
+      "scope": "UNAVAILABLE_PROVIDER_LINK_ONLY",
+      "sdk_generated": {
+        "target_mock/build/project_elf_src_esp32c3.c": {
+          "classification": "SDK_GENERATED_LINK_STUB",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "target_mock/build/x509_crt_bundle.S": {
+          "classification": "SDK_GENERATED_CERTIFICATE_BUNDLE_ASSEMBLY",
+          "sha256": "a2e0c1be3bd0cba678e015db16a094854d26ce9e6e1fe5603d1eb261bf867f74"
+        }
+      },
+      "sdk_source_inventory": {
+        "relative_path_inventory_sha256": "4fec1347fc54dde5deefbc534faf279c587cda9dc58a5b8ada9c0f62e438e0da",
+        "unique_sources": 456
+      },
+      "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+      "target": "esp32c3"
+    },
+    {
+      "elf_bytes": 3731408,
+      "elf_sha256": "68cffb6e8aeeb7fe8439f873b8f107bf2807f71c8743e65c2df3e4ed84744a21",
+      "first_party": {
+        "host/components/thm_app/foundation.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "d81deea2bb042cf715eb3683b2bbb2dc02b4ed8db7a4f0842e5743eacb8b2101"
+        },
+        "host/components/thm_config/mock_config.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "30650a1b06f5a2f24cf89c6080fbc16084552e315486ac7cb3446e2dbf284755"
+        },
+        "host/components/thm_config/mock_fault_journal.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "3011b36cbef10f8b5905a90d0eb17dd99ad3ccfc9ffe86cf06cf739ecb5ba907"
+        },
+        "host/components/thm_diagnostics/mock_diagnostics.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "0dc0118872d4e4084ed6a04acb9ebbb49528c6feb8b2195edb0584b0efc01222"
+        },
+        "host/components/thm_fan/mock_fan.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "41180b97f36ae0864057ea5205b29c4c9cfb718c019305b9fa25f9dbc8cc783e"
+        },
+        "host/components/thm_heater/mock_heater.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "080324e3f518af809e45cfde4c32b5ac0fd46db910017d9648f755cecf6c5815"
+        },
+        "host/components/thm_local_ui/mock_local_ui.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "6d45fdb8cb81be75392a3803aa6ad840a1f97ad9d292eb3e6f415648688810de"
+        },
+        "host/components/thm_modes/mock_modes.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "a6bd5f31c4fae997cb8064147169f500b5d8db709d41b1ce49bb54fdf45039dc"
+        },
+        "host/components/thm_output_gate/mock_output_gate.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "c5d4eceee74c1aa9eb0709f79795206be2d5a971f7c6fd2309803886b89ef9f9"
+        },
+        "host/components/thm_regulation/mock_regulation.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "f9428f83eac0706b20721ab03ef59221983feecfdb1b118003d4fed57baf472b"
+        },
+        "host/components/thm_runtime/runtime.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "4e39819c26243e251fd707cd09eb76b15aeb63c03ae0ebfe84f8a342ffe6c266"
+        },
+        "host/components/thm_safety/mock_safety.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "935e053d264f8f616ea401f87f124c7ab057c010fa17f611a488addb42ecf6e9"
+        },
+        "host/components/thm_sensor/mock_sensor.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "dfed0a3c790ea97869b4188f8e9681df1aeeee0412e8e99eccd047b9c99bc9ef"
+        },
+        "target_mock/components/thm_board/mock_board.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "0ced32b4c7f2e121849d8794387c82072c0e82cfa0d10c94a16ebde6d79d926f"
+        },
+        "target_mock/components/thm_hal/mock_hal.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "c38fdefa7448448f51ccfa174300a7975ea9b92d9d7b1c4eca68ae0e71d8536d"
+        },
+        "target_mock/components/thm_storage/mock_unavailable_storage.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "6762d22a02ce78649c72760d0bbf525b3fc9ddffe962669d79701b18746cb51a"
+        },
+        "target_mock/main/entry.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "3dabb2584215bdc9e1c6fc6d29f3b19db4afe99a431d8019babfbc81cbb1fa7d"
+        },
+        "target_mock/main/unavailable_composition.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "3b412b3bb50bfc42827d2e9bd2a29127ce1ae3d137f287a1d4e998b9e8719b18"
+        }
+      },
+      "libc": "Picolibc",
+      "map_bytes": 2292658,
+      "map_sha256": "caa2ccd2ce59a931223f68087942ad9fde3e033b9845f4c145827c8ba0f72a0d",
+      "passed": true,
+      "physical_operation_authorized": false,
+      "product_link_accepted": false,
+      "scope": "UNAVAILABLE_PROVIDER_LINK_ONLY",
+      "sdk_generated": {
+        "target_mock/build/project_elf_src_esp32c3.c": {
+          "classification": "SDK_GENERATED_LINK_STUB",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "target_mock/build/x509_crt_bundle.S": {
+          "classification": "SDK_GENERATED_CERTIFICATE_BUNDLE_ASSEMBLY",
+          "sha256": "a2e0c1be3bd0cba678e015db16a094854d26ce9e6e1fe5603d1eb261bf867f74"
+        }
+      },
+      "sdk_source_inventory": {
+        "relative_path_inventory_sha256": "4fec1347fc54dde5deefbc534faf279c587cda9dc58a5b8ada9c0f62e438e0da",
+        "unique_sources": 456
+      },
+      "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+      "target": "esp32c3"
+    }
+  ],
+  "allocated_section_comparison": [
+    {
+      "name": ".dram0.bss",
+      "os": 4000,
+      "o2": 4000,
+      "delta": 0,
+      "nobits": true
+    },
+    {
+      "name": ".dram0.data",
+      "os": 5952,
+      "o2": 5952,
+      "delta": 0,
+      "nobits": false
+    },
+    {
+      "name": ".dram0.dummy",
+      "os": 31744,
+      "o2": 31744,
+      "delta": 0,
+      "nobits": true
+    },
+    {
+      "name": ".flash.appdesc",
+      "os": 256,
+      "o2": 256,
+      "delta": 0,
+      "nobits": false
+    },
+    {
+      "name": ".flash.init_array",
+      "os": 184,
+      "o2": 184,
+      "delta": 0,
+      "nobits": false
+    },
+    {
+      "name": ".flash.rodata",
+      "os": 24052,
+      "o2": 24036,
+      "delta": -16,
+      "nobits": false
+    },
+    {
+      "name": ".flash.tdata",
+      "os": 16,
+      "o2": 16,
+      "delta": 0,
+      "nobits": false
+    },
+    {
+      "name": ".flash.text",
+      "os": 65230,
+      "o2": 70308,
+      "delta": 5078,
+      "nobits": false
+    },
+    {
+      "name": ".flash_rodata_dummy",
+      "os": 65536,
+      "o2": 131072,
+      "delta": 65536,
+      "nobits": true
+    },
+    {
+      "name": ".iram0.text",
+      "os": 31316,
+      "o2": 31316,
+      "delta": 0,
+      "nobits": false
+    },
+    {
+      "name": ".iram0.text_end",
+      "os": 428,
+      "o2": 428,
+      "delta": 0,
+      "nobits": true
+    },
+    {
+      "name": ".noinit",
+      "os": 0,
+      "o2": 0,
+      "delta": 0,
+      "nobits": true
+    },
+    {
+      "name": ".rtc.force_slow",
+      "os": 36,
+      "o2": 36,
+      "delta": 0,
+      "nobits": false
+    },
+    {
+      "name": ".rtc_reserved",
+      "os": 24,
+      "o2": 24,
+      "delta": 0,
+      "nobits": true
+    }
+  ],
+  "decision": "KEEP_CANONICAL_OS_NO_PROFILE_PROMOTION",
+  "limitations": [
+    "Same sources, SDK configuration and other compile-command digest; Rev01 did not preserve normalized first-party command fingerprints or full stack row contents.",
+    "Stack reports are compiler single-function estimates, not task high-water, call-path sum or execution time. Missing top-list rows are not zero.",
+    "O2 increases .flash_rodata_dummy by 65536 bytes; reservation, not physical RAM growth.",
+    "No deployable image size, runtime RAM, CPU, Wi-Fi, product optimization acceptance or physical permission."
+  ],
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0
+}

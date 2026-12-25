@@ -9,3 +9,5 @@ Rev02 verified: [receipt](../../WF04-TARGET-MOCK-REV02-RECEIPT.json), 22/22 chec
 Static baseline verified: [receipt](../../WF04-TARGET-MOCK-STATIC-BASELINE-RECEIPT.json). Actual ELF section/segment accounting, 9 rejected ELF parser fixtures, all link and native regressions passed. Named dummy sections remain visible; no physical Flash, peak RAM, CPU or Wi-Fi measurement.
 
 Compiler experiment: separate CI instruments a disposable copy with -Os/-O2 and -fstack-usage on first-party components only. Canonical compiler flags unchanged. Single-frame compiler estimates are not task stack or high-water measurements. No product optimization result or deployment. CI pending.
+
+Rev01 verified: [receipt](../../WF04-COMPILER-EXPERIMENT-REV01-RECEIPT.json). Keep -Os: 5062 fewer allocated file-backed section bytes than -O2; no runtime CPU or task-stack conclusion. Rev02 retains complete stack rows and normalized first-party command hashes, compares exact experiment identity, separates absent/ambiguous compiler records. CI pending.
