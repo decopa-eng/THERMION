@@ -11,6 +11,7 @@ struct Fake {
     WebSessionLedger<1> ledger;
     WebSessionLease lease{};
     unsigned sends{},releases{};
+    bool synchronous{};
     static bool guard(void* p,WebTransferScope s) noexcept {
         auto& f=*static_cast<Fake*>(p);
         return s==f.lease.scope&&f.ledger.live(f.lease);
@@ -23,7 +24,12 @@ struct Fake {
     }
     static R release(void* p,WebTransferScope s,WebClose) noexcept {
         auto& f=*static_cast<Fake*>(p);
-        if(s!=f.lease.scope||!f.ledger.begin_close(f.lease))return R::failed;
+        if(s!=f.lease.scope)return R::failed;
+        if(f.synchronous){
+            if(!f.ledger.begin_handler_exit(f.lease))return R::failed;
+            ++f.releases;return R::deferred;
+        }
+        if(!f.ledger.begin_close(f.lease))return R::failed;
         ++f.releases;
         auto r=classify_httpd_trigger_close(0);
         return f.ledger.record_close_result(f.lease,r)?r:R::failed;
@@ -88,6 +94,46 @@ int main(){
         check(f.ledger.phase(f.lease)==P::awaiting_close&&!f.ledger.claim(5).valid(),"owned while pending");
         check(f.ledger.observe_closed(f.lease)&&!f.ledger.claim(5).valid(),"closed but not drained");
         check(f.ledger.observe_drained(f.lease)&&f.ledger.claim(5).valid(),"reusable after witnesses");
+    }
+    {
+        WebSessionLedger<1> l;auto a=l.claim(4);
+        check(l.begin_handler_exit(a)&&l.phase(a)==P::awaiting_handler_teardown&&!l.live(a),"handler exit revokes");
+        check(!l.begin_handler_exit(a)&&!l.begin_close(a)&&!l.record_close_result(a,R::deferred),"no mixed close");
+        check(!l.observe_drained(a)&&!l.claim(4).valid(),"intent not closure");
+        check(l.observe_teardown_entered(a)&&l.phase(a)==P::teardown_entered,"callback entry");
+        check(!l.observe_teardown_entered(a)&&!l.observe_drained(a)&&!l.claim(4).valid(),"callback not closure");
+        check(!l.record_close_result(a,R::confirmed)&&!l.live(a),"late result ignored");
+        check(l.observe_closed(a)&&!l.claim(4).valid(),"closed not drained");
+        check(!l.observe_teardown_entered(a)&&l.observe_drained(a),"no regression");
+        auto b=l.claim(4);
+        check(b.valid()&&b.scope!=a.scope&&!l.observe_teardown_entered(a)&&l.live(b),"old callback ignored");
+    }
+    {
+        WebSessionLedger<1> l;auto a=l.claim(2);
+        check(l.observe_teardown_entered(a)&&!l.live(a),"peer teardown revokes");
+        check(!l.begin_close(a)&&!l.begin_handler_exit(a)&&!l.observe_drained(a),"peer cannot initiate");
+        check(l.observe_closed(a)&&l.observe_drained(a),"peer witnesses");
+    }
+    {
+        WebSessionLedger<1> l;auto a=l.claim(3);
+        check(l.begin_close(a)&&l.observe_teardown_entered(a),"async callback before result");
+        check(!l.record_close_result(a,R::deferred)&&!l.observe_drained(a),"late result not proof");
+        check(l.observe_closed(a)&&l.observe_drained(a),"async witnesses");
+    }
+    for(bool abort:{false,true}){
+        Fake f;f.synchronous=true;f.lease=f.ledger.claim(5);
+        auto const plan=plan_web_preview({WebAdmission::admitted,WebMethod::head,WebRoute::preview,true,"gzip"});
+        WebPreviewProvider provider({&f,Fake::guard,Fake::send,Fake::release},f.lease.scope);
+        WebTransferObservation o{f.lease.scope,0,WebAdmission::admitted};
+        WebPreviewTransport transport(provider.bind(),plan,o,{100,10});
+        if(abort)transport.cancel(o.scope);
+        else check(transport.step(o)==WebStep::terminal,"synchronous HEAD terminal");
+        check(transport.end()==(abort?WebLifecycleEnd::cancelled:WebLifecycleEnd::complete),"distinct response outcome");
+        check(f.sends==(abort?0U:1U)&&f.releases==1&&transport.cleanup()==WebCleanup::failed,"exit intent not released");
+        check(f.ledger.phase(f.lease)==P::awaiting_handler_teardown&&!f.ledger.live(f.lease),"handler exit ownership");
+        check(transport.step(o)==WebStep::ignored&&!f.ledger.claim(5).valid(),"no further sends or reuse");
+        check(f.ledger.observe_teardown_entered(f.lease)&&!f.ledger.observe_drained(f.lease),"callback alone insufficient");
+        check(f.ledger.observe_closed(f.lease)&&f.ledger.observe_drained(f.lease)&&f.ledger.claim(5).valid(),"witnessed reuse");
     }
     std::printf("THERMION_WEB_SESSION_CHECKS %u/%u\n",checks-failed,checks);
     return failed?1:0;

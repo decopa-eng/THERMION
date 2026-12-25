@@ -30,3 +30,12 @@ static_assert(thm::classify_httpd_send(1,512).outcome==thm::WebRawOutcome::accep
 static_assert(thm::classify_httpd_send(513,512).outcome==thm::WebRawOutcome::uncertain);
 static_assert(thm::classify_httpd_trigger_close(ESP_OK)==thm::WebProviderRelease::deferred&&
               thm::classify_httpd_trigger_close(ESP_FAIL)==thm::WebProviderRelease::failed);
+
+using OpenCallback = esp_err_t (*)(httpd_handle_t,int);
+using CloseCallback = void (*)(httpd_handle_t,int);
+using WorkCallback = void (*)(void*);
+using QueueWork = esp_err_t (*)(httpd_handle_t,httpd_work_fn_t,void*);
+static_assert(std::is_same_v<httpd_open_func_t,OpenCallback>);
+static_assert(std::is_same_v<httpd_close_func_t,CloseCallback>);
+static_assert(std::is_same_v<httpd_work_fn_t,WorkCallback>);
+static_assert(std::is_same_v<decltype(&httpd_queue_work),QueueWork>);

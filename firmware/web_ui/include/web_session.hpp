@@ -9,7 +9,7 @@ namespace thm {
 // Recreating it requires proof of quiescence or a preserved generation
 // high-water mark. Backend must authenticate closure and drain observations;
 // a numeric fd or queued close result alone is never evidence.
-inline constexpr unsigned web_session_revision=1;
+inline constexpr unsigned web_session_revision=2;
 struct WebSessionLease {
     int fd{-1};
     WebTransferScope scope{};
@@ -19,7 +19,8 @@ struct WebSessionLease {
     }
 };
 enum class WebSessionPhase : std::uint8_t {
-    absent,active,close_requested,awaiting_close,quarantined,closed_waiting_drain
+    absent,active,close_requested,awaiting_close,quarantined,closed_waiting_drain,
+    awaiting_handler_teardown,teardown_entered
 };
 template<std::size_t Capacity>
 class WebSessionLedger final {
@@ -71,6 +72,22 @@ public:
         if(!slot||slot->phase!=WebSessionPhase::active)return false;
         slot->phase=WebSessionPhase::close_requested;return true;
     }
+    // Preferred synchronous handler path: revoke the lease before returning
+    // a non-success status to the SDK. Do not queue a close or close the fd
+    // directly. This marks intent, not observed handler return or closure.
+    [[nodiscard]] constexpr bool begin_handler_exit(WebSessionLease lease) noexcept {
+        auto* slot=find(lease);
+        if(!slot||slot->phase!=WebSessionPhase::active)return false;
+        slot->phase=WebSessionPhase::awaiting_handler_teardown;return true;
+    }
+    // A close callback starts teardown before SDK context cleanup and slot
+    // retirement. Never infer closure or drained work from callback entry.
+    [[nodiscard]] constexpr bool observe_teardown_entered(WebSessionLease lease) noexcept {
+        auto* slot=find(lease);
+        if(!slot||slot->phase==WebSessionPhase::teardown_entered||
+           slot->phase==WebSessionPhase::closed_waiting_drain)return false;
+        slot->phase=WebSessionPhase::teardown_entered;return true;
+    }
     // Only the async SDK initiation result is recorded here. Even a claimed
     // confirmed result is not an authenticated observed closure.
     [[nodiscard]] constexpr bool record_close_result(WebSessionLease lease,WebProviderRelease result) noexcept {
@@ -87,7 +104,7 @@ public:
         if(!slot||slot->phase==WebSessionPhase::closed_waiting_drain)return false;
         slot->phase=WebSessionPhase::closed_waiting_drain;return true;
     }
-    // Separate backend proof that all queued fd-only work and old callbacks
+    // Separate backend proof that all queued fd/SDK-slot work and old callbacks
     // are drained or invalidated; only now may the descriptor be claimed.
     [[nodiscard]] constexpr bool observe_drained(WebSessionLease lease) noexcept {
         auto* slot=find(lease);
