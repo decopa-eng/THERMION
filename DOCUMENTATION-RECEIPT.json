@@ -1,5 +1,92 @@
 {
-  "status": "PENDING",
-  "input_commit": "42102555329bf88c887786cf0accce20566e4044",
-  "scope": "Documentation and pinned source identity only"
+  "status": "SUCCESS",
+  "tested_commit": "56dbe564d1550c6c402d06cac28eb1c41f07e877",
+  "run_id": 51707042131,
+  "job_id": 159841870493,
+  "checkout_verified": true,
+  "warning_markers": 0,
+  "result": {
+    "passed": true,
+    "errors": [],
+    "negative_cases": [
+      {
+        "name": "stale master",
+        "rejected": true
+      },
+      {
+        "name": "stale workflow",
+        "rejected": true
+      },
+      {
+        "name": "task inflation",
+        "rejected": true
+      },
+      {
+        "name": "missing P0",
+        "rejected": true
+      },
+      {
+        "name": "invented product closure",
+        "rejected": true
+      },
+      {
+        "name": "wrong receipt",
+        "rejected": true
+      },
+      {
+        "name": "source drift promotion",
+        "rejected": true
+      },
+      {
+        "name": "false independence",
+        "rejected": true
+      },
+      {
+        "name": "physical permission",
+        "rejected": true
+      },
+      {
+        "name": "exclusive ownership",
+        "rejected": true
+      },
+      {
+        "name": "wrong next stage",
+        "rejected": true
+      },
+      {
+        "name": "missing checker",
+        "rejected": true
+      },
+      {
+        "name": "broken canonical link",
+        "rejected": true
+      }
+    ],
+    "document_link_count": 236,
+    "documents_checked": 15,
+    "pinned_records": 912,
+    "unchanged_records": 907,
+    "recorded_editorial_deltas": [
+      "research/CONSOLIDATED-RESEARCH.md",
+      "research/README.md",
+      "research/agent01/HANDOFF.md",
+      "research/agent02/HANDOFF.md",
+      "research/agent98/HANDOFF.md"
+    ],
+    "scope": "Documentation consistency only; not product or independent evidence."
+  },
+  "regression_runs": [
+    {
+      "scope": "architecture",
+      "tested_commit": "f0a08605d99fc2637886c5e2eea6cdc005931e4e",
+      "run_id": 51706817877,
+      "conclusion": "success"
+    },
+    {
+      "scope": "workflow",
+      "tested_commit": "42102555329bf88c887786cf0accce20566e4044",
+      "run_id": 51706936759,
+      "conclusion": "success"
+    }
+  ]
 }

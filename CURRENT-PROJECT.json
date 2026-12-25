@@ -131,7 +131,13 @@
   "note": "Live HEAD and actual receipts take precedence; this is an index, not an authorization or new product evidence.",
   "documentation_verification": {
     "receipt": "DOCUMENTATION-RECEIPT.json",
-    "status": "PENDING",
-    "review": "DOCUMENTATION-REVIEW.md"
+    "status": "SUCCESS",
+    "review": "DOCUMENTATION-REVIEW.md",
+    "tested_commit": "56dbe564d1550c6c402d06cac28eb1c41f07e877",
+    "run_id": 51707042131,
+    "negative_cases": 13,
+    "document_links": 236,
+    "unchanged_pinned_records": 907,
+    "editorial_deltas": 5
   }
 }

@@ -11,3 +11,7 @@
 | 5 | No unified current-document index or automated documentation checker. | Manifest and consistency check; verification pending. |
 
 Raw reports, historical records and prior receipts remain intact. No feature, source transfer, independent admission, product code or physical action.
+
+## Verified documentation closeout
+
+[Documentation CI](https://github.com/decopa-eng/THERMION/actions/runs/51707042131) tested `56dbe564d1550c6c402d06cac28eb1c41f07e877`: PASS, 13/13 negative fixtures rejected, 236 local link targets checked across 15 active documents, 912 pinned report/supporting records checked (907 unchanged, five exact recorded editorial deltas), zero errors/warnings. Architecture regression [51706817877](https://github.com/decopa-eng/THERMION/actions/runs/51706817877) and workflow regression [51706936759](https://github.com/decopa-eng/THERMION/actions/runs/51706936759) completed successfully after their respective document updates. See [receipt](DOCUMENTATION-RECEIPT.json). These checks are editorial and design/plan regressions, not independent product acceptance. Original historical snapshots are retained. Next work remains WF-01; no product task or gate closed.
