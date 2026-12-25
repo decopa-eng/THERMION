@@ -1,0 +1,52 @@
+{
+  "status": "VERIFIED_INHIBIT_ONLY_HOST_OBSERVER_REV01",
+  "tested_commit": "40f8714f5a2f294bd3e859ffc02c947da24a1a7c",
+  "run_id": 51739691065,
+  "host_jobs": [
+    {
+      "job_id": 159947472504,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "safety_checks": 159,
+      "ctest_cases": 4,
+      "translation_units": 8,
+      "sanitized": false,
+      "effective_cpp_standard": "gnu++23",
+      "warning_markers": 0
+    },
+    {
+      "job_id": 159947473015,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "safety_checks": 159,
+      "ctest_cases": 4,
+      "translation_units": 8,
+      "sanitized": true,
+      "effective_cpp_standard": "gnu++23",
+      "warning_markers": 0
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51739691128,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51739691122,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51739691125,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    }
+  ],
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "scope": "Isolated inhibit-only mock; no physical or product acceptance, no permission.",
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0
+}

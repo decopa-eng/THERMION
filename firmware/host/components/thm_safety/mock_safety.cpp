@@ -1,5 +1,28 @@
 #include "thm/mock_safety.hpp"
+#include <limits>
 namespace thm {
+namespace {
+constexpr MockFaultMask reason(SampleStatus s) noexcept {
+    switch(s) {
+    case SampleStatus::open_circuit: return fault_bit(MockFault::sensor_open);
+    case SampleStatus::short_circuit: return fault_bit(MockFault::sensor_short);
+    case SampleStatus::acquisition_failure: return fault_bit(MockFault::sensor_acquisition);
+    case SampleStatus::out_of_range: return fault_bit(MockFault::sensor_range);
+    case SampleStatus::conversion_failure: return fault_bit(MockFault::sensor_conversion);
+    default: return 0;
+    }
+}
+constexpr MockFaultMask reason(Acquisition s) noexcept {
+    switch(s) {
+    case Acquisition::open_circuit: return fault_bit(MockFault::sensor_open);
+    case Acquisition::short_circuit: return fault_bit(MockFault::sensor_short);
+    case Acquisition::acquisition_failure: return fault_bit(MockFault::sensor_acquisition);
+    case Acquisition::out_of_range: return fault_bit(MockFault::sensor_range);
+    case Acquisition::conversion_failure: return fault_bit(MockFault::sensor_conversion);
+    default: return 0;
+    }
+}
+}
 MockSafety::MockSafety(MockSafetyConfig c) noexcept
     : config_(c), configured_(c.generation!=0 &&
         c.sensor.chamber_id!=0 && c.sensor.element_id!=0 &&
@@ -33,6 +56,8 @@ MockSafetyDecision MockSafety::evaluate(MockSafetyInput const& in) noexcept {
         add(MockFault::snapshot);
     for(std::size_t i=0;i<raw.channels.size();++i) {
         auto const& ch=raw.channels[i];
+        current |= reason(ch.status);
+        if(ch.raw) current |= reason(ch.raw->acquisition);
         if(ch.status!=SampleStatus::valid || !ch.raw) {
             add(MockFault::snapshot);
             continue;
@@ -61,12 +86,24 @@ MockSafetyDecision MockSafety::evaluate(MockSafetyInput const& in) noexcept {
         if(a.cohort!=b.cohort || skew>config_.sensor.maximum_skew)
             add(MockFault::coherence);
     }
+    // Increment for each new active-fault transition, including recurrence of a
+    // previously latched reason after it temporarily ceased being active.
+    // Never recycle an exhausted incident identity.
+    if((current & ~prior_current_)!=0U && !incident_exhausted_) {
+        if(incident_==std::numeric_limits<std::uint64_t>::max())
+            incident_exhausted_=true;
+        else ++incident_;
+    }
+    if(incident_exhausted_) add(MockFault::incident_exhausted);
+    prior_current_=current;
     latched_|=current;
-    return {current,latched_,in.stop_asserted};
+    return {current,latched_,in.stop_asserted,incident_};
 }
-MockAcknowledge MockSafety::acknowledge(MockSafetyInput const& in) noexcept {
+MockAcknowledge MockSafety::acknowledge(MockSafetyInput const& in,
+                                        std::uint64_t expected_incident) noexcept {
     auto const decision=evaluate(in);
-    if(!decision.stop_asserted || decision.current!=0)
+    if(!decision.stop_asserted || decision.current!=0 || decision.latched==0 ||
+       expected_incident==0 || decision.incident!=expected_incident)
         return MockAcknowledge::refused;
     latched_=0;
     return MockAcknowledge::cleared_without_rearm;

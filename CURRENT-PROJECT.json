@@ -491,10 +491,10 @@
     "rev02_receipt": "WF06-SENSOR-REV02-RECEIPT.json"
   },
   "wf07": {
-    "status": "INHIBIT_ONLY_HOST_OBSERVER_CI_PENDING",
+    "status": "INHIBIT_ONLY_SAFETY_REV02_CI_PENDING",
     "scope": "HOST_ONLY_NO_PERMIT_OR_BACKEND",
     "module": "thm_safety",
-    "contract_revision": 1,
+    "contract_revision": 2,
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
     "paths": [
@@ -502,6 +502,9 @@
       "firmware/host/components/thm_safety/include/thm/mock_safety.hpp",
       "firmware/host/components/thm_safety/mock_safety.cpp",
       "firmware/host/tests/safety_tests.cpp"
-    ]
+    ],
+    "rev01_receipt": "WF07-SAFETY-REV01-RECEIPT.json",
+    "safety_checks_per_profile": 159,
+    "next": "Verify incident-bound acknowledgement and distinct synthetic acquisition reasons. No permit/backend."
   }
 }

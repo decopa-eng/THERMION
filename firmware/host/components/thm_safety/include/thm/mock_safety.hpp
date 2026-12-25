@@ -8,6 +8,9 @@ class MockSafety final {
     std::optional<Tick> last_now_{};
     std::optional<std::uint64_t> last_authority_{};
     MockFaultMask latched_{};
+    MockFaultMask prior_current_{};
+    std::uint64_t incident_{};
+    bool incident_exhausted_{};
     bool clock_fault_{};
     bool configured_{};
 public:
@@ -17,6 +20,7 @@ public:
     [[nodiscard]] MockSafetyDecision evaluate(MockSafetyInput const& in) noexcept;
     // Explicit request, freshly evaluated prerequisites and asserted STOP.
     // Cannot clear a terminal timebase fault or create heating authority.
-    [[nodiscard]] MockAcknowledge acknowledge(MockSafetyInput const& in) noexcept;
+    [[nodiscard]] MockAcknowledge acknowledge(MockSafetyInput const& in,
+                                               std::uint64_t expected_incident) noexcept;
 };
 }

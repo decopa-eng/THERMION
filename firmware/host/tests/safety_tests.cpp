@@ -27,7 +27,7 @@ template<class F> void reject(MockFault fault,F mutate) {
     mutate(in);
     auto const d=supervisor.evaluate(in);
     check(has(d.current,fault)&&has(d.latched,fault)&&d.inhibited(),"fault inhibits and latches");
-    check(supervisor.acknowledge(in)==MockAcknowledge::refused,"fault acknowledgement refused");
+    check(supervisor.acknowledge(in,d.incident)==MockAcknowledge::refused,"fault acknowledgement refused");
 }
 }
 static_assert(!std::is_copy_constructible_v<MockSafety>);
@@ -79,14 +79,14 @@ int main(){
     recovered.stop_asserted=false;
     auto still=latch.evaluate(recovered);
     check(still.current==0&&still.latched==both.latched&&still.inhibited(),"healthy data cannot clear latch");
-    check(latch.acknowledge(recovered)==MockAcknowledge::refused,"STOP required");
+    check(latch.acknowledge(recovered,both.incident)==MockAcknowledge::refused,"STOP required");
     recovered.stop_asserted=true;
-    check(latch.acknowledge(recovered)==MockAcknowledge::cleared_without_rearm,"explicit acknowledgement");
+    check(latch.acknowledge(recovered,both.incident)==MockAcknowledge::cleared_without_rearm,"explicit acknowledgement");
     check(latch.evaluate(recovered).latched==0&&latch.evaluate(recovered).inhibited(),"cleared still inhibited");
     MockSafety time(config);
     check(time.evaluate(healthy(20)).current==0,"clock baseline");
     check(has(time.evaluate(healthy(19)).current,MockFault::clock),"clock regression");
-    check(time.acknowledge(healthy(21))==MockAcknowledge::refused,"terminal clock fault");
+    check(time.acknowledge(healthy(21),1)==MockAcknowledge::refused,"terminal clock fault");
     MockSafety authority(config);
     auto high=healthy();high.authority_generation=2;
     check(authority.evaluate(high).current==0,"authority baseline");
@@ -96,11 +96,53 @@ int main(){
     auto wrong=config;wrong.sensor.element_id=wrong.sensor.chamber_id;
     MockSafety invalid(wrong);
     check(has(invalid.evaluate(healthy()).current,MockFault::config),"invalid configuration");
-    check(invalid.acknowledge(healthy())==MockAcknowledge::refused,"invalid config cannot clear");
+    check(invalid.acknowledge(healthy(),1)==MockAcknowledge::refused,"invalid config cannot clear");
     MockSafety max_time(config);
     auto m=healthy(std::numeric_limits<Tick>::max());
     check(max_time.evaluate(m).current==0,"maximum tick");
     check(has(max_time.evaluate(healthy(0)).current,MockFault::clock),"wrap rejected");
+    // Acknowledgement is bound to the current fault incident, never to
+    // a previously observed reason mask or a cached successful evaluation.
+    MockSafety incidents(config);
+    auto i=healthy();
+    check(incidents.acknowledge(i,0)==MockAcknowledge::refused,"no incident to acknowledge");
+    i.cooling=MockEvidence::failed;
+    auto first=incidents.evaluate(i);
+    check(first.incident==1,"first incident");
+    check(incidents.evaluate(i).incident==first.incident,"continuous fault does not churn incident");
+    auto clean=healthy(11);
+    check(incidents.evaluate(clean).latched==first.latched,"latent incident survives recovery");
+    i=healthy(12); i.cooling=MockEvidence::failed;
+    auto recurring=incidents.evaluate(i);
+    check(recurring.incident==first.incident+1 && recurring.latched==first.latched,"same fault recurrence new incident");
+    clean=healthy(13);
+    check(incidents.acknowledge(clean,first.incident)==MockAcknowledge::refused,"old acknowledgement refused");
+    check(incidents.evaluate(clean).latched!=0,"old acknowledgement preserves latch");
+    check(incidents.acknowledge(clean,recurring.incident)==MockAcknowledge::cleared_without_rearm,"current incident cleared only");
+    check(incidents.acknowledge(clean,recurring.incident)==MockAcknowledge::refused,"duplicate clear refused");
+    i=healthy(14); i.deadline=MockEvidence::failed;
+    auto next=incidents.evaluate(i);
+    check(next.incident>recurring.incident&&next.inhibited(),"new incident after clear");
+    i.protection=MockEvidence::failed;
+    auto expanded=incidents.evaluate(i);
+    check(expanded.incident>next.incident,"new active reason rotates incident");
+    check(incidents.acknowledge(i,next.incident)==MockAcknowledge::refused,"old incident plus active fault refused");
+    clean=healthy(15);
+    check(incidents.acknowledge(clean,next.incident)==MockAcknowledge::refused,"old incident after recovery refused");
+    check(incidents.acknowledge(clean,expanded.incident)==MockAcknowledge::cleared_without_rearm,"new incident acknowledged");
+    // Distinct observed acquisition fault reasons survive invalid raw status.
+    constexpr Acquisition acquisition_faults[]{Acquisition::open_circuit,Acquisition::short_circuit,
+        Acquisition::acquisition_failure,Acquisition::out_of_range,Acquisition::conversion_failure};
+    constexpr SampleStatus sample_faults[]{SampleStatus::open_circuit,SampleStatus::short_circuit,
+        SampleStatus::acquisition_failure,SampleStatus::out_of_range,SampleStatus::conversion_failure};
+    constexpr MockFault reason_faults[]{MockFault::sensor_open,MockFault::sensor_short,
+        MockFault::sensor_acquisition,MockFault::sensor_range,MockFault::sensor_conversion};
+    for(std::size_t k=0;k<5;++k) {
+        for(std::size_t ch=0;ch<2;++ch) {
+            reject(reason_faults[k],[=](auto& x){x.raw.channels[ch].status=sample_faults[k];});
+            reject(reason_faults[k],[=](auto& x){x.raw.channels[ch].raw->acquisition=acquisition_faults[k];});
+        }
+    }
     std::printf("THERMION_SAFETY_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
