@@ -30,3 +30,7 @@ jobs:
           cmake -S firmware/update_mock -B "$RUNNER_TEMP/update" -DTHM_SANITIZERS=${{ matrix.sanitizer }} -DCMAKE_BUILD_TYPE=Debug
           cmake --build "$RUNNER_TEMP/update" --parallel 2
           ctest --test-dir "$RUNNER_TEMP/update" --output-on-failure -V
+      - name: Actual offline byte verification tests
+        if: matrix.sanitizer == 'OFF'
+        working-directory: firmware/update_mock
+        run: python3 -m unittest discover -s tests -p test_artifact.py -v

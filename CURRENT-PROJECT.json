@@ -75772,7 +75772,7 @@
     }
   },
   "wf14": {
-    "status": "REV03_VERIFIED_REV04_RECONCILIATION_CI_PENDING",
+    "status": "REV04_VERIFIED_REV05_ACTUAL_ARTIFACT_CHECK_CI_PENDING",
     "scope": "SEPARATE_HOST_ONLY_NO_OPERATION_OR_PROVIDER_SELECTION",
     "contract_revision": 1,
     "paths": [
@@ -75790,7 +75790,9 @@
       "firmware/update_mock/tests/checkpoint_tests.cpp",
       "firmware/update_mock/include/update_reconciliation.hpp",
       "firmware/update_mock/update_reconciliation.cpp",
-      "firmware/update_mock/tests/reconciliation_tests.cpp"
+      "firmware/update_mock/tests/reconciliation_tests.cpp",
+      "firmware/update_mock/verify_artifact.py",
+      "firmware/update_mock/tests/test_artifact.py"
     ],
     "task_ids": [
       "THM-WP-OTA-02",
@@ -75800,19 +75802,23 @@
       "THM-WP-OTA-06",
       "THM-WP-OTA-07",
       "THM-WP-OTA-08",
-      "THM-WP-OTA-12"
+      "THM-WP-OTA-12",
+      "THM-WP-USB-04",
+      "THM-WP-USB-05"
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
     "declared_checks_per_profile": 5153,
-    "next": "Verify two-copy restart reconciliation CI; no physical or durable-storage admission.",
-    "receipt": "WF14-CHECKPOINT-REV03-RECEIPT.json",
-    "tested_commit": "9fe050e81084c7c4033410f5bc408e70ccedbdf1",
-    "run_id": 51843334167,
-    "verified_checks_per_profile": 159822,
+    "next": "Verify actual offline SHA-256 verifier tests; no signature or format verification or operation authority.",
+    "receipt": "WF14-RECONCILIATION-REV04-RECEIPT.json",
+    "tested_commit": "2e8613c64f5013771ddd962707b1238bda47c0bc",
+    "run_id": 51843689798,
+    "verified_checks_per_profile": 161004,
     "lifecycle_revision": 1,
     "checkpoint_revision": 1,
     "checkpoint_bytes": 166,
-    "reconciliation_revision": 1
+    "reconciliation_revision": 1,
+    "artifact_verifier_revision": 1,
+    "artifact_unit_tests_declared": 20
   }
 }

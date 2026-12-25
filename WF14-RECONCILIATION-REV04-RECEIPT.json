@@ -1,0 +1,25 @@
+{
+  "status": "VERIFIED_OFFLINE_RECONCILIATION_ONLY",
+  "tested_commit": "2e8613c64f5013771ddd962707b1238bda47c0bc",
+  "run_id": 51843689798,
+  "jobs": {
+    "normal": 160280125498,
+    "sanitizer": 160280125194
+  },
+  "image_checks_per_profile": 5153,
+  "lifecycle_checks_per_profile": 22050,
+  "checkpoint_checks_per_profile": 132619,
+  "reconciliation_checks_per_profile": 1182,
+  "checks_per_profile": 161004,
+  "ctest_per_profile": 4,
+  "warning_markers_per_profile": 0,
+  "other_workflows": [
+    51843689787,
+    51843689828,
+    51843689824,
+    51843689822
+  ],
+  "physical_operation_authorized": false,
+  "durable_storage_verified": false,
+  "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE"
+}
