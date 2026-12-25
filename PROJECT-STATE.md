@@ -1,6 +1,6 @@
 # THERMION — Current project state and continuity ledger
 
-Last updated: 2026-12-25 | Input baseline: `ea6101a9a8da70d2276c79b7542e1cbe260410aa` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
+Last updated: 2026-12-25 | Input baseline: `b3f9213fbf1fba05cab09032ff414acdefc93e23` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
 
 ## Current phase
 
@@ -62,3 +62,5 @@ Date / agent and role / input HEAD / branch or PR / task IDs / status / changed 
 - Next: independent neutral contract review and admitted implementation; verify real generated dependency/include/link graph, capability ownership, lifecycle and resource budgets. Existing 342 tasks, 8/16 optimization evidence, all P0 and clean-room gates unchanged.
 
 - Rev 02.1 follow-up: committed graph independently rechecked using topological elimination (3/3 acyclic, exclusive raw backend). Added [runtime ports](spec/MODULE-PORTS.md) and declarative checker; 26/26 negative runtime-binding cases rejected. Total 57/57 design mutations rejected; not product tests. CI run for combined checks not yet verified. No changes to backlog counts or acceptance gates.
+
+- Rev 02.2: graph + port CI verified at `b3f9213fbf1fba05cab09032ff414acdefc93e23`: [run 51700700905](https://github.com/decopa-eng/THERMION/actions/runs/51700700905), 57/57 rejected mutations, two passing checkers. Added exact reviewed dependency/profile policy and 17 essential port rules (20/20 additional negative cases rejected in review environment); pinned official checkout v7.0.1 Node24 action. Combined 77 declared design mutations; combined CI not yet verified. No product acceptance or new hardware/target execution.

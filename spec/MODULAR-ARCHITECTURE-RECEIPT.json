@@ -568,6 +568,184 @@
         ],
         "passed": true
       }
+    },
+    {
+      "pass": 6,
+      "method": "Read actual GitHub Actions job logs at pinned graph/port commit",
+      "result": {
+        "commit": "b3f9213fbf1fba05cab09032ff414acdefc93e23",
+        "run_id": 51700700905,
+        "job_id": 159821143554,
+        "log_chars": 38390,
+        "passed_markers": 2,
+        "rejected_mutation_markers": 57,
+        "checkout_verified": true,
+        "conclusion": "success",
+        "warning": "checkout v4 Node20 deprecation"
+      }
+    },
+    {
+      "pass": 7,
+      "method": "Lock reviewed dependency/profile boundaries and essential functional ports; replace deprecated checkout with pinned Node24 release",
+      "results": {
+        "baseline": {
+          "errors": [],
+          "stats": {
+            "reviewed_components": 33,
+            "reviewed_profiles": 3,
+            "essential_functional_ports": 17
+          }
+        },
+        "negative_cases": [
+          {
+            "name": "wifi coupled to mqtt",
+            "rejected": true,
+            "errors": [
+              "unreviewed module dependency/area thm_wifi"
+            ]
+          },
+          {
+            "name": "API direct storage dependency",
+            "rejected": true,
+            "errors": [
+              "unreviewed module dependency/area thm_api"
+            ]
+          },
+          {
+            "name": "runtime concrete sensor dependency",
+            "rejected": true,
+            "errors": [
+              "unreviewed module dependency/area thm_runtime"
+            ]
+          },
+          {
+            "name": "storage coupled to update",
+            "rejected": true,
+            "errors": [
+              "unreviewed module dependency/area thm_storage"
+            ]
+          },
+          {
+            "name": "missing core contract dependency",
+            "rejected": true,
+            "errors": [
+              "unreviewed module dependency/area thm_regulation"
+            ]
+          },
+          {
+            "name": "unexpected printer header export",
+            "rejected": true,
+            "errors": [
+              "unreviewed module dependency/area thm_auth"
+            ]
+          },
+          {
+            "name": "area relabel bypass",
+            "rejected": true,
+            "errors": [
+              "unreviewed module dependency/area thm_mqtt"
+            ]
+          },
+          {
+            "name": "mock profile unexpectedly broadened",
+            "rejected": true,
+            "errors": [
+              "unreviewed profile selection host_mock"
+            ]
+          },
+          {
+            "name": "target mock missing local UI",
+            "rejected": true,
+            "errors": [
+              "unreviewed profile selection target_mock"
+            ]
+          },
+          {
+            "name": "unconditional raw gate dependency",
+            "rejected": true,
+            "errors": [
+              "unreviewed module dependency/area thm_output_gate"
+            ]
+          },
+          {
+            "name": "invalid null conditional edge",
+            "rejected": true,
+            "errors": [
+              "reviewed gate conditional edge"
+            ]
+          },
+          {
+            "name": "relaxed advisory policy",
+            "rejected": true,
+            "errors": [
+              "advisory policy change"
+            ]
+          },
+          {
+            "name": "missing clock",
+            "rejected": true,
+            "errors": [
+              "missing/changed essential functional port clock"
+            ]
+          },
+          {
+            "name": "missing config snapshot",
+            "rejected": true,
+            "errors": [
+              "missing/changed essential functional port validated_config"
+            ]
+          },
+          {
+            "name": "PID receives wrong input",
+            "rejected": true,
+            "errors": [
+              "missing/changed essential functional port control_snapshot"
+            ]
+          },
+          {
+            "name": "missing heater request",
+            "rejected": true,
+            "errors": [
+              "missing/changed essential functional port heater_request"
+            ]
+          },
+          {
+            "name": "missing TLS policy",
+            "rejected": true,
+            "errors": [
+              "missing/changed essential functional port trust_policy"
+            ]
+          },
+          {
+            "name": "missing printer observation",
+            "rejected": true,
+            "errors": [
+              "missing/changed essential functional port printer_observation_prusa"
+            ]
+          },
+          {
+            "name": "missing credential store",
+            "rejected": true,
+            "errors": [
+              "missing/changed essential functional port credential_store"
+            ]
+          },
+          {
+            "name": "missing config consumer",
+            "rejected": true,
+            "errors": [
+              "missing/changed essential functional port validated_config"
+            ]
+          }
+        ],
+        "passed": true
+      },
+      "checkout": {
+        "release": "v7.0.1",
+        "commit": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "runtime": "node24",
+        "source": "https://github.com/actions/checkout/releases/tag/v7.0.1"
+      }
     }
   ],
   "no_firmware": true,

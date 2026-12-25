@@ -43,3 +43,5 @@ The owner may assign or replace agents without notice; no permanent single-agent
 Modularity update: [Rev 02 design](spec/MODULAR-ARCHITECTURE.md) proposes 33 logical components; [graph](spec/MODULE-GRAPH.json) and [review](spec/MODULAR-ARCHITECTURE-REVIEW.md) are machine-checkable design evidence, not implemented product firmware.
 
 Rev 02.1 adds [explicit runtime port and capability bindings](spec/MODULE-PORTS.md) and a second design checker; no product implementation yet.
+
+Rev 02.2 adds a reviewed dependency/profile and essential-port guard. All architecture checks are design-only; actual generated dependency and product validation remain open.

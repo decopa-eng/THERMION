@@ -6,6 +6,7 @@ on:
       - 'spec/MODULE-PORTS.json'
       - 'spec/MODULE-PORTS.md'
       - 'tools/check_modular_ports.cjs'
+      - 'tools/check_modular_policy.cjs'
       - 'spec/MODULAR-ARCHITECTURE*.md'
       - 'tools/check_modular_architecture.cjs'
       - '.github/workflows/modular-architecture.yml'
@@ -15,6 +16,7 @@ on:
       - 'spec/MODULE-PORTS.json'
       - 'spec/MODULE-PORTS.md'
       - 'tools/check_modular_ports.cjs'
+      - 'tools/check_modular_policy.cjs'
       - 'spec/MODULAR-ARCHITECTURE*.md'
       - 'tools/check_modular_architecture.cjs'
       - '.github/workflows/modular-architecture.yml'
@@ -25,10 +27,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, Node24
         with:
           persist-credentials: false
       - name: Validate proposed graph and mutation tests
         run: node tools/check_modular_architecture.cjs
       - name: Validate runtime port and authority boundaries
         run: node tools/check_modular_ports.cjs
+      - name: Validate reviewed dependency and essential port policy
+        run: node tools/check_modular_policy.cjs

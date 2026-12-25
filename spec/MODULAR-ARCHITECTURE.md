@@ -1,6 +1,6 @@
 # THERMION — Modular firmware architecture contract
 
-Revision 02.1 | 2026-12-25 | Owner requires fully modular firmware; iterative architecture review. Supersedes Rev 01 component proposal. **DESIGN ONLY**: reviewed internally by an exposed analyst, not independent clean-room admission, physical acceptance or implementation. The 33 logical components are a proposed refinement; no requirement to create 33 tasks, heaps, binaries or runtime instances.
+Revision 02.2 | 2026-12-25 | Owner requires fully modular firmware; iterative architecture review. Supersedes Rev 01 component proposal. **DESIGN ONLY**: reviewed internally by an exposed analyst, not independent clean-room admission, physical acceptance or implementation. The 33 logical components are a proposed refinement; no requirement to create 33 tasks, heaps, binaries or runtime instances.
 
 ## 1. Architecture invariants and stop criteria
 
@@ -111,3 +111,7 @@ Run `node tools/check_modular_architecture.cjs` from repository root. It checks 
 ## 10. Runtime binding refinement (Rev 02.1)
 
 [Runtime port contract](MODULE-PORTS.md) and [machine-readable binding registry](MODULE-PORTS.json) make runtime service and authority relationships explicit. Distinguish compile dependency from injected runtime service and physical capability. The exclusive raw output provider, supervisor permit, authority epoch, local STOP, remote API and maintenance/flash coordination now have named binding constraints. Actual runtime order, callback lifetimes, deadline and physical evidence remain implementation obligations. Run `node tools/check_modular_ports.cjs` as well as the graph checker. Candidate printer protocol bindings are proposals, not validated device capabilities.
+
+## 11. Reviewed revision guard (Rev 02.2)
+
+The architecture now has three complementary checks: structural compile graph, privileged runtime bindings, and reviewed revision policy. Run `node tools/check_modular_policy.cjs` in addition to the other two. The revision guard rejects unreviewed first-party edges, module role/profile changes and missing essential functional ports; it intentionally requires an explicit review when a legitimate architecture revision alters those boundaries. Do not edit the guard merely to silence a test. SDK transitive build graph and actual source/link enforcement still require real implementation. Profiles here are design fixtures, not the final selected product feature configuration. The fully populated product candidate is not a mandate to enable optional features. No numeric resource budgets, product GPIOs, timing or physical acceptance admitted.
