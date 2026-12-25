@@ -1,0 +1,42 @@
+{
+  "status": "VERIFIED_SYNTHETIC_TLS_REV10",
+  "tested_commit": "c759788f7df98d5f85b4a585cd5fe50d7408a7d9",
+  "run_id": 51766147098,
+  "job_ids": [
+    160032448273,
+    160032448787
+  ],
+  "profiles": [
+    "normal",
+    "ASan/UBSan"
+  ],
+  "existing_host_checks_per_profile": 1667,
+  "wifi_checks_per_profile": 83,
+  "http_session_checks_per_profile": 93,
+  "http_request_checks_per_profile": 12951,
+  "mqtt_checks_per_profile": 2900,
+  "websocket_checks_per_profile": 2955,
+  "tls_checks_per_profile": 94,
+  "total_checks_per_profile": 20743,
+  "ctest_per_profile": 21,
+  "warning_markers": 0,
+  "other_successful_runs": [
+    51766147017,
+    51766147006,
+    51766147075
+  ],
+  "network_compile_audit": {
+    "translation_units": 12,
+    "owners": 5,
+    "negative_cases": 8
+  },
+  "previous_failure": "WF10-TLS-REV09-FAILURE.json",
+  "scope": "SERIALIZED_SYNTHETIC_POLICY_AND_TEST_COMPOSITION_ONLY",
+  "limits": [
+    "No cryptographic TLS validation or actual transport security enforcement; existing synthetic transport steps accept test witnesses.",
+    "Policy retirement must explicitly cancel dependent owners; no automatic production composition.",
+    "No target resource measurement, physical operation or product acceptance."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
