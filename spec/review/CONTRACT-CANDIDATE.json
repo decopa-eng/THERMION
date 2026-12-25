@@ -2493,5 +2493,6 @@
       "state": "NOT_EXECUTED"
     }
   ],
-  "limits": "Neutral design candidate for reviewer selection only. No approved implementation input, concrete product parameters, hardware binding or code. Only an independently approved exact subset may be exported; no reviewer-only file or repository history."
+  "limits": "Neutral design candidate for reviewer selection only. No approved implementation input, concrete product parameters, hardware binding or code. Only an independently approved exact subset may be exported; no reviewer-only file or repository history.",
+  "profile_interpretation": "product_candidate is a design superset, not selected product scope or authority to bind hardware; the reviewed feature selection must project an admitted dependency-closed subset. hardware_outputs describes design capability only; it never grants execution or energization."
 }

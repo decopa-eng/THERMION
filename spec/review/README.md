@@ -23,3 +23,5 @@ Status: REVIEW PREPARATION ONLY. No actual reviewer, independent attestation, ap
 | PORT | 62 |
 
 [Manifest](MANIFEST.json) pins prior WF-01 files and records reviewer-only boundaries. [Existing review submission](../WF02-REVIEW-SUBMISSION.md) remains controlling. All 25 acceptance domains, 14 SAF and five P0 gates remain open. WF-03 existing component-only evidence is reusable; no new product link or runtime evidence claimed.
+
+The product-candidate profile lists the design superset; its hardware-output capability is not operational permission. Review only selected dependency-closed features. The automated preparation check records SHA-256 for exact candidate and reviewer-only files and validates negative cases. This is not an automated approval mechanism.

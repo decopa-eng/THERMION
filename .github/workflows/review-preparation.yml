@@ -1,0 +1,39 @@
+name: Independent review preparation
+on:
+  push:
+    paths:
+      - 'spec/review/**'
+      - 'spec/neutral/**'
+      - 'spec/WF0*.md'
+      - 'spec/WF01-SOURCE-TRACE.json'
+      - 'CURRENT-PROJECT.json'
+      - 'WF01-RECEIPT.json'
+      - 'WF02-PREPARATION-RECEIPT.json'
+      - 'AGENTS.md'
+      - 'AGENT-HANDOVER.md'
+      - 'tools/check_review_preparation.cjs'
+      - '.github/workflows/review-preparation.yml'
+  pull_request:
+    paths:
+      - 'spec/review/**'
+      - 'spec/neutral/**'
+      - 'spec/WF0*.md'
+      - 'spec/WF01-SOURCE-TRACE.json'
+      - 'CURRENT-PROJECT.json'
+      - 'WF01-RECEIPT.json'
+      - 'WF02-PREPARATION-RECEIPT.json'
+      - 'AGENTS.md'
+      - 'AGENT-HANDOVER.md'
+      - 'tools/check_review_preparation.cjs'
+      - '.github/workflows/review-preparation.yml'
+permissions:
+  contents: read
+jobs:
+  review-preparation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: node tools/check_review_preparation.cjs

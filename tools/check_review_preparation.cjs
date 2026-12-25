@@ -1,0 +1,43 @@
+#!/usr/bin/env node
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),cp=require("node:child_process");
+const root=path.join(__dirname,".."),read=p=>fs.readFileSync(path.join(root,p),"utf8"),j=p=>JSON.parse(read(p)),clone=x=>JSON.parse(JSON.stringify(x));
+const uniq=a=>new Set(a).size===a.length,same=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&uniq(a)&&a.length===b.length&&a.every(x=>b.includes(x)),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const m=j("CURRENT-PROJECT.json"),f=j("spec/review/MANIFEST.json"),d=j("spec/review/DECISIONS.json"),c=j("spec/review/CONTRACT-CANDIDATE.json");
+const s=j("spec/neutral/BEHAVIORAL-SPECIFICATION.json"),r=j("spec/neutral/RISK-REGISTER.json"),v=j("spec/neutral/VERIFICATION-PLAN.json"),g=j("spec/MODULE-GRAPH.json"),p=j("spec/MODULE-PORTS.json"),wf=j("WF01-RECEIPT.json");
+const expected={REQUIREMENT:s.requirements.map(x=>x.id),SAFETY:s.safety_requirements.map(x=>x.id),FEATURE:s.features.map(x=>x.id),OPEN_DECISION:s.decisions.map(x=>x.id),RISK:r.risks.map(x=>x.id),MODULE:g.modules.map(x=>x.id),PORT:p.bindings.map((x,i)=>"BIND-"+String(i+1).padStart(2,"0"))};
+const candidatePaths=["spec/neutral/BEHAVIORAL-SPECIFICATION.json","spec/neutral/RISK-REGISTER.json","spec/neutral/BEHAVIORAL-SPECIFICATION.md","spec/neutral/RISK-REGISTER.md"];
+const reviewerPaths=["spec/neutral/VERIFICATION-PLAN.json","spec/WF01-SOURCE-TRACE.json","spec/WF02-REVIEW-SUBMISSION.md"];
+function check(m,f,d,c){
+ const errors=[],err=x=>errors.push(x);
+ if(m.next.stage!=="WF-02"||m.wf02?.status!=="REVIEW_PREPARATION_ONLY"||m.wf02?.independent_review!==false||m.wf02?.approved_export!==false||f.status!=="REVIEW_PREPARATION_ONLY"||d.status!=="PENDING_INDEPENDENT_REVIEW"||c.status!=="CANDIDATE_REVIEW_ONLY")err("stage or status");
+ if([m.authority.independent_review,m.authority.product_implementation_admitted,m.authority.physical_operation_authorized,f.approved_export,f.independent_review,f.product_implementation_admitted,f.physical_operation_authorized,c.approved_export,d.admission.approved,d.admission.physical_authorization].some(x=>x!==false))err("false approval");
+ if([d.role.reviewer,d.role.reviewer_exposure_attestation,d.role.implementer,d.role.implementer_exposure_attestation,d.admission.review_receipt,d.admission.approved_subset].some(x=>x!==null))err("invented attestation or export");
+ if(d.decision_count!==249||m.wf02.decision_rows!==249||d.decisions.length!==249||!uniq(d.decisions.map(x=>x.type+":"+x.id)))err("decision count");
+ for(const [k,ids] of Object.entries(expected))if(!same(d.decisions.filter(x=>x.type===k).map(x=>x.id),ids))err("coverage "+k);
+ if(d.decisions.some(x=>x.disposition!=="PENDING_INDEPENDENT_REVIEW"||x.rationale!==null||x.evidence!==null||!x.question))err("false decision");
+ if(!same(f.pinned_candidates.map(x=>x.path),candidatePaths)||!same(f.reviewer_only.map(x=>x.path),reviewerPaths)||f.pinned_candidates.some(x=>x.access!=="REVIEW_CANDIDATE_NOT_ADMITTED")||f.reviewer_only.some(x=>x.access!=="REVIEWER_ONLY_NEVER_WHOLESALE_EXPORT"))err("candidate allowlist boundary");
+ if(f.derived_candidate!=="spec/review/CONTRACT-CANDIDATE.json"||f.decision_matrix!=="spec/review/DECISIONS.json"||f.input_commit!==d.candidate_baseline||f.verified_prior_blobs!==6)err("packet identity");
+ if(!eq(c.modules,g.modules.map(x=>({id:x.id,responsibility:x.role,public_dependencies:x.public_deps,private_dependencies:x.private_deps}))))err("module graph");
+ if(!eq(c.bindings,p.bindings.map((x,i)=>({record:i+1,id:x.id,provider:x.provider,consumers:x.consumers,profiles:x.profiles,kind:x.kind,obligation:x.contract}))))err("port identity");
+ if(!eq(c.profiles,g.profiles)||c.profiles.host_mock.hardware_outputs!==false||c.profiles.target_mock.hardware_outputs!==false||!c.profile_interpretation?.includes("superset"))err("profile scope");
+ if(!eq(c.verification_objectives,v.requirement_test_objectives)||c.source_spec_revision!==s.revision)err("verification candidate");
+ if(/"source_packages"|"explicit_finding_ids"|"source_package_ids"|research\/|github\.com|DragonBreath|DragonCore|EmberCore|EmberBase|GPIO\s*\d+|0x[0-9a-f]+/i.test(JSON.stringify(c)))err("restricted content pattern in contract candidate");
+ if(f.sdk_disposition.status!=="EXISTING_BOUNDED_EVIDENCE_REUSABLE")err("sdk evidence promotion");
+ return errors;
+}
+const errors=check(m,f,d,c);
+const sha=b=>crypto.createHash("sha256").update(b).digest("hex"),gitBlob=b=>crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+const pinned=[];
+for(const x of [...f.pinned_candidates,...f.reviewer_only,...f.sdk_disposition.evidence.map(y=>({path:y.path,git_blob:y.blob,access:"ANALYST_EVIDENCE_ONLY"}))]){
+ const b=fs.readFileSync(path.join(root,x.path));const blob=gitBlob(b);
+ if(blob!==x.git_blob)errors.push("candidate changed "+x.path);
+ pinned.push({path:x.path,git_blob:blob,sha256:sha(b),bytes:b.length,access:x.access});
+}
+for(const x of wf.candidate_files){const row=pinned.find(y=>y.path===x.path);if(!row||row.git_blob!==x.git_blob)errors.push("WF01 prior receipt drift "+x.path);}
+for(const p of [f.derived_candidate,f.decision_matrix,"spec/review/MANIFEST.json","spec/review/README.md"]){const b=fs.readFileSync(path.join(root,p));pinned.push({path:p,git_blob:gitBlob(b),sha256:sha(b),bytes:b.length,access:"REVIEW_PREPARATION_ONLY"});}
+const agents=read("AGENTS.md"),hand=read("AGENT-HANDOVER.md");if(!agents.includes("establish role before access")||!agents.includes("do not browse or clone this research repository")||!hand.includes("Role-gated entry")||!hand.includes("must **not** browse or clone"))errors.push("role-gated entry");
+const fixtures=[
+ ["fake reviewer",(m,f,d)=>d.role.reviewer="self"],["false approval",(m,f,d)=>d.admission.approved=true],["physical authorization",(m,f)=>f.physical_operation_authorized=true],["export claimed",(m,f,d,c)=>c.approved_export=true],["decision omission",(m,f,d)=>d.decisions.pop()],["duplicate decision",(m,f,d)=>d.decisions[1]=clone(d.decisions[0])],["decision accepted",(m,f,d)=>d.decisions[0].disposition="ACCEPT"],["analyst source added",(m,f)=>f.pinned_candidates.push(clone(f.reviewer_only[1]))],["review-only promoted",(m,f)=>f.reviewer_only[0].access="REVIEW_CANDIDATE_NOT_ADMITTED"],["wrong profile",(m,f,d,c)=>c.profiles.target_mock.hardware_outputs=true],["widen actuator consumer",(m,f,d,c)=>c.bindings.find(x=>x.id==="raw_actuator").consumers.push("thm_app")],["change module dependency",(m,f,d,c)=>c.modules[0].public_dependencies.push("thm_app")],["fabricated test",(m,f,d,c)=>c.verification_objectives[0].state="PASS"],["unqualified SDK claim",(m,f)=>f.sdk_disposition.status="PRODUCT_ACCEPTED"],["skip WF02",(m)=>m.next.stage="WF-04"],["source pointer introduced",(m,f,d,c)=>c.reference="research/CONSOLIDATED-RESEARCH.md"],["candidate identity changed",(m,f)=>f.derived_candidate="research/CONSOLIDATED-RESEARCH.md"],["review receipt fabricated",(m,f,d)=>d.admission.review_receipt="self-approved"]];
+const negative_cases=fixtures.map(([name,mut])=>{const a=clone(m),b=clone(f),q=clone(d),z=clone(c);mut(a,b,q,z);return {name,rejected:check(a,b,q,z).length>0};});if(negative_cases.some(x=>!x.rejected))errors.push("fixture accepted");
+const result={passed:errors.length===0,errors,negative_cases,review_rows:d.decisions.length,prior_blobs_verified:wf.candidate_files.length,hash_records:pinned,scope:"Review packet integrity only; no independent reviewer, approval, export or physical operation."};console.log("THERMION_WF02_PREP "+JSON.stringify(result));if(!result.passed)process.exitCode=1;

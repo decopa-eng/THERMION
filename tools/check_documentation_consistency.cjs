@@ -15,7 +15,7 @@ function validate(m,data){
  eq(m.research_snapshot.tested_commit,r.tested_commit,"snapshot commit");eq(m.research_snapshot.unconfirmed_topic_routes,data.exceptions.unconfirmed_topic_routes.length,"uncertain routes");eq(m.research_snapshot.weak_supporting_links,data.exceptions.weak_supporting_links.length,"weak links");eq(data.exceptions.tested_commit,r.tested_commit,"exception snapshot");
  for(const k of ["independent_review","product_implementation_admitted","physical_operation_authorized","exclusive_agent"])eq(m.authority[k],false,k);
  eq(m.next.stage,m.wf01?.status==="DRAFT_SUBMITTED_FOR_REVIEW"?"WF-02":"WF-01","next stage");eq(w.policy.clean_room_gate,"WF-02","admission gate");eq(w.policy.no_exclusive_agent,true,"agent policy");eq(m.checkers.architecture.length,5,"architecture checkers");eq(m.checkers.workflow.length,4,"workflow checkers");eq(uniq([...m.checkers.architecture,...m.checkers.workflow,m.checkers.documentation]),true,"checker uniqueness");
- for(const p of [...Object.values(m.canonical),...m.historical_receipts,...m.checkers.architecture,...m.checkers.workflow,m.checkers.documentation,...(m.checkers.neutral?[m.checkers.neutral]:[]),m.architecture_verification.receipt,m.workflow_verification.receipt])if(!data.files.has(p))errors.push("missing canonical path "+p);
+ for(const p of [...Object.values(m.canonical),...m.historical_receipts,...m.checkers.architecture,...m.checkers.workflow,m.checkers.documentation,...(m.checkers.neutral?[m.checkers.neutral]:[]),...(m.checkers.review_preparation?[m.checkers.review_preparation]:[]),m.architecture_verification.receipt,m.workflow_verification.receipt])if(!data.files.has(p))errors.push("missing canonical path "+p);
  return errors;
 }
 const match=(s,re)=>[...s.matchAll(re)].map(x=>x[1]);
