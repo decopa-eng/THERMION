@@ -32,14 +32,20 @@ class Chain final {
     MockGateIdentity identity_{7,1,sensor_config.epoch,1};
     bool stopped_{true};
     bool available_{true};
+    bool local_available_{true};
+    bool gate_clock_fault_{};
     MockEvidence cooling_{};
     MockEvidence protection_{};
     MockEvidence deadline_{};
     mutable MockSafetyDecision last_{};
-    MockOutputGate gate_{clock_.port(),{this,read}};
+    MockOutputGate gate_{{this,gate_time},{this,read}};
+    static Tick gate_time(void const* p) noexcept {
+        auto const& self=*static_cast<Chain const*>(p);
+        return self.gate_clock_fault_?0:*self.clock_.port().now();
+    }
     [[nodiscard]] MockSafetyInput input() const noexcept {
         auto const now=clock_.port().now();
-        return {now,sensor_.snapshot(now),identity_.config,identity_.authority,stopped_,
+        return {now,local_available_?sensor_.snapshot(now):MockSnapshot{},identity_.config,identity_.authority,stopped_,
                 deadline_,cooling_,protection_,good,good,good};
     }
     static std::optional<MockGateContext> read(void const* context) noexcept {
@@ -50,18 +56,18 @@ class Chain final {
         return MockGateContext{self.identity_,in.now,self.last_,self.cooling_};
     }
 public:
-    Chain() noexcept { (void)gate_.observe(); }
+    Chain() noexcept { (void)inspect(); }
     Chain(Chain const&)=delete;
     Chain& operator=(Chain const&)=delete;
     [[nodiscard]] MockGateIdentity identity() const noexcept {return identity_;}
     [[nodiscard]] MockSafetyDecision decision() const noexcept {return last_;}
     [[nodiscard]] MockGateResult inspect() noexcept {
-        // Local protection observation continues when the gate context link is down.
-        if(!available_) last_=safety_.evaluate(input());
+        // Local observation must precede every gate call, including terminal faults.
+        last_=safety_.evaluate(input());
         return gate_.observe();
     }
     [[nodiscard]] MockGateResult request(MockGateRequest const& r) noexcept {
-        if(!available_) last_=safety_.evaluate(input());
+        last_=safety_.evaluate(input());
         return gate_.submit(r);
     }
     [[nodiscard]] bool advance(Tick amount) noexcept {
@@ -74,6 +80,8 @@ public:
         (void)inspect();
     }
     void availability(bool available) noexcept {available_=available;(void)inspect();}
+    void local_availability(bool available) noexcept {local_available_=available;(void)inspect();}
+    void fail_gate_clock() noexcept {gate_clock_fault_=true;(void)inspect();}
     void stop() noexcept {stopped_=true;(void)inspect();}
     [[nodiscard]] std::array<SampleStatus,2> pair(MockObservation const& x,MockObservation const& y) noexcept {
         // Explicit serialized pair transaction, not a claim of concurrent acquisition atomicity.
@@ -203,6 +211,24 @@ int main() {
     check(offline.acknowledge(offline_incident)==MockAcknowledge::cleared_without_rearm,"explicit offline incident acknowledgement");
     check(offline.next_mock_session(),"new diagnostic identity after acknowledgement");
     expect(offline.request(pending),R::retired_identity,"offline old request rejected");
+    Chain terminal;ready(terminal);
+    check(terminal.advance(1),"terminal baseline tick");
+    terminal.fail_gate_clock();
+    expect(terminal.inspect(),R::clock_invalid,"gate terminal clock failure");
+    check(terminal.advance(1),"local clock still advances");
+    check(terminal.single(observation(a,2,2,Acquisition::open_circuit))==SampleStatus::open_circuit,"local fault after terminal gate");
+    check(has(terminal.decision().current,MockFault::sensor_open),"terminal gate cannot suppress local fault");
+    check(terminal.advance(1),"local recovery tick");
+    check(terminal.pair(observation(a,3,3),observation(b,3,3))==pair_ok,"local pair recovers");
+    check(terminal.decision().current==0&&has(terminal.decision().latched,MockFault::sensor_open),"local latch retained through terminal gate");
+    terminal.stop();
+    check(!terminal.next_mock_session(),"terminal gate blocks diagnostic session");
+    Chain missing;ready(missing);
+    missing.local_availability(false);
+    check(has(missing.decision().current,MockFault::snapshot),"local provider unavailable");
+    expect(missing.inspect(),R::safety_fault,"missing local data inhibits");
+    missing.local_availability(true);
+    check(missing.decision().current==0&&has(missing.decision().latched,MockFault::snapshot),"local provider recovery retains fault");
     std::printf("THERMION_CHAIN_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

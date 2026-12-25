@@ -29,3 +29,7 @@ After verified safety Rev02, add an isolated host-only thm_output_gate denial wi
 ## WF-07 staged serialized chain witness
 
 Compose only the verified host mock modules through a test-only root. Permit no physical backend or operational command, no full target/product acceptance; [scope](firmware/CHAIN-MOCK-SCOPE.md). Gate observation and conservative unknown-interval retirement are bounded engineering refinements under THM-POL-001.
+
+## WF-08 staged local intent witness
+
+Following verified WF-07 chain Rev02, extend serialized host fault evidence and add isolated thm_modes local intent witness only. [Scope](firmware/MODES-MOCK-SCOPE.md). No physical mode, permit, backend or product admission; all physical gates remain open.

@@ -63,3 +63,11 @@ add_test(NAME host_output_gate_contracts COMMAND thm_gate_tests)
 add_executable(thm_chain_tests tests/chain_tests.cpp)
 target_link_libraries(thm_chain_tests PRIVATE thm_sensor thm_safety thm_output_gate thm_platform)
 add_test(NAME host_sensor_safety_gate_chain COMMAND thm_chain_tests)
+
+# WF-08 bounded synthetic intent owner; no physical mode or permit.
+add_library(thm_modes STATIC components/thm_modes/mock_modes.cpp)
+target_include_directories(thm_modes PUBLIC components/thm_modes/include)
+target_link_libraries(thm_modes PUBLIC thm_contracts)
+add_executable(thm_mode_tests tests/mode_tests.cpp)
+target_link_libraries(thm_mode_tests PRIVATE thm_modes)
+add_test(NAME host_mode_intent_contracts COMMAND thm_mode_tests)

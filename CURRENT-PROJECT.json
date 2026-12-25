@@ -84,7 +84,8 @@
       "WF-05 qualified evidence only in separately authorized context",
       "WF-23 concrete selected path only",
       "WF-06 isolated host sensor slice under staged original development; no target sensor binding",
-      "WF-07 isolated inhibit-only host observer; no permit or backend"
+      "WF-07 isolated inhibit-only host observer; no permit or backend",
+      "WF-08 isolated synthetic local intent owner; no physical mode binding"
     ],
     "blocked": "None for bounded non-actuating original host slices; live provenance, qualified hardware/protection, complete product link and physical acceptance remain open."
   },
@@ -508,7 +509,7 @@
     ],
     "rev01_receipt": "WF07-SAFETY-REV01-RECEIPT.json",
     "safety_checks_per_profile": 239,
-    "next": "Extend the serialized host evidence with explicit authority/mode ownership and local evaluation independent of all gate dispositions; retain inhibit-only boundary. Continue staged WF-08 non-actuating intent/regulation contracts after applicable mock evidence; no hardware qualification or product acceptance.",
+    "next": "Verify local safety evaluation despite terminal gate and local provider loss; then compose mode ownership through explicit ports.",
     "receipt": "WF07-SAFETY-REV02-RECEIPT.json",
     "tested_commit": "4dcccd76548fb6a0e0001e8407fa10c3a28307aa",
     "run_id": 51739931658,
@@ -538,17 +539,33 @@
       }
     },
     "chain": {
-      "status": "VERIFIED_SERIALIZED_CHAIN_REV02_HOST_ONLY",
+      "status": "CHAIN_REV03_CI_PENDING",
       "scope": "SERIALIZED_NON_ACTUATING_TEST_ONLY",
       "path": "firmware/host/tests/chain_tests.cpp",
       "physical_operation_authorized": false,
       "product_tasks_closed": 0,
-      "revision": 2,
+      "revision": 3,
       "rev01_receipt": "WF07-CHAIN-REV01-RECEIPT.json",
       "receipt": "WF07-CHAIN-REV02-RECEIPT.json",
       "tested_commit": "6b6a93f454d1b5c3a0c39d30a0b885bb29b2fe86",
       "run_id": 51741967267,
-      "checks_per_profile": 65
+      "checks_per_profile": 65,
+      "rev02_receipt": "WF07-CHAIN-REV02-RECEIPT.json"
     }
+  },
+  "wf08": {
+    "status": "SYNTHETIC_MODES_HOST_CI_PENDING",
+    "scope": "HOST_ONLY_LOCAL_INTENT_NO_PERMIT",
+    "module": "thm_modes",
+    "contract_revision": 1,
+    "physical_operation_authorized": false,
+    "product_tasks_closed": 0,
+    "paths": [
+      "firmware/host/components/thm_contracts/include/thm/mode_contracts.hpp",
+      "firmware/host/components/thm_modes/include/thm/mock_modes.hpp",
+      "firmware/host/components/thm_modes/mock_modes.cpp",
+      "firmware/host/tests/mode_tests.cpp"
+    ],
+    "next": "Verify host mode semantics, review and compose only after applicable evidence."
   }
 }

@@ -7,3 +7,7 @@ Original host test-only composition root owns stable clock, sensor, safety and g
 [Rev01 receipt](../WF07-CHAIN-REV01-RECEIPT.json). When the gate context is unavailable, the serialized root still directly evaluates local raw safety on every explicit event and request. A fault that arises and disappears entirely during the outage stays latched; recovery cannot create a new diagnostic session until explicit STOP and current-incident acknowledgement. The root also requires the actual STOP denial disposition before diagnostic generation rotation. This tests local observer independence within a single-threaded fixture only, not real scheduling, qualified deadlines or fault detection when the local provider itself fails. No positive permit or backend. Rev02 CI pending.
 
 Rev02 verified: [receipt](../WF07-CHAIN-REV02-RECEIPT.json), 65/65 chain assertions and full 665/665 module assertions per normal and sanitizer host profile. Terminal gate dispositions with available context and local provider failure are separate open integration cases. No production binding.
+
+## Rev03 — unconditional local evaluation
+
+Local safety evaluation now precedes every gate call, not only unavailable-context cases. Test separate terminal gate clock regression while local clock/sensor remain valid and explicit local provider loss/recovery. No real scheduling, physical deadlines or provider qualification. CI pending.
