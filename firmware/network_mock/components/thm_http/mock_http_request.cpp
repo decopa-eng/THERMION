@@ -86,6 +86,9 @@ RequestResult MockHttpRequest::decide(RequestIdentity id,ApplicationVerdict v,Ht
        (v!=ApplicationVerdict::accepted&&v!=ApplicationVerdict::rejected)) {
         retire();return RequestResult::retired;
     }
+    // The body is no longer available after an application decision.
+    // Clear internal storage immediately; retain only counts and outcome.
+    buffer_.fill(0);
     verdict_=v;phase_=RequestPhase::application_decided;return RequestResult::accepted;
 }
 std::optional<ResponseCopy> MockHttpRequest::copy_response(RequestIdentity id,HttpSessionView const& s,Tick t) noexcept {

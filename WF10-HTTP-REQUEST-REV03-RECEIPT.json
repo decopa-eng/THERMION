@@ -1,0 +1,29 @@
+{
+  "status": "VERIFIED_BOUNDED_HTTP_REQUEST_REV03",
+  "tested_commit": "df720e1bd0e55e4e30b5e46371767dfe182a2aaf",
+  "run_id": 51764044979,
+  "job_ids": [
+    160025669783,
+    160025670041
+  ],
+  "normal_and_asan_ubsan": true,
+  "existing_host_checks_per_profile": 1667,
+  "wifi_checks_per_profile": 83,
+  "http_session_checks_per_profile": 93,
+  "http_request_checks_per_profile": 128,
+  "total_checks_per_profile": 1971,
+  "ctest_per_profile": 18,
+  "warning_markers": 0,
+  "other_successful_runs": [
+    51764045217,
+    51764044947,
+    51764044970
+  ],
+  "scope": "SERIALIZED_FIXED_CAPACITY_SYNTHETIC_HTTP_REQUEST_ONLY",
+  "limits": [
+    "No actual HTTP/TLS parser, sockets, network SDK, physical Wi-Fi, authentication, authorization, durable effect or runtime resource measurement.",
+    "Live session observation from one serialized producer is a fixture prerequisite; copied body is historical."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

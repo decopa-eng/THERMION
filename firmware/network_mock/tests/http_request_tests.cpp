@@ -133,6 +133,53 @@ int main(){
     wifi.notify_loss();empty_retired(request.observe(live(1),1));
     check(request.decide(first,ApplicationVerdict::accepted,live(1),1)!=ok,"loss prevents application decision");
     check(request.cleanup_complete(first,live(1),1)==ok,"live request cleanup");
+    // Exhaustive two-fragment partitions of every admissible response length.
+    // Distinct bytes detect offset, overlap, ordering and unused-tail errors.
+    std::array<std::uint8_t,mock_response_capacity> pattern{};
+    for(std::size_t i=0;i<pattern.size();++i)pattern[i]=static_cast<std::uint8_t>(i+1);
+    unsigned partitions{};
+    for(std::size_t n=0;n<=pattern.size();++n){
+        for(std::size_t split=0;split<=n;++split){
+            MockHttpRequest x({8,1,mock_response_capacity});
+            check(x.begin(s,0)==ok&&x.response(first,n,s,0)==ok,"partition setup");
+            std::span<std::uint8_t const> bytes(pattern);
+            if(split)check(x.append(first,0,bytes.first(split),s,0)==ok,"partition prefix");
+            if(split<n)check(x.append(first,split,bytes.subspan(split,n-split),s,0)==ok,"partition suffix");
+            check(!x.copy_response(first,s,0),"partition not exposed before completion");
+            check(x.complete(first,s,0)==ok,"partition completion");
+            auto copy=x.copy_response(first,s,0);
+            check(copy&&copy->size==n&&
+                std::equal(copy->bytes.begin(),copy->bytes.begin()+static_cast<std::ptrdiff_t>(n),pattern.begin())&&
+                std::all_of(copy->bytes.begin()+static_cast<std::ptrdiff_t>(n),copy->bytes.end(),[](auto q){return q==0;}),
+                "partition content and tail");
+            ++partitions;
+        }
+    }
+    check(partitions==2145,"complete partition inventory");
+    MockHttpRequest bytewise({8,1,mock_response_capacity});
+    check(bytewise.begin(s,0)==ok&&bytewise.response(first,pattern.size(),s,0)==ok,"bytewise setup");
+    for(std::size_t i=0;i<pattern.size();++i)
+        check(bytewise.append(first,i,std::span<std::uint8_t const>(pattern).subspan(i,1),s,0)==ok,"single byte fragment");
+    check(bytewise.complete(first,s,0)==ok,"bytewise complete");
+    auto bytecopy=bytewise.copy_response(first,s,0);
+    check(bytecopy&&bytecopy->bytes==pattern,"bytewise exact content");
+    MockHttpRequest duplicate_header(policy);check(duplicate_header.begin(s,0)==ok&&duplicate_header.response(first,4,s,0)==ok,"duplicate header setup");
+    check(duplicate_header.response(first,4,s,0)==retired,"duplicate header retires");
+    MockHttpRequest duplicate_completion(policy);check(duplicate_completion.begin(s,0)==ok&&completed(duplicate_completion,first,s,0),"duplicate completion setup");
+    check(duplicate_completion.complete(first,s,0)==retired,"duplicate completion retires");
+    MockHttpRequest local_timeout(policy);check(local_timeout.begin(s,0)==ok,"request timeout setup");
+    check(local_timeout.response(first,4,s,8)==retired,"request timeout before session expiry");
+    empty_retired(local_timeout.observe(s,8));
+    MockHttpRequest early_ack(policy);check(early_ack.begin(s,0)==ok,"early cleanup setup");
+    check(early_ack.cleanup_complete(first,s,0)==ignored&&early_ack.observe(s,0).cleanup_required,"early cleanup cannot release");
+    check(early_ack.response(first,4,s,0)==ok,"still owns request");
+    early_ack.cancel();
+    check(early_ack.append(first,0,a,s,0)==ignored&&early_ack.cleanup_complete(first,s,0)==ok,"cancelled fragment cannot revive");
+    // Caller-owned copies are historical and cannot be revoked by the owner.
+    MockHttpRequest copied(policy);check(copied.begin(s,0)==ok&&completed(copied,first,s,0),"copy setup");
+    auto history=copied.copy_response(first,s,0);
+    check(copied.decide(first,ApplicationVerdict::accepted,s,0)==ok,"body consumed");
+    check(!copied.copy_response(first,s,0)&&history&&history->bytes[0]==1,"historical copy not a live lease");
     std::printf("THERMION_HTTP_REQUEST_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
