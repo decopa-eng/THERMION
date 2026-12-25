@@ -26,6 +26,7 @@ public:
     [[nodiscard]] WifiRegistrationPhase attach() noexcept;
     [[nodiscard]] WifiRegistrationPhase close() noexcept;
     [[nodiscard]] RawWifiSample take() noexcept;
+    [[nodiscard]] RawWifiRead take_start_only() noexcept;
     [[nodiscard]] WifiRegistrationPhase phase() const noexcept {return registration_.phase();}
     [[nodiscard]] std::uint8_t uncertain_lanes() const noexcept {return registration_.uncertain_lanes();}
 };

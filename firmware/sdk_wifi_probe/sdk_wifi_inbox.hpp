@@ -20,6 +20,7 @@ public:
     SdkWifiInbox& operator=(SdkWifiInbox const&)=delete;
     static void callback(void* context,esp_event_base_t base,std::int32_t event,void* data) noexcept;
     [[nodiscard]] RawWifiSample take() noexcept;
+    [[nodiscard]] RawWifiRead take_start_only() noexcept;
     // External loss signal or shutdown; permanent for this instance.
     void retire() noexcept;
 };

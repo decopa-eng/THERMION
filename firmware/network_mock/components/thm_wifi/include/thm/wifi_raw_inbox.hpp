@@ -41,6 +41,17 @@ public:
         }
         entries_[(head_+count_)%capacity_]=n;++count_;return true;
     }
+    // Startup-specific destructive snapshot. No positive raw payload is
+    // copied; any pending non-start event or multiple events is sticky loss.
+    [[nodiscard]] RawWifiRead take_start_only() noexcept {
+        if(lost_)return RawWifiRead::lost;
+        if(!count_)return RawWifiRead::empty;
+        if(count_!=1||entries_[head_].kind!=RawWifiKind::sta_start){
+            retire();return RawWifiRead::lost;
+        }
+        entries_[head_]={};head_=(head_+1)%capacity_;--count_;
+        return RawWifiRead::notice;
+    }
     [[nodiscard]] RawWifiSample take() noexcept {
         if(lost_)return {RawWifiRead::lost,{}};
         if(!count_)return {};

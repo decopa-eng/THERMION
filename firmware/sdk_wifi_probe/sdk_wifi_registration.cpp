@@ -23,6 +23,10 @@ WifiRegistrationPhase SdkWifiRegistration::attach() noexcept {
 WifiRegistrationPhase SdkWifiRegistration::close() noexcept {
     Ops ops{inbox_};return registration_.close(ops);
 }
+RawWifiRead SdkWifiRegistration::take_start_only() noexcept {
+    if(registration_.phase()!=WifiRegistrationPhase::attached)return RawWifiRead::lost;
+    return inbox_.take_start_only();
+}
 RawWifiSample SdkWifiRegistration::take() noexcept {
     if(registration_.phase()!=WifiRegistrationPhase::attached)return {RawWifiRead::lost,{}};
     return inbox_.take();

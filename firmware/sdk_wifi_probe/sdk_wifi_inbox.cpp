@@ -22,6 +22,12 @@ RawWifiSample SdkWifiInbox::take() noexcept {
     portEXIT_CRITICAL(&lock_);
     return result;
 }
+RawWifiRead SdkWifiInbox::take_start_only() noexcept {
+    portENTER_CRITICAL(&lock_);
+    auto const result=inbox_.take_start_only();
+    portEXIT_CRITICAL(&lock_);
+    return result;
+}
 void SdkWifiInbox::callback(void* context,esp_event_base_t base,std::int32_t event,void* data) noexcept {
     // SDK guarantees the payload type for its own matching base/event ID;
     // no borrowed payload or SSID/BSSID escapes this callback.

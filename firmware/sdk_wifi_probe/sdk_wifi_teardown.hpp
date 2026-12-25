@@ -31,6 +31,7 @@ public:
     [[nodiscard]] WifiTeardownPhase phase() const noexcept {return state_.phase();}
     [[nodiscard]] WifiRegistrationPhase attach() noexcept;
     [[nodiscard]] RawWifiSample take() noexcept;
+    [[nodiscard]] RawWifiRead take_start_only() noexcept;
     [[nodiscard]] WifiTeardownPhase begin(std::uint64_t attempt,std::uint64_t now,std::uint64_t deadline,
         bool exclusive_sta,bool publication_revoked) noexcept;
     [[nodiscard]] WifiTeardownPhase poll(std::uint64_t now) noexcept;

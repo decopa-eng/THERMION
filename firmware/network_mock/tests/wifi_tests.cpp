@@ -621,6 +621,25 @@ int main(){
     check(start_sample.status==RawWifiRead::notice&&start_sample.notice==raw_start,"raw start ordering");
     check(start_raw.take().notice==raw_assoc,"raw association ordering retained");
     check(!start_raw.post({RawWifiKind::sta_start,1})&&start_raw.take().status==RawWifiRead::lost,"malformed start sticky loss");
+    WifiRawInbox startup_snapshot;
+    check(startup_snapshot.take_start_only()==RawWifiRead::empty,"startup snapshot empty");
+    for(unsigned i=0;i<9;++i){
+        check(startup_snapshot.post(raw_start)&&startup_snapshot.take_start_only()==RawWifiRead::notice,"singleton startup snapshot across wrap");
+        check(startup_snapshot.take().status==RawWifiRead::empty,"startup snapshot consumed exactly once");
+    }
+    for(auto first:{raw_start,raw_assoc,raw_ip}){
+        for(auto second:{raw_start,raw_assoc,raw_ip}){
+            WifiRawInbox pair;
+            check(pair.post(first)&&pair.post(second),"mixed snapshot setup");
+            check(pair.take_start_only()==RawWifiRead::lost,"multiple pending events are ambiguous");
+            check(pair.take().status==RawWifiRead::lost&&!pair.post(raw_start),"ambiguous snapshot sticky");
+        }
+    }
+    for(auto non_start:{raw_assoc,raw_ip}){
+        WifiRawInbox unexpected;
+        check(unexpected.post(non_start)&&unexpected.take_start_only()==RawWifiRead::lost,"singleton non-start rejected");
+        check(!unexpected.post(raw_start)&&unexpected.take_start_only()==RawWifiRead::lost,"non-start cannot revive");
+    }
     std::printf("THERMION_NETWORK_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

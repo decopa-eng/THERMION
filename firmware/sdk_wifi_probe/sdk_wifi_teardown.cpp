@@ -17,6 +17,10 @@ WifiRegistrationPhase SdkWifiTeardown::attach() noexcept {
     if(state_.phase()!=WifiTeardownPhase::fresh)return registration_.phase();
     return registration_.attach();
 }
+RawWifiRead SdkWifiTeardown::take_start_only() noexcept {
+    if(state_.phase()!=WifiTeardownPhase::fresh)return RawWifiRead::lost;
+    return registration_.take_start_only();
+}
 RawWifiSample SdkWifiTeardown::take() noexcept {
     if(state_.phase()!=WifiTeardownPhase::fresh)return {RawWifiRead::lost,{}};
     return registration_.take();
