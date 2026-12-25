@@ -6,7 +6,7 @@ namespace thm {
 // A borrowed immutable span cannot be revoked: discard it on cancellation.
 // Tickets correlate offers only within this instance; never reuse an instance
 // or route another connection's completion to it.
-inline constexpr unsigned web_transfer_revision=1;
+inline constexpr unsigned web_transfer_revision=2;
 enum class WebHeaderCommit : std::uint8_t { unconfirmed, confirmed };
 enum class WebTransferPhase : std::uint8_t { ready, offered, complete, cancelled, faulted };
 struct WebTransferOffer {

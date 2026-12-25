@@ -150,8 +150,15 @@ def inspect(root,profile,gzip):
             fields=line.split()
             require(len(fields)==4 and fields[1] in ("R","r","u","V"),"asset symbol format")
             asset.append((int(fields[2],16),int(fields[3],16)))
-    for name in ("thm::select_web_asset(","thm::web_asset_chunk("):
-        require(sum(line.startswith(name) for line in symbols.splitlines())==int(profile!=0),"retained API inventory")
+    for name,needed in (("thm::select_web_asset(",profile==1),
+                        ("thm::web_asset_chunk(",profile!=0),
+                        ("thm::web_asset_representation(",profile==2)):
+        require(sum(line.startswith(name) for line in symbols.splitlines())==int(needed),
+                "retained API inventory: "+name)
+    # The status-only function may also be retained by the legacy wrapper.
+    status_present=any(line.startswith("thm::select_web_asset_status(") for line in symbols.splitlines())
+    require(profile!=2 or status_present,"composition status-only negotiation missing")
+    require(profile!=0 or not status_present,"baseline status-only negotiation retained")
     require(len(asset)==int(profile!=0),"retained asset inventory")
     for name in ("thm::plan_web_preview(","thm::WebPreviewLifecycle::offer(",
                  "thm::WebPreviewLifecycle::acknowledge(","thm::WebPreviewLifecycle::poll(",

@@ -4,7 +4,7 @@ namespace thm {
 // Host-only serialized lifecycle guard. The adapter owns generation allocation,
 // the monotonic clock, fresh authorization, actual I/O and resource teardown.
 // Scope must be unique across outstanding and delayed callbacks; never reuse it.
-inline constexpr unsigned web_lifecycle_revision=1;
+inline constexpr unsigned web_lifecycle_revision=2;
 struct WebTransferScope {
     std::uint64_t connection{},request{};
     constexpr bool operator==(WebTransferScope const&) const noexcept=default;

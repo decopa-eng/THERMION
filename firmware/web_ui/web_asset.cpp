@@ -46,37 +46,41 @@ int quality(std::string_view v) noexcept{
     }
     return q;
 }
-WebAssetResponse available() noexcept{
-    return {WebAssetStatus::available,web_asset::gzip,"text/html; charset=utf-8","gzip","no-store","Accept-Encoding"};
+constexpr WebAssetResponse representation{WebAssetStatus::available,web_asset::gzip,
+    "text/html; charset=utf-8","gzip","no-store","Accept-Encoding"};
 }
-}
-WebAssetResponse select_web_asset(bool present,std::string_view field) noexcept{
-    if(field.size()>max_header)return {};
-    if(!present)return field.empty()?available():WebAssetResponse{};
+WebAssetResponse const& web_asset_representation() noexcept{return representation;}
+WebAssetStatus select_web_asset_status(bool present,std::string_view field) noexcept{
+    if(field.size()>max_header)return WebAssetStatus::invalid;
+    if(!present)return field.empty()?WebAssetStatus::available:WebAssetStatus::invalid;
     field=trim(field);
-    if(field.empty())return {WebAssetStatus::not_acceptable};
+    if(field.empty())return WebAssetStatus::not_acceptable;
     int gzip=-1,wild=-1,identity=-1;std::size_t count=0;
     while(true){
-        if(++count>max_tokens)return {};
+        if(++count>max_tokens)return WebAssetStatus::invalid;
         auto const comma=delimiter(field,',');
         auto const item=trim({field.data(),comma});
         auto const semicolon=delimiter(item,';');
         auto const coding=trim({item.data(),semicolon});
-        if(!token(coding))return {};
+        if(!token(coding))return WebAssetStatus::invalid;
         int q=1000;
         if(semicolon<item.size()){
             auto param=trim({item.data()+semicolon+1,item.size()-semicolon-1});
-            if(param.size()<2||lower(param[0])!='q'||param[1]!='=')return {};
+            if(param.size()<2||lower(param[0])!='q'||param[1]!='=')return WebAssetStatus::invalid;
             param.remove_prefix(2);
-            q=quality(param);if(q<0)return {};
+            q=quality(param);if(q<0)return WebAssetStatus::invalid;
         }
         int* slot=eq(coding,"gzip")?&gzip:eq(coding,"*")?&wild:eq(coding,"identity")?&identity:nullptr;
-        if(slot){if(*slot>=0)return {};*slot=q;}
+        if(slot){if(*slot>=0)return WebAssetStatus::invalid;*slot=q;}
         if(comma==field.size())break;
         field.remove_prefix(comma+1);
     }
-    if((gzip>=0?gzip:wild)>0)return available();
-    return {WebAssetStatus::not_acceptable};
+    if((gzip>=0?gzip:wild)>0)return WebAssetStatus::available;
+    return WebAssetStatus::not_acceptable;
+}
+WebAssetResponse select_web_asset(bool present,std::string_view field) noexcept{
+    auto const status=select_web_asset_status(present,field);
+    return status==WebAssetStatus::available?representation:WebAssetResponse{status};
 }
 std::span<std::uint8_t const> web_asset_chunk(WebAssetResponse const& r,std::size_t offset,std::size_t requested) noexcept{
     // Accept only exact owned representation, not an arbitrary borrowed span.

@@ -14,6 +14,16 @@ int main(){
     constexpr M methods[]={M::invalid,M::get,M::head,M::unsupported,static_cast<M>(255)};
     constexpr R routes[]={R::invalid,R::missing,R::preview,static_cast<R>(255)};
     auto const original=select_web_asset(false,"");
+    auto const& shared=web_asset_representation();
+    check(shared.status==WebAssetStatus::available&&shared.body.data()==original.body.data()&&shared.body.size()==original.body.size(),"shared immutable representation");
+    for(auto e:encodings){
+        auto const legacy=select_web_asset(e.present,e.value);
+        auto const status=select_web_asset_status(e.present,e.value);
+        check(status==legacy.status,"status-only parity");
+        check(status==WebAssetStatus::available?legacy.body.data()==shared.body.data():legacy.body.empty(),"status-only body disposition");
+    }
+    auto copy=original;copy.body={};
+    check(!shared.body.empty(),"legacy value mutation isolated");
     for(auto a:admissions)for(auto m:methods)for(auto r:routes)for(auto e:encodings){
         auto p=plan_web_preview({a,m,r,e.present,e.value});
         unsigned expected=e.status;

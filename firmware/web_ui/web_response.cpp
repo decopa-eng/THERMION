@@ -12,12 +12,11 @@ WebPreviewPlan plan_web_preview(WebPreviewRequest const& req) noexcept {
     default:return WebPreviewPlan{400};
     }
     if(req.method==WebMethod::unsupported)return WebPreviewPlan{405};
-    auto const asset=select_web_asset(req.encoding_present,req.accept_encoding);
-    switch(asset.status){
+    auto const status=select_web_asset_status(req.encoding_present,req.accept_encoding);
+    switch(status){
     case WebAssetStatus::not_acceptable:return WebPreviewPlan{406};
     case WebAssetStatus::available:{
         WebPreviewPlan result{200};
-        result.asset_=asset;
         result.send_body_=req.method==WebMethod::get;
         return result;
     }

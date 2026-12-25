@@ -23228,7 +23228,7 @@
     "upstream_loss_accounting_status": "BLOCKED_NO_COMPLETE_PUBLIC_PRODUCER_LEDGER"
   },
   "wf12": {
-    "status": "VERIFIED_COMPOSITION_REV70_STACK_AUDIT_REV71_CI_PENDING",
+    "status": "VERIFIED_STACK_REV71_COMPACT_PLAN_REV72_CI_PENDING",
     "scope": "ISOLATED_HOST_ONLY_STATIC_DIAGNOSTIC_PREVIEW",
     "paths": [
       "firmware/web_ui/README.md",
@@ -23255,10 +23255,10 @@
     ],
     "product_tasks_closed": 0,
     "physical_operation_authorized": false,
-    "next": "Verify Rev71 per-function stack evidence and unchanged static link sizes; then optimize measured bottlenecks.",
-    "receipt": "WF12-WEB-COMPOSITION-REV70-RECEIPT.json",
-    "tested_commit": "b4adfbd719be836049a2aba8d90f4ee0de8f450d",
-    "host_run_id": 51811577323,
+    "next": "Verify Rev72 compact plan and status-only negotiation, compare exact target frames and link deltas; no runtime or product admission.",
+    "receipt": "WF12-WEB-STACK-REV71-RECEIPT.json",
+    "tested_commit": "130f011805c35ff386295d61a72624fe1ddd90bf",
+    "host_run_id": 51812079745,
     "host_checks_per_profile": 34715,
     "web_checks_per_profile": 1338,
     "ctest_per_profile": 109,
@@ -23272,8 +23272,8 @@
       "identical_profiles": true
     },
     "target_experiment": {
-      "run_id": 51811577237,
-      "job_id": 160177587068,
+      "run_id": 51812079583,
+      "job_id": 160179192035,
       "status": "completed",
       "conclusion": "success",
       "receipt_verified": true,
@@ -23292,11 +23292,50 @@
           "asset_bytes_verified": false,
           "asset_symbol_bytes": 0,
           "compile_commands": 463,
-          "map_sha256": "5621a123cb73a831f725a9e7cff3a26a8add688281a98044f81029bbbe2945bb",
+          "entry_stack": {
+            "bounded_dynamic_rows": 0,
+            "maximum_frame_bytes": 0,
+            "rows": [
+              {
+                "bytes": 0,
+                "function": "target/main/entry.cpp:7:17:void app_main()",
+                "qualifier": "static"
+              }
+            ],
+            "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+          },
+          "map_sha256": "e56fd054264474108cca4bb8f8d5a08874c07e59c25fcc96854cca3ed8e0c0a3",
           "modules": {
             "web_asset": {
               "bss": 0,
               "data": 0,
+              "stack": {
+                "bounded_dynamic_rows": 0,
+                "maximum_frame_bytes": 112,
+                "rows": [
+                  {
+                    "bytes": 112,
+                    "function": "web_asset.cpp:53:18:thm::WebAssetResponse thm::select_web_asset(bool, std::string_view)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_asset.cpp:20:6:bool thm::{anonymous}::eq(std::string_view, std::string_view)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_asset.cpp:7:18:std::string_view thm::{anonymous}::trim(std::string_view)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_asset.cpp:81:31:std::span<const unsigned char> thm::web_asset_chunk(const WebAssetResponse&, std::size_t, std::size_t)",
+                    "qualifier": "static"
+                  }
+                ],
+                "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+              },
               "text": 2263,
               "undefined_symbols": [
                 "memcpy",
@@ -23306,6 +23345,58 @@
             "web_lifecycle": {
               "bss": 0,
               "data": 0,
+              "stack": {
+                "bounded_dynamic_rows": 0,
+                "maximum_frame_bytes": 48,
+                "rows": [
+                  {
+                    "bytes": 48,
+                    "function": "web_lifecycle.cpp:37:16:thm::WebScopedOffer thm::WebPreviewLifecycle::offer(const thm::WebTransferObservation&, std::size_t)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 32,
+                    "function": "web_lifecycle.cpp:12:6:void thm::WebPreviewLifecycle::finish(thm::WebLifecycleEnd)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 32,
+                    "function": "web_lifecycle.cpp:3:1:thm::WebPreviewLifecycle::WebPreviewLifecycle(const thm::WebPreviewPlan&, thm::WebHeaderCommit, const thm::WebTransferObservation&, thm::WebTransferBudget)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 32,
+                    "function": "web_lifecycle.cpp:43:6:bool thm::WebPreviewLifecycle::acknowledge(const thm::WebTransferObservation&, uint32_t, std::size_t)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 16,
+                    "function": "web_lifecycle.cpp:24:6:bool thm::WebPreviewLifecycle::validate(const thm::WebTransferObservation&)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_lifecycle.cpp:15:6:0()",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_lifecycle.cpp:15:6:void thm::WebPreviewLifecycle::reconcile()",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_lifecycle.cpp:34:6:bool thm::WebPreviewLifecycle::poll(const thm::WebTransferObservation&)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_lifecycle.cpp:51:6:void thm::WebPreviewLifecycle::cancel(thm::WebTransferScope)",
+                    "qualifier": "static"
+                  }
+                ],
+                "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+              },
               "text": 714,
               "undefined_symbols": [
                 "_ZN3thm18WebPreviewTransfer11acknowledgeENS_12WebAdmissionEmj",
@@ -23318,6 +23409,18 @@
             "web_response": {
               "bss": 0,
               "data": 0,
+              "stack": {
+                "bounded_dynamic_rows": 0,
+                "maximum_frame_bytes": 128,
+                "rows": [
+                  {
+                    "bytes": 128,
+                    "function": "web_response.cpp:3:16:thm::WebPreviewPlan thm::plan_web_preview(const WebPreviewRequest&)",
+                    "qualifier": "static"
+                  }
+                ],
+                "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+              },
               "text": 240,
               "undefined_symbols": [
                 "_ZN3thm16select_web_assetEbSt17basic_string_viewIcSt11char_traitsIcEE",
@@ -23327,6 +23430,48 @@
             "web_transfer": {
               "bss": 0,
               "data": 0,
+              "stack": {
+                "bounded_dynamic_rows": 0,
+                "maximum_frame_bytes": 32,
+                "rows": [
+                  {
+                    "bytes": 32,
+                    "function": "web_transfer.cpp:24:18:thm::WebTransferOffer thm::WebPreviewTransfer::offer(thm::WebAdmission, std::size_t)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 32,
+                    "function": "web_transfer.cpp:34:6:bool thm::WebPreviewTransfer::acknowledge(thm::WebAdmission, uint32_t, std::size_t)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 32,
+                    "function": "web_transfer.cpp:4:1:thm::WebPreviewTransfer::WebPreviewTransfer(const thm::WebPreviewPlan&, thm::WebHeaderCommit, thm::WebAdmission)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 16,
+                    "function": "web_transfer.cpp:13:6:bool thm::WebPreviewTransfer::admit(thm::WebAdmission)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_transfer.cpp:10:6:bool thm::WebPreviewTransfer::active() const",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_transfer.cpp:18:6:void thm::WebPreviewTransfer::fault()",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_transfer.cpp:21:6:void thm::WebPreviewTransfer::cancel()",
+                    "qualifier": "static"
+                  }
+                ],
+                "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+              },
               "text": 402,
               "undefined_symbols": [
                 "_ZN3thm15web_asset_chunkERKNS_16WebAssetResponseEjj",
@@ -23334,7 +23479,7 @@
               ]
             }
           },
-          "normalized_command_sha256": "5d0efb115124c4090f3ab19f1a8ec1237cfc85cca9b44cc4b5f58b14ed8ca949",
+          "normalized_command_sha256": "1e29fc3f590019f6f27bb380e6747a5f1ad6f681ab0df6255c6125815f20303d",
           "owner": {
             "bss": 0,
             "data": 0,
@@ -23357,9 +23502,9 @@
             "allocated_nobits_section_bytes": 101732,
             "allocated_section_bytes": 213390,
             "cpu_measured": false,
-            "debug_named_section_bytes": 2756228,
-            "elf_file_bytes": 3114764,
-            "elf_sha256": "55f3b0e09fe0b9e764d0202d52d8471520b7fb315874d4019917f1b435fd7ab0",
+            "debug_named_section_bytes": 2756242,
+            "elf_file_bytes": 3114780,
+            "elf_sha256": "15d028848510048976d3c6e11132a926d06529c2c52873460be7d511b783259a",
             "load_file_bytes_sum": 208938,
             "load_file_bytes_unique": 208938,
             "load_memory_bytes_sum": 213394,
@@ -23413,7 +23558,7 @@
                 "virtual_address": "0x50001fe8"
               }
             ],
-            "nonallocated_file_backed_section_bytes": 2891978,
+            "nonallocated_file_backed_section_bytes": 2891992,
             "peak_runtime_ram_measured": false,
             "scope": "STATIC_LINKED_MOCK_ELF_ONLY",
             "sections": [
@@ -23663,7 +23808,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 186273,
+                "bytes": 186287,
                 "executable": false,
                 "name": ".debug_str",
                 "nobits": false,
@@ -23770,11 +23915,50 @@
           "asset_bytes_verified": true,
           "asset_symbol_bytes": 1224,
           "compile_commands": 463,
-          "map_sha256": "23dd194ca01967147227753d5490366f824ecf3447d34282b69a0ef75ce9b71e",
+          "entry_stack": {
+            "bounded_dynamic_rows": 0,
+            "maximum_frame_bytes": 320,
+            "rows": [
+              {
+                "bytes": 320,
+                "function": "target/main/entry.cpp:7:17:void app_main()",
+                "qualifier": "static"
+              }
+            ],
+            "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+          },
+          "map_sha256": "e73ad433a50e073879e2fa477d085e3d1253a1caa378c33ebd8bbb3e83265122",
           "modules": {
             "web_asset": {
               "bss": 0,
               "data": 0,
+              "stack": {
+                "bounded_dynamic_rows": 0,
+                "maximum_frame_bytes": 112,
+                "rows": [
+                  {
+                    "bytes": 112,
+                    "function": "web_asset.cpp:53:18:thm::WebAssetResponse thm::select_web_asset(bool, std::string_view)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_asset.cpp:20:6:bool thm::{anonymous}::eq(std::string_view, std::string_view)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_asset.cpp:7:18:std::string_view thm::{anonymous}::trim(std::string_view)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_asset.cpp:81:31:std::span<const unsigned char> thm::web_asset_chunk(const WebAssetResponse&, std::size_t, std::size_t)",
+                    "qualifier": "static"
+                  }
+                ],
+                "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+              },
               "text": 2263,
               "undefined_symbols": [
                 "memcpy",
@@ -23784,6 +23968,58 @@
             "web_lifecycle": {
               "bss": 0,
               "data": 0,
+              "stack": {
+                "bounded_dynamic_rows": 0,
+                "maximum_frame_bytes": 48,
+                "rows": [
+                  {
+                    "bytes": 48,
+                    "function": "web_lifecycle.cpp:37:16:thm::WebScopedOffer thm::WebPreviewLifecycle::offer(const thm::WebTransferObservation&, std::size_t)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 32,
+                    "function": "web_lifecycle.cpp:12:6:void thm::WebPreviewLifecycle::finish(thm::WebLifecycleEnd)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 32,
+                    "function": "web_lifecycle.cpp:3:1:thm::WebPreviewLifecycle::WebPreviewLifecycle(const thm::WebPreviewPlan&, thm::WebHeaderCommit, const thm::WebTransferObservation&, thm::WebTransferBudget)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 32,
+                    "function": "web_lifecycle.cpp:43:6:bool thm::WebPreviewLifecycle::acknowledge(const thm::WebTransferObservation&, uint32_t, std::size_t)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 16,
+                    "function": "web_lifecycle.cpp:24:6:bool thm::WebPreviewLifecycle::validate(const thm::WebTransferObservation&)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_lifecycle.cpp:15:6:0()",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_lifecycle.cpp:15:6:void thm::WebPreviewLifecycle::reconcile()",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_lifecycle.cpp:34:6:bool thm::WebPreviewLifecycle::poll(const thm::WebTransferObservation&)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_lifecycle.cpp:51:6:void thm::WebPreviewLifecycle::cancel(thm::WebTransferScope)",
+                    "qualifier": "static"
+                  }
+                ],
+                "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+              },
               "text": 714,
               "undefined_symbols": [
                 "_ZN3thm18WebPreviewTransfer11acknowledgeENS_12WebAdmissionEmj",
@@ -23796,6 +24032,18 @@
             "web_response": {
               "bss": 0,
               "data": 0,
+              "stack": {
+                "bounded_dynamic_rows": 0,
+                "maximum_frame_bytes": 128,
+                "rows": [
+                  {
+                    "bytes": 128,
+                    "function": "web_response.cpp:3:16:thm::WebPreviewPlan thm::plan_web_preview(const WebPreviewRequest&)",
+                    "qualifier": "static"
+                  }
+                ],
+                "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+              },
               "text": 240,
               "undefined_symbols": [
                 "_ZN3thm16select_web_assetEbSt17basic_string_viewIcSt11char_traitsIcEE",
@@ -23805,6 +24053,48 @@
             "web_transfer": {
               "bss": 0,
               "data": 0,
+              "stack": {
+                "bounded_dynamic_rows": 0,
+                "maximum_frame_bytes": 32,
+                "rows": [
+                  {
+                    "bytes": 32,
+                    "function": "web_transfer.cpp:24:18:thm::WebTransferOffer thm::WebPreviewTransfer::offer(thm::WebAdmission, std::size_t)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 32,
+                    "function": "web_transfer.cpp:34:6:bool thm::WebPreviewTransfer::acknowledge(thm::WebAdmission, uint32_t, std::size_t)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 32,
+                    "function": "web_transfer.cpp:4:1:thm::WebPreviewTransfer::WebPreviewTransfer(const thm::WebPreviewPlan&, thm::WebHeaderCommit, thm::WebAdmission)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 16,
+                    "function": "web_transfer.cpp:13:6:bool thm::WebPreviewTransfer::admit(thm::WebAdmission)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_transfer.cpp:10:6:bool thm::WebPreviewTransfer::active() const",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_transfer.cpp:18:6:void thm::WebPreviewTransfer::fault()",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_transfer.cpp:21:6:void thm::WebPreviewTransfer::cancel()",
+                    "qualifier": "static"
+                  }
+                ],
+                "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+              },
               "text": 402,
               "undefined_symbols": [
                 "_ZN3thm15web_asset_chunkERKNS_16WebAssetResponseEjj",
@@ -23812,7 +24102,7 @@
               ]
             }
           },
-          "normalized_command_sha256": "5d0efb115124c4090f3ab19f1a8ec1237cfc85cca9b44cc4b5f58b14ed8ca949",
+          "normalized_command_sha256": "1e29fc3f590019f6f27bb380e6747a5f1ad6f681ab0df6255c6125815f20303d",
           "owner": {
             "bss": 0,
             "data": 0,
@@ -23835,9 +24125,9 @@
             "allocated_nobits_section_bytes": 101732,
             "allocated_section_bytes": 217114,
             "cpu_measured": false,
-            "debug_named_section_bytes": 2864382,
-            "elf_file_bytes": 3229268,
-            "elf_sha256": "4e786f22aa0d567d0617c35db738eb546254ae36ba10d23a10231f30081b1ff4",
+            "debug_named_section_bytes": 2864396,
+            "elf_file_bytes": 3229284,
+            "elf_sha256": "66dbaf085e26cf07aeed339c5c51cf350186a4d939b8c42458759f70d3673dbf",
             "load_file_bytes_sum": 212662,
             "load_file_bytes_unique": 212662,
             "load_memory_bytes_sum": 217118,
@@ -23891,7 +24181,7 @@
                 "virtual_address": "0x50001fe8"
               }
             ],
-            "nonallocated_file_backed_section_bytes": 3002387,
+            "nonallocated_file_backed_section_bytes": 3002401,
             "peak_runtime_ram_measured": false,
             "scope": "STATIC_LINKED_MOCK_ELF_ONLY",
             "sections": [
@@ -24141,7 +24431,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 201189,
+                "bytes": 201203,
                 "executable": false,
                 "name": ".debug_str",
                 "nobits": false,
@@ -24259,16 +24549,56 @@
           "allocated_nobits_section_bytes": 0,
           "load_file_bytes_unique": 2284
         },
+        "measurement_helper_sha256": "8a878e4fc245d6484ced984b1afa563239f4e8da259853559d268bab2eb771f6",
         "physical_operation_authorized": false,
         "retained": {
           "asset_bytes_verified": true,
           "asset_symbol_bytes": 1224,
           "compile_commands": 463,
-          "map_sha256": "9c579078a170d7adac431b65cfd560260ecd36d810fe1cd66c7af5b50893635b",
+          "entry_stack": {
+            "bounded_dynamic_rows": 0,
+            "maximum_frame_bytes": 64,
+            "rows": [
+              {
+                "bytes": 64,
+                "function": "target/main/entry.cpp:7:17:void app_main()",
+                "qualifier": "static"
+              }
+            ],
+            "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+          },
+          "map_sha256": "c85e5bb4f158c81ea392feb138a50c8e1f7bbf5042717593f184ffbdc57501ac",
           "modules": {
             "web_asset": {
               "bss": 0,
               "data": 0,
+              "stack": {
+                "bounded_dynamic_rows": 0,
+                "maximum_frame_bytes": 112,
+                "rows": [
+                  {
+                    "bytes": 112,
+                    "function": "web_asset.cpp:53:18:thm::WebAssetResponse thm::select_web_asset(bool, std::string_view)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_asset.cpp:20:6:bool thm::{anonymous}::eq(std::string_view, std::string_view)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_asset.cpp:7:18:std::string_view thm::{anonymous}::trim(std::string_view)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_asset.cpp:81:31:std::span<const unsigned char> thm::web_asset_chunk(const WebAssetResponse&, std::size_t, std::size_t)",
+                    "qualifier": "static"
+                  }
+                ],
+                "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+              },
               "text": 2263,
               "undefined_symbols": [
                 "memcpy",
@@ -24278,6 +24608,58 @@
             "web_lifecycle": {
               "bss": 0,
               "data": 0,
+              "stack": {
+                "bounded_dynamic_rows": 0,
+                "maximum_frame_bytes": 48,
+                "rows": [
+                  {
+                    "bytes": 48,
+                    "function": "web_lifecycle.cpp:37:16:thm::WebScopedOffer thm::WebPreviewLifecycle::offer(const thm::WebTransferObservation&, std::size_t)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 32,
+                    "function": "web_lifecycle.cpp:12:6:void thm::WebPreviewLifecycle::finish(thm::WebLifecycleEnd)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 32,
+                    "function": "web_lifecycle.cpp:3:1:thm::WebPreviewLifecycle::WebPreviewLifecycle(const thm::WebPreviewPlan&, thm::WebHeaderCommit, const thm::WebTransferObservation&, thm::WebTransferBudget)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 32,
+                    "function": "web_lifecycle.cpp:43:6:bool thm::WebPreviewLifecycle::acknowledge(const thm::WebTransferObservation&, uint32_t, std::size_t)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 16,
+                    "function": "web_lifecycle.cpp:24:6:bool thm::WebPreviewLifecycle::validate(const thm::WebTransferObservation&)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_lifecycle.cpp:15:6:0()",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_lifecycle.cpp:15:6:void thm::WebPreviewLifecycle::reconcile()",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_lifecycle.cpp:34:6:bool thm::WebPreviewLifecycle::poll(const thm::WebTransferObservation&)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_lifecycle.cpp:51:6:void thm::WebPreviewLifecycle::cancel(thm::WebTransferScope)",
+                    "qualifier": "static"
+                  }
+                ],
+                "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+              },
               "text": 714,
               "undefined_symbols": [
                 "_ZN3thm18WebPreviewTransfer11acknowledgeENS_12WebAdmissionEmj",
@@ -24290,6 +24672,18 @@
             "web_response": {
               "bss": 0,
               "data": 0,
+              "stack": {
+                "bounded_dynamic_rows": 0,
+                "maximum_frame_bytes": 128,
+                "rows": [
+                  {
+                    "bytes": 128,
+                    "function": "web_response.cpp:3:16:thm::WebPreviewPlan thm::plan_web_preview(const WebPreviewRequest&)",
+                    "qualifier": "static"
+                  }
+                ],
+                "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+              },
               "text": 240,
               "undefined_symbols": [
                 "_ZN3thm16select_web_assetEbSt17basic_string_viewIcSt11char_traitsIcEE",
@@ -24299,6 +24693,48 @@
             "web_transfer": {
               "bss": 0,
               "data": 0,
+              "stack": {
+                "bounded_dynamic_rows": 0,
+                "maximum_frame_bytes": 32,
+                "rows": [
+                  {
+                    "bytes": 32,
+                    "function": "web_transfer.cpp:24:18:thm::WebTransferOffer thm::WebPreviewTransfer::offer(thm::WebAdmission, std::size_t)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 32,
+                    "function": "web_transfer.cpp:34:6:bool thm::WebPreviewTransfer::acknowledge(thm::WebAdmission, uint32_t, std::size_t)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 32,
+                    "function": "web_transfer.cpp:4:1:thm::WebPreviewTransfer::WebPreviewTransfer(const thm::WebPreviewPlan&, thm::WebHeaderCommit, thm::WebAdmission)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 16,
+                    "function": "web_transfer.cpp:13:6:bool thm::WebPreviewTransfer::admit(thm::WebAdmission)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_transfer.cpp:10:6:bool thm::WebPreviewTransfer::active() const",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_transfer.cpp:18:6:void thm::WebPreviewTransfer::fault()",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_transfer.cpp:21:6:void thm::WebPreviewTransfer::cancel()",
+                    "qualifier": "static"
+                  }
+                ],
+                "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
+              },
               "text": 402,
               "undefined_symbols": [
                 "_ZN3thm15web_asset_chunkERKNS_16WebAssetResponseEjj",
@@ -24306,7 +24742,7 @@
               ]
             }
           },
-          "normalized_command_sha256": "5d0efb115124c4090f3ab19f1a8ec1237cfc85cca9b44cc4b5f58b14ed8ca949",
+          "normalized_command_sha256": "1e29fc3f590019f6f27bb380e6747a5f1ad6f681ab0df6255c6125815f20303d",
           "owner": {
             "bss": 0,
             "data": 0,
@@ -24329,9 +24765,9 @@
             "allocated_nobits_section_bytes": 101732,
             "allocated_section_bytes": 215674,
             "cpu_measured": false,
-            "debug_named_section_bytes": 2802838,
-            "elf_file_bytes": 3165932,
-            "elf_sha256": "0b8e6de8f9a77d0ae9999633d76ed146c88f278e3f6b54ccd0d907b5ad57318b",
+            "debug_named_section_bytes": 2802852,
+            "elf_file_bytes": 3165948,
+            "elf_sha256": "228216be439287f9e1c1b9fd136acb44df8f114413d3396348003597a31148e4",
             "load_file_bytes_sum": 211222,
             "load_file_bytes_unique": 211222,
             "load_memory_bytes_sum": 215678,
@@ -24385,7 +24821,7 @@
                 "virtual_address": "0x50001fe8"
               }
             ],
-            "nonallocated_file_backed_section_bytes": 2939051,
+            "nonallocated_file_backed_section_bytes": 2939065,
             "peak_runtime_ram_measured": false,
             "scope": "STATIC_LINKED_MOCK_ELF_ONLY",
             "sections": [
@@ -24635,7 +25071,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 198204,
+                "bytes": 198218,
                 "executable": false,
                 "name": ".debug_str",
                 "nobits": false,
@@ -24749,9 +25185,10 @@
           "include/web_transfer.hpp": "3fdea0fdac34bb503ef1b47cbc7f65fd68e6fd170c15d850992d44ce06b98382",
           "pack_asset.py": "631ea02da694a09ff15da1df2f953386ca57c68b75cce9c57d7c681419bbe7fb",
           "target/CMakeLists.txt": "d2fa09a97e1d3fcafecddeea0c266f2db95ea77a1ce48c740ddcf03369b2fae9",
-          "target/main/CMakeLists.txt": "fc71f0f31289b99f40fe22ff431c28079067663c2341ea094edd6d097a685646",
+          "target/main/CMakeLists.txt": "aa28760f061443d3ca988c74df605ab54f36902faae2c6e47e599f0e4656d041",
           "target/main/entry.cpp": "00d69b25851139663d180db80e6aa2da3f0b51985ddc58d5cebc57d2963cd908",
           "target/sdkconfig.defaults": "06de121a1aadd0ad1b970e94a8d6656b2f2f962418877cde2c4e647b0d882501",
+          "target_link.py": "0a2e805d5e85e41f46933ad73e94b10c0738f81db5f5df9f0e05c55e78b91fc6",
           "web_asset.cpp": "968f95163d75929d95f44a39568f831b7c066f7bd13b8b0573cf63e2a0bf889e",
           "web_lifecycle.cpp": "0f5dda5e66f4feee413098ba466c1d39916d23cc3b87b16993c02139c4bd07e2",
           "web_response.cpp": "5fc4d0d7353865a6c43790a0be7a095f0a54d12809492cd774d3c9f6f735e7af",
