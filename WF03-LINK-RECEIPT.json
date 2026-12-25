@@ -1,0 +1,12 @@
+{
+  "status": "PENDING_HOSTED_LINK",
+  "input_commit": "adb24009cb96cdd8d441cb56f9798ad4c943071f",
+  "scope": "SDK-only paired ELF link, not product firmware or target execution",
+  "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "profiles": [
+    "PICOLIBC",
+    "NEWLIB"
+  ],
+  "independent_review": false,
+  "product_tasks_closed": 0
+}

@@ -131,7 +131,8 @@
     "reviewer_verification": "spec/neutral/VERIFICATION-PLAN.md",
     "analyst_trace": "spec/WF01-SOURCE-TRACE.md",
     "independent_review": "spec/WF02-REVIEW-SUBMISSION.md",
-    "review_packet": "spec/review/README.md"
+    "review_packet": "spec/review/README.md",
+    "sdk_link_fixture": "tools/wf03-sdk-link/README.md"
   },
   "historical_receipts": [
     "DEVELOPMENT-WORKFLOW-RECEIPT.json"
@@ -182,5 +183,11 @@
     "run_id": 51709273202,
     "negative_cases": 18,
     "hash_records": 13
+  },
+  "wf03": {
+    "status": "SDK_ONLY_LINK_EXPERIMENT_PENDING",
+    "receipt": "WF03-LINK-RECEIPT.json",
+    "fixture": "tools/wf03-sdk-link/README.md",
+    "product_link_accepted": false
   }
 }

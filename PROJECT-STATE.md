@@ -146,3 +146,7 @@ Date / agent and role / input HEAD / branch or PR / task IDs / status / changed 
 ### Verified WF-02 preparation receipt
 
 [CI 51709273202](https://github.com/decopa-eng/THERMION/actions/runs/51709273202) tested `ec1ba5189b3ab82f26289bc6881e966337c5932f`: 18/18 negative scenarios rejected, 13 exact file SHA-256 records, six prior WF-01 blobs matched, all 249 decision rows pending; zero errors. Documentation, neutral specification and workflow regressions at the same commit passed. [Receipt](WF02-PREPARATION-RECEIPT.json). No independent review, admitted subset, physical authorization or product task closure. CR-04/CR-08 require actual independent review and admission; no self-approval. Next authorized action is independent reviewer disposition or concrete analyst correction; avoid further duplicate process work.
+
+## WF-03 — SDK-only final-link feasibility
+
+Prior R022/R026 only relocatable/component evidence. New [isolated SDK fixture](tools/wf03-sdk-link/README.md) and [receipt](WF03-LINK-RECEIPT.json): compare minimal final executable link of a generic libc-call probe under Picolibc and Newlib with pinned ESP-IDF 6.1.1 and effective GNU C++23. No product implementation, physical operation or claimed measured savings. CI pending. WF-02 remains open. Historical research snapshots untouched.
