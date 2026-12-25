@@ -353,14 +353,16 @@
     },
     "foundation_rev02_receipt": "WF04-FOUNDATION-REV02-RECEIPT.json",
     "latest_host_regression": {
-      "tested_commit": "6b6a93f454d1b5c3a0c39d30a0b885bb29b2fe86",
-      "run_id": 51741967267,
+      "tested_commit": "aa4c7c9726997ea3c36ceb9278743daa4a405734",
+      "run_id": 51743023405,
       "runtime_checks": 127,
       "sensor_checks": 176,
       "safety_checks": 239,
       "gate_checks": 123,
-      "chain_checks": 65,
-      "ctest_cases": 6
+      "chain_checks": 85,
+      "mode_checks": 73,
+      "mode_chain_checks": 37,
+      "ctest_cases": 8
     },
     "target_regression": {
       "status": "VERIFIED_FOUNDATION_REGRESSION",
@@ -509,7 +511,7 @@
     ],
     "rev01_receipt": "WF07-SAFETY-REV01-RECEIPT.json",
     "safety_checks_per_profile": 239,
-    "next": "Verify local safety evaluation despite terminal gate and local provider loss; then compose mode ownership through explicit ports.",
+    "next": "Retain verified chain Rev03 evidence; mode composition terminal gate/local provider interaction remains open.",
     "receipt": "WF07-SAFETY-REV02-RECEIPT.json",
     "tested_commit": "4dcccd76548fb6a0e0001e8407fa10c3a28307aa",
     "run_id": 51739931658,
@@ -554,7 +556,7 @@
     }
   },
   "wf08": {
-    "status": "MODES_REV01_VERIFIED_INTEGRATION_CI_PENDING",
+    "status": "VERIFIED_MODE_REV01_SERIALIZED_INTEGRATION_HOST_ONLY",
     "scope": "HOST_ONLY_LOCAL_INTENT_NO_PERMIT",
     "module": "thm_modes",
     "contract_revision": 1,
@@ -566,16 +568,20 @@
       "firmware/host/components/thm_modes/mock_modes.cpp",
       "firmware/host/tests/mode_tests.cpp"
     ],
-    "next": "Verify actual mode owner composition with sensor/safety/gate; all outputs denied.",
+    "next": "Extend mode composition evidence to terminal gate faults and local data-provider loss; then staged bounded synthetic regulation numeric contracts. No physical permit or target binding.",
     "receipt": "WF08-MODES-REV01-RECEIPT.json",
     "tested_commit": "bab4a2bcfd9185497e45dc813e9d1b0a7c676f08",
     "run_id": 51742670284,
     "checks_per_profile": 73,
     "integration": {
-      "status": "CI_PENDING",
+      "status": "VERIFIED_HOST_ONLY",
       "path": "firmware/host/tests/mode_chain_tests.cpp",
       "scope": "SERIALIZED_HOST_ONLY",
-      "physical_operation_authorized": false
+      "physical_operation_authorized": false,
+      "tested_commit": "aa4c7c9726997ea3c36ceb9278743daa4a405734",
+      "run_id": 51743023405,
+      "checks_per_profile": 37,
+      "receipt": "WF08-MODE-CHAIN-RECEIPT.json"
     }
   }
 }

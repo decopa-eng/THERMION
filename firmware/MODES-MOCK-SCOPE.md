@@ -5,3 +5,5 @@ Under THM-POL-001, a bounded host-only original thm_modes library owns instance-
 ## Serialized actual mode owner composition
 
 [Rev01 receipt](../WF08-MODES-REV01-RECEIPT.json): 73/73 mode checks per profile. A separate test root composes the actual mode owner with current raw sensor, safety and gate; local evaluation precedes mode observation and gate calls, input evidence is constructed by the fixture rather than the request. Fault, source loss, STOP and expiry retire the active intent, acknowledgement does not rearm, and every output remains denied. This is not a production mode integration or proof of atomicity, authenticated source identity, real deadlines or physical protection. No durable generations. CI pending.
+
+Verified integration: [receipt](../WF08-MODE-CHAIN-RECEIPT.json), 37/37 mode-chain checks in both host profiles. The separate chain Rev03 covers terminal gate failure/local provider loss; mode owner integration of those cases remains open. No physical or product acceptance.
