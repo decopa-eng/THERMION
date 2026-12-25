@@ -26,6 +26,7 @@ jobs:
           python3 firmware/target_mock/native_check.py
           python3 firmware/target_mock/native_check.py --sanitize
           python3 firmware/target_mock/verify_link.py --selftest
+          python3 firmware/target_mock/measure_elf.py --selftest
       - name: Link only in isolated official SDK container
         shell: bash
         run: |
@@ -44,4 +45,5 @@ jobs:
             idf.py -B build -DIDF_TARGET=esp32c3 reconfigure
             ninja -C build thm_target_mock.elf
             python3 verify_link.py /work/target_mock
+            python3 measure_elf.py build/thm_target_mock.elf
           '

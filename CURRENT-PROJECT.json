@@ -505,13 +505,21 @@
       "next": "Review applicable target mock profile contracts and begin bounded non-actuating thm_board/thm_hal/thm_storage slices under WF-05/04 evidence constraints; no pin assignment or physical operation."
     },
     "target_mock": {
-      "status": "TARGET_MOCK_REV02_CI_PENDING",
+      "status": "VERIFIED_17_MODULE_TARGET_MOCK_LINK_ONLY",
       "scope": "17_MODULE_UNAVAILABLE_PROVIDER_LINK_ONLY",
       "first_party_units": 18,
       "physical_operation_authorized": false,
       "product_tasks_closed": 0,
       "qualified_hardware_evidence": 0,
-      "previous_commit": "15b6ea0fd7e649148429ea540f5638ae9b8b8e6f"
+      "previous_commit": "15b6ea0fd7e649148429ea540f5638ae9b8b8e6f",
+      "tested_commit": "871d7587296447e485ff73b1c5f0c3106c2874bd",
+      "run_id": 51754139694,
+      "receipt": "WF04-TARGET-MOCK-REV02-RECEIPT.json",
+      "native_checks_per_profile": 22,
+      "parser_negative_cases": 12,
+      "resource_baseline": {
+        "status": "STATIC_ELF_ACCOUNTING_CI_PENDING"
+      }
     }
   },
   "wf06": {

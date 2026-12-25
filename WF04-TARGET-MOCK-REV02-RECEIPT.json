@@ -1,0 +1,134 @@
+{
+  "status": "VERIFIED_17_MODULE_TARGET_MOCK_LINK_ONLY",
+  "tested_commit": "871d7587296447e485ff73b1c5f0c3106c2874bd",
+  "run_id": 51754139694,
+  "job_id": 159993683776,
+  "checkout_verified": true,
+  "native_checks_per_profile": 22,
+  "normal_and_sanitized": true,
+  "parser_negative_cases": 12,
+  "warning_markers": 0,
+  "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "result": {
+    "elf_bytes": 3624896,
+    "elf_sha256": "8ab73d934e8fda806bd2a278bc68597944359c74159f893e2064a066bf570b19",
+    "first_party": {
+      "host/components/thm_app/foundation.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "d81deea2bb042cf715eb3683b2bbb2dc02b4ed8db7a4f0842e5743eacb8b2101"
+      },
+      "host/components/thm_config/mock_config.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "30650a1b06f5a2f24cf89c6080fbc16084552e315486ac7cb3446e2dbf284755"
+      },
+      "host/components/thm_config/mock_fault_journal.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "3011b36cbef10f8b5905a90d0eb17dd99ad3ccfc9ffe86cf06cf739ecb5ba907"
+      },
+      "host/components/thm_diagnostics/mock_diagnostics.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "0dc0118872d4e4084ed6a04acb9ebbb49528c6feb8b2195edb0584b0efc01222"
+      },
+      "host/components/thm_fan/mock_fan.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "41180b97f36ae0864057ea5205b29c4c9cfb718c019305b9fa25f9dbc8cc783e"
+      },
+      "host/components/thm_heater/mock_heater.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "080324e3f518af809e45cfde4c32b5ac0fd46db910017d9648f755cecf6c5815"
+      },
+      "host/components/thm_local_ui/mock_local_ui.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "6d45fdb8cb81be75392a3803aa6ad840a1f97ad9d292eb3e6f415648688810de"
+      },
+      "host/components/thm_modes/mock_modes.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "a6bd5f31c4fae997cb8064147169f500b5d8db709d41b1ce49bb54fdf45039dc"
+      },
+      "host/components/thm_output_gate/mock_output_gate.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "c5d4eceee74c1aa9eb0709f79795206be2d5a971f7c6fd2309803886b89ef9f9"
+      },
+      "host/components/thm_regulation/mock_regulation.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "f9428f83eac0706b20721ab03ef59221983feecfdb1b118003d4fed57baf472b"
+      },
+      "host/components/thm_runtime/runtime.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "4e39819c26243e251fd707cd09eb76b15aeb63c03ae0ebfe84f8a342ffe6c266"
+      },
+      "host/components/thm_safety/mock_safety.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "935e053d264f8f616ea401f87f124c7ab057c010fa17f611a488addb42ecf6e9"
+      },
+      "host/components/thm_sensor/mock_sensor.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "dfed0a3c790ea97869b4188f8e9681df1aeeee0412e8e99eccd047b9c99bc9ef"
+      },
+      "target_mock/components/thm_board/mock_board.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "0ced32b4c7f2e121849d8794387c82072c0e82cfa0d10c94a16ebde6d79d926f"
+      },
+      "target_mock/components/thm_hal/mock_hal.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "c38fdefa7448448f51ccfa174300a7975ea9b92d9d7b1c4eca68ae0e71d8536d"
+      },
+      "target_mock/components/thm_storage/mock_unavailable_storage.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "6762d22a02ce78649c72760d0bbf525b3fc9ddffe962669d79701b18746cb51a"
+      },
+      "target_mock/main/entry.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "3dabb2584215bdc9e1c6fc6d29f3b19db4afe99a431d8019babfbc81cbb1fa7d"
+      },
+      "target_mock/main/unavailable_composition.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "3b412b3bb50bfc42827d2e9bd2a29127ce1ae3d137f287a1d4e998b9e8719b18"
+      }
+    },
+    "libc": "Picolibc",
+    "map_bytes": 2298021,
+    "map_sha256": "4ebe459bd45ebbac423253cac0f43e7700e6115221a54d1767e28e81368fb3ca",
+    "passed": true,
+    "physical_operation_authorized": false,
+    "product_link_accepted": false,
+    "scope": "UNAVAILABLE_PROVIDER_LINK_ONLY",
+    "sdk_generated": {
+      "target_mock/build/project_elf_src_esp32c3.c": {
+        "classification": "SDK_GENERATED_LINK_STUB",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target_mock/build/x509_crt_bundle.S": {
+        "classification": "SDK_GENERATED_CERTIFICATE_BUNDLE_ASSEMBLY",
+        "sha256": "a2e0c1be3bd0cba678e015db16a094854d26ce9e6e1fe5603d1eb261bf867f74"
+      }
+    },
+    "sdk_source_inventory": {
+      "relative_path_inventory_sha256": "4fec1347fc54dde5deefbc534faf279c587cda9dc58a5b8ada9c0f62e438e0da",
+      "unique_sources": 456
+    },
+    "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+    "target": "esp32c3"
+  },
+  "regressions": [
+    {
+      "run_id": 51754139770,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51754139703,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51754139682,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    }
+  ],
+  "prior_failed_run": 51753985578,
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0,
+  "scope": "17 selected mock modules; unavailable providers; ESP32-C3 ELF link only; no target execution or product resource measurement."
+}
