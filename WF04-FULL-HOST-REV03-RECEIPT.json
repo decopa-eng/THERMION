@@ -1,0 +1,245 @@
+{
+  "status": "VERIFIED_ALL_HOST_COMPOSITION_REV03",
+  "tested_commit": "b97f010399fc85556bb6f83a6ff7c3f62498494a",
+  "run_id": 51752554091,
+  "host_jobs": [
+    {
+      "job_id": 159988583436,
+      "checkout_verified": true,
+      "checks": {
+        "HOST": 127,
+        "SENSOR": 176,
+        "SAFETY": 239,
+        "GATE": 123,
+        "CHAIN": 85,
+        "MODE": 73,
+        "MODE_CHAIN": 108,
+        "REGULATION": 122,
+        "THERMAL_INTENT": 85,
+        "CONFIG": 73,
+        "FAULT_JOURNAL": 104,
+        "DIAGNOSTIC": 131,
+        "LOCAL_UI": 68,
+        "FULL_HOST": 55
+      },
+      "ctest_cases": 15,
+      "translation_units": 28,
+      "sanitized": true,
+      "warning_markers": 0,
+      "audit": {
+        "compiled_component_modules": [
+          "thm_app",
+          "thm_config",
+          "thm_diagnostics",
+          "thm_fan",
+          "thm_heater",
+          "thm_local_ui",
+          "thm_modes",
+          "thm_output_gate",
+          "thm_regulation",
+          "thm_runtime",
+          "thm_safety",
+          "thm_sensor"
+        ],
+        "complete_host_source_inventory": true,
+        "header_only_modules": [
+          "thm_contracts",
+          "thm_platform"
+        ],
+        "host_profile_modules": 14,
+        "negative_cases": 8,
+        "physical_backend_selected": false,
+        "translation_units": 28
+      },
+      "link": {
+        "archive_members": {
+          "thm_config": [
+            "mock_config.cpp.o",
+            "mock_fault_journal.cpp.o"
+          ],
+          "thm_diagnostics": [
+            "mock_diagnostics.cpp.o"
+          ],
+          "thm_fan": [
+            "mock_fan.cpp.o"
+          ],
+          "thm_foundation": [
+            "foundation.cpp.o"
+          ],
+          "thm_heater": [
+            "mock_heater.cpp.o"
+          ],
+          "thm_local_ui": [
+            "mock_local_ui.cpp.o"
+          ],
+          "thm_modes": [
+            "mock_modes.cpp.o"
+          ],
+          "thm_output_gate": [
+            "mock_output_gate.cpp.o"
+          ],
+          "thm_regulation": [
+            "mock_regulation.cpp.o"
+          ],
+          "thm_runtime": [
+            "runtime.cpp.o"
+          ],
+          "thm_safety": [
+            "mock_safety.cpp.o"
+          ],
+          "thm_sensor": [
+            "mock_sensor.cpp.o"
+          ]
+        },
+        "archives": 12,
+        "negative_cases": 5,
+        "objects": 13,
+        "physical_archive_selected": false,
+        "strong_symbol_edges": [
+          [
+            "thm_foundation",
+            "thm_runtime"
+          ]
+        ],
+        "symbol_audit_scope": "unique_strong_first_party"
+      }
+    },
+    {
+      "job_id": 159988583799,
+      "checkout_verified": true,
+      "checks": {
+        "HOST": 127,
+        "SENSOR": 176,
+        "SAFETY": 239,
+        "GATE": 123,
+        "CHAIN": 85,
+        "MODE": 73,
+        "MODE_CHAIN": 108,
+        "REGULATION": 122,
+        "THERMAL_INTENT": 85,
+        "CONFIG": 73,
+        "FAULT_JOURNAL": 104,
+        "DIAGNOSTIC": 131,
+        "LOCAL_UI": 68,
+        "FULL_HOST": 55
+      },
+      "ctest_cases": 15,
+      "translation_units": 28,
+      "sanitized": false,
+      "warning_markers": 0,
+      "audit": {
+        "compiled_component_modules": [
+          "thm_app",
+          "thm_config",
+          "thm_diagnostics",
+          "thm_fan",
+          "thm_heater",
+          "thm_local_ui",
+          "thm_modes",
+          "thm_output_gate",
+          "thm_regulation",
+          "thm_runtime",
+          "thm_safety",
+          "thm_sensor"
+        ],
+        "complete_host_source_inventory": true,
+        "header_only_modules": [
+          "thm_contracts",
+          "thm_platform"
+        ],
+        "host_profile_modules": 14,
+        "negative_cases": 8,
+        "physical_backend_selected": false,
+        "translation_units": 28
+      },
+      "link": {
+        "archive_members": {
+          "thm_config": [
+            "mock_config.cpp.o",
+            "mock_fault_journal.cpp.o"
+          ],
+          "thm_diagnostics": [
+            "mock_diagnostics.cpp.o"
+          ],
+          "thm_fan": [
+            "mock_fan.cpp.o"
+          ],
+          "thm_foundation": [
+            "foundation.cpp.o"
+          ],
+          "thm_heater": [
+            "mock_heater.cpp.o"
+          ],
+          "thm_local_ui": [
+            "mock_local_ui.cpp.o"
+          ],
+          "thm_modes": [
+            "mock_modes.cpp.o"
+          ],
+          "thm_output_gate": [
+            "mock_output_gate.cpp.o"
+          ],
+          "thm_regulation": [
+            "mock_regulation.cpp.o"
+          ],
+          "thm_runtime": [
+            "runtime.cpp.o"
+          ],
+          "thm_safety": [
+            "mock_safety.cpp.o"
+          ],
+          "thm_sensor": [
+            "mock_sensor.cpp.o"
+          ]
+        },
+        "archives": 12,
+        "negative_cases": 5,
+        "objects": 13,
+        "physical_archive_selected": false,
+        "strong_symbol_edges": [
+          [
+            "thm_foundation",
+            "thm_runtime"
+          ]
+        ],
+        "symbol_audit_scope": "unique_strong_first_party"
+      }
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51752554030,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51752554066,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51752554023,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    }
+  ],
+  "previous_failed_run": 51751725258,
+  "previous_verified_receipt": "WF04-FULL-HOST-REV02-RECEIPT.json",
+  "target_foundation_reuse": {
+    "tested_commit": "fe537390002aa69f1d473551674b3c0b4ed19ad2",
+    "run_id": 51738724720,
+    "unchanged_input_paths": 17,
+    "compared_at": "b97f010399fc85556bb6f83a6ff7c3f62498494a",
+    "scope": "Four-module target foundation only."
+  },
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "scope": "All 14 host modules represented in one serialized test executable, 12 extracted first-party archives, 13 objects; runtime/restore/intent/gate/regulation/thermal/config/diagnostics/local UI interactions. Actual strong unique first-party archive dependency audit, malformed boot records, no physical output.",
+  "limitations": [
+    "Foundation smoke executes separately inside the same executable. Test-only composition is not a production app root, complete profile link or target runtime.",
+    "Link audit covers actual archive extraction and unique strong first-party references, not weak/external/ambiguous symbols, indirect calls, header-only dependency call graph, or target link.",
+    "Synthetic timing, records and evidence only; diagnostic outage simulated by optional delivery suppression, no concurrency or actual flash/power-loss proof. No durable clear or pending fault survival across process loss.",
+    "No physical hardware qualification, measured resource savings, independently reviewed product acceptance or task closure."
+  ],
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0
+}

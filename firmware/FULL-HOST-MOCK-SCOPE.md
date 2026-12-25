@@ -5,3 +5,5 @@ Test-only root explicitly instantiates actual runtime, clock, sensor, restore-aw
 Rev02: fix fixture const qualification (sensor snapshot is stateful); no cast or public module API change. Clean journal observation neither writes nor fabricates a fault event. Rev01 host CI 51751725258 failed compilation; Rev02 CI pending.
 
 Rev02 verified: [receipt](../WF04-FULL-HOST-REV02-RECEIPT.json), 44 checks each profile. Rev03 adds unique strong first-party archive symbol dependency audit (not weak/external references or full call graph), corrupt journal and absent preference boot witnesses. CI pending.
+
+Rev03 verified: [receipt](../WF04-FULL-HOST-REV03-RECEIPT.json), 55/55 full-host assertions per profile, 12 archives and 13 objects, five link-audit negatives per profile. One observed unique strong cross-archive edge foundation -> runtime. No production runtime or target/physical acceptance.

@@ -355,8 +355,8 @@
     },
     "foundation_rev02_receipt": "WF04-FOUNDATION-REV02-RECEIPT.json",
     "latest_host_regression": {
-      "tested_commit": "68ca6c4f17f216ff831a0b3dfe8f622d06d629a0",
-      "run_id": 51750804802,
+      "tested_commit": "b97f010399fc85556bb6f83a6ff7c3f62498494a",
+      "run_id": 51752554091,
       "runtime_checks": 127,
       "sensor_checks": 176,
       "safety_checks": 239,
@@ -370,9 +370,11 @@
       "fault_journal_checks": 104,
       "diagnostic_checks": 131,
       "local_ui_checks": 68,
-      "ctest_cases": 14,
+      "ctest_cases": 15,
       "build_audit_negative_cases": 8,
-      "host_source_inventory_complete": true
+      "host_source_inventory_complete": true,
+      "full_host_checks": 55,
+      "link_audit_negative_cases": 5
     },
     "target_regression": {
       "status": "VERIFIED_FOUNDATION_REGRESSION",
@@ -486,14 +488,21 @@
       "scope": "Four-module foundation only; no sensor target binding. No redundant target build triggered for Rev03."
     },
     "full_host": {
-      "status": "FULL_HOST_REV03_CI_PENDING",
+      "status": "VERIFIED_ALL_HOST_COMPOSITION_REV03",
       "scope": "SERIALIZED_TEST_ONLY_ALL_14_HOST_MODULES",
       "physical_operation_authorized": false,
       "product_tasks_closed": 0,
       "previous_failed_run": 51751725258,
       "previous_failed_commit": "3324329c49eec5301bbf66f1a82a3c2a1d91cd64",
       "rev02_receipt": "WF04-FULL-HOST-REV02-RECEIPT.json",
-      "checks_per_profile": 44
+      "checks_per_profile": 55,
+      "tested_commit": "b97f010399fc85556bb6f83a6ff7c3f62498494a",
+      "run_id": 51752554091,
+      "receipt": "WF04-FULL-HOST-REV03-RECEIPT.json",
+      "host_modules": 14,
+      "archives": 12,
+      "objects": 13,
+      "next": "Review applicable target mock profile contracts and begin bounded non-actuating thm_board/thm_hal/thm_storage slices under WF-05/04 evidence constraints; no pin assignment or physical operation."
     }
   },
   "wf06": {
@@ -595,7 +604,7 @@
       "firmware/host/components/thm_modes/mock_modes.cpp",
       "firmware/host/tests/mode_tests.cpp"
     ],
-    "next": "Verify all-host composition and actual archive extraction audit; no product or target acceptance.",
+    "next": "Preserve verified serialized all-host composition; target mock extension remains separate.",
     "receipt": "WF08-MODES-REV01-RECEIPT.json",
     "tested_commit": "bab4a2bcfd9185497e45dc813e9d1b0a7c676f08",
     "run_id": 51742670284,
@@ -713,7 +722,7 @@
     "scope": "HOST_ONLY_PASSIVE_TYPED_EVENT_WITNESS",
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Preserve verified local UI diagnostic projection; full host composition and target telemetry/resource measurements remain open.",
+    "next": "Preserve verified all-host diagnostics and local UI, target telemetry/resource evidence open.",
     "rev01_receipt": "WF13-DIAGNOSTICS-REV01-RECEIPT.json",
     "checks_per_profile": 131,
     "tested_commit": "55c8aab2ab4c7070f5a2646eff16ea63e20307bc",

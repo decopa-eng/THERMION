@@ -57,3 +57,5 @@ WF-08 local UI witness: [scope](../LOCAL-UI-MOCK-SCOPE.md). Separate local STOP,
 Local UI Rev02 verified: [receipt](../../WF08-LOCAL-UI-REV02-RECEIPT.json), 1514 checks per profile, all 14 host module source directories verified by compiler inventory (12 compiled, two header-only). Next complete non-actuating host test composition and link dependency evidence. No product acceptance.
 
 All-host serialized composition witness: [scope](../FULL-HOST-MOCK-SCOPE.md), actual archive member audit. No physical output or product acceptance. CI pending.
+
+All-host Rev03 verified: [receipt](../../WF04-FULL-HOST-REV03-RECEIPT.json), 1569 assertions per profile, all 14 modules represented in one test executable, 12 extracted archives/13 objects and scoped strong symbol audit. Test-only; physical backend excluded.
