@@ -75854,7 +75854,7 @@
     "python_tests_verified": 59
   },
   "wf11": {
-    "status": "REV07_PRUSALINK_VERIFIED_REV08_BAMBU_LEGACY_CI_PENDING",
+    "status": "REV08_BAMBU_LEGACY_VERIFIED_REV09_PACKED_CI_PENDING",
     "scope": "SEPARATE_HOST_ONLY_NO_PROVIDER_OR_AUTHORITY",
     "contract_revision": 3,
     "paths": [
@@ -75891,11 +75891,11 @@
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify Bambu legacy fixture; actual continuity/transport/dialect qualification and Snapmaker model-specific evidence remain open.",
-    "receipt": "WF11-PRUSALINK-MAPPING-REV07-RECEIPT.json",
-    "tested_commit": "1158e96114028f8aa2467fe187319c58ceec1feb",
-    "run_id": 51850686778,
-    "verified_checks_per_profile": 68762,
+    "next": "Verify packed chamber candidate with explicit synthetic units; actual units, dialect and Snapmaker model qualification remain open.",
+    "receipt": "WF11-BAMBU-LEGACY-REV08-RECEIPT.json",
+    "tested_commit": "87ad0fb9eba3f57f7b8e94169287586dd239eaa5",
+    "run_id": 51851277393,
+    "verified_checks_per_profile": 68850,
     "moonraker_mapping_revision": 1,
     "moonraker_mapping_checks_verified": 553,
     "moonraker_envelope_revision": 2,
@@ -75910,6 +75910,7 @@
     "cross_language_tests_verified": 8,
     "prusalink_mapping_revision": 1,
     "prusalink_checks_verified": 66107,
-    "bambu_mapping_revision": 1
+    "bambu_mapping_revision": 2,
+    "bambu_checks_verified": 88
   }
 }
