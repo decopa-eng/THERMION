@@ -147,9 +147,56 @@
   ],
   "inspection_limit": "Section extraction uses the toolchain objcopy dump-section operation on an ELF copy; no before/after identity was captured for that extraction. If exact original bytes are required, verify original linked ELF hash before inspection; do not overclaim bit identity of raw original outputs. Earlier ELFs not retained. Same-runner fixed-path experiment only.",
   "read_only_inspection_refinement": {
-    "status": "HOST_PARSER_VALIDATION_PENDING",
+    "status": "HOST_PARSER_VERIFIED",
     "expected_fixtures": 12,
     "raw_build_evidence": "NOT_YET_RUN",
-    "scope": "Future clean links capture original ELF hash before copying; app descriptor read directly; no modification. Full SDK reruns now explicit dispatch only; previous run remains historical."
-  }
+    "scope": "Future clean links capture original ELF hash before copying; app descriptor read directly; no modification. Full SDK reruns now explicit dispatch only; previous run remains historical.",
+    "tested_commit": "52718137ddcc6d8640e341a2fe6ed9e6fb6e7332",
+    "run_id": 51711841358,
+    "job_id": 159857594726,
+    "checkout_verified": true,
+    "fixtures": {
+      "byte_difference_count": true,
+      "descriptor_exact": true,
+      "duplicate_descriptor_rejected": true,
+      "missing_descriptor_rejected": true,
+      "nobits_no_file_payload": true,
+      "out_of_bounds_rejected": true,
+      "raw_identity_accepts_exact_copy": true,
+      "raw_identity_mismatch_rejected": true,
+      "read_only_bytes": true,
+      "section_hash_exact": true,
+      "truncated_elf_rejected": true,
+      "wrong_machine_rejected": true
+    },
+    "shell_syntax": "PASS",
+    "warning_markers": 0,
+    "regressions": [
+      {
+        "id": 51711841319,
+        "name": "WF03 isolated SDK final-link feasibility",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 51711841310,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 51711841324,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 51711841395,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "bounded_disposition": "SDK_DESK_SCOPE_COMPLETE; original raw ELF byte identity under reproducibility policy not independently observed. The copied ELF comparison is positive within its recorded scope. Use the corrected parser at the next justified clean build; do not rerun this fixture merely to inflate evidence. Product final link, selected dependency/ABI, actual raw release reproducibility, runtime resource and physical evidence remain open."
 }

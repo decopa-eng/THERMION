@@ -217,9 +217,13 @@
       "product_reproducibility_accepted": false,
       "run_id": 51711319413,
       "tested_commit": "6560565417f5ed129e1b58d0bf04544dd37dc80d",
-      "read_only_parser": "PENDING",
-      "raw_link_identity_verified": false
-    }
+      "read_only_parser": "VERIFIED_12_OF_12",
+      "raw_link_identity_verified": false,
+      "parser_run_id": 51711841358,
+      "parser_tested_commit": "52718137ddcc6d8640e341a2fe6ed9e6fb6e7332"
+    },
+    "desk_disposition": "BOUNDED_SDK_FEASIBILITY_COMPLETE_WITH_EXPLICIT_LIMITS",
+    "next": "No more repeated SDK baseline/fixture builds without a concrete requirement. Recheck exact raw linker identity with corrected parser at applicable admitted build/release stage."
   },
   "wf05": {
     "status": "DESK_EVIDENCE_INTAKE_PREPARED",
