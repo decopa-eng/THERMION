@@ -803,7 +803,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "TEARDOWN_REV36_HOST_VERIFIED_TARGET_UNVERIFIED",
+    "status": "TEARDOWN_REV36_VERIFIED_ADAPTER_TEST_REV37_CI_PENDING",
     "scope": "SEPARATE_HOST_AND_TARGET_OBJECT_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -868,11 +868,15 @@
       "firmware/sdk_wifi_probe/sdk_wifi_stop_probe.cpp",
       "firmware/network_mock/components/thm_wifi/include/thm/wifi_teardown.hpp",
       "firmware/sdk_wifi_probe/sdk_wifi_teardown.hpp",
-      "firmware/sdk_wifi_probe/sdk_wifi_teardown.cpp"
+      "firmware/sdk_wifi_probe/sdk_wifi_teardown.cpp",
+      "firmware/sdk_wifi_probe/host_tests/CMakeLists.txt",
+      "firmware/sdk_wifi_probe/host_tests/adapter_tests.cpp",
+      "firmware/sdk_wifi_probe/host_tests/fake_sdk.cpp",
+      "firmware/sdk_wifi_probe/host_tests/fake_sdk.hpp"
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify exact Rev36 SDK object job; then establish concrete provider ownership, cessation and loss accounting and test actual adapter mapping with SDK doubles. No product or physical admission.",
+    "next": "Verify concrete six-source SDK adapter mapping with deterministic host doubles; no actual scheduler/radio or producer cessation proof. Keep neutral owner optimization inventory separate.",
     "receipt": "WF10-SDK-WIFI-TEARDOWN-REV36-RECEIPT.json",
     "tested_commit": "eaa5862886a4c37498f4103f1e97c6ef4c3282e1",
     "run_id": 51778503617,
@@ -4043,9 +4047,418 @@
     "sdk_wifi_teardown_rev36_experiment": {
       "run_id": 51778503711,
       "job_id": 160072177002,
-      "status": "in_progress",
-      "conclusion": null,
-      "receipt_verified": false
+      "status": "completed",
+      "conclusion": "success",
+      "receipt_verified": true,
+      "neutral": {
+        "abi_bytes": {
+          "auth": 192,
+          "http_request": 200,
+          "http_session": 120,
+          "mqtt": 272,
+          "sum": 1224,
+          "tls": 168,
+          "websocket": 176,
+          "wifi": 96
+        },
+        "abi_probe_units": 1,
+        "compiler": "riscv32-esp-elf-g++ (crosstool-NG esp-15.2.0_20251204) 15.2.0",
+        "configure_probe_inventory": {
+          "CMakeFiles/4.0.3/CMakeDetermineCompilerABI_C.bin": "c040a9719d4e95cd84bf6b85d56b98307b08ffc51051b892bc13b37661bc778a",
+          "CMakeFiles/4.0.3/CMakeDetermineCompilerABI_CXX.bin": "711cd9ea0ba4bf3f7ea0ab516535b3a5d1641abf52729d5d036ec67ccf40ede7"
+        },
+        "direct_compile_commands": 9,
+        "image_classifier_negative_cases": 5,
+        "linked_image": false,
+        "object_units": 8,
+        "owners": {
+          "components/thm_api/mock_ingress.cpp": {
+            "bss": 0,
+            "command_sha256": "2d45f99608dcbaef3dfab79636b02387469fc7ce184ecab8a89edd02446c15ea",
+            "data": 0,
+            "max_frame": {
+              "bytes": 240,
+              "function": "components/thm_api/mock_ingress.cpp:3:15:thm::IngressResult thm::validate_mock_ingress(std::span<const unsigned char>, TrustScope, uint32_t, uint64_t, std::optional<AuthObservation>, AuthPort, Tick)",
+              "qualifier": "static"
+            },
+            "owner": "thm_api",
+            "source_sha256": "bcc4b09d476124ba68a11faa584b2d0afd7cc41c0a98a765a2dfa5a860bef43c",
+            "stack_rows": 1,
+            "text": 570,
+            "unbounded_dynamic_rows": 0
+          },
+          "components/thm_auth/mock_auth.cpp": {
+            "bss": 0,
+            "command_sha256": "b68bc2959e431a0442afa5f243ea27ed8a1a3920441e21fed208db6aced74781",
+            "data": 0,
+            "max_frame": {
+              "bytes": 128,
+              "function": "components/thm_auth/mock_auth.cpp:37:28:std::optional<thm::AuthBinding> thm::MockAuth::bind(thm::AuthObservation, uint32_t, bool, thm::Tick)",
+              "qualifier": "static"
+            },
+            "owner": "thm_auth",
+            "source_sha256": "6949d50fe78398d2f4daf902ee15946ad6a78b0d50f728a124e0b9c93bb24033",
+            "stack_rows": 13,
+            "text": 1802,
+            "unbounded_dynamic_rows": 0
+          },
+          "components/thm_http/mock_http_request.cpp": {
+            "bss": 0,
+            "command_sha256": "546cde745f9ffef360fa2d2ae1e7e7a2230aef72ae0f2e6c2dc8af1f3e497512",
+            "data": 0,
+            "max_frame": {
+              "bytes": 80,
+              "function": "components/thm_http/mock_http_request.cpp:94:29:std::optional<thm::ResponseCopy> thm::MockHttpRequest::copy_response(thm::RequestIdentity, const thm::HttpSessionView&, thm::Tick)",
+              "qualifier": "static"
+            },
+            "owner": "thm_http",
+            "source_sha256": "71e997ad0cf2dea044548441fa6a9ec51074fe9303941a4a3e93c9c5c5d779c5",
+            "stack_rows": 14,
+            "text": 2022,
+            "unbounded_dynamic_rows": 0
+          },
+          "components/thm_http/mock_http_session.cpp": {
+            "bss": 0,
+            "command_sha256": "d27ece3d6fa96932276d4dd652f57fad954a59733ceaf40ad43587770ffd3ced",
+            "data": 0,
+            "max_frame": {
+              "bytes": 48,
+              "function": "components/thm_http/mock_http_session.cpp:34:12:thm::HttpResult thm::MockHttpSession::begin(std::optional<long long unsigned int>, thm::Tick)",
+              "qualifier": "static"
+            },
+            "owner": "thm_http",
+            "source_sha256": "093ce35303d040a993706d9a008c04d6828329b02f50fa88564946ed42277ccc",
+            "stack_rows": 9,
+            "text": 1330,
+            "unbounded_dynamic_rows": 0
+          },
+          "components/thm_mqtt/mock_mqtt.cpp": {
+            "bss": 0,
+            "command_sha256": "8f7833af24485a3ccd1783c72a6dfaf64f7f1450bc34228d4a8274149bb0cbcb",
+            "data": 0,
+            "max_frame": {
+              "bytes": 112,
+              "function": "components/thm_mqtt/mock_mqtt.cpp:66:28:std::optional<thm::MqttPayload> thm::MockMqtt::dispatch(thm::MqttSessionId, std::optional<long long unsigned int>, thm::Tick)",
+              "qualifier": "static"
+            },
+            "owner": "thm_mqtt",
+            "source_sha256": "00b8b27002b1020fe2bb94039b9d4fd8240ca13ace6236f2ca8c8e9c00395c5d",
+            "stack_rows": 18,
+            "text": 3266,
+            "unbounded_dynamic_rows": 0
+          },
+          "components/thm_tls/mock_tls_policy.cpp": {
+            "bss": 0,
+            "command_sha256": "6e13852fde2cf24c26c574d24e3cb9cf55468c85c64eb3c29399f52798e4c932",
+            "data": 0,
+            "max_frame": {
+              "bytes": 144,
+              "function": "components/thm_tls/mock_tls_policy.cpp:30:31:std::optional<thm::TrustChallenge> thm::MockTlsPolicy::begin(thm::TrustScope, std::optional<long long unsigned int>, thm::Tick)",
+              "qualifier": "static"
+            },
+            "owner": "thm_tls",
+            "source_sha256": "45887f69884bd36d4e5c8cc4033df4223bffe02d2aef0d02f722a21fab0d002d",
+            "stack_rows": 8,
+            "text": 1426,
+            "unbounded_dynamic_rows": 0
+          },
+          "components/thm_websocket/mock_websocket.cpp": {
+            "bss": 0,
+            "command_sha256": "8a5a212a72a3cf544030ef394cb9232e1dca03fcf9ef81c87957caf9e527ad24",
+            "data": 0,
+            "max_frame": {
+              "bytes": 96,
+              "function": "components/thm_websocket/mock_websocket.cpp:92:26:std::optional<thm::WsMessage> thm::MockWebSocket::take(thm::WsSessionId, std::optional<long long unsigned int>, thm::Tick)",
+              "qualifier": "static"
+            },
+            "owner": "thm_websocket",
+            "source_sha256": "5ea8937553cd791913b0a2c17c0d3c6cf0c9b9fd8b6cfaaef9f043d7ed590799",
+            "stack_rows": 12,
+            "text": 1998,
+            "unbounded_dynamic_rows": 0
+          },
+          "components/thm_wifi/mock_wifi.cpp": {
+            "bss": 0,
+            "command_sha256": "eaf24cfc050c0a4dec208316452d6a2ffbcb543ebeb96a603ac9d4d4a83d80cb",
+            "data": 0,
+            "max_frame": {
+              "bytes": 160,
+              "function": "components/thm_wifi/mock_wifi.cpp:149:12:thm::LinkResult thm::MockWifiIngress::service(thm::Tick)",
+              "qualifier": "static"
+            },
+            "owner": "thm_wifi",
+            "source_sha256": "58966ed80e4f5677f113bae6ac57bfcc2c7d8bbe3f384950edb929a4a0709acf",
+            "stack_rows": 31,
+            "text": 3298,
+            "unbounded_dynamic_rows": 0
+          }
+        },
+        "physical_operation_authorized": false,
+        "post_compile_probe_inventory": {
+          "CMakeFiles/4.0.3/CMakeDetermineCompilerABI_C.bin": "c040a9719d4e95cd84bf6b85d56b98307b08ffc51051b892bc13b37661bc778a",
+          "CMakeFiles/4.0.3/CMakeDetermineCompilerABI_CXX.bin": "711cd9ea0ba4bf3f7ea0ab516535b3a5d1641abf52729d5d036ec67ccf40ede7"
+        },
+        "replay_metadata": {
+          "/work/network_mock/components/thm_api/mock_ingress.cpp": {
+            "expanded_command_sha256": "c84122fab9cf8750aba17ddfe418fb3a21c4a8d4fc69116e941c6cb7c5f2149f",
+            "generated_command_sha256": "28d3fcbce55032b92384d1bf0bd5c9e9560ab1c5883fe4859c035bc6f9c96d8e",
+            "removed_temp_flags": [],
+            "response_sha256": {
+              "/work/objects/build/toolchain/cxxflags": "0d222e4b29b11a09782e16054c207b64b18bc0ef1587561d97e982302dc29faa"
+            }
+          },
+          "/work/network_mock/components/thm_auth/mock_auth.cpp": {
+            "expanded_command_sha256": "48f742c42d8c3499540c62963917fa23e62c029d944cd0780d518d3b9ef05773",
+            "generated_command_sha256": "fe7fe8253d080361368adf0dab825dd7b8debbabfd73551d2ed3f576213e00bf",
+            "removed_temp_flags": [],
+            "response_sha256": {
+              "/work/objects/build/toolchain/cxxflags": "0d222e4b29b11a09782e16054c207b64b18bc0ef1587561d97e982302dc29faa"
+            }
+          },
+          "/work/network_mock/components/thm_http/mock_http_request.cpp": {
+            "expanded_command_sha256": "9ad622b19d39733a5bc51b13fa2090400f29f2b0109e03cb856947cbd311c589",
+            "generated_command_sha256": "57b24ad154b0210cc2d8ed210d72f2d1d256b79869ab134741a6dd1016de82c0",
+            "removed_temp_flags": [],
+            "response_sha256": {
+              "/work/objects/build/toolchain/cxxflags": "0d222e4b29b11a09782e16054c207b64b18bc0ef1587561d97e982302dc29faa"
+            }
+          },
+          "/work/network_mock/components/thm_http/mock_http_session.cpp": {
+            "expanded_command_sha256": "56e00941cf66b21327203ec74c2584f25e434109112eba0b157229f8a2f28544",
+            "generated_command_sha256": "5e9a15fd8fdbf6376943b23d43fe45591a3db72f53bdda2b292bbf0b62dc9570",
+            "removed_temp_flags": [],
+            "response_sha256": {
+              "/work/objects/build/toolchain/cxxflags": "0d222e4b29b11a09782e16054c207b64b18bc0ef1587561d97e982302dc29faa"
+            }
+          },
+          "/work/network_mock/components/thm_mqtt/mock_mqtt.cpp": {
+            "expanded_command_sha256": "dd7aa1eec366a6555455dba68587e645362a9c7a021ae432745130bcb34c2339",
+            "generated_command_sha256": "47657e4fbd9d5750ab3e5a4a215e8602f5d0e053bfd05279894f0c12d9fbcd4d",
+            "removed_temp_flags": [],
+            "response_sha256": {
+              "/work/objects/build/toolchain/cxxflags": "0d222e4b29b11a09782e16054c207b64b18bc0ef1587561d97e982302dc29faa"
+            }
+          },
+          "/work/network_mock/components/thm_tls/mock_tls_policy.cpp": {
+            "expanded_command_sha256": "60473b06185aec92ec4b9d92c13917620c10f9a3f55a86408085fa1d9f050c9a",
+            "generated_command_sha256": "4ae4a130ece0194d99300c781a8c2c7016e0fa51ddf3c1748c2a3f4f620550a5",
+            "removed_temp_flags": [],
+            "response_sha256": {
+              "/work/objects/build/toolchain/cxxflags": "0d222e4b29b11a09782e16054c207b64b18bc0ef1587561d97e982302dc29faa"
+            }
+          },
+          "/work/network_mock/components/thm_websocket/mock_websocket.cpp": {
+            "expanded_command_sha256": "56622d9fd65dff386cf36f203cb0a7de383ff330876f6380e0759259198ed074",
+            "generated_command_sha256": "523d6e16254eb5779d6e8538c7dc4738c3a15d4c1f64a8fc5000dd3239c97191",
+            "removed_temp_flags": [],
+            "response_sha256": {
+              "/work/objects/build/toolchain/cxxflags": "0d222e4b29b11a09782e16054c207b64b18bc0ef1587561d97e982302dc29faa"
+            }
+          },
+          "/work/network_mock/components/thm_wifi/mock_wifi.cpp": {
+            "expanded_command_sha256": "762179fcd0c795e9f10fd74f482aad049fde2dcdbfd7a14e3d7f56c6440657f3",
+            "generated_command_sha256": "0f8ee3b0cc11e1a7200bce8e5bcdb711de31672563ad942ff91ea21204c281ff",
+            "removed_temp_flags": [],
+            "response_sha256": {
+              "/work/objects/build/toolchain/cxxflags": "0d222e4b29b11a09782e16054c207b64b18bc0ef1587561d97e982302dc29faa"
+            }
+          },
+          "/work/objects/components/abi_probe/abi_probe.cpp": {
+            "expanded_command_sha256": "8832655342a5e89e59a0724ee224105d01a761d92218735997f2c2639190160b",
+            "generated_command_sha256": "838d14485e098cdc89ddda26269baa05cf96a6a8d0ce5ef0c04a96b612a70d8b",
+            "removed_temp_flags": [],
+            "response_sha256": {
+              "/work/objects/build/toolchain/cxxflags": "0d222e4b29b11a09782e16054c207b64b18bc0ef1587561d97e982302dc29faa"
+            }
+          }
+        },
+        "response_compile_negative_cases": 7,
+        "scope": "isolated_relocatable_compile_only_no_link_or_execution",
+        "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+        "text_sum": 15712,
+        "unbounded_dynamic_rows": 0,
+        "wifi_ingress_including_owner_abi_bytes": 200,
+        "wifi_supervision_including_ingress_abi_bytes": 264
+      },
+      "sdk": {
+        "abi_bytes": 104,
+        "bss": 0,
+        "compiler": "riscv32-esp-elf-g++ (crosstool-NG esp-15.2.0_20251204) 15.2.0",
+        "configure_probes": {
+          "CMakeFiles/4.0.3/CMakeDetermineCompilerABI_C.bin": "c040a9719d4e95cd84bf6b85d56b98307b08ffc51051b892bc13b37661bc778a",
+          "CMakeFiles/4.0.3/CMakeDetermineCompilerABI_CXX.bin": "711cd9ea0ba4bf3f7ea0ab516535b3a5d1641abf52729d5d036ec67ccf40ede7"
+        },
+        "data": 0,
+        "direct_compile_commands": 7,
+        "drain": {
+          "abi_bytes": 48,
+          "bss": 4,
+          "data": 0,
+          "max_frame": {
+            "bytes": 80,
+            "function": "sdk_wifi_drain_probe.cpp:23:16:thm::WifiFencePhase thm::SdkWifiDrainProbe::begin(uint64_t, uint64_t, bool, bool)",
+            "qualifier": "static"
+          },
+          "metadata": {
+            "expanded_command_sha256": "82f5a48e77d604bf3cda92d8e509291c3f73a69917b89aaecf22cb359443fd09",
+            "removed_temp_flags": [],
+            "response_sha256": {
+              "/work/sdk_wifi/build/toolchain/cxxflags": "f3c8c3c18b9e2688b51baf711c7e0a92f750365ba894be92651855a45995120e"
+            }
+          },
+          "source_sha256": "ef2d16a4696c9ac59f75f7ab65ed50d8f46660d3eca130e604a2d9517031292b",
+          "stack_rows": 4,
+          "text": 690,
+          "unbounded_dynamic_rows": 0,
+          "undefined_symbols": [
+            "esp_event_handler_instance_register U         ",
+            "esp_event_handler_instance_unregister U         ",
+            "esp_event_post U         ",
+            "vPortEnterCritical U         ",
+            "vPortExitCritical U         "
+          ]
+        },
+        "health": {
+          "bss": 0,
+          "data": 0,
+          "max_frame": {
+            "bytes": 48,
+            "function": "sdk_wifi_health.cpp:4:19:thm::WifiHealthVerdict thm::sdk_wifi_health(esp_netif_t*, WifiIpv4Tuple)",
+            "qualifier": "static"
+          },
+          "metadata": {
+            "expanded_command_sha256": "96d117b05d427f33efd15637b87c80a843f83558210ca032b7fdc5cae12731d0",
+            "removed_temp_flags": [],
+            "response_sha256": {
+              "/work/sdk_wifi/build/toolchain/cxxflags": "f3c8c3c18b9e2688b51baf711c7e0a92f750365ba894be92651855a45995120e"
+            }
+          },
+          "source_sha256": "457bc5e0a7ec764d7bbe4698734dd3b8815e59f80afaeb488da6663f87b6d815",
+          "stack_rows": 1,
+          "text": 148,
+          "unbounded_dynamic_rows": 0,
+          "undefined_symbols": [
+            "esp_netif_get_ip_info U         ",
+            "esp_netif_is_netif_up U         ",
+            "esp_wifi_sta_get_aid U         "
+          ]
+        },
+        "linked_image": false,
+        "max_frame": {
+          "bytes": 96,
+          "function": "sdk_wifi_inbox.cpp:25:6:static void thm::SdkWifiInbox::callback(void*, esp_event_base_t, int32_t, void*)",
+          "qualifier": "static"
+        },
+        "metadata": {
+          "expanded_command_sha256": "8704a36fa3667703035c0f5eb1960d38e44e4ec6679ac6fcd86222b13cc5d8af",
+          "removed_temp_flags": [],
+          "response_sha256": {
+            "/work/sdk_wifi/build/toolchain/cxxflags": "f3c8c3c18b9e2688b51baf711c7e0a92f750365ba894be92651855a45995120e"
+          }
+        },
+        "registration": {
+          "abi_including_inbox_bytes": 120,
+          "bss": 0,
+          "data": 0,
+          "max_frame": {
+            "bytes": 48,
+            "function": "sdk_wifi_registration.cpp:18:23:thm::WifiRegistrationPhase thm::SdkWifiRegistration::attach()",
+            "qualifier": "static"
+          },
+          "metadata": {
+            "expanded_command_sha256": "3c86d37856ea68e8819702925c8def535a3a9de8e4ef524204a37cf1a348af73",
+            "removed_temp_flags": [],
+            "response_sha256": {
+              "/work/sdk_wifi/build/toolchain/cxxflags": "f3c8c3c18b9e2688b51baf711c7e0a92f750365ba894be92651855a45995120e"
+            }
+          },
+          "source_sha256": "57b465d7d1dd6827ac3a5b8ffdf313212ebc7f23c07ce89ae5debc1204e88fc6",
+          "stack_rows": 6,
+          "text": 584,
+          "unbounded_dynamic_rows": 0,
+          "undefined_symbols": [
+            "IP_EVENT U         ",
+            "WIFI_EVENT U         ",
+            "_ZN3thm12SdkWifiInbox4takeEv U         ",
+            "_ZN3thm12SdkWifiInbox6retireEv U         ",
+            "_ZN3thm12SdkWifiInbox8callbackEPvPKclS1_ U         ",
+            "esp_event_handler_instance_register U         ",
+            "esp_event_handler_instance_unregister U         "
+          ]
+        },
+        "scope": "sdk_callback_collector_compile_only",
+        "sdkconfig_sha256": "5e8d34d0d943b9478e6ec2f12023179a14a6e6a477a004068fe3b0a087ca3460",
+        "source_sha256": "4d9e4806299717f958cee2ae6642bc4743de4c0a89868188f17a1376f61e26b5",
+        "stack_rows": 6,
+        "stop": {
+          "abi_bytes": 32,
+          "bss": 0,
+          "data": 0,
+          "max_frame": {
+            "bytes": 48,
+            "function": "sdk_wifi_stop_probe.cpp:20:15:thm::WifiStopPhase thm::SdkWifiStopProbe::request(uint64_t, uint64_t, bool)",
+            "qualifier": "static"
+          },
+          "metadata": {
+            "expanded_command_sha256": "e3939b854e552e46e8dc8baac5fc567f0884e48509fd735240fbedcd410b7778",
+            "removed_temp_flags": [],
+            "response_sha256": {
+              "/work/sdk_wifi/build/toolchain/cxxflags": "f3c8c3c18b9e2688b51baf711c7e0a92f750365ba894be92651855a45995120e"
+            }
+          },
+          "source_sha256": "fe2c3497b2ece886aacd24d6e821679b3b20c636477329edb9e2e08817bd0bc6",
+          "stack_rows": 6,
+          "text": 400,
+          "unbounded_dynamic_rows": 0,
+          "undefined_symbols": [
+            "esp_netif_dhcpc_get_status U         ",
+            "esp_netif_is_netif_up U         ",
+            "esp_wifi_get_mode U         ",
+            "esp_wifi_stop U         "
+          ]
+        },
+        "teardown": {
+          "abi_including_registration_stop_drain_bytes": 232,
+          "bss": 0,
+          "data": 0,
+          "max_frame": {
+            "bytes": 64,
+            "function": "sdk_wifi_teardown.cpp:24:19:thm::WifiTeardownPhase thm::SdkWifiTeardown::begin(uint64_t, uint64_t, uint64_t, bool, bool)",
+            "qualifier": "static"
+          },
+          "metadata": {
+            "expanded_command_sha256": "b77aab12eb168d64b4a2020413365ad87c3fcb99eea260248c08ee98bd290731",
+            "removed_temp_flags": [],
+            "response_sha256": {
+              "/work/sdk_wifi/build/toolchain/cxxflags": "f3c8c3c18b9e2688b51baf711c7e0a92f750365ba894be92651855a45995120e"
+            }
+          },
+          "source_sha256": "59a9fb662509ced5757c89aa63fff7d397c5c95712d2448e4cc26c0769e432ca",
+          "stack_rows": 15,
+          "text": 918,
+          "unbounded_dynamic_rows": 0,
+          "undefined_symbols": [
+            "_ZN3thm16SdkWifiStopProbe4pollEy U         ",
+            "_ZN3thm16SdkWifiStopProbe7requestEyyb U         ",
+            "_ZN3thm17SdkWifiDrainProbe4pollEy U         ",
+            "_ZN3thm17SdkWifiDrainProbe5beginEyybb U         ",
+            "_ZN3thm17SdkWifiDrainProbe5closeEv U         ",
+            "_ZN3thm19SdkWifiRegistration4takeEv U         ",
+            "_ZN3thm19SdkWifiRegistration5closeEv U         ",
+            "_ZN3thm19SdkWifiRegistration6attachEv U         "
+          ]
+        },
+        "text": 646,
+        "unbounded_dynamic_rows": 0,
+        "undefined_symbols": [
+          "IP_EVENT U         ",
+          "WIFI_EVENT U         ",
+          "memcpy U         ",
+          "memset U         ",
+          "vPortEnterCritical U         ",
+          "vPortExitCritical U         "
+        ]
+      }
     }
   }
 }

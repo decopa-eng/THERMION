@@ -4,6 +4,7 @@ on:
     paths:
       - 'firmware/host/**'
       - 'firmware/network_mock/**'
+      - 'firmware/sdk_wifi_probe/**'
       - 'spec/MODULE-GRAPH.json'
       - 'DEVELOPMENT-ROLE-POLICY.json'
       - '.github/workflows/wf04-host-foundation.yml'
@@ -11,6 +12,7 @@ on:
     paths:
       - 'firmware/host/**'
       - 'firmware/network_mock/**'
+      - 'firmware/sdk_wifi_probe/**'
       - 'spec/MODULE-GRAPH.json'
       - 'DEVELOPMENT-ROLE-POLICY.json'
       - '.github/workflows/wf04-host-foundation.yml'
@@ -45,3 +47,9 @@ jobs:
       - name: Matched isolated WF10 optimization experiment
         if: matrix.sanitizer == 'OFF'
         run: python3 firmware/network_mock/compare_network_optimization.py "$RUNNER_TEMP/network_opt"
+
+      - name: Concrete SDK adapter mapping with host doubles
+        run: |
+          cmake -S firmware/sdk_wifi_probe/host_tests -B "$RUNNER_TEMP/sdk_adapter_host" -G Ninja -DTHM_SANITIZERS=${{ matrix.sanitizer }} -DCMAKE_BUILD_TYPE=Debug
+          cmake --build "$RUNNER_TEMP/sdk_adapter_host" --verbose
+          ctest --test-dir "$RUNNER_TEMP/sdk_adapter_host" --output-on-failure -V
