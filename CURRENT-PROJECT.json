@@ -507,12 +507,12 @@
     ],
     "rev01_receipt": "WF07-SAFETY-REV01-RECEIPT.json",
     "safety_checks_per_profile": 239,
-    "next": "Verify gate Rev03 and serialized live raw/safety/gate chain; no physical or product authority.",
+    "next": "Verify chain Rev02 local fault observation during complete gate-context outage; all requests denied.",
     "receipt": "WF07-SAFETY-REV02-RECEIPT.json",
     "tested_commit": "4dcccd76548fb6a0e0001e8407fa10c3a28307aa",
     "run_id": 51739931658,
     "gate": {
-      "status": "GATE_REV03_AND_CHAIN_CI_PENDING",
+      "status": "GATE_REV03_VERIFIED_HOST_ONLY",
       "module": "thm_output_gate",
       "contract_revision": 3,
       "scope": "HOST_ONLY_DENIAL_WITNESS",
@@ -525,18 +525,20 @@
         "firmware/host/tests/gate_tests.cpp"
       ],
       "rev01_receipt": "WF07-GATE-REV01-RECEIPT.json",
-      "checks_per_profile": 113,
-      "receipt": "WF07-GATE-REV02-RECEIPT.json",
-      "tested_commit": "4ac53c4a22e7c7231c3474bc1ddc2829635539e1",
-      "run_id": 51740942015,
+      "checks_per_profile": 123,
+      "receipt": "WF07-CHAIN-REV01-RECEIPT.json",
+      "tested_commit": "9b11ecfbdcbab92943309af42d77390346f01768",
+      "run_id": 51741724391,
       "rev02_receipt": "WF07-GATE-REV02-RECEIPT.json"
     },
     "chain": {
-      "status": "HOST_CI_PENDING",
+      "status": "CHAIN_REV02_CI_PENDING",
       "scope": "SERIALIZED_NON_ACTUATING_TEST_ONLY",
       "path": "firmware/host/tests/chain_tests.cpp",
       "physical_operation_authorized": false,
-      "product_tasks_closed": 0
+      "product_tasks_closed": 0,
+      "revision": 2,
+      "rev01_receipt": "WF07-CHAIN-REV01-RECEIPT.json"
     }
   }
 }

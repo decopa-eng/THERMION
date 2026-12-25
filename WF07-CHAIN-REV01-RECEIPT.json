@@ -1,0 +1,56 @@
+{
+  "status": "VERIFIED_SERIALIZED_CHAIN_REV01",
+  "tested_commit": "9b11ecfbdcbab92943309af42d77390346f01768",
+  "run_id": 51741724391,
+  "host_jobs": [
+    {
+      "job_id": 159953947009,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "safety_checks": 239,
+      "gate_checks": 123,
+      "chain_checks": 48,
+      "ctest_cases": 6,
+      "translation_units": 11,
+      "sanitized": false,
+      "warning_markers": 0
+    },
+    {
+      "job_id": 159953947300,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "safety_checks": 239,
+      "gate_checks": 123,
+      "chain_checks": 48,
+      "ctest_cases": 6,
+      "translation_units": 11,
+      "sanitized": true,
+      "warning_markers": 0
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51741724379,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51741724436,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51741724420,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    }
+  ],
+  "gate_revision": 3,
+  "chain_revision": 1,
+  "scope": "Host-only fixture; always inhibited, no permit/backend/target binding; local observer during unavailable context identified for follow-up.",
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0
+}

@@ -55,8 +55,15 @@ public:
     Chain& operator=(Chain const&)=delete;
     [[nodiscard]] MockGateIdentity identity() const noexcept {return identity_;}
     [[nodiscard]] MockSafetyDecision decision() const noexcept {return last_;}
-    [[nodiscard]] MockGateResult inspect() noexcept {return gate_.observe();}
-    [[nodiscard]] MockGateResult request(MockGateRequest const& r) noexcept {return gate_.submit(r);}
+    [[nodiscard]] MockGateResult inspect() noexcept {
+        // Local protection observation continues when the gate context link is down.
+        if(!available_) last_=safety_.evaluate(input());
+        return gate_.observe();
+    }
+    [[nodiscard]] MockGateResult request(MockGateRequest const& r) noexcept {
+        if(!available_) last_=safety_.evaluate(input());
+        return gate_.submit(r);
+    }
     [[nodiscard]] bool advance(Tick amount) noexcept {
         if(!clock_.advance(amount)) return false;
         (void)inspect();
@@ -91,8 +98,7 @@ public:
         // This rotates only diagnostic identity, never creates a permit.
         if(!stopped_||!available_||identity_.authority==std::numeric_limits<std::uint64_t>::max()||
            identity_.revision==std::numeric_limits<std::uint64_t>::max()) return false;
-        (void)inspect();
-        if(last_.current!=0 || last_.latched!=0) return false;
+        if(inspect().reason!=R::stop_asserted || last_.current!=0 || last_.latched!=0) return false;
         ++identity_.authority;++identity_.revision;stopped_=false;
         if(inspect().reason==R::no_permit) return true;
         stop();
@@ -173,6 +179,30 @@ int main() {
     other.evidence(good,MockEvidence::failed,good);
     check(has(other.decision().current,MockFault::cooling),"feedback checked without request");
     expect(other.inspect(),R::safety_fault,"feedback interruption");
+    // An interruption of the gate context is not an interruption of local
+    // protection observation. An entire fault/recovery interval can occur
+    // while the gate cannot receive context; the fault must survive that gap.
+    Chain offline;ready(offline);
+    MockGateRequest pending{offline.identity(),1,20};
+    offline.availability(false);
+    check(offline.advance(1),"offline time advances");
+    check(offline.single(observation(b,2,1,Acquisition::short_circuit))==SampleStatus::short_circuit,
+        "local acquisition while context unavailable");
+    check(has(offline.decision().current,MockFault::sensor_short),"offline local current fault");
+    auto const offline_incident=offline.decision().incident;
+    check(offline.advance(1),"offline recovery tick");
+    check(offline.pair(observation(a,3,2),observation(b,3,2))==pair_ok,"offline fresh pair");
+    check(offline.decision().current==0&&has(offline.decision().latched,MockFault::sensor_short),
+        "offline transient fault retained");
+    check(offline.decision().incident==offline_incident,"offline incident preserved");
+    expect(offline.request(pending),R::context_unavailable,"offline request denied");
+    offline.availability(true);
+    expect(offline.request(pending),R::safety_fault,"recovered link exposes retained local fault");
+    offline.stop();
+    check(!offline.next_mock_session(),"retained local fault blocks session rotation");
+    check(offline.acknowledge(offline_incident)==MockAcknowledge::cleared_without_rearm,"explicit offline incident acknowledgement");
+    check(offline.next_mock_session(),"new diagnostic identity after acknowledgement");
+    expect(offline.request(pending),R::retired_identity,"offline old request rejected");
     std::printf("THERMION_CHAIN_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
