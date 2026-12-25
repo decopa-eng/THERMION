@@ -23228,7 +23228,7 @@
     "upstream_loss_accounting_status": "BLOCKED_NO_COMPLETE_PUBLIC_PRODUCER_LEDGER"
   },
   "wf12": {
-    "status": "VERIFIED_STACK_REV71_COMPACT_PLAN_REV72_CI_PENDING",
+    "status": "VERIFIED_COMPACT_PLAN_REV72_TRANSFER_REFINEMENT_REV73_CI_PENDING",
     "scope": "ISOLATED_HOST_ONLY_STATIC_DIAGNOSTIC_PREVIEW",
     "paths": [
       "firmware/web_ui/README.md",
@@ -23255,11 +23255,11 @@
     ],
     "product_tasks_closed": 0,
     "physical_operation_authorized": false,
-    "next": "Verify Rev72 compact plan and status-only negotiation, compare exact target frames and link deltas; no runtime or product admission.",
-    "receipt": "WF12-WEB-STACK-REV71-RECEIPT.json",
-    "tested_commit": "130f011805c35ff386295d61a72624fe1ddd90bf",
-    "host_run_id": 51812079745,
-    "host_checks_per_profile": 34715,
+    "next": "Verify Rev73 transfer frame and ELF impact; move to transport adapter after evidence.",
+    "receipt": "WF12-WEB-COMPACT-REV72-RECEIPT.json",
+    "tested_commit": "1cece00cb493832e7ee2c2dd00f6e86d47f9ea59",
+    "host_run_id": 51812677431,
+    "host_checks_per_profile": 34729,
     "web_checks_per_profile": 1338,
     "ctest_per_profile": 109,
     "asset": {
@@ -23272,8 +23272,9 @@
       "identical_profiles": true
     },
     "target_experiment": {
-      "run_id": 51812079583,
-      "job_id": 160179192035,
+      "tested_commit": "1cece00cb493832e7ee2c2dd00f6e86d47f9ea59",
+      "run_id": 51812677432,
+      "job_id": 160181106771,
       "status": "completed",
       "conclusion": "success",
       "receipt_verified": true,
@@ -23315,7 +23316,12 @@
                 "rows": [
                   {
                     "bytes": 112,
-                    "function": "web_asset.cpp:53:18:thm::WebAssetResponse thm::select_web_asset(bool, std::string_view)",
+                    "function": "web_asset.cpp:53:16:thm::WebAssetStatus thm::select_web_asset_status(bool, std::string_view)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 16,
+                    "function": "web_asset.cpp:81:18:thm::WebAssetResponse thm::select_web_asset(bool, std::string_view)",
                     "qualifier": "static"
                   },
                   {
@@ -23325,21 +23331,25 @@
                   },
                   {
                     "bytes": 0,
+                    "function": "web_asset.cpp:52:25:const thm::WebAssetResponse& thm::web_asset_representation()",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
                     "function": "web_asset.cpp:7:18:std::string_view thm::{anonymous}::trim(std::string_view)",
                     "qualifier": "static"
                   },
                   {
                     "bytes": 0,
-                    "function": "web_asset.cpp:81:31:std::span<const unsigned char> thm::web_asset_chunk(const WebAssetResponse&, std::size_t, std::size_t)",
+                    "function": "web_asset.cpp:85:31:std::span<const unsigned char> thm::web_asset_chunk(const WebAssetResponse&, std::size_t, std::size_t)",
                     "qualifier": "static"
                   }
                 ],
                 "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
               },
-              "text": 2263,
+              "text": 2361,
               "undefined_symbols": [
-                "memcpy",
-                "memset"
+                "memcpy"
               ]
             },
             "web_lifecycle": {
@@ -23411,20 +23421,19 @@
               "data": 0,
               "stack": {
                 "bounded_dynamic_rows": 0,
-                "maximum_frame_bytes": 128,
+                "maximum_frame_bytes": 16,
                 "rows": [
                   {
-                    "bytes": 128,
+                    "bytes": 16,
                     "function": "web_response.cpp:3:16:thm::WebPreviewPlan thm::plan_web_preview(const WebPreviewRequest&)",
                     "qualifier": "static"
                   }
                 ],
                 "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
               },
-              "text": 240,
+              "text": 144,
               "undefined_symbols": [
-                "_ZN3thm16select_web_assetEbSt17basic_string_viewIcSt11char_traitsIcEE",
-                "memcpy"
+                "_ZN3thm23select_web_asset_statusEbSt17basic_string_viewIcSt11char_traitsIcEE"
               ]
             },
             "web_transfer": {
@@ -23432,21 +23441,16 @@
               "data": 0,
               "stack": {
                 "bounded_dynamic_rows": 0,
-                "maximum_frame_bytes": 32,
+                "maximum_frame_bytes": 48,
                 "rows": [
                   {
-                    "bytes": 32,
-                    "function": "web_transfer.cpp:24:18:thm::WebTransferOffer thm::WebPreviewTransfer::offer(thm::WebAdmission, std::size_t)",
-                    "qualifier": "static"
-                  },
-                  {
-                    "bytes": 32,
+                    "bytes": 48,
                     "function": "web_transfer.cpp:34:6:bool thm::WebPreviewTransfer::acknowledge(thm::WebAdmission, uint32_t, std::size_t)",
                     "qualifier": "static"
                   },
                   {
                     "bytes": 32,
-                    "function": "web_transfer.cpp:4:1:thm::WebPreviewTransfer::WebPreviewTransfer(const thm::WebPreviewPlan&, thm::WebHeaderCommit, thm::WebAdmission)",
+                    "function": "web_transfer.cpp:24:18:thm::WebTransferOffer thm::WebPreviewTransfer::offer(thm::WebAdmission, std::size_t)",
                     "qualifier": "static"
                   },
                   {
@@ -23468,14 +23472,19 @@
                     "bytes": 0,
                     "function": "web_transfer.cpp:21:6:void thm::WebPreviewTransfer::cancel()",
                     "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_transfer.cpp:4:1:thm::WebPreviewTransfer::WebPreviewTransfer(const thm::WebPreviewPlan&, thm::WebHeaderCommit, thm::WebAdmission)",
+                    "qualifier": "static"
                   }
                 ],
                 "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
               },
-              "text": 402,
+              "text": 474,
               "undefined_symbols": [
                 "_ZN3thm15web_asset_chunkERKNS_16WebAssetResponseEjj",
-                "memcpy"
+                "_ZN3thm24web_asset_representationEv"
               ]
             }
           },
@@ -23483,10 +23492,9 @@
           "owner": {
             "bss": 0,
             "data": 0,
-            "text": 2263,
+            "text": 2361,
             "undefined_symbols": [
-              "memcpy",
-              "memset"
+              "memcpy"
             ]
           },
           "resources": {
@@ -23504,7 +23512,7 @@
             "cpu_measured": false,
             "debug_named_section_bytes": 2756242,
             "elf_file_bytes": 3114780,
-            "elf_sha256": "15d028848510048976d3c6e11132a926d06529c2c52873460be7d511b783259a",
+            "elf_sha256": "45f44723613536ad463b95c9dd6a2a03fb2c6f5b12d1d1851b081d65bb1f29ab",
             "load_file_bytes_sum": 208938,
             "load_file_bytes_unique": 208938,
             "load_memory_bytes_sum": 213394,
@@ -23917,17 +23925,17 @@
           "compile_commands": 463,
           "entry_stack": {
             "bounded_dynamic_rows": 0,
-            "maximum_frame_bytes": 320,
+            "maximum_frame_bytes": 224,
             "rows": [
               {
-                "bytes": 320,
+                "bytes": 224,
                 "function": "target/main/entry.cpp:7:17:void app_main()",
                 "qualifier": "static"
               }
             ],
             "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
           },
-          "map_sha256": "e73ad433a50e073879e2fa477d085e3d1253a1caa378c33ebd8bbb3e83265122",
+          "map_sha256": "a8b2eeb227a4fb7098970771a4abc9fb71f74a0da070cf4ae543a17d05d10b5d",
           "modules": {
             "web_asset": {
               "bss": 0,
@@ -23938,7 +23946,12 @@
                 "rows": [
                   {
                     "bytes": 112,
-                    "function": "web_asset.cpp:53:18:thm::WebAssetResponse thm::select_web_asset(bool, std::string_view)",
+                    "function": "web_asset.cpp:53:16:thm::WebAssetStatus thm::select_web_asset_status(bool, std::string_view)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 16,
+                    "function": "web_asset.cpp:81:18:thm::WebAssetResponse thm::select_web_asset(bool, std::string_view)",
                     "qualifier": "static"
                   },
                   {
@@ -23948,21 +23961,25 @@
                   },
                   {
                     "bytes": 0,
+                    "function": "web_asset.cpp:52:25:const thm::WebAssetResponse& thm::web_asset_representation()",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
                     "function": "web_asset.cpp:7:18:std::string_view thm::{anonymous}::trim(std::string_view)",
                     "qualifier": "static"
                   },
                   {
                     "bytes": 0,
-                    "function": "web_asset.cpp:81:31:std::span<const unsigned char> thm::web_asset_chunk(const WebAssetResponse&, std::size_t, std::size_t)",
+                    "function": "web_asset.cpp:85:31:std::span<const unsigned char> thm::web_asset_chunk(const WebAssetResponse&, std::size_t, std::size_t)",
                     "qualifier": "static"
                   }
                 ],
                 "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
               },
-              "text": 2263,
+              "text": 2361,
               "undefined_symbols": [
-                "memcpy",
-                "memset"
+                "memcpy"
               ]
             },
             "web_lifecycle": {
@@ -24034,20 +24051,19 @@
               "data": 0,
               "stack": {
                 "bounded_dynamic_rows": 0,
-                "maximum_frame_bytes": 128,
+                "maximum_frame_bytes": 16,
                 "rows": [
                   {
-                    "bytes": 128,
+                    "bytes": 16,
                     "function": "web_response.cpp:3:16:thm::WebPreviewPlan thm::plan_web_preview(const WebPreviewRequest&)",
                     "qualifier": "static"
                   }
                 ],
                 "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
               },
-              "text": 240,
+              "text": 144,
               "undefined_symbols": [
-                "_ZN3thm16select_web_assetEbSt17basic_string_viewIcSt11char_traitsIcEE",
-                "memcpy"
+                "_ZN3thm23select_web_asset_statusEbSt17basic_string_viewIcSt11char_traitsIcEE"
               ]
             },
             "web_transfer": {
@@ -24055,21 +24071,16 @@
               "data": 0,
               "stack": {
                 "bounded_dynamic_rows": 0,
-                "maximum_frame_bytes": 32,
+                "maximum_frame_bytes": 48,
                 "rows": [
                   {
-                    "bytes": 32,
-                    "function": "web_transfer.cpp:24:18:thm::WebTransferOffer thm::WebPreviewTransfer::offer(thm::WebAdmission, std::size_t)",
-                    "qualifier": "static"
-                  },
-                  {
-                    "bytes": 32,
+                    "bytes": 48,
                     "function": "web_transfer.cpp:34:6:bool thm::WebPreviewTransfer::acknowledge(thm::WebAdmission, uint32_t, std::size_t)",
                     "qualifier": "static"
                   },
                   {
                     "bytes": 32,
-                    "function": "web_transfer.cpp:4:1:thm::WebPreviewTransfer::WebPreviewTransfer(const thm::WebPreviewPlan&, thm::WebHeaderCommit, thm::WebAdmission)",
+                    "function": "web_transfer.cpp:24:18:thm::WebTransferOffer thm::WebPreviewTransfer::offer(thm::WebAdmission, std::size_t)",
                     "qualifier": "static"
                   },
                   {
@@ -24091,14 +24102,19 @@
                     "bytes": 0,
                     "function": "web_transfer.cpp:21:6:void thm::WebPreviewTransfer::cancel()",
                     "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_transfer.cpp:4:1:thm::WebPreviewTransfer::WebPreviewTransfer(const thm::WebPreviewPlan&, thm::WebHeaderCommit, thm::WebAdmission)",
+                    "qualifier": "static"
                   }
                 ],
                 "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
               },
-              "text": 402,
+              "text": 474,
               "undefined_symbols": [
                 "_ZN3thm15web_asset_chunkERKNS_16WebAssetResponseEjj",
-                "memcpy"
+                "_ZN3thm24web_asset_representationEv"
               ]
             }
           },
@@ -24106,31 +24122,30 @@
           "owner": {
             "bss": 0,
             "data": 0,
-            "text": 2263,
+            "text": 2361,
             "undefined_symbols": [
-              "memcpy",
-              "memset"
+              "memcpy"
             ]
           },
           "resources": {
             "actual_flash_image_measured": false,
-            "allocated_file_backed_section_bytes": 115382,
+            "allocated_file_backed_section_bytes": 115278,
             "allocated_name_buckets": {
               "dram_named": 41692,
-              "flash_named": 143618,
+              "flash_named": 143514,
               "iram_named": 31744,
               "other_allocated": 0,
               "rtc_named": 60
             },
             "allocated_nobits_section_bytes": 101732,
-            "allocated_section_bytes": 217114,
+            "allocated_section_bytes": 217010,
             "cpu_measured": false,
-            "debug_named_section_bytes": 2864396,
-            "elf_file_bytes": 3229284,
-            "elf_sha256": "66dbaf085e26cf07aeed339c5c51cf350186a4d939b8c42458759f70d3673dbf",
-            "load_file_bytes_sum": 212662,
-            "load_file_bytes_unique": 212662,
-            "load_memory_bytes_sum": 217118,
+            "debug_named_section_bytes": 2864766,
+            "elf_file_bytes": 3229780,
+            "elf_sha256": "f2bed2af0bd57b34f7e8a6a6906dbf232d500b4491153d4691bd21b6558d82c8",
+            "load_file_bytes_sum": 212558,
+            "load_file_bytes_unique": 212558,
+            "load_memory_bytes_sum": 217014,
             "load_segments": [
               {
                 "file_bytes": 90620,
@@ -24157,9 +24172,9 @@
                 "virtual_address": "0x40380000"
               },
               {
-                "file_bytes": 52998,
+                "file_bytes": 52894,
                 "flags": 5,
-                "memory_bytes": 52998,
+                "memory_bytes": 52894,
                 "offset": 172064,
                 "physical_address": "0x42000020",
                 "virtual_address": "0x42000020"
@@ -24181,7 +24196,7 @@
                 "virtual_address": "0x50001fe8"
               }
             ],
-            "nonallocated_file_backed_section_bytes": 3002401,
+            "nonallocated_file_backed_section_bytes": 3002902,
             "peak_runtime_ram_measured": false,
             "scope": "STATIC_LINKED_MOCK_ELF_ONLY",
             "sections": [
@@ -24314,7 +24329,7 @@
               {
                 "address": "0x42000020",
                 "allocated": true,
-                "bytes": 52998,
+                "bytes": 52894,
                 "executable": true,
                 "name": ".flash.text",
                 "nobits": false,
@@ -24386,7 +24401,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 19544,
+                "bytes": 19560,
                 "executable": false,
                 "name": ".debug_aranges",
                 "nobits": false,
@@ -24395,7 +24410,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 1266411,
+                "bytes": 1265991,
                 "executable": false,
                 "name": ".debug_info",
                 "nobits": false,
@@ -24404,7 +24419,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 142051,
+                "bytes": 142068,
                 "executable": false,
                 "name": ".debug_abbrev",
                 "nobits": false,
@@ -24413,7 +24428,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 644529,
+                "bytes": 644785,
                 "executable": false,
                 "name": ".debug_line",
                 "nobits": false,
@@ -24422,7 +24437,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 61524,
+                "bytes": 61584,
                 "executable": false,
                 "name": ".debug_frame",
                 "nobits": false,
@@ -24431,7 +24446,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 201203,
+                "bytes": 201358,
                 "executable": false,
                 "name": ".debug_str",
                 "nobits": false,
@@ -24440,7 +24455,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 458382,
+                "bytes": 458548,
                 "executable": false,
                 "name": ".debug_loc",
                 "nobits": false,
@@ -24449,7 +24464,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 54688,
+                "bytes": 54808,
                 "executable": false,
                 "name": ".debug_ranges",
                 "nobits": false,
@@ -24503,7 +24518,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 68672,
+                "bytes": 68720,
                 "executable": false,
                 "name": ".symtab",
                 "nobits": false,
@@ -24512,7 +24527,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 68705,
+                "bytes": 68788,
                 "executable": false,
                 "name": ".strtab",
                 "nobits": false,
@@ -24535,19 +24550,19 @@
           "selected_linked_support_symbols": []
         },
         "composition_delta_from_asset": {
-          "allocated_file_backed_section_bytes": 1440,
+          "allocated_file_backed_section_bytes": 1298,
           "allocated_nobits_section_bytes": 0,
-          "load_file_bytes_unique": 1440
+          "load_file_bytes_unique": 1298
         },
         "composition_delta_from_baseline": {
-          "allocated_file_backed_section_bytes": 3724,
+          "allocated_file_backed_section_bytes": 3620,
           "allocated_nobits_section_bytes": 0,
-          "load_file_bytes_unique": 3724
+          "load_file_bytes_unique": 3620
         },
         "delta": {
-          "allocated_file_backed_section_bytes": 2284,
+          "allocated_file_backed_section_bytes": 2322,
           "allocated_nobits_section_bytes": 0,
-          "load_file_bytes_unique": 2284
+          "load_file_bytes_unique": 2322
         },
         "measurement_helper_sha256": "8a878e4fc245d6484ced984b1afa563239f4e8da259853559d268bab2eb771f6",
         "physical_operation_authorized": false,
@@ -24567,7 +24582,7 @@
             ],
             "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
           },
-          "map_sha256": "c85e5bb4f158c81ea392feb138a50c8e1f7bbf5042717593f184ffbdc57501ac",
+          "map_sha256": "3f2bf8e3eeec61347154067afb6d346f8ac22fc8a6dc169bb039d56d96cdebf7",
           "modules": {
             "web_asset": {
               "bss": 0,
@@ -24578,7 +24593,12 @@
                 "rows": [
                   {
                     "bytes": 112,
-                    "function": "web_asset.cpp:53:18:thm::WebAssetResponse thm::select_web_asset(bool, std::string_view)",
+                    "function": "web_asset.cpp:53:16:thm::WebAssetStatus thm::select_web_asset_status(bool, std::string_view)",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 16,
+                    "function": "web_asset.cpp:81:18:thm::WebAssetResponse thm::select_web_asset(bool, std::string_view)",
                     "qualifier": "static"
                   },
                   {
@@ -24588,21 +24608,25 @@
                   },
                   {
                     "bytes": 0,
+                    "function": "web_asset.cpp:52:25:const thm::WebAssetResponse& thm::web_asset_representation()",
+                    "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
                     "function": "web_asset.cpp:7:18:std::string_view thm::{anonymous}::trim(std::string_view)",
                     "qualifier": "static"
                   },
                   {
                     "bytes": 0,
-                    "function": "web_asset.cpp:81:31:std::span<const unsigned char> thm::web_asset_chunk(const WebAssetResponse&, std::size_t, std::size_t)",
+                    "function": "web_asset.cpp:85:31:std::span<const unsigned char> thm::web_asset_chunk(const WebAssetResponse&, std::size_t, std::size_t)",
                     "qualifier": "static"
                   }
                 ],
                 "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
               },
-              "text": 2263,
+              "text": 2361,
               "undefined_symbols": [
-                "memcpy",
-                "memset"
+                "memcpy"
               ]
             },
             "web_lifecycle": {
@@ -24674,20 +24698,19 @@
               "data": 0,
               "stack": {
                 "bounded_dynamic_rows": 0,
-                "maximum_frame_bytes": 128,
+                "maximum_frame_bytes": 16,
                 "rows": [
                   {
-                    "bytes": 128,
+                    "bytes": 16,
                     "function": "web_response.cpp:3:16:thm::WebPreviewPlan thm::plan_web_preview(const WebPreviewRequest&)",
                     "qualifier": "static"
                   }
                 ],
                 "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
               },
-              "text": 240,
+              "text": 144,
               "undefined_symbols": [
-                "_ZN3thm16select_web_assetEbSt17basic_string_viewIcSt11char_traitsIcEE",
-                "memcpy"
+                "_ZN3thm23select_web_asset_statusEbSt17basic_string_viewIcSt11char_traitsIcEE"
               ]
             },
             "web_transfer": {
@@ -24695,21 +24718,16 @@
               "data": 0,
               "stack": {
                 "bounded_dynamic_rows": 0,
-                "maximum_frame_bytes": 32,
+                "maximum_frame_bytes": 48,
                 "rows": [
                   {
-                    "bytes": 32,
-                    "function": "web_transfer.cpp:24:18:thm::WebTransferOffer thm::WebPreviewTransfer::offer(thm::WebAdmission, std::size_t)",
-                    "qualifier": "static"
-                  },
-                  {
-                    "bytes": 32,
+                    "bytes": 48,
                     "function": "web_transfer.cpp:34:6:bool thm::WebPreviewTransfer::acknowledge(thm::WebAdmission, uint32_t, std::size_t)",
                     "qualifier": "static"
                   },
                   {
                     "bytes": 32,
-                    "function": "web_transfer.cpp:4:1:thm::WebPreviewTransfer::WebPreviewTransfer(const thm::WebPreviewPlan&, thm::WebHeaderCommit, thm::WebAdmission)",
+                    "function": "web_transfer.cpp:24:18:thm::WebTransferOffer thm::WebPreviewTransfer::offer(thm::WebAdmission, std::size_t)",
                     "qualifier": "static"
                   },
                   {
@@ -24731,14 +24749,19 @@
                     "bytes": 0,
                     "function": "web_transfer.cpp:21:6:void thm::WebPreviewTransfer::cancel()",
                     "qualifier": "static"
+                  },
+                  {
+                    "bytes": 0,
+                    "function": "web_transfer.cpp:4:1:thm::WebPreviewTransfer::WebPreviewTransfer(const thm::WebPreviewPlan&, thm::WebHeaderCommit, thm::WebAdmission)",
+                    "qualifier": "static"
                   }
                 ],
                 "scope": "COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK"
               },
-              "text": 402,
+              "text": 474,
               "undefined_symbols": [
                 "_ZN3thm15web_asset_chunkERKNS_16WebAssetResponseEjj",
-                "memcpy"
+                "_ZN3thm24web_asset_representationEv"
               ]
             }
           },
@@ -24746,31 +24769,30 @@
           "owner": {
             "bss": 0,
             "data": 0,
-            "text": 2263,
+            "text": 2361,
             "undefined_symbols": [
-              "memcpy",
-              "memset"
+              "memcpy"
             ]
           },
           "resources": {
             "actual_flash_image_measured": false,
-            "allocated_file_backed_section_bytes": 113942,
+            "allocated_file_backed_section_bytes": 113980,
             "allocated_name_buckets": {
               "dram_named": 41692,
-              "flash_named": 142178,
+              "flash_named": 142216,
               "iram_named": 31744,
               "other_allocated": 0,
               "rtc_named": 60
             },
             "allocated_nobits_section_bytes": 101732,
-            "allocated_section_bytes": 215674,
+            "allocated_section_bytes": 215712,
             "cpu_measured": false,
-            "debug_named_section_bytes": 2802852,
-            "elf_file_bytes": 3165948,
-            "elf_sha256": "228216be439287f9e1c1b9fd136acb44df8f114413d3396348003597a31148e4",
-            "load_file_bytes_sum": 211222,
-            "load_file_bytes_unique": 211222,
-            "load_memory_bytes_sum": 215678,
+            "debug_named_section_bytes": 2803667,
+            "elf_file_bytes": 3166872,
+            "elf_sha256": "ae0d4e84696012698a1b72f534e79b39e656f99a9725d899b1a2f641bb4258f5",
+            "load_file_bytes_sum": 211260,
+            "load_file_bytes_unique": 211260,
+            "load_memory_bytes_sum": 215716,
             "load_segments": [
               {
                 "file_bytes": 90564,
@@ -24797,9 +24819,9 @@
                 "virtual_address": "0x40380000"
               },
               {
-                "file_bytes": 51614,
+                "file_bytes": 51652,
                 "flags": 5,
-                "memory_bytes": 51614,
+                "memory_bytes": 51652,
                 "offset": 172064,
                 "physical_address": "0x42000020",
                 "virtual_address": "0x42000020"
@@ -24821,7 +24843,7 @@
                 "virtual_address": "0x50001fe8"
               }
             ],
-            "nonallocated_file_backed_section_bytes": 2939065,
+            "nonallocated_file_backed_section_bytes": 2939989,
             "peak_runtime_ram_measured": false,
             "scope": "STATIC_LINKED_MOCK_ELF_ONLY",
             "sections": [
@@ -24954,7 +24976,7 @@
               {
                 "address": "0x42000020",
                 "allocated": true,
-                "bytes": 51614,
+                "bytes": 51652,
                 "executable": true,
                 "name": ".flash.text",
                 "nobits": false,
@@ -25026,7 +25048,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 19336,
+                "bytes": 19352,
                 "executable": false,
                 "name": ".debug_aranges",
                 "nobits": false,
@@ -25035,7 +25057,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 1225448,
+                "bytes": 1225530,
                 "executable": false,
                 "name": ".debug_info",
                 "nobits": false,
@@ -25044,7 +25066,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 136165,
+                "bytes": 136206,
                 "executable": false,
                 "name": ".debug_abbrev",
                 "nobits": false,
@@ -25053,7 +25075,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 637054,
+                "bytes": 637186,
                 "executable": false,
                 "name": ".debug_line",
                 "nobits": false,
@@ -25062,7 +25084,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 60964,
+                "bytes": 61032,
                 "executable": false,
                 "name": ".debug_frame",
                 "nobits": false,
@@ -25071,7 +25093,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 198218,
+                "bytes": 198380,
                 "executable": false,
                 "name": ".debug_str",
                 "nobits": false,
@@ -25080,7 +25102,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 455171,
+                "bytes": 455437,
                 "executable": false,
                 "name": ".debug_loc",
                 "nobits": false,
@@ -25089,7 +25111,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 54432,
+                "bytes": 54480,
                 "executable": false,
                 "name": ".debug_ranges",
                 "nobits": false,
@@ -25143,7 +25165,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 68112,
+                "bytes": 68144,
                 "executable": false,
                 "name": ".symtab",
                 "nobits": false,
@@ -25152,7 +25174,7 @@
               {
                 "address": "0x00000000",
                 "allocated": false,
-                "bytes": 67473,
+                "bytes": 67550,
                 "executable": false,
                 "name": ".strtab",
                 "nobits": false,
@@ -25179,24 +25201,24 @@
         "source_inventory": {
           "assets/index.html": "6d10c874ac0e70202683ff265498d5bfe13b29884b26c7f6bef591114a0c22a1",
           "generated/web_asset_data.hpp": "40628037541b2708e1502098ec029a00e97b51520a2357b6d78ab92e6e76f0bc",
-          "include/web_asset.hpp": "1aba675a1ee697b763e61eab6904c8331f6b7ffd2e3cee36ef7f46ce065f510b",
-          "include/web_lifecycle.hpp": "67be604258dd1d62c714b834a450a8f60bb5c7629e22cb1f8fd96f492268e24a",
-          "include/web_response.hpp": "9f523f8be77b23dfe924e923512a10c03b3a550e994078fc1ad763633db76065",
-          "include/web_transfer.hpp": "3fdea0fdac34bb503ef1b47cbc7f65fd68e6fd170c15d850992d44ce06b98382",
+          "include/web_asset.hpp": "e417979e3300535c68ef915c0a3457b863066b43ffdae5f077b38007149d0eeb",
+          "include/web_lifecycle.hpp": "7e69004a4a99bcf9e52eb73d2c1d1123d62531c66b21542b79bd6ff0fd5883e3",
+          "include/web_response.hpp": "03061a953b02ad502aa55925b2652d56ea930793383d831311947083133a66bd",
+          "include/web_transfer.hpp": "18d60d7367aacf84add91533d34c1b75118ebacc3f491f68d763ce65440266d8",
           "pack_asset.py": "631ea02da694a09ff15da1df2f953386ca57c68b75cce9c57d7c681419bbe7fb",
           "target/CMakeLists.txt": "d2fa09a97e1d3fcafecddeea0c266f2db95ea77a1ce48c740ddcf03369b2fae9",
           "target/main/CMakeLists.txt": "aa28760f061443d3ca988c74df605ab54f36902faae2c6e47e599f0e4656d041",
           "target/main/entry.cpp": "00d69b25851139663d180db80e6aa2da3f0b51985ddc58d5cebc57d2963cd908",
           "target/sdkconfig.defaults": "06de121a1aadd0ad1b970e94a8d6656b2f2f962418877cde2c4e647b0d882501",
-          "target_link.py": "0a2e805d5e85e41f46933ad73e94b10c0738f81db5f5df9f0e05c55e78b91fc6",
-          "web_asset.cpp": "968f95163d75929d95f44a39568f831b7c066f7bd13b8b0573cf63e2a0bf889e",
+          "target_link.py": "586800103df89e2b647f8122a8abfdc7387b858fb43b49ed009023c843789e1b",
+          "web_asset.cpp": "eb5f08e3866ccbb29bd441b972e2ab970de8320fd1d67fa1e191e1b55127408a",
           "web_lifecycle.cpp": "0f5dda5e66f4feee413098ba466c1d39916d23cc3b87b16993c02139c4bd07e2",
-          "web_response.cpp": "5fc4d0d7353865a6c43790a0be7a095f0a54d12809492cd774d3c9f6f735e7af",
+          "web_response.cpp": "4be452121a2481a59f21157dd9682e6cb0811fc0a6c9ff41e8930372743169d4",
           "web_transfer.cpp": "cdaf583555adf14454204d180b5c05274ad34b1c275c79b67ad805b1aa0b6886"
         }
       }
     },
-    "web_response_checks_per_profile": 3619,
+    "web_response_checks_per_profile": 3633,
     "response_revision67_target_asset_only": {
       "run_id": 51810307859,
       "job_id": 160173540674,
@@ -27935,6 +27957,14 @@
           "web_asset.cpp": "968f95163d75929d95f44a39568f831b7c066f7bd13b8b0573cf63e2a0bf889e"
         }
       }
+    },
+    "rev72_successor_target": {
+      "tested_commit": "1cece00cb493832e7ee2c2dd00f6e86d47f9ea59",
+      "run_id": 51812677432,
+      "job_id": 160181106771,
+      "status": "completed",
+      "conclusion": "success",
+      "receipt_verified": true
     }
   }
 }

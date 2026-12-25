@@ -34,12 +34,17 @@ WebTransferOffer WebPreviewTransfer::offer(WebAdmission admission,std::size_t re
 bool WebPreviewTransfer::acknowledge(WebAdmission admission,std::uint32_t ticket,
                                     std::size_t written) noexcept {
     if(!admit(admission))return false;
-    if(phase_!=WebTransferPhase::offered||ticket!=ticket_||written>pending_||
-       offset_>plan_.content_length()||written>plan_.content_length()-offset_){
+    if(phase_!=WebTransferPhase::offered||ticket!=ticket_||written>pending_){
+        fault();return false;
+    }
+    // The immutable representation length cannot change within this response.
+    // Resolve it once; keep subtraction guarded and all original checks.
+    auto const length=plan_.content_length();
+    if(offset_>length||written>length-offset_){
         fault();return false;
     }
     offset_+=written;pending_=0;
-    phase_=offset_==plan_.content_length()?WebTransferPhase::complete:WebTransferPhase::ready;
+    phase_=offset_==length?WebTransferPhase::complete:WebTransferPhase::ready;
     return true;
 }
 }

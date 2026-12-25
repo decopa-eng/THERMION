@@ -89,6 +89,24 @@ int main(){
         s.cancel();s.cancel();
         check(s.phase()==P::cancelled&&!s.acknowledge(yes,first.ticket,1)&&s.acknowledged()==0,"explicit cancellation");
     }
+    for(bool overrun:{false,true}){
+        WebPreviewTransfer s(get,H::confirmed,yes);
+        while(s.acknowledged()<full-1){
+            auto first=s.offer(yes,full-1-s.acknowledged());
+            if(first.bytes.empty()){check(false,"tail preparation");break;}
+            bool ok=s.acknowledge(yes,first.ticket,first.bytes.size());
+            if(!ok){check(false,"tail acknowledgement");break;}
+        }
+        check(s.acknowledged()==full-1&&s.phase()==P::ready,"one byte remains");
+        auto last=s.offer(yes,512);
+        check(last.bytes.size()==1,"last offer bounded");
+        auto const written=overrun?2U:1U;
+        bool ok=s.acknowledge(yes,last.ticket,written);
+        check(ok==!overrun,"last write verdict");
+        check(s.acknowledged()==(overrun?full-1:full),"last write exact offset");
+        check(s.phase()==(overrun?P::faulted:P::complete),"last write terminal");
+        check(s.offer(yes,1).bytes.empty(),"last write no resurrection");
+    }
     std::printf("THERMION_WEB_TRANSFER_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
