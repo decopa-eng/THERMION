@@ -1,5 +1,5 @@
 {
-  "status": "VERIFIED_HOST_AND_MATCHED_ISOLATED_OBJECTS_COMBINED_PENDING",
+  "status": "VERIFIED_HOST_ISOLATED_AND_COMBINED_REV110",
   "tested_commit": "2bb799e4b7aca3eecae063c2d4442480f8a6fc04",
   "continuity_input": "223f8f8a51101d65a521e4fd814cc4aff0a2b6b5",
   "comparison_reference_commit": "53faf764a5386fbb0bf86aa1c62949fc87ae9d1b",
@@ -306,5 +306,402 @@
   "physical_operation_authorized": false,
   "network_provider_qualified": false,
   "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE",
-  "next": "Verify exact combined resource and function budget logs before retaining Rev110; no rebaseline or further speculative mutation while pending."
+  "next": "Retain measured Rev110; select substantive unblocked implementation or actual provider integration evidence, not another identical static experiment.",
+  "combined_status_at_final_observation": "SUCCESS",
+  "combined_job_id": 160262945781,
+  "combined_resource_budget": {
+    "checked_metrics": 837,
+    "improvements": [
+      {
+        "baseline": 3172,
+        "delta": -110,
+        "metric": "profile/0/objects/network/mock_wifi.cpp/text",
+        "observed": 3062
+      },
+      {
+        "baseline": 648,
+        "delta": -22,
+        "metric": "profile/0/objects/web/web_provider/text",
+        "observed": 626
+      },
+      {
+        "baseline": 133342,
+        "delta": -22,
+        "metric": "profile/5/file_backed_bytes",
+        "observed": 133320
+      },
+      {
+        "baseline": 3172,
+        "delta": -110,
+        "metric": "profile/5/objects/network/mock_wifi.cpp/text",
+        "observed": 3062
+      },
+      {
+        "baseline": 648,
+        "delta": -22,
+        "metric": "profile/5/objects/web/web_provider/text",
+        "observed": 626
+      },
+      {
+        "baseline": 136962,
+        "delta": -122,
+        "metric": "profile/6/file_backed_bytes",
+        "observed": 136840
+      },
+      {
+        "baseline": 3172,
+        "delta": -110,
+        "metric": "profile/6/objects/network/mock_wifi.cpp/text",
+        "observed": 3062
+      },
+      {
+        "baseline": 648,
+        "delta": -22,
+        "metric": "profile/6/objects/web/web_provider/text",
+        "observed": 626
+      },
+      {
+        "baseline": 141914,
+        "delta": -122,
+        "metric": "profile/7/file_backed_bytes",
+        "observed": 141792
+      },
+      {
+        "baseline": 3172,
+        "delta": -110,
+        "metric": "profile/7/objects/network/mock_wifi.cpp/text",
+        "observed": 3062
+      },
+      {
+        "baseline": 648,
+        "delta": -22,
+        "metric": "profile/7/objects/web/web_provider/text",
+        "observed": 626
+      },
+      {
+        "baseline": 146442,
+        "delta": -122,
+        "metric": "profile/8/file_backed_bytes",
+        "observed": 146320
+      },
+      {
+        "baseline": 3172,
+        "delta": -110,
+        "metric": "profile/8/objects/network/mock_wifi.cpp/text",
+        "observed": 3062
+      },
+      {
+        "baseline": 648,
+        "delta": -22,
+        "metric": "profile/8/objects/web/web_provider/text",
+        "observed": 626
+      },
+      {
+        "baseline": 149304,
+        "delta": -122,
+        "metric": "profile/9/file_backed_bytes",
+        "observed": 149182
+      },
+      {
+        "baseline": 3172,
+        "delta": -110,
+        "metric": "profile/9/objects/network/mock_wifi.cpp/text",
+        "observed": 3062
+      },
+      {
+        "baseline": 648,
+        "delta": -22,
+        "metric": "profile/9/objects/web/web_provider/text",
+        "observed": 626
+      },
+      {
+        "baseline": 151260,
+        "delta": -122,
+        "metric": "profile/10/file_backed_bytes",
+        "observed": 151138
+      },
+      {
+        "baseline": 3172,
+        "delta": -110,
+        "metric": "profile/10/objects/network/mock_wifi.cpp/text",
+        "observed": 3062
+      },
+      {
+        "baseline": 648,
+        "delta": -22,
+        "metric": "profile/10/objects/web/web_provider/text",
+        "observed": 626
+      },
+      {
+        "baseline": 153844,
+        "delta": -122,
+        "metric": "profile/11/file_backed_bytes",
+        "observed": 153722
+      },
+      {
+        "baseline": 3172,
+        "delta": -110,
+        "metric": "profile/11/objects/network/mock_wifi.cpp/text",
+        "observed": 3062
+      },
+      {
+        "baseline": 648,
+        "delta": -22,
+        "metric": "profile/11/objects/web/web_provider/text",
+        "observed": 626
+      },
+      {
+        "baseline": 155400,
+        "delta": -122,
+        "metric": "profile/12/file_backed_bytes",
+        "observed": 155278
+      },
+      {
+        "baseline": 3172,
+        "delta": -110,
+        "metric": "profile/12/objects/network/mock_wifi.cpp/text",
+        "observed": 3062
+      },
+      {
+        "baseline": 648,
+        "delta": -22,
+        "metric": "profile/12/objects/web/web_provider/text",
+        "observed": 626
+      }
+    ],
+    "product_budget": false,
+    "reference_commit": "70fdafe428eff5c29ea94dd8f254d18d71000639",
+    "regressions": [],
+    "runtime_measured": false,
+    "scope": "MATCHED_MOCK_STATIC_REGRESSION_REFERENCE_NOT_PRODUCT_BUDGET"
+  },
+  "combined_function_budget": {
+    "checked_functions": 2103,
+    "improvements": [
+      {
+        "baseline": 16,
+        "delta": -16,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",
+        "observed": 0,
+        "profile": "0",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",
+        "observed": 0,
+        "profile": "0",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",
+        "observed": 0,
+        "profile": "0",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 16,
+        "delta": -16,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",
+        "observed": 0,
+        "profile": "5",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",
+        "observed": 0,
+        "profile": "5",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",
+        "observed": 0,
+        "profile": "5",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 16,
+        "delta": -16,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",
+        "observed": 0,
+        "profile": "6",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",
+        "observed": 0,
+        "profile": "6",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",
+        "observed": 0,
+        "profile": "6",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 16,
+        "delta": -16,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",
+        "observed": 0,
+        "profile": "7",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",
+        "observed": 0,
+        "profile": "7",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",
+        "observed": 0,
+        "profile": "7",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 16,
+        "delta": -16,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",
+        "observed": 0,
+        "profile": "8",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",
+        "observed": 0,
+        "profile": "8",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",
+        "observed": 0,
+        "profile": "8",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 16,
+        "delta": -16,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",
+        "observed": 0,
+        "profile": "9",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",
+        "observed": 0,
+        "profile": "9",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",
+        "observed": 0,
+        "profile": "9",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 16,
+        "delta": -16,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",
+        "observed": 0,
+        "profile": "10",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",
+        "observed": 0,
+        "profile": "10",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",
+        "observed": 0,
+        "profile": "10",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 16,
+        "delta": -16,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",
+        "observed": 0,
+        "profile": "11",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",
+        "observed": 0,
+        "profile": "11",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",
+        "observed": 0,
+        "profile": "11",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 16,
+        "delta": -16,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",
+        "observed": 0,
+        "profile": "12",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",
+        "observed": 0,
+        "profile": "12",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      },
+      {
+        "baseline": 32,
+        "delta": -32,
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",
+        "observed": 0,
+        "profile": "12",
+        "unit": "network_mock/components/thm_wifi/mock_wifi.cpp"
+      }
+    ],
+    "reference_commit": "bd15e77472b2bf6f64d48d5642c1e6df935a403c",
+    "regressions": [],
+    "runtime_measured": false,
+    "scope": "MATCHED_STATIC_COMPILER_FUNCTION_FRAMES_NOT_CALL_CHAIN_PEAK"
+  },
+  "combined_full_file_backed_bytes": 155278,
+  "combined_prior_rev109_full_file_backed_bytes": 155378,
+  "combined_delta_from_rev109": -100,
+  "combined_warning_markers": 0
 }
