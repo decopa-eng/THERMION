@@ -1,6 +1,6 @@
 # THERMION — Current project state and continuity ledger
 
-Last updated: 2026-12-25 | Input baseline: `d40d0442d357459aec0389f8e8f1f910284f312a` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
+Last updated: 2026-12-25 | Input baseline: `f4ba2bead2c90a5ed9bdce53a4038a13c55fb088` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
 
 ## Current phase
 
@@ -78,3 +78,10 @@ Date / agent and role / input HEAD / branch or PR / task IDs / status / changed 
 - 29 new negative declaration cases rejected in review environment; 106 combined cases pending actual CI. No product source, build, physical operation or independent review. Next: read actual CI, verify committed graph and crosswalk, then independent admission and implementation-specific tests.
 
 - Rev 02.4: [selective composition](spec/MODULAR-SELECTION.md) closes design-level gap between full candidate and optional subsets. 7/7 positive, 24/24 negative cases in review environment. Combined 130 negative design fixtures; actual CI pending. No product config or acceptance. 33 modules, 62 runtime records, 342 backlog items unchanged.
+
+## 2026-12-25 — Rev 02.4 final research-aligned design verification
+
+- [Final CI run 51701800722](https://github.com/decopa-eng/THERMION/actions/runs/51701800722), job 159824736385, tested commit `f4ba2bead2c90a5ed9bdce53a4038a13c55fb088`: SUCCESS. Actual log verified: checkout identity, 5 passing suites, 130 rejected negative fixtures, 7 accepted subset projections, zero warning markers (78,861 characters).
+- Crosswalk readback: 25/25 AC domains open, 10/10 provider principles, 8/8 open optimization receipts. Exact source snapshot and primary 12 domains, Agent99 12 package-to-AC mappings, Agent98 12 residual package IDs recorded in [receipt](spec/MODULAR-ARCHITECTURE-RECEIPT.json). This is consolidated research traceability, not full raw artifact reread or new OEM analysis.
+- 33 logical modules, 62 runtime records, 115 profile/port pairs, no duplicates. Selected design projections: offline 19, radio 20, provisioning 22, single printer examples 24, web 25, full 33. No measured footprint savings or admitted feature configuration. 342 backlog entries and existing SAF, P0, AC, optimization and clean-room gates preserved.
+- Bounded research-informed design review closed within tested declarations; next useful work is independent reviewed neutral handoff, actual selected SDK build/contract enforcement and measurements. No guarantee of perfection, product behavior or hardware safety. Do not repeat static checks absent a concrete gap.

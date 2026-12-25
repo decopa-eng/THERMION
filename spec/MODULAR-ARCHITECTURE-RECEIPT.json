@@ -1309,5 +1309,249 @@
       "Module implementations and unit/contract/integration tests",
       "Measured resource/timing and qualified physical safety acceptance"
     ]
+  },
+  "final_verification": {
+    "date": "2026-12-25",
+    "architecture_revision": "02.4",
+    "tested_commit": "f4ba2bead2c90a5ed9bdce53a4038a13c55fb088",
+    "run_id": 51701800722,
+    "job_id": 159824736385,
+    "conclusion": "success",
+    "checkout_verified": true,
+    "log_chars": 78861,
+    "passed_markers": 5,
+    "rejected_mutation_markers": 130,
+    "accepted_selection_markers": 7,
+    "warning_markers": 0,
+    "scope": "Declared design graph, port topology, revision policy, research traceability and optional feature projection; no product code, compile, runtime or physical evidence",
+    "research_source_snapshot": [
+      {
+        "path": "research/CONSOLIDATED-RESEARCH.md",
+        "blob": "193a7ee217a076f64eb61fe42d17a49d651a1181",
+        "bytes": 501012
+      },
+      {
+        "path": "research/agent02/CONSOLIDATED-RESEARCH.md",
+        "blob": "8dcadac2a434e9a3cd51cb2cf7a98ed651a14807",
+        "bytes": 119896
+      },
+      {
+        "path": "research/agent01/CONSOLIDATED-RESEARCH.md",
+        "blob": "1b8a72fea3a12e5f84c1b5754f20873147c664c8",
+        "bytes": 82448
+      },
+      {
+        "path": "research/agent00-primary-catalogue.md",
+        "blob": "8862802a07540c663a5d20fc7abe680b913f794d",
+        "bytes": 35683
+      },
+      {
+        "path": "research/agent99/R015-closure-delta.md",
+        "blob": "24004ccd753c5dc1e89caf822085fbf9634d83c6",
+        "bytes": 3839
+      },
+      {
+        "path": "research/agent98/RP12-final-research-closure.md",
+        "blob": "2256ae6ef9adc3d1cade10064a9eb796a1f83dff",
+        "bytes": 5139
+      },
+      {
+        "path": "research/agent98/R056-optimization-closeout.md",
+        "blob": "276347824d2e662e2de2c11821a39115784c438a",
+        "bytes": 12123
+      },
+      {
+        "path": "research/agent98/R062-final-receipt-verification.md",
+        "blob": "44199cf927ceda2b5d0f09fc12cbc433592d68d2",
+        "bytes": 4223
+      }
+    ],
+    "primary_catalogue_domains": [
+      {
+        "id": "A",
+        "topic": "Primary image and provenance"
+      },
+      {
+        "id": "B",
+        "topic": "Thermal request, fault and safety control"
+      },
+      {
+        "id": "C",
+        "topic": "Sensor acquisition, calibration and freshness"
+      },
+      {
+        "id": "D",
+        "topic": "Startup, interrupts, reset and independent physical protection"
+      },
+      {
+        "id": "E",
+        "topic": "Operating modes, local inputs and indicators"
+      },
+      {
+        "id": "F",
+        "topic": "Printer telemetry, AUTO freshness and public protocol boundaries"
+      },
+      {
+        "id": "G",
+        "topic": "BLE provisioning and radio lifecycle"
+      },
+      {
+        "id": "H",
+        "topic": "OTA integrity, journal and recovery"
+      },
+      {
+        "id": "I",
+        "topic": "Persistent schema, deferred writes and migration"
+      },
+      {
+        "id": "J",
+        "topic": "Network and crypto resource lifecycle"
+      },
+      {
+        "id": "K",
+        "topic": "Heap, SRAM and power budget"
+      },
+      {
+        "id": "L",
+        "topic": "Scheduler, timers and synchronization"
+      }
+    ],
+    "agent99_package_ac_links": [
+      {
+        "id": "W01",
+        "topic": "Physical identity, isolation and actuator feedback",
+        "ac": [
+          "AC01",
+          "AC02",
+          "AC03",
+          "AC07",
+          "AC08"
+        ]
+      },
+      {
+        "id": "W02",
+        "topic": "Sensor metrology, validity and coherent observations",
+        "ac": [
+          "AC04",
+          "AC05",
+          "AC06",
+          "AC07"
+        ]
+      },
+      {
+        "id": "W03",
+        "topic": "Control authority, regulation and fault response",
+        "ac": [
+          "AC03",
+          "AC08",
+          "AC09",
+          "AC10",
+          "AC11"
+        ]
+      },
+      {
+        "id": "W04",
+        "topic": "Persistence, configuration and interrupted recovery",
+        "ac": [
+          "AC13",
+          "AC14",
+          "AC15"
+        ]
+      },
+      {
+        "id": "W05",
+        "topic": "Image, boot-chain and update evidence",
+        "ac": [
+          "AC02",
+          "AC15"
+        ]
+      },
+      {
+        "id": "W06",
+        "topic": "Network observations, readiness and semantic validity",
+        "ac": [
+          "AC06",
+          "AC12",
+          "AC17",
+          "AC21"
+        ]
+      },
+      {
+        "id": "W07",
+        "topic": "Trust, authority and privacy",
+        "ac": [
+          "AC11",
+          "AC15",
+          "AC16",
+          "AC25"
+        ]
+      },
+      {
+        "id": "W08",
+        "topic": "Asynchronous resource ownership and retirement",
+        "ac": [
+          "AC03",
+          "AC17",
+          "AC18",
+          "AC19"
+        ]
+      },
+      {
+        "id": "W09",
+        "topic": "Diagnostic capture and evidence identity",
+        "ac": [
+          "AC20",
+          "AC21"
+        ]
+      },
+      {
+        "id": "W10",
+        "topic": "Matched resource and performance evidence",
+        "ac": [
+          "AC10",
+          "AC19",
+          "AC20"
+        ]
+      },
+      {
+        "id": "W11",
+        "topic": "Configured build, dependency and ABI provenance",
+        "ac": [
+          "AC22",
+          "AC23"
+        ]
+      },
+      {
+        "id": "W12",
+        "topic": "Evidence admission, independence and acceptance",
+        "ac": [
+          "AC22",
+          "AC23",
+          "AC24",
+          "AC25"
+        ]
+      }
+    ],
+    "agent98_residual_package_ids": [
+      "RP01",
+      "RP02",
+      "RP03",
+      "RP04",
+      "RP05",
+      "RP06",
+      "RP07",
+      "RP08",
+      "RP09",
+      "RP10",
+      "RP11",
+      "RP12"
+    ],
+    "source_coverage_limit": "Consolidated scope and exact source IDs verified, not a new full raw-corpus audit; package identities are not new independently verified findings.",
+    "remaining": [
+      "Independent clean-room role and neutral contract review",
+      "Actual generated SDK graph and selected feature build/link verification",
+      "Actual module contract, timing, lifecycle, concurrency, resource and fault tests",
+      "Qualified physical safety evidence and all open acceptance gates"
+    ]
   }
 }

@@ -44,3 +44,8 @@ Architecture Rev 02: inspect the declared graph, review receipt and proposed 33-
 Rev 02.3 supersedes the earlier design review: [research crosswalk](spec/MODULAR-RESEARCH-CROSSWALK.md), updated [runtime ports](spec/MODULE-PORTS.md), fourth checker `node tools/check_modular_research.cjs`. Review only in appropriate role. Check latest receipt/CI before claiming completion.
 
 Rev 02.4: use the [selective composition design contract](spec/MODULAR-SELECTION.md) and fifth design checker `node tools/check_modular_selection.cjs`; all actual product gates remain open.
+
+
+## Current research-aligned architecture (Rev 02.4)
+
+Latest [architecture](spec/MODULAR-ARCHITECTURE.md), [research crosswalk](spec/MODULAR-RESEARCH-CROSSWALK.md), [selective composition](spec/MODULAR-SELECTION.md), [verified receipt](spec/MODULAR-ARCHITECTURE-RECEIPT.json). Run all five design checkers, including research and selection checks. [CI 51701800722](https://github.com/decopa-eng/THERMION/actions/runs/51701800722): five passing suites, 130 rejected negative fixtures, seven accepted design projections, zero warning markers. Actual implementation, role admission, target evidence and physical gates remain open. No product configuration selected; 33 components is the full logical catalogue, not a mandatory link set.
