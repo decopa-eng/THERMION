@@ -12,6 +12,7 @@
         "WF-01",
         "WF-02",
         "WF-21",
+        "WF-22",
         "WF-23"
       ],
       "tasks": [
@@ -1597,10 +1598,11 @@
       "blob": "6cafb08d3c66c4ea357c327ff8f3487e32a0b66b",
       "bytes": 8725,
       "groups": [
-        "conditional",
-        "continuity"
+        "build",
+        "resource"
       ],
-      "basis": "GENERAL_TRIAGE_REQUIRED"
+      "basis": "DIRECT_REPORT_TOPIC_RECHECK",
+      "topic": "First-extraction reasons, shared helpers, section retention and relocation reachability; measure final link."
     },
     {
       "path": "research/agent98/R015-measured-helper-costs.md",
@@ -2587,20 +2589,25 @@
       "blob": "8192cbfc172503e53c0378d7946dab7ea999068d",
       "bytes": 4783,
       "groups": [
-        "conditional",
-        "continuity"
+        "build",
+        "network",
+        "conditional"
       ],
-      "basis": "GENERAL_TRIAGE_REQUIRED"
+      "basis": "DIRECT_REPORT_TOPIC_RECHECK",
+      "topic": "Auxiliary image and source metadata; overlap is not function identity, organization-wide scope remains incomplete."
     },
     {
       "path": "research/expansion-02.md",
       "blob": "36052fc26423e0f1fbe79dbc7fd45c8dbc5f5526",
       "bytes": 4613,
       "groups": [
-        "conditional",
-        "continuity"
+        "update",
+        "build",
+        "network",
+        "verification"
       ],
-      "basis": "GENERAL_TRIAGE_REQUIRED"
+      "basis": "DIRECT_REPORT_TOPIC_RECHECK",
+      "topic": "Auxiliary recovery image format, exact overlap and field-report regression; no physical mapping inferred."
     },
     {
       "path": "research/fault-work-gate-acceptance.md",
@@ -2748,10 +2755,12 @@
       "blob": "bbfaa2e97f79ef1e70b5a535a24f821b6ae2d04a",
       "bytes": 3039,
       "groups": [
-        "conditional",
-        "continuity"
+        "storage",
+        "control",
+        "ui"
       ],
-      "basis": "GENERAL_TRIAGE_REQUIRED"
+      "basis": "DIRECT_REPORT_TOPIC_RECHECK",
+      "topic": "Inhibition, reporting, persistence request and durable acknowledgement distinct; corrected expiry attribution."
     },
     {
       "path": "research/legacy-fault-report-durability.md",
@@ -3362,10 +3371,13 @@
       "blob": "8720f17b5bf827d35ef4523c8e6ecf0f9c1da010",
       "bytes": 4738,
       "groups": [
-        "conditional",
-        "continuity"
+        "printer",
+        "network",
+        "build",
+        "conditional"
       ],
-      "basis": "GENERAL_TRIAGE_REQUIRED"
+      "basis": "DIRECT_REPORT_TOPIC_RECHECK",
+      "topic": "Auxiliary ecosystem observations; no analogous hardware assignment or mandatory broker."
     },
     {
       "path": "research/reset-recovery.md",

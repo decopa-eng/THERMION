@@ -159,5 +159,87 @@
     "GENERAL_TRIAGE_REQUIRED": 5
   },
   "scope": "Design routing only",
-  "hosted_ci": "PENDING"
+  "hosted_ci": "PENDING",
+  "refinement": {
+    "input_commit": "778feb31099b08fa56d8c9eba7fa4741588f03d4",
+    "reviewed_five": {
+      "research/agent98/R014-helper-attribution.md": {
+        "groups": [
+          "build",
+          "resource"
+        ],
+        "topic": "First-extraction reasons, shared helpers, section retention and relocation reachability; measure final link."
+      },
+      "research/expansion-01.md": {
+        "groups": [
+          "build",
+          "network",
+          "conditional"
+        ],
+        "topic": "Auxiliary image and source metadata; overlap is not function identity, organization-wide scope remains incomplete."
+      },
+      "research/expansion-02.md": {
+        "groups": [
+          "update",
+          "build",
+          "network",
+          "verification"
+        ],
+        "topic": "Auxiliary recovery image format, exact overlap and field-report regression; no physical mapping inferred."
+      },
+      "research/legacy-dirty-producers.md": {
+        "groups": [
+          "storage",
+          "control",
+          "ui"
+        ],
+        "topic": "Inhibition, reporting, persistence request and durable acknowledgement distinct; corrected expiry attribution."
+      },
+      "research/related-products.md": {
+        "groups": [
+          "printer",
+          "network",
+          "build",
+          "conditional"
+        ],
+        "topic": "Auxiliary ecosystem observations; no analogous hardware assignment or mandatory broker."
+      }
+    },
+    "added_task_owner_stages": [
+      {
+        "id": "DF-02",
+        "added": [
+          "WF-08"
+        ]
+      },
+      {
+        "id": "DF-07",
+        "added": [
+          "WF-08",
+          "WF-07"
+        ]
+      },
+      {
+        "id": "DF-11",
+        "added": [
+          "WF-17",
+          "WF-20"
+        ]
+      },
+      {
+        "id": "DF-12",
+        "added": [
+          "WF-21"
+        ]
+      }
+    ],
+    "coverage": {
+      "CATALOGUE_NAVIGATION": 34,
+      "TITLE_TOPIC_VERIFY_BEFORE_USE": 294,
+      "AGENT02_TOPIC_ROUTE": 27,
+      "DIRECT_REPORT_TOPIC_RECHECK": 5
+    },
+    "expected_negative_cases": 22,
+    "hosted_ci": "PENDING"
+  }
 }

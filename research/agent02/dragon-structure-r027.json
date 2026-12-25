@@ -466,6 +466,7 @@
         "WF-05",
         "WF-06",
         "WF-07",
+        "WF-08",
         "WF-16",
         "WF-17"
       ],
@@ -579,6 +580,8 @@
       "conclusion": "Upstream reports generic devboard UART qualification, native USB app endpoint nonresponse and real-Panda non-heating smoke only dated 2026-07-23. Generic devboard excludes product GPIO/ADC backends. Host flags not protocol authentication. THERMION target_mock is not generic devboard; if selected prove full product-specific I/O exclusion, release test-command absence and separate authorized context.",
       "stages": [
         "WF-04",
+        "WF-07",
+        "WF-08",
         "WF-13",
         "WF-15",
         "WF-16",
@@ -680,6 +683,8 @@
         "WF-10",
         "WF-11",
         "WF-12",
+        "WF-17",
+        "WF-20",
         "WF-21",
         "WF-23"
       ],
@@ -703,6 +708,7 @@
         "WF-02",
         "WF-10",
         "WF-11",
+        "WF-21",
         "WF-23"
       ],
       "tasks": [

@@ -313,7 +313,8 @@
         "DF-02",
         "DF-03",
         "DF-04",
-        "DF-06"
+        "DF-06",
+        "DF-07"
       ]
     },
     {
@@ -403,9 +404,11 @@
         "dragon"
       ],
       "dragon_findings": [
+        "DF-02",
         "DF-03",
         "DF-05",
         "DF-06",
+        "DF-07",
         "DF-13"
       ]
     },
@@ -876,6 +879,7 @@
         "DF-06",
         "DF-07",
         "DF-09",
+        "DF-11",
         "DF-13"
       ]
     },
@@ -1055,7 +1059,8 @@
         "update"
       ],
       "dragon_findings": [
-        "DF-09"
+        "DF-09",
+        "DF-11"
       ]
     },
     {
@@ -1154,6 +1159,7 @@
         "DF-09",
         "DF-10",
         "DF-11",
+        "DF-12",
         "DF-13",
         "DF-14"
       ]
@@ -1178,7 +1184,9 @@
       "modules": [
         "thm_app"
       ],
-      "research_groups": [],
+      "research_groups": [
+        "continuity"
+      ],
       "dragon_findings": []
     },
     {

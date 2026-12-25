@@ -1,12 +1,12 @@
 # Research-to-workflow use register
 
-Revision 01 | Pinned input e0987f1ebdf3ceca616ce47258f88d1a95899137 | Analyst navigation only. 360 Markdown source files, including R027. Exact source blob and bytes in [JSON](RESEARCH-TO-WORKFLOW.json). All title-based routes require actual source verification. General triage is not an identified defect. Raw artifacts remain linked by the original reports and unified master. No automatic admission or new tasks.
+Revision 02 | Pinned source inventory e0987f1ebdf3ceca616ce47258f88d1a95899137 | Analyst navigation only. 360 Markdown source reports, exact source blob and bytes in [JSON](RESEARCH-TO-WORKFLOW.json). All title-based routes require actual source verification; no implementation admission. Five otherwise unclear reports directly rechecked. Every representative task's primary workflow owner is included; release provenance is explicitly routed to WF-22.
 
 ## Research groups
 
 | Group | Stages | Representative existing task IDs |
 |---|---|---|
-| continuity — Catalogue, provenance, handover | WF-00, WF-01, WF-02, WF-21, WF-23 | THM-WP-CR-01, THM-WP-CR-05, THM-WP-CR-06, THM-WP-CR-08 |
+| continuity — Catalogue, provenance, handover | WF-00, WF-01, WF-02, WF-21, WF-22, WF-23 | THM-WP-CR-01, THM-WP-CR-05, THM-WP-CR-06, THM-WP-CR-08 |
 | hardware — Board, pins, startup and reset | WF-05, WF-06, WF-07, WF-16, WF-17 | THM-WP-HAL-01, THM-WP-HAL-02, THM-WP-HAL-03, THM-WP-HAL-04, THM-WP-P0-01 |
 | sensor — ADC, metrology and sample quality | WF-05, WF-06, WF-07, WF-17, WF-18 | THM-WP-SNS-01, THM-WP-SNS-03, THM-WP-SNS-04, THM-WP-SNS-08, THM-WP-P0-03 |
 | control — Authority, timing, thermal control | WF-06, WF-07, WF-08, WF-13, WF-17, WF-18 | THM-WP-SAF-08, THM-WP-SAF-11, THM-WP-PID-02, THM-WP-MOD-12, THM-WP-P0-02 |
@@ -26,17 +26,17 @@ Revision 01 | Pinned input e0987f1ebdf3ceca616ce47258f88d1a95899137 | Analyst na
 | Finding | Topic | Stage use | Existing task IDs |
 |---|---|---|---|
 | DF-01 | Structure | WF-01, WF-02, WF-04, WF-15 | THM-WP-CR-02, THM-WP-CR-03, THM-WP-CR-07, THM-WP-SDK-05, THM-WP-SDK-07 |
-| DF-02 | Pins and board | WF-05, WF-06, WF-07, WF-16, WF-17 | THM-WP-HAL-01, THM-WP-HAL-02, THM-WP-HAL-03, THM-WP-HAL-04, THM-WP-HAL-13, THM-WP-P0-01, THM-WP-P0-03 |
+| DF-02 | Pins and board | WF-05, WF-06, WF-07, WF-08, WF-16, WF-17 | THM-WP-HAL-01, THM-WP-HAL-02, THM-WP-HAL-03, THM-WP-HAL-04, THM-WP-HAL-13, THM-WP-P0-01, THM-WP-P0-03 |
 | DF-03 | Fan capability | WF-01, WF-05, WF-07, WF-08, WF-17, WF-18 | THM-WP-HAL-06, THM-WP-FAN-02, THM-WP-FAN-03, THM-WP-FAN-05, THM-WP-FAN-06, THM-WP-FAN-07, THM-WP-P0-02 |
 | DF-04 | Sensor metrology | WF-05, WF-06, WF-07, WF-17, WF-18 | THM-WP-SNS-01, THM-WP-SNS-03, THM-WP-SNS-04, THM-WP-SNS-05, THM-WP-SNS-08, THM-WP-SNS-12, THM-WP-P0-03 |
 | DF-05 | Authority and remote lease | WF-01, WF-08, WF-10, WF-11, WF-21 | THM-WP-MOD-04, THM-WP-MOD-09, THM-WP-MOD-10, THM-WP-MOD-11, THM-WP-MOD-12, THM-WP-NET-08, THM-WP-NET-12, THM-WP-INT-10 |
 | DF-06 | Local controls and cooling | WF-01, WF-07, WF-08, WF-09, WF-12, WF-17, WF-18 | THM-WP-LOC-01, THM-WP-LOC-02, THM-WP-LOC-07, THM-WP-SAF-09, THM-WP-SAF-10, THM-WP-SAF-13, THM-WP-FAN-08, THM-WP-NVS-12 |
-| DF-07 | HIL isolation | WF-04, WF-13, WF-15, WF-16, WF-17, WF-21 | THM-WP-SDK-11, THM-WP-TST-03, THM-WP-TST-07, THM-WP-TST-13, THM-WP-TST-18, THM-WP-SAF-12, THM-WP-AC-23 |
+| DF-07 | HIL isolation | WF-04, WF-07, WF-08, WF-13, WF-15, WF-16, WF-17, WF-21 | THM-WP-SDK-11, THM-WP-TST-03, THM-WP-TST-07, THM-WP-TST-13, THM-WP-TST-18, THM-WP-SAF-12, THM-WP-AC-23 |
 | DF-08 | Build provenance | WF-03, WF-04, WF-15, WF-16, WF-19, WF-21 | THM-WP-SDK-01, THM-WP-SDK-02, THM-WP-SDK-07, THM-WP-SDK-12, THM-WP-TST-13, THM-WP-TST-18, THM-WP-TST-19, THM-WP-AC-22 |
 | DF-09 | Image and recovery | WF-04, WF-09, WF-14, WF-16, WF-17, WF-20, WF-21 | THM-WP-SDK-09, THM-WP-SDK-10, THM-WP-OTA-02, THM-WP-OTA-03, THM-WP-OTA-06, THM-WP-USB-04, THM-WP-USB-05, THM-WP-USB-06, THM-WP-P0-05 |
 | DF-10 | UI and diagnostics | WF-10, WF-12, WF-13, WF-15, WF-19, WF-21 | THM-WP-UI-03, THM-WP-UI-13, THM-WP-UI-14, THM-WP-UI-15, THM-WP-UI-18, THM-WP-NET-13, THM-WP-DIA-01, THM-WP-DIA-11, THM-WP-AC-21 |
-| DF-11 | Printer helpers | WF-01, WF-10, WF-11, WF-12, WF-21, WF-23 | THM-WP-CR-03, THM-WP-INT-01, THM-WP-INT-10, THM-WP-INT-11, THM-WP-INT-12, THM-WP-REL-12, THM-WP-AC-24 |
-| DF-12 | Future integration RFCs | WF-01, WF-02, WF-10, WF-11, WF-23 | THM-WP-CR-03, THM-WP-CR-07, THM-WP-NET-07, THM-WP-INT-01, THM-WP-AC-24, THM-WP-RES-05 |
+| DF-11 | Printer helpers | WF-01, WF-10, WF-11, WF-12, WF-17, WF-20, WF-21, WF-23 | THM-WP-CR-03, THM-WP-INT-01, THM-WP-INT-10, THM-WP-INT-11, THM-WP-INT-12, THM-WP-REL-12, THM-WP-AC-24 |
+| DF-12 | Future integration RFCs | WF-01, WF-02, WF-10, WF-11, WF-21, WF-23 | THM-WP-CR-03, THM-WP-CR-07, THM-WP-NET-07, THM-WP-INT-01, THM-WP-AC-24, THM-WP-RES-05 |
 | DF-13 | Persistence | WF-08, WF-09, WF-10, WF-14, WF-17, WF-21 | THM-WP-NVS-04, THM-WP-NVS-05, THM-WP-NVS-08, THM-WP-NVS-09, THM-WP-NVS-10, THM-WP-NVS-12, THM-WP-SEC-03, THM-WP-OTA-08 |
 | DF-14 | Evidence limits | WF-00, WF-01, WF-02, WF-21, WF-23 | THM-WP-CR-01, THM-WP-CR-04, THM-WP-CR-05, THM-WP-CR-06, THM-WP-CR-08, THM-WP-AC-25 |
 
@@ -180,7 +180,7 @@ Complete 27 reference component routes and 36 pinned anchors: [R027](agent02/dra
 | [agent98/R011-official-compiler.md](agent98/R011-official-compiler.md) | build | TITLE_TOPIC_VERIFY_BEFORE_USE |
 | [agent98/R012-sdk-providers.md](agent98/R012-sdk-providers.md) | build | TITLE_TOPIC_VERIFY_BEFORE_USE |
 | [agent98/R013-provider-closure.md](agent98/R013-provider-closure.md) | continuity, verification | CATALOGUE_NAVIGATION |
-| [agent98/R014-helper-attribution.md](agent98/R014-helper-attribution.md) | conditional, continuity | GENERAL_TRIAGE_REQUIRED |
+| [agent98/R014-helper-attribution.md](agent98/R014-helper-attribution.md) | build, resource | DIRECT_REPORT_TOPIC_RECHECK |
 | [agent98/R015-measured-helper-costs.md](agent98/R015-measured-helper-costs.md) | resource | TITLE_TOPIC_VERIFY_BEFORE_USE |
 | [agent98/R016-retained-relocations.md](agent98/R016-retained-relocations.md) | build | TITLE_TOPIC_VERIFY_BEFORE_USE |
 | [agent98/R017-measured-relocations.md](agent98/R017-measured-relocations.md) | build | TITLE_TOPIC_VERIFY_BEFORE_USE |
@@ -284,8 +284,8 @@ Complete 27 reference component routes and 36 pinned anchors: [R027](agent02/dra
 | [drying-session-lifetime.md](drying-session-lifetime.md) | control, resource | TITLE_TOPIC_VERIFY_BEFORE_USE |
 | [ecc-curve-resource.md](ecc-curve-resource.md) | resource | TITLE_TOPIC_VERIFY_BEFORE_USE |
 | [esp-timer-dispatch.md](esp-timer-dispatch.md) | control | TITLE_TOPIC_VERIFY_BEFORE_USE |
-| [expansion-01.md](expansion-01.md) | conditional, continuity | GENERAL_TRIAGE_REQUIRED |
-| [expansion-02.md](expansion-02.md) | conditional, continuity | GENERAL_TRIAGE_REQUIRED |
+| [expansion-01.md](expansion-01.md) | build, network, conditional | DIRECT_REPORT_TOPIC_RECHECK |
+| [expansion-02.md](expansion-02.md) | update, build, network, verification | DIRECT_REPORT_TOPIC_RECHECK |
 | [fault-work-gate-acceptance.md](fault-work-gate-acceptance.md) | verification | TITLE_TOPIC_VERIFY_BEFORE_USE |
 | [gpio-driver-service.md](gpio-driver-service.md) | hardware | TITLE_TOPIC_VERIFY_BEFORE_USE |
 | [gpio-request-mirror.md](gpio-request-mirror.md) | hardware | TITLE_TOPIC_VERIFY_BEFORE_USE |
@@ -301,7 +301,7 @@ Complete 27 reference component routes and 36 pinned anchors: [R027](agent02/dra
 | [interrupt-watchdog-event.md](interrupt-watchdog-event.md) | control | TITLE_TOPIC_VERIFY_BEFORE_USE |
 | [irq-persistence-cross-version.md](irq-persistence-cross-version.md) | control, storage, verification | TITLE_TOPIC_VERIFY_BEFORE_USE |
 | [irq-timing-cross-version.md](irq-timing-cross-version.md) | control, resource, verification | TITLE_TOPIC_VERIFY_BEFORE_USE |
-| [legacy-dirty-producers.md](legacy-dirty-producers.md) | conditional, continuity | GENERAL_TRIAGE_REQUIRED |
+| [legacy-dirty-producers.md](legacy-dirty-producers.md) | storage, control, ui | DIRECT_REPORT_TOPIC_RECHECK |
 | [legacy-fault-report-durability.md](legacy-fault-report-durability.md) | build | TITLE_TOPIC_VERIFY_BEFORE_USE |
 | [legacy-websocket-lifetime.md](legacy-websocket-lifetime.md) | network, resource | TITLE_TOPIC_VERIFY_BEFORE_USE |
 | [legacy-websocket-shutdown.md](legacy-websocket-shutdown.md) | network | TITLE_TOPIC_VERIFY_BEFORE_USE |
@@ -364,7 +364,7 @@ Complete 27 reference component routes and 36 pinned anchors: [R027](agent02/dra
 | [puback-setter-ota-guard-timer.md](puback-setter-ota-guard-timer.md) | control, update, network | TITLE_TOPIC_VERIFY_BEFORE_USE |
 | [queue-mutex-resource.md](queue-mutex-resource.md) | resource | TITLE_TOPIC_VERIFY_BEFORE_USE |
 | [related-integrity/README.md](related-integrity/README.md) | continuity, verification | CATALOGUE_NAVIGATION |
-| [related-products.md](related-products.md) | conditional, continuity | GENERAL_TRIAGE_REQUIRED |
+| [related-products.md](related-products.md) | printer, network, build, conditional | DIRECT_REPORT_TOPIC_RECHECK |
 | [reset-recovery.md](reset-recovery.md) | hardware, update | TITLE_TOPIC_VERIFY_BEFORE_USE |
 | [restart-output-admission.md](restart-output-admission.md) | control, verification | TITLE_TOPIC_VERIFY_BEFORE_USE |
 | [rtc-watchdog-lifecycle.md](rtc-watchdog-lifecycle.md) | control | TITLE_TOPIC_VERIFY_BEFORE_USE |
@@ -407,4 +407,4 @@ Complete 27 reference component routes and 36 pinned anchors: [R027](agent02/dra
 | [update-admission-lifetime.md](update-admission-lifetime.md) | resource, verification | TITLE_TOPIC_VERIFY_BEFORE_USE |
 | [wifi-outbox-resource.md](wifi-outbox-resource.md) | network, resource | TITLE_TOPIC_VERIFY_BEFORE_USE |
 
-Counts: {"CATALOGUE_NAVIGATION":34,"TITLE_TOPIC_VERIFY_BEFORE_USE":294,"AGENT02_TOPIC_ROUTE":27,"GENERAL_TRIAGE_REQUIRED":5}. New research requires updated routing and relevant evidence review; never use an index as a deployment map.
+Counts: {"CATALOGUE_NAVIGATION":34,"TITLE_TOPIC_VERIFY_BEFORE_USE":294,"AGENT02_TOPIC_ROUTE":27,"DIRECT_REPORT_TOPIC_RECHECK":5}. All new research requires updated routing, review of actual findings and independently admitted neutral obligations. Raw non-Markdown artifacts remain linked through original reports and master.

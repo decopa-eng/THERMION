@@ -70,7 +70,7 @@ Stages: WF-01, WF-02, WF-04, WF-15. Tasks: THM-WP-CR-02, THM-WP-CR-03, THM-WP-CR
 
 Prior R004/R005 already covered all 22 SoC GPIOs and 15 candidate MINI pads. Board header and documentation match reported roles; heater and NTC explicitly inferred. Board identity, polarity, USB/JTAG/UART/strap conflict and reset require qualified evidence.
 
-Stages: WF-05, WF-06, WF-07, WF-16, WF-17. Tasks: THM-WP-HAL-01, THM-WP-HAL-02, THM-WP-HAL-03, THM-WP-HAL-04, THM-WP-HAL-13, THM-WP-P0-01, THM-WP-P0-03. REVIEW_REQUIRED.
+Stages: WF-05, WF-06, WF-07, WF-08, WF-16, WF-17. Tasks: THM-WP-HAL-01, THM-WP-HAL-02, THM-WP-HAL-03, THM-WP-HAL-04, THM-WP-HAL-13, THM-WP-P0-01, THM-WP-P0-03. REVIEW_REQUIRED.
 
 ### DF-03 — Fan capability
 
@@ -100,7 +100,7 @@ Stages: WF-01, WF-07, WF-08, WF-09, WF-12, WF-17, WF-18. Tasks: THM-WP-LOC-01, T
 
 Upstream reports generic devboard UART qualification, native USB app endpoint nonresponse and real-Panda non-heating smoke only dated 2026-07-23. Generic devboard excludes product GPIO/ADC backends. Host flags not protocol authentication. THERMION target_mock is not generic devboard; if selected prove full product-specific I/O exclusion, release test-command absence and separate authorized context.
 
-Stages: WF-04, WF-13, WF-15, WF-16, WF-17, WF-21. Tasks: THM-WP-SDK-11, THM-WP-TST-03, THM-WP-TST-07, THM-WP-TST-13, THM-WP-TST-18, THM-WP-SAF-12, THM-WP-AC-23. REVIEW_REQUIRED.
+Stages: WF-04, WF-07, WF-08, WF-13, WF-15, WF-16, WF-17, WF-21. Tasks: THM-WP-SDK-11, THM-WP-TST-03, THM-WP-TST-07, THM-WP-TST-13, THM-WP-TST-18, THM-WP-SAF-12, THM-WP-AC-23. REVIEW_REQUIRED.
 
 ### DF-08 — Build provenance
 
@@ -124,13 +124,13 @@ Stages: WF-10, WF-12, WF-13, WF-15, WF-19, WF-21. Tasks: THM-WP-UI-03, THM-WP-UI
 
 Documented external distribution integration, startup/wait/cancel, browser-only G-code helper. Conditional scope, explicit ownership, safe cancellation, actual printer validation and original interface; no helper or G-code imported.
 
-Stages: WF-01, WF-10, WF-11, WF-12, WF-21, WF-23. Tasks: THM-WP-CR-03, THM-WP-INT-01, THM-WP-INT-10, THM-WP-INT-11, THM-WP-INT-12, THM-WP-REL-12, THM-WP-AC-24. REVIEW_REQUIRED.
+Stages: WF-01, WF-10, WF-11, WF-12, WF-17, WF-20, WF-21, WF-23. Tasks: THM-WP-CR-03, THM-WP-INT-01, THM-WP-INT-10, THM-WP-INT-11, THM-WP-INT-12, THM-WP-REL-12, THM-WP-AC-24. REVIEW_REQUIRED.
 
 ### DF-12 — Future integration RFCs
 
 RFC 0001–0004 are Proposed. Wired separate safety MCU future hardware, not retrofit; ESP-NOW peripheral fabric not heater interlock; peer observations advisory with local protection. Family dashboard, Vent link, lighting/registry conditional, no extra hardware scope.
 
-Stages: WF-01, WF-02, WF-10, WF-11, WF-23. Tasks: THM-WP-CR-03, THM-WP-CR-07, THM-WP-NET-07, THM-WP-INT-01, THM-WP-AC-24, THM-WP-RES-05. REVIEW_REQUIRED.
+Stages: WF-01, WF-02, WF-10, WF-11, WF-21, WF-23. Tasks: THM-WP-CR-03, THM-WP-CR-07, THM-WP-NET-07, THM-WP-INT-01, THM-WP-AC-24, THM-WP-RES-05. REVIEW_REQUIRED.
 
 ### DF-13 — Persistence
 

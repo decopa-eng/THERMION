@@ -169,7 +169,7 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 **Limits / conditions:** No actuation or physical thresholds. SAF/P0 remain open until relevant evidence; verify independent protection separately. Physical adapter only after qualified board evidence; no bypass. Research review: No inferred PWM, tach, airflow or safety from fan demand; independent event-loss and protective evidence.  
 **Related acceptance:** AC02, AC03, AC07, AC08, AC11  
 **Related components:** thm_safety, thm_output_gate, thm_actuator_hal  
-**Research:** hardware, sensor, control, storage, dragon; Dragon: DF-02, DF-03, DF-04, DF-06. See [research register](research/RESEARCH-TO-WORKFLOW.md).
+**Research:** hardware, sensor, control, storage, dragon; Dragon: DF-02, DF-03, DF-04, DF-06, DF-07. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-HAL-06` — PWM driver
 - `THM-WP-HAL-07` — Heater output driver
@@ -196,7 +196,7 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 **Limits / conditions:** PID never grants permission; local STOP independent of transport/persistence; fresh authorized re-arm, no restored heat intent. Optional modes need approved scope; physical gains/airflow remain open. Research review: Source vs mode/lease, retained command, local gestures and cooling behavior reviewed independently.  
 **Related acceptance:** AC07, AC08, AC09, AC10, AC11, AC21  
 **Related components:** thm_regulation, thm_heater, thm_fan, thm_modes, thm_local_ui, thm_runtime  
-**Research:** control, ui, dragon; Dragon: DF-03, DF-05, DF-06, DF-13. See [research register](research/RESEARCH-TO-WORKFLOW.md).
+**Research:** control, ui, dragon; Dragon: DF-02, DF-03, DF-05, DF-06, DF-07, DF-13. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-PID-01` — Independent PID implementation
 - `THM-WP-PID-02` — Control-loop timing
@@ -457,7 +457,7 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 **Limits / conditions:** No heater energization. Qualified personnel and specific authorization. No physical flash or other operation without reviewed exact artifact/recovery plan. Actual fan/airflow and independent protection prerequisites must be verified before heat qualification; no mock, recovery anecdote or logical state as substitute. Research review: Actual physical feedback and protection independently qualified; upstream smoke is not proof.  
 **Related acceptance:** AC01, AC02, AC03, AC04, AC05, AC06, AC12, AC15, AC16, AC17, AC18, AC23  
 **Related components:** thm_board, thm_hal, thm_actuator_hal, thm_sensor, thm_safety, thm_update  
-**Research:** hardware, sensor, control, storage, update, network, printer, resource, verification, dragon; Dragon: DF-02, DF-03, DF-04, DF-06, DF-07, DF-09, DF-13. See [research register](research/RESEARCH-TO-WORKFLOW.md).
+**Research:** hardware, sensor, control, storage, update, network, printer, resource, verification, dragon; Dragon: DF-02, DF-03, DF-04, DF-06, DF-07, DF-09, DF-11, DF-13. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-P0-01` — PCB GPIO polarity reset ROM brownout isolated bench
 - `THM-WP-P0-03` — NTC topology calibration tolerances invalid readings
@@ -555,7 +555,7 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 **Limits / conditions:** All artifacts bound to exact source/toolchain/feature/partition identity. Packaging can prepare offline earlier but frozen hashes are inputs to final acceptance. No installation or publication as approved product.  
 **Related acceptance:** AC15, AC22, AC25  
 **Related components:** thm_app, thm_update  
-**Research:** update; Dragon: DF-09. See [research register](research/RESEARCH-TO-WORKFLOW.md).
+**Research:** update; Dragon: DF-09, DF-11. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-REL-07` — Firmware BIN packages
 - `THM-WP-REL-08` — USB installation package
@@ -572,7 +572,7 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 **Limits / conditions:** No required task silently deferred. Review THM-OPEN-006–009 and 011 explicitly; P0 and independent admission require actual evidence, not an applicability waiver. If bytes/config/board/features/toolchain or relevant environment change, invalidate affected receipts and return to responsible stage; re-freeze candidate before reacceptance. Acceptance is not release/publication or deployment authorization. Research review: Disposition optional features, release test interface exclusion and source/provenance.  
 **Related acceptance:** AC01, AC02, AC03, AC04, AC05, AC06, AC07, AC08, AC09, AC10, AC11, AC12, AC13, AC14, AC15, AC16, AC17, AC18, AC19, AC20, AC21, AC22, AC23, AC24, AC25  
 **Related components:** thm_app, thm_runtime, thm_safety, thm_output_gate  
-**Research:** continuity, storage, update, network, printer, ui, build, resource, verification, dragon; Dragon: DF-05, DF-07, DF-08, DF-09, DF-10, DF-11, DF-13, DF-14. See [research register](research/RESEARCH-TO-WORKFLOW.md).
+**Research:** continuity, storage, update, network, printer, ui, build, resource, verification, dragon; Dragon: DF-05, DF-07, DF-08, DF-09, DF-10, DF-11, DF-12, DF-13, DF-14. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-AC-01` — Physical board identity pad/strap and pin ownership
 - `THM-WP-AC-02` — Reset partial power and physical isolation
@@ -612,7 +612,7 @@ No separately counted backlog item; this is a sequencing/evidence checkpoint.
 **Limits / conditions:** No new build after acceptance without requalification. Release publication does not authorize physical installation or operation beyond owner-approved scope. Preserve independent review and evidence.  
 **Related acceptance:** AC15, AC22, AC25  
 **Related components:** thm_app  
-**Research:** ; Dragon: —. See [research register](research/RESEARCH-TO-WORKFLOW.md).
+**Research:** continuity; Dragon: —. See [research register](research/RESEARCH-TO-WORKFLOW.md).
 
 - `THM-WP-REL-14` — GitHub Release
 

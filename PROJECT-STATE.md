@@ -101,3 +101,5 @@ Date / agent and role / input HEAD / branch or PR / task IDs / status / changed 
 ## 2026-12-25 — R027 and workflow Rev03
 
 [Dragon R027](research/agent02/dragon-structure-r027.md), [master Rev09](research/CONSOLIDATED-RESEARCH.md), [360 research routes](research/RESEARCH-TO-WORKFLOW.md), [workflow Rev03](DEVELOPMENT-WORKFLOW.md). 27 reference component routes, 36 pinned anchors, 14 domain reviews; existing 22 GPIO/15 pad research reconciled with direct header/docs. 19 new negative cases rejected in review environment; hosted CI pending. Title navigation is not complete content audit. 342 tasks, 24 stages, 43 edges, 33 THERMION modules unchanged; no product/physical closure. Next verify CI, then WF-01 neutral specification within permitted role.
+
+- R027/workflow Rev03 follow-up: direct topic review for five ambiguous reports; no general triage entries remain; every referenced task's actual primary stage added and release provenance WF-22 mapped. Checker adds three negative cases (22 total research-routing; 63 total workflow); hosted CI pending. Source navigation still distinct from independent semantic admission.
