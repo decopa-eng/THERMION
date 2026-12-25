@@ -15,12 +15,20 @@ Independent Clean-Room Firmware research and development for the BIGTREETECH / B
 - Separate analyst evidence, reviewed implementation-neutral specifications and implementation. Agent 99 research remains authorized in the analyst lane; source-exposed agents must not act as unexposed independent implementers for the same material. Require documented reviewer acceptance and source provenance before handoff. All acceptance gates remain in force.
 - Approved visual identity: brushed-metal hexagon, cyan and amber thermal accents, silver T, power-symbol O; tagline PRECISION THERMAL INTELLIGENCE. Logo asset not yet imported.
 
-## Status (2026-12-24)
+## Status (2026-12-25)
 
-Research only. No target firmware built, flashed, run or accepted. Hardware mappings, thermal protection, boot/reset behavior and independent thermal cutoff remain open. Do not use research observations as deployable GPIO or safety settings.
+Bounded desk research complete; independent firmware development admission pending. No target firmware built, flashed, run or accepted. Hardware mappings, thermal protection, boot/reset behavior and independent thermal cutoff remain open. Do not use research observations as deployable GPIO or safety settings.
 
 See `research/` for evidence and `spec/` for independent requirements as these are added.
 
 ## Windows USB firmware flasher
 
 A standalone Windows x64 desktop utility is available at [tools/thermion_usb_flasher](tools/thermion_usb_flasher/README.md). It uses Qt (no Tkinter/Python runtime required), discovers USB serial ports, supports multiple BIN images with explicit offsets, checks alignment/overlap, and does not expose a full-chip erase action. The Windows EXE is built and smoke-tested by the free `windows-latest` GitHub Actions job: [latest validated build](https://github.com/decopa-eng/THERMION/actions/runs/51658859112). Physical ESP32-C3 USB/flash validation remains separate.
+
+## Development continuity (start here)
+
+- [AGENTS.md](AGENTS.md) — instructions for any incoming agent, including unannounced takeover.
+- [PROJECT-STATE.md](PROJECT-STATE.md) — current state, blockers, evidence and next actions.
+- [DEVELOPMENT-BACKLOG.md](DEVELOPMENT-BACKLOG.md) — 342 enumerated development and acceptance entries across 27 packages.
+
+The owner may assign or replace agents without notice; no permanent single-agent exclusivity. Existing clean-room role separation and physical safety requirements remain in force.

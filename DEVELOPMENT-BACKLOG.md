@@ -1,0 +1,528 @@
+# THERMION — Master development backlog
+
+Revision 01 | 2026-12-25 | Owner-directed project continuity. Initial reviewed baseline: `9d5e5a336c7b81ae13fee81f74fd60864b741969`.
+
+This is the complete English transcription of the previously presented 27-package development/acceptance plan, normalized into stable THM-WP identifiers. Correct count: **342** checklist entries (the chat's 350 total was an arithmetic error). These entries overlap by design: implementation work, evidence, gates and release acceptance are not additive independent coding tasks or a project completion percentage. New identifiers do not replace existing THM-SAF, THM-OPEN, AC or Agent 98 optimization IDs. Unchecked means outstanding product-level work or evidence, not absence of prior research. Conditional feature choices (including BLE, modes, RTTI, LTO, libc and provider choices) must be reviewed; inclusion is not blanket approval of implementation settings or unverified scope. Preserve existing policy. Do not copy reference implementation. No deployment implied.
+
+## Execution order and completion rules
+
+1. CR and permitted non-actuating SDK/host feasibility work; implement only through admitted lane. 2. Core HAL/sensors/safety/regulation/heater/fan/authority using mock outputs until physical authorization. 3. Establish measured baseline and optimize incrementally (Flash, RAM, CPU, Wi-Fi are owner priorities). 4. Integrate admitted network, printer, UI and persistence features. 5. OTA/USB/security/integrated testing. 6. Physical gates, product acceptance and release. Testing, security and evidence capture run throughout, not only at the end. Existing research is not to be repeated without a concrete gap.
+
+Check an entry only with linked commit/test/review evidence in [PROJECT-STATE.md](PROJECT-STATE.md) or linked durable receipts. Review prerequisites and scope before implementing. Record NOT_APPLICABLE/DEFERRED with explicit rationale and authority; do not count as PASS. For a blocked entry keep unchecked and record exact unblock condition. Agents may be replaced at any time; see [AGENTS.md](AGENTS.md). All physical P0 gates remain open; no hazardous operations based on unverified mappings or thresholds.
+
+| Package | Topic | Entries | Priority | Canonical cross-reference |
+|---|---|---:|---|---|
+| CR | Clean-room transition | 8 | critical | THM-OPEN-010; AC25 |
+| SDK | SDK and build foundation | 12 | critical | THM-OPEN-009; AC22/23 |
+| HAL | Hardware abstraction | 14 | critical | THM-OPEN-001/006/007; AC01–03 |
+| SNS | Sensor and temperature management | 12 | critical | THM-OPEN-003; AC04–07 |
+| SAF | Safety requirements | 14 | critical | spec/requirements.md; AC02–08/11/13/15 |
+| PID | Regulation | 12 | critical | AC08–10 |
+| HTR | Heater management | 8 | critical | THM-OPEN-002; AC07–11 |
+| FAN | Fan management | 10 | critical | THM-OPEN-002; AC07/08/11 |
+| MOD | Operating modes and authority | 13 | critical | AC11–14 |
+| FWO | Firmware footprint optimization | 12 | high | FW-03/04; AC19/22 |
+| RAM | RAM optimization | 16 | high | RAM-03/04; AC19 |
+| CPU | CPU optimization | 15 | high | CPU-03/04; AC03/19 |
+| WFO | Wi-Fi optimization | 16 | high | WIFI-03/04; AC17–19 |
+| NET | Network services | 16 | high | THM-OPEN-008; AC12/16–18 |
+| INT | Printer integration | 12 | high | A01-GAP-02; AC12/16/21/24 |
+| UI | Web user interface | 18 | high | THM-OPEN-011; AC21/24 |
+| LOC | Local interface | 8 | high | THM-OPEN-007; AC11/21 |
+| NVS | Persistent configuration | 12 | critical | THM-OPEN-008; AC13/14 |
+| OTA | Firmware update | 12 | critical | THM-OPEN-005; AC15 |
+| USB | Product USB flasher | 9 | high | THM-OPEN-005; AC15 |
+| SEC | Cybersecurity | 12 | critical | AC15/16/25 |
+| DIA | Diagnostics | 11 | high | AC19/20 |
+| TST | Automated testing and CI | 20 | critical | AC22/23 |
+| P0 | Physical deployment gates | 5 | critical | THM-OPEN-001–005 |
+| AC | Product acceptance domains | 25 | critical | research/agent02/CONSOLIDATED-RESEARCH.md |
+| REL | Release and delivery | 15 | critical | AC01–25; FW/RAM/CPU/WIFI acceptance |
+| RES | Conditional archival and residual research | 5 | conditional | A01-GAP-01/05; THM-OPEN-006; R054-FIND-001; THM-A00-FIND-104/105 |
+| | Total | 342 | | |
+
+## 1. Clean-room transition
+
+Priority: critical. Traceability: THM-OPEN-010; AC25.
+
+- [ ] THM-WP-CR-01 — Separate analyst and independent implementer roles
+- [ ] THM-WP-CR-02 — Prepare implementation-neutral behavioral specification
+- [ ] THM-WP-CR-03 — Convert five agents' findings into actionable requirements
+- [ ] THM-WP-CR-04 — Independent requirements review
+- [ ] THM-WP-CR-05 — Provenance and licensing audit
+- [ ] THM-WP-CR-06 — Requirements-code-test traceability matrix
+- [ ] THM-WP-CR-07 — Finalize independent architecture
+- [ ] THM-WP-CR-08 — Document development admission
+
+## 2. SDK and build foundation
+
+Priority: critical. Traceability: THM-OPEN-009; AC22/23.
+
+- [ ] THM-WP-SDK-01 — Complete ESP-IDF 6.1.1 application build
+- [ ] THM-WP-SDK-02 — GNU C++23 compiler settings
+- [ ] THM-WP-SDK-03 — Picolibc final link and runtime verification
+- [ ] THM-WP-SDK-04 — Matched Newlib/Picolibc product resource comparison
+- [ ] THM-WP-SDK-05 — CMake and component architecture
+- [ ] THM-WP-SDK-06 — sdkconfig configuration
+- [ ] THM-WP-SDK-07 — Pin dependency versions
+- [ ] THM-WP-SDK-08 — C++23 exceptions RTTI and TLS policy
+- [ ] THM-WP-SDK-09 — Bootloader configuration
+- [ ] THM-WP-SDK-10 — Flash partition design
+- [ ] THM-WP-SDK-11 — Development test and production profiles
+- [ ] THM-WP-SDK-12 — Reproducible builds
+
+## 3. Hardware abstraction
+
+Priority: critical. Traceability: THM-OPEN-001/006/007; AC01–03.
+
+- [ ] THM-WP-HAL-01 — Verify PCB revisions
+- [ ] THM-WP-HAL-02 — Definitive GPIO map
+- [ ] THM-WP-HAL-03 — GPIO conflict checks
+- [ ] THM-WP-HAL-04 — Safe startup and shutdown states
+- [ ] THM-WP-HAL-05 — ADC driver
+- [ ] THM-WP-HAL-06 — PWM driver
+- [ ] THM-WP-HAL-07 — Heater output driver
+- [ ] THM-WP-HAL-08 — Fan output driver
+- [ ] THM-WP-HAL-09 — External events and interrupt management
+- [ ] THM-WP-HAL-10 — Button driver
+- [ ] THM-WP-HAL-11 — LED and status indicators
+- [ ] THM-WP-HAL-12 — Hardware timers
+- [ ] THM-WP-HAL-13 — UART and USB interfaces
+- [ ] THM-WP-HAL-14 — Hardware variants
+
+## 4. Sensor and temperature management
+
+Priority: critical. Traceability: THM-OPEN-003; AC04–07.
+
+- [ ] THM-WP-SNS-01 — Identify physical NTC sensors
+- [ ] THM-WP-SNS-02 — ADC accuracy
+- [ ] THM-WP-SNS-03 — Independent temperature conversion
+- [ ] THM-WP-SNS-04 — NTC calibration
+- [ ] THM-WP-SNS-05 — Measurement tolerances
+- [ ] THM-WP-SNS-06 — Digital filtering
+- [ ] THM-WP-SNS-07 — Noise and outliers
+- [ ] THM-WP-SNS-08 — Sample validity
+- [ ] THM-WP-SNS-09 — Reject stale samples
+- [ ] THM-WP-SNS-10 — Sensor open detection
+- [ ] THM-WP-SNS-11 — Sensor short detection
+- [ ] THM-WP-SNS-12 — Cross-sensor consistency
+
+## 5. Safety requirements
+
+Priority: critical. Traceability: spec/requirements.md; AC02–08/11/13/15.
+
+- [ ] THM-WP-SAF-01 — Safe default outputs under reset and partial power
+- [ ] THM-WP-SAF-02 — Sensor open circuit detection
+- [ ] THM-WP-SAF-03 — Sensor short circuit detection
+- [ ] THM-WP-SAF-04 — Independent PTC overtemperature supervision
+- [ ] THM-WP-SAF-05 — Independent chamber overtemperature supervision
+- [ ] THM-WP-SAF-06 — Inadequate heat rise and contradictory actuator/sensor behavior
+- [ ] THM-WP-SAF-07 — Reject stale invalid implausible data and separate raw safety checks from smoothing
+- [ ] THM-WP-SAF-08 — Watchdog and fault-safe behavior
+- [ ] THM-WP-SAF-09 — Safe restart after power interruption
+- [ ] THM-WP-SAF-10 — Verified heater-fan interlocks
+- [ ] THM-WP-SAF-11 — Safety supervisor independent of regulation and network
+- [ ] THM-WP-SAF-12 — Safe update recovery and configuration failure
+- [ ] THM-WP-SAF-13 — Independent physical thermal protection
+- [ ] THM-WP-SAF-14 — Stuck-on switch and single-point failure evaluation
+
+## 6. Regulation
+
+Priority: critical. Traceability: AC08–10.
+
+- [ ] THM-WP-PID-01 — Independent PID implementation
+- [ ] THM-WP-PID-02 — Control-loop timing
+- [ ] THM-WP-PID-03 — Numeric stability
+- [ ] THM-WP-PID-04 — Integral anti-windup
+- [ ] THM-WP-PID-05 — Derivative filtering
+- [ ] THM-WP-PID-06 — Output bounds
+- [ ] THM-WP-PID-07 — Bumpless mode transitions
+- [ ] THM-WP-PID-08 — Setpoint changes
+- [ ] THM-WP-PID-09 — Thermal plant model
+- [ ] THM-WP-PID-10 — Physically validate gains
+- [ ] THM-WP-PID-11 — Overshoot and stability measurement
+- [ ] THM-WP-PID-12 — Matched thermal load performance
+
+## 7. Heater management
+
+Priority: critical. Traceability: THM-OPEN-002; AC07–11.
+
+- [ ] THM-WP-HTR-01 — Independent heater state machine
+- [ ] THM-WP-HTR-02 — Start conditions
+- [ ] THM-WP-HTR-03 — Stop conditions
+- [ ] THM-WP-HTR-04 — Power control method
+- [ ] THM-WP-HTR-05 — Validate minimum switching intervals
+- [ ] THM-WP-HTR-06 — Supervisor-owned output authority
+- [ ] THM-WP-HTR-07 — Abnormal heat behavior detection
+- [ ] THM-WP-HTR-08 — Residual heat management
+
+## 8. Fan management
+
+Priority: critical. Traceability: THM-OPEN-002; AC07/08/11.
+
+- [ ] THM-WP-FAN-01 — Independent fan controller
+- [ ] THM-WP-FAN-02 — Verify control signal
+- [ ] THM-WP-FAN-03 — PWM and RPM feedback where supported
+- [ ] THM-WP-FAN-04 — Fan startup behavior
+- [ ] THM-WP-FAN-05 — Minimum reliable operating conditions
+- [ ] THM-WP-FAN-06 — Fan stop/failure detection
+- [ ] THM-WP-FAN-07 — Heater-fan coordination
+- [ ] THM-WP-FAN-08 — Protective post-heat cooling
+- [ ] THM-WP-FAN-09 — Manual fan control
+- [ ] THM-WP-FAN-10 — Fan performance measurement
+
+## 9. Operating modes and authority
+
+Priority: critical. Traceability: AC11–14.
+
+- [ ] THM-WP-MOD-01 — STOP mode
+- [ ] THM-WP-MOD-02 — Manual heat mode
+- [ ] THM-WP-MOD-03 — Automatic temperature control
+- [ ] THM-WP-MOD-04 — Printer-associated AUTO
+- [ ] THM-WP-MOD-05 — Filter/fan mode
+- [ ] THM-WP-MOD-06 — Drying mode
+- [ ] THM-WP-MOD-07 — Timer and session management
+- [ ] THM-WP-MOD-08 — Mode transitions
+- [ ] THM-WP-MOD-09 — Local and remote authority precedence
+- [ ] THM-WP-MOD-10 — Conflicting commands
+- [ ] THM-WP-MOD-11 — Safe connection loss behavior
+- [ ] THM-WP-MOD-12 — Restart and re-arm policy
+- [ ] THM-WP-MOD-13 — Inhibit modes under safety fault
+
+## 10. Firmware footprint optimization
+
+Priority: high. Traceability: FW-03/04; AC19/22.
+
+- [ ] THM-WP-FWO-01 — Initial complete ELF/BIN size
+- [ ] THM-WP-FWO-02 — Linker MAP analysis
+- [ ] THM-WP-FWO-03 — Component Flash attribution
+- [ ] THM-WP-FWO-04 — Remove unnecessary dependencies
+- [ ] THM-WP-FWO-05 — LTO comparison
+- [ ] THM-WP-FWO-06 — Compiler optimization level comparison
+- [ ] THM-WP-FWO-07 — C++23 code generation optimization
+- [ ] THM-WP-FWO-08 — Picolibc footprint
+- [ ] THM-WP-FWO-09 — Compress web assets
+- [ ] THM-WP-FWO-10 — Log and diagnostics footprint
+- [ ] THM-WP-FWO-11 — OTA partition fit
+- [ ] THM-WP-FWO-12 — Feature-equivalent final footprint comparison
+
+## 11. RAM optimization
+
+Priority: high. Traceability: RAM-03/04; AC19.
+
+- [ ] THM-WP-RAM-01 — Static RAM measurements
+- [ ] THM-WP-RAM-02 — Dynamic heap
+- [ ] THM-WP-RAM-03 — Minimum free heap
+- [ ] THM-WP-RAM-04 — Largest free block
+- [ ] THM-WP-RAM-05 — Fragmentation
+- [ ] THM-WP-RAM-06 — FreeRTOS task stack optimization
+- [ ] THM-WP-RAM-07 — Stack high-water measurements
+- [ ] THM-WP-RAM-08 — Wi-Fi buffer optimization
+- [ ] THM-WP-RAM-09 — TCP/IP buffer optimization
+- [ ] THM-WP-RAM-10 — MQTT buffer/outbox optimization
+- [ ] THM-WP-RAM-11 — TLS memory
+- [ ] THM-WP-RAM-12 — Queues and ring buffers
+- [ ] THM-WP-RAM-13 — Reduce unnecessary dynamic allocations
+- [ ] THM-WP-RAM-14 — Leak and ownership tests
+- [ ] THM-WP-RAM-15 — Safe allocation failure
+- [ ] THM-WP-RAM-16 — Worst-case concurrent RAM residency
+
+## 12. CPU optimization
+
+Priority: high. Traceability: CPU-03/04; AC03/19.
+
+- [ ] THM-WP-CPU-01 — Per-task utilization
+- [ ] THM-WP-CPU-02 — FreeRTOS priority optimization
+- [ ] THM-WP-CPU-03 — Remove unnecessary polling
+- [ ] THM-WP-CPU-04 — Event-driven scheduling
+- [ ] THM-WP-CPU-05 — ISR optimization
+- [ ] THM-WP-CPU-06 — ISR latency
+- [ ] THM-WP-CPU-07 — Control jitter
+- [ ] THM-WP-CPU-08 — Timer overhead
+- [ ] THM-WP-CPU-09 — JSON parse/generation optimization
+- [ ] THM-WP-CPU-10 — Memory-copy optimization
+- [ ] THM-WP-CPU-11 — Crypto cost
+- [ ] THM-WP-CPU-12 — CPU frequency management evaluation
+- [ ] THM-WP-CPU-13 — Power-management lock evaluation
+- [ ] THM-WP-CPU-14 — Control under network load
+- [ ] THM-WP-CPU-15 — Deadline-preserving acceptance
+
+## 13. Wi-Fi optimization
+
+Priority: high. Traceability: WIFI-03/04; AC17–19.
+
+- [ ] THM-WP-WFO-01 — Connection manager
+- [ ] THM-WP-WFO-02 — AP and STA modes
+- [ ] THM-WP-WFO-03 — Reconnect algorithm
+- [ ] THM-WP-WFO-04 — Scan optimization
+- [ ] THM-WP-WFO-05 — Static/dynamic RX/TX buffers
+- [ ] THM-WP-WFO-06 — TCP window sizes
+- [ ] THM-WP-WFO-07 — Wi-Fi IRAM placement comparison
+- [ ] THM-WP-WFO-08 — Modem sleep and power save evaluation
+- [ ] THM-WP-WFO-09 — RSSI monitoring
+- [ ] THM-WP-WFO-10 — Weak-signal operation
+- [ ] THM-WP-WFO-11 — Loss and latency
+- [ ] THM-WP-WFO-12 — Useful throughput
+- [ ] THM-WP-WFO-13 — Outage and reconnect duration
+- [ ] THM-WP-WFO-14 — Wi-Fi RAM/CPU consumption
+- [ ] THM-WP-WFO-15 — Long-duration stability
+- [ ] THM-WP-WFO-16 — Isolate local safety from network failure
+
+## 14. Network services
+
+Priority: high. Traceability: THM-OPEN-008; AC12/16–18.
+
+- [ ] THM-WP-NET-01 — HTTP server
+- [ ] THM-WP-NET-02 — REST API
+- [ ] THM-WP-NET-03 — WebSocket server/client
+- [ ] THM-WP-NET-04 — MQTT client
+- [ ] THM-WP-NET-05 — TLS
+- [ ] THM-WP-NET-06 — mDNS discovery
+- [ ] THM-WP-NET-07 — BLE provisioning
+- [ ] THM-WP-NET-08 — Session lifecycle
+- [ ] THM-WP-NET-09 — Fragment reassembly
+- [ ] THM-WP-NET-10 — Message queues
+- [ ] THM-WP-NET-11 — Timeouts
+- [ ] THM-WP-NET-12 — Reject stale messages
+- [ ] THM-WP-NET-13 — Authentication
+- [ ] THM-WP-NET-14 — Authorization
+- [ ] THM-WP-NET-15 — Teardown and resource reclamation
+- [ ] THM-WP-NET-16 — Reject malformed and oversized inputs
+
+## 15. Printer integration
+
+Priority: high. Traceability: A01-GAP-02; AC12/16/21/24.
+
+- [ ] THM-WP-INT-01 — Common adapter architecture
+- [ ] THM-WP-INT-02 — Bambu Lab adapter
+- [ ] THM-WP-INT-03 — Klipper/Moonraker adapter
+- [ ] THM-WP-INT-04 — Snapmaker adapter
+- [ ] THM-WP-INT-05 — Prusa adapter
+- [ ] THM-WP-INT-06 — Model/firmware identification
+- [ ] THM-WP-INT-07 — Print-state recognition
+- [ ] THM-WP-INT-08 — Temperature acquisition
+- [ ] THM-WP-INT-09 — Freshness and validity
+- [ ] THM-WP-INT-10 — Printer-associated policy
+- [ ] THM-WP-INT-11 — Model compatibility matrix
+- [ ] THM-WP-INT-12 — Authorized real-printer validation
+
+## 16. Web user interface
+
+Priority: high. Traceability: THM-OPEN-011; AC21/24.
+
+- [ ] THM-WP-UI-01 — Import approved original logo
+- [ ] THM-WP-UI-02 — Palette and design system
+- [ ] THM-WP-UI-03 — Responsive web interface
+- [ ] THM-WP-UI-04 — Main dashboard
+- [ ] THM-WP-UI-05 — Live temperature charts
+- [ ] THM-WP-UI-06 — Setpoint control
+- [ ] THM-WP-UI-07 — Fan panel
+- [ ] THM-WP-UI-08 — Mode selector
+- [ ] THM-WP-UI-09 — Printer connection screen
+- [ ] THM-WP-UI-10 — Wi-Fi settings
+- [ ] THM-WP-UI-11 — Drying and timer screen
+- [ ] THM-WP-UI-12 — System information
+- [ ] THM-WP-UI-13 — RAM CPU Wi-Fi diagnostics
+- [ ] THM-WP-UI-14 — Fault and safety notifications
+- [ ] THM-WP-UI-15 — Firmware update screen
+- [ ] THM-WP-UI-16 — Mobile compatibility
+- [ ] THM-WP-UI-17 — Accessibility and small screens
+- [ ] THM-WP-UI-18 — Web asset resource optimization
+
+## 17. Local interface
+
+Priority: high. Traceability: THM-OPEN-007; AC11/21.
+
+- [ ] THM-WP-LOC-01 — Physical button functions
+- [ ] THM-WP-LOC-02 — Short/long press
+- [ ] THM-WP-LOC-03 — Debounce
+- [ ] THM-WP-LOC-04 — LED indicators
+- [ ] THM-WP-LOC-05 — Fault indicators
+- [ ] THM-WP-LOC-06 — Local/web synchronization
+- [ ] THM-WP-LOC-07 — Network-independent local stop
+- [ ] THM-WP-LOC-08 — Hardware revision behavior
+
+## 18. Persistent configuration
+
+Priority: critical. Traceability: THM-OPEN-008; AC13/14.
+
+- [ ] THM-WP-NVS-01 — Independent configuration model
+- [ ] THM-WP-NVS-02 — Versioned schema
+- [ ] THM-WP-NVS-03 — Defaults
+- [ ] THM-WP-NVS-04 — Validation
+- [ ] THM-WP-NVS-05 — Atomic updates
+- [ ] THM-WP-NVS-06 — Reduce Flash write frequency
+- [ ] THM-WP-NVS-07 — Wear management
+- [ ] THM-WP-NVS-08 — Power-loss resilience
+- [ ] THM-WP-NVS-09 — Schema migration
+- [ ] THM-WP-NVS-10 — Factory reset
+- [ ] THM-WP-NVS-11 — Backup and restore
+- [ ] THM-WP-NVS-12 — Separate persistent faults from transient intent
+
+## 19. Firmware update
+
+Priority: critical. Traceability: THM-OPEN-005; AC15.
+
+- [ ] THM-WP-OTA-01 — Independent OTA architecture
+- [ ] THM-WP-OTA-02 — Image identity and integrity
+- [ ] THM-WP-OTA-03 — Target compatibility
+- [ ] THM-WP-OTA-04 — Active/inactive slots
+- [ ] THM-WP-OTA-05 — Progress reporting
+- [ ] THM-WP-OTA-06 — Rollback
+- [ ] THM-WP-OTA-07 — Boot verification
+- [ ] THM-WP-OTA-08 — Power interruption scenarios
+- [ ] THM-WP-OTA-09 — Reject unauthorized/incompatible images
+- [ ] THM-WP-OTA-10 — Safe thermal state during update
+- [ ] THM-WP-OTA-11 — Update history
+- [ ] THM-WP-OTA-12 — Repeated/stale update command handling
+
+## 20. Product USB flasher
+
+Priority: high. Traceability: THM-OPEN-005; AC15.
+
+- [ ] THM-WP-USB-01 — Integrate existing Windows flasher with THERMION
+- [ ] THM-WP-USB-02 — Physical ESP32-C3 detection
+- [ ] THM-WP-USB-03 — COM error handling
+- [ ] THM-WP-USB-04 — Image/partition compatibility
+- [ ] THM-WP-USB-05 — Flash read and backup verification
+- [ ] THM-WP-USB-06 — Safe write plan
+- [ ] THM-WP-USB-07 — Readback verification
+- [ ] THM-WP-USB-08 — THERMION recovery package
+- [ ] THM-WP-USB-09 — Final Windows EXE packaging
+
+## 21. Cybersecurity
+
+Priority: critical. Traceability: AC15/16/25.
+
+- [ ] THM-WP-SEC-01 — Threat model
+- [ ] THM-WP-SEC-02 — Network interface security review
+- [ ] THM-WP-SEC-03 — Credential storage
+- [ ] THM-WP-SEC-04 — Secure sessions
+- [ ] THM-WP-SEC-05 — API access control
+- [ ] THM-WP-SEC-06 — TLS certificate verification
+- [ ] THM-WP-SEC-07 — Input validation
+- [ ] THM-WP-SEC-08 — Buffer overflow checks
+- [ ] THM-WP-SEC-09 — Dependency security scan
+- [ ] THM-WP-SEC-10 — Secure Boot and Flash Encryption product policy
+- [ ] THM-WP-SEC-11 — Prevent unauthorized remote heating
+- [ ] THM-WP-SEC-12 — Security regression tests
+
+## 22. Diagnostics
+
+Priority: high. Traceability: AC19/20.
+
+- [ ] THM-WP-DIA-01 — Central logs
+- [ ] THM-WP-DIA-02 — Error codes
+- [ ] THM-WP-DIA-03 — Fault history
+- [ ] THM-WP-DIA-04 — CPU telemetry
+- [ ] THM-WP-DIA-05 — RAM telemetry
+- [ ] THM-WP-DIA-06 — Stack telemetry
+- [ ] THM-WP-DIA-07 — Wi-Fi telemetry
+- [ ] THM-WP-DIA-08 — Reset reason record
+- [ ] THM-WP-DIA-09 — Watchdog diagnostics
+- [ ] THM-WP-DIA-10 — Core dump policy
+- [ ] THM-WP-DIA-11 — Diagnostic overhead measurement
+
+## 23. Automated testing and CI
+
+Priority: critical. Traceability: AC22/23.
+
+- [ ] THM-WP-TST-01 — C++23 unit test infrastructure
+- [ ] THM-WP-TST-02 — Host tests
+- [ ] THM-WP-TST-03 — Virtual hardware model
+- [ ] THM-WP-TST-04 — Thermal simulation
+- [ ] THM-WP-TST-05 — PID tests
+- [ ] THM-WP-TST-06 — Sensor fault injection
+- [ ] THM-WP-TST-07 — State machine tests
+- [ ] THM-WP-TST-08 — NVS tests
+- [ ] THM-WP-TST-09 — OTA tests
+- [ ] THM-WP-TST-10 — Protocol tests
+- [ ] THM-WP-TST-11 — Allocation failure tests
+- [ ] THM-WP-TST-12 — Concurrency/race tests
+- [ ] THM-WP-TST-13 — Static analysis
+- [ ] THM-WP-TST-14 — Fuzzing
+- [ ] THM-WP-TST-15 — Security tests
+- [ ] THM-WP-TST-16 — Coverage report
+- [ ] THM-WP-TST-17 — Free GitHub Actions workflows
+- [ ] THM-WP-TST-18 — Automated ESP32-C3 builds
+- [ ] THM-WP-TST-19 — Automatic ELF/MAP/BIN reports
+- [ ] THM-WP-TST-20 — Performance regression checks
+
+## 24. Physical deployment gates
+
+Priority: critical. Traceability: THM-OPEN-001–005.
+
+- [ ] THM-WP-P0-01 — PCB GPIO polarity reset ROM brownout isolated bench
+- [ ] THM-WP-P0-02 — Heater-fan coordination shutdown latency fault latch
+- [ ] THM-WP-P0-03 — NTC topology calibration tolerances invalid readings
+- [ ] THM-WP-P0-04 — Independent thermal cutoff stuck-on switch power isolation protective earth as applicable
+- [ ] THM-WP-P0-05 — THERMION flash layout bootloader security state rollback recovery
+
+## 25. Product acceptance domains
+
+Priority: critical. Traceability: research/agent02/CONSOLIDATED-RESEARCH.md.
+
+- [ ] THM-WP-AC-01 — Physical board identity pad/strap and pin ownership
+- [ ] THM-WP-AC-02 — Reset partial power and physical isolation
+- [ ] THM-WP-AC-03 — External event loss interrupt and deadline independence
+- [ ] THM-WP-AC-04 — Sensor identity and common-mode bias
+- [ ] THM-WP-AC-05 — Calibration and independent protection uncertainty
+- [ ] THM-WP-AC-06 — Per-channel sample validity age and epoch
+- [ ] THM-WP-AC-07 — Residual heat outliers and physical protection
+- [ ] THM-WP-AC-08 — Independent supervision and regulation boundary
+- [ ] THM-WP-AC-09 — Regulation numerics and state integrity
+- [ ] THM-WP-AC-10 — Matched plant response and comparative performance
+- [ ] THM-WP-AC-11 — Exclusive authority handoff stop and re-arm
+- [ ] THM-WP-AC-12 — Coherent source observations unknown/explicit off
+- [ ] THM-WP-AC-13 — Fault persistence versus runtime intent
+- [ ] THM-WP-AC-14 — Non-destructive configuration lifecycle
+- [ ] THM-WP-AC-15 — Authenticated maintenance and image/boot evidence
+- [ ] THM-WP-AC-16 — Transport trust advisory plane and provisioning
+- [ ] THM-WP-AC-17 — Reconnect readiness and measured radio profile
+- [ ] THM-WP-AC-18 — Network resource lifetime and teardown
+- [ ] THM-WP-AC-19 — RAM/stack/queue budgets and workload measurement
+- [ ] THM-WP-AC-20 — Bounded passive diagnostics and data loss
+- [ ] THM-WP-AC-21 — UI truthfulness capability and cache
+- [ ] THM-WP-AC-22 — Exact build dependency and artifact provenance
+- [ ] THM-WP-AC-23 — Test separation and no-actuator research profiles
+- [ ] THM-WP-AC-24 — Scope discipline and unverified feature requests
+- [ ] THM-WP-AC-25 — Independent provenance privacy and claim correction
+
+## 26. Release and delivery
+
+Priority: critical. Traceability: AC01–25; FW/RAM/CPU/WIFI acceptance.
+
+- [ ] THM-WP-REL-01 — First complete THERMION build
+- [ ] THM-WP-REL-02 — Integrated system tests
+- [ ] THM-WP-REL-03 — Feature comparison with original firmware
+- [ ] THM-WP-REL-04 — Matched Flash RAM CPU Wi-Fi report
+- [ ] THM-WP-REL-05 — Long-duration stability
+- [ ] THM-WP-REL-06 — Final safety review
+- [ ] THM-WP-REL-07 — Firmware BIN packages
+- [ ] THM-WP-REL-08 — USB installation package
+- [ ] THM-WP-REL-09 — OTA package
+- [ ] THM-WP-REL-10 — SHA-256 manifests
+- [ ] THM-WP-REL-11 — SBOM and licenses
+- [ ] THM-WP-REL-12 — User guide
+- [ ] THM-WP-REL-13 — Service and recovery guide
+- [ ] THM-WP-REL-14 — GitHub Release
+- [ ] THM-WP-REL-15 — THERMION v1.0.0 acceptance
+
+## 27. Conditional archival and residual research
+
+Priority: conditional. Traceability: A01-GAP-01/05; THM-OPEN-006; R054-FIND-001; THM-A00-FIND-104/105.
+
+- [ ] THM-WP-RES-01 — Recover historical Prusa Stage 02 archive only with authorized evidence
+- [ ] THM-WP-RES-02 — Verify Prusa 0.8.2 provenance only on new authorized evidence
+- [ ] THM-WP-RES-03 — Test conditional VFS ownership concern if reachable in selected product
+- [ ] THM-WP-RES-04 — Test conditional C++ TLS lifecycle concern if selected provider is used
+- [ ] THM-WP-RES-05 — Investigate unresolved indirect calls only for a concrete product requirement
+
+## Fixed optimization acceptance checkpoints (cross-reference, not additional checklist entries)
+
+[Canonical 16-checkpoint ledger](research/agent98/OPTIMIZATION-PROGRESS.md): 8/16 evidenced; bounded desk/static 8/8. Open: FW-03 complete matched link/map/partition baseline and delta; FW-04 feature-equivalent reproducibility; RAM-03 capability heap/largest block/task high-water; RAM-04 simultaneous peaks and allocation-failure cleanup; CPU-03 matched target cycles/utilization/latency; CPU-04 deadline/jitter/regression; WIFI-03 controlled RF/throughput/loss/RTT/reconnect; WIFI-04 adverse-network and local-control isolation. Do not confuse THM-WP-RAM/CPU IDs with these canonical evidence IDs.
+
+## Controlling source records
+
+- [Unified research catalogue Rev 07](research/CONSOLIDATED-RESEARCH.md), [Agent 02 AC01–25](research/agent02/CONSOLIDATED-RESEARCH.md), [Agent 01 gaps](research/agent01/CONSOLIDATED-RESEARCH.md), [Agent 98 R062](research/agent98/R062-final-receipt-verification.md), [Agent 99 R015](research/agent99/R015-closure-delta.md).
+- [Draft safety requirements](spec/requirements.md), [canonical open gates](research/open-issues.md), [historical Agent 00 record](AGENT-00-HANDOVER.md).

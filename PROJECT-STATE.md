@@ -1,0 +1,46 @@
+# THERMION — Current project state and continuity ledger
+
+Last updated: 2026-12-25 | Input baseline: `9d5e5a336c7b81ae13fee81f74fd60864b741969` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
+
+## Current phase
+
+Targeted desk research and Rev 07 consolidation complete in their bounded scopes. Transition to independent implementation admission. No independent product application tree, full target link, measured product optimization or deployment established at input baseline. Prior owner-reported separate bootloader recovery incident closed; last reported installed firmware before closure was DragonBreath, post-recovery identity/readback not supplied. No implication of THERMION recovery gate closure or hardware authorization.
+
+## Progress
+
+| Track | State | Evidence |
+|---|---|---|
+| Agent 00 | 143 stages recorded | [Unified catalogue](research/CONSOLIDATED-RESEARCH.md) |
+| Agent 01 | Targeted discovery complete; actual compatibility open | [Master](research/agent01/CONSOLIDATED-RESEARCH.md) |
+| Agent 02 | R026 bounded complete; AC 0/25 accepted | [Master](research/agent02/CONSOLIDATED-RESEARCH.md) |
+| Agent 98 | 8/8 desk, 8/16 optimization evidence | [R062](research/agent98/R062-final-receipt-verification.md) |
+| Agent 99 | 12/12 bounded desk packages | [R015](research/agent99/R015-closure-delta.md) |
+| Development backlog | 342 enumerated outstanding entries (includes overlapping acceptance and conditional work) | [Backlog](DEVELOPMENT-BACKLOG.md) |
+| Safety | 14 draft SAF; 0/5 P0 closed | [SAF](spec/requirements.md), [gates](research/open-issues.md) |
+
+## Current blockers and next actions
+
+| ID | State | Exact next action |
+|---|---|---|
+| THM-OPEN-010 / CR-01–08 | OPEN; role separation not yet attested | Identify actual analyst/reviewer/implementer exposure and separate roles; draft reviewed neutral handoff, architecture and traceability without importing reference implementation. Owner may assign a different agent without notice. |
+| THM-OPEN-009 / SDK | PARTIAL isolated compile/archive evidence | Prepare original public-SDK-only non-actuating build/host feasibility baseline; after admission produce complete target ELF/MAP/BIN, toolchain and dependency receipts. |
+| THM-OPEN-001–005 | OPEN P0 deployment gates | Qualified isolated physical evidence and reviews; no heater-on testing until fan/airflow and protections verified. |
+| THM-OPEN-006–008/011 | OPEN | Close relevant functional, timing, hardware and UI gaps during scoped development. |
+| FW/RAM/CPU/WIFI product receipts | 8 open | Obtain matched full link, runtime and physical evidence after admitted implementation. |
+| A01-GAP-01/05 | Conditional archive/provenance gaps | Reopen only with verified new evidence; do not block general development. |
+
+## Ownership and latest decision
+
+2026-12-25: owner clarifies that other agents may be used and work may be handed over without advance notice. Ajan 00 is not exclusive. All agents must be able to continue from GitHub alone, subject to scope and clean-room roles. This supersedes any single-agent-only interpretation of the earlier assignment, not clean-room or safety requirements. No current exclusive reservation; no new firmware work in this documentation commit.
+
+## Latest execution receipt
+
+- Task: establish agent-neutral continuity and transcribe previously supplied full backlog.
+- Input: `9d5e5a336c7b81ae13fee81f74fd60864b741969`, branch main.
+- Changes: AGENTS.md, DEVELOPMENT-BACKLOG.md, PROJECT-STATE.md, README.md, AGENT-00-HANDOVER.md.
+- Verification planned for commit readback: exact count and unique identifiers; root entry links and policy preserved. No compilation or physical tests claimed.
+- Next: select CR-01–08 tasks and public-SDK-only non-actuating feasibility; document role admission and neutral requirements before any product implementation. No need to ask owner for routine coding or evidence collection decisions. Physical access and explicit policy changes remain separate.
+
+## Resume record template (append or replace compact current receipt, link old commits)
+
+Date / agent and role / input HEAD / branch or PR / task IDs / status / changed files / actual test results + links / blockers and scope / next action / artifact hashes / review and safety boundaries.
