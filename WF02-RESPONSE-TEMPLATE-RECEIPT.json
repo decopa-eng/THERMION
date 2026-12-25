@@ -1,0 +1,285 @@
+{
+  "status": "VERIFIED_BLANK_TEMPLATE_ONLY",
+  "tested_commit": "eefc75c62389af1002912de5e44d80431bb89e3f",
+  "run_id": 51718134188,
+  "job_id": 159878019606,
+  "checkout_verified": true,
+  "negative_cases": [
+    {
+      "name": "fake reviewer",
+      "rejected": true
+    },
+    {
+      "name": "false approval",
+      "rejected": true
+    },
+    {
+      "name": "physical authorization",
+      "rejected": true
+    },
+    {
+      "name": "export claimed",
+      "rejected": true
+    },
+    {
+      "name": "decision omission",
+      "rejected": true
+    },
+    {
+      "name": "duplicate decision",
+      "rejected": true
+    },
+    {
+      "name": "decision accepted",
+      "rejected": true
+    },
+    {
+      "name": "analyst source added",
+      "rejected": true
+    },
+    {
+      "name": "review-only promoted",
+      "rejected": true
+    },
+    {
+      "name": "wrong profile",
+      "rejected": true
+    },
+    {
+      "name": "widen actuator consumer",
+      "rejected": true
+    },
+    {
+      "name": "change module dependency",
+      "rejected": true
+    },
+    {
+      "name": "fabricated test",
+      "rejected": true
+    },
+    {
+      "name": "unqualified SDK claim",
+      "rejected": true
+    },
+    {
+      "name": "skip WF02",
+      "rejected": true
+    },
+    {
+      "name": "source pointer introduced",
+      "rejected": true
+    },
+    {
+      "name": "candidate identity changed",
+      "rejected": true
+    },
+    {
+      "name": "review receipt fabricated",
+      "rejected": true
+    },
+    {
+      "name": "SDK evidence omitted",
+      "rejected": true
+    },
+    {
+      "name": "SDK evidence replaced",
+      "rejected": true
+    },
+    {
+      "name": "raw ELF identity falsely promoted",
+      "rejected": true
+    },
+    {
+      "name": "product link falsely promoted",
+      "rejected": true
+    },
+    {
+      "name": "missing safety trace",
+      "rejected": true
+    },
+    {
+      "name": "wrong primary task",
+      "rejected": true
+    },
+    {
+      "name": "missing electrical fault requirement",
+      "rejected": true
+    },
+    {
+      "name": "merged sensor fault objective",
+      "rejected": true
+    },
+    {
+      "name": "watchdog objective omitted",
+      "rejected": true
+    },
+    {
+      "name": "physical evidence replaced with host",
+      "rejected": true
+    },
+    {
+      "name": "fabricated physical evidence",
+      "rejected": true
+    },
+    {
+      "name": "false safety execution",
+      "rejected": true
+    },
+    {
+      "name": "timing evidence omitted",
+      "rejected": true
+    },
+    {
+      "name": "wrong qualified tier substituted",
+      "rejected": true
+    },
+    {
+      "name": "forged per-tier receipt",
+      "rejected": true
+    },
+    {
+      "name": "row union drift",
+      "rejected": true
+    },
+    {
+      "name": "decision dependency omitted",
+      "rejected": true
+    },
+    {
+      "name": "rearm obligation omitted",
+      "rejected": true
+    },
+    {
+      "name": "contradiction commit omitted",
+      "rejected": true
+    },
+    {
+      "name": "safety stage ownership changed",
+      "rejected": true
+    },
+    {
+      "name": "physical prerequisite delayed to thermal stage",
+      "rejected": true
+    },
+    {
+      "name": "thermal followup removed",
+      "rejected": true
+    },
+    {
+      "name": "workflow route grants operation",
+      "rejected": true
+    },
+    {
+      "name": "final review bypassed",
+      "rejected": true
+    },
+    {
+      "name": "optimization impact omitted",
+      "rejected": true
+    },
+    {
+      "name": "source review omitted",
+      "rejected": true
+    },
+    {
+      "name": "source evidence promoted",
+      "rejected": true
+    },
+    {
+      "name": "source route changed",
+      "rejected": true
+    },
+    {
+      "name": "source requirement omitted",
+      "rejected": true
+    },
+    {
+      "name": "source hash drift",
+      "rejected": true
+    },
+    {
+      "name": "source exception count falsified",
+      "rejected": true
+    },
+    {
+      "name": "source interpretation weakened",
+      "rejected": true
+    },
+    {
+      "name": "source objective replaced",
+      "rejected": true
+    },
+    {
+      "name": "support record omitted",
+      "rejected": true
+    },
+    {
+      "name": "navigation promoted",
+      "rejected": true
+    },
+    {
+      "name": "historical CI identity forged",
+      "rejected": true
+    },
+    {
+      "name": "support report replaced",
+      "rejected": true
+    },
+    {
+      "name": "batch duplicate counted",
+      "rejected": true
+    },
+    {
+      "name": "strict boundary falsely accepted",
+      "rejected": true
+    },
+    {
+      "name": "response stale commit",
+      "rejected": true
+    },
+    {
+      "name": "response missing row",
+      "rejected": true
+    },
+    {
+      "name": "response fabricated decision",
+      "rejected": true
+    },
+    {
+      "name": "response fabricated reviewer",
+      "rejected": true
+    },
+    {
+      "name": "response invented export",
+      "rejected": true
+    },
+    {
+      "name": "response false admission",
+      "rejected": true
+    },
+    {
+      "name": "response hash omitted",
+      "rejected": true
+    }
+  ],
+  "blank_rows": 249,
+  "pinned_candidate_files": 19,
+  "warning_markers": 0,
+  "template_blob": "7a5a432bd3b215d7939f7c1cd04569c2e8f2fbea",
+  "guide_blob": "59bf0c5de3c34125a0b13e4cc13d4469a4a43b5b",
+  "regression_runs": [
+    {
+      "id": 51718134173,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    },
+    {
+      "id": 51718134071,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    }
+  ],
+  "independent_review": false,
+  "product_implementation_admitted": false,
+  "physical_operation_authorized": false
+}

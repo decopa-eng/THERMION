@@ -216,7 +216,10 @@
       "packet_commit": "362aa7280b58cb1884bf8b9095907c4da6266e94",
       "preparation_receipt_blob": "ed05c25808400cc014ddbd017ad59edd431104e9",
       "rows": 249,
-      "verification": "PENDING"
+      "verification": "SUCCESS",
+      "receipt": "WF02-RESPONSE-TEMPLATE-RECEIPT.json",
+      "tested_commit": "eefc75c62389af1002912de5e44d80431bb89e3f",
+      "run_id": 51718134188
     }
   },
   "wf03": {
