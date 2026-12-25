@@ -75854,26 +75854,35 @@
     "python_tests_verified": 59
   },
   "wf11": {
-    "status": "REV01_ADVISORY_OBSERVATION_CI_PENDING",
+    "status": "REV01_VERIFIED_REV02_MOONRAKER_MAPPING_CI_PENDING",
     "scope": "SEPARATE_HOST_ONLY_NO_PROVIDER_OR_AUTHORITY",
-    "contract_revision": 1,
+    "contract_revision": 2,
     "paths": [
       "firmware/printer_mock/include/printer_observation.hpp",
       "firmware/printer_mock/printer_observation.cpp",
       "firmware/printer_mock/tests/observation_tests.cpp",
       "firmware/printer_mock/CMakeLists.txt",
       ".github/workflows/wf11-printer-mock.yml",
-      "firmware/printer_mock/README.md"
+      "firmware/printer_mock/README.md",
+      "firmware/printer_mock/include/moonraker_mapping.hpp",
+      "firmware/printer_mock/moonraker_mapping.cpp",
+      "firmware/printer_mock/tests/moonraker_tests.cpp"
     ],
     "task_ids": [
       "THM-WP-INT-01",
       "THM-WP-INT-06",
       "THM-WP-INT-07",
       "THM-WP-INT-08",
-      "THM-WP-INT-09"
+      "THM-WP-INT-09",
+      "THM-WP-INT-03"
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify isolated advisory observation normal and sanitizer CI; no actual provider selection."
+    "next": "Verify session-boundary fix and predecoded Moonraker mapping; no actual compatibility or authority.",
+    "receipt": "WF11-OBSERVATION-REV01-RECEIPT.json",
+    "tested_commit": "d2f9eb6dd18bb35fb92f843ce64ee76c93d4bf2b",
+    "run_id": 51847385005,
+    "verified_checks_per_profile": 2099,
+    "moonraker_mapping_revision": 1
   }
 }

@@ -3,7 +3,7 @@
 #include <optional>
 
 namespace thm::printer_mock {
-inline constexpr std::uint32_t contract_revision=1;
+inline constexpr std::uint32_t contract_revision=2;
 // Opaque fixture identity, no actual provider dialect or discovery trust.
 struct Session {
     std::uint64_t generation{},provider{},peer{},model{},firmware{};
@@ -17,7 +17,7 @@ struct Context {
     Capabilities supported{};
     std::uint64_t job_max_age{},temperature_max_age{};
 };
-enum class Job : std::uint8_t { off, idle, printing, paused, complete, fault };
+enum class Job : std::uint8_t { off, idle, printing, paused, complete, fault, cancelled };
 enum class InputKind : std::uint8_t { value, null_value, invalid };
 enum class FieldState : std::uint8_t { unavailable, unsupported, missing, null_value, invalid, stale, value };
 template<class T> struct Sample {
@@ -47,7 +47,7 @@ struct View {
 // Serialized, isolated advisory observation owner. No command or output port.
 class Observer final {
     std::optional<Context> context_{};
-    std::uint64_t highest_generation_{},last_now_{};
+    std::uint64_t highest_generation_{},last_now_{},session_start_{};
     bool has_time_{};
     std::optional<Sample<Job>> job_{};
     std::optional<Sample<std::int32_t>> temperature_{};

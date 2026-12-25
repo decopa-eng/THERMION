@@ -5,15 +5,15 @@ namespace {
 constexpr bool known(Job j) noexcept {
     switch(j){
         case Job::off:case Job::idle:case Job::printing:case Job::paused:
-        case Job::complete:case Job::fault:return true;
+        case Job::complete:case Job::fault:case Job::cancelled:return true;
         default:return false;
     }
 }
 constexpr bool known(std::int32_t) noexcept {return true;}
 template<class T> FieldResult ingest(std::optional<Sample<T>>& slot,
-    std::optional<Sample<T>> const& patch,bool supported,std::uint64_t now) noexcept {
+    std::optional<Sample<T>> const& patch,bool supported,std::uint64_t now,std::uint64_t session_start) noexcept {
     if(!patch)return FieldResult::omitted;
-    if(!supported||!patch->sequence||patch->observed_at>now||
+    if(!supported||!patch->sequence||patch->observed_at>now||patch->observed_at<session_start||
        (slot&&(patch->sequence<=slot->sequence||patch->observed_at<slot->observed_at)))
         return FieldResult::ignored;
     auto next=*patch;
@@ -49,14 +49,14 @@ bool Observer::begin(Context const& c,std::uint64_t now) noexcept {
        c.capabilities!=Evidence::verified||
        (c.supported.job&&!c.job_max_age)||(c.supported.chamber_temperature&&!c.temperature_max_age))
         return false;
-    context_=c;highest_generation_=s.generation;return true;
+    context_=c;highest_generation_=s.generation;session_start_=now;return true;
 }
 void Observer::retire() noexcept {context_.reset();job_.reset();temperature_.reset();}
 ApplyResult Observer::apply(Session const& s,Patch const& p,std::uint64_t now) noexcept {
     if(!context_||context_->session!=s)return {FieldResult::ignored,FieldResult::ignored};
     if(!clock(now))return {FieldResult::ignored,FieldResult::ignored};
-    return {ingest(job_,p.job,context_->supported.job,now),
-        ingest(temperature_,p.chamber_millicelsius,context_->supported.chamber_temperature,now)};
+    return {ingest(job_,p.job,context_->supported.job,now,session_start_),
+        ingest(temperature_,p.chamber_millicelsius,context_->supported.chamber_temperature,now,session_start_)};
 }
 View Observer::observe(std::uint64_t now) noexcept {
     if(!clock(now)||!context_)return {};

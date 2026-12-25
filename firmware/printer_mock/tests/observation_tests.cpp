@@ -55,6 +55,11 @@ int main(){
     check(o.begin(c,10),"new session");
     a=o.apply(session,both(99,10),10);v=o.observe(10);
     check(a.job==FieldResult::ignored&&v.job.state==FieldState::missing&&!v.job.value,"old session isolated");
+    a=o.apply(c.session,both(1,9),10);v=o.observe(10);
+    check(a.job==FieldResult::ignored&&a.chamber_temperature==FieldResult::ignored,"pre-session sample rejected");
+    check(v.job.state==FieldState::missing&&v.chamber_millicelsius.state==FieldState::missing,"pre-session cannot populate fields");
+    a=o.apply(c.session,both(1,10),10);
+    check(a.job==FieldResult::accepted&&a.chamber_temperature==FieldResult::accepted,"session boundary inclusive");
     check(!o.observe(9).session,"clock regression retires");
     check(!o.begin(c,10),"retired generation not reused");
     for(unsigned mask=0;mask<4;++mask){
@@ -70,8 +75,8 @@ int main(){
         Observer x;check(x.begin(context,0),"enum start");
         auto p=both(1,0);p.job->value=static_cast<Job>(raw);
         auto r=x.apply(session,p,0);auto w=x.observe(0);
-        check((r.job==FieldResult::accepted)==(raw<=5),"closed job enum");
-        check((w.job.state==value)==(raw<=5),"closed job view");
+        check((r.job==FieldResult::accepted)==(raw<=6),"closed job enum");
+        check((w.job.state==value)==(raw<=6),"closed job view");
         Observer y;check(y.begin(context,0),"kind start");
         p=both(1,0);p.job->kind=static_cast<InputKind>(raw);
         r=y.apply(session,p,0);w=y.observe(0);

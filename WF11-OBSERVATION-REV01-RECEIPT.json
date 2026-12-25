@@ -1,0 +1,21 @@
+{
+  "status": "VERIFIED_PROVIDER_NEUTRAL_HOST_FIXTURE",
+  "tested_commit": "d2f9eb6dd18bb35fb92f843ce64ee76c93d4bf2b",
+  "run_id": 51847385005,
+  "jobs": {
+    "normal": 160291973986,
+    "sanitizer": 160291973717
+  },
+  "checks_per_profile": 2099,
+  "ctest_per_profile": 1,
+  "warning_markers_per_profile": 0,
+  "wf14_regression": {
+    "run_id": 51847385212,
+    "checks_per_profile": 162700,
+    "python_tests": 59,
+    "ctest_per_profile": 5
+  },
+  "physical_operation_authorized": false,
+  "provider_compatibility_verified": false,
+  "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE"
+}
