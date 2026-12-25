@@ -355,10 +355,10 @@
     },
     "foundation_rev02_receipt": "WF04-FOUNDATION-REV02-RECEIPT.json",
     "latest_host_regression": {
-      "tested_commit": "b97f010399fc85556bb6f83a6ff7c3f62498494a",
-      "run_id": 51752554091,
+      "tested_commit": "28a0317b460bf643a2af74cd167e0d13d8d418f7",
+      "run_id": 51759371688,
       "runtime_checks": 127,
-      "sensor_checks": 176,
+      "sensor_checks": 245,
       "safety_checks": 239,
       "gate_checks": 123,
       "chain_checks": 85,
@@ -558,13 +558,23 @@
         "unmatched_groups": 11
       },
       "sensor_stack_candidate": {
-        "status": "CI_PENDING",
+        "status": "VERIFIED_SYNTHETIC_SENSOR_STACK_REV01",
         "baseline_commit": "0dc8131cc28ebbdbad2a169a6ac268bcc4d49045",
         "baseline_receipt": "WF04-COMPILER-EXPERIMENT-REV03-RECEIPT.json",
         "scope": "SYNTHETIC_SENSOR_PRIVATE_IMPLEMENTATION_ONLY",
         "contract_revision": 3,
         "physical_operation_authorized": false,
-        "product_tasks_closed": 0
+        "product_tasks_closed": 0,
+        "tested_commit": "28a0317b460bf643a2af74cd167e0d13d8d418f7",
+        "receipt": "WF04-SENSOR-STACK-REV01-RECEIPT.json",
+        "host_run_id": 51759371688,
+        "compiler_run_id": 51759371694,
+        "target_run_id": 51759371721,
+        "os_control_frame_bytes": 80,
+        "os_raw_frame_bytes": 48,
+        "os_helper_frame_bytes": 48,
+        "os_allocated_file_backed_bytes": 126898,
+        "follow_up": "Counter saturation, epoch reset, zero age/skew and guarded presence assertions added; host CI pending."
       }
     }
   },

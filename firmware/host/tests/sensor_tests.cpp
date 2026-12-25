@@ -283,6 +283,8 @@ int main() {
         auto r=raw_owner.snapshot(t);auto d=control_owner.control_snapshot(t);
         check(r.status==coherent&&d.status==coherent&&r.context.evaluated_at==d.context.evaluated_at,"coherent parity");
         for(std::size_t i=0;i<2;++i) {
+            check(r.channels[i].raw.has_value()&&d.channels[i].has_value(),"coherent channel presence");
+            if(!r.channels[i].raw||!d.channels[i]) continue;
             auto const& x=*r.channels[i].raw;auto const& y=*d.channels[i];
             check(x.role==y.role&&x.channel_id==y.channel_id&&x.epoch==y.epoch&&
                   x.sequence==y.sequence&&x.cohort==y.cohort&&x.observed_at==y.observed_at,"derived newest provenance exact");
@@ -291,6 +293,54 @@ int main() {
             check(x.synthetic_value==10&&x.synthetic_uncertainty==2,"raw value not altered");
         }
     }
+    // Sequence/cohort saturation and explicit epoch recovery.
+    MockSensor saturated(config);
+    auto const counter_max=std::numeric_limits<std::uint64_t>::max();
+    for(auto role:{a,b})
+        check(saturated.submit(obs(role,counter_max-1,counter_max-1,10),10)==valid,"counter near maximum");
+    for(auto role:{a,b})
+        check(saturated.submit(obs(role,counter_max,counter_max,11),11)==valid,"counter maximum");
+    auto saturated_view=saturated.control_snapshot(11);
+    check(saturated_view.status==coherent,"maximum counter pair coherent");
+    for(auto const& channel:saturated_view.channels)
+        check(channel && channel->sequence==counter_max &&
+              channel->predecessor_sequence==counter_max-1,"maximum predecessor retained");
+    check(saturated.submit(obs(a,1,1,12),12)==SampleStatus::replay_or_order,"counter wrap rejected");
+    auto wrapped=saturated.snapshot(12);
+    check(wrapped.channels[0].status==SampleStatus::replay_or_order &&
+          wrapped.channels[0].raw && wrapped.channels[0].raw->sequence==counter_max,"wrap cannot renew raw");
+    auto wrapped_control=saturated.control_snapshot(12);
+    check(wrapped_control.status==SnapshotStatus::incomplete_or_invalid &&
+          !wrapped_control.channels[0]&&!wrapped_control.channels[1],"wrap invalidates derived pair");
+    check(saturated.restart(next,0)==RestartStatus::restarted,"new epoch resets saturated sequence");
+    for(auto role:{a,b}) {
+        auto x=obs(role,1,1,0);x.epoch=next;
+        check(saturated.submit(x,0)==valid,"new epoch starts sequence");
+    }
+    auto renewed=saturated.control_snapshot(0);
+    check(renewed.status==coherent,"new epoch coherent");
+    for(auto const& channel:renewed.channels)
+        check(channel && channel->sequence==1 && !channel->predecessor_sequence,"no retired predecessor");
+    // Strict synthetic limits are not physical timing defaults.
+    auto strict_config=config;strict_config.maximum_age=0;strict_config.maximum_skew=0;
+    MockSensor strict(strict_config);
+    check(pair(strict),"strict pair submitted");
+    check(strict.snapshot(10).status==coherent,"zero-age raw at exact tick");
+    auto strict_control=strict.control_snapshot(10);
+    check(strict_control.status==coherent && strict_control.channels[0] &&
+          strict_control.channels[1],"zero-age derived at exact tick");
+    auto strict_expired=strict.snapshot(11);
+    check(strict_expired.status==SnapshotStatus::incomplete_or_invalid &&
+          strict_expired.channels[0].status==SampleStatus::stale &&
+          strict_expired.channels[1].status==SampleStatus::stale,"zero-age raw expires");
+    auto strict_derived=strict.control_snapshot(11);
+    check(strict_derived.status==SnapshotStatus::incomplete_or_invalid &&
+          !strict_derived.channels[0]&&!strict_derived.channels[1],"zero-age control expires");
+    auto skew_config=config;skew_config.maximum_skew=0;
+    MockSensor strict_skew(skew_config);
+    check(strict_skew.submit(obs(a),10)==valid && strict_skew.submit(obs(b,1,1,11),11)==valid,"strict skew inputs");
+    check(strict_skew.snapshot(11).status==SnapshotStatus::incoherent &&
+          strict_skew.control_snapshot(11).status==SnapshotStatus::incoherent,"zero-skew mismatch");
     std::printf("THERMION_SENSOR_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
