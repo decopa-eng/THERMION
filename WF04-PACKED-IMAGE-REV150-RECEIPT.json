@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "revision": 150,
+  "tested_commit": "b2265d271a96b5227cb513ea6ef432a4ccb501fa",
+  "run_id": 51858600046,
+  "job_id": 160328023954,
+  "conclusion": "success",
+  "checkout_verified": true,
+  "packed": {
+    "actual_mock_app_bin_measured": true,
+    "artifacts_retained": false,
+    "delta_bytes": 25776,
+    "full_flash_dump_measured": false,
+    "physical_operation_authorized": false,
+    "product_image_measured": false,
+    "profiles": [
+      {
+        "appended_hash_verified": true,
+        "elf_sha256": "fe62a7cf970fd2dd32bf48c1f0a8a27e391a5bd46eb6cfa90595b773ea1585a7",
+        "embedded_elf_sha256_verified": true,
+        "image_bytes": 130512,
+        "image_sha256": "da1f8cf59e7eb170cb800d8ab436e1d7755ba0a99739eb018db2f2e271f60d5a",
+        "profile": 0,
+        "segments": 6
+      },
+      {
+        "appended_hash_verified": true,
+        "elf_sha256": "4d652b2c4f120c54855330c65c9d68c3b1cbebaf330a09e6c7d07b4b8aafdf96",
+        "embedded_elf_sha256_verified": true,
+        "image_bytes": 135328,
+        "image_sha256": "17000ea9863f606beccc1f989b85acd750a07a604c9d8f37b672cddc159e2628",
+        "profile": 5,
+        "segments": 6
+      },
+      {
+        "appended_hash_verified": true,
+        "elf_sha256": "d0407fdbb30c97ea1585e0227903709b4fe4f32ed42a2c812d50769146535b0b",
+        "embedded_elf_sha256_verified": true,
+        "image_bytes": 138768,
+        "image_sha256": "56f4f98547310c505ef8e3877c6d5d6038e17fb0d9b671f01b7767e22d9c14dd",
+        "profile": 6,
+        "segments": 6
+      },
+      {
+        "appended_hash_verified": true,
+        "elf_sha256": "986216a8d9966e62747cac463d68ec43849bfc8f27e63225e1eb6432567cb9a7",
+        "embedded_elf_sha256_verified": true,
+        "image_bytes": 143344,
+        "image_sha256": "1329d47839b8ea573d6d4562a1c9f0511916c62a1d3369970d262493a8e9d94c",
+        "profile": 7,
+        "segments": 6
+      },
+      {
+        "appended_hash_verified": true,
+        "elf_sha256": "ef3b87c128120dbc2c3956c48f0d71a78503aa8d30a2ddf0115b92cfe9d9a087",
+        "embedded_elf_sha256_verified": true,
+        "image_bytes": 147744,
+        "image_sha256": "267e5a7b4f281ad2dc71268b728f3ca85e55f9b6c6ece3f37680f591bf0c3c04",
+        "profile": 8,
+        "segments": 6
+      },
+      {
+        "appended_hash_verified": true,
+        "elf_sha256": "b2d08f95c29a5df7d3ade144d785d6f52266ffc92f703d585e96db4c9c2c0916",
+        "embedded_elf_sha256_verified": true,
+        "image_bytes": 150560,
+        "image_sha256": "6b60ad639d8212aa0286c4c65ae4c8349720d98ad13dd265ddbfcf13b8ec99af",
+        "profile": 9,
+        "segments": 6
+      },
+      {
+        "appended_hash_verified": true,
+        "elf_sha256": "74e97fd322218b9a0d2b8a536183f36dc00ff64e07601427cbe859066889da94",
+        "embedded_elf_sha256_verified": true,
+        "image_bytes": 152432,
+        "image_sha256": "9d3bbc192ad7800daf2774e53d047322d121be210703a9ba74f6577d199dae39",
+        "profile": 10,
+        "segments": 6
+      },
+      {
+        "appended_hash_verified": true,
+        "elf_sha256": "a8785deb4db0d5a20710c0453947aba1c2e82276849817817cb6ec005f83ef57",
+        "embedded_elf_sha256_verified": true,
+        "image_bytes": 154832,
+        "image_sha256": "7686f77a05170e026ea9787d7140f1e83a59ab7467f04d6bf730b03fe7daf8e2",
+        "profile": 11,
+        "segments": 6
+      },
+      {
+        "appended_hash_verified": true,
+        "elf_sha256": "4926164b65c70824f318e5e84579ca2f9ffe856b41e1dfd2d0d3516ceef9f184",
+        "embedded_elf_sha256_verified": true,
+        "image_bytes": 156288,
+        "image_sha256": "e449e3264630a2aa07a82a098fff2e6db5abfbd1bbe8f02576fe9d350e735064",
+        "profile": 12,
+        "segments": 6
+      }
+    ],
+    "runtime_measured": false,
+    "scope": "DISPOSABLE_SDK_GENERATED_NON_ACTUATING_MOCK_APP_IMAGES_ONLY",
+    "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63"
+  },
+  "elf_full_file_backed_bytes": 155212,
+  "resource_metrics": 837,
+  "function_rows": 2103,
+  "flash_limits": 45,
+  "accepted_resource_limits": 35,
+  "accepted_function_limits": 45,
+  "regressions": 0,
+  "warning_markers": 0,
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0,
+  "same_agent_review": true
+}
