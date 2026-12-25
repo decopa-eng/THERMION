@@ -74,7 +74,7 @@ def main():
     entries = json.loads(pathlib.Path(sys.argv[1]).read_text())
     result = audit(entries)
     negatives = []
-    for case in range(5):
+    for case in range(8):
         bad = copy.deepcopy(entries)
         if case == 0:
             bad.pop()
@@ -84,8 +84,15 @@ def main():
             bad[0]["file"] = str(ROOT / "components/thm_actuator_hal/private.cpp")
         elif case == 3:
             bad[0]["command"] += " -I" + str(ROOT / "components/thm_actuator_hal/include")
-        else:
+        elif case == 4:
             bad[0]["command"] = bad[0]["command"].replace("-std=gnu++23", "-std=gnu++20")
+        elif case == 5:
+            row = next(x for x in bad if "/thm_config/" in x["file"])
+            row["command"] += " -I" + str(ROOT / "components/thm_sensor/include")
+        elif case == 6:
+            bad[0]["command"] += " -include forbidden.hpp"
+        else:
+            bad[0]["command"] += " -I" + str(ROOT / "../target")
         try:
             audit(bad)
         except ValueError:

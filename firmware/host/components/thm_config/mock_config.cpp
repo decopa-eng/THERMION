@@ -38,7 +38,14 @@ ConfigOutcome MockConfig::update(ConfigUpdate const& request) noexcept {
     if(request.expected_generation!=prior.generation)
         return outcome(ConfigStatus::stale_generation);
     if(!valid(request.preferences)) return outcome(ConfigStatus::invalid_preferences);
-    if(request.preferences==prior.preferences) return outcome(ConfigStatus::unchanged,true);
+    if(request.preferences==prior.preferences) {
+        // A no-op must not claim confirmation from stale cached state.
+        if(!matches(storage_.read(storage_.context),prior)) {
+            current_.reset();
+            return outcome(ConfigStatus::uncertain);
+        }
+        return outcome(ConfigStatus::unchanged,true);
+    }
     if(prior.generation==std::numeric_limits<std::uint64_t>::max())
         return outcome(ConfigStatus::exhausted);
     auto const next=MockConfigRecord{mock_config_schema,prior.generation+1,request.preferences};

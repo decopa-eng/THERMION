@@ -105,6 +105,15 @@ int main(){
     MockConfig max(maximum.port());(void)max.reload();
     expect(max.update({maximum.data.value->generation,{true,2},true}),S::exhausted,false,false,maximum.data.value,"no generation wrap");
     check(maximum.writes==0,"exhaustion no writes");
+    Store stale_noop;MockConfig noop(stale_noop.port());
+    expect(noop.reload(),S::loaded,false,false,initial,"stale no-op setup");
+    stale_noop.data.value=updated;
+    expect(noop.update({1,initial.preferences,true}),S::uncertain,false,false,{},"no-op must not confirm stale record");
+    check(stale_noop.writes==0,"stale no-op no write");
+    expect(noop.reload(),S::loaded,false,false,updated,"no-op explicit recovery");
+    stale_noop.data={ConfigReadStatus::unavailable,{}};
+    expect(noop.update({2,updated.preferences,true}),S::uncertain,false,false,{},"no-op read loss unknown");
+    check(stale_noop.writes==0,"unavailable no-op no write");
     std::printf("THERMION_CONFIG_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

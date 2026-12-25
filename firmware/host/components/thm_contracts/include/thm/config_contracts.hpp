@@ -2,6 +2,7 @@
 #include "thm/contracts.hpp"
 namespace thm {
 inline constexpr std::uint32_t mock_config_schema=1;
+inline constexpr std::uint32_t mock_config_contract_revision=2;
 // Synthetic non-actuating preference record. No hardware values or intent.
 struct MockPreferences {
     bool display_enabled{};
@@ -40,6 +41,7 @@ struct ConfigOutcome {
     ConfigStatus status{ConfigStatus::unavailable};
     bool accepted{};
     bool persistence_requested{};
+    // Last confirmed fixture record, not a lease against external mutation.
     std::optional<MockConfigRecord> confirmed{};
 };
 }

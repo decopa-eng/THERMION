@@ -1,0 +1,104 @@
+{
+  "status": "VERIFIED_CONFIG_REV01_HOST_ONLY",
+  "tested_commit": "334da7f61e304f154f6206379928ed3b0cc94829",
+  "run_id": 51747076279,
+  "host_jobs": [
+    {
+      "job_id": 159971137803,
+      "checkout_verified": true,
+      "checks": {
+        "HOST": 127,
+        "SENSOR": 176,
+        "SAFETY": 239,
+        "GATE": 123,
+        "CHAIN": 85,
+        "MODE": 73,
+        "MODE_CHAIN": 108,
+        "REGULATION": 122,
+        "THERMAL_INTENT": 85,
+        "CONFIG": 67
+      },
+      "ctest_cases": 11,
+      "translation_units": 21,
+      "sanitized": true,
+      "warning_markers": 0,
+      "audit": {
+        "compiled_component_modules": [
+          "thm_app",
+          "thm_config",
+          "thm_fan",
+          "thm_heater",
+          "thm_modes",
+          "thm_output_gate",
+          "thm_regulation",
+          "thm_runtime",
+          "thm_safety",
+          "thm_sensor"
+        ],
+        "host_profile_modules": 14,
+        "negative_cases": 5,
+        "physical_backend_selected": false,
+        "translation_units": 21
+      }
+    },
+    {
+      "job_id": 159971138260,
+      "checkout_verified": true,
+      "checks": {
+        "HOST": 127,
+        "SENSOR": 176,
+        "SAFETY": 239,
+        "GATE": 123,
+        "CHAIN": 85,
+        "MODE": 73,
+        "MODE_CHAIN": 108,
+        "REGULATION": 122,
+        "THERMAL_INTENT": 85,
+        "CONFIG": 67
+      },
+      "ctest_cases": 11,
+      "translation_units": 21,
+      "sanitized": false,
+      "warning_markers": 0,
+      "audit": {
+        "compiled_component_modules": [
+          "thm_app",
+          "thm_config",
+          "thm_fan",
+          "thm_heater",
+          "thm_modes",
+          "thm_output_gate",
+          "thm_regulation",
+          "thm_runtime",
+          "thm_safety",
+          "thm_sensor"
+        ],
+        "host_profile_modules": 14,
+        "negative_cases": 5,
+        "physical_backend_selected": false,
+        "translation_units": 21
+      }
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51747076286,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51747076260,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51747076275,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Synthetic whole-record preference transactions and host compilation inventory; no real NVS, product configuration, physical backend or task closure.",
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0
+}

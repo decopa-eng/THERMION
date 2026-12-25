@@ -644,12 +644,14 @@
     }
   },
   "wf09": {
-    "status": "CONFIG_REV01_HOST_CI_PENDING",
+    "status": "CONFIG_REV02_CI_PENDING",
     "scope": "HOST_ONLY_PREFERENCES_TEST_STORAGE",
     "module": "thm_config",
-    "contract_revision": 1,
+    "contract_revision": 2,
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify synthetic config transaction and host build boundary; durable faults and target storage not implemented."
+    "next": "Verify no-op readback and expanded host include-path rejection fixtures; no real storage.",
+    "rev01_receipt": "WF09-CONFIG-REV01-RECEIPT.json",
+    "checks_per_profile": 67
   }
 }
