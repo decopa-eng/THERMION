@@ -177,6 +177,10 @@
     "independent_review": false,
     "approved_export": false,
     "receipt": "WF02-PREPARATION-RECEIPT.json",
-    "verification": "PENDING"
+    "verification": "SUCCESS",
+    "tested_commit": "ec1ba5189b3ab82f26289bc6881e966337c5932f",
+    "run_id": 51709273202,
+    "negative_cases": 18,
+    "hash_records": 13
   }
 }

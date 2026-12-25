@@ -1,7 +1,214 @@
 {
-  "status": "PENDING",
-  "input_commit": "15d82102b89008e729bea96633512d5e3f598f67",
+  "status": "VERIFIED_REVIEW_PREPARATION_ONLY",
+  "tested_commit": "ec1ba5189b3ab82f26289bc6881e966337c5932f",
+  "run_id": 51709273202,
+  "job_id": 159849275916,
+  "checkout_verified": true,
+  "result": {
+    "passed": true,
+    "errors": [],
+    "negative_cases": [
+      {
+        "name": "fake reviewer",
+        "rejected": true
+      },
+      {
+        "name": "false approval",
+        "rejected": true
+      },
+      {
+        "name": "physical authorization",
+        "rejected": true
+      },
+      {
+        "name": "export claimed",
+        "rejected": true
+      },
+      {
+        "name": "decision omission",
+        "rejected": true
+      },
+      {
+        "name": "duplicate decision",
+        "rejected": true
+      },
+      {
+        "name": "decision accepted",
+        "rejected": true
+      },
+      {
+        "name": "analyst source added",
+        "rejected": true
+      },
+      {
+        "name": "review-only promoted",
+        "rejected": true
+      },
+      {
+        "name": "wrong profile",
+        "rejected": true
+      },
+      {
+        "name": "widen actuator consumer",
+        "rejected": true
+      },
+      {
+        "name": "change module dependency",
+        "rejected": true
+      },
+      {
+        "name": "fabricated test",
+        "rejected": true
+      },
+      {
+        "name": "unqualified SDK claim",
+        "rejected": true
+      },
+      {
+        "name": "skip WF02",
+        "rejected": true
+      },
+      {
+        "name": "source pointer introduced",
+        "rejected": true
+      },
+      {
+        "name": "candidate identity changed",
+        "rejected": true
+      },
+      {
+        "name": "review receipt fabricated",
+        "rejected": true
+      }
+    ],
+    "review_rows": 249,
+    "prior_blobs_verified": 6,
+    "hash_records": [
+      {
+        "path": "spec/neutral/BEHAVIORAL-SPECIFICATION.json",
+        "git_blob": "01ae56d235b3c8a1e372375cc26d1439da7c3ad3",
+        "sha256": "eb98e646ef3d5fade9f5d3b63f3c973ce31353639be222bc7eb92a34ebe611da",
+        "bytes": 63313,
+        "access": "REVIEW_CANDIDATE_NOT_ADMITTED"
+      },
+      {
+        "path": "spec/neutral/RISK-REGISTER.json",
+        "git_blob": "c3450260394011fbcb349b0a157dedc03e0abd92",
+        "sha256": "5458ee4e6744e81f70f6db0638971549325bfcbb000f746a66533c7c0f9bba50",
+        "bytes": 7650,
+        "access": "REVIEW_CANDIDATE_NOT_ADMITTED"
+      },
+      {
+        "path": "spec/neutral/BEHAVIORAL-SPECIFICATION.md",
+        "git_blob": "e8c3fcefbca20278c927d122f50f078696126568",
+        "sha256": "1736b9b1f1e1f01b28be71ea07432cdb23c106941634bb5c2296e31eee7b2e19",
+        "bytes": 42528,
+        "access": "REVIEW_CANDIDATE_NOT_ADMITTED"
+      },
+      {
+        "path": "spec/neutral/RISK-REGISTER.md",
+        "git_blob": "1a3bccac5a91a564b31e9460f4f2d3901dfe5ed3",
+        "sha256": "03e08ec997548012d1529b065d1ecb2142401116d68b0a8e4316c9e9732aa577",
+        "bytes": 4303,
+        "access": "REVIEW_CANDIDATE_NOT_ADMITTED"
+      },
+      {
+        "path": "spec/neutral/VERIFICATION-PLAN.json",
+        "git_blob": "b8ebea422c2a86f1cb2061f3bd7dc883a249dcac",
+        "sha256": "0390f547b9435db1659ed8f98f1f25c525f73a6c089bfc7d793be3bb31e0e9c3",
+        "bytes": 571072,
+        "access": "REVIEWER_ONLY_NEVER_WHOLESALE_EXPORT"
+      },
+      {
+        "path": "spec/WF01-SOURCE-TRACE.json",
+        "git_blob": "f89c69418b3efc787329a2ea29572c9d83d58018",
+        "sha256": "9057d66c11b64e388f0abae96bc7832e1b21c3729d0e0777d34683cd499b1284",
+        "bytes": 112871,
+        "access": "REVIEWER_ONLY_NEVER_WHOLESALE_EXPORT"
+      },
+      {
+        "path": "spec/WF02-REVIEW-SUBMISSION.md",
+        "git_blob": "67aaed18b77f4ac0881b688a833f65f015da3bb0",
+        "sha256": "f7bb8e87b0348fa98a1b0b6587fe5804cf907045377f6eb5f18d20231a69b24f",
+        "bytes": 1815,
+        "access": "REVIEWER_ONLY_NEVER_WHOLESALE_EXPORT"
+      },
+      {
+        "path": "research/agent02/components-r026-evidence.json",
+        "git_blob": "724fb140066de7356497af568b81388c88ce3a61",
+        "sha256": "548cf7910dd815c7564228f50b1bfb5a5b74c6b0e3f928f9b2d1ee5a8233ef4e",
+        "bytes": 1244,
+        "access": "ANALYST_EVIDENCE_ONLY"
+      },
+      {
+        "path": "research/agent98/R062-final-receipt-verification.md",
+        "git_blob": "44199cf927ceda2b5d0f09fc12cbc433592d68d2",
+        "sha256": "0ecd6b71dc77eb1aa693912a9065edf69f778e25193271fdd90473f9f85a3815",
+        "bytes": 4223,
+        "access": "ANALYST_EVIDENCE_ONLY"
+      },
+      {
+        "path": "spec/review/CONTRACT-CANDIDATE.json",
+        "git_blob": "bbdff4171fff388d52cbd89c7ba192c11c170e05",
+        "sha256": "f20ead71bb6fbaa46aadbc389e94a2738134b4f5c7c336ea52f6f35e9f94d51b",
+        "bytes": 67982,
+        "access": "REVIEW_PREPARATION_ONLY"
+      },
+      {
+        "path": "spec/review/DECISIONS.json",
+        "git_blob": "692718c7921cf82e24e045fcd643fbddcadf8923",
+        "sha256": "b3ad79bf538cef0a41a654c51c5dd889374b0516be88d949a391f00dea0da841",
+        "bytes": 99401,
+        "access": "REVIEW_PREPARATION_ONLY"
+      },
+      {
+        "path": "spec/review/MANIFEST.json",
+        "git_blob": "33ec410a81c4edfaf827e254c95618c07c3340ba",
+        "sha256": "aea2c398e9dc1431b79ba4fb3f953e73914b5b3c258b92c1bc9bdf07353d732d",
+        "bytes": 2611,
+        "access": "REVIEW_PREPARATION_ONLY"
+      },
+      {
+        "path": "spec/review/README.md",
+        "git_blob": "54eb3841119766578b4b438f48d0f53a50b5b628",
+        "sha256": "afaeff928eb3d9c2fe687c68a610f2c2827f111132d3522e78f0f53dd8307958",
+        "bytes": 2695,
+        "access": "REVIEW_PREPARATION_ONLY"
+      }
+    ],
+    "scope": "Review packet integrity only; no independent reviewer, approval, export or physical operation."
+  },
+  "warning_markers": 0,
+  "regression_runs": [
+    {
+      "name": "Documentation",
+      "run_id": 51709273182,
+      "conclusion": "success"
+    },
+    {
+      "name": "Neutral specification",
+      "run_id": 51709273162,
+      "conclusion": "success"
+    },
+    {
+      "name": "Development workflow",
+      "run_id": 51709273233,
+      "conclusion": "success"
+    }
+  ],
   "independent_review": false,
   "approved_export": false,
-  "scope": "Review preparation only"
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false,
+  "remaining": [
+    {
+      "task": "THM-WP-CR-04",
+      "status": "BLOCKED_PENDING_ACTUAL_INDEPENDENT_REVIEW"
+    },
+    {
+      "task": "THM-WP-CR-08",
+      "status": "BLOCKED_PENDING_ACTUAL_ADMISSION_AND_APPROVED_SUBSET"
+    }
+  ],
+  "scope": "Preparation and static integrity checks only."
 }
