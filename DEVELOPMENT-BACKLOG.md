@@ -545,3 +545,5 @@ Rev 02.4: apply [selective composition](spec/MODULAR-SELECTION.md) to existing S
 ## Execution sequence (2026-12-25)
 
 [Master execution workflow](DEVELOPMENT-WORKFLOW.md) maps every existing THM-WP ID to one primary stage, with bounded milestone prerequisites, parallel work and conditional evidence. No additional checklist IDs or status changes; the workflow supersedes earlier rough sequencing only, not requirements or safety policy.
+
+Rev03: [research-to-workflow register](research/RESEARCH-TO-WORKFLOW.md) maps research and direct Dragon findings to existing task owners; no new task IDs or completed product items.

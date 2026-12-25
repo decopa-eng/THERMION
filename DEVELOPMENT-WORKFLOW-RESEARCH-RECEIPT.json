@@ -159,7 +159,7 @@
     "GENERAL_TRIAGE_REQUIRED": 5
   },
   "scope": "Design routing only",
-  "hosted_ci": "PENDING",
+  "hosted_ci": "SUCCESS",
   "refinement": {
     "input_commit": "778feb31099b08fa56d8c9eba7fa4741588f03d4",
     "reviewed_five": {
@@ -241,5 +241,25 @@
     },
     "expected_negative_cases": 22,
     "hosted_ci": "PENDING"
+  },
+  "final_verification": {
+    "tested_commit": "e22dba786750c8fb38a0925f3c6bc44f282ac4e4",
+    "run_id": 51704645804,
+    "job_id": 159834042665,
+    "conclusion": "success",
+    "checkout_verified": true,
+    "passing_suites": 3,
+    "rejected_negative_cases": 63,
+    "warning_markers": 0,
+    "source_inventory_matches": 360,
+    "task_count": 342,
+    "stages": 24,
+    "dependencies": 43,
+    "components": 33,
+    "reference_components": 27,
+    "pin_candidates": 15,
+    "source_anchors": 36,
+    "findings": 14,
+    "scope": "Research navigation and static workflow checks only; no product code, actual target tests or physical acceptance."
   }
 }

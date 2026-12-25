@@ -59,3 +59,10 @@ Workflow Rev 02: use [evidence contract](WORKFLOW-EVIDENCE.md) and both workflow
 
 
 Workflow Rev 02 verified: [CI 51702894312](https://github.com/decopa-eng/THERMION/actions/runs/51702894312), 2/2 suites passed, 41 negative cases rejected, no warning markers. 24 stages / 342 original tasks / 43 edges; [receipt](DEVELOPMENT-WORKFLOW-RECEIPT.json). Next: select ready WF-01/03/05 desk/23 conditional tasks after checking live HEAD; actual independent WF-02 admission before product code. No checklist or gate completion inferred. WF-21 disposition of REL-14 is pending WF-22 publication, not publication before acceptance.
+
+
+## 2026-12-25 — Research-aligned workflow Rev03 verified
+
+[R027](research/agent02/dragon-structure-r027.md) and [research register](research/RESEARCH-TO-WORKFLOW.md) are the analyst reading points. The prior R004/R005 22 GPIO/15 pad evidence was already present; now reconciled against pinned upstream board declaration and documentation. 13 Breath + 14 Core component routes, 36 pinned anchors, 14 domain findings; 360/360 research Markdown input path/blob/size records match the pinned tree. 34 catalogue navigation, 294 title-based routes requiring actual source review, 27 Agent02 topic routes and 5 directly rechecked ambiguous topics; zero unrouted entries. Every referenced task owner stage is included and all 24 stages have research routing. No full content reread, physical confirmation, new scope or independent admission.
+
+[CI 51704645804](https://github.com/decopa-eng/THERMION/actions/runs/51704645804), exact tested commit e22dba786750c8fb38a0925f3c6bc44f282ac4e4: 3/3 passing suites, 63/63 negative cases rejected, 0 warning markers. [Receipt](DEVELOPMENT-WORKFLOW-RESEARCH-RECEIPT.json). 342 tasks, 24 stages, 43 dependencies and 33 logical modules preserved. No product task or acceptance gate closed. Next: WF-01 neutral requirements within permitted analyst lane, then actual independent WF-02 review/admission. Do not repeatedly reopen desk research without a concrete gap.

@@ -55,3 +55,5 @@ Rev 02.4: [selective composition](spec/MODULAR-SELECTION.md) checks optional mod
 [DEVELOPMENT-WORKFLOW.md](DEVELOPMENT-WORKFLOW.md) — 24 stages covering the existing 342 backlog entries, dependency/parallel lanes, review gates and continuous handover. [Plan receipt](DEVELOPMENT-WORKFLOW-RECEIPT.json). This is a plan, not product acceptance.
 
 Workflow Rev 02 adds [evidence and handover contract](WORKFLOW-EVIDENCE.md), explicit issue dispositions, early optimization and exact candidate identity rules.
+
+Workflow Rev03 and master Rev09: [research register](research/RESEARCH-TO-WORKFLOW.md), [Dragon structural audit](research/agent02/dragon-structure-r027.md), [verified CI receipt](DEVELOPMENT-WORKFLOW-RESEARCH-RECEIPT.json).
