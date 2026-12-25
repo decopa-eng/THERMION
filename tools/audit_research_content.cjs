@@ -89,7 +89,11 @@ if(require.main===module){
  const fixture=routeFixture();console.log("THERMION_ROUTE_FIXTURE "+JSON.stringify(fixture));if(Object.values(fixture).some(x=>x!==true))throw Error("route fixture failed");
  const test=negativeTests(w,m,g,backlog,c,d);console.log(JSON.stringify(test));if(!test.passed)process.exitCode=1;
  for(const s of m.source_packages)if(!fs.existsSync(path.join(root,s.source)))throw Error("source file missing "+s.id);
- const files=cp.execFileSync("git",["ls-files","-z","research"],{cwd:root}).toString("utf8").split("\0").filter(Boolean);
+ const inventory=require("./check_research_inventory.cjs").load(root);
+ const files=inventory.historical;
+ const admittedPaths=new Set(files);
+ for(const source of m.source_packages)if(!admittedPaths.has(source.source))throw Error("unadmitted source route "+source.id);
+ console.log("THERMION_RESEARCH_SUPPLEMENTS "+JSON.stringify({unadmitted:inventory.supplements}));
  const result=audit(w,m,inv,pol,files,p=>fs.readFileSync(path.join(root,p)));
  if(result.reports.length!==inv.source_report_count||result.summary.content_scanned!==result.reports.length||result.reports.some(x=>!x.anchors.length||!x.task_candidates.length)||result.summary.tracked_research_files!==result.summary.reports+result.summary.artifacts+result.summary.excluded_navigation)throw Error("content coverage mismatch "+JSON.stringify(result.summary));
  console.log("THERMION_CONTENT_SUMMARY "+JSON.stringify(result.summary));

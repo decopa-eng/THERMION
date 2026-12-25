@@ -16,6 +16,21 @@ void deliver(esp_event_base_t base,std::int32_t id,void* data){
     for(auto const& h:state.handlers)if(h.active&&h.base==base&&(h.id==ESP_EVENT_ANY_ID||h.id==id))h.fn(h.ctx,base,id,data);
 }
 void deliver_marker(std::int32_t id){deliver(state.posted_base,id);}
+bool enqueue(esp_event_base_t base,std::int32_t id,ip_event_got_ip_t const* ip){
+    if(state.lock_depth)std::abort();
+    if(state.queue_count==state.queue.size())return false;
+    auto& entry=state.queue[(state.queue_head+state.queue_count)%state.queue.size()];
+    entry={base,id,ip?*ip:ip_event_got_ip_t{},ip!=nullptr};
+    ++state.queue_count;return true;
+}
+bool dispatch_one(){
+    if(state.lock_depth)std::abort();
+    if(!state.queue_count)return false;
+    auto entry=state.queue[state.queue_head];state.queue[state.queue_head]={};
+    state.queue_head=(state.queue_head+1)%state.queue.size();--state.queue_count;
+    deliver(entry.base,entry.id,entry.has_payload?&entry.ip:nullptr);
+    return true;
+}
 Call lane(esp_event_base_t b,Call w,Call i,Call m){return b==WIFI_EVENT?w:b==IP_EVENT?i:m;}
 }
 void fake_enter(portMUX_TYPE* p){if(p->held||fake::state.lock_depth)std::abort();p->held=true;++fake::state.lock_depth;}
@@ -44,8 +59,11 @@ extern "C" esp_err_t esp_event_post(esp_event_base_t b,std::int32_t id,void cons
     record(Call::post);
     if(!b||b==WIFI_EVENT||b==IP_EVENT||id<=0||data||size||ticks)std::abort();
     state.posted_base=b;state.posted_id=id;
-    if(state.immediate)deliver_marker(id);
-    return state.post_ok?ESP_OK:ESP_FAIL;
+    // Keep contradictory early-callback/failure injection for fail-closed
+    // tests. Normal posts are queued and dispatched explicitly by tests.
+    if(state.immediate){deliver_marker(id);return state.post_ok?ESP_OK:ESP_FAIL;}
+    if(!state.post_ok)return ESP_FAIL;
+    return enqueue(b,id)?ESP_OK:ESP_FAIL;
 }
 extern "C" esp_err_t esp_wifi_get_mode(wifi_mode_t* mode){fake::record(fake::Call::mode);*mode=fake::state.mode;return fake::state.mode_ok?ESP_OK:ESP_FAIL;}
 extern "C" esp_err_t esp_wifi_stop(){fake::record(fake::Call::stop);return fake::state.stop_ok?ESP_OK:ESP_FAIL;}

@@ -49,26 +49,8 @@ if(indexed.length!==m.research_snapshot.reports+m.research_snapshot.supporting_f
 // Keep the historical inventory immutable. Explicit new research paths are
 // live, unadmitted supplements; their contents are not validated by this audit.
 // Require exact set equality, not just a matching count.
-function liveResearchErrors(snapshot,paths,indexedPaths){
- const errors=[],allowed=new Set(indexedPaths);
- allowed.add("research/RESEARCH-TO-WORKFLOW.md");
- const additions=snapshot.post_snapshot_additions??[];
- if(!Array.isArray(additions))return ["invalid research supplements"];
- for(const item of additions){
-  if(!item||typeof item.path!=="string"||!item.path.startsWith("research/")||
-     path.posix.normalize(item.path)!==item.path||allowed.has(item.path)||
-     !/^[0-9a-f]{40}$/.test(item.first_commit??"")||
-     item.scope!=="UNADMITTED_POST_SNAPSHOT_SUPPLEMENT"){
-   errors.push("invalid research supplement");continue;
-  }
-  allowed.add(item.path);
- }
- const actual=new Set([...paths].filter(x=>x.startsWith("research/")));
- if(allowed.size!==snapshot.tracked_files+additions.length||
-    actual.size!==allowed.size||[...allowed].some(x=>!actual.has(x)))
-  errors.push("research tree identity mismatch");
- return errors;
-}
+const {partition}=require("./check_research_inventory.cjs");
+const liveResearchErrors=(snapshot,paths,indexedPaths)=>partition(snapshot,paths,indexedPaths).errors;
 errors.push(...liveResearchErrors(m.research_snapshot,files,seen));
 const supplementNegatives=[
  ["unlisted new research",m.research_snapshot,new Set([...files,"research/unlisted.md"])],

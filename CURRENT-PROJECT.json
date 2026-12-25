@@ -810,7 +810,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "ADAPTER_REV37_HOST_AND_TARGET_VERIFIED_DOC_REPAIR_REV38_CI_PENDING",
+    "status": "ADAPTER_REV37_AND_DOC_REV38_VERIFIED_FIFO_REV39_CI_PENDING",
     "scope": "SEPARATE_HOST_AND_TARGET_OBJECT_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -879,11 +879,12 @@
       "firmware/sdk_wifi_probe/host_tests/CMakeLists.txt",
       "firmware/sdk_wifi_probe/host_tests/adapter_tests.cpp",
       "firmware/sdk_wifi_probe/host_tests/fake_sdk.cpp",
-      "firmware/sdk_wifi_probe/host_tests/fake_sdk.hpp"
+      "firmware/sdk_wifi_probe/host_tests/fake_sdk.hpp",
+      "tools/check_research_inventory.cjs"
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify exact live research inventory repair without changing historical receipt; then address real producer cessation/upstream loss and runtime ownership; no product admission.",
+    "next": "Verify shared exact research inventory in all checkers and real adapter FIFO/late-marker/full-queue cases; actual producer cessation and loss supervision remain runtime evidence gaps.",
     "receipt": "WF10-SDK-ADAPTER-REV37-RECEIPT.json",
     "tested_commit": "57d17f0797a66ff39e3fd50f1bb8d4ddccbdeea4",
     "run_id": 51779434424,

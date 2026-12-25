@@ -46,7 +46,7 @@ int main(){
         check(x.confirm_producers({1,5,true,true},5)==TP::draining,"exact producer receipt");
         auto id=fake::state.posted_id;fake::deliver_marker(id-1);
         check(x.poll(6)==TP::draining,"wrong marker");
-        fake::deliver_marker(id);check(x.poll(7)==TP::checking_close&&fake::count(Call::remove_marker)==1,"marker removed");
+        check(fake::dispatch_one(),"posted marker dispatched from FIFO");check(x.poll(7)==TP::checking_close&&fake::count(Call::remove_marker)==1,"marker removed");
         check(x.poll(8)==TP::sequence_complete,"post-close clock check");
         x.cancel();check(x.poll(20)==TP::sequence_complete&&fake::count(Call::stop)==1,"terminal");
     }
@@ -128,6 +128,56 @@ int main(){
     }
     fake::reset();check(sdk_wifi_health(nullptr,tuple)==WifiHealthVerdict::revoke&&fake::state.count==0,"null netif");
     {SdkWifiTeardown x(nullptr);check(x.attach()==RP::closed&&fake::state.adds==0,"null registration");}
+    fake::reset();
+    {
+        // Documented limitation: an old queued event is delivered using
+        // the registry at dispatch, not the registry when it was posted.
+        check(fake::enqueue(IP_EVENT,IP_EVENT_STA_GOT_IP,&ip),"old IP queued before registration");
+        SdkWifiTeardown x(&netif);
+        check(x.attach()==RP::attached&&fake::dispatch_one(),"old event delivered to new raw collector");
+        auto sample=x.take();
+        check(sample.status==RawWifiRead::notice&&sample.notice.kind==RawWifiKind::ipv4,
+            "raw observation does not establish origin");
+        x.cancel();
+    }
+    fake::reset();
+    {
+        SdkWifiTeardown x(&netif);
+        check(x.attach()==RP::attached,"FIFO setup");
+        check(fake::enqueue(IP_EVENT,IP_EVENT_STA_GOT_IP,&ip),"old event queued");
+        check(x.begin(1,0,20,true,true)==TP::checking_handlers&&x.poll(1)==TP::stopping&&down(x),"close then down");
+        check(x.confirm_producers({1,3,true,true},3)==TP::draining&&fake::state.queue_count==2,"marker behind old record");
+        check(fake::dispatch_one()&&x.take().status==RawWifiRead::lost&&x.poll(4)==TP::draining,"old record drained first without publication");
+        check(fake::dispatch_one()&&x.poll(5)==TP::checking_close&&x.poll(6)==TP::sequence_complete,"FIFO marker completes after older record");
+        check(!fake::dispatch_one(),"FIFO empty");
+    }
+    fake::reset();
+    {
+        SdkWifiTeardown x(&netif);
+        check(start(x)&&down(x),"queue full setup");
+        for(unsigned i=0;i<4;++i)check(fake::enqueue(IP_EVENT,IP_EVENT_STA_GOT_IP,&ip),"fill SDK queue");
+        check(!fake::enqueue(IP_EVENT,IP_EVENT_STA_LOST_IP),"upstream event loss observable in double");
+        check(x.confirm_producers({1,3,true,true},3)==TP::failed&&fake::count(Call::remove_marker)==1,"marker post full queue fails and removes handler");
+        for(unsigned i=0;i<4;++i)check(fake::dispatch_one(),"drain old event after failure");
+        check(x.poll(4)==TP::failed&&x.take().status==RawWifiRead::lost,"late drain cannot revive");
+    }
+    fake::reset();
+    {
+        SdkWifiTeardown x(&netif);
+        check(start(x)&&down(x),"unaccounted loss setup");
+        check(x.confirm_producers({1,3,true,false},3)==TP::failed&&fake::count(Call::post)==0,
+            "unaccounted upstream loss blocks marker");
+    }
+    fake::reset();
+    {
+        SdkWifiDrainProbe old_marker,new_marker;
+        check(old_marker.begin(0,20,true,true)==WifiFencePhase::pending,"old marker queued");
+        check(old_marker.close(),"old marker handler removed");
+        check(new_marker.begin(0,20,true,true)==WifiFencePhase::pending&&fake::state.queue_count==2,"new marker queued");
+        check(fake::dispatch_one()&&new_marker.poll(1)==WifiFencePhase::pending,"old queued marker cannot match new ID");
+        check(fake::dispatch_one()&&new_marker.poll(2)==WifiFencePhase::observed,"new marker matches");
+        check(new_marker.close()&&!fake::dispatch_one(),"new marker cleanup");
+    }
     std::printf("THERMION_SDK_ADAPTER_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

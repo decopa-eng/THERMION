@@ -6,7 +6,17 @@ namespace fake {
 enum class Call : unsigned { add_wifi,add_ip,add_marker,remove_wifi,remove_ip,remove_marker,
     mode,stop,up,dhcp,aid,ip,post };
 struct Handler {esp_event_base_t base{};std::int32_t id{};esp_event_handler_t fn{};void* ctx{};bool active{};};
+// Minimal bounded FIFO with dispatch-time handler selection.
+// Explicit single-thread scheduling; no actual SDK scheduling guarantees.
+struct QueuedEvent {
+    esp_event_base_t base{};
+    std::int32_t id{};
+    ip_event_got_ip_t ip{};
+    bool has_payload{};
+};
 struct State {
+    std::array<QueuedEvent,4> queue{};
+    std::size_t queue_head{},queue_count{};
     std::array<Handler,8> handlers{};
     std::array<Call,128> calls{};
     std::size_t count{},used{};
@@ -25,5 +35,7 @@ extern State state;
 void reset();
 void deliver(esp_event_base_t,std::int32_t,void* data=nullptr);
 void deliver_marker(std::int32_t);
+bool enqueue(esp_event_base_t,std::int32_t,ip_event_got_ip_t const* ip=nullptr);
+bool dispatch_one();
 unsigned count(Call);
 }
