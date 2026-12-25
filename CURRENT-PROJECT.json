@@ -486,10 +486,12 @@
       "scope": "Four-module foundation only; no sensor target binding. No redundant target build triggered for Rev03."
     },
     "full_host": {
-      "status": "FULL_HOST_REV01_CI_PENDING",
+      "status": "FULL_HOST_REV02_CI_PENDING",
       "scope": "SERIALIZED_TEST_ONLY_ALL_14_HOST_MODULES",
       "physical_operation_authorized": false,
-      "product_tasks_closed": 0
+      "product_tasks_closed": 0,
+      "previous_failed_run": 51751725258,
+      "previous_failed_commit": "3324329c49eec5301bbf66f1a82a3c2a1d91cd64"
     }
   },
   "wf06": {

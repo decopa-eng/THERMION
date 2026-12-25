@@ -80,7 +80,7 @@ class System final {
         auto const gen=modes_.view().generation;
         return {7,gen,sc.epoch,gen};
     }
-    [[nodiscard]] MockSafetyInput safety_input() const noexcept {
+    [[nodiscard]] MockSafetyInput safety_input() noexcept {
         auto const now=clock_.port().now();
         return {now,sensor_.snapshot(now),7,modes_.view().generation,modes_.view().stop_asserted(),
             good,good,good,good,good,good};
@@ -168,7 +168,7 @@ public:
         auto const r=journal_.record(last_.latched);
         journal_clear_=r.confirmed.has_value()&&r.pending==0;
         (void)inspect();
-        log(E::fault_observed,last_.latched);
+        if(last_.latched!=0)log(E::fault_observed,last_.latched);
         if(!journal_clear_)log(E::storage_uncertain);
         return r;
     }
@@ -213,6 +213,8 @@ int main(){
         check(s.lifecycle()==Lifecycle::running&&s.mode().ready&&s.mode().stop_asserted(),"clean mock boot stopped");
         check(s.decision().latched==0,"clean restore with current pair");
         denied(s.inspect(),R::stop_asserted,"boot gate denied");
+        check(s.persist_fault().status==J::unchanged&&storage.fault_writes==0,"clean fault journal no write");
+        check(s.display().latest&&s.display().latest->signal==E::startup&&s.display().rejected==0,"clean journal does not fabricate fault event");
         auto result=s.input(s.event(1,MockIntent::local_auto));
         check(result.mode_result==M::admitted_mock,"actual local UI -> modes");
         auto const old=s.output(1);
