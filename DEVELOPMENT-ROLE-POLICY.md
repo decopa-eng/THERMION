@@ -41,3 +41,7 @@ Extend mode-chain terminal/local-provider evidence and add isolated original thm
 ## WF-08 staged thermal intent diagnostics
 
 Add isolated original thm_heater and thm_fan host witnesses with independent protective assessment, no physical output or product state machine; [scope](firmware/THERMAL-INTENT-MOCK-SCOPE.md). All physical and product gates remain open.
+
+## WF-09 staged host preference witness
+
+Begin isolated original thm_config with test-only transaction port after verified WF-04 foundation. thm_actuator_hal remains physical-only, excluded from host and target mock; no physical implementation or target storage authority. [Scope](firmware/CONFIG-MOCK-SCOPE.md). No task closure or independent acceptance.

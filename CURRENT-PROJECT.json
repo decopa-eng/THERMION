@@ -85,7 +85,8 @@
       "WF-23 concrete selected path only",
       "WF-06 isolated host sensor slice under staged original development; no target sensor binding",
       "WF-07 isolated inhibit-only host observer; no permit or backend",
-      "WF-08 isolated synthetic local intent owner; no physical mode binding"
+      "WF-08 isolated synthetic local intent owner; no physical mode binding",
+      "WF-09 bounded host configuration under WF-04 staged original development"
     ],
     "blocked": "None for bounded non-actuating original host slices; live provenance, qualified hardware/protection, complete product link and physical acceptance remain open."
   },
@@ -570,7 +571,7 @@
       "firmware/host/components/thm_modes/mock_modes.cpp",
       "firmware/host/tests/mode_tests.cpp"
     ],
-    "next": "Review host module selection/actual composition and remaining mock interface gaps; next bounded non-actuating backend boundary or configuration/storage work only under applicable workflow prerequisites. No physical output, target operation or product acceptance.",
+    "next": "Preserve verified thermal host evidence; physical-only actuator provider excluded by host architecture; host build boundary audit pending.",
     "receipt": "WF08-MODES-REV01-RECEIPT.json",
     "tested_commit": "bab4a2bcfd9185497e45dc813e9d1b0a7c676f08",
     "run_id": 51742670284,
@@ -641,5 +642,14 @@
       "run_id": 51746130310,
       "receipt": "WF08-THERMAL-INTENT-REV02-RECEIPT.json"
     }
+  },
+  "wf09": {
+    "status": "CONFIG_REV01_HOST_CI_PENDING",
+    "scope": "HOST_ONLY_PREFERENCES_TEST_STORAGE",
+    "module": "thm_config",
+    "contract_revision": 1,
+    "physical_operation_authorized": false,
+    "product_tasks_closed": 0,
+    "next": "Verify synthetic config transaction and host build boundary; durable faults and target storage not implemented."
   }
 }

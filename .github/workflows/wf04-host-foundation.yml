@@ -3,11 +3,13 @@ on:
   push:
     paths:
       - 'firmware/host/**'
+      - 'spec/MODULE-GRAPH.json'
       - 'DEVELOPMENT-ROLE-POLICY.json'
       - '.github/workflows/wf04-host-foundation.yml'
   pull_request:
     paths:
       - 'firmware/host/**'
+      - 'spec/MODULE-GRAPH.json'
       - 'DEVELOPMENT-ROLE-POLICY.json'
       - '.github/workflows/wf04-host-foundation.yml'
 permissions:
@@ -28,4 +30,5 @@ jobs:
           g++ --version
           cmake -S firmware/host -B "$RUNNER_TEMP/host" -G Ninja -DTHM_SANITIZERS=${{ matrix.sanitizer }} -DCMAKE_BUILD_TYPE=Debug
           cmake --build "$RUNNER_TEMP/host" --verbose
+          python3 firmware/host/audit_host_build.py "$RUNNER_TEMP/host/compile_commands.json"
           ctest --test-dir "$RUNNER_TEMP/host" --output-on-failure -V

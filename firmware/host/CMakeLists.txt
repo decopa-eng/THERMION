@@ -96,3 +96,11 @@ add_executable(thm_thermal_intent_tests tests/thermal_intent_tests.cpp)
 target_link_libraries(thm_thermal_intent_tests PRIVATE thm_heater thm_fan)
 add_test(NAME host_thermal_intent_contracts COMMAND thm_thermal_intent_tests)
 target_link_libraries(thm_mode_chain_tests PRIVATE thm_heater thm_fan)
+
+# WF-09 host preference owner; storage provider is a test fixture only.
+add_library(thm_config STATIC components/thm_config/mock_config.cpp)
+target_include_directories(thm_config PUBLIC components/thm_config/include)
+target_link_libraries(thm_config PUBLIC thm_contracts)
+add_executable(thm_config_tests tests/config_tests.cpp)
+target_link_libraries(thm_config_tests PRIVATE thm_config)
+add_test(NAME host_config_transactions COMMAND thm_config_tests)

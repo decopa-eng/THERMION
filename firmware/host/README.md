@@ -39,3 +39,5 @@ Numeric Rev03 verified: [receipt](../../WF08-REGULATION-REV03-RECEIPT.json). 103
 WF-08 heater/fan diagnostic witnesses, [scope](../THERMAL-INTENT-MOCK-SCOPE.md); independent protective assessment and actual serialized mode-chain tests. No actuator binding. Numeric Rev04 isolates rejected sample generation. CI pending.
 
 Thermal intent Rev02 and numeric Rev04 verified: [receipt](../../WF08-THERMAL-INTENT-REV02-RECEIPT.json). 1138 assertions per profile. Separate protective assessment time and explicit unknown feedback; no physical output.
+
+WF-09 original host preference owner and test-only storage: [scope](../CONFIG-MOCK-SCOPE.md). Actual host build audit enforces profile source/include boundaries; no physical backend. CI pending.
