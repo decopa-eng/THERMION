@@ -329,9 +329,9 @@
     "tested_commit": "87c0d4f2366e690222714e73c8cd9b20bed05c16",
     "run_id": 51735898139,
     "host_checks_per_profile": 127,
-    "next": "Inspect target failure and fix before expanding modules.",
+    "next": "Verify corrected target link evidence; host Rev02 remains verified. No physical execution.",
     "target_scaffold": {
-      "status": "LINK_NOT_VERIFIED",
+      "status": "RETRY_AFTER_EVIDENCE_PARSER_CORRECTION",
       "scope": "SAME_FOUR_MODULE_NON_ACTUATING_LINK_ONLY",
       "target": "esp32c3",
       "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
@@ -340,7 +340,8 @@
       "product_link_accepted": false,
       "run_id": 51735898110,
       "job_id": 159935376733,
-      "tested_commit": "87c0d4f2366e690222714e73c8cd9b20bed05c16"
+      "tested_commit": "87c0d4f2366e690222714e73c8cd9b20bed05c16",
+      "prior_failed_run": 51735898110
     },
     "foundation_rev02_receipt": "WF04-FOUNDATION-REV02-RECEIPT.json"
   }
