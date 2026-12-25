@@ -596,7 +596,7 @@
       }
     },
     "combined_link": {
-      "status": "REV142_FLASH_SECTION_GATE_VERIFIED",
+      "status": "REV142_FLASH_SECTION_GATE_VERIFIED_REV149_PACKED_MEASUREMENT_PENDING",
       "paths": [
         "firmware/combined_mock/combined_link.py",
         "firmware/combined_mock/README.md",
@@ -638,6 +638,17 @@
       "wifi_combined_file_backed_bytes": 136840,
       "wifi_increment_bytes": 3520,
       "last_verified_combined_receipt": "WF10-HTTP-REUSE-REV115-RECEIPT.json",
+      "packed_image_measurement_candidate": {
+        "candidate_commit": "b2265d271a96b5227cb513ea6ef432a4ccb501fa",
+        "run_id": 51858600046,
+        "status": "CI_PENDING_AT_OBSERVATION",
+        "profiles_declared": 9,
+        "scope": "DISPOSABLE_SDK_GENERATED_NON_ACTUATING_MOCK_APP_IMAGES_ONLY",
+        "product_image_measured": false,
+        "runtime_measured": false,
+        "physical_operation_authorized": false,
+        "artifacts_retained": false
+      },
       "flash_section_gate_candidate": {
         "candidate_commit": "f3ac0260701bfaacaf1bbf488a0655263640e3b2",
         "run_id": 51856815919,
