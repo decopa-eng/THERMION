@@ -1,0 +1,35 @@
+{
+  "status": "VERIFIED_HOST_TEARDOWN_REV36",
+  "tested_commit": "eaa5862886a4c37498f4103f1e97c6ef4c3282e1",
+  "host_run_id": 51778503617,
+  "host_jobs": {
+    "normal": 160072177374,
+    "sanitizer": 160072177104
+  },
+  "other_successful_runs": [
+    51778503538,
+    51778503579,
+    51778503660
+  ],
+  "host_checks_per_profile": 22543,
+  "wifi_checks_per_profile": 1721,
+  "ctest_per_profile": 23,
+  "warning_markers_per_profile": 0,
+  "matched_optimized_host_experiment": "passed",
+  "added_host_assertions": 141,
+  "baseline_receipt": "WF10-SDK-WIFI-TEARDOWN-REV35-RECEIPT.json",
+  "target_experiment": {
+    "run_id": 51778503711,
+    "job_id": 160072177002,
+    "status": "in_progress",
+    "conclusion": null,
+    "receipt_verified": false
+  },
+  "scope": "SERIALIZED_TEARDOWN_COMPOSITION_NO_RELEASE_AUTHORITY",
+  "limits": [
+    "Actual exclusive ownership, publication revocation, producer cessation and upstream loss accounting must be established by selected provider; external booleans/receipts are not runtime proof.",
+    "SDK operation duration is not bounded by the caller clock check. No SDK execution, target runtime, product link, release or automatic reconnect."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
