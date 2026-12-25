@@ -1,6 +1,6 @@
 # THERMION — Master execution workflow
 
-Revision 03 | 2026-12-25 | Baseline `e0987f1ebdf3ceca616ce47258f88d1a95899137` | Architecture Rev 02.4. **PLAN ONLY — no product task or safety gate closed.**
+Revision 04 | 2026-12-25 | Baseline `482358760eb9e6096113ae0da7a3963564fd7c8f` | Architecture Rev 02.4. **PLAN ONLY — no product task or safety gate closed.**
 
 This is the authoritative execution sequence for [DEVELOPMENT-BACKLOG.md](DEVELOPMENT-BACKLOG.md), not another backlog. All 342 existing entries have exactly one primary execution owner among 24 stages. Ownership means a stage, not an agent. Stages may overlap and run on different agents when their actual prerequisites and permitted roles are satisfied. No exclusively assigned agent. Use English canonical evidence; preserve independent clean-room and physical safety policy. No scope expansion, time estimate, or measured saving is implied.
 
@@ -677,3 +677,7 @@ Read [WORKFLOW-EVIDENCE.md](WORKFLOW-EVIDENCE.md) before accepting any milestone
 ## 9. Rev03 research placement
 
 [Research register](research/RESEARCH-TO-WORKFLOW.md) and [R027](research/agent02/dragon-structure-r027.md) map source, stage and existing task use. All 360 research Markdown paths at the pinned input are indexed. Title routes require source verification; use only reviewed neutral contracts in implementation. No changed stage edges or task count. Run the research workflow checker in addition to prior workflow checks.
+
+## 10. Rev04 — Task-level research application
+
+[Per-task research application](spec/RESEARCH-APPLICATION.md) and [machine-readable matrix](spec/RESEARCH-APPLICATION.json) cover all 342 existing tasks individually. Each stage uses its exact primary task rows, which link acceptance domains, candidate modules, relevant research packages and evidence requirements. The source package mapping includes all five agents, Agent00 A–L, Agent99 W01–W12, Agent98 RP01–RP12, Agent02 AC01–25, ten provider principles, eight optimization obligations and Dragon DF01–14. Domain-derived matches are review candidates, not proof of source applicability. Before implementation independently review relevant findings and corrections and produce neutral contracts. Do not promote research into product evidence or automatically admit optional providers. No phase dependency or task status change.

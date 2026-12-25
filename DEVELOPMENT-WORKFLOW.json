@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": "03",
+  "revision": "04",
   "status": "PLAN_ONLY",
-  "input_commit": "e0987f1ebdf3ceca616ce47258f88d1a95899137",
+  "input_commit": "482358760eb9e6096113ae0da7a3963564fd7c8f",
   "architecture_revision": "02.4",
   "task_count": 342,
   "phases": [
@@ -21,7 +21,8 @@
       ],
       "dragon_findings": [
         "DF-14"
-      ]
+      ],
+      "research_application_tasks": []
     },
     {
       "id": "WF-01",
@@ -64,6 +65,15 @@
         "DF-11",
         "DF-12",
         "DF-14"
+      ],
+      "research_application_tasks": [
+        "THM-WP-CR-01",
+        "THM-WP-CR-02",
+        "THM-WP-CR-03",
+        "THM-WP-CR-05",
+        "THM-WP-CR-06",
+        "THM-WP-CR-07",
+        "THM-WP-SEC-01"
       ]
     },
     {
@@ -97,6 +107,10 @@
         "DF-01",
         "DF-12",
         "DF-14"
+      ],
+      "research_application_tasks": [
+        "THM-WP-CR-04",
+        "THM-WP-CR-08"
       ]
     },
     {
@@ -122,7 +136,8 @@
       ],
       "dragon_findings": [
         "DF-08"
-      ]
+      ],
+      "research_application_tasks": []
     },
     {
       "id": "WF-04",
@@ -172,6 +187,22 @@
         "DF-07",
         "DF-08",
         "DF-09"
+      ],
+      "research_application_tasks": [
+        "THM-WP-SDK-02",
+        "THM-WP-SDK-05",
+        "THM-WP-SDK-06",
+        "THM-WP-SDK-07",
+        "THM-WP-SDK-08",
+        "THM-WP-SDK-11",
+        "THM-WP-SDK-12",
+        "THM-WP-TST-01",
+        "THM-WP-TST-02",
+        "THM-WP-TST-03",
+        "THM-WP-TST-13",
+        "THM-WP-TST-17",
+        "THM-WP-TST-18",
+        "THM-WP-TST-19"
       ]
     },
     {
@@ -215,6 +246,17 @@
         "DF-02",
         "DF-03",
         "DF-04"
+      ],
+      "research_application_tasks": [
+        "THM-WP-HAL-01",
+        "THM-WP-HAL-02",
+        "THM-WP-HAL-03",
+        "THM-WP-HAL-04",
+        "THM-WP-HAL-14",
+        "THM-WP-SNS-01",
+        "THM-WP-SNS-02",
+        "THM-WP-SNS-04",
+        "THM-WP-SNS-05"
       ]
     },
     {
@@ -260,6 +302,20 @@
       "dragon_findings": [
         "DF-02",
         "DF-04"
+      ],
+      "research_application_tasks": [
+        "THM-WP-HAL-05",
+        "THM-WP-HAL-09",
+        "THM-WP-HAL-12",
+        "THM-WP-SNS-03",
+        "THM-WP-SNS-06",
+        "THM-WP-SNS-07",
+        "THM-WP-SNS-08",
+        "THM-WP-SNS-09",
+        "THM-WP-SNS-10",
+        "THM-WP-SNS-11",
+        "THM-WP-SNS-12",
+        "THM-WP-TST-06"
       ]
     },
     {
@@ -315,6 +371,25 @@
         "DF-04",
         "DF-06",
         "DF-07"
+      ],
+      "research_application_tasks": [
+        "THM-WP-HAL-06",
+        "THM-WP-HAL-07",
+        "THM-WP-HAL-08",
+        "THM-WP-SAF-01",
+        "THM-WP-SAF-02",
+        "THM-WP-SAF-03",
+        "THM-WP-SAF-04",
+        "THM-WP-SAF-05",
+        "THM-WP-SAF-06",
+        "THM-WP-SAF-07",
+        "THM-WP-SAF-08",
+        "THM-WP-SAF-09",
+        "THM-WP-SAF-10",
+        "THM-WP-SAF-11",
+        "THM-WP-SAF-12",
+        "THM-WP-SAF-13",
+        "THM-WP-SAF-14"
       ]
     },
     {
@@ -410,6 +485,62 @@
         "DF-06",
         "DF-07",
         "DF-13"
+      ],
+      "research_application_tasks": [
+        "THM-WP-HAL-10",
+        "THM-WP-HAL-11",
+        "THM-WP-HAL-13",
+        "THM-WP-PID-01",
+        "THM-WP-PID-02",
+        "THM-WP-PID-03",
+        "THM-WP-PID-04",
+        "THM-WP-PID-05",
+        "THM-WP-PID-06",
+        "THM-WP-PID-07",
+        "THM-WP-PID-08",
+        "THM-WP-PID-09",
+        "THM-WP-HTR-01",
+        "THM-WP-HTR-02",
+        "THM-WP-HTR-03",
+        "THM-WP-HTR-04",
+        "THM-WP-HTR-05",
+        "THM-WP-HTR-06",
+        "THM-WP-HTR-07",
+        "THM-WP-HTR-08",
+        "THM-WP-FAN-01",
+        "THM-WP-FAN-02",
+        "THM-WP-FAN-03",
+        "THM-WP-FAN-04",
+        "THM-WP-FAN-05",
+        "THM-WP-FAN-06",
+        "THM-WP-FAN-07",
+        "THM-WP-FAN-08",
+        "THM-WP-FAN-09",
+        "THM-WP-MOD-01",
+        "THM-WP-MOD-02",
+        "THM-WP-MOD-03",
+        "THM-WP-MOD-04",
+        "THM-WP-MOD-05",
+        "THM-WP-MOD-06",
+        "THM-WP-MOD-07",
+        "THM-WP-MOD-08",
+        "THM-WP-MOD-09",
+        "THM-WP-MOD-10",
+        "THM-WP-MOD-11",
+        "THM-WP-MOD-12",
+        "THM-WP-MOD-13",
+        "THM-WP-LOC-01",
+        "THM-WP-LOC-02",
+        "THM-WP-LOC-03",
+        "THM-WP-LOC-04",
+        "THM-WP-LOC-05",
+        "THM-WP-LOC-06",
+        "THM-WP-LOC-07",
+        "THM-WP-LOC-08",
+        "THM-WP-TST-04",
+        "THM-WP-TST-05",
+        "THM-WP-TST-07",
+        "THM-WP-TST-12"
       ]
     },
     {
@@ -454,6 +585,21 @@
         "DF-06",
         "DF-09",
         "DF-13"
+      ],
+      "research_application_tasks": [
+        "THM-WP-NVS-01",
+        "THM-WP-NVS-02",
+        "THM-WP-NVS-03",
+        "THM-WP-NVS-04",
+        "THM-WP-NVS-05",
+        "THM-WP-NVS-06",
+        "THM-WP-NVS-07",
+        "THM-WP-NVS-08",
+        "THM-WP-NVS-09",
+        "THM-WP-NVS-10",
+        "THM-WP-NVS-11",
+        "THM-WP-NVS-12",
+        "THM-WP-TST-08"
       ]
     },
     {
@@ -526,6 +672,40 @@
         "DF-11",
         "DF-12",
         "DF-13"
+      ],
+      "research_application_tasks": [
+        "THM-WP-WFO-01",
+        "THM-WP-WFO-02",
+        "THM-WP-WFO-03",
+        "THM-WP-NET-01",
+        "THM-WP-NET-02",
+        "THM-WP-NET-03",
+        "THM-WP-NET-04",
+        "THM-WP-NET-05",
+        "THM-WP-NET-06",
+        "THM-WP-NET-07",
+        "THM-WP-NET-08",
+        "THM-WP-NET-09",
+        "THM-WP-NET-10",
+        "THM-WP-NET-11",
+        "THM-WP-NET-12",
+        "THM-WP-NET-13",
+        "THM-WP-NET-14",
+        "THM-WP-NET-15",
+        "THM-WP-NET-16",
+        "THM-WP-SEC-02",
+        "THM-WP-SEC-03",
+        "THM-WP-SEC-04",
+        "THM-WP-SEC-05",
+        "THM-WP-SEC-06",
+        "THM-WP-SEC-07",
+        "THM-WP-SEC-08",
+        "THM-WP-SEC-09",
+        "THM-WP-SEC-11",
+        "THM-WP-SEC-12",
+        "THM-WP-TST-10",
+        "THM-WP-TST-14",
+        "THM-WP-TST-15"
       ]
     },
     {
@@ -573,6 +753,19 @@
         "DF-05",
         "DF-11",
         "DF-12"
+      ],
+      "research_application_tasks": [
+        "THM-WP-INT-01",
+        "THM-WP-INT-02",
+        "THM-WP-INT-03",
+        "THM-WP-INT-04",
+        "THM-WP-INT-05",
+        "THM-WP-INT-06",
+        "THM-WP-INT-07",
+        "THM-WP-INT-08",
+        "THM-WP-INT-09",
+        "THM-WP-INT-10",
+        "THM-WP-INT-11"
       ]
     },
     {
@@ -623,6 +816,25 @@
         "DF-06",
         "DF-10",
         "DF-11"
+      ],
+      "research_application_tasks": [
+        "THM-WP-UI-01",
+        "THM-WP-UI-02",
+        "THM-WP-UI-03",
+        "THM-WP-UI-04",
+        "THM-WP-UI-05",
+        "THM-WP-UI-06",
+        "THM-WP-UI-07",
+        "THM-WP-UI-08",
+        "THM-WP-UI-09",
+        "THM-WP-UI-10",
+        "THM-WP-UI-11",
+        "THM-WP-UI-12",
+        "THM-WP-UI-13",
+        "THM-WP-UI-14",
+        "THM-WP-UI-15",
+        "THM-WP-UI-16",
+        "THM-WP-UI-17"
       ]
     },
     {
@@ -669,6 +881,20 @@
       "dragon_findings": [
         "DF-07",
         "DF-10"
+      ],
+      "research_application_tasks": [
+        "THM-WP-DIA-01",
+        "THM-WP-DIA-02",
+        "THM-WP-DIA-03",
+        "THM-WP-DIA-04",
+        "THM-WP-DIA-05",
+        "THM-WP-DIA-06",
+        "THM-WP-DIA-07",
+        "THM-WP-DIA-08",
+        "THM-WP-DIA-09",
+        "THM-WP-DIA-10",
+        "THM-WP-DIA-11",
+        "THM-WP-TST-11"
       ]
     },
     {
@@ -730,6 +956,33 @@
       "dragon_findings": [
         "DF-09",
         "DF-13"
+      ],
+      "research_application_tasks": [
+        "THM-WP-SDK-09",
+        "THM-WP-SDK-10",
+        "THM-WP-OTA-01",
+        "THM-WP-OTA-02",
+        "THM-WP-OTA-03",
+        "THM-WP-OTA-04",
+        "THM-WP-OTA-05",
+        "THM-WP-OTA-06",
+        "THM-WP-OTA-07",
+        "THM-WP-OTA-08",
+        "THM-WP-OTA-09",
+        "THM-WP-OTA-10",
+        "THM-WP-OTA-11",
+        "THM-WP-OTA-12",
+        "THM-WP-USB-01",
+        "THM-WP-USB-02",
+        "THM-WP-USB-03",
+        "THM-WP-USB-04",
+        "THM-WP-USB-05",
+        "THM-WP-USB-06",
+        "THM-WP-USB-07",
+        "THM-WP-USB-08",
+        "THM-WP-USB-09",
+        "THM-WP-SEC-10",
+        "THM-WP-TST-09"
       ]
     },
     {
@@ -784,6 +1037,14 @@
         "DF-07",
         "DF-08",
         "DF-10"
+      ],
+      "research_application_tasks": [
+        "THM-WP-SDK-01",
+        "THM-WP-FWO-01",
+        "THM-WP-FWO-02",
+        "THM-WP-FWO-03",
+        "THM-WP-TST-16",
+        "THM-WP-REL-01"
       ]
     },
     {
@@ -820,7 +1081,8 @@
         "DF-07",
         "DF-08",
         "DF-09"
-      ]
+      ],
+      "research_application_tasks": []
     },
     {
       "id": "WF-17",
@@ -881,6 +1143,13 @@
         "DF-09",
         "DF-11",
         "DF-13"
+      ],
+      "research_application_tasks": [
+        "THM-WP-INT-12",
+        "THM-WP-P0-01",
+        "THM-WP-P0-03",
+        "THM-WP-P0-04",
+        "THM-WP-P0-05"
       ]
     },
     {
@@ -926,6 +1195,13 @@
         "DF-03",
         "DF-04",
         "DF-06"
+      ],
+      "research_application_tasks": [
+        "THM-WP-PID-10",
+        "THM-WP-PID-11",
+        "THM-WP-PID-12",
+        "THM-WP-FAN-10",
+        "THM-WP-P0-02"
       ]
     },
     {
@@ -1025,6 +1301,66 @@
       "dragon_findings": [
         "DF-08",
         "DF-10"
+      ],
+      "research_application_tasks": [
+        "THM-WP-SDK-03",
+        "THM-WP-SDK-04",
+        "THM-WP-FWO-04",
+        "THM-WP-FWO-05",
+        "THM-WP-FWO-06",
+        "THM-WP-FWO-07",
+        "THM-WP-FWO-08",
+        "THM-WP-FWO-09",
+        "THM-WP-FWO-10",
+        "THM-WP-FWO-11",
+        "THM-WP-FWO-12",
+        "THM-WP-RAM-01",
+        "THM-WP-RAM-02",
+        "THM-WP-RAM-03",
+        "THM-WP-RAM-04",
+        "THM-WP-RAM-05",
+        "THM-WP-RAM-06",
+        "THM-WP-RAM-07",
+        "THM-WP-RAM-08",
+        "THM-WP-RAM-09",
+        "THM-WP-RAM-10",
+        "THM-WP-RAM-11",
+        "THM-WP-RAM-12",
+        "THM-WP-RAM-13",
+        "THM-WP-RAM-14",
+        "THM-WP-RAM-15",
+        "THM-WP-RAM-16",
+        "THM-WP-CPU-01",
+        "THM-WP-CPU-02",
+        "THM-WP-CPU-03",
+        "THM-WP-CPU-04",
+        "THM-WP-CPU-05",
+        "THM-WP-CPU-06",
+        "THM-WP-CPU-07",
+        "THM-WP-CPU-08",
+        "THM-WP-CPU-09",
+        "THM-WP-CPU-10",
+        "THM-WP-CPU-11",
+        "THM-WP-CPU-12",
+        "THM-WP-CPU-13",
+        "THM-WP-CPU-14",
+        "THM-WP-CPU-15",
+        "THM-WP-WFO-04",
+        "THM-WP-WFO-05",
+        "THM-WP-WFO-06",
+        "THM-WP-WFO-07",
+        "THM-WP-WFO-08",
+        "THM-WP-WFO-09",
+        "THM-WP-WFO-10",
+        "THM-WP-WFO-11",
+        "THM-WP-WFO-12",
+        "THM-WP-WFO-13",
+        "THM-WP-WFO-14",
+        "THM-WP-WFO-15",
+        "THM-WP-WFO-16",
+        "THM-WP-UI-18",
+        "THM-WP-TST-20",
+        "THM-WP-REL-04"
       ]
     },
     {
@@ -1061,6 +1397,15 @@
       "dragon_findings": [
         "DF-09",
         "DF-11"
+      ],
+      "research_application_tasks": [
+        "THM-WP-REL-07",
+        "THM-WP-REL-08",
+        "THM-WP-REL-09",
+        "THM-WP-REL-10",
+        "THM-WP-REL-11",
+        "THM-WP-REL-12",
+        "THM-WP-REL-13"
       ]
     },
     {
@@ -1162,6 +1507,38 @@
         "DF-12",
         "DF-13",
         "DF-14"
+      ],
+      "research_application_tasks": [
+        "THM-WP-AC-01",
+        "THM-WP-AC-02",
+        "THM-WP-AC-03",
+        "THM-WP-AC-04",
+        "THM-WP-AC-05",
+        "THM-WP-AC-06",
+        "THM-WP-AC-07",
+        "THM-WP-AC-08",
+        "THM-WP-AC-09",
+        "THM-WP-AC-10",
+        "THM-WP-AC-11",
+        "THM-WP-AC-12",
+        "THM-WP-AC-13",
+        "THM-WP-AC-14",
+        "THM-WP-AC-15",
+        "THM-WP-AC-16",
+        "THM-WP-AC-17",
+        "THM-WP-AC-18",
+        "THM-WP-AC-19",
+        "THM-WP-AC-20",
+        "THM-WP-AC-21",
+        "THM-WP-AC-22",
+        "THM-WP-AC-23",
+        "THM-WP-AC-24",
+        "THM-WP-AC-25",
+        "THM-WP-REL-02",
+        "THM-WP-REL-03",
+        "THM-WP-REL-05",
+        "THM-WP-REL-06",
+        "THM-WP-REL-15"
       ]
     },
     {
@@ -1187,7 +1564,10 @@
       "research_groups": [
         "continuity"
       ],
-      "dragon_findings": []
+      "dragon_findings": [],
+      "research_application_tasks": [
+        "THM-WP-REL-14"
+      ]
     },
     {
       "id": "WF-23",
@@ -1223,6 +1603,13 @@
         "DF-11",
         "DF-12",
         "DF-14"
+      ],
+      "research_application_tasks": [
+        "THM-WP-RES-01",
+        "THM-WP-RES-02",
+        "THM-WP-RES-03",
+        "THM-WP-RES-04",
+        "THM-WP-RES-05"
       ]
     }
   ],
@@ -1369,6 +1756,10 @@
       "DF-14"
     ],
     "navigation_only": true,
-    "independent_handoff_required": true
+    "independent_handoff_required": true,
+    "task_application": "spec/RESEARCH-APPLICATION.json",
+    "task_application_count": 342,
+    "content_audit": "tools/audit_research_content.cjs",
+    "application_requires_independent_review": true
   }
 }

@@ -3,7 +3,7 @@
 // Original plan consistency policy, not a receipt approval engine.
 function reviewPolicy(m,issueIds){
  const errors=[],err=x=>errors.push(x),same=(a,b)=>Array.isArray(a)&&a.every(x=>typeof x==="string")&&new Set(a).size===a.length&&JSON.stringify([...a].sort())===JSON.stringify([...b].sort());
- if(!m||!["02","03"].includes(m.revision)||!m.policy||!Array.isArray(m.phases))return {errors:["revision schema"]};
+ if(!m||!["02","03","04"].includes(m.revision)||!m.policy||!Array.isArray(m.phases))return {errors:["revision schema"]};
  const p=m.policy;
  if(!same([...p.required_release_gates||[],...p.other_issue_dispositions||[]],issueIds)||!same(p.other_issue_dispositions,["THM-OPEN-006","THM-OPEN-007","THM-OPEN-008","THM-OPEN-009","THM-OPEN-011"]))err("incomplete issue dispositions");
  for(const k of ["final_review_all_task_ids","prohibit_gate_self_attestation","physical_execution_requires_separate_qualified_scope","workflow_status_does_not_authorize_operations","release_exact_accepted_artifact"])if(p[k]!==true)err("missing policy "+k);
