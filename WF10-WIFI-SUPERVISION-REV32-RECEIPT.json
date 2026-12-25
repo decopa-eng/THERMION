@@ -1,0 +1,32 @@
+{
+  "status": "VERIFIED_HOST_SUPERVISION_REV32",
+  "tested_commit": "ae81c827d2ac4743f886824eaa37ad0ec526b5df",
+  "host_run_id": 51775757466,
+  "host_jobs": {
+    "normal": 160063383130,
+    "sanitizer": 160063382757
+  },
+  "other_successful_runs": [
+    51775757482,
+    51775757415,
+    51775757404
+  ],
+  "host_checks_per_profile": 21958,
+  "wifi_checks_per_profile": 1136,
+  "ctest_per_profile": 23,
+  "warning_markers_per_profile": 0,
+  "matched_optimized_host_experiment": "passed",
+  "added_host_assertions": 61,
+  "target_experiment": {
+    "run_id": 51775757410,
+    "job_id": 160063382276,
+    "status": "completed",
+    "conclusion": "success",
+    "receipt_verified": false,
+    "log_access": "HTTP_404"
+  },
+  "decision": "Retain negative-only supervisor candidate; Rev33 strengthens generation start and interval ordering, and processes contradictions before pending-tail suppression. Measure resource tradeoff.",
+  "scope": "SERIALIZED_HOST_COMPOSITION_AND_SEPARATE_TARGET_OBJECTS",
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

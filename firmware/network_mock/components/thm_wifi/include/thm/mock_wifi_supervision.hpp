@@ -19,11 +19,13 @@ class MockWifiSupervision final {
     MockWifiIngress ingress_;
     Tick const max_age_;
     std::uint64_t attempt_{};
+    Tick attempt_started_{},last_finished_{};
     std::optional<WifiIpv4Tuple> expected_{};
     std::optional<Tick> until_{};
     void clear_health() noexcept;
     void lose() noexcept;
-    void sync(std::optional<LinkView> const& view) noexcept;
+    void sync(std::optional<LinkView> const& view,Tick now) noexcept;
+    [[nodiscard]] bool valid_sample(WifiHealthEvidence const& sample,Tick now) const noexcept;
 public:
     explicit MockWifiSupervision(LinkPolicy p,Tick max_age) noexcept
         : ingress_(p),max_age_(max_age) {}

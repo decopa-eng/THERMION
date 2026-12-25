@@ -418,6 +418,48 @@ int main(){
     MockWifiSupervision overflow_health(policy,20);
     check(overflow_health.start(near_max)==ok&&establish(overflow_health,near_max,1),"near max health setup");
     check(no_token(overflow_health.service(near_max,evidence(1,near_max))),"health deadline cannot wrap");
+    MockWifiSupervision before_attempt(policy,10);
+    check(before_attempt.start(5)==ok&&establish(before_attempt,5,1),"later attempt setup");
+    check(no_token(before_attempt.service(5,evidence(1,4))),"sample started before current attempt revoked");
+    MockWifiSupervision rotated_time(policy,10);
+    check(rotated_time.start(0)==ok&&establish(rotated_time,0,1),"rotated time setup");
+    sv=rotated_time.service(0,evidence(1,0));check(sv&&sv->link_token==1,"rotated time ready");
+    rotated_time.notify_loss();
+    check(rotated_time.cleanup_complete(1,true,3)==ok,"rotated time cleanup");
+    sv=rotated_time.service(5);check(sv&&sv->attempt==2&&sv->phase==LinkPhase::connecting,"rotated time new attempt");
+    check(establish(rotated_time,5,2),"rotated time new setup");
+    check(no_token(rotated_time.service(5,evidence(2,4))),"relabeled old timestamp cannot authorize");
+    MockWifiSupervision overlap(policy,10);
+    check(overlap.start(0)==ok&&establish(overlap,0,1),"overlap setup");
+    auto long_query=evidence(1,0);long_query.finished=4;
+    sv=overlap.service(4,long_query);check(sv&&sv->link_token==1,"first query interval");
+    auto overlap_query=evidence(1,3);overlap_query.finished=5;
+    check(no_token(overlap.service(5,overlap_query)),"overlapping query interval rejected");
+    MockWifiSupervision replay_finish(policy,10);
+    check(replay_finish.start(0)==ok&&establish(replay_finish,0,1),"replay finish setup");
+    sv=replay_finish.service(4,long_query);check(sv&&sv->link_token==1,"first replay interval");
+    sv=replay_finish.service(5,long_query);check(sv&&sv->link_token==1,"exact interval replay");
+    auto altered=long_query;altered.finished=5;
+    check(no_token(replay_finish.service(5,altered)),"changed finish with identical start rejected");
+    MockWifiSupervision adjacent(policy,10);
+    check(adjacent.start(0)==ok&&establish(adjacent,0,1),"adjacent setup");
+    sv=adjacent.service(4,long_query);check(sv&&sv->link_token==1,"adjacent first");
+    auto adjacent_query=evidence(1,4);adjacent_query.finished=5;
+    sv=adjacent.service(5,adjacent_query);check(sv&&sv->link_token==1,"adjacent nonoverlap accepted");
+    check(no_token(adjacent.service(14)),"adjacent expires");
+    MockWifiSupervision queued_negative(policy,10);
+    check(queued_negative.start(0)==ok&&queued_negative.post({1,1,assoc})==queued&&
+        queued_negative.post({1,2,ip},expected_ip)==queued&&queued_negative.post({1,1,assoc})==queued,"queued health setup");
+    check(!queued_negative.service(0),"queued assoc pending");
+    auto queued_bad=evidence(1,0);queued_bad.verdict=WifiHealthVerdict::revoke;
+    sv=queued_negative.service(0,queued_bad);
+    check(no_token(sv)&&sv->phase==LinkPhase::retiring,"contradiction not hidden by pending tail");
+    check(no_token(queued_negative.service(1,evidence(1,1))),"queued contradiction cannot resurrect");
+    MockWifiSupervision queued_positive(policy,10);
+    check(queued_positive.start(0)==ok&&queued_positive.post({1,1,assoc})==queued&&
+        queued_positive.post({1,2,ip},expected_ip)==queued&&queued_positive.post({1,1,assoc})==queued,"queued positive setup");
+    check(!queued_positive.service(0,evidence(1,0))&&!queued_positive.service(0,evidence(1,0)),"positive not banked before drain");
+    check(no_token(queued_positive.service(0)),"requires new sample when publishable");
     std::printf("THERMION_NETWORK_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
