@@ -127,6 +127,74 @@ int main() {
     mp.value.evaluated_at=std::numeric_limits<Tick>::max();
     maximum.expires_at=std::numeric_limits<Tick>::max();
     expect(max_gate,maximum,R::expired_request,"maximum tick cannot extend expiry");
+    // Every observed interruption retires the current authority. A newer
+    // context revision alone is insufficient. A fresh synthetic authority
+    // is still not a permit.
+    for(unsigned k=0;k<6;++k) {
+        ManualClock c; Provider source; MockOutputGate g(c.port(),source.port());
+        expect(g,request,R::no_permit,"retirement baseline");
+        R reason=R::stop_asserted;
+        if(k==0) source.value.safety.stop_asserted=true;
+        if(k==1) {source.value.safety.current=fault_bit(MockFault::cooling);reason=R::safety_fault;}
+        if(k==2) {source.value.safety.latched=fault_bit(MockFault::clock);reason=R::safety_fault;}
+        if(k==3) {source.value.feedback=MockEvidence::unknown;reason=R::feedback_invalid;}
+        if(k==4) {source.available=false;reason=R::context_unavailable;}
+        if(k==5) {source.value.evaluated_at.reset();reason=R::context_invalid;}
+        expect(g,request,reason,"interrupt retires authority");
+        source.value.safety={0,0,false,0};
+        source.value.feedback=MockEvidence::satisfied;
+        source.available=true;source.value.evaluated_at=0;
+        auto fresh=request;fresh.sequence=2;
+        expect(g,fresh,R::retired_authority,"same generation cannot recover");
+        ++source.value.identity.revision;
+        fresh.identity=source.value.identity;
+        expect(g,fresh,R::retired_authority,"revision only insufficient");
+        ++source.value.identity.config;++source.value.identity.revision;
+        fresh.identity=source.value.identity;
+        expect(g,fresh,R::retired_authority,"config only insufficient");
+        ++source.value.identity.authority;++source.value.identity.revision;
+        fresh.identity=source.value.identity;
+        expect(g,fresh,R::no_permit,"new authority still denied");
+        expect(g,request,R::retired_identity,"old identity rejected");
+    }
+    ManualClock first_clock;Provider first_source;first_source.available=false;
+    MockOutputGate first_gate(first_clock.port(),first_source.port());
+    expect(first_gate,request,R::context_unavailable,"initial source loss");
+    first_source.available=true;
+    expect(first_gate,request,R::retired_authority,"first recovered identity retired");
+    ++first_source.value.identity.authority;++first_source.value.identity.revision;
+    auto fresh=request;fresh.identity=first_source.value.identity;
+    expect(first_gate,fresh,R::no_permit,"new generation after unknown startup");
+    ManualClock stop_clock;Provider stop_source;stop_source.value.safety.stop_asserted=true;
+    MockOutputGate stop_gate(stop_clock.port(),stop_source.port());
+    expect(stop_gate,request,R::stop_asserted,"startup STOP");
+    stop_source.value.safety.stop_asserted=false;
+    expect(stop_gate,request,R::retired_authority,"startup STOP retires first authority");
+    ManualClock limit_clock;Provider limit_source;
+    limit_source.value.identity.authority=std::numeric_limits<std::uint64_t>::max();
+    auto limit_req=request;limit_req.identity=limit_source.value.identity;
+    MockOutputGate limit_gate(limit_clock.port(),limit_source.port());
+    limit_source.value.safety.stop_asserted=true;
+    expect(limit_gate,limit_req,R::stop_asserted,"retire maximum generation");
+    limit_source.value.safety.stop_asserted=false;
+    ++limit_source.value.identity.revision;limit_req.identity=limit_source.value.identity;
+    expect(limit_gate,limit_req,R::retired_authority,"maximum authority not recycled");
+    limit_source.value.identity.authority=1;++limit_source.value.identity.revision;
+    expect(limit_gate,limit_req,R::context_regressed,"wrapped authority terminal");
+    // Even an unavailable provider must be followed by a clock read.
+    struct Loss {
+        Adjustable* clock;
+        static std::optional<MockGateContext> read(void const* p) noexcept {
+            auto const& self=*static_cast<Loss const*>(p);
+            --self.clock->value;
+            return std::nullopt;
+        }
+    };
+    Adjustable loss_time{10}; Loss loss{&loss_time};
+    MockOutputGate loss_gate({&loss_time,Adjustable::read},{&loss,Loss::read});
+    expect(loss_gate,request,R::clock_invalid,"rollback during unavailable provider read");
+    loss_time.value=20;
+    expect(loss_gate,request,R::clock_invalid,"unavailable rollback terminal");
     std::printf("THERMION_GATE_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

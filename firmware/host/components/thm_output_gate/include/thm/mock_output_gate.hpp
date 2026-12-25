@@ -11,6 +11,9 @@ class MockOutputGate final {
     std::optional<std::uint64_t> last_sequence_{};
     bool time_fault_{};
     bool identity_fault_{};
+    std::optional<std::uint64_t> retired_authority_{};
+    bool retire_first_valid_{};
+    void retire_current_authority() noexcept;
 public:
     explicit MockOutputGate(ClockPort clock, MockGatePort context) noexcept
         : clock_(clock), context_(context) {}

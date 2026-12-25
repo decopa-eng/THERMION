@@ -1,7 +1,7 @@
 #pragma once
 #include "thm/safety_contracts.hpp"
 namespace thm {
-inline constexpr std::uint32_t gate_mock_revision=1;
+inline constexpr std::uint32_t gate_mock_revision=2;
 // Identity only: not a permit, not a physical request or electrical value.
 struct MockGateIdentity {
     std::uint64_t config{};
@@ -34,7 +34,7 @@ struct MockGatePort {
 enum class MockGateReason : std::uint8_t {
     no_permit, clock_invalid, context_unavailable, context_invalid,
     context_regressed, stop_asserted, safety_fault, feedback_invalid,
-    retired_identity, malformed_request, expired_request, replay
+    retired_identity, retired_authority, malformed_request, expired_request, replay
 };
 struct MockGateResult {
     MockGateReason reason{MockGateReason::no_permit};

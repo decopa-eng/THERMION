@@ -506,14 +506,14 @@
     ],
     "rev01_receipt": "WF07-SAFETY-REV01-RECEIPT.json",
     "safety_checks_per_profile": 239,
-    "next": "Verify isolated output gate denial witness and review retirement semantics; no permit or backend.",
+    "next": "Verify retirement after STOP/fault/feedback or context interruption and clock revalidation, no backend or permit.",
     "receipt": "WF07-SAFETY-REV02-RECEIPT.json",
     "tested_commit": "4dcccd76548fb6a0e0001e8407fa10c3a28307aa",
     "run_id": 51739931658,
     "gate": {
-      "status": "INHIBIT_ONLY_HOST_GATE_CI_PENDING",
+      "status": "GATE_REV02_CI_PENDING",
       "module": "thm_output_gate",
-      "contract_revision": 1,
+      "contract_revision": 2,
       "scope": "HOST_ONLY_DENIAL_WITNESS",
       "physical_operation_authorized": false,
       "product_tasks_closed": 0,
@@ -522,7 +522,9 @@
         "firmware/host/components/thm_output_gate/include/thm/mock_output_gate.hpp",
         "firmware/host/components/thm_output_gate/mock_output_gate.cpp",
         "firmware/host/tests/gate_tests.cpp"
-      ]
+      ],
+      "rev01_receipt": "WF07-GATE-REV01-RECEIPT.json",
+      "checks_per_profile": 61
     }
   }
 }

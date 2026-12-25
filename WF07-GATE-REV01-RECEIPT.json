@@ -1,0 +1,54 @@
+{
+  "status": "VERIFIED_INHIBIT_ONLY_GATE_REV01",
+  "tested_commit": "2d50a32e8c9eb31f843b24c99eb1a02172bd75cc",
+  "run_id": 51740610156,
+  "host_jobs": [
+    {
+      "job_id": 159950392937,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "safety_checks": 239,
+      "gate_checks": 61,
+      "ctest_cases": 5,
+      "translation_units": 10,
+      "sanitized": true,
+      "effective_cpp_standard": "gnu++23",
+      "warning_markers": 0
+    },
+    {
+      "job_id": 159950393201,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "safety_checks": 239,
+      "gate_checks": 61,
+      "ctest_cases": 5,
+      "translation_units": 10,
+      "sanitized": false,
+      "effective_cpp_standard": "gnu++23",
+      "warning_markers": 0
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51740610174,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51740610172,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51740610202,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    }
+  ],
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "scope": "Host-only denial witness; no permit, backend, target or physical operation.",
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0
+}
