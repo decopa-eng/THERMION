@@ -46,43 +46,46 @@ def verify_artifact(path, expected_size, expected_sha256):
     fd = None
     total = 0
     try:
-        # Reject nonregular files and final-component links before opening.
-        # NOFOLLOW/NONBLOCK add protection where supported; no hostile-directory claim.
-        before = os.lstat(path)
-        if not _regular(before):
-            return Result("not_regular")
-        if before.st_size != expected_size:
-            return Result("size_mismatch")
-        flags = (os.O_RDONLY | getattr(os, "O_BINARY", 0)
-                 | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
-        fd = os.open(path, flags)
-        opened = os.fstat(fd)
-        if not _regular(opened) or _identity(opened) != _identity(before):
-            return Result("file_changed")
-        digest = hashlib.sha256()
-        while total < expected_size:
-            chunk = os.read(fd, min(CHUNK_BYTES, expected_size - total))
-            if not chunk:
+        try:
+            # Reject nonregular files and final-component links before opening.
+            # NOFOLLOW/NONBLOCK add protection where supported; no hostile-directory claim.
+            before = os.lstat(path)
+            if not _regular(before):
+                return Result("not_regular")
+            if before.st_size != expected_size:
+                return Result("size_mismatch")
+            flags = (os.O_RDONLY | getattr(os, "O_BINARY", 0)
+                     | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
+            fd = os.open(path, flags)
+            opened = os.fstat(fd)
+            if not _regular(opened) or _identity(opened) != _identity(before):
+                return Result("file_changed")
+            digest = hashlib.sha256()
+            while total < expected_size:
+                chunk = os.read(fd, min(CHUNK_BYTES, expected_size - total))
+                if not chunk:
+                    return Result("file_changed", total)
+                digest.update(chunk)
+                total += len(chunk)
+            # Read no more than one additional byte to detect growth.
+            if os.read(fd, 1):
                 return Result("file_changed", total)
-            digest.update(chunk)
-            total += len(chunk)
-        # Read no more than one additional byte to detect growth.
-        if os.read(fd, 1):
-            return Result("file_changed", total)
-        after = os.fstat(fd)
-        current = os.lstat(path)
-        if (not _regular(after) or not _regular(current)
-                or _identity(after) != _identity(opened)
-                or _identity(current) != _identity(opened)):
-            return Result("file_changed", total)
-        if not hmac.compare_digest(digest.hexdigest(), expected_sha256):
-            return Result("digest_mismatch", total)
-        return Result("bytes_match", total)
+            after = os.fstat(fd)
+            current = os.lstat(path)
+            if (not _regular(after) or not _regular(current)
+                    or _identity(after) != _identity(opened)
+                    or _identity(current) != _identity(opened)):
+                return Result("file_changed", total)
+            if not hmac.compare_digest(digest.hexdigest(), expected_sha256):
+                return Result("digest_mismatch", total)
+            return Result("bytes_match", total)
+        finally:
+            if fd is not None:
+                # A failed close invalidates even a matching digest. Do not
+                # retry close: descriptor ownership may already be released.
+                os.close(fd)
     except (OSError, ValueError, OverflowError, TypeError):
         return Result("io_unavailable", total)
-    finally:
-        if fd is not None:
-            os.close(fd)
 
 
 def main():
