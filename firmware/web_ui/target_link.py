@@ -43,6 +43,7 @@ def normalized_commands(rows,profile,root):
             require([x for x in args if x.startswith("-std=")][-1]=="-std=gnu++23" and "-Werror" in args,
                     "first-party flags")
             require(any(pathlib.Path(x).name=="riscv32-esp-elf-g++" for x in args[:3]),"first-party compiler")
+            require(args.count("-fstack-usage")==1,"missing or repeated stack accounting flag")
             require([x for x in args if re.fullmatch(r"-O(?:[0-3sgz]|fast)?",x)][-1]=="-Os","optimization")
             args=["<RETENTION>" if x==marker else x for x in args]
         else:
@@ -92,7 +93,31 @@ def check_module_imports(owner,imports,definitions):
         allowed.update(definitions[dependency])
     require(imports<=allowed,"unexpected dependency "+owner+": "+", ".join(sorted(imports-allowed)))
 
-def module_objects(build):
+def parse_stack_rows(content):
+    rows=[]
+    for line in content.splitlines():
+        if not line.strip():
+            continue
+        fields=line.split("\t")
+        require(len(fields)==3 and fields[0].strip() and fields[1].isascii() and
+                fields[1].isdecimal(),"invalid stack row: "+line)
+        label,size,kind=fields
+        require(kind in {"static","dynamic,bounded"},"unbounded or unknown stack qualifier: "+kind)
+        rows.append({"function":label,"bytes":int(size),"qualifier":kind})
+    require(rows,"empty stack report")
+    require(len({r["function"] for r in rows})==len(rows),"ambiguous stack label")
+    return sorted(rows,key=lambda r:(-r["bytes"],r["function"]))
+
+def stack_report(path,root):
+    report=path.with_suffix(".su")
+    require(report.is_file(),"missing stack report: "+str(report))
+    data=report.read_text().replace(str(root)+"/","")
+    rows=parse_stack_rows(data)
+    return {"scope":"COMPILER_PER_FUNCTION_FRAME_ESTIMATE_NOT_PEAK",
+            "rows":rows,"maximum_frame_bytes":max(r["bytes"] for r in rows),
+            "bounded_dynamic_rows":sum(r["qualifier"]=="dynamic,bounded" for r in rows)}
+
+def module_objects(build,root):
     objects={}
     definitions={}
     imports={}
@@ -105,7 +130,8 @@ def module_objects(build):
         values=run("riscv32-esp-elf-size","-B",str(path)).splitlines()[-1].split()
         text,data,bss,total=map(int,values[:4])
         require(text+data+bss==total,"object size arithmetic")
-        objects[owner]={"text":text,"data":data,"bss":bss,"undefined_symbols":sorted(imports[owner])}
+        objects[owner]={"text":text,"data":data,"bss":bss,"undefined_symbols":sorted(imports[owner]),
+                        "stack":stack_report(path,root)}
     for owner in OWNERS:
         check_module_imports(owner,imports[owner],definitions)
     return objects
@@ -153,14 +179,17 @@ def inspect(root,profile,gzip):
                  any(k in x for k in ("__throw_out_of_range","__cxa_throw","__cxa_allocate_exception",
                                       "operator new(","operator delete("))]
     interesting.sort()
-    modules=module_objects(build)
+    modules=module_objects(build,root)
+    entries=list(build.rglob("entry.cpp.obj"))
+    require(len(entries)==1,"entry object inventory")
+    entry_stack=stack_report(entries[0],root)
     cmds=normalized_commands(json.loads((build/"compile_commands.json").read_text()),profile,root)
     return {"retention_profile":profile,"asset_symbol_bytes":asset[0][1] if asset else 0,
             "asset_bytes_verified":bool(profile),"normalized_command_sha256":sha(json.dumps(cmds).encode()),
             "compile_commands":len(cmds),"sdkconfig_sha256":sha((work/"sdkconfig").read_bytes()),
             "map_sha256":sha(mapfile.read_bytes()),"resources":resources,
             "owner":{"text":ot,"data":od,"bss":ob,"undefined_symbols":imports},
-            "selected_linked_support_symbols":interesting,"modules":modules}
+            "selected_linked_support_symbols":interesting,"modules":modules,"entry_stack":entry_stack}
 
 def main():
     require(ROOT==pathlib.Path("/work/web_ui"),"not disposable root")
@@ -169,17 +198,20 @@ def main():
     packed=generate(ROOT/"assets/index.html",ROOT/"generated/web_asset_data.hpp")
     gzip=encode((ROOT/"assets/index.html").read_bytes())
     inputs={str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in (
-        ROOT/"assets/index.html",ROOT/"pack_asset.py",ROOT/"web_asset.cpp",ROOT/"include/web_asset.hpp",
+        ROOT/"assets/index.html",ROOT/"pack_asset.py",ROOT/"target_link.py",ROOT/"web_asset.cpp",ROOT/"include/web_asset.hpp",
         ROOT/"generated/web_asset_data.hpp",*(ROOT/(name+".cpp") for name in OWNERS if name!="web_asset"),
         *(ROOT/"include"/(name+".hpp") for name in OWNERS if name!="web_asset"),
         work/"CMakeLists.txt",work/"sdkconfig.defaults",
         work/"main/CMakeLists.txt",work/"main/entry.cpp")}
+    measure_source=ROOT.parent/"target_mock/measure_elf.py"
+    measure_hash=sha(measure_source.read_bytes())
     results=[]
     for profile in (0,1,2):
         print(run("idf.py","-B","build","-DIDF_TARGET=esp32c3",f"-DTHM_WEB_RETAIN={profile}","reconfigure",cwd=work),flush=True)
         print(run("ninja","-C","build","thm_web_target.elf",cwd=work),flush=True)
         results.append(inspect(ROOT,profile,gzip))
         require(all(sha((ROOT/p).read_bytes())==digest for p,digest in inputs.items()),"source drift")
+        require(sha(measure_source.read_bytes())==measure_hash,"measurement helper drift")
     a,b,c=results
     require(a["sdkconfig_sha256"]==b["sdkconfig_sha256"]==c["sdkconfig_sha256"],"config drift")
     require(a["normalized_command_sha256"]==b["normalized_command_sha256"]==c["normalized_command_sha256"],"compile command drift")
@@ -188,7 +220,8 @@ def main():
     keys=("allocated_file_backed_section_bytes","allocated_nobits_section_bytes","load_file_bytes_unique")
     print("THERMION_WEB_LINK_EXPERIMENT "+json.dumps({
         "scope":"THREE_PROFILE_STATIC_WEB_COMPOSITION_LINK_ONLY_NOT_FEATURE_EQUIVALENT_PRODUCT",
-        "asset":packed,"source_inventory":inputs,"baseline":a,"retained":b,"composition":c,
+        "asset":packed,"source_inventory":inputs,"measurement_helper_sha256":measure_hash,
+        "baseline":a,"retained":b,"composition":c,
         "delta":{k:b["resources"][k]-a["resources"][k] for k in keys},
         "composition_delta_from_asset":{k:c["resources"][k]-b["resources"][k] for k in keys},
         "composition_delta_from_baseline":{k:c["resources"][k]-a["resources"][k] for k in keys},
@@ -199,7 +232,7 @@ def selftest():
     root=pathlib.Path("/fixture")
     def rows(profile):
         return [{"directory":str(root),"file":str(root/p),"arguments":["riscv32-esp-elf-g++",
-                "-Os","-std=gnu++23","-Werror",f"-DTHM_WEB_RETAIN={profile}",p]}
+                "-Os","-std=gnu++23","-Werror","-fstack-usage",f"-DTHM_WEB_RETAIN={profile}",p]}
                 for p in tuple(name+".cpp" for name in OWNERS)+("target/main/entry.cpp",)]
     a,b,c=rows(0),rows(1),rows(2)
     require(normalized_commands(a,0,root)==normalized_commands(b,1,root)==normalized_commands(c,2,root),"normalized fixture")
@@ -210,6 +243,7 @@ def selftest():
     definitions={owner:{owner+"_symbol"} for owner in OWNERS}
     check_module_imports("web_lifecycle",{"memcpy","web_transfer_symbol"},definitions)
     require(raw_symbols("memcpy U\n".replace(chr(10),""),True)=={"memcpy"},"raw undefined fixture")
+    require(parse_stack_rows("f\t16\tstatic\ng\t32\tdynamic,bounded")[0]["bytes"]==32,"stack positive fixture")
     negatives=[
         lambda:normalized_commands(a[:1],0,root),
         lambda:normalized_commands(a+[a[0]],0,root),
@@ -226,6 +260,13 @@ def selftest():
         lambda:check_module_imports("web_lifecycle",{"web_asset_symbol"},definitions),
         lambda:check_module_imports("web_response",{"malloc"},definitions),
         lambda:raw_symbols("memcpy W",True),
+        lambda:parse_stack_rows(""),
+        lambda:parse_stack_rows("f\t-1\tstatic"),
+        lambda:parse_stack_rows("f\t8\tdynamic"),
+        lambda:parse_stack_rows("f\t8\tunknown"),
+        lambda:parse_stack_rows("f\t8"),
+        lambda:parse_stack_rows("f\t8\tstatic\nf\t9\tstatic"),
+        lambda:normalized_commands([{**a[0],"arguments":[x for x in a[0]["arguments"] if x!="-fstack-usage"]},*a[1:]],0,root),
     ]
     for fn in negatives:
         try:fn()
