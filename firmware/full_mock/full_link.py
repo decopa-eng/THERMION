@@ -62,6 +62,10 @@ def compare_static(full,layout):
         limits+=1
     require(resources["allocated_file_backed_section_bytes"]<=ref["file_backed_bytes"],
             "full ELF file-backed growth")
+    # Rev170 exact target receipt; tighten the aggregate cap without
+    # replacing the original independent section or function reference.
+    require(resources["allocated_file_backed_section_bytes"]<=169260,
+            "Rev170 full ELF file-backed growth")
     # Tail growth may accompany IRAM code savings. Bound the shared region
     # using its alias section; never count the dummy as physical RAM.
     require(layout["combined"]["shared_dram_alias_bytes"]<=expected[".dram0.dummy"]["bytes"],
@@ -83,6 +87,8 @@ def compare_static(full,layout):
     require(rows==109 and limits==12,"reference metric inventory")
     return {"reference_commit":ref["tested_commit"],"section_limits":limits,
             "extension_function_limits":rows,"file_backed_limit":ref["file_backed_bytes"],
+            "tightened_file_backed_limit":169260,
+            "tightened_reference_commit":"36ac2301fbea204ea4eb50111db476e4ba647f4b",
             "regressions":0,"product_budget":False,"runtime_measured":False}
 
 def main():
@@ -143,12 +149,13 @@ def main():
     # Bind generated image to the exact full ELF; delete it immediately.
     packed=c.measure_packed_image(12,full["elf_sha256"])
     require(inventory()==prepared_full,"source drift during packaging")
-    # Rev163 actual SDK-generated full app receipt; independent of ELF sums.
-    require(type(packed["image_bytes"]) is int and 0<packed["image_bytes"]<=170192,
+    # Rev163 original SDK-generated full app receipt; Rev170 tightened cap.
+    # Packed size is independent of ELF sums.
+    require(type(packed["image_bytes"]) is int and 0<packed["image_bytes"]<=170176,
             "full packed mock image growth")
     print("THERMION_FULL_MOCK_PACKED_BUDGET "+json.dumps({
-        "reference_commit":"68a0ed0eb3da6acc8e2dbf560c891aa45534b524",
-        "limit_bytes":170192,"observed_bytes":packed["image_bytes"],
+        "reference_commit":"36ac2301fbea204ea4eb50111db476e4ba647f4b",
+        "limit_bytes":170176,"observed_bytes":packed["image_bytes"],
         "regressions":0,"product_budget":False},sort_keys=True),flush=True)
     print("THERMION_FULL_MOCK_PACKED_IMAGE "+json.dumps({
         "scope":"DISPOSABLE_FULL_BOUNDED_MOCK_APP_BIN_ONLY","packed":packed,

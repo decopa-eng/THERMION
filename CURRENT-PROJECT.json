@@ -76240,7 +76240,7 @@
     "checkpoint_result_storage_experiment": {
       "revision": 170,
       "input_commit": "3a5805907d4e000593c83305492b02e9c76288e5",
-      "status": "HOST_PASS_TARGET_PENDING",
+      "status": "RETAINED_MEASURED_SIZE_SAVING_NO_STACK_CHANGE",
       "scope": "PRIVATE_CHECKPOINT_ENCODER_OPTIONAL_RETURN_STORAGE_ONLY",
       "baseline_frame_bytes": 224,
       "baseline_full_file_backed_bytes": 169264,
@@ -76272,7 +76272,43 @@
         51867026794,
         51867026789,
         51867026763
-      ]
+      ],
+      "full": {
+        "run_id": 51867026822,
+        "job_id": 160355037545,
+        "conclusion": "success",
+        "checkout_verified": true,
+        "file_backed_bytes": 169260,
+        "packed_bytes": 170176,
+        "encoder_frame_bytes": 224,
+        "put_image_frame_bytes": 112,
+        "decoder_frame_bytes": 240,
+        "section_limits": 12,
+        "function_limits": 109,
+        "regressions": 0,
+        "warning_markers": 0,
+        "nobits_delta": 0,
+        "packed_sha256": "9e9244e739ed6c062fdeee6c72cb62e19506cc7161a9107018134b17eecd1e30",
+        "elf_sha256": "3e41a4a2c684183e61ee4798871f2946ad2c266ba783c473ebea00dcf8e88539",
+        "embedded_and_appended_hash_verified": true,
+        "artifacts_retained": false
+      },
+      "extension": {
+        "run_id": 51867026761,
+        "job_id": 160355037421,
+        "conclusion": "success",
+        "checkout_verified": true,
+        "file_backed_bytes": 140986,
+        "baseline_file_backed_bytes": 140990,
+        "warning_markers": 0
+      },
+      "tightened_guard": {
+        "status": "CANDIDATE_PENDING_CI",
+        "file_backed_limit": 169260,
+        "packed_limit": 170176,
+        "reference_commit": "36ac2301fbea204ea4eb50111db476e4ba647f4b",
+        "original_function_and_section_reference_preserved": true
+      }
     }
   },
   "wf11": {
