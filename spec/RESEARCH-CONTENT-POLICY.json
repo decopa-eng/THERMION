@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "status": "ANALYST_CONTENT_NAVIGATION",
+  "rules": [
+    {
+      "id": "hardware",
+      "domains": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC07"
+      ],
+      "pattern": "gpio|pin(?:s|out)?\\b|strap|board revision|pcb|brownout|partial.power|reset|actuator|zero.cross|relay|triac"
+    },
+    {
+      "id": "sensor",
+      "domains": [
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC07"
+      ],
+      "pattern": "\\badc\\b|\\bntc\\b|thermistor|calibrat|metrolog|sensor|sample validity|sample age|uncertainty"
+    },
+    {
+      "id": "control",
+      "domains": [
+        "AC03",
+        "AC07",
+        "AC08",
+        "AC09",
+        "AC10",
+        "AC11"
+      ],
+      "pattern": "thermal|heater|fan\\b|\\bpid\\b|watchdog|interrupt|isr\\b|deadline|regulation|authority|re.arm|mode transition|timer|scheduler|notification|zero.cross"
+    },
+    {
+      "id": "storage",
+      "domains": [
+        "AC13",
+        "AC14",
+        "AC15"
+      ],
+      "pattern": "\\bnvs\\b|persist|durab|storage|schema|migration|transaction|commit failure|factory reset"
+    },
+    {
+      "id": "update",
+      "domains": [
+        "AC02",
+        "AC15",
+        "AC22"
+      ],
+      "pattern": "\\bota\\b|bootloader|partition|rollback|recovery|image identity|flash layout|secure boot|firmware update"
+    },
+    {
+      "id": "network",
+      "domains": [
+        "AC12",
+        "AC16",
+        "AC17",
+        "AC18",
+        "AC19"
+      ],
+      "pattern": "wi.fi|wifi|\\bmqtt\\b|\\bhttp\\b|websocket|\\btls\\b|crypto|lwip|\\btcp\\b|pbuf|dhcp|\\bdns\\b|network|socket|netif|reconnect|transport|authentic|authoriz|credential|\\bble\\b|fragment"
+    },
+    {
+      "id": "printer",
+      "domains": [
+        "AC12",
+        "AC16",
+        "AC17",
+        "AC24"
+      ],
+      "pattern": "bambu|klipper|moonraker|snapmaker|prusa|printer|material|interoperab|provider metadata"
+    },
+    {
+      "id": "ui",
+      "domains": [
+        "AC20",
+        "AC21"
+      ],
+      "pattern": "button|\\bled\\b|dashboard|web ui|local ui|diagnostic|console|log ring|user interface|indicator|capabilit"
+    },
+    {
+      "id": "build",
+      "domains": [
+        "AC22",
+        "AC23",
+        "AC25"
+      ],
+      "pattern": "esp.idf|sdk|compiler|linker|\\belf\\b|libc|toolchain|dependenc|archive|relocat|symbol|risc.v|\\blto\\b|\\babi\\b|component|codegen"
+    },
+    {
+      "id": "resource",
+      "domains": [
+        "AC03",
+        "AC10",
+        "AC17",
+        "AC18",
+        "AC19",
+        "AC20",
+        "AC22"
+      ],
+      "pattern": "\\bram\\b|heap|stack|budget|resource|allocation|buffer|\\bcpu\\b|performance|placement|latency|timing|workload|queue|measurement|ownership|lifetime|memory|cache|optimization"
+    },
+    {
+      "id": "verification",
+      "domains": [
+        "AC22",
+        "AC23",
+        "AC25"
+      ],
+      "pattern": "test|model|audit|evidence|validation|qualif|acceptance|provenance|fixture|regression|correction|reproducib"
+    },
+    {
+      "id": "dragon",
+      "domains": [
+        "AC24",
+        "AC25"
+      ],
+      "pattern": "dragonbreath|dragoncore|dragon.core"
+    },
+    {
+      "id": "conditional",
+      "domains": [
+        "AC24",
+        "AC25"
+      ],
+      "pattern": "conditional|unresolved|not applicable|optional feature|scope candidate"
+    },
+    {
+      "id": "continuity",
+      "domains": [
+        "AC25"
+      ],
+      "pattern": "handoff|catalogue|consolidat|inventory|provenance|source identity|correction ledger"
+    }
+  ],
+  "scope": "All tracked research files. Markdown content scanned by title, section headings and bounded body-line matches; linked evidence identity is not independent semantic validation.",
+  "report_exclusion": [
+    "research/RESEARCH-TO-WORKFLOW.md"
+  ],
+  "generated_exclusion": [],
+  "source_packages": 98
+}

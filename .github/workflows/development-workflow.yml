@@ -3,6 +3,10 @@ on:
   push:
     paths:
       - 'DEVELOPMENT-WORKFLOW.json'
+      - 'spec/RESEARCH-APPLICATION.json'
+      - 'spec/RESEARCH-CONTENT-POLICY.json'
+      - 'tools/audit_research_content.cjs'
+      - 'research/**'
       - 'research/**/*.md'
       - 'research/RESEARCH-TO-WORKFLOW.json'
       - 'research/agent02/dragon-structure-r027.json'
@@ -18,6 +22,10 @@ on:
   pull_request:
     paths:
       - 'DEVELOPMENT-WORKFLOW.json'
+      - 'spec/RESEARCH-APPLICATION.json'
+      - 'spec/RESEARCH-CONTENT-POLICY.json'
+      - 'tools/audit_research_content.cjs'
+      - 'research/**'
       - 'research/**/*.md'
       - 'research/RESEARCH-TO-WORKFLOW.json'
       - 'research/agent02/dragon-structure-r027.json'
@@ -46,3 +54,5 @@ jobs:
         run: node tools/check_workflow_evidence_policy.cjs
       - name: Validate research use and source routing
         run: node tools/check_research_workflow.cjs
+      - name: Audit task-level research use and actual report content
+        run: node tools/audit_research_content.cjs /tmp/thermion-research-application-audit.json

@@ -1053,6 +1053,90 @@
       ],
       "source": "research/CONSOLIDATED-RESEARCH.md",
       "anchor": "B.2 domain register and M"
+    },
+    {
+      "id": "A01-BAMBU",
+      "domains": [
+        "AC12",
+        "AC16",
+        "AC17",
+        "AC24"
+      ],
+      "source": "research/agent01/CONSOLIDATED-RESEARCH.md",
+      "anchor": "Bambu Lab",
+      "explicit_tasks": [
+        "THM-WP-INT-02",
+        "THM-WP-INT-06",
+        "THM-WP-INT-07",
+        "THM-WP-INT-08",
+        "THM-WP-INT-09",
+        "THM-WP-INT-10",
+        "THM-WP-INT-11",
+        "THM-WP-INT-12"
+      ]
+    },
+    {
+      "id": "A01-KLIPPER",
+      "domains": [
+        "AC12",
+        "AC16",
+        "AC17",
+        "AC24"
+      ],
+      "source": "research/agent01/CONSOLIDATED-RESEARCH.md",
+      "anchor": "Klipper and Moonraker (upstream)",
+      "explicit_tasks": [
+        "THM-WP-INT-03",
+        "THM-WP-INT-06",
+        "THM-WP-INT-07",
+        "THM-WP-INT-08",
+        "THM-WP-INT-09",
+        "THM-WP-INT-10",
+        "THM-WP-INT-11",
+        "THM-WP-INT-12"
+      ]
+    },
+    {
+      "id": "A01-SNAPMAKER",
+      "domains": [
+        "AC12",
+        "AC16",
+        "AC17",
+        "AC24"
+      ],
+      "source": "research/agent01/CONSOLIDATED-RESEARCH.md",
+      "anchor": "Snapmaker",
+      "explicit_tasks": [
+        "THM-WP-INT-04",
+        "THM-WP-INT-06",
+        "THM-WP-INT-07",
+        "THM-WP-INT-08",
+        "THM-WP-INT-09",
+        "THM-WP-INT-10",
+        "THM-WP-INT-11",
+        "THM-WP-INT-12"
+      ]
+    },
+    {
+      "id": "A01-PRUSA",
+      "domains": [
+        "AC12",
+        "AC16",
+        "AC17",
+        "AC24"
+      ],
+      "source": "research/agent01/CONSOLIDATED-RESEARCH.md",
+      "anchor": "Prusa",
+      "explicit_tasks": [
+        "THM-WP-INT-05",
+        "THM-WP-INT-06",
+        "THM-WP-INT-07",
+        "THM-WP-INT-08",
+        "THM-WP-INT-09",
+        "THM-WP-INT-10",
+        "THM-WP-INT-11",
+        "THM-WP-INT-12"
+      ]
     }
   ],
   "tasks": [
@@ -10939,6 +11023,7 @@
         "thm_local_ui",
         "thm_modes",
         "thm_mqtt",
+        "thm_printer_bambu",
         "thm_printer_common",
         "thm_provisioning",
         "thm_tls",
@@ -10978,9 +11063,10 @@
         "A01-ORTAK-10",
         "WIFI-03",
         "WIFI-04",
-        "MASTER"
+        "MASTER",
+        "A01-BAMBU"
       ],
-      "evidence_required": "Selected provider/model/firmware and per-field validity; original fixtures, reviewed optional scope and authorized interoperability.",
+      "evidence_required": "Selected provider/model/firmware and per-field validity; original fixtures, reviewed optional scope and authorized interoperability. Selected Bambu Lab model/firmware interface, actual field validity and qualified compatibility; no inferred provider parity.",
       "state": "REVIEW_REQUIRED",
       "conditional": true
     },
@@ -11005,6 +11091,7 @@
         "thm_modes",
         "thm_mqtt",
         "thm_printer_common",
+        "thm_printer_klipper",
         "thm_provisioning",
         "thm_tls",
         "thm_web_ui",
@@ -11043,9 +11130,10 @@
         "A01-ORTAK-10",
         "WIFI-03",
         "WIFI-04",
-        "MASTER"
+        "MASTER",
+        "A01-KLIPPER"
       ],
-      "evidence_required": "Selected provider/model/firmware and per-field validity; original fixtures, reviewed optional scope and authorized interoperability.",
+      "evidence_required": "Selected provider/model/firmware and per-field validity; original fixtures, reviewed optional scope and authorized interoperability. Selected Klipper and Moonraker (upstream) model/firmware interface, actual field validity and qualified compatibility; no inferred provider parity.",
       "state": "REVIEW_REQUIRED",
       "conditional": true
     },
@@ -11070,6 +11158,7 @@
         "thm_modes",
         "thm_mqtt",
         "thm_printer_common",
+        "thm_printer_snapmaker",
         "thm_provisioning",
         "thm_tls",
         "thm_web_ui",
@@ -11108,9 +11197,10 @@
         "A01-ORTAK-10",
         "WIFI-03",
         "WIFI-04",
-        "MASTER"
+        "MASTER",
+        "A01-SNAPMAKER"
       ],
-      "evidence_required": "Selected provider/model/firmware and per-field validity; original fixtures, reviewed optional scope and authorized interoperability.",
+      "evidence_required": "Selected provider/model/firmware and per-field validity; original fixtures, reviewed optional scope and authorized interoperability. Selected Snapmaker model/firmware interface, actual field validity and qualified compatibility; no inferred provider parity.",
       "state": "REVIEW_REQUIRED",
       "conditional": true
     },
@@ -11135,6 +11225,7 @@
         "thm_modes",
         "thm_mqtt",
         "thm_printer_common",
+        "thm_printer_prusa",
         "thm_provisioning",
         "thm_tls",
         "thm_web_ui",
@@ -11173,9 +11264,10 @@
         "A01-ORTAK-10",
         "WIFI-03",
         "WIFI-04",
-        "MASTER"
+        "MASTER",
+        "A01-PRUSA"
       ],
-      "evidence_required": "Selected provider/model/firmware and per-field validity; original fixtures, reviewed optional scope and authorized interoperability.",
+      "evidence_required": "Selected provider/model/firmware and per-field validity; original fixtures, reviewed optional scope and authorized interoperability. Selected Prusa model/firmware interface, actual field validity and qualified compatibility; no inferred provider parity.",
       "state": "REVIEW_REQUIRED",
       "conditional": true
     },
@@ -11199,7 +11291,11 @@
         "thm_local_ui",
         "thm_modes",
         "thm_mqtt",
+        "thm_printer_bambu",
         "thm_printer_common",
+        "thm_printer_klipper",
+        "thm_printer_prusa",
+        "thm_printer_snapmaker",
         "thm_provisioning",
         "thm_tls",
         "thm_web_ui",
@@ -11238,7 +11334,11 @@
         "A01-ORTAK-10",
         "WIFI-03",
         "WIFI-04",
-        "MASTER"
+        "MASTER",
+        "A01-BAMBU",
+        "A01-KLIPPER",
+        "A01-SNAPMAKER",
+        "A01-PRUSA"
       ],
       "evidence_required": "Selected provider/model/firmware and per-field validity; original fixtures, reviewed optional scope and authorized interoperability.",
       "state": "REVIEW_REQUIRED",
@@ -11264,7 +11364,11 @@
         "thm_local_ui",
         "thm_modes",
         "thm_mqtt",
+        "thm_printer_bambu",
         "thm_printer_common",
+        "thm_printer_klipper",
+        "thm_printer_prusa",
+        "thm_printer_snapmaker",
         "thm_provisioning",
         "thm_tls",
         "thm_web_ui",
@@ -11303,7 +11407,11 @@
         "A01-ORTAK-10",
         "WIFI-03",
         "WIFI-04",
-        "MASTER"
+        "MASTER",
+        "A01-BAMBU",
+        "A01-KLIPPER",
+        "A01-SNAPMAKER",
+        "A01-PRUSA"
       ],
       "evidence_required": "Selected provider/model/firmware and per-field validity; original fixtures, reviewed optional scope and authorized interoperability.",
       "state": "REVIEW_REQUIRED",
@@ -11329,7 +11437,11 @@
         "thm_local_ui",
         "thm_modes",
         "thm_mqtt",
+        "thm_printer_bambu",
         "thm_printer_common",
+        "thm_printer_klipper",
+        "thm_printer_prusa",
+        "thm_printer_snapmaker",
         "thm_provisioning",
         "thm_tls",
         "thm_web_ui",
@@ -11368,7 +11480,11 @@
         "A01-ORTAK-10",
         "WIFI-03",
         "WIFI-04",
-        "MASTER"
+        "MASTER",
+        "A01-BAMBU",
+        "A01-KLIPPER",
+        "A01-SNAPMAKER",
+        "A01-PRUSA"
       ],
       "evidence_required": "Selected provider/model/firmware and per-field validity; original fixtures, reviewed optional scope and authorized interoperability.",
       "state": "REVIEW_REQUIRED",
@@ -11394,7 +11510,11 @@
         "thm_local_ui",
         "thm_modes",
         "thm_mqtt",
+        "thm_printer_bambu",
         "thm_printer_common",
+        "thm_printer_klipper",
+        "thm_printer_prusa",
+        "thm_printer_snapmaker",
         "thm_provisioning",
         "thm_tls",
         "thm_web_ui",
@@ -11433,7 +11553,11 @@
         "A01-ORTAK-10",
         "WIFI-03",
         "WIFI-04",
-        "MASTER"
+        "MASTER",
+        "A01-BAMBU",
+        "A01-KLIPPER",
+        "A01-SNAPMAKER",
+        "A01-PRUSA"
       ],
       "evidence_required": "Selected provider/model/firmware and per-field validity; original fixtures, reviewed optional scope and authorized interoperability.",
       "state": "REVIEW_REQUIRED",
@@ -11459,7 +11583,11 @@
         "thm_local_ui",
         "thm_modes",
         "thm_mqtt",
+        "thm_printer_bambu",
         "thm_printer_common",
+        "thm_printer_klipper",
+        "thm_printer_prusa",
+        "thm_printer_snapmaker",
         "thm_provisioning",
         "thm_tls",
         "thm_web_ui",
@@ -11500,7 +11628,11 @@
         "WIFI-04",
         "DF-05",
         "DF-11",
-        "MASTER"
+        "MASTER",
+        "A01-BAMBU",
+        "A01-KLIPPER",
+        "A01-SNAPMAKER",
+        "A01-PRUSA"
       ],
       "evidence_required": "Selected provider/model/firmware and per-field validity; original fixtures, reviewed optional scope and authorized interoperability.",
       "state": "REVIEW_REQUIRED",
@@ -11526,7 +11658,11 @@
         "thm_local_ui",
         "thm_modes",
         "thm_mqtt",
+        "thm_printer_bambu",
         "thm_printer_common",
+        "thm_printer_klipper",
+        "thm_printer_prusa",
+        "thm_printer_snapmaker",
         "thm_provisioning",
         "thm_tls",
         "thm_web_ui",
@@ -11566,7 +11702,11 @@
         "WIFI-03",
         "WIFI-04",
         "DF-11",
-        "MASTER"
+        "MASTER",
+        "A01-BAMBU",
+        "A01-KLIPPER",
+        "A01-SNAPMAKER",
+        "A01-PRUSA"
       ],
       "evidence_required": "Selected provider/model/firmware and per-field validity; original fixtures, reviewed optional scope and authorized interoperability.",
       "state": "REVIEW_REQUIRED",
@@ -11592,7 +11732,11 @@
         "thm_local_ui",
         "thm_modes",
         "thm_mqtt",
+        "thm_printer_bambu",
         "thm_printer_common",
+        "thm_printer_klipper",
+        "thm_printer_prusa",
+        "thm_printer_snapmaker",
         "thm_provisioning",
         "thm_tls",
         "thm_web_ui",
@@ -11632,7 +11776,11 @@
         "WIFI-03",
         "WIFI-04",
         "DF-11",
-        "MASTER"
+        "MASTER",
+        "A01-BAMBU",
+        "A01-KLIPPER",
+        "A01-SNAPMAKER",
+        "A01-PRUSA"
       ],
       "evidence_required": "Selected provider/model/firmware and per-field validity; original fixtures, reviewed optional scope and authorized interoperability.",
       "state": "REVIEW_REQUIRED",
@@ -18621,7 +18769,11 @@
         "thm_mqtt",
         "thm_output_gate",
         "thm_platform",
+        "thm_printer_bambu",
         "thm_printer_common",
+        "thm_printer_klipper",
+        "thm_printer_prusa",
+        "thm_printer_snapmaker",
         "thm_provisioning",
         "thm_regulation",
         "thm_runtime",
@@ -18735,7 +18887,11 @@
         "thm_contracts",
         "thm_diagnostics",
         "thm_local_ui",
+        "thm_printer_bambu",
         "thm_printer_common",
+        "thm_printer_klipper",
+        "thm_printer_prusa",
+        "thm_printer_snapmaker",
         "thm_provisioning",
         "thm_web_ui"
       ],
@@ -19542,7 +19698,11 @@
         "thm_mqtt",
         "thm_output_gate",
         "thm_platform",
+        "thm_printer_bambu",
         "thm_printer_common",
+        "thm_printer_klipper",
+        "thm_printer_prusa",
+        "thm_printer_snapmaker",
         "thm_provisioning",
         "thm_regulation",
         "thm_runtime",
@@ -19939,6 +20099,8 @@
     "Domain-derived module and research-package associations are candidates; use actual relevant report findings and independently reviewed neutral contract before coding.",
     "Evidence requirement is a review target, not an approved physical procedure or completed task.",
     "Each original task has exactly one owner stage. Multiple sources/consumers do not change denominator.",
-    "Original current corrections and scope decisions take precedence; no raw reference code transfers."
-  ]
+    "Original current corrections and scope decisions take precedence; no raw reference code transfers.",
+    "Provider-specific sources and modules are explicitly scoped to selected adapters; common integration tasks may refer to multiple providers, not mandatory implementation of all."
+  ],
+  "source_package_count": 98
 }

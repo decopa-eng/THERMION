@@ -1760,6 +1760,7 @@
     "task_application": "spec/RESEARCH-APPLICATION.json",
     "task_application_count": 342,
     "content_audit": "tools/audit_research_content.cjs",
-    "application_requires_independent_review": true
+    "application_requires_independent_review": true,
+    "content_policy": "spec/RESEARCH-CONTENT-POLICY.json"
   }
 }
