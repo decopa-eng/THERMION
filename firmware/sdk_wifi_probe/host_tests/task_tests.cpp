@@ -1,4 +1,5 @@
-#include "sdk_task_sample.hpp"
+#include "sdk_task_sampler.hpp"
+#include <type_traits>
 #include <cstdio>
 #include <cstdlib>
 #include <limits>
@@ -19,6 +20,7 @@ extern "C" std::int64_t esp_timer_get_time(){
 }
 extern "C" UBaseType_t uxTaskGetSystemState(TaskStatus_t* out,UBaseType_t capacity,configRUN_TIME_COUNTER_TYPE* t){
     if(calls!=1||!out||!t||capacity!=16)std::abort();
+    for(UBaseType_t i=0;i<capacity;++i)if(out[i].xTaskNumber||out[i].ulRunTimeCounter)std::abort();
     ++calls;*t=total;
     for(UBaseType_t i=0;i<count&&i<capacity;++i)out[i]=rows[i];
     return count;
@@ -31,9 +33,12 @@ void check(bool pass,char const* name){++checks;if(!pass){++failures;std::printf
 int main(){
     using namespace thm;
     using S=TaskSampleStatus;using D=TaskDeltaStatus;
+    static_assert(!std::is_copy_constructible_v<SdkTaskSampler>);
+    static_assert(!std::is_move_constructible_v<SdkTaskSampler>);
+    SdkTaskSampler sampler;
     TaskSnapshot sample{};
 #ifdef THM_TEST_TASK_STATS
-    for(unsigned mode=0;mode<13;++mode){
+    for(unsigned mode=0;mode<16;++mode){
         calls=0;first=100;last=110;count=2;total=100;
         rows[0]={1,eReady,30};rows[1]={2,eBlocked,40};
         auto expected=S::sampled;
@@ -51,19 +56,22 @@ int main(){
         case 9:rows[1].eCurrentState=eDeleted;expected=S::invalid_roster;break;
         case 10:rows[1].eCurrentState=eInvalid;expected=S::invalid_roster;break;
         case 11:rows[1].ulRunTimeCounter=101;expected=S::invalid_roster;break;
+        case 12:total=99;expected=S::invalid_clock;break;
+        case 13:total=111;expected=S::invalid_clock;break;
+        case 14:total=110;break;
         default:break;
         }
         sample.count=16;sample.tasks[0]={99,99};
-        check(sample_task_counters(sample,boot,budget)==expected&&sample.status==expected,"sample status");
+        check(sampler.sample(sample,boot,budget)==expected&&sample.status==expected,"sample status");
         check(calls==expected_calls,"exact SDK order");
         check(sample.count==(expected==S::sampled?2U:0U)&&sample.boot_tag==(expected==S::sampled?7U:0U),"rejected sample empty");
         check(sample.tasks[0].id==(expected==S::sampled?1U:0U),"no stale task row");
     }
 #else
     sample.count=1;sample.tasks[0]={50,1};
-    check(sample_task_counters(sample,7,10)==S::unavailable&&sample.count==0&&sample.tasks[0].id==0,"disabled configuration inert");
+    check(sampler.sample(sample,7,10)==S::unavailable&&sample.count==0&&sample.tasks[0].id==0,"disabled configuration inert");
 #endif
-    for(unsigned mode=0;mode<15;++mode){
+    for(unsigned mode=0;mode<17;++mode){
         TaskSnapshot a{},b{};
         a.status=b.status=S::sampled;a.boot_tag=b.boot_tag=7;
         a.began_us=100;a.ended_us=110;b.began_us=200;b.ended_us=210;
@@ -86,6 +94,8 @@ int main(){
         case 11:b.count=17;expected=D::invalid;break;
         case 12:b.tasks[1].run_us=201;expected=D::invalid;break;
         case 13:a.boot_tag=b.boot_tag=0;expected=D::invalid;break;
+        case 14:a.total_us=99;expected=D::invalid;break;
+        case 15:b.total_us=211;expected=D::invalid;break;
         default:break;
         }
         TaskDelta delta{};delta.count=16;delta.tasks[0]={9,9};

@@ -22,7 +22,7 @@ def main(work):
     write(work/"sdkconfig.defaults","".join(f"{k}={v}\n" for k,v in settings.items()))
     write(work/"main/main.cpp",'extern "C" void app_main() {}\n')
     write(work/"main/CMakeLists.txt",'idf_component_register(SRCS "main.cpp" PRIV_REQUIRES task_probe)\n')
-    write(probe,'#include "sdk_task_sample.hpp"\n#include "freertos/FreeRTOS.h"\n#include "freertos/task.h"\nextern "C" { unsigned char thm_task_snapshot_abi[sizeof(thm::TaskSnapshot)]{}; unsigned char thm_task_delta_abi[sizeof(thm::TaskDelta)]{}; unsigned char thm_task_sdk_row_abi[sizeof(TaskStatus_t)]{}; }\n')
+    write(probe,'#include "sdk_task_sampler.hpp"\n#include "freertos/FreeRTOS.h"\n#include "freertos/task.h"\nextern "C" { unsigned char thm_task_snapshot_abi[sizeof(thm::TaskSnapshot)]{}; unsigned char thm_task_delta_abi[sizeof(thm::TaskDelta)]{}; unsigned char thm_task_sdk_row_abi[sizeof(TaskStatus_t)]{}; unsigned char thm_task_workspace_abi[sizeof(thm::SdkTaskSampler)]{}; }\n')
     write(work/"components/task_probe/CMakeLists.txt",
           "idf_component_register(SRCS "+quote(src)+' "abi.cpp" INCLUDE_DIRS '+quote(sdk)+
           " PRIV_REQUIRES freertos esp_timer)\ntarget_compile_options(${COMPONENT_LIB} PRIVATE "+FLAGS+")\n")
@@ -62,10 +62,11 @@ def main(work):
     require(all(x["qualifier"]!="dynamic" for x in rows),"unbounded stack")
     symbols=run("riscv32-esp-elf-nm","-P","-S",str(records[probe][0])).splitlines()
     sizes={}
-    for key in ("snapshot","delta","sdk_row"):
+    for key in ("snapshot","delta","sdk_row","workspace"):
         matches=[x.split() for x in symbols if x.startswith("thm_task_"+key+"_abi ")]
         require(len(matches)==1 and len(matches[0])==4 and matches[0][1] in {"B","D"},"ABI symbol")
         sizes[key]=int(matches[0][3],16)
+    require(sizes["workspace"]==16*sizes["sdk_row"],"workspace ABI not exact scratch capacity")
     print("THERMION_SDK_TASK_OBJECT "+json.dumps({"scope":"ISOLATED_DEBUG_STATS_OBJECTS_ONLY",
           "compiler":run("riscv32-esp-elf-g++","--version").splitlines()[0],
           "config":{k:config[k] for k in settings},"sdkconfig_sha256":sha(raw.encode()),

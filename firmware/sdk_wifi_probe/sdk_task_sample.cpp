@@ -1,12 +1,6 @@
-#include "sdk_task_sample.hpp"
-#include "sdkconfig.h"
-#if defined(CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS) && CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS && \
-    defined(CONFIG_FREERTOS_RUN_TIME_COUNTER_TYPE_U64) && CONFIG_FREERTOS_RUN_TIME_COUNTER_TYPE_U64 && \
-    defined(CONFIG_FREERTOS_RUN_TIME_STATS_USING_ESP_TIMER) && CONFIG_FREERTOS_RUN_TIME_STATS_USING_ESP_TIMER
-#include "freertos/FreeRTOS.h"
-#include "freertos/task.h"
+#include "sdk_task_sampler.hpp"
+#if defined(THM_TASK_STATS)
 #include "esp_timer.h"
-#define THM_TASK_STATS 1
 #endif
 namespace thm {
 namespace {
@@ -19,7 +13,7 @@ bool valid_roster(TaskSnapshot const& s) noexcept {
     return true;
 }
 }
-TaskSampleStatus sample_task_counters(TaskSnapshot& out,
+TaskSampleStatus SdkTaskSampler::sample(TaskSnapshot& out,
     std::uint64_t boot_tag,std::uint64_t max_elapsed_us) noexcept {
     out={};
 #if defined(THM_TASK_STATS)
@@ -29,21 +23,28 @@ TaskSampleStatus sample_task_counters(TaskSnapshot& out,
     if(!boot_tag||!max_elapsed_us)return out.status=TaskSampleStatus::invalid_request;
     auto const begin=esp_timer_get_time();
     if(begin<0)return out.status=TaskSampleStatus::invalid_clock;
-    // Fixed scratch capacity. SDK returns zero if it cannot fit all tasks.
-    std::array<TaskStatus_t,task_sample_capacity> raw{};
+    // Clear typed scratch before and after SDK use. No task name/handle
+    // is retained as a member value after return, even on rejected samples.
+    raw_.fill(TaskStatus_t{});
+    struct ClearOnReturn {
+        std::array<TaskStatus_t,task_sample_capacity>& rows;
+        ~ClearOnReturn(){rows.fill(TaskStatus_t{});}
+    } clear{raw_};
     configRUN_TIME_COUNTER_TYPE total{};
-    auto const count=uxTaskGetSystemState(raw.data(),static_cast<UBaseType_t>(raw.size()),&total);
+    auto const count=uxTaskGetSystemState(raw_.data(),static_cast<UBaseType_t>(raw_.size()),&total);
     auto const end=esp_timer_get_time();
     if(end<begin)return out.status=TaskSampleStatus::invalid_clock;
     auto const first=static_cast<std::uint64_t>(begin),last=static_cast<std::uint64_t>(end);
     if(last-first>max_elapsed_us)return out.status=TaskSampleStatus::too_slow;
-    if(!count||count>raw.size())return out.status=TaskSampleStatus::invalid_roster;
+    if(!count||count>raw_.size())return out.status=TaskSampleStatus::invalid_roster;
+    // The pinned RISC-V port returns the same ESP Timer clock here.
+    if(total<first||total>last)return out.status=TaskSampleStatus::invalid_clock;
     out.count=count;out.total_us=total;
     for(std::size_t i=0;i<count;++i){
-        if(raw[i].eCurrentState==eDeleted||raw[i].eCurrentState==eInvalid){
+        if(raw_[i].eCurrentState==eDeleted||raw_[i].eCurrentState==eInvalid){
             out={};return out.status=TaskSampleStatus::invalid_roster;
         }
-        out.tasks[i]={raw[i].ulRunTimeCounter,static_cast<std::uint32_t>(raw[i].xTaskNumber)};
+        out.tasks[i]={raw_[i].ulRunTimeCounter,static_cast<std::uint32_t>(raw_[i].xTaskNumber)};
     }
     if(!valid_roster(out)){out={};return out.status=TaskSampleStatus::invalid_roster;}
     out.boot_tag=boot_tag;out.began_us=first;out.ended_us=last;
@@ -61,6 +62,8 @@ TaskDeltaStatus compare_task_counters(TaskSnapshot const& before,
        before.began_us>before.ended_us||after.began_us>after.ended_us||
        before.ended_us>after.began_us||!valid_roster(before)||!valid_roster(after))return out.status;
     if(after.total_us<=before.total_us)return out.status=TaskDeltaStatus::counter_regressed;
+    if(before.total_us<before.began_us||before.total_us>before.ended_us||
+       after.total_us<after.began_us||after.total_us>after.ended_us)return out.status;
     if(before.count!=after.count)return out.status=TaskDeltaStatus::roster_changed;
     auto const interval=after.total_us-before.total_us;
     std::uint64_t sum=0;

@@ -19,11 +19,6 @@ struct TaskDelta {
     std::array<TaskCounter,task_sample_capacity> tasks{};
     std::size_t count{};
 };
-// Debug profile only; scheduler suspension and stack scanning may be lengthy.
-// No task handles/names escape. Caller supplies a unique boot identity and
-// ensures stable task identity (no TCB number wrap/reuse). No control authority.
-[[nodiscard]] TaskSampleStatus sample_task_counters(TaskSnapshot& out,
-    std::uint64_t boot_tag,std::uint64_t max_elapsed_us) noexcept;
 // Compare complete snapshots from same boot and unchanged roster. Runtime
 // counters are scheduler accounting, not exact CPU cycles or ISR attribution.
 // In-flight task time can shift between intervals: do not clamp over-accounting.
