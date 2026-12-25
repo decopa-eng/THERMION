@@ -70,42 +70,19 @@ def compare_static(full,layout):
     extension={k for k in records if k.startswith(("printer_mock/","update_mock/","extended_mock/"))}
     require(extension==set(ref["frames"]) and len(extension)==16,"extension frame owner inventory")
     rows=0
-    reviewed_new=[]
     for name,old in ref["frames"].items():
         observed=records[name]["rows"]
         by={re.sub(r":\d+:\d+:",":",x["function"],count=1):x for x in observed}
-        old_names={x["function"] for x in old}
-        require(len(by)==len(observed) and len(old_names)==len(old) and old_names<=set(by),
-                "missing or duplicate function "+name)
-        extra=set(by)-old_names
-        if extra:
-            # Explicitly scoped Rev164 encoder experiment. All pre-existing
-            # rows retain their original limits. The newly emitted private
-            # helper receives a separate conservative static-frame limit;
-            # log the exact compiler spelling and actual cost for review.
-            print("THERMION_FULL_MOCK_NEW_FRAME_CANDIDATES "+json.dumps(
-                {"owner":name,"rows":[by[k] for k in sorted(extra)]},sort_keys=True),flush=True)
-            require(name=="update_mock/update_checkpoint.cpp" and len(extra)==1,
-                    "unexpected new function inventory "+name)
-            key=next(iter(extra))
-            require(re.fullmatch(r"update_mock/update_checkpoint\.cpp:void thm::update_mock::\{anonymous\}::put64\([^\n]+\)",key),
-                    "unexpected checkpoint helper "+key)
-            row=by[key]
-            require(row["kind"]=="static" and type(row["bytes"]) is int and 0<=row["bytes"]<=32,
-                    "new checkpoint helper frame limit")
-            require(by[next(x for x in old_names if "::put_image(" in x)]["bytes"]<=80,
-                    "encoder helper frame not offset by caller reduction")
-            reviewed_new.append({"function":key,"bytes":row["bytes"],"kind":row["kind"],"limit":32})
-        require(len(by)==len(old)+len(extra),"function inventory drift "+name)
+        require(len(by)==len(observed)==len(old) and set(by)=={x["function"] for x in old},
+                "function inventory drift "+name)
         for x in old:
             row=by[x["function"]]
             require(row["kind"]==x["kind"] and type(row["bytes"]) is int and 0<=row["bytes"]<=x["bytes"],
                     "function frame growth "+name+" "+x["function"])
             rows+=1
-    require(rows==109 and limits==12 and len(reviewed_new)<=1,"reference metric inventory")
+    require(rows==109 and limits==12,"reference metric inventory")
     return {"reference_commit":ref["tested_commit"],"section_limits":limits,
-            "extension_function_limits":rows,"reviewed_new_function_limits":reviewed_new,
-            "file_backed_limit":ref["file_backed_bytes"],
+            "extension_function_limits":rows,"file_backed_limit":ref["file_backed_bytes"],
             "regressions":0,"product_budget":False,"runtime_measured":False}
 
 def main():

@@ -45,9 +45,7 @@ std::uint64_t get64(std::span<std::uint8_t const> b,std::size_t& pos) noexcept {
 }
 void put_image(CheckpointBytes& b,std::size_t& pos,ImageIdentity const& i) noexcept {
     b[pos++]=static_cast<std::uint8_t>(i.kind);
-    put64(b,pos,i.target.board);put64(b,pos,i.target.layout);
-    put64(b,pos,i.target.boot);put64(b,pos,i.target.security);
-    put64(b,pos,i.size);
+    for(auto v:{i.target.board,i.target.layout,i.target.boot,i.target.security,i.size})put64(b,pos,v);
     for(auto v:i.digest)b[pos++]=v;
 }
 void get_image(std::span<std::uint8_t const> b,std::size_t& pos,ImageIdentity& i) noexcept {

@@ -76098,7 +76098,7 @@
     },
     "checkpoint_encode_optimization": {
       "candidate_commit": "83b6737940b738ee783d8a52a7fc5bfbe20870a2",
-      "status": "ISOLATED_SAVING_FULL_INVENTORY_REJECTED_CORRECTION_PENDING",
+      "status": "REJECTED_HELPER_FRAME_LIMIT_RESTORATION_PENDING_CI",
       "host_run_id": 51861899091,
       "full_run_id": 51861899148,
       "extension_run_id": 51861899107,
@@ -76122,10 +76122,26 @@
       "correction": {
         "candidate_commit": "18f278d8ac2d51090d905149de44c42a00610b3e",
         "run_id": 51862269287,
-        "status": "CI_PENDING_AT_OBSERVATION",
+        "status": "FAILURE",
         "existing_function_limits_preserved": 109,
         "new_helper_limit_bytes": 32,
-        "put_image_limit_bytes": 80
+        "put_image_limit_bytes": 80,
+        "job_id": 160339766763,
+        "observed_new_helper_bytes": 48,
+        "repeat_run_id": 51862337802,
+        "repeat_job_id": 160339982916,
+        "repeat_conclusion": "failure"
+      },
+      "restoration": {
+        "baseline_commit": "b0c102df70568c6bbf9e8b58a0cf3ab3047dc54a",
+        "baseline_run_id": 51861883247,
+        "restored_paths": [
+          "firmware/update_mock/update_checkpoint.cpp",
+          "firmware/full_mock/full_link.py"
+        ],
+        "status": "RESTORED_SOURCE_REGRESSION_PENDING",
+        "product_tasks_closed": 0,
+        "physical_operation_authorized": false
       }
     },
     "slot_fit": {
@@ -76169,7 +76185,10 @@
         "fixture_count": 2,
         "negative_outcomes_declared": 6,
         "negative_outcomes_verified": 6,
-        "table_sha256": ["4d02417ef1902b866e90e7d2e4a5824aa415d01561e70d71c5bb62541716cee0", "445d7a0b5d228d240404942f7301a5bce22e14bf07fd309f3b9bf30c702ab430"]
+        "table_sha256": [
+          "4d02417ef1902b866e90e7d2e4a5824aa415d01561e70d71c5bb62541716cee0",
+          "445d7a0b5d228d240404942f7301a5bce22e14bf07fd309f3b9bf30c702ab430"
+        ]
       },
       "device_geometry_verified": false,
       "write_authorized": false
