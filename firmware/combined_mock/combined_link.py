@@ -71,6 +71,15 @@ def normalized(rows,expected,marked,generated,sdk,profile):
     require(expected|generated<=seen,"incomplete source inventory")
     return sorted(result)
 
+def mmu_page(config):
+    rows=[line.partition("=")[2] for line in config.splitlines()
+          if line.startswith("CONFIG_MMU_PAGE_SIZE=")]
+    require(len(rows)==1,"missing or duplicate MMU page size")
+    value=rows[0]
+    require(re.fullmatch(r"(?:0[xX][0-9a-fA-F]+|[0-9]+)",value) is not None,
+            "invalid MMU page size")
+    return int(value,16 if value.lower().startswith("0x") else 10)
+
 def selftest():
     root=pathlib.Path("/fixture")
     a=root/"a.cpp";b=root/"b.cpp";sdk=root/"sdk";c=sdk/"c.c"
@@ -94,6 +103,15 @@ def selftest():
         raise ValueError("negative command fixture accepted")
     print("THERMION_COMBINED_LINK_SELFTEST "+json.dumps({"negative_cases":len(bad)}),flush=True)
     layout_selftest()
+    require(mmu_page("CONFIG_MMU_PAGE_SIZE=65536\n")==65536 and
+            mmu_page("CONFIG_MMU_PAGE_SIZE=0x10000\n")==65536,"MMU config forms")
+    invalid=("", "CONFIG_MMU_PAGE_SIZE=bad", "CONFIG_MMU_PAGE_SIZE=65536\nCONFIG_MMU_PAGE_SIZE=65536",
+             "CONFIG_MMU_PAGE_SIZE=-1", "CONFIG_MMU_PAGE_SIZE=0x")
+    for config in invalid:
+        try: mmu_page(config)
+        except ValueError: continue
+        raise ValueError("invalid MMU configuration accepted")
+    print("THERMION_COMBINED_MMU_SELFTEST "+json.dumps({"negative_cases":len(invalid)}),flush=True)
 
 def inventory():
     paths=[]
@@ -198,14 +216,13 @@ def inspect(profile,expected,marked,generated,sdk,gzip):
             "maximum_frame_bytes":max(r["bytes"] for r in records),
             "dynamic_unbounded_rows":sum(r["kind"]=="dynamic" for r in records),"rows":records}
     require(len(frames)==len(expected),"incomplete frame inventory")
-    page_rows=re.findall(r"^CONFIG_MMU_PAGE_SIZE=(\\d+)$",config,re.M)
-    require(len(page_rows)==1,"missing MMU page size")
+    page=mmu_page(config)
     return {"profile":profile,"first_party_units":len(expected),"compile_commands":len(cmds),
             "normalized_command_sha256":sha(json.dumps(cmds).encode()),
             "sdkconfig_sha256":sha(config.encode()),"elf_sha256":sha(data),
             "map_sha256":sha(mapfile.read_bytes()),"resources":resources,
             "modules":modules,"witness_stack":stack_report(objects[0],WORK),
-            "all_first_party_frames":frames,"mmu_page_bytes":int(page_rows[0]),
+            "all_first_party_frames":frames,"mmu_page_bytes":page,
             "asset_bytes_verified":bool(assets)}
 
 def main():
