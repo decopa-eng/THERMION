@@ -53,13 +53,13 @@
     "editorial_deltas": [
       {
         "path": "research/README.md",
-        "current_blob": "4c3c3fde4819945fd0122a322e14d1a855df44a2",
-        "reason": "Current navigation and historical-status clarification only"
+        "current_blob": "508c84e76b7001d41fa0622e370fbd53955b2bf4",
+        "reason": "Current navigation, historical-status clarification and owner-authorized Agent 03 post-snapshot supplement routing; pinned historical receipts unchanged"
       },
       {
         "path": "research/CONSOLIDATED-RESEARCH.md",
-        "current_blob": "1048b3c633ffa43a434c1f85116f6def24d2cfc6",
-        "reason": "Current navigation and historical-status clarification only"
+        "current_blob": "348c32b921cabc98d50855792c9834b1e3b1e7b5",
+        "reason": "Current navigation, historical-status clarification and owner-authorized Agent 03 post-snapshot supplement routing; pinned historical receipts unchanged"
       },
       {
         "path": "research/agent01/HANDOFF.md",
@@ -81,7 +81,16 @@
       {
         "path": "research/agent03/CONSOLIDATED-RESEARCH.md",
         "first_commit": "352af7ca290c52cb9ab1a92af52ea40a2f5f75b1",
-        "scope": "UNADMITTED_POST_SNAPSHOT_SUPPLEMENT"
+        "scope": "UNADMITTED_POST_SNAPSHOT_SUPPLEMENT",
+        "current_blob": "93627baa4ae8d622062a52f95b9446d91b496024",
+        "source_commit": "df012677d85f197abd1a390b8fa25b73a2169388",
+        "source_blob": "56da5e0c06d11e9057fd4f4a177b4bc76ae1028f",
+        "desk_acceptance": {
+          "completed": 26,
+          "total": 26
+        },
+        "evidence_checkpoints": 22,
+        "integration": "OWNER_AUTHORIZED_MAIN_DOCUMENTATION_TRANSFER"
       }
     ]
   },

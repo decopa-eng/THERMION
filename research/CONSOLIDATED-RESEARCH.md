@@ -8,6 +8,9 @@
 
 > Research catalogue, not an approved firmware specification. Owner decision (2026-12-24, latest and controlling): Independent Clean-Room Firmware is mandatory for THERMION. The prior permission for verbatim copying, direct reuse or adaptation of EmberCore/EmberBase implementation is revoked; a hybrid implementation is not authorized. Authorized analysts may examine Panda Breath, EmberCore, EmberBase and other permitted references, but only independently verified implementation-neutral behavioral specifications, public hardware/protocol/SDK contracts and original test evidence may pass to independent implementers. No reference firmware source, decompiled code, derived implementation, private schemas, vendor UI/assets, calibration tables or binary components may be incorporated into THERMION application code. Official SDK and independently reviewed, licensed general-purpose dependencies are a separate category; no reference-project implementation may be relabeled as a dependency. Preserve provenance, licensing, confidentiality, independent review and all safety gates. The mandatory clean-room process is not yet attested as independently staffed or fully demonstrated. Agent 99 remains an authorized analyst; comparative records are not approved implementation inputs. Agent 00 primary OEM research remains separately owned.
 
+
+> **Current authority and post-snapshot navigation (2026-12-25):** [THM-POL-001](../DEVELOPMENT-ROLE-POLICY.md) supersedes historical mandatory separate-agent staffing for the authorized original development lane. Source exposure is explicit; no copying/adaptation, false independent attestation or safety waiver. Agent 03's completed, owner-authorized factory-package research is now in main as an [unadmitted post-snapshot supplement](agent03/CONSOLIDATED-RESEARCH.md#main-integration-receipt--2026-12-25); see [Section S](#s-agent-03-factory-package-research-post-snapshot). Historical Rev10 source tables, inventory and receipts remain unchanged.
+
 ## Quick navigation (Rev10)
 
 - [Current project manifest](../CURRENT-PROJECT.json)
@@ -15,6 +18,7 @@
 - [Verified content index](../spec/RESEARCH-CONTENT-INDEX.md) and [routing exceptions](../spec/research-index/EXCEPTIONS.json)
 - [Dragon structural audit](#q-dragon-structural-and-hardware-reconciliation-rev09)
 - [Research application workflow](#r-research-application-workflow-rev10)
+- [Agent 03 — completed factory-package supplement](#s-agent-03-factory-package-research-post-snapshot)
 
 Earlier source inventories below are historical snapshots; navigation changes do not replace their hashes.
 
@@ -3372,3 +3376,20 @@ Routing recheck: five formerly ambiguous report topics directly reviewed; task-o
 ## R. Research application workflow (Rev10)
 
 [Task-level application](../spec/RESEARCH-APPLICATION.md) binds all 342 original tasks to 25 acceptance domains, all 33 component candidates and 98 canonical research package pointers across the five agents. [Content policy](../spec/RESEARCH-CONTENT-POLICY.json) and [audit tool](../tools/audit_research_content.cjs) scan each tracked source Markdown and supporting artifact, retain exact content anchors and separate subject routes from incidental contextual signals. Original evidence, corrections, provider scope and independent reviewed neutral handoff remain controlling. This is not independent semantic admission, product implementation or physical evidence.
+
+
+## S. Agent 03 factory-package research (post-snapshot)
+
+**Owner-authorized main integration, 2026-12-25.** [Complete canonical Agent 03 record](agent03/CONSOLIDATED-RESEARCH.md), Rev02; [immutable research-branch source](https://github.com/decopa-eng/THERMION/blob/df012677d85f197abd1a390b8fa25b73a2169388/research/agent03/CONSOLIDATED-RESEARCH.md), blob `56da5e0c06d11e9057fd4f4a177b4bc76ae1028f`. All 22 evidence checkpoints E001–E022 and the complete 26-criterion desk acceptance matrix are preserved; no second independent discovery/test count is created. The local private manufacturer package itself is not distributed. Exact application identity corroborates the pinned legacy V1.0.3 primary image; package boot/partition/erased-store evidence supplements, rather than replaces, the six-image primary corpus. The E022 correction ledger and residual dispositions control historical checkpoint interpretations. Owner authorization transfers findings into main, not product acceptance or independent implementation admission.
+
+| Existing domain / receipt | Agent 03 source groups and use | Retained boundary |
+|---|---|---|
+| AC01–03, AC07–08, AC23 | E002–011, E019–020: hardware-interface and boot/request/deadline evidence, physical-output and safety authority boundaries | Actual board nets, reset, independent cutout, fault response, isolated/physical qualification open |
+| AC04–06, AC09–10 | E009, E011, E018–020: sensing, validity, filter arithmetic, thermal behavior and regulation alternatives | No borrowed calibration, thresholds or gains; actual uncertainty, plant, timing and thermal qualification open |
+| AC11, AC13–15 | E008, E012, E019, E022: re-arm, configuration/durability, boot and maintenance distinctions | No restored heat authority, installed security or durable/physical result inferred |
+| AC12, AC16–18, AC24 | E013–015, E020–022: Wi-Fi, printer/web protocol, TLS/trust, bounded session ownership and alternatives | Provider support, authentication, linked dependencies and actual interoperability open |
+| AC19–20, FW-03/04, RAM-03/04, CPU-03/04, WIFI-03/04 | E010, E013, E015–018, E021–022: static resource ledger, conditional bounds, compression/arithmetic, failure and measurement design | No measured product savings, runtime peak, CPU gain or RF outcome; all eight product receipts remain open |
+| AC21 | E015, E020, E022: UI truth, notification lifetime and monotonic duration | Independent UI/session/physical-effect validation open |
+| AC22, AC25 | E001–008, E020–022: source identity, coverage, traceability, security and reproducibility; current THM-POL-001 | Exact product build, provenance/licensing and any independent acceptance remain distinct |
+
+**Development application:** use the existing [modular research crosswalk](../spec/MODULAR-RESEARCH-CROSSWALK.md), [runtime ports](../spec/MODULE-PORTS.md), [task application](../spec/RESEARCH-APPLICATION.md) and live [project state](../PROJECT-STATE.md). E022 prioritizes applicable requirements and regression discriminators without inventing task IDs, new modules, target parameters or accepted dependencies. All 25 product AC and all physical P0 gates remain as recorded in the live project. Scope exclusions: resolved fan incident, factory programming/flasher and recovery reproduction. Normal actuator and safe update architecture remain in scope. No device action. The historical 913-file pinned research inventory and its 98 source packages retain their original counts; Agent 03 is explicitly tracked outside that snapshot, not retroactively added to a tested receipt.
