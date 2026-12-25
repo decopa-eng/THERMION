@@ -41,3 +41,6 @@ target_sources(thm_update_mock PRIVATE update_maintenance.cpp)
 add_executable(thm_update_maintenance_tests tests/maintenance_tests.cpp)
 target_link_libraries(thm_update_maintenance_tests PRIVATE thm_update_mock)
 add_test(NAME offline_update_maintenance COMMAND thm_update_maintenance_tests)
+# Test-only cross-language probe; argv is not an authenticated interface.
+add_executable(thm_update_chain_probe tests/chain_probe.cpp)
+target_link_libraries(thm_update_chain_probe PRIVATE thm_update_mock)

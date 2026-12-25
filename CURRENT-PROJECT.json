@@ -75772,7 +75772,7 @@
     }
   },
   "wf14": {
-    "status": "REV08_SIGNED_FIXTURE_VERIFIED_REV09_MAINTENANCE_CI_PENDING",
+    "status": "REV09_MAINTENANCE_VERIFIED_REV10_CROSS_LANGUAGE_CI_PENDING",
     "scope": "SEPARATE_HOST_ONLY_NO_OPERATION_OR_PROVIDER_SELECTION",
     "contract_revision": 1,
     "paths": [
@@ -75801,7 +75801,9 @@
       "firmware/update_mock/tests/test_signed_image.py",
       "firmware/update_mock/include/update_maintenance.hpp",
       "firmware/update_mock/update_maintenance.cpp",
-      "firmware/update_mock/tests/maintenance_tests.cpp"
+      "firmware/update_mock/tests/maintenance_tests.cpp",
+      "firmware/update_mock/tests/chain_probe.cpp",
+      "firmware/update_mock/tests/test_cross_language.py"
     ],
     "task_ids": [
       "THM-WP-OTA-02",
@@ -75819,11 +75821,11 @@
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
     "declared_checks_per_profile": 5153,
-    "next": "Verify independent maintenance evidence witness CI; no actual authority, durable floor or physical admission.",
-    "receipt": "WF14-SIGNED-FIXTURE-REV08-RECEIPT.json",
-    "tested_commit": "bbee4bef8336e384a06342e66a6359f56b6a3b59",
-    "run_id": 51845879714,
-    "verified_checks_per_profile": 161004,
+    "next": "Verify actual cross-language test-only correlation; no product authority or real storage.",
+    "receipt": "WF14-MAINTENANCE-REV09-RECEIPT.json",
+    "tested_commit": "28b2fefc0290ad08e379537794f8935bc4b75692",
+    "run_id": 51846308253,
+    "verified_checks_per_profile": 162700,
     "lifecycle_revision": 1,
     "checkpoint_revision": 1,
     "checkpoint_bytes": 166,
@@ -75842,6 +75844,9 @@
     "signed_fixture_unit_tests_declared": 15,
     "signed_fixture_unit_tests_verified": 15,
     "maintenance_revision": 1,
-    "maintenance_checks_declared": 1696
+    "maintenance_checks_declared": 1696,
+    "maintenance_checks_verified": 1696,
+    "cross_language_revision": 1,
+    "cross_language_tests_declared": 8
   }
 }

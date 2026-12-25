@@ -33,4 +33,6 @@ jobs:
       - name: Actual offline byte verification tests
         if: matrix.sanitizer == 'OFF'
         working-directory: firmware/update_mock
+        env:
+          THM_UPDATE_CHAIN: ${{ runner.temp }}/update/thm_update_chain_probe
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
