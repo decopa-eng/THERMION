@@ -1,0 +1,70 @@
+{
+  "status": "HOST_REV02_VERIFIED_TARGET_LINK_UNVERIFIED",
+  "tested_commit": "87c0d4f2366e690222714e73c8cd9b20bed05c16",
+  "host_run_id": 51735898139,
+  "host_jobs": [
+    {
+      "job_id": 159935376540,
+      "checkout_verified": true,
+      "checks": 127,
+      "ctest_cases": 2,
+      "sanitized": true,
+      "effective_cpp_standard": "gnu++23",
+      "translation_units": 4,
+      "compiler": "GNU 13.3.0",
+      "warning_markers": 0
+    },
+    {
+      "job_id": 159935376859,
+      "checkout_verified": true,
+      "checks": 127,
+      "ctest_cases": 2,
+      "sanitized": false,
+      "effective_cpp_standard": "gnu++23",
+      "translation_units": 4,
+      "compiler": "GNU 13.3.0",
+      "warning_markers": 0
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51735898124,
+      "name": "Documentation consistency",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 51735898122,
+      "name": "Independent review preparation",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 51735898117,
+      "name": "Neutral specification consistency",
+      "conclusion": "success",
+      "status": "completed"
+    }
+  ],
+  "target": {
+    "run_id": 51735898110,
+    "job_id": 159935376733,
+    "status": "completed",
+    "conclusion": "failure",
+    "verified": false,
+    "failure_excerpt": [
+      "2026-12-25T06:01:16.3747782Z     raise AssertionError(f\"unexpected first-party translation unit: {relative}\")",
+      "2026-12-25T06:01:16.3748300Z AssertionError: unexpected first-party translation unit: target/build/project_elf_src_esp32c3.c"
+    ]
+  },
+  "contract_revision": 2,
+  "transition_matrix_pairs": 42,
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "prior_receipt": {
+    "path": "WF04-HOST-FOUNDATION-RECEIPT.json",
+    "git_blob": "a3adf996412d1ed80cbeababeb30507a375c5dc3"
+  },
+  "scope": "Four-module non-actuating foundation; host runtime tests and isolated target link separately reported. No product acceptance, physical execution or task closure.",
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

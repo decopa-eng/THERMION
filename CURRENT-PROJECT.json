@@ -287,7 +287,7 @@
     "source_exposed": true
   },
   "wf04": {
-    "status": "FOUNDATION_REFINEMENT_AND_TARGET_LINK_PENDING",
+    "status": "HOST_REV02_VERIFIED_TARGET_LINK_UNVERIFIED",
     "scope": "HOST_MOCK_FOUNDATION_ONLY",
     "paths": [
       "firmware/host/CMakeLists.txt",
@@ -326,18 +326,22 @@
       "scope": "Host only"
     },
     "receipt": "WF04-HOST-FOUNDATION-RECEIPT.json",
-    "tested_commit": "2d17c4d5ec55a9ec1ee2c6d52a36277b64f3e973",
-    "run_id": 51735310437,
-    "host_checks_per_profile": 33,
-    "next": "Verify actual host and isolated target link results; fix concrete failures before expanding modules. No physical execution.",
+    "tested_commit": "87c0d4f2366e690222714e73c8cd9b20bed05c16",
+    "run_id": 51735898139,
+    "host_checks_per_profile": 127,
+    "next": "Inspect target failure and fix before expanding modules.",
     "target_scaffold": {
-      "status": "LINK_PENDING",
+      "status": "LINK_NOT_VERIFIED",
       "scope": "SAME_FOUR_MODULE_NON_ACTUATING_LINK_ONLY",
       "target": "esp32c3",
       "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
       "contract_revision": 2,
       "physical_operation_authorized": false,
-      "product_link_accepted": false
-    }
+      "product_link_accepted": false,
+      "run_id": 51735898110,
+      "job_id": 159935376733,
+      "tested_commit": "87c0d4f2366e690222714e73c8cd9b20bed05c16"
+    },
+    "foundation_rev02_receipt": "WF04-FOUNDATION-REV02-RECEIPT.json"
   }
 }
