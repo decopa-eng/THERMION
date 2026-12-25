@@ -594,7 +594,7 @@
       }
     },
     "combined_link": {
-      "status": "REV114_RESTORE_VERIFIED_REV115_TEST_ONLY_LINK_PENDING",
+      "status": "REV115_TEST_ONLY_VERIFIED",
       "paths": [
         "firmware/combined_mock/combined_link.py",
         "firmware/combined_mock/README.md",
@@ -612,7 +612,7 @@
         "firmware/combined_mock/function_budget.py",
         "firmware/combined_mock/function-baseline-rev104.json"
       ],
-      "next": "Verify Rev115 test-only link; assess WF14 bounded offline maintenance/image compatibility foundations against staged scope before implementation. Do not repeat speculative WebSocket optimization.",
+      "next": "Verify independent WF14 offline image compatibility witness Rev01; no provider selection or operation.",
       "tested_commit": "60a03c30da07009f2f9870d6d874a521567d4682",
       "receipt": "WF10-WEBSOCKET-REV114-RESTORE-RECEIPT.json",
       "baseline_file_backed_bytes": 126706,
@@ -635,7 +635,7 @@
       "web_asset_frame_bytes": 96,
       "wifi_combined_file_backed_bytes": 136840,
       "wifi_increment_bytes": 3520,
-      "last_verified_combined_receipt": "WF10-WEBSOCKET-REV114-RESTORE-RECEIPT.json",
+      "last_verified_combined_receipt": "WF10-HTTP-REUSE-REV115-RECEIPT.json",
       "http_combined_file_backed_bytes": 141792,
       "http_increment_bytes": 4952,
       "mqtt_combined_file_backed_bytes": 146254,
@@ -672,7 +672,8 @@
         "ctest_per_profile": 113,
         "warning_markers_per_profile": 0,
         "combined_run_id": 51840762448,
-        "combined_status_at_observation": "IN_PROGRESS"
+        "combined_status_at_observation": "SUCCESS",
+        "receipt": "WF10-HTTP-REUSE-REV115-RECEIPT.json"
       }
     }
   },
@@ -75769,5 +75770,28 @@
       "receipt": "WF04-WF12-WEB-ASSET-REV95-RECEIPT.json",
       "next": "Hold live provider pending authentic closure/drain, bounded I/O, admission."
     }
+  },
+  "wf14": {
+    "status": "OFFLINE_IMAGE_COMPATIBILITY_FIXTURE_CI_PENDING",
+    "scope": "SEPARATE_HOST_ONLY_NO_OPERATION_OR_PROVIDER_SELECTION",
+    "contract_revision": 1,
+    "paths": [
+      "firmware/update_mock/include/update_contracts.hpp",
+      "firmware/update_mock/update_assessment.cpp",
+      "firmware/update_mock/tests/update_tests.cpp",
+      "firmware/update_mock/CMakeLists.txt",
+      ".github/workflows/wf14-update-mock.yml",
+      "firmware/update_mock/README.md"
+    ],
+    "task_ids": [
+      "THM-WP-OTA-02",
+      "THM-WP-OTA-03",
+      "THM-WP-OTA-09",
+      "THM-WP-TST-09"
+    ],
+    "physical_operation_authorized": false,
+    "product_tasks_closed": 0,
+    "declared_checks_per_profile": 5153,
+    "next": "Verify normal and sanitizer CI; no real image authentication or flash operations."
   }
 }

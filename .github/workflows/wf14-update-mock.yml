@@ -1,0 +1,32 @@
+name: WF14 offline image compatibility
+on:
+  push:
+    paths:
+      - 'firmware/update_mock/**'
+      - '.github/workflows/wf14-update-mock.yml'
+  pull_request:
+    paths:
+      - 'firmware/update_mock/**'
+      - '.github/workflows/wf14-update-mock.yml'
+permissions:
+  contents: read
+jobs:
+  host:
+    if: github.repository == 'decopa-eng/THERMION' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        sanitizer: ['OFF', 'ON']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build and test host-only fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmake -S firmware/update_mock -B "$RUNNER_TEMP/update" -DTHM_SANITIZERS=${{ matrix.sanitizer }} -DCMAKE_BUILD_TYPE=Debug
+          cmake --build "$RUNNER_TEMP/update" --parallel 2
+          ctest --test-dir "$RUNNER_TEMP/update" --output-on-failure -V
