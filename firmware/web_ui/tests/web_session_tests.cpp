@@ -1,0 +1,94 @@
+#include "web_session.hpp"
+#include "web_sdk_result.hpp"
+#include <cstdio>
+#include <type_traits>
+using namespace thm;
+using P=WebSessionPhase;using R=WebProviderRelease;
+static_assert(!std::is_copy_constructible_v<WebSessionLedger<2>>);
+static_assert(!std::is_move_constructible_v<WebSessionLedger<2>>);
+namespace {
+struct Fake {
+    WebSessionLedger<1> ledger;
+    WebSessionLease lease{};
+    unsigned sends{},releases{};
+    static bool guard(void* p,WebTransferScope s) noexcept {
+        auto& f=*static_cast<Fake*>(p);
+        return s==f.lease.scope&&f.ledger.live(f.lease);
+    }
+    static WebRawWrite send(void* p,WebTransferScope s,std::span<std::byte const> b) noexcept {
+        auto& f=*static_cast<Fake*>(p);
+        if(!guard(p,s))return {};
+        ++f.sends;
+        return classify_httpd_send(static_cast<int>(b.size()),b.size());
+    }
+    static R release(void* p,WebTransferScope s,WebClose) noexcept {
+        auto& f=*static_cast<Fake*>(p);
+        if(s!=f.lease.scope||!f.ledger.begin_close(f.lease))return R::failed;
+        ++f.releases;
+        auto r=classify_httpd_trigger_close(0);
+        return f.ledger.record_close_result(f.lease,r)?r:R::failed;
+    }
+};
+}
+int main(){
+    unsigned checks=0,failed=0;
+    auto check=[&](bool ok,char const* label){++checks;if(!ok){++failed;std::printf("FAIL %s\n",label);}};
+    {
+        WebSessionLedger<2> l;
+        check(!l.claim(-1).valid()&&l.high_water()==0,"invalid fd");
+        auto a=l.claim(0),b=l.claim(5);
+        check(a.valid()&&b.valid()&&a.scope!=b.scope&&l.high_water()==2,"unique scopes");
+        check(l.live(a)&&l.live(b),"both live");
+        check(!l.claim(0).valid()&&!l.claim(6).valid()&&l.high_water()==2,"duplicate or capacity");
+        auto wrong=a;wrong.fd=b.fd;
+        check(!l.live(wrong)&&!l.begin_close(wrong)&&!l.observe_closed(wrong),"cross fd scope");
+        wrong=a;++wrong.scope.request;
+        check(!l.live(wrong)&&!l.observe_closed(wrong),"foreign request");
+        check(!l.record_close_result(a,R::deferred)&&!l.observe_drained(a),"out of order");
+        check(l.begin_close(a)&&!l.live(a)&&l.live(b),"close revokes live");
+        check(!l.begin_close(a)&&!l.claim(a.fd).valid(),"no repeat or reuse");
+        check(l.record_close_result(a,R::deferred)&&l.phase(a)==P::awaiting_close,"deferred");
+        check(!l.record_close_result(a,R::confirmed)&&!l.observe_drained(a),"no false close");
+        check(l.observe_closed(a)&&l.phase(a)==P::closed_waiting_drain,"closed witness");
+        check(!l.observe_closed(a)&&!l.claim(a.fd).valid(),"close alone insufficient");
+        check(l.observe_drained(a)&&l.phase(a)==P::absent,"drain release");
+        auto c=l.claim(0);
+        check(c.valid()&&c.scope!=a.scope&&c.scope!=b.scope&&l.high_water()==3,"fd reused new generation");
+        check(!l.begin_close(a)&&!l.record_close_result(a,R::deferred)&&!l.observe_closed(a)&&!l.observe_drained(a)&&l.live(c),"stale events harmless");
+        check(l.observe_closed(b)&&!l.live(b)&&l.observe_drained(b),"peer close then drain");
+        check(l.live(c),"other session unaffected");
+    }
+    for(auto r:{R::failed,R::none,R::confirmed,static_cast<R>(255)}){
+        WebSessionLedger<1> l;auto a=l.claim(7);
+        check(l.begin_close(a)&&l.record_close_result(a,r)&&l.phase(a)==P::quarantined,"bad close quarantined");
+        check(!l.live(a)&&!l.claim(7).valid()&&!l.claim(8).valid()&&!l.observe_drained(a),"quarantine retained");
+        check(l.observe_closed(a)&&l.observe_drained(a)&&l.claim(8).valid(),"actual witnesses recover");
+    }
+    {
+        WebSessionLedger<1> l(std::numeric_limits<std::uint64_t>::max()-1U);
+        auto a=l.claim(1);
+        check(a.valid()&&a.scope.connection==std::numeric_limits<std::uint64_t>::max(),"last generation");
+        check(l.observe_closed(a)&&l.observe_drained(a),"last drain");
+        check(!l.claim(1).valid()&&l.high_water()==std::numeric_limits<std::uint64_t>::max(),"no wrap");
+    }
+    {
+        WebSessionLedger<1> l;auto a=l.claim(9);
+        check(l.begin_close(a)&&l.observe_closed(a),"closure before initiation result");
+        check(!l.record_close_result(a,R::deferred)&&!l.claim(9).valid(),"late result cannot resurrect");
+        check(l.observe_drained(a)&&l.claim(9).valid(),"drain before reuse");
+    }
+    {
+        Fake f;f.lease=f.ledger.claim(5);
+        auto plan=plan_web_preview({WebAdmission::admitted,WebMethod::head,WebRoute::preview,true,"gzip"});
+        WebPreviewProvider provider({&f,Fake::guard,Fake::send,Fake::release},f.lease.scope);
+        WebTransferObservation o{f.lease.scope,0,WebAdmission::admitted};
+        WebPreviewTransport transport(provider.bind(),plan,o,{100,10});
+        check(transport.step(o)==WebStep::terminal&&transport.end()==WebLifecycleEnd::complete,"HEAD integration");
+        check(f.sends==1&&f.releases==1&&transport.cleanup()==WebCleanup::failed,"deferred not released");
+        check(f.ledger.phase(f.lease)==P::awaiting_close&&!f.ledger.claim(5).valid(),"owned while pending");
+        check(f.ledger.observe_closed(f.lease)&&!f.ledger.claim(5).valid(),"closed but not drained");
+        check(f.ledger.observe_drained(f.lease)&&f.ledger.claim(5).valid(),"reusable after witnesses");
+    }
+    std::printf("THERMION_WEB_SESSION_CHECKS %u/%u\n",checks-failed,checks);
+    return failed?1:0;
+}

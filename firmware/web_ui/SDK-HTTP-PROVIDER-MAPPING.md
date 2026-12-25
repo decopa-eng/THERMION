@@ -70,3 +70,7 @@ The separate `sdk_contract` project checks five pinned public API/callback types
 ## Rev83 conservative SDK result mapping
 
 Pure `web_sdk_result.hpp` maps signed send results only for nonempty offered ranges up to 512 B. Positive in-range counts indicate local acceptance. All zero/negative/over-reported/invalid results are uncertain; timeout is never presumed safe retry. Partial header remains terminal at the provider. `ESP_OK` from trigger-close means deferred, not confirmed; all other outcomes fail. Actual identity, nonblocking timing, callback lifetime and closure observation are still required. The extended compile-only witness checks the real pinned SDK constants against this mapping without emitting code or invoking SDK APIs.
+
+## Rev84 session ownership boundary
+
+`WebSessionLedger<Capacity>` is a host-only serialized authority ledger, not an SDK connection manager. One response per connection, exact generation and descriptor matching, separate close initiation/result, observed closure and observed drain. Deferred close or failed close cannot free the descriptor. Backend must authenticate the generation at event origin and prove all fd-only queued work is consumed or invalidated before reuse; an fd lookup after reuse is not evidence. Capacity and lifetime are caller choices; no product limit or backend admission.
