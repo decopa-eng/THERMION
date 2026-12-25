@@ -21,3 +21,7 @@ After verified WF-04 foundation host and isolated target link evidence, add thm_
 ## WF-07 staged inhibit-only observer
 
 Following verified synthetic sensor Rev03, add an isolated thm_safety host library and tests with raw revalidation, fault latch and STOP-gated acknowledgement. [Scope](firmware/SAFETY-MOCK-SCOPE.md). No permit minting, output backend or physical operation; initial policy scope record remains historical, no independent acceptance. All SAF/P0 and actual qualification remain open.
+
+## WF-07 staged output boundary witness
+
+After verified safety Rev02, add an isolated host-only thm_output_gate denial witness. Read current synthetic context, verify identity/time/STOP/fault/replay; no positive permit or backend, no physical operation. [Scope](firmware/GATE-MOCK-SCOPE.md). All physical and product gates remain open.

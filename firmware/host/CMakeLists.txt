@@ -50,3 +50,11 @@ target_link_libraries(thm_safety PUBLIC thm_contracts)
 add_executable(thm_safety_tests tests/safety_tests.cpp)
 target_link_libraries(thm_safety_tests PRIVATE thm_safety thm_sensor)
 add_test(NAME host_safety_contracts COMMAND thm_safety_tests)
+
+# WF-07 output boundary denial witness; no actuator implementation.
+add_library(thm_output_gate STATIC components/thm_output_gate/mock_output_gate.cpp)
+target_include_directories(thm_output_gate PUBLIC components/thm_output_gate/include)
+target_link_libraries(thm_output_gate PUBLIC thm_contracts)
+add_executable(thm_gate_tests tests/gate_tests.cpp)
+target_link_libraries(thm_gate_tests PRIVATE thm_output_gate thm_platform)
+add_test(NAME host_output_gate_contracts COMMAND thm_gate_tests)

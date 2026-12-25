@@ -13,3 +13,5 @@ Sensor Rev02 adds explicit in-instance generation rotation and a distinct contro
 WF-07: isolated `thm_safety` host observer and tests, always inhibits, no permit or backend. See [scope](../SAFETY-MOCK-SCOPE.md).
 
 Safety Rev02: distinct synthetic acquisition reasons and incident-bound acknowledgement; [verified host receipt](../../WF07-SAFETY-REV02-RECEIPT.json). Always inhibited; no product output gate or target safety binding.
+
+WF-07 isolated output boundary denial witness: [scope](../GATE-MOCK-SCOPE.md). No permit, backend or physical output; tests use only synthetic provider and logical time.

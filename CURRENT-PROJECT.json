@@ -506,9 +506,23 @@
     ],
     "rev01_receipt": "WF07-SAFETY-REV01-RECEIPT.json",
     "safety_checks_per_profile": 239,
-    "next": "Develop isolated inhibit-only output boundary model; first bind live observation/authority provenance and exercise revocation/retired input scenarios. No physical permit or backend.",
+    "next": "Verify isolated output gate denial witness and review retirement semantics; no permit or backend.",
     "receipt": "WF07-SAFETY-REV02-RECEIPT.json",
     "tested_commit": "4dcccd76548fb6a0e0001e8407fa10c3a28307aa",
-    "run_id": 51739931658
+    "run_id": 51739931658,
+    "gate": {
+      "status": "INHIBIT_ONLY_HOST_GATE_CI_PENDING",
+      "module": "thm_output_gate",
+      "contract_revision": 1,
+      "scope": "HOST_ONLY_DENIAL_WITNESS",
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0,
+      "paths": [
+        "firmware/host/components/thm_contracts/include/thm/gate_contracts.hpp",
+        "firmware/host/components/thm_output_gate/include/thm/mock_output_gate.hpp",
+        "firmware/host/components/thm_output_gate/mock_output_gate.cpp",
+        "firmware/host/tests/gate_tests.cpp"
+      ]
+    }
   }
 }
