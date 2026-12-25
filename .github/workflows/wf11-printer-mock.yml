@@ -30,3 +30,7 @@ jobs:
           cmake -S firmware/printer_mock -B "$RUNNER_TEMP/printer" -DTHM_SANITIZERS=${{ matrix.sanitizer }} -DCMAKE_BUILD_TYPE=Debug
           cmake --build "$RUNNER_TEMP/printer" --parallel 2
           ctest --test-dir "$RUNNER_TEMP/printer" --output-on-failure -V
+      - name: Offline JSON-RPC response parser tests
+        if: matrix.sanitizer == 'OFF'
+        working-directory: firmware/printer_mock
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v

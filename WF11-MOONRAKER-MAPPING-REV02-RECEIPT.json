@@ -1,0 +1,23 @@
+{
+  "status": "VERIFIED_PREDECODED_MAPPING_AND_SESSION_BOUNDARY",
+  "tested_commit": "c6828a87c17fe8fa6fdc2b1f52857c86311f1b55",
+  "run_id": 51848106394,
+  "jobs": {
+    "normal": 160294291797,
+    "sanitizer": 160294292021
+  },
+  "observation_checks_per_profile": 2102,
+  "mapping_checks_per_profile": 553,
+  "checks_per_profile": 2655,
+  "ctest_per_profile": 2,
+  "warning_markers_per_profile": 0,
+  "other_workflows": [
+    51848106425,
+    51848106457,
+    51848106403,
+    51848106468
+  ],
+  "provider_compatibility_verified": false,
+  "physical_operation_authorized": false,
+  "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE"
+}
