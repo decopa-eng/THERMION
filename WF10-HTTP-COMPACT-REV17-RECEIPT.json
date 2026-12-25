@@ -1,0 +1,323 @@
+{
+  "status": "VERIFIED_HOST_HTTP_COMPACT_REV17",
+  "tested_commit": "a97f0240b4f05e5015721049b21da38bd5c57995",
+  "run_id": 51768499323,
+  "job_ids": {
+    "normal": 160040019027,
+    "sanitizer": 160040019474
+  },
+  "other_successful_runs": [
+    51768499533,
+    51768499388,
+    51768499357
+  ],
+  "total_checks_per_profile": 20862,
+  "http_session_checks_per_profile": 105,
+  "http_request_checks_per_profile": 12964,
+  "ctest_per_profile": 23,
+  "warning_markers_per_profile": 0,
+  "network_compile_audit": {
+    "translation_units": 16,
+    "owners": 7,
+    "negative_cases": 8
+  },
+  "network_link_audit": {
+    "archives": 7,
+    "archive_members": 8,
+    "executables": 8,
+    "negative_cases": 6,
+    "cross_owner_strong_edges": [],
+    "selected_direct_allocator_refs": []
+  },
+  "experiment": {
+    "O2": {
+      "archives": {
+        "thm_api": {
+          "bss": 0,
+          "data": 0,
+          "text": 829
+        },
+        "thm_auth": {
+          "bss": 0,
+          "data": 0,
+          "text": 2474
+        },
+        "thm_http": {
+          "bss": 0,
+          "data": 0,
+          "text": 4881
+        },
+        "thm_mqtt": {
+          "bss": 0,
+          "data": 0,
+          "text": 4983
+        },
+        "thm_tls": {
+          "bss": 0,
+          "data": 0,
+          "text": 1629
+        },
+        "thm_websocket": {
+          "bss": 0,
+          "data": 0,
+          "text": 2750
+        },
+        "thm_wifi": {
+          "bss": 0,
+          "data": 0,
+          "text": 1711
+        }
+      },
+      "checks": {
+        "AUTH_API": 69,
+        "HTTP_REQUEST": 12964,
+        "HTTP_SESSION": 105,
+        "MQTT_MOCK": 2914,
+        "NETWORK_MOCK": 83,
+        "NETWORK_RESOURCE": 1,
+        "TLS_MOCK": 104,
+        "WEBSOCKET_MOCK": 2955
+      },
+      "compile_audit_negatives": 8,
+      "ctest": 8,
+      "link_audit_negatives": 6,
+      "object_bytes": {
+        "auth": 192,
+        "http_request": 208,
+        "http_session": 120,
+        "mqtt": 288,
+        "sum": 1312,
+        "tls": 168,
+        "websocket": 224,
+        "wifi": 112
+      },
+      "whole_test_executables": {
+        "thm_auth_api_tests": {
+          "bss": 24,
+          "data": 608,
+          "text": 20178
+        },
+        "thm_http_request_tests": {
+          "bss": 24,
+          "data": 632,
+          "text": 28120
+        },
+        "thm_http_session_tests": {
+          "bss": 24,
+          "data": 608,
+          "text": 18244
+        },
+        "thm_mqtt_tests": {
+          "bss": 24,
+          "data": 624,
+          "text": 34031
+        },
+        "thm_network_resource_tests": {
+          "bss": 8,
+          "data": 608,
+          "text": 9885
+        },
+        "thm_tls_tests": {
+          "bss": 24,
+          "data": 608,
+          "text": 29994
+        },
+        "thm_websocket_tests": {
+          "bss": 24,
+          "data": 624,
+          "text": 25343
+        },
+        "thm_wifi_tests": {
+          "bss": 24,
+          "data": 608,
+          "text": 10128
+        }
+      }
+    },
+    "Os": {
+      "archives": {
+        "thm_api": {
+          "bss": 0,
+          "data": 0,
+          "text": 775
+        },
+        "thm_auth": {
+          "bss": 0,
+          "data": 0,
+          "text": 1891
+        },
+        "thm_http": {
+          "bss": 0,
+          "data": 0,
+          "text": 3679
+        },
+        "thm_mqtt": {
+          "bss": 0,
+          "data": 0,
+          "text": 3739
+        },
+        "thm_tls": {
+          "bss": 0,
+          "data": 0,
+          "text": 1361
+        },
+        "thm_websocket": {
+          "bss": 0,
+          "data": 0,
+          "text": 2330
+        },
+        "thm_wifi": {
+          "bss": 0,
+          "data": 0,
+          "text": 1192
+        }
+      },
+      "checks": {
+        "AUTH_API": 69,
+        "HTTP_REQUEST": 12964,
+        "HTTP_SESSION": 105,
+        "MQTT_MOCK": 2914,
+        "NETWORK_MOCK": 83,
+        "NETWORK_RESOURCE": 1,
+        "TLS_MOCK": 104,
+        "WEBSOCKET_MOCK": 2955
+      },
+      "compile_audit_negatives": 8,
+      "ctest": 8,
+      "link_audit_negatives": 6,
+      "object_bytes": {
+        "auth": 192,
+        "http_request": 208,
+        "http_session": 120,
+        "mqtt": 288,
+        "sum": 1312,
+        "tls": 168,
+        "websocket": 224,
+        "wifi": 112
+      },
+      "whole_test_executables": {
+        "thm_auth_api_tests": {
+          "bss": 24,
+          "data": 608,
+          "text": 16953
+        },
+        "thm_http_request_tests": {
+          "bss": 24,
+          "data": 624,
+          "text": 23858
+        },
+        "thm_http_session_tests": {
+          "bss": 24,
+          "data": 608,
+          "text": 17747
+        },
+        "thm_mqtt_tests": {
+          "bss": 24,
+          "data": 624,
+          "text": 30372
+        },
+        "thm_network_resource_tests": {
+          "bss": 8,
+          "data": 600,
+          "text": 9477
+        },
+        "thm_tls_tests": {
+          "bss": 24,
+          "data": 608,
+          "text": 26597
+        },
+        "thm_websocket_tests": {
+          "bss": 24,
+          "data": 624,
+          "text": 22908
+        },
+        "thm_wifi_tests": {
+          "bss": 24,
+          "data": 608,
+          "text": 9177
+        }
+      }
+    },
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "negative_cases": 3,
+    "normalized_command_sha256": "4e2696d7acd829d7c21ef46fd91c1d66ccd7daf02c816338ee774ca77076fb6e",
+    "scope": "matched_host_gnu_debug_with_gc_sections_no_sanitizers",
+    "source_files": 43,
+    "source_inventory_sha256": "3a108dbb2d7b7ff8288b00abd04ca3e263bb82bf8f3317143ca75785cd9e29c9",
+    "translation_units": 16
+  },
+  "baseline_receipt": "WF10-AUTH-TLS-COMPACT-REV16-RECEIPT.json",
+  "cross_revision_comparison": {
+    "same_compiler": true,
+    "same_normalized_compile_command_sha256": true,
+    "host_abi_before": {
+      "auth": 192,
+      "http_request": 256,
+      "http_session": 168,
+      "mqtt": 288,
+      "sum": 1408,
+      "tls": 168,
+      "websocket": 224,
+      "wifi": 112
+    },
+    "host_abi_after": {
+      "auth": 192,
+      "http_request": 208,
+      "http_session": 120,
+      "mqtt": 288,
+      "sum": 1312,
+      "tls": 168,
+      "websocket": 224,
+      "wifi": 112
+    },
+    "host_abi_delta": {
+      "http_session": -48,
+      "http_request": -48,
+      "sum": -96
+    },
+    "archive_text_sum": {
+      "Os": {
+        "before": 15331,
+        "after": 14967,
+        "delta": -364
+      },
+      "O2": {
+        "before": 19845,
+        "after": 19257,
+        "delta": -588
+      }
+    },
+    "http_archive_text": {
+      "Os": {
+        "before": 4043,
+        "after": 3679,
+        "delta": -364
+      },
+      "O2": {
+        "before": 5469,
+        "after": 4881,
+        "delta": -588
+      }
+    },
+    "whole_resource_test_text": {
+      "Os": {
+        "before": 9619,
+        "after": 9477,
+        "delta": -142
+      },
+      "O2": {
+        "before": 10013,
+        "after": 9885,
+        "delta": -128
+      }
+    },
+    "public_contract_unchanged": true
+  },
+  "scope": "MATCHED_HOST_ABI_AND_ARCHIVE_EVIDENCE_ONLY",
+  "limits": [
+    "Not ESP32-C3 target RAM/Flash, CPU, actual Wi-Fi or stack peak measurement.",
+    "Changed HTTP test harnesses include additional assertions; not unchanged workload comparisons."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

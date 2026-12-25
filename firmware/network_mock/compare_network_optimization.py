@@ -13,6 +13,7 @@ import subprocess
 import sys
 
 from audit_network_link import ARCHIVES, LINKS, archive_inventory
+from collect_network_stack import collect
 
 ROOT = pathlib.Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
@@ -92,6 +93,7 @@ def profile(build, flag):
         "archives": archives, "whole_test_executables": {name: size_executable(build / name) for name in sorted(LINKS)},
         "checks": checks, "ctest": 8, "object_bytes": json.loads(objects[0]),
         "compile_audit_negatives": 8, "link_audit_negatives": 6,
+        "stack": collect(build, ROOT),
     }
 
 
