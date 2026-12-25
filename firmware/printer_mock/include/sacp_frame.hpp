@@ -26,6 +26,12 @@ struct SacpFrame {
     SacpFrameStatus status{};
     std::optional<SacpHeader> header{};
 };
+struct SacpPrefix {
+    SacpFrameStatus status{};
+    std::size_t frame_bytes{};
+};
+// Exactly seven bytes; decoded means prefix only, not complete integrity.
+[[nodiscard]] SacpPrefix inspect_sacp_prefix(std::span<std::uint8_t const>) noexcept;
 // Exact single-frame inspection; no resynchronization, stream, request
 // correlation or authentication. No borrowed payload view is returned.
 // A decoded header does not authorize interpreting the payload.

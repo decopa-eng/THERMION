@@ -1,0 +1,24 @@
+{
+  "status": "VERIFIED_BOUNDED_OFFLINE_SACP_FRAME_INSPECTION",
+  "tested_commit": "a5c1b5211767b7054963199a32599f20e3f7029c",
+  "run_id": 51854073863,
+  "jobs": {
+    "normal": 160313463888,
+    "sanitizer": 160313464281
+  },
+  "cpp_checks_per_profile": 272467,
+  "sacp_frame_checks_per_profile": 1653,
+  "ctest_per_profile": 8,
+  "python_tests": 35,
+  "python_skipped": 0,
+  "warning_markers_per_profile": 0,
+  "other_workflows": [
+    51854073662,
+    51854073859,
+    51854073714,
+    51854073707
+  ],
+  "provider_compatibility_verified": false,
+  "physical_operation_authorized": false,
+  "review": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT_ACCEPTANCE"
+}

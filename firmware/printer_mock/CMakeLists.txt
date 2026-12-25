@@ -66,3 +66,9 @@ target_link_libraries(thm_printer_sacp_frame_mock PUBLIC thm_printer_common_mock
 add_executable(thm_sacp_frame_tests tests/sacp_frame_tests.cpp)
 target_link_libraries(thm_sacp_frame_tests PRIVATE thm_printer_sacp_frame_mock)
 add_test(NAME offline_sacp_frame COMMAND thm_sacp_frame_tests)
+# Bounded stream receiver reuses exact frame policy; host fixture only.
+add_library(thm_printer_sacp_stream_mock STATIC sacp_stream.cpp)
+target_link_libraries(thm_printer_sacp_stream_mock PUBLIC thm_printer_sacp_frame_mock)
+add_executable(thm_sacp_stream_tests tests/sacp_stream_tests.cpp)
+target_link_libraries(thm_sacp_stream_tests PRIVATE thm_printer_sacp_stream_mock)
+add_test(NAME offline_sacp_stream COMMAND thm_sacp_stream_tests)

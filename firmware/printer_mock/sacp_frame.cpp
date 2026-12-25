@@ -31,15 +31,23 @@ std::uint16_t body_checksum(std::span<std::uint8_t const> body) noexcept {
 }
 SacpFrame fail(SacpFrameStatus s) noexcept {return {s,{}};}
 }
+SacpPrefix inspect_sacp_prefix(std::span<std::uint8_t const> raw) noexcept {
+    if(raw.size()<7)return {SacpFrameStatus::truncated,0};
+    if(raw.size()!=7)return {SacpFrameStatus::size_mismatch,0};
+    if(raw[0]!=0xaa||raw[1]!=0x55)return {SacpFrameStatus::wrong_marker,0};
+    if(header_crc(raw.first(6))!=raw[6])return {SacpFrameStatus::header_crc,0};
+    std::size_t const length=le16(raw.subspan(2,2));
+    if(length<8||length>sacp_length_cap)return {SacpFrameStatus::length_outside_policy,0};
+    if(raw[4]!=1)return {SacpFrameStatus::unsupported_version,0};
+    if(raw[5]>2)return {SacpFrameStatus::unsupported_peer,0};
+    return {SacpFrameStatus::decoded,length+7U};
+}
 SacpFrame inspect_sacp(std::span<std::uint8_t const> raw) noexcept {
     if(raw.size()<7)return fail(SacpFrameStatus::truncated);
-    if(raw[0]!=0xaa||raw[1]!=0x55)return fail(SacpFrameStatus::wrong_marker);
-    if(header_crc(raw.first(6))!=raw[6])return fail(SacpFrameStatus::header_crc);
-    std::size_t const length=le16(raw.subspan(2,2));
-    if(length<8||length>sacp_length_cap)return fail(SacpFrameStatus::length_outside_policy);
-    if(raw[4]!=1)return fail(SacpFrameStatus::unsupported_version);
-    if(raw[5]>2)return fail(SacpFrameStatus::unsupported_peer);
-    if(raw.size()!=length+7U)return fail(SacpFrameStatus::size_mismatch);
+    auto const prefix=inspect_sacp_prefix(raw.first(7));
+    if(prefix.status!=SacpFrameStatus::decoded)return fail(prefix.status);
+    if(raw.size()!=prefix.frame_bytes)return fail(SacpFrameStatus::size_mismatch);
+    auto const length=prefix.frame_bytes-7U;
     if(body_checksum(raw.subspan(7,length-2))!=le16(raw.last(2)))
         return fail(SacpFrameStatus::checksum);
     if(raw[7]>2)return fail(SacpFrameStatus::unsupported_peer);
