@@ -45,14 +45,21 @@ FaultJournalOutcome MockFaultJournal::record(MockFaultMask reasons) noexcept {
     auto const next=FaultRecord{fault_record_schema,domain_,prior.revision+1,combined};
     current_.reset();
     auto const result=storage_.commit(storage_.context,prior,next);
-    auto const read=storage_.read(storage_.context);
-    if(result==ConfigCommit::committed && matches(read,next)) {
-        current_=next;watermark_=next;pending_ &= ~next.reasons;
-        return outcome(S::committed,true);
-    }
-    if(result==ConfigCommit::not_committed && matches(read,prior)) {
-        current_=prior;
-        return outcome(S::not_committed,true);
+    // One fresh read after every attempted commit. Only a definite
+    // disposition and matching complete record can establish confirmation.
+    // Retain pending reasons and the historical watermark on uncertainty.
+    auto const committed=result==ConfigCommit::committed;
+    auto const& expected=committed?next:prior;
+    auto const confirmed=matches(storage_.read(storage_.context),expected);
+    if(confirmed) {
+        if(committed) {
+            current_=expected;watermark_=expected;pending_ &= ~expected.reasons;
+            return outcome(S::committed,true);
+        }
+        if(result==ConfigCommit::not_committed) {
+            current_=expected;
+            return outcome(S::not_committed,true);
+        }
     }
     return outcome(S::uncertain,true);
 }

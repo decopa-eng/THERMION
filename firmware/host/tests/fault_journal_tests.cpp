@@ -163,6 +163,87 @@ int main(){
     MockSafety unknown(cfg,domain,unknown_bits);
     h=unknown.evaluate(healthy());
     check((h.current&restore)!=0&&(h.latched&~known_fault_mask)==0,"unknown reason never accepted");
+    // Independent disposition/readback matrix with a nonempty historical
+    // watermark and a new pending fault. Preserve the exact union even
+    // after a subsequent fresh boot read fails.
+    struct MatrixStore {
+        FaultRead data{ConfigReadStatus::record,first};
+        FaultRead after{};
+        ConfigCommit disposition{};
+        unsigned reads{},writes{};
+        bool valid{true};
+        static FaultRead read(void* p) noexcept {
+            auto& m=*static_cast<MatrixStore*>(p);
+            ++m.reads;
+            return m.data;
+        }
+        static ConfigCommit commit(void* p,FaultRecord const& prior,
+                                   FaultRecord const& next) noexcept {
+            auto& m=*static_cast<MatrixStore*>(p);
+            ++m.writes;
+            m.valid=m.valid&&m.reads==1&&m.writes==1&&prior==first&&next==both;
+            m.data=m.after;
+            return m.disposition;
+        }
+        FaultStoragePort port() noexcept {return {this,read,commit};}
+    };
+    for(auto disposition:{ConfigCommit::not_committed,ConfigCommit::committed,
+                          ConfigCommit::unknown,static_cast<ConfigCommit>(255)}){
+        for(auto status:{ConfigReadStatus::unavailable,ConfigReadStatus::absent,
+                         ConfigReadStatus::corrupt,ConfigReadStatus::record,
+                         static_cast<ConfigReadStatus>(255)}){
+            for(unsigned variant=0;variant<8;++variant){
+                MatrixStore m;
+                m.disposition=disposition;m.after.status=status;
+                if(variant==1)m.after.value=first;
+                if(variant>=2)m.after.value=both;
+                if(variant==3)m.after.value->schema=9;
+                if(variant==4)m.after.value->domain=9;
+                if(variant==5)m.after.value->revision=4;
+                if(variant==6)m.after.value->reasons=shorted;
+                if(variant==7)m.after.value->reasons|=1U<<31;
+                MockFaultJournal obj(m.port(),domain);
+                expect(obj.reload(),S::loaded,false,first,0,"matrix loaded");
+                auto const result=obj.record(shorted);
+                bool const committed=disposition==ConfigCommit::committed&&
+                    status==ConfigReadStatus::record&&variant==2;
+                bool const unchanged=disposition==ConfigCommit::not_committed&&
+                    status==ConfigReadStatus::record&&variant==1;
+                auto const confirmed=committed?std::optional<FaultRecord>{both}:
+                    unchanged?std::optional<FaultRecord>{first}:std::nullopt;
+                expect(result,committed?S::committed:unchanged?S::not_committed:S::uncertain,
+                       true,confirmed,committed?0U:shorted,"matrix transaction");
+                check(m.valid&&m.writes==1&&m.reads==2,"matrix one commit then one read");
+                m.data={ConfigReadStatus::unavailable,{}};
+                auto const view=obj.restore_for_boot();
+                check(!view.record&&view.unresolved&&view.retained_reasons==(open|shorted),
+                      "matrix union survives read loss");
+                check(m.writes==1&&m.reads==3,"matrix restore read only");
+                // Old confirmed record remains admissible only if the new
+                // record was never confirmed. Pending faults cannot vanish.
+                m.data={ConfigReadStatus::record,first};
+                auto const restored=obj.restore_for_boot();
+                check(restored.record==(committed?std::nullopt:std::optional<FaultRecord>{first})&&
+                    restored.unresolved&&restored.retained_reasons==(open|shorted),
+                    "matrix old record cannot discard union");
+                m.data={ConfigReadStatus::record,both};
+                auto const final_view=obj.restore_for_boot();
+                check(final_view.record==both&&!final_view.unresolved&&
+                    final_view.retained_reasons==(open|shorted),"matrix exact reconciliation");
+                check(m.writes==1&&m.reads==5,"matrix no automatic retry");
+            }
+        }
+    }
+    // A duplicate fault must not claim that a stale cached record is current.
+    Store stale_duplicate;stale_duplicate.data.value=both;
+    MockFaultJournal duplicate(stale_duplicate.port(),domain);
+    expect(duplicate.reload(),S::loaded,false,both,0,"duplicate baseline");
+    stale_duplicate.data.value=first;
+    expect(duplicate.record(open),S::uncertain,false,{},open,"stale duplicate unconfirmed");
+    auto const duplicate_boot=duplicate.restore_for_boot();
+    check(!duplicate_boot.record&&duplicate_boot.unresolved&&
+        duplicate_boot.retained_reasons==(open|shorted),"duplicate rollback preserves history");
+    check(stale_duplicate.writes==0,"duplicate no destructive write");
     std::printf("THERMION_FAULT_JOURNAL_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
