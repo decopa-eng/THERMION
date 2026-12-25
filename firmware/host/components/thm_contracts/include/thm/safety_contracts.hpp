@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <optional>
 namespace thm {
-inline constexpr std::uint32_t safety_mock_revision=3;
+inline constexpr std::uint32_t safety_mock_revision=4;
 // Host-only synthetic evidence. No actual hardware/thermal qualification.
 enum class MockEvidence : std::uint8_t { unknown, satisfied, failed };
 enum class MockFault : std::uint32_t {

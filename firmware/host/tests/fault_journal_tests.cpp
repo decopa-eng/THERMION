@@ -56,7 +56,7 @@ int main(){
     Store store;MockFaultJournal journal(store.port(),domain);
     expect(journal.record(open),S::unavailable,false,{},open,"record before restore retained pending");
     expect(journal.reload(),S::loaded,false,clean,open,"load cannot erase pending");
-    check(journal.restore_view().pending,"pending restore unavailable");
+    check(journal.restore_for_boot().unresolved,"pending restore unavailable");
     expect(journal.record(0),S::committed,true,first,0,"explicit pending flush");
     expect(journal.record(open),S::unchanged,false,first,0,"duplicate no write");
     expect(journal.record(shorted),S::committed,true,both,0,"fault union");
@@ -64,7 +64,7 @@ int main(){
     check(store.writes==2,"only changed union writes");
     MockFaultJournal reboot(store.port(),domain);
     expect(reboot.reload(),S::loaded,false,both,0,"new owner restores record");
-    MockSafety safety(cfg,domain,reboot.restore_view());
+    MockSafety safety(cfg,domain,reboot.restore_for_boot());
     auto input=healthy();
     auto d=safety.evaluate(input);
     check(d.current==0&&d.latched==(open|shorted)&&d.inhibited()&&d.stop_asserted,"restored reasons block despite healthy raw");
@@ -83,11 +83,13 @@ int main(){
         auto const outcome=j.record(open);
         if(cut==Cut::before) expect(outcome,S::not_committed,true,clean,open,"definite no commit");
         else expect(outcome,S::uncertain,true,{},open,"unknown commit");
-        check(j.restore_view().pending&&f.writes==1,"pending and no auto retry");
-        MockSafety blocked(cfg,domain,j.restore_view());
+        check(outcome.pending==open&&f.writes==1,"pending and no auto retry");
+        MockSafety blocked(cfg,domain,j.restore_for_boot());
         auto in=healthy();
         auto d2=blocked.evaluate(in);
-        check((d2.current&restore)!=0&&d2.inhibited(),"failed persistence cannot appear clean");
+        check((d2.latched&open)!=0&&d2.inhibited()&&
+            ((cut==Cut::unknown_after)?d2.current==0:(d2.current&restore)!=0),
+            "fresh boot read preserves fault or explicit uncertainty");
         if(cut==Cut::unknown_after)
             expect(j.reload(),S::loaded,false,first,0,"readback reconciles complete record");
         else if(cut==Cut::corrupt)
@@ -111,7 +113,7 @@ int main(){
         if(k==6)f.data={ConfigReadStatus::corrupt,clean};
         MockFaultJournal j(f.port(),domain);
         expect(j.reload(),k==0?S::unavailable:S::invalid_record,false,{},0,"invalid restore");
-        MockSafety blocked(cfg,domain,j.restore_view());
+        MockSafety blocked(cfg,domain,j.restore_for_boot());
         auto in=healthy();auto d2=blocked.evaluate(in);
         check((d2.current&restore)!=0&&blocked.acknowledge(in,d2.incident)==MockAcknowledge::refused,
             "invalid boot restore remains blocked");
@@ -122,7 +124,7 @@ int main(){
     expect(exhausted.record(open),S::exhausted,false,max.data.value,open,"no revision wrap");
     expect(exhausted.record(1U<<31),S::invalid_reasons,false,max.data.value,open,"unknown reason rejected");
     Store live;MockFaultJournal live_journal(live.port(),domain);(void)live_journal.reload();
-    MockSafety live_safety(cfg,domain,live_journal.restore_view());
+    MockSafety live_safety(cfg,domain,live_journal.restore_for_boot());
     auto in=healthy();
     check(live_safety.evaluate(in).current==0,"clean fixture boot");
     in.raw.channels[0].status=SampleStatus::open_circuit;
@@ -132,6 +134,35 @@ int main(){
     auto failed=live_journal.record(live_fault.latched);
     check(failed.status==S::not_committed&&failed.pending==live_fault.latched,"write failure recorded separately");
     check(live_safety.evaluate(healthy(1)).latched==live_fault.latched,"write failure cannot clear safety");
+    // Confirmed historical reasons must survive a failed fresh boot read.
+    Store stale;stale.data.value=both;MockFaultJournal old(stale.port(),domain);
+    expect(old.reload(),S::loaded,false,both,0,"historical baseline");
+    stale.data={ConfigReadStatus::unavailable,{}};
+    auto boot=old.restore_for_boot();
+    check(!boot.record&&boot.unresolved&&boot.retained_reasons==(open|shorted),"fresh read loss retains historical reasons");
+    MockSafety historic(cfg,domain,boot);
+    auto h=historic.evaluate(healthy());
+    check((h.current&restore)!=0&&(h.latched&(open|shorted))==(open|shorted),"historical latch and restore uncertainty");
+    stale.data={ConfigReadStatus::record,first};
+    boot=old.restore_for_boot();
+    check(!boot.record&&boot.unresolved&&boot.retained_reasons==(open|shorted),"fresh rollback read not accepted");
+    check(stale.writes==0,"boot validation never writes");
+    Store pending_store;MockFaultJournal pending_journal(pending_store.port(),domain);
+    (void)pending_journal.reload();pending_store.cut=Cut::before;
+    (void)pending_journal.record(open);
+    auto pending_boot=pending_journal.restore_for_boot();
+    check(pending_boot.record==clean&&pending_boot.retained_reasons==open&&pending_boot.unresolved,"pending reason survives boot view");
+    MockSafety pending_safety(cfg,domain,pending_boot);
+    h=pending_safety.evaluate(healthy());
+    check((h.latched&open)!=0&&(h.current&restore)!=0,"pending reason plus restore fault");
+    FaultRestoreView contradictory{clean,open,false};
+    MockSafety inconsistent(cfg,domain,contradictory);
+    h=inconsistent.evaluate(healthy());
+    check((h.current&restore)!=0&&(h.latched&open)!=0,"contradictory retained mask fail closed");
+    FaultRestoreView unknown_bits{clean,1U<<31,false};
+    MockSafety unknown(cfg,domain,unknown_bits);
+    h=unknown.evaluate(healthy());
+    check((h.current&restore)!=0&&(h.latched&~known_fault_mask)==0,"unknown reason never accepted");
     std::printf("THERMION_FAULT_JOURNAL_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

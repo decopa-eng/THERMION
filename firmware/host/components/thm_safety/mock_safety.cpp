@@ -32,9 +32,13 @@ MockSafety::MockSafety(MockSafetyConfig c) noexcept
 MockSafety::MockSafety(MockSafetyConfig c,std::uint64_t domain,FaultRestoreView restore) noexcept
     :MockSafety(c) {
     restore_lane_=true;
-    restore_valid_=restore.record && valid_fault_record(*restore.record,domain) && !restore.pending;
-    if(restore.record && valid_fault_record(*restore.record,domain))
-        latched_=restore.record->reasons;
+    auto const valid_record=restore.record && valid_fault_record(*restore.record,domain);
+    restore_valid_=valid_record && !restore.unresolved &&
+        (restore.retained_reasons & ~restore.record->reasons)==0;
+    // Preserve conservative known reasons even when storage is currently
+    // unavailable. Unknown bits cannot become accepted reason identifiers.
+    latched_=restore.retained_reasons & known_fault_mask;
+    if(valid_record) latched_|=restore.record->reasons;
     if(!restore_valid_) latched_|=fault_bit(MockFault::restore);
     if(latched_!=0) incident_=1;
 }

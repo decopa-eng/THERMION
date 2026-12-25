@@ -16,6 +16,7 @@ public:
     MockFaultJournal& operator=(MockFaultJournal const&)=delete;
     [[nodiscard]] FaultJournalOutcome reload() noexcept;
     [[nodiscard]] FaultJournalOutcome record(MockFaultMask reasons) noexcept;
-    [[nodiscard]] FaultRestoreView restore_view() const noexcept {return {current_,pending_!=0};}
+    // Fresh explicit read, no write/retry. A copied result is not a live lease.
+    [[nodiscard]] FaultRestoreView restore_for_boot() noexcept;
 };
 }

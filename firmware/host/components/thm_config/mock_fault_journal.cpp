@@ -56,4 +56,9 @@ FaultJournalOutcome MockFaultJournal::record(MockFaultMask reasons) noexcept {
     }
     return outcome(S::uncertain,true);
 }
+FaultRestoreView MockFaultJournal::restore_for_boot() noexcept {
+    (void)reload();
+    auto const retained=(watermark_?watermark_->reasons:MockFaultMask{})|pending_;
+    return {current_,retained,!current_||pending_!=0};
+}
 }

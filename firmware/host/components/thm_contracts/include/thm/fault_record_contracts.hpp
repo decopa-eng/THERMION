@@ -3,7 +3,7 @@
 #include "thm/safety_contracts.hpp"
 namespace thm {
 inline constexpr std::uint32_t fault_record_schema=1;
-inline constexpr std::uint32_t fault_record_contract_revision=1;
+inline constexpr std::uint32_t fault_record_contract_revision=2;
 inline constexpr MockFaultMask known_fault_mask=(1U<<21)-1U;
 struct FaultRecord {
     std::uint32_t schema{};
@@ -39,6 +39,7 @@ struct FaultJournalOutcome {
 // Not a permit or durable-clear operation. Absent/corrupt/uncertain is not clean.
 struct FaultRestoreView {
     std::optional<FaultRecord> record{};
-    bool pending{};
+    MockFaultMask retained_reasons{}; // historical/volatile reasons, not durable confirmation
+    bool unresolved{true};
 };
 }
