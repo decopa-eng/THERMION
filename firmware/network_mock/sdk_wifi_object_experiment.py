@@ -35,7 +35,7 @@ def main():
     activation=SDK/"sdk_wifi_start_probe.cpp"
     write(work/"components/wifi_probe/CMakeLists.txt",
           "idf_component_register(SRCS "+quote(source)+" "+quote(registration)+" "+quote(drain)+" "+quote(health)+" "+quote(stop)+" "+quote(teardown)+" "+quote(boot)+" "+quote(binding)+" "+quote(activation)+" \"abi.cpp\" INCLUDE_DIRS "+quote(SDK)+" "+quote(WIFI)+
-          " PRIV_REQUIRES esp_wifi esp_event esp_netif freertos)\n"+
+          " PRIV_REQUIRES esp_wifi esp_event esp_netif freertos lwip)\n"+
           "target_compile_options(${COMPONENT_LIB} PRIVATE "+FLAGS+")\n")
     run("idf.py","-B","build","-DIDF_TARGET=esp32c3","reconfigure",cwd=work)
     build=work/"build"
@@ -101,7 +101,8 @@ def main():
     hr=parse_stack(health_obj.with_suffix(".su").read_text().replace(str(SDK)+"/",""))
     hi=run("riscv32-esp-elf-nm","-P","-u",str(health_obj)).splitlines()
     he={x.split()[0] for x in hi if re.search(r"\b(?:esp_wifi_|esp_event_|esp_netif_)",x)}
-    require(he=={"esp_wifi_sta_get_aid","esp_netif_is_netif_up","esp_netif_get_ip_info"},"unexpected health imports: "+str(he))
+    require(he=={"esp_wifi_sta_get_aid","esp_netif_is_netif_up","esp_netif_get_ip_info","esp_netif_tcpip_exec","esp_netif_get_netif_impl"},"unexpected health imports: "+str(he))
+    require(any(x.split()[0]=="netif_get_by_index" for x in hi),"missing exact lwIP membership lookup")
     stop_obj,stop_meta=records[stop]
     sv=run("riscv32-esp-elf-size","-B",str(stop_obj)).splitlines()[-1].split()
     st,sd,sb,ss=map(int,sv[:4])

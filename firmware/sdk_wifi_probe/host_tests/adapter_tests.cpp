@@ -178,6 +178,24 @@ int main(){
         check(fake::dispatch_one()&&new_marker.poll(2)==WifiFencePhase::observed,"new marker matches");
         check(new_marker.close()&&!fake::dispatch_one(),"new marker cleanup");
     }
+    for(unsigned mode=0;mode<7;++mode){
+        fake::reset();
+        fake::state.membership_expected=&netif;
+        fake::state.membership_mode=mode==1?1U:mode==2?2U:0U;
+        if(mode==3)fake::state.impl_ok=false;
+        if(mode==4)fake::state.tcpip_ok=false;
+        if(mode==5)fake::state.tcpip_skip=true;
+        if(mode==6)fake::state.impl.num=255;
+        auto const verdict=sdk_wifi_netif_membership(&netif);
+        auto const expected=mode==1?WifiNetifMembership::listed:
+            mode==4||mode==5?WifiNetifMembership::unavailable:WifiNetifMembership::absent;
+        check(verdict==expected,"exact list membership diagnostic");
+        check(fake::count(Call::tcpip_exec)==1&&!fake::state.tcpip_context,"synchronous TCPIP context");
+        check(fake::count(Call::netif_impl)==(mode==4||mode==5?0U:1U),"no impl lookup outside callback");
+        check(fake::count(Call::netif_lookup)==(mode<=2?1U:0U),"only valid nonzero index searched");
+    }
+    fake::reset();
+    check(sdk_wifi_netif_membership(nullptr)==WifiNetifMembership::unavailable&&fake::state.count==0,"null membership no SDK");
     std::printf("THERMION_SDK_ADAPTER_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

@@ -14,7 +14,7 @@ int main(int argc,char** argv){
     static_assert(!std::is_move_constructible_v<SdkWifiPreparedSession>);
     if(argc!=2)return 2;
     char* end=nullptr;auto const scenario=std::strtoul(argv[1],&end,10);
-    if(!end||*end||scenario>37)return 2;
+    if(!end||*end||scenario>43)return 2;
     fake::reset();
     SdkWifiBootPreparation boot;
     SdkWifiPreparedSession session,other,early,cancelled;
@@ -48,6 +48,26 @@ int main(int argc,char** argv){
         check(session.confirm_producers({1,3,true,true},3)==TP::draining&&fake::dispatch_one(),"external receipt and marker");
         check(session.poll(4)==TP::checking_close&&session.poll(5)==TP::sequence_complete,"historical completion");
         check(session.take().status==RawWifiRead::lost&&other.bind(boot)==B::unavailable,"no rebind after completion");
+        }else if(scenario>=38){
+            using S=WifiStartPhase;
+            using N=WifiNetifMembership;
+            check(session.observe_netif(0)==N::unavailable&&fake::count(fake::Call::tcpip_exec)==0,"unstarted query cannot activate");
+            check(session.request_start(2,10,true,true,true)==S::checked_mode,"membership setup");
+            check(session.observe_netif(2)==N::unavailable&&fake::count(fake::Call::start)==0,"query never starts STA");
+            check(session.poll_start(3)==S::checking_return,"membership start request");
+            fake::deliver(WIFI_EVENT,WIFI_EVENT_STA_START);
+            check(session.poll_start(4)==S::start_observed,"membership raw start observed");
+            fake::state.membership_expected=&fake::state.boot_netif;
+            fake::state.membership_mode=scenario==38||scenario==42||scenario==43?1U:scenario==40?2U:0U;
+            if(scenario==41)fake::state.tcpip_ok=false;
+            if(scenario==42)fake::state.tcpip_notice_after=true;
+            auto const v=session.observe_netif(scenario==43?3U:5U);
+            auto const expected_v=scenario==38?N::listed:scenario==39||scenario==40?N::absent:N::unavailable;
+            check(v==expected_v,"bound membership exact result");
+            check(fake::count(fake::Call::tcpip_exec)==(scenario==43?0U:1U),"clock regression blocks query");
+            check(session.poll_start(6)==(scenario==38?S::start_observed:S::failed),"membership never grants link readiness");
+            check(session.take().status==(scenario==38?RawWifiRead::empty:RawWifiRead::lost),"no positive link publication");
+            check(fake::count(fake::Call::start)==1,"no second radio start");
         }else if(scenario>=28){
             using S=WifiStartPhase;
             auto const starts=[&]{return fake::count(fake::Call::start);};

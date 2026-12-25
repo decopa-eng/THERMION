@@ -9,7 +9,9 @@ extern esp_event_base_t const IP_EVENT;
 enum { IP_EVENT_STA_GOT_IP=0,IP_EVENT_STA_LOST_IP=1 };
 struct esp_netif_config_t { unsigned fixture{}; };
 #define ESP_NETIF_DEFAULT_WIFI_STA() {1}
+using esp_netif_callback_fn=esp_err_t(*)(void*);
 extern "C" {
+esp_err_t esp_netif_tcpip_exec(esp_netif_callback_fn,void*);
 esp_err_t esp_netif_init();
 esp_netif_t* esp_netif_new(esp_netif_config_t const*);
 bool esp_netif_is_netif_up(esp_netif_t*);

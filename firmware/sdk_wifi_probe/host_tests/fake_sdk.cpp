@@ -114,3 +114,30 @@ extern "C" esp_err_t esp_wifi_start(){
     }
     return fake::state.start_ok?ESP_OK:ESP_FAIL;
 }
+
+extern "C" esp_err_t esp_netif_tcpip_exec(esp_netif_callback_fn fn,void* ctx){
+    using namespace fake;
+    record(Call::tcpip_exec);
+    if(state.tcpip_context||!fn||!ctx)std::abort();
+    if(!state.tcpip_ok)return ESP_FAIL;
+    if(state.tcpip_skip)return ESP_OK;
+    state.tcpip_context=true;
+    auto const result=fn(ctx);
+    state.tcpip_context=false;
+    if(state.tcpip_notice_after)deliver(WIFI_EVENT,WIFI_EVENT_STA_START);
+    return result;
+}
+extern "C" void* esp_netif_get_netif_impl(esp_netif_t* n){
+    using namespace fake;
+    record(Call::netif_impl);
+    if(!state.tcpip_context||!n||(state.membership_expected&&n!=state.membership_expected))std::abort();
+    return state.impl_ok?&state.impl:nullptr;
+}
+extern "C" netif* netif_get_by_index(std::uint8_t index){
+    using namespace fake;
+    record(Call::netif_lookup);
+    if(!state.tcpip_context||!index||index!=netif_get_index(&state.impl))std::abort();
+    if(state.membership_mode==1)return &state.impl;
+    if(state.membership_mode==2)return &state.other_impl;
+    return nullptr;
+}

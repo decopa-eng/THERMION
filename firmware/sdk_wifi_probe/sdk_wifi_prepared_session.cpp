@@ -5,6 +5,7 @@ WifiSessionBinding SdkWifiPreparedSession::bind(SdkWifiBootPreparation& boot) no
     auto* netif=boot.consume();
     if(!netif)return binding_=WifiSessionBinding::unavailable;
     // Construct directly in stable storage; never move a registered callback context.
+    netif_=netif;
     teardown_.emplace(netif);
     binding_=teardown_->attach()==WifiRegistrationPhase::attached?
         WifiSessionBinding::bound:WifiSessionBinding::quarantined;
@@ -34,6 +35,18 @@ WifiStartPhase SdkWifiPreparedSession::poll_start(std::uint64_t now) noexcept {
         start_.invalidate();return start_.phase();
     }
     return start_.poll(now,seen);
+}
+WifiNetifMembership SdkWifiPreparedSession::observe_netif(std::uint64_t now) noexcept {
+    // Diagnostic must never drive the start state machine into SDK start.
+    if(start_.phase()!=WifiStartPhase::start_observed||
+       poll_start(now)!=WifiStartPhase::start_observed)return WifiNetifMembership::unavailable;
+    auto const result=sdk_wifi_netif_membership(netif_);
+    // Reconcile pending local contradictions after the query.
+    if(teardown_->take_start_only()!=RawWifiRead::empty){
+        start_.invalidate();return WifiNetifMembership::unavailable;
+    }
+    if(result!=WifiNetifMembership::listed)start_.invalidate();
+    return result;
 }
 RawWifiSample SdkWifiPreparedSession::take() noexcept {
     if(binding_!=WifiSessionBinding::bound||teardown_->phase()!=WifiTeardownPhase::fresh||

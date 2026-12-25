@@ -1,10 +1,11 @@
 #pragma once
 #include "esp_wifi.h"
 #include "esp_netif.h"
+#include "lwip/netif.h"
 #include <array>
 namespace fake {
 enum class Call : unsigned { add_wifi,add_ip,add_marker,remove_wifi,remove_ip,remove_marker,
-    mode,stop,up,dhcp,aid,ip,post,netif_init,loop_create,driver_init,storage,mode_set,netif_new,netif_attach,default_handlers,start };
+    mode,stop,up,dhcp,aid,ip,post,netif_init,loop_create,driver_init,storage,mode_set,netif_new,netif_attach,default_handlers,start,tcpip_exec,netif_impl,netif_lookup };
 struct Handler {esp_event_base_t base{};std::int32_t id{};esp_event_handler_t fn{};void* ctx{};bool active{};};
 // Minimal bounded FIFO with dispatch-time handler selection.
 // Explicit single-thread scheduling; no actual SDK scheduling guarantees.
@@ -30,6 +31,10 @@ struct State {
     esp_event_base_t posted_base{};
     std::int32_t posted_id{};
     unsigned lock_depth{};
+    bool tcpip_context{},tcpip_ok{true},tcpip_skip{},tcpip_notice_after{},impl_ok{true};
+    unsigned membership_mode{}; // 0 absent, 1 exact, 2 other with same index
+    netif impl{},other_impl{};
+    esp_netif_t* membership_expected{};
     unsigned boot_fail_at{},boot_calls{};
     esp_netif_t boot_netif{7};
 };

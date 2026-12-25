@@ -2,6 +2,7 @@
 #include "sdk_wifi_boot_preparation.hpp"
 #include "sdk_wifi_teardown.hpp"
 #include "sdk_wifi_start_probe.hpp"
+#include "sdk_wifi_health.hpp"
 #include <optional>
 namespace thm {
 enum class WifiSessionBinding : std::uint8_t { fresh, bound, unavailable, quarantined };
@@ -13,6 +14,7 @@ enum class WifiSessionBinding : std::uint8_t { fresh, bound, unavailable, quaran
 class SdkWifiPreparedSession final {
     std::optional<SdkWifiTeardown> teardown_{};
     SdkWifiStartProbe start_{};
+    esp_netif_t* netif_{};
     WifiSessionBinding binding_{WifiSessionBinding::fresh};
 public:
     SdkWifiPreparedSession() noexcept=default;
@@ -23,6 +25,8 @@ public:
     [[nodiscard]] WifiStartPhase request_start(std::uint64_t now,std::uint64_t deadline,
         bool exclusive_sta,bool initial_producers_quiescent,bool upstream_loss_accounted) noexcept;
     [[nodiscard]] WifiStartPhase poll_start(std::uint64_t now) noexcept;
+    // Diagnostic only, after an observed start. May block; no readiness.
+    [[nodiscard]] WifiNetifMembership observe_netif(std::uint64_t now) noexcept;
     [[nodiscard]] RawWifiSample take() noexcept;
     [[nodiscard]] WifiTeardownPhase begin(std::uint64_t attempt,std::uint64_t now,std::uint64_t deadline,
         bool exclusive_sta,bool publication_revoked) noexcept;
