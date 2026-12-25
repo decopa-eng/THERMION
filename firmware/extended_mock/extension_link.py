@@ -50,7 +50,6 @@ def literal(name):
 
 def prepare():
     require(ROOT==Path("/work/extended_mock"),"not disposable")
-    require(not (MOCK/"build").exists() and not (MOCK/"sdkconfig").exists(),"not fresh")
     extension=set()
     for area,names in OWNERS.items():
         actual={p.stem for p in (WORK/area).glob("*.cpp")}
@@ -75,7 +74,41 @@ def prepare():
     extension.add("extended_mock/retention.cpp")
     return extension
 
-def inspect(sdk,extension):
+# Some generic SDK functions may be linked by the unchanged foundation.
+# Treat their entire name/type/size inventory as evidence, not as a waiver.
+FORBIDDEN=("esp_wifi_","esp_netif_","esp_mqtt_","esp_http_client_","esp_websocket_",
+           "esp_ota_","esp_partition_write","esp_flash_write","nvs_set_","gpio_set_level")
+def backend_inventory(lines):
+    rows=[]
+    for line in lines:
+        if not line.startswith(FORBIDDEN): continue
+        fields=line.split()
+        require(len(fields) in (3,4) and len(fields[1])==1 and
+                all(re.fullmatch(r"[0-9a-fA-F]+",x) for x in fields[2:]),"invalid symbol row "+line)
+        rows.append((fields[0],fields[1],int(fields[3],16) if len(fields)==4 else None))
+    return sorted(rows,key=lambda r:(r[0],r[1],-1 if r[2] is None else r[2]))
+
+def audit_backend(baseline,observed):
+    require(baseline==observed,"backend inventory drift: baseline="+repr(baseline)+" observed="+repr(observed))
+
+def selftest():
+    base=backend_inventory(["esp_flash_write T 1000 20","ordinary T 2000 10"])
+    audit_backend(base,backend_inventory(["esp_flash_write T 3000 20"]))
+    bad=[
+        ["esp_flash_write T 3000 21"],
+        [],
+        ["esp_flash_write T 3000 20","esp_ota_begin T 4000 40"],
+        ["esp_flash_write T 3000 20","esp_flash_write T 3000 20"],
+        ["esp_flash_write D 3000 20"],
+        ["esp_flash_write T garbage 20"],
+    ]
+    for rows in bad:
+        try: audit_backend(base,backend_inventory(rows))
+        except ValueError: continue
+        raise ValueError("invalid backend inventory accepted")
+    print("THERMION_WF04_EXTENSION_BACKEND_SELFTEST "+json.dumps({"negative_cases":len(bad)}),flush=True)
+
+def inspect(sdk,extension,baseline):
     build=MOCK/"build"
     expected=set(literal("EXPECTED"))|extension
     generated=set(literal("GENERATED"))
@@ -135,9 +168,11 @@ def inspect(sdk,extension):
     for name in ("app_main ","unavailable_composition() ","thm::MockSafety::evaluate(",
                  "thm::MockOutputGate::observe(","thm::MockUnavailableStorage::config("):
         require(any(line.startswith(name) for line in lines),"missing foundation "+name)
-    forbidden=("esp_wifi_","esp_netif_","esp_mqtt_","esp_http_client_","esp_websocket_",
-               "esp_ota_","esp_partition_write","esp_flash_write","nvs_set_","gpio_set_level")
-    require(not any(line.startswith(forbidden) for line in lines),"live backend entry retained")
+    observed=backend_inventory(lines)
+    print("THERMION_WF04_EXTENSION_BACKENDS "+json.dumps({"baseline":baseline["backend_symbols"],
+          "extension":observed},sort_keys=True),flush=True)
+    audit_backend(baseline["backend_symbols"],observed)
+    require(digest(MOCK/"sdkconfig")==baseline["sdkconfig_sha256"],"baseline config drift")
     require("thm_actuator_hal" not in (build/"thm_target_mock.map").read_text(),"physical backend")
     require(not (build/"thm_target_mock.bin").exists(),"unexpected packaging")
     resources=summarize(elf.read_bytes())
@@ -146,16 +181,32 @@ def inspect(sdk,extension):
         "sdk_commit":SDK_COMMIT,"first_party_units":len(expected),"extension_owner_units":len(stack),
         "retained_public_apis":len(names),"source_sha256":source_hashes,"stack":stack,
         "resources":resources,"sdkconfig_sha256":digest(MOCK/"sdkconfig"),
+        "baseline":baseline,"backend_symbols":observed,
+        "static_file_backed_delta":resources["allocated_file_backed_section_bytes"]-baseline["resources"]["allocated_file_backed_section_bytes"],
         "runtime_measured":False,"product_image_measured":False,
         "physical_operation_authorized":False},sort_keys=True),flush=True)
 
 def main():
     sdk=Path(os.environ["IDF_PATH"]).resolve()
     require(run("git","-C",str(sdk),"rev-parse","HEAD").strip()==SDK_COMMIT,"SDK drift")
+    require(ROOT==Path("/work/extended_mock"),"not disposable")
+    require(not (MOCK/"build").exists() and not (MOCK/"sdkconfig").exists(),"not fresh")
+    selftest()
+    print(run("idf.py","-B","build","-DIDF_TARGET=esp32c3","reconfigure"),flush=True)
+    print(run("ninja","-C","build","thm_target_mock.elf"),flush=True)
+    elf=MOCK/"build/thm_target_mock.elf"
+    baseline_lines=run("riscv32-esp-elf-nm","-C","-P","-S","--defined-only",str(elf)).splitlines()
+    require(not any(x.startswith(("thm::printer_mock::","thm::update_mock::")) for x in baseline_lines),
+            "unexpected baseline extension")
+    require(not (MOCK/"build/thm_target_mock.bin").exists(),"unexpected baseline packaging")
+    baseline={"backend_symbols":backend_inventory(baseline_lines),
+              "sdkconfig_sha256":digest(MOCK/"sdkconfig"),
+              "resources":summarize(elf.read_bytes())}
+    print("THERMION_WF04_EXTENSION_BASELINE "+json.dumps(baseline,sort_keys=True),flush=True)
     extension=prepare()
     print(run("idf.py","-B","build","-DIDF_TARGET=esp32c3","reconfigure"),flush=True)
     print(run("ninja","-C","build","thm_target_mock.elf"),flush=True)
-    inspect(sdk,extension)
+    inspect(sdk,extension,baseline)
 
 if __name__=="__main__":
     main()
