@@ -185,9 +185,11 @@
     "hash_records": 13
   },
   "wf03": {
-    "status": "SDK_ONLY_LINK_EXPERIMENT_PENDING",
+    "status": "HOSTED_LINK_IN_PROGRESS",
     "receipt": "WF03-LINK-RECEIPT.json",
     "fixture": "tools/wf03-sdk-link/README.md",
-    "product_link_accepted": false
+    "product_link_accepted": false,
+    "run_id": 51709716298,
+    "tested_commit": "0d060068d70c19f92bbb6fdbca85f1c47b47bc68"
   }
 }

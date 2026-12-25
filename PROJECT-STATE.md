@@ -150,3 +150,5 @@ Date / agent and role / input HEAD / branch or PR / task IDs / status / changed 
 ## WF-03 — SDK-only final-link feasibility
 
 Prior R022/R026 only relocatable/component evidence. New [isolated SDK fixture](tools/wf03-sdk-link/README.md) and [receipt](WF03-LINK-RECEIPT.json): compare minimal final executable link of a generic libc-call probe under Picolibc and Newlib with pinned ESP-IDF 6.1.1 and effective GNU C++23. No product implementation, physical operation or claimed measured savings. CI pending. WF-02 remains open. Historical research snapshots untouched.
+
+WF-03 [hosted SDK-only link run](https://github.com/decopa-eng/THERMION/actions/runs/51709716298) at 0d060068d70c19f92bbb6fdbca85f1c47b47bc68: observed HOSTED_LINK_IN_PROGRESS. Three regression runs at that commit passed. See exact receipt; no product task or optimization acceptance closure. If the run is unfinished, next authorized agent retrieves actual completed logs and records link results or a concrete failure, not a speculative pass.
