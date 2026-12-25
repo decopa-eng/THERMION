@@ -810,7 +810,7 @@
     "receipt": "WF13-DIAGNOSTICS-REV02-RECEIPT.json"
   },
   "wf10": {
-    "status": "BINDING_REV41_VERIFIED_FIRST_START_REV42_CI_PENDING",
+    "status": "FIRST_START_REV42_TEST_EXPECTATION_FAILED_REV43_CI_PENDING",
     "scope": "SEPARATE_HOST_AND_TARGET_OBJECT_FIXTURE_NOT_PROFILE_ADMISSION",
     "paths": [
       "firmware/network_mock/README.md",
@@ -892,7 +892,7 @@
     ],
     "physical_operation_authorized": false,
     "product_tasks_closed": 0,
-    "next": "Verify isolated first STA start candidate, concrete host start gates and C3 object import/stack evidence. No actual radio, connect or readiness; real external producer/loss prerequisites remain unproven.",
+    "next": "Verify corrected stop-mode expectations and all sixteen new start scenarios, confirm exact target receipts; no actual SDK execution or connect.",
     "receipt": "WF10-SDK-WIFI-BINDING-REV41-RECEIPT.json",
     "tested_commit": "33e836146a5cb75ee326025d1e896166e2e91fd4",
     "run_id": 51782173730,

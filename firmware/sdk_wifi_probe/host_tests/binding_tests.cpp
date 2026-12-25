@@ -92,7 +92,9 @@ int main(int argc,char** argv){
             // An ambiguous start still needs a separate explicit stop request.
             if(scenario!=23&&scenario!=24){
                 check(session.begin(1,5,20,true,true)==TP::checking_handlers,"retained resources support explicit teardown");
-                check(session.poll(6)==TP::stopping,"explicit stop only");
+                bool const stop_forbidden=scenario==16||scenario==17;
+                check(session.poll(6)==(stop_forbidden?TP::failed:TP::stopping),"explicit stop respects STA mode guard");
+                check(fake::count(fake::Call::stop)==(stop_forbidden?0U:1U),"no SDK stop in APSTA or unknown mode");
             }
         }
     }else{

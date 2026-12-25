@@ -1,0 +1,23 @@
+{
+  "status": "FAILED_HOST_EXPECTATION_REV42",
+  "tested_commit": "820e84a732db6924a35dc2e603b79738addc23ca",
+  "host_run_id": 51782978795,
+  "normal": {
+    "job_id": 160086488970,
+    "conclusion": "cancelled"
+  },
+  "sanitizer": {
+    "job_id": 160086489294,
+    "conclusion": "failure",
+    "failed_ctest": [
+      "sdk_wifi_binding_16",
+      "sdk_wifi_binding_17"
+    ],
+    "diagnostic": "FAIL explicit stop only"
+  },
+  "reason": "The test expected a successful explicit teardown stop despite deliberately configured APSTA mode or failed mode query. Existing STA-only stop guard correctly refuses these cases.",
+  "decision": "Correct only test expectation; assert no SDK stop invocation in either case. Retain explicit teardown for valid STA even if start return ambiguous; no radio operation.",
+  "target_run_id": 51782978802,
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
