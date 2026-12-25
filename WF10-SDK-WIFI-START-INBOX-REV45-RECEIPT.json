@@ -1,0 +1,40 @@
+{
+  "status": "VERIFIED_HOST_START_INBOX_REV45",
+  "tested_commit": "629a8597f85d90ca4ab0dcf26e49e701b279dac4",
+  "host_run_id": 51784396568,
+  "host_jobs": {
+    "normal": 160091048097,
+    "sanitizer": 160091047524
+  },
+  "host_checks_per_profile": 23440,
+  "added_checks_per_profile": 50,
+  "sdk_binding_and_start_checks_per_profile": 613,
+  "wifi_checks_per_profile": 1776,
+  "sdk_boot_checks_per_profile": 81,
+  "sdk_adapter_checks_per_profile": 148,
+  "ctest_per_profile": 71,
+  "warning_markers_per_profile": 0,
+  "matched_optimized_neutral_experiment": "passed",
+  "other_successful_runs": [
+    51784396542,
+    51784396683,
+    51784396592,
+    51784396585
+  ],
+  "previous_receipt": "WF10-SDK-WIFI-START-NOTICE-REV44-RECEIPT.json",
+  "target_experiment": {
+    "run_id": 51784396682,
+    "job_id": 160091048119,
+    "status": "in_progress",
+    "conclusion": null,
+    "receipt_verified": false
+  },
+  "scope": "ONE_LOCK_LOCAL_STARTUP_INBOX_SNAPSHOT_NOT_SDK_QUEUE_OR_NETIF_COMPLETION",
+  "limits": [
+    "Single critical section protects local inbox classification only; events can still arrive afterwards.",
+    "STA_START callback observation does not establish successful default netif action, event generation attribution, or upstream loss accounting.",
+    "No real SDK execution, credentials, connection, product image or physical acceptance."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
