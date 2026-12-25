@@ -25,6 +25,7 @@ public:
     [[nodiscard]] AuthDecision authorize(AuthRequest const& request,std::optional<AuthObservation> obs,Tick now) noexcept;
     void revoke(TrustScope scope,Tick now) noexcept;
     void revoke_all() noexcept;
+    [[nodiscard]] bool observe(TrustTransport transport,std::optional<AuthObservation> obs,Tick now) noexcept;
     [[nodiscard]] AuthPort port() noexcept;
 };
 }

@@ -72,8 +72,15 @@ void MockAuth::revoke(TrustScope scope,Tick t) noexcept {
 void MockAuth::revoke_all() noexcept {
     fault_=true;for(auto& l:lanes_)clear(l);
 }
+bool MockAuth::observe(TrustTransport transport,std::optional<AuthObservation> obs,Tick t) noexcept {
+    if(!time(t))return false;
+    auto const i=index(transport);
+    return i&&live(lanes_[*i],obs,t);
+}
 AuthPort MockAuth::port() noexcept {
-    return {this,[](void* p,AuthRequest const& r,std::optional<AuthObservation> o,Tick t) noexcept{
+    return {this,[](void* p,TrustTransport transport,std::optional<AuthObservation> o,Tick t) noexcept{
+        return static_cast<MockAuth*>(p)->observe(transport,o,t);
+    },[](void* p,AuthRequest const& r,std::optional<AuthObservation> o,Tick t) noexcept{
         return static_cast<MockAuth*>(p)->authorize(r,o,t);
     }};
 }

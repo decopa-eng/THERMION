@@ -34,24 +34,28 @@ int main(){
     check(call(edit,mqtt,22,1,m,0).status==valid,"editor fixture candidate");
     check(call(edit,mqtt,11,2,m,0).status==denied,"wrong principal");
     check(call(read,mqtt,22,2,m,0).status==valid,"wrong principal not consuming");
-    check(call(read,http2,11,3,m,0).status==IngressStatus::unavailable,"cross scope rejected");
-    check(call(read,http2,11,3,h2,0).status==valid,"other lane unaffected");
-    check(call(read,http2,11,0,h2,0).status==malformed,"zero sequence");
+    check(call(read,http2,11,3,AuthObservation{http,20,true},0).status==IngressStatus::unavailable,"cross scope rejected");
+    // Mismatched observation retires the HTTP binding. Start a fresh independent fixture for later tests.
+    constexpr TrustScope http3{TrustTransport::http,3,3};
+    constexpr AuthObservation h3{http3,20,true};
+    check(a.bind(h3,11,true,0).has_value(),"new binding after mismatch");
+    check(call(read,mqtt,22,3,m,0).status==valid,"other lane unaffected");
+    check(call(read,http3,11,0,h3,0).status==malformed,"zero sequence");
     for(auto bad:{std::array<std::uint8_t,3>{2,1,0},{1,0,0},{1,1,1},{1,2,101},{1,255,0}}){
-        check(call(bad,http2,11,4,h2,0).status==malformed,"invalid body");
+        check(call(bad,http3,11,4,h3,0).status==malformed,"invalid body");
     }
     std::array<std::uint8_t,4> extra{1,1,0,0};
-    check(call(extra,http2,11,4,h2,0).status==malformed,"extra bytes");
-    check(validate_mock_ingress({},http2,11,4,h2,port,0).status==malformed,"empty input");
-    check(call(read,http2,11,4,h2,0).status==valid,"malformed input not admitted");
-    check(validate_mock_ingress(read,http2,11,5,h2,{},0).status==IngressStatus::unavailable,"missing service");
+    check(call(extra,http3,11,4,h3,0).status==malformed,"extra bytes");
+    check(validate_mock_ingress({},http3,11,4,h3,port,0).status==malformed,"empty input");
+    check(call(read,http3,11,4,h3,0).status==valid,"malformed input not admitted");
+    check(validate_mock_ingress(read,http3,11,5,h3,{},0).status==IngressStatus::unavailable,"missing service");
     int dummy=0;
-    AuthPort mismatch{&dummy,[](void*,AuthRequest const& r,std::optional<AuthObservation>,Tick) noexcept{
+    AuthPort mismatch{&dummy,[](void*,TrustTransport,std::optional<AuthObservation>,Tick) noexcept{return true;},[](void*,AuthRequest const& r,std::optional<AuthObservation>,Tick) noexcept{
         auto other=r;++other.sequence;return AuthDecision{AuthStatus::allowed_fixture,other};
     }};
-    check(validate_mock_ingress(read,http2,11,5,h2,mismatch,0).status==denied,"wrong returned correlation");
-    check(call(read,http2,11,5,h2,5).status==denied,"inclusive auth expiry");
-    check(!a.bind(h2,11,true,5),"expired generation cannot renew");
+    check(validate_mock_ingress(read,http3,11,5,h3,mismatch,0).status==denied,"wrong returned correlation");
+    check(call(read,http3,11,5,h3,5).status==IngressStatus::unavailable,"inclusive auth expiry");
+    check(!a.bind(h3,11,true,5),"expired generation cannot renew");
     MockAuth changed(policy);check(changed.bind(h,22,true,0).has_value(),"deadline setup");
     auto altered=h;altered.deadline=21;
     check(changed.authorize(req(http,22,1),altered,1).status==AuthStatus::unavailable,"deadline cannot extend");
@@ -87,6 +91,20 @@ int main(){
         if(i==3){bad.rules[0].role=static_cast<FixtureRole>(255);}
         MockAuth x(bad);check(!x.bind(h,22,true,0),"invalid policy");
     }
+    // API must forward live observation loss even when malformed bytes would
+    // otherwise short-circuit authorization.
+    MockAuth ingress_loss(policy);
+    check(ingress_loss.bind(h,22,true,0).has_value()&&ingress_loss.bind(m,22,true,0).has_value(),"ingress loss setup");
+    auto lp=ingress_loss.port();
+    check(validate_mock_ingress({},http,22,1,std::nullopt,lp,1).status==malformed,"malformed loss input");
+    check(validate_mock_ingress(read,http,22,1,h,lp,1).status==IngressStatus::unavailable,"old observation cannot revive after malformed loss");
+    check(validate_mock_ingress(read,mqtt,22,1,m,lp,1).status==valid,"other transport remains active");
+    check(ingress_loss.bind(h2,22,true,1).has_value(),"new session after ingress loss");
+    check(validate_mock_ingress(read,http2,22,1,std::nullopt,lp,2).status==IngressStatus::unavailable,"valid body loss");
+    check(validate_mock_ingress(edit,http2,22,1,h2,lp,2).status==IngressStatus::unavailable,"lost generation not reauthorized");
+    MockAuth stale_request(policy);check(stale_request.bind(h2,22,true,0).has_value(),"stale request setup");
+    check(validate_mock_ingress(read,http,22,1,h2,stale_request.port(),0).status==IngressStatus::unavailable,"old request with current observation");
+    check(validate_mock_ingress(read,http2,22,1,h2,stale_request.port(),0).status==valid,"old request cannot revoke current observed scope");
     std::printf("THERMION_AUTH_API_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

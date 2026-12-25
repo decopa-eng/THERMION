@@ -1,7 +1,7 @@
 #pragma once
 #include "thm/tls_mock_contracts.hpp"
 namespace thm {
-inline constexpr std::uint32_t auth_mock_revision=1;
+inline constexpr std::uint32_t auth_mock_revision=2;
 // Fixture-only operations, not product API endpoints.
 enum class FixtureOperation : std::uint8_t { read_status=1, display_preference=2 };
 enum class FixtureRole : std::uint8_t { viewer, editor };
@@ -41,6 +41,8 @@ struct AuthDecision {
 // supplied by the trusted composition, never from network input.
 struct AuthPort {
     void* context{};
+    // Trusted lifecycle observation must reach the owner even when ingress is malformed.
+    bool (*observe)(void*,TrustTransport,std::optional<AuthObservation>,Tick) noexcept{};
     AuthDecision (*authorize)(void*,AuthRequest const&,std::optional<AuthObservation>,Tick) noexcept{};
 };
 }

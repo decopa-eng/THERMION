@@ -1,0 +1,41 @@
+{
+  "status": "VERIFIED_SYNTHETIC_AUTH_API_REV11",
+  "tested_commit": "c333621dbf6ddcb4f7b39e0e6571dce240065252",
+  "run_id": 51766567799,
+  "job_ids": [
+    160033816437,
+    160033816595
+  ],
+  "profiles": [
+    "normal",
+    "ASan/UBSan"
+  ],
+  "existing_host_checks_per_profile": 1667,
+  "wifi_checks_per_profile": 83,
+  "http_session_checks_per_profile": 93,
+  "http_request_checks_per_profile": 12951,
+  "mqtt_checks_per_profile": 2900,
+  "websocket_checks_per_profile": 2955,
+  "tls_checks_per_profile": 94,
+  "auth_api_checks_per_profile": 49,
+  "total_checks_per_profile": 20792,
+  "ctest_per_profile": 22,
+  "warning_markers": 0,
+  "other_successful_runs": [
+    51766567814,
+    51766567853,
+    51766567825
+  ],
+  "network_compile_audit": {
+    "translation_units": 15,
+    "owners": 7,
+    "negative_cases": 8
+  },
+  "scope": "SERIALIZED_SYNTHETIC_AUTH_AND_INGRESS",
+  "limits": [
+    "No actual credential verification, application mutation, mode or output authority.",
+    "Lifecycle observations and trusted composition are fixture prerequisites."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
