@@ -1,0 +1,129 @@
+{
+  "status": "VERIFIED_HOST_STATIC_RESOURCE_REV13",
+  "tested_commit": "4ff4d49c0c87e43487d07bfcb6ecd719003c8929",
+  "run_id": 51767100996,
+  "job_ids": {
+    "normal": 160035534405,
+    "sanitizer": 160035534125
+  },
+  "profiles": [
+    "normal",
+    "ASan/UBSan"
+  ],
+  "total_checks_per_profile": 20804,
+  "ctest_per_profile": 23,
+  "network_resource_checks_per_profile": 1,
+  "warning_markers_normal": 0,
+  "other_successful_runs": [
+    51767100950,
+    51767101074,
+    51767101008
+  ],
+  "network_compile_audit": {
+    "translation_units": 16,
+    "owners": 7,
+    "negative_cases": 8
+  },
+  "network_link_audit": {
+    "archives": 7,
+    "archive_members": 8,
+    "executables": 8,
+    "cross_owner_strong_edges": [],
+    "selected_direct_allocator_refs": [],
+    "negative_cases": 6
+  },
+  "host_abi_object_bytes": {
+    "wifi": 112,
+    "http_session": 168,
+    "http_request": 256,
+    "mqtt": 360,
+    "websocket": 224,
+    "tls": 288,
+    "auth": 312,
+    "sum": 1720
+  },
+  "archive_berkeley_size_bytes": {
+    "normal": {
+      "thm_api": {
+        "text": 3426,
+        "data": 8,
+        "bss": 0
+      },
+      "thm_auth": {
+        "text": 12390,
+        "data": 8,
+        "bss": 0
+      },
+      "thm_http": {
+        "text": 24305,
+        "data": 16,
+        "bss": 0
+      },
+      "thm_mqtt": {
+        "text": 14545,
+        "data": 8,
+        "bss": 0
+      },
+      "thm_tls": {
+        "text": 8945,
+        "data": 8,
+        "bss": 0
+      },
+      "thm_websocket": {
+        "text": 10790,
+        "data": 8,
+        "bss": 0
+      },
+      "thm_wifi": {
+        "text": 6954,
+        "data": 8,
+        "bss": 0
+      }
+    },
+    "sanitizer": {
+      "thm_api": {
+        "text": 14720,
+        "data": 17784,
+        "bss": 0
+      },
+      "thm_auth": {
+        "text": 56528,
+        "data": 67672,
+        "bss": 0
+      },
+      "thm_http": {
+        "text": 119079,
+        "data": 159280,
+        "bss": 0
+      },
+      "thm_mqtt": {
+        "text": 84066,
+        "data": 99736,
+        "bss": 0
+      },
+      "thm_tls": {
+        "text": 45496,
+        "data": 59928,
+        "bss": 0
+      },
+      "thm_websocket": {
+        "text": 56929,
+        "data": 69560,
+        "bss": 0
+      },
+      "thm_wifi": {
+        "text": 37635,
+        "data": 51416,
+        "bss": 0
+      }
+    }
+  },
+  "scope": "GNU_HOST_DEBUG_STATIC_ARCHIVES_AND_ABI_ONLY",
+  "limits": [
+    "No target RAM/Flash or stack peaks; ABI sizes do not include all runtime state.",
+    "Archive sizes include unretained sections, sanitizer instrumentation and compiler metadata; not deployable image sizes.",
+    "Direct allocator and strong symbol audit is not transitive or whole-program heap proof."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

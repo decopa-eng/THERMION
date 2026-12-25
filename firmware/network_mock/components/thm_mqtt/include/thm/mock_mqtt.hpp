@@ -12,10 +12,18 @@ class MockMqtt final {
     std::uint64_t highest_link_{};
     std::uint32_t sessions_{},messages_{};
     std::optional<MqttSessionId> owned_{};
-    std::array<MqttPayload,mqtt_mock_slots> queue_{};
+    // All slots belong to owned_; retain only bounded per-message fields.
+    // Public payloads reconstruct the full session identity after correlation.
+    static_assert(mqtt_mock_capacity<=255U);
+    struct Slot {
+        std::uint32_t sequence{};
+        std::array<std::uint8_t,mqtt_mock_capacity> bytes{};
+        std::uint8_t size{};
+    };
+    std::array<Slot,mqtt_mock_slots> queue_{};
     std::size_t head_{},count_{};
     bool inflight_{},acked_{},terminal_{};
-    MqttPayload incoming_{};
+    Slot incoming_{};
     std::size_t received_{};
     std::uint64_t inbound_high_{};
     bool assembling_{},complete_{};

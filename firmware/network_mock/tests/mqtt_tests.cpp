@@ -171,6 +171,31 @@ int main(){
     check(rotated.enqueue(s2,b,2,1)==ok&&rotated.dispatch(s2,2,1).has_value(),"new inflight");
     check(rotated.acknowledge(m1,2,1)==ignored&&!rotated.take_delivery(s2,2,1),"old ack cannot satisfy new");
     check(rotated.acknowledge({s2,1},2,1)==ok&&rotated.take_delivery(s2,2,1)==MqttMessageId{s2,1},"new exact ack");
+    // Private compact storage must never narrow untrusted external IDs before
+    // comparison; IDs with identical low 32 bits remain distinct.
+    constexpr auto wide=std::uint64_t{1}+(std::uint64_t{1}<<32);
+    MockMqtt compact({20,3,std::numeric_limits<std::uint32_t>::max(),42});
+    check(ready(compact,s1,0)&&compact.enqueue(s1,a,1,0)==ok,"compact queue setup");
+    auto sent=compact.dispatch(s1,1,0);
+    check(sent&&sent->id==m1&&sent->size==a.size(),"full identity reconstructed");
+    check(compact.acknowledge({s1,wide},1,0)==ignored,"wide ack not aliased");
+    check(compact.acknowledge(m1,1,0)==ok&&compact.take_delivery(s1,1,0)==m1,"exact ack unchanged");
+    check(compact.inbound_begin({s1,wide},2,1,0)==MqttResult::rejected,"wide inbound header not truncated");
+    check(compact.inbound_begin(m1,2,1,0)==ok&&compact.inbound_append(m1,0,a,1,0)==ok&&
+          compact.inbound_complete(m1,1,0)==ok,"compact inbound");
+    auto received=compact.take_inbound(s1,1,0);
+    check(received&&received->id==m1&&received->size==2&&received->bytes[0]==1,"full inbound identity");
+    compact.cancel();
+    check(compact.cleanup_complete(s1,1,0)==ok&&ready(compact,s2,0),"compact generation reset");
+    constexpr MqttMessageId new_first{s2,1};
+    check(compact.inbound_begin(new_first,0,2,0)==ok&&compact.inbound_complete(new_first,2,0)==ok,"new generation same sequence");
+    received=compact.take_inbound(s2,2,0);
+    check(received&&received->id==new_first&&received->size==0&&
+          std::all_of(received->bytes.begin(),received->bytes.end(),[](auto q){return q==0;}),"fresh session and cleared body");
+    MockMqtt wide_fragment(policy);
+    check(ready(wide_fragment,s1,0)&&wide_fragment.inbound_begin(m1,2,1,0)==ok,"wide fragment setup");
+    check(wide_fragment.inbound_append({s1,wide},0,a,1,0)==retired,"wide fragment not aliased");
+    empty_retired(wide_fragment.observe(1,0));
     std::printf("THERMION_MQTT_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
