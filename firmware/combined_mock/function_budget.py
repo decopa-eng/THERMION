@@ -7,6 +7,55 @@ import re
 REFERENCE=pathlib.Path(__file__).with_name("function-baseline-rev104.json")
 SCOPE="MATCHED_STATIC_COMPILER_FUNCTION_FRAMES_NOT_CALL_CHAIN_PEAK"
 PROFILES=("0","5","6","7","8","9","10","11","12")
+# Preserve accepted Rev111 frame savings independently of the Rev104 baseline.
+ACCEPTED_COMMIT="8e7a01881483085c675f01f80f531c5f6c30be81"
+ACCEPTED_LIMITS=(
+    ("0","network_mock/components/thm_mqtt/mock_mqtt.cpp","network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::enqueue(thm::MqttSessionId, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",96,80),
+    ("0","network_mock/components/thm_mqtt/mock_mqtt.cpp","network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_begin(thm::MqttMessageId, std::size_t, std::optional<long long unsigned int>, thm::Tick)",96,80),
+    ("0","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",16,0),
+    ("0","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",32,0),
+    ("0","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",32,0),
+    ("5","network_mock/components/thm_mqtt/mock_mqtt.cpp","network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::enqueue(thm::MqttSessionId, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",96,80),
+    ("5","network_mock/components/thm_mqtt/mock_mqtt.cpp","network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_begin(thm::MqttMessageId, std::size_t, std::optional<long long unsigned int>, thm::Tick)",96,80),
+    ("5","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",16,0),
+    ("5","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",32,0),
+    ("5","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",32,0),
+    ("6","network_mock/components/thm_mqtt/mock_mqtt.cpp","network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::enqueue(thm::MqttSessionId, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",96,80),
+    ("6","network_mock/components/thm_mqtt/mock_mqtt.cpp","network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_begin(thm::MqttMessageId, std::size_t, std::optional<long long unsigned int>, thm::Tick)",96,80),
+    ("6","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",16,0),
+    ("6","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",32,0),
+    ("6","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",32,0),
+    ("7","network_mock/components/thm_mqtt/mock_mqtt.cpp","network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::enqueue(thm::MqttSessionId, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",96,80),
+    ("7","network_mock/components/thm_mqtt/mock_mqtt.cpp","network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_begin(thm::MqttMessageId, std::size_t, std::optional<long long unsigned int>, thm::Tick)",96,80),
+    ("7","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",16,0),
+    ("7","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",32,0),
+    ("7","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",32,0),
+    ("8","network_mock/components/thm_mqtt/mock_mqtt.cpp","network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::enqueue(thm::MqttSessionId, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",96,80),
+    ("8","network_mock/components/thm_mqtt/mock_mqtt.cpp","network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_begin(thm::MqttMessageId, std::size_t, std::optional<long long unsigned int>, thm::Tick)",96,80),
+    ("8","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",16,0),
+    ("8","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",32,0),
+    ("8","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",32,0),
+    ("9","network_mock/components/thm_mqtt/mock_mqtt.cpp","network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::enqueue(thm::MqttSessionId, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",96,80),
+    ("9","network_mock/components/thm_mqtt/mock_mqtt.cpp","network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_begin(thm::MqttMessageId, std::size_t, std::optional<long long unsigned int>, thm::Tick)",96,80),
+    ("9","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",16,0),
+    ("9","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",32,0),
+    ("9","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",32,0),
+    ("10","network_mock/components/thm_mqtt/mock_mqtt.cpp","network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::enqueue(thm::MqttSessionId, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",96,80),
+    ("10","network_mock/components/thm_mqtt/mock_mqtt.cpp","network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_begin(thm::MqttMessageId, std::size_t, std::optional<long long unsigned int>, thm::Tick)",96,80),
+    ("10","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",16,0),
+    ("10","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",32,0),
+    ("10","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",32,0),
+    ("11","network_mock/components/thm_mqtt/mock_mqtt.cpp","network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::enqueue(thm::MqttSessionId, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",96,80),
+    ("11","network_mock/components/thm_mqtt/mock_mqtt.cpp","network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_begin(thm::MqttMessageId, std::size_t, std::optional<long long unsigned int>, thm::Tick)",96,80),
+    ("11","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",16,0),
+    ("11","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",32,0),
+    ("11","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",32,0),
+    ("12","network_mock/components/thm_mqtt/mock_mqtt.cpp","network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::enqueue(thm::MqttSessionId, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",96,80),
+    ("12","network_mock/components/thm_mqtt/mock_mqtt.cpp","network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_begin(thm::MqttMessageId, std::size_t, std::optional<long long unsigned int>, thm::Tick)",96,80),
+    ("12","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",16,0),
+    ("12","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",32,0),
+    ("12","network_mock/components/thm_wifi/mock_wifi.cpp","network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",32,0),
+)
 
 def require(ok,msg):
     if not ok: raise ValueError(msg)
@@ -93,10 +142,35 @@ def compare(reference,observed):
             "improvements":[x for x in changes if x["delta"]<0],
             "runtime_measured":False}
 
+def compare_accepted(reference,observed):
+    baseline=expand(reference)
+    seen=set()
+    regressions=[]
+    for profile,unit,name,old,ceiling in ACCEPTED_LIMITS:
+        identity=(profile,unit,name)
+        require(identity not in seen and type(ceiling) is int and type(old) is int
+                and 0<=ceiling<old,"invalid or duplicate accepted frame limit")
+        seen.add(identity)
+        before=baseline[profile][unit][name]
+        after=observed[profile][unit][name]
+        require(before==["static",old] and after[0]=="static" and
+                type(after[1]) is int and after[1]>=0,"accepted frame baseline or kind mismatch")
+        if after[1]>ceiling:
+            regressions.append({"profile":profile,"unit":unit,"function":name,
+                                "ceiling":ceiling,"observed":after[1],"delta":after[1]-ceiling})
+    require(len(seen)==45,"accepted function inventory")
+    return {"accepted_commit":ACCEPTED_COMMIT,"checked_limits":len(seen),
+            "regressions":regressions,"runtime_measured":False}
+
 def verify(profiles):
-    report=compare(json.loads(REFERENCE.read_text()),snapshot(profiles))
+    reference=json.loads(REFERENCE.read_text())
+    observed=snapshot(profiles)
+    report=compare(reference,observed)
     print("THERMION_COMBINED_FUNCTION_BUDGET "+json.dumps(report,sort_keys=True),flush=True)
     require(not report["regressions"],"individual compiler frame regression")
+    accepted=compare_accepted(reference,observed)
+    print("THERMION_COMBINED_ACCEPTED_FUNCTION "+json.dumps(accepted,sort_keys=True),flush=True)
+    require(not accepted["regressions"],"previously accepted frame saving lost")
     return report
 
 def selftest():
@@ -173,6 +247,20 @@ def selftest():
         try:rows_for(sample)
         except ValueError:continue
         raise ValueError("invalid compiler row accepted")
+    accepted=copy.deepcopy(base)
+    for profile,unit,name,_,ceiling in ACCEPTED_LIMITS:
+        accepted[profile][unit][name][1]=ceiling
+    require(not compare_accepted(reference,accepted)["regressions"],"accepted frame identity")
+    require(len(compare_accepted(reference,base)["regressions"])==len(ACCEPTED_LIMITS),
+            "old reference conceals lost frame savings")
+    for profile,unit,name,_,ceiling in ACCEPTED_LIMITS:
+        changed=copy.deepcopy(accepted)
+        changed[profile][unit][name][1]=ceiling+1
+        require(not compare(reference,changed)["regressions"],"fixture exceeds original frame baseline")
+        growth=compare_accepted(reference,changed)["regressions"]
+        require(len(growth)==1 and (growth[0]["profile"],growth[0]["unit"],growth[0]["function"])
+                ==(profile,unit,name),"accepted frame growth missed")
     print("THERMION_COMBINED_FUNCTION_SELFTEST "+json.dumps(
-        {"negative_cases":1+len(invalid)+6+len(malformed),
-         "shared_variants_checked":shared,"checked_functions":report["checked_functions"]}),flush=True)
+        {"negative_cases":1+len(invalid)+6+len(malformed)+len(ACCEPTED_LIMITS),
+         "shared_variants_checked":shared,"checked_functions":report["checked_functions"],
+         "accepted_limits":len(ACCEPTED_LIMITS)}),flush=True)

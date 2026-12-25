@@ -7,6 +7,46 @@ REFERENCE=pathlib.Path(__file__).with_name("resource-baseline-rev103.json")
 SCOPE="MATCHED_MOCK_STATIC_REGRESSION_REFERENCE_NOT_PRODUCT_BUDGET"
 PROFILES=("0","5","6","7","8","9","10","11","12")
 PADDING={".flash_rodata_dummy",".dram0.dummy",".iram0.text_end",".dram0.heap_start"}
+# Additional strict ceilings from the accepted Rev111 receipt; the original
+# Rev103 inventory and baseline are still independently checked.
+ACCEPTED_COMMIT="8e7a01881483085c675f01f80f531c5f6c30be81"
+ACCEPTED_LIMITS=(
+    ("profile/0/objects/network/mock_mqtt.cpp/text",3266,3200),
+    ("profile/0/objects/network/mock_wifi.cpp/text",3172,3062),
+    ("profile/0/objects/web/web_provider/text",648,626),
+    ("profile/5/file_backed_bytes",133342,133320),
+    ("profile/5/objects/network/mock_mqtt.cpp/text",3266,3200),
+    ("profile/5/objects/network/mock_wifi.cpp/text",3172,3062),
+    ("profile/5/objects/web/web_provider/text",648,626),
+    ("profile/6/file_backed_bytes",136962,136840),
+    ("profile/6/objects/network/mock_mqtt.cpp/text",3266,3200),
+    ("profile/6/objects/network/mock_wifi.cpp/text",3172,3062),
+    ("profile/6/objects/web/web_provider/text",648,626),
+    ("profile/7/file_backed_bytes",141914,141792),
+    ("profile/7/objects/network/mock_mqtt.cpp/text",3266,3200),
+    ("profile/7/objects/network/mock_wifi.cpp/text",3172,3062),
+    ("profile/7/objects/web/web_provider/text",648,626),
+    ("profile/8/file_backed_bytes",146442,146254),
+    ("profile/8/objects/network/mock_mqtt.cpp/text",3266,3200),
+    ("profile/8/objects/network/mock_wifi.cpp/text",3172,3062),
+    ("profile/8/objects/web/web_provider/text",648,626),
+    ("profile/9/file_backed_bytes",149304,149116),
+    ("profile/9/objects/network/mock_mqtt.cpp/text",3266,3200),
+    ("profile/9/objects/network/mock_wifi.cpp/text",3172,3062),
+    ("profile/9/objects/web/web_provider/text",648,626),
+    ("profile/10/file_backed_bytes",151260,151072),
+    ("profile/10/objects/network/mock_mqtt.cpp/text",3266,3200),
+    ("profile/10/objects/network/mock_wifi.cpp/text",3172,3062),
+    ("profile/10/objects/web/web_provider/text",648,626),
+    ("profile/11/file_backed_bytes",153844,153656),
+    ("profile/11/objects/network/mock_mqtt.cpp/text",3266,3200),
+    ("profile/11/objects/network/mock_wifi.cpp/text",3172,3062),
+    ("profile/11/objects/web/web_provider/text",648,626),
+    ("profile/12/file_backed_bytes",155400,155212),
+    ("profile/12/objects/network/mock_mqtt.cpp/text",3266,3200),
+    ("profile/12/objects/network/mock_wifi.cpp/text",3172,3062),
+    ("profile/12/objects/web/web_provider/text",648,626),
+)
 
 def require(ok,msg):
     if not ok: raise ValueError(msg)
@@ -92,10 +132,47 @@ def compare(reference,observed):
             "checked_metrics":checked,"regressions":regressions,"improvements":improvements,
             "product_budget":False,"runtime_measured":False}
 
+def accepted_leaf(snapshot,path):
+    # Metric paths contain source filenames with slashes in general.
+    # These explicitly admitted limits only use file totals and object keys
+    # with one category/owner slash; resolve that key without splitting it.
+    parts=path.split("/")
+    require(parts[0]=="profile" and parts[1] in PROFILES,"accepted metric path")
+    metrics=snapshot[parts[1]]["metrics"]
+    if len(parts)==3 and parts[2]=="file_backed_bytes":
+        return metrics,parts[2]
+    require(len(parts)==6 and parts[2]=="objects" and parts[5]=="text",
+            "accepted object metric path")
+    return metrics["objects"][parts[3]+"/"+parts[4]],parts[5]
+
+def compare_accepted(reference,observed):
+    regressions=[]
+    seen=set()
+    for path,baseline,ceiling in ACCEPTED_LIMITS:
+        require(path not in seen and nonnegative(ceiling)<nonnegative(baseline),
+                "invalid or duplicate accepted resource limit")
+        seen.add(path)
+        a,key=accepted_leaf(reference["profiles"],path)
+        b,observed_key=accepted_leaf(observed,path)
+        require(key==observed_key and nonnegative(a[key])==baseline,
+                "accepted limit baseline mismatch: "+path)
+        value=nonnegative(b[key])
+        if value>ceiling:
+            regressions.append({"metric":path,"ceiling":ceiling,"observed":value,
+                                "delta":value-ceiling})
+    require(len(seen)==35,"accepted resource inventory")
+    return {"accepted_commit":ACCEPTED_COMMIT,"checked_limits":len(seen),
+            "regressions":regressions,"runtime_measured":False,"product_budget":False}
+
 def verify(profiles):
-    report=compare(load_reference(),snapshot(profiles))
+    reference=load_reference()
+    observed=snapshot(profiles)
+    report=compare(reference,observed)
     print("THERMION_COMBINED_RESOURCE_BUDGET "+json.dumps(report,sort_keys=True),flush=True)
     require(not report["regressions"],"static mock resource regression")
+    accepted=compare_accepted(reference,observed)
+    print("THERMION_COMBINED_ACCEPTED_RESOURCE "+json.dumps(accepted,sort_keys=True),flush=True)
+    require(not accepted["regressions"],"previously accepted resource saving lost")
     return report
 
 def selftest():
@@ -141,5 +218,21 @@ def selftest():
         try:compare(ref,x)
         except ValueError:continue
         raise ValueError("invalid resource snapshot accepted")
+    accepted=copy.deepcopy(old)
+    for path,_,ceiling in ACCEPTED_LIMITS:
+        target,key=accepted_leaf(accepted,path)
+        target[key]=ceiling
+    require(not compare_accepted(ref,accepted)["regressions"],"accepted resource identity")
+    require(len(compare_accepted(ref,old)["regressions"])==len(ACCEPTED_LIMITS),
+            "old baseline conceals lost savings")
+    for path,_,ceiling in ACCEPTED_LIMITS:
+        changed=copy.deepcopy(accepted)
+        target,key=accepted_leaf(changed,path)
+        target[key]=ceiling+1
+        require(not compare(ref,changed)["regressions"],"fixture exceeds original baseline")
+        report=compare_accepted(ref,changed)
+        require(len(report["regressions"])==1 and report["regressions"][0]["metric"]==path,
+                "accepted resource growth missed")
     print("THERMION_COMBINED_BUDGET_SELFTEST "+json.dumps(
-        {"negative_cases":len(cases)+len(invalid),"checked_metrics":equal["checked_metrics"]}),flush=True)
+        {"negative_cases":len(cases)+len(invalid)+len(ACCEPTED_LIMITS),
+         "checked_metrics":equal["checked_metrics"],"accepted_limits":len(ACCEPTED_LIMITS)}),flush=True)
