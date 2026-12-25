@@ -267,6 +267,21 @@ int main(){
     check((reboot.decision().latched&open)!=0&&reboot.mode().stop_asserted()&&!reboot.mode().ready,"fault restored without auto start");
     check(reboot.input(reboot.event(1)).mode_result==M::unavailable,"restored latch blocks");
     denied(reboot.inspect(),R::stop_asserted,"reboot gate inhibited");
+    Store damaged;
+    damaged.faults={ConfigReadStatus::corrupt,{}};
+    System invalid_boot(damaged);
+    check((invalid_boot.decision().latched&fault_bit(MockFault::restore))!=0&&
+        invalid_boot.mode().stop_asserted()&&!invalid_boot.mode().ready,"corrupt journal inhibits full boot");
+    check(invalid_boot.input(invalid_boot.event(1)).mode_result==M::unavailable,"corrupt journal blocks local intent");
+    denied(invalid_boot.inspect(),R::stop_asserted,"corrupt boot gate denied");
+    check(damaged.fault_writes==0&&damaged.preference_writes==0,"corrupt boot no destructive write");
+    Store absent;
+    absent.prefs={ConfigReadStatus::absent,{}};
+    System missing_preferences(absent);
+    check(!missing_preferences.preferences()&&!missing_preferences.mode().ready&&
+        missing_preferences.mode().stop_asserted(),"absent preferences not defaulted");
+    check(missing_preferences.local_stop()==LocalStopStatus::delivered_mock,"STOP on missing preference boot");
+    check(absent.preference_writes==0&&absent.fault_writes==0,"absent boot no implicit provisioning");
     std::printf("THERMION_FULL_HOST_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

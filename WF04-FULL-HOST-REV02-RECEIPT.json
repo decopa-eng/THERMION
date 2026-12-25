@@ -1,0 +1,217 @@
+{
+  "status": "VERIFIED_ALL_HOST_COMPOSITION_REV02",
+  "tested_commit": "6f9a783a66845feefc48f5acd1bde7b8456556cc",
+  "run_id": 51752024426,
+  "host_jobs": [
+    {
+      "job_id": 159986892772,
+      "checkout_verified": true,
+      "checks": {
+        "HOST": 127,
+        "SENSOR": 176,
+        "SAFETY": 239,
+        "GATE": 123,
+        "CHAIN": 85,
+        "MODE": 73,
+        "MODE_CHAIN": 108,
+        "REGULATION": 122,
+        "THERMAL_INTENT": 85,
+        "CONFIG": 73,
+        "FAULT_JOURNAL": 104,
+        "DIAGNOSTIC": 131,
+        "LOCAL_UI": 68,
+        "FULL_HOST": 44
+      },
+      "ctest_cases": 15,
+      "translation_units": 28,
+      "sanitized": false,
+      "warning_markers": 0,
+      "audit": {
+        "compiled_component_modules": [
+          "thm_app",
+          "thm_config",
+          "thm_diagnostics",
+          "thm_fan",
+          "thm_heater",
+          "thm_local_ui",
+          "thm_modes",
+          "thm_output_gate",
+          "thm_regulation",
+          "thm_runtime",
+          "thm_safety",
+          "thm_sensor"
+        ],
+        "complete_host_source_inventory": true,
+        "header_only_modules": [
+          "thm_contracts",
+          "thm_platform"
+        ],
+        "host_profile_modules": 14,
+        "negative_cases": 8,
+        "physical_backend_selected": false,
+        "translation_units": 28
+      },
+      "link": {
+        "archive_members": {
+          "thm_config": [
+            "mock_config.cpp.o",
+            "mock_fault_journal.cpp.o"
+          ],
+          "thm_diagnostics": [
+            "mock_diagnostics.cpp.o"
+          ],
+          "thm_fan": [
+            "mock_fan.cpp.o"
+          ],
+          "thm_foundation": [
+            "foundation.cpp.o"
+          ],
+          "thm_heater": [
+            "mock_heater.cpp.o"
+          ],
+          "thm_local_ui": [
+            "mock_local_ui.cpp.o"
+          ],
+          "thm_modes": [
+            "mock_modes.cpp.o"
+          ],
+          "thm_output_gate": [
+            "mock_output_gate.cpp.o"
+          ],
+          "thm_regulation": [
+            "mock_regulation.cpp.o"
+          ],
+          "thm_runtime": [
+            "runtime.cpp.o"
+          ],
+          "thm_safety": [
+            "mock_safety.cpp.o"
+          ],
+          "thm_sensor": [
+            "mock_sensor.cpp.o"
+          ]
+        },
+        "archives": 12,
+        "negative_cases": 4,
+        "objects": 13,
+        "physical_archive_selected": false
+      }
+    },
+    {
+      "job_id": 159986893126,
+      "checkout_verified": true,
+      "checks": {
+        "HOST": 127,
+        "SENSOR": 176,
+        "SAFETY": 239,
+        "GATE": 123,
+        "CHAIN": 85,
+        "MODE": 73,
+        "MODE_CHAIN": 108,
+        "REGULATION": 122,
+        "THERMAL_INTENT": 85,
+        "CONFIG": 73,
+        "FAULT_JOURNAL": 104,
+        "DIAGNOSTIC": 131,
+        "LOCAL_UI": 68,
+        "FULL_HOST": 44
+      },
+      "ctest_cases": 15,
+      "translation_units": 28,
+      "sanitized": true,
+      "warning_markers": 0,
+      "audit": {
+        "compiled_component_modules": [
+          "thm_app",
+          "thm_config",
+          "thm_diagnostics",
+          "thm_fan",
+          "thm_heater",
+          "thm_local_ui",
+          "thm_modes",
+          "thm_output_gate",
+          "thm_regulation",
+          "thm_runtime",
+          "thm_safety",
+          "thm_sensor"
+        ],
+        "complete_host_source_inventory": true,
+        "header_only_modules": [
+          "thm_contracts",
+          "thm_platform"
+        ],
+        "host_profile_modules": 14,
+        "negative_cases": 8,
+        "physical_backend_selected": false,
+        "translation_units": 28
+      },
+      "link": {
+        "archive_members": {
+          "thm_config": [
+            "mock_config.cpp.o",
+            "mock_fault_journal.cpp.o"
+          ],
+          "thm_diagnostics": [
+            "mock_diagnostics.cpp.o"
+          ],
+          "thm_fan": [
+            "mock_fan.cpp.o"
+          ],
+          "thm_foundation": [
+            "foundation.cpp.o"
+          ],
+          "thm_heater": [
+            "mock_heater.cpp.o"
+          ],
+          "thm_local_ui": [
+            "mock_local_ui.cpp.o"
+          ],
+          "thm_modes": [
+            "mock_modes.cpp.o"
+          ],
+          "thm_output_gate": [
+            "mock_output_gate.cpp.o"
+          ],
+          "thm_regulation": [
+            "mock_regulation.cpp.o"
+          ],
+          "thm_runtime": [
+            "runtime.cpp.o"
+          ],
+          "thm_safety": [
+            "mock_safety.cpp.o"
+          ],
+          "thm_sensor": [
+            "mock_sensor.cpp.o"
+          ]
+        },
+        "archives": 12,
+        "negative_cases": 4,
+        "objects": 13,
+        "physical_archive_selected": false
+      }
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51752024366,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51752024373,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51752024436,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    }
+  ],
+  "prior_failed_run": 51751725258,
+  "scope": "Serialized host-only fixture; actual archive-member extraction, no target binding or product acceptance.",
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0
+}
