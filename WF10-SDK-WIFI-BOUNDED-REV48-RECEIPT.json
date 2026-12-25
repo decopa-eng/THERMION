@@ -1,0 +1,38 @@
+{
+  "status": "VERIFIED_HOST_BOUNDED_CONFIG_REV48_TARGET_UNVERIFIED",
+  "tested_commit": "fbdf8bafc484200524e5317b7c57a3f23d76ef42",
+  "implementation_commit": "7fe32d4b2edf51c4d554abd2c8b37886c442a854",
+  "host_run_id": 51787521304,
+  "host_jobs": {
+    "normal": 160100998712,
+    "sanitizer": 160100998981
+  },
+  "host_checks_per_profile": 23589,
+  "added_host_assertions": 0,
+  "ctest_per_profile": 77,
+  "warning_markers_per_profile": 0,
+  "matched_optimized_neutral_experiment": "passed",
+  "other_successful_runs": [
+    51787521303,
+    51787521321,
+    51787521282,
+    51787521183
+  ],
+  "prior_failure_receipt": "WF10-SDK-WIFI-BOUNDED-REV47-FAILURE.json",
+  "source_research": "research/agent98/R038-sdk-config-evidence.json",
+  "target_experiment": {
+    "run_id": 51787521185,
+    "job_id": 160100998551,
+    "status": "in_progress",
+    "conclusion": null,
+    "receipt_verified": false
+  },
+  "scope": "MATCHED_BASELINE_AND_BOUNDED_CONFIG_ADAPTER_OBJECTS_ONLY",
+  "limits": [
+    "Five principal capacity settings and their generated aliases are the only permitted changes. Candidate not selected for product.",
+    "Object code, ABI and compiler stack estimates are not actual driver heap, IRAM, linked image, CPU, throughput or latency measurements.",
+    "No radio, actual SDK execution, connection, upstream event attribution/loss proof or physical acceptance."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}
