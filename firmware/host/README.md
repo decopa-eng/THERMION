@@ -49,3 +49,5 @@ WF-09 append-only fault journal and restore-aware safety witness: [scope](../FAU
 Fault journal Rev02 verified: [receipt](../../WF09-FAULT-JOURNAL-REV02-RECEIPT.json), 1315 assertions per profile. Fresh boot read and pending/historical reason retention, restore-aware safety lane always inhibited. No actual NVS or product boot binding.
 
 WF-13 bounded passive diagnostics: [scope](../DIAGNOSTICS-MOCK-SCOPE.md). No physical or control authority. CI pending.
+
+Diagnostics Rev02 verified: [receipt](../../WF13-DIAGNOSTICS-REV02-RECEIPT.json), 1446 assertions per profile. Typed bounded ring, incremental reader gap and explicit capture age; no physical or control authority. Thirteen of fourteen host module directories started.

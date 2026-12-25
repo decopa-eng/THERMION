@@ -1,0 +1,123 @@
+{
+  "status": "VERIFIED_DIAGNOSTICS_REV02_HOST_ONLY",
+  "tested_commit": "55c8aab2ab4c7070f5a2646eff16ea63e20307bc",
+  "run_id": 51749675977,
+  "host_jobs": [
+    {
+      "job_id": 159979442508,
+      "checkout_verified": true,
+      "checks": {
+        "HOST": 127,
+        "SENSOR": 176,
+        "SAFETY": 239,
+        "GATE": 123,
+        "CHAIN": 85,
+        "MODE": 73,
+        "MODE_CHAIN": 108,
+        "REGULATION": 122,
+        "THERMAL_INTENT": 85,
+        "CONFIG": 73,
+        "FAULT_JOURNAL": 104,
+        "DIAGNOSTIC": 131
+      },
+      "ctest_cases": 13,
+      "translation_units": 25,
+      "sanitized": true,
+      "warning_markers": 0,
+      "audit": {
+        "compiled_component_modules": [
+          "thm_app",
+          "thm_config",
+          "thm_diagnostics",
+          "thm_fan",
+          "thm_heater",
+          "thm_modes",
+          "thm_output_gate",
+          "thm_regulation",
+          "thm_runtime",
+          "thm_safety",
+          "thm_sensor"
+        ],
+        "host_profile_modules": 14,
+        "negative_cases": 8,
+        "physical_backend_selected": false,
+        "translation_units": 25
+      }
+    },
+    {
+      "job_id": 159979443032,
+      "checkout_verified": true,
+      "checks": {
+        "HOST": 127,
+        "SENSOR": 176,
+        "SAFETY": 239,
+        "GATE": 123,
+        "CHAIN": 85,
+        "MODE": 73,
+        "MODE_CHAIN": 108,
+        "REGULATION": 122,
+        "THERMAL_INTENT": 85,
+        "CONFIG": 73,
+        "FAULT_JOURNAL": 104,
+        "DIAGNOSTIC": 131
+      },
+      "ctest_cases": 13,
+      "translation_units": 25,
+      "sanitized": false,
+      "warning_markers": 0,
+      "audit": {
+        "compiled_component_modules": [
+          "thm_app",
+          "thm_config",
+          "thm_diagnostics",
+          "thm_fan",
+          "thm_heater",
+          "thm_modes",
+          "thm_output_gate",
+          "thm_regulation",
+          "thm_runtime",
+          "thm_safety",
+          "thm_sensor"
+        ],
+        "host_profile_modules": 14,
+        "negative_cases": 8,
+        "physical_backend_selected": false,
+        "translation_units": 25
+      }
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51749676041,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51749675960,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51749675954,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    }
+  ],
+  "target_foundation_reuse": {
+    "tested_commit": "fe537390002aa69f1d473551674b3c0b4ed19ad2",
+    "run_id": 51738724720,
+    "unchanged_input_paths": 17,
+    "compared_at": "55c8aab2ab4c7070f5a2646eff16ea63e20307bc",
+    "scope": "Four-module foundation only."
+  },
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "scope": "Passive typed fixed-capacity diagnostic ring, explicit capture age and loss, session-bound incremental cursor, reader-specific gap, and diagnostic loss independent of safety latch.",
+  "limitations": [
+    "Serialized eight-entry fixture, not product capacity or measured RAM/timing budget; no concurrency or asynchronous capture proof.",
+    "Session identity is caller-supplied, not authenticated or durable; capture age is not original producer observation age.",
+    "No full uint64 exhaustion runtime exercise; no target telemetry, resource sampling, export, crash capture or confidentiality acceptance.",
+    "No product task closure or physical permission."
+  ],
+  "physical_operation_authorized": false,
+  "product_tasks_closed": 0
+}

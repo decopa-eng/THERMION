@@ -5,3 +5,5 @@ Original host-only thm_diagnostics, fixed eight-entry ring, typed signals and kn
 ## Rev02 — reader gap and capture-time distinction
 
 [Rev01 receipt](../WF13-DIAGNOSTICS-REV01-RECEIPT.json). Optional session-bound cursor returns only records after its sequence; wrong session/future cursor returns no entries and explicit invalid status. Gap count is exact missing accepted sequences after that cursor, separate from lifetime evictions and rejected events. Latest sequence and retained count are separate from returned count. Record time is logger capture tick, not producer observation time; age is capture age only. Session remains caller-supplied and is not durable/authenticated. No actual telemetry export. CI pending.
+
+Rev02 verified: [receipt](../WF13-DIAGNOSTICS-REV02-RECEIPT.json), 131/131 diagnostic assertions per profile and full host regression. No target telemetry or product acceptance.
