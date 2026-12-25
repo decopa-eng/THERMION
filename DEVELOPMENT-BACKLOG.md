@@ -539,3 +539,5 @@ Rev 02.1: require explicit [runtime binding contracts](spec/MODULE-PORTS.md), fi
 Rev 02.2: preserve reviewed module dependency/profile and essential runtime-port policy, run all three design checks, then verify actual generated graph and link/capability/resource effects in existing implementation tasks. No new checklist IDs.
 
 Rev 02.3 integrates [research-derived functional contracts](spec/MODULAR-RESEARCH-CROSSWALK.md) within existing CR/HAL/MOD/SDK/TST and SAF/AC tasks; no additional task denominator, no closed product receipts.
+
+Rev 02.4: apply [selective composition](spec/MODULAR-SELECTION.md) to existing SDK/CR/optimization work; validate actual enabled features and omitted providers at build/link stage. No denominator change.

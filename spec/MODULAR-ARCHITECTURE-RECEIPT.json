@@ -1012,6 +1012,279 @@
       ],
       "added_port_records": 23,
       "unchanged_modules": 33
+    },
+    {
+      "pass": 9,
+      "method": "Validate selective module projection, explicit feature/transport closure and mock-independent safety core",
+      "results": {
+        "positive_cases": [
+          {
+            "name": "offline core",
+            "accepted": true,
+            "errors": [],
+            "stats": {
+              "modules": 19,
+              "compile_edges": 43,
+              "runtime_ports": 36,
+              "acyclic": true
+            }
+          },
+          {
+            "name": "radio diagnostics",
+            "accepted": true,
+            "errors": [],
+            "stats": {
+              "modules": 20,
+              "compile_edges": 46,
+              "runtime_ports": 37,
+              "acyclic": true
+            }
+          },
+          {
+            "name": "web management",
+            "accepted": true,
+            "errors": [],
+            "stats": {
+              "modules": 25,
+              "compile_edges": 58,
+              "runtime_ports": 47,
+              "acyclic": true
+            }
+          },
+          {
+            "name": "provisioning",
+            "accepted": true,
+            "errors": [],
+            "stats": {
+              "modules": 22,
+              "compile_edges": 51,
+              "runtime_ports": 41,
+              "acyclic": true
+            }
+          },
+          {
+            "name": "Bambu MQTT candidate",
+            "accepted": true,
+            "errors": [],
+            "stats": {
+              "modules": 24,
+              "compile_edges": 57,
+              "runtime_ports": 42,
+              "acyclic": true
+            }
+          },
+          {
+            "name": "Klipper HTTP candidate",
+            "accepted": true,
+            "errors": [],
+            "stats": {
+              "modules": 24,
+              "compile_edges": 57,
+              "runtime_ports": 42,
+              "acyclic": true
+            }
+          },
+          {
+            "name": "combined providers",
+            "accepted": true,
+            "errors": [],
+            "stats": {
+              "modules": 33,
+              "compile_edges": 81,
+              "runtime_ports": 57,
+              "acyclic": true
+            }
+          }
+        ],
+        "negative_cases": [
+          {
+            "name": "unknown feature",
+            "rejected": true,
+            "errors": [
+              "unknown feature imaginary",
+              "missing module definition"
+            ]
+          },
+          {
+            "name": "duplicate feature",
+            "rejected": true,
+            "errors": [
+              "selection schema/authorization"
+            ]
+          },
+          {
+            "name": "missing Wi-Fi",
+            "rejected": true,
+            "errors": [
+              "missing explicit wifi for tls",
+              "missing explicit wifi for http",
+              "missing selected runtime port tls link_epoch",
+              "missing selected runtime port http http_session"
+            ]
+          },
+          {
+            "name": "missing TLS",
+            "rejected": true,
+            "errors": [
+              "missing explicit tls for http",
+              "missing selected runtime port http http_session"
+            ]
+          },
+          {
+            "name": "API no auth",
+            "rejected": true,
+            "errors": [
+              "missing explicit auth for api",
+              "missing selected runtime port api auth_decision"
+            ]
+          },
+          {
+            "name": "API no transport",
+            "rejected": true,
+            "errors": [
+              "API transport missing",
+              "missing selected runtime port tls trust_policy",
+              "missing selected runtime port api application_ingress"
+            ]
+          },
+          {
+            "name": "web no API",
+            "rejected": true,
+            "errors": [
+              "missing explicit api for web_ui",
+              "missing selected runtime port http http_session",
+              "missing selected runtime port web_ui application_ingress"
+            ]
+          },
+          {
+            "name": "provisioning no auth",
+            "rejected": true,
+            "errors": [
+              "missing explicit auth for provisioning",
+              "missing selected runtime port provisioning auth_decision"
+            ]
+          },
+          {
+            "name": "printer no explicit transport",
+            "rejected": true,
+            "errors": [
+              "explicit printer transport missing printer_bambu",
+              "missing selected runtime port mqtt mqtt_session"
+            ]
+          },
+          {
+            "name": "printer unselected transport",
+            "rejected": true,
+            "errors": [
+              "unavailable candidate transport printer_bambu mqtt",
+              "missing selected runtime port http http_session",
+              "missing selected printer transport printer_bambu mqtt"
+            ]
+          },
+          {
+            "name": "printer unsupported candidate port",
+            "rejected": true,
+            "errors": [
+              "unavailable candidate transport printer_prusa mqtt",
+              "missing selected runtime port mqtt mqtt_session",
+              "missing selected printer transport printer_prusa mqtt"
+            ]
+          },
+          {
+            "name": "unselected printer record",
+            "rejected": true,
+            "errors": [
+              "unselected printer transport printer_bambu"
+            ]
+          },
+          {
+            "name": "unused TLS",
+            "rejected": true,
+            "errors": [
+              "unused TLS provider",
+              "missing selected runtime port tls trust_policy"
+            ]
+          },
+          {
+            "name": "unused auth",
+            "rejected": true,
+            "errors": [
+              "unused auth provider"
+            ]
+          },
+          {
+            "name": "unused protocol",
+            "rejected": true,
+            "errors": [
+              "missing selected runtime port mqtt mqtt_session"
+            ]
+          },
+          {
+            "name": "duplicate printer transport",
+            "rejected": true,
+            "errors": [
+              "explicit printer transport missing printer_bambu"
+            ]
+          },
+          {
+            "name": "false deployment authorization",
+            "rejected": true,
+            "errors": [
+              "selection schema/authorization"
+            ]
+          },
+          {
+            "name": "physical capability feature injection",
+            "rejected": true,
+            "errors": [
+              "unknown feature actuator_hal"
+            ]
+          },
+          {
+            "name": "invalid transport object",
+            "rejected": true,
+            "errors": [
+              "selection schema/authorization"
+            ]
+          },
+          {
+            "name": "missing design status",
+            "rejected": true,
+            "errors": [
+              "selection schema/authorization"
+            ]
+          },
+          {
+            "name": "missing selected dependency",
+            "rejected": true,
+            "errors": [
+              "dependency unavailable thm_regulation"
+            ]
+          },
+          {
+            "name": "raw backend bypass",
+            "rejected": true,
+            "errors": [
+              "raw backend isolation"
+            ]
+          },
+          {
+            "name": "missing local stop binding",
+            "rejected": true,
+            "errors": [
+              "missing core runtime port local_stop"
+            ]
+          },
+          {
+            "name": "missing selected printer port",
+            "rejected": true,
+            "errors": [
+              "missing selected printer transport printer_bambu mqtt"
+            ]
+          }
+        ],
+        "passed": true
+      }
     }
   ],
   "no_firmware": true,

@@ -42,3 +42,5 @@ Architecture Rev 02: inspect the declared graph, review receipt and proposed 33-
 - Run all three design checkers: `node tools/check_modular_architecture.cjs`, `node tools/check_modular_ports.cjs`, `node tools/check_modular_policy.cjs`. Latest verified [CI](https://github.com/decopa-eng/THERMION/actions/runs/51700953136): 77/77 negative scenarios rejected, 3/3 suites passed, no warning markers. Do not treat these design checks as actual firmware or hardware evidence. 33 logical components are proposed, not implemented. Independent admission and actual generated graph, runtime and physical checks remain open.
 
 Rev 02.3 supersedes the earlier design review: [research crosswalk](spec/MODULAR-RESEARCH-CROSSWALK.md), updated [runtime ports](spec/MODULE-PORTS.md), fourth checker `node tools/check_modular_research.cjs`. Review only in appropriate role. Check latest receipt/CI before claiming completion.
+
+Rev 02.4: use the [selective composition design contract](spec/MODULAR-SELECTION.md) and fifth design checker `node tools/check_modular_selection.cjs`; all actual product gates remain open.

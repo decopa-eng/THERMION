@@ -47,3 +47,5 @@ Rev 02.1 adds [explicit runtime port and capability bindings](spec/MODULE-PORTS.
 Rev 02.2 adds a reviewed dependency/profile and essential-port guard. All architecture checks are design-only; actual generated dependency and product validation remain open.
 
 Rev 02.3: [research-aligned modular design crosswalk](spec/MODULAR-RESEARCH-CROSSWALK.md), 33 logical modules and 62 runtime records. No product implementation/acceptance implied.
+
+Rev 02.4: [selective composition](spec/MODULAR-SELECTION.md) checks optional module subsets without treating them as measured or deployable products.

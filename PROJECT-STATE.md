@@ -1,6 +1,6 @@
 # THERMION — Current project state and continuity ledger
 
-Last updated: 2026-12-25 | Input baseline: `6e6b4b2268595cfd054571177d11150677734d53` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
+Last updated: 2026-12-25 | Input baseline: `d40d0442d357459aec0389f8e8f1f910284f312a` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
 
 ## Current phase
 
@@ -76,3 +76,5 @@ Date / agent and role / input HEAD / branch or PR / task IDs / status / changed 
 
 - [Crosswalk](spec/MODULAR-RESEARCH-CROSSWALK.md) maps 25/25 AC domains, 10/10 provider principles, 8/8 outstanding optimization receipts; all remain open. 33 components preserved; runtime records 62 including 23 new records. [Ports](spec/MODULE-PORTS.md), [architecture](spec/MODULAR-ARCHITECTURE.md).
 - 29 new negative declaration cases rejected in review environment; 106 combined cases pending actual CI. No product source, build, physical operation or independent review. Next: read actual CI, verify committed graph and crosswalk, then independent admission and implementation-specific tests.
+
+- Rev 02.4: [selective composition](spec/MODULAR-SELECTION.md) closes design-level gap between full candidate and optional subsets. 7/7 positive, 24/24 negative cases in review environment. Combined 130 negative design fixtures; actual CI pending. No product config or acceptance. 33 modules, 62 runtime records, 342 backlog items unchanged.

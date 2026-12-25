@@ -1,6 +1,6 @@
 # THERMION — Modular firmware architecture contract
 
-Revision 02.3 | 2026-12-25 | Owner requires fully modular firmware; iterative architecture review. Supersedes Rev 01 component proposal. **DESIGN ONLY**: reviewed internally by an exposed analyst, not independent clean-room admission, physical acceptance or implementation. The 33 logical components are a proposed refinement; no requirement to create 33 tasks, heaps, binaries or runtime instances.
+Revision 02.4 | 2026-12-25 | Owner requires fully modular firmware; iterative architecture review. Supersedes Rev 01 component proposal. **DESIGN ONLY**: reviewed internally by an exposed analyst, not independent clean-room admission, physical acceptance or implementation. The 33 logical components are a proposed refinement; no requirement to create 33 tasks, heaps, binaries or runtime instances.
 
 ## 1. Architecture invariants and stop criteria
 
@@ -119,3 +119,7 @@ The architecture now has three complementary checks: structural compile graph, p
 ## 12. Research-aligned functional closure (Rev 02.3)
 
 [Research crosswalk](MODULAR-RESEARCH-CROSSWALK.md) maps all AC01–25, ten printer principles and eight open optimization receipts. 33 logical components remain unchanged; runtime binding records increase from 39 to 62. The previous architecture did not explicitly bind mode/setpoint context, heater/fan sample access, gate configuration generation, independent qualified feedback, local I/O, persistent fault reporting/restore, deadline observation, transport session invalidation or boot/migration evidence. These are now explicit ports. No raw GPIO, vendor constants or automatic fault reset are admitted. Separate physical feedback from command mirror, raw sensor quality from filtered value, durable fault from live intent, and link epoch from transport/field validity. Add resource/lifecycle obligations from the research without creating module-per-task or blanket optional dependencies. Four design checkers are required, including `node tools/check_modular_research.cjs`; actual generated graph, implementation and measured evidence remain open.
+
+## 13. Selective composition (Rev 02.4)
+
+[Selective composition contract](MODULAR-SELECTION.md) and `node tools/check_modular_selection.cjs` demonstrate that declared optional feature subsets can be projected without silently weakening the safety core, transport trust or explicit provider capability boundaries. The full 33-node candidate is not mandatory. No module count is a measured product footprint. Selective projections require independent review, actual generated SDK graph, link, capability and resource evidence before admission. Five complementary design checkers are now required.

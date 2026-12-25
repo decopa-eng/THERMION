@@ -28,3 +28,5 @@ Pass 6: actual GitHub Actions run [51700700905](https://github.com/decopa-eng/TH
 ## Research-driven review (Rev 02.3)
 
 Pass 8: compare consolidated research acceptance domains and primary/provider/SDK findings against actual runtime registry. Identified 23 omitted binding records (including distinct mock/target providers), kept 33 modules and original compile graph. Added full AC and shared principle crosswalk plus eight outstanding optimization receipts. 29/29 new topology/traceability mutations rejected in review environment; previous 77 cases preserved, combined CI pending. No claim of raw-corpus exhaustive reread, independent admission or product test.
+
+Pass 9: review full-candidate versus selected feature profile inconsistency; add explicit conservative design-only subset projection and validation. 7 positive selections accepted, 24 negative fixtures rejected, including raw provider bypass and missing local STOP/selected printer port. No automatic product feature selection or measured savings. Combined design negatives 130; actual CI pending.

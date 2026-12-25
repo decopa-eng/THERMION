@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'spec/MODULE-GRAPH.json'
+      - 'spec/MODULAR-SELECTION.md'
+      - 'tools/check_modular_selection.cjs'
       - 'spec/MODULAR-RESEARCH-CROSSWALK.*'
       - 'tools/check_modular_research.cjs'
       - 'spec/MODULE-PORTS.json'
@@ -15,6 +17,8 @@ on:
   pull_request:
     paths:
       - 'spec/MODULE-GRAPH.json'
+      - 'spec/MODULAR-SELECTION.md'
+      - 'tools/check_modular_selection.cjs'
       - 'spec/MODULAR-RESEARCH-CROSSWALK.*'
       - 'tools/check_modular_research.cjs'
       - 'spec/MODULE-PORTS.json'
@@ -42,3 +46,5 @@ jobs:
         run: node tools/check_modular_policy.cjs
       - name: Validate research traceability and complete port topology
         run: node tools/check_modular_research.cjs
+      - name: Validate selective feature composition
+        run: node tools/check_modular_selection.cjs
