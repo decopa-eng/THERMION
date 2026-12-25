@@ -58,6 +58,17 @@ def retained_bytes(data,loads,address,size):
     require(len(matches)==1,"ambiguous or non-file-backed asset symbol")
     return matches[0]
 
+def owner_imports(rows):
+    names=[]
+    for line in rows.splitlines():
+        fields=line.strip().split(maxsplit=1)
+        require(len(fields)==2 and fields[0]=="U","unexpected owner undefined-symbol row")
+        name=fields[1]
+        require(name in {"memcmp","memcpy","memmove","memset","strlen"},"unexpected web owner dependency: "+name)
+        require(name not in names,"duplicate owner dependency")
+        names.append(name)
+    return sorted(names)
+
 def inspect(root,profile,gzip):
     work=root/"target"
     build=work/"build"
@@ -83,11 +94,25 @@ def inspect(root,profile,gzip):
                     int(r["address"],16)<=address and address-int(r["address"],16)+size<=r["bytes"]
                     for r in resources["sections"]),"asset is not in a read-only allocated section")
     require(mapfile.is_file() and mapfile.stat().st_size>0,"missing map")
+    objects=list(build.rglob("web_asset.cpp.obj"))
+    require(len(objects)==1,"web owner object inventory")
+    imports=owner_imports(run("riscv32-esp-elf-nm","-C","-u",str(objects[0])))
+    owner_sections=run("riscv32-esp-elf-size","-B",str(objects[0])).splitlines()[-1].split()
+    ot,od,ob,os=map(int,owner_sections[:4])
+    require(ot+od+ob==os,"owner object size arithmetic")
+    # Diagnostic exact names from actual linked inventory, not a claim of
+    # all transitive allocations or runtime execution.
+    interesting=[x for x in symbols.splitlines() if
+                 any(k in x for k in ("__throw_out_of_range","__cxa_throw","__cxa_allocate_exception",
+                                      "operator new(","operator delete("))]
+    interesting.sort()
     cmds=normalized_commands(json.loads((build/"compile_commands.json").read_text()),profile,root)
     return {"retention_profile":profile,"asset_symbol_bytes":asset[0][1] if asset else 0,
             "asset_bytes_verified":bool(profile),"normalized_command_sha256":sha(json.dumps(cmds).encode()),
             "compile_commands":len(cmds),"sdkconfig_sha256":sha((work/"sdkconfig").read_bytes()),
-            "map_sha256":sha(mapfile.read_bytes()),"resources":resources}
+            "map_sha256":sha(mapfile.read_bytes()),"resources":resources,
+            "owner":{"text":ot,"data":od,"bss":ob,"undefined_symbols":imports},
+            "selected_linked_support_symbols":interesting}
 
 def main():
     require(ROOT==pathlib.Path("/work/web_ui"),"not disposable root")
@@ -108,6 +133,7 @@ def main():
     a,b=results
     require(a["sdkconfig_sha256"]==b["sdkconfig_sha256"],"config drift")
     require(a["normalized_command_sha256"]==b["normalized_command_sha256"],"compile command drift")
+    require(a["owner"]==b["owner"],"owner object accounting drift")
     keys=("allocated_file_backed_section_bytes","allocated_nobits_section_bytes","load_file_bytes_unique")
     print("THERMION_WEB_LINK_EXPERIMENT "+json.dumps({
         "scope":"ADDITIVE_STATIC_RETENTION_LINK_ONLY_NOT_FEATURE_EQUIVALENT_PRODUCT",
@@ -127,6 +153,7 @@ def selftest():
     data=b"abcd1234"
     seg={"virtual_address":"0x1000","offset":4,"file_bytes":4}
     require(retained_bytes(data,[seg],0x1001,2)==b"23","retained range fixture")
+    require(owner_imports(" U memcpy\n U strlen")==["memcpy","strlen"] and owner_imports("")==[],"owner import fixtures")
     negatives=[
         lambda:normalized_commands(a[:1],0,root),
         lambda:normalized_commands(a+[a[0]],0,root),
@@ -135,6 +162,10 @@ def selftest():
         lambda:retained_bytes(data,[seg],0x1003,2),
         lambda:retained_bytes(data,[seg,seg],0x1000,1),
         lambda:retained_bytes(data,[seg],0x1000,0),
+        lambda:owner_imports(" U std::__throw_out_of_range_fmt(char const*, ...)"),
+        lambda:owner_imports(" U malloc"),
+        lambda:owner_imports(" U memcpy\n U memcpy"),
+        lambda:owner_imports(" W strlen"),
     ]
     for fn in negatives:
         try:fn()
