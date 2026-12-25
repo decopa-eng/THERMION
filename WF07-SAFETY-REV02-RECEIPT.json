@@ -1,0 +1,65 @@
+{
+  "status": "VERIFIED_INHIBIT_ONLY_SAFETY_REV02_HOST_ONLY",
+  "tested_commit": "4dcccd76548fb6a0e0001e8407fa10c3a28307aa",
+  "run_id": 51739931658,
+  "host_jobs": [
+    {
+      "job_id": 159948242219,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "safety_checks": 239,
+      "ctest_cases": 4,
+      "translation_units": 8,
+      "sanitized": false,
+      "effective_cpp_standard": "gnu++23",
+      "warning_markers": 0
+    },
+    {
+      "job_id": 159948242642,
+      "checkout_verified": true,
+      "runtime_checks": 127,
+      "sensor_checks": 176,
+      "safety_checks": 239,
+      "ctest_cases": 4,
+      "translation_units": 8,
+      "sanitized": true,
+      "effective_cpp_standard": "gnu++23",
+      "warning_markers": 0
+    }
+  ],
+  "regressions": [
+    {
+      "run_id": 51739931711,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51739931597,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51739931572,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    }
+  ],
+  "target_foundation_reuse": {
+    "tested_commit": "fe537390002aa69f1d473551674b3c0b4ed19ad2",
+    "run_id": 51738724720,
+    "unchanged_input_paths": 17,
+    "compared_at": "4dcccd76548fb6a0e0001e8407fa10c3a28307aa",
+    "scope": "Existing four-module target foundation only; no sensor or safety target binding."
+  },
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+  "scope": "Inhibit-only synthetic observer, raw snapshot revalidation, fault latching, distinct synthetic acquisition reasons, incident-bound acknowledgement. No permit, backend, target safety link, physical threshold or physical acceptance.",
+  "limitations": [
+    "Caller-supplied same-tick raw snapshot and evidence flags do not prove live producer identity or qualified feedback.",
+    "Incident counts active reason transitions within one instance; continuous same-reason faults, including source changes without a clear interval, may be represented by one incident.",
+    "Full uint64 incident exhaustion branch not runtime exercised.",
+    "Durable epoch and fault incident identity, authentication, concurrency, output gate and physical qualification remain open."
+  ],
+  "product_tasks_closed": 0,
+  "physical_operation_authorized": false
+}

@@ -86,7 +86,7 @@
       "WF-06 isolated host sensor slice under staged original development; no target sensor binding",
       "WF-07 isolated inhibit-only host observer; no permit or backend"
     ],
-    "blocked": "No blocker for staged original host sensor tests; remaining WF-04 evidence, actual board, calibration, safety and product/physical admission remain open."
+    "blocked": "None for bounded non-actuating original host slices; live provenance, qualified hardware/protection, complete product link and physical acceptance remain open."
   },
   "authority": {
     "independent_review": false,
@@ -352,11 +352,12 @@
     },
     "foundation_rev02_receipt": "WF04-FOUNDATION-REV02-RECEIPT.json",
     "latest_host_regression": {
-      "tested_commit": "50d153601b21ba2c76b2bf1fa09ad8fcbe476d85",
-      "run_id": 51739024546,
+      "tested_commit": "4dcccd76548fb6a0e0001e8407fa10c3a28307aa",
+      "run_id": 51739931658,
       "runtime_checks": 127,
       "sensor_checks": 176,
-      "ctest_cases": 3
+      "safety_checks": 239,
+      "ctest_cases": 4
     },
     "target_regression": {
       "status": "VERIFIED_FOUNDATION_REGRESSION",
@@ -491,7 +492,7 @@
     "rev02_receipt": "WF06-SENSOR-REV02-RECEIPT.json"
   },
   "wf07": {
-    "status": "INHIBIT_ONLY_SAFETY_REV02_CI_PENDING",
+    "status": "VERIFIED_INHIBIT_ONLY_SAFETY_REV02_HOST_ONLY",
     "scope": "HOST_ONLY_NO_PERMIT_OR_BACKEND",
     "module": "thm_safety",
     "contract_revision": 2,
@@ -504,7 +505,10 @@
       "firmware/host/tests/safety_tests.cpp"
     ],
     "rev01_receipt": "WF07-SAFETY-REV01-RECEIPT.json",
-    "safety_checks_per_profile": 159,
-    "next": "Verify incident-bound acknowledgement and distinct synthetic acquisition reasons. No permit/backend."
+    "safety_checks_per_profile": 239,
+    "next": "Develop isolated inhibit-only output boundary model; first bind live observation/authority provenance and exercise revocation/retired input scenarios. No physical permit or backend.",
+    "receipt": "WF07-SAFETY-REV02-RECEIPT.json",
+    "tested_commit": "4dcccd76548fb6a0e0001e8407fa10c3a28307aa",
+    "run_id": 51739931658
   }
 }
