@@ -1,0 +1,2 @@
+idf_component_register(SRCS "entry.cpp" "unavailable_composition.cpp" "../../host/components/thm_app/foundation.cpp" PRIV_INCLUDE_DIRS "../../host/components/thm_app/include" PRIV_REQUIRES thm_contracts thm_platform thm_runtime thm_sensor thm_safety thm_output_gate thm_modes thm_regulation thm_heater thm_fan thm_config thm_diagnostics thm_local_ui thm_board thm_hal thm_storage)
+target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror)

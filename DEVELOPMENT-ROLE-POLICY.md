@@ -57,3 +57,7 @@ Original bounded typed host diagnostic observer only; [scope](firmware/DIAGNOSTI
 ## WF-08 staged local UI witness
 
 Original contracts-only host local intent and passive diagnostic projection, separate STOP port. [Scope](firmware/LOCAL-UI-MOCK-SCOPE.md). No physical UI binding, independent acceptance or product task closure.
+
+## WF-04 target mock unavailable-provider link
+
+Original non-actuating target mock composition and three explicit unavailable providers under staged development. No physical pin assignment, SDK peripheral driver calls, actual storage or flash/run authority. [Scope](firmware/target_mock/README.md).
