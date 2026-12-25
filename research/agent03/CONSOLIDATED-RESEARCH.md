@@ -168,3 +168,32 @@ Existing modular contract routes the control request through thm_regulation/heat
 ### Disposition and continuation
 
 Local validation of the nine selected thermal/timing groups completed (9/9). This is not total thermal-control coverage. Criteria 1 and 9 remain closed; criterion 6 (thermal control investigation), 7 (safety requirements), 8 (real-time architecture), 19 (cross-source reconciliation) remain partial; total 2/26 = 7.69%. Next highest value: reconcile exact-version task registration, sensor publication and request ownership evidence against current requirements; avoid repeating 04.x-only analyses or inferring physical values. No hardware activity, CI execution, paid runner, proprietary upload or main write.
+
+
+## A03-E010 — Exact V1.0.3 startup task topology and conditional RAM accounting
+
+2026-12-25 | Source-exposed analyst; same-agent recheck | Input research blob 424ccc48f40ccc06a0f01d3fdede12aa8a980c78 | Dedicated branch only.
+
+### Evidence and method
+
+Reopened the original mounted archive; both ZIP CRC checks passed and application SHA-256 matches E007. Local Python 3 struct/zipfile/hashlib; temporary ELF32 RISC-V section view; LLVM objdump with RV32 M/C/CSR/ifence. Reviewed the exact V1.0.3 startup task-registration function, its internal branch destinations and the selected task-creation callee. Independently decoded all eleven AUIPC/JALR call pairs directly from original bytes, checked opcode/register agreement and sign extension; 11/11 resolve to the same task-creation candidate. Task name pointers resolved to null-terminated mapped read-only strings; three earlier thermal/button observations agree with [stage-08-evidence.json](../stage-08-evidence.json), blob ebdd2963d62b024e6e6c2ef7e1ec0c8bf88bf9fe. Also reread the nominal scheduler-period literal and its direct call target, matching Stage 08. No physical timing proof. Prior [task-resource-inventory.md](../task-resource-inventory.md), blob aeb0b6c106675f2bbe6cb0fd060676ab06d9ed44, reports expanded task scans for 1.0.4 and 04.x; do not transfer its 22-site counts to 1.0.3.
+
+### Startup registration window — observed requests
+
+| Role group | Sites | Requested stack bytes | Selected priority argument(s) |
+|---|---:|---:|---|
+| Wi-Fi role | 1 | 3072 | 10 |
+| Web role | 1 | 2048 | 5 |
+| DNS role | 1 | 1536 | 4 |
+| Acquisition/control/local-input roles | 3 | 8192 + 4096 + 4096 | 9 each |
+| NVS role, conditional | 1 | 2048 | 24 |
+| Bambu MQTT/discovery pair, conditional | 2 | 2560 + 2560 | 9, 5 |
+| Moonraker WebSocket/discovery pair, alternate branch | 2 | 2560 + 2560 | 9, 8 |
+
+All eleven static sites belong to one bounded startup region. The two printer-related pairs are mutually exclusive on the inspected local path; the optional NVS registration is conditional and rejoins the common sequence. Names indicate candidate responsibilities, not full implementation semantics or live connectivity. Three existing thermal/local-input requests total 16384 B. The six common site arguments sum to 23040 B; adding either printer pair gives 28160 B; including the optional NVS site gives 30208 B. A naïve sum of all eleven site arguments is 35328 B and overcounts the mutually exclusive pairs by 5120 B for this path. These are conditional request sums, not live simultaneous allocation, measured peak RAM, a complete startup graph, or a guaranteed lower bound. The callee consumes seven input registers; the seventh argument is not established as a qualified core-affinity setting. Selected task creation return values are not immediately branched upon in the inspected caller. This raises a startup error-propagation research question, not proof of an unhandled device failure: other paths and lower-layer behavior remain open.
+
+### Correction and development use
+
+Initial inspection counted sites without path sensitivity; review of the two alternate branches corrected the accounting. Independent arithmetic and 11/11 target verification complete. The task creation callee exhibits separate allocation and failure branches; exact allocator overhead, TCB layout, execution context, actual stack use and full startup error handling are not established by this checkpoint. Do not copy vendor stack sizes, priorities, task names or scheduling structure into THERMION. For WF-04/15/19 and thm_runtime, thm_platform, thm_wifi and printer provider selection, budget by admitted composition and actual lifetimes; optional mutually exclusive providers need not imply simultaneously allocated stacks. Verify explicit error handling, absence of hidden task creation, actual selected graph, stack high-water, heap fragmentation, resource exhaustion and safety-deadline isolation. Preserve full modularity; 33 logical modules do not require 33 tasks. No vendor code or raw disassembly published.
+
+Current bounded topic: startup call-target verification 11/11 (100%). Overall remains 2/26 = 7.69% because real-time architecture and RAM optimization acceptance criteria require additional evidence. Next: classify exact-image sensor publication/request handoff and close the associated bounded desk investigations using previous evidence where valid. No runner, hardware operation, product change or main write.
