@@ -2,12 +2,12 @@
 #include <cstdint>
 // Link-only synthetic witness. Not a radio, socket or product provider.
 namespace {
-#if THM_WEB_RETAIN == 6
+#if THM_WEB_RETAIN >= 6
 volatile std::uint32_t wifi_sink{};
 #endif
 }
 void combined_wifi_witness(){
-#if THM_WEB_RETAIN == 6
+#if THM_WEB_RETAIN >= 6
     using namespace thm;
     MockWifiSupervision owner({10,2,3,3},5);
     constexpr WifiIpv4Tuple tuple{1,0,0};
