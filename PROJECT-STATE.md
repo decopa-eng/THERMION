@@ -2,7 +2,7 @@
 
 **Current owner policy (25 December 2026):** [THM-POL-001](DEVELOPMENT-ROLE-POLICY.md) supersedes the separate-agent staffing gate for original software development. The same agent may switch functional roles; same-agent review is not independent review. Historical clean-room records remain unapproved. Current stage WF-04 starts with a host-only non-actuating foundation; no product or physical acceptance.
 
-Last updated: 2026-12-25 | Input baseline: `637cf830e5c65ac04ff0c75e3ac3083c36d2bcfa` | Acting role: Ajan 00, source-exposed analyst/developer/technical self-review. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
+Last updated: 2026-12-25 | Input baseline: `ba4236684dc56cc8dc7ee31df9699e7b238f799a` | Acting role: Ajan 00, source-exposed analyst/developer/technical self-review. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
 
 ## Current phase
 
@@ -252,3 +252,7 @@ WF-04 Rev02 host verification: [run 51735898139](https://github.com/decopa-eng/T
 Target link run 51735898110 actually reached `[521/521] Linking CXX executable thm_wf04_target.elf` with exact SDK commit, but the evidence parser rejected the SDK-generated `target/build/project_elf_src_esp32c3.c`. Failure retained in Rev02 receipt. Corrected parser admits only that exact generated path as a separate SDK C unit with compiler and digest evidence; every unexpected first-party/build-local source still rejected. Eight negative parser fixtures added; rerun the exact isolated link. No product or physical acceptance.
 
 Second target link [51736431841](https://github.com/decopa-eng/THERMION/actions/runs/51736431841) completed linking but failed verification on SDK-generated x509_crt_bundle.S; all three documentation/specification regressions succeeded. [Failure receipt](WF04-TARGET-SECOND-LINK-FAILURE.json). Full generation log identifies two compiled generated sources, link stub and certificate bundle assembly; classify both explicitly, reject external sources outside the pinned SDK root and project, record SDK path inventory and tighten compiler basename checking. Twelve negative parser tests. No SDK configuration changes or new module scope.
+
+## WF-04 isolated target link verified; staged WF-06 sensor start
+
+Exact [target run 51736945840](https://github.com/decopa-eng/THERMION/actions/runs/51736945840) at `ba4236684dc56cc8dc7ee31df9699e7b238f799a` passed, 12/12 parser negative fixtures, three first-party GNU C++23 translation units, two SDK-generated units and 456 unique pinned SDK source paths, Picolibc, ELF/MAP hashes, no warning markers. Three applicable documentation/neutral/review regressions succeeded. [Target receipt](WF04-TARGET-LINK-RECEIPT.json) preserves both failed runs; ELF file bytes are not Flash usage. Four-module foundation only, no physical execution or product acceptance. Begin bounded WF-06 synthetic host sensor library and tests while retaining all unmet WF-04 and WF-05 obligations; [scope](firmware/SENSOR-MOCK-SCOPE.md). No real measurement, calibration, filter, output or safety admission. No task closure. CI pending.

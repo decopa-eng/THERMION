@@ -13,3 +13,7 @@ All five physical P0 gates, 14 SAF, 25 AC, 103 safety evidence obligations, actu
 ## WF-04 staged scope refinement
 
 Following the verified four-module host foundation, the same four original modules may be cross-compiled and linked in an isolated non-actuating ESP32-C3 fixture only. No new hardware capability, GPIO binding, physical execution, product admission or reference implementation input. This is an engineering-stage refinement under the owner-authorized development lane, not a change to the initial scope record or an independent acceptance. See [target link fixture](firmware/target/README.md).
+
+## WF-06 staged host sensor slice
+
+After verified WF-04 foundation host and isolated target link evidence, add thm_sensor as an isolated non-actuating synthetic host library/test only, per [scope](firmware/SENSOR-MOCK-SCOPE.md). Historical initial four-module scope record stays intact. Remaining WF-04 task evidence is open; WF-06 mock work does not authorize physical binding, full product or other modules. No independent review claim.

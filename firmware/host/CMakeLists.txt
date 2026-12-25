@@ -34,3 +34,11 @@ add_executable(thm_runtime_tests tests/runtime_tests.cpp)
 target_link_libraries(thm_runtime_tests PRIVATE thm_runtime thm_platform)
 add_test(NAME host_runtime_contracts COMMAND thm_runtime_tests)
 add_test(NAME host_composition_smoke COMMAND thm_app)
+
+# WF-06 staged synthetic sensor tests; no target or production binding.
+add_library(thm_sensor STATIC components/thm_sensor/mock_sensor.cpp)
+target_include_directories(thm_sensor PUBLIC components/thm_sensor/include)
+target_link_libraries(thm_sensor PUBLIC thm_contracts)
+add_executable(thm_sensor_tests tests/sensor_tests.cpp)
+target_link_libraries(thm_sensor_tests PRIVATE thm_sensor)
+add_test(NAME host_sensor_contracts COMMAND thm_sensor_tests)

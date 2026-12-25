@@ -1,0 +1,75 @@
+{
+  "status": "VERIFIED_ISOLATED_FOUNDATION_LINK",
+  "tested_commit": "ba4236684dc56cc8dc7ee31df9699e7b238f799a",
+  "run_id": 51736945840,
+  "job_id": 159938691296,
+  "checkout_verified": true,
+  "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "compiler": "riscv32-esp-elf-g++ 15.2.0",
+  "parser_negative_cases": 12,
+  "warning_markers": 0,
+  "result": {
+    "elf_bytes": 3137896,
+    "elf_sha256": "053f7f0fb121625b1943664f319f6d677902f665f1fce918728e0977d778a76b",
+    "first_party": {
+      "host/components/thm_app/foundation.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "d81deea2bb042cf715eb3683b2bbb2dc02b4ed8db7a4f0842e5743eacb8b2101"
+      },
+      "host/components/thm_runtime/runtime.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "4e39819c26243e251fd707cd09eb76b15aeb63c03ae0ebfe84f8a342ffe6c266"
+      },
+      "target/main/entry.cpp": {
+        "effective_standard": "-std=gnu++23",
+        "source_sha256": "ca591f8c058657312e4c05c43a095bc6743f225fd63c39c2b136cc685375a63c"
+      }
+    },
+    "libc": "Picolibc",
+    "map_bytes": 2238824,
+    "map_sha256": "5a866ba287e80094d04f816c2f90c7c0c736244f025f3e3496e5862504647c67",
+    "passed": true,
+    "physical_operation_authorized": false,
+    "product_link_accepted": false,
+    "scope": "NON_ACTUATING_LINK_ONLY",
+    "sdk_generated": {
+      "target/build/project_elf_src_esp32c3.c": {
+        "classification": "SDK_GENERATED_LINK_STUB",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target/build/x509_crt_bundle.S": {
+        "classification": "SDK_GENERATED_CERTIFICATE_BUNDLE_ASSEMBLY",
+        "sha256": "eb13a04be6af95131ae19b80837f96466ef13852b70e0bbe02a7431c3d7cfb9f"
+      }
+    },
+    "sdk_source_inventory": {
+      "relative_path_inventory_sha256": "4fec1347fc54dde5deefbc534faf279c587cda9dc58a5b8ada9c0f62e438e0da",
+      "unique_sources": 456
+    },
+    "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+    "target": "esp32c3"
+  },
+  "prior_failed_runs": [
+    51735898110,
+    51736431841
+  ],
+  "regressions": [
+    {
+      "run_id": 51736945805,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51736945864,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 51736945810,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Four-module link only; ELF file bytes include metadata/debug; not flash usage. No target execution, product acceptance or task closure.",
+  "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT"
+}

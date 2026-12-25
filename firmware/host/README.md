@@ -3,3 +3,7 @@ Initial four-module subset of the design graph; not the complete host_mock profi
 Build with `cmake -S firmware/host -B build-host -G Ninja -DTHM_SANITIZERS=ON`, then `cmake --build build-host` and `ctest --test-dir build-host --output-on-failure -V`. Compiler/host tests do not establish target ABI, timing, stack, physical outputs or product acceptance.
 
 Contract revision 2: ClockPort defaults invalid and returns an empty optional for missing context/callback; provider lifetime remains the caller's responsibility. ManualClock is noncopyable/nonmovable; prepare/start/step check observed monotonicity; stopping does not depend on time. Exhaustive single-step transition matrix (7 states × 6 actions), fault and boundary cases, not a concurrent or physical model. Host and target link fixture share the exact foundation implementation; see [target fixture](../target/README.md).
+
+## WF-06 bounded host sensor slice
+
+[Sensor contract and limits](../SENSOR-MOCK-SCOPE.md). thm_sensor is an isolated synthetic library and host test executable; not yet composed into the target or a product safety path. The prior four-module target receipt is unchanged. All fixture IDs/ticks/values are synthetic. No physical thresholds or filtering/calibration implementation.
