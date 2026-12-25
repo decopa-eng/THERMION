@@ -1,6 +1,6 @@
 # THERMION — Current project state and continuity ledger
 
-Last updated: 2026-12-25 | Input baseline: `5cd01a1b5f707346fd86f1d675101de651efe9a6` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
+Last updated: 2026-12-25 | Input baseline: `e5db21afdf1b8609860cc29fc4d8804ea0d645e6` | Acting role: Ajan 00, coordination/analyst. **No exclusive agent assignment.** Always inspect live main HEAD; this field identifies the input, not the commit containing this document.
 
 ## Current phase
 
@@ -92,3 +92,8 @@ Date / agent and role / input HEAD / branch or PR / task IDs / status / changed 
 - Next ready: WF-00 continuity, WF-01 neutral specification/risk, WF-03 public SDK feasibility only on concrete gaps, WF-05 desk bench preparation, WF-23 conditional only as applicable. WF-02 actual independent admission remains OPEN before product implementation. Physical/target/release scope not authorized by this plan. All 342 task statuses unchanged, all SAF/P0/AC and eight product optimization receipts remain open.
 
 - Workflow Rev 02: refined evidence tiers WF-15–18, early non-actuating optimization, full eleven issue dispositions and frozen artifact invalidation. [Evidence contract](WORKFLOW-EVIDENCE.md). 15/15 additional policy mutations rejected in review environment; 41 combined pending hosted CI. No product status or gate change; 24 stages, 342 tasks.
+
+## 2026-12-25 — Workflow Rev 02 final verification
+
+- [Run 51702894312](https://github.com/decopa-eng/THERMION/actions/runs/51702894312), job 159828302143, tested commit `e5db21afdf1b8609860cc29fc4d8804ea0d645e6`: success, actual log and checkout verified, two passing suites, 41 rejected negative fixtures, zero warning markers. [Receipt](DEVELOPMENT-WORKFLOW-RECEIPT.json) and [review](DEVELOPMENT-WORKFLOW-REVIEW.md) updated. 24 stages, 43 acyclic dependencies, 342/342 unique Markdown and JSON task IDs, eleven issues, unchanged 342 unchecked backlog entries. REL-14 remains explicitly pending WF-22 publication during WF-21 acceptance.
+- Next available: WF-00 continuity, WF-01 neutral specification and risk work, WF-03 use existing SDK evidence/research only for concrete gaps, WF-05 desk bench preparation, WF-23 conditional. WF-02 independent admission remains open before product implementation. No physical authorization, new product build or acceptance. Do not repeat plan checks without relevant changes; apply the workflow to actual work.
