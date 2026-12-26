@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "revision": 300,
+  "status": "CI_VERIFICATION_PENDING",
+  "scope": "SAME_AGENT_HOST_ONLY_SEPARATE_DENIAL_ONLY_FAN_REQUEST",
+  "candidate_commit": "71dab9f12060c52265863b1a28470f013c5c6552",
+  "previous_verified_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV299.json",
+    "blob_sha": "1016a01d32be5ccf411dff836f6beaee9458abfc"
+  },
+  "source_blobs": {
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923",
+    "spec/MODULE-PORTS.json": "c2a2dfb84359d285d6e76852226c88c73991fd76",
+    "firmware/host/components/thm_sensor/mock_sensor.cpp": "f6f883aa3ad515ee333eda216db81c2e4d265f39",
+    "firmware/host/components/thm_sensor/include/thm/mock_sensor.hpp": "007eabcad38aaa1c88c8113e275569258bcce90c",
+    "firmware/host/components/thm_sensor/include/thm/mock_policy_sample.hpp": "96ab94a2292ee23dbf6ca3cedbcc7d2466442469",
+    "firmware/host/components/thm_contracts/include/thm/policy_sample_contracts.hpp": "559784683795e9807458eae79a95a3598d5a5256",
+    "firmware/host/components/thm_contracts/include/thm/thermal_intent_contracts.hpp": "94c631ffdcd73abae896dc073fa1ec2cb2e9be69",
+    "firmware/host/components/thm_runtime/runtime.cpp": "a53a5ea6bc66fcdd3659f46376540607ff4d0b41",
+    "firmware/host/components/thm_runtime/include/thm/runtime.hpp": "3264875547ebcc579bdc9e969d896cad71667a8c",
+    "firmware/host/components/thm_contracts/include/thm/contracts.hpp": "972686f49df569b29861546d998072719f739b7c",
+    "firmware/host/components/thm_contracts/include/thm/sensor_contracts.hpp": "7f49f9bda32dcbdc0e39583732139f0b0a73445a",
+    "firmware/host/components/thm_contracts/include/thm/mode_contracts.hpp": "c236767bc3a10bc9fec3081927b6cb9ff41e2954",
+    "firmware/host/components/thm_contracts/include/thm/gate_contracts.hpp": "18de7577502922c4049e6b5ef30c6025564e7bbe",
+    "firmware/host/components/thm_contracts/include/thm/safety_contracts.hpp": "6165db58f339e2162b2bd1dd05ba56f448a98276",
+    "firmware/host/components/thm_platform/include/thm/manual_clock.hpp": "af9002215a3b92df28643bf5871c542130fd39da",
+    "firmware/host/components/thm_contracts/include/thm/fan_request_contracts.hpp": "5cbe237b49b74deb88b225c1743ee4dc1ce59560",
+    "firmware/host/components/thm_fan/include/thm/mock_fan_request.hpp": "cea39098412ea3b390ef4e1fd6e18ce1d998fbf6",
+    "firmware/host/components/thm_runtime/include/thm/mock_runtime_fan_request.hpp": "222ca49b02e18d924f5db5ad7e3d1741f235a708",
+    "tools/test_fan_request_binding.cpp": "a060a46e56b4201673827adf8e9357d0470ed3ae",
+    ".github/workflows/fan-request-binding.yml": "8ce203e0a33f1d43f4b628e71122cb96a5ea9c4d",
+    "firmware/host/components/thm_fan/mock_fan.cpp": "1b3d2f6b1dc975f5bb76b57ad24ddf92c98346df",
+    "firmware/host/components/thm_fan/include/thm/mock_fan.hpp": "7aab10f1d22b9ebe3b8d5653598b14d884667fc7",
+    "firmware/host/components/thm_fan/include/thm/mock_sampled_fan.hpp": "7cfb5f2bf155af251fa557f755cd39f84226b64d"
+  },
+  "binding": {
+    "id": "BIND-08",
+    "port": "fan_request",
+    "provider": "thm_fan",
+    "consumers": [
+      "thm_runtime"
+    ],
+    "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+    "runtime_binding_verified": false,
+    "product_acceptance": false,
+    "independent_acceptance": false
+  },
+  "technical_change": "Actual sampled fan policy evaluated through borrowed endpoint; runtime invalidates user context when lifecycle or tick/context is unavailable while preserving independently supplied protective assessment. Structural record checks bind tick, user identity and protective identity; invalid or contradictory reported need is rejected. Neither lane grants physical output or measured rotation/airflow.",
+  "ci": {
+    "run_id": 52018936244,
+    "jobs": [
+      {
+        "id": 160838470533,
+        "name": "host-fan-request (OFF)",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 160838470892,
+        "name": "host-fan-request (ON)",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "tests_verified": false
+  },
+  "counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 0,
+    "new_partial_assertion_anchors": 0,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 1,
+    "bindings_with_partial_fixture_assertion": 34,
+    "bindings_without_partial_fixture_assertion": 28
+  },
+  "limitations": [
+    "Opt-in serialized host fixture, trusted owner pairing and clock. Protective assessment supplied independently, not measured or continuously scheduled.",
+    "Structural validation does not independently authenticate provider, establish expected configuration or sample freshness. No positive permission, physical operation, target or full runtime integration.",
+    "Both exact CI profiles and preceding ledger guard must be verified before promotion."
+  ],
+  "next": "Verify exact candidate CI logs and previous guard; correct failures, recheck source identities, promote only bounded evidence.",
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
