@@ -549,3 +549,33 @@ function validate303(v,read){
  const counts={...prev.counts,new_binding_anchors:1,bindings_with_partial_fixture_assertion:prev.counts.bindings_with_partial_fixture_assertion+1,bindings_without_partial_fixture_assertion:v.port_gap_rows.length};req(eq(v.counts,counts),"Rev303 counts");return counts;
 }
 console.log("THERMION_VALIDATED_CONFIG_LEDGER "+JSON.stringify(selftest285286(j("spec/review/TECHNICAL-EVIDENCE-REV303.json"),read,validate303,"tools/test_validated_config_binding.cpp","BIND-20")));
+
+function validate305(v,read){
+ const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const pp="spec/review/TECHNICAL-EVIDENCE-REV304-PENDING.json",lp="spec/review/TECHNICAL-EVIDENCE-REV303.json",pending=JSON.parse(read(pp).content),prev=JSON.parse(read(lp).content),formal=JSON.parse(read("spec/review/DECISIONS.json").content),port=JSON.parse(read("spec/MODULE-PORTS.json").content).bindings[15];
+ req(eq(v.source_blobs,{...pending.source_blobs,[pp]:read(pp).sha,[lp]:read(lp).sha})&&Object.keys(pending.source_blobs).length===39,"Rev305 pins");
+ for(const [p,s] of Object.entries(v.source_blobs))req(read(p).sha===s,"Rev305 source "+p);
+ req(v.schema_version===1&&v.revision===305&&v.status==="SUPPLEMENTAL_HOST_CONSUMER_EVIDENCE_VERIFIED"&&v.scope===pending.scope&&v.scope==="SAME_AGENT_HOST_ONLY_ADDITIONAL_FIVE_VALIDATED_CONFIG_CONSUMERS"&&v.tested_commit==="5717c521552e346c7e6a89eea533152b3dec1df3"&&v.tested_commit===pending.candidate_commit&&eq(v.primary_ledger,pending.previous_verified_ledger)&&v.primary_ledger.blob_sha===read(lp).sha,"Rev305 identity");
+ req(formal.decisions.length===249&&formal.decisions.every(x=>x.disposition==="PENDING_INDEPENDENT_REVIEW")&&v.runtime_binding_verified===false&&v.independent_acceptance===false&&v.product_acceptance===false&&v.physical_operation_authorized===false,"Rev305 scope");
+ req(v.binding_id==="BIND-16"&&port.id==="validated_config"&&eq(v.host_consumers_verified,port.consumers)&&eq(v.primary_host_consumers,prev.binding.host_consumers_in_candidate)&&eq(v.supplemental_host_consumers,pending.additional_host_consumers_in_candidate)&&eq(v.supplemental_host_consumers,["thm_sensor","thm_regulation","thm_heater","thm_fan","thm_runtime"])&&new Set([...v.primary_host_consumers,...v.supplemental_host_consumers]).size===7&&port.consumers.every(x=>[...v.primary_host_consumers,...v.supplemental_host_consumers].includes(x)),"Rev305 consumer coverage");
+ req(eq(v.port_gap_rows,prev.port_gap_rows)&&eq(v.counts,prev.counts)&&v.new_binding_anchors===0&&!v.port_gap_rows.some(x=>x.id==="BIND-16"),"Rev305 no double count");
+ req(v.ci.run_id===52021040434&&eq(v.ci.jobs,[{id:160845238983,profile:"OFF",checks:41,conclusion:"success",checkout_verified:true},{id:160845238573,profile:"ON",checks:41,conclusion:"success",checkout_verified:true}])&&v.ci.warning_and_sanitizer_error_markers===0&&eq(v.ci.workflow_correction,pending.ci.workflow_correction)&&eq(v.ci.previous_guard,{run_id:52020825358,job_id:160844537459,negative_cases_rejected:16,conclusion:"success"})&&v.ci.previous_docs_run===52020825331&&eq(v.ci.previous_final_regressions,[52021357626,52021357649,52021357625])&&eq(v.source_recheck,{matched:39,total:39}),"Rev305 CI");return v.counts;
+}
+function validate305Profiles(v,read){
+ const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const lp="spec/review/TECHNICAL-EVIDENCE-REV305.json",pp="spec/MODULE-PORTS.json",ledger=JSON.parse(read(lp).content),ports=JSON.parse(read(pp).content);
+ req(v.schema_version===1&&v.revision===305&&v.scope==="REMAINING_PORT_PROFILE_AUDIT_NOT_ACCEPTANCE"&&eq(v.sources,{[lp]:read(lp).sha,[pp]:read(pp).sha})&&v.product_acceptance===false&&v.physical_operation_authorized===false,"Rev305 profile identity");
+ const rows=ledger.port_gap_rows.map(g=>{const b=ports.bindings[Number(g.id.slice(5))-1];req(b.id===g.port,"Rev305 profile mapping");return {id:g.id,port:b.id,provider:b.provider,consumers:b.consumers,profiles:b.profiles,kind:b.kind,disposition:g.disposition,host_profile_eligible:b.profiles.includes("host_mock"),next_evidence_class:b.profiles.includes("target_mock")?"TARGET_MOCK_UNAVAILABLE_PROVIDER_LINK_AND_NATIVE_NEGATIVE_CHECKS":"PRODUCT_CANDIDATE_ADMISSION_REQUIRED"}});
+ req(eq(v.rows,rows)&&rows.length===26&&rows.every(x=>!x.host_profile_eligible)&&rows.filter(x=>x.profiles.includes("target_mock")).length===1&&rows.find(x=>x.profiles.includes("target_mock")).id==="BIND-48","Rev305 profile coverage");
+ const counts={remaining_without_partial_fixture_assertion:rows.length,host_mock_eligible:0,target_mock_and_product_candidate:1,product_candidate_only:25,requirements_without_direct_assertion:ledger.counts.remaining_without_direct_assertion,combined_partial_evidence_gaps:rows.length+ledger.counts.remaining_without_direct_assertion,formal_independent_pending:ledger.counts.formal_independent_pending};req(eq(v.counts,counts),"Rev305 profile counts");return counts;
+}
+function negative305(v,validator,mutators){
+ const counts=validator(v,read);let n=0;
+ for(const mutate of mutators){const x=JSON.parse(JSON.stringify(v));mutate(x);if(JSON.stringify(x)===JSON.stringify(v))throw Error("Rev305 no-op mutation "+n);let rejected=false;try{validator(x,read)}catch{rejected=true}if(!rejected)throw Error("Rev305 accepted mutation "+n);++n;}return {...counts,negative_cases_rejected:n};
+}
+console.log("THERMION_VALIDATED_CONFIG_SUPPLEMENT "+JSON.stringify(negative305(j("spec/review/TECHNICAL-EVIDENCE-REV305.json"),validate305,[
+ x=>x.source_blobs["tools/test_validated_config_consumers.cpp"]="0".repeat(40),x=>x.tested_commit="0".repeat(40),x=>x.primary_ledger.blob_sha="0".repeat(40),x=>x.binding_id="BIND-20",x=>x.host_consumers_verified.pop(),x=>x.primary_host_consumers[0]="thm_sensor",x=>x.supplemental_host_consumers.pop(),x=>x.new_binding_anchors=1,x=>x.counts.bindings_with_partial_fixture_assertion++,x=>x.port_gap_rows.pop(),x=>x.ci.jobs.pop(),x=>x.ci.jobs[0].checks++,x=>x.ci.jobs[1].conclusion="failure",x=>x.runtime_binding_verified=true,x=>x.independent_acceptance=true,x=>x.physical_operation_authorized=true
+])));
+console.log("THERMION_REMAINING_PORT_PROFILES "+JSON.stringify(negative305(j("spec/review/REMAINING-PORT-PROFILES-REV305.json"),validate305Profiles,[
+ x=>x.rows.pop(),x=>x.rows[0].profiles.push("host_mock"),x=>x.rows[0].host_profile_eligible=true,x=>x.rows.find(y=>y.id==="BIND-48").profiles=["product_candidate"],x=>x.counts.host_mock_eligible++,x=>x.counts.combined_partial_evidence_gaps--,x=>x.rows[0].next_evidence_class="HOST_PASS",x=>x.product_acceptance=true
+])));
