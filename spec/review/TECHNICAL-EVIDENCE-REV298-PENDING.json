@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "revision": 298,
+  "status": "CI_VERIFICATION_PENDING",
+  "scope": "SAME_AGENT_HOST_ONLY_DENIAL_ONLY_HEATER_REQUEST",
+  "candidate_commit": "506c6dfe032d18cdb59d00a4dd45b50a58d7fc1d",
+  "previous_verified_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV297.json",
+    "blob_sha": "efa93238db9befb0093cbd6e829b2e4f6a34d1ed"
+  },
+  "source_blobs": {
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923",
+    "spec/MODULE-PORTS.json": "c2a2dfb84359d285d6e76852226c88c73991fd76",
+    "firmware/host/components/thm_contracts/include/thm/heater_request_contracts.hpp": "59efcdd2b10eaf072f419e38ca3be7e3a1eb24e1",
+    "firmware/host/components/thm_heater/include/thm/mock_heater_request.hpp": "c1e9af9443db999ab9d3e5c6dddbc6ec5cb15ba8",
+    "firmware/host/components/thm_runtime/include/thm/mock_runtime_heater_request.hpp": "77af152b2ee9d2aa417a23c7f76f48029f55c9d5",
+    "tools/test_heater_request_binding.cpp": "593c5356a117c9ed31cf84b367b8eb80e62ba08f",
+    ".github/workflows/heater-request-binding.yml": "d0501e484c8dd7cd31b8b28131c243cf6b1b6d92",
+    "firmware/host/components/thm_heater/mock_heater.cpp": "23edf7df10ac96be48093f9d9bd5e72bd7ba47be",
+    "firmware/host/components/thm_heater/include/thm/mock_heater.hpp": "f8d87d823a980a7474a53b2d256f2a1c636bfe5a",
+    "firmware/host/components/thm_heater/include/thm/mock_sampled_heater.hpp": "e7f00e52198d6403eccffc45f3f95748daff73f1",
+    "firmware/host/components/thm_sensor/mock_sensor.cpp": "f6f883aa3ad515ee333eda216db81c2e4d265f39",
+    "firmware/host/components/thm_sensor/include/thm/mock_sensor.hpp": "007eabcad38aaa1c88c8113e275569258bcce90c",
+    "firmware/host/components/thm_sensor/include/thm/mock_policy_sample.hpp": "96ab94a2292ee23dbf6ca3cedbcc7d2466442469",
+    "firmware/host/components/thm_contracts/include/thm/policy_sample_contracts.hpp": "559784683795e9807458eae79a95a3598d5a5256",
+    "firmware/host/components/thm_contracts/include/thm/thermal_intent_contracts.hpp": "94c631ffdcd73abae896dc073fa1ec2cb2e9be69",
+    "firmware/host/components/thm_runtime/runtime.cpp": "a53a5ea6bc66fcdd3659f46376540607ff4d0b41",
+    "firmware/host/components/thm_runtime/include/thm/runtime.hpp": "3264875547ebcc579bdc9e969d896cad71667a8c",
+    "firmware/host/components/thm_contracts/include/thm/contracts.hpp": "972686f49df569b29861546d998072719f739b7c",
+    "firmware/host/components/thm_contracts/include/thm/sensor_contracts.hpp": "7f49f9bda32dcbdc0e39583732139f0b0a73445a",
+    "firmware/host/components/thm_contracts/include/thm/mode_contracts.hpp": "c236767bc3a10bc9fec3081927b6cb9ff41e2954",
+    "firmware/host/components/thm_contracts/include/thm/gate_contracts.hpp": "18de7577502922c4049e6b5ef30c6025564e7bbe",
+    "firmware/host/components/thm_contracts/include/thm/safety_contracts.hpp": "6165db58f339e2162b2bd1dd05ba56f448a98276",
+    "firmware/host/components/thm_platform/include/thm/manual_clock.hpp": "af9002215a3b92df28643bf5871c542130fd39da"
+  },
+  "binding": {
+    "id": "BIND-07",
+    "port": "heater_request",
+    "provider": "thm_heater",
+    "consumers": [
+      "thm_runtime"
+    ],
+    "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+    "runtime_binding_verified": false,
+    "product_acceptance": false,
+    "independent_acceptance": false
+  },
+  "technical_change": "Borrowed serialized endpoint invokes existing sampled heater policy once. Runtime adapter only accepts denial records, verifies identity, shared tick, lifecycle and compatible recorded-denied intent; STOP and fault latch cannot become recordable heat intent. Regression covers actual sensor same-tick invalidation and forged provider records. No output magnitude or authority.",
+  "ci": {
+    "run_id": 52018297859,
+    "jobs": [
+      {
+        "id": 160836458173,
+        "name": "host-heater-request (ON)",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 160836458421,
+        "name": "host-heater-request (OFF)",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "tests_verified": false
+  },
+  "counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 0,
+    "new_partial_assertion_anchors": 0,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 1,
+    "bindings_with_partial_fixture_assertion": 33,
+    "bindings_without_partial_fixture_assertion": 29
+  },
+  "limitations": [
+    "Trusted serialized provider and caller context; structural validation is not independent authentication or sensor freshness proof for forged providers.",
+    "Opt-in host-only denial record, no target or full runtime integration, no physical actuation.",
+    "Both exact CI profiles must be verified before promotion."
+  ],
+  "next": "Verify exact CI logs, repair failures, repeat source pin checks, and promote bounded BIND-07 evidence only after successful tests.",
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
