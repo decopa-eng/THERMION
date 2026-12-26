@@ -44,10 +44,10 @@ def audit(binary, link_file):
     require("thm::Runtime::initialize()" in names and "thm::Runtime::finish_stop()" in names, "missing runtime owner")
     # Only the specific foundational project namespace is in scope.
     # Scan both defined and unresolved, local and global symbols.
-    allowed = ("thm::Runtime::", "thm::ManualClock::", "thm::ClockPort::", "thm::run_foundation_smoke()")
+    allowed = re.compile(r"thm::(?:(?:Runtime|ManualClock|ClockPort)(?=::|[ ,)&*<>]|$)|run_foundation_smoke\(\))")
     for name in names:
         for match in re.finditer(r"thm::", name):
-            require(any(name[match.start():].startswith(prefix) for prefix in allowed),
+            require(allowed.match(name,match.start()) is not None,
                     "unexpected project namespace symbol: "+name)
         require(not re.search(r"(?i)(?:^|[^a-z])(?:gpio_|esp_gpio|thm_test_|thm_fixture_|thm_actuator_)", name),
                 "excluded marker: "+name)
@@ -58,10 +58,13 @@ def test(build):
     link = build/"CMakeFiles/thm_app.dir/link.txt"
     result = audit(build/"thm_app", link)
     # Real linked full host test executable must fail even with a copied clean link record.
+    negative_rejected = 0
     def rejects(binary, record):
+        nonlocal negative_rejected
         try:
             audit(binary, record)
         except ValueError:
+            negative_rejected += 1
             return
         raise AssertionError("negative link accepted")
     rejects(build/"thm_full_host_tests", link)
@@ -72,7 +75,7 @@ def test(build):
         root = pathlib.Path(tmp)
         fake = root/"link.txt"
         original = link.read_text(encoding="utf-8")
-        for addition in [" extra_fixture.o", " libthm_actuator_hal.a", " libunexpected.a", " -lfixture", " @extra.rsp", " -Wl,--whole-archive", " libfixture.so"]:
+        for addition in [" extra_fixture.o", " libthm_actuator_hal.a", " libunexpected.a", " -lfixture", " @extra.rsp", " -Wl,--whole-archive", " libfixture.so", " -Wl,--dependency-file=elsewhere.d"]:
             fake.write_text(original.rstrip()+addition, encoding="utf-8")
             rejects(build/"thm_app", fake)
         source = root/"injected.cpp"
@@ -83,11 +86,16 @@ def test(build):
                 str(build/"libthm_foundation.a"),str(build/"libthm_runtime.a"),str(source),"-o",str(injected))
         require("thm_fixture_injected" in command("nm","-C",str(injected)), "missing negative sentinel")
         rejects(injected,link)
+        source.write_text("namespace thm { int ClockPortExtra(){return 0;} }\n", encoding="utf-8")
+        command("g++","-g",str(build/"CMakeFiles/thm_app.dir/components/thm_app/main.cpp.o"),
+                str(build/"libthm_foundation.a"),str(build/"libthm_runtime.a"),str(source),"-o",str(injected))
+        require("thm::ClockPortExtra()" in command("nm","-C",str(injected)), "missing near-name sentinel")
+        rejects(injected,link)
         stripped = root/"stripped"
         stripped.write_bytes((build/"thm_app").read_bytes())
         command("strip","--strip-all",str(stripped))
         rejects(stripped,link)
-    print("THERMION_HOST_LINK_EXCLUSION "+json.dumps({**result,"positive":1,"negative_rejected":11},sort_keys=True))
+    print("THERMION_HOST_LINK_EXCLUSION "+json.dumps({**result,"positive":1,"negative_rejected":negative_rejected},sort_keys=True))
 
 if __name__=="__main__":
     if len(sys.argv)!=2:
