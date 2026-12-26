@@ -76413,7 +76413,7 @@
     "bambu_preflight_experiment": {
       "revision": 173,
       "input_commit": "5e7b50833fad6890e275f0b27e2a39c3a96479a4",
-      "status": "CANDIDATE_PENDING_EXACT_CI",
+      "status": "HOST_PASS_TARGET_PENDING",
       "scope": "PRIVATE_BAMBU_ADVISORY_PREFLIGHT_ONLY",
       "baseline_apply_frame_bytes": 256,
       "added_checks": 25,
@@ -76426,7 +76426,27 @@
       "tested_commit": "068c930cbc4579893afe2b722be92e185974ff5d",
       "full_run_id": 51867774347,
       "extension_run_id": 51867774324,
-      "host_run_id": 51867774294
+      "host_run_id": 51867774294,
+      "host": {
+        "run_id": 51867774294,
+        "jobs": [
+          160357414179,
+          160357414535
+        ],
+        "conclusion": "success",
+        "checkout_verified": true,
+        "checks_per_profile": 279556,
+        "bambu_checks_per_profile": 197031,
+        "ctest_per_profile": 10,
+        "python_methods": 35,
+        "warning_and_sanitizer_error_markers": 0
+      },
+      "consistency_runs": [
+        51867774357,
+        51867774270,
+        51867774245,
+        51867774225
+      ]
     }
   }
 }
