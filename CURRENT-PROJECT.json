@@ -76484,6 +76484,21 @@
         "reference_commit": "068c930cbc4579893afe2b722be92e185974ff5d",
         "original_function_and_section_reference_preserved": true
       }
+    },
+    "u1_begin_preflight_experiment": {
+      "revision": 177,
+      "input_commit": "4a3f62c832b1f35cbdca34b51ed01cbf3200017d",
+      "status": "CANDIDATE_PENDING_EXACT_CI",
+      "scope": "PRIVATE_U1_REPEATED_BEGIN_PREFLIGHT_ONLY",
+      "baseline_begin_frame_bytes": 160,
+      "added_checks": 12,
+      "strict_function_limits": 109,
+      "strict_section_limits": 12,
+      "bambu_apply_frame_limit": 192,
+      "full_file_backed_cap": 169256,
+      "packed_cap": 170176,
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0
     }
   }
 }

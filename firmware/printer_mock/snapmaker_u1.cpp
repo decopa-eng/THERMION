@@ -3,7 +3,11 @@
 namespace thm::printer_mock {
 bool U1Observer::begin(Context const& c,U1Qualification const& q,std::uint64_t now) noexcept {
     if(context_){
-        (void)observe(now);
+        // Advance the existing session clock without constructing field views.
+        // Empty patches do not change either observation slot.
+        auto const result=observer_.apply(context_->session,Patch{},now);
+        if(result.job!=FieldResult::omitted||result.chamber_temperature!=FieldResult::omitted)
+            retire();
         return false;
     }
     if(q.session!=c.session||q.family!=SnapmakerFamily::u1||

@@ -95,6 +95,33 @@ int main(){
     U1Observer invalid;qual=qualification;qual.session.firmware=55;
     check(!invalid.begin(context,qual,10),"qualification exact identity");
     qual=qualification;qual.selected_sensor=0;check(!invalid.begin(context,qual,10),"required sensor identity");
+    // Repeated begin is not a session replacement, but still checks time.
+    {
+        U1Observer a;
+        check(a.begin(context,qualification,10),"repeat begin baseline");
+        check(a.apply(query(),10)==observed,"repeat begin observations");
+        auto next=context;next.session.generation=2;
+        auto nextq=qualification;nextq.session=next.session;
+        check(!a.begin(next,nextq,12),"active begin rejects replacement");
+        auto const w=a.observe(12);
+        check(w.session==session&&w.job.value==Job::printing&&
+              w.job.observed_at==10&&w.chamber_millicelsius.observed_at==10,
+              "active begin preserves slots");
+        check(a.apply(query(2,11),11)==retired,"active begin advances clock");
+        check(!a.begin(next,nextq,11),"retirement preserves clock floor");
+        check(a.begin(next,nextq,12),"new generation at floor");
+    }
+    {
+        U1Observer a;
+        check(a.begin(context,qualification,10),"regressing begin baseline");
+        check(a.apply(query(),10)==observed,"regressing begin observations");
+        check(!a.begin(context,qualification,9)&&!a.observe(10).session,
+              "regressing begin retires");
+        check(!a.begin(context,qualification,10),"retired generation cannot reopen");
+        auto next=context;next.session.generation=2;
+        auto nextq=qualification;nextq.session=next.session;
+        check(a.begin(next,nextq,10),"fresh generation after regression");
+    }
     std::printf("THERMION_SNAPMAKER_U1_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
