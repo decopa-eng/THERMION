@@ -91,6 +91,21 @@ class BootloaderReproTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "mapped reproducibility mismatch"):
             compare_boot(self.a, self.b, self.app, self.app2, "a"*40, mapped=True)
 
+    def test_mapped_command_observation(self):
+        self.mapped_pair()
+        for boot, app, raw in ((self.a, self.app, "a"*64), (self.b, self.app2, "b"*64)):
+            boot["command_observation"] = {"scope": "BOOTLOADER_COMPILE_DATABASE_OBSERVATION",
+                "root": app["work_path"], "actual_execution_attested": False,
+                "matched": 2, "missing": 0, "duplicate": 0, "conflicting": 0, "total": 2,
+                "all_commands_mapped": True, "raw_sha256": raw, "normalized_sha256": "c"*64}
+        result = compare_boot(self.a, self.b, self.app, self.app2, "a"*40, mapped=True)
+        self.assertTrue(result["command_observation"]["normalized_commands_equal"])
+        self.assertTrue(result["command_observation"]["all_commands_mapped"])
+        self.assertFalse(result["bootloader_reproducibility_verified"])
+        self.b["command_observation"]["missing"] = 1
+        with self.assertRaisesRegex(ValueError, "observation inventory"):
+            compare_boot(self.a, self.b, self.app, self.app2, "a"*40, mapped=True)
+
     def test_binding(self):
         self.b["application_elf_sha256"] = "9"*64
         with self.assertRaisesRegex(ValueError, "application binding"):

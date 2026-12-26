@@ -1,5 +1,8 @@
 """Offline SDK bootloader footprint for the bounded mock; never device geometry."""
 import re
+import json
+import os
+from bootloader_commands import inspect_commands
 from inspect_esp_image import inspect_image
 from mock_partition_budget import digest, geometry, table_evidence, require
 
@@ -104,6 +107,10 @@ def capture(mock, sdk, link, table, pair, run):
         result["application_elf_sha256"] = link["elf_sha256"]
         result["application_map_sha256"] = link["map_sha256"]
         result["sdkconfig_sha256"] = link["sdkconfig_sha256"]
+        if os.environ.get("EXTRA_CPPFLAGS", "").startswith("-fdebug-prefix-map="):
+            commands = directory/"compile_commands.json"
+            require(commands.is_file() and not commands.is_symlink(), "bootloader compile database missing")
+            result["command_observation"] = inspect_commands(json.loads(commands.read_text()), str(mock.parent))
         return result
     finally:
         for p in outputs:

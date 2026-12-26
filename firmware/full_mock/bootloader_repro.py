@@ -64,6 +64,24 @@ def compare_boot(a, b, app_a, app_b, commit, *, mapped=False):
                 a["bootloader_segments"] == b["bootloader_segments"],
                 "contradictory bootloader image evidence")
     matched = all(equal.values()) and sizes_equal
+    command_observation = None
+    if mapped and ("command_observation" in a or "command_observation" in b):
+        first, second = a["command_observation"], b["command_observation"]
+        for row, app in ((first, app_a), (second, app_b)):
+            require(row["scope"] == "BOOTLOADER_COMPILE_DATABASE_OBSERVATION" and
+                    row["root"] == app["work_path"] and row["actual_execution_attested"] is False,
+                    "bootloader command observation scope")
+            keys = ("matched", "missing", "duplicate", "conflicting", "total")
+            require(all(type(row[k]) is int and row[k] >= 0 for k in keys) and
+                    row["total"] > 0 and sum(row[k] for k in keys[:-1]) == row["total"] and
+                    row["all_commands_mapped"] is (row["matched"] == row["total"]) and
+                    all(is_digest(row[k]) for k in ("raw_sha256", "normalized_sha256")),
+                    "bootloader command observation inventory")
+        command_observation = {"counts_equal": all(first[k] == second[k] for k in keys),
+                               "all_commands_mapped": first["all_commands_mapped"] and second["all_commands_mapped"],
+                               "normalized_commands_equal": first["normalized_sha256"] == second["normalized_sha256"],
+                               "raw_commands_differ": first["raw_sha256"] != second["raw_sha256"],
+                               "actual_execution_attested": False}
     return {"scope": MAPPED_SCOPE if mapped else SCOPE, "source_commit": commit, "attempts": [a, b],
             "application_gate_passed": True, "digest_equal": equal,
             "sizes_equal": sizes_equal,
@@ -71,6 +89,7 @@ def compare_boot(a, b, app_a, app_b, commit, *, mapped=False):
             "bootloader_reproducibility_verified": matched and not mapped,
             "cross_path_bootloader_measured": mapped,
             "bootloader_debug_mapping_audited": False,
+            "command_observation": command_observation,
             "product_reproducibility_verified": False, "merged_image_measured": False,
             "physical_operation_authorized": False, "artifacts_published": False}
 
