@@ -23733,7 +23733,7 @@
     "ingress_result_storage_experiment": {
       "revision": 191,
       "input_commit": "26b91cafff01241e920ba58e3ff4139b287a9f38",
-      "status": "REJECTED_BASELINE_FLASH_GROWTH_RESTORATION_PENDING_CI",
+      "status": "REJECTED_BASELINE_FLASH_GROWTH_RESTORATION_VERIFIED",
       "scope": "PRIVATE_NON_ACTUATING_FIXTURE_INGRESS_RESULT_STORAGE_ONLY",
       "baseline_frame_bytes": 240,
       "added_checks_per_profile": 12,
@@ -23786,14 +23786,181 @@
       },
       "combined_run_id": 51874169451,
       "restoration": {
-        "status": "SOURCE_RESTORED_REGRESSION_PENDING",
+        "status": "HOST_AND_TARGET_REGRESSION_VERIFIED",
         "baseline_commit": "26b91cafff01241e920ba58e3ff4139b287a9f38",
         "restored_path": "firmware/network_mock/components/thm_api/mock_ingress.cpp",
         "restored_blob": "956cf5395cee9da31f50d78208acded93146c57e",
         "retained_test_blob": "0dd4ef63bea012746786338d3ac2c2380aff8004",
         "added_tests_retained": 12,
         "physical_operation_authorized": false,
-        "product_tasks_closed": 0
+        "product_tasks_closed": 0,
+        "tested_commit": "d6d23e0d4a42c19882d10e9904278d8a0d922a52",
+        "source_and_test_blobs_verified": true,
+        "host": {
+          "run_id": 51874626398,
+          "jobs": [
+            160379570680,
+            160379571010
+          ],
+          "conclusion": "success",
+          "checkout_verified": true,
+          "ctest_per_profile": 113,
+          "auth_api_checks_per_profile": 453,
+          "full_host_checks_per_profile": 93,
+          "warning_and_sanitizer_error_markers": 0
+        },
+        "full": {
+          "run_id": 51874626434,
+          "job_id": 160379570917,
+          "conclusion": "success",
+          "checkout_verified": true,
+          "baseline_file_backed_bytes": 155212,
+          "full_file_backed_bytes": 169178,
+          "packed_bytes": 170096,
+          "ingress_frame_bytes": 240,
+          "total_function_limits": 343,
+          "baseline_and_full_section_limits_each": 12,
+          "guard_tests": 26,
+          "regressions": 0,
+          "warning_markers": 0,
+          "packed_sha256": "94c840504101fd7582fb526ad1cb981b098f5ccceff8ec9ac1187d3a39bc9c7f",
+          "elf_sha256": "c80a87e4792d1d1c71b2b42a18c579acd152bf5aae95530efe048a3b95afbb06",
+          "embedded_and_appended_hash_verified": true,
+          "artifacts_retained": false
+        },
+        "isolated": {
+          "run_id": 51874626460,
+          "job_id": 160379570783,
+          "conclusion": "success",
+          "checkout_verified": true,
+          "ingress_text_bytes": 570,
+          "ingress_max_static_frame_bytes": 240,
+          "data_bytes": 0,
+          "bss_bytes": 0,
+          "warning_markers": 0,
+          "linked_image": false,
+          "matched_rejected_candidate": {
+            "run_id": 51874169372,
+            "job_id": 160378130070,
+            "command_sha256": "2d45f99608dcbaef3dfab79636b02387469fc7ce184ecab8a89edd02446c15ea",
+            "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+            "compiler": "riscv32-esp-elf-g++ (crosstool-NG esp-15.2.0_20251204) 15.2.0",
+            "text_growth_bytes": 16,
+            "frame_growth_bytes": 16
+          }
+        },
+        "combined": {
+          "run_id": 51874626361,
+          "job_id": 160379570553,
+          "conclusion": "success",
+          "checkout_verified": true,
+          "profile_count": 9,
+          "resource_metrics": 837,
+          "function_checks": 2103,
+          "flash_section_limits": 45,
+          "packed_limits": 9,
+          "regressions": 0,
+          "warning_markers": 0,
+          "profiles": [
+            {
+              "profile": 0,
+              "image_bytes": 130512,
+              "image_sha256": "afd4507223176c591dde564a3bc3ad269ae36b9335372a683d36af4eda695618",
+              "elf_sha256": "d34fa9b46248534e261bc5d670cadeac50b27d39b219fe621a708a98d9ee7bdb",
+              "segments": 6,
+              "appended_hash_verified": true,
+              "embedded_elf_sha256_verified": true
+            },
+            {
+              "profile": 5,
+              "image_bytes": 135328,
+              "image_sha256": "eea388c0f1447814b24f963ee1bc01dabf1056a13878d26db6c7ee93c058d477",
+              "elf_sha256": "1f89b5cfb6c198aac67ed4b4f355f3bc3cef807506e4702b421472b989bd882a",
+              "segments": 6,
+              "appended_hash_verified": true,
+              "embedded_elf_sha256_verified": true
+            },
+            {
+              "profile": 6,
+              "image_bytes": 138768,
+              "image_sha256": "557aed6ac50f0930cf98b74b5596b860bdab7a38dabc9aec003db99dba90e14d",
+              "elf_sha256": "d33ff216420d9e4f901d42cbead6448376c7e976a96067ee2febdea5779a1929",
+              "segments": 6,
+              "appended_hash_verified": true,
+              "embedded_elf_sha256_verified": true
+            },
+            {
+              "profile": 7,
+              "image_bytes": 143344,
+              "image_sha256": "83bd67d4f6ba1df5213e5cd5b8dd730566844389b168e3d95a23603ea05c82cb",
+              "elf_sha256": "d53dc8adadec66af018aab039c65f1edbd4246d35912e27c6d9cb7bccf0c5300",
+              "segments": 6,
+              "appended_hash_verified": true,
+              "embedded_elf_sha256_verified": true
+            },
+            {
+              "profile": 8,
+              "image_bytes": 147744,
+              "image_sha256": "b382a2e06ee50726c48ef1d11df2c20578443b1e3d5e3b85f6e402ab09ecf630",
+              "elf_sha256": "5e9bdd2f27d16d282467f33ce04ede24f2c889e5b3cc2a3fe3f3a850021b46fc",
+              "segments": 6,
+              "appended_hash_verified": true,
+              "embedded_elf_sha256_verified": true
+            },
+            {
+              "profile": 9,
+              "image_bytes": 150560,
+              "image_sha256": "8fe18c0c7febd66d919298f31006dab6b77f95e080f668a0446cb0b211cded26",
+              "elf_sha256": "7f82d65f0d8e80a517a4bcd066df46936bd2515c90c19920ddaffe859a818fe2",
+              "segments": 6,
+              "appended_hash_verified": true,
+              "embedded_elf_sha256_verified": true
+            },
+            {
+              "profile": 10,
+              "image_bytes": 152432,
+              "image_sha256": "f74dbc013a338825dff11e2c39aa7797233e18ebfed4f09137e083c7b0cddf02",
+              "elf_sha256": "2da18491eaeffede62028bc4ab6e5980ee4f93e00dba01ef8a91b92fadd4d421",
+              "segments": 6,
+              "appended_hash_verified": true,
+              "embedded_elf_sha256_verified": true
+            },
+            {
+              "profile": 11,
+              "image_bytes": 154832,
+              "image_sha256": "906f7d8c1e76217d408d8314cc0347fb9dcb3eaf693b4b6d20c1067451c3d836",
+              "elf_sha256": "7ee5a0ffb8206ef8e478264e1b469ceeb0516cbdd7fa9e38c18f8d07ac942f57",
+              "segments": 6,
+              "appended_hash_verified": true,
+              "embedded_elf_sha256_verified": true
+            },
+            {
+              "profile": 12,
+              "image_bytes": 156288,
+              "image_sha256": "c60e45f514e9eed151a43b8d9a2730af227282bbc830330e2fd6767272b4969d",
+              "elf_sha256": "d5f35f08ef799a56466b50124554fe448ac5218840f483a898f68a2167bfda7f",
+              "segments": 6,
+              "appended_hash_verified": true,
+              "embedded_elf_sha256_verified": true
+            }
+          ],
+          "artifacts_retained": false
+        },
+        "consistency_runs": [
+          51874626391,
+          51874626446,
+          51874626382,
+          51874626404
+        ],
+        "all_eight_workflows_success": true
+      },
+      "combined": {
+        "run_id": 51874169451,
+        "job_id": 160378130352,
+        "conclusion": "failure",
+        "checkout_verified": true,
+        "error": "packed mock image regression",
+        "warning_markers": 0
       }
     }
   },
