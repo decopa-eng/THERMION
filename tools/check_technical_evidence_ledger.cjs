@@ -121,3 +121,31 @@ function selftest269(v,read){
  let rejected=0;for(const mutate of cases){const x=JSON.parse(JSON.stringify(v));mutate(x);let fail=false;try{validate269(x,read)}catch{fail=true}if(!fail)throw Error("Rev269 negative accepted "+rejected);++rejected;}return {...counts,negative_cases_rejected:rejected};
 }
 console.log("THERMION_BOARD_EVIDENCE_LEDGER "+JSON.stringify(selftest269(j("spec/review/TECHNICAL-EVIDENCE-REV269.json"),read)));
+
+function validate270(v,read){
+ const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const paths=["spec/review/TECHNICAL-EVIDENCE-REV269.json","tools/offline_plant_model.hpp","tools/test_offline_plant_model.cpp","firmware/host/tests/mode_tests.cpp",".github/workflows/offline-plant-model.yml","spec/review/DECISIONS.json"];
+ req(eq(Object.keys(v.source_blobs),paths),"Rev270 source inventory");for(const p of paths)req(read(p).sha===v.source_blobs[p],"Rev270 source pin "+p);
+ const prior=JSON.parse(read(paths[0]).content),formal=JSON.parse(read(paths[5]).content),old=prior.rows.filter(x=>x.disposition==="RETAINED_REQUIRED_EVIDENCE_OPEN");
+ req(v.previous_ledger.path===paths[0]&&v.previous_ledger.blob_sha===read(paths[0]).sha,"Rev270 predecessor");
+ const commit="e2524cb68409d3975e081d86abe8745fbc28ed1d";
+ const defs=[["THM-NR-10-01",2,[[14,22],[25,81]],commit,52001523632,[160782653904],"BOUNDED_PARTIAL_HOST_SYMBOLIC_MODEL_ASSERTION"],["THM-NR-24-01",3,[[21,49]],"6d95e43e995407f50fc2faca756fb119d21f2c63",51995024707,[160761767431,160761767761],"BOUNDED_PARTIAL_HOST_ASSERTION"]];
+ const ids=defs.map(x=>x[0]);
+ req(formal.decisions.length===249&&formal.decisions.every(x=>x.disposition==="PENDING_INDEPENDENT_REVIEW")&&v.product_acceptance===false&&v.physical_operation_authorized===false,"Rev270 scope");
+ req(eq(v.rows.map(x=>x.id),old.map(x=>x.id))&&eq(v.anchors.map(x=>x.id),ids),"Rev270 identity");
+ req(eq(v.model_ci,[{tested_commit:"4bcbf5d490ea748a0d859707801a7b89da271261",run_id:52001468776,job_id:160782479222,checks:5859,passed:5859},{tested_commit:commit,run_id:52001523632,job_id:160782653904,checks:5867,passed:5867}]),"Rev270 CI identity");
+ const bounded=x=>x.whole_objective_executed===false&&x.product_acceptance===false&&x.independent_acceptance===false;
+ for(const [i,x] of v.rows.entries()){const q=old[i];req(bounded(x)&&eq(x.required_evidence,q.required_evidence)&&x.host_assertion_applicable===q.host_assertion_applicable&&x.next_evidence===q.next_evidence&&x.disposition===(ids.includes(x.id)?"PARTIAL_HOST_ASSERTION_ANCHORED":"RETAINED_REQUIRED_EVIDENCE_OPEN"),"Rev270 requirement scope");}
+ for(const [i,x] of v.anchors.entries()){
+  const [id,p,ranges,sha,run,jobs,tier]=defs[i];
+  req(bounded(x)&&x.id===id&&x.tier===tier&&x.path===paths[p]&&x.blob_sha===read(paths[p]).sha&&x.tested_commit===sha&&x.run_id===run&&eq(x.job_ids,jobs)&&eq(x.ranges,ranges)&&eq(x.source_ranges.map(r=>[r.line_start,r.line_end]),ranges),"Rev270 anchor identity");
+  for(const r of x.source_ranges)req(eq(r.source_lines,read(x.path).content.split("\n").slice(r.line_start-1,r.line_end)),"Rev270 source range");
+ }
+ const counts={original_inventory:249,requirements_reclassified:old.length,new_partial_assertion_anchors:ids.length,total_partial_assertion_anchored:prior.counts.total_partial_assertion_anchored+ids.length,remaining_without_direct_assertion:old.length-ids.length,remaining_with_host_or_host_model_tier:v.rows.filter(x=>x.host_assertion_applicable&&!ids.includes(x.id)).length,formal_independent_pending:249,product_tasks_closed:0,bindings_without_partial_fixture_assertion:prior.counts.bindings_without_partial_fixture_assertion};
+ req(eq(counts,v.counts),"Rev270 derived counts");return counts;
+}
+function selftest270(v,read){
+ const counts=validate270(v,read),cases=[x=>x.rows.pop(),x=>x.rows.reverse(),x=>x.anchors.pop(),x=>x.anchors[0].tier="QUALIFIED_PLANT",x=>x.anchors[1].whole_objective_executed=true,x=>x.anchors[0].source_ranges[0].source_lines[0]="forged",x=>x.model_ci[1].passed=5866,x=>x.anchors[1].job_ids.pop(),x=>x.counts.remaining_without_direct_assertion=0,x=>x.source_blobs["tools/offline_plant_model.hpp"]="bad",x=>x.rows[0].independent_acceptance=true,x=>x.physical_operation_authorized=true];
+ let rejected=0;for(const mutate of cases){const x=JSON.parse(JSON.stringify(v));mutate(x);let fail=false;try{validate270(x,read)}catch{fail=true}if(!fail)throw Error("Rev270 negative accepted "+rejected);++rejected;}return {...counts,negative_cases_rejected:rejected};
+}
+console.log("THERMION_PLANT_EVIDENCE_LEDGER "+JSON.stringify(selftest270(j("spec/review/TECHNICAL-EVIDENCE-REV270.json"),read)));
