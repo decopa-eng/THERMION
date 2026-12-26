@@ -63,7 +63,9 @@ LinkResult MockWifi::event(LinkEvent e, Tick t) noexcept {
            (sequence==2&&e.kind==LinkEventKind::ip_ready)) return LinkResult::ignored;
         retire(false); return LinkResult::retired;
     }
-    if(e.sequence-sequence!=1) { retire(false); return LinkResult::retired; }
+    // The phase-derived sequence is at most two; addition cannot wrap.
+    // Compare the full-width incoming identity without a wide subtraction.
+    if(e.sequence!=sequence+1) { retire(false); return LinkResult::retired; }
     switch(e.kind) {
     case LinkEventKind::associated:
         if(phase_==LinkPhase::connecting) { phase_=LinkPhase::associated; return LinkResult::accepted; }

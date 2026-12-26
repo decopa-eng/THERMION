@@ -733,6 +733,36 @@ int main(){
             }
         }
     }
+    // Direct owner transition matrix against the prior subtraction reference.
+    constexpr std::uint64_t event_sequences[]{0,1,2,3,4,
+        0x100000001ULL,0x100000002ULL,std::numeric_limits<std::uint64_t>::max()};
+    constexpr LinkEventKind event_kinds[]{assoc,ip,LinkEventKind::ip_changed,
+        LinkEventKind::disconnected,LinkEventKind::failed,static_cast<LinkEventKind>(255)};
+    for(std::uint64_t stage=0;stage<3;++stage) for(auto seq:event_sequences) for(auto kind:event_kinds){
+        MockWifi owner(policy);
+        bool setup=owner.start(0)==ok;
+        if(stage>=1)setup=setup&&owner.event({1,1,assoc},0)==ok;
+        if(stage>=2)setup=setup&&owner.event({1,2,ip},0)==ok;
+        check(setup,"direct sequence matrix setup");
+        auto expected=retired;
+        auto phase=stage==0?LinkPhase::connecting:stage==1?LinkPhase::associated:LinkPhase::ip_ready;
+        if(seq!=0){
+            if(seq<stage||(seq==stage&&((stage==1&&kind==assoc)||(stage==2&&kind==ip))))expected=ignored;
+            else if(seq>stage&&seq-stage==1){
+                if(stage==0&&kind==assoc){expected=ok;phase=LinkPhase::associated;}
+                if(stage==1&&kind==ip){expected=ok;phase=LinkPhase::ip_ready;}
+            }
+        }
+        if(expected==retired)phase=LinkPhase::retiring;
+        check(owner.event({1,seq,kind},0)==expected,"direct sequence reference disposition");
+        auto const view=owner.view();
+        check(view.phase==phase&&view.cleanup_required&&view.attempt==1&&
+            view.association==(phase==LinkPhase::associated||phase==LinkPhase::ip_ready)&&
+            view.ip==(phase==LinkPhase::ip_ready)&&
+            view.link_token==(phase==LinkPhase::ip_ready?std::optional<std::uint64_t>{1}:std::nullopt)&&
+            view.deadline==((phase==LinkPhase::connecting||phase==LinkPhase::associated)?
+                std::optional<Tick>{10}:std::nullopt),"direct sequence reference state");
+    }
     std::printf("THERMION_NETWORK_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

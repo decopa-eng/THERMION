@@ -6302,7 +6302,7 @@
     "mqtt_link_candidate": {
       "revision": 213,
       "input_commit": "2c7275967ec3e036c35a0a6bc7d23d2d8af8e6ad",
-      "status": "REJECTED_STACK_REGRESSION_RESTORE_PENDING_CI",
+      "status": "REJECTED_STACK_REGRESSION_RESTORATION_VERIFIED",
       "scope": "PRIVATE_SYNTHETIC_MQTT_LINK_STATE_ONLY",
       "baseline_header_blob": "a21d77a222c36a75352fde97cd7d678d061b9a3a",
       "baseline_source_blob": "6d1f3041b7ae943e336a4bb9f2b3e5176e6d7001",
@@ -6496,9 +6496,46 @@
         "source_header_blob": "a21d77a222c36a75352fde97cd7d678d061b9a3a",
         "source_implementation_blob": "6d1f3041b7ae943e336a4bb9f2b3e5176e6d7001",
         "retained_test_blob": "8f0d2c59b5645a3f505326cf48616eee943338cf",
-        "status": "CANDIDATE_PENDING_CI",
-        "all_previous_limits_preserved": true
+        "status": "VERIFIED",
+        "all_previous_limits_preserved": true,
+        "tested_commit": "249c285e622bdd601924a1fc78d5dbb1cc232a40",
+        "all_ten_workflows_success": true,
+        "host_run_id": 51892025420,
+        "host_jobs": [
+          160435443100,
+          160435443484
+        ],
+        "mqtt_checks_per_profile": 4038,
+        "ctest_per_profile": 113,
+        "target_run_id": 51892025355,
+        "target_job_id": 160435442822,
+        "target_mqtt_abi_bytes": 272,
+        "combined_run_id": 51892025424,
+        "combined_job_id": 160435443237,
+        "combined_functions_checked": 2103,
+        "combined_regressions": 0,
+        "full_run_id": 51892025430,
+        "full_job_id": 160435443174,
+        "normal_full_test_methods": 114,
+        "fixed_run_id": 51892025400,
+        "mapped_run_id": 51892025388,
+        "strict_gates_passed": true,
+        "full_packed_bytes": 169936,
+        "warning_markers": 0
       }
+    },
+    "wifi_sequence_candidate": {
+      "revision": 215,
+      "input_commit": "249c285e622bdd601924a1fc78d5dbb1cc232a40",
+      "status": "CANDIDATE_PENDING_CI",
+      "scope": "SYNTHETIC_WIFI_OWNER_SEQUENCE_COMPARISON_ONLY",
+      "baseline_source_blob": "891b94e663bcc1795d1a266b1e5a24122e27b94e",
+      "baseline_object_text_bytes": 3062,
+      "baseline_event_static_frame_bytes": 48,
+      "added_checks_per_profile": 432,
+      "boundary_sequences": 144,
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0
     }
   },
   "wf06": {
