@@ -35,6 +35,7 @@ def assess(raw, config, table, pair):
             end % 4096 == 0, "mock bootloader range")
     require(type(raw) is bytes and 0 < len(raw) <= end-offset,
             "mock bootloader exceeds reserved range")
+    require(len(raw) <= 20624, "mock bootloader retained size ceiling")
     image = inspect_image(raw)
     require(image.status == "structure_matches" and image.appended_hash,
             "mock bootloader structure: " + image.status)
@@ -64,7 +65,8 @@ def assess(raw, config, table, pair):
 
 
 def capture(mock, sdk, link, table, pair, run):
-    require(str(mock) == "/work/target_mock", "not disposable normal mock scope")
+    require(str(mock) in ("/work/target_mock", "/work-alt/target_mock"),
+            "not disposable bootloader mock scope")
     config_path = mock/"sdkconfig"
     config = config_path.read_text()
     require(geometry(config)["sdkconfig_sha256"] == link["sdkconfig_sha256"],

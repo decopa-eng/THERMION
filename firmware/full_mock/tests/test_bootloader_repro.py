@@ -1,8 +1,8 @@
 """Synthetic same-path bootloader receipts; no device or image artifacts."""
 import copy
 import unittest
-from repro_probe import SCOPE, SDK, IMAGE, CONFIG, FIXED_EPOCH
-from bootloader_repro import compare_boot, require_match, validate_boot
+from repro_probe import SCOPE, SDK, IMAGE, CONFIG, FIXED_EPOCH, CROSS_SCOPE, debug_map_flag
+from bootloader_repro import compare_boot, require_match, validate_boot, MAPPED_SCOPE
 
 
 class BootloaderReproTests(unittest.TestCase):
@@ -54,6 +54,42 @@ class BootloaderReproTests(unittest.TestCase):
                 self.assertFalse(result["digest_equal"][key])
                 with self.assertRaisesRegex(ValueError, "reproducibility mismatch"):
                     require_match(result)
+
+    def mapped_pair(self):
+        self.app2.update(work_path="/work-alt", compile_commands_sha256="9"*64)
+        for row in (self.app, self.app2):
+            row.update(scope=CROSS_SCOPE, path_normalized_command_sha256="f"*64,
+                       debug_mapping_enabled=True, debug_mapping_flag=debug_map_flag(row["work_path"]),
+                       debug_mapping_commands=515, dummy_source_empty_verified=True)
+            row["elf_payload"] = {"sections": {".flash.text": {
+                "allocated": True, "nobits": False, "address": "0x42000000",
+                "bytes": 169006, "sha256": "1"*64}}, "load_segments": [{
+                "offset": 0, "file_bytes": 169006, "memory_bytes": 169006,
+                "flags": 5, "sha256": "2"*64}]}
+
+    def test_mapped_match_is_observation_not_acceptance(self):
+        self.mapped_pair()
+        result = compare_boot(self.a, self.b, self.app, self.app2, "a"*40, mapped=True)
+        self.assertEqual(result["scope"], MAPPED_SCOPE)
+        self.assertEqual(result["status"], "MATCHED_BOOTLOADER_AND_TABLE")
+        self.assertTrue(result["cross_path_bootloader_measured"])
+        self.assertFalse(result["bootloader_reproducibility_verified"])
+        self.assertFalse(result["bootloader_debug_mapping_audited"])
+        with self.assertRaisesRegex(ValueError, "fixed bootloader reproducibility mismatch"):
+            require_match(result)
+
+    def test_mapped_difference_is_observation(self):
+        self.mapped_pair()
+        self.b["bootloader_elf_sha256"] = "9"*64
+        result = compare_boot(self.a, self.b, self.app, self.app2, "a"*40, mapped=True)
+        self.assertEqual(result["status"], "DIFFERENCES_OBSERVED")
+        self.assertFalse(result["digest_equal"]["bootloader_elf_sha256"])
+
+    def test_mapped_application_gate_still_required(self):
+        self.mapped_pair()
+        self.app2["map_sha256"] = "9"*64
+        with self.assertRaisesRegex(ValueError, "mapped reproducibility mismatch"):
+            compare_boot(self.a, self.b, self.app, self.app2, "a"*40, mapped=True)
 
     def test_binding(self):
         self.b["application_elf_sha256"] = "9"*64

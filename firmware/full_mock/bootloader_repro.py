@@ -1,11 +1,13 @@
-"""Compare original bootloader receipts from two clean same-path mock builds."""
+"""Compare original bootloader receipts; mapped app mode is observational."""
 import argparse
 import json
 from pathlib import Path
-from repro_probe import compare, require_fixed_match, read_attempt, require, is_digest
+from repro_probe import (compare, require_fixed_match, require_mapped_match,
+                         read_attempt, require, is_digest)
 
 PREFIX = "THERMION_FULL_MOCK_BOOTLOADER_BUDGET "
 SCOPE = "SAME_PATH_FIXED_EPOCH_BOUNDED_MOCK_BOOTLOADER_ONLY"
+MAPPED_SCOPE = "DISTINCT_PATH_MAPPED_APP_BOOTLOADER_OBSERVATION_ONLY"
 DIGESTS = ("bootloader_sha256", "bootloader_elf_sha256", "bootloader_map_sha256")
 METRICS = ("bootloader_bytes", "bootloader_segments", "bootloader_reserved_bytes",
            "bootloader_remaining_bytes", "table_bytes", "baseline_app_bytes",
@@ -47,9 +49,12 @@ def validate_boot(row, app):
                 "bootloader component sum")
 
 
-def compare_boot(a, b, app_a, app_b, commit):
-    application = compare(app_a, app_b)
-    require_fixed_match(application, commit)
+def compare_boot(a, b, app_a, app_b, commit, *, mapped=False):
+    application = compare(app_a, app_b, cross_path=mapped, mapped=mapped)
+    if mapped:
+        require_mapped_match(application, commit)
+    else:
+        require_fixed_match(application, commit)
     validate_boot(a, app_a)
     validate_boot(b, app_b)
     equal = {key: a[key] == b[key] for key in (*DIGESTS, "table_sha256")}
@@ -59,12 +64,13 @@ def compare_boot(a, b, app_a, app_b, commit):
                 a["bootloader_segments"] == b["bootloader_segments"],
                 "contradictory bootloader image evidence")
     matched = all(equal.values()) and sizes_equal
-    return {"scope": SCOPE, "source_commit": commit, "attempts": [a, b],
+    return {"scope": MAPPED_SCOPE if mapped else SCOPE, "source_commit": commit, "attempts": [a, b],
             "application_gate_passed": True, "digest_equal": equal,
             "sizes_equal": sizes_equal,
             "status": "MATCHED_BOOTLOADER_AND_TABLE" if matched else "DIFFERENCES_OBSERVED",
-            "bootloader_reproducibility_verified": matched,
-            "cross_path_bootloader_measured": False,
+            "bootloader_reproducibility_verified": matched and not mapped,
+            "cross_path_bootloader_measured": mapped,
+            "bootloader_debug_mapping_audited": False,
             "product_reproducibility_verified": False, "merged_image_measured": False,
             "physical_operation_authorized": False, "artifacts_published": False}
 
@@ -83,10 +89,15 @@ if __name__ == "__main__":
     parser.add_argument("first")
     parser.add_argument("second")
     parser.add_argument("commit")
+    parser.add_argument("--observe-mapped", action="store_true")
     args = parser.parse_args()
     require(Path(args.first).resolve() != Path(args.second).resolve(), "same receipt path")
     result = compare_boot(read_boot(args.first), read_boot(args.second),
-                          read_attempt(args.first), read_attempt(args.second), args.commit)
+                          read_attempt(args.first), read_attempt(args.second), args.commit,
+                          mapped=args.observe_mapped)
     print("THERMION_FULL_BOOTLOADER_REPRO_COMPARISON "+json.dumps(result, sort_keys=True), flush=True)
-    require_match(result)
-    print("THERMION_FULL_BOOTLOADER_REPRO_FIXED_GATE_PASS", flush=True)
+    if args.observe_mapped:
+        print("THERMION_FULL_BOOTLOADER_MAPPED_OBSERVATION_COMPLETE", flush=True)
+    else:
+        require_match(result)
+        print("THERMION_FULL_BOOTLOADER_REPRO_FIXED_GATE_PASS", flush=True)

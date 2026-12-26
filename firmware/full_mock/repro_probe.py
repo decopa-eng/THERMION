@@ -309,7 +309,7 @@ def read_attempt(path):
 
 
 def collect(attempt, commit, *, cross_path=False, mapped=False, measure_bootloader=False):
-    require(not measure_bootloader or (not cross_path and not mapped and
+    require(not measure_bootloader or (cross_path == mapped and
             os.environ.get("SOURCE_DATE_EPOCH") == FIXED_EPOCH), "bootloader experiment scope")
     import full_link as f
     alternate = cross_path and attempt == 2

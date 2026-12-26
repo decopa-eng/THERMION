@@ -32,6 +32,7 @@ jobs:
           docker pull "$image"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           (cd firmware/full_mock && python3 -B -m unittest discover -s tests -p test_repro_probe.py -v)
+          (cd firmware/full_mock && python3 -B -m unittest discover -s tests -p test_bootloader_repro.py -v)
           for attempt in 1 2; do
             root="$RUNNER_TEMP/mapped-repro-$attempt"
             mount=/work
@@ -44,7 +45,8 @@ jobs:
               export SOURCE_DATE_EPOCH=1798156800
               export TZ=UTC LC_ALL=C.UTF-8
               export EXTRA_CPPFLAGS="-fdebug-prefix-map=$(dirname "$PWD")=/thm-source"
-              python3 repro_probe.py collect "$1" "$2" --cross-path --map-debug-paths
+              python3 repro_probe.py collect "$1" "$2" --cross-path --map-debug-paths --measure-bootloader
             ' bash "$attempt" "$GITHUB_SHA" | tee "$RUNNER_TEMP/mapped-repro-$attempt.log"
           done
           python3 firmware/full_mock/repro_probe.py compare "$RUNNER_TEMP/mapped-repro-1.log" "$RUNNER_TEMP/mapped-repro-2.log" --cross-path --map-debug-paths --require-mapped-match "$GITHUB_SHA"
+          python3 firmware/full_mock/bootloader_repro.py "$RUNNER_TEMP/mapped-repro-1.log" "$RUNNER_TEMP/mapped-repro-2.log" "$GITHUB_SHA" --observe-mapped

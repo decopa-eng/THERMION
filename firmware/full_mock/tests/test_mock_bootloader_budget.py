@@ -48,6 +48,10 @@ class BootloaderBudgetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "exceeds reserved range"):
             assess(bytes(32769), CONFIG, self.table, self.pair)
 
+    def test_retained_size_ceiling(self):
+        with self.assertRaisesRegex(ValueError, "retained size ceiling"):
+            assess(bytes(20625), CONFIG, self.table, self.pair)
+
     def test_corrupt_image(self):
         with self.assertRaisesRegex(ValueError, "appended_hash_mismatch"):
             assess(self.raw[:-1]+bytes([self.raw[-1]^1]), CONFIG, self.table, self.pair)
