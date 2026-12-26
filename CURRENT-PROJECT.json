@@ -7556,7 +7556,7 @@
         "WIFI-04"
       ],
       "priority": "PRODUCT_ADMISSION_AND_MATCHED_EVIDENCE_INTAKE",
-      "next": "Prioritize real qualified evidence and the 33 module/62 port ownership/lifetime review; 31 requirements lack a direct host assertion, including requirements that need other evidence tiers. Do not invent host assertions for physical or independent requirements.",
+      "next": "Prioritize the five remaining host or host-model requirement gaps where applicable, expand actual mock binding interaction evidence from four anchored bindings only where concrete benefit exists; obtain qualified board, product and independent evidence separately. Recorded include ownership is not runtime binding proof.",
       "product_build_authorized": false,
       "independent_review": false,
       "physical_operation_authorized": false,
@@ -8156,7 +8156,34 @@
           "physical_operation_authorized": false,
           "verified_ci_run_id": 51999262046,
           "verified_ci_job_id": 160775366801,
-          "ci_negative_cases_rejected": 18
+          "ci_negative_cases_rejected": 18,
+          "latest_consistency_run_ids": [
+            51999368832,
+            51999368817,
+            51999368801,
+            51999368799
+          ]
+        },
+        "ownership_review": {
+          "revision": 268,
+          "ledger": "spec/review/TECHNICAL-EVIDENCE-REV268.json",
+          "ledger_commit": "ab122fc1ca538838fe923dd59a6baa78a72c1dce",
+          "ledger_blob_sha": "53e5ecb9268393b4f5e58b3fa4f657dd8312fadd",
+          "checker_commit": "24b140f5340a268b0cef0774313a4e5f98a867ee",
+          "checker_blob_sha": "bcd39a4387e8f42ba1d5982846fd74994739d49b",
+          "modules_reviewed": 33,
+          "bindings_reviewed": 62,
+          "bindings_with_partial_fixture_assertion": 4,
+          "bindings_without_partial_fixture_assertion": 58,
+          "requirements_with_partial_assertion_anchor": 59,
+          "requirements_without_direct_assertion_anchor": 30,
+          "remaining_with_host_or_host_model_tier": 5,
+          "formal_independent_pending": 249,
+          "local_logic_selftest_negative_cases": 16,
+          "ci_status": "PENDING_OR_NOT_YET_VERIFIED",
+          "product_acceptance": false,
+          "physical_operation_authorized": false,
+          "product_tasks_closed": 0
         }
       }
     },
