@@ -51,7 +51,13 @@ void BambuObserver::retire() noexcept {
 BambuResult BambuObserver::apply(BambuReport const& r,std::uint64_t now) noexcept {
     // Unrelated-session input cannot advance or regress the current clock.
     if(!context_||r.session!=context_->session)return BambuResult::ignored;
-    if(!observer_.observe(now).session){retire();return BambuResult::retired;}
+    // Both contexts are installed/retired together. An empty patch checks
+    // the same session and monotonic clock without projecting field views.
+    Patch p{};
+    auto const preflight=observer_.apply(r.session,p,now);
+    if(preflight.job!=FieldResult::omitted||preflight.chamber_temperature!=FieldResult::omitted){
+        retire();return BambuResult::retired;
+    }
     auto const& cap=context_->supported;
     bool const full=r.kind==ReportKind::full;
     if((!full&&r.kind!=ReportKind::delta)||r.continuity!=Evidence::verified||
@@ -65,7 +71,6 @@ BambuResult BambuObserver::apply(BambuReport const& r,std::uint64_t now) noexcep
         r.chamber_millicelsius->observed_at!=r.packed_chamber->observed_at)){
         retire();return BambuResult::retired;
     }
-    Patch p{};
     if(r.legacy_job)p.job=convert(*r.legacy_job);
     if(r.chamber_millicelsius)p.chamber_millicelsius=normalize(*r.chamber_millicelsius);
     if(r.packed_chamber){

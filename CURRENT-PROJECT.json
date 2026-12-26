@@ -76400,6 +76400,20 @@
     "sacp_stream_revision": 1,
     "sacp_stream_checks_verified": 6483,
     "sacp_bed_request_revision": 1,
-    "sacp_bed_request_checks_verified": 581
+    "sacp_bed_request_checks_verified": 581,
+    "bambu_preflight_experiment": {
+      "revision": 173,
+      "input_commit": "5e7b50833fad6890e275f0b27e2a39c3a96479a4",
+      "status": "CANDIDATE_PENDING_EXACT_CI",
+      "scope": "PRIVATE_BAMBU_ADVISORY_PREFLIGHT_ONLY",
+      "baseline_apply_frame_bytes": 256,
+      "added_checks": 25,
+      "strict_function_limits": 109,
+      "strict_section_limits": 12,
+      "full_file_backed_cap": 169260,
+      "packed_cap": 170176,
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0
+    }
   }
 }

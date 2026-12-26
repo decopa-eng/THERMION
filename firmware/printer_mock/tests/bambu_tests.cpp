@@ -153,6 +153,35 @@ int main(){
     p=report(1,12);p.session=newer.session;p.chamber_millicelsius.reset();
     p.packed_chamber=Sample<std::uint32_t>{1,12,InputKind::value,1U};
     check(dual.apply(p,12)==observed&&dual.observe(12).chamber_millicelsius.state==FieldState::invalid,"units not inherited");
+    // Empty preflight/delta must neither refresh observations nor bypass
+    // the monotonic clock, including when neither field is supported.
+    for(unsigned mask=0;mask<4;++mask){
+        BambuObserver y;auto cfg=context;cfg.supported={bool(mask&1U),bool(mask&2U)};
+        check(y.begin(cfg,10),"preflight begin");
+        auto first=report(1,10);
+        if(!(mask&1U))first.legacy_job.reset();
+        if(!(mask&2U))first.chamber_millicelsius.reset();
+        check(y.apply(first,10)==observed,"preflight baseline");
+        auto empty=report(2,12,ReportKind::delta);
+        empty.legacy_job.reset();empty.chamber_millicelsius.reset();
+        check(y.apply(empty,12)==observed,"empty delta accepted");
+        auto const w=y.observe(12);
+        check(w.session==cfg.session&&
+              ((mask&1U)?w.job.observed_at==10:w.job.state==FieldState::unsupported)&&
+              ((mask&2U)?w.chamber_millicelsius.observed_at==10:w.chamber_millicelsius.state==FieldState::unsupported),
+              "empty delta preserves observations");
+        empty.ordinal=3;
+        check(y.apply(empty,11)==retired&&!y.observe(12).session,"empty delta clock regression retires");
+    }
+    {
+        BambuObserver y;check(y.begin(context,10),"malformed clock begin");
+        check(y.apply(report(1,10),10)==observed,"malformed clock baseline");
+        auto bad=report(3,20,ReportKind::delta);
+        check(y.apply(bad,20)==retired,"gap advances clock before retirement");
+        auto next=context;next.session.generation=2;
+        check(!y.begin(next,19),"retirement preserves monotonic clock");
+        check(y.begin(next,20),"fresh generation at valid tick");
+    }
     std::printf("THERMION_BAMBU_MAPPING_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
