@@ -7555,7 +7555,7 @@
         "WIFI-04"
       ],
       "priority": "PRODUCT_ADMISSION_AND_MATCHED_EVIDENCE_INTAKE",
-      "next": "Verify Rev257 exact CI; then prioritize actual qualified WF05/D07/D12 evidence and independent exact-scope product admission. No further mock integrity expansion absent concrete defects.",
+      "next": "Verify Rev258 CI. Obtain actual qualified WF05/D07/D12 evidence and independent exact-scope admission; actual matched product and runtime bundles remain absent. No further mock integrity expansion absent defects.",
       "product_build_authorized": false,
       "independent_review": false,
       "physical_operation_authorized": false,
@@ -7759,7 +7759,7 @@
                 "fixture_correction": {
                   "revision": 257,
                   "input_commit": "7b5c999594a61cb50b18bf5bc775ed40f39379af",
-                  "status": "CANDIDATE_PENDING_CI",
+                  "status": "ALL_SEVEN_WORKFLOWS_SUCCESS",
                   "scope": "MOCK_TEST_FIXTURE_CORRECTION_AND_OBSERVED_GUARD",
                   "root_causes": [
                     "zero_payload_instead_of_fixture_bytes",
@@ -7771,11 +7771,51 @@
                   "expected_static_test_methods": 18,
                   "stronger_fields_required_in_mock": true,
                   "physical_operation_authorized": false,
-                  "product_tasks_closed": 0
+                  "product_tasks_closed": 0,
+                  "tested_commit": "3673d5f9a1b902792f725c74cb159ef6da9ea782",
+                  "development_run_id": 51989034084,
+                  "development_job_id": 160742725162,
+                  "static_methods_verified": 18,
+                  "normal_run_id": 51989034058,
+                  "normal_job_id": 160742725365,
+                  "normal_tests_verified": 219,
+                  "fixed_run_id": 51989034078,
+                  "fixed_job_id": 160742725599,
+                  "mapped_run_id": 51989034079,
+                  "mapped_job_id": 160742725377,
+                  "consistency_run_ids": [
+                    51989034101,
+                    51989034103,
+                    51989034056
+                  ],
+                  "matched_build_attempts": 5,
+                  "actual_stronger_guard_verified": true,
+                  "warning_error_markers": 0
                 }
               }
             }
           }
+        },
+        "ram03_sample_comparison": {
+          "revision": 258,
+          "input_commit": "3673d5f9a1b902792f725c74cb159ef6da9ea782",
+          "status": "LOCAL_COMPARISON_VERIFIED_CI_PENDING",
+          "scope": "RAM03_DECLARED_SAMPLE_CONTENT_COMPARISON_ONLY",
+          "checker": "tools/check_ram03_samples.cjs",
+          "tests": "tools/test_ram03_samples.cjs",
+          "local_positive": 1,
+          "local_negative": 17,
+          "expected_envelope_positive": 1,
+          "expected_envelope_negative": 2,
+          "actual_runtime_measurement_verified": false,
+          "actual_workload_equivalence_verified": false,
+          "instrumentation_cost_verified": false,
+          "simultaneous_peak_ram_verified": false,
+          "overlapping_pools_summed": false,
+          "checkpoint_closed": false,
+          "product_acceptance": false,
+          "physical_operation_authorized": false,
+          "product_tasks_closed": 0
         }
       },
       "scope_dossier": {

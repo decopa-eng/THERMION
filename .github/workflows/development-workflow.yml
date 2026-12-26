@@ -30,6 +30,8 @@ on:
       - 'DEVELOPMENT-ROLE-POLICY.json'
       - 'tools/check_optimization_intake.cjs'
       - 'tools/test_optimization_intake.cjs'
+      - 'tools/check_ram03_samples.cjs'
+      - 'tools/test_ram03_samples.cjs'
       - 'tools/check_fw03_static.py'
       - 'firmware/update_mock/static_artifact_observation.py'
       - 'tools/test_fw03_static.py'
@@ -70,6 +72,8 @@ on:
       - 'DEVELOPMENT-ROLE-POLICY.json'
       - 'tools/check_optimization_intake.cjs'
       - 'tools/test_optimization_intake.cjs'
+      - 'tools/check_ram03_samples.cjs'
+      - 'tools/test_ram03_samples.cjs'
       - 'tools/check_fw03_static.py'
       - 'firmware/update_mock/static_artifact_observation.py'
       - 'tools/test_fw03_static.py'
@@ -100,6 +104,8 @@ jobs:
         run: node tools/test_optimization_intake.cjs
       - name: Test FW-03 offline static artifact semantics (synthetic only)
         run: python3 -B tools/test_fw03_static.py -v
+      - name: Test RAM-03 declared sample comparison (synthetic only)
+        run: node tools/test_ram03_samples.cjs
       - name: Validate evidence policy and issue coverage
         run: node tools/check_workflow_evidence_policy.cjs
       - name: Validate research use and source routing
