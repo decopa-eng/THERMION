@@ -1,0 +1,92 @@
+"""Compare original bootloader receipts from two clean same-path mock builds."""
+import argparse
+import json
+from pathlib import Path
+from repro_probe import compare, require_fixed_match, read_attempt, require, is_digest
+
+PREFIX = "THERMION_FULL_MOCK_BOOTLOADER_BUDGET "
+SCOPE = "SAME_PATH_FIXED_EPOCH_BOUNDED_MOCK_BOOTLOADER_ONLY"
+DIGESTS = ("bootloader_sha256", "bootloader_elf_sha256", "bootloader_map_sha256")
+METRICS = ("bootloader_bytes", "bootloader_segments", "bootloader_reserved_bytes",
+           "bootloader_remaining_bytes", "table_bytes", "baseline_app_bytes",
+           "full_app_bytes", "baseline_component_sum_bytes", "full_component_sum_bytes")
+DENIED = ("bootloader_reproducibility_verified", "merged_image_measured",
+          "device_geometry_verified", "product_image_measured", "authenticated",
+          "write_authorized", "physical_operation_authorized", "artifacts_published")
+
+
+def read_boot(path):
+    rows = [json.loads(line[len(PREFIX):]) for line in Path(path).read_text().splitlines()
+            if line.startswith(PREFIX)]
+    require(len(rows) == 1, "bootloader receipt inventory")
+    return rows[0]
+
+
+def validate_boot(row, app):
+    require(row["scope"] == "SDK_GENERATED_BOUNDED_MOCK_BOOTLOADER_AND_APP_FOOTPRINT_ONLY"
+            and row["bootloader_measured_once_after_full_link"] is True
+            and row["appended_hash_verified"] is True
+            and all(row[k] is False for k in DENIED), "bootloader receipt scope")
+    require(all(is_digest(row[k]) for k in (*DIGESTS, "table_sha256",
+            "application_elf_sha256", "application_map_sha256", "sdkconfig_sha256")),
+            "bootloader digest inventory")
+    require(row["application_elf_sha256"] == app["elf_sha256"] and
+            row["application_map_sha256"] == app["map_sha256"] and
+            row["sdkconfig_sha256"] == app["config_sha256"] and
+            row["full_app_bytes"] == app["image_bytes"], "bootloader application binding")
+    require(all(type(row[k]) is int and row[k] >= 0 for k in METRICS),
+            "bootloader metric type")
+    size = row["bootloader_bytes"]
+    require(0 < size <= 20624 and row["bootloader_reserved_bytes"] == 32768 and
+            row["bootloader_remaining_bytes"] == 32768-size and
+            1 <= row["bootloader_segments"] <= 16 and row["table_bytes"] == 3072 and
+            0 < row["baseline_app_bytes"] <= 156128 and 0 < row["full_app_bytes"] <= 169920,
+            "bootloader resource budget")
+    for name in ("baseline", "full"):
+        require(row[name+"_component_sum_bytes"] == size+row["table_bytes"]+row[name+"_app_bytes"],
+                "bootloader component sum")
+
+
+def compare_boot(a, b, app_a, app_b, commit):
+    application = compare(app_a, app_b)
+    require_fixed_match(application, commit)
+    validate_boot(a, app_a)
+    validate_boot(b, app_b)
+    equal = {key: a[key] == b[key] for key in (*DIGESTS, "table_sha256")}
+    sizes_equal = all(a[key] == b[key] for key in METRICS)
+    if equal["bootloader_sha256"]:
+        require(a["bootloader_bytes"] == b["bootloader_bytes"] and
+                a["bootloader_segments"] == b["bootloader_segments"],
+                "contradictory bootloader image evidence")
+    matched = all(equal.values()) and sizes_equal
+    return {"scope": SCOPE, "source_commit": commit, "attempts": [a, b],
+            "application_gate_passed": True, "digest_equal": equal,
+            "sizes_equal": sizes_equal,
+            "status": "MATCHED_BOOTLOADER_AND_TABLE" if matched else "DIFFERENCES_OBSERVED",
+            "bootloader_reproducibility_verified": matched,
+            "cross_path_bootloader_measured": False,
+            "product_reproducibility_verified": False, "merged_image_measured": False,
+            "physical_operation_authorized": False, "artifacts_published": False}
+
+
+def require_match(result):
+    require(result["scope"] == SCOPE and result["application_gate_passed"] is True and
+            result["status"] == "MATCHED_BOOTLOADER_AND_TABLE" and
+            result["bootloader_reproducibility_verified"] is True and
+            result["sizes_equal"] is True and
+            all(result["digest_equal"][k] is True for k in (*DIGESTS, "table_sha256")),
+            "fixed bootloader reproducibility mismatch")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("first")
+    parser.add_argument("second")
+    parser.add_argument("commit")
+    args = parser.parse_args()
+    require(Path(args.first).resolve() != Path(args.second).resolve(), "same receipt path")
+    result = compare_boot(read_boot(args.first), read_boot(args.second),
+                          read_attempt(args.first), read_attempt(args.second), args.commit)
+    print("THERMION_FULL_BOOTLOADER_REPRO_COMPARISON "+json.dumps(result, sort_keys=True), flush=True)
+    require_match(result)
+    print("THERMION_FULL_BOOTLOADER_REPRO_FIXED_GATE_PASS", flush=True)

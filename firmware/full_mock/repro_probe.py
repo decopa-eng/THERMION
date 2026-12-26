@@ -308,7 +308,9 @@ def read_attempt(path):
     return rows[0]
 
 
-def collect(attempt, commit, *, cross_path=False, mapped=False):
+def collect(attempt, commit, *, cross_path=False, mapped=False, measure_bootloader=False):
+    require(not measure_bootloader or (not cross_path and not mapped and
+            os.environ.get("SOURCE_DATE_EPOCH") == FIXED_EPOCH), "bootloader experiment scope")
     import full_link as f
     alternate = cross_path and attempt == 2
     require(f.WORK == Path("/work-alt" if alternate else "/work") and not (f.c.MOCK / "build").exists() and
@@ -337,7 +339,7 @@ def collect(attempt, commit, *, cross_path=False, mapped=False):
         require(set(before) == set(after) and
                 {k for k in before if before[k] != after[k]} == {"target_mock/CMakeLists.txt"},
                 "unexpected dummy target preparation changes")
-    full, packed = f.main(alternate_root=alternate)
+    full, packed = f.main(alternate_root=alternate, measure_bootloader=measure_bootloader)
     build = f.c.MOCK / "build"
     elf = (build / "thm_target_mock.elf").read_bytes()
     config = (f.c.MOCK / "sdkconfig").read_text().splitlines()
@@ -393,6 +395,7 @@ if __name__ == "__main__":
     p.add_argument("commit")
     p.add_argument("--cross-path", action="store_true")
     p.add_argument("--map-debug-paths", action="store_true")
+    p.add_argument("--measure-bootloader", action="store_true")
     p = sub.add_parser("compare")
     p.add_argument("first")
     p.add_argument("second")
@@ -404,7 +407,8 @@ if __name__ == "__main__":
     p.add_argument("--map-debug-paths", action="store_true")
     args = parser.parse_args()
     if args.mode == "collect":
-        collect(args.attempt, args.commit, cross_path=args.cross_path, mapped=args.map_debug_paths)
+        collect(args.attempt, args.commit, cross_path=args.cross_path, mapped=args.map_debug_paths,
+                measure_bootloader=args.measure_bootloader)
     else:
         require(Path(args.first).resolve() != Path(args.second).resolve(), "same receipt path")
         result = compare(read_attempt(args.first), read_attempt(args.second),

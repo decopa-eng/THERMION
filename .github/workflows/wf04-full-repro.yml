@@ -32,6 +32,7 @@ jobs:
           docker pull "$image"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           (cd firmware/full_mock && python3 -B -m unittest discover -s tests -p test_repro_probe.py -v)
+          (cd firmware/full_mock && python3 -B -m unittest discover -s tests -p test_bootloader_repro.py -v)
           for attempt in 1 2; do
             root="$RUNNER_TEMP/repro-$attempt"
             test ! -e "$root"
@@ -41,7 +42,8 @@ jobs:
               git config --global --add safe.directory "$IDF_PATH"
               export SOURCE_DATE_EPOCH=1798156800
               export TZ=UTC LC_ALL=C.UTF-8
-              python3 repro_probe.py collect "$1" "$2"
+              python3 repro_probe.py collect "$1" "$2" --measure-bootloader
             ' bash "$attempt" "$GITHUB_SHA" | tee "$RUNNER_TEMP/repro-$attempt.log"
           done
           python3 firmware/full_mock/repro_probe.py compare "$RUNNER_TEMP/repro-1.log" "$RUNNER_TEMP/repro-2.log" --require-fixed-match "$GITHUB_SHA"
+          python3 firmware/full_mock/bootloader_repro.py "$RUNNER_TEMP/repro-1.log" "$RUNNER_TEMP/repro-2.log" "$GITHUB_SHA"

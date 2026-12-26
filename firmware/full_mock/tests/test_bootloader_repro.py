@@ -1,0 +1,95 @@
+"""Synthetic same-path bootloader receipts; no device or image artifacts."""
+import copy
+import unittest
+from repro_probe import SCOPE, SDK, IMAGE, CONFIG, FIXED_EPOCH
+from bootloader_repro import compare_boot, require_match, validate_boot
+
+
+class BootloaderReproTests(unittest.TestCase):
+    def setUp(self):
+        self.app = {"scope": SCOPE, "attempt": 1, "source_commit": "a"*40,
+                    "initial_sources_sha256": "b"*64, "prepared_sources_sha256": "c"*64,
+                    "sdk_commit": SDK, "sdk_image": IMAGE, "config_sha256": CONFIG,
+                    "compile_commands_sha256": "d"*64, "compiler_sha256": "e"*64,
+                    "work_path": "/work", "timezone": "UTC", "locale": "C.UTF-8",
+                    "source_date_epoch": FIXED_EPOCH, "compile_time_enabled": True,
+                    "reproducible_config_enabled": False, "compile_time": "00:00:00",
+                    "compile_date": "Dec 25 2026", "elf_sha256": "1"*64, "map_sha256": "2"*64,
+                    "image_sha256": "3"*64, "appdesc_sha256": "4"*64, "elf_bytes": 1000000,
+                    "image_bytes": 169920, "file_backed_bytes": 169006, "units": 57,
+                    "segments": 6, "embedded_elf_sha256_verified": True,
+                    "appended_hash_verified": True, "artifacts_retained": False,
+                    "physical_operation_authorized": False}
+        self.app2 = dict(self.app, attempt=2)
+        self.a = {"scope": "SDK_GENERATED_BOUNDED_MOCK_BOOTLOADER_AND_APP_FOOTPRINT_ONLY",
+                  "bootloader_measured_once_after_full_link": True, "appended_hash_verified": True,
+                  "bootloader_reproducibility_verified": False, "merged_image_measured": False,
+                  "device_geometry_verified": False, "product_image_measured": False,
+                  "authenticated": False, "write_authorized": False,
+                  "physical_operation_authorized": False, "artifacts_published": False,
+                  "bootloader_sha256": "5"*64, "bootloader_elf_sha256": "6"*64,
+                  "bootloader_map_sha256": "7"*64, "table_sha256": "8"*64,
+                  "application_elf_sha256": self.app["elf_sha256"],
+                  "application_map_sha256": self.app["map_sha256"], "sdkconfig_sha256": CONFIG,
+                  "bootloader_bytes": 20624, "bootloader_segments": 3,
+                  "bootloader_reserved_bytes": 32768, "bootloader_remaining_bytes": 12144,
+                  "table_bytes": 3072, "baseline_app_bytes": 156128, "full_app_bytes": 169920,
+                  "baseline_component_sum_bytes": 179824, "full_component_sum_bytes": 193616}
+        self.b = copy.deepcopy(self.a)
+
+    def verify(self):
+        return compare_boot(self.a, self.b, self.app, self.app2, "a"*40)
+
+    def test_match(self):
+        result = self.verify()
+        require_match(result)
+        self.assertTrue(result["bootloader_reproducibility_verified"])
+        self.assertFalse(result["product_reproducibility_verified"])
+
+    def test_individual_digest_difference(self):
+        for key in ("bootloader_sha256", "bootloader_elf_sha256", "bootloader_map_sha256", "table_sha256"):
+            with self.subTest(key=key):
+                self.b = dict(self.a, **{key: "9"*64})
+                result = self.verify()
+                self.assertFalse(result["digest_equal"][key])
+                with self.assertRaisesRegex(ValueError, "reproducibility mismatch"):
+                    require_match(result)
+
+    def test_binding(self):
+        self.b["application_elf_sha256"] = "9"*64
+        with self.assertRaisesRegex(ValueError, "application binding"):
+            self.verify()
+
+    def test_application_gate(self):
+        self.app2["map_sha256"] = "9"*64
+        with self.assertRaisesRegex(ValueError, "fixed-epoch reproducibility mismatch"):
+            self.verify()
+
+    def test_wrong_checkout(self):
+        with self.assertRaisesRegex(ValueError, "checkout receipt mismatch"):
+            compare_boot(self.a, self.b, self.app, self.app2, "b"*40)
+
+    def test_budget_growth(self):
+        self.b.update(bootloader_bytes=20625, bootloader_remaining_bytes=12143,
+                      baseline_component_sum_bytes=179825, full_component_sum_bytes=193617)
+        with self.assertRaisesRegex(ValueError, "resource budget"):
+            self.verify()
+
+    def test_sum(self):
+        self.b["full_component_sum_bytes"] += 1
+        with self.assertRaisesRegex(ValueError, "component sum"):
+            self.verify()
+
+    def test_authority(self):
+        self.b["write_authorized"] = True
+        with self.assertRaisesRegex(ValueError, "receipt scope"):
+            self.verify()
+
+    def test_metric_type(self):
+        self.b["bootloader_segments"] = True
+        with self.assertRaisesRegex(ValueError, "metric type"):
+            validate_boot(self.b, self.app2)
+
+
+if __name__ == "__main__":
+    unittest.main()
