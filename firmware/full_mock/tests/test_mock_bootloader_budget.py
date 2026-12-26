@@ -2,6 +2,11 @@
 import hashlib
 import struct
 import unittest
+import sys
+from pathlib import Path
+
+# The tests must also run alone, before full_link initializes sibling imports.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "update_mock"))
 from mock_bootloader_budget import assess, boot_offset
 from mock_partition_budget import geometry
 
