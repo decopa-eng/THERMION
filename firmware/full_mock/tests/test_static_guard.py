@@ -10,15 +10,17 @@ class StaticGuardTests(unittest.TestCase):
     def setUp(self):
         ref = json.loads((ROOT / "static-baseline-rev160.json").read_text())
         sections = [dict(r, allocated=True) for r in ref["sections"]]
-        next(r for r in sections if r["name"] == ".flash.text")["bytes"] -= 8
+        next(r for r in sections if r["name"] == ".flash.text")["bytes"] -= 86
         shared = json.loads((ROOT / "shared-frames-rev180.json").read_text())
         frames = {k: {"rows": copy.deepcopy(v)} for k, v in ref["frames"].items()}
         frames.update({k: {"rows": copy.deepcopy(v)} for k, v in shared["frames"].items()})
         next(r for r in frames["printer_mock/bambu_mapping.cpp"]["rows"]
              if "::BambuObserver::apply(" in r["function"])["bytes"] = 192
+        next(r for r in frames["printer_mock/moonraker_mapping.cpp"]["rows"]
+             if "::map_moonraker(" in r["function"])["bytes"] = 80
         self.full = {
             "sdkconfig_sha256": ref["config_sha256"],
-            "resources": {"sections": sections, "allocated_file_backed_section_bytes": 169256},
+            "resources": {"sections": sections, "allocated_file_backed_section_bytes": 169178},
             "all_first_party_frames": frames,
         }
         self.layout = {"combined": {"shared_dram_alias_bytes": 31744}}
@@ -65,7 +67,7 @@ class StaticGuardTests(unittest.TestCase):
     def test_tightened_total(self):
         self.section(".flash.text")["bytes"] += 1
         self.full["resources"]["allocated_file_backed_section_bytes"] += 1
-        with self.assertRaisesRegex(ValueError, "Rev173 full ELF"):
+        with self.assertRaisesRegex(ValueError, "Rev187 full ELF"):
             self.verify()
 
     def test_section_growth(self):
@@ -88,6 +90,12 @@ class StaticGuardTests(unittest.TestCase):
         rows = self.full["all_first_party_frames"]["printer_mock/bambu_mapping.cpp"]["rows"]
         next(r for r in rows if "::BambuObserver::apply(" in r["function"])["bytes"] = 193
         with self.assertRaisesRegex(ValueError, "Bambu apply frame growth"):
+            self.verify()
+
+    def test_moonraker_frame_growth(self):
+        rows = self.full["all_first_party_frames"]["printer_mock/moonraker_mapping.cpp"]["rows"]
+        next(r for r in rows if "::map_moonraker(" in r["function"])["bytes"] = 81
+        with self.assertRaisesRegex(ValueError, "Moonraker mapping frame growth"):
             self.verify()
 
     def shared_rows(self):

@@ -71,10 +71,10 @@ def compare_static(full,layout):
             file_backed==sum(r["bytes"] for r in allocated if not r["nobits"]),
             "file-backed section total mismatch")
     require(file_backed<=ref["file_backed_bytes"],"full ELF file-backed growth")
-    # Rev173 exact target receipt; tighten the aggregate cap without
+    # Rev187 exact target receipt; tighten the aggregate cap without
     # replacing the original independent section or function reference.
-    require(resources["allocated_file_backed_section_bytes"]<=169256,
-            "Rev173 full ELF file-backed growth")
+    require(resources["allocated_file_backed_section_bytes"]<=169178,
+            "Rev187 full ELF file-backed growth")
     # Tail growth may accompany IRAM code savings. Bound the shared region
     # using its alias section; never count the dummy as physical RAM.
     alias=layout["combined"]["shared_dram_alias_bytes"]
@@ -99,6 +99,10 @@ def compare_static(full,layout):
                  if "::BambuObserver::apply(" in x["function"]]
     require(len(bambu_apply)==1 and bambu_apply[0]["kind"]=="static" and
             bambu_apply[0]["bytes"]<=192,"Rev173 Bambu apply frame growth")
+    moonraker=[x for x in records["printer_mock/moonraker_mapping.cpp"]["rows"]
+              if "::map_moonraker(" in x["function"]]
+    require(len(moonraker)==1 and moonraker[0]["kind"]=="static" and
+            moonraker[0]["bytes"]<=80,"Rev187 Moonraker mapping frame growth")
     require(rows==109 and limits==12,"reference metric inventory")
     # Compare shared owners against a historical full-link receipt, not
     # merely against the baseline compiled in this same invocation.
@@ -125,8 +129,9 @@ def compare_static(full,layout):
             "extension_function_limits":rows,"shared_function_limits":shared_rows,
             "total_function_limits":rows+shared_rows,"shared_reference_commit":shared["tested_commit"],
             "file_backed_limit":ref["file_backed_bytes"],
-            "tightened_file_backed_limit":169256,
-            "tightened_reference_commit":"068c930cbc4579893afe2b722be92e185974ff5d",
+            "tightened_file_backed_limit":169178,
+            "tightened_reference_commit":"2f6c7ffc0f484556b0e63a17604201e7677f394d",
+            "moonraker_mapping_frame_limit":80,
             "bambu_apply_frame_limit":192,
             "regressions":0,"product_budget":False,"runtime_measured":False}
 
@@ -188,13 +193,13 @@ def main():
     # Bind generated image to the exact full ELF; delete it immediately.
     packed=c.measure_packed_image(12,full["elf_sha256"])
     require(inventory()==prepared_full,"source drift during packaging")
-    # Rev163 original SDK-generated full app receipt; Rev170 tightened cap.
+    # Rev163 original SDK-generated full app receipt; Rev187 tightened cap.
     # Packed size is independent of ELF sums.
-    require(type(packed["image_bytes"]) is int and 0<packed["image_bytes"]<=170176,
+    require(type(packed["image_bytes"]) is int and 0<packed["image_bytes"]<=170096,
             "full packed mock image growth")
     print("THERMION_FULL_MOCK_PACKED_BUDGET "+json.dumps({
-        "reference_commit":"36ac2301fbea204ea4eb50111db476e4ba647f4b",
-        "limit_bytes":170176,"observed_bytes":packed["image_bytes"],
+        "reference_commit":"2f6c7ffc0f484556b0e63a17604201e7677f394d",
+        "limit_bytes":170096,"observed_bytes":packed["image_bytes"],
         "regressions":0,"product_budget":False},sort_keys=True),flush=True)
     print("THERMION_FULL_MOCK_PACKED_IMAGE "+json.dumps({
         "scope":"DISPOSABLE_FULL_BOUNDED_MOCK_APP_BIN_ONLY","packed":packed,
