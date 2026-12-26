@@ -1,0 +1,26 @@
+name: Offline plant model verification
+on:
+  push:
+    paths:
+      - 'tools/offline_plant_model.hpp'
+      - 'tools/test_offline_plant_model.cpp'
+      - '.github/workflows/offline-plant-model.yml'
+  pull_request:
+    paths:
+      - 'tools/offline_plant_model.hpp'
+      - 'tools/test_offline_plant_model.cpp'
+      - '.github/workflows/offline-plant-model.yml'
+permissions:
+  contents: read
+jobs:
+  symbolic-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify dimensionless model and numerical oracle (host only)
+        run: |
+          g++ -std=gnu++23 -O2 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie tools/test_offline_plant_model.cpp -o /tmp/thm-offline-plant-model
+          /tmp/thm-offline-plant-model
