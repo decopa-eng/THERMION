@@ -36,6 +36,63 @@ def config_geometry(raw):
     return int(flash[1]) * 1024 * 1024, int(offset, 16)
 
 
+def executable_section_observation(elf, image):
+    """Compare exact allocated executable section bytes at declared VMAs.
+
+    Padding, data, transformations, bootability and provenance are outside
+    this scope. No raw payload or address is returned.
+    """
+    resources = summarize(elf)
+    structure = inspect_image(image)
+    require(structure.status == "structure_matches", "executable image structure")
+    shoff = struct.unpack_from("<I", elf, 32)[0]
+    segments = []
+    pos = 24
+    for _ in range(structure.segments):
+        address, length = struct.unpack_from("<II", image, pos)
+        pos += 8
+        require(address + length <= 2**32, "image segment address wrap")
+        if length:
+            segments.append((address, address + length, pos))
+        pos += length
+    records = []
+    for index, section in enumerate(resources["sections"], 1):
+        if not (section["allocated"] and section["executable"] and
+                not section["nobits"] and section["bytes"]):
+            continue
+        address = int(section["address"], 16)
+        size = section["bytes"]
+        offset = struct.unpack_from("<I", elf, shoff + index * 40 + 16)[0]
+        overlapping = [(lo, hi, start) for lo, hi, start in segments
+                       if address < hi and lo < address + size]
+        if not overlapping:
+            status = "NOT_MAPPED"
+        elif len(overlapping) != 1:
+            status = "AMBIGUOUS_OR_SPLIT"
+        else:
+            lo, hi, start = overlapping[0]
+            if not (lo <= address and address + size <= hi):
+                status = "PARTIAL_MAPPING"
+            else:
+                payload = start + address - lo
+                status = ("EXACT_BYTES_MATCH" if
+                          memoryview(elf)[offset:offset + size] ==
+                          memoryview(image)[payload:payload + size]
+                          else "BYTE_MISMATCH")
+        records.append({"section": section["name"], "bytes": size, "status": status})
+    count = sum(r["status"] == "EXACT_BYTES_MATCH" for r in records)
+    return {"scope": "ALLOCATED_EXECUTABLE_SECTION_VMA_BYTES_ONLY",
+            "entry_value_matches": struct.unpack_from("<I", elf, 24)[0] ==
+                                   struct.unpack_from("<I", image, 4)[0],
+            "eligible_sections": len(records), "exact_matched_sections": count,
+            "eligible_bytes": sum(r["bytes"] for r in records),
+            "exact_matched_bytes": sum(r["bytes"] for r in records
+                                       if r["status"] == "EXACT_BYTES_MATCH"),
+            "records": records, "complete_executable_section_match": bool(records) and count == len(records),
+            "elf_payload_equivalence_verified": False, "bootability_verified": False,
+            "physical_operation_authorized": False}
+
+
 def observe(pair, label):
     require(type(pair) is dict and set(pair) == {"baseline", "candidate"}, "pair roles")
     require(type(label) is str and re.fullmatch(r"[!-~]{1,16}", label), "explicit application label")
@@ -75,7 +132,8 @@ def observe(pair, label):
                           "image_bytes": len(image),
                           "allocated_file_backed_bytes": resources["allocated_file_backed_section_bytes"],
                           "allocated_nobits_bytes": resources["allocated_nobits_section_bytes"],
-                          "remaining_declared_capacity_bytes": slot.size - len(image)}
+                          "remaining_declared_capacity_bytes": slot.size - len(image),
+                          "executable_section_observation": executable_section_observation(elf, image)}
     metrics = ("image_bytes", "allocated_file_backed_bytes", "allocated_nobits_bytes")
     return {"scope": "FW03_OFFLINE_UNSIGNED_MATCHED_BYTES_ONLY", "observed": observed,
             "candidate_minus_baseline": {k: observed["candidate"][k] - observed["baseline"][k] for k in metrics},

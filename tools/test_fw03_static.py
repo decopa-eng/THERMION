@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 from check_fw03_static import observe, config_geometry, load_pair, read_manifest, read_exact
 from measure_elf import fixture
+from static_artifact_observation import executable_section_observation
 
 
 def image(elf, payload_size=256):
@@ -182,6 +183,61 @@ class StaticTests(unittest.TestCase):
             side["partition_table"] = raw
         with self.assertRaises(ValueError):
             observe(data, "first")
+
+    def test_executable_bytes_match_and_rehashed_mutation(self):
+        elf = bytes(fixture())
+        def pack(payload):
+            raw = bytearray(24)
+            raw[0], raw[1], raw[23] = 0xe9, 1, 1
+            raw[12:14] = b"\x05\x00"
+            raw.extend(struct.pack("<II", 0x42000000, len(payload)))
+            raw.extend(payload)
+            checksum = 0xef
+            for b in payload:
+                checksum ^= b
+            raw.extend(b"\x00" * ((15-len(raw)) % 16))
+            raw.append(checksum)
+            return bytes(raw) + hashlib.sha256(raw).digest()
+        payload = elf[400:416]
+        result = executable_section_observation(elf, pack(payload))
+        self.assertTrue(result["complete_executable_section_match"])
+        self.assertEqual(result["exact_matched_bytes"], 16)
+        self.assertFalse(result["elf_payload_equivalence_verified"])
+        changed = bytes([payload[0] ^ 1]) + payload[1:]
+        result = executable_section_observation(elf, pack(changed))
+        self.assertEqual(result["records"][0]["status"], "BYTE_MISMATCH")
+        self.assertFalse(result["complete_executable_section_match"])
+
+    def test_executable_unmapped_and_partial(self):
+        elf = bytes(fixture())
+        self.assertEqual(executable_section_observation(elf, image(elf))["records"][0]["status"],
+                         "NOT_MAPPED")
+        raw = bytearray(24)
+        raw[0], raw[1] = 0xe9, 1
+        raw[12:14] = b"\x05\x00"
+        raw.extend(struct.pack("<II", 0x42000000, 4))
+        raw.extend(b"\x00"*4)
+        raw.extend(b"\x00"*((15-len(raw))%16))
+        raw.append(0xef)
+        result = executable_section_observation(elf, bytes(raw))
+        self.assertEqual(result["records"][0]["status"], "PARTIAL_MAPPING")
+
+    def test_executable_ambiguous_and_wrap(self):
+        elf = bytes(fixture())
+        def pack(addresses):
+            raw = bytearray(24)
+            raw[0], raw[1] = 0xe9, len(addresses)
+            raw[12:14] = b"\x05\x00"
+            for address in addresses:
+                raw.extend(struct.pack("<II", address, 16))
+                raw.extend(b"\x00"*16)
+            raw.extend(b"\x00"*((15-len(raw))%16))
+            raw.append(0xef)
+            return bytes(raw)
+        result = executable_section_observation(elf, pack([0x42000000, 0x42000000]))
+        self.assertEqual(result["records"][0]["status"], "AMBIGUOUS_OR_SPLIT")
+        with self.assertRaisesRegex(ValueError, "address wrap"):
+            executable_section_observation(elf, pack([0xfffffff8]))
 
 
 if __name__ == "__main__":

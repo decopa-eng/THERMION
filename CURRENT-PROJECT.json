@@ -7555,7 +7555,7 @@
         "WIFI-04"
       ],
       "priority": "PRODUCT_ADMISSION_AND_MATCHED_EVIDENCE_INTAKE",
-      "next": "Resolve actual qualified WF05/D07/D12 evidence and independent exact-scope admission; historical passive observations are leads only. Confirm Rev254 synthetic OTA cases.",
+      "next": "Verify actual generated executable section coverage; resolve qualified WF05/D07/D12 inputs and independent product admission; no mock count substitutes.",
       "product_build_authorized": false,
       "independent_review": false,
       "physical_operation_authorized": false,
@@ -7664,12 +7664,34 @@
             "ota_label_tests": {
               "revision": 254,
               "input_commit": "a573a15d3c79ce285ea832efdcb0f7ad481a7712",
-              "status": "CANDIDATE_PENDING_CI",
+              "status": "ALL_FOUR_WORKFLOWS_SUCCESS",
               "synthetic_added_methods": 2,
               "expected_static_methods": 13,
               "device_geometry_verified": false,
               "actual_slot_selection": false,
-              "physical_operation_authorized": false
+              "physical_operation_authorized": false,
+              "tested_commit": "47ef61c75b20f6eea960b0f5392dec35d636c2f1",
+              "run_id": 51987049328,
+              "job_id": 160736407702,
+              "static_methods_verified": 13,
+              "consistency_run_ids": [
+                51987049269,
+                51987049282,
+                51987049304
+              ]
+            },
+            "executable_section_observation": {
+              "revision": 255,
+              "input_commit": "47ef61c75b20f6eea960b0f5392dec35d636c2f1",
+              "status": "CANDIDATE_PENDING_CI",
+              "scope": "ALLOCATED_EXECUTABLE_SECTION_VMA_BYTES_ONLY",
+              "added_test_methods": 3,
+              "expected_static_methods": 16,
+              "actual_generated_section_coverage_verified": false,
+              "elf_payload_equivalence_verified": false,
+              "bootability_verified": false,
+              "physical_operation_authorized": false,
+              "product_tasks_closed": 0
             }
           }
         }
