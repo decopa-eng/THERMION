@@ -8180,10 +8180,14 @@
           "remaining_with_host_or_host_model_tier": 5,
           "formal_independent_pending": 249,
           "local_logic_selftest_negative_cases": 16,
-          "ci_status": "PENDING_OR_NOT_YET_VERIFIED",
+          "ci_status": "SUCCESS",
           "product_acceptance": false,
           "physical_operation_authorized": false,
-          "product_tasks_closed": 0
+          "product_tasks_closed": 0,
+          "verified_ci_run_id": 52000015135,
+          "verified_ci_job_id": 160777794248,
+          "ci_negative_cases_rejected": 16,
+          "documentation_ci_run_id": 52000015078
         }
       }
     },
