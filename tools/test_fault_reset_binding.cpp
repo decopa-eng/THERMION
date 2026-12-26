@@ -70,6 +70,7 @@ int main(){
     source.input.authority_generation=1;source.input.config_generation=8;
     check(dispatch(req)==A::refused,"input config mismatch");
     source.input.config_generation=7;
+    check(endpoint.port().send(req,1)==A::refused,"different evaluation tick refused");
     source.advance_clock=&clock;check(dispatch(req)==A::refused,"clock changes during read");
     source.advance_clock=nullptr;
     check(dispatch(req)==A::cleared_without_rearm,"explicit healthy acknowledgement");
@@ -98,9 +99,9 @@ int main(){
     v=modes.view();req.generation=v.generation;source.input.authority_generation=v.generation;
     check(dispatch(req)==A::cleared_without_rearm,"fresh stopped request");
     check(modes.view().stop_asserted()&&!modes.view().ready,"no rearm after recurrence");
-    check(MockFaultResetPort{}.send(req)==A::refused,"missing endpoint");
+    check(MockFaultResetPort{}.send(req,1)==A::refused,"missing endpoint");
     bad=req;bad.authorized=false;n=source.reads;
-    check(endpoint.port().send(bad)==A::refused&&source.reads==n,"endpoint checks authorization");
+    check(endpoint.port().send(bad,1)==A::refused&&source.reads==n,"endpoint checks authorization");
     MockSafety restored(safety_cfg,9,{FaultRecord{fault_record_schema,9,1,fault_bit(MockFault::deadline)},0,false});
     MockFaultResetEndpoint restored_endpoint(restored,clock.port(),source.port());
     req.generation=modes.view().generation;source.input.authority_generation=req.generation;req.incident=1;
