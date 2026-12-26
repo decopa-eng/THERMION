@@ -18,9 +18,9 @@ struct MockFaultResetRequest {
 }
 struct MockFaultResetPort {
     void* context{};
-    MockAcknowledge (*request)(void*,MockFaultResetRequest const&) noexcept{};
-    [[nodiscard]] MockAcknowledge send(MockFaultResetRequest const& r) const noexcept {
-        return context&&request?request(context,r):MockAcknowledge::refused;
+    MockAcknowledge (*request)(void*,MockFaultResetRequest const&,Tick) noexcept{};
+    [[nodiscard]] MockAcknowledge send(MockFaultResetRequest const& r,Tick evaluated_at) const noexcept {
+        return context&&request?request(context,r,evaluated_at):MockAcknowledge::refused;
     }
 };
 // Trusted serialized synthetic input owner, not caller-supplied evidence.
