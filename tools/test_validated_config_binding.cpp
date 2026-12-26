@@ -55,7 +55,8 @@ int main(){
     auto n=store.reads;auto w=store.writes;
     auto copy=port.current();check(copy&&copy->generation==7,"confirmed view");
     if(copy)copy->generation=99;
-    check(port.current()->generation==7&&store.reads==n&&store.writes==w,"copy no storage access");
+    auto const unchanged=port.current();
+    check(unchanged&&unchanged->generation==7&&store.reads==n&&store.writes==w,"copy no storage access");
     d=evaluate();check(d.current==0&&d.latched==fault_bit(MockFault::config),"recovery retains latch");
     v=observe_with_validated_config(modes,{0,7,true,false},port);
     check(!v.ready&&v.stop_asserted(),"matching config not safety clearance");
@@ -79,6 +80,8 @@ int main(){
     check(!port.current()&&matched_mock_config_generation(port,8)==0,"uncertain not current");
     check(config.reload().status==ConfigStatus::loaded,"explicit reload");
     check(matched_mock_config_generation(port,8)==8&&matched_mock_config_generation(port,7)==0,"reload no stale generation rewrite");
+    store.value=MockConfigRecord{mock_config_schema,8,{true,3}};
+    check(config.reload().status==ConfigStatus::invalid_record&&!port.current(),"same generation conflicting record invalidates view");
     store.value=MockConfigRecord{mock_config_schema,7,{true,1}};
     check(config.reload().status==ConfigStatus::invalid_record&&!port.current(),"rollback invalidates view");
     Fixture f;check(matched_mock_config_generation(f.port(),7)==0&&f.reads==1,"one read missing");
