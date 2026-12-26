@@ -32,7 +32,7 @@ jobs:
             cp -a firmware/host firmware/target_mock firmware/web_ui firmware/network_mock firmware/combined_mock firmware/printer_mock firmware/update_mock firmware/extended_mock firmware/full_mock "$root/"
             docker run --rm --network none -v "$root:/work" -w /work/full_mock "$image" bash -ec '
               git config --global --add safe.directory "$IDF_PATH"
-              unset SOURCE_DATE_EPOCH
+              export SOURCE_DATE_EPOCH=1798156800
               export TZ=UTC LC_ALL=C.UTF-8
               python3 repro_probe.py collect "$1" "$2"
             ' bash "$attempt" "$GITHUB_SHA" | tee "$RUNNER_TEMP/repro-$attempt.log"

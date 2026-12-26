@@ -1,5 +1,6 @@
 """Two clean bounded mock builds: evidence only, never deployment."""
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -11,6 +12,8 @@ SCOPE = "SAME_PATH_TWO_CLEAN_BOUNDED_MOCK_APP_BUILDS_NOT_PRODUCT"
 SDK = "051e4c4eb20346e043cdd47bc388fde75ff8af63"
 IMAGE = "espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91"
 CONFIG = "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5"
+# Fixed experimental input, not the product version or actual build date.
+FIXED_EPOCH = "1798156800"
 CONTEXT = ("source_commit", "initial_sources_sha256", "prepared_sources_sha256",
            "sdk_commit", "sdk_image", "config_sha256", "compile_commands_sha256",
            "compiler_sha256", "work_path", "timezone", "locale", "source_date_epoch",
@@ -42,7 +45,7 @@ def validate(row):
             row["sdk_commit"] == SDK and row["sdk_image"] == IMAGE and
             row["config_sha256"] == CONFIG and row["work_path"] == "/work" and
             row["timezone"] == "UTC" and row["locale"] == "C.UTF-8" and
-            row["source_date_epoch"] is None, "pinned context")
+            row["source_date_epoch"] in (None, FIXED_EPOCH), "pinned context")
     for key in (*DIGESTS, "initial_sources_sha256", "prepared_sources_sha256",
                 "compile_commands_sha256", "compiler_sha256"):
         require(is_digest(row[key]), "digest " + key)
@@ -66,6 +69,11 @@ def validate(row):
                 bool(row["compile_date"]), "timestamp absent")
     else:
         require(not row["compile_time"] and not row["compile_date"], "unexpected timestamp")
+    if row["source_date_epoch"] == FIXED_EPOCH:
+        stamp = datetime.fromtimestamp(int(FIXED_EPOCH), timezone.utc)
+        date = stamp.strftime("%b") + f" {stamp.day:2d} {stamp.year:04d}"
+        require(row["compile_time_enabled"] and row["compile_time"] == stamp.strftime("%H:%M:%S") and
+                row["compile_date"] == date, "fixed epoch not honored")
 
 
 def compare(a, b):
@@ -76,9 +84,19 @@ def compare(a, b):
     equal = {key: a[key] == b[key] for key in DIGESTS}
     sizes_equal = all(a[key] == b[key] for key in
                       ("elf_bytes", "image_bytes", "file_backed_bytes", "units", "segments"))
+    if equal["elf_sha256"]:
+        require(equal["appdesc_sha256"] and a["elf_bytes"] == b["elf_bytes"] and
+                a["file_backed_bytes"] == b["file_backed_bytes"], "contradictory ELF evidence")
+    if equal["image_sha256"]:
+        require(equal["elf_sha256"] and a["image_bytes"] == b["image_bytes"] and
+                a["segments"] == b["segments"], "contradictory image evidence")
+    if equal["appdesc_sha256"]:
+        require((a["compile_date"], a["compile_time"]) == (b["compile_date"], b["compile_time"]),
+                "contradictory descriptor evidence")
     # A difference is an observed experiment result, not a reproducibility pass.
     # Descriptor inequality localizes one difference; it is not exclusive causality.
     return {"scope": SCOPE, "context_matched": True, "attempts": [a, b],
+            "fixed_epoch_experiment": a["source_date_epoch"] == FIXED_EPOCH,
             "digest_equal": equal, "sizes_equal": sizes_equal,
             "timestamp_equal": (a["compile_date"], a["compile_time"]) ==
                                (b["compile_date"], b["compile_time"]),

@@ -1,7 +1,7 @@
 """Synthetic receipt comparison tests; no measured image in fixtures."""
 import copy
 import unittest
-from repro_probe import compare, validate, SCOPE, SDK, IMAGE, CONFIG
+from repro_probe import compare, validate, SCOPE, SDK, IMAGE, CONFIG, FIXED_EPOCH
 
 
 class ReproTests(unittest.TestCase):
@@ -70,6 +70,44 @@ class ReproTests(unittest.TestCase):
         self.b["reproducible_config_enabled"] = True
         with self.assertRaisesRegex(ValueError, "baseline profile changed"):
             validate(self.b)
+
+
+    def test_fixed_epoch(self):
+        for row in (self.a, self.b):
+            row.update(source_date_epoch=FIXED_EPOCH, compile_time="00:00:00", compile_date="Dec 25 2026")
+        result = compare(self.a, self.b)
+        self.assertTrue(result["fixed_epoch_experiment"])
+        self.assertEqual(result["status"], "MATCHED_ELF_AND_BIN")
+
+    def test_epoch_not_honored(self):
+        self.b["source_date_epoch"] = FIXED_EPOCH
+        with self.assertRaisesRegex(ValueError, "fixed epoch not honored"):
+            validate(self.b)
+
+    def test_unapproved_epoch(self):
+        self.b["source_date_epoch"] = "1"
+        with self.assertRaisesRegex(ValueError, "pinned context"):
+            validate(self.b)
+
+    def test_same_elf_different_descriptor(self):
+        self.b["appdesc_sha256"] = "5"*64
+        with self.assertRaisesRegex(ValueError, "contradictory ELF"):
+            compare(self.a, self.b)
+
+    def test_same_image_different_elf(self):
+        self.b["elf_sha256"] = "6"*64
+        with self.assertRaisesRegex(ValueError, "contradictory image"):
+            compare(self.a, self.b)
+
+    def test_same_descriptor_different_time(self):
+        self.b.update(elf_sha256="6"*64, image_sha256="7"*64, compile_time="00:02:02")
+        with self.assertRaisesRegex(ValueError, "contradictory descriptor"):
+            compare(self.a, self.b)
+
+    def test_same_image_different_size(self):
+        self.b["image_bytes"] -= 16
+        with self.assertRaisesRegex(ValueError, "contradictory image"):
+            compare(self.a, self.b)
 
 
 if __name__ == "__main__":
