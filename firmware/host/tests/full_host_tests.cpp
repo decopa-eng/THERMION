@@ -282,6 +282,49 @@ int main(){
         missing_preferences.mode().stop_asserted(),"absent preferences not defaulted");
     check(missing_preferences.local_stop()==LocalStopStatus::delivered_mock,"STOP on missing preference boot");
     check(absent.preference_writes==0&&absent.fault_writes==0,"absent boot no implicit provisioning");
-    std::printf("THERMION_FULL_HOST_CHECKS %u/%u\n",checks-failures,checks);
+    // Integrated local stream loss: STOP is independent of storage and
+    // diagnostic availability, and a late input cannot repair a lost stream.
+    for(unsigned scenario=0;scenario<2;++scenario){
+        Store local_storage;
+        System s(local_storage);
+        check(s.input(s.event(1)).mode_result==M::admitted_mock,"loss scenario initial local intent");
+        auto const before=s.output(1);
+        auto const generation=s.mode().generation;
+        local_storage.fail_preferences=true;local_storage.fail_faults=true;
+        s.diagnostic_available(scenario==0);
+        auto lost=s.event(3);
+        if(scenario==1){
+            lost.loss=true;lost.session=0;lost.sequence=0;lost.authority=0;
+        }
+        auto const result=s.input(lost);
+        check(result.status==LocalInputStatus::stream_lost&&
+              result.loss_stop==LocalStopStatus::delivered_mock&&!result.mode_result,
+              "loss invokes dedicated STOP without forwarding");
+        check(s.mode().stop_asserted()&&s.mode().generation!=generation,"loss revokes old authority");
+        denied(s.request(before),R::stop_asserted,"loss denies old output");
+        check(local_storage.preference_writes==0&&local_storage.fault_writes==0,
+              "loss STOP has no storage prerequisite");
+        auto const late=s.input(s.event(2));
+        check(late.status==LocalInputStatus::stream_lost&&!late.mode_result,
+              "late missing event cannot heal lost stream");
+        auto const fresh=s.input(s.event(4));
+        check(fresh.status==LocalInputStatus::stream_lost&&!fresh.mode_result&&s.mode().stop_asserted(),
+              "fresh authority cannot heal lost stream");
+        auto const history=s.display();
+        check(history.latest&&history.latest->signal==(scenario==0?E::stop_observed:E::startup),
+              "optional diagnostic history cannot affect STOP");
+        check(s.local_stop()==LocalStopStatus::delivered_mock,"dedicated STOP remains callable after loss");
+        check(s.advance()&&s.mode().stop_asserted(),"runtime step cannot restore intent");
+        check(s.shutdown()&&s.lifecycle()==Lifecycle::stopped,"loss does not prevent shutdown");
+        check(local_storage.preference_writes==0&&local_storage.fault_writes==0,
+              "shutdown after loss needs no implicit writes");
+    }
+    // New synthetic root: not a durable session identity or replay proof.
+    Store fresh_storage;
+    System fresh_root(fresh_storage);
+    check(fresh_root.mode().stop_asserted(),"new root starts stopped");
+    check(fresh_root.input(fresh_root.event(1)).mode_result==M::admitted_mock,
+          "new synthetic root needs explicit input");
+        std::printf("THERMION_FULL_HOST_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

@@ -520,7 +520,20 @@
       "host_modules": 14,
       "archives": 12,
       "objects": 13,
-      "next": "Review applicable target mock profile contracts and begin bounded non-actuating thm_board/thm_hal/thm_storage slices under WF-05/04 evidence constraints; no pin assignment or physical operation."
+      "next": "Review applicable target mock profile contracts and begin bounded non-actuating thm_board/thm_hal/thm_storage slices under WF-05/04 evidence constraints; no pin assignment or physical operation.",
+      "local_stream_loss_regression": {
+        "revision": 184,
+        "input_commit": "dae04a6b9839df8c02f041f8ef45063ef3c76375",
+        "status": "CANDIDATE_PENDING_CI",
+        "task_references": [
+          "THM-WP-LOC-07",
+          "THM-WP-HAL-04"
+        ],
+        "scope": "SERIALIZED_TEST_ONLY_ALL_14_HOST_MODULES",
+        "scenarios": 2,
+        "physical_operation_authorized": false,
+        "product_tasks_closed": 0
+      }
     },
     "target_mock": {
       "status": "VERIFIED_17_MODULE_TARGET_MOCK_LINK_ONLY",
