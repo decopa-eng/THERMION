@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "revision": 291,
+  "status": "CI_VERIFICATION_PENDING",
+  "scope": "SAME_AGENT_HOST_ONLY_LIVE_SENSOR_POLICY_SAMPLE",
+  "candidate_commit": "cc22fe736512ed36afc37dd1afa3d67bf5feadfa",
+  "previous_verified_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV288.json",
+    "blob_sha": "999ce8b7e24fe2159ea6e5ac601f6053bce3d971"
+  },
+  "parallel_pending": "spec/review/TECHNICAL-EVIDENCE-REV289-PENDING.json",
+  "source_blobs": {
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923",
+    "spec/MODULE-PORTS.json": "c2a2dfb84359d285d6e76852226c88c73991fd76",
+    "firmware/host/components/thm_contracts/include/thm/policy_sample_contracts.hpp": "559784683795e9807458eae79a95a3598d5a5256",
+    "firmware/host/components/thm_sensor/include/thm/mock_policy_sample.hpp": "96ab94a2292ee23dbf6ca3cedbcc7d2466442469",
+    "firmware/host/components/thm_heater/include/thm/mock_sampled_heater.hpp": "e7f00e52198d6403eccffc45f3f95748daff73f1",
+    "firmware/host/components/thm_fan/include/thm/mock_sampled_fan.hpp": "7cfb5f2bf155af251fa557f755cd39f84226b64d",
+    "tools/test_policy_sample_binding.cpp": "b2896fa3676519a7a3419c6c05cd54d2f83ba87a",
+    ".github/workflows/policy-sample-binding.yml": "4e51be1be922b63e74211cde566b605e317f83f6",
+    "firmware/host/components/thm_sensor/mock_sensor.cpp": "f6f883aa3ad515ee333eda216db81c2e4d265f39",
+    "firmware/host/components/thm_sensor/include/thm/mock_sensor.hpp": "007eabcad38aaa1c88c8113e275569258bcce90c",
+    "firmware/host/components/thm_heater/mock_heater.cpp": "23edf7df10ac96be48093f9d9bd5e72bd7ba47be",
+    "firmware/host/components/thm_heater/include/thm/mock_heater.hpp": "f8d87d823a980a7474a53b2d256f2a1c636bfe5a",
+    "firmware/host/components/thm_fan/mock_fan.cpp": "1b3d2f6b1dc975f5bb76b57ad24ddf92c98346df",
+    "firmware/host/components/thm_fan/include/thm/mock_fan.hpp": "7aab10f1d22b9ebe3b8d5653598b14d884667fc7",
+    "firmware/host/components/thm_contracts/include/thm/sensor_contracts.hpp": "7f49f9bda32dcbdc0e39583732139f0b0a73445a",
+    "firmware/host/components/thm_contracts/include/thm/thermal_intent_contracts.hpp": "94c631ffdcd73abae896dc073fa1ec2cb2e9be69"
+  },
+  "binding": {
+    "id": "BIND-41",
+    "port": "policy_sample",
+    "provider": "thm_sensor",
+    "consumers": [
+      "thm_heater",
+      "thm_fan"
+    ],
+    "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+    "runtime_binding_verified": false,
+    "product_acceptance": false,
+    "independent_acceptance": false
+  },
+  "technical_change": "Borrowed serialized actual MockSensor snapshot port. Both existing denial-only policies retain STOP/safety/gate priority; only an otherwise recordable denied user intent requires coherent local sample, exact evaluation tick, epoch/channel identity, quality, age and cohort/skew. Protective cooling assessment remains independent, not inferred from user sample.",
+  "ci": {
+    "run_id": 52015091514,
+    "jobs": [
+      {
+        "id": 160826170631,
+        "name": "host-policy-sample (ON)",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 160826170905,
+        "name": "host-policy-sample (OFF)",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "tests_verified": false
+  },
+  "counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 0,
+    "new_partial_assertion_anchors": 0,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 1,
+    "bindings_with_partial_fixture_assertion": 29,
+    "bindings_without_partial_fixture_assertion": 33
+  },
+  "limitations": [
+    "Synthetic local observations only; no calibrated temperatures, actual acquisition or qualified timing.",
+    "Serialized borrowed provider with trusted callback provenance; no full target/runtime integration or safety authority.",
+    "Protective cooling assessment is independently supplied; no physical permission or cooling effect inferred.",
+    "Both CI profiles and preceding ledger chain must be verified before promotion."
+  ],
+  "next": "Verify exact CI results and source pins; complete Rev289 and guard chain before bounded BIND-41 promotion.",
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
