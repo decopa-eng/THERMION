@@ -1,0 +1,1268 @@
+{
+  "schema_version": 1,
+  "revision": 275,
+  "source_commit": "1b149237b3fa9c688229d3fc9903f8dca072dcaf",
+  "previous_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV274.json",
+    "blob_sha": "b925206c5e6c6aecc258ae267bf82cbeab99dd91"
+  },
+  "scope": "SAME_AGENT_HOST_GENERATED_TRANSFER_OBSERVATION_AND_MOCK_HAL_LIFETIME_FIX",
+  "source_blobs": {
+    "spec/review/TECHNICAL-EVIDENCE-REV274.json": "b925206c5e6c6aecc258ae267bf82cbeab99dd91",
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923",
+    "tools/check_execution_context.py": "1b1e90d636c7861c2e275f451df5a4b29ff30d4e",
+    "tools/test_hal_lifetime.cpp": "b7df9676c79ec42357b0029994285d29333e406f",
+    ".github/workflows/execution-context.yml": "5482f713eb2b68ae997c1bd5011b7a95f89e6349",
+    "firmware/target_mock/components/thm_hal/include/thm/mock_hal.hpp": "1cdf0bdd3799cbfb8a085eab752410a1c49bfb40"
+  },
+  "prior_consistency_run_ids": [
+    52006394322,
+    52006394337,
+    52006394308
+  ],
+  "context_ci": [
+    {
+      "tested_commit": "c125942f15ed8f339770a239e437fe45b3f57e4e",
+      "run_id": 52006903613,
+      "job_id": 160799883573,
+      "observed": {
+        "complete_context_verified": false,
+        "direct_transfers": [
+          [
+            "_ZN3thm11ManualClock7advanceEm",
+            "_ZNSt14numeric_limitsImE3maxEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZN3thm11ManualClock7advanceEm",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZN3thm7Runtime10initializeEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZN3thm7Runtime11finish_stopEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZN3thm7Runtime12request_stopEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZN3thm7Runtime4stepEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZN3thm7Runtime5startEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZN3thm7Runtime7prepareEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZN3thm7RuntimeC1ENS_9ClockPortE",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZNK3thm7Runtime5stateEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZNK3thm7Runtime5stepsEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZNKR3thm11ManualClock4portEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "__stack_chk_fail@plt",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime10initializeEv",
+            "_ZNK3thm9ClockPort3nowEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime10initializeEv",
+            "_ZNKRSt8optionalImEdeEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime10initializeEv",
+            "_ZNKSt8optionalImEcvbEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime10initializeEv",
+            "__stack_chk_fail@plt",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime4stepEv",
+            "_ZNK3thm9ClockPort3nowEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime4stepEv",
+            "_ZNKRSt8optionalImEdeEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime4stepEv",
+            "_ZNKSt8optionalImEcvbEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime4stepEv",
+            "_ZNSt14numeric_limitsImE3maxEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime4stepEv",
+            "__stack_chk_fail@plt",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime5startEv",
+            "_ZNK3thm9ClockPort3nowEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime5startEv",
+            "_ZNKRSt8optionalImEdeEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime5startEv",
+            "_ZNKSt8optionalImEcvbEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime5startEv",
+            "__stack_chk_fail@plt",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime7prepareEv",
+            "_ZNK3thm9ClockPort3nowEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime7prepareEv",
+            "_ZNKRSt8optionalImEdeEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime7prepareEv",
+            "_ZNKSt8optionalImEcvbEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime7prepareEv",
+            "__stack_chk_fail@plt",
+            "call"
+          ],
+          [
+            "_ZNK3thm9ClockPort3nowEv",
+            "_ZNK3thm9ClockPort5validEv",
+            "call"
+          ],
+          [
+            "_ZNK3thm9ClockPort3nowEv",
+            "_ZNSt8optionalImEC1ESt9nullopt_t",
+            "call"
+          ],
+          [
+            "_ZNK3thm9ClockPort3nowEv",
+            "_ZNSt8optionalImEC1ImEEOT_",
+            "call"
+          ],
+          [
+            "_ZNK3thm9ClockPort3nowEv",
+            "__stack_chk_fail@plt",
+            "call"
+          ],
+          [
+            "_ZNKRSt8optionalImEdeEv",
+            "_ZNKSt14_Optional_baseImLb1ELb1EE13_M_is_engagedEv",
+            "call"
+          ],
+          [
+            "_ZNKRSt8optionalImEdeEv",
+            "_ZNKSt14_Optional_baseImLb1ELb1EE6_M_getEv",
+            "call"
+          ],
+          [
+            "_ZNKRSt8optionalImEdeEv",
+            "_ZSt21__glibcxx_assert_failPKciS0_S0_@plt",
+            "call"
+          ],
+          [
+            "_ZNKSt14_Optional_baseImLb1ELb1EE6_M_getEv",
+            "_ZNKSt22_Optional_payload_baseImE6_M_getEv",
+            "call"
+          ],
+          [
+            "_ZNKSt8optionalImEcvbEv",
+            "_ZNKSt14_Optional_baseImLb1ELb1EE13_M_is_engagedEv",
+            "call"
+          ],
+          [
+            "_ZNSt14_Optional_baseImLb1ELb1EEC1Ev",
+            "_ZNSt17_Optional_payloadImLb1ELb1ELb1EEC1Ev",
+            "call"
+          ],
+          [
+            "_ZNSt14_Optional_baseImLb1ELb1EEC1IJmELb0EEESt10in_place_tDpOT_",
+            "_ZNSt17_Optional_payloadImLb1ELb1ELb1EECI1St22_Optional_payload_baseImEIJmEEESt10in_place_tDpOT_",
+            "call"
+          ],
+          [
+            "_ZNSt17_Optional_payloadImLb1ELb1ELb1EEC1Ev",
+            "_ZNSt22_Optional_payload_baseImEC1Ev",
+            "call"
+          ],
+          [
+            "_ZNSt17_Optional_payloadImLb1ELb1ELb1EECI1St22_Optional_payload_baseImEIJmEEESt10in_place_tDpOT_",
+            "_ZNSt22_Optional_payload_baseImEC1IJmEEESt10in_place_tDpOT_",
+            "call"
+          ],
+          [
+            "_ZNSt22_Optional_payload_baseImEC1Ev",
+            "_ZNSt22_Optional_payload_baseImE8_StorageImLb1EEC1Ev",
+            "call"
+          ],
+          [
+            "_ZNSt22_Optional_payload_baseImEC1IJmEEESt10in_place_tDpOT_",
+            "_ZNSt22_Optional_payload_baseImE8_StorageImLb1EEC1IJmEEESt10in_place_tDpOT_",
+            "call"
+          ],
+          [
+            "_ZNSt8optionalImEC1ESt9nullopt_t",
+            "_ZNSt14_Optional_baseImLb1ELb1EEC1Ev",
+            "call"
+          ],
+          [
+            "_ZNSt8optionalImEC1ImEEOT_",
+            "_ZNSt14_Optional_baseImLb1ELb1EEC1IJmELb0EEESt10in_place_tDpOT_",
+            "call"
+          ],
+          [
+            "main",
+            "_ZN3thm20run_foundation_smokeEv",
+            "call"
+          ]
+        ],
+        "elf_sha256": "682ae736a9d817a594c71ffef1c3ebec7d56e889c27b6faec26e1ea7215046bc",
+        "external_plt_boundaries": [
+          "_ZSt21__glibcxx_assert_failPKciS0_S0_@plt",
+          "__stack_chk_fail@plt"
+        ],
+        "indirect_sites": [
+          [
+            "_ZNK3thm9ClockPort3nowEv",
+            6270,
+            "call"
+          ]
+        ],
+        "parser_negative_rejected": 5,
+        "product_acceptance": false,
+        "reachable_entries": [
+          "_ZN3thm11ManualClock7advanceEm",
+          "_ZN3thm20run_foundation_smokeEv",
+          "_ZN3thm7Runtime10initializeEv",
+          "_ZN3thm7Runtime11finish_stopEv",
+          "_ZN3thm7Runtime12request_stopEv",
+          "_ZN3thm7Runtime4stepEv",
+          "_ZN3thm7Runtime5startEv",
+          "_ZN3thm7Runtime7prepareEv",
+          "_ZN3thm7RuntimeC1ENS_9ClockPortE",
+          "_ZNK3thm7Runtime5stateEv",
+          "_ZNK3thm7Runtime5stepsEv",
+          "_ZNK3thm9ClockPort3nowEv",
+          "_ZNK3thm9ClockPort5validEv",
+          "_ZNKR3thm11ManualClock4portEv",
+          "_ZNKRSt8optionalImEdeEv",
+          "_ZNKSt14_Optional_baseImLb1ELb1EE13_M_is_engagedEv",
+          "_ZNKSt14_Optional_baseImLb1ELb1EE6_M_getEv",
+          "_ZNKSt22_Optional_payload_baseImE6_M_getEv",
+          "_ZNKSt8optionalImEcvbEv",
+          "_ZNSt14_Optional_baseImLb1ELb1EEC1Ev",
+          "_ZNSt14_Optional_baseImLb1ELb1EEC1IJmELb0EEESt10in_place_tDpOT_",
+          "_ZNSt14numeric_limitsImE3maxEv",
+          "_ZNSt17_Optional_payloadImLb1ELb1ELb1EEC1Ev",
+          "_ZNSt17_Optional_payloadImLb1ELb1ELb1EECI1St22_Optional_payload_baseImEIJmEEESt10in_place_tDpOT_",
+          "_ZNSt22_Optional_payload_baseImE8_StorageImLb1EEC1Ev",
+          "_ZNSt22_Optional_payload_baseImE8_StorageImLb1EEC1IJmEEESt10in_place_tDpOT_",
+          "_ZNSt22_Optional_payload_baseImEC1Ev",
+          "_ZNSt22_Optional_payload_baseImEC1IJmEEESt10in_place_tDpOT_",
+          "_ZNSt8optionalImEC1ESt9nullopt_t",
+          "_ZNSt8optionalImEC1ImEEOT_",
+          "_ZSt21__glibcxx_assert_failPKciS0_S0_@plt",
+          "__stack_chk_fail@plt",
+          "main"
+        ],
+        "root": "main",
+        "scope": "HOST_X86_64_GENERATED_DIRECT_TRANSFER_OBSERVATION_ONLY",
+        "target_timing_measured": false,
+        "unresolved_sites": []
+      }
+    },
+    {
+      "tested_commit": "1b149237b3fa9c688229d3fc9903f8dca072dcaf",
+      "run_id": 52007103217,
+      "job_id": 160800525245,
+      "observed": {
+        "complete_context_verified": false,
+        "direct_transfers": [
+          [
+            "_ZN3thm11ManualClock7advanceEm",
+            "_ZNSt14numeric_limitsImE3maxEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZN3thm11ManualClock7advanceEm",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZN3thm7Runtime10initializeEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZN3thm7Runtime11finish_stopEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZN3thm7Runtime12request_stopEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZN3thm7Runtime4stepEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZN3thm7Runtime5startEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZN3thm7Runtime7prepareEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZN3thm7RuntimeC1ENS_9ClockPortE",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZNK3thm7Runtime5stateEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZNK3thm7Runtime5stepsEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "_ZNKR3thm11ManualClock4portEv",
+            "call"
+          ],
+          [
+            "_ZN3thm20run_foundation_smokeEv",
+            "__stack_chk_fail@plt",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime10initializeEv",
+            "_ZNK3thm9ClockPort3nowEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime10initializeEv",
+            "_ZNKRSt8optionalImEdeEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime10initializeEv",
+            "_ZNKSt8optionalImEcvbEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime10initializeEv",
+            "__stack_chk_fail@plt",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime4stepEv",
+            "_ZNK3thm9ClockPort3nowEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime4stepEv",
+            "_ZNKRSt8optionalImEdeEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime4stepEv",
+            "_ZNKSt8optionalImEcvbEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime4stepEv",
+            "_ZNSt14numeric_limitsImE3maxEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime4stepEv",
+            "__stack_chk_fail@plt",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime5startEv",
+            "_ZNK3thm9ClockPort3nowEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime5startEv",
+            "_ZNKRSt8optionalImEdeEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime5startEv",
+            "_ZNKSt8optionalImEcvbEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime5startEv",
+            "__stack_chk_fail@plt",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime7prepareEv",
+            "_ZNK3thm9ClockPort3nowEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime7prepareEv",
+            "_ZNKRSt8optionalImEdeEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime7prepareEv",
+            "_ZNKSt8optionalImEcvbEv",
+            "call"
+          ],
+          [
+            "_ZN3thm7Runtime7prepareEv",
+            "__stack_chk_fail@plt",
+            "call"
+          ],
+          [
+            "_ZNK3thm9ClockPort3nowEv",
+            "_ZNK3thm9ClockPort5validEv",
+            "call"
+          ],
+          [
+            "_ZNK3thm9ClockPort3nowEv",
+            "_ZNSt8optionalImEC1ESt9nullopt_t",
+            "call"
+          ],
+          [
+            "_ZNK3thm9ClockPort3nowEv",
+            "_ZNSt8optionalImEC1ImEEOT_",
+            "call"
+          ],
+          [
+            "_ZNK3thm9ClockPort3nowEv",
+            "__stack_chk_fail@plt",
+            "call"
+          ],
+          [
+            "_ZNKRSt8optionalImEdeEv",
+            "_ZNKSt14_Optional_baseImLb1ELb1EE13_M_is_engagedEv",
+            "call"
+          ],
+          [
+            "_ZNKRSt8optionalImEdeEv",
+            "_ZNKSt14_Optional_baseImLb1ELb1EE6_M_getEv",
+            "call"
+          ],
+          [
+            "_ZNKRSt8optionalImEdeEv",
+            "_ZSt21__glibcxx_assert_failPKciS0_S0_@plt",
+            "call"
+          ],
+          [
+            "_ZNKSt14_Optional_baseImLb1ELb1EE6_M_getEv",
+            "_ZNKSt22_Optional_payload_baseImE6_M_getEv",
+            "call"
+          ],
+          [
+            "_ZNKSt8optionalImEcvbEv",
+            "_ZNKSt14_Optional_baseImLb1ELb1EE13_M_is_engagedEv",
+            "call"
+          ],
+          [
+            "_ZNSt14_Optional_baseImLb1ELb1EEC1Ev",
+            "_ZNSt17_Optional_payloadImLb1ELb1ELb1EEC1Ev",
+            "call"
+          ],
+          [
+            "_ZNSt14_Optional_baseImLb1ELb1EEC1IJmELb0EEESt10in_place_tDpOT_",
+            "_ZNSt17_Optional_payloadImLb1ELb1ELb1EECI1St22_Optional_payload_baseImEIJmEEESt10in_place_tDpOT_",
+            "call"
+          ],
+          [
+            "_ZNSt17_Optional_payloadImLb1ELb1ELb1EEC1Ev",
+            "_ZNSt22_Optional_payload_baseImEC1Ev",
+            "call"
+          ],
+          [
+            "_ZNSt17_Optional_payloadImLb1ELb1ELb1EECI1St22_Optional_payload_baseImEIJmEEESt10in_place_tDpOT_",
+            "_ZNSt22_Optional_payload_baseImEC1IJmEEESt10in_place_tDpOT_",
+            "call"
+          ],
+          [
+            "_ZNSt22_Optional_payload_baseImEC1Ev",
+            "_ZNSt22_Optional_payload_baseImE8_StorageImLb1EEC1Ev",
+            "call"
+          ],
+          [
+            "_ZNSt22_Optional_payload_baseImEC1IJmEEESt10in_place_tDpOT_",
+            "_ZNSt22_Optional_payload_baseImE8_StorageImLb1EEC1IJmEEESt10in_place_tDpOT_",
+            "call"
+          ],
+          [
+            "_ZNSt8optionalImEC1ESt9nullopt_t",
+            "_ZNSt14_Optional_baseImLb1ELb1EEC1Ev",
+            "call"
+          ],
+          [
+            "_ZNSt8optionalImEC1ImEEOT_",
+            "_ZNSt14_Optional_baseImLb1ELb1EEC1IJmELb0EEESt10in_place_tDpOT_",
+            "call"
+          ],
+          [
+            "main",
+            "_ZN3thm20run_foundation_smokeEv",
+            "call"
+          ]
+        ],
+        "elf_sha256": "682ae736a9d817a594c71ffef1c3ebec7d56e889c27b6faec26e1ea7215046bc",
+        "external_plt_boundaries": [
+          "_ZSt21__glibcxx_assert_failPKciS0_S0_@plt",
+          "__stack_chk_fail@plt"
+        ],
+        "indirect_sites": [
+          [
+            "_ZNK3thm9ClockPort3nowEv",
+            6270,
+            "call"
+          ]
+        ],
+        "parser_negative_rejected": 7,
+        "product_acceptance": false,
+        "reachable_entries": [
+          "_ZN3thm11ManualClock7advanceEm",
+          "_ZN3thm20run_foundation_smokeEv",
+          "_ZN3thm7Runtime10initializeEv",
+          "_ZN3thm7Runtime11finish_stopEv",
+          "_ZN3thm7Runtime12request_stopEv",
+          "_ZN3thm7Runtime4stepEv",
+          "_ZN3thm7Runtime5startEv",
+          "_ZN3thm7Runtime7prepareEv",
+          "_ZN3thm7RuntimeC1ENS_9ClockPortE",
+          "_ZNK3thm7Runtime5stateEv",
+          "_ZNK3thm7Runtime5stepsEv",
+          "_ZNK3thm9ClockPort3nowEv",
+          "_ZNK3thm9ClockPort5validEv",
+          "_ZNKR3thm11ManualClock4portEv",
+          "_ZNKRSt8optionalImEdeEv",
+          "_ZNKSt14_Optional_baseImLb1ELb1EE13_M_is_engagedEv",
+          "_ZNKSt14_Optional_baseImLb1ELb1EE6_M_getEv",
+          "_ZNKSt22_Optional_payload_baseImE6_M_getEv",
+          "_ZNKSt8optionalImEcvbEv",
+          "_ZNSt14_Optional_baseImLb1ELb1EEC1Ev",
+          "_ZNSt14_Optional_baseImLb1ELb1EEC1IJmELb0EEESt10in_place_tDpOT_",
+          "_ZNSt14numeric_limitsImE3maxEv",
+          "_ZNSt17_Optional_payloadImLb1ELb1ELb1EEC1Ev",
+          "_ZNSt17_Optional_payloadImLb1ELb1ELb1EECI1St22_Optional_payload_baseImEIJmEEESt10in_place_tDpOT_",
+          "_ZNSt22_Optional_payload_baseImE8_StorageImLb1EEC1Ev",
+          "_ZNSt22_Optional_payload_baseImE8_StorageImLb1EEC1IJmEEESt10in_place_tDpOT_",
+          "_ZNSt22_Optional_payload_baseImEC1Ev",
+          "_ZNSt22_Optional_payload_baseImEC1IJmEEESt10in_place_tDpOT_",
+          "_ZNSt8optionalImEC1ESt9nullopt_t",
+          "_ZNSt8optionalImEC1ImEEOT_",
+          "_ZSt21__glibcxx_assert_failPKciS0_S0_@plt",
+          "__stack_chk_fail@plt",
+          "main"
+        ],
+        "root": "main",
+        "scope": "HOST_X86_64_GENERATED_DIRECT_TRANSFER_OBSERVATION_ONLY",
+        "target_timing_measured": false,
+        "unresolved_sites": []
+      }
+    }
+  ],
+  "hal_fix": {
+    "commit": "2317fb8fa2fedd4057c5ac445db20202b99457d4",
+    "path": "firmware/target_mock/components/thm_hal/include/thm/mock_hal.hpp",
+    "blob_sha": "1cdf0bdd3799cbfb8a085eab752410a1c49bfb40",
+    "defect": "Borrowed const board reference accepted temporary board objects, permitting a dangling owner.",
+    "correction": "Delete const rvalue constructor; lvalue construction remains supported. Longer-lived lvalue owner still required.",
+    "compile_time_checks": 4,
+    "regression_commit": "2317fb8fa2fedd4057c5ac445db20202b99457d4",
+    "regressions": [
+      {
+        "run_id": 52006814610,
+        "name": "WF04 bounded mock clean-build comparison",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 52006814620,
+        "name": "WF04 target mock unavailable-provider link",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 52006814625,
+        "name": "Unavailable provider binding verification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 52006814669,
+        "name": "WF04 full bounded mock integration link",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 52006814684,
+        "name": "WF04 WF11 WF14 extended mock link",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 52006814693,
+        "name": "WF04 bounded mock debug-path mapping experiment",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 52006814745,
+        "name": "WF04 WF12 matched combined mock link",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "binding_regression": {
+      "run_id": 52006814625,
+      "job_ids": [
+        160799601171,
+        160799601431
+      ],
+      "checks_per_profile": 202
+    }
+  },
+  "assertion": {
+    "id": "THM-NR-03-04",
+    "tier": "BOUNDED_PARTIAL_HOST_GENERATED_BUILD_ASSERTION",
+    "scope": "Generated direct-transfer observation from actual linked x86-64 host foundation ELF, with explicit indirect ClockPort callback and external PLT boundaries. Partial build-method evidence only; not selected ESP32-C3 SDK reachable execution context, ISR/cache/data availability, synchronization, complete graph or adverse timing.",
+    "whole_objective_executed": false,
+    "product_acceptance": false,
+    "independent_acceptance": false
+  },
+  "rows": [
+    {
+      "id": "THM-NR-02-02",
+      "required_evidence": [
+        "qualified protection"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Independent qualified protection and load-state evidence, not an output mirror; unresolved failure prevents product acceptance.",
+      "next_evidence": "Independent qualified protection and load-state evidence, not an output mirror; unresolved failure prevents product acceptance.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-02-03",
+      "required_evidence": [
+        "qualified board"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Each applicable condition has an independently reviewed safe-state observation; missing observations remain open.",
+      "next_evidence": "Each applicable condition has an independently reviewed safe-state observation; missing observations remain open.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-03-04",
+      "required_evidence": [
+        "build",
+        "target timing"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "PARTIAL_BUILD_ASSERTION_ANCHORED",
+      "assessment": "Generated direct-transfer observation from actual linked x86-64 host foundation ELF, with explicit indirect ClockPort callback and external PLT boundaries. Partial build-method evidence only; not selected ESP32-C3 SDK reachable execution context, ISR/cache/data availability, synchronization, complete graph or adverse timing.",
+      "next_evidence": "Generated call/link evidence plus adverse workload timing; no claim based solely on a function attribute.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-04-02",
+      "required_evidence": [
+        "qualified metrology"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Independent reference observations and uncertainty evaluation distinguish common error from actual agreement.",
+      "next_evidence": "Independent reference observations and uncertainty evaluation distinguish common error from actual agreement.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-05-01",
+      "required_evidence": [
+        "qualified metrology"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Reference-point and boundary evidence with error and uncertainty; no inherited conversion table.",
+      "next_evidence": "Reference-point and boundary evidence with error and uncertainty; no inherited conversion table.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-07-04",
+      "required_evidence": [
+        "qualified protection"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Qualified fault/protection evidence and explicit acceptance of applicable single-fault analysis; no live tests authorized by this draft.",
+      "next_evidence": "Qualified fault/protection evidence and explicit acceptance of applicable single-fault analysis; no live tests authorized by this draft.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-02",
+      "required_evidence": [
+        "qualified plant"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Report overshoot, settling, steady error, disturbance response, switching and safety outcomes under matched conditions; acceptance envelope approved before comparison.",
+      "next_evidence": "Report overshoot, settling, steady error, disturbance response, switching and safety outcomes under matched conditions; acceptance envelope approved before comparison.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-03",
+      "required_evidence": [
+        "target timing",
+        "qualified plant"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Measured cadence and actual feedback meet reviewed constraints; missing plant or timing evidence remains open.",
+      "next_evidence": "Measured cadence and actual feedback meet reviewed constraints; missing plant or timing evidence remains open.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-17-03",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Record useful throughput, delivery/loss, latency, reconnect, CPU/RAM and stability; no claim from configuration alone.",
+      "next_evidence": "Record useful throughput, delivery/loss, latency, reconnect, CPU/RAM and stability; no claim from configuration alone.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-03",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Startup, idle, traffic, reconnect, maintenance and fault phases included; report allocation failure, cleanup and measurement overhead.",
+      "next_evidence": "Startup, idle, traffic, reconnect, maintenance and fault phases included; report allocation failure, cleanup and measurement overhead.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-04",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Report distributions, deadline misses and resource coupling under adverse load; optimize only with preserved protection.",
+      "next_evidence": "Report distributions, deadline misses and resource coupling under adverse load; optimize only with preserved protection.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-23-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Receipt rejects wrong evidence tier or changed artifact; actual tests report failures and limitations without inferring product acceptance.",
+      "next_evidence": "Receipt rejects wrong evidence tier or changed artifact; actual tests report failures and limitations without inferring product acceptance.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-02",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "No such integration is required by reference presence; remote observations cannot become independent safety evidence.",
+      "next_evidence": "No such integration is required by reference presence; remote observations cannot become independent safety evidence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Review each applicable task and acceptance domain; retain unresolved evidence and no silent closure.",
+      "next_evidence": "Review each applicable task and acceptance domain; retain unresolved evidence and no silent closure.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-01",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Actual independent review and staffing evidence; agent name, session or owner preference alone cannot establish independence.",
+      "next_evidence": "Actual independent review and staffing evidence; agent name, session or owner preference alone cannot establish independence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-02",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Reviewed allowed-input manifest, licenses, original authorship and provenance; unknown items quarantined.",
+      "next_evidence": "Reviewed allowed-input manifest, licenses, original authorship and provenance; unknown items quarantined.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Coverage and change-impact review, supersession and exact receipt identity; no unreviewed source links in implementation handoff.",
+      "next_evidence": "Coverage and change-impact review, supersession and exact receipt identity; no unreviewed source links in implementation handoff.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "port_gap_rows": [
+    {
+      "id": "BIND-06",
+      "port": "regulation_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-07",
+      "port": "heater_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-08",
+      "port": "fan_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-13",
+      "port": "output_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-14",
+      "port": "raw_actuator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-15",
+      "port": "output_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-16",
+      "port": "validated_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-20",
+      "port": "network_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-23",
+      "port": "remote_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-24",
+      "port": "application_ingress",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-25",
+      "port": "api_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-26",
+      "port": "api_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-27",
+      "port": "wifi_setup",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-28",
+      "port": "credential_store",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-29",
+      "port": "printer_http",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-30",
+      "port": "printer_mqtt",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-31",
+      "port": "printer_ws",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-32",
+      "port": "printer_observation_bambu",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-33",
+      "port": "printer_observation_klipper",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-34",
+      "port": "printer_observation_snapmaker",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-35",
+      "port": "printer_observation_prusa",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-36",
+      "port": "maintenance_admission",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-37",
+      "port": "maintenance_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-38",
+      "port": "flash_operation_lease",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-39",
+      "port": "update_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-41",
+      "port": "policy_sample",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-42",
+      "port": "gate_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-47",
+      "port": "local_indicator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-48",
+      "port": "local_indicator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-51",
+      "port": "fault_reset_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-52",
+      "port": "deadline_health",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-53",
+      "port": "runtime_health",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-54",
+      "port": "sensor_health",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-55",
+      "port": "mode_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-57",
+      "port": "http_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-58",
+      "port": "mqtt_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-59",
+      "port": "websocket_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-60",
+      "port": "boot_evidence",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-61",
+      "port": "maintenance_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-62",
+      "port": "maintenance_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 17,
+    "new_partial_assertion_anchors": 1,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 0,
+    "bindings_with_partial_fixture_assertion": 22,
+    "bindings_without_partial_fixture_assertion": 40
+  },
+  "limitations": [
+    "Host generated transfers are not target execution or complete call graph. No function-pointer resolution, data placement, ISR/cache safety or adverse workload timing proof.",
+    "No new binding anchor: existing mock owner and consumer interfaces lack remaining declared port contracts; isolated observations do not substitute for actual interactions.",
+    "One concrete mock HAL source lifetime fix, no production firmware or physical operation. Regression statuses are observations at recording time."
+  ],
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
