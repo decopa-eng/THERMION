@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "revision": 295,
+  "scope": "SAME_AGENT_HOST_ONLY_EXPLICIT_FAULT_ACKNOWLEDGEMENT_REQUEST",
+  "tested_commit": "ca56734ecb32263d7fe2f3d9554ea619d5050c21",
+  "source_blobs": {
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923",
+    "spec/MODULE-PORTS.json": "c2a2dfb84359d285d6e76852226c88c73991fd76",
+    "firmware/host/components/thm_contracts/include/thm/fault_reset_request_contracts.hpp": "ba1eba60216122e280ca4b394424ecc8847a2560",
+    "firmware/host/components/thm_safety/include/thm/mock_fault_reset_request.hpp": "cc25e9a737f87aed7bd347051be7f23da7e5556f",
+    "firmware/host/components/thm_modes/include/thm/mock_fault_reset_dispatch.hpp": "e652b0e32d6bbce3a11c2f1f19c798a78615c59d",
+    "tools/test_fault_reset_binding.cpp": "86af7f51c518259efc013375faf05ec93741e814",
+    ".github/workflows/fault-reset-binding.yml": "6066e285920b83ba6ebac07f2da27f3f30d4c8e0",
+    "firmware/host/components/thm_safety/mock_safety.cpp": "21a61b8361e8018e2665bdde0d00625b54d52a4a",
+    "firmware/host/components/thm_safety/include/thm/mock_safety.hpp": "f59d783ba84f5d725bf006c94c6fc761f6e6c8d1",
+    "firmware/host/components/thm_modes/mock_modes.cpp": "0e7cb6b33b5e4c2da2f3f9ee5b74d94828d7f4f4",
+    "firmware/host/components/thm_modes/include/thm/mock_modes.hpp": "05332b1d6a848a32957ede722fbf70cac6e91e33",
+    "firmware/host/components/thm_sensor/mock_sensor.cpp": "f6f883aa3ad515ee333eda216db81c2e4d265f39",
+    "firmware/host/components/thm_sensor/include/thm/mock_sensor.hpp": "007eabcad38aaa1c88c8113e275569258bcce90c",
+    "firmware/host/components/thm_contracts/include/thm/safety_contracts.hpp": "6165db58f339e2162b2bd1dd05ba56f448a98276",
+    "firmware/host/components/thm_contracts/include/thm/mode_contracts.hpp": "c236767bc3a10bc9fec3081927b6cb9ff41e2954",
+    "firmware/host/components/thm_contracts/include/thm/sensor_contracts.hpp": "7f49f9bda32dcbdc0e39583732139f0b0a73445a",
+    "firmware/host/components/thm_contracts/include/thm/fault_record_contracts.hpp": "049db5ccbf8c1f054e32fb58bab77ad204c6ae0d",
+    "firmware/host/components/thm_contracts/include/thm/config_contracts.hpp": "97797ede750f1109bbbe131fda05a6c8d9c42cfb",
+    "firmware/host/components/thm_contracts/include/thm/contracts.hpp": "972686f49df569b29861546d998072719f739b7c",
+    "firmware/host/components/thm_platform/include/thm/manual_clock.hpp": "af9002215a3b92df28643bf5871c542130fd39da",
+    "spec/review/TECHNICAL-EVIDENCE-REV294-PENDING.json": "96ec1eb00ba3ed66b51c19e78f2d047a35007384",
+    "spec/review/TECHNICAL-EVIDENCE-REV292.json": "22483faa4c2dc60b133e2b8f41f74106fb5447c2"
+  },
+  "previous_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV292.json",
+    "blob_sha": "22483faa4c2dc60b133e2b8f41f74106fb5447c2"
+  },
+  "binding": {
+    "id": "BIND-51",
+    "port": "fault_reset_request",
+    "provider": "thm_safety",
+    "consumers": [
+      "thm_modes"
+    ],
+    "disposition": "PARTIAL_HOST_FIXTURE_ASSERTION_ANCHORED",
+    "runtime_binding_verified": false,
+    "product_acceptance": false,
+    "independent_acceptance": false
+  },
+  "ci": {
+    "run_id": 52016819080,
+    "jobs": [
+      {
+        "id": 160831691816,
+        "profile": "OFF",
+        "checks": 33,
+        "conclusion": "success",
+        "checkout_verified": true
+      },
+      {
+        "id": 160831692086,
+        "profile": "ON",
+        "checks": 33,
+        "conclusion": "success",
+        "checkout_verified": true
+      }
+    ],
+    "compile_time_checks_per_profile": 3,
+    "warning_and_sanitizer_error_markers": 0,
+    "superseded_candidate": {
+      "commit": "b7da26f02124cd821c21ba8a4d36e9942deabf99",
+      "run_id": 52016727544,
+      "reason": "Tightened shared evaluation tick contract; initial CI is not evidence of final candidate.",
+      "checks_per_profile": 32,
+      "conclusion": "success",
+      "jobs": [
+        160831398688,
+        160831398381
+      ]
+    }
+  },
+  "port_gap_rows": [
+    {
+      "id": "BIND-06",
+      "port": "regulation_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-07",
+      "port": "heater_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-08",
+      "port": "fan_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-14",
+      "port": "raw_actuator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-16",
+      "port": "validated_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-20",
+      "port": "network_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-23",
+      "port": "remote_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-24",
+      "port": "application_ingress",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-25",
+      "port": "api_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-26",
+      "port": "api_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-27",
+      "port": "wifi_setup",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-28",
+      "port": "credential_store",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-29",
+      "port": "printer_http",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-30",
+      "port": "printer_mqtt",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-31",
+      "port": "printer_ws",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-32",
+      "port": "printer_observation_bambu",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-33",
+      "port": "printer_observation_klipper",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-34",
+      "port": "printer_observation_snapmaker",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-35",
+      "port": "printer_observation_prusa",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-36",
+      "port": "maintenance_admission",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-37",
+      "port": "maintenance_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-38",
+      "port": "flash_operation_lease",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-39",
+      "port": "update_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-48",
+      "port": "local_indicator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-57",
+      "port": "http_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-58",
+      "port": "mqtt_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-59",
+      "port": "websocket_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-60",
+      "port": "boot_evidence",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-61",
+      "port": "maintenance_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-62",
+      "port": "maintenance_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 0,
+    "new_partial_assertion_anchors": 0,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 1,
+    "bindings_with_partial_fixture_assertion": 32,
+    "bindings_without_partial_fixture_assertion": 30
+  },
+  "limitations": [
+    "Synthetic authorization, serialized trusted providers and correctly paired mode/safety owners assumed; independent mode configuration identity is not exposed by existing owner and is not proven by this adapter.",
+    "Request path only; refusal does not replace continuous fault monitoring. No physical evidence, durable clear, authentication, target integration or permission."
+  ],
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
