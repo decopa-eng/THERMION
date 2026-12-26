@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-27",
+  "decision": "OWNER_DIRECTED_ACTIVE_WORK_SCOPE",
+  "owner_statements": [
+    "THM-OPEN-001 — Donanım ve GPIO doğrulaması ben yaptım bunu kapat",
+    "Gerçek sıcaklık doğruluğu / Kalibre edilmiş referans ölçümü: bunu yapma imkanımız yok o yüzden listeden çıkar",
+    "THM-OPEN-004 için cihazın mevcut fiziksel yapısına müdahale etmeyeceğiz sadece yazılımla yapılabilecek işler varsa onlar kalsın diğerlerini listeden çıkar"
+  ],
+  "baseline": "ce623cfb45068d601995a0f7d3de3c2055eefc3e",
+  "historical_gate_register": {
+    "path": "research/open-issues.md",
+    "blob_sha": "930b8a34398fa278dad442b1351d976de7852d0a",
+    "preserve": true
+  },
+  "active_scope": [
+    {
+      "id": "THM-OPEN-001",
+      "work_status": "CLOSED_OWNER_REPORTED_COMPLETE",
+      "evidence_level": "OWNER_STATEMENT_ONLY",
+      "repeat_work": false,
+      "physical_acceptance": "UNVERIFIED",
+      "note": "Owner reports board/GPIO verification done. No new PCB map, polarity or reset measurement supplied in this turn; do not infer or invent values."
+    },
+    {
+      "id": "THM-OPEN-002",
+      "work_status": "ACTIVE_SOFTWARE_ONLY",
+      "retain": [
+        "Control logic, fail-safe inhibition, fault latching, synthetic interlock and STOP regression"
+      ],
+      "physical_acceptance": "UNVERIFIED"
+    },
+    {
+      "id": "THM-OPEN-003",
+      "work_status": "ACTIVE_SOFTWARE_ONLY",
+      "remove_from_active_work": [
+        "Actual temperature accuracy measurement using calibrated reference; actual acquisition accuracy and calibration uncertainty measurements"
+      ],
+      "retain": [
+        "Mathematical conversion verification on documented inputs, numerical boundaries, synthetic sensor fault and freshness tests, filtering"
+      ],
+      "physical_acceptance": "UNVERIFIED"
+    },
+    {
+      "id": "THM-OPEN-004",
+      "work_status": "ACTIVE_SOFTWARE_ONLY",
+      "remove_from_active_work": [
+        "Physical modification or retrofit, thermal cutout tests, intentional stuck-on hardware fault tests, physical isolation/protective-earth measurements"
+      ],
+      "retain": [
+        "Software fail-safe design, simulated stuck-on or contradictory feedback, unknown protection evidence inhibits heat, STOP and fault-latch regressions, documentary review of existing protection"
+      ],
+      "physical_acceptance": "UNVERIFIED"
+    },
+    {
+      "id": "THM-OPEN-005",
+      "work_status": "ACTIVE_OFFLINE_SOFTWARE_AND_EXISTING_EVIDENCE",
+      "retain": [
+        "Existing recovery evidence reconciliation, offline image and partition analysis, synthetic update/rollback regressions"
+      ],
+      "physical_acceptance": "UNVERIFIED"
+    }
+  ],
+  "counts": {
+    "active_p0_work_items": 4,
+    "owner_reported_work_complete": 1,
+    "unverified_physical_acceptance_gates": 5,
+    "formal_decisions_pending": 249
+  },
+  "constraints": {
+    "physical_modification_authorized": false,
+    "physical_operation_authorized": false,
+    "product_acceptance": false,
+    "calibrated_reference_measurement_in_active_plan": false,
+    "independent_acceptance": false
+  },
+  "interpretation": "Closure means active task closure, not a verified electrical safety disposition. Removed physical work is deferred/out of current scope, not passed or declared irrelevant. Preserve all historical obligations and do not use missing physical evidence as permission to deploy, flash or heat. No repeated owner requests for excluded measurements; continue original non-actuating software work."
+}
