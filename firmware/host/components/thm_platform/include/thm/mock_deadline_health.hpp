@@ -31,5 +31,9 @@ public:
     MockDeadlineHealth& operator=(MockDeadlineHealth const&)=delete;
     [[nodiscard]] MockDeadlineObservation observe() noexcept {return evaluate(false);}
     [[nodiscard]] MockDeadlineObservation complete() noexcept {return evaluate(true);}
+    [[nodiscard]] MockDeadlinePort port() & noexcept {
+        return {this,[](void* p) noexcept{return static_cast<MockDeadlineHealth*>(p)->observe();}};
+    }
+    MockDeadlinePort port() &&=delete;
 };
 }
