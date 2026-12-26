@@ -56,6 +56,9 @@ def executable_section_observation(elf, image):
             segments.append((address, address + length, pos))
         pos += length
     records = []
+    ranges = []
+    entry = struct.unpack_from("<I", elf, 24)[0]
+    image_entry = struct.unpack_from("<I", image, 4)[0]
     for index, section in enumerate(resources["sections"], 1):
         if not (section["allocated"] and section["executable"] and
                 not section["nobits"] and section["bytes"]):
@@ -80,15 +83,30 @@ def executable_section_observation(elf, image):
                           memoryview(image)[payload:payload + size]
                           else "BYTE_MISMATCH")
         records.append({"section": section["name"], "bytes": size, "status": status})
+        ranges.append((address, address + size, status))
     count = sum(r["status"] == "EXACT_BYTES_MATCH" for r in records)
+    ordered = sorted(ranges)
+    high = 0
+    disjoint = True
+    for lo, hi, _ in ordered:
+        if lo < high:
+            disjoint = False
+        high = max(high, hi)
+    entry_sections = [status for lo, hi, status in ranges if lo <= entry < hi]
+    entry_match = (entry == image_entry and entry_sections == ["EXACT_BYTES_MATCH"])
+    # Section-level matches alone can double-count overlapping ELF ranges or
+    # miss an entry value outside the observed executable bytes.
+    complete = bool(records) and count == len(records)
     return {"scope": "ALLOCATED_EXECUTABLE_SECTION_VMA_BYTES_ONLY",
-            "entry_value_matches": struct.unpack_from("<I", elf, 24)[0] ==
-                                   struct.unpack_from("<I", image, 4)[0],
+            "entry_value_matches": entry == image_entry,
+            "entry_in_unique_matched_executable_section": entry_match,
+            "executable_section_ranges_nonoverlapping": disjoint,
+            "unambiguous_executable_section_and_entry_match": complete and disjoint and entry_match,
             "eligible_sections": len(records), "exact_matched_sections": count,
             "eligible_bytes": sum(r["bytes"] for r in records),
             "exact_matched_bytes": sum(r["bytes"] for r in records
                                        if r["status"] == "EXACT_BYTES_MATCH"),
-            "records": records, "complete_executable_section_match": bool(records) and count == len(records),
+            "records": records, "complete_executable_section_match": complete,
             "elf_payload_equivalence_verified": False, "bootability_verified": False,
             "physical_operation_authorized": False}
 

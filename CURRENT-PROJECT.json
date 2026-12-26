@@ -7555,7 +7555,7 @@
         "WIFI-04"
       ],
       "priority": "PRODUCT_ADMISSION_AND_MATCHED_EVIDENCE_INTAKE",
-      "next": "Verify actual generated executable section coverage; resolve qualified WF05/D07/D12 inputs and independent product admission; no mock count substitutes.",
+      "next": "Verify Rev256 exact CI and new entry/range observations. Qualified WF05/D07/D12 and independent admission remain external blockers; avoid further narrow static work without concrete defect or product benefit.",
       "product_build_authorized": false,
       "independent_review": false,
       "physical_operation_authorized": false,
@@ -7683,15 +7683,52 @@
             "executable_section_observation": {
               "revision": 255,
               "input_commit": "47ef61c75b20f6eea960b0f5392dec35d636c2f1",
-              "status": "CANDIDATE_PENDING_CI",
+              "status": "ALL_NINE_WORKFLOWS_SUCCESS",
               "scope": "ALLOCATED_EXECUTABLE_SECTION_VMA_BYTES_ONLY",
               "added_test_methods": 3,
               "expected_static_methods": 16,
-              "actual_generated_section_coverage_verified": false,
+              "actual_generated_section_coverage_verified": true,
               "elf_payload_equivalence_verified": false,
               "bootability_verified": false,
               "physical_operation_authorized": false,
-              "product_tasks_closed": 0
+              "product_tasks_closed": 0,
+              "tested_commit": "4bca37795474b5a5b9ad09bd9ccdcd01d7d65a8c",
+              "development_run_id": 51987555407,
+              "development_job_id": 160738035567,
+              "static_methods_verified": 16,
+              "normal_run_id": 51987555405,
+              "normal_job_id": 160738034905,
+              "normal_tests_verified": 219,
+              "fixed_run_id": 51987555345,
+              "fixed_job_id": 160738034743,
+              "mapped_run_id": 51987555368,
+              "mapped_job_id": 160738034954,
+              "other_run_ids": [
+                51987555461,
+                51987555434,
+                51987555341,
+                51987555374,
+                51987555447
+              ],
+              "matched_build_attempts": 5,
+              "eligible_sections_per_composition": 2,
+              "baseline_exact_matched_bytes": 121980,
+              "full_exact_matched_bytes": 135786,
+              "entry_values_equal": true,
+              "entry_range_guard": {
+                "revision": 256,
+                "input_commit": "4bca37795474b5a5b9ad09bd9ccdcd01d7d65a8c",
+                "status": "CANDIDATE_PENDING_CI",
+                "scope": "ALLOCATED_EXECUTABLE_SECTION_VMA_BYTES_ONLY",
+                "existing_complete_correspondence_required_in_mock": true,
+                "added_static_test_methods": 2,
+                "expected_static_test_methods": 18,
+                "actual_stronger_entry_range_observation_verified": false,
+                "elf_payload_equivalence_verified": false,
+                "bootability_verified": false,
+                "physical_operation_authorized": false,
+                "product_tasks_closed": 0
+              }
             }
           }
         }

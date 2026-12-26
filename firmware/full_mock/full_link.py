@@ -294,6 +294,18 @@ def verify_static_observation(base, full, partition, matched_packed, base_bytes,
                 row["allocated_file_backed_bytes"] == link["resources"]["allocated_file_backed_section_bytes"] and
                 row["allocated_nobits_bytes"] == link["resources"]["allocated_nobits_section_bytes"],
                 "static parser cross-check drift "+side)
+        code = row["executable_section_observation"]
+        require(code["scope"] == "ALLOCATED_EXECUTABLE_SECTION_VMA_BYTES_ONLY" and
+                code["complete_executable_section_match"] is True and
+                code["entry_value_matches"] is True and
+                code["eligible_sections"] > 0 and
+                code["eligible_sections"] == code["exact_matched_sections"] and
+                code["eligible_bytes"] > 0 and
+                code["eligible_bytes"] == code["exact_matched_bytes"] and
+                code["elf_payload_equivalence_verified"] is False and
+                code["bootability_verified"] is False and
+                code["physical_operation_authorized"] is False,
+                "mock executable section correspondence drift "+side)
     require(observation["application_capacity_bytes"] == partition["app_capacity_bytes"] and
             observation["partition_table_sha256"] == partition["table"]["table_sha256"],
             "static parser capacity drift")

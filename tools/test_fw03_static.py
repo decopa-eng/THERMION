@@ -239,6 +239,53 @@ class StaticTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "address wrap"):
             executable_section_observation(elf, pack([0xfffffff8]))
 
+    def test_entry_must_be_in_unique_matched_section(self):
+        def pack(entry):
+            raw = bytearray(24)
+            raw[0], raw[1] = 0xe9, 1
+            raw[12:14] = b"\x05\x00"
+            struct.pack_into("<I", raw, 4, entry)
+            raw.extend(struct.pack("<II", 0x42000000, 16))
+            raw.extend(b"\0"*16)
+            raw.extend(b"\0"*((15-len(raw))%16))
+            raw.append(0xef)
+            return bytes(raw)
+        elf = fixture()
+        for entry, image_entry, expected in (
+                (0x42000000, 0x42000000, True),
+                (0x4200000f, 0x4200000f, True),
+                (0x42000010, 0x42000010, False),
+                (0, 0, False),
+                (0x42000000, 0x42000004, False)):
+            struct.pack_into("<I", elf, 24, entry)
+            r = executable_section_observation(bytes(elf), pack(image_entry))
+            with self.subTest(entry=entry, image_entry=image_entry):
+                self.assertTrue(r["complete_executable_section_match"])
+                self.assertEqual(r["entry_in_unique_matched_executable_section"], expected)
+                self.assertEqual(r["unambiguous_executable_section_and_entry_match"], expected)
+
+    def test_overlapping_elf_executable_ranges_not_unambiguous(self):
+        elf = fixture()
+        struct.pack_into("<I", elf, 24, 0x42000000)
+        # Reuse a synthetic section-table row to model an overlapping range,
+        # without altering any actual target artifact or partition layout.
+        row = 128 + 3*40
+        struct.pack_into("<IIIII", elf, row+4, 1, 6, 0x42000004, 404, 12)
+        raw = bytearray(24)
+        raw[0], raw[1] = 0xe9, 1
+        raw[12:14] = b"\x05\x00"
+        struct.pack_into("<I", raw, 4, 0x42000000)
+        raw.extend(struct.pack("<II", 0x42000000, 16))
+        raw.extend(elf[400:416])
+        raw.extend(b"\0"*((15-len(raw))%16))
+        raw.append(0xef)
+        r = executable_section_observation(bytes(elf), bytes(raw))
+        self.assertEqual(r["exact_matched_sections"], 2)
+        self.assertTrue(r["complete_executable_section_match"])
+        self.assertTrue(r["entry_in_unique_matched_executable_section"])
+        self.assertFalse(r["executable_section_ranges_nonoverlapping"])
+        self.assertFalse(r["unambiguous_executable_section_and_entry_match"])
+
 
 if __name__ == "__main__":
     unittest.main()
