@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "revision": 312,
+  "status": "OFFLINE_CLOSED_PRINTER_SCHEMA_VERIFIED_NOT_PORT_BINDING",
+  "scope": "SAME_AGENT_OFFLINE_SYNTHETIC_PRINTER_SCHEMA_DECODER",
+  "tested_commit": "5f2b2e71a1163b02e3035d8cde80dab37fab57ba",
+  "previous_verified_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV307.json",
+    "blob_sha": "fcc06af5f3d1ef18b200b8820ceffa9f1d4ea334"
+  },
+  "previous_offline_evidence": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV311-OFFLINE.json",
+    "blob_sha": "b190afdc0a9ff77208b0706b688f834843bdc7a5"
+  },
+  "source_blobs": {
+    "tools/offline/printer_advisory_schema.hpp": "4db7564c4427cc8d380fda9501e4892840019ad7",
+    "tools/test_printer_advisory_schema.cpp": "72b4eb7e90dc74e76512b94fb5cb9b807c86a700",
+    ".github/workflows/offline-printer-schema.yml": "562e12be3cf5fa10e32d7731e36b42c3c2a2e352",
+    "tools/offline/printer_advisory_model.hpp": "4332b307dc1e115cb55b8fc73471e21a65533267",
+    "tools/offline/bounded_json_syntax.hpp": "38ffb490c659233238fc95228809f9fa52ebe586",
+    "spec/neutral/BEHAVIORAL-SPECIFICATION.md": "e8c3fcefbca20278c927d122f50f078696126568",
+    "spec/MODULE-PORTS.json": "c2a2dfb84359d285d6e76852226c88c73991fd76",
+    "spec/review/TECHNICAL-EVIDENCE-REV311-OFFLINE.json": "b190afdc0a9ff77208b0706b688f834843bdc7a5",
+    "spec/review/TECHNICAL-EVIDENCE-REV307.json": "fcc06af5f3d1ef18b200b8820ceffa9f1d4ea334"
+  },
+  "source_recheck": {
+    "matched": 9,
+    "total": 9
+  },
+  "related_open_bindings": [
+    "BIND-32",
+    "BIND-33",
+    "BIND-34",
+    "BIND-35"
+  ],
+  "technical_change": "Original tools-only closed synthetic normalized JSON schema composed with pinned syntax validator and typed advisory owner. Mandatory provider/model/firmware/link/session/sequence, at least one typed field with required at/value; explicit null differs from omitted; duplicate decoded ASCII keys and unknown keys rejected. Checked uint64 and int32 integer conversion, progress permille bounded to 1000; fractional/exponent numbers refused by integer schema. External expected identity must match; separate actual advisory model verifies session, sequence, freshness and configured fixture bounds. No command field, automatic acknowledgement or authority.",
+  "ci": {
+    "run_id": 52026307889,
+    "jobs": [
+      {
+        "id": 160862002840,
+        "profile": "OFF",
+        "checks": 60,
+        "conclusion": "success",
+        "checkout_verified": true
+      },
+      {
+        "id": 160862002619,
+        "profile": "ON",
+        "checks": 60,
+        "conclusion": "success",
+        "checkout_verified": true
+      }
+    ],
+    "compile_time_checks_per_profile": 3,
+    "warning_and_sanitizer_error_markers": 0,
+    "previous_guard": {
+      "run_id": 52025809088,
+      "job_id": 160860387444,
+      "negative_cases_rejected": 15,
+      "conclusion": "success"
+    },
+    "previous_docs_run": 52025809126,
+    "previous_final_regressions": [
+      52025862515,
+      52025862487,
+      52025862486
+    ]
+  },
+  "port_gap_rows": [
+    {
+      "id": "BIND-14",
+      "port": "raw_actuator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-20",
+      "port": "network_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-23",
+      "port": "remote_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-24",
+      "port": "application_ingress",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-25",
+      "port": "api_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-26",
+      "port": "api_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-27",
+      "port": "wifi_setup",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-28",
+      "port": "credential_store",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-29",
+      "port": "printer_http",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-30",
+      "port": "printer_mqtt",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-31",
+      "port": "printer_ws",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-32",
+      "port": "printer_observation_bambu",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-33",
+      "port": "printer_observation_klipper",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-34",
+      "port": "printer_observation_snapmaker",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-35",
+      "port": "printer_observation_prusa",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-36",
+      "port": "maintenance_admission",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-37",
+      "port": "maintenance_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-38",
+      "port": "flash_operation_lease",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-39",
+      "port": "update_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-57",
+      "port": "http_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-58",
+      "port": "mqtt_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-59",
+      "port": "websocket_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-60",
+      "port": "boot_evidence",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-61",
+      "port": "maintenance_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-62",
+      "port": "maintenance_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 0,
+    "new_partial_assertion_anchors": 0,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 1,
+    "bindings_with_partial_fixture_assertion": 37,
+    "bindings_without_partial_fixture_assertion": 25
+  },
+  "new_binding_anchors": 0,
+  "limitations": [
+    "Closed internal synthetic schema, not a real printer provider dialect or transport payload integration. ASCII schema names and enum values only; equivalent ASCII Unicode escapes decoded before equality. Non-ASCII keys, unknown fields and noninteger number forms intentionally rejected.",
+    "Expected source/session identity and local tick provenance supplied by trusted fixture composition; matching identifiers does not authenticate remote sources. Decoder alone does not establish freshness, configured range or capability; actual advisory model handles those checks.",
+    "Byte/token/depth limits 1024/64/2 and word capacity 24 are fixture implementation choices, not qualified product limits. No measured target resources, concurrency, real provider/consumer integration, commands, product admission or physical operation. BIND-32/33/34/35 remain open."
+  ],
+  "full_product_admission": false,
+  "runtime_binding_verified": false,
+  "independent_acceptance": false,
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
