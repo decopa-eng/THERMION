@@ -4147,12 +4147,237 @@
     "mock_partition_budget": {
       "revision": 205,
       "input_commit": "576d45f76b47c1d221434e5881ec490e786b7b87",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "VERIFIED",
       "scope": "SDK_GENERATED_MOCK_SINGLE_APP_PARTITION_ONLY",
       "matched_table_required": true,
       "added_test_methods": 8,
       "normal_full_test_methods": 98,
       "device_geometry_verified": false,
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0,
+      "tested_commit": "d2d9951793ae0af9dd23e3ecb7c6815fd1e830a9",
+      "run_id": 51883019179,
+      "job_id": 160406601694,
+      "checkout_verified": true,
+      "normal_full_test_methods_verified": 98,
+      "receipt": {
+        "app_capacity_bytes": 1048576,
+        "artifacts_retained": false,
+        "authenticated": false,
+        "baseline_image_bytes": 156288,
+        "baseline_remaining_bytes": 892288,
+        "bootloader_image_measured": false,
+        "device_geometry_verified": false,
+        "full_image_bytes": 170096,
+        "full_remaining_bytes": 878480,
+        "mock_partition_capacity_verified": true,
+        "physical_operation_authorized": false,
+        "product_image_measured": false,
+        "runtime_measured": false,
+        "scope": "SDK_GENERATED_MOCK_SINGLE_APP_PARTITION_ONLY",
+        "table": {
+          "authenticated": false,
+          "filename": "partitions_singleapp.csv",
+          "flash_size_bytes": 2097152,
+          "partitions": [
+            {
+              "flags": 0,
+              "kind": 1,
+              "label": "nvs",
+              "offset": 36864,
+              "size": 24576,
+              "subtype": 2
+            },
+            {
+              "flags": 0,
+              "kind": 1,
+              "label": "phy_init",
+              "offset": 61440,
+              "size": 4096,
+              "subtype": 1
+            },
+            {
+              "flags": 0,
+              "kind": 0,
+              "label": "factory",
+              "offset": 65536,
+              "size": 1048576,
+              "subtype": 0
+            }
+          ],
+          "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+          "table_bytes": 3072,
+          "table_offset": 32768,
+          "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+          "write_authorized": false
+        },
+        "write_authorized": false
+      },
+      "mapped_run_id": 51883019204,
+      "mapped_job_id": 160406601742,
+      "mapped_partition_receipts": [
+        {
+          "app_capacity_bytes": 1048576,
+          "artifacts_retained": false,
+          "authenticated": false,
+          "baseline_image_bytes": 156288,
+          "baseline_remaining_bytes": 892288,
+          "bootloader_image_measured": false,
+          "device_geometry_verified": false,
+          "full_image_bytes": 170096,
+          "full_remaining_bytes": 878480,
+          "mock_partition_capacity_verified": true,
+          "physical_operation_authorized": false,
+          "product_image_measured": false,
+          "runtime_measured": false,
+          "scope": "SDK_GENERATED_MOCK_SINGLE_APP_PARTITION_ONLY",
+          "table": {
+            "authenticated": false,
+            "filename": "partitions_singleapp.csv",
+            "flash_size_bytes": 2097152,
+            "partitions": [
+              {
+                "flags": 0,
+                "kind": 1,
+                "label": "nvs",
+                "offset": 36864,
+                "size": 24576,
+                "subtype": 2
+              },
+              {
+                "flags": 0,
+                "kind": 1,
+                "label": "phy_init",
+                "offset": 61440,
+                "size": 4096,
+                "subtype": 1
+              },
+              {
+                "flags": 0,
+                "kind": 0,
+                "label": "factory",
+                "offset": 65536,
+                "size": 1048576,
+                "subtype": 0
+              }
+            ],
+            "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+            "table_bytes": 3072,
+            "table_offset": 32768,
+            "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+            "write_authorized": false
+          },
+          "write_authorized": false
+        },
+        {
+          "app_capacity_bytes": 1048576,
+          "artifacts_retained": false,
+          "authenticated": false,
+          "baseline_image_bytes": 156288,
+          "baseline_remaining_bytes": 892288,
+          "bootloader_image_measured": false,
+          "device_geometry_verified": false,
+          "full_image_bytes": 170096,
+          "full_remaining_bytes": 878480,
+          "mock_partition_capacity_verified": true,
+          "physical_operation_authorized": false,
+          "product_image_measured": false,
+          "runtime_measured": false,
+          "scope": "SDK_GENERATED_MOCK_SINGLE_APP_PARTITION_ONLY",
+          "table": {
+            "authenticated": false,
+            "filename": "partitions_singleapp.csv",
+            "flash_size_bytes": 2097152,
+            "partitions": [
+              {
+                "flags": 0,
+                "kind": 1,
+                "label": "nvs",
+                "offset": 36864,
+                "size": 24576,
+                "subtype": 2
+              },
+              {
+                "flags": 0,
+                "kind": 1,
+                "label": "phy_init",
+                "offset": 61440,
+                "size": 4096,
+                "subtype": 1
+              },
+              {
+                "flags": 0,
+                "kind": 0,
+                "label": "factory",
+                "offset": 65536,
+                "size": 1048576,
+                "subtype": 0
+              }
+            ],
+            "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+            "table_bytes": 3072,
+            "table_offset": 32768,
+            "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+            "write_authorized": false
+          },
+          "write_authorized": false
+        }
+      ],
+      "mapped_gate_pass": true,
+      "all_eight_workflows_success": true,
+      "workflow_runs": [
+        {
+          "id": 51883019218,
+          "name": "Development workflow consistency",
+          "conclusion": "success"
+        },
+        {
+          "id": 51883019173,
+          "name": "Neutral specification consistency",
+          "conclusion": "success"
+        },
+        {
+          "id": 51883019164,
+          "name": "Independent review preparation",
+          "conclusion": "success"
+        },
+        {
+          "id": 51883019322,
+          "name": "WF14 offline image compatibility",
+          "conclusion": "success"
+        },
+        {
+          "id": 51883019214,
+          "name": "Documentation consistency",
+          "conclusion": "success"
+        },
+        {
+          "id": 51883019240,
+          "name": "WF04 WF11 WF14 extended mock link",
+          "conclusion": "success"
+        },
+        {
+          "id": 51883019179,
+          "name": "WF04 full bounded mock integration link",
+          "conclusion": "success"
+        },
+        {
+          "id": 51883019204,
+          "name": "WF04 bounded mock debug-path mapping experiment",
+          "conclusion": "success"
+        }
+      ],
+      "warning_markers": 0
+    },
+    "regulation_bounded_arithmetic_candidate": {
+      "revision": 206,
+      "input_commit": "d2d9951793ae0af9dd23e3ecb7c6815fd1e830a9",
+      "status": "CANDIDATE_PENDING_CI",
+      "scope": "DIMENSIONLESS_NON_ACTUATING_NUMERIC_MOCK_ONLY",
+      "baseline_static_frame_bytes": 48,
+      "added_checks_per_profile": 3456,
+      "reference_arithmetic_bits": 64,
+      "candidate_arithmetic_bits": 32,
       "physical_operation_authorized": false,
       "product_tasks_closed": 0
     }

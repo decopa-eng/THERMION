@@ -1,4 +1,5 @@
 #include "thm/mock_regulation.hpp"
+#include <algorithm>
 #include <cstdio>
 #include <limits>
 #include <type_traits>
@@ -79,6 +80,28 @@ int main(){
     MockRegulation negative({10000,10000,10000,1000});
     expect(negative.evaluate(input(0,-10000,10000)),S::baseline,0,0,"negative extreme baseline");
     expect(negative.evaluate(input(1000,-10000,10000)),S::calculated_mock,0,0,"negative extreme");
+    // Independent 64-bit reference for the original dimensionless arithmetic.
+    // Exercise saturation, unwinding, zero/max gains and long intervals
+    // over consecutive samples without changing the admitted reference.
+    for(auto kp:{0,1,9999,10000}) for(auto ki:{0,1,9999,10000})
+    for(auto ceiling:{1,9999,10000}) for(auto ref:{-10000,0,10000})
+    for(Tick dt:{Tick{1},Tick{999},Tick{1000}}) {
+        MockRegulation candidate({kp,ki,ceiling,1000});
+        Tick tick=0;
+        std::int64_t integral=0;
+        auto const upper=static_cast<std::int64_t>(ceiling);
+        expect(candidate.evaluate(input(tick,ref,0)),S::baseline,0,0,"arithmetic reference baseline");
+        for(auto observation:{-10000,-1,0,1,10000,0,-10000}) {
+            tick+=dt;
+            auto const error=static_cast<std::int64_t>(ref)-observation;
+            auto const proportional=error*kp;
+            auto const next=std::clamp(integral+error*ki*static_cast<std::int64_t>(dt),std::int64_t{0},upper);
+            if(!(proportional+next>upper&&next>integral)) integral=next;
+            auto const expected=std::clamp(proportional+integral,std::int64_t{0},upper);
+            expect(candidate.evaluate(input(tick,ref,observation)),S::calculated_mock,
+                   static_cast<std::int32_t>(expected),integral,"64-bit reference parity");
+        }
+    }
     using B=NumericBoundaryStatus;
     constexpr MockSensorConfig sc{11,22,{1,2,3},10,2};
     constexpr NumericSnapshotConfig bc{cfg,sc,7};

@@ -46,17 +46,23 @@ NumericMockResult MockRegulation::evaluate(NumericMockInput const& in) noexcept 
         reset_state();return {S::invalid_input,0,0};
     }
     last_step_=in.now;
-    // All products bounded by the synthetic domain (2e4 * 1e4 * 1e3).
-    auto const error=static_cast<std::int64_t>(in.reference)-in.observation;
+    // Dimensionless fixture bounds: error <= 20000 in magnitude, gains
+    // <= 10000, interval in [1,1000], integral always in [0,ceiling].
+    // Clipping the per-tick increment to +/-ceiling before multiplying
+    // preserves the final clamp: an increment beyond either bound already
+    // reaches that bound for any admitted interval and prior integral.
+    auto const error=in.reference-in.observation;
     auto const proportional=error*config_.kp;
-    auto const upper=static_cast<std::int64_t>(config_.ceiling);
-    auto const candidate=std::clamp(integral_+error*config_.ki*static_cast<std::int64_t>(dt),std::int64_t{0},upper);
+    auto const upper=config_.ceiling;
+    auto const previous=static_cast<std::int32_t>(integral_);
+    auto const increment=std::clamp(error*config_.ki,-upper,upper);
+    auto const candidate=std::clamp(previous+increment*static_cast<std::int32_t>(dt),std::int32_t{0},upper);
     // Suppress increases into upper saturation; negative error may drain
     // the nonnegative integral even when the lower bound is active.
     auto const trial=proportional+candidate;
-    if(!(trial>upper&&candidate>integral_))
+    if(!(trial>upper&&candidate>previous))
         integral_=candidate;
-    auto const bounded=std::clamp(proportional+integral_,std::int64_t{0},upper);
+    auto const bounded=std::clamp(proportional+static_cast<std::int32_t>(integral_),std::int32_t{0},upper);
     return {S::calculated_mock,static_cast<std::int32_t>(bounded),integral_};
 }
 MockRegulationBoundary::MockRegulationBoundary(NumericSnapshotConfig c) noexcept
