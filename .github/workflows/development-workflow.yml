@@ -25,6 +25,8 @@ on:
       - 'PRODUCT-SCOPE-DOSSIER.json'
       - 'tools/check_product_scope_dossier.cjs'
       - 'tools/check_technical_evidence_ledger.cjs'
+      - 'tools/board_resource_model.hpp'
+      - 'tools/test_board_resource_model.cpp'
       - 'spec/review/TECHNICAL-EVIDENCE-REV*.json'
       - 'spec/neutral/BEHAVIORAL-SPECIFICATION.json'
       - 'spec/review/DECISIONS.json'
@@ -70,6 +72,8 @@ on:
       - 'PRODUCT-SCOPE-DOSSIER.json'
       - 'tools/check_product_scope_dossier.cjs'
       - 'tools/check_technical_evidence_ledger.cjs'
+      - 'tools/board_resource_model.hpp'
+      - 'tools/test_board_resource_model.cpp'
       - 'spec/review/TECHNICAL-EVIDENCE-REV*.json'
       - 'spec/neutral/BEHAVIORAL-SPECIFICATION.json'
       - 'spec/review/DECISIONS.json'
@@ -108,6 +112,10 @@ jobs:
         run: node tools/check_product_scope_dossier.cjs
       - name: Verify technical evidence ledger and reject invalid attributions
         run: node tools/check_technical_evidence_ledger.cjs
+      - name: Test symbolic board resource namespace and lifecycle (host only)
+        run: |
+          g++ -std=gnu++23 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie tools/test_board_resource_model.cpp -o /tmp/thm-board-resource-model
+          /tmp/thm-board-resource-model
       - name: Test paired optimization evidence intake (synthetic files only)
         run: node tools/test_optimization_intake.cjs
       - name: Test FW-03 offline static artifact semantics (synthetic only)
