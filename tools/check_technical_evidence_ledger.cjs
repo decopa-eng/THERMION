@@ -309,3 +309,24 @@ function selftest275(v,read){
  let n=0;for(const mutate of cases){const x=JSON.parse(JSON.stringify(v));mutate(x);let rejected=false;try{validate275(x,read)}catch{rejected=true}if(!rejected)throw Error("Rev275 accepted invalid case "+n);++n;}return {...counts,negative_cases_rejected:n};
 }
 console.log("THERMION_EXECUTION_CONTEXT_LEDGER "+JSON.stringify(selftest275(j("spec/review/TECHNICAL-EVIDENCE-REV275.json"),read)));
+
+function validate276(v,read){
+ const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const paths=["spec/review/TECHNICAL-EVIDENCE-REV275.json","spec/review/DECISIONS.json","spec/MODULE-PORTS.json","firmware/host/components/thm_local_ui/include/thm/mock_local_indicator.hpp","tools/test_local_indicator_binding.cpp",".github/workflows/local-indicator-binding.yml","firmware/host/components/thm_local_ui/mock_local_ui.cpp","firmware/host/components/thm_diagnostics/mock_diagnostics.cpp"];
+ req(eq(Object.keys(v.source_blobs),paths),"Rev276 source inventory");for(const p of paths)req(read(p).sha===v.source_blobs[p],"Rev276 source pin "+p);
+ const prev=JSON.parse(read(paths[0]).content),formal=JSON.parse(read(paths[1]).content),port=JSON.parse(read(paths[2]).content).bindings[46],id="BIND-47";
+ req(v.schema_version===1&&v.revision===276&&v.scope==="SAME_AGENT_HOST_ONLY_LOCAL_INDICATOR_FIXTURE"&&v.tested_commit==="e6c0ac202054db1f4ea950a6f0528ed1e11f4eef"&&v.previous_ledger.path===paths[0]&&v.previous_ledger.blob_sha===read(paths[0]).sha,"Rev276 identity");
+ req(formal.decisions.length===249&&formal.decisions.every(x=>x.disposition==="PENDING_INDEPENDENT_REVIEW")&&v.product_acceptance===false&&v.physical_operation_authorized===false,"Rev276 formal scope");
+ req(port.id==="local_indicator"&&port.provider==="fixture:host_input"&&eq(port.consumers,["thm_local_ui"])&&eq(port.profiles,["host_mock"]),"Rev276 declared host binding");
+ const b=v.binding;
+ req(b.id===id&&b.port===port.id&&b.provider===port.provider&&b.consumer===port.consumers[0]&&b.disposition==="PARTIAL_HOST_FIXTURE_ASSERTION_ANCHORED"&&b.runtime_binding_verified===false&&b.product_acceptance===false&&b.independent_acceptance===false,"Rev276 binding scope");
+ req(prev.port_gap_rows.filter(x=>x.id===id).length===1&&eq(v.port_gap_rows,prev.port_gap_rows.filter(x=>x.id!==id))&&v.port_gap_rows.some(x=>x.id==="BIND-48"),"Rev276 gap conservation");
+ req(v.ci.run_id===52008463770&&eq(v.ci.jobs,[{id:160804958929,profile:"OFF",checks:14,conclusion:"success",checkout_verified:true},{id:160804959132,profile:"ON",checks:14,conclusion:"success",checkout_verified:true}])&&v.ci.compile_time_checks_per_profile===2&&v.ci.warning_and_sanitizer_error_markers===0,"Rev276 CI identity");
+ const counts={...prev.counts,requirements_reclassified:0,new_partial_assertion_anchors:0,new_binding_anchors:1,bindings_with_partial_fixture_assertion:prev.counts.bindings_with_partial_fixture_assertion+1,bindings_without_partial_fixture_assertion:v.port_gap_rows.length};
+ req(eq(v.counts,counts),"Rev276 derived counts");return counts;
+}
+function selftest276(v,read){
+ const counts=validate276(v,read),cases=[x=>x.source_blobs["tools/test_local_indicator_binding.cpp"]="0".repeat(40),x=>x.tested_commit="0".repeat(40),x=>x.binding.id="BIND-48",x=>x.binding.provider="thm_hal",x=>x.binding.runtime_binding_verified=true,x=>x.binding.independent_acceptance=true,x=>x.binding.product_acceptance=true,x=>x.port_gap_rows.pop(),x=>x.port_gap_rows=x.port_gap_rows.filter(y=>y.id!=="BIND-48"),x=>x.ci.jobs.pop(),x=>x.ci.jobs[0].checks=15,x=>x.ci.jobs[1].conclusion="failure",x=>x.ci.jobs[1].checkout_verified=false,x=>x.counts.formal_independent_pending=248,x=>x.counts.bindings_without_partial_fixture_assertion=38,x=>x.physical_operation_authorized=true];
+ let n=0;for(const mutate of cases){const x=JSON.parse(JSON.stringify(v));mutate(x);let rejected=false;try{validate276(x,read)}catch{rejected=true}if(!rejected)throw Error("Rev276 accepted invalid case "+n);++n;}return {...counts,negative_cases_rejected:n};
+}
+console.log("THERMION_LOCAL_INDICATOR_LEDGER "+JSON.stringify(selftest276(j("spec/review/TECHNICAL-EVIDENCE-REV276.json"),read)));
