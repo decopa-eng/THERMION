@@ -66,6 +66,7 @@ class System final {
     MockSafety safety_;
     MockModes modes_{7};
     bool available_{true};
+    bool local_stream_available_{true};
     bool journal_clear_{true};
     bool diag_available_{true};
     bool terminal_gate_{};
@@ -86,7 +87,7 @@ class System final {
             good,good,good,good,good,good};
     }
     [[nodiscard]] ModeEvidence evidence() const noexcept {
-        return {clock_.port().now(),7,available_&&journal_clear_&&config_.view().has_value()&&
+        return {clock_.port().now(),7,available_&&local_stream_available_&&journal_clear_&&config_.view().has_value()&&
             !terminal_gate_&&runtime_.state()==Lifecycle::running,last_.current==0&&last_.latched==0};
     }
     void refresh() noexcept {
@@ -146,7 +147,16 @@ public:
     [[nodiscard]] LocalInputEvent event(std::uint64_t seq,MockIntent mode=MockIntent::manual_heat)const noexcept {
         return {12,seq,modes_.view().generation,mode,20,false};
     }
-    [[nodiscard]] LocalInputResult input(LocalInputEvent const& e) noexcept{return ui_.input(e);}
+    [[nodiscard]] LocalInputResult input(LocalInputEvent const& e) noexcept {
+        auto const result=ui_.input(e);
+        // The dedicated STOP callback has already run on first loss. Keep
+        // the independent local-source evidence false for this root's life.
+        if(result.status==LocalInputStatus::stream_lost&&local_stream_available_){
+            local_stream_available_=false;
+            (void)inspect();
+        }
+        return result;
+    }
     [[nodiscard]] LocalStopStatus local_stop() noexcept{return ui_.stop();}
     void diagnostic_available(bool value) noexcept{diag_available_=value;}
     void source_available(bool value) noexcept{available_=value;(void)inspect();}
@@ -300,7 +310,8 @@ int main(){
         check(result.status==LocalInputStatus::stream_lost&&
               result.loss_stop==LocalStopStatus::delivered_mock&&!result.mode_result,
               "loss invokes dedicated STOP without forwarding");
-        check(s.mode().stop_asserted()&&s.mode().generation!=generation,"loss revokes old authority");
+        check(s.mode().stop_asserted()&&!s.mode().ready&&s.mode().generation!=generation,
+              "loss revokes old authority and local readiness");
         denied(s.request(before),R::stop_asserted,"loss denies old output");
         check(local_storage.preference_writes==0&&local_storage.fault_writes==0,
               "loss STOP has no storage prerequisite");
@@ -314,7 +325,15 @@ int main(){
         check(history.latest&&history.latest->signal==(scenario==0?E::stop_observed:E::startup),
               "optional diagnostic history cannot affect STOP");
         check(s.local_stop()==LocalStopStatus::delivered_mock,"dedicated STOP remains callable after loss");
-        check(s.advance()&&s.mode().stop_asserted(),"runtime step cannot restore intent");
+        check(s.advance()&&s.mode().stop_asserted()&&!s.mode().ready,"runtime step cannot restore intent or readiness");
+        s.source_available(false);
+        s.source_available(true);
+        check(s.mode().stop_asserted()&&!s.mode().ready,"context recovery cannot repair local stream");
+        local_storage.fail_preferences=false;local_storage.fail_faults=false;
+        check(s.reload_preferences().status==C::loaded&&!s.mode().ready,
+              "storage recovery cannot repair local stream");
+        check(s.input(s.event(5)).status==LocalInputStatus::stream_lost&&
+              s.mode().stop_asserted()&&!s.mode().ready,"later input remains unavailable");
         check(s.shutdown()&&s.lifecycle()==Lifecycle::stopped,"loss does not prevent shutdown");
         check(local_storage.preference_writes==0&&local_storage.fault_writes==0,
               "shutdown after loss needs no implicit writes");
@@ -322,9 +341,9 @@ int main(){
     // New synthetic root: not a durable session identity or replay proof.
     Store fresh_storage;
     System fresh_root(fresh_storage);
-    check(fresh_root.mode().stop_asserted(),"new root starts stopped");
+    check(fresh_root.mode().stop_asserted()&&fresh_root.mode().ready,"new root starts stopped with available stream");
     check(fresh_root.input(fresh_root.event(1)).mode_result==M::admitted_mock,
           "new synthetic root needs explicit input");
-        std::printf("THERMION_FULL_HOST_CHECKS %u/%u\n",checks-failures,checks);
+    std::printf("THERMION_FULL_HOST_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

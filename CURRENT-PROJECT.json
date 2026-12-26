@@ -524,7 +524,7 @@
       "local_stream_loss_regression": {
         "revision": 184,
         "input_commit": "dae04a6b9839df8c02f041f8ef45063ef3c76375",
-        "status": "CANDIDATE_PENDING_CI",
+        "status": "HOST_VERIFIED",
         "task_references": [
           "THM-WP-LOC-07",
           "THM-WP-HAL-04"
@@ -532,7 +532,32 @@
         "scope": "SERIALIZED_TEST_ONLY_ALL_14_HOST_MODULES",
         "scenarios": 2,
         "physical_operation_authorized": false,
-        "product_tasks_closed": 0
+        "product_tasks_closed": 0,
+        "tested_commit": "90730aaa8e521123fac932189cf58ae00bfe1cbe",
+        "host_run_id": 51870758842,
+        "jobs": [
+          160367150937,
+          160367151141
+        ],
+        "checkout_verified": true,
+        "full_host_checks_per_profile": 87,
+        "ctest_per_profile": 113,
+        "warning_and_sanitizer_error_markers": 0,
+        "consistency_runs": [
+          51870758804,
+          51870758958,
+          51870758794,
+          51870758818
+        ],
+        "readiness_correction": {
+          "revision": 185,
+          "input_commit": "90730aaa8e521123fac932189cf58ae00bfe1cbe",
+          "status": "CANDIDATE_PENDING_CI",
+          "scope": "TEST_ONLY_COMPOSITION_ROOT_LOCAL_SOURCE_EVIDENCE",
+          "added_checks_per_profile": 6,
+          "physical_operation_authorized": false,
+          "product_tasks_closed": 0
+        }
       }
     },
     "target_mock": {
