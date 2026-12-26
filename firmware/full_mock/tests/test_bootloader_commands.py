@@ -1,12 +1,14 @@
 """Synthetic bootloader compile-command inventory tests."""
 import copy
 import unittest
+import tempfile
 import sys
 from pathlib import Path
 
 # The tests must also run alone, before full_link initializes sibling imports.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "update_mock"))
-from bootloader_commands import inspect_commands
+from bootloader_commands import (inspect_commands, inspect_generated_exception,
+                                 DUMMY_SOURCE, DUMMY_OBJECT, DUMMY_EXCEPTION)
 
 
 def row(root):
@@ -64,6 +66,43 @@ class BootloaderCommandTests(unittest.TestCase):
             self.assertEqual(q["exceptions"], [{"category": "missing",
                 "source": "/thm-work/target_mock/generated.S", "object": "a.obj"}])
         self.assertEqual(*results)
+
+    def test_generated_exception_contents(self):
+        observation = dict(exceptions=[DUMMY_EXCEPTION], missing=1, duplicate=0, conflicting=0)
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            source, obj = base / DUMMY_SOURCE, base / DUMMY_OBJECT
+            obj.parent.mkdir(parents=True)
+            obj.write_bytes(b"synthetic object")
+            source.write_bytes(b"")
+            result = inspect_generated_exception(base, observation)
+            self.assertTrue(result["source_empty"])
+            self.assertEqual(result["source_bytes"], 0)
+            self.assertFalse(result["actual_execution_attested"])
+            source.write_bytes(b"int unexpected;")
+            result = inspect_generated_exception(base, observation)
+            self.assertFalse(result["source_empty"])
+            self.assertEqual(result["source_bytes"], 15)
+
+    def test_generated_exception_rejects_wrong_identity(self):
+        observation = dict(exceptions=[DUMMY_EXCEPTION], missing=1, duplicate=0, conflicting=0)
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            source, obj = base / DUMMY_SOURCE, base / DUMMY_OBJECT
+            obj.parent.mkdir(parents=True)
+            obj.write_bytes(b"synthetic object")
+            with self.assertRaisesRegex(ValueError, "file identity"):
+                inspect_generated_exception(base, observation)
+            source.symlink_to(obj)
+            with self.assertRaisesRegex(ValueError, "file identity"):
+                inspect_generated_exception(base, observation)
+            source.unlink()
+            source.write_bytes(b"")
+            with self.assertRaisesRegex(ValueError, "mapping exception"):
+                inspect_generated_exception(base, dict(observation, missing=2))
+            obj.write_bytes(b"")
+            with self.assertRaisesRegex(ValueError, "file size"):
+                inspect_generated_exception(base, observation)
 
     def test_semantic_drift(self):
         a,b=row("/work"),row("/work-alt")

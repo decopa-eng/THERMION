@@ -131,6 +131,41 @@ class BootloaderReproTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "exception evidence missing"):
             result()
 
+    def test_generated_exception_pair(self):
+        self.mapped_pair()
+        source = "/thm-work/target_mock/build/bootloader/project_elf_src_esp32c3.c"
+        obj = "CMakeFiles/bootloader.elf.dir/project_elf_src_esp32c3.c.obj"
+        for boot, app in ((self.a, self.app), (self.b, self.app2)):
+            boot["command_observation"] = {
+                "scope": "BOOTLOADER_COMPILE_DATABASE_OBSERVATION", "root": app["work_path"],
+                "actual_execution_attested": False, "matched": 114, "missing": 1,
+                "duplicate": 0, "conflicting": 0, "total": 115, "all_commands_mapped": False,
+                "raw_sha256": "a"*64, "normalized_sha256": "c"*64,
+                "exceptions": [{"category": "missing", "source": source, "object": obj}]}
+            boot["generated_exception"] = {
+                "scope": "LOCALIZED_GENERATED_SOURCE_OBSERVATION",
+                "source": source, "object": obj, "source_bytes": 0, "source_empty": True,
+                "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "object_bytes": 128, "object_sha256": "f"*64, "actual_execution_attested": False}
+        def result():
+            return compare_boot(self.a, self.b, self.app, self.app2, "a"*40, mapped=True)
+        self.assertTrue(result()["generated_exception"]["both_sources_empty"])
+        self.assertFalse(result()["bootloader_debug_mapping_audited"])
+        self.assertFalse(result()["bootloader_reproducibility_verified"])
+        self.b["generated_exception"]["object_sha256"] = "e"*64
+        self.assertFalse(result()["generated_exception"]["object_hashes_equal"])
+        self.b["generated_exception"]["source_sha256"] = "9"*64
+        with self.assertRaisesRegex(ValueError, "content evidence"):
+            result()
+        self.b["generated_exception"].update(source_bytes=1, source_empty=False)
+        self.assertFalse(result()["generated_exception"]["both_sources_empty"])
+        self.b["generated_exception"]["object"] = "other.obj"
+        with self.assertRaisesRegex(ValueError, "exception binding"):
+            result()
+        del self.b["generated_exception"]
+        with self.assertRaisesRegex(ValueError, "pair missing"):
+            result()
+
     def test_binding(self):
         self.b["application_elf_sha256"] = "9"*64
         with self.assertRaisesRegex(ValueError, "application binding"):

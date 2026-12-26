@@ -45,3 +45,31 @@ def inspect_commands(rows, root):
             "raw_sha256":digest(canonical(rows)), "normalized_sha256":digest(canonical(normalized)),
             "exceptions":sorted(exceptions, key=lambda row: row["object"]),
             "actual_execution_attested":False}
+
+
+DUMMY_SOURCE = "project_elf_src_esp32c3.c"
+DUMMY_OBJECT = "CMakeFiles/bootloader.elf.dir/" + DUMMY_SOURCE + ".obj"
+DUMMY_EXCEPTION = {"category": "missing",
+                   "source": "/thm-work/target_mock/build/bootloader/" + DUMMY_SOURCE,
+                   "object": DUMMY_OBJECT}
+
+
+def inspect_generated_exception(directory, observation):
+    """Read the exact localized exception; this is not execution attestation."""
+    require(observation["exceptions"] == [DUMMY_EXCEPTION] and
+            observation["missing"] == 1 and observation["duplicate"] == 0 and
+            observation["conflicting"] == 0, "unexpected bootloader mapping exception")
+    source, obj = directory / DUMMY_SOURCE, directory / DUMMY_OBJECT
+    require(all(p.is_file() and not p.is_symlink() and
+                p.resolve().is_relative_to(directory.resolve()) for p in (source, obj)),
+            "generated exception file identity")
+    require(source.stat().st_size <= 65536 and 0 < obj.stat().st_size <= 1048576,
+            "generated exception file size")
+    raw, object_raw = source.read_bytes(), obj.read_bytes()
+    require(len(raw) <= 65536 and 0 < len(object_raw) <= 1048576,
+            "generated exception read size")
+    return {"scope": "LOCALIZED_GENERATED_SOURCE_OBSERVATION",
+            "source": DUMMY_EXCEPTION["source"], "object": DUMMY_OBJECT,
+            "source_bytes": len(raw), "source_sha256": digest(raw),
+            "source_empty": len(raw) == 0, "object_bytes": len(object_raw),
+            "object_sha256": digest(object_raw), "actual_execution_attested": False}

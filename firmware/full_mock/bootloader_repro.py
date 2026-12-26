@@ -104,6 +104,35 @@ def compare_boot(a, b, app_a, app_b, commit, *, mapped=False):
                                "normalized_commands_equal": first["normalized_sha256"] == second["normalized_sha256"],
                                "raw_commands_differ": first["raw_sha256"] != second["raw_sha256"],
                                "actual_execution_attested": False}
+    generated_exception = None
+    if mapped and ("generated_exception" in a or "generated_exception" in b):
+        require("generated_exception" in a and "generated_exception" in b and
+                command_observation is not None and has_details,
+                "generated exception pair missing")
+        source = "/thm-work/target_mock/build/bootloader/project_elf_src_esp32c3.c"
+        obj = "CMakeFiles/bootloader.elf.dir/project_elf_src_esp32c3.c.obj"
+        empty_digest = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        for boot in (a, b):
+            row = boot["generated_exception"]
+            commands = boot["command_observation"]
+            require(commands["exceptions"] == [{"category": "missing", "source": source,
+                                                "object": obj}] and
+                    row["scope"] == "LOCALIZED_GENERATED_SOURCE_OBSERVATION" and
+                    row["source"] == source and row["object"] == obj and
+                    row["actual_execution_attested"] is False,
+                    "generated exception binding")
+            require(type(row["source_bytes"]) is int and 0 <= row["source_bytes"] <= 65536 and
+                    type(row["object_bytes"]) is int and 0 < row["object_bytes"] <= 1048576 and
+                    row["source_empty"] is (row["source_bytes"] == 0) and
+                    is_digest(row["source_sha256"]) and is_digest(row["object_sha256"]) and
+                    (row["source_sha256"] == empty_digest) is row["source_empty"],
+                    "generated exception content evidence")
+        first, second = a["generated_exception"], b["generated_exception"]
+        generated_exception = {"both_sources_empty": first["source_empty"] and second["source_empty"],
+                               "source_hashes_equal": first["source_sha256"] == second["source_sha256"],
+                               "object_hashes_equal": first["object_sha256"] == second["object_sha256"],
+                               "object_sizes_equal": first["object_bytes"] == second["object_bytes"],
+                               "actual_execution_attested": False}
     return {"scope": MAPPED_SCOPE if mapped else SCOPE, "source_commit": commit, "attempts": [a, b],
             "application_gate_passed": True, "digest_equal": equal,
             "sizes_equal": sizes_equal,
@@ -112,6 +141,7 @@ def compare_boot(a, b, app_a, app_b, commit, *, mapped=False):
             "cross_path_bootloader_measured": mapped,
             "bootloader_debug_mapping_audited": False,
             "command_observation": command_observation,
+            "generated_exception": generated_exception,
             "product_reproducibility_verified": False, "merged_image_measured": False,
             "physical_operation_authorized": False, "artifacts_published": False}
 
