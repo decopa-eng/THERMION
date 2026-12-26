@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Bounded host foundation link isolation witness, not production certification."""
+import hashlib
+import json
+import pathlib
+import re
+import subprocess
+import sys
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+def command(*args):
+    return subprocess.run(args, check=True, capture_output=True, text=True).stdout
+
+def audit(binary, link_file):
+    require(binary.is_file() and link_file.is_file(), "missing input")
+    # Require the exact host root and the two expected project archives.
+    # CMake Unix Makefiles, unstripped Debug build; no target ELF assumptions.
+    link = link_file.read_text(encoding="utf-8")
+    tokens = __import__("shlex").split(link)
+    objects = [t for t in tokens if t.endswith(".o")]
+    archives = [t for t in tokens if t.endswith(".a")]
+    require(objects == ["CMakeFiles/thm_app.dir/components/thm_app/main.cpp.o"], "unexpected root objects")
+    require(archives == ["libthm_foundation.a", "libthm_runtime.a"], "unexpected project archive list")
+    raw = command("nm", "-a", "-C", str(binary))
+    require("no symbols" not in raw and raw.strip(), "no symbol inventory")
+    symbols = []
+    for line in raw.splitlines():
+        m = re.fullmatch(r"(?:[0-9a-fA-F]+\s+)?\s*([a-zA-Z?])\s+(.+)", line.strip())
+        require(m is not None, "unrecognized symbol record")
+        symbols.append((m[1], m[2]))
+    names = [name for _, name in symbols]
+    require(sum(name == "main" and kind.upper() == "T" for kind,name in symbols) == 1, "missing unique main")
+    require("thm::run_foundation_smoke()" in names, "missing foundation root")
+    require("thm::Runtime::initialize()" in names and "thm::Runtime::finish_stop()" in names, "missing runtime owner")
+    # Only the specific foundational project namespace is in scope.
+    # Scan both defined and unresolved, local and global symbols.
+    allowed = ("thm::Runtime::", "thm::ManualClock::", "thm::ClockPort::", "thm::run_foundation_smoke()")
+    for name in names:
+        for match in re.finditer(r"thm::", name):
+            require(any(name[match.start():].startswith(prefix) for prefix in allowed),
+                    "unexpected project namespace symbol: "+name)
+        require(not re.search(r"(?i)(?:^|[^a-z])(?:gpio_|esp_gpio|thm_test_|thm_fixture_|thm_actuator_)", name),
+                "excluded marker: "+name)
+    return {"scope":"HOST_FOUNDATION_LINK_ISOLATION_ONLY", "sha256":hashlib.sha256(binary.read_bytes()).hexdigest(),
+            "symbols":len(symbols), "root_objects":objects, "archives":archives, "product_acceptance":False}
+
+def test(build):
+    link = build/"CMakeFiles/thm_app.dir/link.txt"
+    result = audit(build/"thm_app", link)
+    # Real linked full host test executable must fail even with a copied clean link record.
+    def rejects(binary, record):
+        try:
+            audit(binary, record)
+        except ValueError:
+            return
+        raise AssertionError("negative link accepted")
+    rejects(build/"thm_full_host_tests", link)
+    rejects(build/"thm_app", build/"CMakeFiles/thm_full_host_tests.dir/link.txt")
+    # Mutated link records and a genuinely linked foreign symbol.
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        root = pathlib.Path(tmp)
+        fake = root/"link.txt"
+        original = link.read_text(encoding="utf-8")
+        for addition in [" extra_fixture.o", " libthm_actuator_hal.a", " libunexpected.a"]:
+            fake.write_text(original.rstrip()+addition, encoding="utf-8")
+            rejects(build/"thm_app", fake)
+        source = root/"injected.cpp"
+        source.write_text('extern "C" int thm_fixture_injected(){return 0;}\n', encoding="utf-8")
+        injected = root/"injected"
+        # Relink the actual root and archives with a harmless extra sentinel.
+        command("g++","-g",str(build/"CMakeFiles/thm_app.dir/components/thm_app/main.cpp.o"),
+                str(build/"libthm_foundation.a"),str(build/"libthm_runtime.a"),str(source),"-o",str(injected))
+        require("thm_fixture_injected" in command("nm","-a","-C",str(injected)), "missing negative sentinel")
+        rejects(injected,link)
+        stripped = root/"stripped"
+        stripped.write_bytes((build/"thm_app").read_bytes())
+        command("strip","--strip-all",str(stripped))
+        rejects(stripped,link)
+    print("THERMION_HOST_LINK_EXCLUSION "+json.dumps({**result,"positive":1,"negative_rejected":7},sort_keys=True))
+
+if __name__=="__main__":
+    if len(sys.argv)!=2:
+        raise SystemExit("usage: check_host_link_exclusion.py BUILD_DIR")
+    test(pathlib.Path(sys.argv[1]).resolve())
