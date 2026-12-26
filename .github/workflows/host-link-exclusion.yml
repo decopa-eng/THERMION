@@ -1,0 +1,30 @@
+name: Host link exclusion verification
+on:
+  push:
+    paths:
+      - 'firmware/host/**'
+      - 'tools/check_host_link_exclusion.py'
+      - '.github/workflows/host-link-exclusion.yml'
+  pull_request:
+    paths:
+      - 'firmware/host/**'
+      - 'tools/check_host_link_exclusion.py'
+      - '.github/workflows/host-link-exclusion.yml'
+permissions:
+  contents: read
+jobs:
+  host-link-isolation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build actual non-actuating host roots
+        run: |
+          cmake -S firmware/host -B /tmp/thm-link-audit -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DTHM_SANITIZERS=OFF
+          cmake --build /tmp/thm-link-audit --parallel 2
+      - name: Verify host link isolation and negative controls
+        run: python3 -B tools/check_host_link_exclusion.py /tmp/thm-link-audit
+      - name: Run host regressions
+        run: ctest --test-dir /tmp/thm-link-audit --output-on-failure
