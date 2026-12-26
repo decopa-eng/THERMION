@@ -76,6 +76,32 @@ class RetainedSavingsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "growth full flash_text"):
             self.verify()
 
+    def test_all_growth_details_reported_together(self):
+        expected = []
+        for name, link in (("baseline", self.base), ("full", self.full)):
+            for delta, (key, owner, field) in enumerate((
+                ("file_backed", link["resources"], "allocated_file_backed_section_bytes"),
+                ("flash_text", link["resources"]["sections"][0], "bytes"),
+                ("packed", self.pair[name], "image_bytes"),
+            ), 1):
+                limit = owner[field]
+                owner[field] += delta
+                expected.append(f"growth {name} {key} (observed={limit+delta} B, limit={limit} B, delta=+{delta} B)")
+        with self.assertRaises(ValueError) as err:
+            self.verify()
+        self.assertEqual(str(err.exception), "Rev206 retained saving " + "; ".join(expected))
+
+    def test_invalid_measurements_do_not_hide_other_growth(self):
+        for value in (True, False, 0, -1, 1.0, "invalid", None):
+            with self.subTest(value=value):
+                self.base["resources"]["allocated_file_backed_section_bytes"] = value
+                self.full["resources"]["sections"][0]["bytes"] = 104310
+                with self.assertRaises(ValueError) as err:
+                    self.verify()
+                self.assertEqual(str(err.exception),
+                    "Rev206 retained saving growth baseline file_backed (invalid positive integer measurement); "
+                    "growth full flash_text (observed=104310 B, limit=104306 B, delta=+4 B)")
+
     def test_duplicate_text_section(self):
         self.base["resources"]["sections"].append(dict(self.base["resources"]["sections"][0]))
         with self.assertRaisesRegex(ValueError, "flash text inventory"):

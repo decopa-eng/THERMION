@@ -52,6 +52,7 @@ def compare_rev206_savings(base, full, pair):
     limits = {"baseline": {"file_backed": 155030, "flash_text": 90500, "packed": 156112},
               "full": {"file_backed": 168996, "flash_text": 104306, "packed": 169920}}
     measured = {}
+    violations = []
     for name, link in (("baseline", base), ("full", full)):
         resources = link["resources"]
         rows = [row for row in resources["sections"] if row["name"] == ".flash.text"]
@@ -61,8 +62,12 @@ def compare_rev206_savings(base, full, pair):
                           "flash_text": rows[0]["bytes"], "packed": pair[name]["image_bytes"]}
         for key, limit in limits[name].items():
             value = measured[name][key]
-            require(type(value) is int and 0 < value <= limit,
-                    "Rev206 retained saving growth " + name + " " + key)
+            label = "growth " + name + " " + key
+            if type(value) is not int or value <= 0:
+                violations.append(label + " (invalid positive integer measurement)")
+            elif value > limit:
+                violations.append(f"{label} (observed={value} B, limit={limit} B, delta=+{value-limit} B)")
+    require(not violations, "Rev206 retained saving " + "; ".join(violations))
     return {"reference_commit": "55d07aed6b3ad55bf546e4440f82744d0541e73f",
             "reference_run_id": 51954214181, "reference_job_id": 160632750719,
             "prior_reference_commit": "1e2f70c0d5de3b98e9f395246ed5393c07e7df54",
