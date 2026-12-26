@@ -6302,7 +6302,7 @@
     "mqtt_link_candidate": {
       "revision": 213,
       "input_commit": "2c7275967ec3e036c35a0a6bc7d23d2d8af8e6ad",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "REJECTED_STACK_REGRESSION_RESTORE_PENDING_CI",
       "scope": "PRIVATE_SYNTHETIC_MQTT_LINK_STATE_ONLY",
       "baseline_header_blob": "a21d77a222c36a75352fde97cd7d678d061b9a3a",
       "baseline_source_blob": "6d1f3041b7ae943e336a4bb9f2b3e5176e6d7001",
@@ -6311,7 +6311,194 @@
       "historical_host_abi_bytes": 288,
       "added_checks_per_profile": 60,
       "physical_operation_authorized": false,
-      "product_tasks_closed": 0
+      "product_tasks_closed": 0,
+      "tested_commit": "b97d68ac4c62849f1eeb8a45b6922332764d8d14",
+      "host": {
+        "run_id": 51891337881,
+        "jobs": [
+          160433246197,
+          160433246584
+        ],
+        "mqtt_checks_per_profile": 4038,
+        "ctest_per_profile": 113,
+        "warning_and_sanitizer_error_markers": 0
+      },
+      "target": {
+        "run_id": 51891338002,
+        "job_id": 160433246185,
+        "abi_bytes": {
+          "auth": 192,
+          "http_request": 200,
+          "http_session": 120,
+          "mqtt": 256,
+          "sum": 1208,
+          "tls": 168,
+          "websocket": 176,
+          "wifi": 96
+        },
+        "mqtt_owner": {
+          "bss": 0,
+          "command_sha256": "8f7833af24485a3ccd1783c72a6dfaf64f7f1450bc34228d4a8274149bb0cbcb",
+          "data": 0,
+          "max_frame": {
+            "bytes": 112,
+            "function": "components/thm_mqtt/mock_mqtt.cpp:68:28:std::optional<thm::MqttPayload> thm::MockMqtt::dispatch(thm::MqttSessionId, std::optional<long long unsigned int>, thm::Tick)",
+            "qualifier": "static"
+          },
+          "owner": "thm_mqtt",
+          "source_sha256": "77752a594cb0ceb8e1ef20d45756d892ca04194732283bfe43a1fcd98f9b3b65",
+          "stack_rows": 18,
+          "text": 3144,
+          "unbounded_dynamic_rows": 0
+        },
+        "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+        "isolated_object_only": true
+      },
+      "combined": {
+        "run_id": 51891337892,
+        "job_id": 160433246179,
+        "checked_functions": 2103,
+        "regressions": [
+          {
+            "baseline": 16,
+            "delta": 16,
+            "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:bool thm::MockMqtt::refresh(std::optional<long long unsigned int>, thm::Tick)",
+            "observed": 32,
+            "profile": "0",
+            "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+          },
+          {
+            "baseline": 16,
+            "delta": 16,
+            "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:bool thm::MockMqtt::refresh(std::optional<long long unsigned int>, thm::Tick)",
+            "observed": 32,
+            "profile": "5",
+            "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+          },
+          {
+            "baseline": 16,
+            "delta": 16,
+            "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:bool thm::MockMqtt::refresh(std::optional<long long unsigned int>, thm::Tick)",
+            "observed": 32,
+            "profile": "6",
+            "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+          },
+          {
+            "baseline": 16,
+            "delta": 16,
+            "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:bool thm::MockMqtt::refresh(std::optional<long long unsigned int>, thm::Tick)",
+            "observed": 32,
+            "profile": "7",
+            "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+          },
+          {
+            "baseline": 16,
+            "delta": 16,
+            "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:bool thm::MockMqtt::refresh(std::optional<long long unsigned int>, thm::Tick)",
+            "observed": 32,
+            "profile": "8",
+            "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+          },
+          {
+            "baseline": 16,
+            "delta": 16,
+            "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:bool thm::MockMqtt::refresh(std::optional<long long unsigned int>, thm::Tick)",
+            "observed": 32,
+            "profile": "9",
+            "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+          },
+          {
+            "baseline": 16,
+            "delta": 16,
+            "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:bool thm::MockMqtt::refresh(std::optional<long long unsigned int>, thm::Tick)",
+            "observed": 32,
+            "profile": "10",
+            "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+          },
+          {
+            "baseline": 16,
+            "delta": 16,
+            "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:bool thm::MockMqtt::refresh(std::optional<long long unsigned int>, thm::Tick)",
+            "observed": 32,
+            "profile": "11",
+            "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+          },
+          {
+            "baseline": 16,
+            "delta": 16,
+            "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:bool thm::MockMqtt::refresh(std::optional<long long unsigned int>, thm::Tick)",
+            "observed": 32,
+            "profile": "12",
+            "unit": "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+          }
+        ]
+      },
+      "failed_full_and_repro_runs": [
+        51891337934,
+        51891337864,
+        51891337877
+      ],
+      "workflow_runs": [
+        {
+          "id": 51891337893,
+          "name": "Neutral specification consistency",
+          "conclusion": "success"
+        },
+        {
+          "id": 51891337917,
+          "name": "Development workflow consistency",
+          "conclusion": "success"
+        },
+        {
+          "id": 51891337935,
+          "name": "Documentation consistency",
+          "conclusion": "success"
+        },
+        {
+          "id": 51891337978,
+          "name": "Independent review preparation",
+          "conclusion": "success"
+        },
+        {
+          "id": 51891337881,
+          "name": "WF04 original host foundation",
+          "conclusion": "success"
+        },
+        {
+          "id": 51891338002,
+          "name": "WF10 isolated network target objects",
+          "conclusion": "success"
+        },
+        {
+          "id": 51891337864,
+          "name": "WF04 bounded mock clean-build comparison",
+          "conclusion": "failure"
+        },
+        {
+          "id": 51891337877,
+          "name": "WF04 bounded mock debug-path mapping experiment",
+          "conclusion": "failure"
+        },
+        {
+          "id": 51891337892,
+          "name": "WF04 WF12 matched combined mock link",
+          "conclusion": "failure"
+        },
+        {
+          "id": 51891337934,
+          "name": "WF04 full bounded mock integration link",
+          "conclusion": "failure"
+        }
+      ],
+      "accepted_saving_bytes": 0,
+      "rollback": {
+        "revision": 214,
+        "source_header_blob": "a21d77a222c36a75352fde97cd7d678d061b9a3a",
+        "source_implementation_blob": "6d1f3041b7ae943e336a4bb9f2b3e5176e6d7001",
+        "retained_test_blob": "8f0d2c59b5645a3f505326cf48616eee943338cf",
+        "status": "CANDIDATE_PENDING_CI",
+        "all_previous_limits_preserved": true
+      }
     }
   },
   "wf06": {

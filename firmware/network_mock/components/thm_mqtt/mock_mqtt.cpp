@@ -16,13 +16,13 @@ void MockMqtt::retire(bool terminal) noexcept {
 }
 bool MockMqtt::refresh(std::optional<std::uint64_t> link,Tick t) noexcept {
     if(terminal_) return false;
-    if(now_&&t<*now_) {link_valid_=false;retire(true);return false;}
+    if(now_&&t<*now_) {link_.reset();retire(true);return false;}
     now_=t;
-    if(!link||!*link||*link<highest_link_||(*link==highest_link_&&!link_valid_)) {
-        link_valid_=false;if(owned_)retire();return false;
+    if(!link||!*link||*link<highest_link_||(*link==highest_link_&&!link_)) {
+        link_.reset();if(owned_)retire();return false;
     }
     if(*link>highest_link_) {
-        highest_link_=*link;link_valid_=true;if(owned_)retire();
+        highest_link_=*link;link_=link;if(owned_)retire();
     }
     if(deadline_&&t>=*deadline_)retire();
     return true;
@@ -42,7 +42,7 @@ MqttResult MockMqtt::begin(std::optional<std::uint64_t> link,Tick t) noexcept {
     if(sessions_>=policy_.maximum_sessions||policy_.lifetime>std::numeric_limits<Tick>::max()-t) {
         retire(true);return MqttResult::unavailable;
     }
-    ++sessions_;owned_=MqttSessionId{highest_link_,sessions_};messages_=0;inbound_high_=0;
+    ++sessions_;owned_=MqttSessionId{*link_,sessions_};messages_=0;inbound_high_=0;
     deadline_=t+policy_.lifetime;phase_=MqttPhase::connecting;return MqttResult::accepted;
 }
 MqttResult MockMqtt::step(MqttSessionId id,MqttStep s,std::uint32_t peer,std::optional<std::uint64_t> link,Tick t) noexcept {
