@@ -1,0 +1,43 @@
+name: Host local indicator binding
+on:
+  push:
+    paths:
+      - 'tools/test_local_indicator_binding.cpp'
+      - '.github/workflows/local-indicator-binding.yml'
+      - 'firmware/host/components/**'
+  pull_request:
+    paths:
+      - 'tools/test_local_indicator_binding.cpp'
+      - '.github/workflows/local-indicator-binding.yml'
+      - 'firmware/host/components/**'
+permissions:
+  contents: read
+jobs:
+  host-indicator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        sanitizer: [OFF, ON]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compile and execute actual host projection and sink
+        shell: bash
+        run: |
+          set -euo pipefail
+          opts=()
+          if [[ "${{ matrix.sanitizer }}" == "ON" ]]; then
+            opts=(-fsanitize=address,undefined -fno-omit-frame-pointer -no-pie)
+          fi
+          inc=()
+          for path in firmware/host/components/*/include; do
+            inc+=("-I$path")
+          done
+          g++ -std=gnu++23 -O1 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror "${opts[@]}" "${inc[@]}" \
+            tools/test_local_indicator_binding.cpp \
+            firmware/host/components/thm_local_ui/mock_local_ui.cpp \
+            firmware/host/components/thm_diagnostics/mock_diagnostics.cpp \
+            -o /tmp/thm-local-indicator-binding
+          /tmp/thm-local-indicator-binding
