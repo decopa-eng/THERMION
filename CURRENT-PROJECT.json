@@ -6527,13 +6527,175 @@
     "wifi_sequence_candidate": {
       "revision": 215,
       "input_commit": "249c285e622bdd601924a1fc78d5dbb1cc232a40",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "BOUNDED_FLASH_SAVING_VERIFIED_RETAINED",
       "scope": "SYNTHETIC_WIFI_OWNER_SEQUENCE_COMPARISON_ONLY",
       "baseline_source_blob": "891b94e663bcc1795d1a266b1e5a24122e27b94e",
       "baseline_object_text_bytes": 3062,
       "baseline_event_static_frame_bytes": 48,
       "added_checks_per_profile": 432,
       "boundary_sequences": 144,
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0,
+      "tested_commit": "1e2f70c0d5de3b98e9f395246ed5393c07e7df54",
+      "all_ten_workflows_success": true,
+      "host": {
+        "run_id": 51898419680,
+        "jobs": [
+          160455928076,
+          160455928325
+        ],
+        "ctest_per_profile": 113,
+        "wifi_checks_per_profile": 4723,
+        "warning_and_sanitizer_error_markers": 0
+      },
+      "target": {
+        "run_id": 51898419678,
+        "job_id": 160455928082,
+        "wifi_abi_bytes": 96,
+        "wifi_object_text_bytes": 3054,
+        "maximum_frame_bytes": 112
+      },
+      "combined": {
+        "run_id": 51898419694,
+        "job_id": 160455927937,
+        "functions_checked": 2103,
+        "regressions": 0
+      },
+      "full": {
+        "run_id": 51898419741,
+        "job_id": 160455928278,
+        "reference_commit": "249c285e622bdd601924a1fc78d5dbb1cc232a40",
+        "reference_job_id": 160435443174,
+        "tests": 114,
+        "prior": {
+          "baseline": {
+            "file_backed": 155048,
+            "flash_text": 90518,
+            "packed": 156128
+          },
+          "full": {
+            "file_backed": 169014,
+            "flash_text": 104324,
+            "packed": 169936
+          }
+        },
+        "measured": {
+          "baseline": {
+            "file_backed": 155040,
+            "flash_text": 90510,
+            "packed": 156128
+          },
+          "full": {
+            "file_backed": 169006,
+            "flash_text": 104316,
+            "packed": 169920
+          }
+        },
+        "flash_text_saving_bytes": 8,
+        "full_packed_saving_bytes": 16,
+        "baseline_packed_saving_bytes": 0,
+        "event_frame_bytes": 48,
+        "all_wifi_frame_sizes_unchanged": true,
+        "other_allocated_section_sizes_unchanged": true,
+        "mock_partition_remaining_bytes": 878656,
+        "warning_markers": 0
+      },
+      "strict_reproducibility": [
+        {
+          "run_id": 51898419700,
+          "job_id": 160455928235,
+          "gate": "FIXED",
+          "digest_equal": {
+            "appdesc_sha256": true,
+            "elf_sha256": true,
+            "image_sha256": true,
+            "map_sha256": true
+          },
+          "attempts": [
+            {
+              "work_path": "/work",
+              "elf_sha256": "26972ee035b4b15a66e253c7457cc04efe3619cd794dd3a76f08367dec175ae4",
+              "image_sha256": "57f2e413456339a5e3e1ab83249f9ae6ece3cbaa92250f306ab2d0ceb592315d",
+              "map_sha256": "cab5d54f42f68430109b9da74115f7718b2cae225013a67c2213b73b623239ab",
+              "appdesc_sha256": "4d689f4d4b38ae16ae462ca1f80f5bbcb938a2613f5b822b70dd031fd3f43cb9",
+              "image_bytes": 169920
+            },
+            {
+              "work_path": "/work",
+              "elf_sha256": "26972ee035b4b15a66e253c7457cc04efe3619cd794dd3a76f08367dec175ae4",
+              "image_sha256": "57f2e413456339a5e3e1ab83249f9ae6ece3cbaa92250f306ab2d0ceb592315d",
+              "map_sha256": "cab5d54f42f68430109b9da74115f7718b2cae225013a67c2213b73b623239ab",
+              "appdesc_sha256": "4d689f4d4b38ae16ae462ca1f80f5bbcb938a2613f5b822b70dd031fd3f43cb9",
+              "image_bytes": 169920
+            }
+          ]
+        },
+        {
+          "run_id": 51898419660,
+          "job_id": 160455928043,
+          "gate": "MAPPED",
+          "digest_equal": {
+            "appdesc_sha256": true,
+            "elf_sha256": true,
+            "image_sha256": true,
+            "map_sha256": true
+          },
+          "attempts": [
+            {
+              "work_path": "/work",
+              "elf_sha256": "163ecbf4256b2512079d9814ef5b4e4c001f83c9117a68571c5082373a8d5d24",
+              "image_sha256": "3c6efa49767dff6320becdda4abcb6951df723bd118ff215d8f82bd89d2bb76f",
+              "map_sha256": "8d5fd5f55d72f1ef9360dbb61fd91a189f3d92489c3afcc68a9acc84955dc482",
+              "appdesc_sha256": "4d689f4d4b38ae16ae462ca1f80f5bbcb938a2613f5b822b70dd031fd3f43cb9",
+              "image_bytes": 169920
+            },
+            {
+              "work_path": "/work-alt",
+              "elf_sha256": "163ecbf4256b2512079d9814ef5b4e4c001f83c9117a68571c5082373a8d5d24",
+              "image_sha256": "3c6efa49767dff6320becdda4abcb6951df723bd118ff215d8f82bd89d2bb76f",
+              "map_sha256": "8d5fd5f55d72f1ef9360dbb61fd91a189f3d92489c3afcc68a9acc84955dc482",
+              "appdesc_sha256": "4d689f4d4b38ae16ae462ca1f80f5bbcb938a2613f5b822b70dd031fd3f43cb9",
+              "image_bytes": 169920
+            }
+          ]
+        }
+      ],
+      "cpu_cycles_measured": false,
+      "runtime_ram_saving_measured": false
+    },
+    "wifi_retained_savings_guard": {
+      "revision": 216,
+      "input_commit": "1e2f70c0d5de3b98e9f395246ed5393c07e7df54",
+      "status": "CANDIDATE_PENDING_CI",
+      "scope": "CUMULATIVE_BOUNDED_MOCK_RETAINED_SAVINGS_ONLY",
+      "limits": {
+        "baseline": {
+          "file_backed": 155040,
+          "flash_text": 90510,
+          "packed": 156128
+        },
+        "full": {
+          "file_backed": 169006,
+          "flash_text": 104316,
+          "packed": 169920
+        }
+      },
+      "prior_limits": {
+        "baseline": {
+          "file_backed": 155048,
+          "flash_text": 90518,
+          "packed": 156128
+        },
+        "full": {
+          "file_backed": 169014,
+          "flash_text": 104324,
+          "packed": 169936
+        }
+      },
+      "tightened_metrics": 5,
+      "unchanged_metrics": 1,
+      "added_test_methods": 1,
+      "normal_full_test_methods": 115,
       "physical_operation_authorized": false,
       "product_tasks_closed": 0
     }

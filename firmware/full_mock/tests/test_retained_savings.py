@@ -9,9 +9,9 @@ class RetainedSavingsTests(unittest.TestCase):
             return {"resources": {"allocated_file_backed_section_bytes": total,
                     "sections": [{"name": ".flash.text", "bytes": text,
                                   "allocated": True, "nobits": False}]}}
-        self.base = link(155048, 90518)
-        self.full = link(169014, 104324)
-        self.pair = {"baseline": {"image_bytes": 156128}, "full": {"image_bytes": 169936}}
+        self.base = link(155040, 90510)
+        self.full = link(169006, 104316)
+        self.pair = {"baseline": {"image_bytes": 156128}, "full": {"image_bytes": 169920}}
 
     def verify(self):
         return compare_rev206_savings(self.base, self.full, self.pair)
@@ -23,7 +23,7 @@ class RetainedSavingsTests(unittest.TestCase):
         self.base["resources"]["allocated_file_backed_section_bytes"] -= 2
         self.full["resources"]["sections"][0]["bytes"] -= 2
         self.pair["full"]["image_bytes"] -= 16
-        self.assertEqual(self.verify()["observed"]["full"]["packed"], 169920)
+        self.assertEqual(self.verify()["observed"]["full"]["packed"], 169904)
 
     def test_each_ceiling_rejects_growth(self):
         for name, link in (("baseline", self.base), ("full", self.full)):
@@ -39,7 +39,7 @@ class RetainedSavingsTests(unittest.TestCase):
                     owner[field] -= 1
 
     def test_previous_accepted_limits_no_longer_admitted(self):
-        # Each formerly accepted Rev208 ceiling is now too high.
+        # Five Rev210 ceilings are now too high; baseline BIN is unchanged.
         for name, link in (("baseline", self.base), ("full", self.full)):
             for key, owner, field in (
                 ("file_backed", link["resources"], "allocated_file_backed_section_bytes"),
@@ -47,7 +47,11 @@ class RetainedSavingsTests(unittest.TestCase):
                 ("packed", self.pair[name], "image_bytes"),
             ):
                 with self.subTest(name=name, key=key):
-                    delta = 16 if key == "packed" else 14
+                    if name == "baseline" and key == "packed":
+                        self.assertEqual(owner[field], 156128)
+                        self.verify()
+                        continue
+                    delta = 16 if key == "packed" else 8
                     owner[field] += delta
                     with self.assertRaisesRegex(ValueError, "growth " + name + " " + key):
                         self.verify()
@@ -55,10 +59,16 @@ class RetainedSavingsTests(unittest.TestCase):
 
     def test_latest_reference_identity(self):
         result = self.verify()
-        self.assertEqual(result["reference_commit"], "c847df8037af37a8cba01f06913546d5ebfaf310")
-        self.assertEqual(result["reference_run_id"], 51887817507)
-        self.assertEqual(result["reference_job_id"], 160421976030)
-        self.assertEqual(result["prior_reference_commit"], "34527e3bb092d4123b027cc2af41f3c863833df8")
+        self.assertEqual(result["reference_commit"], "1e2f70c0d5de3b98e9f395246ed5393c07e7df54")
+        self.assertEqual(result["reference_run_id"], 51898419741)
+        self.assertEqual(result["reference_job_id"], 160455928278)
+        self.assertEqual(result["prior_reference_commit"], "c847df8037af37a8cba01f06913546d5ebfaf310")
+
+    def test_baseline_packed_alignment_does_not_relax_elf(self):
+        self.assertEqual(self.verify()["observed"]["baseline"]["packed"], 156128)
+        self.base["resources"]["allocated_file_backed_section_bytes"] += 8
+        with self.assertRaisesRegex(ValueError, "growth baseline file_backed"):
+            self.verify()
 
     def test_growth_not_hidden_by_aggregate_saving(self):
         self.full["resources"]["allocated_file_backed_section_bytes"] -= 16

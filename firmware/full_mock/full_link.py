@@ -46,10 +46,10 @@ def symbols():
 
 def compare_rev206_savings(base, full, pair):
     """Preserve cumulative measured mock savings without relaxing earlier guards."""
-    # Rev210 retains cumulative measured savings: 14 B ELF and 16 B BIN
-    # below Rev208 in both links, without relaxing historical guards.
-    limits = {"baseline": {"file_backed": 155048, "flash_text": 90518, "packed": 156128},
-              "full": {"file_backed": 169014, "flash_text": 104324, "packed": 169936}}
+    # Rev215 saves 8 B ELF/text in both links; only the full packed
+    # image crosses an alignment boundary (16 B). Keep the baseline BIN cap.
+    limits = {"baseline": {"file_backed": 155040, "flash_text": 90510, "packed": 156128},
+              "full": {"file_backed": 169006, "flash_text": 104316, "packed": 169920}}
     measured = {}
     for name, link in (("baseline", base), ("full", full)):
         resources = link["resources"]
@@ -62,9 +62,9 @@ def compare_rev206_savings(base, full, pair):
             value = measured[name][key]
             require(type(value) is int and 0 < value <= limit,
                     "Rev206 retained saving growth " + name + " " + key)
-    return {"reference_commit": "c847df8037af37a8cba01f06913546d5ebfaf310",
-            "reference_run_id": 51887817507, "reference_job_id": 160421976030,
-            "prior_reference_commit": "34527e3bb092d4123b027cc2af41f3c863833df8",
+    return {"reference_commit": "1e2f70c0d5de3b98e9f395246ed5393c07e7df54",
+            "reference_run_id": 51898419741, "reference_job_id": 160455928278,
+            "prior_reference_commit": "c847df8037af37a8cba01f06913546d5ebfaf310",
             "limits": limits, "observed": measured, "metrics_checked": 6,
             "regressions": 0, "product_budget": False, "runtime_measured": False}
 
