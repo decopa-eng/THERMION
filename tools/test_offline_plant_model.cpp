@@ -54,6 +54,13 @@ int main(){
     check(point&&exact&&point->low==*exact&&point->high==*exact,"degenerate envelope");
     auto const tiny=evolve(0,1,1e-12,1e-6);
     check(tiny&&*tiny>0&&near(*tiny,1e-18,1e-30),"small relaxation retained");
+    for(double z:{0.5,0.5000000000000001,20.0,40.0,41.0,100.0,700.0}){
+        auto const cooling=evolve(1,0,1,z);
+        double const expected=std::exp(-z);
+        check(cooling&&*cooling>0&&near(*cooling/expected,1.0,2e-15),"late residual is not rounded away");
+    }
+    auto const tiny_elapsed=evolve(1,0,std::numeric_limits<double>::max(),std::numeric_limits<double>::min());
+    check(tiny_elapsed&&near(*tiny_elapsed,std::exp(-std::numeric_limits<double>::max()*std::numeric_limits<double>::min())),"finite product across extreme scales");
     auto const huge=evolve(0,1,std::numeric_limits<double>::max(),std::numeric_limits<double>::max());
     check(huge&&*huge==1.0,"large relaxation without product overflow");
     auto const denorm=evolve(0,1,std::numeric_limits<double>::denorm_min(),1);
