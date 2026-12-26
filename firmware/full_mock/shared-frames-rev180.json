@@ -1,0 +1,1263 @@
+{
+  "scope": "FULL_BOUNDED_MOCK_SHARED_STATIC_REGRESSION_NOT_PRODUCT_BUDGET",
+  "tested_commit": "683d83aefb8d22d0650661cd58627736710f2691",
+  "run_id": 51869223444,
+  "job_id": 160362109479,
+  "config_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+  "owners": 41,
+  "function_limits": 234,
+  "frames": {
+    "host/components/thm_app/foundation.cpp": [
+      {
+        "function": "host/components/thm_app/foundation.cpp:int thm::run_foundation_smoke()",
+        "kind": "static",
+        "bytes": 64
+      },
+      {
+        "function": "host/components/thm_platform/include/thm/manual_clock.hpp:static constexpr long long unsigned int thm::ManualClock::port() const &::<lambda(const void*)>::_FUN(const void*)",
+        "kind": "static",
+        "bytes": 0
+      }
+    ],
+    "host/components/thm_config/mock_config.cpp": [
+      {
+        "function": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/optional:constexpr std::optional<_Tp>& std::optional<_Tp>::operator=(_Up&&) [with _Up = const thm::MockConfigRecord&; _Tp = thm::MockConfigRecord]",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "host/components/thm_config/mock_config.cpp:thm::ConfigOutcome thm::MockConfig::outcome(thm::ConfigStatus, bool, bool) const",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "host/components/thm_config/mock_config.cpp:thm::ConfigOutcome thm::MockConfig::reload()",
+        "kind": "static",
+        "bytes": 64
+      },
+      {
+        "function": "host/components/thm_config/mock_config.cpp:thm::ConfigOutcome thm::MockConfig::update(const thm::ConfigUpdate&)",
+        "kind": "static",
+        "bytes": 144
+      },
+      {
+        "function": "host/components/thm_contracts/include/thm/config_contracts.hpp:constexpr bool thm::MockConfigRecord::operator==(const thm::MockConfigRecord&) const",
+        "kind": "static",
+        "bytes": 0
+      }
+    ],
+    "host/components/thm_config/mock_fault_journal.cpp": [
+      {
+        "function": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/optional:constexpr std::optional<_Tp>& std::optional<_Tp>::operator=(_Up&&) [with _Up = const thm::FaultRecord&; _Tp = thm::FaultRecord]",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "host/components/thm_config/mock_fault_journal.cpp:thm::FaultJournalOutcome thm::MockFaultJournal::outcome(thm::FaultJournalStatus, bool) const",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "host/components/thm_config/mock_fault_journal.cpp:thm::FaultJournalOutcome thm::MockFaultJournal::record(thm::MockFaultMask)",
+        "kind": "static",
+        "bytes": 160
+      },
+      {
+        "function": "host/components/thm_config/mock_fault_journal.cpp:thm::FaultJournalOutcome thm::MockFaultJournal::reload()",
+        "kind": "static",
+        "bytes": 80
+      },
+      {
+        "function": "host/components/thm_config/mock_fault_journal.cpp:thm::FaultRestoreView thm::MockFaultJournal::restore_for_boot()",
+        "kind": "static",
+        "bytes": 96
+      },
+      {
+        "function": "host/components/thm_contracts/include/thm/fault_record_contracts.hpp:constexpr bool thm::FaultRecord::operator==(const thm::FaultRecord&) const",
+        "kind": "static",
+        "bytes": 0
+      }
+    ],
+    "host/components/thm_diagnostics/mock_diagnostics.cpp": [
+      {
+        "function": "host/components/thm_diagnostics/mock_diagnostics.cpp:std::optional<long long unsigned int> thm::MockDiagnostics::time()",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "host/components/thm_diagnostics/mock_diagnostics.cpp:thm::DiagnosticSnapshot thm::MockDiagnostics::snapshot(std::optional<thm::DiagnosticCursor>)",
+        "kind": "static",
+        "bytes": 64
+      },
+      {
+        "function": "host/components/thm_diagnostics/mock_diagnostics.cpp:thm::DiagnosticStatus thm::MockDiagnostics::record(thm::DiagnosticSignal, thm::MockFaultMask)",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "host/components/thm_diagnostics/mock_diagnostics.cpp:void thm::MockDiagnostics::increment(uint64_t&)",
+        "kind": "static",
+        "bytes": 0
+      }
+    ],
+    "host/components/thm_fan/mock_fan.cpp": [
+      {
+        "function": "host/components/thm_fan/mock_fan.cpp:thm::FanIntentView thm::MockFan::evaluate(const thm::ThermalMockContext&, const thm::ProtectiveCoolingAssessment&, std::optional<long long unsigned int>) const",
+        "kind": "static",
+        "bytes": 16
+      }
+    ],
+    "host/components/thm_heater/mock_heater.cpp": [
+      {
+        "function": "host/components/thm_heater/mock_heater.cpp:thm::HeaterIntentView thm::MockHeater::evaluate(const thm::ThermalMockContext&) const",
+        "kind": "static",
+        "bytes": 16
+      }
+    ],
+    "host/components/thm_local_ui/mock_local_ui.cpp": [
+      {
+        "function": "host/components/thm_local_ui/mock_local_ui.cpp:static thm::LocalDisplay thm::MockLocalUi::project(const thm::DiagnosticSnapshot&)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "host/components/thm_local_ui/mock_local_ui.cpp:thm::LocalInputResult thm::MockLocalUi::input(const thm::LocalInputEvent&)",
+        "kind": "static",
+        "bytes": 64
+      },
+      {
+        "function": "host/components/thm_local_ui/mock_local_ui.cpp:thm::LocalInputResult thm::MockLocalUi::notify_loss()",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "host/components/thm_local_ui/mock_local_ui.cpp:thm::LocalStopStatus thm::MockLocalUi::stop()",
+        "kind": "static",
+        "bytes": 16
+      }
+    ],
+    "host/components/thm_modes/mock_modes.cpp": [
+      {
+        "function": "host/components/thm_modes/mock_modes.cpp:thm::MockModes::MockModes(uint64_t)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "host/components/thm_modes/mock_modes.cpp:thm::ModeResult thm::MockModes::submit(const thm::ModeRequest&, const thm::ModeEvidence&)",
+        "kind": "static",
+        "bytes": 96
+      },
+      {
+        "function": "host/components/thm_modes/mock_modes.cpp:thm::ModeView thm::MockModes::observe(const thm::ModeEvidence&)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "host/components/thm_modes/mock_modes.cpp:void thm::MockModes::revoke()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "host/components/thm_modes/mock_modes.cpp:void thm::MockModes::rotate()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "host/components/thm_modes/mock_modes.cpp:void thm::MockModes::stop()",
+        "kind": "static",
+        "bytes": 0
+      }
+    ],
+    "host/components/thm_output_gate/mock_output_gate.cpp": [
+      {
+        "function": "host/components/thm_contracts/include/thm/contracts.hpp:std::optional<long long unsigned int> thm::ClockPort::now() const",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "host/components/thm_contracts/include/thm/gate_contracts.hpp:constexpr bool thm::MockGateIdentity::operator==(const thm::MockGateIdentity&) const",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "host/components/thm_output_gate/mock_output_gate.cpp:thm::MockGateResult thm::MockOutputGate::evaluate(const thm::MockGateRequest*)",
+        "kind": "static",
+        "bytes": 192
+      },
+      {
+        "function": "host/components/thm_output_gate/mock_output_gate.cpp:thm::MockGateResult thm::MockOutputGate::observe()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "host/components/thm_output_gate/mock_output_gate.cpp:thm::MockGateResult thm::MockOutputGate::submit(const thm::MockGateRequest&)",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "host/components/thm_output_gate/mock_output_gate.cpp:void thm::MockOutputGate::retire_current_authority()",
+        "kind": "static",
+        "bytes": 0
+      }
+    ],
+    "host/components/thm_regulation/mock_regulation.cpp": [
+      {
+        "function": "host/components/thm_contracts/include/thm/sensor_contracts.hpp:constexpr bool thm::SensorEpoch::operator==(const thm::SensorEpoch&) const",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "host/components/thm_regulation/mock_regulation.cpp:thm::MockRegulation::MockRegulation(thm::NumericMockConfig)",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "host/components/thm_regulation/mock_regulation.cpp:thm::MockRegulationBoundary::evaluate(const thm::NumericSnapshotInput&)::<lambda(B)>",
+        "kind": "static",
+        "bytes": 96
+      },
+      {
+        "function": "host/components/thm_regulation/mock_regulation.cpp:thm::MockRegulationBoundary::MockRegulationBoundary(thm::NumericSnapshotConfig)",
+        "kind": "static",
+        "bytes": 64
+      },
+      {
+        "function": "host/components/thm_regulation/mock_regulation.cpp:thm::NumericBoundaryResult thm::MockRegulationBoundary::evaluate(const thm::NumericSnapshotInput&)",
+        "kind": "static",
+        "bytes": 144
+      },
+      {
+        "function": "host/components/thm_regulation/mock_regulation.cpp:thm::NumericMockResult thm::MockRegulation::evaluate(const thm::NumericMockInput&)",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "host/components/thm_regulation/mock_regulation.cpp:void thm::MockRegulation::reset_state()",
+        "kind": "static",
+        "bytes": 0
+      }
+    ],
+    "host/components/thm_runtime/runtime.cpp": [
+      {
+        "function": "host/components/thm_contracts/include/thm/contracts.hpp:std::optional<long long unsigned int> thm::ClockPort::now() const",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "host/components/thm_runtime/runtime.cpp:thm::Result thm::Runtime::finish_stop()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "host/components/thm_runtime/runtime.cpp:thm::Result thm::Runtime::initialize()",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "host/components/thm_runtime/runtime.cpp:thm::Result thm::Runtime::prepare()",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "host/components/thm_runtime/runtime.cpp:thm::Result thm::Runtime::request_stop()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "host/components/thm_runtime/runtime.cpp:thm::Result thm::Runtime::start()",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "host/components/thm_runtime/runtime.cpp:thm::Result thm::Runtime::step()",
+        "kind": "static",
+        "bytes": 48
+      }
+    ],
+    "host/components/thm_safety/mock_safety.cpp": [
+      {
+        "function": "host/components/thm_contracts/include/thm/sensor_contracts.hpp:constexpr bool thm::SensorEpoch::operator==(const thm::SensorEpoch&) const",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "host/components/thm_safety/mock_safety.cpp:thm::MockAcknowledge thm::MockSafety::acknowledge(const thm::MockSafetyInput&, uint64_t)",
+        "kind": "static",
+        "bytes": 64
+      },
+      {
+        "function": "host/components/thm_safety/mock_safety.cpp:thm::MockSafety::MockSafety(thm::MockSafetyConfig, uint64_t, thm::FaultRestoreView)",
+        "kind": "static",
+        "bytes": 112
+      },
+      {
+        "function": "host/components/thm_safety/mock_safety.cpp:thm::MockSafety::MockSafety(thm::MockSafetyConfig)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "host/components/thm_safety/mock_safety.cpp:thm::MockSafetyDecision thm::MockSafety::evaluate(const thm::MockSafetyInput&)",
+        "kind": "static",
+        "bytes": 48
+      }
+    ],
+    "host/components/thm_sensor/mock_sensor.cpp": [
+      {
+        "function": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/optional:constexpr void std::_Optional_payload_base<_Tp>::_M_reset() [with _Tp = thm::MockSensor::Predecessor]",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "host/components/thm_sensor/mock_sensor.cpp:bool thm::MockSensor::accept_time(std::optional<long long unsigned int>)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "host/components/thm_sensor/mock_sensor.cpp:thm::MockControlSnapshot thm::MockSensor::control_snapshot(std::optional<long long unsigned int>)",
+        "kind": "static",
+        "bytes": 80
+      },
+      {
+        "function": "host/components/thm_sensor/mock_sensor.cpp:thm::MockSensor::MockSensor(thm::MockSensorConfig)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "host/components/thm_sensor/mock_sensor.cpp:thm::MockSnapshot thm::MockSensor::snapshot(std::optional<long long unsigned int>)",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "host/components/thm_sensor/mock_sensor.cpp:thm::RestartStatus thm::MockSensor::restart(thm::SensorEpoch, std::optional<long long unsigned int>)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "host/components/thm_sensor/mock_sensor.cpp:thm::SampleStatus thm::MockSensor::channel_status(std::size_t, thm::Tick) const",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "host/components/thm_sensor/mock_sensor.cpp:thm::SampleStatus thm::MockSensor::submit(const thm::MockObservation&, std::optional<long long unsigned int>)",
+        "kind": "static",
+        "bytes": 112
+      },
+      {
+        "function": "host/components/thm_sensor/mock_sensor.cpp:thm::SnapshotStatus thm::MockSensor::evaluate_pair(std::optional<long long unsigned int>, thm::SnapshotContext&, std::array<thm::SampleStatus, 2>&)",
+        "kind": "static",
+        "bytes": 48
+      }
+    ],
+    "network_mock/components/thm_api/mock_ingress.cpp": [
+      {
+        "function": "network_mock/components/thm_api/mock_ingress.cpp:thm::IngressResult thm::validate_mock_ingress(std::span<const unsigned char>, TrustScope, uint32_t, uint64_t, std::optional<AuthObservation>, AuthPort, Tick)",
+        "kind": "static",
+        "bytes": 240
+      }
+    ],
+    "network_mock/components/thm_auth/mock_auth.cpp": [
+      {
+        "function": "network_mock/components/thm_auth/mock_auth.cpp:bool thm::MockAuth::live(Lane&, thm::TrustTransport, std::optional<thm::AuthObservation>, thm::Tick)",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_auth/mock_auth.cpp:bool thm::MockAuth::observe(thm::TrustTransport, std::optional<thm::AuthObservation>, thm::Tick)",
+        "kind": "static",
+        "bytes": 96
+      },
+      {
+        "function": "network_mock/components/thm_auth/mock_auth.cpp:bool thm::MockAuth::time(thm::Tick)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_auth/mock_auth.cpp:static constexpr bool thm::MockAuth::port()::<lambda(void*, thm::TrustTransport, std::optional<thm::AuthObservation>, thm::Tick)>::_FUN(void*, thm::TrustTransport, std::optional<thm::AuthObservation>, thm::Tick)",
+        "kind": "static",
+        "bytes": 128
+      },
+      {
+        "function": "network_mock/components/thm_auth/mock_auth.cpp:static constexpr thm::AuthDecision thm::MockAuth::port()::<lambda(void*, const thm::AuthRequest&, std::optional<thm::AuthObservation>, thm::Tick)>::_FUN(void*, const thm::AuthRequest&, std::optional<thm::AuthObservation>, thm::Tick)",
+        "kind": "static",
+        "bytes": 128
+      },
+      {
+        "function": "network_mock/components/thm_auth/mock_auth.cpp:static std::optional<unsigned int> thm::MockAuth::index(thm::TrustTransport)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_auth/mock_auth.cpp:std::optional<thm::AuthBinding> thm::MockAuth::bind(thm::AuthObservation, uint32_t, bool, thm::Tick)",
+        "kind": "static",
+        "bytes": 128
+      },
+      {
+        "function": "network_mock/components/thm_auth/mock_auth.cpp:thm::AuthDecision thm::MockAuth::authorize(const thm::AuthRequest&, std::optional<thm::AuthObservation>, thm::Tick)",
+        "kind": "static",
+        "bytes": 112
+      },
+      {
+        "function": "network_mock/components/thm_auth/mock_auth.cpp:thm::AuthPort thm::MockAuth::port()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_auth/mock_auth.cpp:thm::MockAuth::MockAuth(thm::AuthPolicy)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_auth/mock_auth.cpp:void thm::MockAuth::clear(Lane&)",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_auth/mock_auth.cpp:void thm::MockAuth::revoke_all()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_auth/mock_auth.cpp:void thm::MockAuth::revoke(thm::TrustScope, thm::Tick)",
+        "kind": "static",
+        "bytes": 32
+      }
+    ],
+    "network_mock/components/thm_http/mock_http_request.cpp": [
+      {
+        "function": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/optional:constexpr void std::_Optional_payload_base<_Tp>::_M_reset() [with _Tp = long long unsigned int]",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_request.cpp:bool thm::MockHttpRequest::refresh(const thm::HttpSessionView&, thm::Tick)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_request.cpp:std::optional<thm::ResponseCopy> thm::MockHttpRequest::copy_response(thm::RequestIdentity, const thm::HttpSessionView&, thm::Tick)",
+        "kind": "static",
+        "bytes": 80
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_request.cpp:thm::MockHttpRequest::MockHttpRequest(thm::RequestPolicy)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_request.cpp:thm::RequestResult thm::MockHttpRequest::append(thm::RequestIdentity, std::size_t, std::span<const unsigned char>, const thm::HttpSessionView&, thm::Tick)",
+        "kind": "static",
+        "bytes": 80
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_request.cpp:thm::RequestResult thm::MockHttpRequest::begin(const thm::HttpSessionView&, thm::Tick)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_request.cpp:thm::RequestResult thm::MockHttpRequest::cleanup_complete(thm::RequestIdentity, const thm::HttpSessionView&, thm::Tick)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_request.cpp:thm::RequestResult thm::MockHttpRequest::complete(thm::RequestIdentity, const thm::HttpSessionView&, thm::Tick)",
+        "kind": "static",
+        "bytes": 64
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_request.cpp:thm::RequestResult thm::MockHttpRequest::correlate(thm::RequestIdentity, const thm::HttpSessionView&, thm::Tick)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_request.cpp:thm::RequestResult thm::MockHttpRequest::decide(thm::RequestIdentity, thm::ApplicationVerdict, const thm::HttpSessionView&, thm::Tick)",
+        "kind": "static",
+        "bytes": 64
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_request.cpp:thm::RequestResult thm::MockHttpRequest::response(thm::RequestIdentity, std::size_t, const thm::HttpSessionView&, thm::Tick)",
+        "kind": "static",
+        "bytes": 64
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_request.cpp:thm::RequestView thm::MockHttpRequest::observe(const thm::HttpSessionView&, thm::Tick)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_request.cpp:void thm::MockHttpRequest::cancel()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_request.cpp:void thm::MockHttpRequest::retire(bool)",
+        "kind": "static",
+        "bytes": 16
+      }
+    ],
+    "network_mock/components/thm_http/mock_http_session.cpp": [
+      {
+        "function": "network_mock/components/thm_http/mock_http_session.cpp:bool thm::MockHttpSession::refresh(std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_session.cpp:bool thm::MockHttpSession::time(thm::Tick)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_session.cpp:thm::HttpResult thm::MockHttpSession::begin(std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_session.cpp:thm::HttpResult thm::MockHttpSession::cleanup_complete(thm::HttpSessionIdentity, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_session.cpp:thm::HttpResult thm::MockHttpSession::event(thm::HttpEvent, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_session.cpp:thm::HttpSessionView thm::MockHttpSession::observe(std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_session.cpp:thm::MockHttpSession::MockHttpSession(thm::HttpSessionPolicy)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_session.cpp:void thm::MockHttpSession::cancel()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_http/mock_http_session.cpp:void thm::MockHttpSession::retire(bool)",
+        "kind": "static",
+        "bytes": 0
+      }
+    ],
+    "network_mock/components/thm_mqtt/mock_mqtt.cpp": [
+      {
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:bool thm::MockMqtt::refresh(std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:std::optional<thm::MqttMessageId> thm::MockMqtt::take_delivery(thm::MqttSessionId, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 112
+      },
+      {
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:std::optional<thm::MqttPayload> thm::MockMqtt::dispatch(thm::MqttSessionId, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 112
+      },
+      {
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:std::optional<thm::MqttPayload> thm::MockMqtt::take_inbound(thm::MqttSessionId, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 112
+      },
+      {
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MockMqtt::MockMqtt(thm::MqttPolicy)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::acknowledge(thm::MqttMessageId, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 64
+      },
+      {
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::begin(std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::cleanup_complete(thm::MqttSessionId, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::correlate(thm::MqttSessionId, std::optional<long long unsigned int>, thm::Tick, bool)",
+        "kind": "static",
+        "bytes": 64
+      },
+      {
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::enqueue(thm::MqttSessionId, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 80
+      },
+      {
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_append(thm::MqttMessageId, std::size_t, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 80
+      },
+      {
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_begin(thm::MqttMessageId, std::size_t, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 80
+      },
+      {
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::inbound_complete(thm::MqttMessageId, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 80
+      },
+      {
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttResult thm::MockMqtt::step(thm::MqttSessionId, thm::MqttStep, uint32_t, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 80
+      },
+      {
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:thm::MqttView thm::MockMqtt::observe(std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:void thm::MockMqtt::cancel()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:void thm::MockMqtt::clear_payloads()",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_mqtt/mock_mqtt.cpp:void thm::MockMqtt::retire(bool)",
+        "kind": "static",
+        "bytes": 32
+      }
+    ],
+    "network_mock/components/thm_tls/mock_tls_policy.cpp": [
+      {
+        "function": "network_mock/components/thm_tls/mock_tls_policy.cpp:bool thm::MockTlsPolicy::refresh(std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_tls/mock_tls_policy.cpp:static std::optional<unsigned int> thm::MockTlsPolicy::index(thm::TrustTransport)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_tls/mock_tls_policy.cpp:std::optional<thm::TrustChallenge> thm::MockTlsPolicy::begin(thm::TrustScope, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 144
+      },
+      {
+        "function": "network_mock/components/thm_tls/mock_tls_policy.cpp:thm::MockTlsPolicy::MockTlsPolicy(thm::TrustPolicy)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_tls/mock_tls_policy.cpp:thm::TrustDecision thm::MockTlsPolicy::evaluate(const thm::TrustEvidence&, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 80
+      },
+      {
+        "function": "network_mock/components/thm_tls/mock_tls_policy.cpp:void thm::MockTlsPolicy::cancel(thm::TrustScope, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 64
+      },
+      {
+        "function": "network_mock/components/thm_tls/mock_tls_policy.cpp:void thm::MockTlsPolicy::clear_pending()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_tls/mock_tls_policy.cpp:void thm::MockTlsPolicy::revoke_all()",
+        "kind": "static",
+        "bytes": 0
+      }
+    ],
+    "network_mock/components/thm_websocket/mock_websocket.cpp": [
+      {
+        "function": "network_mock/components/thm_websocket/mock_websocket.cpp:bool thm::MockWebSocket::refresh(std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "network_mock/components/thm_websocket/mock_websocket.cpp:std::optional<thm::WsMessage> thm::MockWebSocket::take(thm::WsSessionId, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 96
+      },
+      {
+        "function": "network_mock/components/thm_websocket/mock_websocket.cpp:thm::MockWebSocket::MockWebSocket(thm::WsPolicy)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_websocket/mock_websocket.cpp:thm::WsResult thm::MockWebSocket::begin(std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "network_mock/components/thm_websocket/mock_websocket.cpp:thm::WsResult thm::MockWebSocket::cleanup_complete(thm::WsSessionId, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "network_mock/components/thm_websocket/mock_websocket.cpp:thm::WsResult thm::MockWebSocket::correlate(thm::WsSessionId, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "network_mock/components/thm_websocket/mock_websocket.cpp:thm::WsResult thm::MockWebSocket::frame(thm::WsSessionId, uint64_t, thm::WsKind, bool, std::span<const unsigned char>, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 80
+      },
+      {
+        "function": "network_mock/components/thm_websocket/mock_websocket.cpp:thm::WsResult thm::MockWebSocket::step(thm::WsSessionId, thm::WsStep, uint32_t, std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 80
+      },
+      {
+        "function": "network_mock/components/thm_websocket/mock_websocket.cpp:thm::WsView thm::MockWebSocket::observe(std::optional<long long unsigned int>, thm::Tick)",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "network_mock/components/thm_websocket/mock_websocket.cpp:void thm::MockWebSocket::cancel()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_websocket/mock_websocket.cpp:void thm::MockWebSocket::clear_body()",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_websocket/mock_websocket.cpp:void thm::MockWebSocket::retire(bool)",
+        "kind": "static",
+        "bytes": 32
+      }
+    ],
+    "network_mock/components/thm_wifi/mock_wifi.cpp": [
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:bool thm::MockWifi::schedule(thm::Tick, thm::Tick)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:bool thm::MockWifi::time(thm::Tick)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:bool thm::MockWifiSupervision::valid_sample(const thm::WifiHealthEvidence&, thm::Tick) const",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:std::optional<thm::LinkView> thm::MockWifiIngress::observation() const",
+        "kind": "static",
+        "bytes": 80
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:std::optional<thm::LinkView> thm::MockWifiSupervision::service(thm::Tick, std::optional<thm::WifiHealthEvidence>)",
+        "kind": "static",
+        "bytes": 112
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:thm::LinkResult thm::MockWifi::begin(thm::Tick)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:thm::LinkResult thm::MockWifi::cleanup_complete(uint64_t, thm::Tick)",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:thm::LinkResult thm::MockWifi::event(thm::LinkEvent, thm::Tick)",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:thm::LinkResult thm::MockWifi::poll(thm::Tick)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:thm::LinkResult thm::MockWifi::start(thm::Tick)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:thm::LinkResult thm::MockWifiIngress::cleanup_complete(uint64_t, bool, thm::Tick)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:thm::LinkResult thm::MockWifiIngress::service(thm::Tick)",
+        "kind": "static",
+        "bytes": 96
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:thm::LinkResult thm::MockWifiIngress::start(thm::Tick)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:thm::LinkResult thm::MockWifiSupervision::cleanup_complete(uint64_t, bool, thm::Tick)",
+        "kind": "static",
+        "bytes": 112
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:thm::LinkResult thm::MockWifiSupervision::start(thm::Tick)",
+        "kind": "static",
+        "bytes": 112
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:thm::LinkView thm::MockWifi::view() const",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:thm::MockWifi::MockWifi(thm::LinkPolicy)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:thm::WifiIngressResult thm::MockWifiIngress::post(thm::LinkEvent)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:thm::WifiIngressResult thm::MockWifiSupervision::post(thm::LinkEvent, std::optional<thm::WifiIpv4Tuple>)",
+        "kind": "static",
+        "bytes": 64
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifi::notify_loss()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifi::retire(bool)",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifi::stop()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::clear()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::lose()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::notify_loss()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiIngress::stop()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiSupervision::clear_health()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiSupervision::lose()",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiSupervision::notify_loss()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiSupervision::stop()",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "network_mock/components/thm_wifi/mock_wifi.cpp:void thm::MockWifiSupervision::sync(const std::optional<thm::LinkView>&, thm::Tick)",
+        "kind": "static",
+        "bytes": 32
+      }
+    ],
+    "target_mock/components/thm_board/mock_board.cpp": [
+      {
+        "function": "target_mock/components/thm_board/mock_board.cpp:thm::BoardView thm::MockBoard::observe() const",
+        "kind": "static",
+        "bytes": 16
+      }
+    ],
+    "target_mock/components/thm_hal/mock_hal.cpp": [
+      {
+        "function": "target_mock/components/thm_hal/mock_hal.cpp:bool thm::MockHal::indicator_available() const",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "target_mock/components/thm_hal/mock_hal.cpp:bool thm::MockHal::input_available() const",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "target_mock/components/thm_hal/mock_hal.cpp:std::optional<thm::LocalInputEvent> thm::MockHal::local_input() const",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "target_mock/components/thm_hal/mock_hal.cpp:std::optional<thm::MockObservation> thm::MockHal::raw(thm::SensorRole) const",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "target_mock/components/thm_hal/mock_hal.cpp:thm::MockEvidence thm::MockHal::feedback() const",
+        "kind": "static",
+        "bytes": 0
+      }
+    ],
+    "target_mock/components/thm_storage/mock_unavailable_storage.cpp": [
+      {
+        "function": "target_mock/components/thm_storage/mock_unavailable_storage.cpp:static thm::ConfigCommit thm::MockUnavailableStorage::commit_config(void*, const thm::MockConfigRecord&, const thm::MockConfigRecord&)",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "target_mock/components/thm_storage/mock_unavailable_storage.cpp:static thm::ConfigCommit thm::MockUnavailableStorage::commit_fault(void*, const thm::FaultRecord&, const thm::FaultRecord&)",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "target_mock/components/thm_storage/mock_unavailable_storage.cpp:static thm::ConfigRead thm::MockUnavailableStorage::read_config(void*)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "target_mock/components/thm_storage/mock_unavailable_storage.cpp:static thm::FaultRead thm::MockUnavailableStorage::read_fault(void*)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "target_mock/components/thm_storage/mock_unavailable_storage.cpp:thm::ConfigStoragePort thm::MockUnavailableStorage::config() &",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "target_mock/components/thm_storage/mock_unavailable_storage.cpp:thm::FaultStoragePort thm::MockUnavailableStorage::faults() &",
+        "kind": "static",
+        "bytes": 0
+      }
+    ],
+    "target_mock/main/api_witness.cpp": [
+      {
+        "function": "target_mock/main/api_witness.cpp:void combined_api_witness()",
+        "kind": "static",
+        "bytes": 992
+      }
+    ],
+    "target_mock/main/auth_witness.cpp": [
+      {
+        "function": "target_mock/main/auth_witness.cpp:void combined_auth_witness()",
+        "kind": "static",
+        "bytes": 768
+      }
+    ],
+    "target_mock/main/entry.cpp": [
+      {
+        "function": "target_mock/main/entry.cpp:void app_main()",
+        "kind": "static",
+        "bytes": 16
+      }
+    ],
+    "target_mock/main/http_witness.cpp": [
+      {
+        "function": "target_mock/main/http_witness.cpp:void combined_http_witness()",
+        "kind": "static",
+        "bytes": 1056
+      }
+    ],
+    "target_mock/main/mqtt_witness.cpp": [
+      {
+        "function": "target_mock/main/mqtt_witness.cpp:void combined_mqtt_witness()",
+        "kind": "static",
+        "bytes": 912
+      }
+    ],
+    "target_mock/main/tls_witness.cpp": [
+      {
+        "function": "target_mock/main/tls_witness.cpp:void combined_tls_witness()",
+        "kind": "static",
+        "bytes": 576
+      }
+    ],
+    "target_mock/main/unavailable_composition.cpp": [
+      {
+        "function": "host/components/thm_platform/include/thm/manual_clock.hpp:static constexpr long long unsigned int thm::ManualClock::port() const &::<lambda(const void*)>::_FUN(const void*)",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "target_mock/main/unavailable_composition.cpp:int unavailable_composition()",
+        "kind": "static",
+        "bytes": 3456
+      },
+      {
+        "function": "target_mock/main/unavailable_composition.cpp:static void {anonymous}::Root::stop(void*)",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "target_mock/main/unavailable_composition.cpp:unavailable_composition()::<lambda(bool, const char*)>",
+        "kind": "static",
+        "bytes": 0
+      }
+    ],
+    "target_mock/main/web_witness.cpp": [
+      {
+        "function": "target_mock/main/web_witness.cpp:bool {anonymous}::raw_guard(void*, thm::WebTransferScope)",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "target_mock/main/web_witness.cpp:thm::WebProviderRelease {anonymous}::raw_release(void*, thm::WebTransferScope, thm::WebClose)",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "target_mock/main/web_witness.cpp:thm::WebRawWrite {anonymous}::raw_send(void*, thm::WebTransferScope, std::span<const std::byte>)",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "target_mock/main/web_witness.cpp:void combined_web_witness()",
+        "kind": "static",
+        "bytes": 368
+      }
+    ],
+    "target_mock/main/websocket_witness.cpp": [
+      {
+        "function": "target_mock/main/websocket_witness.cpp:void combined_websocket_witness()",
+        "kind": "static",
+        "bytes": 608
+      }
+    ],
+    "target_mock/main/wifi_witness.cpp": [
+      {
+        "function": "target_mock/main/wifi_witness.cpp:void combined_wifi_witness()",
+        "kind": "static",
+        "bytes": 704
+      }
+    ],
+    "web_ui/web_asset.cpp": [
+      {
+        "function": "web_ui/web_asset.cpp:bool thm::{anonymous}::eq(std::string_view, std::string_view)",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "web_ui/web_asset.cpp:const thm::WebAssetResponse& thm::web_asset_representation()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "web_ui/web_asset.cpp:std::span<const unsigned char> thm::web_asset_chunk(const WebAssetResponse&, std::size_t, std::size_t)",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "web_ui/web_asset.cpp:std::string_view thm::{anonymous}::trim(std::string_view)",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "web_ui/web_asset.cpp:thm::WebAssetResponse thm::select_web_asset(bool, std::string_view)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "web_ui/web_asset.cpp:thm::WebAssetStatus thm::select_web_asset_status(bool, std::string_view)",
+        "kind": "static",
+        "bytes": 96
+      }
+    ],
+    "web_ui/web_lifecycle.cpp": [
+      {
+        "function": "web_ui/web_lifecycle.cpp:0()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "web_ui/web_lifecycle.cpp:bool thm::WebPreviewLifecycle::acknowledge(const thm::WebTransferObservation&, uint32_t, std::size_t)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "web_ui/web_lifecycle.cpp:bool thm::WebPreviewLifecycle::poll(const thm::WebTransferObservation&)",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "web_ui/web_lifecycle.cpp:bool thm::WebPreviewLifecycle::validate(const thm::WebTransferObservation&)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "web_ui/web_lifecycle.cpp:thm::WebPreviewLifecycle::WebPreviewLifecycle(const thm::WebPreviewPlan&, thm::WebHeaderCommit, const thm::WebTransferObservation&, thm::WebTransferBudget)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "web_ui/web_lifecycle.cpp:thm::WebScopedOffer thm::WebPreviewLifecycle::offer(const thm::WebTransferObservation&, std::size_t)",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "web_ui/web_lifecycle.cpp:void thm::WebPreviewLifecycle::cancel(thm::WebTransferScope)",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "web_ui/web_lifecycle.cpp:void thm::WebPreviewLifecycle::finish(thm::WebLifecycleEnd)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "web_ui/web_lifecycle.cpp:void thm::WebPreviewLifecycle::reconcile()",
+        "kind": "static",
+        "bytes": 0
+      }
+    ],
+    "web_ui/web_provider.cpp": [
+      {
+        "function": "web_ui/web_provider.cpp:static bool thm::WebPreviewProvider::close(void*, thm::WebTransferScope, thm::WebClose)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "web_ui/web_provider.cpp:static thm::WebBodyWrite thm::WebPreviewProvider::body(void*, thm::WebTransferScope, std::span<const unsigned char>)",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "web_ui/web_provider.cpp:static thm::WebIo thm::WebPreviewProvider::headers(void*, thm::WebTransferScope, const thm::WebPreviewPlan&)",
+        "kind": "static",
+        "bytes": 224
+      },
+      {
+        "function": "web_ui/web_provider.cpp:thm::WebBodyWrite thm::WebPreviewProvider::transmit(std::span<const std::byte>, bool)",
+        "kind": "static",
+        "bytes": 48
+      },
+      {
+        "function": "web_ui/web_provider.cpp:thm::WebTransportPort thm::WebPreviewProvider::bind()",
+        "kind": "static",
+        "bytes": 0
+      }
+    ],
+    "web_ui/web_response.cpp": [
+      {
+        "function": "web_ui/web_response.cpp:thm::WebPreviewPlan thm::plan_web_preview(const WebPreviewRequest&)",
+        "kind": "static",
+        "bytes": 16
+      }
+    ],
+    "web_ui/web_transfer.cpp": [
+      {
+        "function": "web_ui/web_transfer.cpp:bool thm::WebPreviewTransfer::acknowledge(thm::WebAdmission, uint32_t, std::size_t)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "web_ui/web_transfer.cpp:bool thm::WebPreviewTransfer::active() const",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "web_ui/web_transfer.cpp:bool thm::WebPreviewTransfer::admit(thm::WebAdmission)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "web_ui/web_transfer.cpp:thm::WebPreviewTransfer::WebPreviewTransfer(const thm::WebPreviewPlan&, thm::WebHeaderCommit, thm::WebAdmission)",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "web_ui/web_transfer.cpp:thm::WebTransferOffer thm::WebPreviewTransfer::offer(thm::WebAdmission, std::size_t)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "web_ui/web_transfer.cpp:void thm::WebPreviewTransfer::cancel()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "web_ui/web_transfer.cpp:void thm::WebPreviewTransfer::fault()",
+        "kind": "static",
+        "bytes": 0
+      }
+    ],
+    "web_ui/web_transport.cpp": [
+      {
+        "function": "web_ui/include/web_lifecycle.hpp:constexpr bool thm::WebTransferScope::operator==(const thm::WebTransferScope&) const",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "web_ui/web_transport.cpp:bool thm::WebPreviewTransport::validate(const thm::WebTransferObservation&)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "web_ui/web_transport.cpp:thm::WebPreviewTransport::~WebPreviewTransport()",
+        "kind": "static",
+        "bytes": 0
+      },
+      {
+        "function": "web_ui/web_transport.cpp:thm::WebPreviewTransport::WebPreviewTransport(thm::WebTransportPort, const thm::WebPreviewPlan&, const thm::WebTransferObservation&, thm::WebTransferBudget)",
+        "kind": "static",
+        "bytes": 32
+      },
+      {
+        "function": "web_ui/web_transport.cpp:thm::WebStep thm::WebPreviewTransport::step(const thm::WebTransferObservation&)",
+        "kind": "static",
+        "bytes": 96
+      },
+      {
+        "function": "web_ui/web_transport.cpp:void thm::WebPreviewTransport::cancel(thm::WebTransferScope)",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "web_ui/web_transport.cpp:void thm::WebPreviewTransport::finish(thm::WebLifecycleEnd)",
+        "kind": "static",
+        "bytes": 32
+      }
+    ],
+    "web_ui/web_wire.cpp": [
+      {
+        "function": "/opt/esp/tools/riscv32-esp-elf/esp-15.2.0_20251204/riscv32-esp-elf/riscv32-esp-elf/include/c++/15.2.0/string_view:constexpr bool std::operator==(basic_string_view<_CharT, _Traits>, type_identity_t<basic_string_view<_CharT, _Traits> >) [with _CharT = char; _Traits = char_traits<char>]",
+        "kind": "static",
+        "bytes": 16
+      },
+      {
+        "function": "web_ui/web_wire.cpp:std::size_t thm::write_web_preview_header(const WebPreviewPlan&, std::span<char>)",
+        "kind": "static",
+        "bytes": 80
+      }
+    ]
+  }
+}

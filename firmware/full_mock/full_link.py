@@ -100,8 +100,31 @@ def compare_static(full,layout):
     require(len(bambu_apply)==1 and bambu_apply[0]["kind"]=="static" and
             bambu_apply[0]["bytes"]<=192,"Rev173 Bambu apply frame growth")
     require(rows==109 and limits==12,"reference metric inventory")
+    # Compare shared owners against a historical full-link receipt, not
+    # merely against the baseline compiled in this same invocation.
+    shared=json.loads((ROOT/"shared-frames-rev180.json").read_text())
+    require(shared["tested_commit"]=="683d83aefb8d22d0650661cd58627736710f2691" and
+            shared["scope"]=="FULL_BOUNDED_MOCK_SHARED_STATIC_REGRESSION_NOT_PRODUCT_BUDGET" and
+            shared["run_id"]==51869223444 and shared["job_id"]==160362109479 and
+            shared["config_sha256"]==full["sdkconfig_sha256"],"shared frame reference identity")
+    require(set(records)-extension==set(shared["frames"]) and
+            len(shared["frames"])==shared["owners"]==41,"shared frame owner inventory")
+    shared_rows=0
+    for name,old in shared["frames"].items():
+        observed=records[name]["rows"]
+        by={re.sub(r":\d+:\d+:",":",x["function"],count=1):x for x in observed}
+        require(len(by)==len(observed)==len(old) and set(by)=={x["function"] for x in old},
+                "shared function inventory drift "+name)
+        for x in old:
+            row=by[x["function"]]
+            require(row["kind"]==x["kind"]=="static" and type(row["bytes"]) is int and
+                    0<=row["bytes"]<=x["bytes"],"shared function frame growth or kind drift "+name+" "+x["function"])
+            shared_rows+=1
+    require(shared_rows==shared["function_limits"]==234,"shared function metric inventory")
     return {"reference_commit":ref["tested_commit"],"section_limits":limits,
-            "extension_function_limits":rows,"file_backed_limit":ref["file_backed_bytes"],
+            "extension_function_limits":rows,"shared_function_limits":shared_rows,
+            "total_function_limits":rows+shared_rows,"shared_reference_commit":shared["tested_commit"],
+            "file_backed_limit":ref["file_backed_bytes"],
             "tightened_file_backed_limit":169256,
             "tightened_reference_commit":"068c930cbc4579893afe2b722be92e185974ff5d",
             "bambu_apply_frame_limit":192,

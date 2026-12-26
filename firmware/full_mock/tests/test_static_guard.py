@@ -11,7 +11,9 @@ class StaticGuardTests(unittest.TestCase):
         ref = json.loads((ROOT / "static-baseline-rev160.json").read_text())
         sections = [dict(r, allocated=True) for r in ref["sections"]]
         next(r for r in sections if r["name"] == ".flash.text")["bytes"] -= 8
+        shared = json.loads((ROOT / "shared-frames-rev180.json").read_text())
         frames = {k: {"rows": copy.deepcopy(v)} for k, v in ref["frames"].items()}
+        frames.update({k: {"rows": copy.deepcopy(v)} for k, v in shared["frames"].items()})
         next(r for r in frames["printer_mock/bambu_mapping.cpp"]["rows"]
              if "::BambuObserver::apply(" in r["function"])["bytes"] = 192
         self.full = {
@@ -31,6 +33,8 @@ class StaticGuardTests(unittest.TestCase):
         result = self.verify()
         self.assertEqual(result["regressions"], 0)
         self.assertEqual(result["extension_function_limits"], 109)
+        self.assertEqual(result["shared_function_limits"], 234)
+        self.assertEqual(result["total_function_limits"], 343)
         self.assertEqual(result["section_limits"], 12)
 
     def test_duplicate_section(self):
@@ -85,6 +89,39 @@ class StaticGuardTests(unittest.TestCase):
         next(r for r in rows if "::BambuObserver::apply(" in r["function"])["bytes"] = 193
         with self.assertRaisesRegex(ValueError, "Bambu apply frame growth"):
             self.verify()
+
+    def shared_rows(self):
+        return self.full["all_first_party_frames"]["host/components/thm_runtime/runtime.cpp"]["rows"]
+
+    def test_shared_frame_growth(self):
+        self.shared_rows()[0]["bytes"] += 1
+        with self.assertRaisesRegex(ValueError, "shared function frame growth"):
+            self.verify()
+
+    def test_shared_dynamic_frame(self):
+        self.shared_rows()[0]["kind"] = "dynamic"
+        with self.assertRaisesRegex(ValueError, "shared function frame growth"):
+            self.verify()
+
+    def test_shared_duplicate_function(self):
+        self.shared_rows().append(dict(self.shared_rows()[0]))
+        with self.assertRaisesRegex(ValueError, "shared function inventory drift"):
+            self.verify()
+
+    def test_shared_missing_owner(self):
+        del self.full["all_first_party_frames"]["host/components/thm_runtime/runtime.cpp"]
+        with self.assertRaisesRegex(ValueError, "shared frame owner inventory"):
+            self.verify()
+
+    def test_shared_missing_function(self):
+        self.shared_rows().pop()
+        with self.assertRaisesRegex(ValueError, "shared function inventory drift"):
+            self.verify()
+
+    def test_shared_line_numbers_not_identity(self):
+        row = self.shared_rows()[0]
+        row["function"] = row["function"].replace(".cpp:", ".cpp:123:45:", 1)
+        self.assertEqual(self.verify()["shared_function_limits"], 234)
 
 
 if __name__ == "__main__":
