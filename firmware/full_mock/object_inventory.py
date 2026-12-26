@@ -6,6 +6,7 @@ import re
 import shlex
 import symbol_inventory
 import map_cross_reference
+import archive_member_inventory
 
 METRICS = ("text", "data", "bss")
 ENTRY = "target_mock/main/entry.cpp"
@@ -101,9 +102,11 @@ def capture(work, build, expected, link, run):
     linked_names = symbol_inventory.observe_linked_names(
         observation, run("riscv32-esp-elf-nm", "-P", "-g", "--defined-only", str(elf)))
     map_names = map_cross_reference.observe(linked_names, mapfile.read_text(), str(work))
+    archive_members = archive_member_inventory.capture(map_names, build)
     linked_identity()
     return {**summarize(records, names), "symbol_observation": observation,
             "map_cross_reference": map_names,
+            "archive_member_observation": archive_members,
             "linked_symbol_names": linked_names,
             "elf_sha256": link["elf_sha256"],
             "map_sha256": link["map_sha256"], "sdkconfig_sha256": link["sdkconfig_sha256"]}

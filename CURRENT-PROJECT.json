@@ -7112,7 +7112,7 @@
         "parser_hardening": {
           "revision": 240,
           "input_commit": "87cb6a8be5da6fb8848188c5c77cc258747db133",
-          "status": "NORMAL_MAPPED_AND_CONSISTENCY_VERIFIED_FIXED_PENDING",
+          "status": "ALL_SEVEN_WORKFLOWS_SUCCESS",
           "scope": "GNU_LD_50_COLUMN_EXACT_SIMPLE_NAME_ONLY",
           "added_test_methods": 2,
           "expected_normal_test_methods": 195,
@@ -7130,14 +7130,14 @@
           "mapped_job_id": 160704550917,
           "fixed_run_id": 51977002233,
           "fixed_job_id": 160704551092,
-          "fixed_workflow_success_verified": false,
+          "fixed_workflow_success_verified": true,
           "consistency_run_ids": [
             51977002159,
             51977002148,
             51977002184,
             51977002107
           ],
-          "matched_build_attempts": 3,
+          "matched_build_attempts": 5,
           "observed_map_reports_match_rev239": true,
           "baseline_names": 9,
           "full_names": 17,
@@ -7145,7 +7145,7 @@
           "reference_guard": {
             "revision": 241,
             "input_commit": "981f6e7904cdd18babade0a48e849b32afb12ac3",
-            "status": "CANDIDATE_PENDING_CI",
+            "status": "NORMAL_AND_CONSISTENCY_VERIFIED_COMPARISONS_PENDING",
             "scope": "BOUNDED_MOCK_MAP_CROSS_REFERENCE_ROWS_ONLY",
             "reference_path": "firmware/full_mock/map-cross-reference-rev240.json",
             "reference_commit": "981f6e7904cdd18babade0a48e849b32afb12ac3",
@@ -7157,7 +7157,40 @@
             "final_link_resolution_verified": false,
             "physical_operation_authorized": false,
             "product_tasks_closed": 0,
-            "explicit_review_required_for_reference_update": true
+            "explicit_review_required_for_reference_update": true,
+            "tested_commit": "414c600833dba0830e03bb4af033fc37b599ca81",
+            "normal_run_id": 51977534713,
+            "normal_job_id": 160706229528,
+            "normal_tests_verified": 200,
+            "fixed_run_id": 51977534711,
+            "fixed_job_id": 160706229821,
+            "mapped_run_id": 51977534762,
+            "mapped_job_id": 160706229901,
+            "consistency_run_ids": [
+              51977534710,
+              51977534802,
+              51977534714,
+              51977534677
+            ],
+            "verified_build_run_ids": [
+              51977534713
+            ],
+            "matched_build_attempts": 1,
+            "observed_resource_regressions": 0,
+            "archive_member_observation": {
+              "revision": 242,
+              "input_commit": "414c600833dba0830e03bb4af033fc37b599ca81",
+              "status": "CANDIDATE_PENDING_CI",
+              "scope": "MOCK_MAP_FIRST_LISTED_ARCHIVE_MEMBER_DEFINITION_OBSERVATION",
+              "added_test_methods": 5,
+              "expected_normal_test_methods": 205,
+              "archive_member_target_observation_verified": false,
+              "provider_identity_verified": false,
+              "final_link_resolution_verified": false,
+              "runtime_measured": false,
+              "physical_operation_authorized": false,
+              "product_tasks_closed": 0
+            }
           }
         }
       }
