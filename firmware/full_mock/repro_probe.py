@@ -9,6 +9,7 @@ import re
 
 PREFIX = "THERMION_FULL_REPRO_ATTEMPT "
 SCOPE = "SAME_PATH_TWO_CLEAN_BOUNDED_MOCK_APP_BUILDS_NOT_PRODUCT"
+CROSS_SCOPE = "DISTINCT_PATH_TWO_CLEAN_BOUNDED_MOCK_APP_BUILDS_NOT_PRODUCT"
 SDK = "051e4c4eb20346e043cdd47bc388fde75ff8af63"
 IMAGE = "espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91"
 CONFIG = "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5"
@@ -38,17 +39,22 @@ def is_digest(value):
     return type(value) is str and re.fullmatch(r"[0-9a-f]{64}", value) is not None
 
 
-def validate(row):
-    require(row["scope"] == SCOPE and type(row["attempt"]) is int and
+def validate(row, *, cross_path=False):
+    scope = CROSS_SCOPE if cross_path else SCOPE
+    require(row["scope"] == scope and type(row["attempt"]) is int and
             row["attempt"] in (1, 2), "attempt identity")
     require(re.fullmatch(r"[0-9a-f]{40}", row["source_commit"]) is not None and
             row["sdk_commit"] == SDK and row["sdk_image"] == IMAGE and
-            row["config_sha256"] == CONFIG and row["work_path"] == "/work" and
+            row["config_sha256"] == CONFIG and
+            row["work_path"] == ("/work-alt" if cross_path and row["attempt"] == 2 else "/work") and
             row["timezone"] == "UTC" and row["locale"] == "C.UTF-8" and
             row["source_date_epoch"] in (None, FIXED_EPOCH), "pinned context")
     for key in (*DIGESTS, "initial_sources_sha256", "prepared_sources_sha256",
                 "compile_commands_sha256", "compiler_sha256"):
         require(is_digest(row[key]), "digest " + key)
+    if cross_path:
+        require(row["source_date_epoch"] == FIXED_EPOCH and
+                is_digest(row["path_normalized_command_sha256"]), "cross-path context")
     for key in ("compile_time_enabled", "reproducible_config_enabled"):
         require(type(row[key]) is bool, "configuration flag")
     require(row["reproducible_config_enabled"] is False, "baseline profile changed")
@@ -76,11 +82,18 @@ def validate(row):
                 row["compile_date"] == date, "fixed epoch not honored")
 
 
-def compare(a, b):
-    validate(a)
-    validate(b)
+def compare(a, b, *, cross_path=False):
+    validate(a, cross_path=cross_path)
+    validate(b, cross_path=cross_path)
     require((a["attempt"], b["attempt"]) == (1, 2), "attempt order")
-    require(all(a[key] == b[key] for key in CONTEXT), "build context mismatch")
+    context = CONTEXT
+    if cross_path:
+        context = tuple(key for key in CONTEXT if key not in ("work_path", "compile_commands_sha256"))
+        require(a["compile_commands_sha256"] != b["compile_commands_sha256"],
+                "compiler-visible path difference missing")
+        require(a["path_normalized_command_sha256"] == b["path_normalized_command_sha256"],
+                "path-normalized command mismatch")
+    require(all(a[key] == b[key] for key in context), "build context mismatch")
     equal = {key: a[key] == b[key] for key in DIGESTS}
     sizes_equal = all(a[key] == b[key] for key in
                       ("elf_bytes", "image_bytes", "file_backed_bytes", "units", "segments"))
@@ -95,7 +108,8 @@ def compare(a, b):
                 "contradictory descriptor evidence")
     # A difference is an observed experiment result, not a reproducibility pass.
     # Descriptor inequality localizes one difference; it is not exclusive causality.
-    return {"scope": SCOPE, "context_matched": True, "attempts": [a, b],
+    return {"scope": CROSS_SCOPE if cross_path else SCOPE, "context_matched": True, "attempts": [a, b],
+            "cross_path_experiment": cross_path,
             "fixed_epoch_experiment": a["source_date_epoch"] == FIXED_EPOCH,
             "digest_equal": equal, "sizes_equal": sizes_equal,
             "timestamp_equal": (a["compile_date"], a["compile_time"]) ==
@@ -108,6 +122,7 @@ def compare(a, b):
 
 def require_fixed_match(result, expected_commit):
     # A green acceptance job must not merely have observed differences.
+    require(result["scope"] == SCOPE, "same-path acceptance scope")
     require(type(expected_commit) is str and
             re.fullmatch(r"[0-9a-f]{40}", expected_commit) is not None,
             "expected checkout identity")
@@ -128,9 +143,10 @@ def read_attempt(path):
     return rows[0]
 
 
-def collect(attempt, commit):
+def collect(attempt, commit, *, cross_path=False):
     import full_link as f
-    require(f.WORK == Path("/work") and not (f.c.MOCK / "build").exists() and
+    alternate = cross_path and attempt == 2
+    require(f.WORK == Path("/work-alt" if alternate else "/work") and not (f.c.MOCK / "build").exists() and
             not (f.c.MOCK / "sdkconfig").exists(), "not a clean disposable input")
     sdk = Path(os.environ["IDF_PATH"]).resolve()
     for path, blob in {
@@ -142,7 +158,7 @@ def collect(attempt, commit):
         require(f.c.run("git", "-C", str(sdk), "hash-object", str(sdk/path)).strip() == blob,
                 "SDK description source drift")
     initial = inventory_digest(f.inventory())
-    full, packed = f.main()
+    full, packed = f.main(alternate_root=alternate)
     build = f.c.MOCK / "build"
     elf = (build / "thm_target_mock.elf").read_bytes()
     config = (f.c.MOCK / "sdkconfig").read_text().splitlines()
@@ -156,7 +172,7 @@ def collect(attempt, commit):
     require(digest(elf) == full["elf_sha256"] == packed["elf_sha256"] and
             not (build/"thm_target_mock.bin").exists() and not (build/".bin_timestamp").exists(),
             "packing identity or cleanup")
-    row = {"scope": SCOPE, "attempt": attempt, "source_commit": commit,
+    row = {"scope": CROSS_SCOPE if cross_path else SCOPE, "attempt": attempt, "source_commit": commit,
            "initial_sources_sha256": initial, "prepared_sources_sha256": inventory_digest(f.inventory()),
            "sdk_commit": SDK, "sdk_image": IMAGE, "config_sha256": full["sdkconfig_sha256"],
            "compile_commands_sha256": full["normalized_command_sha256"],
@@ -174,7 +190,9 @@ def collect(attempt, commit):
            "embedded_elf_sha256_verified": packed["embedded_elf_sha256_verified"],
            "appended_hash_verified": packed["appended_hash_verified"],
            "artifacts_retained": False, "physical_operation_authorized": False}
-    validate(row)
+    if cross_path:
+        row["path_normalized_command_sha256"] = full["path_normalized_command_sha256"]
+    validate(row, cross_path=cross_path)
     print(PREFIX + json.dumps(row, sort_keys=True), flush=True)
 
 
@@ -184,16 +202,18 @@ if __name__ == "__main__":
     p = sub.add_parser("collect")
     p.add_argument("attempt", type=int, choices=(1, 2))
     p.add_argument("commit")
+    p.add_argument("--cross-path", action="store_true")
     p = sub.add_parser("compare")
     p.add_argument("first")
     p.add_argument("second")
     p.add_argument("--require-fixed-match", metavar="COMMIT")
+    p.add_argument("--cross-path", action="store_true")
     args = parser.parse_args()
     if args.mode == "collect":
-        collect(args.attempt, args.commit)
+        collect(args.attempt, args.commit, cross_path=args.cross_path)
     else:
         require(Path(args.first).resolve() != Path(args.second).resolve(), "same receipt path")
-        result = compare(read_attempt(args.first), read_attempt(args.second))
+        result = compare(read_attempt(args.first), read_attempt(args.second), cross_path=args.cross_path)
         print("THERMION_FULL_REPRO_COMPARISON " + json.dumps(result, sort_keys=True), flush=True)
         if args.require_fixed_match is not None:
             require_fixed_match(result, args.require_fixed_match)

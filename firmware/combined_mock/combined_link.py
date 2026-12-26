@@ -443,8 +443,9 @@ def inventory():
     paths.extend((ROOT/"combined_link.py",ROOT/"layout_accounting.py",ROOT/"resource_budget.py",ROOT/"resource-baseline-rev103.json",ROOT/"function_budget.py",ROOT/"function-baseline-rev104.json",ROOT/"wifi_witness.cpp",ROOT/"http_witness.cpp",ROOT/"mqtt_witness.cpp",ROOT/"websocket_witness.cpp",ROOT/"tls_witness.cpp",ROOT/"auth_witness.cpp",ROOT/"api_witness.cpp"))
     return {str(p.relative_to(WORK)):sha(p.read_bytes()) for p in sorted(paths)}
 
-def prepare():
-    require(ROOT==pathlib.Path("/work/combined_mock"),"not disposable root")
+def prepare(*, alternate_root=False):
+    root=pathlib.Path("/work-alt" if alternate_root else "/work")
+    require(ROOT==root/"combined_mock","not disposable root")
     require(not (MOCK/"build").exists() and not (MOCK/"sdkconfig").exists(),"not fresh")
     audit_network_inventory(list((NETWORK/"components").rglob("*.cpp")),NETWORK_OWNERS)
     generate(WEB/"assets/index.html",WEB/"generated/web_asset_data.hpp")
@@ -607,6 +608,7 @@ def inspect(profile,expected,marked,generated,sdk,gzip):
     page=mmu_page(config)
     return {"profile":profile,"first_party_units":len(expected),"compile_commands":len(cmds),
             "normalized_command_sha256":sha(json.dumps(cmds).encode()),
+            "path_normalized_command_sha256":sha(json.dumps(cmds).replace(str(WORK)+"/","<WORK>/").encode()),
             "sdkconfig_sha256":sha(config.encode()),"elf_sha256":sha(data),
             "map_sha256":sha(mapfile.read_bytes()),"resources":resources,
             "modules":modules,"wifi_object":wifi,"network_objects":network_objects,"mbedtls_symbols":crypto,"witness_stack":stack_report(objects[0],WORK),

@@ -172,14 +172,15 @@ def compare_static(full,layout):
             "bambu_apply_frame_limit":192,
             "regressions":0,"product_budget":False,"runtime_measured":False}
 
-def main():
-    require(ROOT==Path("/work/full_mock"),"not disposable")
+def main(*, alternate_root=False):
+    root=Path("/work-alt" if alternate_root else "/work")
+    require(ROOT==root/"full_mock","not disposable")
     sdk=Path(os.environ["IDF_PATH"]).resolve()
     require(c.run("git","-C",str(sdk),"rev-parse","HEAD").strip()==e.SDK_COMMIT,"SDK drift")
     for path,blob in c.PINNED_LAYOUT.items():
         if path!="sdk_commit":
             require(c.run("git","-C",str(sdk),"hash-object",str(sdk/path)).strip()==blob,"linker source drift")
-    expected,marked,generated=c.prepare()
+    expected,marked,generated=c.prepare(alternate_root=alternate_root)
     gzip=c.encode((c.WEB/"assets/index.html").read_bytes())
     prepared=inventory()
     build()
@@ -191,7 +192,7 @@ def main():
     require(not any(x.startswith(("thm::printer_mock::","thm::update_mock::")) for x in baseline_symbols),
             "extension already retained")
     backend=e.backend_inventory(baseline_symbols)
-    extension=e.prepare()
+    extension=e.prepare(alternate_root=alternate_root)
     new={WORK/x for x in extension}
     witness=WORK/"extended_mock/retention.cpp"
     require(len(new)==16 and not new&expected and witness in new,"extension inventory")

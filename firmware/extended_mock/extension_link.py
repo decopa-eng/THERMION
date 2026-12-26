@@ -48,8 +48,9 @@ def literal(name):
     require(len(rows)==1,"foundation inventory")
     return ast.literal_eval(rows[0].value)
 
-def prepare():
-    require(ROOT==Path("/work/extended_mock"),"not disposable")
+def prepare(*, alternate_root=False):
+    root=Path("/work-alt" if alternate_root else "/work")
+    require(ROOT==root/"extended_mock","not disposable")
     extension=set()
     for area,names in OWNERS.items():
         actual={p.stem for p in (WORK/area).glob("*.cpp")}

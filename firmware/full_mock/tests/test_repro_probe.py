@@ -2,7 +2,7 @@
 import copy
 import unittest
 from repro_probe import (compare, validate, require_fixed_match, SCOPE, SDK, IMAGE,
-                         CONFIG, FIXED_EPOCH)
+                         CONFIG, FIXED_EPOCH, CROSS_SCOPE)
 
 
 class ReproTests(unittest.TestCase):
@@ -140,6 +140,51 @@ class ReproTests(unittest.TestCase):
         self.b["map_sha256"] = "5"*64
         with self.assertRaisesRegex(ValueError, "reproducibility mismatch"):
             require_fixed_match(compare(self.a, self.b), "a"*40)
+
+
+    def cross_pair(self):
+        self.fixed_pair()
+        for row in (self.a, self.b):
+            row.update(scope=CROSS_SCOPE, path_normalized_command_sha256="f"*64)
+        self.b.update(work_path="/work-alt", compile_commands_sha256="9"*64)
+
+    def test_cross_path_observation(self):
+        self.cross_pair()
+        self.b.update(elf_sha256="6"*64, image_sha256="7"*64, map_sha256="8"*64)
+        result = compare(self.a, self.b, cross_path=True)
+        self.assertTrue(result["cross_path_experiment"])
+        self.assertEqual(result["status"], "DIFFERENCES_OBSERVED")
+        self.assertFalse(result["product_reproducibility_verified"])
+
+    def test_cross_path_wrong_root(self):
+        self.cross_pair()
+        self.b["work_path"] = "/work"
+        with self.assertRaisesRegex(ValueError, "pinned context"):
+            compare(self.a, self.b, cross_path=True)
+
+    def test_cross_path_normalized_command_difference(self):
+        self.cross_pair()
+        self.b["path_normalized_command_sha256"] = "8"*64
+        with self.assertRaisesRegex(ValueError, "path-normalized command mismatch"):
+            compare(self.a, self.b, cross_path=True)
+
+    def test_cross_path_raw_command_equal(self):
+        self.cross_pair()
+        self.b["compile_commands_sha256"] = self.a["compile_commands_sha256"]
+        with self.assertRaisesRegex(ValueError, "compiler-visible path difference missing"):
+            compare(self.a, self.b, cross_path=True)
+
+    def test_cross_path_unset_epoch(self):
+        self.cross_pair()
+        self.b["source_date_epoch"] = None
+        with self.assertRaisesRegex(ValueError, "cross-path context"):
+            compare(self.a, self.b, cross_path=True)
+
+    def test_cross_path_cannot_satisfy_same_path_gate(self):
+        self.cross_pair()
+        result = compare(self.a, self.b, cross_path=True)
+        with self.assertRaisesRegex(ValueError, "same-path acceptance scope"):
+            require_fixed_match(result, "a"*40)
 
 
 if __name__ == "__main__":
