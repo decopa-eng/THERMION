@@ -7556,7 +7556,7 @@
         "WIFI-04"
       ],
       "priority": "PRODUCT_ADMISSION_AND_MATCHED_EVIDENCE_INTAKE",
-      "next": "Owner assigned all executable technical verification to assistant. Perform requirements-to-evidence review, fix concrete deficiencies, and classify missing qualified evidence explicitly. Do not wait for a separate software agent to conduct same-agent technical work; genuine independent acceptance and physical evidence remain distinct.",
+      "next": "Deepen the 37 requirement assessments without direct assertion anchors in Rev265, prioritizing exact existing artifact, ownership and traceability evidence; correct concrete defects with tests. Technical review does not close actual independent/physical gates.",
       "product_build_authorized": false,
       "independent_review": false,
       "physical_operation_authorized": false,
@@ -7990,9 +7990,9 @@
         ],
         "product_blocker_issue": 2,
         "product_blocker_issue_open": true,
-        "latest_verified_software_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
-        "latest_verified_software_workflows": 6,
-        "latest_review_revision": 264,
+        "latest_verified_software_commit": "6db160b24abd851190d6d0ec4eb97e9ec26035d0",
+        "latest_verified_software_workflows": 4,
+        "latest_review_revision": 265,
         "product_blocker_issue_uncompleted_items": 5,
         "product_blocker_issue_comments": 0
       },
@@ -8073,6 +8073,38 @@
         "review_preparation_job_id": 160761767568,
         "development_job_id": 160761767478,
         "product_tasks_closed": 0
+      },
+      "technical_evidence_review": {
+        "revision": 265,
+        "input_commit": "6db160b24abd851190d6d0ec4eb97e9ec26035d0",
+        "status": "INITIAL_ROW_LEVEL_TECHNICAL_REVIEW_RECHECKED_CI_PENDING",
+        "ledger": "spec/review/TECHNICAL-EVIDENCE-REV265.json",
+        "summary": "spec/review/TECHNICAL-EVIDENCE-REV265.md",
+        "ledger_blob_sha": "db83c0b23188e092f1b9f5674c638f18b1d167ec",
+        "reviewed_inventory_rows": 249,
+        "requirement_assessments": 89,
+        "requirements_with_exact_bounded_assertion_anchor": 52,
+        "requirements_without_direct_assertion_review": 37,
+        "source_pins": 8,
+        "test_source_files": 16,
+        "neutral_test_objective_links": 89,
+        "candidate_task_identities": 342,
+        "verified_host_run_id": 51995024707,
+        "verified_host_job_ids": [
+          160761767431,
+          160761767761
+        ],
+        "identical_firmware_blobs": 383,
+        "verified_rev264_run_ids": [
+          51995905554,
+          51995905572,
+          51995905539,
+          51995905584
+        ],
+        "actual_independent_dispositions_changed": 0,
+        "product_tasks_closed": 0,
+        "product_acceptance": false,
+        "physical_operation_authorized": false
       }
     },
     "first_party_symbol_observation": {
