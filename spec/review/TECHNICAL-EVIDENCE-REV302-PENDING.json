@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "revision": 302,
+  "status": "CI_VERIFICATION_PENDING",
+  "scope": "SAME_AGENT_HOST_ONLY_PARTIAL_VALIDATED_CONFIG_SAFETY_AND_MODES",
+  "candidate_commit": "e3b98ae54610ea11144d0c05473171843dda3f0f",
+  "previous_verified_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV301.json",
+    "blob_sha": "7cd8ef295591fe36d4ecf65448ca0fabf922f2e5"
+  },
+  "source_blobs": {
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923",
+    "spec/MODULE-PORTS.json": "c2a2dfb84359d285d6e76852226c88c73991fd76",
+    "firmware/host/components/thm_contracts/include/thm/validated_config_contracts.hpp": "fd35fde7890f83daab5157cc9b4b2380a1ad7b19",
+    "firmware/host/components/thm_config/include/thm/mock_validated_config.hpp": "8e7379503633e6c7ab253c101d4d9c52ef4d96b5",
+    "firmware/host/components/thm_safety/include/thm/mock_validated_safety_config.hpp": "2dbbd6d37d0c590c15511ab817ba3d320eada651",
+    "firmware/host/components/thm_modes/include/thm/mock_validated_mode_config.hpp": "9691c66aa9e18fd61b963ed94a70435404f3ea37",
+    "tools/test_validated_config_binding.cpp": "03da1c9ae14437032576acbd0e13ab0bff4e6589",
+    ".github/workflows/validated-config-binding.yml": "0a67d24f554d59afe0acc1febc7e1c733cd72cfe",
+    "firmware/host/components/thm_config/mock_config.cpp": "50860fabcd3a83db512a572462d82f875e5eb04c",
+    "firmware/host/components/thm_config/include/thm/mock_config.hpp": "0d88a4953ee3eeb90f3260a3a17c540eb1e3b954",
+    "firmware/host/components/thm_safety/mock_safety.cpp": "21a61b8361e8018e2665bdde0d00625b54d52a4a",
+    "firmware/host/components/thm_safety/include/thm/mock_safety.hpp": "f59d783ba84f5d725bf006c94c6fc761f6e6c8d1",
+    "firmware/host/components/thm_modes/mock_modes.cpp": "0e7cb6b33b5e4c2da2f3f9ee5b74d94828d7f4f4",
+    "firmware/host/components/thm_modes/include/thm/mock_modes.hpp": "05332b1d6a848a32957ede722fbf70cac6e91e33",
+    "firmware/host/components/thm_sensor/mock_sensor.cpp": "f6f883aa3ad515ee333eda216db81c2e4d265f39",
+    "firmware/host/components/thm_sensor/include/thm/mock_sensor.hpp": "007eabcad38aaa1c88c8113e275569258bcce90c",
+    "firmware/host/components/thm_contracts/include/thm/config_contracts.hpp": "97797ede750f1109bbbe131fda05a6c8d9c42cfb",
+    "firmware/host/components/thm_contracts/include/thm/contracts.hpp": "972686f49df569b29861546d998072719f739b7c",
+    "firmware/host/components/thm_contracts/include/thm/safety_contracts.hpp": "6165db58f339e2162b2bd1dd05ba56f448a98276",
+    "firmware/host/components/thm_contracts/include/thm/sensor_contracts.hpp": "7f49f9bda32dcbdc0e39583732139f0b0a73445a",
+    "firmware/host/components/thm_contracts/include/thm/mode_contracts.hpp": "c236767bc3a10bc9fec3081927b6cb9ff41e2954",
+    "firmware/host/components/thm_contracts/include/thm/fault_record_contracts.hpp": "049db5ccbf8c1f054e32fb58bab77ad204c6ae0d"
+  },
+  "binding": {
+    "id": "BIND-16",
+    "port": "validated_config",
+    "provider": "thm_config",
+    "consumers": [
+      "thm_sensor",
+      "thm_safety",
+      "thm_regulation",
+      "thm_heater",
+      "thm_fan",
+      "thm_modes",
+      "thm_runtime"
+    ],
+    "host_consumers_in_candidate": [
+      "thm_safety",
+      "thm_modes"
+    ],
+    "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+    "runtime_binding_verified": false,
+    "product_acceptance": false,
+    "independent_acceptance": false
+  },
+  "technical_change": "Copied confirmed synthetic preferences from actual config owner; exact context generation comparison, unavailable or mismatch mapped to existing invalid generation sentinel. Actual safety evaluation still runs and latches configuration fault; actual mode observation revokes readiness/intent, with no automatic rearm. Counter-review added conflicting same-generation reload regression and guarded optional access.",
+  "ci": {
+    "run_id": 52019981825,
+    "jobs": [
+      {
+        "id": 160841845452,
+        "name": "host-validated-config (OFF)",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 160841845603,
+        "name": "host-validated-config (ON)",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "tests_verified": false,
+    "superseded_candidate": {
+      "commit": "27f097f55693f0aeb9929fde4d714c9a07fc212e",
+      "run_id": 52019959618,
+      "reason": "Improved test coverage and optional access."
+    }
+  },
+  "counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 0,
+    "new_partial_assertion_anchors": 0,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 1,
+    "bindings_with_partial_fixture_assertion": 35,
+    "bindings_without_partial_fixture_assertion": 27
+  },
+  "limitations": [
+    "Only two of seven consumers wired by this candidate; other five are not claimed verified. Existing MockConfig stores synthetic display preferences, not physical control limits or calibration.",
+    "Serialized trusted owners; copies are not storage leases. No direct storage handles, target integration, physical output or product acceptance.",
+    "Both final CI profiles must be verified before any partial-evidence promotion."
+  ],
+  "next": "Verify exact CI, repeat source identity checks and preserve bounded two-consumer scope. Continue remaining consumer coverage without double-counting BIND-16.",
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
