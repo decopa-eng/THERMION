@@ -7556,7 +7556,7 @@
         "WIFI-04"
       ],
       "priority": "PRODUCT_ADMISSION_AND_MATCHED_EVIDENCE_INTAKE",
-      "next": "NR-23-02 is the sole remaining host-tier gap without a partial assertion anchor: seek actual profile-specific final link and negative interface evidence without falsely treating mocks as production. Continue concrete ownership/binding test gaps (58), and qualified board/plant/product/independent routes separately. No physical action or product acceptance.",
+      "next": "All explicit host-tier requirements now have at least a bounded partial assertion, not closure. Prioritize remaining 47 binding gaps with exact consumer/provider fixtures and identify actual build evidence for 25 remaining requirements; qualified target/physical/product/independent routes remain open. Do not inflate fixture evidence.",
       "product_build_authorized": false,
       "independent_review": false,
       "physical_operation_authorized": false,
@@ -8272,7 +8272,62 @@
           "verified_ci_run_id": 52001668042,
           "verified_ci_job_id": 160783126585,
           "ci_negative_cases_rejected": 12,
-          "documentation_ci_run_id": 52001667935
+          "documentation_ci_run_id": 52001667935,
+          "latest_consistency_run_ids": [
+            52001781147,
+            52001781128,
+            52001781114,
+            52001781048
+          ]
+        },
+        "link_binding_review": {
+          "revision": 271,
+          "ledger": "spec/review/TECHNICAL-EVIDENCE-REV271.json",
+          "ledger_commit": "54f188dda865741e6ce0ed665d992a728e76a497",
+          "ledger_blob_sha": "16fc9e1c14e7bc3663cea3754908faf2842ab680",
+          "checker_commit": "ec8e4ec9c405767a51212f36264463ae4da9a4de",
+          "checker_blob_sha": "6411261fe8e8f69d755755afa6cba0e1f1d4809f",
+          "link_ci": {
+            "tested_commit": "3cde1eca2c776f16e8af11e22363d4f424ca2c60",
+            "run_id": 52002376824,
+            "job_id": 160785407147,
+            "conclusion": "success",
+            "positive": 1,
+            "negative_rejected": 13,
+            "host_ctest_passed": 15,
+            "symbols": 76,
+            "binary_sha256": "e3f38a0600423f0a3c7cabf4963bdc7df4b5a1469830143ff24dbec170739dd9",
+            "scope": "HOST_FOUNDATION_LINK_ISOLATION_ONLY",
+            "failed_runs": [
+              {
+                "run_id": 52002060390,
+                "reason": "anonymous symbol record"
+              },
+              {
+                "run_id": 52002100445,
+                "reason": "CMake dependency output flag"
+              },
+              {
+                "run_id": 52002154840,
+                "reason": "CMake dependency output flag"
+              },
+              {
+                "run_id": 52002236057,
+                "reason": "foundational type signature allowlist"
+              }
+            ]
+          },
+          "requirements_with_partial_assertion_anchor": 64,
+          "requirements_without_direct_assertion_anchor": 25,
+          "remaining_with_host_or_host_model_tier": 0,
+          "bindings_with_partial_fixture_assertion": 15,
+          "bindings_without_partial_fixture_assertion": 47,
+          "formal_independent_pending": 249,
+          "product_tasks_closed": 0,
+          "local_logic_selftest_negative_cases": 14,
+          "ci_status": "PENDING_OR_NOT_YET_VERIFIED",
+          "physical_operation_authorized": false,
+          "product_acceptance": false
         }
       }
     },
