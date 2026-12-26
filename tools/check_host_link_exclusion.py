@@ -26,8 +26,11 @@ def audit(binary, link_file):
     require(objects == ["CMakeFiles/thm_app.dir/components/thm_app/main.cpp.o"], "unexpected root objects")
     require(archives == ["libthm_foundation.a", "libthm_runtime.a"], "unexpected project archive list")
     # Reject unclassified link inputs/options as well as extra project archives.
-    require(len(tokens)==7 and pathlib.Path(tokens[0]).name in ("c++","g++") and
-            tokens[1:]==["-g",objects[0],"-o","thm_app",*archives], "unexpected link tokens")
+    dependency_flag="-Wl,--dependency-file=CMakeFiles/thm_app.dir/link.d"
+    require(tokens.count(dependency_flag)<=1, "duplicate linker dependency output")
+    normalized=[t for t in tokens if t!=dependency_flag]
+    require(len(normalized)==7 and pathlib.Path(normalized[0]).name in ("c++","g++") and
+            normalized[1:]==["-g",objects[0],"-o","thm_app",*archives], "unexpected link tokens: "+repr(tokens))
     raw = command("nm", "-C", str(binary))
     require("no symbols" not in raw and raw.strip(), "no symbol inventory")
     symbols = []
