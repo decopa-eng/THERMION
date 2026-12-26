@@ -8,6 +8,8 @@ class MockHal final {
     MockBoard const& board_;
 public:
     explicit MockHal(MockBoard const& board) noexcept:board_(board){}
+    // The borrowed board must outlive this provider; reject temporary owners.
+    MockHal(MockBoard const&&)=delete;
     [[nodiscard]] std::optional<MockObservation> raw(SensorRole role) const noexcept;
     [[nodiscard]] std::optional<LocalInputEvent> local_input() const noexcept;
     [[nodiscard]] MockEvidence feedback() const noexcept;
