@@ -28,12 +28,12 @@ def audit(binary, link_file):
     # Reject unclassified link inputs/options as well as extra project archives.
     require(len(tokens)==7 and pathlib.Path(tokens[0]).name in ("c++","g++") and
             tokens[1:]==["-g",objects[0],"-o","thm_app",*archives], "unexpected link tokens")
-    raw = command("nm", "-a", "-C", str(binary))
+    raw = command("nm", "-C", str(binary))
     require("no symbols" not in raw and raw.strip(), "no symbol inventory")
     symbols = []
     for line in raw.splitlines():
         m = re.fullmatch(r"(?:[0-9a-fA-F]+\s+)?\s*([a-zA-Z?])\s+(.+)", line.strip())
-        require(m is not None, "unrecognized symbol record")
+        require(m is not None, "unrecognized symbol record: "+repr(line))
         symbols.append((m[1], m[2]))
     names = [name for _, name in symbols]
     require(sum(name == "main" and kind.upper() == "T" for kind,name in symbols) == 1, "missing unique main")
@@ -78,7 +78,7 @@ def test(build):
         # Relink the actual root and archives with a harmless extra sentinel.
         command("g++","-g",str(build/"CMakeFiles/thm_app.dir/components/thm_app/main.cpp.o"),
                 str(build/"libthm_foundation.a"),str(build/"libthm_runtime.a"),str(source),"-o",str(injected))
-        require("thm_fixture_injected" in command("nm","-a","-C",str(injected)), "missing negative sentinel")
+        require("thm_fixture_injected" in command("nm","-C",str(injected)), "missing negative sentinel")
         rejects(injected,link)
         stripped = root/"stripped"
         stripped.write_bytes((build/"thm_app").read_bytes())
