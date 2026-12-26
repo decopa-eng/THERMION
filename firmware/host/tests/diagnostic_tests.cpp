@@ -162,6 +162,42 @@ int main() {
     check(stale.entries[0].event.sequence==diagnostic_capacity+1&&
         stale.entries[1].event.sequence==diagnostic_capacity+2&&
         !stale.entries[0].age&&!stale.entries[1].age,"rollback suffix ages absent");
+    // Mixed typed events, equal capture ticks, rejected records and wrap:
+    // the cursor boundary must derive from successful captures only.
+    ManualClock mixed_clock;MockDiagnostics mixed(mixed_clock.port(),73);
+    constexpr std::array signals{E::startup,E::fault_observed,E::stop_observed,
+                                 E::gate_denied,E::storage_uncertain};
+    constexpr auto total=3*diagnostic_capacity+1;
+    for(std::size_t i=0;i<total;++i){
+        check(mixed.record(E::fault_observed)==S::invalid_event,"mixed invalid capture");
+        if(i%2==0)check(mixed_clock.advance(1),"mixed tick");
+        auto const signal=signals[i%signals.size()];
+        check(mixed.record(signal,signal==E::fault_observed?open:0)==S::recorded,
+              "mixed valid capture");
+    }
+    constexpr auto lost=total-diagnostic_capacity;
+    for(std::size_t after=0;after<=total+1;++after){
+        auto const q=mixed.snapshot(DiagnosticCursor{73,after});
+        bool const invalid=after>total;
+        auto const start=after>lost?after:lost;
+        auto const expected=invalid?0U:total-start;
+        check(q.status==(invalid?R::invalid_cursor:after<lost?R::gap:R::incremental)&&
+              q.count==expected&&q.retained_count==diagnostic_capacity&&
+              q.latest_sequence==total&&q.evicted==lost&&q.rejected==total&&
+              q.missing_after_cursor==(!invalid&&after<lost?lost-after:0U),
+              "mixed cursor boundary");
+        for(std::size_t i=0;i<diagnostic_capacity;++i){
+            auto const& entry=q.entries[i];
+            if(i<expected){
+                auto const n=start+i;
+                auto const signal=signals[n%signals.size()];
+                auto const tick=n/2+1;
+                check(entry.event==DiagnosticEvent{73,n+1,tick,signal,
+                      signal==E::fault_observed?open:0}&&entry.age==(total+1)/2-tick,
+                      "mixed exact event and age");
+            }else check(entry.event==DiagnosticEvent{}&&!entry.age,"mixed unused entry");
+        }
+    }
     std::printf("THERMION_DIAGNOSTIC_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
