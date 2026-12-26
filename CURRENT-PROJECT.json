@@ -994,7 +994,7 @@
     "clean_build_comparison": {
       "revision": 194,
       "input_commit": "c090fa512a9584b6a6d52077d237df75c054a60e",
-      "status": "CROSS_PATH_PAYLOAD_EQUAL_DEBUG_MAPPING_PENDING",
+      "status": "DEBUG_MAPPING_STACK_IDENTITY_CORRECTION_PENDING",
       "scope": "SAME_PATH_TWO_CLEAN_BOUNDED_MOCK_APP_BUILDS_NOT_PRODUCT",
       "attempts": 2,
       "baseline_sdkconfig_unchanged": true,
@@ -2272,7 +2272,7 @@
       "debug_path_mapping": {
         "revision": 199,
         "input_commit": "6cfc233108eff75777685c10f34f16b86bfb3436",
-        "status": "CANDIDATE_PENDING_CI",
+        "status": "STATIC_FRAME_IDENTITY_CHECK_FAILED_CORRECTION_PENDING",
         "scope": "CROSS_PATH_DEBUG_PREFIX_MAP_COMPILER_EXPERIMENT_ONLY",
         "compiler_option": "-fdebug-prefix-map=<WORK>=/thm-source",
         "sdkconfig_unchanged": true,
@@ -2280,7 +2280,36 @@
         "comparator_test_methods": 39,
         "normal_full_test_methods": 65,
         "physical_operation_authorized": false,
-        "product_tasks_closed": 0
+        "product_tasks_closed": 0,
+        "tested_commit": "8e89aaa38c8dd1757489846367bd7f356122b86a",
+        "run_id": 51878974946,
+        "job_id": 160393594223,
+        "checkout_verified": true,
+        "test_methods_verified": 39,
+        "conclusion": "failure",
+        "error": "function inventory drift extended_mock/retention.cpp",
+        "full_run_id": 51878974884,
+        "full_job_id": 160393593884,
+        "full_test_methods_verified": 65,
+        "other_successful_runs": [
+          51878974990,
+          51878974973,
+          51878974925,
+          51878974942,
+          51878974926,
+          51878974928,
+          51878974921,
+          51878974884
+        ],
+        "correction": {
+          "revision": 200,
+          "scope": "DEBUG_MAPPING_STACK_LOCATION_CANONICALIZATION_ONLY",
+          "status": "CANDIDATE_PENDING_CI",
+          "raw_report_hash_preserved": true,
+          "original_function_inventory_and_limits_preserved": true,
+          "comparator_test_methods": 43,
+          "normal_full_test_methods": 69
+        }
       }
     }
   },

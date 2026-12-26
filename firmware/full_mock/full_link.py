@@ -125,7 +125,8 @@ def compare_static(full,layout):
         observed=records[name]["rows"]
         by={re.sub(r":\d+:\d+:",":",x["function"],count=1):x for x in observed}
         require(len(by)==len(observed)==len(old) and set(by)=={x["function"] for x in old},
-                "function inventory drift "+name)
+                "function inventory drift "+name+" missing="+repr(sorted({x["function"] for x in old}-set(by))[:3])+
+                " unexpected="+repr(sorted(set(by)-{x["function"] for x in old})[:3]))
         for x in old:
             row=by[x["function"]]
             require(row["kind"]==x["kind"] and type(row["bytes"]) is int and 0<=row["bytes"]<=x["bytes"],
@@ -155,7 +156,8 @@ def compare_static(full,layout):
         observed=records[name]["rows"]
         by={re.sub(r":\d+:\d+:",":",x["function"],count=1):x for x in observed}
         require(len(by)==len(observed)==len(old) and set(by)=={x["function"] for x in old},
-                "shared function inventory drift "+name)
+                "shared function inventory drift "+name+" missing="+repr(sorted({x["function"] for x in old}-set(by))[:3])+
+                " unexpected="+repr(sorted(set(by)-{x["function"] for x in old})[:3]))
         for x in old:
             row=by[x["function"]]
             require(row["kind"]==x["kind"]=="static" and type(row["bytes"]) is int and

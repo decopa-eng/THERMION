@@ -284,5 +284,34 @@ class ReproTests(unittest.TestCase):
             compare(self.a, self.b, cross_path=True)
 
 
+    def test_mapped_stack_location(self):
+        from full_link import c
+        flag = debug_map_flag("/work")
+        raw = b"/thm-source/extended_mock/retention.cpp:9:2:void f()\t16\tstatic\n"
+        result = c.frame_records(raw, "/work", [flag], flag)
+        self.assertEqual(result, [{"function": "extended_mock/retention.cpp:9:2:void f()",
+                                  "bytes": 16, "kind": "static"}])
+
+    def test_mapped_stack_preserves_signature_and_kind(self):
+        from full_link import c
+        flag = debug_map_flag("/work-alt")
+        raw = b"/work-alt/host/a.cpp:1:2:void f(/thm-source/b)\t32\tdynamic,bounded\n"
+        result = c.frame_records(raw, "/work-alt", [flag], flag)[0]
+        self.assertEqual(result["function"], "host/a.cpp:1:2:void f(/thm-source/b)")
+        self.assertEqual((result["bytes"], result["kind"]), (32, "dynamic,bounded"))
+
+    def test_mapped_stack_requires_command_flag(self):
+        from full_link import c
+        flag = debug_map_flag("/work")
+        with self.assertRaisesRegex(ValueError, "debug stack mapping command mismatch"):
+            c.frame_records(b"/thm-source/a.cpp:1:2:f()\t16\tstatic\n", "/work", [], flag)
+
+    def test_unmapped_stack_does_not_alias_canonical_root(self):
+        from full_link import c
+        raw = b"/thm-source/a.cpp:1:2:f()\t16\tstatic\n"
+        self.assertEqual(c.frame_records(raw, "/work", [], "")[0]["function"],
+                         "/thm-source/a.cpp:1:2:f()")
+
+
 if __name__ == "__main__":
     unittest.main()

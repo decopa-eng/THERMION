@@ -3,6 +3,10 @@ on:
   push:
     paths:
       - '.github/workflows/wf04-full-debug-map.yml'
+      - 'firmware/combined_mock/combined_link.py'
+      - 'firmware/full_mock/full_link.py'
+      - 'firmware/full_mock/repro_probe.py'
+      - 'firmware/full_mock/tests/test_repro_probe.py'
   workflow_dispatch:
 permissions:
   contents: read

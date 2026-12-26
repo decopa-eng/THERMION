@@ -522,6 +522,31 @@ def prepare(*, alternate_root=False):
         path.write_text(original+'\ntarget_compile_options(${COMPONENT_LIB} PRIVATE -fstack-usage)\n')
     return expected|web|set(NETWORK_OWNERS),marked,generated
 
+def frame_records(raw, work, args, extra_flags):
+    # GCC may apply the debug-prefix map to the location in a .su label.
+    # Only the explicitly configured source-root prefix is interchangeable.
+    # Keep the original report digest in inspect(), and never edit the ELF.
+    root=str(work)
+    flag="-fdebug-prefix-map="+root+"=/thm-source"
+    if extra_flags != flag:
+        return stack_rows(raw.decode().replace(root+"/",""))
+    require(root in ("/work","/work-alt"),"debug stack root")
+    require([x for x in args if x.startswith("-fdebug-prefix-map=")]==[flag],
+            "debug stack mapping command mismatch")
+    records=stack_rows(raw.decode())
+    for record in records:
+        label=record["function"]
+        for prefix in (root+"/","/thm-source/"):
+            if label.startswith(prefix):
+                relative=label[len(prefix):]
+                location=relative.partition(":")[0]
+                require(bool(location) and not location.startswith("/") and
+                        ".." not in pathlib.PurePosixPath(location).parts,
+                        "invalid mapped stack location")
+                record["function"]=relative
+                break
+    return records
+
 def inspect(profile,expected,marked,generated,sdk,gzip):
     build=MOCK/"build"
     elf=build/"thm_target_mock.elf"
@@ -599,7 +624,7 @@ def inspect(profile,expected,marked,generated,sdk,gzip):
         report=obj.with_suffix(".su")
         require(report.is_file(),"missing stack report "+str(report))
         raw=report.read_bytes()
-        records=stack_rows(raw.decode().replace(str(WORK)+"/",""))
+        records=frame_records(raw,WORK,args,os.environ.get("EXTRA_CPPFLAGS",""))
         frames[str(source.relative_to(WORK))]={"sha256":sha(raw),
             "maximum_frame_bytes":max(r["bytes"] for r in records),
             "dynamic_unbounded_rows":sum(r["kind"]=="dynamic" for r in records),"rows":records}
