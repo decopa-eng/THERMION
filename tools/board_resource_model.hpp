@@ -1,6 +1,7 @@
 #pragma once
 // Original offline symbolic board-claim model. Not a board descriptor, GPIO map,
 // hardware driver, electrical qualification, or source of product authority.
+#include <cstddef>
 #include <cstdint>
 #include <span>
 
@@ -25,6 +26,7 @@ struct Identity { Space space; unsigned token; friend constexpr bool operator==(
 struct Resource { unsigned canonical; Mask capabilities; Mask reserved; unsigned exclusive_group; };
 struct Alias { Identity identity; unsigned canonical; };
 struct Claim { Identity identity; unsigned owner; Capability capability; Mask phases; };
+// Structural consistency is not permission; phase transitions and actual electrical state are outside this model.
 enum class Result { consistent_fixture, invalid_descriptor, invalid_claim, unavailable, reserved, conflict };
 constexpr Resource const* find(std::span<const Resource> resources,unsigned id) noexcept {
     for (auto const& r:resources) if(r.canonical==id) return &r;
