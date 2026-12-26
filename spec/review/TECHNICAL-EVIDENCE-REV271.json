@@ -1,0 +1,1772 @@
+{
+  "schema_version": 1,
+  "revision": 271,
+  "source_commit": "3cde1eca2c776f16e8af11e22363d4f424ca2c60",
+  "previous_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV270.json",
+    "blob_sha": "7c7aa98d8dfb7a34bfabfc8b19a507d59bf7ae4c"
+  },
+  "scope": "SAME_AGENT_TECHNICAL_REVIEW_AND_BOUNDED_HOST_LINK_ISOLATION",
+  "source_blobs": {
+    "spec/review/TECHNICAL-EVIDENCE-REV270.json": "7c7aa98d8dfb7a34bfabfc8b19a507d59bf7ae4c",
+    "spec/review/TECHNICAL-EVIDENCE-REV268.json": "53e5ecb9268393b4f5e58b3fa4f657dd8312fadd",
+    "tools/check_host_link_exclusion.py": "b33785ca5eba0d48f8208d9e89fa8c5772f0930e",
+    ".github/workflows/host-link-exclusion.yml": "d369ecc974fe3910b7d701dd01f0ccf298feb883",
+    "firmware/host/tests/chain_tests.cpp": "b0a7ac502939c44695b3f30e91aca14bceb3ae7c",
+    "firmware/host/tests/mode_chain_tests.cpp": "d718d298f9426c922a4c1767c366ac0559f1293e",
+    "firmware/host/tests/local_ui_tests.cpp": "f5ce10d4d2a3579d6e0598531f4936c2f0ecfae2",
+    "firmware/host/tests/fault_journal_tests.cpp": "5e9bccd18eccf4f4727c918b2af067dccd64ef6f",
+    "firmware/host/tests/diagnostic_tests.cpp": "544df32cc7e286a7f6c52338aceef19844e8e288",
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923"
+  },
+  "prior_consistency_run_ids": [
+    52001781147,
+    52001781128,
+    52001781114,
+    52001781048
+  ],
+  "link_ci": {
+    "tested_commit": "3cde1eca2c776f16e8af11e22363d4f424ca2c60",
+    "run_id": 52002376824,
+    "job_id": 160785407147,
+    "conclusion": "success",
+    "positive": 1,
+    "negative_rejected": 13,
+    "host_ctest_passed": 15,
+    "symbols": 76,
+    "binary_sha256": "e3f38a0600423f0a3c7cabf4963bdc7df4b5a1469830143ff24dbec170739dd9",
+    "scope": "HOST_FOUNDATION_LINK_ISOLATION_ONLY",
+    "failed_runs": [
+      {
+        "run_id": 52002060390,
+        "reason": "anonymous symbol record"
+      },
+      {
+        "run_id": 52002100445,
+        "reason": "CMake dependency output flag"
+      },
+      {
+        "run_id": 52002154840,
+        "reason": "CMake dependency output flag"
+      },
+      {
+        "run_id": 52002236057,
+        "reason": "foundational type signature allowlist"
+      }
+    ]
+  },
+  "assertion": {
+    "id": "THM-NR-23-02",
+    "path": "tools/check_host_link_exclusion.py",
+    "blob_sha": "b33785ca5eba0d48f8208d9e89fa8c5772f0930e",
+    "tested_commit": "3cde1eca2c776f16e8af11e22363d4f424ca2c60",
+    "run_id": 52002376824,
+    "job_id": 160785407147,
+    "tier": "BOUNDED_PARTIAL_HOST_BUILD_ASSERTION",
+    "scope": "Actual unstripped host foundation link root and expected archives, defined/unresolved symbol scan, negative linked test executable, injected sentinels, altered linker inputs and stripped binary rejection. Not a production profile, not exhaustive interface reachability, no final target ELF.",
+    "whole_objective_executed": false,
+    "product_acceptance": false,
+    "independent_acceptance": false
+  },
+  "rows": [
+    {
+      "id": "THM-NR-02-02",
+      "required_evidence": [
+        "qualified protection"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Independent qualified protection and load-state evidence, not an output mirror; unresolved failure prevents product acceptance.",
+      "next_evidence": "Independent qualified protection and load-state evidence, not an output mirror; unresolved failure prevents product acceptance.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-02-03",
+      "required_evidence": [
+        "qualified board"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Each applicable condition has an independently reviewed safe-state observation; missing observations remain open.",
+      "next_evidence": "Each applicable condition has an independently reviewed safe-state observation; missing observations remain open.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-03-04",
+      "required_evidence": [
+        "build",
+        "target timing"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Generated call/link evidence plus adverse workload timing; no claim based solely on a function attribute.",
+      "next_evidence": "Generated call/link evidence plus adverse workload timing; no claim based solely on a function attribute.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-04-02",
+      "required_evidence": [
+        "qualified metrology"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Independent reference observations and uncertainty evaluation distinguish common error from actual agreement.",
+      "next_evidence": "Independent reference observations and uncertainty evaluation distinguish common error from actual agreement.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-05-01",
+      "required_evidence": [
+        "qualified metrology"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Reference-point and boundary evidence with error and uncertainty; no inherited conversion table.",
+      "next_evidence": "Reference-point and boundary evidence with error and uncertainty; no inherited conversion table.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-07-04",
+      "required_evidence": [
+        "qualified protection"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Qualified fault/protection evidence and explicit acceptance of applicable single-fault analysis; no live tests authorized by this draft.",
+      "next_evidence": "Qualified fault/protection evidence and explicit acceptance of applicable single-fault analysis; no live tests authorized by this draft.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-08-03",
+      "required_evidence": [
+        "build",
+        "qualified board"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Generated dependencies, final symbol/link and negative interface tests establish absence of bypass.",
+      "next_evidence": "Generated dependencies, final symbol/link and negative interface tests establish absence of bypass.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-02",
+      "required_evidence": [
+        "qualified plant"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Report overshoot, settling, steady error, disturbance response, switching and safety outcomes under matched conditions; acceptance envelope approved before comparison.",
+      "next_evidence": "Report overshoot, settling, steady error, disturbance response, switching and safety outcomes under matched conditions; acceptance envelope approved before comparison.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-03",
+      "required_evidence": [
+        "target timing",
+        "qualified plant"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Measured cadence and actual feedback meet reviewed constraints; missing plant or timing evidence remains open.",
+      "next_evidence": "Measured cadence and actual feedback meet reviewed constraints; missing plant or timing evidence remains open.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-15-04",
+      "required_evidence": [
+        "build",
+        "qualified recovery"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Package and readback evidence in separately authorized context; ambiguous port, board or image prevents operation.",
+      "next_evidence": "Package and readback evidence in separately authorized context; ambiguous port, board or image prevents operation.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-17-03",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Record useful throughput, delivery/loss, latency, reconnect, CPU/RAM and stability; no claim from configuration alone.",
+      "next_evidence": "Record useful throughput, delivery/loss, latency, reconnect, CPU/RAM and stability; no claim from configuration alone.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-01",
+      "required_evidence": [
+        "build",
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Ledger covers simultaneous residency and retained providers without double counting; unknown bounds explicitly open.",
+      "next_evidence": "Ledger covers simultaneous residency and retained providers without double counting; unknown bounds explicitly open.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-02",
+      "required_evidence": [
+        "build"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Repeat matched builds, attribute section/provider changes and verify functional regression; isolated archive size is not final savings.",
+      "next_evidence": "Repeat matched builds, attribute section/provider changes and verify functional regression; isolated archive size is not final savings.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-03",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Startup, idle, traffic, reconnect, maintenance and fault phases included; report allocation failure, cleanup and measurement overhead.",
+      "next_evidence": "Startup, idle, traffic, reconnect, maintenance and fault phases included; report allocation failure, cleanup and measurement overhead.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-04",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Report distributions, deadline misses and resource coupling under adverse load; optimize only with preserved protection.",
+      "next_evidence": "Report distributions, deadline misses and resource coupling under adverse load; optimize only with preserved protection.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-01",
+      "required_evidence": [
+        "build"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Generated compile commands, resolved SDK/lock, final link and reproducible artifacts establish actual configuration.",
+      "next_evidence": "Generated compile commands, resolved SDK/lock, final link and reproducible artifacts establish actual configuration.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-02",
+      "required_evidence": [
+        "build",
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Feature-equivalent link and applicable runtime comparison including Picolibc; no isolated probe promoted to full-link evidence.",
+      "next_evidence": "Feature-equivalent link and applicable runtime comparison including Picolibc; no isolated probe promoted to full-link evidence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-04",
+      "required_evidence": [
+        "build",
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Independent review of exact frozen candidate; publish only identical authorized bytes and provenance/SBOM.",
+      "next_evidence": "Independent review of exact frozen candidate; publish only identical authorized bytes and provenance/SBOM.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-05",
+      "required_evidence": [
+        "build",
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Resolved dependency and symbol/provider attribution, repeatable comparison, semantic regression and independent scope review.",
+      "next_evidence": "Resolved dependency and symbol/provider attribution, repeatable comparison, semantic regression and independent scope review.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-23-02",
+      "required_evidence": [
+        "build",
+        "host"
+      ],
+      "host_assertion_applicable": true,
+      "disposition": "PARTIAL_HOST_ASSERTION_ANCHORED",
+      "assessment": "Actual unstripped host foundation link root and expected archives, defined/unresolved symbol scan, negative linked test executable, injected sentinels, altered linker inputs and stripped binary rejection. Not a production profile, not exhaustive interface reachability, no final target ELF.",
+      "next_evidence": "Profile-specific final symbols/roots and interface reachability evidence; any separate devboard profile independently reviewed.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-23-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Receipt rejects wrong evidence tier or changed artifact; actual tests report failures and limitations without inferring product acceptance.",
+      "next_evidence": "Receipt rejects wrong evidence tier or changed artifact; actual tests report failures and limitations without inferring product acceptance.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-02",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "No such integration is required by reference presence; remote observations cannot become independent safety evidence.",
+      "next_evidence": "No such integration is required by reference presence; remote observations cannot become independent safety evidence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Review each applicable task and acceptance domain; retain unresolved evidence and no silent closure.",
+      "next_evidence": "Review each applicable task and acceptance domain; retain unresolved evidence and no silent closure.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-01",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Actual independent review and staffing evidence; agent name, session or owner preference alone cannot establish independence.",
+      "next_evidence": "Actual independent review and staffing evidence; agent name, session or owner preference alone cannot establish independence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-02",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Reviewed allowed-input manifest, licenses, original authorship and provenance; unknown items quarantined.",
+      "next_evidence": "Reviewed allowed-input manifest, licenses, original authorship and provenance; unknown items quarantined.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Coverage and change-impact review, supersession and exact receipt identity; no unreviewed source links in implementation handoff.",
+      "next_evidence": "Coverage and change-impact review, supersession and exact receipt identity; no unreviewed source links in implementation handoff.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "port_anchors": [
+    {
+      "id": "BIND-02",
+      "port": "raw_sample",
+      "provider": "fixture:host_input",
+      "consumers": [
+        "thm_sensor"
+      ],
+      "path": "firmware/host/tests/chain_tests.cpp",
+      "blob_sha": "b0a7ac502939c44695b3f30e91aca14bceb3ae7c",
+      "ranges": [
+        [
+          86,
+          98
+        ],
+        [
+          123,
+          148
+        ]
+      ],
+      "source_ranges": [
+        {
+          "line_start": 86,
+          "line_end": 98,
+          "source_lines": [
+            "    [[nodiscard]] std::array<SampleStatus,2> pair(MockObservation const& x,MockObservation const& y) noexcept {",
+            "        // Explicit serialized pair transaction, not a claim of concurrent acquisition atomicity.",
+            "        auto const now=clock_.port().now();",
+            "        auto const first=sensor_.submit(x,now);",
+            "        auto const second=sensor_.submit(y,now);",
+            "        (void)inspect();",
+            "        return {first,second};",
+            "    }",
+            "    [[nodiscard]] SampleStatus single(MockObservation const& x) noexcept {",
+            "        auto const result=sensor_.submit(x,clock_.port().now());",
+            "        (void)inspect();",
+            "        return result;",
+            "    }"
+          ]
+        },
+        {
+          "line_start": 123,
+          "line_end": 148,
+          "source_lines": [
+            "    check(c.pair(observation(a,1,0),observation(b,1,0))==pair_ok,\"fixture pair\");",
+            "    auto const decision=c.decision();",
+            "    check(decision.current==0 && decision.latched!=0,\"startup fault retained\");",
+            "    check(c.acknowledge(decision.incident)==MockAcknowledge::cleared_without_rearm,\"startup acknowledgement\");",
+            "    check(c.next_mock_session(),\"new diagnostic session\");",
+            "}",
+            "}",
+            "int main() {",
+            "    Chain c;",
+            "    expect(c.inspect(),R::stop_asserted,\"default STOP\");",
+            "    check(!c.next_mock_session(),\"cannot begin without evidence\");",
+            "    ready(c);",
+            "    MockGateRequest old{c.identity(),1,20};",
+            "    expect(c.request(old),R::no_permit,\"healthy chain still denies\");",
+            "    expect(c.request(old),R::replay,\"chain duplicate\");",
+            "    check(c.advance(1),\"advance to fault tick\");",
+            "    auto fresh=old;fresh.sequence=2;",
+            "    expect(c.request(fresh),R::no_permit,\"same tick before sensor fault\");",
+            "    check(c.single(observation(a,2,1,Acquisition::open_circuit))==SampleStatus::open_circuit,\"raw open circuit submitted\");",
+            "    check(has(c.decision().current,MockFault::sensor_open),\"live safety sees new fault without request\");",
+            "    fresh.sequence=3;",
+            "    expect(c.request(fresh),R::safety_fault,\"same tick after fault\");",
+            "    check(c.acknowledge(c.decision().incident)==MockAcknowledge::refused,\"active fault cannot clear\");",
+            "    check(c.advance(1),\"advance to recovery\");",
+            "    check(c.pair(observation(a,3,2),observation(b,3,2))==pair_ok,\"fresh raw pair\");",
+            "    check(c.decision().current==0&&has(c.decision().latched,MockFault::sensor_open),\"fault remains latched after healthy pair\");"
+          ]
+        }
+      ],
+      "tested_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
+      "run_id": 51995024707,
+      "job_ids": [
+        160761767431,
+        160761767761
+      ],
+      "scope": "Serialized synthetic pair and single raw fault delivery; not concurrent acquisition.",
+      "tier": "BOUNDED_PARTIAL_MOCK_BINDING_ASSERTION",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-04",
+      "port": "raw_safety_snapshot",
+      "provider": "thm_sensor",
+      "consumers": [
+        "thm_safety"
+      ],
+      "path": "firmware/host/tests/chain_tests.cpp",
+      "blob_sha": "b0a7ac502939c44695b3f30e91aca14bceb3ae7c",
+      "ranges": [
+        [
+          46,
+          71
+        ],
+        [
+          141,
+          149
+        ],
+        [
+          174,
+          180
+        ]
+      ],
+      "source_ranges": [
+        {
+          "line_start": 46,
+          "line_end": 71,
+          "source_lines": [
+            "    [[nodiscard]] MockSafetyInput input() const noexcept {",
+            "        auto const now=clock_.port().now();",
+            "        return {now,local_available_?sensor_.snapshot(now):MockSnapshot{},identity_.config,identity_.authority,stopped_,",
+            "                deadline_,cooling_,protection_,good,good,good};",
+            "    }",
+            "    static std::optional<MockGateContext> read(void const* context) noexcept {",
+            "        auto const& self=*static_cast<Chain const*>(context);",
+            "        if(!self.available_) return std::nullopt;",
+            "        auto const in=self.input();",
+            "        self.last_=self.safety_.evaluate(in);",
+            "        return MockGateContext{self.identity_,in.now,self.last_,self.cooling_};",
+            "    }",
+            "public:",
+            "    Chain() noexcept { (void)inspect(); }",
+            "    Chain(Chain const&)=delete;",
+            "    Chain& operator=(Chain const&)=delete;",
+            "    [[nodiscard]] MockGateIdentity identity() const noexcept {return identity_;}",
+            "    [[nodiscard]] MockSafetyDecision decision() const noexcept {return last_;}",
+            "    [[nodiscard]] MockGateResult inspect() noexcept {",
+            "        // Local observation must precede every gate call, including terminal faults.",
+            "        last_=safety_.evaluate(input());",
+            "        return gate_.observe();",
+            "    }",
+            "    [[nodiscard]] MockGateResult request(MockGateRequest const& r) noexcept {",
+            "        last_=safety_.evaluate(input());",
+            "        return gate_.submit(r);"
+          ]
+        },
+        {
+          "line_start": 141,
+          "line_end": 149,
+          "source_lines": [
+            "    check(c.single(observation(a,2,1,Acquisition::open_circuit))==SampleStatus::open_circuit,\"raw open circuit submitted\");",
+            "    check(has(c.decision().current,MockFault::sensor_open),\"live safety sees new fault without request\");",
+            "    fresh.sequence=3;",
+            "    expect(c.request(fresh),R::safety_fault,\"same tick after fault\");",
+            "    check(c.acknowledge(c.decision().incident)==MockAcknowledge::refused,\"active fault cannot clear\");",
+            "    check(c.advance(1),\"advance to recovery\");",
+            "    check(c.pair(observation(a,3,2),observation(b,3,2))==pair_ok,\"fresh raw pair\");",
+            "    check(c.decision().current==0&&has(c.decision().latched,MockFault::sensor_open),\"fault remains latched after healthy pair\");",
+            "    expect(c.request(fresh),R::safety_fault,\"no automatic recovery\");"
+          ]
+        },
+        {
+          "line_start": 174,
+          "line_end": 180,
+          "source_lines": [
+            "    next.identity=c.identity();",
+            "    check(c.advance(10),\"inclusive age boundary\");",
+            "    expect(c.request(next),R::no_permit,\"last valid observation boundary\");",
+            "    check(c.advance(1),\"age expiry\");",
+            "    check(has(c.decision().current,MockFault::snapshot),\"age checked without request\");",
+            "    next.sequence=2;",
+            "    expect(c.request(next),R::safety_fault,\"stale pair inhibits\");"
+          ]
+        }
+      ],
+      "tested_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
+      "run_id": 51995024707,
+      "job_ids": [
+        160761767431,
+        160761767761
+      ],
+      "scope": "Live sensor snapshot fault and age propagation to safety.",
+      "tier": "BOUNDED_PARTIAL_MOCK_BINDING_ASSERTION",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-05",
+      "port": "control_snapshot",
+      "provider": "thm_sensor",
+      "consumers": [
+        "thm_regulation"
+      ],
+      "path": "firmware/host/tests/mode_chain_tests.cpp",
+      "blob_sha": "d718d298f9426c922a4c1767c366ac0559f1293e",
+      "ranges": [
+        [
+          114,
+          120
+        ],
+        [
+          238,
+          256
+        ]
+      ],
+      "source_ranges": [
+        {
+          "line_start": 114,
+          "line_end": 120,
+          "source_lines": [
+            "    [[nodiscard]] NumericBoundaryResult regulate(std::int32_t ref=10) noexcept {",
+            "        auto const denied=inspect();",
+            "        auto const now=clock_.port().now();",
+            "        return regulation_.evaluate({now,7,modes_.view(),",
+            "            local_available_?sensor_.control_snapshot(now):MockControlSnapshot{},ref,",
+            "            last_.current==0&&last_.latched==0,denied});",
+            "    }"
+          ]
+        },
+        {
+          "line_start": 238,
+          "line_end": 256,
+          "source_lines": [
+            "    using B=NumericBoundaryStatus;",
+            "    ModeChain numeric;prepare(numeric);",
+            "    auto check_numeric=[&](B status,char const* label) {",
+            "        auto const value=numeric.regulate();",
+            "        check(value.status==status&&value.numeric.bounded_coordinate==0&&value.numeric.integral==0,label);",
+            "    };",
+            "    check(numeric.submit(numeric.intent(MockIntent::local_auto))==M::admitted_mock,\"numeric AUTO intent\");",
+            "    check_numeric(B::inhibited,\"fresh filtered pair gate denied\");",
+            "    check_numeric(B::replay_or_order,\"same actual pair rejected\");",
+            "    check(numeric.advance(1)&&numeric.pair(2,1),\"new actual filtered pair\");",
+            "    check_numeric(B::inhibited,\"new filtered pair still denied\");",
+            "    numeric.stop();",
+            "    check(numeric.advance(1)&&numeric.pair(3,2),\"new pair while stopped\");",
+            "    check_numeric(B::mode_ineligible,\"STOP prevents numeric admission\");",
+            "    check(numeric.submit(numeric.intent(MockIntent::local_auto))==M::admitted_mock,\"new diagnostic AUTO\");",
+            "    check_numeric(B::replay_or_order,\"mode switch cannot renew old pair\");",
+            "    check(numeric.advance(1)&&numeric.fault(4,3)==SampleStatus::open_circuit,\"raw fault after filtered pair\");",
+            "    check_numeric(B::invalid_context,\"fault excludes filtered control\");",
+            "    check(numeric.view().stop_asserted()&&has(numeric.decision().latched,MockFault::sensor_open),\"raw safety independent of numeric\");"
+          ]
+        }
+      ],
+      "tested_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
+      "run_id": 51995024707,
+      "job_ids": [
+        160761767431,
+        160761767761
+      ],
+      "scope": "Filtered snapshot replay, fresh pair and raw fault denial; runtime consumer not proven.",
+      "tier": "BOUNDED_PARTIAL_MOCK_BINDING_ASSERTION",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-11",
+      "port": "authority_epoch",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_safety",
+        "thm_output_gate"
+      ],
+      "path": "firmware/host/tests/mode_chain_tests.cpp",
+      "blob_sha": "d718d298f9426c922a4c1767c366ac0559f1293e",
+      "ranges": [
+        [
+          53,
+          85
+        ],
+        [
+          169,
+          190
+        ]
+      ],
+      "source_ranges": [
+        {
+          "line_start": 53,
+          "line_end": 85,
+          "source_lines": [
+            "    [[nodiscard]] MockGateIdentity identity() const noexcept {",
+            "        auto const gen=modes_.view().generation;",
+            "        return {7,gen,sensor_config.epoch,gen};",
+            "    }",
+            "    [[nodiscard]] MockSafetyInput input() const noexcept {",
+            "        auto const now=clock_.port().now();",
+            "        auto const view=modes_.view();",
+            "        return {now,local_available_?sensor_.snapshot(now):MockSnapshot{},7,view.generation,view.stop_asserted(),",
+            "                good,cooling_,good,good,good,good};",
+            "    }",
+            "    [[nodiscard]] ModeEvidence evidence() const noexcept {",
+            "        return {clock_.port().now(),7,available_&&local_available_&&!gate_terminal_,last_.current==0&&last_.latched==0};",
+            "    }",
+            "    static std::optional<MockGateContext> read(void const* p) noexcept {",
+            "        auto const& self=*static_cast<ModeChain const*>(p);",
+            "        if(!self.available_) return std::nullopt;",
+            "        auto const in=self.input();",
+            "        self.last_=self.safety_.evaluate(in);",
+            "        auto id=self.identity();",
+            "        if(self.gate_identity_fault_) id.revision=1;",
+            "        return MockGateContext{id,in.now,self.last_,self.cooling_};",
+            "    }",
+            "    void refresh() noexcept {",
+            "        // Local protection does not depend on gate availability/disposition.",
+            "        last_=safety_.evaluate(input());",
+            "        (void)modes_.observe(evidence());",
+            "        last_=safety_.evaluate(input());",
+            "    }",
+            "    [[nodiscard]] MockGateResult reconcile(MockGateResult r) noexcept {",
+            "        if(r.reason==R::clock_invalid || r.reason==R::context_regressed) {",
+            "            gate_terminal_=true;",
+            "            refresh(); // revoke the mode even if the gate never reads context again",
+            "        }"
+          ]
+        },
+        {
+          "line_start": 169,
+          "line_end": 190,
+          "source_lines": [
+            "    check(c.submit(cmd)==M::admitted_mock,\"local mode intent admitted\");",
+            "    auto pending=c.output(1,20);",
+            "    expect(c.request(pending),R::no_permit,\"healthy chain denies physical output\");",
+            "    expect(c.request(pending),R::replay,\"output replay\");",
+            "    check(c.advance(1),\"fault tick\");",
+            "    check(c.fault(2,1)==SampleStatus::open_circuit,\"raw fault\");",
+            "    check(c.view().stop_asserted()&&!c.view().ready,\"actual mode owner revokes on raw fault\");",
+            "    check(has(c.decision().latched,MockFault::sensor_open),\"fault latched\");",
+            "    expect(c.request(pending),R::stop_asserted,\"fault revocation reaches gate\");",
+            "    check(c.advance(1)&&c.pair(3,2),\"fresh pair\");",
+            "    check(c.view().stop_asserted()&&!c.view().ready,\"latch prevents mode recovery\");",
+            "    check(c.acknowledge(c.decision().incident)==MockAcknowledge::cleared_without_rearm,\"explicit acknowledgement\");",
+            "    check(c.view().ready&&c.view().stop_asserted(),\"acknowledge never resumes mode\");",
+            "    check(c.submit(cmd)==M::stale_generation,\"pre-fault command retired\");",
+            "    check(c.submit(c.intent(MockIntent::user_fan))==M::admitted_mock,\"fresh distinct intent only\");",
+            "    expect(c.request(pending),R::retired_identity,\"pre-fault output retired\");",
+            "    auto pre_stop=c.output(1,20);",
+            "    expect(c.request(pre_stop),R::no_permit,\"new identity still denied\");",
+            "    c.stop();",
+            "    expect(c.request(pre_stop),R::stop_asserted,\"same tick local STOP\");",
+            "    check(c.submit(c.intent(MockIntent::drying))==M::admitted_mock,\"fresh command required after STOP\");",
+            "    expect(c.request(pre_stop),R::retired_identity,\"pre-STOP output retired\");"
+          ]
+        }
+      ],
+      "tested_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
+      "run_id": 51995024707,
+      "job_ids": [
+        160761767431,
+        160761767761
+      ],
+      "scope": "Mode epoch and STOP retire old output and safety context; runtime consumer not proven.",
+      "tier": "BOUNDED_PARTIAL_MOCK_BINDING_ASSERTION",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-12",
+      "port": "permit",
+      "provider": "thm_safety",
+      "consumers": [
+        "thm_output_gate"
+      ],
+      "path": "firmware/host/tests/chain_tests.cpp",
+      "blob_sha": "b0a7ac502939c44695b3f30e91aca14bceb3ae7c",
+      "ranges": [
+        [
+          46,
+          71
+        ],
+        [
+          130,
+          150
+        ]
+      ],
+      "source_ranges": [
+        {
+          "line_start": 46,
+          "line_end": 71,
+          "source_lines": [
+            "    [[nodiscard]] MockSafetyInput input() const noexcept {",
+            "        auto const now=clock_.port().now();",
+            "        return {now,local_available_?sensor_.snapshot(now):MockSnapshot{},identity_.config,identity_.authority,stopped_,",
+            "                deadline_,cooling_,protection_,good,good,good};",
+            "    }",
+            "    static std::optional<MockGateContext> read(void const* context) noexcept {",
+            "        auto const& self=*static_cast<Chain const*>(context);",
+            "        if(!self.available_) return std::nullopt;",
+            "        auto const in=self.input();",
+            "        self.last_=self.safety_.evaluate(in);",
+            "        return MockGateContext{self.identity_,in.now,self.last_,self.cooling_};",
+            "    }",
+            "public:",
+            "    Chain() noexcept { (void)inspect(); }",
+            "    Chain(Chain const&)=delete;",
+            "    Chain& operator=(Chain const&)=delete;",
+            "    [[nodiscard]] MockGateIdentity identity() const noexcept {return identity_;}",
+            "    [[nodiscard]] MockSafetyDecision decision() const noexcept {return last_;}",
+            "    [[nodiscard]] MockGateResult inspect() noexcept {",
+            "        // Local observation must precede every gate call, including terminal faults.",
+            "        last_=safety_.evaluate(input());",
+            "        return gate_.observe();",
+            "    }",
+            "    [[nodiscard]] MockGateResult request(MockGateRequest const& r) noexcept {",
+            "        last_=safety_.evaluate(input());",
+            "        return gate_.submit(r);"
+          ]
+        },
+        {
+          "line_start": 130,
+          "line_end": 150,
+          "source_lines": [
+            "int main() {",
+            "    Chain c;",
+            "    expect(c.inspect(),R::stop_asserted,\"default STOP\");",
+            "    check(!c.next_mock_session(),\"cannot begin without evidence\");",
+            "    ready(c);",
+            "    MockGateRequest old{c.identity(),1,20};",
+            "    expect(c.request(old),R::no_permit,\"healthy chain still denies\");",
+            "    expect(c.request(old),R::replay,\"chain duplicate\");",
+            "    check(c.advance(1),\"advance to fault tick\");",
+            "    auto fresh=old;fresh.sequence=2;",
+            "    expect(c.request(fresh),R::no_permit,\"same tick before sensor fault\");",
+            "    check(c.single(observation(a,2,1,Acquisition::open_circuit))==SampleStatus::open_circuit,\"raw open circuit submitted\");",
+            "    check(has(c.decision().current,MockFault::sensor_open),\"live safety sees new fault without request\");",
+            "    fresh.sequence=3;",
+            "    expect(c.request(fresh),R::safety_fault,\"same tick after fault\");",
+            "    check(c.acknowledge(c.decision().incident)==MockAcknowledge::refused,\"active fault cannot clear\");",
+            "    check(c.advance(1),\"advance to recovery\");",
+            "    check(c.pair(observation(a,3,2),observation(b,3,2))==pair_ok,\"fresh raw pair\");",
+            "    check(c.decision().current==0&&has(c.decision().latched,MockFault::sensor_open),\"fault remains latched after healthy pair\");",
+            "    expect(c.request(fresh),R::safety_fault,\"no automatic recovery\");",
+            "    check(!c.next_mock_session(),\"requires explicit STOP\");"
+          ]
+        }
+      ],
+      "tested_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
+      "run_id": 51995024707,
+      "job_ids": [
+        160761767431,
+        160761767761
+      ],
+      "scope": "Safety-to-gate denial only; no positive permit or physical authority.",
+      "tier": "BOUNDED_PARTIAL_MOCK_BINDING_ASSERTION",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-19",
+      "port": "health_snapshot",
+      "provider": "thm_diagnostics",
+      "consumers": [
+        "thm_local_ui"
+      ],
+      "path": "firmware/host/tests/local_ui_tests.cpp",
+      "blob_sha": "f5ce10d4d2a3579d6e0598531f4936c2f0ecfae2",
+      "ranges": [
+        [
+          88,
+          123
+        ]
+      ],
+      "source_ranges": [
+        {
+          "line_start": 88,
+          "line_end": 123,
+          "source_lines": [
+            "    check(display.status==D::timed_history&&display.retained==0&&!display.latest&&display.loss_known,\"known empty capture\");",
+            "    constexpr auto open=fault_bit(MockFault::sensor_open);",
+            "    check(r.diagnostics.record(E::fault_observed,open)==DiagnosticStatus::recorded,\"actual diagnostic record\");",
+            "    check(r.clock.advance(1),\"capture tick\");",
+            "    display=MockLocalUi::project(r.diagnostics.snapshot());",
+            "    check(display.latest&&display.latest->reasons==open&&display.capture_age==1,\"historical fault event with capture age\");",
+            "    check(!display.heater_applied()&&!display.fan_rotation(),\"no physical inference\");",
+            "    for(unsigned k=0;k<10;++k)",
+            "        check(r.diagnostics.record(E::gate_denied)==DiagnosticStatus::recorded,\"bounded log\");",
+            "    auto snapshot=r.diagnostics.snapshot();",
+            "    display=MockLocalUi::project(snapshot);",
+            "    check(display.retained==8&&display.evicted==3&&display.latest->signal==E::gate_denied,\"loss visible, no current fault inference\");",
+            "    for(unsigned k=0;k<12;++k) {",
+            "        auto bad=snapshot;",
+            "        switch(k) {",
+            "        case 0:bad.count=diagnostic_capacity+1;break;",
+            "        case 1:bad.retained_count=0;break;",
+            "        case 2:bad.session=0;break;",
+            "        case 3:bad.latest_sequence=0;break;",
+            "        case 4:bad.entries[0].event.sequence=0;break;",
+            "        case 5:bad.entries[0].event.session=99;break;",
+            "        case 6:bad.entries[0].age=99;break;",
+            "        case 7:bad.entries[0].event.captured_at=99;break;",
+            "        case 8:bad.entries[0].event.reasons=open;break;",
+            "        case 9:bad.entries[0].event.signal=static_cast<E>(99);break;",
+            "        case 10:bad.evicted=0;break;",
+            "        case 11:bad.terminal=true;break;",
+            "        }",
+            "        display=MockLocalUi::project(bad);",
+            "        check(empty_display(display),\"invalid projection clears every field\");",
+            "    }",
+            "    check(MockLocalUi::project(r.diagnostics.snapshot(DiagnosticCursor{44,5})).status==D::unavailable,\"partial page not full status\");",
+            "    MockDiagnostics missing({},55);",
+            "    display=MockLocalUi::project(missing.snapshot());",
+            "    check(display.status==D::historical&&!display.capture_age&&!display.latest,\"unknown time not fresh\");",
+            "    check(ui.stop()==S::delivered_mock,\"STOP independent of display failure\");"
+          ]
+        }
+      ],
+      "tested_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
+      "run_id": 51995024707,
+      "job_ids": [
+        160761767431,
+        160761767761
+      ],
+      "scope": "Diagnostic snapshot projection, invalid status clearing and explicit unknown age.",
+      "tier": "BOUNDED_PARTIAL_MOCK_BINDING_ASSERTION",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-40",
+      "port": "mode_context",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan"
+      ],
+      "path": "firmware/host/tests/mode_chain_tests.cpp",
+      "blob_sha": "d718d298f9426c922a4c1767c366ac0559f1293e",
+      "ranges": [
+        [
+          114,
+          126
+        ],
+        [
+          238,
+          285
+        ]
+      ],
+      "source_ranges": [
+        {
+          "line_start": 114,
+          "line_end": 126,
+          "source_lines": [
+            "    [[nodiscard]] NumericBoundaryResult regulate(std::int32_t ref=10) noexcept {",
+            "        auto const denied=inspect();",
+            "        auto const now=clock_.port().now();",
+            "        return regulation_.evaluate({now,7,modes_.view(),",
+            "            local_available_?sensor_.control_snapshot(now):MockControlSnapshot{},ref,",
+            "            last_.current==0&&last_.latched==0,denied});",
+            "    }",
+            "    [[nodiscard]] std::pair<HeaterIntentView,FanIntentView> thermal(",
+            "            ProtectiveCoolingAssessment const& protective) noexcept {",
+            "        auto const denied=inspect();",
+            "        auto const now=clock_.port().now();",
+            "        ThermalMockContext ctx{now,now,identity(),modes_.view(),last_,denied,cooling_,good};",
+            "        return {heater_.evaluate(ctx),fan_.evaluate(ctx,protective,now)};"
+          ]
+        },
+        {
+          "line_start": 238,
+          "line_end": 285,
+          "source_lines": [
+            "    using B=NumericBoundaryStatus;",
+            "    ModeChain numeric;prepare(numeric);",
+            "    auto check_numeric=[&](B status,char const* label) {",
+            "        auto const value=numeric.regulate();",
+            "        check(value.status==status&&value.numeric.bounded_coordinate==0&&value.numeric.integral==0,label);",
+            "    };",
+            "    check(numeric.submit(numeric.intent(MockIntent::local_auto))==M::admitted_mock,\"numeric AUTO intent\");",
+            "    check_numeric(B::inhibited,\"fresh filtered pair gate denied\");",
+            "    check_numeric(B::replay_or_order,\"same actual pair rejected\");",
+            "    check(numeric.advance(1)&&numeric.pair(2,1),\"new actual filtered pair\");",
+            "    check_numeric(B::inhibited,\"new filtered pair still denied\");",
+            "    numeric.stop();",
+            "    check(numeric.advance(1)&&numeric.pair(3,2),\"new pair while stopped\");",
+            "    check_numeric(B::mode_ineligible,\"STOP prevents numeric admission\");",
+            "    check(numeric.submit(numeric.intent(MockIntent::local_auto))==M::admitted_mock,\"new diagnostic AUTO\");",
+            "    check_numeric(B::replay_or_order,\"mode switch cannot renew old pair\");",
+            "    check(numeric.advance(1)&&numeric.fault(4,3)==SampleStatus::open_circuit,\"raw fault after filtered pair\");",
+            "    check_numeric(B::invalid_context,\"fault excludes filtered control\");",
+            "    check(numeric.view().stop_asserted()&&has(numeric.decision().latched,MockFault::sensor_open),\"raw safety independent of numeric\");",
+            "    using D=IntentDisposition;",
+            "    using P=CoolingDisposition;",
+            "    ModeChain thermal;prepare(thermal);",
+            "    ProtectiveCoolingAssessment need{7,sensor_config.epoch,0,CoolingNeed::required_mock,good,good,good};",
+            "    auto witness=[&](D h,D f,P p,char const* label) {",
+            "        auto const result=thermal.thermal(need);",
+            "        check(result.first.disposition==h&&result.second.user==f&&result.second.protective==p&&",
+            "            !result.first.applied()&&!result.second.applied(),label);",
+            "    };",
+            "    witness(D::stopped,D::stopped,P::recorded_denied,\"startup STOP independent protective assessment\");",
+            "    check(thermal.submit(thermal.intent())==M::admitted_mock,\"thermal intent setup\");",
+            "    witness(D::recorded_denied,D::mode_ineligible,P::recorded_denied,\"manual intent no output\");",
+            "    thermal.stop();",
+            "    witness(D::stopped,D::stopped,P::recorded_denied,\"local STOP preserves protective assessment\");",
+            "    check(thermal.submit(thermal.intent(MockIntent::user_fan))==M::admitted_mock,\"user fan setup\");",
+            "    witness(D::mode_ineligible,D::recorded_denied,P::recorded_denied,\"user and protective distinct\");",
+            "    check(thermal.advance(1),\"new assessment tick\");",
+            "    witness(D::mode_ineligible,D::recorded_denied,P::assessment_required,\"old protective assessment not refreshed by fan\");",
+            "    need.evaluated_at=1;",
+            "    check(thermal.fault(2,1)==SampleStatus::open_circuit,\"thermal raw fault\");",
+            "    witness(D::stopped,D::stopped,P::recorded_denied,\"raw fault stops user intent independent assessment\");",
+            "    need.fault_compatibility=MockEvidence::unknown;",
+            "    witness(D::stopped,D::stopped,P::prerequisites_missing,\"protective fault condition unqualified\");",
+            "    thermal.available(false);",
+            "    witness(D::stopped,D::stopped,P::prerequisites_missing,\"source loss does not erase protective need\");",
+            "    auto unavailable_view=thermal.thermal(need);",
+            "    check(unavailable_view.second.observed_need==CoolingNeed::required_mock&&",
+            "        !unavailable_view.second.observed_rotation()&&!unavailable_view.second.observed_airflow()&&",
+            "        !unavailable_view.second.applied(),\"unavailable context retains known need without invented feedback\");"
+          ]
+        }
+      ],
+      "tested_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
+      "run_id": 51995024707,
+      "job_ids": [
+        160761767431,
+        160761767761
+      ],
+      "scope": "Mode-dependent numeric and thermal intent denial; runtime consumer not proven.",
+      "tier": "BOUNDED_PARTIAL_MOCK_BINDING_ASSERTION",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-43",
+      "port": "qualified_feedback",
+      "provider": "fixture:host_input",
+      "consumers": [
+        "thm_safety",
+        "thm_output_gate"
+      ],
+      "path": "firmware/host/tests/chain_tests.cpp",
+      "blob_sha": "b0a7ac502939c44695b3f30e91aca14bceb3ae7c",
+      "ranges": [
+        [
+          46,
+          56
+        ],
+        [
+          181,
+          189
+        ]
+      ],
+      "source_ranges": [
+        {
+          "line_start": 46,
+          "line_end": 56,
+          "source_lines": [
+            "    [[nodiscard]] MockSafetyInput input() const noexcept {",
+            "        auto const now=clock_.port().now();",
+            "        return {now,local_available_?sensor_.snapshot(now):MockSnapshot{},identity_.config,identity_.authority,stopped_,",
+            "                deadline_,cooling_,protection_,good,good,good};",
+            "    }",
+            "    static std::optional<MockGateContext> read(void const* context) noexcept {",
+            "        auto const& self=*static_cast<Chain const*>(context);",
+            "        if(!self.available_) return std::nullopt;",
+            "        auto const in=self.input();",
+            "        self.last_=self.safety_.evaluate(in);",
+            "        return MockGateContext{self.identity_,in.now,self.last_,self.cooling_};"
+          ]
+        },
+        {
+          "line_start": 181,
+          "line_end": 189,
+          "source_lines": [
+            "    Chain other;ready(other);",
+            "    MockGateRequest independent{other.identity(),1,1};",
+            "    expect(other.request(independent),R::no_permit,\"separate fixture unaffected\");",
+            "    check(other.advance(1),\"expiry tick\");",
+            "    independent.sequence=2;",
+            "    expect(other.request(independent),R::expired_request,\"exclusive request expiry\");",
+            "    other.evidence(good,MockEvidence::failed,good);",
+            "    check(has(other.decision().current,MockFault::cooling),\"feedback checked without request\");",
+            "    expect(other.inspect(),R::safety_fault,\"feedback interruption\");"
+          ]
+        }
+      ],
+      "tested_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
+      "run_id": 51995024707,
+      "job_ids": [
+        160761767431,
+        160761767761
+      ],
+      "scope": "Synthetic cooling feedback failure propagates to safety and gate; no physical feedback.",
+      "tier": "BOUNDED_PARTIAL_MOCK_BINDING_ASSERTION",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-45",
+      "port": "local_input",
+      "provider": "fixture:host_input",
+      "consumers": [
+        "thm_local_ui"
+      ],
+      "path": "firmware/host/tests/local_ui_tests.cpp",
+      "blob_sha": "f5ce10d4d2a3579d6e0598531f4936c2f0ecfae2",
+      "ranges": [
+        [
+          45,
+          85
+        ]
+      ],
+      "source_ranges": [
+        {
+          "line_start": 45,
+          "line_end": 85,
+          "source_lines": [
+            "    Root r;MockLocalUi ui(12,{&r,Root::submit},{&r,Root::stop});",
+            "    auto first=r.event(1);",
+            "    auto result=ui.input(first);",
+            "    check(result.status==I::forwarded&&result.mode_result==M::admitted_mock,\"actual local intent owner\");",
+            "    check(r.modes.view().intent==MockIntent::manual_heat,\"synthetic intent selected\");",
+            "    check(ui.input(first).status==I::replay&&r.submitted==1,\"duplicate does not forward\");",
+            "    auto pending=r.event(2);",
+            "    check(ui.stop()==S::delivered_mock&&r.modes.view().stop_asserted()&&r.stopped==1,\"dedicated STOP\");",
+            "    result=ui.input(pending);",
+            "    check(result.status==I::forwarded&&result.mode_result==M::stale_generation,\"old queued intent retired by actual mode owner\");",
+            "    check(r.modes.view().stop_asserted(),\"no restart\");",
+            "    check(ui.input(r.event(3,MockIntent::user_fan)).mode_result==M::admitted_mock,\"fresh user intent\");",
+            "    check(ui.input(r.event(5)).status==I::stream_lost,\"sequence gap stops\");",
+            "    check(r.modes.view().stop_asserted()&&r.stopped==2,\"loss STOP\");",
+            "    check(ui.input(r.event(6)).status==I::stream_lost,\"no implicit loss recovery\");",
+            "    check(ui.stop()==S::delivered_mock&&r.stopped==3,\"STOP remains accessible after loss\");",
+            "    Root invalid;MockLocalUi input(12,{&invalid,Root::submit},{&invalid,Root::stop});",
+            "    auto e=invalid.event(1);e.session=13;",
+            "    check(input.input(e).status==I::invalid,\"wrong input session\");",
+            "    e=invalid.event(0);check(input.input(e).status==I::invalid,\"zero sequence\");",
+            "    e=invalid.event(1);e.authority=0;",
+            "    check(input.input(e).status==I::invalid,\"zero authority\");",
+            "    check(input.input(invalid.event(1)).status==I::replay,\"invalid consumed sequence\");",
+            "    check(input.input(invalid.event(2,MockIntent::stopped)).status==I::invalid,\"STOP not ordinary intent\");",
+            "    check(input.input(invalid.event(3,static_cast<MockIntent>(99))).status==I::invalid,\"unknown intent\");",
+            "    check(invalid.submitted==0,\"invalid events never forward\");",
+            "    e=invalid.event(4);e.expires_at=0;",
+            "    check(input.input(e).mode_result==M::expired,\"actual owner validates expiry\");",
+            "    check(input.input(invalid.event(5)).mode_result==M::admitted_mock,\"valid next event\");",
+            "    e=invalid.event(5);e.loss=true;",
+            "    check(input.input(e).status==I::stream_lost&&invalid.modes.view().stop_asserted(),\"explicit loss even duplicate\");",
+            "    Root ports;",
+            "    MockLocalUi no_intent(12,{}, {&ports,Root::stop});",
+            "    check(no_intent.input(ports.event(1)).status==I::unavailable,\"intent port missing\");",
+            "    check(no_intent.stop()==S::delivered_mock,\"STOP independent of intent port\");",
+            "    MockLocalUi no_stop(12,{&ports,Root::submit},{});",
+            "    check(no_stop.input(ports.event(1)).status==I::unavailable&&ports.submitted==0,\"no intent without STOP route\");",
+            "    check(no_stop.stop()==S::unavailable,\"no false STOP delivery\");",
+            "    MockLocalUi bad_session(0,{&ports,Root::submit},{&ports,Root::stop});",
+            "    check(bad_session.input(ports.event(1)).status==I::stream_lost,\"invalid input stream\");",
+            "    check(bad_session.stop()==S::delivered_mock,\"STOP independent of input session\");"
+          ]
+        }
+      ],
+      "tested_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
+      "run_id": 51995024707,
+      "job_ids": [
+        160761767431,
+        160761767761
+      ],
+      "scope": "Synthetic input event identity, sequence, expiry and loss; no actual button hardware.",
+      "tier": "BOUNDED_PARTIAL_MOCK_BINDING_ASSERTION",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-49",
+      "port": "fault_state",
+      "provider": "thm_safety",
+      "consumers": [
+        "thm_diagnostics"
+      ],
+      "path": "firmware/host/tests/diagnostic_tests.cpp",
+      "blob_sha": "544df32cc7e286a7f6c52338aceef19844e8e288",
+      "ranges": [
+        [
+          73,
+          88
+        ]
+      ],
+      "source_ranges": [
+        {
+          "line_start": 73,
+          "line_end": 88,
+          "source_lines": [
+            "    MockSensor sensor(sc);",
+            "    MockSafety safety({sc,7,100,200});",
+            "    constexpr auto good=MockEvidence::satisfied;",
+            "    auto const x=MockObservation{SensorRole::chamber,11,sc.epoch,1,1,0,Acquisition::open_circuit,17,2};",
+            "    auto const y=MockObservation{SensorRole::element,22,sc.epoch,1,1,0,Acquisition::valid,17,2};",
+            "    check(sensor.submit(x,0)==SampleStatus::open_circuit&&sensor.submit(y,0)==SampleStatus::valid,\"actual raw fault\");",
+            "    MockSafetyInput in{0,sensor.snapshot(0),7,1,true,good,good,good,good,good,good};",
+            "    auto const decision=safety.evaluate(in);",
+            "    check((decision.latched&open)!=0&&decision.inhibited(),\"actual safety latch\");",
+            "    check(d.record(E::fault_observed,decision.latched)==S::recorded,\"passive fault projection\");",
+            "    for(unsigned k=0;k<diagnostic_capacity;++k)",
+            "        check(d.record(E::gate_denied)==S::recorded,\"evict diagnostic fault\");",
+            "    check(d.snapshot().entries[0].event.signal==E::gate_denied,\"fault log evicted\");",
+            "    check(safety.evaluate(in).latched==decision.latched,\"logging cannot clear latch\");",
+            "    check(missing.record(E::fault_observed,decision.latched)==S::unavailable,\"diagnostic failure\");",
+            "    check(safety.evaluate(in).latched==decision.latched,\"diagnostic failure cannot clear latch\");"
+          ]
+        }
+      ],
+      "tested_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
+      "run_id": 51995024707,
+      "job_ids": [
+        160761767431,
+        160761767761
+      ],
+      "scope": "Passive fault projection and log eviction/failure cannot clear safety; other consumers not proven.",
+      "tier": "BOUNDED_PARTIAL_MOCK_BINDING_ASSERTION",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-50",
+      "port": "fault_restore",
+      "provider": "thm_config",
+      "consumers": [
+        "thm_safety"
+      ],
+      "path": "firmware/host/tests/fault_journal_tests.cpp",
+      "blob_sha": "5e9bccd18eccf4f4727c918b2af067dccd64ef6f",
+      "ranges": [
+        [
+          56,
+          72
+        ]
+      ],
+      "source_ranges": [
+        {
+          "line_start": 56,
+          "line_end": 72,
+          "source_lines": [
+            "    Store store;MockFaultJournal journal(store.port(),domain);",
+            "    expect(journal.record(open),S::unavailable,false,{},open,\"record before restore retained pending\");",
+            "    expect(journal.reload(),S::loaded,false,clean,open,\"load cannot erase pending\");",
+            "    check(journal.restore_for_boot().unresolved,\"pending restore unavailable\");",
+            "    expect(journal.record(0),S::committed,true,first,0,\"explicit pending flush\");",
+            "    expect(journal.record(open),S::unchanged,false,first,0,\"duplicate no write\");",
+            "    expect(journal.record(shorted),S::committed,true,both,0,\"fault union\");",
+            "    expect(journal.record(0),S::unchanged,false,both,0,\"zero cannot clear\");",
+            "    check(store.writes==2,\"only changed union writes\");",
+            "    MockFaultJournal reboot(store.port(),domain);",
+            "    expect(reboot.reload(),S::loaded,false,both,0,\"new owner restores record\");",
+            "    MockSafety safety(cfg,domain,reboot.restore_for_boot());",
+            "    auto input=healthy();",
+            "    auto d=safety.evaluate(input);",
+            "    check(d.current==0&&d.latched==(open|shorted)&&d.inhibited()&&d.stop_asserted,\"restored reasons block despite healthy raw\");",
+            "    check(safety.acknowledge(input,d.incident)==MockAcknowledge::refused,\"no durable clear path\");",
+            "    check(safety.evaluate(input).latched==(open|shorted),\"restored reasons retained\");"
+          ]
+        }
+      ],
+      "tested_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
+      "run_id": 51995024707,
+      "job_ids": [
+        160761767431,
+        160761767761
+      ],
+      "scope": "Synthetic persisted fault restore inhibits despite healthy raw; no qualified physical persistence.",
+      "tier": "BOUNDED_PARTIAL_MOCK_BINDING_ASSERTION",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "port_gap_rows": [
+    {
+      "id": "BIND-02",
+      "port": "raw_sample",
+      "disposition": "PARTIAL_FIXTURE_ASSERTION_ANCHORED",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-03",
+      "port": "raw_sample",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-04",
+      "port": "raw_safety_snapshot",
+      "disposition": "PARTIAL_FIXTURE_ASSERTION_ANCHORED",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-05",
+      "port": "control_snapshot",
+      "disposition": "PARTIAL_FIXTURE_ASSERTION_ANCHORED",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-06",
+      "port": "regulation_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-07",
+      "port": "heater_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-08",
+      "port": "fan_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-11",
+      "port": "authority_epoch",
+      "disposition": "PARTIAL_FIXTURE_ASSERTION_ANCHORED",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-12",
+      "port": "permit",
+      "disposition": "PARTIAL_FIXTURE_ASSERTION_ANCHORED",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-13",
+      "port": "output_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-14",
+      "port": "raw_actuator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-15",
+      "port": "output_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-16",
+      "port": "validated_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-18",
+      "port": "config_storage",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-19",
+      "port": "health_snapshot",
+      "disposition": "PARTIAL_FIXTURE_ASSERTION_ANCHORED",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-20",
+      "port": "network_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-21",
+      "port": "trust_policy",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-22",
+      "port": "auth_decision",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-23",
+      "port": "remote_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-24",
+      "port": "application_ingress",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-25",
+      "port": "api_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-26",
+      "port": "api_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-27",
+      "port": "wifi_setup",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-28",
+      "port": "credential_store",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-29",
+      "port": "printer_http",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-30",
+      "port": "printer_mqtt",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-31",
+      "port": "printer_ws",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-32",
+      "port": "printer_observation_bambu",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-33",
+      "port": "printer_observation_klipper",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-34",
+      "port": "printer_observation_snapmaker",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-35",
+      "port": "printer_observation_prusa",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-36",
+      "port": "maintenance_admission",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-37",
+      "port": "maintenance_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-38",
+      "port": "flash_operation_lease",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-39",
+      "port": "update_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-40",
+      "port": "mode_context",
+      "disposition": "PARTIAL_FIXTURE_ASSERTION_ANCHORED",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-41",
+      "port": "policy_sample",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-42",
+      "port": "gate_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-43",
+      "port": "qualified_feedback",
+      "disposition": "PARTIAL_FIXTURE_ASSERTION_ANCHORED",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-44",
+      "port": "qualified_feedback",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-45",
+      "port": "local_input",
+      "disposition": "PARTIAL_FIXTURE_ASSERTION_ANCHORED",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-46",
+      "port": "local_input",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-47",
+      "port": "local_indicator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-48",
+      "port": "local_indicator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-49",
+      "port": "fault_state",
+      "disposition": "PARTIAL_FIXTURE_ASSERTION_ANCHORED",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-50",
+      "port": "fault_restore",
+      "disposition": "PARTIAL_FIXTURE_ASSERTION_ANCHORED",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-51",
+      "port": "fault_reset_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-52",
+      "port": "deadline_health",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-53",
+      "port": "runtime_health",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-54",
+      "port": "sensor_health",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-55",
+      "port": "mode_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-56",
+      "port": "link_epoch",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-57",
+      "port": "http_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-58",
+      "port": "mqtt_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-59",
+      "port": "websocket_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-60",
+      "port": "boot_evidence",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-61",
+      "port": "maintenance_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-62",
+      "port": "maintenance_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 26,
+    "new_partial_assertion_anchors": 1,
+    "total_partial_assertion_anchored": 64,
+    "remaining_without_direct_assertion": 25,
+    "remaining_with_host_or_host_model_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 11,
+    "bindings_with_partial_fixture_assertion": 15,
+    "bindings_without_partial_fixture_assertion": 47
+  },
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
