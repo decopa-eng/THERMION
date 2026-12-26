@@ -19,6 +19,7 @@ import extension_link as e
 sys.path.insert(0,str(WORK/"update_mock"))
 import mock_partition_budget as partition_budget
 import object_inventory
+import dependency_inventory
 import mock_bootloader_budget as bootloader_budget
 
 def require(ok,message):
@@ -253,6 +254,7 @@ def main(*, alternate_root=False, measure_bootloader=False):
     base=c.inspect(12,expected,marked,generated,sdk,gzip)
     require(inventory()==prepared,"baseline source drift")
     base_objects=object_inventory.capture(WORK,c.MOCK/"build",expected,base,c.run)
+    base_dependencies=dependency_inventory.capture(WORK,c.MOCK/"build",expected,base,c.run)
     baseline_budget=compare_baseline_static(base)
     print("THERMION_FULL_MOCK_BASELINE_BUDGET "+json.dumps(baseline_budget,sort_keys=True),flush=True)
     baseline_image=c.measure_packed_image(12,base["elf_sha256"])
@@ -278,6 +280,9 @@ def main(*, alternate_root=False, measure_bootloader=False):
     require(inventory()==prepared_full,"full source drift")
     require(full["first_party_units"]==57,"full unit inventory")
     full_objects=object_inventory.capture(WORK,c.MOCK/"build",expected|new,full,c.run)
+    full_dependencies=dependency_inventory.capture(WORK,c.MOCK/"build",expected|new,full,c.run)
+    dependency_report=dependency_inventory.compare(base_dependencies,full_dependencies,extension)
+    print("THERMION_FULL_MOCK_DEPENDENCY_INVENTORY "+json.dumps(dependency_report,sort_keys=True),flush=True)
     object_report=object_inventory.compare(base_objects,full_objects,extension)
     print("THERMION_FULL_MOCK_OBJECT_INVENTORY "+json.dumps(object_report,sort_keys=True),flush=True)
     for key in ("sdkconfig_sha256","mmu_page_bytes","modules","wifi_object","network_objects","mbedtls_symbols"):
