@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "revision": 277,
+  "status": "CI_VERIFICATION_PENDING",
+  "scope": "SAME_AGENT_HOST_ONLY_DEADLINE_HEALTH_BINDING_DEVELOPMENT",
+  "candidate_commit": "f4eb2905c4607566bc06818243baa84c434fa938",
+  "source_blobs": {
+    "spec/review/TECHNICAL-EVIDENCE-REV276.json": "2b9cbc4d183ffaa9112741511c837b244cd556dc",
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923",
+    "spec/MODULE-PORTS.json": "c2a2dfb84359d285d6e76852226c88c73991fd76",
+    "firmware/host/components/thm_contracts/include/thm/deadline_health_contracts.hpp": "adb456d4587122fa897eb4b9da2c6b882b95c70e",
+    "firmware/host/components/thm_platform/include/thm/mock_deadline_health.hpp": "02bd63b8fe03e4400102881bdcaabebd69895ea9",
+    "firmware/host/components/thm_safety/include/thm/mock_deadline_input.hpp": "11896c7a230955c6597a8cb0f40ca8d06e1ca309",
+    "tools/test_deadline_binding.cpp": "77b1042e407df7218660df70247eaf33249f8745",
+    ".github/workflows/deadline-binding.yml": "aa116c1428868b8a43308056eb97b9e101d35297",
+    "firmware/host/components/thm_safety/mock_safety.cpp": "21a61b8361e8018e2665bdde0d00625b54d52a4a",
+    "firmware/host/components/thm_platform/include/thm/manual_clock.hpp": "af9002215a3b92df28643bf5871c542130fd39da"
+  },
+  "previous_verified_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV276.json",
+    "blob_sha": "2b9cbc4d183ffaa9112741511c837b244cd556dc"
+  },
+  "binding": {
+    "id": "BIND-52",
+    "port": "deadline_health",
+    "provider": "thm_platform",
+    "consumers": [
+      "thm_safety"
+    ],
+    "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+    "technical_change": "One-shot mock deadline witness distinguishes missing, timely, late, expired and invalid evidence; consumer reads current provider via borrowed port, validates exact evaluation tick, overwrites supplied deadline field, and invokes actual inhibit-only MockSafety. No hardware watchdog or timing bound.",
+    "review_correction": "Initial value-based consumer accepted historical snapshot; replaced with live provider read, added cached-revival and absent-port regressions. Callback provenance and owner lifetime remain fixture assumptions.",
+    "runtime_binding_verified": false,
+    "product_acceptance": false,
+    "independent_acceptance": false
+  },
+  "ci": {
+    "initial_candidate": {
+      "commit": "ce5703a4c4932dbd31bf443fc1a87db3722f3f6c",
+      "run_id": 52008996248,
+      "superseded": true
+    },
+    "final_candidate": {
+      "commit": "f4eb2905c4607566bc06818243baa84c434fa938",
+      "run_id": 52009121435,
+      "jobs": [
+        {
+          "id": 160807078912,
+          "name": "host-deadline (ON)",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 160807079259,
+          "name": "host-deadline (OFF)",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    "source_change_regression_commit": "0587de6b9f619d70578317999774517427526118",
+    "regression_status": "PENDING_RECHECK",
+    "tests_verified": false
+  },
+  "counts": {
+    "original_inventory": 249,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "bindings_with_partial_fixture_assertion": 23,
+    "bindings_without_partial_fixture_assertion": 39,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_verified_binding_anchors": 0
+  },
+  "next": "Read exact final CI job logs, verify checkout and test markers for both profiles; check source-change regression runs. Only then create a verified ledger and evidence guard if successful; otherwise correct the implementation and repeat.",
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
