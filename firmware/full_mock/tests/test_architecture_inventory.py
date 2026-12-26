@@ -54,3 +54,32 @@ class ArchitectureInventoryTests(unittest.TestCase):
         next(m for m in g["modules"] if m["id"] == "thm_contracts")["private_deps"] = ["thm_runtime"]
         with self.assertRaisesRegex(ValueError, "cycle"):
             audit({}, g, extended=False)
+
+
+    def test_disabled_transitive_provider(self):
+        g = graph()
+        g["modules"].append({"id": "thm_provisioning", "public_deps": ["thm_contracts"], "private_deps": []})
+        next(m for m in g["modules"] if m["id"] == "thm_api")["private_deps"] = ["thm_provisioning"]
+        source = "network_mock/components/thm_api/a.cpp"
+        with self.assertRaisesRegex(ValueError, "unadmitted dependency owner: thm_provisioning"):
+            audit({source: [source, "network_mock/components/thm_provisioning/a.hpp"]}, g, extended=True)
+
+    def test_profile_private_dependencies(self):
+        g = graph()
+        node = next(m for m in g["modules"] if m["id"] == "thm_runtime")
+        node["profile_private_deps"] = {"product_candidate": ["thm_actuator_hal"]}
+        source = "host/components/thm_runtime/a.cpp"
+        self.assertEqual(audit({source: [source]}, g, extended=False)["units"], 1)
+        node["profile_private_deps"]["target_mock"] = ["thm_actuator_hal"]
+        with self.assertRaisesRegex(ValueError, "unadmitted dependency owner: thm_actuator_hal"):
+            audit({source: [source]}, g, extended=False)
+
+    def test_composition_root_boundary(self):
+        g = graph()
+        g["profiles"]["target_mock"]["enabled"].remove("thm_app")
+        with self.assertRaisesRegex(ValueError, "composition root not enabled"):
+            audit({}, g, extended=False)
+        g = graph()
+        next(m for m in g["modules"] if m["id"] == "thm_runtime")["private_deps"] = ["thm_app"]
+        with self.assertRaisesRegex(ValueError, "dependency on composition root: thm_runtime"):
+            audit({}, g, extended=False)

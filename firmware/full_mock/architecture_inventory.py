@@ -52,19 +52,23 @@ def audit(records, graph, *, extended):
     require(profile["hardware_outputs"] is False and physical not in enabled and
             profile["entry"] == app and enabled | NETWORK <= set(modules),
             "non-actuating profile identity")
+    admitted = enabled | NETWORK
+    require(app in enabled, "composition root not enabled")
     closures = {}
     def closure(name, visiting):
-        require(name in modules and name != physical, "physical or unknown dependency owner: " + name)
+        require(name in admitted and name != physical, "unadmitted dependency owner: " + name)
         require(name not in visiting, "architecture dependency cycle: " + name)
         if name not in closures:
             result = {name}
             node = modules[name]
-            for dep in node["public_deps"] + node["private_deps"]:
+            deps = (node["public_deps"] + node["private_deps"] +
+                    node.get("profile_private_deps", {}).get("target_mock", []))
+            require(name == app or app not in deps, "dependency on composition root: " + name)
+            for dep in deps:
                 result.update(closure(dep, visiting | {name}))
             closures[name] = result
         return closures[name]
-    admitted = enabled | NETWORK
-    for name in admitted:
+    for name in sorted(admitted):
         closure(name, set())
     fixtures = {
         "fixture:composition": admitted | {"fixture:composition", "fixture:web"},

@@ -7006,6 +7006,22 @@
       "normal_run_id": 51903732331,
       "warning_markers": 0
     },
+    "architecture_profile_closure_guard": {
+      "revision": 234,
+      "input_commit": "9d120e732ab3fe28be6fbf269464a77ef78d410d",
+      "status": "CANDIDATE_PENDING_CI",
+      "scope": "BOUNDED_MOCK_ADMITTED_TRANSITIVE_OWNER_CLOSURE_ONLY",
+      "added_test_methods": 3,
+      "expected_normal_test_methods": 168,
+      "requires_enabled_composition_root": true,
+      "rejects_dependency_on_composition_root": true,
+      "rejects_unadmitted_transitive_provider": true,
+      "target_mock_private_dependencies_checked": true,
+      "product_candidate_private_dependencies_applied": false,
+      "production_source_changed": false,
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0
+    },
     "architecture_owner_audit": {
       "revision": 233,
       "input_commit": "ff0a55bbfb726e6f8fdb6100f6c4aacfb1226c97",
