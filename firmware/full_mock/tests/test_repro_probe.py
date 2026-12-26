@@ -1,7 +1,8 @@
 """Synthetic receipt comparison tests; no measured image in fixtures."""
 import copy
 import unittest
-from repro_probe import compare, validate, SCOPE, SDK, IMAGE, CONFIG, FIXED_EPOCH
+from repro_probe import (compare, validate, require_fixed_match, SCOPE, SDK, IMAGE,
+                         CONFIG, FIXED_EPOCH)
 
 
 class ReproTests(unittest.TestCase):
@@ -108,6 +109,37 @@ class ReproTests(unittest.TestCase):
         self.b["image_bytes"] -= 16
         with self.assertRaisesRegex(ValueError, "contradictory image"):
             compare(self.a, self.b)
+
+
+    def fixed_pair(self):
+        for row in (self.a, self.b):
+            row.update(source_date_epoch=FIXED_EPOCH, compile_time="00:00:00",
+                       compile_date="Dec 25 2026")
+
+    def test_acceptance_fixed_match(self):
+        self.fixed_pair()
+        require_fixed_match(compare(self.a, self.b), "a"*40)
+
+    def test_acceptance_unset_epoch(self):
+        with self.assertRaisesRegex(ValueError, "fixed epoch required"):
+            require_fixed_match(compare(self.a, self.b), "a"*40)
+
+    def test_acceptance_wrong_checkout(self):
+        self.fixed_pair()
+        with self.assertRaisesRegex(ValueError, "checkout receipt mismatch"):
+            require_fixed_match(compare(self.a, self.b), "b"*40)
+
+    def test_acceptance_elf_bin_difference(self):
+        self.fixed_pair()
+        self.b.update(elf_sha256="6"*64, image_sha256="7"*64)
+        with self.assertRaisesRegex(ValueError, "reproducibility mismatch"):
+            require_fixed_match(compare(self.a, self.b), "a"*40)
+
+    def test_acceptance_map_difference(self):
+        self.fixed_pair()
+        self.b["map_sha256"] = "5"*64
+        with self.assertRaisesRegex(ValueError, "reproducibility mismatch"):
+            require_fixed_match(compare(self.a, self.b), "a"*40)
 
 
 if __name__ == "__main__":

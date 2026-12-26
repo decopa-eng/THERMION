@@ -37,4 +37,4 @@ jobs:
               python3 repro_probe.py collect "$1" "$2"
             ' bash "$attempt" "$GITHUB_SHA" | tee "$RUNNER_TEMP/repro-$attempt.log"
           done
-          python3 firmware/full_mock/repro_probe.py compare "$RUNNER_TEMP/repro-1.log" "$RUNNER_TEMP/repro-2.log"
+          python3 firmware/full_mock/repro_probe.py compare "$RUNNER_TEMP/repro-1.log" "$RUNNER_TEMP/repro-2.log" --require-fixed-match "$GITHUB_SHA"

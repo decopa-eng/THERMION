@@ -106,6 +106,21 @@ def compare(a, b):
             "physical_operation_authorized": False, "artifacts_retained": False}
 
 
+def require_fixed_match(result, expected_commit):
+    # A green acceptance job must not merely have observed differences.
+    require(type(expected_commit) is str and
+            re.fullmatch(r"[0-9a-f]{40}", expected_commit) is not None,
+            "expected checkout identity")
+    require(all(row["source_commit"] == expected_commit for row in result["attempts"]),
+            "checkout receipt mismatch")
+    require(result["fixed_epoch_experiment"] is True, "fixed epoch required")
+    require(result["status"] == "MATCHED_ELF_AND_BIN" and
+            result["context_matched"] is True and result["sizes_equal"] is True and
+            result["timestamp_equal"] is True and
+            all(result["digest_equal"][key] is True for key in DIGESTS),
+            "fixed-epoch reproducibility mismatch")
+
+
 def read_attempt(path):
     rows = [json.loads(line[len(PREFIX):]) for line in Path(path).read_text().splitlines()
             if line.startswith(PREFIX)]
@@ -172,10 +187,14 @@ if __name__ == "__main__":
     p = sub.add_parser("compare")
     p.add_argument("first")
     p.add_argument("second")
+    p.add_argument("--require-fixed-match", metavar="COMMIT")
     args = parser.parse_args()
     if args.mode == "collect":
         collect(args.attempt, args.commit)
     else:
         require(Path(args.first).resolve() != Path(args.second).resolve(), "same receipt path")
-        print("THERMION_FULL_REPRO_COMPARISON " +
-              json.dumps(compare(read_attempt(args.first), read_attempt(args.second)), sort_keys=True))
+        result = compare(read_attempt(args.first), read_attempt(args.second))
+        print("THERMION_FULL_REPRO_COMPARISON " + json.dumps(result, sort_keys=True), flush=True)
+        if args.require_fixed_match is not None:
+            require_fixed_match(result, args.require_fixed_match)
+            print("THERMION_FULL_REPRO_FIXED_GATE_PASS", flush=True)
