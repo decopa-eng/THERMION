@@ -86,8 +86,9 @@ int main(){
         case 1:b.boot_tag=8;expected=D::invalid;break;
         case 2:b.began_us=109;expected=D::invalid;break;
         case 3:b.ended_us=199;expected=D::invalid;break;
-        case 4:b.total_us=100;expected=D::counter_regressed;break;
-        case 5:b.total_us=99;expected=D::counter_regressed;break;
+        // Keep the cumulative roster valid so these isolate total-clock regression.
+        case 4:b.total_us=100;b.tasks[0].run_us=40;expected=D::counter_regressed;break;
+        case 5:b.total_us=99;b.tasks[0].run_us=40;expected=D::counter_regressed;break;
         case 6:b.count=1;expected=D::roster_changed;break;
         case 7:b.tasks[1].id=3;expected=D::roster_changed;break;
         case 8:b.tasks[1].run_us=19;expected=D::counter_regressed;break;

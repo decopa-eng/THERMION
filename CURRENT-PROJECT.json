@@ -23529,7 +23529,7 @@
     "single_core_cumulative_budget_guard": {
       "revision": 181,
       "input_commit": "683d83aefb8d22d0650661cd58627736710f2691",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "HOST_FIXTURE_CORRECTION_PENDING_CI",
       "scope": "DIAGNOSTIC_SNAPSHOT_ADMISSION_ONLY",
       "added_checks": {
         "task_enabled": 16,
@@ -23538,7 +23538,34 @@
         "capture": 5
       },
       "physical_operation_authorized": false,
-      "product_tasks_closed": 0
+      "product_tasks_closed": 0,
+      "tested_commit": "36933e1d1b1646d3bf7c7bb343fd9f246ea43a1b",
+      "host": {
+        "run_id": 51869723217,
+        "conclusion": "failure",
+        "sanitizer_job_id": 160363746189,
+        "sanitizer_ctest_passed": 79,
+        "sanitizer_ctest_total": 81,
+        "failed_tests": [
+          "sdk_task_disabled",
+          "sdk_task_enabled"
+        ],
+        "normal_job_id": 160363746575,
+        "normal_conclusion": "cancelled",
+        "checkout_verified": true
+      },
+      "target_run_id": 51869723192,
+      "consistency_runs": [
+        51869723241,
+        51869723227,
+        51869723199,
+        51869723198
+      ],
+      "correction": {
+        "scope": "TEST_FIXTURE_ONLY",
+        "source_guard_unchanged": true,
+        "status": "PENDING_CI"
+      }
     }
   },
   "wf12": {
