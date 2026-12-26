@@ -24,6 +24,7 @@ import archive_member_inventory
 import symbol_inventory
 import dependency_inventory
 import mock_bootloader_budget as bootloader_budget
+import static_artifact_observation as static_observation
 
 def require(ok,message):
     if not ok: raise ValueError(message)
@@ -263,6 +264,45 @@ def compare_static(full,layout):
             "bambu_apply_frame_limit":192,
             "regressions":0,"product_budget":False,"runtime_measured":False}
 
+def capture_static_bytes(sdk, link):
+    """Capture exact immutable build bytes before existing disposable cleanup."""
+    build = c.MOCK/"build"
+    pair = {}
+    packed = c.measure_packed_image(12, link["elf_sha256"],
+                                    observe_bytes=lambda raw: pair.update(bin=raw))
+    table = partition_budget.capture(c.MOCK, sdk, link, c.run,
+                                     observe_bytes=lambda raw: pair.update(partition_table=raw))
+    pair["elf"] = (build/"thm_target_mock.elf").read_bytes()
+    pair["sdkconfig"] = (c.MOCK/"sdkconfig").read_bytes()
+    for role, expected in (("elf", link["elf_sha256"]), ("bin", packed["image_sha256"]),
+                           ("sdkconfig", link["sdkconfig_sha256"]),
+                           ("partition_table", table["table_sha256"])):
+        require(static_observation.digest(pair[role]) == expected, "static snapshot drift "+role)
+    return packed, table, pair
+
+
+def verify_static_observation(base, full, partition, matched_packed, base_bytes, full_bytes):
+    # Different mock compositions: parser cross-check, NOT matched product optimization.
+    observation = static_observation.observe({"baseline": base_bytes, "candidate": full_bytes},
+                                            "factory")
+    for side, link, packed in (("baseline", base, matched_packed["baseline"]),
+                               ("candidate", full, matched_packed["full"])):
+        row = observation["observed"][side]
+        require(row["elf_sha256"] == link["elf_sha256"] and
+                row["image_sha256"] == packed["image_sha256"] and
+                row["image_bytes"] == packed["image_bytes"] and
+                row["allocated_file_backed_bytes"] == link["resources"]["allocated_file_backed_section_bytes"] and
+                row["allocated_nobits_bytes"] == link["resources"]["allocated_nobits_section_bytes"],
+                "static parser cross-check drift "+side)
+    require(observation["application_capacity_bytes"] == partition["app_capacity_bytes"] and
+            observation["partition_table_sha256"] == partition["table"]["table_sha256"],
+            "static parser capacity drift")
+    return {"scope": "SDK_GENERATED_MOCK_STATIC_PARSER_CROSSCHECK_ONLY",
+            "observation": observation, "different_mock_compositions": True,
+            "artifacts_retained": False, "product_acceptance": False,
+            "physical_operation_authorized": False}
+
+
 def main(*, alternate_root=False, measure_bootloader=False):
     root=Path("/work-alt" if alternate_root else "/work")
     require(ROOT==root/"full_mock","not disposable")
@@ -281,8 +321,7 @@ def main(*, alternate_root=False, measure_bootloader=False):
     base_dependencies=dependency_inventory.capture(WORK,c.MOCK/"build",expected,base,c.run)
     baseline_budget=compare_baseline_static(base)
     print("THERMION_FULL_MOCK_BASELINE_BUDGET "+json.dumps(baseline_budget,sort_keys=True),flush=True)
-    baseline_image=c.measure_packed_image(12,base["elf_sha256"])
-    baseline_table=partition_budget.capture(c.MOCK,sdk,base,c.run)
+    baseline_image,baseline_table,baseline_bytes=capture_static_bytes(sdk,base)
     require(inventory()==prepared,"baseline source drift during packaging")
     baseline_symbols=symbols()
     require(not any(x.startswith(("thm::printer_mock::","thm::update_mock::")) for x in baseline_symbols),
@@ -348,8 +387,7 @@ def main(*, alternate_root=False, measure_bootloader=False):
     print("THERMION_FULL_MOCK_STATIC_BUDGET "+json.dumps(budget,sort_keys=True),flush=True)
     # Same pinned SDK packing path already accepted for nine profiles.
     # Bind generated image to the exact full ELF; delete it immediately.
-    packed=c.measure_packed_image(12,full["elf_sha256"])
-    full_table=partition_budget.capture(c.MOCK,sdk,full,c.run)
+    packed,full_table,full_bytes=capture_static_bytes(sdk,full)
     require(inventory()==prepared_full,"source drift during packaging")
     # Rev163 original SDK-generated full app receipt; Rev187 tightened cap.
     # Packed size is independent of ELF sums.
@@ -365,6 +403,9 @@ def main(*, alternate_root=False, measure_bootloader=False):
     print("THERMION_FULL_MOCK_RETAINED_SAVINGS "+json.dumps(savings,sort_keys=True),flush=True)
     partition=partition_budget.compare_partition_capacity(baseline_table,full_table,matched_packed)
     print("THERMION_FULL_MOCK_PARTITION_BUDGET "+json.dumps(partition,sort_keys=True),flush=True)
+    static_crosscheck=verify_static_observation(base,full,partition,matched_packed,baseline_bytes,full_bytes)
+    del baseline_bytes,full_bytes
+    print("THERMION_FULL_MOCK_FW03_STATIC_CROSSCHECK "+json.dumps(static_crosscheck,sort_keys=True),flush=True)
     if measure_bootloader:
         boot=bootloader_budget.capture(c.MOCK,sdk,full,full_table,matched_packed,c.run)
         require(inventory()==prepared_full,"source drift during bootloader measurement")

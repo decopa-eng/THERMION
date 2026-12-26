@@ -643,7 +643,7 @@ def inspect(profile,expected,marked,generated,sdk,gzip):
             "all_first_party_frames":frames,"mmu_page_bytes":page,
             "asset_bytes_verified":bool(assets)}
 
-def measure_packed_image(profile,expected_elf_sha):
+def measure_packed_image(profile,expected_elf_sha,*,observe_bytes=None):
     # Existing verified ELF is the only input. SDK gen_project_binary invokes
     # elf2image, not a serial/flash target. Never retain or publish the BIN.
     build=MOCK/"build"
@@ -668,6 +668,8 @@ def measure_packed_image(profile,expected_elf_sha):
         # merely matching the size or trusting a stale generated filename.
         require(raw[32:36]==bytes.fromhex("3254cdab"),"application descriptor magic")
         require(raw[0xb0:0xd0].hex()==expected_elf_sha,"embedded ELF digest mismatch")
+        if observe_bytes is not None:
+            observe_bytes(raw)
         return {"profile":profile,"image_bytes":size,"image_sha256":sha(raw),
                 "elf_sha256":expected_elf_sha,"segments":structure.segments,
                 "appended_hash_verified":True,"embedded_elf_sha256_verified":True}

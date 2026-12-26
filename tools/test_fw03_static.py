@@ -52,7 +52,7 @@ class StaticTests(unittest.TestCase):
         self.assertEqual(result["candidate_minus_baseline"]["image_bytes"], -16)
         self.assertEqual(result["candidate_minus_baseline"]["allocated_file_backed_bytes"], 0)
         for key in ("device_geometry_verified", "effective_toolchain_verified", "feature_equivalence_verified",
-                    "map_provider_verified", "authenticated", "product_acceptance", "checkpoint_closed",
+                    "map_provider_verified", "elf_payload_equivalence_verified", "authenticated", "product_acceptance", "checkpoint_closed",
                     "physical_operation_authorized"):
             self.assertIs(result[key], False)
 
@@ -139,6 +139,19 @@ class StaticTests(unittest.TestCase):
                 read_manifest(p)
             with self.assertRaises((ValueError, OSError)):
                 read_manifest(root)
+
+    def test_short_first_segment_rejected(self):
+        data = pair()
+        data["candidate"]["bin"] = image(data["candidate"]["elf"], 128)
+        with self.assertRaisesRegex(ValueError, "application descriptor"):
+            observe(data, "app")
+
+    def test_invalid_pair_role_types(self):
+        for bad in (None, [], {"baseline": None, "candidate": {}},
+                    {"baseline": {**pair()["baseline"], "elf": 1},
+                     "candidate": pair()["candidate"]}):
+            with self.subTest(bad_type=type(bad)), self.assertRaises(ValueError):
+                observe(bad, "app")
 
 
 if __name__ == "__main__":

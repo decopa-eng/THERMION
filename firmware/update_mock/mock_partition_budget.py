@@ -86,7 +86,7 @@ def compare_partition_capacity(base, full, pair):
             "artifacts_retained": False}
 
 
-def capture(mock, sdk, link, run):
+def capture(mock, sdk, link, run, *, observe_bytes=None):
     # Build-only SDK target. Never invoke flash, app-flash or a serial tool.
     require(str(mock) in ("/work/target_mock", "/work-alt/target_mock"),
             "not a disposable mock directory")
@@ -107,9 +107,12 @@ def capture(mock, sdk, link, run):
         require(target.is_file() and not target.is_symlink() and target.stat().st_size == 0xC00,
                 "missing or unsupported partition output")
         require(config_path.read_text() == config, "partition generation changed configuration")
-        result = table_evidence(target.read_bytes(), config)
+        raw = target.read_bytes()
+        result = table_evidence(raw, config)
         require(digest((mock/"build/thm_target_mock.elf").read_bytes()) == link["elf_sha256"],
                 "partition generation changed ELF")
+        if observe_bytes is not None:
+            observe_bytes(raw)
         return result
     finally:
         target.unlink(missing_ok=True)

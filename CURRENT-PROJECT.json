@@ -7555,7 +7555,7 @@
         "WIFI-04"
       ],
       "priority": "PRODUCT_ADMISSION_AND_MATCHED_EVIDENCE_INTAKE",
-      "next": "Verify FW-03 static checker CI; actual qualified WF-05 evidence, D07/D12 product inputs and independent admission remain required. No redundant planning or mock micro-optimization.",
+      "next": "Verify actual generated mock parser cross-check and identify actual qualified WF05/D07/D12 inputs; product link blocked pending independent exact-scope admission.",
       "product_build_authorized": false,
       "independent_review": false,
       "physical_operation_authorized": false,
@@ -7596,7 +7596,7 @@
         "fw03_static": {
           "revision": 252,
           "input_commit": "ef9bd5678307f4dd0fd759272156bb0565073baa",
-          "status": "CANDIDATE_PENDING_CI",
+          "status": "ALL_FOUR_WORKFLOWS_SUCCESS",
           "scope": "FW03_OFFLINE_UNSIGNED_MATCHED_BYTES_ONLY",
           "checker": "tools/check_fw03_static.py",
           "tests": "tools/test_fw03_static.py",
@@ -7612,7 +7612,32 @@
           "authenticated": false,
           "product_acceptance": false,
           "checkpoint_closed": false,
-          "physical_operation_authorized": false
+          "physical_operation_authorized": false,
+          "tested_commit": "7cc55f57b8d25c28ecc091a0af7c9e5039c8e27e",
+          "run_id": 51985497237,
+          "job_id": 160731497757,
+          "consistency_run_ids": [
+            51985497189,
+            51985497227,
+            51985497351
+          ],
+          "synthetic_methods_verified": 9,
+          "generated_mock_crosscheck": {
+            "revision": 253,
+            "input_commit": "7cc55f57b8d25c28ecc091a0af7c9e5039c8e27e",
+            "status": "CANDIDATE_PENDING_CI",
+            "scope": "SDK_GENERATED_MOCK_STATIC_PARSER_CROSSCHECK_ONLY",
+            "shared_module": "firmware/update_mock/static_artifact_observation.py",
+            "expected_static_test_methods": 11,
+            "captured_byte_roles_per_composition": 4,
+            "different_mock_compositions": true,
+            "actual_generated_crosscheck_verified": false,
+            "elf_payload_equivalence_verified": false,
+            "product_acceptance": false,
+            "physical_operation_authorized": false,
+            "artifacts_retained": false,
+            "product_tasks_closed": 0
+          }
         }
       },
       "scope_dossier": {
