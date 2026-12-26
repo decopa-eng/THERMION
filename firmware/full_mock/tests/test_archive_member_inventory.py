@@ -2,8 +2,11 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+import json
+from copy import deepcopy
 
-from archive_member_inventory import candidate, observe, unique_member
+from archive_member_inventory import (candidate, observe, unique_member, canonical_digest,
+                                      reference_mode, require_reference)
 
 
 def report(*rows):
@@ -76,3 +79,66 @@ class ArchiveMemberTests(unittest.TestCase):
             observe(data, self.build, self.tool, lambda *_: {
                 "archive_sha256": "a"*64, "member_sha256": "b"*64,
                 "section_observation": {}, "definitions": {"foo": "T"}})
+
+    def reference_fixture(self, mode):
+        ref = json.loads((Path(__file__).resolve().parents[1] /
+                          "archive-member-reference-rev243.json").read_text())
+        def receipt(name, units, count):
+            actual = {"scope": "MOCK_MAP_FIRST_LISTED_ARCHIVE_MEMBER_DEFINITION_OBSERVATION",
+                      "selected_names": count, "exact_definitions_observed": count,
+                      "records": [{"symbol": "sym" + str(i), "member_sha256": mode,
+                                   "section_observation": {"sections": [{"sha256": "a"*64}]}}
+                                  for i in range(count)],
+                      "provider_identity_verified": False,
+                      "final_link_resolution_verified": False,
+                      "runtime_measured": False, "physical_operation_authorized": False}
+            ref[mode][name] = {"report_sha256": canonical_digest(actual),
+                               "members": [{"symbol": r["symbol"],
+                                            "record_sha256": canonical_digest(r)}
+                                           for r in actual["records"]]}
+            return {"units": units, "sdkconfig_sha256": ref["sdkconfig_sha256"],
+                    "archive_member_observation": actual}
+        return ref, receipt("baseline", 41, 9), receipt("full", 57, 17)
+
+    def test_reference_mode(self):
+        self.assertEqual(reference_mode(Path("/work"), ""), "normal")
+        self.assertEqual(reference_mode(Path("/work-alt"), "-fdebug-prefix-map=/work-alt=/thm-source"), "mapped")
+        for root, flags in (("/else", ""), ("/work", "-fdebug-prefix-map=/work-alt=/thm-source"),
+                            ("/work", "-O0")):
+            with self.subTest(root=root, flags=flags), self.assertRaises(ValueError):
+                reference_mode(Path(root), flags)
+
+    def test_reference_canonical_digest_and_match(self):
+        self.assertEqual(canonical_digest({}), "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a")
+        for mode in ("normal", "mapped"):
+            ref, base, full = self.reference_fixture(mode)
+            result = require_reference(base, full, ref, mode)
+            self.assertEqual(result["mode"], mode)
+            self.assertEqual(result["full_names"], 17)
+
+    def test_reference_rejects_section_and_mode_drift(self):
+        ref, base, full = self.reference_fixture("normal")
+        with self.assertRaisesRegex(ValueError, "member reference drift"):
+            require_reference(base, full, ref, "mapped")
+        full["archive_member_observation"]["records"][0]["section_observation"]["sections"][0]["sha256"] = "b"*64
+        with self.assertRaisesRegex(ValueError, "member reference drift full"):
+            require_reference(base, full, ref, "normal")
+
+    def test_reference_identity_context_coverage_scope(self):
+        ref, base, full = self.reference_fixture("normal")
+        bad = deepcopy(ref)
+        bad["normal_job_id"] = 0
+        with self.assertRaisesRegex(ValueError, "reference identity"):
+            require_reference(base, full, bad, "normal")
+        bad = deepcopy(base)
+        bad["units"] = 40
+        with self.assertRaisesRegex(ValueError, "reference context"):
+            require_reference(bad, full, ref, "normal")
+        bad = deepcopy(full)
+        bad["archive_member_observation"]["exact_definitions_observed"] = 16
+        with self.assertRaisesRegex(ValueError, "reference coverage"):
+            require_reference(base, bad, ref, "normal")
+        bad = deepcopy(full)
+        bad["archive_member_observation"]["runtime_measured"] = True
+        with self.assertRaisesRegex(ValueError, "observation scope"):
+            require_reference(base, bad, ref, "normal")

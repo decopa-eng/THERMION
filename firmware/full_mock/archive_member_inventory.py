@@ -4,6 +4,7 @@ A member containing an exact global definition is corroborating evidence, not
 proof of final relocation selection, executed code, or physical authority.
 """
 import hashlib
+import json
 from pathlib import Path
 import re
 import shutil
@@ -123,3 +124,55 @@ def capture(map_report, build):
                 "definitions": definitions, "section_observation": archive_section_inventory.observe(raw)}
 
     return observe(map_report, build, toolchain, inspect)
+
+
+REFERENCE_SCOPE = "MOCK_ARCHIVE_MEMBER_SECTION_REFERENCE_ONLY"
+
+
+def canonical_digest(value):
+    return digest(json.dumps(value, sort_keys=True, separators=(",", ":"),
+                             ensure_ascii=True).encode("ascii"))
+
+
+def reference_mode(work, flags):
+    require(str(work) in ("/work", "/work-alt"), "archive reference work root")
+    if flags == "":
+        return "normal"
+    require(flags == "-fdebug-prefix-map=" + str(work) + "=/thm-source",
+            "archive reference unsupported mapping flags")
+    return "mapped"
+
+
+def require_reference(base, full, reference, mode):
+    require(reference["scope"] == REFERENCE_SCOPE and
+            reference["tested_commit"] == "7508f7cdb69582dd08d75cb27ab0b16f9f922a6d" and
+            reference["normal_run_id"] == 51978769163 and
+            reference["normal_job_id"] == 160710154977 and
+            reference["mapped_run_id"] == 51978769157 and
+            reference["mapped_job_id"] == 160710155089,
+            "archive reference identity")
+    require(mode in ("normal", "mapped"), "archive reference mode")
+    for name, receipt, units, count in (("baseline", base, 41, 9),
+                                        ("full", full, 57, 17)):
+        require(receipt["units"] == units and
+                receipt["sdkconfig_sha256"] == reference["sdkconfig_sha256"],
+                "archive reference context " + name)
+        actual = receipt["archive_member_observation"]
+        require(actual["scope"] == SCOPE and
+                all(actual[k] is False for k in ("provider_identity_verified",
+                    "final_link_resolution_verified", "runtime_measured",
+                    "physical_operation_authorized")), "archive observation scope " + name)
+        require(all(type(actual[k]) is int and actual[k] == count
+                    for k in ("selected_names", "exact_definitions_observed")) and
+                len(actual["records"]) == count, "archive reference coverage " + name)
+        expected = reference[mode][name]
+        records = [{"symbol": row["symbol"], "record_sha256": canonical_digest(row)}
+                   for row in actual["records"]]
+        require(records == expected["members"], "archive member reference drift " + name)
+        require(canonical_digest(actual) == expected["report_sha256"],
+                "archive report reference drift " + name)
+    return {"scope": REFERENCE_SCOPE, "mode": mode,
+            "reference_commit": reference["tested_commit"], "baseline_names": 9,
+            "full_names": 17, "regressions": 0, "provider_identity_verified": False,
+            "final_link_resolution_verified": False, "runtime_measured": False,
+            "physical_operation_authorized": False}

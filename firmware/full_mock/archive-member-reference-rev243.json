@@ -1,0 +1,241 @@
+{
+  "scope": "MOCK_ARCHIVE_MEMBER_SECTION_REFERENCE_ONLY",
+  "tested_commit": "7508f7cdb69582dd08d75cb27ab0b16f9f922a6d",
+  "normal_run_id": 51978769163,
+  "normal_job_id": 160710154977,
+  "mapped_run_id": 51978769157,
+  "mapped_job_id": 160710155089,
+  "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+  "normal": {
+    "baseline": {
+      "report_sha256": "cf7612f19cc5bcf86e32e1bca5842ca1992833ad82bc44865c44b3890ddee291",
+      "members": [
+        {
+          "symbol": "abort",
+          "record_sha256": "ea1280b83e8735dd211607d0685b5eeceaeb2ff2cb9595e4f26f5ffa2972b812"
+        },
+        {
+          "symbol": "fprintf",
+          "record_sha256": "257ff9f65aae7ead0587aa58eed0e6c6167ff568af3758e86be1ae5071d7d3c6"
+        },
+        {
+          "symbol": "memcmp",
+          "record_sha256": "967294dcd4c16fceee0379cf60ac9d112e3aefe38b1d38932f4b5ff45ed0ebab"
+        },
+        {
+          "symbol": "memcpy",
+          "record_sha256": "d1f52cdf51cd65efc73a41e6c48285106b5333c84f86b3596b15a905e42a4d73"
+        },
+        {
+          "symbol": "memmove",
+          "record_sha256": "b88fad1366afbff9e7dc9d0abeafcd3d64786f2ae621584d37fe6bd74dc3c3e6"
+        },
+        {
+          "symbol": "memset",
+          "record_sha256": "97133d8ee0b09c8b32d4b1b16b320ed1c3ec28ce4bdb5e852354d8d96ad2cbcb"
+        },
+        {
+          "symbol": "printf",
+          "record_sha256": "e123adf42b199272baf560b7dbb8af9ae26b63327558f8aa234ba76f0ad94ed6"
+        },
+        {
+          "symbol": "stderr",
+          "record_sha256": "5c6d584bfe6726a0cb73625be654450b150b8612b0542f2e6930aef9fb40643b"
+        },
+        {
+          "symbol": "strlen",
+          "record_sha256": "a613815c1f76fbc04eadb587f8e201585c6ae62752311cf985787f679e072fab"
+        }
+      ]
+    },
+    "full": {
+      "report_sha256": "8282c800b206e825f8a1aed13936e7a8679c0fe366d6381cf222e85fbc0a5fba",
+      "members": [
+        {
+          "symbol": "__ashldi3",
+          "record_sha256": "f909b609209b2cedfc5c50acb77dbe552a32aa4e03108436b034f39408a05657"
+        },
+        {
+          "symbol": "__fixdfsi",
+          "record_sha256": "619a7cf1078302cbe5a3e3c9566f3963fea72e3b44d8149499ddc953a679f663"
+        },
+        {
+          "symbol": "__gtdf2",
+          "record_sha256": "999e8bd437f556d5bfb788a36b29ef0fb2468367be9d1f83bd3f29a90334cf43"
+        },
+        {
+          "symbol": "__lshrdi3",
+          "record_sha256": "255ea137dfa7c9bd8d818fe6bb01cf628ada6f1d36f6bca6e9236f667c95ab62"
+        },
+        {
+          "symbol": "__ltdf2",
+          "record_sha256": "cc4b515a0dcbb4d3a5c1a54e1f7fb8bcbeb961e0ffc57e59fb8773193c808d7a"
+        },
+        {
+          "symbol": "__muldf3",
+          "record_sha256": "da5b62829ae4f36417c24c4a214fa22897fbe4cf1d573d963c2bfc8ed939c608"
+        },
+        {
+          "symbol": "__unorddf2",
+          "record_sha256": "61b10e9f7da86486538458b90939e3d35cf10245ddc73fe1ba809b283ad728c5"
+        },
+        {
+          "symbol": "abort",
+          "record_sha256": "ea1280b83e8735dd211607d0685b5eeceaeb2ff2cb9595e4f26f5ffa2972b812"
+        },
+        {
+          "symbol": "fprintf",
+          "record_sha256": "257ff9f65aae7ead0587aa58eed0e6c6167ff568af3758e86be1ae5071d7d3c6"
+        },
+        {
+          "symbol": "memcmp",
+          "record_sha256": "967294dcd4c16fceee0379cf60ac9d112e3aefe38b1d38932f4b5ff45ed0ebab"
+        },
+        {
+          "symbol": "memcpy",
+          "record_sha256": "d1f52cdf51cd65efc73a41e6c48285106b5333c84f86b3596b15a905e42a4d73"
+        },
+        {
+          "symbol": "memmove",
+          "record_sha256": "b88fad1366afbff9e7dc9d0abeafcd3d64786f2ae621584d37fe6bd74dc3c3e6"
+        },
+        {
+          "symbol": "memset",
+          "record_sha256": "97133d8ee0b09c8b32d4b1b16b320ed1c3ec28ce4bdb5e852354d8d96ad2cbcb"
+        },
+        {
+          "symbol": "printf",
+          "record_sha256": "e123adf42b199272baf560b7dbb8af9ae26b63327558f8aa234ba76f0ad94ed6"
+        },
+        {
+          "symbol": "round",
+          "record_sha256": "30501e27a9cc5429bd270d79be508b4e4120fc5b65f4f6dd5eefc320574725a3"
+        },
+        {
+          "symbol": "stderr",
+          "record_sha256": "5c6d584bfe6726a0cb73625be654450b150b8612b0542f2e6930aef9fb40643b"
+        },
+        {
+          "symbol": "strlen",
+          "record_sha256": "a613815c1f76fbc04eadb587f8e201585c6ae62752311cf985787f679e072fab"
+        }
+      ]
+    }
+  },
+  "mapped": {
+    "baseline": {
+      "report_sha256": "8594d89e7faa37a683440dfcfa61523d02049cc874c3c6741f84f87bba7297d8",
+      "members": [
+        {
+          "symbol": "abort",
+          "record_sha256": "3581edc3f6e45c439631153d912103ed935902c987b15e992569390134a46623"
+        },
+        {
+          "symbol": "fprintf",
+          "record_sha256": "257ff9f65aae7ead0587aa58eed0e6c6167ff568af3758e86be1ae5071d7d3c6"
+        },
+        {
+          "symbol": "memcmp",
+          "record_sha256": "9a7dea2494832cda8113398b8e529bd38c625400b37092d639aafed5ddf31f72"
+        },
+        {
+          "symbol": "memcpy",
+          "record_sha256": "776fd00eef2f9995539ac4ab3f0d35a86b2005974724fac5d3c0652a9c272df4"
+        },
+        {
+          "symbol": "memmove",
+          "record_sha256": "dcecdd7ef9639c43ecc57c1243c949cbdf8f75d176fb03f37892c78692f9798f"
+        },
+        {
+          "symbol": "memset",
+          "record_sha256": "97133d8ee0b09c8b32d4b1b16b320ed1c3ec28ce4bdb5e852354d8d96ad2cbcb"
+        },
+        {
+          "symbol": "printf",
+          "record_sha256": "e123adf42b199272baf560b7dbb8af9ae26b63327558f8aa234ba76f0ad94ed6"
+        },
+        {
+          "symbol": "stderr",
+          "record_sha256": "9c80b15b9fa7df21b219d5ed7739f8dda782a34282c829a11aa85d96296892ac"
+        },
+        {
+          "symbol": "strlen",
+          "record_sha256": "a613815c1f76fbc04eadb587f8e201585c6ae62752311cf985787f679e072fab"
+        }
+      ]
+    },
+    "full": {
+      "report_sha256": "67aa8a28209256932bf71bb2e788ff16a24758e70f5ab22f55f953f1fa2addf8",
+      "members": [
+        {
+          "symbol": "__ashldi3",
+          "record_sha256": "f909b609209b2cedfc5c50acb77dbe552a32aa4e03108436b034f39408a05657"
+        },
+        {
+          "symbol": "__fixdfsi",
+          "record_sha256": "619a7cf1078302cbe5a3e3c9566f3963fea72e3b44d8149499ddc953a679f663"
+        },
+        {
+          "symbol": "__gtdf2",
+          "record_sha256": "999e8bd437f556d5bfb788a36b29ef0fb2468367be9d1f83bd3f29a90334cf43"
+        },
+        {
+          "symbol": "__lshrdi3",
+          "record_sha256": "255ea137dfa7c9bd8d818fe6bb01cf628ada6f1d36f6bca6e9236f667c95ab62"
+        },
+        {
+          "symbol": "__ltdf2",
+          "record_sha256": "cc4b515a0dcbb4d3a5c1a54e1f7fb8bcbeb961e0ffc57e59fb8773193c808d7a"
+        },
+        {
+          "symbol": "__muldf3",
+          "record_sha256": "da5b62829ae4f36417c24c4a214fa22897fbe4cf1d573d963c2bfc8ed939c608"
+        },
+        {
+          "symbol": "__unorddf2",
+          "record_sha256": "61b10e9f7da86486538458b90939e3d35cf10245ddc73fe1ba809b283ad728c5"
+        },
+        {
+          "symbol": "abort",
+          "record_sha256": "3581edc3f6e45c439631153d912103ed935902c987b15e992569390134a46623"
+        },
+        {
+          "symbol": "fprintf",
+          "record_sha256": "257ff9f65aae7ead0587aa58eed0e6c6167ff568af3758e86be1ae5071d7d3c6"
+        },
+        {
+          "symbol": "memcmp",
+          "record_sha256": "9a7dea2494832cda8113398b8e529bd38c625400b37092d639aafed5ddf31f72"
+        },
+        {
+          "symbol": "memcpy",
+          "record_sha256": "776fd00eef2f9995539ac4ab3f0d35a86b2005974724fac5d3c0652a9c272df4"
+        },
+        {
+          "symbol": "memmove",
+          "record_sha256": "dcecdd7ef9639c43ecc57c1243c949cbdf8f75d176fb03f37892c78692f9798f"
+        },
+        {
+          "symbol": "memset",
+          "record_sha256": "97133d8ee0b09c8b32d4b1b16b320ed1c3ec28ce4bdb5e852354d8d96ad2cbcb"
+        },
+        {
+          "symbol": "printf",
+          "record_sha256": "e123adf42b199272baf560b7dbb8af9ae26b63327558f8aa234ba76f0ad94ed6"
+        },
+        {
+          "symbol": "round",
+          "record_sha256": "30501e27a9cc5429bd270d79be508b4e4120fc5b65f4f6dd5eefc320574725a3"
+        },
+        {
+          "symbol": "stderr",
+          "record_sha256": "9c80b15b9fa7df21b219d5ed7739f8dda782a34282c829a11aa85d96296892ac"
+        },
+        {
+          "symbol": "strlen",
+          "record_sha256": "a613815c1f76fbc04eadb587f8e201585c6ae62752311cf985787f679e072fab"
+        }
+      ]
+    }
+  }
+}

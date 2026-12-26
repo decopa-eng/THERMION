@@ -7223,7 +7223,7 @@
               "section_observation": {
                 "revision": 243,
                 "input_commit": "ccca1ba28d8451f91e540e6a232d4e5257205d77",
-                "status": "CANDIDATE_PENDING_CI",
+                "status": "ALL_SEVEN_WORKFLOWS_SUCCESS",
                 "scope": "RELOCATABLE_SECTION_BYTES_ONLY",
                 "added_test_methods": 4,
                 "expected_normal_test_methods": 209,
@@ -7231,7 +7231,64 @@
                 "relocations_resolved": false,
                 "runtime_equivalence_verified": false,
                 "physical_operation_authorized": false,
-                "product_tasks_closed": 0
+                "product_tasks_closed": 0,
+                "tested_commit": "7508f7cdb69582dd08d75cb27ab0b16f9f922a6d",
+                "normal_run_id": 51978769163,
+                "normal_job_id": 160710154977,
+                "normal_tests_verified": 209,
+                "fixed_run_id": 51978769215,
+                "fixed_job_id": 160710155635,
+                "mapped_run_id": 51978769157,
+                "mapped_job_id": 160710155089,
+                "consistency_run_ids": [
+                  51978769153,
+                  51978769152,
+                  51978769170,
+                  51978769175
+                ],
+                "matched_build_attempts": 5,
+                "baseline_section_records": 250,
+                "full_section_records": 451,
+                "baseline_allocated_sections": 57,
+                "full_allocated_sections": 82,
+                "baseline_relocation_sections": 69,
+                "full_relocation_sections": 125,
+                "normal_fixed_reports_identical": true,
+                "mapped_reports_identical": true,
+                "cross_mode_allocated_section_records_equal": true,
+                "cross_mode_relocation_section_records_equal": true,
+                "cross_mode_changed_section_names": [
+                  ".debug_str",
+                  ".symtab"
+                ],
+                "cross_mode_changed_member_symbols": [
+                  "abort",
+                  "memcmp",
+                  "memcpy",
+                  "memmove",
+                  "stderr"
+                ],
+                "observed_resource_regressions": 0,
+                "warning_error_markers": 0,
+                "reference_guard": {
+                  "revision": 244,
+                  "input_commit": "7508f7cdb69582dd08d75cb27ab0b16f9f922a6d",
+                  "status": "CANDIDATE_PENDING_CI",
+                  "scope": "MOCK_ARCHIVE_MEMBER_SECTION_REFERENCE_ONLY",
+                  "reference_path": "firmware/full_mock/archive-member-reference-rev243.json",
+                  "reference_blob": "cf666b79c8ddf52d373d543a3eaa0201a2fe7630",
+                  "modes": [
+                    "normal",
+                    "mapped"
+                  ],
+                  "added_test_methods": 4,
+                  "expected_normal_test_methods": 213,
+                  "provider_identity_verified": false,
+                  "final_link_resolution_verified": false,
+                  "runtime_equivalence_verified": false,
+                  "physical_operation_authorized": false,
+                  "product_tasks_closed": 0
+                }
               }
             }
           }
