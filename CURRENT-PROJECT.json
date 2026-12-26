@@ -931,7 +931,7 @@
     "shared_static_frame_guard": {
       "revision": 186,
       "input_commit": "91e30285afe9b15ef2235a61bf9c2a0302418e41",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "VERIFIED",
       "scope": "FULL_BOUNDED_MOCK_SHARED_STATIC_REGRESSION_NOT_PRODUCT_BUDGET",
       "reference_commit": "683d83aefb8d22d0650661cd58627736710f2691",
       "reference_run_id": 51869223444,
@@ -942,7 +942,21 @@
       "total_function_limits": 343,
       "added_test_methods": 6,
       "physical_operation_authorized": false,
-      "product_tasks_closed": 0
+      "product_tasks_closed": 0,
+      "tested_commit": "7289f90c3f0be8d4c67c02fe5718b74335db47de",
+      "full_run_id": 51871614095,
+      "full_job_id": 160369919339,
+      "checkout_verified": true,
+      "test_methods_verified": 17,
+      "observed_packed_bytes": 170176,
+      "regressions": 0,
+      "warning_markers": 0,
+      "consistency_runs": [
+        51871614054,
+        51871614055,
+        51871614036,
+        51871614015
+      ]
     }
   },
   "wf06": {
@@ -76772,6 +76786,20 @@
           "warning_markers": 0
         }
       }
+    },
+    "moonraker_result_slot_experiment": {
+      "revision": 187,
+      "input_commit": "7289f90c3f0be8d4c67c02fe5718b74335db47de",
+      "status": "CANDIDATE_PENDING_CI",
+      "scope": "PRIVATE_MOONRAKER_MAPPING_RESULT_STORAGE_ONLY",
+      "baseline_frame_bytes": 128,
+      "added_checks_per_profile": 16,
+      "total_function_limits": 343,
+      "section_limits": 12,
+      "full_file_backed_cap": 169256,
+      "packed_cap": 170176,
+      "product_tasks_closed": 0,
+      "physical_operation_authorized": false
     }
   }
 }

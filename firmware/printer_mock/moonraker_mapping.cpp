@@ -20,21 +20,23 @@ std::optional<std::int32_t> temperature(double c) noexcept {
     return static_cast<std::int32_t>(rounded);
 }
 template<class To,class From,class Convert>
-Sample<To> map_sample(Sample<From> const& in,Convert convert) noexcept {
-    Sample<To> out{in.sequence,in.observed_at,InputKind::invalid,{}};
+void map_sample(Sample<To>& out,Sample<From> const& in,Convert convert) noexcept {
+    // The caller supplies a freshly value-initialized result slot.
+    out.sequence=in.sequence;
+    out.observed_at=in.observed_at;
+    out.kind=InputKind::invalid;
     if(in.kind==InputKind::null_value&&!in.value)out.kind=InputKind::null_value;
     if(in.kind==InputKind::value&&in.value){
         out.value=convert(*in.value);
         if(out.value)out.kind=InputKind::value;
     }
-    return out;
 }
 }
 Patch map_moonraker(MoonrakerPatch const& in,std::uint64_t selected_sensor) noexcept {
     Patch out{};
-    if(in.print_stats_state)out.job=map_sample<Job>(*in.print_stats_state,job);
+    if(in.print_stats_state)map_sample(out.job.emplace(),*in.print_stats_state,job);
     if(selected_sensor&&in.temperature_sensor==selected_sensor&&in.temperature_celsius)
-        out.chamber_millicelsius=map_sample<std::int32_t>(*in.temperature_celsius,temperature);
+        map_sample(out.chamber_millicelsius.emplace(),*in.temperature_celsius,temperature);
     return out;
 }
 }

@@ -50,7 +50,26 @@ int main(){
         check(p.job&&p.chamber_millicelsius&&(p.job->kind==InputKind::null_value)==(k==1)&&
               (p.chamber_millicelsius->kind==InputKind::null_value)==(k==1),"null distinct");
     }
-    Observer o;check(o.begin(context,10),"start");
+    // Verify output provenance and optional absence independently of conversion.
+    for(unsigned mask=0;mask<8;++mask){
+        auto candidate=input("printing",23.125,17,29);
+        candidate.temperature_celsius->sequence=31;
+        candidate.temperature_celsius->observed_at=47;
+        if(!(mask&1U))candidate.print_stats_state.reset();
+        if(!(mask&2U))candidate.temperature_celsius.reset();
+        auto const mapped=map_moonraker(candidate,(mask&4U)?sensor:0);
+        check(bool(mapped.job)==bool(mask&1U)&&
+              (!mapped.job||(mapped.job->sequence==17&&mapped.job->observed_at==29&&
+               mapped.job->kind==InputKind::value&&mapped.job->value==Job::printing)),
+              "job presence and exact provenance");
+        check(bool(mapped.chamber_millicelsius)==((mask&6U)==6U)&&
+              (!mapped.chamber_millicelsius||(mapped.chamber_millicelsius->sequence==31&&
+               mapped.chamber_millicelsius->observed_at==47&&
+               mapped.chamber_millicelsius->kind==InputKind::value&&
+               mapped.chamber_millicelsius->value==23125)),
+              "temperature presence and exact provenance");
+    }
+        Observer o;check(o.begin(context,10),"start");
     auto r=o.apply(session,map_moonraker(input("printing",23.125),sensor),10);
     check(r.job==FieldResult::accepted&&r.chamber_temperature==FieldResult::accepted,"mapped input");
     auto in=input("cancelled",99,2,12);in.temperature_sensor=22;
