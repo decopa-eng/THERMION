@@ -1,0 +1,793 @@
+{
+  "scope": "BOUNDED_MOCK_RECORDED_PROJECT_INPUT_REFERENCE_ONLY",
+  "tested_commit": "3ecade9bafe1584d09d7a87dc6de8947dc9d6ea2",
+  "run_id": 51957657080,
+  "job_id": 160643551149,
+  "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+  "baseline": {
+    "host/components/thm_app/foundation.cpp": [
+      "host/components/thm_app/foundation.cpp",
+      "host/components/thm_app/include/thm/foundation.hpp",
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_platform/include/thm/manual_clock.hpp",
+      "host/components/thm_runtime/include/thm/runtime.hpp"
+    ],
+    "host/components/thm_config/mock_config.cpp": [
+      "host/components/thm_config/include/thm/mock_config.hpp",
+      "host/components/thm_config/mock_config.cpp",
+      "host/components/thm_contracts/include/thm/config_contracts.hpp",
+      "host/components/thm_contracts/include/thm/contracts.hpp"
+    ],
+    "host/components/thm_config/mock_fault_journal.cpp": [
+      "host/components/thm_config/include/thm/mock_fault_journal.hpp",
+      "host/components/thm_config/mock_fault_journal.cpp",
+      "host/components/thm_contracts/include/thm/config_contracts.hpp",
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/fault_record_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp"
+    ],
+    "host/components/thm_diagnostics/mock_diagnostics.cpp": [
+      "host/components/thm_contracts/include/thm/config_contracts.hpp",
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/diagnostic_contracts.hpp",
+      "host/components/thm_contracts/include/thm/fault_record_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "host/components/thm_diagnostics/include/thm/mock_diagnostics.hpp",
+      "host/components/thm_diagnostics/mock_diagnostics.cpp"
+    ],
+    "host/components/thm_fan/mock_fan.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/gate_contracts.hpp",
+      "host/components/thm_contracts/include/thm/mode_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "host/components/thm_contracts/include/thm/thermal_intent_contracts.hpp",
+      "host/components/thm_fan/include/thm/mock_fan.hpp",
+      "host/components/thm_fan/mock_fan.cpp"
+    ],
+    "host/components/thm_heater/mock_heater.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/gate_contracts.hpp",
+      "host/components/thm_contracts/include/thm/mode_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "host/components/thm_contracts/include/thm/thermal_intent_contracts.hpp",
+      "host/components/thm_heater/include/thm/mock_heater.hpp",
+      "host/components/thm_heater/mock_heater.cpp"
+    ],
+    "host/components/thm_local_ui/mock_local_ui.cpp": [
+      "host/components/thm_contracts/include/thm/config_contracts.hpp",
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/diagnostic_contracts.hpp",
+      "host/components/thm_contracts/include/thm/fault_record_contracts.hpp",
+      "host/components/thm_contracts/include/thm/local_ui_contracts.hpp",
+      "host/components/thm_contracts/include/thm/mode_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "host/components/thm_local_ui/include/thm/mock_local_ui.hpp",
+      "host/components/thm_local_ui/mock_local_ui.cpp"
+    ],
+    "host/components/thm_modes/mock_modes.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/mode_contracts.hpp",
+      "host/components/thm_modes/include/thm/mock_modes.hpp",
+      "host/components/thm_modes/mock_modes.cpp"
+    ],
+    "host/components/thm_output_gate/mock_output_gate.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/gate_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "host/components/thm_output_gate/include/thm/mock_output_gate.hpp",
+      "host/components/thm_output_gate/mock_output_gate.cpp"
+    ],
+    "host/components/thm_regulation/mock_regulation.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/gate_contracts.hpp",
+      "host/components/thm_contracts/include/thm/mode_contracts.hpp",
+      "host/components/thm_contracts/include/thm/regulation_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "host/components/thm_regulation/include/thm/mock_regulation.hpp",
+      "host/components/thm_regulation/mock_regulation.cpp"
+    ],
+    "host/components/thm_runtime/runtime.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_runtime/include/thm/runtime.hpp",
+      "host/components/thm_runtime/runtime.cpp"
+    ],
+    "host/components/thm_safety/mock_safety.cpp": [
+      "host/components/thm_contracts/include/thm/config_contracts.hpp",
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/fault_record_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "host/components/thm_safety/include/thm/mock_safety.hpp",
+      "host/components/thm_safety/mock_safety.cpp"
+    ],
+    "host/components/thm_sensor/mock_sensor.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "host/components/thm_sensor/include/thm/mock_sensor.hpp",
+      "host/components/thm_sensor/mock_sensor.cpp"
+    ],
+    "network_mock/components/thm_api/mock_ingress.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_api/include/thm/mock_ingress.hpp",
+      "network_mock/components/thm_api/mock_ingress.cpp",
+      "network_mock/components/thm_contracts/include/thm/auth_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/tls_mock_contracts.hpp"
+    ],
+    "network_mock/components/thm_auth/mock_auth.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_auth/include/thm/mock_auth.hpp",
+      "network_mock/components/thm_auth/mock_auth.cpp",
+      "network_mock/components/thm_contracts/include/thm/auth_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/tls_mock_contracts.hpp"
+    ],
+    "network_mock/components/thm_http/mock_http_request.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/http_request_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/http_session_mock_contracts.hpp",
+      "network_mock/components/thm_http/include/thm/mock_http_request.hpp",
+      "network_mock/components/thm_http/mock_http_request.cpp"
+    ],
+    "network_mock/components/thm_http/mock_http_session.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/http_session_mock_contracts.hpp",
+      "network_mock/components/thm_http/include/thm/mock_http_session.hpp",
+      "network_mock/components/thm_http/mock_http_session.cpp"
+    ],
+    "network_mock/components/thm_mqtt/mock_mqtt.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/mqtt_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_mqtt/include/thm/mock_mqtt.hpp",
+      "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+    ],
+    "network_mock/components/thm_tls/mock_tls_policy.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/tls_mock_contracts.hpp",
+      "network_mock/components/thm_tls/include/thm/mock_tls_policy.hpp",
+      "network_mock/components/thm_tls/mock_tls_policy.cpp"
+    ],
+    "network_mock/components/thm_websocket/mock_websocket.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/websocket_mock_contracts.hpp",
+      "network_mock/components/thm_websocket/include/thm/mock_websocket.hpp",
+      "network_mock/components/thm_websocket/mock_websocket.cpp"
+    ],
+    "network_mock/components/thm_wifi/mock_wifi.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_wifi/include/thm/mock_wifi.hpp",
+      "network_mock/components/thm_wifi/include/thm/mock_wifi_ingress.hpp",
+      "network_mock/components/thm_wifi/include/thm/mock_wifi_supervision.hpp",
+      "network_mock/components/thm_wifi/include/thm/wifi_health.hpp",
+      "network_mock/components/thm_wifi/mock_wifi.cpp"
+    ],
+    "target_mock/components/thm_board/mock_board.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "target_mock/components/thm_board/include/thm/mock_board.hpp",
+      "target_mock/components/thm_board/mock_board.cpp"
+    ],
+    "target_mock/components/thm_hal/mock_hal.cpp": [
+      "host/components/thm_contracts/include/thm/config_contracts.hpp",
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/diagnostic_contracts.hpp",
+      "host/components/thm_contracts/include/thm/fault_record_contracts.hpp",
+      "host/components/thm_contracts/include/thm/local_ui_contracts.hpp",
+      "host/components/thm_contracts/include/thm/mode_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "target_mock/components/thm_board/include/thm/mock_board.hpp",
+      "target_mock/components/thm_hal/include/thm/mock_hal.hpp",
+      "target_mock/components/thm_hal/mock_hal.cpp"
+    ],
+    "target_mock/components/thm_storage/mock_unavailable_storage.cpp": [
+      "host/components/thm_contracts/include/thm/config_contracts.hpp",
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/fault_record_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "target_mock/components/thm_storage/include/thm/mock_unavailable_storage.hpp",
+      "target_mock/components/thm_storage/mock_unavailable_storage.cpp"
+    ],
+    "target_mock/main/api_witness.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_api/include/thm/mock_ingress.hpp",
+      "network_mock/components/thm_auth/include/thm/mock_auth.hpp",
+      "network_mock/components/thm_contracts/include/thm/auth_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/tls_mock_contracts.hpp",
+      "target_mock/main/api_witness.cpp"
+    ],
+    "target_mock/main/auth_witness.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_auth/include/thm/mock_auth.hpp",
+      "network_mock/components/thm_contracts/include/thm/auth_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/tls_mock_contracts.hpp",
+      "target_mock/main/auth_witness.cpp"
+    ],
+    "target_mock/main/entry.cpp": [
+      "target_mock/main/entry.cpp"
+    ],
+    "target_mock/main/http_witness.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/http_request_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/http_session_mock_contracts.hpp",
+      "network_mock/components/thm_http/include/thm/mock_http_request.hpp",
+      "network_mock/components/thm_http/include/thm/mock_http_session.hpp",
+      "target_mock/main/http_witness.cpp"
+    ],
+    "target_mock/main/mqtt_witness.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/mqtt_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_mqtt/include/thm/mock_mqtt.hpp",
+      "target_mock/main/mqtt_witness.cpp"
+    ],
+    "target_mock/main/tls_witness.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/tls_mock_contracts.hpp",
+      "network_mock/components/thm_tls/include/thm/mock_tls_policy.hpp",
+      "target_mock/main/tls_witness.cpp"
+    ],
+    "target_mock/main/unavailable_composition.cpp": [
+      "host/components/thm_app/include/thm/foundation.hpp",
+      "host/components/thm_config/include/thm/mock_config.hpp",
+      "host/components/thm_config/include/thm/mock_fault_journal.hpp",
+      "host/components/thm_contracts/include/thm/config_contracts.hpp",
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/diagnostic_contracts.hpp",
+      "host/components/thm_contracts/include/thm/fault_record_contracts.hpp",
+      "host/components/thm_contracts/include/thm/gate_contracts.hpp",
+      "host/components/thm_contracts/include/thm/local_ui_contracts.hpp",
+      "host/components/thm_contracts/include/thm/mode_contracts.hpp",
+      "host/components/thm_contracts/include/thm/regulation_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "host/components/thm_contracts/include/thm/thermal_intent_contracts.hpp",
+      "host/components/thm_diagnostics/include/thm/mock_diagnostics.hpp",
+      "host/components/thm_fan/include/thm/mock_fan.hpp",
+      "host/components/thm_heater/include/thm/mock_heater.hpp",
+      "host/components/thm_local_ui/include/thm/mock_local_ui.hpp",
+      "host/components/thm_modes/include/thm/mock_modes.hpp",
+      "host/components/thm_output_gate/include/thm/mock_output_gate.hpp",
+      "host/components/thm_platform/include/thm/manual_clock.hpp",
+      "host/components/thm_regulation/include/thm/mock_regulation.hpp",
+      "host/components/thm_runtime/include/thm/runtime.hpp",
+      "host/components/thm_safety/include/thm/mock_safety.hpp",
+      "host/components/thm_sensor/include/thm/mock_sensor.hpp",
+      "target_mock/components/thm_board/include/thm/mock_board.hpp",
+      "target_mock/components/thm_hal/include/thm/mock_hal.hpp",
+      "target_mock/components/thm_storage/include/thm/mock_unavailable_storage.hpp",
+      "target_mock/main/unavailable_composition.cpp"
+    ],
+    "target_mock/main/web_witness.cpp": [
+      "target_mock/main/web_witness.cpp",
+      "web_ui/include/web_asset.hpp",
+      "web_ui/include/web_lifecycle.hpp",
+      "web_ui/include/web_provider.hpp",
+      "web_ui/include/web_response.hpp",
+      "web_ui/include/web_transfer.hpp",
+      "web_ui/include/web_transport.hpp",
+      "web_ui/include/web_wire.hpp"
+    ],
+    "target_mock/main/websocket_witness.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/websocket_mock_contracts.hpp",
+      "network_mock/components/thm_websocket/include/thm/mock_websocket.hpp",
+      "target_mock/main/websocket_witness.cpp"
+    ],
+    "target_mock/main/wifi_witness.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_wifi/include/thm/mock_wifi.hpp",
+      "network_mock/components/thm_wifi/include/thm/mock_wifi_ingress.hpp",
+      "network_mock/components/thm_wifi/include/thm/mock_wifi_supervision.hpp",
+      "network_mock/components/thm_wifi/include/thm/wifi_health.hpp",
+      "target_mock/main/wifi_witness.cpp"
+    ],
+    "web_ui/web_asset.cpp": [
+      "web_ui/generated/web_asset_data.hpp",
+      "web_ui/include/web_asset.hpp",
+      "web_ui/web_asset.cpp"
+    ],
+    "web_ui/web_lifecycle.cpp": [
+      "web_ui/include/web_asset.hpp",
+      "web_ui/include/web_lifecycle.hpp",
+      "web_ui/include/web_response.hpp",
+      "web_ui/include/web_transfer.hpp",
+      "web_ui/web_lifecycle.cpp"
+    ],
+    "web_ui/web_provider.cpp": [
+      "web_ui/include/web_asset.hpp",
+      "web_ui/include/web_lifecycle.hpp",
+      "web_ui/include/web_provider.hpp",
+      "web_ui/include/web_response.hpp",
+      "web_ui/include/web_transfer.hpp",
+      "web_ui/include/web_transport.hpp",
+      "web_ui/include/web_wire.hpp",
+      "web_ui/web_provider.cpp"
+    ],
+    "web_ui/web_response.cpp": [
+      "web_ui/include/web_asset.hpp",
+      "web_ui/include/web_response.hpp",
+      "web_ui/web_response.cpp"
+    ],
+    "web_ui/web_transfer.cpp": [
+      "web_ui/include/web_asset.hpp",
+      "web_ui/include/web_response.hpp",
+      "web_ui/include/web_transfer.hpp",
+      "web_ui/web_transfer.cpp"
+    ],
+    "web_ui/web_transport.cpp": [
+      "web_ui/include/web_asset.hpp",
+      "web_ui/include/web_lifecycle.hpp",
+      "web_ui/include/web_response.hpp",
+      "web_ui/include/web_transfer.hpp",
+      "web_ui/include/web_transport.hpp",
+      "web_ui/web_transport.cpp"
+    ],
+    "web_ui/web_wire.cpp": [
+      "web_ui/include/web_asset.hpp",
+      "web_ui/include/web_response.hpp",
+      "web_ui/include/web_wire.hpp",
+      "web_ui/web_wire.cpp"
+    ]
+  },
+  "full": {
+    "extended_mock/retention.cpp": [
+      "extended_mock/retention.cpp",
+      "printer_mock/include/bambu_mapping.hpp",
+      "printer_mock/include/moonraker_mapping.hpp",
+      "printer_mock/include/printer_observation.hpp",
+      "printer_mock/include/prusalink_mapping.hpp",
+      "printer_mock/include/sacp_bed_request.hpp",
+      "printer_mock/include/sacp_frame.hpp",
+      "printer_mock/include/sacp_stream.hpp",
+      "printer_mock/include/snapmaker_bed.hpp",
+      "printer_mock/include/snapmaker_identity.hpp",
+      "printer_mock/include/snapmaker_sm2_status.hpp",
+      "printer_mock/include/snapmaker_u1.hpp",
+      "update_mock/include/update_checkpoint.hpp",
+      "update_mock/include/update_contracts.hpp",
+      "update_mock/include/update_lifecycle.hpp",
+      "update_mock/include/update_maintenance.hpp",
+      "update_mock/include/update_reconciliation.hpp"
+    ],
+    "host/components/thm_app/foundation.cpp": [
+      "host/components/thm_app/foundation.cpp",
+      "host/components/thm_app/include/thm/foundation.hpp",
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_platform/include/thm/manual_clock.hpp",
+      "host/components/thm_runtime/include/thm/runtime.hpp"
+    ],
+    "host/components/thm_config/mock_config.cpp": [
+      "host/components/thm_config/include/thm/mock_config.hpp",
+      "host/components/thm_config/mock_config.cpp",
+      "host/components/thm_contracts/include/thm/config_contracts.hpp",
+      "host/components/thm_contracts/include/thm/contracts.hpp"
+    ],
+    "host/components/thm_config/mock_fault_journal.cpp": [
+      "host/components/thm_config/include/thm/mock_fault_journal.hpp",
+      "host/components/thm_config/mock_fault_journal.cpp",
+      "host/components/thm_contracts/include/thm/config_contracts.hpp",
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/fault_record_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp"
+    ],
+    "host/components/thm_diagnostics/mock_diagnostics.cpp": [
+      "host/components/thm_contracts/include/thm/config_contracts.hpp",
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/diagnostic_contracts.hpp",
+      "host/components/thm_contracts/include/thm/fault_record_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "host/components/thm_diagnostics/include/thm/mock_diagnostics.hpp",
+      "host/components/thm_diagnostics/mock_diagnostics.cpp"
+    ],
+    "host/components/thm_fan/mock_fan.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/gate_contracts.hpp",
+      "host/components/thm_contracts/include/thm/mode_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "host/components/thm_contracts/include/thm/thermal_intent_contracts.hpp",
+      "host/components/thm_fan/include/thm/mock_fan.hpp",
+      "host/components/thm_fan/mock_fan.cpp"
+    ],
+    "host/components/thm_heater/mock_heater.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/gate_contracts.hpp",
+      "host/components/thm_contracts/include/thm/mode_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "host/components/thm_contracts/include/thm/thermal_intent_contracts.hpp",
+      "host/components/thm_heater/include/thm/mock_heater.hpp",
+      "host/components/thm_heater/mock_heater.cpp"
+    ],
+    "host/components/thm_local_ui/mock_local_ui.cpp": [
+      "host/components/thm_contracts/include/thm/config_contracts.hpp",
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/diagnostic_contracts.hpp",
+      "host/components/thm_contracts/include/thm/fault_record_contracts.hpp",
+      "host/components/thm_contracts/include/thm/local_ui_contracts.hpp",
+      "host/components/thm_contracts/include/thm/mode_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "host/components/thm_local_ui/include/thm/mock_local_ui.hpp",
+      "host/components/thm_local_ui/mock_local_ui.cpp"
+    ],
+    "host/components/thm_modes/mock_modes.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/mode_contracts.hpp",
+      "host/components/thm_modes/include/thm/mock_modes.hpp",
+      "host/components/thm_modes/mock_modes.cpp"
+    ],
+    "host/components/thm_output_gate/mock_output_gate.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/gate_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "host/components/thm_output_gate/include/thm/mock_output_gate.hpp",
+      "host/components/thm_output_gate/mock_output_gate.cpp"
+    ],
+    "host/components/thm_regulation/mock_regulation.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/gate_contracts.hpp",
+      "host/components/thm_contracts/include/thm/mode_contracts.hpp",
+      "host/components/thm_contracts/include/thm/regulation_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "host/components/thm_regulation/include/thm/mock_regulation.hpp",
+      "host/components/thm_regulation/mock_regulation.cpp"
+    ],
+    "host/components/thm_runtime/runtime.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_runtime/include/thm/runtime.hpp",
+      "host/components/thm_runtime/runtime.cpp"
+    ],
+    "host/components/thm_safety/mock_safety.cpp": [
+      "host/components/thm_contracts/include/thm/config_contracts.hpp",
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/fault_record_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "host/components/thm_safety/include/thm/mock_safety.hpp",
+      "host/components/thm_safety/mock_safety.cpp"
+    ],
+    "host/components/thm_sensor/mock_sensor.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "host/components/thm_sensor/include/thm/mock_sensor.hpp",
+      "host/components/thm_sensor/mock_sensor.cpp"
+    ],
+    "network_mock/components/thm_api/mock_ingress.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_api/include/thm/mock_ingress.hpp",
+      "network_mock/components/thm_api/mock_ingress.cpp",
+      "network_mock/components/thm_contracts/include/thm/auth_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/tls_mock_contracts.hpp"
+    ],
+    "network_mock/components/thm_auth/mock_auth.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_auth/include/thm/mock_auth.hpp",
+      "network_mock/components/thm_auth/mock_auth.cpp",
+      "network_mock/components/thm_contracts/include/thm/auth_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/tls_mock_contracts.hpp"
+    ],
+    "network_mock/components/thm_http/mock_http_request.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/http_request_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/http_session_mock_contracts.hpp",
+      "network_mock/components/thm_http/include/thm/mock_http_request.hpp",
+      "network_mock/components/thm_http/mock_http_request.cpp"
+    ],
+    "network_mock/components/thm_http/mock_http_session.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/http_session_mock_contracts.hpp",
+      "network_mock/components/thm_http/include/thm/mock_http_session.hpp",
+      "network_mock/components/thm_http/mock_http_session.cpp"
+    ],
+    "network_mock/components/thm_mqtt/mock_mqtt.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/mqtt_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_mqtt/include/thm/mock_mqtt.hpp",
+      "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+    ],
+    "network_mock/components/thm_tls/mock_tls_policy.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/tls_mock_contracts.hpp",
+      "network_mock/components/thm_tls/include/thm/mock_tls_policy.hpp",
+      "network_mock/components/thm_tls/mock_tls_policy.cpp"
+    ],
+    "network_mock/components/thm_websocket/mock_websocket.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/websocket_mock_contracts.hpp",
+      "network_mock/components/thm_websocket/include/thm/mock_websocket.hpp",
+      "network_mock/components/thm_websocket/mock_websocket.cpp"
+    ],
+    "network_mock/components/thm_wifi/mock_wifi.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_wifi/include/thm/mock_wifi.hpp",
+      "network_mock/components/thm_wifi/include/thm/mock_wifi_ingress.hpp",
+      "network_mock/components/thm_wifi/include/thm/mock_wifi_supervision.hpp",
+      "network_mock/components/thm_wifi/include/thm/wifi_health.hpp",
+      "network_mock/components/thm_wifi/mock_wifi.cpp"
+    ],
+    "printer_mock/bambu_mapping.cpp": [
+      "printer_mock/bambu_mapping.cpp",
+      "printer_mock/include/bambu_mapping.hpp",
+      "printer_mock/include/printer_observation.hpp"
+    ],
+    "printer_mock/moonraker_mapping.cpp": [
+      "printer_mock/include/moonraker_mapping.hpp",
+      "printer_mock/include/printer_observation.hpp",
+      "printer_mock/moonraker_mapping.cpp"
+    ],
+    "printer_mock/printer_observation.cpp": [
+      "printer_mock/include/printer_observation.hpp",
+      "printer_mock/printer_observation.cpp"
+    ],
+    "printer_mock/prusalink_mapping.cpp": [
+      "printer_mock/include/printer_observation.hpp",
+      "printer_mock/include/prusalink_mapping.hpp",
+      "printer_mock/prusalink_mapping.cpp"
+    ],
+    "printer_mock/sacp_bed_request.cpp": [
+      "printer_mock/include/printer_observation.hpp",
+      "printer_mock/include/sacp_bed_request.hpp",
+      "printer_mock/include/sacp_frame.hpp",
+      "printer_mock/include/snapmaker_bed.hpp",
+      "printer_mock/include/snapmaker_identity.hpp",
+      "printer_mock/sacp_bed_request.cpp"
+    ],
+    "printer_mock/sacp_frame.cpp": [
+      "printer_mock/include/sacp_frame.hpp",
+      "printer_mock/sacp_frame.cpp"
+    ],
+    "printer_mock/sacp_stream.cpp": [
+      "printer_mock/include/printer_observation.hpp",
+      "printer_mock/include/sacp_frame.hpp",
+      "printer_mock/include/sacp_stream.hpp",
+      "printer_mock/sacp_stream.cpp"
+    ],
+    "printer_mock/snapmaker_bed.cpp": [
+      "printer_mock/include/printer_observation.hpp",
+      "printer_mock/include/snapmaker_bed.hpp",
+      "printer_mock/include/snapmaker_identity.hpp",
+      "printer_mock/snapmaker_bed.cpp"
+    ],
+    "printer_mock/snapmaker_sm2_status.cpp": [
+      "printer_mock/include/printer_observation.hpp",
+      "printer_mock/include/snapmaker_identity.hpp",
+      "printer_mock/include/snapmaker_sm2_status.hpp",
+      "printer_mock/snapmaker_sm2_status.cpp"
+    ],
+    "printer_mock/snapmaker_u1.cpp": [
+      "printer_mock/include/moonraker_mapping.hpp",
+      "printer_mock/include/printer_observation.hpp",
+      "printer_mock/include/snapmaker_identity.hpp",
+      "printer_mock/include/snapmaker_u1.hpp",
+      "printer_mock/snapmaker_u1.cpp"
+    ],
+    "target_mock/components/thm_board/mock_board.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "target_mock/components/thm_board/include/thm/mock_board.hpp",
+      "target_mock/components/thm_board/mock_board.cpp"
+    ],
+    "target_mock/components/thm_hal/mock_hal.cpp": [
+      "host/components/thm_contracts/include/thm/config_contracts.hpp",
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/diagnostic_contracts.hpp",
+      "host/components/thm_contracts/include/thm/fault_record_contracts.hpp",
+      "host/components/thm_contracts/include/thm/local_ui_contracts.hpp",
+      "host/components/thm_contracts/include/thm/mode_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "target_mock/components/thm_board/include/thm/mock_board.hpp",
+      "target_mock/components/thm_hal/include/thm/mock_hal.hpp",
+      "target_mock/components/thm_hal/mock_hal.cpp"
+    ],
+    "target_mock/components/thm_storage/mock_unavailable_storage.cpp": [
+      "host/components/thm_contracts/include/thm/config_contracts.hpp",
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/fault_record_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "target_mock/components/thm_storage/include/thm/mock_unavailable_storage.hpp",
+      "target_mock/components/thm_storage/mock_unavailable_storage.cpp"
+    ],
+    "target_mock/main/api_witness.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_api/include/thm/mock_ingress.hpp",
+      "network_mock/components/thm_auth/include/thm/mock_auth.hpp",
+      "network_mock/components/thm_contracts/include/thm/auth_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/tls_mock_contracts.hpp",
+      "target_mock/main/api_witness.cpp"
+    ],
+    "target_mock/main/auth_witness.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_auth/include/thm/mock_auth.hpp",
+      "network_mock/components/thm_contracts/include/thm/auth_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/tls_mock_contracts.hpp",
+      "target_mock/main/auth_witness.cpp"
+    ],
+    "target_mock/main/entry.cpp": [
+      "target_mock/main/entry.cpp"
+    ],
+    "target_mock/main/http_witness.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/http_request_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/http_session_mock_contracts.hpp",
+      "network_mock/components/thm_http/include/thm/mock_http_request.hpp",
+      "network_mock/components/thm_http/include/thm/mock_http_session.hpp",
+      "target_mock/main/http_witness.cpp"
+    ],
+    "target_mock/main/mqtt_witness.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/mqtt_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_mqtt/include/thm/mock_mqtt.hpp",
+      "target_mock/main/mqtt_witness.cpp"
+    ],
+    "target_mock/main/tls_witness.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/tls_mock_contracts.hpp",
+      "network_mock/components/thm_tls/include/thm/mock_tls_policy.hpp",
+      "target_mock/main/tls_witness.cpp"
+    ],
+    "target_mock/main/unavailable_composition.cpp": [
+      "host/components/thm_app/include/thm/foundation.hpp",
+      "host/components/thm_config/include/thm/mock_config.hpp",
+      "host/components/thm_config/include/thm/mock_fault_journal.hpp",
+      "host/components/thm_contracts/include/thm/config_contracts.hpp",
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "host/components/thm_contracts/include/thm/diagnostic_contracts.hpp",
+      "host/components/thm_contracts/include/thm/fault_record_contracts.hpp",
+      "host/components/thm_contracts/include/thm/gate_contracts.hpp",
+      "host/components/thm_contracts/include/thm/local_ui_contracts.hpp",
+      "host/components/thm_contracts/include/thm/mode_contracts.hpp",
+      "host/components/thm_contracts/include/thm/regulation_contracts.hpp",
+      "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+      "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+      "host/components/thm_contracts/include/thm/thermal_intent_contracts.hpp",
+      "host/components/thm_diagnostics/include/thm/mock_diagnostics.hpp",
+      "host/components/thm_fan/include/thm/mock_fan.hpp",
+      "host/components/thm_heater/include/thm/mock_heater.hpp",
+      "host/components/thm_local_ui/include/thm/mock_local_ui.hpp",
+      "host/components/thm_modes/include/thm/mock_modes.hpp",
+      "host/components/thm_output_gate/include/thm/mock_output_gate.hpp",
+      "host/components/thm_platform/include/thm/manual_clock.hpp",
+      "host/components/thm_regulation/include/thm/mock_regulation.hpp",
+      "host/components/thm_runtime/include/thm/runtime.hpp",
+      "host/components/thm_safety/include/thm/mock_safety.hpp",
+      "host/components/thm_sensor/include/thm/mock_sensor.hpp",
+      "target_mock/components/thm_board/include/thm/mock_board.hpp",
+      "target_mock/components/thm_hal/include/thm/mock_hal.hpp",
+      "target_mock/components/thm_storage/include/thm/mock_unavailable_storage.hpp",
+      "target_mock/main/unavailable_composition.cpp"
+    ],
+    "target_mock/main/web_witness.cpp": [
+      "target_mock/main/web_witness.cpp",
+      "web_ui/include/web_asset.hpp",
+      "web_ui/include/web_lifecycle.hpp",
+      "web_ui/include/web_provider.hpp",
+      "web_ui/include/web_response.hpp",
+      "web_ui/include/web_transfer.hpp",
+      "web_ui/include/web_transport.hpp",
+      "web_ui/include/web_wire.hpp"
+    ],
+    "target_mock/main/websocket_witness.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/websocket_mock_contracts.hpp",
+      "network_mock/components/thm_websocket/include/thm/mock_websocket.hpp",
+      "target_mock/main/websocket_witness.cpp"
+    ],
+    "target_mock/main/wifi_witness.cpp": [
+      "host/components/thm_contracts/include/thm/contracts.hpp",
+      "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+      "network_mock/components/thm_wifi/include/thm/mock_wifi.hpp",
+      "network_mock/components/thm_wifi/include/thm/mock_wifi_ingress.hpp",
+      "network_mock/components/thm_wifi/include/thm/mock_wifi_supervision.hpp",
+      "network_mock/components/thm_wifi/include/thm/wifi_health.hpp",
+      "target_mock/main/wifi_witness.cpp"
+    ],
+    "update_mock/update_assessment.cpp": [
+      "update_mock/include/update_contracts.hpp",
+      "update_mock/update_assessment.cpp"
+    ],
+    "update_mock/update_checkpoint.cpp": [
+      "update_mock/include/update_checkpoint.hpp",
+      "update_mock/include/update_contracts.hpp",
+      "update_mock/include/update_lifecycle.hpp",
+      "update_mock/update_checkpoint.cpp"
+    ],
+    "update_mock/update_lifecycle.cpp": [
+      "update_mock/include/update_contracts.hpp",
+      "update_mock/include/update_lifecycle.hpp",
+      "update_mock/update_lifecycle.cpp"
+    ],
+    "update_mock/update_maintenance.cpp": [
+      "update_mock/include/update_contracts.hpp",
+      "update_mock/include/update_maintenance.hpp",
+      "update_mock/update_maintenance.cpp"
+    ],
+    "update_mock/update_reconciliation.cpp": [
+      "update_mock/include/update_checkpoint.hpp",
+      "update_mock/include/update_contracts.hpp",
+      "update_mock/include/update_lifecycle.hpp",
+      "update_mock/include/update_reconciliation.hpp",
+      "update_mock/update_reconciliation.cpp"
+    ],
+    "web_ui/web_asset.cpp": [
+      "web_ui/generated/web_asset_data.hpp",
+      "web_ui/include/web_asset.hpp",
+      "web_ui/web_asset.cpp"
+    ],
+    "web_ui/web_lifecycle.cpp": [
+      "web_ui/include/web_asset.hpp",
+      "web_ui/include/web_lifecycle.hpp",
+      "web_ui/include/web_response.hpp",
+      "web_ui/include/web_transfer.hpp",
+      "web_ui/web_lifecycle.cpp"
+    ],
+    "web_ui/web_provider.cpp": [
+      "web_ui/include/web_asset.hpp",
+      "web_ui/include/web_lifecycle.hpp",
+      "web_ui/include/web_provider.hpp",
+      "web_ui/include/web_response.hpp",
+      "web_ui/include/web_transfer.hpp",
+      "web_ui/include/web_transport.hpp",
+      "web_ui/include/web_wire.hpp",
+      "web_ui/web_provider.cpp"
+    ],
+    "web_ui/web_response.cpp": [
+      "web_ui/include/web_asset.hpp",
+      "web_ui/include/web_response.hpp",
+      "web_ui/web_response.cpp"
+    ],
+    "web_ui/web_transfer.cpp": [
+      "web_ui/include/web_asset.hpp",
+      "web_ui/include/web_response.hpp",
+      "web_ui/include/web_transfer.hpp",
+      "web_ui/web_transfer.cpp"
+    ],
+    "web_ui/web_transport.cpp": [
+      "web_ui/include/web_asset.hpp",
+      "web_ui/include/web_lifecycle.hpp",
+      "web_ui/include/web_response.hpp",
+      "web_ui/include/web_transfer.hpp",
+      "web_ui/include/web_transport.hpp",
+      "web_ui/web_transport.cpp"
+    ],
+    "web_ui/web_wire.cpp": [
+      "web_ui/include/web_asset.hpp",
+      "web_ui/include/web_response.hpp",
+      "web_ui/include/web_wire.hpp",
+      "web_ui/web_wire.cpp"
+    ]
+  }
+}

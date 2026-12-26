@@ -1,7 +1,9 @@
 """Synthetic Ninja dependency format and matching tests."""
 from pathlib import Path
 import unittest
-from dependency_inventory import parse_deps, project_inputs, compare
+import json
+from copy import deepcopy
+from dependency_inventory import parse_deps, project_inputs, compare, require_reference
 
 
 class DependencyInventoryTests(unittest.TestCase):
@@ -53,6 +55,53 @@ class DependencyInventoryTests(unittest.TestCase):
         full["sdkconfig_sha256"] = "other"
         with self.assertRaises(ValueError):
             compare(base, full, extension)
+
+    def reference_fixture(self):
+        reference = json.loads((Path(__file__).resolve().parents[1] /
+                                "dependency-reference-rev231.json").read_text())
+        def receipt(name):
+            records = {source: {"project_inputs": list(paths)} for source, paths in reference[name].items()}
+            return {"units": len(records), "records": records, "sdkconfig_sha256": reference["sdkconfig_sha256"]}
+        base, full = receipt("baseline"), receipt("full")
+        return reference, compare(base, full, set(full["records"])-set(base["records"]))
+
+    def test_reference_equal(self):
+        ref, report = self.reference_fixture()
+        result = require_reference(report, ref)
+        self.assertEqual(result["full_project_input_records"], 328)
+        self.assertFalse(result["product_isolation_verified"])
+
+    def test_reference_rejects_shared_drift(self):
+        ref, report = self.reference_fixture()
+        report["shared_project_input_sets_changed"] = ["target_mock/main/entry.cpp"]
+        with self.assertRaisesRegex(ValueError, "shared project input drift"):
+            require_reference(report, ref)
+
+    def test_reference_rejects_same_change_in_both_links(self):
+        ref, report = self.reference_fixture()
+        source = "host/components/thm_config/mock_config.cpp"
+        for name in ("baseline", "full"):
+            report[name]["records"][source]["project_inputs"].append("host/unreviewed.hpp")
+        with self.assertRaisesRegex(ValueError, "unreviewed project dependency drift baseline"):
+            require_reference(report, ref)
+
+    def test_reference_rejects_extension_drift(self):
+        ref, report = self.reference_fixture()
+        source = next(iter(set(ref["full"])-set(ref["baseline"])))
+        report["full"]["records"][source]["project_inputs"].append("update_mock/unreviewed.hpp")
+        with self.assertRaisesRegex(ValueError, "unreviewed project dependency drift full"):
+            require_reference(report, ref)
+
+    def test_reference_identity_and_context(self):
+        ref, report = self.reference_fixture()
+        for key, value in (("tested_commit", "other"), ("run_id", 0), ("scope", "other")):
+            wrong = deepcopy(ref)
+            wrong[key] = value
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "reference identity"):
+                require_reference(report, wrong)
+        report["full"]["sdkconfig_sha256"] = "other"
+        with self.assertRaisesRegex(ValueError, "reference context full"):
+            require_reference(report, ref)
 
 
 if __name__ == "__main__":

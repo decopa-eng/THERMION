@@ -283,6 +283,9 @@ def main(*, alternate_root=False, measure_bootloader=False):
     full_dependencies=dependency_inventory.capture(WORK,c.MOCK/"build",expected|new,full,c.run)
     dependency_report=dependency_inventory.compare(base_dependencies,full_dependencies,extension)
     print("THERMION_FULL_MOCK_DEPENDENCY_INVENTORY "+json.dumps(dependency_report,sort_keys=True),flush=True)
+    dependency_guard=dependency_inventory.require_reference(
+        dependency_report,json.loads((ROOT/"dependency-reference-rev231.json").read_text()))
+    print("THERMION_FULL_MOCK_DEPENDENCY_GUARD "+json.dumps(dependency_guard,sort_keys=True),flush=True)
     object_report=object_inventory.compare(base_objects,full_objects,extension)
     print("THERMION_FULL_MOCK_OBJECT_INVENTORY "+json.dumps(object_report,sort_keys=True),flush=True)
     for key in ("sdkconfig_sha256","mmu_page_bytes","modules","wifi_object","network_objects","mbedtls_symbols"):
