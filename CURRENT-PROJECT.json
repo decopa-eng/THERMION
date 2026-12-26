@@ -76303,11 +76303,20 @@
         "warning_markers": 0
       },
       "tightened_guard": {
-        "status": "CANDIDATE_PENDING_CI",
+        "status": "VERIFIED",
         "file_backed_limit": 169260,
         "packed_limit": 170176,
         "reference_commit": "36ac2301fbea204ea4eb50111db476e4ba647f4b",
-        "original_function_and_section_reference_preserved": true
+        "original_function_and_section_reference_preserved": true,
+        "tested_commit": "5e7b50833fad6890e275f0b27e2a39c3a96479a4",
+        "full_run_id": 51867485816,
+        "full_job_id": 160356499482,
+        "extension_run_id": 51867485795,
+        "extension_job_id": 160356499340,
+        "checkout_verified": true,
+        "observed_packed_bytes": 170176,
+        "regressions": 0,
+        "warning_markers": 0
       }
     }
   },
@@ -76413,7 +76422,11 @@
       "full_file_backed_cap": 169260,
       "packed_cap": 170176,
       "physical_operation_authorized": false,
-      "product_tasks_closed": 0
+      "product_tasks_closed": 0,
+      "tested_commit": "068c930cbc4579893afe2b722be92e185974ff5d",
+      "full_run_id": 51867774347,
+      "extension_run_id": 51867774324,
+      "host_run_id": 51867774294
     }
   }
 }
