@@ -113,6 +113,63 @@ int main(){
     check(!e.begin(wrong,route,10),"unsupported model");
     check(e.begin(j1,route,10)&&e.expect(session,7,10,5),"empty payload setup");
     check(e.receive(session,frame(std::array<std::uint8_t,0>{}),11).status==retired,"missing result");
+    // Two independent owners: neither a complete frame nor a live request
+    // extends the other owner's lifetime. Composition must propagate loss.
+    for(bool stream_first:{false,true}){
+        SacpStream stream;BedRequestOwner request;
+        check(stream.begin(session,10,stream_first?2:5)&&request.begin(j1,route,10),
+              "independent deadline setup");
+        check(request.expect(session,7,10,stream_first?5:2),"independent request deadline");
+        check(stream.feed(session,raw,10).state==StreamState::ready,"frame ready before expiry");
+        std::array<std::uint8_t,raw.size()> output{};output.fill(0x99);
+        if(stream_first){
+            check(!stream.take(session,output,12)&&output.front()==0x99&&output.back()==0x99,
+                  "expired stream cannot publish frame");
+            check(request.poll(session,12)==BedRequestStatus::pending,
+                  "stream expiry is not implicit request notification");
+            request.retire(); // explicit serialized composition loss handoff
+        }else{
+            check(stream.take(session,output,12)==raw.size()&&output==raw,
+                  "live stream can produce historical copy");
+            auto const result=request.receive(session,output,12);
+            check(result.status==retired&&!result.observation,"expired request rejects complete frame");
+            stream.retire(); // explicit serialized composition loss handoff
+        }
+        check(stream.poll(session,12)==StreamState::ignored&&
+              request.poll(session,12)==BedRequestStatus::ignored,"both owners retired");
+        check(!stream.begin(session,12,5)&&!request.begin(j1,route,12),"old generation cannot reopen");
+        auto replacement=j1;replacement.session.generation=2;
+        auto const& current=replacement.session;
+        check(stream.begin(current,12,5)&&request.begin(replacement,route,12)&&
+              request.expect(current,7,12,5),"new generation admits fresh request");
+        check(stream.feed(session,raw,99).state==StreamState::ignored&&
+              request.receive(session,raw,99).status==BedRequestStatus::ignored,
+              "old labelled callbacks cannot advance new session");
+        check(stream.feed(current,raw,12).state==StreamState::ready&&
+              stream.take(current,output,12)==raw.size(),"new labelled fixture frame");
+        auto const result=request.receive(current,output,12);
+        check(result.status==observed&&result.observation&&
+              result.observation->zones[0]==BedZone{0,25123,-1},"new generation exact observation");
+    }
+    // A corrupted fragmented frame must not complete a pending request.
+    {
+        SacpStream stream;BedRequestOwner request;
+        check(stream.begin(session,10,5)&&request.begin(j1,route,10)&&
+              request.expect(session,7,10,5),"fragment corruption setup");
+        auto bad=raw;bad.back()^=1;
+        check(stream.feed(session,std::span(bad).first(7),10).state==StreamState::waiting,
+              "valid prefix alone not complete");
+        check(stream.feed(session,std::span(bad).subspan(7),11).state==StreamState::retired,
+              "invalid final checksum retires stream");
+        std::array<std::uint8_t,raw.size()> output{};output.fill(0x99);
+        check(!stream.take(session,output,11)&&output.front()==0x99&&output.back()==0x99,
+              "corrupted suffix publishes nothing");
+        request.retire(); // caller explicitly propagates stream loss
+        auto const result=request.receive(session,raw,11);
+        check(result.status==BedRequestStatus::ignored&&!result.observation,
+              "late valid frame cannot repair retired request");
+        check(!stream.begin(session,11,5)&&!request.begin(j1,route,11),"no same-generation recovery");
+    }
     std::printf("THERMION_SACP_BED_REQUEST_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

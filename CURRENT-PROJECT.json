@@ -76853,7 +76853,7 @@
         "warning_markers": 0
       },
       "tightened_guard": {
-        "status": "CANDIDATE_PENDING_CI",
+        "status": "VERIFIED",
         "reference_commit": "2f6c7ffc0f484556b0e63a17604201e7677f394d",
         "file_backed_limit": 169178,
         "packed_limit": 170096,
@@ -76862,8 +76862,40 @@
         "total_function_limits": 343,
         "section_limits": 12,
         "test_methods": 18,
-        "original_references_preserved": true
+        "original_references_preserved": true,
+        "tested_commit": "1c38691ad3729ba3d4c570b3370ca79de6af291a",
+        "full_run_id": 51872446473,
+        "full_job_id": 160372603693,
+        "extension_run_id": 51872446469,
+        "extension_job_id": 160372603649,
+        "checkout_verified": true,
+        "test_methods_verified": 18,
+        "observed_packed_bytes": 170096,
+        "observed_extension_file_backed_bytes": 140904,
+        "regressions": 0,
+        "warning_markers": 0,
+        "host_run_id": 51872446498,
+        "host_jobs": [
+          160372604026,
+          160372604400
+        ],
+        "consistency_runs": [
+          51872446507,
+          51872446451,
+          51872446454,
+          51872446581
+        ]
       }
+    },
+    "sacp_independent_deadline_chain": {
+      "revision": 189,
+      "input_commit": "1c38691ad3729ba3d4c570b3370ca79de6af291a",
+      "status": "CANDIDATE_PENDING_CI",
+      "scope": "OFFLINE_SERIALIZED_TEST_ONLY_STREAM_REQUEST_LIFETIME",
+      "added_checks_per_profile": 26,
+      "scenarios": 3,
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0
     }
   }
 }
