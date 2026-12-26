@@ -41,6 +41,36 @@ def symbols():
     elf=c.MOCK/"build/thm_target_mock.elf"
     return c.run("riscv32-esp-elf-nm","-C","-P","-S","--defined-only",str(elf)).splitlines()
 
+def compare_matched_packed(base, full, baseline_image, full_image):
+    """Compare two actual packed mock apps from the same link invocation."""
+    require(base["first_party_units"] == 41 and full["first_party_units"] == 57 and
+            base["sdkconfig_sha256"] == full["sdkconfig_sha256"],
+            "matched packed context")
+    for link, image, cap in ((base, baseline_image, 156288), (full, full_image, 170096)):
+        require(type(image["profile"]) is int and image["profile"] == 12,
+                "matched packed profile")
+        require(image["elf_sha256"] == link["elf_sha256"] and
+                all(type(image[k]) is str and re.fullmatch(r"[0-9a-f]{64}", image[k])
+                    for k in ("elf_sha256", "image_sha256")),
+                "matched packed identity")
+        require(image["appended_hash_verified"] is True and
+                image["embedded_elf_sha256_verified"] is True, "matched packed proof")
+        require(type(image["image_bytes"]) is int and 0 < image["image_bytes"] <= cap,
+                "matched packed ceiling")
+        require(type(image["segments"]) is int and 1 <= image["segments"] <= 16,
+                "matched packed segment inventory")
+    require(baseline_image["elf_sha256"] != full_image["elf_sha256"] and
+            baseline_image["image_sha256"] != full_image["image_sha256"],
+            "matched packed duplicate identity")
+    return {"scope": "SAME_INVOCATION_BOUNDED_MOCK_APP_PAIR_ONLY",
+            "baseline": baseline_image, "full": full_image,
+            "delta_bytes": full_image["image_bytes"] - baseline_image["image_bytes"],
+            "historical_baseline_cap_bytes": 156288, "full_cap_bytes": 170096,
+            "partition_capacity_verified": False, "product_image_measured": False,
+            "runtime_measured": False, "physical_operation_authorized": False,
+            "artifacts_retained": False}
+
+
 def compare_baseline_static(base):
     # A historical ceiling, not a requirement to reproduce the old size.
     # Permit shared-code savings only with unchanged inventory/configuration.
@@ -190,6 +220,8 @@ def main(*, alternate_root=False):
     require(inventory()==prepared,"baseline source drift")
     baseline_budget=compare_baseline_static(base)
     print("THERMION_FULL_MOCK_BASELINE_BUDGET "+json.dumps(baseline_budget,sort_keys=True),flush=True)
+    baseline_image=c.measure_packed_image(12,base["elf_sha256"])
+    require(inventory()==prepared,"baseline source drift during packaging")
     baseline_symbols=symbols()
     require(not any(x.startswith(("thm::printer_mock::","thm::update_mock::")) for x in baseline_symbols),
             "extension already retained")
@@ -240,8 +272,12 @@ def main(*, alternate_root=False):
         "reference_commit":"2f6c7ffc0f484556b0e63a17604201e7677f394d",
         "limit_bytes":170096,"observed_bytes":packed["image_bytes"],
         "regressions":0,"product_budget":False},sort_keys=True),flush=True)
+    matched_packed=compare_matched_packed(base,full,baseline_image,packed)
+    print("THERMION_FULL_MOCK_MATCHED_PACKED "+json.dumps(matched_packed,sort_keys=True),flush=True)
     print("THERMION_FULL_MOCK_PACKED_IMAGE "+json.dumps({
         "scope":"DISPOSABLE_FULL_BOUNDED_MOCK_APP_BIN_ONLY","packed":packed,
+        "matched_profile12_bytes":baseline_image["image_bytes"],
+        "matched_delta_bytes":matched_packed["delta_bytes"],
         "profile12_reference_bytes":156288,
         "delta_from_verified_profile12_bytes":packed["image_bytes"]-156288,
         "product_image_measured":False,"runtime_measured":False,
