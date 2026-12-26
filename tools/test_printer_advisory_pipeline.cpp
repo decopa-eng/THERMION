@@ -51,7 +51,7 @@ void exercise(Lane lane,P provider){
     ++t.operation;
     check(submit(msg(s,9,R"("activity":{"at":1,"value":"idle"})"),1,10)==I::schema_refused,"sequence differs from operation");
     check(pipe.notify(t,true,1)==R::notified,"notification independent of schema");
-    check(pipe.view(1).activity->value==PrinterActivity::printing,"no rejected mutation");
+    v=pipe.view(1);check(v.activity&&v.activity->value==PrinterActivity::printing,"no rejected mutation");
     ++t.operation;
     check(submit(msg(other,t.operation,R"("activity":{"at":1,"value":"idle"})"),1,10)==I::schema_refused,"wrong wire source");
     check(pipe.notify(t,false,1)==R::notification_failed,"retire rejected");
@@ -93,8 +93,12 @@ void exercise(Lane lane,P provider){
     ++next.session;check(pipe.begin(next,20,12)==R::accepted,"explicit new session");
     check(pipe.end(next,12)==R::retired&&!pipe.view(12).identity,"end both");
     ++next.session;check(pipe.begin(next,20,12)==R::accepted,"another session");
-    check(!pipe.view(11).identity&&pipe.terminal(),"regression terminal");
-    check(pipe.link(3,true,13)==R::refused,"terminal no revival");
+    check(pipe.link(3,true,12)==R::accepted&&!pipe.view(12).identity,"new connected generation retires both");
+    ++next.session;next.link=3;
+    check(pipe.begin(next,20,12)==R::accepted,"new generation session");
+    check(pipe.start({lane,3,next.session,1},1,19,15)==R::accepted,"advance transport clock");
+    check(!pipe.view(14).identity&&pipe.terminal(),"regression terminal even when advisory clock lags");
+    check(pipe.link(4,true,16)==R::refused,"terminal no revival");
 }
 }
 int main(){
