@@ -1,0 +1,49 @@
+name: Host output request binding
+on:
+  push:
+    paths:
+      - 'tools/test_output_request_binding.cpp'
+      - '.github/workflows/output-request-binding.yml'
+      - 'firmware/host/components/thm_contracts/**'
+      - 'firmware/host/components/thm_runtime/**'
+      - 'firmware/host/components/thm_output_gate/**'
+      - 'firmware/host/components/thm_platform/**'
+  pull_request:
+    paths:
+      - 'tools/test_output_request_binding.cpp'
+      - '.github/workflows/output-request-binding.yml'
+      - 'firmware/host/components/thm_contracts/**'
+      - 'firmware/host/components/thm_runtime/**'
+      - 'firmware/host/components/thm_output_gate/**'
+      - 'firmware/host/components/thm_platform/**'
+permissions:
+  contents: read
+jobs:
+  host-output-request:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        sanitizer: [OFF, ON]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compile actual runtime and denial-only output request gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          opts=()
+          if [[ "${{ matrix.sanitizer }}" == "ON" ]]; then
+            opts=(-fsanitize=address,undefined -fno-omit-frame-pointer -no-pie)
+          fi
+          inc=()
+          for path in firmware/host/components/*/include; do
+            inc+=("-I$path")
+          done
+          g++ -std=gnu++23 -O1 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror "${opts[@]}" "${inc[@]}" \
+            tools/test_output_request_binding.cpp \
+            firmware/host/components/thm_runtime/runtime.cpp \
+            firmware/host/components/thm_output_gate/mock_output_gate.cpp \
+            -o /tmp/thm-output-request
+          ASAN_OPTIONS=halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 /tmp/thm-output-request
