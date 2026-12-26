@@ -1,0 +1,62 @@
+name: Target indicator unavailable-provider witness
+on:
+  push:
+    paths:
+      - 'firmware/host/components/thm_contracts/include/thm/target_indicator_contracts.hpp'
+      - 'firmware/target_mock/**'
+      - 'firmware/host/components/thm_local_ui/**'
+      - 'firmware/host/components/thm_diagnostics/**'
+      - 'tools/prepare_target_indicator_witness.py'
+      - '.github/workflows/target-indicator-unavailable.yml'
+  pull_request:
+    paths:
+      - 'firmware/host/components/thm_contracts/include/thm/target_indicator_contracts.hpp'
+      - 'firmware/target_mock/**'
+      - 'firmware/host/components/thm_local_ui/**'
+      - 'firmware/host/components/thm_diagnostics/**'
+      - 'tools/prepare_target_indicator_witness.py'
+      - '.github/workflows/target-indicator-unavailable.yml'
+permissions:
+  contents: read
+jobs:
+  native-and-link-only:
+    if: github.repository == 'decopa-eng/THERMION' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Prepare disposable exact-base overlay and native checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/prepare_target_indicator_witness.py "$RUNNER_TEMP/indicator-witness"
+          cd "$RUNNER_TEMP/indicator-witness/target_mock"
+          python3 native_check.py
+          ASAN_OPTIONS=halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 python3 native_check.py --sanitize
+          python3 verify_link.py --selftest
+          python3 measure_elf.py --selftest
+      - name: Isolated ESP32-C3 ELF link and witness retention only
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91"
+          docker pull "$image"
+          docker run --rm --network none -v "$RUNNER_TEMP/indicator-witness:/work" -w /work/target_mock "$image" bash -ec '
+            git config --global --add safe.directory "$IDF_PATH"
+            actual="$(git -C "$IDF_PATH" rev-parse HEAD)"
+            echo "IDF_COMMIT=$actual"
+            test "$actual" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
+            idf.py --version
+            idf.py -B build -DIDF_TARGET=esp32c3 reconfigure
+            ninja -C build thm_target_mock.elf
+            python3 verify_link.py /work/target_mock
+            python3 measure_elf.py build/thm_target_mock.elf
+            strings build/thm_target_mock.elf > /tmp/thm-indicator-strings
+            grep -F "THERMION_TARGET_INDICATOR_UNAVAILABLE" /tmp/thm-indicator-strings
+            echo THERMION_TARGET_INDICATOR_LINK_ONLY_RETAINED
+          '
+      - name: Verify canonical checkout unchanged
+        shell: bash
+        run: git diff --exit-code
