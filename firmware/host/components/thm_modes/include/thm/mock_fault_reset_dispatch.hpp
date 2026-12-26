@@ -16,7 +16,7 @@ namespace thm {
     auto const current=modes.observe({now,request.config,true,false});
     if(current.terminal||current.ready||!current.stop_asserted()||
        current.generation!=request.generation)return MockAcknowledge::refused;
-    auto const result=port.send(request);
+    auto const result=port.send(request,*now);
     if(result!=MockAcknowledge::cleared_without_rearm)return MockAcknowledge::refused;
     // Invalidate the acknowledged request generation; readiness remains false.
     modes.stop();
