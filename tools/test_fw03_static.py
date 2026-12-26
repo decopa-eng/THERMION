@@ -1,0 +1,145 @@
+"""Synthetic static comparisons, no actual product or device artifacts."""
+import hashlib
+import struct
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from check_fw03_static import observe, config_geometry, load_pair, read_manifest, read_exact
+from measure_elf import fixture
+
+
+def image(elf, payload_size=256):
+    raw = bytearray(24)
+    raw[0], raw[1], raw[23] = 0xe9, 1, 1
+    raw[12:14] = b"\x05\x00"
+    payload = bytearray(payload_size)
+    payload[:4] = bytes.fromhex("3254cdab")
+    payload[0x90:0xb0] = hashlib.sha256(elf).digest()
+    raw.extend(struct.pack("<II", 0, len(payload)))
+    raw.extend(payload)
+    checksum = 0xef
+    for b in payload:
+        checksum ^= b
+    raw.extend(b"\x00" * ((15-len(raw)) % 16))
+    raw.append(checksum)
+    return bytes(raw) + hashlib.sha256(raw).digest()
+
+
+def table(size=0x1000, flags=0, subtype=0):
+    row = struct.pack("<HBBII16sI", 0x50aa, 0, subtype, 0x10000, size, b"app", flags)
+    md5 = b"\xeb\xeb" + b"\xff"*14 + hashlib.md5(row, usedforsecurity=False).digest()
+    return (row + md5).ljust(0xc00, b"\xff")
+
+
+def config():
+    return (b'CONFIG_IDF_TARGET="esp32c3"\nCONFIG_LIBC_PICOLIBC=y\n'
+            b'CONFIG_ESPTOOLPY_FLASHSIZE="4MB"\nCONFIG_PARTITION_TABLE_OFFSET=0x8000\n')
+
+
+def pair():
+    elf = bytes(fixture())
+    changed = bytearray(elf)
+    changed[400] ^= 1
+    changed = bytes(changed)
+    return {k: {"elf": e, "bin": image(e, n), "sdkconfig": config(), "partition_table": table()}
+            for k, e, n in (("baseline", elf, 256), ("candidate", changed, 240))}
+
+
+class StaticTests(unittest.TestCase):
+    def test_matched_bytes_and_delta(self):
+        result = observe(pair(), "app")
+        self.assertEqual(result["candidate_minus_baseline"]["image_bytes"], -16)
+        self.assertEqual(result["candidate_minus_baseline"]["allocated_file_backed_bytes"], 0)
+        for key in ("device_geometry_verified", "effective_toolchain_verified", "feature_equivalence_verified",
+                    "map_provider_verified", "authenticated", "product_acceptance", "checkpoint_closed",
+                    "physical_operation_authorized"):
+            self.assertIs(result[key], False)
+
+    def test_mismatched_configuration_and_table(self):
+        for key, value in (("sdkconfig", config()+b"\n"), ("partition_table", table(0x2000))):
+            data = pair()
+            data["candidate"][key] = value
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "differs"):
+                observe(data, "app")
+
+    def test_invalid_configuration(self):
+        for raw in (config()+b"CONFIG_LIBC_PICOLIBC=y\n", config().replace(b"esp32c3", b"esp32"),
+                    config().replace(b'"4MB"', b'"unknown"')):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                config_geometry(raw)
+
+    def test_corrupt_image_and_wrong_elf(self):
+        data = pair()
+        data["candidate"]["bin"] = data["baseline"]["bin"]
+        with self.assertRaisesRegex(ValueError, "embedded ELF digest"):
+            observe(data, "app")
+        data = pair()
+        data["candidate"]["bin"] = data["candidate"]["bin"][:-1]
+        with self.assertRaisesRegex(ValueError, "image structure"):
+            observe(data, "app")
+
+    def test_invalid_elf(self):
+        data = pair()
+        data["candidate"]["elf"] = b"not ELF"
+        with self.assertRaises(ValueError):
+            observe(data, "app")
+
+    def test_partition_integrity_and_capacity(self):
+        for raw in (table(flags=1), table(subtype=1), table()[:-1]):
+            data = pair()
+            for side in data.values():
+                side["partition_table"] = raw
+            with self.subTest(raw=len(raw)), self.assertRaises(ValueError):
+                observe(data, "app")
+        data = pair()
+        data["candidate"]["bin"] = image(data["candidate"]["elf"], 4096)
+        with self.assertRaisesRegex(ValueError, "exceeds declared capacity"):
+            observe(data, "app")
+
+    def test_explicit_label(self):
+        with self.assertRaisesRegex(ValueError, "explicit application partition"):
+            observe(pair(), "unknown")
+
+    def test_file_intake_identity_and_aliases(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = {"schema_version": 1, "scope": "UNREVIEWED_PRODUCT_EVIDENCE_INTAKE_ONLY",
+                        "checkpoint": "FW-03"}
+            data = pair()
+            for side, values in data.items():
+                artifacts = {}
+                for role, raw in values.items():
+                    name = side + "-" + role
+                    (root / name).write_bytes(raw)
+                    artifacts[role] = {"file": name, "bytes": len(raw),
+                                       "sha256": hashlib.sha256(raw).hexdigest()}
+                manifest[side] = {"artifacts": artifacts}
+            self.assertEqual(load_pair(root, manifest), data)
+            item = manifest["candidate"]["artifacts"]["bin"]
+            item["file"] = manifest["baseline"]["artifacts"]["bin"]["file"].upper()
+            with self.assertRaisesRegex(ValueError, "reused"):
+                load_pair(root, manifest)
+            metadata = manifest["baseline"]["artifacts"]["elf"]
+            (root / metadata["file"]).write_bytes(b"x" * metadata["bytes"])
+            with self.assertRaisesRegex(ValueError, "identity mismatch"):
+                read_exact(root, metadata)
+            (root / "link").symlink_to(root / metadata["file"])
+            with self.assertRaises(OSError):
+                read_exact(root, {**metadata, "file": "link"})
+            with self.assertRaisesRegex(ValueError, "artifact metadata"):
+                read_exact(root, {**metadata, "file": "../escape"})
+
+    def test_manifest_duplicate_and_nonregular_rejected(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            p = root / "manifest.json"
+            p.write_text('{"schema_version":1,"schema_version":1}')
+            with self.assertRaisesRegex(ValueError, "duplicate"):
+                read_manifest(p)
+            with self.assertRaises((ValueError, OSError)):
+                read_manifest(root)
+
+
+if __name__ == "__main__":
+    unittest.main()

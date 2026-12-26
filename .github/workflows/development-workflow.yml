@@ -30,6 +30,11 @@ on:
       - 'DEVELOPMENT-ROLE-POLICY.json'
       - 'tools/check_optimization_intake.cjs'
       - 'tools/test_optimization_intake.cjs'
+      - 'tools/check_fw03_static.py'
+      - 'tools/test_fw03_static.py'
+      - 'firmware/update_mock/inspect_esp_image.py'
+      - 'firmware/update_mock/inspect_partition_table.py'
+      - 'firmware/target_mock/measure_elf.py'
       - 'tools/check_modular_selection.cjs'
       - 'spec/MODULE-PORTS.json'
       - 'firmware/full_mock/dependency-reference-rev231.json'
@@ -64,6 +69,11 @@ on:
       - 'DEVELOPMENT-ROLE-POLICY.json'
       - 'tools/check_optimization_intake.cjs'
       - 'tools/test_optimization_intake.cjs'
+      - 'tools/check_fw03_static.py'
+      - 'tools/test_fw03_static.py'
+      - 'firmware/update_mock/inspect_esp_image.py'
+      - 'firmware/update_mock/inspect_partition_table.py'
+      - 'firmware/target_mock/measure_elf.py'
       - 'tools/check_modular_selection.cjs'
       - 'spec/MODULE-PORTS.json'
       - 'firmware/full_mock/dependency-reference-rev231.json'
@@ -86,6 +96,8 @@ jobs:
         run: node tools/check_product_scope_dossier.cjs
       - name: Test paired optimization evidence intake (synthetic files only)
         run: node tools/test_optimization_intake.cjs
+      - name: Test FW-03 offline static artifact semantics (synthetic only)
+        run: python3 -B tools/test_fw03_static.py -v
       - name: Validate evidence policy and issue coverage
         run: node tools/check_workflow_evidence_policy.cjs
       - name: Validate research use and source routing
