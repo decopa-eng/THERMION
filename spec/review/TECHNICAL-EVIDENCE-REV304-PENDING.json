@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "revision": 304,
+  "status": "CI_VERIFICATION_PENDING",
+  "scope": "SAME_AGENT_HOST_ONLY_ADDITIONAL_FIVE_VALIDATED_CONFIG_CONSUMERS",
+  "candidate_commit": "5717c521552e346c7e6a89eea533152b3dec1df3",
+  "previous_verified_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV303.json",
+    "blob_sha": "c8e8a13365692b07710a58eafd0db24ea3416f12"
+  },
+  "source_blobs": {
+    "firmware/host/components/thm_sensor/include/thm/mock_validated_sensor_config.hpp": "36ad5711a5f315e48e947ec7edbbee8799289e6c",
+    "firmware/host/components/thm_regulation/include/thm/mock_validated_regulation_config.hpp": "de52c59780fcd701218a894311fb3737e592a4bf",
+    "firmware/host/components/thm_heater/include/thm/mock_validated_heater_config.hpp": "3a66b18f63c657dbcf3d6209e69a51462043697f",
+    "firmware/host/components/thm_fan/include/thm/mock_validated_fan_config.hpp": "f9c5d6937f340b70c934b0d582a5a21726dfb8ec",
+    "firmware/host/components/thm_runtime/include/thm/mock_validated_runtime_config.hpp": "9a05c61914908673496771cbe14ace99d3c0f899",
+    "tools/test_validated_config_consumers.cpp": "ccf30c63195d8dd82f5a0d052a66bef6a79d6290",
+    ".github/workflows/validated-config-consumers.yml": "28fcf56fa0d3f2b235b99e062b2f9bad3985fda0",
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923",
+    "spec/MODULE-PORTS.json": "c2a2dfb84359d285d6e76852226c88c73991fd76",
+    "firmware/host/components/thm_config/mock_config.cpp": "50860fabcd3a83db512a572462d82f875e5eb04c",
+    "firmware/host/components/thm_config/include/thm/mock_config.hpp": "0d88a4953ee3eeb90f3260a3a17c540eb1e3b954",
+    "firmware/host/components/thm_config/include/thm/mock_validated_config.hpp": "8e7379503633e6c7ab253c101d4d9c52ef4d96b5",
+    "firmware/host/components/thm_contracts/include/thm/validated_config_contracts.hpp": "fd35fde7890f83daab5157cc9b4b2380a1ad7b19",
+    "firmware/host/components/thm_contracts/include/thm/config_contracts.hpp": "97797ede750f1109bbbe131fda05a6c8d9c42cfb",
+    "firmware/host/components/thm_contracts/include/thm/contracts.hpp": "972686f49df569b29861546d998072719f739b7c",
+    "firmware/host/components/thm_contracts/include/thm/sensor_contracts.hpp": "7f49f9bda32dcbdc0e39583732139f0b0a73445a",
+    "firmware/host/components/thm_contracts/include/thm/mode_contracts.hpp": "c236767bc3a10bc9fec3081927b6cb9ff41e2954",
+    "firmware/host/components/thm_contracts/include/thm/safety_contracts.hpp": "6165db58f339e2162b2bd1dd05ba56f448a98276",
+    "firmware/host/components/thm_contracts/include/thm/gate_contracts.hpp": "18de7577502922c4049e6b5ef30c6025564e7bbe",
+    "firmware/host/components/thm_sensor/mock_sensor.cpp": "f6f883aa3ad515ee333eda216db81c2e4d265f39",
+    "firmware/host/components/thm_sensor/include/thm/mock_sensor.hpp": "007eabcad38aaa1c88c8113e275569258bcce90c",
+    "firmware/host/components/thm_sensor/include/thm/mock_policy_sample.hpp": "96ab94a2292ee23dbf6ca3cedbcc7d2466442469",
+    "firmware/host/components/thm_contracts/include/thm/policy_sample_contracts.hpp": "559784683795e9807458eae79a95a3598d5a5256",
+    "firmware/host/components/thm_regulation/mock_regulation.cpp": "c4fa46ee1ec0a4f443055500baf2913970b05139",
+    "firmware/host/components/thm_regulation/include/thm/mock_regulation.hpp": "303016470fdc160ff3b99a894725e3f43ea30e15",
+    "firmware/host/components/thm_contracts/include/thm/regulation_contracts.hpp": "3c6e60ec0b18e61f2ed72b6528c55b38c4409e9a",
+    "firmware/host/components/thm_regulation/include/thm/mock_regulation_request.hpp": "6960acdf89e174392646b9bb6f835508082f0a6a",
+    "firmware/host/components/thm_contracts/include/thm/regulation_request_contracts.hpp": "8dd87317d88f9613597c0ff99134c095d03418c5",
+    "firmware/host/components/thm_runtime/include/thm/mock_runtime_regulation_request.hpp": "a9c1f7ea990c949fe655cd4990684d26ad170e27",
+    "firmware/host/components/thm_runtime/runtime.cpp": "a53a5ea6bc66fcdd3659f46376540607ff4d0b41",
+    "firmware/host/components/thm_runtime/include/thm/runtime.hpp": "3264875547ebcc579bdc9e969d896cad71667a8c",
+    "firmware/host/components/thm_heater/mock_heater.cpp": "23edf7df10ac96be48093f9d9bd5e72bd7ba47be",
+    "firmware/host/components/thm_heater/include/thm/mock_heater.hpp": "f8d87d823a980a7474a53b2d256f2a1c636bfe5a",
+    "firmware/host/components/thm_heater/include/thm/mock_sampled_heater.hpp": "e7f00e52198d6403eccffc45f3f95748daff73f1",
+    "firmware/host/components/thm_fan/mock_fan.cpp": "1b3d2f6b1dc975f5bb76b57ad24ddf92c98346df",
+    "firmware/host/components/thm_fan/include/thm/mock_fan.hpp": "7aab10f1d22b9ebe3b8d5653598b14d884667fc7",
+    "firmware/host/components/thm_fan/include/thm/mock_sampled_fan.hpp": "7cfb5f2bf155af251fa557f755cd39f84226b64d",
+    "firmware/host/components/thm_contracts/include/thm/thermal_intent_contracts.hpp": "94c631ffdcd73abae896dc073fa1ec2cb2e9be69",
+    "firmware/host/components/thm_platform/include/thm/manual_clock.hpp": "af9002215a3b92df28643bf5871c542130fd39da"
+  },
+  "binding_id": "BIND-16",
+  "previous_verified_host_consumers": [
+    "thm_safety",
+    "thm_modes"
+  ],
+  "additional_host_consumers_in_candidate": [
+    "thm_sensor",
+    "thm_regulation",
+    "thm_heater",
+    "thm_fan",
+    "thm_runtime"
+  ],
+  "technical_change": "Five opt-in adapters compare last-confirmed preference generation. Sensor returns no snapshot on mismatch; regulation passes invalid generation through actual denial/reset path; heater and fan use sampled policy with invalidated identities; fan independently compares protective and user configuration from one copy. Runtime suppresses mismatched dispatch. No new binding anchor, no physical parameter inference or positive permit.",
+  "ci": {
+    "run_id": 52021040434,
+    "jobs": [
+      {
+        "id": 160845238573,
+        "name": "host-validated-config-consumers (ON)",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 160845238983,
+        "name": "host-validated-config-consumers (OFF)",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "tests_verified": false,
+    "workflow_correction": {
+      "initial_commit": "3951286e28629085cf8055de23efe8d1dcc32506",
+      "reason": "Initial workflow path filter named non-existent workflow filename; no run found. Fixed filter and verified final candidate run created."
+    }
+  },
+  "counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 0,
+    "new_partial_assertion_anchors": 0,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 1,
+    "bindings_with_partial_fixture_assertion": 36,
+    "bindings_without_partial_fixture_assertion": 26
+  },
+  "new_binding_anchors": 0,
+  "limitations": [
+    "Additional consumers not yet CI verified. Expected sensor generation is supplied by composition owner; sensor owner does not store preference generation, no epoch reset or invalidation of internal sensor history is claimed.",
+    "Runtime request suppression is not a lifecycle supervisor or automatic reset of another module. Serialized trusted fixture, no continuous monitoring, target integration or physical operation.",
+    "No independent or product acceptance; seven host consumers do not imply full product binding."
+  ],
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
