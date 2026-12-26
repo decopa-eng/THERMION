@@ -8266,9 +8266,13 @@
           "formal_independent_pending": 249,
           "product_tasks_closed": 0,
           "local_logic_selftest_negative_cases": 12,
-          "ci_status": "PENDING_OR_NOT_YET_VERIFIED",
+          "ci_status": "SUCCESS",
           "physical_operation_authorized": false,
-          "product_acceptance": false
+          "product_acceptance": false,
+          "verified_ci_run_id": 52001668042,
+          "verified_ci_job_id": 160783126585,
+          "ci_negative_cases_rejected": 12,
+          "documentation_ci_run_id": 52001667935
         }
       }
     },
