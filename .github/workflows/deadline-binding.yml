@@ -3,11 +3,13 @@ on:
   push:
     paths:
       - 'tools/test_deadline_binding.cpp'
+      - 'tools/test_deadline_stateful.cpp'
       - '.github/workflows/deadline-binding.yml'
       - 'firmware/host/components/**'
   pull_request:
     paths:
       - 'tools/test_deadline_binding.cpp'
+      - 'tools/test_deadline_stateful.cpp'
       - '.github/workflows/deadline-binding.yml'
       - 'firmware/host/components/**'
 permissions:
@@ -39,4 +41,11 @@ jobs:
             tools/test_deadline_binding.cpp \
             firmware/host/components/thm_safety/mock_safety.cpp \
             -o /tmp/thm-deadline-binding
+          export ASAN_OPTIONS=halt_on_error=1
+          export UBSAN_OPTIONS=halt_on_error=1
           /tmp/thm-deadline-binding
+          g++ -std=gnu++23 -O1 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror "${opts[@]}" "${inc[@]}" \
+            tools/test_deadline_stateful.cpp \
+            firmware/host/components/thm_safety/mock_safety.cpp \
+            -o /tmp/thm-deadline-stateful
+          /tmp/thm-deadline-stateful
