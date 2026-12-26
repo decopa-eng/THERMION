@@ -2,7 +2,7 @@
 import unittest
 import json
 from pathlib import Path
-from symbol_inventory import parse_nm, observe, require_reference
+from symbol_inventory import parse_nm, observe, require_reference, observe_linked_names
 
 
 def unit(symbols):
@@ -93,3 +93,45 @@ class SymbolInventoryTests(unittest.TestCase):
         ref["run_id"] = 0
         with self.assertRaisesRegex(ValueError, "reference identity"):
             require_reference(base, full, ref)
+
+
+    def test_remaining_reference_identity(self):
+        rows = {"a.cpp": unit({"foo": "U", "memcpy": "U", "weak": "w", "other": "U"}),
+                "b.cpp": unit({"foo": "T", "other": "W"})}
+        first = observe(rows, rows)
+        self.assertEqual(first["remaining_references"], [
+            {"consumer": "a.cpp", "symbol": "memcpy", "category": "no_first_party_candidate"},
+            {"consumer": "a.cpp", "symbol": "other", "category": "ambiguous_or_other"},
+            {"consumer": "a.cpp", "symbol": "weak", "category": "weak_undefined"}])
+        rows["a.cpp"]["symbols"]["memset"] = rows["a.cpp"]["symbols"].pop("memcpy")
+        second = observe(rows, rows)
+        self.assertEqual(first["no_first_party_candidate_references"], second["no_first_party_candidate_references"])
+        self.assertNotEqual(first["remaining_references"], second["remaining_references"])
+
+    def test_linked_name_presence_and_absence(self):
+        rows = {"a.cpp": unit({"foo": "U", "memcpy": "U", "lost": "U", "weak": "w"}),
+                "b.cpp": unit({"foo": "T", "memcpy": "U"})}
+        obs = observe(rows, rows)
+        report = observe_linked_names(obs, "foo T 100 4\nmemcpy T 200 8\nunused R 300 1\n")
+        self.assertEqual(report["reference_occurrences"], 5)
+        self.assertEqual(report["unique_reference_names"], 4)
+        self.assertEqual(report["categories"]["no_first_party_candidate"],
+                         {"reference_occurrences": 3, "name_present": 2, "name_absent": 1,
+                          "multiple_definition_rows": 0})
+        self.assertFalse(report["final_link_resolution_verified"])
+
+    def test_linked_name_multiple_rows(self):
+        rows = {"a.cpp": unit({"foo": "U"})}
+        report = observe_linked_names(observe(rows, rows), "foo T 100 4\nfoo W 200 4\n")
+        self.assertEqual(report["references"][0]["linked_definition_kinds"], ["T", "W"])
+        self.assertEqual(report["categories"]["no_first_party_candidate"]["multiple_definition_rows"], 1)
+
+    def test_linked_name_rejects_bad_matching_row_and_accounting(self):
+        rows = {"a.cpp": unit({"foo": "U"})}
+        obs = observe(rows, rows)
+        for raw in ("foo U", "foo T invalid", "foo T", "foo w 100"):
+            with self.subTest(raw=raw), self.assertRaisesRegex(ValueError, "linked definition row format"):
+                observe_linked_names(obs, raw)
+        obs["remaining_references"].append(dict(obs["remaining_references"][0]))
+        with self.assertRaisesRegex(ValueError, "linked name reference accounting"):
+            observe_linked_names(obs, "")

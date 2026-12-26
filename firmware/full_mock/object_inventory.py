@@ -96,7 +96,12 @@ def capture(work, build, expected, link, run):
         records[name] = {**sizes, "object_sha256": before,
                          "maximum_frame_bytes": frames[name]["maximum_frame_bytes"]}
     linked_identity()
-    return {**summarize(records, names), "symbol_observation": symbol_inventory.observe(symbol_rows, names),
+    observation = symbol_inventory.observe(symbol_rows, names)
+    linked_names = symbol_inventory.observe_linked_names(
+        observation, run("riscv32-esp-elf-nm", "-P", "-g", "--defined-only", str(elf)))
+    linked_identity()
+    return {**summarize(records, names), "symbol_observation": observation,
+            "linked_symbol_names": linked_names,
             "elf_sha256": link["elf_sha256"],
             "map_sha256": link["map_sha256"], "sdkconfig_sha256": link["sdkconfig_sha256"]}
 

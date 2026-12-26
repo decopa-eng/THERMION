@@ -53,8 +53,11 @@ def observe(inventory, expected):
             "weak_undefined": sum(k in ("w", "v") for k in symbols.values()),
         }
     edges, unresolved, ambiguous, same_source = {}, 0, 0, 0
+    remaining = []
     for consumer, row in sorted(inventory.items()):
         for name, kind in sorted(row["symbols"].items()):
+            if kind in ("w", "v"):
+                remaining.append({"consumer": consumer, "symbol": name, "category": "weak_undefined"})
             if kind != "U":
                 continue
             candidates = strong.get(name, set())
@@ -63,12 +66,15 @@ def observe(inventory, expected):
                 provider = next(iter(candidates))
                 if consumer == provider:
                     same_source += 1
+                    remaining.append({"consumer": consumer, "symbol": name, "category": "same_object_candidate"})
                 else:
                     edges.setdefault((consumer, provider), []).append(name)
             elif candidates or alternatives:
                 ambiguous += 1
+                remaining.append({"consumer": consumer, "symbol": name, "category": "ambiguous_or_other"})
             else:
                 unresolved += 1
+                remaining.append({"consumer": consumer, "symbol": name, "category": "no_first_party_candidate"})
     resolved = sum(len(names) for names in edges.values())
     require(resolved + unresolved + ambiguous + same_source ==
             sum(row["strong_undefined"] for row in units.values()), "symbol reference accounting")
@@ -76,6 +82,7 @@ def observe(inventory, expected):
             "units": units, "unit_count": len(units),
             "candidate_edges": [{"consumer": a, "provider": b, "symbols": names}
                                 for (a, b), names in sorted(edges.items())],
+            "remaining_references": remaining,
             "cross_object_candidate_references": resolved,
             "same_object_candidate_references": same_source,
             "ambiguous_or_other_first_party_references": ambiguous,
@@ -84,6 +91,56 @@ def observe(inventory, expected):
             "final_link_resolution_verified": False, "call_graph_verified": False,
             "sdk_provider_identity_verified": False, "runtime_measured": False,
             "physical_operation_authorized": False}
+
+
+def observe_linked_names(observation, output):
+    """Correlate reference names with global definitions present in the final ELF.
+
+    A name can disappear with section GC, or survive through another provider.
+    Presence is not relocation resolution, provider identity or a call graph.
+    """
+    records = [(edge["consumer"], name, "cross_object_candidate")
+               for edge in observation["candidate_edges"] for name in edge["symbols"]]
+    records += [(row["consumer"], row["symbol"], row["category"])
+                for row in observation["remaining_references"]]
+    counts = {
+        "cross_object_candidate": observation["cross_object_candidate_references"],
+        "same_object_candidate": observation["same_object_candidate_references"],
+        "ambiguous_or_other": observation["ambiguous_or_other_first_party_references"],
+        "no_first_party_candidate": observation["no_first_party_candidate_references"],
+        "weak_undefined": observation["weak_undefined_references"],
+    }
+    require(len({(consumer, name) for consumer, name, _ in records}) == len(records) and
+            all(consumer in observation["units"] and category in counts and
+                isinstance(name, str) and name for consumer, name, category in records) and
+            all(sum(category == key for _, _, category in records) == value
+                for key, value in counts.items()), "linked name reference accounting")
+    matches = {name: [] for _, name, _ in records}
+    for line in output.splitlines():
+        fields = line.split()
+        if not fields or fields[0] not in matches:
+            continue
+        require(3 <= len(fields) <= 4 and re.fullmatch(r"[A-Za-z?]", fields[1]) and
+                fields[1] not in ("U", "w", "v") and
+                all(re.fullmatch(r"[0-9a-fA-F]+", p) for p in fields[2:]),
+                "linked definition row format")
+        matches[fields[0]].append(fields[1])
+    by_category = {key: {"reference_occurrences": value, "name_present": 0,
+                         "name_absent": 0, "multiple_definition_rows": 0}
+                   for key, value in counts.items()}
+    result = []
+    for consumer, name, category in sorted(records):
+        kinds = sorted(matches[name])
+        metrics = by_category[category]
+        metrics["name_present" if kinds else "name_absent"] += 1
+        metrics["multiple_definition_rows"] += int(len(kinds) > 1)
+        result.append({"consumer": consumer, "symbol": name, "category": category,
+                       "linked_definition_kinds": kinds})
+    return {"scope": "FINAL_ELF_GLOBAL_DEFINED_NAME_PRESENCE_ONLY",
+            "unique_reference_names": len(matches), "reference_occurrences": len(records),
+            "categories": by_category, "references": result,
+            "final_link_resolution_verified": False, "sdk_provider_identity_verified": False,
+            "call_graph_verified": False, "physical_operation_authorized": False}
 
 
 REFERENCE_COUNTS = ("cross_object_candidate_references", "same_object_candidate_references",
