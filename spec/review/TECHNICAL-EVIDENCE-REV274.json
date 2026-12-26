@@ -1,0 +1,943 @@
+{
+  "schema_version": 1,
+  "revision": 274,
+  "source_commit": "b81e583e47db2c7ee22e55cd21a7bc73f586cc5b",
+  "previous_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV273.json",
+    "blob_sha": "ee6e76153c2e1698f616024702d336cd09104415"
+  },
+  "scope": "SAME_AGENT_UNAVAILABLE_PROVIDER_COMPOSITION_AND_BOUNDED_BACKEND_EXCLUSION",
+  "source_blobs": {
+    "spec/review/TECHNICAL-EVIDENCE-REV273.json": "ee6e76153c2e1698f616024702d336cd09104415",
+    "spec/review/TECHNICAL-EVIDENCE-REV268.json": "53e5ecb9268393b4f5e58b3fa4f657dd8312fadd",
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923",
+    "tools/test_unavailable_bindings.cpp": "736b6299af6024db1e6775563f7d35bd53924883",
+    ".github/workflows/unavailable-bindings.yml": "97b85f761249de3057de16ba403fdf25006f9c2c",
+    "WF04-TARGET-MOCK-STATIC-BASELINE-RECEIPT.json": "79f6cf7e466b8314be5a7d8e55395ab8c7897928",
+    "spec/review/TECHNICAL-EVIDENCE-REV271.json": "16fc9e1c14e7bc3663cea3754908faf2842ab680"
+  },
+  "prior_consistency_run_ids": [
+    52005390391,
+    52005390335,
+    52005390354
+  ],
+  "binding_ci": [
+    {
+      "tested_commit": "990392305502d5c4512589f0c82a5f7d4e391d27",
+      "run_id": 52005833103,
+      "job_ids": [
+        160796472984,
+        160796473308
+      ],
+      "checks_per_profile": 194
+    },
+    {
+      "tested_commit": "b81e583e47db2c7ee22e55cd21a7bc73f586cc5b",
+      "run_id": 52005959885,
+      "job_ids": [
+        160796882224,
+        160796882613
+      ],
+      "checks_per_profile": 202
+    }
+  ],
+  "backend_evidence": {
+    "target_receipt": "WF04-TARGET-MOCK-STATIC-BASELINE-RECEIPT.json",
+    "target_run_id": 51755136851,
+    "target_job_id": 159996981662,
+    "target_tested_commit": "f497b2606b9fd960b0b8f211a504962fefb55b71",
+    "target_scope": "UNAVAILABLE_PROVIDER_LINK_ONLY",
+    "first_party_units": 18,
+    "owner_audit": {
+      "tested_commit": "acc5ce201f87f077f572f1fe62c8bad11fa919af",
+      "run_id": 51963217730,
+      "job_id": 160660998965,
+      "scope": "REFERENCE_TRANSITIVE_PROJECT_OWNER_AUDIT_ONLY",
+      "baseline_physical_provider_paths": 0,
+      "full_physical_provider_paths": 0,
+      "baseline_candidate_edges": 45,
+      "full_candidate_edges": 69,
+      "final_link_resolution_verified": false,
+      "product_isolation_verified": false
+    },
+    "host_link_run_id": 52002376824,
+    "host_link_negative_rejected": 13
+  },
+  "assertion": {
+    "id": "THM-NR-08-03",
+    "tier": "BOUNDED_PARTIAL_BUILD_ASSERTION",
+    "scope": "Historical actual target mock compile/link source inventory and generated first-party symbol candidate owner audit with zero physical provider paths, plus actual host root negative link isolation (Rev271) and new unavailable HAL/gate denial integration. Partial exclusion evidence only, not qualified output ownership, actual final product reachability or SDK graph.",
+    "whole_objective_executed": false,
+    "product_acceptance": false,
+    "independent_acceptance": false
+  },
+  "rows": [
+    {
+      "id": "THM-NR-02-02",
+      "required_evidence": [
+        "qualified protection"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Independent qualified protection and load-state evidence, not an output mirror; unresolved failure prevents product acceptance.",
+      "next_evidence": "Independent qualified protection and load-state evidence, not an output mirror; unresolved failure prevents product acceptance.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-02-03",
+      "required_evidence": [
+        "qualified board"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Each applicable condition has an independently reviewed safe-state observation; missing observations remain open.",
+      "next_evidence": "Each applicable condition has an independently reviewed safe-state observation; missing observations remain open.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-03-04",
+      "required_evidence": [
+        "build",
+        "target timing"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Generated call/link evidence plus adverse workload timing; no claim based solely on a function attribute.",
+      "next_evidence": "Generated call/link evidence plus adverse workload timing; no claim based solely on a function attribute.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-04-02",
+      "required_evidence": [
+        "qualified metrology"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Independent reference observations and uncertainty evaluation distinguish common error from actual agreement.",
+      "next_evidence": "Independent reference observations and uncertainty evaluation distinguish common error from actual agreement.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-05-01",
+      "required_evidence": [
+        "qualified metrology"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Reference-point and boundary evidence with error and uncertainty; no inherited conversion table.",
+      "next_evidence": "Reference-point and boundary evidence with error and uncertainty; no inherited conversion table.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-07-04",
+      "required_evidence": [
+        "qualified protection"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Qualified fault/protection evidence and explicit acceptance of applicable single-fault analysis; no live tests authorized by this draft.",
+      "next_evidence": "Qualified fault/protection evidence and explicit acceptance of applicable single-fault analysis; no live tests authorized by this draft.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-08-03",
+      "required_evidence": [
+        "build",
+        "qualified board"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "PARTIAL_BUILD_ASSERTION_ANCHORED",
+      "assessment": "Historical actual target mock compile/link source inventory and generated first-party symbol candidate owner audit with zero physical provider paths, plus actual host root negative link isolation (Rev271) and new unavailable HAL/gate denial integration. Partial exclusion evidence only, not qualified output ownership, actual final product reachability or SDK graph.",
+      "next_evidence": "Generated dependencies, final symbol/link and negative interface tests establish absence of bypass.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-02",
+      "required_evidence": [
+        "qualified plant"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Report overshoot, settling, steady error, disturbance response, switching and safety outcomes under matched conditions; acceptance envelope approved before comparison.",
+      "next_evidence": "Report overshoot, settling, steady error, disturbance response, switching and safety outcomes under matched conditions; acceptance envelope approved before comparison.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-03",
+      "required_evidence": [
+        "target timing",
+        "qualified plant"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Measured cadence and actual feedback meet reviewed constraints; missing plant or timing evidence remains open.",
+      "next_evidence": "Measured cadence and actual feedback meet reviewed constraints; missing plant or timing evidence remains open.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-17-03",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Record useful throughput, delivery/loss, latency, reconnect, CPU/RAM and stability; no claim from configuration alone.",
+      "next_evidence": "Record useful throughput, delivery/loss, latency, reconnect, CPU/RAM and stability; no claim from configuration alone.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-03",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Startup, idle, traffic, reconnect, maintenance and fault phases included; report allocation failure, cleanup and measurement overhead.",
+      "next_evidence": "Startup, idle, traffic, reconnect, maintenance and fault phases included; report allocation failure, cleanup and measurement overhead.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-04",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Report distributions, deadline misses and resource coupling under adverse load; optimize only with preserved protection.",
+      "next_evidence": "Report distributions, deadline misses and resource coupling under adverse load; optimize only with preserved protection.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-23-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Receipt rejects wrong evidence tier or changed artifact; actual tests report failures and limitations without inferring product acceptance.",
+      "next_evidence": "Receipt rejects wrong evidence tier or changed artifact; actual tests report failures and limitations without inferring product acceptance.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-02",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "No such integration is required by reference presence; remote observations cannot become independent safety evidence.",
+      "next_evidence": "No such integration is required by reference presence; remote observations cannot become independent safety evidence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Review each applicable task and acceptance domain; retain unresolved evidence and no silent closure.",
+      "next_evidence": "Review each applicable task and acceptance domain; retain unresolved evidence and no silent closure.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-01",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Actual independent review and staffing evidence; agent name, session or owner preference alone cannot establish independence.",
+      "next_evidence": "Actual independent review and staffing evidence; agent name, session or owner preference alone cannot establish independence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-02",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Reviewed allowed-input manifest, licenses, original authorship and provenance; unknown items quarantined.",
+      "next_evidence": "Reviewed allowed-input manifest, licenses, original authorship and provenance; unknown items quarantined.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Coverage and change-impact review, supersession and exact receipt identity; no unreviewed source links in implementation handoff.",
+      "next_evidence": "Coverage and change-impact review, supersession and exact receipt identity; no unreviewed source links in implementation handoff.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "port_anchors": [
+    {
+      "id": "BIND-03",
+      "port": "raw_sample",
+      "provider": "thm_hal",
+      "consumers": [
+        "thm_sensor"
+      ],
+      "path": "tools/test_unavailable_bindings.cpp",
+      "blob_sha": "736b6299af6024db1e6775563f7d35bd53924883",
+      "ranges": [
+        [
+          50,
+          59
+        ],
+        [
+          79,
+          96
+        ]
+      ],
+      "source_ranges": [
+        {
+          "line_start": 50,
+          "line_end": 59,
+          "source_lines": [
+            "        // Explicit fixture composition; missing optional values are not submitted.",
+            "        for(auto role:{SensorRole::chamber,SensorRole::element}){",
+            "            auto const value=hal.raw(role);",
+            "            check(!value,\"unavailable HAL raw\");",
+            "            if(value)(void)sensor.submit(*value,now);",
+            "        }",
+            "        auto const raw=sensor.snapshot(now);",
+            "        check(raw.status==SnapshotStatus::incomplete_or_invalid&&!raw.channels[0].raw&&!raw.channels[1].raw,\"no fabricated sample\");",
+            "        auto const filtered=sensor.control_snapshot(now);",
+            "        check(!filtered.channels[0]&&!filtered.channels[1],\"no derived sample\");"
+          ]
+        },
+        {
+          "line_start": 79,
+          "line_end": 96,
+          "source_lines": [
+            "    // A previously populated synthetic sensor must not acquire fresh data from",
+            "    // the unavailable HAL. Old observations age out, not instantaneously erase.",
+            "    MockSensor prior(sc);",
+            "    auto const start=clock.port().now();",
+            "    if(!start)return 1;",
+            "    check(prior.submit({SensorRole::chamber,11,sc.epoch,1,1,*start,Acquisition::valid,17,2},start)==SampleStatus::valid,\"historical chamber setup\");",
+            "    check(prior.submit({SensorRole::element,22,sc.epoch,1,1,*start,Acquisition::valid,17,2},start)==SampleStatus::valid,\"historical element setup\");",
+            "    check(prior.snapshot(start).status==SnapshotStatus::coherent_mock,\"historical pair only\");",
+            "    check(clock.advance(11),\"advance beyond synthetic maximum age\");",
+            "    for(auto role:{SensorRole::chamber,SensorRole::element}){",
+            "        auto const value=hal.raw(role);",
+            "        check(!value,\"no refresh of historical sample\");",
+            "        if(value)(void)prior.submit(*value,clock.port().now());",
+            "    }",
+            "    auto const stale=prior.snapshot(clock.port().now());",
+            "    check(stale.status!=SnapshotStatus::coherent_mock&&stale.channels[0].status==SampleStatus::stale&&stale.channels[1].status==SampleStatus::stale,\"both channels expire\");",
+            "    auto const filtered=prior.control_snapshot(clock.port().now());",
+            "    check(!filtered.channels[0]&&!filtered.channels[1],\"expired pair cannot supply control sample\");"
+          ]
+        }
+      ],
+      "tested_commit": "b81e583e47db2c7ee22e55cd21a7bc73f586cc5b",
+      "run_id": 52005959885,
+      "job_ids": [
+        160796882224,
+        160796882613
+      ],
+      "tier": "BOUNDED_PARTIAL_UNAVAILABLE_PROVIDER_BINDING_ASSERTION",
+      "scope": "Actual unavailable HAL returns no raw sample; explicitly composed consumer receives no new sample, historical synthetic pair expires. No real acquisition or automatic invalidation on missing callback.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-18",
+      "port": "config_storage",
+      "provider": "thm_storage",
+      "consumers": [
+        "thm_config"
+      ],
+      "path": "tools/test_unavailable_bindings.cpp",
+      "blob_sha": "736b6299af6024db1e6775563f7d35bd53924883",
+      "ranges": [
+        [
+          39,
+          44
+        ],
+        [
+          69,
+          72
+        ]
+      ],
+      "source_ranges": [
+        {
+          "line_start": 39,
+          "line_end": 44,
+          "source_lines": [
+            "    MockBoard board;MockHal hal(board);MockUnavailableStorage storage;",
+            "    constexpr MockSensorConfig sc{11,22,{1,2,3},10,2};",
+            "    constexpr auto good=MockEvidence::satisfied;",
+            "    ManualClock clock;",
+            "    MockSensor sensor(sc);MockSafety safety({sc,7,100,200});",
+            "    MockConfig config(storage.config());"
+          ]
+        },
+        {
+          "line_start": 69,
+          "line_end": 72,
+          "source_lines": [
+            "        auto const reload=config.reload();",
+            "        check(reload.status==ConfigStatus::unavailable&&!reload.confirmed&&!config.view(),\"storage unavailable not default config\");",
+            "        auto const update=config.update({1,{true,2},true});",
+            "        check(update.status==ConfigStatus::unavailable&&!update.accepted&&!update.persistence_requested&&!config.view(),\"no commit from unavailable storage\");"
+          ]
+        }
+      ],
+      "tested_commit": "b81e583e47db2c7ee22e55cd21a7bc73f586cc5b",
+      "run_id": 52005959885,
+      "job_ids": [
+        160796882224,
+        160796882613
+      ],
+      "tier": "BOUNDED_PARTIAL_UNAVAILABLE_PROVIDER_BINDING_ASSERTION",
+      "scope": "Actual unavailable storage port used by config; no confirmed defaults, commit or persistence request.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-44",
+      "port": "qualified_feedback",
+      "provider": "thm_hal",
+      "consumers": [
+        "thm_safety",
+        "thm_output_gate"
+      ],
+      "path": "tools/test_unavailable_bindings.cpp",
+      "blob_sha": "736b6299af6024db1e6775563f7d35bd53924883",
+      "ranges": [
+        [
+          29,
+          35
+        ],
+        [
+          60,
+          68
+        ]
+      ],
+      "source_ranges": [
+        {
+          "line_start": 29,
+          "line_end": 35,
+          "source_lines": [
+            "    ManualClock const& clock;",
+            "    MockSafetyDecision safety{};",
+            "    MockGateIdentity identity{};",
+            "    static std::optional<MockGateContext> read(void const* p) noexcept {",
+            "        auto const& x=*static_cast<Context const*>(p);",
+            "        return MockGateContext{x.identity,x.clock.port().now(),x.safety,x.hal.feedback()};",
+            "    }"
+          ]
+        },
+        {
+          "line_start": 60,
+          "line_end": 68,
+          "source_lines": [
+            "        ctx.safety=safety.evaluate({now,raw,7,1,false,good,hal.feedback(),good,good,good,good});",
+            "        check(ctx.safety.inhibited()&&(ctx.safety.current&fault_bit(MockFault::cooling))!=0,\"unknown feedback inhibits safety\");",
+            "        auto const denied=gate.submit({ctx.identity,static_cast<std::uint64_t>(i)+1,100});",
+            "        check(denied.inhibited()&&!denied.applied()&&denied.reason==MockGateReason::safety_fault,\"live safety reaches gate\");",
+            "        // Isolate the feedback path using a separate mock gate and clean synthetic safety value.",
+            "        Context isolated{hal,clock,{0,0,false,0},ctx.identity};",
+            "        MockOutputGate feedback_gate(clock.port(),{&isolated,Context::read});",
+            "        auto const result=feedback_gate.observe();",
+            "        check(result.reason==MockGateReason::feedback_invalid&&!result.applied(),\"unknown HAL feedback denies gate independently\");"
+          ]
+        }
+      ],
+      "tested_commit": "b81e583e47db2c7ee22e55cd21a7bc73f586cc5b",
+      "run_id": 52005959885,
+      "job_ids": [
+        160796882224,
+        160796882613
+      ],
+      "tier": "BOUNDED_PARTIAL_UNAVAILABLE_PROVIDER_BINDING_ASSERTION",
+      "scope": "Actual unavailable feedback causes cooling fault and independent gate feedback denial; no physical feedback or positive permit.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-46",
+      "port": "local_input",
+      "provider": "thm_hal",
+      "consumers": [
+        "thm_local_ui"
+      ],
+      "path": "tools/test_unavailable_bindings.cpp",
+      "blob_sha": "736b6299af6024db1e6775563f7d35bd53924883",
+      "ranges": [
+        [
+          45,
+          45
+        ],
+        [
+          73,
+          76
+        ],
+        [
+          97,
+          100
+        ]
+      ],
+      "source_ranges": [
+        {
+          "line_start": 45,
+          "line_end": 45,
+          "source_lines": [
+            "    Receiver receiver;MockLocalUi ui(12,{&receiver,Receiver::intent},{&receiver,Receiver::stop});"
+          ]
+        },
+        {
+          "line_start": 73,
+          "line_end": 76,
+          "source_lines": [
+            "        auto const input=hal.local_input();",
+            "        check(!input&&!hal.input_available(),\"HAL input absent\");",
+            "        if(input)(void)ui.input(*input);",
+            "        check(receiver.intents==0,\"no phantom UI command\");"
+          ]
+        },
+        {
+          "line_start": 97,
+          "line_end": 100,
+          "source_lines": [
+            "    // Loss is an explicit composition action, not inferred from missing event alone.",
+            "    auto const loss=ui.notify_loss();",
+            "    check(loss.status==LocalInputStatus::stream_lost&&loss.loss_stop==LocalStopStatus::delivered_mock&&receiver.stops==1,\"explicit local loss stops\");",
+            "    check(ui.input({12,1,1,MockIntent::manual_heat,100,false}).status==LocalInputStatus::stream_lost&&receiver.intents==0,\"lost UI stream rejects later fixture\");"
+          ]
+        }
+      ],
+      "tested_commit": "b81e583e47db2c7ee22e55cd21a7bc73f586cc5b",
+      "run_id": 52005959885,
+      "job_ids": [
+        160796882224,
+        160796882613
+      ],
+      "tier": "BOUNDED_PARTIAL_UNAVAILABLE_PROVIDER_BINDING_ASSERTION",
+      "scope": "Actual unavailable HAL yields no input and fixture does not forward phantom intent; explicit loss invokes synthetic STOP and rejects later fixture. No automatic loss inference or GPIO.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "port_gap_rows": [
+    {
+      "id": "BIND-03",
+      "port": "raw_sample",
+      "disposition": "PARTIAL_FIXTURE_ASSERTION_ANCHORED",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-06",
+      "port": "regulation_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-07",
+      "port": "heater_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-08",
+      "port": "fan_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-13",
+      "port": "output_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-14",
+      "port": "raw_actuator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-15",
+      "port": "output_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-16",
+      "port": "validated_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-18",
+      "port": "config_storage",
+      "disposition": "PARTIAL_FIXTURE_ASSERTION_ANCHORED",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-20",
+      "port": "network_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-23",
+      "port": "remote_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-24",
+      "port": "application_ingress",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-25",
+      "port": "api_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-26",
+      "port": "api_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-27",
+      "port": "wifi_setup",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-28",
+      "port": "credential_store",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-29",
+      "port": "printer_http",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-30",
+      "port": "printer_mqtt",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-31",
+      "port": "printer_ws",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-32",
+      "port": "printer_observation_bambu",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-33",
+      "port": "printer_observation_klipper",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-34",
+      "port": "printer_observation_snapmaker",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-35",
+      "port": "printer_observation_prusa",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-36",
+      "port": "maintenance_admission",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-37",
+      "port": "maintenance_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-38",
+      "port": "flash_operation_lease",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-39",
+      "port": "update_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-41",
+      "port": "policy_sample",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-42",
+      "port": "gate_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-44",
+      "port": "qualified_feedback",
+      "disposition": "PARTIAL_FIXTURE_ASSERTION_ANCHORED",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-46",
+      "port": "local_input",
+      "disposition": "PARTIAL_FIXTURE_ASSERTION_ANCHORED",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-47",
+      "port": "local_indicator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-48",
+      "port": "local_indicator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-51",
+      "port": "fault_reset_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-52",
+      "port": "deadline_health",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-53",
+      "port": "runtime_health",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-54",
+      "port": "sensor_health",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-55",
+      "port": "mode_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-57",
+      "port": "http_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-58",
+      "port": "mqtt_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-59",
+      "port": "websocket_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-60",
+      "port": "boot_evidence",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-61",
+      "port": "maintenance_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-62",
+      "port": "maintenance_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 18,
+    "new_partial_assertion_anchors": 1,
+    "total_partial_assertion_anchored": 72,
+    "remaining_without_direct_assertion": 17,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 1,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 4,
+    "bindings_with_partial_fixture_assertion": 22,
+    "bindings_without_partial_fixture_assertion": 40
+  },
+  "limitations": [
+    "Both host test profiles passed 202/202; supersedes initial 194 checks, not additive unique tests.",
+    "No new production or target link, physical backend, GPIO, flash access, real measurements or product acceptance. NR-03-04 still lacks actual reachable execution-context evidence."
+  ],
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
