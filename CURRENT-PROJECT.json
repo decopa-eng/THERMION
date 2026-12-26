@@ -7556,7 +7556,7 @@
         "WIFI-04"
       ],
       "priority": "PRODUCT_ADMISSION_AND_MATCHED_EVIDENCE_INTAKE",
-      "next": "All explicit host-tier requirements now have at least a bounded partial assertion, not closure. Prioritize remaining 47 binding gaps with exact consumer/provider fixtures and identify actual build evidence for 25 remaining requirements; qualified target/physical/product/independent routes remain open. Do not inflate fixture evidence.",
+      "next": "Prioritize remaining six build-tier requirements where genuine bounded evidence exists and 44 unanchored binding gaps; 22 requirements lack direct partial anchors, 0 explicit host/model-tier gaps. Keep qualified target/physical/independent evidence and actual product admission separate; do not duplicate or overstate historical mock receipts.",
       "product_build_authorized": false,
       "independent_review": false,
       "physical_operation_authorized": false,
@@ -8331,7 +8331,36 @@
           "verified_ci_run_id": 52003051547,
           "verified_ci_job_id": 160787567274,
           "ci_negative_cases_rejected": 14,
-          "documentation_ci_run_id": 52003051428
+          "documentation_ci_run_id": 52003051428,
+          "latest_consistency_run_ids": [
+            52003183047,
+            52003182933,
+            52003183037,
+            52003183039
+          ]
+        },
+        "build_binding_review": {
+          "revision": 272,
+          "ledger": "spec/review/TECHNICAL-EVIDENCE-REV272.json",
+          "ledger_commit": "76e9a3aa8c7ede206bc008f81e3bbace1a3875cc",
+          "ledger_blob_sha": "763514c1794a54edd8da690c7139663d76a0e61c",
+          "checker_commit": "d1ea8141c6bc12a560f73d02903d83988b3f61ae",
+          "checker_blob_sha": "6b1e00fe5f22254f6e12f4bd0c807bde47d4ed3b",
+          "historical_build_run_ids": [
+            51960395028,
+            51882341474
+          ],
+          "requirements_with_partial_assertion_anchor": 67,
+          "requirements_without_direct_assertion_anchor": 22,
+          "remaining_with_host_or_host_model_tier": 0,
+          "bindings_with_partial_fixture_assertion": 18,
+          "bindings_without_partial_fixture_assertion": 44,
+          "formal_independent_pending": 249,
+          "product_tasks_closed": 0,
+          "local_logic_selftest_negative_cases": 16,
+          "ci_status": "PENDING_OR_NOT_YET_VERIFIED",
+          "physical_operation_authorized": false,
+          "product_acceptance": false
         }
       }
     },
