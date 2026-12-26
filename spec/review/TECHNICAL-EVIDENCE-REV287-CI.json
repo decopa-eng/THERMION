@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "revision": 287,
+  "status": "CI_VERIFIED_LEDGER_PROMOTION_PENDING",
+  "scope": "SAME_AGENT_HOST_ONLY_DENIAL_ONLY_RUNTIME_OUTPUT_REQUEST",
+  "tested_commit": "b36926a9bbf121c6129c86133fcbdd4f15d72e8e",
+  "pending_receipt": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV287-PENDING.json",
+    "blob_sha": "fedc9975213ee7af1b5e4dfa6f08eedd6aef69b0"
+  },
+  "source_blobs": {
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923",
+    "spec/MODULE-PORTS.json": "c2a2dfb84359d285d6e76852226c88c73991fd76",
+    "firmware/host/components/thm_contracts/include/thm/output_request_contracts.hpp": "df7916fefd8028c37a516817ed48613e9263cfd1",
+    "firmware/host/components/thm_output_gate/include/thm/mock_output_request.hpp": "03ed2f86059e30bcd92ebcf2a4b4bdaa7d712fe9",
+    "firmware/host/components/thm_runtime/include/thm/mock_runtime_output_request.hpp": "26918c3363ea5d458432eaa264a5e5f5fa2a7f4c",
+    "tools/test_output_request_binding.cpp": "7223bce8d6aa4d8cf49ce2dd8c80f4d22de73e64",
+    ".github/workflows/output-request-binding.yml": "337d05b5aaccad06c4599cf623afc11f059fe972",
+    "firmware/host/components/thm_runtime/runtime.cpp": "a53a5ea6bc66fcdd3659f46376540607ff4d0b41",
+    "firmware/host/components/thm_runtime/include/thm/runtime.hpp": "3264875547ebcc579bdc9e969d896cad71667a8c",
+    "firmware/host/components/thm_output_gate/mock_output_gate.cpp": "c0cc08fdaae19c5dd3d70ea95201e5bee53c035f",
+    "firmware/host/components/thm_output_gate/include/thm/mock_output_gate.hpp": "1b5631f7469cda3bf5983b1ee9f833903547bac6",
+    "firmware/host/components/thm_contracts/include/thm/gate_contracts.hpp": "18de7577502922c4049e6b5ef30c6025564e7bbe",
+    "firmware/host/components/thm_platform/include/thm/manual_clock.hpp": "af9002215a3b92df28643bf5871c542130fd39da"
+  },
+  "binding": {
+    "id": "BIND-13",
+    "port": "output_request",
+    "provider": "thm_output_gate",
+    "consumers": [
+      "thm_runtime"
+    ],
+    "disposition": "PARTIAL_HOST_FIXTURE_CI_VERIFIED_PROMOTION_PENDING",
+    "runtime_binding_verified": false,
+    "product_acceptance": false,
+    "independent_acceptance": false
+  },
+  "ci": {
+    "run_id": 52014052098,
+    "jobs": [
+      {
+        "id": 160822858312,
+        "profile": "OFF",
+        "checks": 27,
+        "conclusion": "success",
+        "checkout_verified": true
+      },
+      {
+        "id": 160822857962,
+        "profile": "ON",
+        "checks": 27,
+        "conclusion": "success",
+        "checkout_verified": true
+      }
+    ],
+    "compile_time_checks_per_profile": 3,
+    "warning_and_sanitizer_error_markers": 0
+  },
+  "counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 0,
+    "new_partial_assertion_anchors": 0,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 1,
+    "bindings_with_partial_fixture_assertion": 28,
+    "bindings_without_partial_fixture_assertion": 34
+  },
+  "observed_ci_coverage": {
+    "requirements_partial": 73,
+    "ports_partial_including_new_ci_candidate": 29,
+    "combined_gaps": 49
+  },
+  "promotion_blockers": [
+    "Rev285/286 evidence guard CI 52014259569 pending; documentation CI 52014259540 pending."
+  ],
+  "limitations": [
+    "No positive permit or physical output, no full runtime integration.",
+    "Lifecycle refusal is not gate observation and does not retire unobserved authority; STOP/authority loss observation remains separate."
+  ],
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
