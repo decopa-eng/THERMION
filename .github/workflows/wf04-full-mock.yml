@@ -41,7 +41,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B firmware/full_mock/architecture_inventory.py spec/MODULE-GRAPH.json firmware/full_mock/dependency-reference-rev231.json
+          python3 -B firmware/full_mock/architecture_inventory.py spec/MODULE-GRAPH.json firmware/full_mock/dependency-reference-rev231.json firmware/full_mock/symbol-reference-rev235.json
           mkdir -p "$RUNNER_TEMP/full"
           cp -a firmware/host firmware/target_mock firmware/web_ui firmware/network_mock firmware/combined_mock firmware/printer_mock firmware/update_mock firmware/extended_mock firmware/full_mock "$RUNNER_TEMP/full/"
           image="espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91"

@@ -1,6 +1,6 @@
 """Synthetic bounded mock architecture owner checks."""
 import unittest
-from architecture_inventory import audit, owner, NETWORK
+from architecture_inventory import audit, owner, NETWORK, audit_symbol_candidates
 
 
 def graph():
@@ -83,3 +83,25 @@ class ArchitectureInventoryTests(unittest.TestCase):
         next(m for m in g["modules"] if m["id"] == "thm_runtime")["private_deps"] = ["thm_app"]
         with self.assertRaisesRegex(ValueError, "dependency on composition root: thm_runtime"):
             audit({}, g, extended=False)
+
+
+    def test_symbol_entry_retention_boundary(self):
+        entry, retention, other = ("target_mock/main/entry.cpp", "extended_mock/retention.cpp",
+                                  "target_mock/main/other.cpp")
+        records = {p: [p] for p in (entry, retention, other)}
+        edge = {"consumer": entry, "provider": retention, "symbols": ["_Z16retain_extensionv"]}
+        self.assertEqual(audit_symbol_candidates(records, [edge], graph(), extended=True)["candidate_references"], 1)
+        for invalid in ({**edge, "consumer": other}, {**edge, "symbols": ["unapproved"]}):
+            with self.subTest(edge=invalid), self.assertRaisesRegex(ValueError, "unapproved symbol candidate"):
+                audit_symbol_candidates(records, [invalid], graph(), extended=True)
+
+    def test_symbol_direct_boundary_and_duplicate(self):
+        a, b, c = ("host/components/thm_runtime/a.cpp", "host/components/thm_platform/a.cpp",
+                   "network_mock/components/thm_auth/a.cpp")
+        records = {p: [p] for p in (a, b, c)}
+        edge = {"consumer": a, "provider": b, "symbols": ["foo"]}
+        self.assertEqual(audit_symbol_candidates(records, [edge], graph(), extended=False)["candidate_edges"], 1)
+        with self.assertRaisesRegex(ValueError, "edge inventory"):
+            audit_symbol_candidates(records, [edge, edge], graph(), extended=False)
+        with self.assertRaisesRegex(ValueError, "unapproved symbol candidate"):
+            audit_symbol_candidates(records, [{**edge, "provider": c}], graph(), extended=False)

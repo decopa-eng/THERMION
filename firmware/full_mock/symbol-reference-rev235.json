@@ -1,0 +1,1038 @@
+{
+  "scope": "BOUNDED_MOCK_FIRST_PARTY_SYMBOL_CANDIDATE_REFERENCE_ONLY",
+  "tested_commit": "b794867062e9c6beab108cf093996974d2b7b861",
+  "run_id": 51962453809,
+  "job_id": 160658585154,
+  "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+  "baseline": {
+    "unit_count": 41,
+    "candidate_edges": [
+      {
+        "consumer": "host/components/thm_app/foundation.cpp",
+        "provider": "host/components/thm_runtime/runtime.cpp",
+        "symbols": [
+          "_ZN3thm7Runtime10initializeEv",
+          "_ZN3thm7Runtime11finish_stopEv",
+          "_ZN3thm7Runtime12request_stopEv",
+          "_ZN3thm7Runtime4stepEv",
+          "_ZN3thm7Runtime5startEv",
+          "_ZN3thm7Runtime7prepareEv"
+        ]
+      },
+      {
+        "consumer": "target_mock/components/thm_hal/mock_hal.cpp",
+        "provider": "target_mock/components/thm_board/mock_board.cpp",
+        "symbols": [
+          "_ZNK3thm9MockBoard7observeEv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/api_witness.cpp",
+        "provider": "network_mock/components/thm_api/mock_ingress.cpp",
+        "symbols": [
+          "_ZN3thm21validate_mock_ingressESt4spanIKhLj4294967295EENS_10TrustScopeEmySt8optionalINS_15AuthObservationEENS_8AuthPortEy"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/api_witness.cpp",
+        "provider": "network_mock/components/thm_auth/mock_auth.cpp",
+        "symbols": [
+          "_ZN3thm8MockAuth4bindENS_15AuthObservationEmby",
+          "_ZN3thm8MockAuth4portEv",
+          "_ZN3thm8MockAuth6revokeENS_10TrustScopeEy",
+          "_ZN3thm8MockAuthC1ENS_10AuthPolicyE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/auth_witness.cpp",
+        "provider": "network_mock/components/thm_auth/mock_auth.cpp",
+        "symbols": [
+          "_ZN3thm8MockAuth10revoke_allEv",
+          "_ZN3thm8MockAuth4bindENS_15AuthObservationEmby",
+          "_ZN3thm8MockAuth4portEv",
+          "_ZN3thm8MockAuth6revokeENS_10TrustScopeEy",
+          "_ZN3thm8MockAuth7observeENS_14TrustTransportESt8optionalINS_15AuthObservationEEy",
+          "_ZN3thm8MockAuth9authorizeERKNS_11AuthRequestESt8optionalINS_15AuthObservationEEy",
+          "_ZN3thm8MockAuthC1ENS_10AuthPolicyE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/entry.cpp",
+        "provider": "target_mock/main/api_witness.cpp",
+        "symbols": [
+          "_Z20combined_api_witnessv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/entry.cpp",
+        "provider": "target_mock/main/auth_witness.cpp",
+        "symbols": [
+          "_Z21combined_auth_witnessv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/entry.cpp",
+        "provider": "target_mock/main/http_witness.cpp",
+        "symbols": [
+          "_Z21combined_http_witnessv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/entry.cpp",
+        "provider": "target_mock/main/mqtt_witness.cpp",
+        "symbols": [
+          "_Z21combined_mqtt_witnessv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/entry.cpp",
+        "provider": "target_mock/main/tls_witness.cpp",
+        "symbols": [
+          "_Z20combined_tls_witnessv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/entry.cpp",
+        "provider": "target_mock/main/unavailable_composition.cpp",
+        "symbols": [
+          "_Z23unavailable_compositionv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/entry.cpp",
+        "provider": "target_mock/main/web_witness.cpp",
+        "symbols": [
+          "_Z20combined_web_witnessv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/entry.cpp",
+        "provider": "target_mock/main/websocket_witness.cpp",
+        "symbols": [
+          "_Z26combined_websocket_witnessv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/entry.cpp",
+        "provider": "target_mock/main/wifi_witness.cpp",
+        "symbols": [
+          "_Z21combined_wifi_witnessv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/http_witness.cpp",
+        "provider": "network_mock/components/thm_http/mock_http_request.cpp",
+        "symbols": [
+          "_ZN3thm15MockHttpRequest13copy_responseENS_15RequestIdentityERKNS_15HttpSessionViewEy",
+          "_ZN3thm15MockHttpRequest16cleanup_completeENS_15RequestIdentityERKNS_15HttpSessionViewEy",
+          "_ZN3thm15MockHttpRequest5beginERKNS_15HttpSessionViewEy",
+          "_ZN3thm15MockHttpRequest6appendENS_15RequestIdentityEjSt4spanIKhLj4294967295EERKNS_15HttpSessionViewEy",
+          "_ZN3thm15MockHttpRequest6cancelEv",
+          "_ZN3thm15MockHttpRequest6decideENS_15RequestIdentityENS_18ApplicationVerdictERKNS_15HttpSessionViewEy",
+          "_ZN3thm15MockHttpRequest7observeERKNS_15HttpSessionViewEy",
+          "_ZN3thm15MockHttpRequest8completeENS_15RequestIdentityERKNS_15HttpSessionViewEy",
+          "_ZN3thm15MockHttpRequest8responseENS_15RequestIdentityEjRKNS_15HttpSessionViewEy",
+          "_ZN3thm15MockHttpRequestC1ENS_13RequestPolicyE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/http_witness.cpp",
+        "provider": "network_mock/components/thm_http/mock_http_session.cpp",
+        "symbols": [
+          "_ZN3thm15MockHttpSession16cleanup_completeENS_19HttpSessionIdentityESt8optionalIyEy",
+          "_ZN3thm15MockHttpSession5beginESt8optionalIyEy",
+          "_ZN3thm15MockHttpSession5eventENS_9HttpEventESt8optionalIyEy",
+          "_ZN3thm15MockHttpSession6cancelEv",
+          "_ZN3thm15MockHttpSession7observeESt8optionalIyEy",
+          "_ZN3thm15MockHttpSessionC1ENS_17HttpSessionPolicyE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/mqtt_witness.cpp",
+        "provider": "network_mock/components/thm_mqtt/mock_mqtt.cpp",
+        "symbols": [
+          "_ZN3thm8MockMqtt11acknowledgeENS_13MqttMessageIdESt8optionalIyEy",
+          "_ZN3thm8MockMqtt12take_inboundENS_13MqttSessionIdESt8optionalIyEy",
+          "_ZN3thm8MockMqtt13inbound_beginENS_13MqttMessageIdEjSt8optionalIyEy",
+          "_ZN3thm8MockMqtt13take_deliveryENS_13MqttSessionIdESt8optionalIyEy",
+          "_ZN3thm8MockMqtt14inbound_appendENS_13MqttMessageIdEjSt4spanIKhLj4294967295EESt8optionalIyEy",
+          "_ZN3thm8MockMqtt16cleanup_completeENS_13MqttSessionIdESt8optionalIyEy",
+          "_ZN3thm8MockMqtt16inbound_completeENS_13MqttMessageIdESt8optionalIyEy",
+          "_ZN3thm8MockMqtt4stepENS_13MqttSessionIdENS_8MqttStepEmSt8optionalIyEy",
+          "_ZN3thm8MockMqtt5beginESt8optionalIyEy",
+          "_ZN3thm8MockMqtt6cancelEv",
+          "_ZN3thm8MockMqtt7enqueueENS_13MqttSessionIdESt4spanIKhLj4294967295EESt8optionalIyEy",
+          "_ZN3thm8MockMqtt7observeESt8optionalIyEy",
+          "_ZN3thm8MockMqtt8dispatchENS_13MqttSessionIdESt8optionalIyEy",
+          "_ZN3thm8MockMqttC1ENS_10MqttPolicyE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/tls_witness.cpp",
+        "provider": "network_mock/components/thm_tls/mock_tls_policy.cpp",
+        "symbols": [
+          "_ZN3thm13MockTlsPolicy10revoke_allEv",
+          "_ZN3thm13MockTlsPolicy5beginENS_10TrustScopeESt8optionalIyEy",
+          "_ZN3thm13MockTlsPolicy6cancelENS_10TrustScopeESt8optionalIyEy",
+          "_ZN3thm13MockTlsPolicy8evaluateERKNS_13TrustEvidenceESt8optionalIyEy",
+          "_ZN3thm13MockTlsPolicyC1ENS_11TrustPolicyE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_app/foundation.cpp",
+        "symbols": [
+          "_ZN3thm20run_foundation_smokeEv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_config/mock_config.cpp",
+        "symbols": [
+          "_ZN3thm10MockConfig6reloadEv",
+          "_ZN3thm10MockConfig6updateERKNS_12ConfigUpdateE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_config/mock_fault_journal.cpp",
+        "symbols": [
+          "_ZN3thm16MockFaultJournal16restore_for_bootEv",
+          "_ZN3thm16MockFaultJournal6recordEm"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_diagnostics/mock_diagnostics.cpp",
+        "symbols": [
+          "_ZN3thm15MockDiagnostics6recordENS_16DiagnosticSignalEm",
+          "_ZN3thm15MockDiagnostics8snapshotESt8optionalINS_16DiagnosticCursorEE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_fan/mock_fan.cpp",
+        "symbols": [
+          "_ZNK3thm7MockFan8evaluateERKNS_18ThermalMockContextERKNS_27ProtectiveCoolingAssessmentESt8optionalIyE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_heater/mock_heater.cpp",
+        "symbols": [
+          "_ZNK3thm10MockHeater8evaluateERKNS_18ThermalMockContextE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_local_ui/mock_local_ui.cpp",
+        "symbols": [
+          "_ZN3thm11MockLocalUi4stopEv",
+          "_ZN3thm11MockLocalUi7projectERKNS_18DiagnosticSnapshotE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_modes/mock_modes.cpp",
+        "symbols": [
+          "_ZN3thm9MockModes4stopEv",
+          "_ZN3thm9MockModes6submitERKNS_11ModeRequestERKNS_12ModeEvidenceE",
+          "_ZN3thm9MockModes7observeERKNS_12ModeEvidenceE",
+          "_ZN3thm9MockModesC1Ey"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_output_gate/mock_output_gate.cpp",
+        "symbols": [
+          "_ZN3thm14MockOutputGate7observeEv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_regulation/mock_regulation.cpp",
+        "symbols": [
+          "_ZN3thm22MockRegulationBoundary8evaluateERKNS_20NumericSnapshotInputE",
+          "_ZN3thm22MockRegulationBoundaryC1ENS_21NumericSnapshotConfigE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_runtime/runtime.cpp",
+        "symbols": [
+          "_ZN3thm7Runtime10initializeEv",
+          "_ZN3thm7Runtime11finish_stopEv",
+          "_ZN3thm7Runtime12request_stopEv",
+          "_ZN3thm7Runtime5startEv",
+          "_ZN3thm7Runtime7prepareEv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_safety/mock_safety.cpp",
+        "symbols": [
+          "_ZN3thm10MockSafety8evaluateERKNS_15MockSafetyInputE",
+          "_ZN3thm10MockSafetyC1ENS_16MockSafetyConfigEyNS_16FaultRestoreViewE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_sensor/mock_sensor.cpp",
+        "symbols": [
+          "_ZN3thm10MockSensor16control_snapshotESt8optionalIyE",
+          "_ZN3thm10MockSensor8snapshotESt8optionalIyE",
+          "_ZN3thm10MockSensorC1ENS_16MockSensorConfigE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "target_mock/components/thm_board/mock_board.cpp",
+        "symbols": [
+          "_ZNK3thm9MockBoard7observeEv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "target_mock/components/thm_hal/mock_hal.cpp",
+        "symbols": [
+          "_ZNK3thm7MockHal11local_inputEv",
+          "_ZNK3thm7MockHal15input_availableEv",
+          "_ZNK3thm7MockHal19indicator_availableEv",
+          "_ZNK3thm7MockHal3rawENS_10SensorRoleE",
+          "_ZNK3thm7MockHal8feedbackEv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "target_mock/components/thm_storage/mock_unavailable_storage.cpp",
+        "symbols": [
+          "_ZNR3thm22MockUnavailableStorage6configEv",
+          "_ZNR3thm22MockUnavailableStorage6faultsEv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/web_witness.cpp",
+        "provider": "web_ui/web_provider.cpp",
+        "symbols": [
+          "_ZN3thm18WebPreviewProvider4bindEv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/web_witness.cpp",
+        "provider": "web_ui/web_response.cpp",
+        "symbols": [
+          "_ZN3thm16plan_web_previewERKNS_17WebPreviewRequestE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/web_witness.cpp",
+        "provider": "web_ui/web_transport.cpp",
+        "symbols": [
+          "_ZN3thm19WebPreviewTransport4stepERKNS_22WebTransferObservationE",
+          "_ZN3thm19WebPreviewTransport6cancelENS_16WebTransferScopeE",
+          "_ZN3thm19WebPreviewTransportC1ENS_16WebTransportPortERKNS_14WebPreviewPlanERKNS_22WebTransferObservationENS_17WebTransferBudgetE",
+          "_ZN3thm19WebPreviewTransportD1Ev"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/websocket_witness.cpp",
+        "provider": "network_mock/components/thm_websocket/mock_websocket.cpp",
+        "symbols": [
+          "_ZN3thm13MockWebSocket16cleanup_completeENS_11WsSessionIdESt8optionalIyEy",
+          "_ZN3thm13MockWebSocket4stepENS_11WsSessionIdENS_6WsStepEmSt8optionalIyEy",
+          "_ZN3thm13MockWebSocket4takeENS_11WsSessionIdESt8optionalIyEy",
+          "_ZN3thm13MockWebSocket5beginESt8optionalIyEy",
+          "_ZN3thm13MockWebSocket5frameENS_11WsSessionIdEyNS_6WsKindEbSt4spanIKhLj4294967295EESt8optionalIyEy",
+          "_ZN3thm13MockWebSocket6cancelEv",
+          "_ZN3thm13MockWebSocket7observeESt8optionalIyEy",
+          "_ZN3thm13MockWebSocketC1ENS_8WsPolicyE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/wifi_witness.cpp",
+        "provider": "network_mock/components/thm_wifi/mock_wifi.cpp",
+        "symbols": [
+          "_ZN3thm19MockWifiSupervision11notify_lossEv",
+          "_ZN3thm19MockWifiSupervision16cleanup_completeEyby",
+          "_ZN3thm19MockWifiSupervision4postENS_9LinkEventESt8optionalINS_13WifiIpv4TupleEE",
+          "_ZN3thm19MockWifiSupervision4stopEv",
+          "_ZN3thm19MockWifiSupervision5startEy",
+          "_ZN3thm19MockWifiSupervision7serviceEySt8optionalINS_18WifiHealthEvidenceEE",
+          "_ZN3thm8MockWifiC1ENS_10LinkPolicyE"
+        ]
+      },
+      {
+        "consumer": "web_ui/web_lifecycle.cpp",
+        "provider": "web_ui/web_transfer.cpp",
+        "symbols": [
+          "_ZN3thm18WebPreviewTransfer11acknowledgeENS_12WebAdmissionEmj",
+          "_ZN3thm18WebPreviewTransfer5offerENS_12WebAdmissionEj",
+          "_ZN3thm18WebPreviewTransfer6cancelEv",
+          "_ZN3thm18WebPreviewTransferC1ERKNS_14WebPreviewPlanENS_15WebHeaderCommitENS_12WebAdmissionE"
+        ]
+      },
+      {
+        "consumer": "web_ui/web_provider.cpp",
+        "provider": "web_ui/web_wire.cpp",
+        "symbols": [
+          "_ZN3thm24write_web_preview_headerERKNS_14WebPreviewPlanESt4spanIcLj4294967295EE"
+        ]
+      },
+      {
+        "consumer": "web_ui/web_response.cpp",
+        "provider": "web_ui/web_asset.cpp",
+        "symbols": [
+          "_ZN3thm23select_web_asset_statusEbSt17basic_string_viewIcSt11char_traitsIcEE"
+        ]
+      },
+      {
+        "consumer": "web_ui/web_transfer.cpp",
+        "provider": "web_ui/web_asset.cpp",
+        "symbols": [
+          "_ZN3thm15web_asset_chunkERKNS_16WebAssetResponseEjj",
+          "_ZN3thm24web_asset_representationEv"
+        ]
+      },
+      {
+        "consumer": "web_ui/web_transport.cpp",
+        "provider": "web_ui/web_lifecycle.cpp",
+        "symbols": [
+          "_ZN3thm19WebPreviewLifecycle11acknowledgeERKNS_22WebTransferObservationEmj",
+          "_ZN3thm19WebPreviewLifecycle4pollERKNS_22WebTransferObservationE",
+          "_ZN3thm19WebPreviewLifecycle5offerERKNS_22WebTransferObservationEj",
+          "_ZN3thm19WebPreviewLifecycle6cancelENS_16WebTransferScopeE",
+          "_ZN3thm19WebPreviewLifecycleC1ERKNS_14WebPreviewPlanENS_15WebHeaderCommitERKNS_22WebTransferObservationENS_17WebTransferBudgetE"
+        ]
+      },
+      {
+        "consumer": "web_ui/web_wire.cpp",
+        "provider": "web_ui/web_asset.cpp",
+        "symbols": [
+          "_ZN3thm24web_asset_representationEv"
+        ]
+      }
+    ],
+    "cross_object_candidate_references": 134,
+    "same_object_candidate_references": 0,
+    "ambiguous_or_other_first_party_references": 0,
+    "no_first_party_candidate_references": 63,
+    "weak_undefined_references": 0
+  },
+  "full": {
+    "unit_count": 57,
+    "candidate_edges": [
+      {
+        "consumer": "extended_mock/retention.cpp",
+        "provider": "printer_mock/bambu_mapping.cpp",
+        "symbols": [
+          "_ZN3thm12printer_mock13BambuObserver5applyERKNS0_11BambuReportEy",
+          "_ZN3thm12printer_mock13BambuObserver5beginERKNS0_7ContextEyNS0_11PackedUnitsE",
+          "_ZN3thm12printer_mock13BambuObserver6retireEv",
+          "_ZN3thm12printer_mock13BambuObserver7observeEy"
+        ]
+      },
+      {
+        "consumer": "extended_mock/retention.cpp",
+        "provider": "printer_mock/moonraker_mapping.cpp",
+        "symbols": [
+          "_ZN3thm12printer_mock13map_moonrakerERKNS0_14MoonrakerPatchEy"
+        ]
+      },
+      {
+        "consumer": "extended_mock/retention.cpp",
+        "provider": "printer_mock/printer_observation.cpp",
+        "symbols": [
+          "_ZN3thm12printer_mock8Observer5applyERKNS0_7SessionERKNS0_5PatchEy",
+          "_ZN3thm12printer_mock8Observer5beginERKNS0_7ContextEy",
+          "_ZN3thm12printer_mock8Observer6retireEv",
+          "_ZN3thm12printer_mock8Observer7observeEy"
+        ]
+      },
+      {
+        "consumer": "extended_mock/retention.cpp",
+        "provider": "printer_mock/prusalink_mapping.cpp",
+        "symbols": [
+          "_ZN3thm12printer_mock13map_prusalinkERKNS0_16PrusaJobResponseE"
+        ]
+      },
+      {
+        "consumer": "extended_mock/retention.cpp",
+        "provider": "printer_mock/sacp_bed_request.cpp",
+        "symbols": [
+          "_ZN3thm12printer_mock15BedRequestOwner4pollERKNS0_7SessionEy",
+          "_ZN3thm12printer_mock15BedRequestOwner5beginERKNS0_8BedScopeERKNS0_8BedRouteEy",
+          "_ZN3thm12printer_mock15BedRequestOwner6expectERKNS0_7SessionEtyy",
+          "_ZN3thm12printer_mock15BedRequestOwner6retireEv",
+          "_ZN3thm12printer_mock15BedRequestOwner7receiveERKNS0_7SessionESt4spanIKhLj4294967295EEy"
+        ]
+      },
+      {
+        "consumer": "extended_mock/retention.cpp",
+        "provider": "printer_mock/sacp_frame.cpp",
+        "symbols": [
+          "_ZN3thm12printer_mock12inspect_sacpESt4spanIKhLj4294967295EE",
+          "_ZN3thm12printer_mock19inspect_sacp_prefixESt4spanIKhLj4294967295EE"
+        ]
+      },
+      {
+        "consumer": "extended_mock/retention.cpp",
+        "provider": "printer_mock/sacp_stream.cpp",
+        "symbols": [
+          "_ZN3thm12printer_mock10SacpStream4feedERKNS0_7SessionESt4spanIKhLj4294967295EEy",
+          "_ZN3thm12printer_mock10SacpStream4pollERKNS0_7SessionEy",
+          "_ZN3thm12printer_mock10SacpStream4takeERKNS0_7SessionESt4spanIhLj4294967295EEy",
+          "_ZN3thm12printer_mock10SacpStream5beginERKNS0_7SessionEyy",
+          "_ZN3thm12printer_mock10SacpStream6retireEv"
+        ]
+      },
+      {
+        "consumer": "extended_mock/retention.cpp",
+        "provider": "printer_mock/snapmaker_bed.cpp",
+        "symbols": [
+          "_ZN3thm12printer_mock10decode_bedERKNS0_8BedScopeERKNS0_11BedEnvelopeESt4spanIKhLj4294967295EE"
+        ]
+      },
+      {
+        "consumer": "extended_mock/retention.cpp",
+        "provider": "printer_mock/snapmaker_sm2_status.cpp",
+        "symbols": [
+          "_ZN3thm12printer_mock17Sm2StatusObserver5applyERKNS0_9Sm2SampleEy",
+          "_ZN3thm12printer_mock17Sm2StatusObserver5beginERKNS0_8Sm2ScopeEy",
+          "_ZN3thm12printer_mock17Sm2StatusObserver6retireEv",
+          "_ZN3thm12printer_mock17Sm2StatusObserver7observeEy"
+        ]
+      },
+      {
+        "consumer": "extended_mock/retention.cpp",
+        "provider": "printer_mock/snapmaker_u1.cpp",
+        "symbols": [
+          "_ZN3thm12printer_mock10U1Observer5applyERKNS0_7U1QueryEy",
+          "_ZN3thm12printer_mock10U1Observer5beginERKNS0_7ContextERKNS0_15U1QualificationEy",
+          "_ZN3thm12printer_mock10U1Observer6retireEv",
+          "_ZN3thm12printer_mock10U1Observer7observeEy"
+        ]
+      },
+      {
+        "consumer": "extended_mock/retention.cpp",
+        "provider": "update_mock/update_assessment.cpp",
+        "symbols": [
+          "_ZN3thm11update_mock6assessERKNS0_7RequestERKNS0_7ContextERKNS0_11ObservationES9_"
+        ]
+      },
+      {
+        "consumer": "extended_mock/retention.cpp",
+        "provider": "update_mock/update_checkpoint.cpp",
+        "symbols": [
+          "_ZN3thm11update_mock15inspect_restartESt4spanIKhLj4294967295EE",
+          "_ZN3thm11update_mock17decode_checkpointESt4spanIKhLj4294967295EE",
+          "_ZN3thm11update_mock17encode_checkpointERKNS0_10CheckpointE"
+        ]
+      },
+      {
+        "consumer": "extended_mock/retention.cpp",
+        "provider": "update_mock/update_lifecycle.cpp",
+        "symbols": [
+          "_ZN3thm11update_mock9Lifecycle13observe_priorERKNS0_16PriorObservationE",
+          "_ZN3thm11update_mock9Lifecycle5beginERKNS0_7RequestERKNS0_7ContextERKNS0_11ObservationESA_RKNS0_16PriorObservationE",
+          "_ZN3thm11update_mock9Lifecycle6recordERKNS0_5EventE",
+          "_ZN3thm11update_mock9Lifecycle9interruptEv",
+          "_ZNK3thm11update_mock9Lifecycle4viewEv"
+        ]
+      },
+      {
+        "consumer": "extended_mock/retention.cpp",
+        "provider": "update_mock/update_maintenance.cpp",
+        "symbols": [
+          "_ZN3thm11update_mock18assess_maintenanceERKNS0_18MaintenanceContextERKNS0_17MaintenanceInputsE"
+        ]
+      },
+      {
+        "consumer": "extended_mock/retention.cpp",
+        "provider": "update_mock/update_reconciliation.cpp",
+        "symbols": [
+          "_ZN3thm11update_mock17reconcile_restartESt4spanIKhLj4294967295EES3_RKNS0_14RestartContextERKNS0_15BootObservationE"
+        ]
+      },
+      {
+        "consumer": "host/components/thm_app/foundation.cpp",
+        "provider": "host/components/thm_runtime/runtime.cpp",
+        "symbols": [
+          "_ZN3thm7Runtime10initializeEv",
+          "_ZN3thm7Runtime11finish_stopEv",
+          "_ZN3thm7Runtime12request_stopEv",
+          "_ZN3thm7Runtime4stepEv",
+          "_ZN3thm7Runtime5startEv",
+          "_ZN3thm7Runtime7prepareEv"
+        ]
+      },
+      {
+        "consumer": "printer_mock/bambu_mapping.cpp",
+        "provider": "printer_mock/printer_observation.cpp",
+        "symbols": [
+          "_ZN3thm12printer_mock8Observer5applyERKNS0_7SessionERKNS0_5PatchEy",
+          "_ZN3thm12printer_mock8Observer5beginERKNS0_7ContextEy",
+          "_ZN3thm12printer_mock8Observer6retireEv",
+          "_ZN3thm12printer_mock8Observer7observeEy"
+        ]
+      },
+      {
+        "consumer": "printer_mock/sacp_bed_request.cpp",
+        "provider": "printer_mock/sacp_frame.cpp",
+        "symbols": [
+          "_ZN3thm12printer_mock12inspect_sacpESt4spanIKhLj4294967295EE"
+        ]
+      },
+      {
+        "consumer": "printer_mock/sacp_bed_request.cpp",
+        "provider": "printer_mock/snapmaker_bed.cpp",
+        "symbols": [
+          "_ZN3thm12printer_mock10decode_bedERKNS0_8BedScopeERKNS0_11BedEnvelopeESt4spanIKhLj4294967295EE"
+        ]
+      },
+      {
+        "consumer": "printer_mock/sacp_stream.cpp",
+        "provider": "printer_mock/sacp_frame.cpp",
+        "symbols": [
+          "_ZN3thm12printer_mock12inspect_sacpESt4spanIKhLj4294967295EE",
+          "_ZN3thm12printer_mock19inspect_sacp_prefixESt4spanIKhLj4294967295EE"
+        ]
+      },
+      {
+        "consumer": "printer_mock/snapmaker_u1.cpp",
+        "provider": "printer_mock/moonraker_mapping.cpp",
+        "symbols": [
+          "_ZN3thm12printer_mock13map_moonrakerERKNS0_14MoonrakerPatchEy"
+        ]
+      },
+      {
+        "consumer": "printer_mock/snapmaker_u1.cpp",
+        "provider": "printer_mock/printer_observation.cpp",
+        "symbols": [
+          "_ZN3thm12printer_mock8Observer5applyERKNS0_7SessionERKNS0_5PatchEy",
+          "_ZN3thm12printer_mock8Observer5beginERKNS0_7ContextEy",
+          "_ZN3thm12printer_mock8Observer6retireEv",
+          "_ZN3thm12printer_mock8Observer7observeEy"
+        ]
+      },
+      {
+        "consumer": "target_mock/components/thm_hal/mock_hal.cpp",
+        "provider": "target_mock/components/thm_board/mock_board.cpp",
+        "symbols": [
+          "_ZNK3thm9MockBoard7observeEv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/api_witness.cpp",
+        "provider": "network_mock/components/thm_api/mock_ingress.cpp",
+        "symbols": [
+          "_ZN3thm21validate_mock_ingressESt4spanIKhLj4294967295EENS_10TrustScopeEmySt8optionalINS_15AuthObservationEENS_8AuthPortEy"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/api_witness.cpp",
+        "provider": "network_mock/components/thm_auth/mock_auth.cpp",
+        "symbols": [
+          "_ZN3thm8MockAuth4bindENS_15AuthObservationEmby",
+          "_ZN3thm8MockAuth4portEv",
+          "_ZN3thm8MockAuth6revokeENS_10TrustScopeEy",
+          "_ZN3thm8MockAuthC1ENS_10AuthPolicyE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/auth_witness.cpp",
+        "provider": "network_mock/components/thm_auth/mock_auth.cpp",
+        "symbols": [
+          "_ZN3thm8MockAuth10revoke_allEv",
+          "_ZN3thm8MockAuth4bindENS_15AuthObservationEmby",
+          "_ZN3thm8MockAuth4portEv",
+          "_ZN3thm8MockAuth6revokeENS_10TrustScopeEy",
+          "_ZN3thm8MockAuth7observeENS_14TrustTransportESt8optionalINS_15AuthObservationEEy",
+          "_ZN3thm8MockAuth9authorizeERKNS_11AuthRequestESt8optionalINS_15AuthObservationEEy",
+          "_ZN3thm8MockAuthC1ENS_10AuthPolicyE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/entry.cpp",
+        "provider": "extended_mock/retention.cpp",
+        "symbols": [
+          "_Z16retain_extensionv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/entry.cpp",
+        "provider": "target_mock/main/api_witness.cpp",
+        "symbols": [
+          "_Z20combined_api_witnessv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/entry.cpp",
+        "provider": "target_mock/main/auth_witness.cpp",
+        "symbols": [
+          "_Z21combined_auth_witnessv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/entry.cpp",
+        "provider": "target_mock/main/http_witness.cpp",
+        "symbols": [
+          "_Z21combined_http_witnessv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/entry.cpp",
+        "provider": "target_mock/main/mqtt_witness.cpp",
+        "symbols": [
+          "_Z21combined_mqtt_witnessv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/entry.cpp",
+        "provider": "target_mock/main/tls_witness.cpp",
+        "symbols": [
+          "_Z20combined_tls_witnessv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/entry.cpp",
+        "provider": "target_mock/main/unavailable_composition.cpp",
+        "symbols": [
+          "_Z23unavailable_compositionv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/entry.cpp",
+        "provider": "target_mock/main/web_witness.cpp",
+        "symbols": [
+          "_Z20combined_web_witnessv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/entry.cpp",
+        "provider": "target_mock/main/websocket_witness.cpp",
+        "symbols": [
+          "_Z26combined_websocket_witnessv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/entry.cpp",
+        "provider": "target_mock/main/wifi_witness.cpp",
+        "symbols": [
+          "_Z21combined_wifi_witnessv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/http_witness.cpp",
+        "provider": "network_mock/components/thm_http/mock_http_request.cpp",
+        "symbols": [
+          "_ZN3thm15MockHttpRequest13copy_responseENS_15RequestIdentityERKNS_15HttpSessionViewEy",
+          "_ZN3thm15MockHttpRequest16cleanup_completeENS_15RequestIdentityERKNS_15HttpSessionViewEy",
+          "_ZN3thm15MockHttpRequest5beginERKNS_15HttpSessionViewEy",
+          "_ZN3thm15MockHttpRequest6appendENS_15RequestIdentityEjSt4spanIKhLj4294967295EERKNS_15HttpSessionViewEy",
+          "_ZN3thm15MockHttpRequest6cancelEv",
+          "_ZN3thm15MockHttpRequest6decideENS_15RequestIdentityENS_18ApplicationVerdictERKNS_15HttpSessionViewEy",
+          "_ZN3thm15MockHttpRequest7observeERKNS_15HttpSessionViewEy",
+          "_ZN3thm15MockHttpRequest8completeENS_15RequestIdentityERKNS_15HttpSessionViewEy",
+          "_ZN3thm15MockHttpRequest8responseENS_15RequestIdentityEjRKNS_15HttpSessionViewEy",
+          "_ZN3thm15MockHttpRequestC1ENS_13RequestPolicyE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/http_witness.cpp",
+        "provider": "network_mock/components/thm_http/mock_http_session.cpp",
+        "symbols": [
+          "_ZN3thm15MockHttpSession16cleanup_completeENS_19HttpSessionIdentityESt8optionalIyEy",
+          "_ZN3thm15MockHttpSession5beginESt8optionalIyEy",
+          "_ZN3thm15MockHttpSession5eventENS_9HttpEventESt8optionalIyEy",
+          "_ZN3thm15MockHttpSession6cancelEv",
+          "_ZN3thm15MockHttpSession7observeESt8optionalIyEy",
+          "_ZN3thm15MockHttpSessionC1ENS_17HttpSessionPolicyE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/mqtt_witness.cpp",
+        "provider": "network_mock/components/thm_mqtt/mock_mqtt.cpp",
+        "symbols": [
+          "_ZN3thm8MockMqtt11acknowledgeENS_13MqttMessageIdESt8optionalIyEy",
+          "_ZN3thm8MockMqtt12take_inboundENS_13MqttSessionIdESt8optionalIyEy",
+          "_ZN3thm8MockMqtt13inbound_beginENS_13MqttMessageIdEjSt8optionalIyEy",
+          "_ZN3thm8MockMqtt13take_deliveryENS_13MqttSessionIdESt8optionalIyEy",
+          "_ZN3thm8MockMqtt14inbound_appendENS_13MqttMessageIdEjSt4spanIKhLj4294967295EESt8optionalIyEy",
+          "_ZN3thm8MockMqtt16cleanup_completeENS_13MqttSessionIdESt8optionalIyEy",
+          "_ZN3thm8MockMqtt16inbound_completeENS_13MqttMessageIdESt8optionalIyEy",
+          "_ZN3thm8MockMqtt4stepENS_13MqttSessionIdENS_8MqttStepEmSt8optionalIyEy",
+          "_ZN3thm8MockMqtt5beginESt8optionalIyEy",
+          "_ZN3thm8MockMqtt6cancelEv",
+          "_ZN3thm8MockMqtt7enqueueENS_13MqttSessionIdESt4spanIKhLj4294967295EESt8optionalIyEy",
+          "_ZN3thm8MockMqtt7observeESt8optionalIyEy",
+          "_ZN3thm8MockMqtt8dispatchENS_13MqttSessionIdESt8optionalIyEy",
+          "_ZN3thm8MockMqttC1ENS_10MqttPolicyE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/tls_witness.cpp",
+        "provider": "network_mock/components/thm_tls/mock_tls_policy.cpp",
+        "symbols": [
+          "_ZN3thm13MockTlsPolicy10revoke_allEv",
+          "_ZN3thm13MockTlsPolicy5beginENS_10TrustScopeESt8optionalIyEy",
+          "_ZN3thm13MockTlsPolicy6cancelENS_10TrustScopeESt8optionalIyEy",
+          "_ZN3thm13MockTlsPolicy8evaluateERKNS_13TrustEvidenceESt8optionalIyEy",
+          "_ZN3thm13MockTlsPolicyC1ENS_11TrustPolicyE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_app/foundation.cpp",
+        "symbols": [
+          "_ZN3thm20run_foundation_smokeEv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_config/mock_config.cpp",
+        "symbols": [
+          "_ZN3thm10MockConfig6reloadEv",
+          "_ZN3thm10MockConfig6updateERKNS_12ConfigUpdateE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_config/mock_fault_journal.cpp",
+        "symbols": [
+          "_ZN3thm16MockFaultJournal16restore_for_bootEv",
+          "_ZN3thm16MockFaultJournal6recordEm"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_diagnostics/mock_diagnostics.cpp",
+        "symbols": [
+          "_ZN3thm15MockDiagnostics6recordENS_16DiagnosticSignalEm",
+          "_ZN3thm15MockDiagnostics8snapshotESt8optionalINS_16DiagnosticCursorEE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_fan/mock_fan.cpp",
+        "symbols": [
+          "_ZNK3thm7MockFan8evaluateERKNS_18ThermalMockContextERKNS_27ProtectiveCoolingAssessmentESt8optionalIyE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_heater/mock_heater.cpp",
+        "symbols": [
+          "_ZNK3thm10MockHeater8evaluateERKNS_18ThermalMockContextE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_local_ui/mock_local_ui.cpp",
+        "symbols": [
+          "_ZN3thm11MockLocalUi4stopEv",
+          "_ZN3thm11MockLocalUi7projectERKNS_18DiagnosticSnapshotE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_modes/mock_modes.cpp",
+        "symbols": [
+          "_ZN3thm9MockModes4stopEv",
+          "_ZN3thm9MockModes6submitERKNS_11ModeRequestERKNS_12ModeEvidenceE",
+          "_ZN3thm9MockModes7observeERKNS_12ModeEvidenceE",
+          "_ZN3thm9MockModesC1Ey"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_output_gate/mock_output_gate.cpp",
+        "symbols": [
+          "_ZN3thm14MockOutputGate7observeEv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_regulation/mock_regulation.cpp",
+        "symbols": [
+          "_ZN3thm22MockRegulationBoundary8evaluateERKNS_20NumericSnapshotInputE",
+          "_ZN3thm22MockRegulationBoundaryC1ENS_21NumericSnapshotConfigE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_runtime/runtime.cpp",
+        "symbols": [
+          "_ZN3thm7Runtime10initializeEv",
+          "_ZN3thm7Runtime11finish_stopEv",
+          "_ZN3thm7Runtime12request_stopEv",
+          "_ZN3thm7Runtime5startEv",
+          "_ZN3thm7Runtime7prepareEv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_safety/mock_safety.cpp",
+        "symbols": [
+          "_ZN3thm10MockSafety8evaluateERKNS_15MockSafetyInputE",
+          "_ZN3thm10MockSafetyC1ENS_16MockSafetyConfigEyNS_16FaultRestoreViewE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "host/components/thm_sensor/mock_sensor.cpp",
+        "symbols": [
+          "_ZN3thm10MockSensor16control_snapshotESt8optionalIyE",
+          "_ZN3thm10MockSensor8snapshotESt8optionalIyE",
+          "_ZN3thm10MockSensorC1ENS_16MockSensorConfigE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "target_mock/components/thm_board/mock_board.cpp",
+        "symbols": [
+          "_ZNK3thm9MockBoard7observeEv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "target_mock/components/thm_hal/mock_hal.cpp",
+        "symbols": [
+          "_ZNK3thm7MockHal11local_inputEv",
+          "_ZNK3thm7MockHal15input_availableEv",
+          "_ZNK3thm7MockHal19indicator_availableEv",
+          "_ZNK3thm7MockHal3rawENS_10SensorRoleE",
+          "_ZNK3thm7MockHal8feedbackEv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/unavailable_composition.cpp",
+        "provider": "target_mock/components/thm_storage/mock_unavailable_storage.cpp",
+        "symbols": [
+          "_ZNR3thm22MockUnavailableStorage6configEv",
+          "_ZNR3thm22MockUnavailableStorage6faultsEv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/web_witness.cpp",
+        "provider": "web_ui/web_provider.cpp",
+        "symbols": [
+          "_ZN3thm18WebPreviewProvider4bindEv"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/web_witness.cpp",
+        "provider": "web_ui/web_response.cpp",
+        "symbols": [
+          "_ZN3thm16plan_web_previewERKNS_17WebPreviewRequestE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/web_witness.cpp",
+        "provider": "web_ui/web_transport.cpp",
+        "symbols": [
+          "_ZN3thm19WebPreviewTransport4stepERKNS_22WebTransferObservationE",
+          "_ZN3thm19WebPreviewTransport6cancelENS_16WebTransferScopeE",
+          "_ZN3thm19WebPreviewTransportC1ENS_16WebTransportPortERKNS_14WebPreviewPlanERKNS_22WebTransferObservationENS_17WebTransferBudgetE",
+          "_ZN3thm19WebPreviewTransportD1Ev"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/websocket_witness.cpp",
+        "provider": "network_mock/components/thm_websocket/mock_websocket.cpp",
+        "symbols": [
+          "_ZN3thm13MockWebSocket16cleanup_completeENS_11WsSessionIdESt8optionalIyEy",
+          "_ZN3thm13MockWebSocket4stepENS_11WsSessionIdENS_6WsStepEmSt8optionalIyEy",
+          "_ZN3thm13MockWebSocket4takeENS_11WsSessionIdESt8optionalIyEy",
+          "_ZN3thm13MockWebSocket5beginESt8optionalIyEy",
+          "_ZN3thm13MockWebSocket5frameENS_11WsSessionIdEyNS_6WsKindEbSt4spanIKhLj4294967295EESt8optionalIyEy",
+          "_ZN3thm13MockWebSocket6cancelEv",
+          "_ZN3thm13MockWebSocket7observeESt8optionalIyEy",
+          "_ZN3thm13MockWebSocketC1ENS_8WsPolicyE"
+        ]
+      },
+      {
+        "consumer": "target_mock/main/wifi_witness.cpp",
+        "provider": "network_mock/components/thm_wifi/mock_wifi.cpp",
+        "symbols": [
+          "_ZN3thm19MockWifiSupervision11notify_lossEv",
+          "_ZN3thm19MockWifiSupervision16cleanup_completeEyby",
+          "_ZN3thm19MockWifiSupervision4postENS_9LinkEventESt8optionalINS_13WifiIpv4TupleEE",
+          "_ZN3thm19MockWifiSupervision4stopEv",
+          "_ZN3thm19MockWifiSupervision5startEy",
+          "_ZN3thm19MockWifiSupervision7serviceEySt8optionalINS_18WifiHealthEvidenceEE",
+          "_ZN3thm8MockWifiC1ENS_10LinkPolicyE"
+        ]
+      },
+      {
+        "consumer": "update_mock/update_lifecycle.cpp",
+        "provider": "update_mock/update_assessment.cpp",
+        "symbols": [
+          "_ZN3thm11update_mock6assessERKNS0_7RequestERKNS0_7ContextERKNS0_11ObservationES9_"
+        ]
+      },
+      {
+        "consumer": "update_mock/update_reconciliation.cpp",
+        "provider": "update_mock/update_checkpoint.cpp",
+        "symbols": [
+          "_ZN3thm11update_mock15inspect_restartESt4spanIKhLj4294967295EE",
+          "_ZN3thm11update_mock17decode_checkpointESt4spanIKhLj4294967295EE"
+        ]
+      },
+      {
+        "consumer": "web_ui/web_lifecycle.cpp",
+        "provider": "web_ui/web_transfer.cpp",
+        "symbols": [
+          "_ZN3thm18WebPreviewTransfer11acknowledgeENS_12WebAdmissionEmj",
+          "_ZN3thm18WebPreviewTransfer5offerENS_12WebAdmissionEj",
+          "_ZN3thm18WebPreviewTransfer6cancelEv",
+          "_ZN3thm18WebPreviewTransferC1ERKNS_14WebPreviewPlanENS_15WebHeaderCommitENS_12WebAdmissionE"
+        ]
+      },
+      {
+        "consumer": "web_ui/web_provider.cpp",
+        "provider": "web_ui/web_wire.cpp",
+        "symbols": [
+          "_ZN3thm24write_web_preview_headerERKNS_14WebPreviewPlanESt4spanIcLj4294967295EE"
+        ]
+      },
+      {
+        "consumer": "web_ui/web_response.cpp",
+        "provider": "web_ui/web_asset.cpp",
+        "symbols": [
+          "_ZN3thm23select_web_asset_statusEbSt17basic_string_viewIcSt11char_traitsIcEE"
+        ]
+      },
+      {
+        "consumer": "web_ui/web_transfer.cpp",
+        "provider": "web_ui/web_asset.cpp",
+        "symbols": [
+          "_ZN3thm15web_asset_chunkERKNS_16WebAssetResponseEjj",
+          "_ZN3thm24web_asset_representationEv"
+        ]
+      },
+      {
+        "consumer": "web_ui/web_transport.cpp",
+        "provider": "web_ui/web_lifecycle.cpp",
+        "symbols": [
+          "_ZN3thm19WebPreviewLifecycle11acknowledgeERKNS_22WebTransferObservationEmj",
+          "_ZN3thm19WebPreviewLifecycle4pollERKNS_22WebTransferObservationE",
+          "_ZN3thm19WebPreviewLifecycle5offerERKNS_22WebTransferObservationEj",
+          "_ZN3thm19WebPreviewLifecycle6cancelENS_16WebTransferScopeE",
+          "_ZN3thm19WebPreviewLifecycleC1ERKNS_14WebPreviewPlanENS_15WebHeaderCommitERKNS_22WebTransferObservationENS_17WebTransferBudgetE"
+        ]
+      },
+      {
+        "consumer": "web_ui/web_wire.cpp",
+        "provider": "web_ui/web_asset.cpp",
+        "symbols": [
+          "_ZN3thm24web_asset_representationEv"
+        ]
+      }
+    ],
+    "cross_object_candidate_references": 193,
+    "same_object_candidate_references": 0,
+    "ambiguous_or_other_first_party_references": 0,
+    "no_first_party_candidate_references": 100,
+    "weak_undefined_references": 0
+  }
+}

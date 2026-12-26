@@ -105,7 +105,52 @@ def audit(records, graph, *, extended):
             "physical_provider_paths": 0}
 
 
-def main(graph_path, reference_path):
+def audit_symbol_candidates(records, edges, graph, *, extended):
+    """Apply owner rules to observed unique first-party symbol candidates.
+
+    Only the explicit full-link entry -> retention connection lacks a
+    corresponding permitted project-input owner pair.
+    """
+    report = audit(records, graph, extended=extended)
+    owners = report["owners_by_source"]
+    modules = {m["id"]: m for m in graph["modules"]}
+    allowed = {}
+    for name in set(owners.values()) & set(modules):
+        node = modules[name]
+        deps = set(node["public_deps"] + node["private_deps"] +
+                   node.get("profile_private_deps", {}).get("target_mock", []))
+        if name == graph["policy"]["sole_composition_root"]:
+            deps |= set(graph["profiles"]["target_mock"]["enabled"]) | NETWORK
+        allowed[name] = deps | {name}
+    allowed["fixture:composition"] = set(graph["profiles"]["target_mock"]["enabled"]) | NETWORK | {
+        "fixture:composition", "fixture:web"}
+    allowed["fixture:web"] = {"fixture:web"}
+    if extended:
+        allowed.update({"fixture:retention": {"fixture:retention", "fixture:printer", "fixture:update"},
+                        "fixture:printer": {"fixture:printer"}, "fixture:update": {"fixture:update"}})
+    seen, pairs = set(), set()
+    references = 0
+    for edge in edges:
+        consumer, provider, names = edge["consumer"], edge["provider"], edge["symbols"]
+        key = (consumer, provider)
+        require(consumer in owners and provider in owners and consumer != provider and key not in seen and
+                isinstance(names, list) and bool(names) and all(isinstance(n, str) and n for n in names) and
+                names == sorted(set(names)), "symbol candidate edge inventory")
+        seen.add(key)
+        c, p = owners[consumer], owners[provider]
+        entry_retention = (extended and key == ("target_mock/main/entry.cpp", "extended_mock/retention.cpp")
+                           and names == ["_Z16retain_extensionv"])
+        require(p != graph["policy"]["physical_provider"] and (p in allowed[c] or entry_retention),
+                "unapproved symbol candidate owner: " + consumer + " -> " + provider)
+        references += len(names)
+        if c != p:
+            pairs.add((c, p))
+    return {"candidate_edges": len(seen), "candidate_references": references,
+            "cross_owner_pairs": [list(p) for p in sorted(pairs)],
+            "final_link_resolution_verified": False}
+
+
+def main(graph_path, reference_path, symbol_path=None):
     raw = Path(graph_path).read_bytes()
     graph = json.loads(raw)
     reference = json.loads(Path(reference_path).read_text())
@@ -117,11 +162,22 @@ def main(graph_path, reference_path):
             base["module_units"] == full["module_units"] == 24 and
             base["fixture_units"] == 17 and full["fixture_units"] == 33,
             "architecture classification inventory")
+    symbol_report = None
+    if symbol_path is not None:
+        symbols = json.loads(Path(symbol_path).read_text())
+        require(symbols["scope"] == "BOUNDED_MOCK_FIRST_PARTY_SYMBOL_CANDIDATE_REFERENCE_ONLY" and
+                symbols["sdkconfig_sha256"] == reference["sdkconfig_sha256"],
+                "architecture symbol reference context")
+        symbol_report = {name: audit_symbol_candidates(reference[name], symbols[name]["candidate_edges"],
+                         graph, extended=name == "full") for name in ("baseline", "full")}
+        for name in ("baseline", "full"):
+            require(symbol_report[name]["candidate_references"] ==
+                    symbols[name]["cross_object_candidate_references"], "architecture symbol count mismatch")
     print("THERMION_MOCK_ARCHITECTURE_AUDIT " + json.dumps({
         "scope": "REFERENCE_TRANSITIVE_PROJECT_OWNER_AUDIT_ONLY",
         "graph_sha256": hashlib.sha256(raw).hexdigest(),
         "graph_revision": graph["revision"], "reference_commit": reference["tested_commit"],
-        "baseline": base, "full": full, "direct_module_edges_verified": False,
+        "baseline": base, "full": full, "symbol_candidate_audit": symbol_report, "direct_module_edges_verified": False,
         "sdk_graph_verified": False, "product_isolation_verified": False,
         "physical_operation_authorized": False}, sort_keys=True))
 

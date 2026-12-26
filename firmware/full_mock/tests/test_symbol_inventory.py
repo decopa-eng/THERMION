@@ -1,6 +1,8 @@
 """Synthetic symbol observation tests; no target measurements fabricated."""
 import unittest
-from symbol_inventory import parse_nm, observe
+import json
+from pathlib import Path
+from symbol_inventory import parse_nm, observe, require_reference
 
 
 def unit(symbols):
@@ -45,3 +47,49 @@ class SymbolInventoryTests(unittest.TestCase):
         inventory["a.cpp"]["object_sha256"] = "invalid"
         with self.assertRaisesRegex(ValueError, "symbol object identity"):
             observe(inventory, inventory)
+
+
+    def reference_fixture(self):
+        reference = json.loads((Path(__file__).resolve().parents[1] /
+                                "symbol-reference-rev235.json").read_text())
+        paths = json.loads((Path(__file__).resolve().parents[1] /
+                            "dependency-reference-rev231.json").read_text())
+        def receipt(name):
+            objects = {p: {"object_sha256": "a"*64} for p in paths[name]}
+            observation = {**reference[name], "scope": "RELOCATABLE_OBJECT_UNIQUE_STRONG_FIRST_PARTY_CANDIDATES_ONLY",
+                           "final_link_resolution_verified": False, "units": dict(objects)}
+            return {"units": len(objects), "objects": objects, "symbol_observation": observation,
+                    "sdkconfig_sha256": reference["sdkconfig_sha256"]}
+        return reference, receipt("baseline"), receipt("full")
+
+    def test_reference_match(self):
+        ref, base, full = self.reference_fixture()
+        self.assertEqual(require_reference(base, full, ref)["full_candidate_edges"], 69)
+
+    def test_reference_edge_drift(self):
+        ref, base, full = self.reference_fixture()
+        full["symbol_observation"]["candidate_edges"] = full["symbol_observation"]["candidate_edges"][:-1]
+        with self.assertRaisesRegex(ValueError, "candidate edge drift full"):
+            require_reference(base, full, ref)
+
+    def test_reference_category_drift(self):
+        ref, base, full = self.reference_fixture()
+        base["symbol_observation"]["no_first_party_candidate_references"] += 1
+        with self.assertRaisesRegex(ValueError, "category drift baseline"):
+            require_reference(base, full, ref)
+
+    def test_reference_object_mismatch(self):
+        ref, base, full = self.reference_fixture()
+        source = next(iter(full["objects"]))
+        full["symbol_observation"]["units"][source] = {"object_sha256": "b"*64}
+        with self.assertRaisesRegex(ValueError, "object mismatch"):
+            require_reference(base, full, ref)
+
+    def test_reference_context_and_identity(self):
+        ref, base, full = self.reference_fixture()
+        full["sdkconfig_sha256"] = "bad"
+        with self.assertRaisesRegex(ValueError, "reference context full"):
+            require_reference(base, full, ref)
+        ref["run_id"] = 0
+        with self.assertRaisesRegex(ValueError, "reference identity"):
+            require_reference(base, full, ref)
