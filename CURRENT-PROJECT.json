@@ -7046,7 +7046,7 @@
       "observed_resource_regressions": 0,
       "reference_guard": {
         "revision": 238,
-        "status": "CANDIDATE_PENDING_CI",
+        "status": "ALL_SEVEN_WORKFLOWS_SUCCESS",
         "scope": "BOUNDED_MOCK_LINKED_SYMBOL_NAME_REFERENCE_ONLY",
         "reference_path": "firmware/full_mock/linked-name-reference-rev237.json",
         "reference_commit": "af6d31d3c0d8a4cc92b5835ee126794004295b45",
@@ -7056,7 +7056,39 @@
         "expected_normal_test_methods": 188,
         "explicit_review_required_for_reference_update": true,
         "final_link_resolution_verified": false,
-        "physical_operation_authorized": false
+        "physical_operation_authorized": false,
+        "tested_commit": "6c31e08d2a57c7948d02250ba7d63a141588428c",
+        "normal_run_id": 51975673230,
+        "normal_job_id": 160700360124,
+        "normal_tests_verified": 188,
+        "fixed_run_id": 51975673212,
+        "fixed_job_id": 160700360273,
+        "mapped_run_id": 51975673239,
+        "mapped_job_id": 160700360261,
+        "consistency_run_ids": [
+          51975673183,
+          51975673177,
+          51975673200,
+          51975673176
+        ],
+        "matched_build_attempts": 5,
+        "observed_regressions": 0,
+        "warning_error_markers": 0
+      },
+      "map_cross_reference_observation": {
+        "revision": 239,
+        "input_commit": "6c31e08d2a57c7948d02250ba7d63a141588428c",
+        "status": "CANDIDATE_PENDING_CI",
+        "scope": "GNU_LD_MAP_EXACT_EXTERNAL_NAME_ROWS_ONLY",
+        "added_test_methods": 5,
+        "expected_normal_test_methods": 193,
+        "observed_prior_full_external_unique_names": 17,
+        "target_table_presence_verified": false,
+        "provider_identity_verified": false,
+        "final_link_resolution_verified": false,
+        "runtime_measured": false,
+        "physical_operation_authorized": false,
+        "product_tasks_closed": 0
       }
     },
     "first_party_symbol_observation": {
