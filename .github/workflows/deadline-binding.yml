@@ -1,0 +1,42 @@
+name: Host deadline health binding
+on:
+  push:
+    paths:
+      - 'tools/test_deadline_binding.cpp'
+      - '.github/workflows/deadline-binding.yml'
+      - 'firmware/host/components/**'
+  pull_request:
+    paths:
+      - 'tools/test_deadline_binding.cpp'
+      - '.github/workflows/deadline-binding.yml'
+      - 'firmware/host/components/**'
+permissions:
+  contents: read
+jobs:
+  host-deadline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        sanitizer: [OFF, ON]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compile and execute actual safety consumer and deadline witness
+        shell: bash
+        run: |
+          set -euo pipefail
+          opts=()
+          if [[ "${{ matrix.sanitizer }}" == "ON" ]]; then
+            opts=(-fsanitize=address,undefined -fno-omit-frame-pointer -no-pie)
+          fi
+          inc=()
+          for path in firmware/host/components/*/include; do
+            inc+=("-I$path")
+          done
+          g++ -std=gnu++23 -O1 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror "${opts[@]}" "${inc[@]}" \
+            tools/test_deadline_binding.cpp \
+            firmware/host/components/thm_safety/mock_safety.cpp \
+            -o /tmp/thm-deadline-binding
+          /tmp/thm-deadline-binding
