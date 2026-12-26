@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "revision": 289,
+  "status": "CI_VERIFICATION_PENDING",
+  "scope": "SAME_AGENT_HOST_ONLY_HISTORICAL_OUTPUT_STATUS_WITNESS",
+  "candidate_commit": "50d645800240f3e06fe42b603c98d152fe84f871",
+  "previous_verified_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV288.json",
+    "blob_sha": "999ce8b7e24fe2159ea6e5ac601f6053bce3d971"
+  },
+  "source_blobs": {
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923",
+    "spec/MODULE-PORTS.json": "c2a2dfb84359d285d6e76852226c88c73991fd76",
+    "firmware/host/components/thm_contracts/include/thm/output_status_contracts.hpp": "fd1c20445a04c92212576f9538390dba1e598fdd",
+    "firmware/host/components/thm_output_gate/include/thm/mock_output_status.hpp": "e06dbb5b4411abfdfab26789b7d0a0bc44a34470",
+    "firmware/host/components/thm_diagnostics/include/thm/mock_output_status_reader.hpp": "5381fcfff7cb1d944c4561202b8ae907ecdf0059",
+    "firmware/host/components/thm_safety/include/thm/mock_output_feedback.hpp": "335e3196827eb746959086fa5649830edf34ce9a",
+    "tools/test_output_status_binding.cpp": "003476e44aea594a96ea8987be642d9f31228262",
+    ".github/workflows/output-status-binding.yml": "4be010e028c060a9ec2dcf2fce7c87834c258143",
+    "firmware/host/components/thm_runtime/runtime.cpp": "a53a5ea6bc66fcdd3659f46376540607ff4d0b41",
+    "firmware/host/components/thm_runtime/include/thm/runtime.hpp": "3264875547ebcc579bdc9e969d896cad71667a8c",
+    "firmware/host/components/thm_output_gate/mock_output_gate.cpp": "c0cc08fdaae19c5dd3d70ea95201e5bee53c035f",
+    "firmware/host/components/thm_output_gate/include/thm/mock_output_gate.hpp": "1b5631f7469cda3bf5983b1ee9f833903547bac6",
+    "firmware/host/components/thm_contracts/include/thm/gate_contracts.hpp": "18de7577502922c4049e6b5ef30c6025564e7bbe",
+    "firmware/host/components/thm_runtime/include/thm/mock_runtime_output_request.hpp": "26918c3363ea5d458432eaa264a5e5f5fa2a7f4c",
+    "firmware/host/components/thm_contracts/include/thm/output_request_contracts.hpp": "df7916fefd8028c37a516817ed48613e9263cfd1",
+    "firmware/host/components/thm_platform/include/thm/manual_clock.hpp": "af9002215a3b92df28643bf5871c542130fd39da"
+  },
+  "binding": {
+    "id": "BIND-15",
+    "port": "output_status",
+    "provider": "thm_output_gate",
+    "consumers": [
+      "thm_safety",
+      "thm_runtime",
+      "thm_diagnostics"
+    ],
+    "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+    "runtime_binding_verified": false,
+    "product_acceptance": false,
+    "independent_acceptance": false
+  },
+  "technical_change": "Opt-in serialized wrapper captures last completed actual gate request or observation and its denial result; runtime dispatch forwards via wrapper, diagnostic reader rejects malformed history, safety-facing helper returns unknown physical feedback. No synthesized physical effect or actual application, no cached fallback on absent port.",
+  "ci": {
+    "run_id": 52014690091,
+    "jobs": [
+      {
+        "id": 160824916231,
+        "name": "host-output-status (OFF)",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 160824916515,
+        "name": "host-output-status (ON)",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "tests_verified": false
+  },
+  "counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 0,
+    "new_partial_assertion_anchors": 0,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 1,
+    "bindings_with_partial_fixture_assertion": 29,
+    "bindings_without_partial_fixture_assertion": 33
+  },
+  "limitations": [
+    "Only operations through wrapper are captured; direct calls to gate are not observed. Historical record is not current state, permission or physical off evidence.",
+    "Safety helper is not full MockSafety evaluation integration; runtime dispatch path only, no full status consumer integration.",
+    "No timestamps, physical feedback, target qualification, physical operation or product acceptance.",
+    "Both CI profiles and Rev288 guard must be verified before promotion."
+  ],
+  "next": "Check exact CI jobs and Rev288 guard, fix failures, repeat source checks before promotion.",
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
