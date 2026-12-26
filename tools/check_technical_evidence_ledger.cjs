@@ -53,3 +53,46 @@ function selftest(d,a,b,c,source){
 const d=j("spec/review/DECISIONS.json"),a=j("spec/review/TECHNICAL-EVIDENCE-REV265.json"),b=j("spec/review/TECHNICAL-EVIDENCE-REV266.json"),c=j("spec/review/TECHNICAL-EVIDENCE-REV267.json");
 if(b.previous_ledger.blob_sha!==read("spec/review/TECHNICAL-EVIDENCE-REV265.json").sha||c.previous_ledger.blob_sha!==read("spec/review/TECHNICAL-EVIDENCE-REV266.json").sha)throw Error("historical ledger blob drift");
 console.log("THERMION_TECHNICAL_LEDGER "+JSON.stringify(selftest(d,a,b,c,read)));
+
+function validate268(v,read){
+ const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),sorted=a=>[...new Set(a)].sort();
+ const pins=["spec/MODULE-GRAPH.json","spec/MODULE-PORTS.json","spec/review/TECHNICAL-EVIDENCE-REV265.json","spec/review/TECHNICAL-EVIDENCE-REV267.json","firmware/full_mock/dependency-reference-rev231.json","firmware/host/tests/config_tests.cpp","spec/review/DECISIONS.json","firmware/host/tests/runtime_tests.cpp","firmware/host/tests/local_ui_tests.cpp"];
+ req(eq(sorted(Object.keys(v.source_blobs)),sorted(pins)),"Rev268 source inventory");
+ for(const p of pins)req(v.source_blobs[p]===read(p).sha,"Rev268 source pin "+p);
+ const [g,p,a,c,d]=pins.slice(0,5).map(x=>JSON.parse(read(x).content));
+ const own=x=>{const q=x.split("/");return ["host","network_mock","target_mock"].includes(q[0])&&q[1]==="components"?q[2]:null;};
+ const units=Object.keys(d.full).sort(),inputs=sorted(Object.values(d.full).flat()),prev=a.rows.filter(x=>x.type==="MODULE"),oldPorts=a.rows.filter(x=>x.type==="PORT");
+ req(v.product_acceptance===false&&v.physical_operation_authorized===false&&v.modules.length===33&&v.port_rows.length===62&&v.remaining_requirements.length===31,"Rev268 scope/count");
+ req(eq(v.modules.map(x=>x.id),g.modules.map(x=>x.id)),"Rev268 module order");
+ for(const [i,x] of v.modules.entries()){
+  const m=g.modules[i],pr=prev[i],u=units.filter(y=>own(y)===m.id);
+  req(x.id===pr.id&&x.category===pr.category&&eq(x.public_deps,m.public_deps)&&eq(x.private_deps,m.private_deps)&&eq(x.declared_profiles,Object.entries(g.profiles).filter(([,q])=>q.enabled.includes(x.id)).map(([k])=>k)),"Rev268 module declaration "+x.id);
+  req(eq(x.recorded_units,u)&&eq(x.recorded_other_inputs,inputs.filter(y=>own(y)===x.id&&!units.includes(y)))&&eq(x.grouped_fixture_units_nonexclusive,pr.fixture_group?units.filter(y=>y.startsWith(pr.fixture_group+"/")):[])&&eq(x.recorded_transitive_owner_inputs,sorted(u.flatMap(y=>d.full[y].map(own).filter(z=>z&&z!==x.id)))),"Rev268 module evidence "+x.id);
+  req(x.runtime_lifetime_verified===false&&x.product_acceptance===false&&x.independent_acceptance===false&&x.product_provider_identity===null,"Rev268 module promotion");
+ }
+ const by=new Map(v.modules.map(x=>[x.id,x]));
+ const fixtures={"BIND-01":["firmware/host/tests/runtime_tests.cpp",69,96,"thm_runtime"],"BIND-09":["firmware/host/tests/local_ui_tests.cpp",23,50,"thm_local_ui"],"BIND-10":["firmware/host/tests/local_ui_tests.cpp",45,85,"thm_local_ui"],"BIND-17":["firmware/host/tests/config_tests.cpp",41,80,"thm_config"]};
+ function anchor(e,expected){req(e&&e.path===expected[0]&&e.line_start===expected[1]&&e.line_end===expected[2]&&e.blob_sha===read(e.path).sha&&eq(e.source_lines,read(e.path).content.split("\n").slice(e.line_start-1,e.line_end))&&e.tested_commit==="6d95e43e995407f50fc2faca756fb119d21f2c63"&&e.run_id===51995024707&&eq(e.job_ids,[160761767431,160761767761]),"Rev268 anchor identity");if(expected[3])req(e.consumer===expected[3],"Rev268 fixture consumer");}
+ for(const [i,x] of v.port_rows.entries()){
+  const b=p.bindings[i],pr=oldPorts[i],provider=by.get(b.provider);
+  req(x.id===pr.id&&x.port===b.id&&x.provider===b.provider&&eq(x.profiles,b.profiles)&&x.kind===b.kind&&x.contract===b.contract&&eq(x.consumers.map(y=>y.consumer),b.consumers),"Rev268 binding declaration "+x.id);
+  const category=b.provider.startsWith("fixture:")?"SYNTHETIC_FIXTURE_ONLY":b.id==="raw_actuator"?"PHYSICAL_BACKEND_EXCLUDED":b.id==="permit"?"DENIAL_ONLY_NO_POSITIVE_PERMIT":!b.profiles.some(y=>y!=="product_candidate")?"PRODUCT_ONLY_DECLARATION":provider.category==="UNAVAILABLE_PROVIDER_MOCK"?"UNAVAILABLE_PROVIDER_WITNESS":"BOUNDED_MOCK_ENDPOINTS";
+  req(x.category===category&&x.provider_category===(provider?.category??"FIXTURE_ONLY"),"Rev268 binding category "+x.id);
+  for(const y of x.consumers){const owner=by.get(y.consumer);req(y.category===owner.category&&eq(y.consumer_units_with_recorded_provider_input,provider?owner.recorded_units.filter(u=>d.full[u].some(z=>own(z)===b.provider)):[]),"Rev268 recorded input "+x.id);}
+  if(fixtures[x.id])anchor(x.partial_fixture_assertion,fixtures[x.id]);else req(!x.partial_fixture_assertion,"Rev268 unreviewed fixture anchor");
+  req(x.runtime_binding_verified===false&&x.product_acceptance===false&&x.independent_acceptance===false,"Rev268 port promotion");
+ }
+ const gaps=c.rows.filter(x=>!x.assertion);
+ req(eq(v.remaining_requirements.map(x=>x.id),gaps.map(x=>x.id)),"Rev268 remaining identities");
+ for(const [i,x] of v.remaining_requirements.entries()){const q=gaps[i];req(eq(x.required_evidence,q.required_evidence)&&x.next_evidence===q.next_required_evidence&&x.host_assertion_applicable===q.required_evidence.some(y=>y==="host"||y==="host model")&&x.disposition===(x.id==="THM-NR-22-03"?"PARTIAL_HOST_ASSERTION_ANCHORED":"RETAINED_REQUIRED_EVIDENCE_OPEN")&&x.product_acceptance===false&&x.independent_acceptance===false&&x.whole_objective_executed===false,"Rev268 gap scope");}
+ req(v.assertion.id==="THM-NR-22-03"&&v.assertion.tier==="BOUNDED_PARTIAL_ASSERTION_NOT_WHOLE_OBJECTIVE","Rev268 assertion tier");anchor(v.assertion,[pins[5],39,51]);
+ const expected={original_inventory:249,modules_reviewed:33,bindings_reviewed:62,bindings_with_recorded_direct_consumer_provider_input:v.port_rows.filter(x=>x.consumers.some(y=>y.consumer_units_with_recorded_provider_input.length)).length,requirements_reclassified:31,new_partial_assertion_anchors:1,total_partial_assertion_anchored:59,remaining_without_direct_assertion:30,remaining_with_host_or_host_model_tier:v.remaining_requirements.filter(x=>x.id!==v.assertion.id&&x.host_assertion_applicable).length,formal_independent_pending:249,product_tasks_closed:0,bindings_with_partial_fixture_assertion:4,bindings_without_partial_fixture_assertion:58};
+ req(eq(v.counts,expected),"Rev268 derived counts");
+ return expected;
+}
+function selftest268(v,read){
+ const out=validate268(v,read);const cases=[x=>x.modules.pop(),x=>x.modules[0].recorded_units.push("invented"),x=>x.modules[1].runtime_lifetime_verified=true,x=>x.modules[4].category="DIRECT_MOCK_UNIT",x=>x.port_rows.reverse(),x=>x.port_rows[13].category="BOUNDED_MOCK_ENDPOINTS",x=>x.port_rows[9].runtime_binding_verified=true,x=>x.port_rows[9].partial_fixture_assertion.consumer="thm_runtime",x=>x.port_rows[9].partial_fixture_assertion.source_lines[0]="forged",x=>x.port_rows[1].partial_fixture_assertion=x.port_rows[9].partial_fixture_assertion,x=>x.remaining_requirements.pop(),x=>x.remaining_requirements[0].host_assertion_applicable=false,x=>x.assertion.run_id=1,x=>x.counts.remaining_without_direct_assertion=0,x=>x.source_blobs["spec/MODULE-GRAPH.json"]="bad",x=>x.product_acceptance=true];
+ let negative=0;for(const m of cases){const q=JSON.parse(JSON.stringify(v));m(q);let rejected=false;try{validate268(q,read)}catch{rejected=true}if(!rejected)throw Error("Rev268 negative fixture accepted "+negative);negative++;}
+ return {...out,negative_cases_rejected:negative};
+}
+console.log("THERMION_OWNERSHIP_LEDGER "+JSON.stringify(selftest268(j("spec/review/TECHNICAL-EVIDENCE-REV268.json"),read)));
