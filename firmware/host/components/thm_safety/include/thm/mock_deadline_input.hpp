@@ -20,8 +20,9 @@ namespace thm {
     }
 }
 [[nodiscard]] inline MockSafetyDecision evaluate_with_mock_deadline(
-    MockSafety& safety,MockSafetyInput input,MockDeadlineObservation const& evidence) noexcept {
-    input.deadline=mock_deadline_evidence(evidence,input.now);
+    MockSafety& safety,MockSafetyInput input,MockDeadlinePort provider) noexcept {
+    // Read current provider state at evaluation, not a caller-supplied cache.
+    input.deadline=mock_deadline_evidence(provider.current(),input.now);
     return safety.evaluate(input);
 }
 }
