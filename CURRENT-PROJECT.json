@@ -23733,7 +23733,7 @@
     "ingress_result_storage_experiment": {
       "revision": 191,
       "input_commit": "26b91cafff01241e920ba58e3ff4139b287a9f38",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "REJECTED_BASELINE_FLASH_GROWTH_RESTORATION_PENDING_CI",
       "scope": "PRIVATE_NON_ACTUATING_FIXTURE_INGRESS_RESULT_STORAGE_ONLY",
       "baseline_frame_bytes": 240,
       "added_checks_per_profile": 12,
@@ -23743,7 +23743,58 @@
       "total_function_limits": 343,
       "baseline_and_full_section_limits_each": 12,
       "physical_operation_authorized": false,
-      "product_tasks_closed": 0
+      "product_tasks_closed": 0,
+      "tested_commit": "dabf9c16e819595c0fa7f2b4366e8818adb5cae4",
+      "host": {
+        "run_id": 51874169398,
+        "jobs": [
+          160378129968,
+          160378130449
+        ],
+        "conclusion": "success",
+        "checkout_verified": true,
+        "ctest_per_profile": 113,
+        "auth_api_checks_per_profile": 453,
+        "full_host_checks_per_profile": 93,
+        "warning_and_sanitizer_error_markers": 0
+      },
+      "consistency_runs": [
+        51874169389,
+        51874169393,
+        51874169465,
+        51874169367
+      ],
+      "full": {
+        "run_id": 51874169397,
+        "job_id": 160378130094,
+        "conclusion": "failure",
+        "checkout_verified": true,
+        "error": "baseline section growth .flash.text",
+        "warning_markers": 0
+      },
+      "isolated": {
+        "run_id": 51874169372,
+        "job_id": 160378130070,
+        "conclusion": "success",
+        "checkout_verified": true,
+        "ingress_text_bytes": 586,
+        "ingress_max_static_frame_bytes": 256,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "warning_markers": 0,
+        "linked_image": false
+      },
+      "combined_run_id": 51874169451,
+      "restoration": {
+        "status": "SOURCE_RESTORED_REGRESSION_PENDING",
+        "baseline_commit": "26b91cafff01241e920ba58e3ff4139b287a9f38",
+        "restored_path": "firmware/network_mock/components/thm_api/mock_ingress.cpp",
+        "restored_blob": "956cf5395cee9da31f50d78208acded93146c57e",
+        "retained_test_blob": "0dd4ef63bea012746786338d3ac2c2380aff8004",
+        "added_tests_retained": 12,
+        "physical_operation_authorized": false,
+        "product_tasks_closed": 0
+      }
     }
   },
   "wf12": {
