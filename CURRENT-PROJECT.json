@@ -8144,7 +8144,7 @@
           "checker_commit": "0c05df80735782632034b92ee6159186afc52a41",
           "ci_integration_commit": "1a009f10ac26ab84faedc629dde5dd0b840325ad",
           "local_logic_selftest_negative_cases": 18,
-          "ci_status": "PENDING_OR_NOT_YET_VERIFIED",
+          "ci_status": "SUCCESS",
           "deepened_requirements": 32,
           "new_partial_assertion_anchors": 1,
           "static_synthetic_anchors": 4,
@@ -8153,7 +8153,10 @@
           "formal_independent_pending": 249,
           "product_tasks_closed": 0,
           "product_acceptance": false,
-          "physical_operation_authorized": false
+          "physical_operation_authorized": false,
+          "verified_ci_run_id": 51999262046,
+          "verified_ci_job_id": 160775366801,
+          "ci_negative_cases_rejected": 18
         }
       }
     },
