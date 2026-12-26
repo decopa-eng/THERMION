@@ -91,6 +91,35 @@ def observe(map_report, build, toolchain, inspect_member):
             "physical_operation_authorized": False}
 
 
+class ArchiveSnapshots:
+    """Reuse one private regular-archive snapshot per capture, not across builds."""
+
+    def __init__(self, directory, ar, run):
+        self.directory = directory
+        self.ar = ar
+        self.run = run
+        self.snapshots = {}
+
+    def member(self, archive, member):
+        if archive not in self.snapshots:
+            raw = archive.read_bytes()
+            require(raw.startswith(b"!<arch>\n"), "not a regular archive")
+            identity = digest(raw)
+            snapshot = self.directory / ("archive-" + str(len(self.snapshots)) + ".a")
+            snapshot.write_bytes(raw)
+            listing = self.run(self.ar, "t", snapshot)
+            self.snapshots[archive] = (snapshot, identity, listing)
+        snapshot, identity, listing = self.snapshots[archive]
+        unique_member(listing, member)
+        return identity, self.run(self.ar, "p", snapshot, member)
+
+    def verify(self):
+        # Retain full original and snapshot byte integrity checks at capture end.
+        for archive, (snapshot, identity, _) in self.snapshots.items():
+            require(digest(archive.read_bytes()) == identity, "archive changed during observation")
+            require(digest(snapshot.read_bytes()) == identity, "archive snapshot changed during observation")
+
+
 def capture(map_report, build):
     require(build in (Path("/work/target_mock/build"), Path("/work-alt/target_mock/build")),
             "archive capture outside disposable build")
@@ -106,24 +135,26 @@ def capture(map_report, build):
         return subprocess.run([str(a) for a in args], check=True,
                               stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout
 
-    def inspect(archive, member):
-        before = digest(archive.read_bytes())
-        unique_member(run(ar, "t", archive), member)
-        raw = run(ar, "p", archive, member)
-        require(len(raw) >= 20 and raw[:6] == b"\x7fELF\x01\x01" and
-                int.from_bytes(raw[16:18], "little") == 1 and
-                int.from_bytes(raw[18:20], "little") == 243,
-                "archive member not a little-endian RISC-V ELF32 relocatable")
-        with tempfile.TemporaryDirectory(prefix="thm-archive-") as directory:
-            obj = Path(directory) / "member.o"
+    with tempfile.TemporaryDirectory(prefix="thm-archives-") as directory:
+        private = Path(directory)
+        snapshots = ArchiveSnapshots(private, ar, run)
+
+        def inspect(archive, member):
+            before, raw = snapshots.member(archive, member)
+            require(len(raw) >= 20 and raw[:6] == b"\x7fELF\x01\x01" and
+                    int.from_bytes(raw[16:18], "little") == 1 and
+                    int.from_bytes(raw[18:20], "little") == 243,
+                    "archive member not a little-endian RISC-V ELF32 relocatable")
+            obj = private / "member.o"
             obj.write_bytes(raw)
             definitions = symbol_inventory.parse_nm(
                 run(nm, "-P", "-g", "--defined-only", obj).decode("utf-8"))
-        require(digest(archive.read_bytes()) == before, "archive changed during observation")
-        return {"archive_sha256": before, "member_sha256": digest(raw),
-                "definitions": definitions, "section_observation": archive_section_inventory.observe(raw)}
+            return {"archive_sha256": before, "member_sha256": digest(raw),
+                    "definitions": definitions, "section_observation": archive_section_inventory.observe(raw)}
 
-    return observe(map_report, build, toolchain, inspect)
+        result = observe(map_report, build, toolchain, inspect)
+        snapshots.verify()
+        return result
 
 
 REFERENCE_SCOPE = "MOCK_ARCHIVE_MEMBER_SECTION_REFERENCE_ONLY"

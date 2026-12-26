@@ -7273,7 +7273,7 @@
                 "reference_guard": {
                   "revision": 244,
                   "input_commit": "7508f7cdb69582dd08d75cb27ab0b16f9f922a6d",
-                  "status": "CANDIDATE_PENDING_CI",
+                  "status": "NORMAL_AND_CONSISTENCY_VERIFIED_COMPARISONS_PENDING",
                   "scope": "MOCK_ARCHIVE_MEMBER_SECTION_REFERENCE_ONLY",
                   "reference_path": "firmware/full_mock/archive-member-reference-rev243.json",
                   "reference_blob": "cf666b79c8ddf52d373d543a3eaa0201a2fe7630",
@@ -7287,7 +7287,44 @@
                   "final_link_resolution_verified": false,
                   "runtime_equivalence_verified": false,
                   "physical_operation_authorized": false,
-                  "product_tasks_closed": 0
+                  "product_tasks_closed": 0,
+                  "tested_commit": "ffb5519b72d237588503cbfbc875e39577c69bce",
+                  "normal_run_id": 51979582481,
+                  "normal_job_id": 160712698228,
+                  "normal_tests_verified": 213,
+                  "fixed_run_id": 51979582487,
+                  "fixed_job_id": 160712698059,
+                  "mapped_run_id": 51979582514,
+                  "mapped_job_id": 160712698215,
+                  "consistency_run_ids": [
+                    51979582531,
+                    51979582562,
+                    51979582556,
+                    51979582475
+                  ],
+                  "verified_build_run_ids": [
+                    51979582481,
+                    51979582487
+                  ],
+                  "matched_build_attempts": 3,
+                  "observed_resource_regressions": 0,
+                  "snapshot_candidate": {
+                    "revision": 245,
+                    "input_commit": "ffb5519b72d237588503cbfbc875e39577c69bce",
+                    "status": "CANDIDATE_PENDING_CI",
+                    "scope": "EVIDENCE_TOOL_IO_ONLY",
+                    "added_test_methods": 3,
+                    "expected_normal_test_methods": 216,
+                    "expected_archive_listing_calls_before": 26,
+                    "expected_archive_listing_calls_after": 5,
+                    "expected_original_full_read_calls_before": 52,
+                    "expected_original_full_read_calls_after": 10,
+                    "expected_snapshot_verification_reads": 5,
+                    "wall_time_measured": false,
+                    "device_resource_savings_measured": false,
+                    "physical_operation_authorized": false,
+                    "product_tasks_closed": 0
+                  }
                 }
               }
             }

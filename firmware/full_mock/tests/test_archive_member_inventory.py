@@ -6,7 +6,7 @@ import json
 from copy import deepcopy
 
 from archive_member_inventory import (candidate, observe, unique_member, canonical_digest,
-                                      reference_mode, require_reference)
+                                      reference_mode, require_reference, ArchiveSnapshots)
 
 
 def report(*rows):
@@ -142,3 +142,49 @@ class ArchiveMemberTests(unittest.TestCase):
         bad["archive_member_observation"]["runtime_measured"] = True
         with self.assertRaisesRegex(ValueError, "observation scope"):
             require_reference(base, bad, ref, "normal")
+
+    def test_archive_snapshot_reuses_listing_and_preserves_bytes(self):
+        private = self.root / "private"
+        private.mkdir()
+        self.sdk.write_bytes(b"!<arch>\noriginal")
+        calls = []
+        def run(tool, action, snapshot, *args):
+            self.assertEqual(snapshot.read_bytes(), b"!<arch>\noriginal")
+            calls.append((action, args))
+            return b"first.o\nsecond.o\n" if action == "t" else args[0].encode()
+        snapshots = ArchiveSnapshots(private, "ar", run)
+        first = snapshots.member(self.sdk, "first.o")
+        second = snapshots.member(self.sdk, "second.o")
+        snapshots.verify()
+        self.assertEqual(first[0], second[0])
+        self.assertEqual(first[1], b"first.o")
+        self.assertEqual(second[1], b"second.o")
+        self.assertEqual([a for a, _ in calls], ["t", "p", "p"])
+
+    def test_archive_snapshot_rejects_thin_and_ambiguous(self):
+        private = self.root / "private"
+        private.mkdir()
+        self.sdk.write_bytes(b"!<thin>\n")
+        snapshots = ArchiveSnapshots(private, "ar", lambda *_: b"")
+        with self.assertRaisesRegex(ValueError, "not a regular archive"):
+            snapshots.member(self.sdk, "first.o")
+        self.sdk.write_bytes(b"!<arch>\n")
+        snapshots = ArchiveSnapshots(private, "ar", lambda *_: b"first.o\nfirst.o\n")
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            snapshots.member(self.sdk, "first.o")
+
+    def test_archive_snapshot_detects_original_and_snapshot_drift(self):
+        private = self.root / "private"
+        private.mkdir()
+        original = b"!<arch>\noriginal"
+        self.sdk.write_bytes(original)
+        snapshots = ArchiveSnapshots(private, "ar",
+                                     lambda _, action, *args: b"x.o\n" if action == "t" else b"member")
+        snapshots.member(self.sdk, "x.o")
+        self.sdk.write_bytes(b"!<arch>\nchanged")
+        with self.assertRaisesRegex(ValueError, "archive changed"):
+            snapshots.verify()
+        self.sdk.write_bytes(original)
+        snapshots.snapshots[self.sdk][0].write_bytes(b"!<arch>\nchanged")
+        with self.assertRaisesRegex(ValueError, "snapshot changed"):
+            snapshots.verify()
