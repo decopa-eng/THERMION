@@ -504,3 +504,18 @@ function validate297(v,read){
 }
 console.log("THERMION_FAULT_RESET_LEDGER "+JSON.stringify(selftest285286(j("spec/review/TECHNICAL-EVIDENCE-REV295.json"),read,validate295,"tools/test_fault_reset_binding.cpp","BIND-06")));
 console.log("THERMION_REGULATION_REQUEST_LEDGER "+JSON.stringify(selftest285286(j("spec/review/TECHNICAL-EVIDENCE-REV297.json"),read,validate297,"tools/test_regulation_request_binding.cpp","BIND-07")));
+
+function validate299(v,read){
+ const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const pp="spec/review/TECHNICAL-EVIDENCE-REV298-PENDING.json",lp="spec/review/TECHNICAL-EVIDENCE-REV297.json",pending=JSON.parse(read(pp).content),prev=JSON.parse(read(lp).content),formal=JSON.parse(read("spec/review/DECISIONS.json").content),port=JSON.parse(read("spec/MODULE-PORTS.json").content).bindings[6];
+ req(eq(v.source_blobs,{...pending.source_blobs,[pp]:read(pp).sha,[lp]:read(lp).sha}),"Rev299 pins");
+ for(const [p,s] of Object.entries(v.source_blobs))req(read(p).sha===s,"Rev299 source "+p);
+ req(v.schema_version===1&&v.revision===299&&v.scope==="SAME_AGENT_HOST_ONLY_DENIAL_ONLY_HEATER_REQUEST"&&v.tested_commit==="506c6dfe032d18cdb59d00a4dd45b50a58d7fc1d"&&v.tested_commit===pending.candidate_commit&&eq(v.previous_ledger,pending.previous_verified_ledger)&&v.previous_ledger.blob_sha===read(lp).sha,"Rev299 identity");
+ req(formal.decisions.length===249&&formal.decisions.every(x=>x.disposition==="PENDING_INDEPENDENT_REVIEW")&&v.product_acceptance===false&&v.physical_operation_authorized===false,"Rev299 scope");
+ req(port.id==="heater_request"&&port.provider==="thm_heater"&&eq(port.consumers,["thm_runtime"]),"Rev299 port");
+ req(eq(v.binding,{...pending.binding,disposition:"PARTIAL_HOST_FIXTURE_ASSERTION_ANCHORED"})&&v.binding.id==="BIND-07"&&v.binding.runtime_binding_verified===false&&v.binding.independent_acceptance===false&&v.binding.product_acceptance===false,"Rev299 binding");
+ req(prev.port_gap_rows.filter(x=>x.id==="BIND-07").length===1&&eq(v.port_gap_rows,prev.port_gap_rows.filter(x=>x.id!=="BIND-07"))&&v.port_gap_rows.some(x=>x.id==="BIND-08"),"Rev299 gaps");
+ req(v.ci.run_id===52018297859&&eq(v.ci.jobs,[{id:160836458421,profile:"OFF",checks:28,conclusion:"success",checkout_verified:true},{id:160836458173,profile:"ON",checks:28,conclusion:"success",checkout_verified:true}])&&v.ci.compile_time_checks_per_profile===3&&v.ci.warning_and_sanitizer_error_markers===0&&eq(v.ci.previous_final_regressions,[52018523323,52018523330,52018523339]),"Rev299 CI");
+ const counts={...prev.counts,new_binding_anchors:1,bindings_with_partial_fixture_assertion:prev.counts.bindings_with_partial_fixture_assertion+1,bindings_without_partial_fixture_assertion:v.port_gap_rows.length};req(eq(v.counts,counts),"Rev299 counts");return counts;
+}
+console.log("THERMION_HEATER_REQUEST_LEDGER "+JSON.stringify(selftest285286(j("spec/review/TECHNICAL-EVIDENCE-REV299.json"),read,validate299,"tools/test_heater_request_binding.cpp","BIND-08")));
