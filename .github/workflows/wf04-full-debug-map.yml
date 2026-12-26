@@ -42,4 +42,4 @@ jobs:
               python3 repro_probe.py collect "$1" "$2" --cross-path --map-debug-paths
             ' bash "$attempt" "$GITHUB_SHA" | tee "$RUNNER_TEMP/mapped-repro-$attempt.log"
           done
-          python3 firmware/full_mock/repro_probe.py compare "$RUNNER_TEMP/mapped-repro-1.log" "$RUNNER_TEMP/mapped-repro-2.log" --cross-path --map-debug-paths --expect-commit "$GITHUB_SHA"
+          python3 firmware/full_mock/repro_probe.py compare "$RUNNER_TEMP/mapped-repro-1.log" "$RUNNER_TEMP/mapped-repro-2.log" --cross-path --map-debug-paths --require-mapped-match "$GITHUB_SHA"

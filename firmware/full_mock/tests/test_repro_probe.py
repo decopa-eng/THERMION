@@ -4,7 +4,8 @@ import unittest
 from repro_probe import (compare, validate, require_fixed_match, SCOPE, SDK, IMAGE,
                          CONFIG, FIXED_EPOCH, CROSS_SCOPE, elf_payload_evidence,
                          validate_payload, compare_payload, debug_map_flag, audit_debug_mapping,
-                         debug_mapping_report, mapped_executable_cmake, audit_dummy_source)
+                         debug_mapping_report, mapped_executable_cmake, audit_dummy_source,
+                         require_mapped_match)
 
 
 class ReproTests(unittest.TestCase):
@@ -377,6 +378,42 @@ class ReproTests(unittest.TestCase):
         self.b["dummy_source_empty_verified"] = False
         with self.assertRaisesRegex(ValueError, "dummy source evidence"):
             compare(self.a, self.b, cross_path=True, mapped=True)
+
+
+    def accepted_mapped_pair(self):
+        self.mapped_pair()
+        for row in (self.a, self.b):
+            row["debug_mapping_commands"] = 515
+        return compare(self.a, self.b, cross_path=True, mapped=True)
+
+    def test_mapped_acceptance_exact_match(self):
+        require_mapped_match(self.accepted_mapped_pair(), "a"*40)
+
+    def test_mapped_acceptance_wrong_checkout(self):
+        with self.assertRaisesRegex(ValueError, "mapped checkout or path mismatch"):
+            require_mapped_match(self.accepted_mapped_pair(), "b"*40)
+
+    def test_mapped_acceptance_wrong_scope(self):
+        self.cross_pair()
+        with self.assertRaisesRegex(ValueError, "mapped cross-path acceptance scope"):
+            require_mapped_match(compare(self.a, self.b, cross_path=True), "a"*40)
+
+    def test_mapped_acceptance_command_inventory(self):
+        self.mapped_pair()
+        with self.assertRaisesRegex(ValueError, "mapped command inventory mismatch"):
+            require_mapped_match(compare(self.a, self.b, cross_path=True, mapped=True), "a"*40)
+
+    def test_mapped_acceptance_map_mismatch(self):
+        self.accepted_mapped_pair()
+        self.b["map_sha256"] = "8"*64
+        with self.assertRaisesRegex(ValueError, "mapped reproducibility mismatch"):
+            require_mapped_match(compare(self.a, self.b, cross_path=True, mapped=True), "a"*40)
+
+    def test_mapped_acceptance_payload_mismatch(self):
+        result = self.accepted_mapped_pair()
+        result["elf_payload_comparison"]["load_payload_hashes_equal"] = False
+        with self.assertRaisesRegex(ValueError, "mapped ELF payload mismatch"):
+            require_mapped_match(result, "a"*40)
 
 
 if __name__ == "__main__":
