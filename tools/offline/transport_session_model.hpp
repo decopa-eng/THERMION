@@ -9,7 +9,7 @@ namespace thm::offline {
 // No sockets, bytes, real authentication, application admission or I/O.
 using Tick=std::uint64_t;
 enum class Lane : std::uint8_t { http, mqtt, websocket };
-enum class Result : std::uint8_t { refused, accepted, complete, consumed, retired };
+enum class Result : std::uint8_t { refused, accepted, complete, consumed, retired, notified, notification_failed };
 enum class Phase : std::uint8_t { idle, receiving, complete, consumed };
 struct Token {
     Lane lane{};
@@ -97,9 +97,8 @@ public:
     // Notification success/failure is not consumption, application acceptance
     // or a retry permission. Either outcome retires a consumed handle.
     [[nodiscard]] constexpr Result notify(Token token,bool notification_ok,std::optional<Tick> now) noexcept {
-        (void)notification_ok;
         if(!observe(now)||!owns(token)||phase_!=Phase::consumed)return Result::refused;
-        retire_operation();return Result::retired;
+        retire_operation();return notification_ok?Result::notified:Result::notification_failed;
     }
     [[nodiscard]] constexpr Result cancel(Token token,std::optional<Tick> now) noexcept {
         if(!observe(now)||!owns(token))return Result::refused;
