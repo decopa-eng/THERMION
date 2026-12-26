@@ -2,8 +2,15 @@ name: WF04 bounded mock clean-build comparison
 on:
   push:
     paths:
-      - 'firmware/full_mock/repro_probe.py'
-      - 'firmware/full_mock/tests/test_repro_probe.py'
+      - 'firmware/host/**'
+      - 'firmware/target_mock/**'
+      - 'firmware/web_ui/**'
+      - 'firmware/network_mock/**'
+      - 'firmware/combined_mock/**'
+      - 'firmware/printer_mock/**'
+      - 'firmware/update_mock/**'
+      - 'firmware/extended_mock/**'
+      - 'firmware/full_mock/**'
       - '.github/workflows/wf04-full-repro.yml'
   workflow_dispatch:
 permissions:

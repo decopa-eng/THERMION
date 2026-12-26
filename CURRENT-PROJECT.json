@@ -4372,12 +4372,237 @@
     "regulation_bounded_arithmetic_candidate": {
       "revision": 206,
       "input_commit": "d2d9951793ae0af9dd23e3ecb7c6815fd1e830a9",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "BOUNDED_FLASH_SAVING_VERIFIED_RETAINED",
       "scope": "DIMENSIONLESS_NON_ACTUATING_NUMERIC_MOCK_ONLY",
       "baseline_static_frame_bytes": 48,
       "added_checks_per_profile": 3456,
       "reference_arithmetic_bits": 64,
       "candidate_arithmetic_bits": 32,
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0,
+      "tested_commit": "5122c2f99326f24735b558c791956fc27aec2b85",
+      "host": {
+        "run_id": 51883852038,
+        "jobs": [
+          160409320406,
+          160409320670
+        ],
+        "ctest_per_profile": 113,
+        "regulation_checks_per_profile": 3578,
+        "added_checks_per_profile": 3456,
+        "warning_and_sanitizer_error_markers": 0
+      },
+      "full": {
+        "run_id": 51883852067,
+        "job_id": 160409320598,
+        "checkout_verified": true,
+        "test_methods": 98,
+        "function_limits": 343,
+        "section_limits": 24,
+        "prior": {
+          "baseline": {
+            "file_backed": 155212,
+            "flash_text": 90682,
+            "packed": 156288,
+            "config": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+            "commands": "93c558d406cadcc5b93133e8c8a0d170fb433f14bb0c5c337aae59a052f1f3e0"
+          },
+          "full": {
+            "file_backed": 169178,
+            "flash_text": 104488,
+            "packed": 170096,
+            "config": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+            "commands": "fe954bb4df58b19f3fd8c3cb2e117d5d294d07e681e089b0208a3d50a3ef51e9"
+          }
+        },
+        "measured": {
+          "baseline": {
+            "file_backed": 155078,
+            "flash_text": 90548,
+            "packed": 156160,
+            "config": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+            "commands": "93c558d406cadcc5b93133e8c8a0d170fb433f14bb0c5c337aae59a052f1f3e0"
+          },
+          "full": {
+            "file_backed": 169044,
+            "flash_text": 104354,
+            "packed": 169968,
+            "config": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+            "commands": "fe954bb4df58b19f3fd8c3cb2e117d5d294d07e681e089b0208a3d50a3ef51e9"
+          }
+        },
+        "file_backed_saving_bytes": 134,
+        "packed_saving_bytes": 128,
+        "static_evaluate_frame_bytes": 48,
+        "static_data_bss_unchanged": true,
+        "partition": {
+          "app_capacity_bytes": 1048576,
+          "artifacts_retained": false,
+          "authenticated": false,
+          "baseline_image_bytes": 156160,
+          "baseline_remaining_bytes": 892416,
+          "bootloader_image_measured": false,
+          "device_geometry_verified": false,
+          "full_image_bytes": 169968,
+          "full_remaining_bytes": 878608,
+          "mock_partition_capacity_verified": true,
+          "physical_operation_authorized": false,
+          "product_image_measured": false,
+          "runtime_measured": false,
+          "scope": "SDK_GENERATED_MOCK_SINGLE_APP_PARTITION_ONLY",
+          "table": {
+            "authenticated": false,
+            "filename": "partitions_singleapp.csv",
+            "flash_size_bytes": 2097152,
+            "partitions": [
+              {
+                "flags": 0,
+                "kind": 1,
+                "label": "nvs",
+                "offset": 36864,
+                "size": 24576,
+                "subtype": 2
+              },
+              {
+                "flags": 0,
+                "kind": 1,
+                "label": "phy_init",
+                "offset": 61440,
+                "size": 4096,
+                "subtype": 1
+              },
+              {
+                "flags": 0,
+                "kind": 0,
+                "label": "factory",
+                "offset": 65536,
+                "size": 1048576,
+                "subtype": 0
+              }
+            ],
+            "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+            "table_bytes": 3072,
+            "table_offset": 32768,
+            "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+            "write_authorized": false
+          },
+          "write_authorized": false
+        },
+        "pair": {
+          "artifacts_retained": false,
+          "baseline": {
+            "appended_hash_verified": true,
+            "elf_sha256": "6287595f8414dcdc8c36c6b6f6019a0adb260f8cb1c464b86468134b30f9c768",
+            "embedded_elf_sha256_verified": true,
+            "image_bytes": 156160,
+            "image_sha256": "da4ec2357bfbae983e30df049749c6aa53d45628daaa69b63e4ac1d3d9de872b",
+            "profile": 12,
+            "segments": 6
+          },
+          "delta_bytes": 13808,
+          "full": {
+            "appended_hash_verified": true,
+            "elf_sha256": "0866da28c27edd8865470bfd1a86a1415f44bc665cd1b27b63180c97ba27f70c",
+            "embedded_elf_sha256_verified": true,
+            "image_bytes": 169968,
+            "image_sha256": "0a865c716a3b8b221f58a3bc6b525a368dcb614a97761557d0ab6964cda561e4",
+            "profile": 12,
+            "segments": 6
+          },
+          "full_cap_bytes": 170096,
+          "historical_baseline_cap_bytes": 156288,
+          "partition_capacity_verified": false,
+          "physical_operation_authorized": false,
+          "product_image_measured": false,
+          "runtime_measured": false,
+          "scope": "SAME_INVOCATION_BOUNDED_MOCK_APP_PAIR_ONLY"
+        },
+        "regressions": 0,
+        "warning_markers": 0
+      },
+      "combined": {
+        "run_id": 51883852068,
+        "job_id": 160409320510,
+        "profile_count": 9,
+        "conclusion": "success"
+      },
+      "workflow_runs": [
+        {
+          "id": 51883852061,
+          "name": "Documentation consistency",
+          "conclusion": "success"
+        },
+        {
+          "id": 51883852063,
+          "name": "Neutral specification consistency",
+          "conclusion": "success"
+        },
+        {
+          "id": 51883852064,
+          "name": "Independent review preparation",
+          "conclusion": "success"
+        },
+        {
+          "id": 51883852055,
+          "name": "Development workflow consistency",
+          "conclusion": "success"
+        },
+        {
+          "id": 51883852038,
+          "name": "WF04 original host foundation",
+          "conclusion": "success"
+        },
+        {
+          "id": 51883852066,
+          "name": "WF04 target mock unavailable-provider link",
+          "conclusion": "success"
+        },
+        {
+          "id": 51883852045,
+          "name": "WF14 generated SDK image crosscheck",
+          "conclusion": "success"
+        },
+        {
+          "id": 51883852067,
+          "name": "WF04 full bounded mock integration link",
+          "conclusion": "success"
+        },
+        {
+          "id": 51883852060,
+          "name": "WF04 WF11 WF14 extended mock link",
+          "conclusion": "success"
+        },
+        {
+          "id": 51883852068,
+          "name": "WF04 WF12 matched combined mock link",
+          "conclusion": "success"
+        }
+      ],
+      "all_ten_workflows_success": true,
+      "cpu_cycles_measured": false,
+      "ram_saving_measured": false,
+      "strict_reproducibility_for_changed_source_pending": true
+    },
+    "regulation_retained_savings_guard": {
+      "revision": 207,
+      "input_commit": "5122c2f99326f24735b558c791956fc27aec2b85",
+      "status": "CANDIDATE_PENDING_CI",
+      "scope": "BOUNDED_MOCK_RETAINED_SAVINGS_ONLY",
+      "limits": {
+        "baseline": {
+          "file_backed": 155078,
+          "flash_text": 90548,
+          "packed": 156160
+        },
+        "full": {
+          "file_backed": 169044,
+          "flash_text": 104354,
+          "packed": 169968
+        }
+      },
+      "added_test_methods": 6,
+      "normal_full_test_methods": 104,
+      "strict_repro_triggers_cover_all_copied_firmware_roots": true,
       "physical_operation_authorized": false,
       "product_tasks_closed": 0
     }

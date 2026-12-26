@@ -43,6 +43,28 @@ def symbols():
     elf=c.MOCK/"build/thm_target_mock.elf"
     return c.run("riscv32-esp-elf-nm","-C","-P","-S","--defined-only",str(elf)).splitlines()
 
+def compare_rev206_savings(base, full, pair):
+    """Preserve measured mock savings without replacing earlier guards."""
+    limits = {"baseline": {"file_backed": 155078, "flash_text": 90548, "packed": 156160},
+              "full": {"file_backed": 169044, "flash_text": 104354, "packed": 169968}}
+    measured = {}
+    for name, link in (("baseline", base), ("full", full)):
+        resources = link["resources"]
+        rows = [row for row in resources["sections"] if row["name"] == ".flash.text"]
+        require(len(rows) == 1 and rows[0]["allocated"] is True and
+                rows[0]["nobits"] is False, "Rev206 flash text inventory")
+        measured[name] = {"file_backed": resources["allocated_file_backed_section_bytes"],
+                          "flash_text": rows[0]["bytes"], "packed": pair[name]["image_bytes"]}
+        for key, limit in limits[name].items():
+            value = measured[name][key]
+            require(type(value) is int and 0 < value <= limit,
+                    "Rev206 retained saving growth " + name + " " + key)
+    return {"reference_commit": "5122c2f99326f24735b558c791956fc27aec2b85",
+            "reference_run_id": 51883852067, "reference_job_id": 160409320598,
+            "limits": limits, "observed": measured, "metrics_checked": 6,
+            "regressions": 0, "product_budget": False, "runtime_measured": False}
+
+
 def compare_matched_packed(base, full, baseline_image, full_image):
     """Compare two actual packed mock apps from the same link invocation."""
     require(base["first_party_units"] == 41 and full["first_party_units"] == 57 and
@@ -278,6 +300,8 @@ def main(*, alternate_root=False):
         "regressions":0,"product_budget":False},sort_keys=True),flush=True)
     matched_packed=compare_matched_packed(base,full,baseline_image,packed)
     print("THERMION_FULL_MOCK_MATCHED_PACKED "+json.dumps(matched_packed,sort_keys=True),flush=True)
+    savings=compare_rev206_savings(base,full,matched_packed)
+    print("THERMION_FULL_MOCK_RETAINED_SAVINGS "+json.dumps(savings,sort_keys=True),flush=True)
     partition=partition_budget.compare_partition_capacity(baseline_table,full_table,matched_packed)
     print("THERMION_FULL_MOCK_PARTITION_BUDGET "+json.dumps(partition,sort_keys=True),flush=True)
     print("THERMION_FULL_MOCK_PACKED_IMAGE "+json.dumps({
