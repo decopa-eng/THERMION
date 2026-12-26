@@ -76892,10 +76892,14 @@
       "input_commit": "1c38691ad3729ba3d4c570b3370ca79de6af291a",
       "status": "CANDIDATE_PENDING_CI",
       "scope": "OFFLINE_SERIALIZED_TEST_ONLY_STREAM_REQUEST_LIFETIME",
-      "added_checks_per_profile": 26,
+      "added_checks_per_profile": 28,
       "scenarios": 3,
       "physical_operation_authorized": false,
-      "product_tasks_closed": 0
+      "product_tasks_closed": 0,
+      "tested_commit": "9f4a088050cb061a73423e2bb1c53a16d697bbe4",
+      "host_run_id": 51872975748,
+      "full_run_id": 51872975717,
+      "extension_run_id": 51872975739
     }
   }
 }
