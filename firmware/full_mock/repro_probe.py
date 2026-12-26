@@ -102,14 +102,39 @@ def debug_map_flag(root):
     return "-fdebug-prefix-map=" + root + "=/thm-source"
 
 
-def audit_debug_mapping(rows, root):
+def debug_mapping_report(rows, root):
+    """Diagnose every command without accepting missing or additional maps."""
     expected = debug_map_flag(root)
     require(type(rows) is list and bool(rows), "debug mapping command inventory")
-    for row in rows:
+    report = {"expected": expected, "total": len(rows), "matched": 0,
+              "missing": 0, "duplicate": 0, "conflicting": 0,
+              "by_suffix": {}, "mismatch_examples": []}
+    for index, row in enumerate(rows):
         args = row.get("arguments") or shlex.split(row["command"])
         flags = [arg for arg in args if arg.startswith("-fdebug-prefix-map=")]
-        require(flags == [expected], "debug mapping command mismatch")
-    return len(rows)
+        source = row.get("file", "")
+        suffix = Path(source).suffix or "<unknown>"
+        category = ("matched" if flags == [expected] else
+                    "missing" if not flags else
+                    "duplicate" if len(flags) > 1 and all(f == expected for f in flags)
+                    else "conflicting")
+        report[category] += 1
+        group = report["by_suffix"].setdefault(suffix, {
+            "matched": 0, "missing": 0, "duplicate": 0, "conflicting": 0})
+        group[category] += 1
+        if category != "matched" and len(report["mismatch_examples"]) < 16:
+            report["mismatch_examples"].append({
+                "index": index, "source": source, "category": category,
+                "debug_flags": flags, "other_prefix_flags": [arg for arg in args
+                if arg.startswith(("-ffile-prefix-map=", "-fmacro-prefix-map="))]})
+    return report
+
+
+def audit_debug_mapping(rows, root):
+    report = debug_mapping_report(rows, root)
+    require(report["matched"] == report["total"],
+            "debug mapping command mismatch " + json.dumps(report, sort_keys=True))
+    return report["total"]
 
 
 def validate(row, *, cross_path=False, mapped=False):

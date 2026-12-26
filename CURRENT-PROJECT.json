@@ -994,7 +994,7 @@
     "clean_build_comparison": {
       "revision": 194,
       "input_commit": "c090fa512a9584b6a6d52077d237df75c054a60e",
-      "status": "DEBUG_MAPPING_STACK_IDENTITY_CORRECTION_PENDING",
+      "status": "DEBUG_MAPPING_FRAME_GATE_PASSED_COMMAND_AUDIT_DIAGNOSTIC_PENDING",
       "scope": "SAME_PATH_TWO_CLEAN_BOUNDED_MOCK_APP_BUILDS_NOT_PRODUCT",
       "attempts": 2,
       "baseline_sdkconfig_unchanged": true,
@@ -2272,7 +2272,7 @@
       "debug_path_mapping": {
         "revision": 199,
         "input_commit": "6cfc233108eff75777685c10f34f16b86bfb3436",
-        "status": "STATIC_FRAME_IDENTITY_CHECK_FAILED_CORRECTION_PENDING",
+        "status": "COMMAND_AUDIT_FAILED_DIAGNOSTIC_PENDING",
         "scope": "CROSS_PATH_DEBUG_PREFIX_MAP_COMPILER_EXPERIMENT_ONLY",
         "compiler_option": "-fdebug-prefix-map=<WORK>=/thm-source",
         "sdkconfig_unchanged": true,
@@ -2304,11 +2304,60 @@
         "correction": {
           "revision": 200,
           "scope": "DEBUG_MAPPING_STACK_LOCATION_CANONICALIZATION_ONLY",
-          "status": "CANDIDATE_PENDING_CI",
+          "status": "MAPPED_FIRST_LINK_FRAME_GATE_VERIFIED_COMMAND_AUDIT_FAILED",
           "raw_report_hash_preserved": true,
           "original_function_inventory_and_limits_preserved": true,
           "comparator_test_methods": 43,
-          "normal_full_test_methods": 69
+          "normal_full_test_methods": 69,
+          "tested_commit": "668e7389e154c1b5c4f9a6592975475f6db17760",
+          "run_id": 51879565531,
+          "job_id": 160395512666,
+          "checkout_verified": true,
+          "test_methods_verified": 43,
+          "first_mapped_link": {
+            "compile_commands": 515,
+            "first_party_units": 57,
+            "static_function_limits": 343,
+            "section_limits": 24,
+            "file_backed_bytes": 169178,
+            "packed": {
+              "appended_hash_verified": true,
+              "elf_sha256": "bf516490db191ff6bd03f38404210170aa3f7264fccd4359706c08f05f4df39c",
+              "embedded_elf_sha256_verified": true,
+              "image_bytes": 170096,
+              "image_sha256": "4b00fc6db4233043e8a9d3553dc34b6c019181df0b44f734bbf17f8f79334377",
+              "profile": 12,
+              "segments": 6
+            },
+            "regressions": 0,
+            "warning_markers": 0
+          },
+          "failure": "debug mapping command mismatch",
+          "full_run_id": 51879565620,
+          "full_job_id": 160395512450,
+          "normal_full_test_methods_verified": 69,
+          "other_successful_runs": [
+            51879565595,
+            51879565569,
+            51879565567,
+            51879565587,
+            51879565620,
+            51879565571,
+            51879565589,
+            51879565576
+          ]
+        },
+        "command_audit_diagnostic": {
+          "revision": 201,
+          "input_commit": "668e7389e154c1b5c4f9a6592975475f6db17760",
+          "status": "CANDIDATE_PENDING_CI",
+          "scope": "EXACT_FLAG_ADMISSION_UNCHANGED_ALL_COMMAND_DIAGNOSTICS",
+          "added_test_methods": 3,
+          "comparator_test_methods": 46,
+          "normal_full_test_methods": 72,
+          "max_mismatch_examples": 16,
+          "physical_operation_authorized": false,
+          "product_tasks_closed": 0
         }
       }
     }

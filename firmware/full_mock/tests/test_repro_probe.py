@@ -3,7 +3,8 @@ import copy
 import unittest
 from repro_probe import (compare, validate, require_fixed_match, SCOPE, SDK, IMAGE,
                          CONFIG, FIXED_EPOCH, CROSS_SCOPE, elf_payload_evidence,
-                         validate_payload, compare_payload, debug_map_flag, audit_debug_mapping)
+                         validate_payload, compare_payload, debug_map_flag, audit_debug_mapping,
+                         debug_mapping_report)
 
 
 class ReproTests(unittest.TestCase):
@@ -311,6 +312,40 @@ class ReproTests(unittest.TestCase):
         raw = b"/thm-source/a.cpp:1:2:f()\t16\tstatic\n"
         self.assertEqual(c.frame_records(raw, "/work", [], "")[0]["function"],
                          "/thm-source/a.cpp:1:2:f()")
+
+
+    def test_debug_mapping_full_failure_inventory(self):
+        flag = debug_map_flag("/work")
+        rows = [
+            {"file": "good.cpp", "arguments": ["gcc", flag]},
+            {"file": "missing.S", "arguments": ["gcc", "-g"]},
+            {"file": "duplicate.c", "arguments": ["gcc", flag, flag]},
+            {"file": "conflict.c", "arguments": ["gcc", flag, "-fdebug-prefix-map=/sdk=/other"]},
+        ]
+        report = debug_mapping_report(rows, "/work")
+        self.assertEqual([report[k] for k in ("matched", "missing", "duplicate", "conflicting")],
+                         [1, 1, 1, 1])
+        self.assertEqual(report["by_suffix"][".S"]["missing"], 1)
+        self.assertEqual([x["source"] for x in report["mismatch_examples"]],
+                         ["missing.S", "duplicate.c", "conflict.c"])
+        with self.assertRaisesRegex(ValueError, "debug mapping command mismatch"):
+            audit_debug_mapping(rows, "/work")
+
+    def test_debug_mapping_diagnostic_bounded(self):
+        rows = [{"file": str(i) + ".c", "arguments": ["gcc"]} for i in range(30)]
+        report = debug_mapping_report(rows, "/work")
+        self.assertEqual(report["missing"], 30)
+        self.assertEqual(len(report["mismatch_examples"]), 16)
+
+    def test_debug_mapping_wrong_root_not_accepted(self):
+        rows = [{"file": "wrong.cpp", "arguments": ["gcc", debug_map_flag("/work-alt"),
+                 "-ffile-prefix-map=/work=/other"]}]
+        report = debug_mapping_report(rows, "/work")
+        self.assertEqual(report["conflicting"], 1)
+        self.assertEqual(report["mismatch_examples"][0]["other_prefix_flags"],
+                         ["-ffile-prefix-map=/work=/other"])
+        with self.assertRaisesRegex(ValueError, "debug mapping command mismatch"):
+            audit_debug_mapping(rows, "/work")
 
 
 if __name__ == "__main__":
