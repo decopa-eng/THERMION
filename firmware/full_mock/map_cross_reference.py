@@ -7,6 +7,7 @@ import re
 
 
 SCOPE = "GNU_LD_MAP_EXACT_EXTERNAL_NAME_ROWS_ONLY"
+FILE_COLUMN = 50
 
 
 def observe(linked_names, map_text, work_root):
@@ -18,7 +19,8 @@ def observe(linked_names, map_text, work_root):
                     if row["category"] == "no_first_party_candidate"
                     and row["linked_definition_kinds"]})
     eligible = {name for name in names
-                if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name)}
+                if len(name) < FILE_COLUMN
+                and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name)}
     lines = map_text.splitlines()
     starts = [i for i, line in enumerate(lines)
               if line.strip() == "Cross Reference Table"]
@@ -28,7 +30,7 @@ def observe(linked_names, map_text, work_root):
     if starts:
         tail = lines[starts[0] + 1:]
         header = next((i for i, line in enumerate(tail) if line.strip()), None)
-        if header is None or tail[header].split() != ["Symbol", "File"]:
+        if header is None or tail[header].rstrip() != "Symbol".ljust(FILE_COLUMN) + "File":
             raise ValueError("cross-reference table header")
 
         def normalize(path):
@@ -45,18 +47,23 @@ def observe(linked_names, map_text, work_root):
                 continue
             if line[0].isspace():
                 if active is not None:
-                    found[active].append(normalize(line))
+                    if line[:FILE_COLUMN] != " " * FILE_COLUMN or len(line) <= FILE_COLUMN:
+                        raise ValueError("cross-reference continuation column")
+                    found[active].append(normalize(line[FILE_COLUMN:]))
                 continue
             active = None
-            fields = line.split(maxsplit=1)
-            if fields[0] not in eligible:
+            # GNU ld prints the complete (possibly demangled) symbol in the
+            # first column. Do not match just its first whitespace token:
+            # e.g. "int test<int>(int)" must never be attributed to "int".
+            symbol = line[:FILE_COLUMN].rstrip()
+            if symbol not in eligible:
                 continue
-            if fields[0] in found:
-                raise ValueError("duplicate cross-reference name: " + fields[0])
-            if len(fields) != 2:
+            if symbol in found:
+                raise ValueError("duplicate cross-reference name: " + symbol)
+            if len(line) <= FILE_COLUMN:
                 raise ValueError("cross-reference file row")
-            active = fields[0]
-            found[active] = [normalize(fields[1])]
+            active = symbol
+            found[active] = [normalize(line[FILE_COLUMN:])]
 
     records = [{"symbol": name,
                 "status": ("ROW_OBSERVED" if name in found else
