@@ -4,6 +4,7 @@ import hashlib
 import json
 import pathlib
 import re
+import shlex
 import subprocess
 import sys
 
@@ -19,11 +20,14 @@ def audit(binary, link_file):
     # Require the exact host root and the two expected project archives.
     # CMake Unix Makefiles, unstripped Debug build; no target ELF assumptions.
     link = link_file.read_text(encoding="utf-8")
-    tokens = __import__("shlex").split(link)
+    tokens = shlex.split(link)
     objects = [t for t in tokens if t.endswith(".o")]
     archives = [t for t in tokens if t.endswith(".a")]
     require(objects == ["CMakeFiles/thm_app.dir/components/thm_app/main.cpp.o"], "unexpected root objects")
     require(archives == ["libthm_foundation.a", "libthm_runtime.a"], "unexpected project archive list")
+    # Reject unclassified link inputs/options as well as extra project archives.
+    require(len(tokens)==7 and pathlib.Path(tokens[0]).name in ("c++","g++") and
+            tokens[1:]==["-g",objects[0],"-o","thm_app",*archives], "unexpected link tokens")
     raw = command("nm", "-a", "-C", str(binary))
     require("no symbols" not in raw and raw.strip(), "no symbol inventory")
     symbols = []
@@ -65,7 +69,7 @@ def test(build):
         root = pathlib.Path(tmp)
         fake = root/"link.txt"
         original = link.read_text(encoding="utf-8")
-        for addition in [" extra_fixture.o", " libthm_actuator_hal.a", " libunexpected.a"]:
+        for addition in [" extra_fixture.o", " libthm_actuator_hal.a", " libunexpected.a", " -lfixture", " @extra.rsp", " -Wl,--whole-archive", " libfixture.so"]:
             fake.write_text(original.rstrip()+addition, encoding="utf-8")
             rejects(build/"thm_app", fake)
         source = root/"injected.cpp"
@@ -80,7 +84,7 @@ def test(build):
         stripped.write_bytes((build/"thm_app").read_bytes())
         command("strip","--strip-all",str(stripped))
         rejects(stripped,link)
-    print("THERMION_HOST_LINK_EXCLUSION "+json.dumps({**result,"positive":1,"negative_rejected":7},sort_keys=True))
+    print("THERMION_HOST_LINK_EXCLUSION "+json.dumps({**result,"positive":1,"negative_rejected":11},sort_keys=True))
 
 if __name__=="__main__":
     if len(sys.argv)!=2:
