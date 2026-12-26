@@ -7555,7 +7555,7 @@
         "WIFI-04"
       ],
       "priority": "PRODUCT_ADMISSION_AND_MATCHED_EVIDENCE_INTAKE",
-      "next": "Verify Rev258 CI. Obtain actual qualified WF05/D07/D12 evidence and independent exact-scope admission; actual matched product and runtime bundles remain absent. No further mock integrity expansion absent defects.",
+      "next": "Verify Rev259 CI; actual qualified WF05/D07/D12 evidence, independent product admission and actual paired runtime/product artifacts remain prerequisites. No redundant synthetic extensions absent concrete defects.",
       "product_build_authorized": false,
       "independent_review": false,
       "physical_operation_authorized": false,
@@ -7799,7 +7799,7 @@
         "ram03_sample_comparison": {
           "revision": 258,
           "input_commit": "3673d5f9a1b902792f725c74cb159ef6da9ea782",
-          "status": "LOCAL_COMPARISON_VERIFIED_CI_PENDING",
+          "status": "ALL_FOUR_WORKFLOWS_SUCCESS",
           "scope": "RAM03_DECLARED_SAMPLE_CONTENT_COMPARISON_ONLY",
           "checker": "tools/check_ram03_samples.cjs",
           "tests": "tools/test_ram03_samples.cjs",
@@ -7815,7 +7815,38 @@
           "checkpoint_closed": false,
           "product_acceptance": false,
           "physical_operation_authorized": false,
-          "product_tasks_closed": 0
+          "product_tasks_closed": 0,
+          "tested_commit": "de8dba4dd80d8ff492c63ff09c5ecb5254f3b776",
+          "development_run_id": 51990039123,
+          "development_job_id": 160745937161,
+          "consistency_run_ids": [
+            51990039207,
+            51990039236,
+            51990039125
+          ],
+          "comparison_positive": 1,
+          "comparison_negative": 17,
+          "envelope_positive": 1,
+          "envelope_negative": 2,
+          "warning_error_markers": 0,
+          "metric_refinement": {
+            "revision": 259,
+            "input_commit": "de8dba4dd80d8ff492c63ff09c5ecb5254f3b776",
+            "status": "LOCAL_COMPARISON_VERIFIED_CI_PENDING",
+            "scope": "RAM03_DECLARED_SAMPLE_CONTENT_COMPARISON_ONLY",
+            "local_comparison_cases_passed": 22,
+            "added_metric_scenarios": 4,
+            "expected_envelope_cases": 3,
+            "stack_lifetime_equivalence_verified": false,
+            "sample_cadence_equivalence_verified": false,
+            "actual_runtime_measurement_verified": false,
+            "actual_workload_equivalence_verified": false,
+            "instrumentation_cost_verified": false,
+            "checkpoint_closed": false,
+            "product_acceptance": false,
+            "physical_operation_authorized": false,
+            "product_tasks_closed": 0
+          }
         }
       },
       "scope_dossier": {

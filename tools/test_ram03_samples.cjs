@@ -37,6 +37,32 @@ function selftest(compare,fixture){
  return {positive:1,negative:rejected,product_acceptance:false};
 }
 const result=selftest(compareRam03,fixture);
+const original=compareRam03(fixture(),["idle"]).scenarios[0];
+assert.equal(original.task_deltas[0].max_implied_used_since_lifetime_start_bytes,-4);
+assert.deepEqual(original.baseline.heap_timing,{span_us:13,observed_duration_sum_us:4,max_sample_duration_us:1,max_gap_us:7});
+assert.deepEqual(original.baseline.stack_timing,{span_us:11,observed_duration_sum_us:2,max_sample_duration_us:1,max_gap_us:9});
+const resized=fixture();
+for(const row of resized.candidate.task_stack_samples.scenarios[0].samples){
+ row.tasks[0].capacity_bytes+=32;row.tasks[0].high_water_bytes+=28;
+}
+let rr=compareRam03(resized,["idle"]);
+assert.equal(rr.scenarios[0].task_deltas[0].min_reported_high_water_bytes,32);
+assert.equal(rr.scenarios[0].task_deltas[0].max_implied_used_since_lifetime_start_bytes,0);
+assert.equal(rr.stack_lifetime_equivalence_verified,false);
+const delayed=fixture();
+for(const p of ["internal_8bit","internal_dma_8bit"]){
+ const row=delayed.candidate.heap_samples.scenarios[0].samples[1][p];
+ row.began_us+=100;row.ended_us+=100;
+}
+rr=compareRam03(delayed,["idle"]);
+assert.equal(rr.scenarios[0].timing_deltas.heap.span_us,100);
+assert.equal(rr.scenarios[0].timing_deltas.heap.max_gap_us,100);
+assert.equal(rr.sample_cadence_equivalence_verified,false);
+const zero=fixture();
+for(const row of zero.candidate.task_stack_samples.scenarios[0].samples)row.tasks[0].high_water_bytes=0;
+rr=compareRam03(zero,["idle"]);
+assert.equal(rr.scenarios[0].candidate.tasks[0].max_implied_used_since_lifetime_start_bytes,128);
+assert.equal(rr.simultaneous_peak_ram_verified,false);
 const f=envelopeFixture("RAM-03"),samples=fixture();
 for(const side of ["baseline","candidate"]){
  f.data[side].scenario_ids=["idle"];
@@ -58,4 +84,4 @@ assert.throws(()=>audit(f.data,f.read),/artifact mismatch/);
 f.files.set(meta.file,old);
 f.data.candidate.scenario_ids=["different"];
 assert.throws(()=>audit(f.data,f.read),/unmatched board or scenarios/);
-console.log("THERMION_RAM03_SAMPLE_SELFTEST "+JSON.stringify({...result,envelope_positive:1,envelope_negative:2}));
+console.log("THERMION_RAM03_SAMPLE_SELFTEST "+JSON.stringify({...result,envelope_positive:1,envelope_negative:2,metric_positive:4}));
