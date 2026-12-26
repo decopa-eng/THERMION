@@ -1,0 +1,41 @@
+name: Host execution context observation
+on:
+  push:
+    paths:
+      - 'tools/check_execution_context.py'
+      - 'tools/test_hal_lifetime.cpp'
+      - '.github/workflows/execution-context.yml'
+      - 'firmware/host/**'
+      - 'firmware/target_mock/components/thm_hal/**'
+      - 'firmware/target_mock/components/thm_board/**'
+  pull_request:
+    paths:
+      - 'tools/check_execution_context.py'
+      - 'tools/test_hal_lifetime.cpp'
+      - '.github/workflows/execution-context.yml'
+      - 'firmware/host/**'
+      - 'firmware/target_mock/components/thm_hal/**'
+      - 'firmware/target_mock/components/thm_board/**'
+permissions:
+  contents: read
+jobs:
+  host-context:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build actual host foundation
+        run: |
+          cmake -S firmware/host -B /tmp/thm-context -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DTHM_SANITIZERS=OFF
+          cmake --build /tmp/thm-context --target thm_app --parallel 2
+      - name: Observe generated direct transfers and unresolved boundaries
+        run: python3 -B tools/check_execution_context.py /tmp/thm-context/thm_app
+      - name: Verify temporary board owner rejection
+        run: |
+          g++ -std=gnu++23 -Wall -Wextra -Wpedantic -Werror -fsyntax-only \
+            -Ifirmware/host/components/thm_contracts/include \
+            -Ifirmware/target_mock/components/thm_board/include \
+            -Ifirmware/target_mock/components/thm_hal/include tools/test_hal_lifetime.cpp
+          echo "THERMION_HAL_LIFETIME 4/4"
