@@ -18,6 +18,7 @@ sys.path.insert(0,str(WORK/"extended_mock"))
 import extension_link as e
 sys.path.insert(0,str(WORK/"update_mock"))
 import mock_partition_budget as partition_budget
+import object_inventory
 
 def require(ok,message):
     if not ok: raise ValueError(message)
@@ -245,6 +246,7 @@ def main(*, alternate_root=False):
     build()
     base=c.inspect(12,expected,marked,generated,sdk,gzip)
     require(inventory()==prepared,"baseline source drift")
+    base_objects=object_inventory.capture(WORK,c.MOCK/"build",expected,base,c.run)
     baseline_budget=compare_baseline_static(base)
     print("THERMION_FULL_MOCK_BASELINE_BUDGET "+json.dumps(baseline_budget,sort_keys=True),flush=True)
     baseline_image=c.measure_packed_image(12,base["elf_sha256"])
@@ -269,6 +271,9 @@ def main(*, alternate_root=False):
     full=c.inspect(12,expected|new,marked|{witness},generated,sdk,gzip)
     require(inventory()==prepared_full,"full source drift")
     require(full["first_party_units"]==57,"full unit inventory")
+    full_objects=object_inventory.capture(WORK,c.MOCK/"build",expected|new,full,c.run)
+    object_report=object_inventory.compare(base_objects,full_objects,extension)
+    print("THERMION_FULL_MOCK_OBJECT_INVENTORY "+json.dumps(object_report,sort_keys=True),flush=True)
     for key in ("sdkconfig_sha256","mmu_page_bytes","modules","wifi_object","network_objects","mbedtls_symbols"):
         require(full[key]==base[key],"shared evidence drift: "+key)
     # Existing entry gains the address-retention call; all other previously
