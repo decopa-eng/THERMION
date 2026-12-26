@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "revision": 278,
+  "status": "LOCAL_HOST_VERIFIED_CI_PENDING",
+  "scope": "SAME_AGENT_LOCAL_EXACT_SOURCE_HOST_REGRESSION_ONLY",
+  "candidate_commit": "f4eb2905c4607566bc06818243baa84c434fa938",
+  "supplemental_test_commit": "cc91f0201553d3c2dadac2a0d25a07d2fb47ded5",
+  "compiled_source_blobs": {
+    "firmware/host/components/thm_contracts/include/thm/config_contracts.hpp": "97797ede750f1109bbbe131fda05a6c8d9c42cfb",
+    "firmware/host/components/thm_contracts/include/thm/contracts.hpp": "972686f49df569b29861546d998072719f739b7c",
+    "firmware/host/components/thm_contracts/include/thm/deadline_health_contracts.hpp": "adb456d4587122fa897eb4b9da2c6b882b95c70e",
+    "firmware/host/components/thm_contracts/include/thm/fault_record_contracts.hpp": "049db5ccbf8c1f054e32fb58bab77ad204c6ae0d",
+    "firmware/host/components/thm_platform/include/thm/manual_clock.hpp": "af9002215a3b92df28643bf5871c542130fd39da",
+    "firmware/host/components/thm_platform/include/thm/mock_deadline_health.hpp": "02bd63b8fe03e4400102881bdcaabebd69895ea9",
+    "firmware/host/components/thm_safety/include/thm/mock_deadline_input.hpp": "11896c7a230955c6597a8cb0f40ca8d06e1ca309",
+    "firmware/host/components/thm_safety/include/thm/mock_safety.hpp": "f59d783ba84f5d725bf006c94c6fc761f6e6c8d1",
+    "firmware/host/components/thm_contracts/include/thm/safety_contracts.hpp": "6165db58f339e2162b2bd1dd05ba56f448a98276",
+    "firmware/host/components/thm_contracts/include/thm/sensor_contracts.hpp": "7f49f9bda32dcbdc0e39583732139f0b0a73445a",
+    "firmware/host/components/thm_safety/mock_safety.cpp": "21a61b8361e8018e2665bdde0d00625b54d52a4a",
+    "tools/test_deadline_binding.cpp": "77b1042e407df7218660df70247eaf33249f8745"
+  },
+  "support_blobs": {
+    "spec/review/TECHNICAL-EVIDENCE-REV276.json": "2b9cbc4d183ffaa9112741511c837b244cd556dc",
+    "spec/review/TECHNICAL-EVIDENCE-REV277-PENDING.json": "d84e0ea5590cb4454097bd7926016e831af26706",
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923",
+    "spec/MODULE-PORTS.json": "c2a2dfb84359d285d6e76852226c88c73991fd76",
+    "tools/test_deadline_stateful.cpp": "24091bb4c3eaa71243eb0499fb2d48db83c7301e"
+  },
+  "source_identity": {
+    "method": "Manual UTF-8 reconstruction in isolated container; git hash-object for each compiled source matched GitHub fetch_file blob at exact candidate commit; supplemental test matched committed blob.",
+    "candidate_files_matched": 12,
+    "supplemental_files_matched": 1,
+    "full_repo_checkout": false
+  },
+  "environment": {
+    "os": "Linux x86_64",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "common_flags": "-std=gnu++23 -O1 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror -I.",
+    "sanitizer_flags": "-fsanitize=address,undefined -fno-omit-frame-pointer -no-pie",
+    "ASAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "runs": [
+    {
+      "test": "tools/test_deadline_binding.cpp",
+      "profile": "normal",
+      "marker": "THERMION_DEADLINE_BINDING 40/40",
+      "exit_code": 0,
+      "binary_sha256": "5e645737c5cb20f5a6908b0c6fa7e964ee367d4189cd1706fd320852ad5ce055"
+    },
+    {
+      "test": "tools/test_deadline_binding.cpp",
+      "profile": "asan_ubsan",
+      "marker": "THERMION_DEADLINE_BINDING 40/40",
+      "exit_code": 0,
+      "binary_sha256": "83158e70e85b74c1f51af1cd390090c357956ada33c1e2459af64a0139e83974"
+    },
+    {
+      "test": "tools/test_deadline_stateful.cpp",
+      "profile": "normal",
+      "marker": "THERMION_DEADLINE_STATEFUL 11/11",
+      "exit_code": 0,
+      "binary_sha256": "775020a8c2209510adf1a5c01941a9a19493e9a9f7949248ad7c29c7939cb580"
+    },
+    {
+      "test": "tools/test_deadline_stateful.cpp",
+      "profile": "asan_ubsan",
+      "marker": "THERMION_DEADLINE_STATEFUL 11/11",
+      "exit_code": 0,
+      "binary_sha256": "7a9836096e81d5a014baf40dd4c373be810f0c205cf3510bdde3d974fc137b48"
+    }
+  ],
+  "compile_time_checks_per_profile": 2,
+  "warning_and_sanitizer_error_markers": 0,
+  "binding": {
+    "id": "BIND-52",
+    "port": "deadline_health",
+    "provider": "thm_platform",
+    "consumers": [
+      "thm_safety"
+    ],
+    "disposition": "PARTIAL_LOCAL_HOST_ASSERTION_ANCHORED_CI_PENDING",
+    "runtime_binding_verified": false,
+    "product_acceptance": false,
+    "independent_acceptance": false,
+    "scope": "Actual host witness, consumer adapter and MockSafety. Supplemental persistent owner proves one provider read per evaluation, active deadline recovery does not clear latch, expiry recurrence advances incident, absence cannot inherit prior timely state."
+  },
+  "counts": {
+    "original_inventory": 249,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "requirements_partial": 73,
+    "requirements_without_partial": 16,
+    "bindings_ci_backed_partial": 23,
+    "bindings_without_ci_backed_partial": 39,
+    "additional_local_partial_bindings": 1,
+    "bindings_with_local_or_ci_partial": 24,
+    "bindings_without_local_or_ci_partial": 38,
+    "combined_requirements_and_ports_without_local_or_ci_partial": 54
+  },
+  "local_or_ci_port_gap_rows": [
+    {
+      "id": "BIND-06",
+      "port": "regulation_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-07",
+      "port": "heater_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-08",
+      "port": "fan_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-13",
+      "port": "output_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-14",
+      "port": "raw_actuator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-15",
+      "port": "output_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-16",
+      "port": "validated_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-20",
+      "port": "network_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-23",
+      "port": "remote_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-24",
+      "port": "application_ingress",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-25",
+      "port": "api_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-26",
+      "port": "api_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-27",
+      "port": "wifi_setup",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-28",
+      "port": "credential_store",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-29",
+      "port": "printer_http",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-30",
+      "port": "printer_mqtt",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-31",
+      "port": "printer_ws",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-32",
+      "port": "printer_observation_bambu",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-33",
+      "port": "printer_observation_klipper",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-34",
+      "port": "printer_observation_snapmaker",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-35",
+      "port": "printer_observation_prusa",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-36",
+      "port": "maintenance_admission",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-37",
+      "port": "maintenance_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-38",
+      "port": "flash_operation_lease",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-39",
+      "port": "update_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-41",
+      "port": "policy_sample",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-42",
+      "port": "gate_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-48",
+      "port": "local_indicator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-51",
+      "port": "fault_reset_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-53",
+      "port": "runtime_health",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-54",
+      "port": "sensor_health",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-55",
+      "port": "mode_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-57",
+      "port": "http_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-58",
+      "port": "mqtt_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-59",
+      "port": "websocket_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-60",
+      "port": "boot_evidence",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-61",
+      "port": "maintenance_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-62",
+      "port": "maintenance_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "ci": {
+    "run_id": 52009121435,
+    "status": "queued_at_last_check",
+    "source_change_regressions": "pending",
+    "supplemental_test_ci": "not_yet_wired"
+  },
+  "limitations": [
+    "Local execution does not establish GitHub CI result or full target regression; original Rev276 CI-backed ledger remains unchanged.",
+    "Synthetic deadline witness does not establish actual scheduler, hardware watchdog, timing bound, provider provenance or physical protection.",
+    "Binary hashes identify local outputs only; binaries not retained in repository.",
+    "No product admission, physical action or independent acceptance."
+  ],
+  "product_acceptance": false,
+  "physical_operation_authorized": false,
+  "next": "Verify exact Rev277 CI and source-change regressions before CI-backed promotion; integrate supplemental stateful test in next scoped workflow update after existing queue clears."
+}
