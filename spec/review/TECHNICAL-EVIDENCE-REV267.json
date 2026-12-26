@@ -1,0 +1,700 @@
+{
+  "schema_version": 1,
+  "revision": 267,
+  "source_commit": "36166e602321c7a541d5f11d0d7618eee3e2b254",
+  "previous_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV266.json",
+    "blob_sha": "5740b37e20a628f35c9d64e8a3dc55cb02ea601e"
+  },
+  "scope": "SAME_AGENT_TECHNICAL_REVIEW_ONLY",
+  "rev266_ci_verified": [
+    51998642784,
+    51998642817,
+    51998642924,
+    51998642775
+  ],
+  "rows": [
+    {
+      "id": "THM-NR-01-02",
+      "subject": "Pin namespace",
+      "required_evidence": [
+        "host",
+        "qualified board"
+      ],
+      "next_required_evidence": "Duplicate resource, wrong namespace, unavailable capability and conflicting ownership are rejected before binding.",
+      "prior_assessment": "Actual namespace, resource ownership and revision conflict evidence absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-01-03",
+      "subject": "Electrical lifecycle",
+      "required_evidence": [
+        "host",
+        "qualified board"
+      ],
+      "next_required_evidence": "Conflict fixtures reject concurrent claims; qualified observations cover each relevant lifecycle without inferring polarity.",
+      "prior_assessment": "Actual pre-app/reset/debug lifecycle and electrical observations absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-02-02",
+      "subject": "Physical isolation",
+      "required_evidence": [
+        "qualified protection"
+      ],
+      "next_required_evidence": "Independent qualified protection and load-state evidence, not an output mirror; unresolved failure prevents product acceptance.",
+      "prior_assessment": "Independent physical isolation/protection cannot be established by an output mirror.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-02-03",
+      "subject": "Partial power",
+      "required_evidence": [
+        "qualified board"
+      ],
+      "next_required_evidence": "Each applicable condition has an independently reviewed safe-state observation; missing observations remain open.",
+      "prior_assessment": "Separate brownout, partial-power, ROM and boot observations missing.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-03-04",
+      "subject": "Context safety",
+      "required_evidence": [
+        "build",
+        "target timing"
+      ],
+      "next_required_evidence": "Generated call/link evidence plus adverse workload timing; no claim based solely on a function attribute.",
+      "prior_assessment": "Mock link evidence does not establish ISR/cache reachable context or adverse timing.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-04-02",
+      "subject": "Common error",
+      "required_evidence": [
+        "qualified metrology"
+      ],
+      "next_required_evidence": "Independent reference observations and uncertainty evaluation distinguish common error from actual agreement.",
+      "prior_assessment": "Independent reference and common-error uncertainty absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-05-01",
+      "subject": "Independent conversion",
+      "required_evidence": [
+        "qualified metrology"
+      ],
+      "next_required_evidence": "Reference-point and boundary evidence with error and uncertainty; no inherited conversion table.",
+      "prior_assessment": "Actual independently qualified conversion, units, range and uncertainty absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-07-04",
+      "subject": "Single fault",
+      "required_evidence": [
+        "qualified protection"
+      ],
+      "next_required_evidence": "Qualified fault/protection evidence and explicit acceptance of applicable single-fault analysis; no live tests authorized by this draft.",
+      "prior_assessment": "Qualified stuck-switch and independent protection single-fault evidence absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-08-03",
+      "subject": "Backend ownership",
+      "required_evidence": [
+        "build",
+        "qualified board"
+      ],
+      "next_required_evidence": "Generated dependencies, final symbol/link and negative interface tests establish absence of bypass.",
+      "prior_assessment": "Mock backend absence is not product ownership proof; actual product link and board open.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-01",
+      "subject": "Original plant model",
+      "required_evidence": [
+        "host model",
+        "qualified plant"
+      ],
+      "next_required_evidence": "Model assumptions and uncertainty documented; simulation is not a substitute for qualified plant evidence.",
+      "prior_assessment": "Independent plant model and actual calibration/gain candidates absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-02",
+      "subject": "Matched comparison",
+      "required_evidence": [
+        "qualified plant"
+      ],
+      "next_required_evidence": "Report overshoot, settling, steady error, disturbance response, switching and safety outcomes under matched conditions; acceptance envelope approved before comparison.",
+      "prior_assessment": "Matched actual plant comparison and approved outcome envelope absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-03",
+      "subject": "Timing and actuation limits",
+      "required_evidence": [
+        "target timing",
+        "qualified plant"
+      ],
+      "next_required_evidence": "Measured cadence and actual feedback meet reviewed constraints; missing plant or timing evidence remains open.",
+      "prior_assessment": "Actual cadence, qualified switching and feedback combined evidence absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-15-04",
+      "subject": "Recovery package",
+      "required_evidence": [
+        "build",
+        "qualified recovery"
+      ],
+      "next_required_evidence": "Package and readback evidence in separately authorized context; ambiguous port, board or image prevents operation.",
+      "prior_assessment": "Generated image identity is not qualified recovery/readback; installed layout unresolved.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-16-03",
+      "subject": "Credential handling",
+      "required_evidence": [
+        "host",
+        "security"
+      ],
+      "next_required_evidence": "Provisioning, reset and session revocation tests demonstrate no secret exposure or retained unauthorized access.",
+      "prior_assessment": "Actual credential persistence/lifecycle/confidentiality/redaction evidence absent.",
+      "disposition": "PARTIAL_HOST_ASSERTION_ANCHORED",
+      "assertion": {
+        "path": "firmware/network_mock/tests/auth_api_tests.cpp",
+        "blob_sha": "73458ee547be0becf8ab6d37429948f7eaec5284",
+        "line_start": 57,
+        "line_end": 85,
+        "source_lines": [
+          "    check(call(read,http3,11,5,h3,5).status==IngressStatus::unavailable,\"inclusive auth expiry\");",
+          "    check(!a.bind(h3,11,true,5),\"expired generation cannot renew\");",
+          "    MockAuth changed(policy);check(changed.bind(h,22,true,0).has_value(),\"deadline setup\");",
+          "    auto altered=h;altered.deadline=21;",
+          "    check(changed.authorize(req(http,22,1),altered,1).status==AuthStatus::unavailable,\"deadline cannot extend\");",
+          "    check(changed.authorize(req(http,22,2),h,1).status==AuthStatus::unavailable,\"no resurrection\");",
+          "    MockAuth rotate(policy);check(rotate.bind(h,22,true,0).has_value(),\"rotation setup\");",
+          "    check(!rotate.bind(h2,22,false,1),\"new denied generation retires old\");",
+          "    check(rotate.authorize(req(http,22,1),h,1).status==AuthStatus::unavailable,\"old binding retired\");",
+          "    check(!rotate.bind(h2,22,true,1),\"failed new generation not renewable\");",
+          "    MockAuth lost(policy);check(lost.bind(h,22,true,0).has_value(),\"loss setup\");",
+          "    check(lost.authorize(req(http,22,1),std::nullopt,1).status==AuthStatus::unavailable,\"loss clears binding\");",
+          "    check(lost.authorize(req(http,22,2),h,1).status==AuthStatus::unavailable,\"old observation cannot revive\");",
+          "    check(lost.bind(h2,22,true,1).has_value(),\"new binding\");",
+          "    lost.revoke(http,1);",
+          "    check(lost.authorize(req(http2,22,1),h2,1).status==AuthStatus::allowed_fixture,\"old revoke no effect\");",
+          "    lost.revoke(http2,1);",
+          "    check(lost.authorize(req(http2,22,2),h2,1).status==AuthStatus::unavailable,\"scope revoked\");",
+          "    MockAuth clock(policy);check(clock.bind(h,22,true,2).has_value(),\"clock setup\");",
+          "    check(clock.authorize(req(http,22,1),h,1).status==AuthStatus::unavailable&&!clock.bind(h2,22,true,3),\"clock fault latched\");",
+          "    MockAuth max(policy);constexpr auto end=std::numeric_limits<Tick>::max();",
+          "    auto near=h;near.deadline=end;",
+          "    auto binding=max.bind(near,22,true,end-2);",
+          "    check(binding&&binding->deadline==end,\"deadline clamps before addition\");",
+          "    check(max.authorize(req(http,22,1),near,end).status==AuthStatus::unavailable,\"max deadline expires\");",
+          "    MockAuth revoke(policy);check(revoke.bind(h,22,true,0).has_value()&&revoke.bind(m,22,true,0).has_value(),\"all lanes\");",
+          "    revoke.revoke_all();",
+          "    check(revoke.authorize(req(http,22,1),h,0).status==AuthStatus::unavailable&&",
+          "          revoke.authorize(req(mqtt,22,1),m,0).status==AuthStatus::unavailable,\"all lanes retired\");"
+        ],
+        "tested_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
+        "run_id": 51995024707,
+        "job_ids": [
+          160761767431,
+          160761767761
+        ],
+        "scope": "Synthetic expiry, rotation, loss and explicit revocation retire access; actual credential persistence, encryption and log redaction remain unverified.",
+        "tier": "BOUNDED_PARTIAL_ASSERTION_NOT_WHOLE_OBJECTIVE"
+      },
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-17-03",
+      "subject": "Measured service",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "next_required_evidence": "Record useful throughput, delivery/loss, latency, reconnect, CPU/RAM and stability; no claim from configuration alone.",
+      "prior_assessment": "No matched actual RF, workload or runtime measurements.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-01",
+      "subject": "Budget ledger",
+      "required_evidence": [
+        "build",
+        "target measurement"
+      ],
+      "next_required_evidence": "Ledger covers simultaneous residency and retained providers without double counting; unknown bounds explicitly open.",
+      "prior_assessment": "Mock resource ledger is not simultaneous product residency or selected-provider budget.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-02",
+      "subject": "Flash comparison",
+      "required_evidence": [
+        "build"
+      ],
+      "next_required_evidence": "Repeat matched builds, attribute section/provider changes and verify functional regression; isolated archive size is not final savings.",
+      "prior_assessment": "Mock comparisons are not feature-equivalent product ELF/MAP/BIN evidence.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-03",
+      "subject": "RAM comparison",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "next_required_evidence": "Startup, idle, traffic, reconnect, maintenance and fault phases included; report allocation failure, cleanup and measurement overhead.",
+      "prior_assessment": "RAM03 offline synthetic analyzer is not actual matched heap/stack measurement.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-04",
+      "subject": "CPU comparison",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "next_required_evidence": "Report distributions, deadline misses and resource coupling under adverse load; optimize only with preserved protection.",
+      "prior_assessment": "No actual useful-work cycles, distributions, deadlines or overhead measurements.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-01",
+      "subject": "Exact toolchain",
+      "required_evidence": [
+        "build"
+      ],
+      "next_required_evidence": "Generated compile commands, resolved SDK/lock, final link and reproducible artifacts establish actual configuration.",
+      "prior_assessment": "Bounded WF03 SDK and mock link evidence, not exact admitted product toolchain.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-02",
+      "subject": "Provider policy",
+      "required_evidence": [
+        "build",
+        "target measurement"
+      ],
+      "next_required_evidence": "Feature-equivalent link and applicable runtime comparison including Picolibc; no isolated probe promoted to full-link evidence.",
+      "prior_assessment": "Mock Picolibc link is not actual selected-provider ABI/runtime comparison.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-03",
+      "subject": "Modularity",
+      "required_evidence": [
+        "build",
+        "host"
+      ],
+      "next_required_evidence": "Generated graph, independent contract tests, whole-image link, dependency and applicable resource/timing regression; no cyclic/private-state bypass.",
+      "prior_assessment": "Acyclic design and mock dependencies not complete product ownership/private-state closure.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-04",
+      "subject": "Frozen identity",
+      "required_evidence": [
+        "build",
+        "independent review"
+      ],
+      "next_required_evidence": "Independent review of exact frozen candidate; publish only identical authorized bytes and provenance/SBOM.",
+      "prior_assessment": "No admitted frozen product candidate, compatibility, release provenance or approval.",
+      "disposition": "STATIC_SYNTHETIC_ANCHOR_ONLY",
+      "assertion": null,
+      "static_check": {
+        "path": "tools/test_optimization_intake.cjs",
+        "blob_sha": "8ea182bf5911f6eeb09eff0b3bca25056d186779",
+        "line_start": 43,
+        "line_end": 59,
+        "source_lines": [
+          "  x=>x.scope=\"MOCK\",x=>x.schema_version=true,x=>x.stages=[\"WF-04\",\"WF-19\"],x=>x.checkpoint=\"OTHER\",",
+          "  x=>x.product_acceptance=true,x=>x.candidate.profile_sha256=\"c\".repeat(64),",
+          "  x=>x.candidate.toolchain_sha256=\"c\".repeat(64),x=>x.candidate.workload_sha256=\"c\".repeat(64),",
+          "  x=>x.candidate.bench_sha256=\"c\".repeat(64),x=>x.candidate.instrumentation_sha256=\"c\".repeat(64),",
+          "  x=>x.candidate.board_id=\"different\",x=>x.candidate.scenario_ids=[\"idle\"],",
+          "  x=>x.candidate.scenario_ids=[\"idle\",\"idle\"],x=>x.candidate.commit=\"main\",",
+          "  x=>x.candidate.run_id=\"unknown\",",
+          "  x=>{x.candidate.run_id=x.baseline.run_id;x.candidate.job_id=x.baseline.job_id},",
+          "  x=>x.shared.feature_manifest.file=\"../outside\",x=>x.shared.feature_manifest.file=\"/tmp/escape\",",
+          "  x=>x.shared.feature_manifest.file=x.shared.toolchain_manifest.file.toUpperCase(),",
+          "  x=>x.shared.feature_manifest.bytes=true,x=>x.shared.feature_manifest.bytes=0,",
+          "  x=>x.shared.feature_manifest.bytes=128*1024*1024+1,",
+          "  x=>x.shared.feature_manifest.sha256=\"0\".repeat(64),",
+          "  x=>x.shared.feature_manifest.bytes++,x=>x.candidate.artifacts.extra=x.candidate.artifacts.sdkconfig,",
+          "  x=>{delete x.candidate.commit;delete x.candidate.job_id;x.candidate[\"commit|job_id\"]=\"ambiguous\"}",
+          " ];",
+          " for(const mutate of cases){const x=copy(a);mutate(x);assert.throws(()=>validate(x,f.read));negative++}"
+        ],
+        "tested_commit": "36166e602321c7a541d5f11d0d7618eee3e2b254",
+        "run_id": 51998642817,
+        "job_ids": [
+          160773383161
+        ],
+        "scope": "Synthetic identity and artifact metadata mismatches rejected; frozen admitted release absent.",
+        "tier": "STATIC_SYNTHETIC_CHECK_NOT_FIRMWARE_ASSERTION"
+      },
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-05",
+      "subject": "Dependency policy",
+      "required_evidence": [
+        "build",
+        "target measurement"
+      ],
+      "next_required_evidence": "Resolved dependency and symbol/provider attribution, repeatable comparison, semantic regression and independent scope review.",
+      "prior_assessment": "Mock archive/provider attribution not qualified feature-equivalent product comparison.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-23-02",
+      "subject": "Production exclusion",
+      "required_evidence": [
+        "build",
+        "host"
+      ],
+      "next_required_evidence": "Profile-specific final symbols/roots and interface reachability evidence; any separate devboard profile independently reviewed.",
+      "prior_assessment": "No production composition or production symbol/interface exclusion proof.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-23-03",
+      "subject": "Evidence tiers",
+      "required_evidence": [
+        "independent review"
+      ],
+      "next_required_evidence": "Receipt rejects wrong evidence tier or changed artifact; actual tests report failures and limitations without inferring product acceptance.",
+      "prior_assessment": "Evidence tiers separated by existing intake CI; actual independent and product evidence absent.",
+      "disposition": "STATIC_SYNTHETIC_ANCHOR_ONLY",
+      "assertion": null,
+      "static_check": {
+        "path": "tools/test_optimization_intake.cjs",
+        "blob_sha": "8ea182bf5911f6eeb09eff0b3bca25056d186779",
+        "line_start": 28,
+        "line_end": 59,
+        "source_lines": [
+          "  const f=fixture(id),out=validate(f.data,f.read);",
+          "  assert.equal(out.checkpoint,id);assert.equal(out.artifact_count,f.files.size);",
+          "  for(const key of [\"content_semantics_verified\",\"source_provenance_verified\",\"review_authenticity_verified\",\"actual_workload_equivalence_verified\",\"product_acceptance\",\"physical_operation_authorized\",\"checkpoint_closed\"])assert.equal(out[key],false);",
+          "  positive++;",
+          "  for(const role of RULES[id].shared){",
+          "   const x=copy(f.data);delete x.shared[role];",
+          "   assert.throws(()=>validate(x,f.read));negative++;",
+          "  }",
+          "  for(const name of [\"baseline\",\"candidate\"])for(const role of RULES[id].side){",
+          "   const x=copy(f.data);delete x[name].artifacts[role];",
+          "   assert.throws(()=>validate(x,f.read));negative++;",
+          "  }",
+          " }",
+          " const f=fixture(\"RAM-03\"),a=f.data;",
+          " const cases=[",
+          "  x=>x.scope=\"MOCK\",x=>x.schema_version=true,x=>x.stages=[\"WF-04\",\"WF-19\"],x=>x.checkpoint=\"OTHER\",",
+          "  x=>x.product_acceptance=true,x=>x.candidate.profile_sha256=\"c\".repeat(64),",
+          "  x=>x.candidate.toolchain_sha256=\"c\".repeat(64),x=>x.candidate.workload_sha256=\"c\".repeat(64),",
+          "  x=>x.candidate.bench_sha256=\"c\".repeat(64),x=>x.candidate.instrumentation_sha256=\"c\".repeat(64),",
+          "  x=>x.candidate.board_id=\"different\",x=>x.candidate.scenario_ids=[\"idle\"],",
+          "  x=>x.candidate.scenario_ids=[\"idle\",\"idle\"],x=>x.candidate.commit=\"main\",",
+          "  x=>x.candidate.run_id=\"unknown\",",
+          "  x=>{x.candidate.run_id=x.baseline.run_id;x.candidate.job_id=x.baseline.job_id},",
+          "  x=>x.shared.feature_manifest.file=\"../outside\",x=>x.shared.feature_manifest.file=\"/tmp/escape\",",
+          "  x=>x.shared.feature_manifest.file=x.shared.toolchain_manifest.file.toUpperCase(),",
+          "  x=>x.shared.feature_manifest.bytes=true,x=>x.shared.feature_manifest.bytes=0,",
+          "  x=>x.shared.feature_manifest.bytes=128*1024*1024+1,",
+          "  x=>x.shared.feature_manifest.sha256=\"0\".repeat(64),",
+          "  x=>x.shared.feature_manifest.bytes++,x=>x.candidate.artifacts.extra=x.candidate.artifacts.sdkconfig,",
+          "  x=>{delete x.candidate.commit;delete x.candidate.job_id;x.candidate[\"commit|job_id\"]=\"ambiguous\"}",
+          " ];",
+          " for(const mutate of cases){const x=copy(a);mutate(x);assert.throws(()=>validate(x,f.read));negative++}"
+        ],
+        "tested_commit": "36166e602321c7a541d5f11d0d7618eee3e2b254",
+        "run_id": 51998642817,
+        "job_ids": [
+          160773383161
+        ],
+        "scope": "Synthetic intake rejects wrong scope and identity, denies acceptance; no independent review.",
+        "tier": "STATIC_SYNTHETIC_CHECK_NOT_FIRMWARE_ASSERTION"
+      },
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-01",
+      "subject": "Selected capabilities",
+      "required_evidence": [
+        "host",
+        "independent review"
+      ],
+      "next_required_evidence": "Unsupported or unselected capability is unavailable; selection cannot weaken local safety or admit unverified provider dialects.",
+      "prior_assessment": "Design feature dispositions retained; actual selected manifest and provider trust absent.",
+      "disposition": "STATIC_SYNTHETIC_ANCHOR_ONLY",
+      "assertion": null,
+      "static_check": {
+        "path": "tools/check_product_scope_dossier.cjs",
+        "blob_sha": "dcfb64c6251885ff296ee26947f82b03498957d6",
+        "line_start": 359,
+        "line_end": 371,
+        "source_lines": [
+          " const bad=[",
+          "  x=>x[\"spec/neutral/BEHAVIORAL-SPECIFICATION.json\"].features.pop(),",
+          "  x=>x[\"spec/neutral/BEHAVIORAL-SPECIFICATION.json\"].features[0].disposition=\"SELECTED\",",
+          "  x=>x[\"spec/neutral/BEHAVIORAL-SPECIFICATION.json\"].decisions[0].status=\"CLOSED\",",
+          "  x=>x[\"spec/review/DECISIONS.json\"].admission.approved=true,",
+          "  x=>x[\"spec/review/DECISIONS.json\"].decisions[0].disposition=\"APPROVED\",",
+          "  x=>x[\"spec/review/DECISIONS.json\"].decisions[0].evidence=\"invented\",",
+          "  x=>x[\"DEVELOPMENT-ROLE-POLICY.json\"].full_product_admission=true,",
+          "  x=>x[\"spec/review/WF05-EVIDENCE-INTAKE.json\"].tasks[0].actual_evidence=\"invented\",",
+          "  x=>x[\"spec/review/WF05-EVIDENCE-INTAKE.json\"].identity_fields[0].value=\"guessed\",",
+          "  x=>x[\"DEVELOPMENT-WORKFLOW.json\"].phases.find(x=>x.id===\"WF-05\").tasks.pop()",
+          " ];",
+          " for(const mutate of bad){const x=JSON.parse(JSON.stringify(input));mutate(x);assert.throws(()=>run(x));}"
+        ],
+        "tested_commit": "36166e602321c7a541d5f11d0d7618eee3e2b254",
+        "run_id": 51998642817,
+        "job_ids": [
+          160773383161
+        ],
+        "scope": "Design dossier rejects invented selection/admission; no admitted provider manifest.",
+        "tier": "STATIC_SYNTHETIC_CHECK_NOT_FIRMWARE_ASSERTION"
+      },
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-02",
+      "subject": "Optional integrations",
+      "required_evidence": [
+        "independent review"
+      ],
+      "next_required_evidence": "No such integration is required by reference presence; remote observations cannot become independent safety evidence.",
+      "prior_assessment": "Optional integrations remain unselected; actual scope/cost/authority admission absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-03",
+      "subject": "Applicability",
+      "required_evidence": [
+        "independent review"
+      ],
+      "next_required_evidence": "Review each applicable task and acceptance domain; retain unresolved evidence and no silent closure.",
+      "prior_assessment": "No reviewed nonapplicability disposition; omission is not passing.",
+      "disposition": "STATIC_SYNTHETIC_ANCHOR_ONLY",
+      "assertion": null,
+      "static_check": {
+        "path": "tools/check_product_scope_dossier.cjs",
+        "blob_sha": "dcfb64c6251885ff296ee26947f82b03498957d6",
+        "line_start": 359,
+        "line_end": 371,
+        "source_lines": [
+          " const bad=[",
+          "  x=>x[\"spec/neutral/BEHAVIORAL-SPECIFICATION.json\"].features.pop(),",
+          "  x=>x[\"spec/neutral/BEHAVIORAL-SPECIFICATION.json\"].features[0].disposition=\"SELECTED\",",
+          "  x=>x[\"spec/neutral/BEHAVIORAL-SPECIFICATION.json\"].decisions[0].status=\"CLOSED\",",
+          "  x=>x[\"spec/review/DECISIONS.json\"].admission.approved=true,",
+          "  x=>x[\"spec/review/DECISIONS.json\"].decisions[0].disposition=\"APPROVED\",",
+          "  x=>x[\"spec/review/DECISIONS.json\"].decisions[0].evidence=\"invented\",",
+          "  x=>x[\"DEVELOPMENT-ROLE-POLICY.json\"].full_product_admission=true,",
+          "  x=>x[\"spec/review/WF05-EVIDENCE-INTAKE.json\"].tasks[0].actual_evidence=\"invented\",",
+          "  x=>x[\"spec/review/WF05-EVIDENCE-INTAKE.json\"].identity_fields[0].value=\"guessed\",",
+          "  x=>x[\"DEVELOPMENT-WORKFLOW.json\"].phases.find(x=>x.id===\"WF-05\").tasks.pop()",
+          " ];",
+          " for(const mutate of bad){const x=JSON.parse(JSON.stringify(input));mutate(x);assert.throws(()=>run(x));}"
+        ],
+        "tested_commit": "36166e602321c7a541d5f11d0d7618eee3e2b254",
+        "run_id": 51998642817,
+        "job_ids": [
+          160773383161
+        ],
+        "scope": "Rejects false closure and invented evidence; no actual nonapplicability approval.",
+        "tier": "STATIC_SYNTHETIC_CHECK_NOT_FIRMWARE_ASSERTION"
+      },
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-01",
+      "subject": "Role separation",
+      "required_evidence": [
+        "independent review"
+      ],
+      "next_required_evidence": "Actual independent review and staffing evidence; agent name, session or owner preference alone cannot establish independence.",
+      "prior_assessment": "THM-POL-001 supersedes staffing only for bounded development; same-agent review not independent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-02",
+      "subject": "Provenance",
+      "required_evidence": [
+        "independent review"
+      ],
+      "next_required_evidence": "Reviewed allowed-input manifest, licenses, original authorship and provenance; unknown items quarantined.",
+      "prior_assessment": "No reference adaptation policy retained; final admitted input/license/SBOM and provenance review absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-03",
+      "subject": "Traceability",
+      "required_evidence": [
+        "independent review"
+      ],
+      "next_required_evidence": "Coverage and change-impact review, supersession and exact receipt identity; no unreviewed source links in implementation handoff.",
+      "prior_assessment": "Ledger supplies exact identities and evidence routes, not completed product or independent approval.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "static_check": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "counts": {
+    "original_inventory": 249,
+    "deepened_requirement_rows": 32,
+    "new_partial_assertion_anchors": 1,
+    "static_synthetic_anchors": 4,
+    "total_partial_assertion_anchored": 58,
+    "remaining_without_direct_assertion": 31,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false
+}
