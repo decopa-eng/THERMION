@@ -1,0 +1,603 @@
+{
+  "schema_version": 1,
+  "revision": 270,
+  "source_commit": "e2524cb68409d3975e081d86abe8745fbc28ed1d",
+  "previous_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV269.json",
+    "blob_sha": "cbb1ab3e2309eb58cc1f3e046088c3c68e4fcfde"
+  },
+  "scope": "ORIGINAL_OFFLINE_PLANT_MODEL_AND_SAME_AGENT_TECHNICAL_REVIEW_ONLY",
+  "source_blobs": {
+    "spec/review/TECHNICAL-EVIDENCE-REV269.json": "cbb1ab3e2309eb58cc1f3e046088c3c68e4fcfde",
+    "tools/offline_plant_model.hpp": "e357bf08ff7a515edf12357f0af4aaca752573a9",
+    "tools/test_offline_plant_model.cpp": "f73249d86fbc2eaf54a077aabdc6d7cb9703b08d",
+    "firmware/host/tests/mode_tests.cpp": "748a20335ea626a97444e3254599db7b7f038093",
+    ".github/workflows/offline-plant-model.yml": "4e49d44138c08e904fa0c62e27c84c8807b8f5a3",
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923"
+  },
+  "prior_consistency_run_ids": [
+    52001044751,
+    52001044741,
+    52001044821
+  ],
+  "model_ci": [
+    {
+      "tested_commit": "4bcbf5d490ea748a0d859707801a7b89da271261",
+      "run_id": 52001468776,
+      "job_id": 160782479222,
+      "checks": 5859,
+      "passed": 5859
+    },
+    {
+      "tested_commit": "e2524cb68409d3975e081d86abe8745fbc28ed1d",
+      "run_id": 52001523632,
+      "job_id": 160782653904,
+      "checks": 5867,
+      "passed": 5867
+    }
+  ],
+  "compiler": "GNU C++23; strict warnings as errors; ASan/UBSan; host executable only",
+  "correction": "Preserve small initial changes with expm1 and late residuals with exp; avoid overflowing rate*elapsed. Added seven long-tail points and one extreme finite product test. Initial test passed but did not cover the numerical issue; second result supersedes first.",
+  "anchors": [
+    {
+      "id": "THM-NR-10-01",
+      "path": "tools/test_offline_plant_model.cpp",
+      "blob_sha": "f73249d86fbc2eaf54a077aabdc6d7cb9703b08d",
+      "ranges": [
+        [
+          14,
+          22
+        ],
+        [
+          25,
+          81
+        ]
+      ],
+      "source_ranges": [
+        {
+          "line_start": 14,
+          "line_end": 22,
+          "source_lines": [
+            "double rk4(double x,double y,double k,double t) noexcept {",
+            "    constexpr unsigned steps=4096;",
+            "    double const h=t/static_cast<double>(steps);",
+            "    auto const f=[=](double v){return k*(y-v);};",
+            "    for(unsigned i=0;i<steps;++i){",
+            "        double const a=f(x),b=f(x+h*a/2),c=f(x+h*b/2),d=f(x+h*c);",
+            "        x+=h*(a+2*b+2*c+d)/6;",
+            "    }",
+            "    return x;"
+          ]
+        },
+        {
+          "line_start": 25,
+          "line_end": 81,
+          "source_lines": [
+            "int main(){",
+            "    constexpr std::array states{0.0,0.25,0.5,0.75,1.0};",
+            "    constexpr std::array rates{0.01,0.25,1.0,2.0};",
+            "    constexpr std::array times{0.0,0.01,0.5,1.0,4.0};",
+            "    for(double x:states)for(double y:states)for(double k:rates)for(double t:times){",
+            "        auto const z=evolve(x,y,k,t);",
+            "        check(z&&*z>=std::min(x,y)&&*z<=std::max(x,y),\"bounded passive relaxation\");",
+            "        if(!z)continue;",
+            "        check(near(*z,rk4(x,y,k,t),2e-10),\"independent numerical oracle\");",
+            "        auto const half=evolve(x,y,k,t/2);",
+            "        auto const twice=half?evolve(*half,y,k,t/2):std::nullopt;",
+            "        check(twice&&near(*twice,*z),\"semigroup constant-condition identity\");",
+            "        auto const later=evolve(x,y,k,t+0.25);",
+            "        check(later&&std::abs(*later-y)<=std::abs(*z-y)+1e-15,\"approach equilibrium\");",
+            "        if(t==0.0||x==y)check(*z==x,\"zero time or equilibrium identity\");",
+            "    }",
+            "    for(double t:times){",
+            "        auto const bounds=envelope({0.2,0.8},{0.1,0.9},{0.1,2.0},t);",
+            "        check(bounds&&bounds->low<=bounds->high,\"ordered range\");",
+            "        if(!bounds)continue;",
+            "        for(unsigned i=0;i<=8;++i)for(unsigned j=0;j<=8;++j)for(unsigned k=0;k<=8;++k){",
+            "            auto const x=evolve(std::lerp(0.2,0.8,static_cast<double>(i)/8),",
+            "                std::lerp(0.1,0.9,static_cast<double>(j)/8),",
+            "                std::lerp(0.1,2.0,static_cast<double>(k)/8),t);",
+            "            check(x&&*x>=bounds->low-1e-14&&*x<=bounds->high+1e-14,\"interior uncertainty sample\");",
+            "        }",
+            "    }",
+            "    auto const point=envelope({0.2,0.2},{0.9,0.9},{0.3,0.3},1);",
+            "    auto const exact=evolve(0.2,0.9,0.3,1);",
+            "    check(point&&exact&&point->low==*exact&&point->high==*exact,\"degenerate envelope\");",
+            "    auto const tiny=evolve(0,1,1e-12,1e-6);",
+            "    check(tiny&&*tiny>0&&near(*tiny,1e-18,1e-30),\"small relaxation retained\");",
+            "    for(double z:{0.5,0.5000000000000001,20.0,40.0,41.0,100.0,700.0}){",
+            "        auto const cooling=evolve(1,0,1,z);",
+            "        double const expected=std::exp(-z);",
+            "        check(cooling&&*cooling>0&&near(*cooling/expected,1.0,2e-15),\"late residual is not rounded away\");",
+            "    }",
+            "    auto const tiny_elapsed=evolve(1,0,std::numeric_limits<double>::max(),std::numeric_limits<double>::min());",
+            "    check(tiny_elapsed&&near(*tiny_elapsed,std::exp(-std::numeric_limits<double>::max()*std::numeric_limits<double>::min())),\"finite product across extreme scales\");",
+            "    auto const huge=evolve(0,1,std::numeric_limits<double>::max(),std::numeric_limits<double>::max());",
+            "    check(huge&&*huge==1.0,\"large relaxation without product overflow\");",
+            "    auto const denorm=evolve(0,1,std::numeric_limits<double>::denorm_min(),1);",
+            "    check(denorm&&*denorm>=0.0&&*denorm<=1.0,\"subnormal input bounded\");",
+            "    double const nan=std::numeric_limits<double>::quiet_NaN(),inf=std::numeric_limits<double>::infinity();",
+            "    for(double bad:{nan,inf,-inf,-0.1,1.1}){",
+            "        check(!evolve(bad,0.5,1,1),\"invalid initial\");",
+            "        check(!evolve(0.5,bad,1,1),\"invalid equilibrium\");",
+            "    }",
+            "    for(double bad:{nan,inf,-inf,-1.0,0.0})check(!evolve(0,1,bad,1),\"invalid rate\");",
+            "    for(double bad:{nan,inf,-inf,-1.0})check(!evolve(0,1,1,bad),\"invalid time\");",
+            "    check(!envelope({0.8,0.2},{0,1},{1,2},1),\"reversed initial range\");",
+            "    check(!envelope({0,1},{0.8,0.2},{1,2},1),\"reversed equilibrium range\");",
+            "    check(!envelope({0,1},{0,1},{2,1},1),\"reversed rate range\");",
+            "    check(!envelope({0,1},{0,1},{0,1},1),\"zero rate range\");",
+            "    check(!envelope({0,nan},{0,1},{1,2},1),\"nonfinite range\");",
+            "    check(!envelope({0,1},{0,1},{1,2},inf),\"nonfinite duration\");",
+            "    std::printf(\"THERMION_OFFLINE_PLANT_MODEL %u/%u\\n\",checks-failures,checks);"
+          ]
+        }
+      ],
+      "tested_commit": "e2524cb68409d3975e081d86abe8745fbc28ed1d",
+      "run_id": 52001523632,
+      "job_ids": [
+        160782653904
+      ],
+      "tier": "BOUNDED_PARTIAL_HOST_SYMBOLIC_MODEL_ASSERTION",
+      "scope": "Original normalized one-state passive relaxation, independent numerical integration, constant-condition uncertainty samples and numerical boundary checks. No actual thermal identification, calibration, gain candidate, physical uncertainty or acceptance.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-01",
+      "path": "firmware/host/tests/mode_tests.cpp",
+      "blob_sha": "748a20335ea626a97444e3254599db7b7f038093",
+      "ranges": [
+        [
+          21,
+          49
+        ]
+      ],
+      "source_ranges": [
+        {
+          "line_start": 21,
+          "line_end": 49,
+          "source_lines": [
+            "    check(m.view().stop_asserted()&&!m.view().ready,\"startup stopped\");",
+            "    auto old=request(m);",
+            "    check(m.observe(healthy()).ready,\"explicit prerequisites\");",
+            "    check(m.submit(old,healthy())==R::stale_generation,\"pre-ready command retired\");",
+            "    auto first=request(m);",
+            "    check(m.submit(first,healthy())==R::admitted_mock,\"local synthetic intent\");",
+            "    check(m.view().intent==MockIntent::manual_heat && m.view().expires_at==10,\"intent only\");",
+            "    check(m.submit(first,healthy())==R::stale_generation,\"old accepted request retired\");",
+            "    auto conflict=request(m,MockIntent::user_fan);",
+            "    check(m.submit(conflict,healthy())==R::busy,\"no implicit mode switch\");",
+            "    check(m.submit(conflict,healthy())==R::replay,\"denied sequence consumed\");",
+            "    m.stop();",
+            "    check(m.view().stop_asserted()&&!m.view().expires_at,\"dedicated STOP\");",
+            "    check(m.submit(conflict,healthy())==R::stale_generation,\"STOP invalidates queued command\");",
+            "    auto queued=request(m);",
+            "    m.stop();",
+            "    check(m.submit(queued,healthy())==R::stale_generation,\"repeated STOP invalidates pending command\");",
+            "    auto remote=request(m);remote.source=MockSource::remote;",
+            "    check(m.submit(remote,healthy())==R::unsupported,\"remote not selected\");",
+            "    remote.source=MockSource::printer;",
+            "    check(m.submit(remote,healthy())==R::unsupported,\"printer not selected\");",
+            "    remote.source=static_cast<MockSource>(99);",
+            "    check(m.submit(remote,healthy())==R::unsupported,\"unknown source\");",
+            "    auto invalid=request(m);invalid.sequence=0;",
+            "    check(m.submit(invalid,healthy())==R::invalid_request,\"zero sequence\");",
+            "    invalid=request(m,static_cast<MockIntent>(99));",
+            "    check(m.submit(invalid,healthy())==R::unsupported,\"unknown intent\");",
+            "    invalid=request(m,MockIntent::stopped);invalid.sequence=2;",
+            "    check(m.submit(invalid,healthy())==R::invalid_request,\"STOP dedicated\");"
+          ]
+        }
+      ],
+      "tested_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
+      "run_id": 51995024707,
+      "job_ids": [
+        160761767431,
+        160761767761
+      ],
+      "tier": "BOUNDED_PARTIAL_HOST_ASSERTION",
+      "scope": "Actual mock mode owner rejects unselected remote/printer sources and unknown intent; STOP retires pending commands. No admitted product feature manifest, selected provider trust or actual remote integration.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "rows": [
+    {
+      "id": "THM-NR-02-02",
+      "required_evidence": [
+        "qualified protection"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Independent qualified protection and load-state evidence, not an output mirror; unresolved failure prevents product acceptance.",
+      "next_evidence": "Independent qualified protection and load-state evidence, not an output mirror; unresolved failure prevents product acceptance.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-02-03",
+      "required_evidence": [
+        "qualified board"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Each applicable condition has an independently reviewed safe-state observation; missing observations remain open.",
+      "next_evidence": "Each applicable condition has an independently reviewed safe-state observation; missing observations remain open.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-03-04",
+      "required_evidence": [
+        "build",
+        "target timing"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Generated call/link evidence plus adverse workload timing; no claim based solely on a function attribute.",
+      "next_evidence": "Generated call/link evidence plus adverse workload timing; no claim based solely on a function attribute.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-04-02",
+      "required_evidence": [
+        "qualified metrology"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Independent reference observations and uncertainty evaluation distinguish common error from actual agreement.",
+      "next_evidence": "Independent reference observations and uncertainty evaluation distinguish common error from actual agreement.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-05-01",
+      "required_evidence": [
+        "qualified metrology"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Reference-point and boundary evidence with error and uncertainty; no inherited conversion table.",
+      "next_evidence": "Reference-point and boundary evidence with error and uncertainty; no inherited conversion table.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-07-04",
+      "required_evidence": [
+        "qualified protection"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Qualified fault/protection evidence and explicit acceptance of applicable single-fault analysis; no live tests authorized by this draft.",
+      "next_evidence": "Qualified fault/protection evidence and explicit acceptance of applicable single-fault analysis; no live tests authorized by this draft.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-08-03",
+      "required_evidence": [
+        "build",
+        "qualified board"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Generated dependencies, final symbol/link and negative interface tests establish absence of bypass.",
+      "next_evidence": "Generated dependencies, final symbol/link and negative interface tests establish absence of bypass.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-01",
+      "required_evidence": [
+        "host model",
+        "qualified plant"
+      ],
+      "host_assertion_applicable": true,
+      "disposition": "PARTIAL_HOST_ASSERTION_ANCHORED",
+      "assessment": "Original normalized one-state passive relaxation, independent numerical integration, constant-condition uncertainty samples and numerical boundary checks. No actual thermal identification, calibration, gain candidate, physical uncertainty or acceptance.",
+      "next_evidence": "Model assumptions and uncertainty documented; simulation is not a substitute for qualified plant evidence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-02",
+      "required_evidence": [
+        "qualified plant"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Report overshoot, settling, steady error, disturbance response, switching and safety outcomes under matched conditions; acceptance envelope approved before comparison.",
+      "next_evidence": "Report overshoot, settling, steady error, disturbance response, switching and safety outcomes under matched conditions; acceptance envelope approved before comparison.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-03",
+      "required_evidence": [
+        "target timing",
+        "qualified plant"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Measured cadence and actual feedback meet reviewed constraints; missing plant or timing evidence remains open.",
+      "next_evidence": "Measured cadence and actual feedback meet reviewed constraints; missing plant or timing evidence remains open.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-15-04",
+      "required_evidence": [
+        "build",
+        "qualified recovery"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Package and readback evidence in separately authorized context; ambiguous port, board or image prevents operation.",
+      "next_evidence": "Package and readback evidence in separately authorized context; ambiguous port, board or image prevents operation.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-17-03",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Record useful throughput, delivery/loss, latency, reconnect, CPU/RAM and stability; no claim from configuration alone.",
+      "next_evidence": "Record useful throughput, delivery/loss, latency, reconnect, CPU/RAM and stability; no claim from configuration alone.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-01",
+      "required_evidence": [
+        "build",
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Ledger covers simultaneous residency and retained providers without double counting; unknown bounds explicitly open.",
+      "next_evidence": "Ledger covers simultaneous residency and retained providers without double counting; unknown bounds explicitly open.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-02",
+      "required_evidence": [
+        "build"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Repeat matched builds, attribute section/provider changes and verify functional regression; isolated archive size is not final savings.",
+      "next_evidence": "Repeat matched builds, attribute section/provider changes and verify functional regression; isolated archive size is not final savings.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-03",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Startup, idle, traffic, reconnect, maintenance and fault phases included; report allocation failure, cleanup and measurement overhead.",
+      "next_evidence": "Startup, idle, traffic, reconnect, maintenance and fault phases included; report allocation failure, cleanup and measurement overhead.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-04",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Report distributions, deadline misses and resource coupling under adverse load; optimize only with preserved protection.",
+      "next_evidence": "Report distributions, deadline misses and resource coupling under adverse load; optimize only with preserved protection.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-01",
+      "required_evidence": [
+        "build"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Generated compile commands, resolved SDK/lock, final link and reproducible artifacts establish actual configuration.",
+      "next_evidence": "Generated compile commands, resolved SDK/lock, final link and reproducible artifacts establish actual configuration.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-02",
+      "required_evidence": [
+        "build",
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Feature-equivalent link and applicable runtime comparison including Picolibc; no isolated probe promoted to full-link evidence.",
+      "next_evidence": "Feature-equivalent link and applicable runtime comparison including Picolibc; no isolated probe promoted to full-link evidence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-04",
+      "required_evidence": [
+        "build",
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Independent review of exact frozen candidate; publish only identical authorized bytes and provenance/SBOM.",
+      "next_evidence": "Independent review of exact frozen candidate; publish only identical authorized bytes and provenance/SBOM.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-05",
+      "required_evidence": [
+        "build",
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Resolved dependency and symbol/provider attribution, repeatable comparison, semantic regression and independent scope review.",
+      "next_evidence": "Resolved dependency and symbol/provider attribution, repeatable comparison, semantic regression and independent scope review.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-23-02",
+      "required_evidence": [
+        "build",
+        "host"
+      ],
+      "host_assertion_applicable": true,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Final admitted production binary and negative interface reachability not available. Mock-only checks cannot establish production exclusion.",
+      "next_evidence": "Profile-specific final symbols/roots and interface reachability evidence; any separate devboard profile independently reviewed.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-23-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Receipt rejects wrong evidence tier or changed artifact; actual tests report failures and limitations without inferring product acceptance.",
+      "next_evidence": "Receipt rejects wrong evidence tier or changed artifact; actual tests report failures and limitations without inferring product acceptance.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-01",
+      "required_evidence": [
+        "host",
+        "independent review"
+      ],
+      "host_assertion_applicable": true,
+      "disposition": "PARTIAL_HOST_ASSERTION_ANCHORED",
+      "assessment": "Actual mock mode owner rejects unselected remote/printer sources and unknown intent; STOP retires pending commands. No admitted product feature manifest, selected provider trust or actual remote integration.",
+      "next_evidence": "Unsupported or unselected capability is unavailable; selection cannot weaken local safety or admit unverified provider dialects.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-02",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "No such integration is required by reference presence; remote observations cannot become independent safety evidence.",
+      "next_evidence": "No such integration is required by reference presence; remote observations cannot become independent safety evidence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Review each applicable task and acceptance domain; retain unresolved evidence and no silent closure.",
+      "next_evidence": "Review each applicable task and acceptance domain; retain unresolved evidence and no silent closure.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-01",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Actual independent review and staffing evidence; agent name, session or owner preference alone cannot establish independence.",
+      "next_evidence": "Actual independent review and staffing evidence; agent name, session or owner preference alone cannot establish independence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-02",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Reviewed allowed-input manifest, licenses, original authorship and provenance; unknown items quarantined.",
+      "next_evidence": "Reviewed allowed-input manifest, licenses, original authorship and provenance; unknown items quarantined.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Coverage and change-impact review, supersession and exact receipt identity; no unreviewed source links in implementation handoff.",
+      "next_evidence": "Coverage and change-impact review, supersession and exact receipt identity; no unreviewed source links in implementation handoff.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 28,
+    "new_partial_assertion_anchors": 2,
+    "total_partial_assertion_anchored": 63,
+    "remaining_without_direct_assertion": 26,
+    "remaining_with_host_or_host_model_tier": 1,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "bindings_without_partial_fixture_assertion": 58
+  },
+  "limitations": [
+    "The model is dimensionless, one lumped state, fixed equilibrium and positive relaxation rate per interval. No spatial gradient, delay, switching, sensor error or physical values inferred.",
+    "Corner envelope is a floating-point estimate for independent parameter intervals, not certified interval arithmetic or measured plant uncertainty.",
+    "Historical mode tests are identical source blob in both checkouts; not a claim of actual selected product capabilities.",
+    "No firmware implementation, physical operation, product or independent acceptance."
+  ],
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
