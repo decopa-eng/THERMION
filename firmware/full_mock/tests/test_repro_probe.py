@@ -2,7 +2,8 @@
 import copy
 import unittest
 from repro_probe import (compare, validate, require_fixed_match, SCOPE, SDK, IMAGE,
-                         CONFIG, FIXED_EPOCH, CROSS_SCOPE)
+                         CONFIG, FIXED_EPOCH, CROSS_SCOPE, elf_payload_evidence,
+                         validate_payload, compare_payload)
 
 
 class ReproTests(unittest.TestCase):
@@ -147,6 +148,12 @@ class ReproTests(unittest.TestCase):
         for row in (self.a, self.b):
             row.update(scope=CROSS_SCOPE, path_normalized_command_sha256="f"*64)
         self.b.update(work_path="/work-alt", compile_commands_sha256="9"*64)
+        for row in (self.a, self.b):
+            row["elf_payload"] = {"sections": {".flash.text": {
+                "allocated": True, "nobits": False, "address": "0x42000000",
+                "bytes": 169178, "sha256": "1"*64}}, "load_segments": [{
+                "offset": 0, "file_bytes": 169178, "memory_bytes": 169178,
+                "flags": 5, "sha256": "2"*64}]}
 
     def test_cross_path_observation(self):
         self.cross_pair()
@@ -185,6 +192,50 @@ class ReproTests(unittest.TestCase):
         result = compare(self.a, self.b, cross_path=True)
         with self.assertRaisesRegex(ValueError, "same-path acceptance scope"):
             require_fixed_match(result, "a"*40)
+
+
+    def test_elf_payload_fixture(self):
+        # Use the existing bounds-checked ELF32 parser and synthetic fixture.
+        import full_link
+        from measure_elf import fixture, parse
+        data = fixture()
+        original = elf_payload_evidence(data, parse)
+        validate_payload(original, 16)
+        self.assertIsNone(original["sections"][".dram0.bss"]["sha256"])
+        data[420] ^= 1
+        changed = compare_payload(original, elf_payload_evidence(data, parse))
+        self.assertEqual(changed["debug_section_differences"], [".debug_info"])
+        self.assertEqual(changed["allocated_section_differences"], [])
+        self.assertTrue(changed["load_payload_hashes_equal"])
+
+    def test_elf_payload_allocated_difference(self):
+        import full_link
+        from measure_elf import fixture, parse
+        data = fixture()
+        original = elf_payload_evidence(data, parse)
+        data[400] ^= 1
+        changed = compare_payload(original, elf_payload_evidence(data, parse))
+        self.assertEqual(changed["allocated_section_differences"], [".flash.text"])
+        self.assertFalse(changed["load_payload_hashes_equal"])
+        self.assertTrue(changed["load_geometry_equal"])
+
+    def test_payload_size_mismatch(self):
+        self.cross_pair()
+        self.b["elf_payload"]["sections"][".flash.text"]["bytes"] -= 1
+        with self.assertRaisesRegex(ValueError, "ELF payload size mismatch"):
+            compare(self.a, self.b, cross_path=True)
+
+    def test_payload_equal_elf_contradiction(self):
+        self.cross_pair()
+        self.b["elf_payload"]["sections"][".flash.text"]["sha256"] = "3"*64
+        with self.assertRaisesRegex(ValueError, "contradictory ELF payload"):
+            compare(self.a, self.b, cross_path=True)
+
+    def test_payload_invalid_digest(self):
+        self.cross_pair()
+        self.b["elf_payload"]["load_segments"][0]["sha256"] = "invalid"
+        with self.assertRaisesRegex(ValueError, "ELF load receipt"):
+            compare(self.a, self.b, cross_path=True)
 
 
 if __name__ == "__main__":

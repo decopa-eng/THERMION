@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - '.github/workflows/wf04-full-cross-path.yml'
+      - 'firmware/full_mock/repro_probe.py'
+      - 'firmware/full_mock/tests/test_repro_probe.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,4 +39,4 @@ jobs:
               python3 repro_probe.py collect "$1" "$2" --cross-path
             ' bash "$attempt" "$GITHUB_SHA" | tee "$RUNNER_TEMP/cross-repro-$attempt.log"
           done
-          python3 firmware/full_mock/repro_probe.py compare "$RUNNER_TEMP/cross-repro-1.log" "$RUNNER_TEMP/cross-repro-2.log" --cross-path
+          python3 firmware/full_mock/repro_probe.py compare "$RUNNER_TEMP/cross-repro-1.log" "$RUNNER_TEMP/cross-repro-2.log" --cross-path --expect-commit "$GITHUB_SHA"

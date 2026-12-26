@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import struct
 
 PREFIX = "THERMION_FULL_REPRO_ATTEMPT "
 SCOPE = "SAME_PATH_TWO_CLEAN_BOUNDED_MOCK_APP_BUILDS_NOT_PRODUCT"
@@ -39,6 +40,62 @@ def is_digest(value):
     return type(value) is str and re.fullmatch(r"[0-9a-f]{64}", value) is not None
 
 
+def elf_payload_evidence(data, parse):
+    """Hash original section and PT_LOAD bytes; do not rewrite the ELF."""
+    rows, loads = parse(data)
+    shoff = struct.unpack_from("<I", data, 32)[0]
+    sections = {}
+    for index, row in enumerate(rows, 1):
+        # parse() has already validated the section table and byte bounds.
+        offset = struct.unpack_from("<I", data, shoff + index * 40 + 16)[0]
+        size = row["bytes"]
+        sections[row["name"]] = {
+            "allocated": row["allocated"], "nobits": row["nobits"],
+            "address": row["address"], "bytes": size,
+            "sha256": None if row["nobits"] else digest(data[offset:offset+size])}
+    segments = [dict(row, sha256=digest(data[row["offset"]:row["offset"]+row["file_bytes"]]))
+                for row in loads]
+    return {"sections": sections, "load_segments": segments}
+
+
+def validate_payload(payload, file_backed_bytes):
+    sections = payload["sections"]
+    loads = payload["load_segments"]
+    require(type(sections) is dict and bool(sections) and type(loads) is list and bool(loads),
+            "ELF payload inventory")
+    for name, row in sections.items():
+        require(type(name) is str and bool(name) and
+                type(row["allocated"]) is bool and type(row["nobits"]) is bool and
+                type(row["bytes"]) is int and row["bytes"] >= 0 and
+                ((row["sha256"] is None) if row["nobits"] else is_digest(row["sha256"])),
+                "ELF section receipt")
+    require(sum(row["bytes"] for row in sections.values() if row["allocated"] and
+                not row["nobits"]) == file_backed_bytes, "ELF payload size mismatch")
+    for row in loads:
+        require(is_digest(row["sha256"]) and
+                all(type(row[k]) is int and row[k] >= 0
+                    for k in ("offset", "file_bytes", "memory_bytes", "flags")) and
+                row["file_bytes"] <= row["memory_bytes"], "ELF load receipt")
+
+
+def compare_payload(a, b):
+    first, second = a["sections"], b["sections"]
+    names = sorted(set(first) | set(second))
+    changed = [name for name in names if first.get(name) != second.get(name)]
+    allocated = [name for name in changed
+                 if first.get(name, {}).get("allocated") or second.get(name, {}).get("allocated")]
+    debug = [name for name in changed if name not in allocated and
+             name.startswith((".debug", ".zdebug"))]
+    geometry = lambda rows: [{k: v for k, v in row.items() if k != "sha256"} for row in rows]
+    return {"allocated_section_differences": allocated,
+            "debug_section_differences": debug,
+            "other_section_differences": [name for name in changed
+                                          if name not in allocated and name not in debug],
+            "load_geometry_equal": geometry(a["load_segments"]) == geometry(b["load_segments"]),
+            "load_payload_hashes_equal": [r["sha256"] for r in a["load_segments"]] ==
+                                         [r["sha256"] for r in b["load_segments"]]}
+
+
 def validate(row, *, cross_path=False):
     scope = CROSS_SCOPE if cross_path else SCOPE
     require(row["scope"] == scope and type(row["attempt"]) is int and
@@ -68,6 +125,8 @@ def validate(row, *, cross_path=False):
     require(row["embedded_elf_sha256_verified"] is True and
             row["appended_hash_verified"] is True and row["artifacts_retained"] is False and
             row["physical_operation_authorized"] is False, "evidence scope")
+    if cross_path:
+        validate_payload(row["elf_payload"], row["file_backed_bytes"])
     require(type(row["compile_time"]) is str and type(row["compile_date"]) is str,
             "timestamp type")
     if row["compile_time_enabled"]:
@@ -106,10 +165,16 @@ def compare(a, b, *, cross_path=False):
     if equal["appdesc_sha256"]:
         require((a["compile_date"], a["compile_time"]) == (b["compile_date"], b["compile_time"]),
                 "contradictory descriptor evidence")
+    payload_comparison = None
+    if cross_path:
+        payload_comparison = compare_payload(a["elf_payload"], b["elf_payload"])
+        if equal["elf_sha256"]:
+            require(a["elf_payload"] == b["elf_payload"], "contradictory ELF payload evidence")
     # A difference is an observed experiment result, not a reproducibility pass.
     # Descriptor inequality localizes one difference; it is not exclusive causality.
     return {"scope": CROSS_SCOPE if cross_path else SCOPE, "context_matched": True, "attempts": [a, b],
             "cross_path_experiment": cross_path,
+            "elf_payload_comparison": payload_comparison,
             "fixed_epoch_experiment": a["source_date_epoch"] == FIXED_EPOCH,
             "digest_equal": equal, "sizes_equal": sizes_equal,
             "timestamp_equal": (a["compile_date"], a["compile_time"]) ==
@@ -192,6 +257,8 @@ def collect(attempt, commit, *, cross_path=False):
            "artifacts_retained": False, "physical_operation_authorized": False}
     if cross_path:
         row["path_normalized_command_sha256"] = full["path_normalized_command_sha256"]
+        from measure_elf import parse
+        row["elf_payload"] = elf_payload_evidence(elf, parse)
     validate(row, cross_path=cross_path)
     print(PREFIX + json.dumps(row, sort_keys=True), flush=True)
 
@@ -207,6 +274,7 @@ if __name__ == "__main__":
     p.add_argument("first")
     p.add_argument("second")
     p.add_argument("--require-fixed-match", metavar="COMMIT")
+    p.add_argument("--expect-commit", metavar="COMMIT")
     p.add_argument("--cross-path", action="store_true")
     args = parser.parse_args()
     if args.mode == "collect":
@@ -214,6 +282,9 @@ if __name__ == "__main__":
     else:
         require(Path(args.first).resolve() != Path(args.second).resolve(), "same receipt path")
         result = compare(read_attempt(args.first), read_attempt(args.second), cross_path=args.cross_path)
+        if args.expect_commit is not None:
+            require(all(row["source_commit"] == args.expect_commit for row in result["attempts"]),
+                    "checkout receipt mismatch")
         print("THERMION_FULL_REPRO_COMPARISON " + json.dumps(result, sort_keys=True), flush=True)
         if args.require_fixed_match is not None:
             require_fixed_match(result, args.require_fixed_match)
