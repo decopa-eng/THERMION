@@ -56,10 +56,8 @@ DiagnosticSnapshot MockDiagnostics::snapshot(std::optional<DiagnosticCursor> cur
         }
         out.status=DiagnosticReadStatus::incremental;
         if(count_!=0) {
-            // Successful captures alone advance sequence_; the retained
-            // ring is a contiguous suffix of that sequence, including after
-            // terminal clock faults. Avoid reading the oldest event here.
-            auto const before_oldest=sequence_-count_;
+            auto const oldest=events_[head_].sequence;
+            auto const before_oldest=oldest-1;
             if(cursor->after_sequence<before_oldest) {
                 out.status=DiagnosticReadStatus::gap;
                 out.missing_after_cursor=before_oldest-cursor->after_sequence;
