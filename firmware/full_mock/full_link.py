@@ -16,6 +16,8 @@ sys.path.insert(0,str(WORK/"combined_mock"))
 import combined_link as c
 sys.path.insert(0,str(WORK/"extended_mock"))
 import extension_link as e
+sys.path.insert(0,str(WORK/"update_mock"))
+import mock_partition_budget as partition_budget
 
 def require(ok,message):
     if not ok: raise ValueError(message)
@@ -221,6 +223,7 @@ def main(*, alternate_root=False):
     baseline_budget=compare_baseline_static(base)
     print("THERMION_FULL_MOCK_BASELINE_BUDGET "+json.dumps(baseline_budget,sort_keys=True),flush=True)
     baseline_image=c.measure_packed_image(12,base["elf_sha256"])
+    baseline_table=partition_budget.capture(c.MOCK,sdk,base,c.run)
     require(inventory()==prepared,"baseline source drift during packaging")
     baseline_symbols=symbols()
     require(not any(x.startswith(("thm::printer_mock::","thm::update_mock::")) for x in baseline_symbols),
@@ -263,6 +266,7 @@ def main(*, alternate_root=False):
     # Same pinned SDK packing path already accepted for nine profiles.
     # Bind generated image to the exact full ELF; delete it immediately.
     packed=c.measure_packed_image(12,full["elf_sha256"])
+    full_table=partition_budget.capture(c.MOCK,sdk,full,c.run)
     require(inventory()==prepared_full,"source drift during packaging")
     # Rev163 original SDK-generated full app receipt; Rev187 tightened cap.
     # Packed size is independent of ELF sums.
@@ -274,6 +278,8 @@ def main(*, alternate_root=False):
         "regressions":0,"product_budget":False},sort_keys=True),flush=True)
     matched_packed=compare_matched_packed(base,full,baseline_image,packed)
     print("THERMION_FULL_MOCK_MATCHED_PACKED "+json.dumps(matched_packed,sort_keys=True),flush=True)
+    partition=partition_budget.compare_partition_capacity(baseline_table,full_table,matched_packed)
+    print("THERMION_FULL_MOCK_PARTITION_BUDGET "+json.dumps(partition,sort_keys=True),flush=True)
     print("THERMION_FULL_MOCK_PACKED_IMAGE "+json.dumps({
         "scope":"DISPOSABLE_FULL_BOUNDED_MOCK_APP_BIN_ONLY","packed":packed,
         "matched_profile12_bytes":baseline_image["image_bytes"],

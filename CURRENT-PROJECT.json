@@ -4029,13 +4029,130 @@
     "matched_packed_pair": {
       "revision": 204,
       "input_commit": "1a3e8d5a2b964a466c3478fb141d53c56e57af3f",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "VERIFIED",
       "scope": "SAME_INVOCATION_BOUNDED_MOCK_APP_PAIR_ONLY",
       "baseline_cap": 156288,
       "full_cap": 170096,
       "added_test_methods": 8,
       "normal_full_test_methods": 90,
       "partition_capacity_verified": false,
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0,
+      "tested_commit": "576d45f76b47c1d221434e5881ec490e786b7b87",
+      "run_id": 51882341474,
+      "job_id": 160404401406,
+      "checkout_verified": true,
+      "normal_full_test_methods_verified": 90,
+      "normal_pair": {
+        "artifacts_retained": false,
+        "baseline": {
+          "appended_hash_verified": true,
+          "elf_sha256": "927ba70ce55f6fb5410ba326e60f848aa84d21692df6eb251b4c7f8888149e22",
+          "embedded_elf_sha256_verified": true,
+          "image_bytes": 156288,
+          "image_sha256": "38fe64e6f61dae838a322b22652ed7681ab9ccdbbe147b3836755ce1868f3df5",
+          "profile": 12,
+          "segments": 6
+        },
+        "delta_bytes": 13808,
+        "full": {
+          "appended_hash_verified": true,
+          "elf_sha256": "fb0e74ae4e2adbc4fe298a1ed53f478ddbdf85207c9c558da3cff63b4b07e5ed",
+          "embedded_elf_sha256_verified": true,
+          "image_bytes": 170096,
+          "image_sha256": "3bf963dac2c40b654403ebfa5f11a774228626fdfdb80f5b4e1868f3c9191de9",
+          "profile": 12,
+          "segments": 6
+        },
+        "full_cap_bytes": 170096,
+        "historical_baseline_cap_bytes": 156288,
+        "partition_capacity_verified": false,
+        "physical_operation_authorized": false,
+        "product_image_measured": false,
+        "runtime_measured": false,
+        "scope": "SAME_INVOCATION_BOUNDED_MOCK_APP_PAIR_ONLY"
+      },
+      "mapped_run_id": 51882341506,
+      "mapped_job_id": 160404401722,
+      "mapped_pairs": [
+        {
+          "artifacts_retained": false,
+          "baseline": {
+            "appended_hash_verified": true,
+            "elf_sha256": "6bbf44c85f9d3a2fc36ffda7ef6d4a11bc7c95a1e232cbce9a2e4b7529bd19c1",
+            "embedded_elf_sha256_verified": true,
+            "image_bytes": 156288,
+            "image_sha256": "a68830c133553ed009ce5868d9b5f08d9ff1d74cd23ff623cedd61a63cb99b9e",
+            "profile": 12,
+            "segments": 6
+          },
+          "delta_bytes": 13808,
+          "full": {
+            "appended_hash_verified": true,
+            "elf_sha256": "bf516490db191ff6bd03f38404210170aa3f7264fccd4359706c08f05f4df39c",
+            "embedded_elf_sha256_verified": true,
+            "image_bytes": 170096,
+            "image_sha256": "4b00fc6db4233043e8a9d3553dc34b6c019181df0b44f734bbf17f8f79334377",
+            "profile": 12,
+            "segments": 6
+          },
+          "full_cap_bytes": 170096,
+          "historical_baseline_cap_bytes": 156288,
+          "partition_capacity_verified": false,
+          "physical_operation_authorized": false,
+          "product_image_measured": false,
+          "runtime_measured": false,
+          "scope": "SAME_INVOCATION_BOUNDED_MOCK_APP_PAIR_ONLY"
+        },
+        {
+          "artifacts_retained": false,
+          "baseline": {
+            "appended_hash_verified": true,
+            "elf_sha256": "6bbf44c85f9d3a2fc36ffda7ef6d4a11bc7c95a1e232cbce9a2e4b7529bd19c1",
+            "embedded_elf_sha256_verified": true,
+            "image_bytes": 156288,
+            "image_sha256": "a68830c133553ed009ce5868d9b5f08d9ff1d74cd23ff623cedd61a63cb99b9e",
+            "profile": 12,
+            "segments": 6
+          },
+          "delta_bytes": 13808,
+          "full": {
+            "appended_hash_verified": true,
+            "elf_sha256": "bf516490db191ff6bd03f38404210170aa3f7264fccd4359706c08f05f4df39c",
+            "embedded_elf_sha256_verified": true,
+            "image_bytes": 170096,
+            "image_sha256": "4b00fc6db4233043e8a9d3553dc34b6c019181df0b44f734bbf17f8f79334377",
+            "profile": 12,
+            "segments": 6
+          },
+          "full_cap_bytes": 170096,
+          "historical_baseline_cap_bytes": 156288,
+          "partition_capacity_verified": false,
+          "physical_operation_authorized": false,
+          "product_image_measured": false,
+          "runtime_measured": false,
+          "scope": "SAME_INVOCATION_BOUNDED_MOCK_APP_PAIR_ONLY"
+        }
+      ],
+      "mapped_strict_gate_pass": true,
+      "consistency_runs": [
+        51882341554,
+        51882341595,
+        51882341479,
+        51882341484
+      ],
+      "all_six_workflows_success": true,
+      "warning_markers": 0
+    },
+    "mock_partition_budget": {
+      "revision": 205,
+      "input_commit": "576d45f76b47c1d221434e5881ec490e786b7b87",
+      "status": "CANDIDATE_PENDING_CI",
+      "scope": "SDK_GENERATED_MOCK_SINGLE_APP_PARTITION_ONLY",
+      "matched_table_required": true,
+      "added_test_methods": 8,
+      "normal_full_test_methods": 98,
+      "device_geometry_verified": false,
       "physical_operation_authorized": false,
       "product_tasks_closed": 0
     }
