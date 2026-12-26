@@ -7555,7 +7555,7 @@
         "WIFI-04"
       ],
       "priority": "PRODUCT_ADMISSION_AND_MATCHED_EVIDENCE_INTAKE",
-      "next": "Prepare exact feature/provider disposition dossier from neutral registers for WF-15/16; qualified inputs and independent product admission remain required.",
+      "next": "Resolve actual WF-05 qualified evidence and D07/D12 inputs; prepare exact independent CORE-FIRST review submission only when evidence exists. Product link blocked; no redundant planning layers.",
       "product_build_authorized": false,
       "independent_review": false,
       "physical_operation_authorized": false,
@@ -7567,20 +7567,65 @@
       "intake": {
         "revision": 250,
         "input_commit": "97eb030a8dde52388168b1a8583e7a0b9f641670",
-        "status": "CANDIDATE_PENDING_CI",
+        "status": "ALL_FOUR_WORKFLOWS_SUCCESS",
         "scope": "BYTE_VERIFIED_MATCHED_ENVELOPE_ONLY",
         "document": "OPTIMIZATION-INTAKE.md",
         "checker": "tools/check_optimization_intake.cjs",
         "tests": "tools/test_optimization_intake.cjs",
         "checkpoint_envelopes": 8,
         "syntax_checked": true,
-        "actual_node_selftest_verified": false,
+        "actual_node_selftest_verified": true,
         "actual_product_bundles": 0,
         "content_semantics_verified": false,
         "source_provenance_verified": false,
         "review_authenticity_verified": false,
         "actual_workload_equivalence_verified": false,
         "product_acceptance": false,
+        "physical_operation_authorized": false,
+        "product_tasks_closed": 0,
+        "tested_commit": "5dbf724754119f6319fd4c1aefba7fe9a8c43da0",
+        "run_id": 51984056894,
+        "job_id": 160726941290,
+        "positive_cases": 10,
+        "negative_cases_rejected": 220,
+        "consistency_run_ids": [
+          51984056936,
+          51984056905,
+          51984056892
+        ]
+      },
+      "scope_dossier": {
+        "revision": 251,
+        "input_commit": "5dbf724754119f6319fd4c1aefba7fe9a8c43da0",
+        "status": "LOCAL_VERIFIED_CI_PENDING_PRODUCT_NOT_ADMITTED",
+        "scope": "WF15_WF16_UNADMITTED_SCOPE_DOSSIER_ONLY",
+        "document": "PRODUCT-SCOPE-DOSSIER.md",
+        "manifest": "PRODUCT-SCOPE-DOSSIER.json",
+        "checker": "tools/check_product_scope_dossier.cjs",
+        "pinned_inputs": 10,
+        "feature_rows": 18,
+        "open_decisions": 17,
+        "module_rows": 33,
+        "wf05_tasks_awaiting_evidence": 9,
+        "independent_decisions_pending": 249,
+        "design_projections": [
+          {
+            "id": "CORE-FIRST",
+            "modules": 19,
+            "edges": 43,
+            "ports": 36
+          },
+          {
+            "id": "WEB-NEXT",
+            "modules": 25,
+            "edges": 58,
+            "ports": 47
+          }
+        ],
+        "local_negative_cases_rejected": 10,
+        "product_feature_manifest": null,
+        "product_build_authorized": false,
+        "independent_review": false,
         "physical_operation_authorized": false,
         "product_tasks_closed": 0
       }

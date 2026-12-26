@@ -1,0 +1,1613 @@
+{
+  "schema_version": 1,
+  "scope": "WF15_WF16_UNADMITTED_SCOPE_DOSSIER_ONLY",
+  "status": "BLOCKED_NOT_ADMITTED",
+  "proposal_priority": [
+    "CORE-FIRST",
+    "WEB-NEXT"
+  ],
+  "source_commit": "5dbf724754119f6319fd4c1aefba7fe9a8c43da0",
+  "source_blobs": {
+    "spec/neutral/BEHAVIORAL-SPECIFICATION.json": "01ae56d235b3c8a1e372375cc26d1439da7c3ad3",
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923",
+    "spec/MODULE-GRAPH.json": "73c1686d66c85cb6f1798b738362685abee5ef8b",
+    "spec/MODULE-PORTS.json": "c2a2dfb84359d285d6e76852226c88c73991fd76",
+    "spec/review/WF05-EVIDENCE-INTAKE.json": "09e5c6ea6fa1b205ac53cf36ba6b8e993cc73cd2",
+    "DEVELOPMENT-ROLE-POLICY.json": "893c986efcd2541ee25c9d53e5cc3a729f572296",
+    "DEVELOPMENT-WORKFLOW.json": "7de78628280e58dcc38680e67f281afc73864721",
+    "firmware/full_mock/dependency-reference-rev231.json": "88166aa1520a72059b1703ed62e1bba10c338bcb",
+    "tools/check_modular_selection.cjs": "7fa86eea672de3fa006932c2a95cd5d26724e899",
+    "tools/check_product_preflight.cjs": "955c60a83f46364690a8962d18fcb234ac8f9922"
+  },
+  "features": [
+    {
+      "id": "CORE",
+      "capability": "Local measurement, regulation, supervision, output boundary, STOP, durable config, maintenance and passive diagnostics",
+      "neutral_disposition": "REQUIRED_DESIGN_SCOPE",
+      "condition": "Physical actuation remains unqualified",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "proposal": "FIRST_CORE_ADMISSION_REVIEW",
+      "decision_routes": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D10",
+        "D12",
+        "D14",
+        "D15",
+        "D16",
+        "D17"
+      ],
+      "module_candidates": [
+        "thm_contracts",
+        "thm_platform",
+        "thm_board",
+        "thm_hal",
+        "thm_actuator_hal",
+        "thm_sensor",
+        "thm_safety",
+        "thm_output_gate",
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan",
+        "thm_modes",
+        "thm_runtime",
+        "thm_config",
+        "thm_storage",
+        "thm_local_ui",
+        "thm_update",
+        "thm_diagnostics",
+        "thm_app"
+      ],
+      "selected_for_product": null,
+      "admitted": false
+    },
+    {
+      "id": "MODES",
+      "capability": "Manual heat, automatic regulation, filter/fan, drying, timer",
+      "neutral_disposition": "PLANNED_REVIEW_REQUIRED",
+      "condition": "Mode contract and board capability; no numeric defaults",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "proposal": "CORE_CONTRACT_REVIEW_NO_MODE_PARAMETERS",
+      "decision_routes": [
+        "D01",
+        "D02",
+        "D05",
+        "D06",
+        "D08"
+      ],
+      "module_candidates": [
+        "thm_modes",
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan",
+        "thm_safety",
+        "thm_output_gate"
+      ],
+      "selected_for_product": null,
+      "admitted": false
+    },
+    {
+      "id": "RADIO",
+      "capability": "Wi-Fi AP/STA, network status and reconnect",
+      "neutral_disposition": "PLANNED_REVIEW_REQUIRED",
+      "condition": "Trust, resource and local-control separation",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "proposal": "SUBSEQUENT_WEB_PROFILE_REVIEW",
+      "decision_routes": [
+        "D07",
+        "D11",
+        "D13",
+        "D14",
+        "D15"
+      ],
+      "module_candidates": [
+        "thm_wifi"
+      ],
+      "selected_for_product": null,
+      "admitted": false
+    },
+    {
+      "id": "WEB",
+      "capability": "Original responsive web UI and validated application API",
+      "neutral_disposition": "PLANNED_REVIEW_REQUIRED",
+      "condition": "Auth, scope, asset and cache identity",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "proposal": "SUBSEQUENT_WEB_PROFILE_REVIEW",
+      "decision_routes": [
+        "D08",
+        "D11",
+        "D14",
+        "D16"
+      ],
+      "module_candidates": [
+        "thm_web_ui",
+        "thm_api",
+        "thm_auth",
+        "thm_http",
+        "thm_tls",
+        "thm_wifi"
+      ],
+      "selected_for_product": null,
+      "admitted": false
+    },
+    {
+      "id": "PRINTER-BAMBU",
+      "capability": "Bambu Lab adapter",
+      "neutral_disposition": "CONDITIONAL_PROVIDER",
+      "condition": "Actual selected model/firmware/dialect evidence",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "proposal": "SEPARATE_PROVIDER_REVIEW",
+      "decision_routes": [
+        "D08",
+        "D09",
+        "D11",
+        "D13",
+        "D14"
+      ],
+      "module_candidates": [
+        "thm_printer_common",
+        "thm_printer_bambu"
+      ],
+      "selected_for_product": null,
+      "admitted": false
+    },
+    {
+      "id": "PRINTER-KLIPPER",
+      "capability": "Klipper/Moonraker adapter",
+      "neutral_disposition": "CONDITIONAL_PROVIDER",
+      "condition": "Actual selected model/configured objects and dialect",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "proposal": "SEPARATE_PROVIDER_REVIEW",
+      "decision_routes": [
+        "D08",
+        "D09",
+        "D11",
+        "D13",
+        "D14"
+      ],
+      "module_candidates": [
+        "thm_printer_common",
+        "thm_printer_klipper"
+      ],
+      "selected_for_product": null,
+      "admitted": false
+    },
+    {
+      "id": "PRINTER-SNAPMAKER",
+      "capability": "Snapmaker adapter",
+      "neutral_disposition": "CONDITIONAL_PROVIDER",
+      "condition": "Actual selected model/dialect evidence",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "proposal": "SEPARATE_PROVIDER_REVIEW",
+      "decision_routes": [
+        "D08",
+        "D09",
+        "D11",
+        "D13",
+        "D14"
+      ],
+      "module_candidates": [
+        "thm_printer_common",
+        "thm_printer_snapmaker"
+      ],
+      "selected_for_product": null,
+      "admitted": false
+    },
+    {
+      "id": "PRINTER-PRUSA",
+      "capability": "Prusa adapter",
+      "neutral_disposition": "CONDITIONAL_PROVIDER",
+      "condition": "Actual selected model/firmware/provider evidence",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "proposal": "SEPARATE_PROVIDER_REVIEW",
+      "decision_routes": [
+        "D08",
+        "D09",
+        "D11",
+        "D13",
+        "D14"
+      ],
+      "module_candidates": [
+        "thm_printer_common",
+        "thm_printer_prusa"
+      ],
+      "selected_for_product": null,
+      "admitted": false
+    },
+    {
+      "id": "NET-TRANSPORT",
+      "capability": "HTTP/MQTT/WebSocket/TLS, discovery",
+      "neutral_disposition": "CONDITIONAL_SELECTION",
+      "condition": "Select explicit transports and trust; no mandatory all-protocol build",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "proposal": "EXPLICIT_TRANSPORT_SELECTION_REQUIRED",
+      "decision_routes": [
+        "D07",
+        "D09",
+        "D11",
+        "D13",
+        "D14"
+      ],
+      "module_candidates": [
+        "thm_wifi",
+        "thm_tls",
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket"
+      ],
+      "selected_for_product": null,
+      "admitted": false
+    },
+    {
+      "id": "BLE",
+      "capability": "BLE provisioning",
+      "neutral_disposition": "CONDITIONAL_SELECTION",
+      "condition": "Security and resource review",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "proposal": "CONDITIONAL_NOT_SELECTED",
+      "decision_routes": [
+        "D01",
+        "D07",
+        "D11",
+        "D13",
+        "D14"
+      ],
+      "module_candidates": [
+        "thm_provisioning",
+        "thm_auth",
+        "thm_wifi"
+      ],
+      "selected_for_product": null,
+      "admitted": false
+    },
+    {
+      "id": "FAN-VARIABLE",
+      "capability": "Variable fan speed or RPM feedback",
+      "neutral_disposition": "CONDITIONAL_HARDWARE",
+      "condition": "No presumed capability",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "proposal": "HARDWARE_CAPABILITY_UNKNOWN",
+      "decision_routes": [
+        "D01",
+        "D02",
+        "D05",
+        "D06"
+      ],
+      "module_candidates": [
+        "thm_board",
+        "thm_hal",
+        "thm_actuator_hal",
+        "thm_fan",
+        "thm_output_gate"
+      ],
+      "selected_for_product": null,
+      "admitted": false
+    },
+    {
+      "id": "AUTO-MATERIAL",
+      "capability": "Printer material and external helper policies",
+      "neutral_disposition": "UNSELECTED",
+      "condition": "Separate owner scope and authority review",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "proposal": "NOT_SELECTED",
+      "decision_routes": [
+        "D02",
+        "D06",
+        "D08",
+        "D09",
+        "D11"
+      ],
+      "module_candidates": [],
+      "selected_for_product": null,
+      "admitted": false
+    },
+    {
+      "id": "HA",
+      "capability": "Home automation integration",
+      "neutral_disposition": "UNSELECTED",
+      "condition": "Separate scope and security review",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "proposal": "NOT_SELECTED",
+      "decision_routes": [
+        "D08",
+        "D11",
+        "D13",
+        "D14"
+      ],
+      "module_candidates": [],
+      "selected_for_product": null,
+      "admitted": false
+    },
+    {
+      "id": "PEER",
+      "capability": "Peer/family dashboard, extra remote sensors and ESP-NOW",
+      "neutral_disposition": "FUTURE_NOT_ADMITTED",
+      "condition": "Advisory only; no remote safety authority",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "proposal": "FUTURE_NOT_ADMITTED",
+      "decision_routes": [
+        "D01",
+        "D02",
+        "D08",
+        "D11",
+        "D13"
+      ],
+      "module_candidates": [],
+      "selected_for_product": null,
+      "admitted": false
+    },
+    {
+      "id": "SAFETY-MCU",
+      "capability": "Separate wired safety MCU/hardware redesign",
+      "neutral_disposition": "FUTURE_NOT_ADMITTED",
+      "condition": "Not a retrofit instruction",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "proposal": "FUTURE_NOT_ADMITTED",
+      "decision_routes": [
+        "D01",
+        "D02",
+        "D03",
+        "D05"
+      ],
+      "module_candidates": [],
+      "selected_for_product": null,
+      "admitted": false
+    },
+    {
+      "id": "DEVBOARD",
+      "capability": "Separate generic development-board HIL",
+      "neutral_disposition": "CONDITIONAL_SELECTION",
+      "condition": "Separate profile, no product I/O; production exclusion",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "proposal": "SEPARATE_HIL_PROFILE_NOT_SELECTED",
+      "decision_routes": [
+        "D01",
+        "D02",
+        "D03",
+        "D07",
+        "D12"
+      ],
+      "module_candidates": [],
+      "selected_for_product": null,
+      "admitted": false
+    },
+    {
+      "id": "OTA-USB",
+      "capability": "Authorized update/recovery utilities",
+      "neutral_disposition": "PLANNED_REVIEW_REQUIRED",
+      "condition": "Qualified exact image/board identity, no operation authorized",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "proposal": "CORE_MAINTENANCE_CONTRACT_ONLY",
+      "decision_routes": [
+        "D07",
+        "D10",
+        "D11",
+        "D12",
+        "D14",
+        "D17"
+      ],
+      "module_candidates": [
+        "thm_update",
+        "thm_storage",
+        "thm_config",
+        "thm_app"
+      ],
+      "selected_for_product": null,
+      "admitted": false
+    },
+    {
+      "id": "POST-PRINT-HEAT",
+      "capability": "Automatic post-print heating extension",
+      "neutral_disposition": "UNSELECTED",
+      "condition": "Separate owner scope and qualified authority/protection review",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "proposal": "NOT_SELECTED",
+      "decision_routes": [
+        "D02",
+        "D05",
+        "D06",
+        "D08",
+        "D09"
+      ],
+      "module_candidates": [],
+      "selected_for_product": null,
+      "admitted": false
+    }
+  ],
+  "open_decisions": [
+    {
+      "id": "D01",
+      "question": "Board revision, pin/net roles, polarity, variants and peripheral lifecycle",
+      "stage": "WF-05/WF-17",
+      "gates": "THM-OPEN-001/007",
+      "closure": "Qualified isolated board and revision evidence",
+      "blocked": "No physical binding or output admission",
+      "status": "OPEN",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "MODES",
+        "BLE",
+        "FAN-VARIABLE",
+        "PEER",
+        "SAFETY-MCU",
+        "DEVBOARD"
+      ],
+      "actual_evidence": null
+    },
+    {
+      "id": "D02",
+      "question": "Independent protection, allowable thermal envelope, fault/revoke thresholds and deadline",
+      "stage": "WF-07/WF-17/WF-18",
+      "gates": "THM-OPEN-001/002/004",
+      "closure": "Qualified protection and independently reviewed limits",
+      "blocked": "No heat authorization",
+      "status": "OPEN",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "MODES",
+        "FAN-VARIABLE",
+        "AUTO-MATERIAL",
+        "PEER",
+        "SAFETY-MCU",
+        "DEVBOARD",
+        "POST-PRINT-HEAT"
+      ],
+      "actual_evidence": null
+    },
+    {
+      "id": "D03",
+      "question": "Monotonic clock, timing, watchdog, interrupt and response budgets",
+      "stage": "WF-06/WF-07/WF-17/WF-19",
+      "gates": "THM-OPEN-002/006",
+      "closure": "Effective timebase and measured worst-case service",
+      "blocked": "Mock timing only; no qualified deadline",
+      "status": "OPEN",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "SAFETY-MCU",
+        "DEVBOARD"
+      ],
+      "actual_evidence": null
+    },
+    {
+      "id": "D04",
+      "question": "Sensor identities, reference chain, range, calibration, uncertainty and freshness limits",
+      "stage": "WF-05/WF-06/WF-17",
+      "gates": "THM-OPEN-003",
+      "closure": "Independent metrology and approved validity envelope",
+      "blocked": "Measurements unavailable for heat",
+      "status": "OPEN",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE"
+      ],
+      "actual_evidence": null
+    },
+    {
+      "id": "D05",
+      "question": "Fan/load capabilities, feedback and protective cooling conditions",
+      "stage": "WF-07/WF-08/WF-17/WF-18",
+      "gates": "THM-OPEN-002/004",
+      "closure": "Qualified actual feedback and protection review",
+      "blocked": "No unsupported speed/airflow or heat admission",
+      "status": "OPEN",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "MODES",
+        "FAN-VARIABLE",
+        "SAFETY-MCU",
+        "POST-PRINT-HEAT"
+      ],
+      "actual_evidence": null
+    },
+    {
+      "id": "D06",
+      "question": "Regulation algorithm parameters, plant model, switching and performance envelope",
+      "stage": "WF-08/WF-18",
+      "gates": "THM-OPEN-002/003",
+      "closure": "Independent model and qualified matched plant",
+      "blocked": "Mock-only parameters, not product settings",
+      "status": "OPEN",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "MODES",
+        "FAN-VARIABLE",
+        "AUTO-MATERIAL",
+        "POST-PRINT-HEAT"
+      ],
+      "actual_evidence": null
+    },
+    {
+      "id": "D07",
+      "question": "Effective SDK, toolchain, libc, ABI, build roots, dependency lock and test profiles",
+      "stage": "WF-03/WF-04/WF-15/WF-16",
+      "gates": "THM-OPEN-009",
+      "closure": "Actual generated and linked evidence",
+      "blocked": "No product build acceptance",
+      "status": "OPEN",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "RADIO",
+        "NET-TRANSPORT",
+        "BLE",
+        "DEVBOARD",
+        "OTA-USB"
+      ],
+      "actual_evidence": null
+    },
+    {
+      "id": "D08",
+      "question": "Control modes, source precedence, session lease, re-arm and associated AUTO policy",
+      "stage": "WF-01/WF-08/WF-10/WF-11",
+      "gates": "THM-OPEN-002/008",
+      "closure": "Reviewed behavioral policy and original tests",
+      "blocked": "No unselected remote control or autonomous restart",
+      "status": "OPEN",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "MODES",
+        "WEB",
+        "PRINTER-BAMBU",
+        "PRINTER-KLIPPER",
+        "PRINTER-SNAPMAKER",
+        "PRINTER-PRUSA",
+        "AUTO-MATERIAL",
+        "HA",
+        "PEER",
+        "POST-PRINT-HEAT"
+      ],
+      "actual_evidence": null
+    },
+    {
+      "id": "D09",
+      "question": "Printer models, dialects, supported fields, optional integration scope",
+      "stage": "WF-01/WF-11/WF-23",
+      "gates": "THM-OPEN-008",
+      "closure": "Authorized provider-specific evidence and selection",
+      "blocked": "No compatibility or optional capability claim",
+      "status": "OPEN",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "PRINTER-BAMBU",
+        "PRINTER-KLIPPER",
+        "PRINTER-SNAPMAKER",
+        "PRINTER-PRUSA",
+        "NET-TRANSPORT",
+        "AUTO-MATERIAL",
+        "POST-PRINT-HEAT"
+      ],
+      "actual_evidence": null
+    },
+    {
+      "id": "D10",
+      "question": "Config schema, defaults, migration, durable fault and reset preservation",
+      "stage": "WF-09",
+      "gates": "THM-OPEN-005/008",
+      "closure": "Reviewed neutral schema and fault/transaction tests",
+      "blocked": "No unsafe default or destructive fallback",
+      "status": "OPEN",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "OTA-USB"
+      ],
+      "actual_evidence": null
+    },
+    {
+      "id": "D11",
+      "question": "Authentication, trust roots, credential lifecycle, exposure and provisioning policy",
+      "stage": "WF-01/WF-10/WF-14",
+      "gates": "THM-OPEN-008/010",
+      "closure": "Threat review and security/ownership evidence",
+      "blocked": "External mutation unavailable until admitted",
+      "status": "OPEN",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "RADIO",
+        "WEB",
+        "PRINTER-BAMBU",
+        "PRINTER-KLIPPER",
+        "PRINTER-SNAPMAKER",
+        "PRINTER-PRUSA",
+        "NET-TRANSPORT",
+        "BLE",
+        "AUTO-MATERIAL",
+        "HA",
+        "PEER",
+        "OTA-USB"
+      ],
+      "actual_evidence": null
+    },
+    {
+      "id": "D12",
+      "question": "Actual flash/boot identity, layout, rollback, security state and compatible recovery",
+      "stage": "WF-14/WF-16/WF-20",
+      "gates": "THM-OPEN-005",
+      "closure": "Qualified identity, link and recovery evidence",
+      "blocked": "No installation, flash or security-state changes",
+      "status": "OPEN",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "DEVBOARD",
+        "OTA-USB"
+      ],
+      "actual_evidence": null
+    },
+    {
+      "id": "D13",
+      "question": "RF profile, reconnect/scan policy, service and workload envelope",
+      "stage": "WF-10/WF-17/WF-19",
+      "gates": "THM-OPEN-006/008",
+      "closure": "Matched radio measurements and control continuity",
+      "blocked": "No measured Wi-Fi claim",
+      "status": "OPEN",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "RADIO",
+        "PRINTER-BAMBU",
+        "PRINTER-KLIPPER",
+        "PRINTER-SNAPMAKER",
+        "PRINTER-PRUSA",
+        "NET-TRANSPORT",
+        "BLE",
+        "HA",
+        "PEER"
+      ],
+      "actual_evidence": null
+    },
+    {
+      "id": "D14",
+      "question": "Resource bounds, ownership, queue/parser limits and failure policy",
+      "stage": "WF-04/WF-10/WF-13/WF-19",
+      "gates": "THM-OPEN-006/009",
+      "closure": "Original resource ledger, measured peaks and failure tests",
+      "blocked": "Bounded fixture only; no unmeasured limits accepted",
+      "status": "OPEN",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "RADIO",
+        "WEB",
+        "PRINTER-BAMBU",
+        "PRINTER-KLIPPER",
+        "PRINTER-SNAPMAKER",
+        "PRINTER-PRUSA",
+        "NET-TRANSPORT",
+        "BLE",
+        "HA",
+        "OTA-USB"
+      ],
+      "actual_evidence": null
+    },
+    {
+      "id": "D15",
+      "question": "Flash, RAM, CPU and Wi-Fi baseline and acceptance budgets",
+      "stage": "WF-13/WF-15/WF-19/WF-21",
+      "gates": "THM-OPEN-006/009",
+      "closure": "Eight fixed product optimization receipts",
+      "blocked": "No claimed savings",
+      "status": "OPEN",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "RADIO"
+      ],
+      "actual_evidence": null
+    },
+    {
+      "id": "D16",
+      "question": "Original logo asset, local gestures, UI contract and accessibility",
+      "stage": "WF-08/WF-12/WF-17",
+      "gates": "THM-OPEN-007/011",
+      "closure": "Approved assets, revision and accessibility review",
+      "blocked": "No vendor assets or assumed gesture mapping",
+      "status": "OPEN",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "WEB"
+      ],
+      "actual_evidence": null
+    },
+    {
+      "id": "D17",
+      "question": "Independent reviewer/implementer, allowed inputs, licenses and scope admission",
+      "stage": "WF-02",
+      "gates": "THM-OPEN-010",
+      "closure": "Actual separate role/provenance review",
+      "blocked": "No product implementation admission",
+      "status": "OPEN",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "OTA-USB"
+      ],
+      "actual_evidence": null
+    }
+  ],
+  "design_projections": [
+    {
+      "id": "CORE-FIRST",
+      "purpose": "First offline core review candidate; no product admission or physical operation.",
+      "selection": {
+        "status": "DESIGN_ONLY",
+        "deployment_authorized": false,
+        "features": [],
+        "printer_transports": {}
+      },
+      "stats": {
+        "modules": 19,
+        "compile_edges": 43,
+        "runtime_ports": 36,
+        "acyclic": true
+      },
+      "modules": [
+        "thm_actuator_hal",
+        "thm_app",
+        "thm_board",
+        "thm_config",
+        "thm_contracts",
+        "thm_diagnostics",
+        "thm_fan",
+        "thm_hal",
+        "thm_heater",
+        "thm_local_ui",
+        "thm_modes",
+        "thm_output_gate",
+        "thm_platform",
+        "thm_regulation",
+        "thm_runtime",
+        "thm_safety",
+        "thm_sensor",
+        "thm_storage",
+        "thm_update"
+      ],
+      "ports": [
+        "clock",
+        "raw_sample",
+        "raw_safety_snapshot",
+        "control_snapshot",
+        "regulation_request",
+        "heater_request",
+        "fan_request",
+        "command_intent",
+        "local_stop",
+        "authority_epoch",
+        "permit",
+        "output_request",
+        "raw_actuator",
+        "output_status",
+        "validated_config",
+        "config_storage",
+        "health_snapshot",
+        "maintenance_admission",
+        "maintenance_intent",
+        "flash_operation_lease",
+        "mode_context",
+        "policy_sample",
+        "gate_config",
+        "qualified_feedback",
+        "local_input",
+        "local_indicator",
+        "fault_state",
+        "fault_restore",
+        "fault_reset_request",
+        "deadline_health",
+        "runtime_health",
+        "sensor_health",
+        "mode_status",
+        "boot_evidence",
+        "maintenance_config",
+        "maintenance_status"
+      ],
+      "product_admitted": false
+    },
+    {
+      "id": "WEB-NEXT",
+      "purpose": "Subsequent planned web/radio review candidate; no owner-approved transport or feature selection.",
+      "selection": {
+        "status": "DESIGN_ONLY",
+        "deployment_authorized": false,
+        "features": [
+          "wifi",
+          "tls",
+          "http",
+          "auth",
+          "api",
+          "web_ui"
+        ],
+        "printer_transports": {}
+      },
+      "stats": {
+        "modules": 25,
+        "compile_edges": 58,
+        "runtime_ports": 47,
+        "acyclic": true
+      },
+      "modules": [
+        "thm_actuator_hal",
+        "thm_api",
+        "thm_app",
+        "thm_auth",
+        "thm_board",
+        "thm_config",
+        "thm_contracts",
+        "thm_diagnostics",
+        "thm_fan",
+        "thm_hal",
+        "thm_heater",
+        "thm_http",
+        "thm_local_ui",
+        "thm_modes",
+        "thm_output_gate",
+        "thm_platform",
+        "thm_regulation",
+        "thm_runtime",
+        "thm_safety",
+        "thm_sensor",
+        "thm_storage",
+        "thm_tls",
+        "thm_update",
+        "thm_web_ui",
+        "thm_wifi"
+      ],
+      "ports": [
+        "clock",
+        "raw_sample",
+        "raw_safety_snapshot",
+        "control_snapshot",
+        "regulation_request",
+        "heater_request",
+        "fan_request",
+        "command_intent",
+        "local_stop",
+        "authority_epoch",
+        "permit",
+        "output_request",
+        "raw_actuator",
+        "output_status",
+        "validated_config",
+        "config_storage",
+        "health_snapshot",
+        "network_status",
+        "trust_policy",
+        "auth_decision",
+        "remote_intent",
+        "application_ingress",
+        "api_status",
+        "api_config",
+        "credential_store",
+        "maintenance_admission",
+        "maintenance_intent",
+        "flash_operation_lease",
+        "update_request",
+        "mode_context",
+        "policy_sample",
+        "gate_config",
+        "qualified_feedback",
+        "local_input",
+        "local_indicator",
+        "fault_state",
+        "fault_restore",
+        "fault_reset_request",
+        "deadline_health",
+        "runtime_health",
+        "sensor_health",
+        "mode_status",
+        "link_epoch",
+        "http_session",
+        "boot_evidence",
+        "maintenance_config",
+        "maintenance_status"
+      ],
+      "product_admitted": false
+    }
+  ],
+  "module_rows": [
+    {
+      "module": "thm_contracts",
+      "in_design_projection": true,
+      "category": "DIRECT_MOCK_HEADER_ONLY",
+      "direct_units": [],
+      "direct_input_count": 18,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Freeze reviewed product contracts and versioned feature manifest.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_platform",
+      "in_design_projection": true,
+      "category": "DIRECT_MOCK_HEADER_ONLY",
+      "direct_units": [],
+      "direct_input_count": 1,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Admit actual clock/scheduler and bounded platform services; measure timebase and task behavior.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_board",
+      "in_design_projection": true,
+      "category": "UNAVAILABLE_PROVIDER_MOCK",
+      "direct_units": [
+        "target_mock/components/thm_board/mock_board.cpp"
+      ],
+      "direct_input_count": 2,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Qualified board identity, resource reservation, active/reset levels and independent protection evidence (WF-05/16).",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "FAN-VARIABLE"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_hal",
+      "in_design_projection": true,
+      "category": "UNAVAILABLE_PROVIDER_MOCK",
+      "direct_units": [
+        "target_mock/components/thm_hal/mock_hal.cpp"
+      ],
+      "direct_input_count": 2,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Qualified acquisition/feedback and non-actuating I/O contracts; no guessed pins or calibration.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "FAN-VARIABLE"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_actuator_hal",
+      "in_design_projection": true,
+      "category": "NO_LINKED_EVIDENCE",
+      "direct_units": [],
+      "direct_input_count": 0,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Physical-only backend excluded; requires independent qualification and explicit admission, no implementation here.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "FAN-VARIABLE"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_sensor",
+      "in_design_projection": true,
+      "category": "DIRECT_MOCK_UNIT",
+      "direct_units": [
+        "host/components/thm_sensor/mock_sensor.cpp"
+      ],
+      "direct_input_count": 2,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Qualified acquisition/calibration and stale/fault handling; mock samples are not live evidence.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_safety",
+      "in_design_projection": true,
+      "category": "DIRECT_MOCK_UNIT",
+      "direct_units": [
+        "host/components/thm_safety/mock_safety.cpp"
+      ],
+      "direct_input_count": 2,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Independent protection, feedback, fault restore and deadline qualification.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "MODES"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_output_gate",
+      "in_design_projection": true,
+      "category": "DIRECT_MOCK_UNIT",
+      "direct_units": [
+        "host/components/thm_output_gate/mock_output_gate.cpp"
+      ],
+      "direct_input_count": 2,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Reviewed product authority/permit boundary and independently qualified private provider; no positive mock permit.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "MODES",
+        "FAN-VARIABLE"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_regulation",
+      "in_design_projection": true,
+      "category": "DIRECT_MOCK_UNIT",
+      "direct_units": [
+        "host/components/thm_regulation/mock_regulation.cpp"
+      ],
+      "direct_input_count": 2,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Admit verified plant/units and control policy, no inferred gains or limits.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "MODES"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_heater",
+      "in_design_projection": true,
+      "category": "DIRECT_MOCK_UNIT",
+      "direct_units": [
+        "host/components/thm_heater/mock_heater.cpp"
+      ],
+      "direct_input_count": 2,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Qualified heater request semantics and protective interlocks; no output testing here.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "MODES"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_fan",
+      "in_design_projection": true,
+      "category": "DIRECT_MOCK_UNIT",
+      "direct_units": [
+        "host/components/thm_fan/mock_fan.cpp"
+      ],
+      "direct_input_count": 2,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Qualified fan/airflow feedback and protective cooling semantics.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "MODES",
+        "FAN-VARIABLE"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_modes",
+      "in_design_projection": true,
+      "category": "DIRECT_MOCK_UNIT",
+      "direct_units": [
+        "host/components/thm_modes/mock_modes.cpp"
+      ],
+      "direct_input_count": 2,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Admitted local intent, STOP and re-arm semantics with live authority.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "MODES"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_runtime",
+      "in_design_projection": true,
+      "category": "DIRECT_MOCK_UNIT",
+      "direct_units": [
+        "host/components/thm_runtime/runtime.cpp"
+      ],
+      "direct_input_count": 2,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Selected product task schedule, deadline and bounded ownership evidence.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_config",
+      "in_design_projection": true,
+      "category": "DIRECT_MOCK_UNIT",
+      "direct_units": [
+        "host/components/thm_config/mock_config.cpp",
+        "host/components/thm_config/mock_fault_journal.cpp"
+      ],
+      "direct_input_count": 4,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Reviewed product schema and persistence failure/recovery behavior.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "OTA-USB"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_storage",
+      "in_design_projection": true,
+      "category": "UNAVAILABLE_PROVIDER_MOCK",
+      "direct_units": [
+        "target_mock/components/thm_storage/mock_unavailable_storage.cpp"
+      ],
+      "direct_input_count": 2,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Qualified durable storage provider, partitions, failure/cleanup evidence; currently unavailable.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "OTA-USB"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_wifi",
+      "in_design_projection": false,
+      "category": "DIRECT_MOCK_UNIT",
+      "direct_units": [
+        "network_mock/components/thm_wifi/mock_wifi.cpp"
+      ],
+      "direct_input_count": 5,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Actual SDK radio lifecycle and controlled target RF/resource measurements.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "RADIO",
+        "WEB",
+        "NET-TRANSPORT",
+        "BLE"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_tls",
+      "in_design_projection": false,
+      "category": "DIRECT_MOCK_UNIT",
+      "direct_units": [
+        "network_mock/components/thm_tls/mock_tls_policy.cpp"
+      ],
+      "direct_input_count": 2,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Admitted SDK trust/credential provider and compatibility; no synthetic peer as trust proof.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "WEB",
+        "NET-TRANSPORT"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_http",
+      "in_design_projection": false,
+      "category": "DIRECT_MOCK_UNIT",
+      "direct_units": [
+        "network_mock/components/thm_http/mock_http_request.cpp",
+        "network_mock/components/thm_http/mock_http_session.cpp"
+      ],
+      "direct_input_count": 4,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Actual admitted SDK transport and application integration.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "WEB",
+        "NET-TRANSPORT"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_mqtt",
+      "in_design_projection": false,
+      "category": "DIRECT_MOCK_UNIT",
+      "direct_units": [
+        "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      ],
+      "direct_input_count": 2,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Actual admitted SDK session/delivery provider and workload evidence.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "NET-TRANSPORT"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_websocket",
+      "in_design_projection": false,
+      "category": "DIRECT_MOCK_UNIT",
+      "direct_units": [
+        "network_mock/components/thm_websocket/mock_websocket.cpp"
+      ],
+      "direct_input_count": 2,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Actual admitted transport/parser and service compatibility.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "NET-TRANSPORT"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_auth",
+      "in_design_projection": false,
+      "category": "DIRECT_MOCK_UNIT",
+      "direct_units": [
+        "network_mock/components/thm_auth/mock_auth.cpp"
+      ],
+      "direct_input_count": 2,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Admitted identity, credential persistence and authorization boundary.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "WEB",
+        "BLE"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_api",
+      "in_design_projection": false,
+      "category": "DIRECT_MOCK_UNIT",
+      "direct_units": [
+        "network_mock/components/thm_api/mock_ingress.cpp"
+      ],
+      "direct_input_count": 2,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Reviewed product API contract and actual authorized ingress integration.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "WEB"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_provisioning",
+      "in_design_projection": false,
+      "category": "NO_LINKED_EVIDENCE",
+      "direct_units": [],
+      "direct_input_count": 0,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Feature decision and actual authorized provisioning provider if selected; no linked fixture.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "BLE"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_printer_common",
+      "in_design_projection": false,
+      "category": "GROUPED_FIXTURE_ONLY",
+      "direct_units": [],
+      "direct_input_count": 0,
+      "fixture_group": "printer_mock",
+      "fixture_group_unit_count": 10,
+      "product_admitted": false,
+      "next_evidence": "Provider-neutral observation contracts and selected actual transport.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "PRINTER-BAMBU",
+        "PRINTER-KLIPPER",
+        "PRINTER-SNAPMAKER",
+        "PRINTER-PRUSA"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_printer_bambu",
+      "in_design_projection": false,
+      "category": "GROUPED_FIXTURE_ONLY",
+      "direct_units": [],
+      "direct_input_count": 0,
+      "fixture_group": "printer_mock",
+      "fixture_group_unit_count": 10,
+      "product_admitted": false,
+      "next_evidence": "Explicit feature/dialect and actual compatibility, no fixture-derived provider admission.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "PRINTER-BAMBU"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_printer_klipper",
+      "in_design_projection": false,
+      "category": "GROUPED_FIXTURE_ONLY",
+      "direct_units": [],
+      "direct_input_count": 0,
+      "fixture_group": "printer_mock",
+      "fixture_group_unit_count": 10,
+      "product_admitted": false,
+      "next_evidence": "Explicit feature/dialect and actual compatibility, no fixture-derived provider admission.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "PRINTER-KLIPPER"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_printer_snapmaker",
+      "in_design_projection": false,
+      "category": "GROUPED_FIXTURE_ONLY",
+      "direct_units": [],
+      "direct_input_count": 0,
+      "fixture_group": "printer_mock",
+      "fixture_group_unit_count": 10,
+      "product_admitted": false,
+      "next_evidence": "Explicit feature/dialect and actual compatibility, no fixture-derived provider admission.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "PRINTER-SNAPMAKER"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_printer_prusa",
+      "in_design_projection": false,
+      "category": "GROUPED_FIXTURE_ONLY",
+      "direct_units": [],
+      "direct_input_count": 0,
+      "fixture_group": "printer_mock",
+      "fixture_group_unit_count": 10,
+      "product_admitted": false,
+      "next_evidence": "Explicit feature/dialect and actual compatibility, no fixture-derived provider admission.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "PRINTER-PRUSA"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_local_ui",
+      "in_design_projection": true,
+      "category": "DIRECT_MOCK_UNIT",
+      "direct_units": [
+        "host/components/thm_local_ui/mock_local_ui.cpp"
+      ],
+      "direct_input_count": 2,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Qualified local STOP/input/indicator binding and usability evidence.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_web_ui",
+      "in_design_projection": false,
+      "category": "GROUPED_FIXTURE_ONLY",
+      "direct_units": [],
+      "direct_input_count": 0,
+      "fixture_group": "web_ui",
+      "fixture_group_unit_count": 7,
+      "product_admitted": false,
+      "next_evidence": "Selected web feature/asset and actual authorized service integration.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "WEB"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_update",
+      "in_design_projection": true,
+      "category": "GROUPED_FIXTURE_ONLY",
+      "direct_units": [],
+      "direct_input_count": 0,
+      "fixture_group": "update_mock",
+      "fixture_group_unit_count": 5,
+      "product_admitted": false,
+      "next_evidence": "Qualified boot/partition/recovery, actual trust/storage/update providers and reviewed release identity.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "OTA-USB"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_diagnostics",
+      "in_design_projection": true,
+      "category": "DIRECT_MOCK_UNIT",
+      "direct_units": [
+        "host/components/thm_diagnostics/mock_diagnostics.cpp"
+      ],
+      "direct_input_count": 2,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Admitted bounded telemetry and measurement sink; no control authority.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE"
+      ],
+      "product_provider_identity": null
+    },
+    {
+      "module": "thm_app",
+      "in_design_projection": true,
+      "category": "DIRECT_MOCK_UNIT",
+      "direct_units": [
+        "host/components/thm_app/foundation.cpp"
+      ],
+      "direct_input_count": 2,
+      "fixture_group": null,
+      "fixture_group_unit_count": 0,
+      "product_admitted": false,
+      "next_evidence": "Exact admitted feature set, generated composition/dependency manifest and complete product link.",
+      "review_disposition": "PENDING_INDEPENDENT_REVIEW",
+      "feature_routes": [
+        "CORE",
+        "OTA-USB"
+      ],
+      "product_provider_identity": null
+    }
+  ],
+  "hardware_tasks": [
+    {
+      "task": "THM-WP-HAL-01",
+      "decisions": [
+        "D01"
+      ],
+      "status": "AWAITING_QUALIFIED_EVIDENCE",
+      "actual_evidence": null
+    },
+    {
+      "task": "THM-WP-HAL-02",
+      "decisions": [
+        "D01"
+      ],
+      "status": "AWAITING_QUALIFIED_EVIDENCE",
+      "actual_evidence": null
+    },
+    {
+      "task": "THM-WP-HAL-03",
+      "decisions": [
+        "D01"
+      ],
+      "status": "AWAITING_QUALIFIED_EVIDENCE",
+      "actual_evidence": null
+    },
+    {
+      "task": "THM-WP-HAL-04",
+      "decisions": [
+        "D01",
+        "D02"
+      ],
+      "status": "AWAITING_QUALIFIED_EVIDENCE",
+      "actual_evidence": null
+    },
+    {
+      "task": "THM-WP-HAL-14",
+      "decisions": [
+        "D01"
+      ],
+      "status": "AWAITING_QUALIFIED_EVIDENCE",
+      "actual_evidence": null
+    },
+    {
+      "task": "THM-WP-SNS-01",
+      "decisions": [
+        "D04"
+      ],
+      "status": "AWAITING_QUALIFIED_EVIDENCE",
+      "actual_evidence": null
+    },
+    {
+      "task": "THM-WP-SNS-02",
+      "decisions": [
+        "D04"
+      ],
+      "status": "AWAITING_QUALIFIED_EVIDENCE",
+      "actual_evidence": null
+    },
+    {
+      "task": "THM-WP-SNS-04",
+      "decisions": [
+        "D04"
+      ],
+      "status": "AWAITING_QUALIFIED_EVIDENCE",
+      "actual_evidence": null
+    },
+    {
+      "task": "THM-WP-SNS-05",
+      "decisions": [
+        "D02",
+        "D04"
+      ],
+      "status": "AWAITING_QUALIFIED_EVIDENCE",
+      "actual_evidence": null
+    }
+  ],
+  "physical_gates": [
+    "THM-OPEN-001",
+    "THM-OPEN-002",
+    "THM-OPEN-003",
+    "THM-OPEN-004",
+    "THM-OPEN-005"
+  ],
+  "independent_decisions_pending": 249,
+  "product_feature_manifest": null,
+  "product_build_authorized": false,
+  "physical_operation_authorized": false,
+  "independent_review": false,
+  "optimization": {
+    "completed": 8,
+    "total": 16
+  },
+  "product_tasks_closed": 0
+}

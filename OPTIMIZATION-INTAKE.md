@@ -21,3 +21,7 @@ The manifest schema is defined by the executable checker. One checkpoint per bun
 The test harness creates synthetic arbitrary bytes deliberately. Successful checks mean files and declared matching envelope are present and hash-consistent, not that those files are actual valid ELF/BIN, genuine review records or calibrated samples. Semantic measurement parsers, source/CI provenance verification, actual review authenticity, actual workload equivalence, signed/recovery applicability and independent acceptance remain distinct. No closure, deployment or physical operation can result from this tool. The fixed index remains 8/16. Actual product and runtime bundles are absent.
 
 Next priority: prepare an explicit feature/provider disposition dossier for WF-15/16 from the existing neutral feature and decision registers; obtain actual qualified inputs and independent product admission. Only then establish the first complete product link; use this intake to preserve matching artifact identity. Do not repeat mock micro-optimizations in place of that work.
+
+## Rev250 verification / Rev251 follow-up
+
+Exact Rev250 5dbf724754119f6319fd4c1aefba7fe9a8c43da0 all four workflows successful; run 51984056894 job 160726941290: 10 positive, 220 rejected negative scenarios, 8 checkpoint envelopes, product_acceptance false. [Scope dossier](PRODUCT-SCOPE-DOSSIER.md) prepared, CI pending. No actual product or runtime bundle received.

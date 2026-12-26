@@ -34,3 +34,7 @@ Next executable software task: create an offline paired-build/measurement intake
 ## Rev250 follow-up
 
 Rev249 all seven workflows passed. Actual product-preflight CLI verified in run 51983386770 job 160724814357. [Paired optimization evidence intake](OPTIMIZATION-INTAKE.md) implemented; CI pending. Product admission and qualified inputs remain open. Next: feature/provider disposition dossier from the neutral registers for WF-15/16.
+
+## Rev251 follow-up
+
+[Draft product scope dossier](PRODUCT-SCOPE-DOSSIER.md) now maps every neutral feature and decision to candidate modules and evidence routes, with two unadmitted design projections. The next dependency is actual qualified evidence and independent admission, not another planning layer.

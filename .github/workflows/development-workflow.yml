@@ -22,6 +22,12 @@ on:
       - 'spec/MODULE-GRAPH.json'
       - 'tools/check_development_workflow.cjs'
       - 'tools/check_product_preflight.cjs'
+      - 'PRODUCT-SCOPE-DOSSIER.json'
+      - 'tools/check_product_scope_dossier.cjs'
+      - 'spec/neutral/BEHAVIORAL-SPECIFICATION.json'
+      - 'spec/review/DECISIONS.json'
+      - 'spec/review/WF05-EVIDENCE-INTAKE.json'
+      - 'DEVELOPMENT-ROLE-POLICY.json'
       - 'tools/check_optimization_intake.cjs'
       - 'tools/test_optimization_intake.cjs'
       - 'tools/check_modular_selection.cjs'
@@ -50,6 +56,12 @@ on:
       - 'spec/MODULE-GRAPH.json'
       - 'tools/check_development_workflow.cjs'
       - 'tools/check_product_preflight.cjs'
+      - 'PRODUCT-SCOPE-DOSSIER.json'
+      - 'tools/check_product_scope_dossier.cjs'
+      - 'spec/neutral/BEHAVIORAL-SPECIFICATION.json'
+      - 'spec/review/DECISIONS.json'
+      - 'spec/review/WF05-EVIDENCE-INTAKE.json'
+      - 'DEVELOPMENT-ROLE-POLICY.json'
       - 'tools/check_optimization_intake.cjs'
       - 'tools/test_optimization_intake.cjs'
       - 'tools/check_modular_selection.cjs'
@@ -70,6 +82,8 @@ jobs:
         run: node tools/check_development_workflow.cjs
       - name: Inventory product admission gaps (offline only)
         run: node tools/check_product_preflight.cjs
+      - name: Verify pinned draft product scope dossier
+        run: node tools/check_product_scope_dossier.cjs
       - name: Test paired optimization evidence intake (synthetic files only)
         run: node tools/test_optimization_intake.cjs
       - name: Validate evidence policy and issue coverage
