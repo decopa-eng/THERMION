@@ -79,3 +79,7 @@ Same-agent original development/review, not independent acceptance.
 ## Rev262 — bounded local evidence file intake
 
 The offline audit previously opened the supplied path without a file-type check, so a writerless FIFO could block before the byte limit was applied. The reader now checks that the path denotes a regular file, rejects final links/reparse points, verifies opened identity, enforces the nonempty size bound and checks size/modification/change timestamps before and after reading. Nonblocking and no-follow open flags are used where available. Run only in a trusted local directory; timestamp and file identity checks do not prove immutable provenance or eliminate every filesystem race, and platforms without those flags have weaker race protection. The Linux helper reproduction passed one valid and five invalid file cases; the committed full selftest including these cases is connected to development consistency CI, pending. No device access, measurement, product admission or upstream-loss qualification follows from this change.
+
+## Rev263 — Rev262 verified
+
+Exact Rev262 4cf67323873840fbeb1c2b2815da021b6f790119 passed all six workflows. Development job 160756072024 and host jobs 160756072382/160756072619 each passed 39 audit cases (four positive/29 negative semantic and one positive/five negative file cases). Both host profiles passed 113 CTest cases; isolated network target job 160756072096 passed. No actual Wi-Fi runtime data or product admission follows. Issue #2 remains open.

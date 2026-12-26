@@ -7556,7 +7556,7 @@
         "WIFI-04"
       ],
       "priority": "PRODUCT_ADMISSION_AND_MATCHED_EVIDENCE_INTAKE",
-      "next": "Verify Rev262 exact CI; product path blocked pending actual qualified WF05/D07/D12 evidence and reviewed WF15 feature/provider selection and independent WF02/WF16 scope admission, tracked in issue #2.",
+      "next": "Rev262 all six workflows verified. Product path blocked pending qualified WF05/D07/D12 evidence, reviewed WF15 feature/provider selection and independent WF02/WF16 scope admission (issue #2). No new synthetic expansion absent a concrete defect.",
       "product_build_authorized": false,
       "independent_review": false,
       "physical_operation_authorized": false,
@@ -7989,12 +7989,17 @@
           51991618300
         ],
         "product_blocker_issue": 2,
-        "product_blocker_issue_open": true
+        "product_blocker_issue_open": true,
+        "latest_verified_software_commit": "4cf67323873840fbeb1c2b2815da021b6f790119",
+        "latest_verified_software_workflows": 6,
+        "latest_review_revision": 263,
+        "product_blocker_issue_uncompleted_items": 5,
+        "product_blocker_issue_comments": 0
       },
       "wifi_event_file_intake": {
         "revision": 262,
         "input_commit": "eb7e323332dc4656dfd3394b53b89f10e4cb439f",
-        "status": "LOCAL_HELPER_VERIFIED_CI_PENDING",
+        "status": "ALL_SIX_WORKFLOWS_SUCCESS",
         "scope": "OFFLINE_WIFI_EVENT_EVIDENCE_FILE_INTAKE_ONLY",
         "checker": "firmware/sdk_wifi_probe/event_loss_audit.py",
         "writerless_fifo_block_reproduced": true,
@@ -8007,7 +8012,30 @@
         "runtime_admission": false,
         "product_acceptance": false,
         "physical_operation_authorized": false,
-        "product_tasks_closed": 0
+        "product_tasks_closed": 0,
+        "tested_commit": "4cf67323873840fbeb1c2b2815da021b6f790119",
+        "development_run_id": 51993225516,
+        "development_job_id": 160756072024,
+        "host_run_id": 51993225573,
+        "host_job_ids": [
+          160756072382,
+          160756072619
+        ],
+        "host_ctest_per_profile": 113,
+        "isolated_run_id": 51993225540,
+        "isolated_job_id": 160756072096,
+        "consistency_run_ids": [
+          51993225533,
+          51993225591,
+          51993225612
+        ],
+        "semantic_positive_verified": 4,
+        "semantic_negative_verified": 29,
+        "file_positive_verified": 1,
+        "file_negative_verified": 5,
+        "audit_cases_per_invocation": 39,
+        "audit_invocations_verified": 3,
+        "warning_error_markers_in_inspected_jobs": 0
       }
     },
     "first_party_symbol_observation": {
