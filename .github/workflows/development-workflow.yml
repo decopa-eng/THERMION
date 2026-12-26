@@ -24,6 +24,8 @@ on:
       - 'tools/check_product_preflight.cjs'
       - 'PRODUCT-SCOPE-DOSSIER.json'
       - 'tools/check_product_scope_dossier.cjs'
+      - 'tools/check_technical_evidence_ledger.cjs'
+      - 'spec/review/TECHNICAL-EVIDENCE-REV*.json'
       - 'spec/neutral/BEHAVIORAL-SPECIFICATION.json'
       - 'spec/review/DECISIONS.json'
       - 'spec/review/WF05-EVIDENCE-INTAKE.json'
@@ -67,6 +69,8 @@ on:
       - 'tools/check_product_preflight.cjs'
       - 'PRODUCT-SCOPE-DOSSIER.json'
       - 'tools/check_product_scope_dossier.cjs'
+      - 'tools/check_technical_evidence_ledger.cjs'
+      - 'spec/review/TECHNICAL-EVIDENCE-REV*.json'
       - 'spec/neutral/BEHAVIORAL-SPECIFICATION.json'
       - 'spec/review/DECISIONS.json'
       - 'spec/review/WF05-EVIDENCE-INTAKE.json'
@@ -102,6 +106,8 @@ jobs:
         run: node tools/check_product_preflight.cjs
       - name: Verify pinned draft product scope dossier
         run: node tools/check_product_scope_dossier.cjs
+      - name: Verify technical evidence ledger and reject invalid attributions
+        run: node tools/check_technical_evidence_ledger.cjs
       - name: Test paired optimization evidence intake (synthetic files only)
         run: node tools/test_optimization_intake.cjs
       - name: Test FW-03 offline static artifact semantics (synthetic only)
