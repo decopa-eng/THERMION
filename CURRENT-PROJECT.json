@@ -76497,7 +76497,7 @@
     "u1_begin_preflight_experiment": {
       "revision": 177,
       "input_commit": "4a3f62c832b1f35cbdca34b51ed01cbf3200017d",
-      "status": "CANDIDATE_PENDING_EXACT_CI",
+      "status": "REJECTED_FLASH_SECTION_GROWTH_RESTORATION_PENDING_CI",
       "scope": "PRIVATE_U1_REPEATED_BEGIN_PREFLIGHT_ONLY",
       "baseline_begin_frame_bytes": 160,
       "added_checks": 12,
@@ -76511,7 +76511,54 @@
       "tested_commit": "d0c796692485b08c18319c3b841824144282813d",
       "host_run_id": 51868488359,
       "full_run_id": 51868488423,
-      "extension_run_id": 51868488386
+      "extension_run_id": 51868488386,
+      "host": {
+        "run_id": 51868488359,
+        "jobs": [
+          160359695507,
+          160359695876
+        ],
+        "conclusion": "success",
+        "checkout_verified": true,
+        "checks_per_profile": 279568,
+        "u1_checks_per_profile": 1112,
+        "ctest_per_profile": 10,
+        "python_methods": 35,
+        "warning_and_sanitizer_error_markers": 0
+      },
+      "consistency_runs": [
+        51868488441,
+        51868488421,
+        51868488411,
+        51868488404
+      ],
+      "full": {
+        "run_id": 51868488423,
+        "job_id": 160359695610,
+        "conclusion": "failure",
+        "checkout_verified": true,
+        "error": "section growth .flash.text",
+        "warning_markers": 0
+      },
+      "extension": {
+        "run_id": 51868488386,
+        "job_id": 160359695588,
+        "conclusion": "success",
+        "checkout_verified": true,
+        "file_backed_bytes": 141028,
+        "baseline_file_backed_bytes": 140982,
+        "owner_maximum_single_frame_bytes": 144,
+        "warning_markers": 0
+      },
+      "restoration": {
+        "status": "SOURCE_RESTORED_REGRESSION_PENDING",
+        "baseline_commit": "4a3f62c832b1f35cbdca34b51ed01cbf3200017d",
+        "restored_path": "firmware/printer_mock/snapmaker_u1.cpp",
+        "restored_blob": "9b2dc6c66d497d84510588ae13a850832a3d3439",
+        "added_tests_retained": 12,
+        "physical_operation_authorized": false,
+        "product_tasks_closed": 0
+      }
     }
   }
 }
