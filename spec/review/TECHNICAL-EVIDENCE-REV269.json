@@ -1,0 +1,616 @@
+{
+  "schema_version": 1,
+  "revision": 269,
+  "source_commit": "87c8404cbce537197036afa05b238443a0397d8d",
+  "previous_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV268.json",
+    "blob_sha": "53e5ecb9268393b4f5e58b3fa4f657dd8312fadd"
+  },
+  "scope": "ORIGINAL_OFFLINE_SYMBOLIC_BOARD_RESOURCE_MODEL_AND_SAME_AGENT_TECHNICAL_REVIEW_ONLY",
+  "source_blobs": {
+    "spec/review/TECHNICAL-EVIDENCE-REV268.json": "53e5ecb9268393b4f5e58b3fa4f657dd8312fadd",
+    "tools/board_resource_model.hpp": "3fa9da6be2ba6e99fe1f9cc63f5dcfcfee2c7a7e",
+    "tools/test_board_resource_model.cpp": "85269a44d5404e5f7f1ef3be920d7ee918b82a12",
+    ".github/workflows/development-workflow.yml": "2ba782541ae0497c65005c562bb49e8c3078ce9e",
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923"
+  },
+  "prior_consistency_run_ids": [
+    52000133110,
+    52000133086,
+    52000133097,
+    52000133089
+  ],
+  "model_ci": [
+    {
+      "tested_commit": "a28f6a1d30b4910955e813904e04dcea6bf7020e",
+      "run_id": 52000583405,
+      "job_id": 160779654808,
+      "checks": 715,
+      "passed": 715
+    },
+    {
+      "tested_commit": "87c8404cbce537197036afa05b238443a0397d8d",
+      "run_id": 52000706186,
+      "job_id": 160780064521,
+      "checks": 1394,
+      "passed": 1394
+    }
+  ],
+  "compiler": "GNU C++23; strict warnings as errors; ASan/UBSan; host executable only",
+  "counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 30,
+    "new_partial_symbolic_host_assertion_anchors": 2,
+    "total_partial_assertion_anchored": 61,
+    "remaining_without_direct_assertion": 28,
+    "remaining_with_host_or_host_model_tier": 3,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "bindings_without_partial_fixture_assertion": 58
+  },
+  "anchors": [
+    {
+      "id": "THM-NR-01-02",
+      "ranges": [
+        [
+          31,
+          37
+        ],
+        [
+          45,
+          50
+        ],
+        [
+          53,
+          78
+        ]
+      ],
+      "scope": "Symbolic namespace separation, explicit alias resolution, duplicate/unknown identifiers, unsupported capability and overlapping exclusive resources rejected. No actual pin map, board resource identity, capability or electrical observation.",
+      "path": "tools/test_board_resource_model.cpp",
+      "blob_sha": "85269a44d5404e5f7f1ef3be920d7ee918b82a12",
+      "source_ranges": [
+        {
+          "line_start": 31,
+          "line_end": 37,
+          "source_lines": [
+            "    check(run(std::array<Claim,0>{})==good,\"empty claim set structural only\");",
+            "    check(run(std::array{claim(silicon_a),claim(net_c)})==good,\"equal tokens in different namespaces are not aliases\");",
+            "    check(run(std::array{claim(net_a),claim(contact_a)})==Result::conflict,\"alias duplicate same owner\");",
+            "    check(run(std::array{claim(silicon_a),claim(silicon_b,2)})==Result::conflict,\"mutually exclusive resources\");",
+            "    check(run(std::array{claim({Space::contact,102})})==Result::unavailable,\"wrong namespace\");",
+            "    check(run(std::array{claim(net_c,1,Capability::indicator)})==Result::unavailable,\"unsupported capability\");",
+            "    check(run(std::array{claim({Space::net,999})})==Result::unavailable,\"unknown resource\");"
+          ]
+        },
+        {
+          "line_start": 45,
+          "line_end": 50,
+          "source_lines": [
+            "            check(run(std::array{claim(silicon_a,1,Capability::input,mask),claim(contact_a,2,Capability::input,other)})==expected,\"alias lifecycle overlap\");",
+            "            check(run(std::array{claim(silicon_a,1,Capability::input,mask),claim(silicon_b,2,Capability::console,other)})==expected,\"exclusive lifecycle overlap\");",
+            "            check(run(std::array{claim(net_c,1,Capability::input,mask),claim(silicon_a,1,Capability::input,other)})==good,\"distinct resource lifecycle\");",
+            "            check(run(std::array{claim(contact_a,2,Capability::input,other),claim(silicon_a,1,Capability::input,mask)})==expected,\"alias order independence\");",
+            "            check(run(std::array{claim(silicon_b,2,Capability::console,other),claim(silicon_a,1,Capability::input,mask)})==expected,\"exclusive order independence\");",
+            "            check(run(std::array{claim(net_a,3,Capability::indicator,other),claim(silicon_a,1,Capability::input,mask)})==expected,\"net role alias across capability\");"
+          ]
+        },
+        {
+          "line_start": 53,
+          "line_end": 78,
+          "source_lines": [
+            "    for(auto c:{claim(silicon_a,0),claim({static_cast<Space>(255),101}),claim({Space::silicon,0}),claim(silicon_a,1,static_cast<Capability>(3)),claim(silicon_a,1,static_cast<Capability>(0)),claim(silicon_a,1,Capability::input,0),claim(silicon_a,1,Capability::input,16)})",
+            "        check(run(std::array{c})==Result::invalid_claim,\"invalid claim shape\");",
+            "    auto rr=resources;rr[1].canonical=1;",
+            "    check(validate(rr,aliases,{})==Result::invalid_descriptor,\"duplicate resource\");",
+            "    rr=resources;rr[0].capabilities=0;",
+            "    check(validate(rr,aliases,{})==Result::invalid_descriptor,\"empty capabilities\");",
+            "    rr=resources;rr[0].reserved=16;",
+            "    check(validate(rr,aliases,{})==Result::invalid_descriptor,\"invalid reservation\");",
+            "    rr=resources;rr[0].canonical=99;",
+            "    check(validate(rr,aliases,{})==Result::invalid_descriptor,\"orphan resource\");",
+            "    auto aa=aliases;aa[1].identity=aa[0].identity;",
+            "    check(validate(resources,aa,{})==Result::invalid_descriptor,\"duplicate alias\");",
+            "    aa=aliases;aa[1].canonical=99;",
+            "    check(validate(resources,aa,{})==Result::invalid_descriptor,\"dangling alias\");",
+            "    aa=aliases;aa[1].identity.space=static_cast<Space>(255);",
+            "    check(validate(resources,aa,{})==Result::invalid_descriptor,\"unknown alias namespace\");",
+            "    check(validate({},aliases,{})==Result::invalid_descriptor,\"empty resources\");",
+            "    check(validate(resources,{},{} )==Result::invalid_descriptor,\"empty aliases\");",
+            "    rr=resources;rr[0].capabilities=8;",
+            "    check(validate(rr,aliases,{})==Result::invalid_descriptor,\"unknown capability bit\");",
+            "    rr=resources;rr[0].canonical=0;",
+            "    check(validate(rr,aliases,{})==Result::invalid_descriptor,\"zero canonical identity\");",
+            "    aa=aliases;aa[0].identity.token=0;",
+            "    check(validate(resources,aa,{})==Result::invalid_descriptor,\"zero alias identity\");",
+            "    aa=aliases;aa[0].canonical=0;",
+            "    check(validate(resources,aa,{})==Result::invalid_descriptor,\"zero alias target\");"
+          ]
+        }
+      ],
+      "tier": "BOUNDED_PARTIAL_HOST_SYMBOLIC_MODEL_ASSERTION",
+      "tested_commit": "87c8404cbce537197036afa05b238443a0397d8d",
+      "run_id": 52000706186,
+      "job_id": 160780064521,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-01-03",
+      "ranges": [
+        [
+          38,
+          50
+        ],
+        [
+          53,
+          54
+        ],
+        [
+          59,
+          60
+        ]
+      ],
+      "scope": "Symbolic four-phase masks, reserved contexts and all nonempty mask pairs exercised for overlap, order independence and distinct resources. No actual pre-app/reset/ROM/boot/debug pin state, phase transition ordering, or polarity.",
+      "path": "tools/test_board_resource_model.cpp",
+      "blob_sha": "85269a44d5404e5f7f1ef3be920d7ee918b82a12",
+      "source_ranges": [
+        {
+          "line_start": 38,
+          "line_end": 50,
+          "source_lines": [
+            "    check(run(std::array{claim(reserved_d,1,Capability::console,8)})==good,\"unreserved application phase structural only\");",
+            "    for(unsigned m=1;m<=15;++m){",
+            "        auto const mask=static_cast<Mask>(m);",
+            "        check(run(std::array{claim(reserved_d,1,Capability::console,mask)})==((m&7U)!=0?Result::reserved:good),\"reserved lifecycle mask\");",
+            "        for(unsigned n=1;n<=15;++n){",
+            "            auto const other=static_cast<Mask>(n);",
+            "            auto const expected=(m&n)!=0?Result::conflict:good;",
+            "            check(run(std::array{claim(silicon_a,1,Capability::input,mask),claim(contact_a,2,Capability::input,other)})==expected,\"alias lifecycle overlap\");",
+            "            check(run(std::array{claim(silicon_a,1,Capability::input,mask),claim(silicon_b,2,Capability::console,other)})==expected,\"exclusive lifecycle overlap\");",
+            "            check(run(std::array{claim(net_c,1,Capability::input,mask),claim(silicon_a,1,Capability::input,other)})==good,\"distinct resource lifecycle\");",
+            "            check(run(std::array{claim(contact_a,2,Capability::input,other),claim(silicon_a,1,Capability::input,mask)})==expected,\"alias order independence\");",
+            "            check(run(std::array{claim(silicon_b,2,Capability::console,other),claim(silicon_a,1,Capability::input,mask)})==expected,\"exclusive order independence\");",
+            "            check(run(std::array{claim(net_a,3,Capability::indicator,other),claim(silicon_a,1,Capability::input,mask)})==expected,\"net role alias across capability\");"
+          ]
+        },
+        {
+          "line_start": 53,
+          "line_end": 54,
+          "source_lines": [
+            "    for(auto c:{claim(silicon_a,0),claim({static_cast<Space>(255),101}),claim({Space::silicon,0}),claim(silicon_a,1,static_cast<Capability>(3)),claim(silicon_a,1,static_cast<Capability>(0)),claim(silicon_a,1,Capability::input,0),claim(silicon_a,1,Capability::input,16)})",
+            "        check(run(std::array{c})==Result::invalid_claim,\"invalid claim shape\");"
+          ]
+        },
+        {
+          "line_start": 59,
+          "line_end": 60,
+          "source_lines": [
+            "    rr=resources;rr[0].reserved=16;",
+            "    check(validate(rr,aliases,{})==Result::invalid_descriptor,\"invalid reservation\");"
+          ]
+        }
+      ],
+      "tier": "BOUNDED_PARTIAL_HOST_SYMBOLIC_MODEL_ASSERTION",
+      "tested_commit": "87c8404cbce537197036afa05b238443a0397d8d",
+      "run_id": 52000706186,
+      "job_id": 160780064521,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "rows": [
+    {
+      "id": "THM-NR-01-02",
+      "required_evidence": [
+        "host",
+        "qualified board"
+      ],
+      "host_assertion_applicable": true,
+      "disposition": "PARTIAL_HOST_SYMBOLIC_MODEL_ASSERTION_ANCHORED",
+      "assessment": "Symbolic namespace separation, explicit alias resolution, duplicate/unknown identifiers, unsupported capability and overlapping exclusive resources rejected. No actual pin map, board resource identity, capability or electrical observation.",
+      "next_evidence": "Duplicate resource, wrong namespace, unavailable capability and conflicting ownership are rejected before binding.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-01-03",
+      "required_evidence": [
+        "host",
+        "qualified board"
+      ],
+      "host_assertion_applicable": true,
+      "disposition": "PARTIAL_HOST_SYMBOLIC_MODEL_ASSERTION_ANCHORED",
+      "assessment": "Symbolic four-phase masks, reserved contexts and all nonempty mask pairs exercised for overlap, order independence and distinct resources. No actual pre-app/reset/ROM/boot/debug pin state, phase transition ordering, or polarity.",
+      "next_evidence": "Conflict fixtures reject concurrent claims; qualified observations cover each relevant lifecycle without inferring polarity.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-02-02",
+      "required_evidence": [
+        "qualified protection"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Independent qualified protection and load-state evidence, not an output mirror; unresolved failure prevents product acceptance.",
+      "next_evidence": "Independent qualified protection and load-state evidence, not an output mirror; unresolved failure prevents product acceptance.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-02-03",
+      "required_evidence": [
+        "qualified board"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Each applicable condition has an independently reviewed safe-state observation; missing observations remain open.",
+      "next_evidence": "Each applicable condition has an independently reviewed safe-state observation; missing observations remain open.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-03-04",
+      "required_evidence": [
+        "build",
+        "target timing"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Generated call/link evidence plus adverse workload timing; no claim based solely on a function attribute.",
+      "next_evidence": "Generated call/link evidence plus adverse workload timing; no claim based solely on a function attribute.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-04-02",
+      "required_evidence": [
+        "qualified metrology"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Independent reference observations and uncertainty evaluation distinguish common error from actual agreement.",
+      "next_evidence": "Independent reference observations and uncertainty evaluation distinguish common error from actual agreement.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-05-01",
+      "required_evidence": [
+        "qualified metrology"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Reference-point and boundary evidence with error and uncertainty; no inherited conversion table.",
+      "next_evidence": "Reference-point and boundary evidence with error and uncertainty; no inherited conversion table.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-07-04",
+      "required_evidence": [
+        "qualified protection"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Qualified fault/protection evidence and explicit acceptance of applicable single-fault analysis; no live tests authorized by this draft.",
+      "next_evidence": "Qualified fault/protection evidence and explicit acceptance of applicable single-fault analysis; no live tests authorized by this draft.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-08-03",
+      "required_evidence": [
+        "build",
+        "qualified board"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Generated dependencies, final symbol/link and negative interface tests establish absence of bypass.",
+      "next_evidence": "Generated dependencies, final symbol/link and negative interface tests establish absence of bypass.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-01",
+      "required_evidence": [
+        "host model",
+        "qualified plant"
+      ],
+      "host_assertion_applicable": true,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Existing dimensionless regulation fixture is not an independently identified plant model. No qualified plant or calibrated gain candidate; retain host/model and qualified plant evidence gap.",
+      "next_evidence": "Model assumptions and uncertainty documented; simulation is not a substitute for qualified plant evidence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-02",
+      "required_evidence": [
+        "qualified plant"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Report overshoot, settling, steady error, disturbance response, switching and safety outcomes under matched conditions; acceptance envelope approved before comparison.",
+      "next_evidence": "Report overshoot, settling, steady error, disturbance response, switching and safety outcomes under matched conditions; acceptance envelope approved before comparison.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-03",
+      "required_evidence": [
+        "target timing",
+        "qualified plant"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Measured cadence and actual feedback meet reviewed constraints; missing plant or timing evidence remains open.",
+      "next_evidence": "Measured cadence and actual feedback meet reviewed constraints; missing plant or timing evidence remains open.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-15-04",
+      "required_evidence": [
+        "build",
+        "qualified recovery"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Package and readback evidence in separately authorized context; ambiguous port, board or image prevents operation.",
+      "next_evidence": "Package and readback evidence in separately authorized context; ambiguous port, board or image prevents operation.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-17-03",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Record useful throughput, delivery/loss, latency, reconnect, CPU/RAM and stability; no claim from configuration alone.",
+      "next_evidence": "Record useful throughput, delivery/loss, latency, reconnect, CPU/RAM and stability; no claim from configuration alone.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-01",
+      "required_evidence": [
+        "build",
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Ledger covers simultaneous residency and retained providers without double counting; unknown bounds explicitly open.",
+      "next_evidence": "Ledger covers simultaneous residency and retained providers without double counting; unknown bounds explicitly open.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-02",
+      "required_evidence": [
+        "build"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Repeat matched builds, attribute section/provider changes and verify functional regression; isolated archive size is not final savings.",
+      "next_evidence": "Repeat matched builds, attribute section/provider changes and verify functional regression; isolated archive size is not final savings.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-03",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Startup, idle, traffic, reconnect, maintenance and fault phases included; report allocation failure, cleanup and measurement overhead.",
+      "next_evidence": "Startup, idle, traffic, reconnect, maintenance and fault phases included; report allocation failure, cleanup and measurement overhead.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-04",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Report distributions, deadline misses and resource coupling under adverse load; optimize only with preserved protection.",
+      "next_evidence": "Report distributions, deadline misses and resource coupling under adverse load; optimize only with preserved protection.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-01",
+      "required_evidence": [
+        "build"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Generated compile commands, resolved SDK/lock, final link and reproducible artifacts establish actual configuration.",
+      "next_evidence": "Generated compile commands, resolved SDK/lock, final link and reproducible artifacts establish actual configuration.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-02",
+      "required_evidence": [
+        "build",
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Feature-equivalent link and applicable runtime comparison including Picolibc; no isolated probe promoted to full-link evidence.",
+      "next_evidence": "Feature-equivalent link and applicable runtime comparison including Picolibc; no isolated probe promoted to full-link evidence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-04",
+      "required_evidence": [
+        "build",
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Independent review of exact frozen candidate; publish only identical authorized bytes and provenance/SBOM.",
+      "next_evidence": "Independent review of exact frozen candidate; publish only identical authorized bytes and provenance/SBOM.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-05",
+      "required_evidence": [
+        "build",
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Resolved dependency and symbol/provider attribution, repeatable comparison, semantic regression and independent scope review.",
+      "next_evidence": "Resolved dependency and symbol/provider attribution, repeatable comparison, semantic regression and independent scope review.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-23-02",
+      "required_evidence": [
+        "build",
+        "host"
+      ],
+      "host_assertion_applicable": true,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Existing mock profile audit and symbol inventory are bounded mock evidence. Actual admitted product final link and negative interface reachability remain open; no new direct assertion claimed.",
+      "next_evidence": "Profile-specific final symbols/roots and interface reachability evidence; any separate devboard profile independently reviewed.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-23-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Receipt rejects wrong evidence tier or changed artifact; actual tests report failures and limitations without inferring product acceptance.",
+      "next_evidence": "Receipt rejects wrong evidence tier or changed artifact; actual tests report failures and limitations without inferring product acceptance.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-01",
+      "required_evidence": [
+        "host",
+        "independent review"
+      ],
+      "host_assertion_applicable": true,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Existing design selection and static scope-dossier fixtures support design-only feature policy, not actual admitted manifest or runtime capability denial. Retain host and independent evidence gap.",
+      "next_evidence": "Unsupported or unselected capability is unavailable; selection cannot weaken local safety or admit unverified provider dialects.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-02",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "No such integration is required by reference presence; remote observations cannot become independent safety evidence.",
+      "next_evidence": "No such integration is required by reference presence; remote observations cannot become independent safety evidence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Review each applicable task and acceptance domain; retain unresolved evidence and no silent closure.",
+      "next_evidence": "Review each applicable task and acceptance domain; retain unresolved evidence and no silent closure.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-01",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Actual independent review and staffing evidence; agent name, session or owner preference alone cannot establish independence.",
+      "next_evidence": "Actual independent review and staffing evidence; agent name, session or owner preference alone cannot establish independence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-02",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Reviewed allowed-input manifest, licenses, original authorship and provenance; unknown items quarantined.",
+      "next_evidence": "Reviewed allowed-input manifest, licenses, original authorship and provenance; unknown items quarantined.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Coverage and change-impact review, supersession and exact receipt identity; no unreviewed source links in implementation handoff.",
+      "next_evidence": "Coverage and change-impact review, supersession and exact receipt identity; no unreviewed source links in implementation handoff.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "limitations": [
+    "Symbolic descriptor inputs have no actual board mapping, hardware binding, electrical state or physical permit.",
+    "Non-overlapping modeled phase masks are structural only; actual handoff/transition safety is unverified.",
+    "1394 checks supersede 715 checks; not cumulative unique tests.",
+    "No new product firmware implementation, product acceptance, physical operation or independent approval."
+  ],
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
