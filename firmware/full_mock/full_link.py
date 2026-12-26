@@ -41,6 +41,43 @@ def symbols():
     elf=c.MOCK/"build/thm_target_mock.elf"
     return c.run("riscv32-esp-elf-nm","-C","-P","-S","--defined-only",str(elf)).splitlines()
 
+def compare_baseline_static(base):
+    # A historical ceiling, not a requirement to reproduce the old size.
+    # Permit shared-code savings only with unchanged inventory/configuration.
+    ref=json.loads((ROOT/"base-sections-rev189.json").read_text())
+    require(ref["tested_commit"]=="95367161a701a2a2892fd19f9a747cce07a1964d" and
+            ref["scope"]=="BOUNDED_MOCK_PROFILE12_SHARED_STATIC_REGRESSION_NOT_PRODUCT_BUDGET" and
+            ref["run_id"]==51873113332 and ref["job_id"]==160374749646 and
+            ref["file_backed_bytes"]==155212,"baseline static reference identity")
+    require(base["first_party_units"]==ref["first_party_units"]==41 and
+            base["sdkconfig_sha256"]==ref["config_sha256"],"baseline profile drift")
+    resources=base["resources"]
+    require(all(type(r["allocated"]) is bool for r in resources["sections"]),
+            "baseline allocation flag type")
+    allocated=[r for r in resources["sections"] if r["allocated"]]
+    actual={r["name"]:r for r in allocated}
+    expected={r["name"]:r for r in ref["sections"]}
+    require(len(ref["sections"])==len(expected)==len(allocated)==len(actual)==14 and
+            set(actual)==set(expected),"baseline section inventory drift")
+    limits=0
+    for name,old in expected.items():
+        row=actual[name]
+        require(row["nobits"] is old["nobits"] and type(row["bytes"]) is int and row["bytes"]>=0,
+                "baseline section kind or size drift "+name)
+        # Same virtual geometry exceptions as the full-image checker.
+        # The matched layout comparison remains mandatory in main().
+        if name in (".flash_rodata_dummy",".iram0.text_end"): continue
+        require(row["bytes"]<=old["bytes"],"baseline section growth "+name)
+        limits+=1
+    total=resources["allocated_file_backed_section_bytes"]
+    require(type(total) is int and total==sum(r["bytes"] for r in allocated if not r["nobits"]),
+            "baseline file-backed section total mismatch")
+    require(0<total<=ref["file_backed_bytes"],"baseline file-backed growth")
+    require(limits==12,"baseline section metric inventory")
+    return {"reference_commit":ref["tested_commit"],"section_limits":limits,
+            "limit_bytes":ref["file_backed_bytes"],"observed_bytes":total,
+            "regressions":0,"product_budget":False,"runtime_measured":False}
+
 def compare_static(full,layout):
     ref=json.loads((ROOT/"static-baseline-rev160.json").read_text())
     require(ref["tested_commit"]=="dfd2108e670dcc945708021c3a4692fb6f252831" and
@@ -148,9 +185,8 @@ def main():
     build()
     base=c.inspect(12,expected,marked,generated,sdk,gzip)
     require(inventory()==prepared,"baseline source drift")
-    require(base["first_party_units"]==41,"baseline unit inventory")
-    require(base["resources"]["allocated_file_backed_section_bytes"]==155212,
-            "accepted baseline static size drift")
+    baseline_budget=compare_baseline_static(base)
+    print("THERMION_FULL_MOCK_BASELINE_BUDGET "+json.dumps(baseline_budget,sort_keys=True),flush=True)
     baseline_symbols=symbols()
     require(not any(x.startswith(("thm::printer_mock::","thm::update_mock::")) for x in baseline_symbols),
             "extension already retained")
@@ -212,7 +248,7 @@ def main():
         "scope":"FULL_BOUNDED_NETWORK_WEB_PRINTER_UPDATE_STATIC_RETENTION_ONLY",
         "sdk_commit":e.SDK_COMMIT,"baseline_units":41,"full_units":57,
         "retained_extension_apis":42,"backend_symbols":backend,
-        "baseline":base,"full":full,"layout":layout,
+        "baseline":base,"full":full,"layout":layout,"baseline_budget":baseline_budget,
         "delta":{k:full["resources"][k]-base["resources"][k] for k in keys},
         "product_image_measured":False,"runtime_measured":False,
         "physical_operation_authorized":False},sort_keys=True),flush=True)

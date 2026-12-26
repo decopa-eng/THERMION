@@ -1,0 +1,81 @@
+{
+  "scope": "BOUNDED_MOCK_PROFILE12_SHARED_STATIC_REGRESSION_NOT_PRODUCT_BUDGET",
+  "tested_commit": "95367161a701a2a2892fd19f9a747cce07a1964d",
+  "run_id": 51873113332,
+  "job_id": 160374749646,
+  "config_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+  "first_party_units": 41,
+  "file_backed_bytes": 155212,
+  "sections": [
+    {
+      "name": ".rtc.force_slow",
+      "bytes": 36,
+      "nobits": false
+    },
+    {
+      "name": ".rtc_reserved",
+      "bytes": 24,
+      "nobits": true
+    },
+    {
+      "name": ".iram0.text",
+      "bytes": 31522,
+      "nobits": false
+    },
+    {
+      "name": ".iram0.text_end",
+      "bytes": 222,
+      "nobits": true
+    },
+    {
+      "name": ".dram0.dummy",
+      "bytes": 31744,
+      "nobits": true
+    },
+    {
+      "name": ".dram0.data",
+      "bytes": 5952,
+      "nobits": false
+    },
+    {
+      "name": ".noinit",
+      "bytes": 0,
+      "nobits": true
+    },
+    {
+      "name": ".dram0.bss",
+      "bytes": 4032,
+      "nobits": true
+    },
+    {
+      "name": ".flash.text",
+      "bytes": 90682,
+      "nobits": false
+    },
+    {
+      "name": ".flash_rodata_dummy",
+      "bytes": 131072,
+      "nobits": true
+    },
+    {
+      "name": ".flash.appdesc",
+      "bytes": 256,
+      "nobits": false
+    },
+    {
+      "name": ".flash.rodata",
+      "bytes": 26564,
+      "nobits": false
+    },
+    {
+      "name": ".flash.init_array",
+      "bytes": 184,
+      "nobits": false
+    },
+    {
+      "name": ".flash.tdata",
+      "bytes": 16,
+      "nobits": false
+    }
+  ]
+}

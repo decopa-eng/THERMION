@@ -3,7 +3,7 @@ import copy
 import json
 import unittest
 
-from full_link import ROOT, compare_static
+from full_link import ROOT, compare_baseline_static, compare_static
 
 
 class StaticGuardTests(unittest.TestCase):
@@ -130,6 +130,68 @@ class StaticGuardTests(unittest.TestCase):
         row = self.shared_rows()[0]
         row["function"] = row["function"].replace(".cpp:", ".cpp:123:45:", 1)
         self.assertEqual(self.verify()["shared_function_limits"], 234)
+
+
+class BaselineGuardTests(unittest.TestCase):
+    def setUp(self):
+        ref = json.loads((ROOT / "base-sections-rev189.json").read_text())
+        self.base = {
+            "first_party_units": 41,
+            "sdkconfig_sha256": ref["config_sha256"],
+            "resources": {
+                "sections": [dict(r, allocated=True) for r in ref["sections"]],
+                "allocated_file_backed_section_bytes": 155212,
+            },
+        }
+
+    def section(self, name):
+        return next(r for r in self.base["resources"]["sections"] if r["name"] == name)
+
+    def verify(self):
+        return compare_baseline_static(self.base)
+
+    def test_historical_equal(self):
+        result = self.verify()
+        self.assertEqual(result["observed_bytes"], 155212)
+        self.assertEqual(result["section_limits"], 12)
+
+    def test_smaller_base_accepted(self):
+        self.section(".flash.text")["bytes"] -= 16
+        self.base["resources"]["allocated_file_backed_section_bytes"] -= 16
+        self.assertEqual(self.verify()["observed_bytes"], 155196)
+
+    def test_growth_rejected(self):
+        self.section(".flash.text")["bytes"] += 1
+        self.base["resources"]["allocated_file_backed_section_bytes"] += 1
+        with self.assertRaisesRegex(ValueError, "baseline section growth"):
+            self.verify()
+
+    def test_growth_hidden_by_savings_rejected(self):
+        self.section(".flash.text")["bytes"] += 1
+        self.section(".flash.rodata")["bytes"] -= 2
+        self.base["resources"]["allocated_file_backed_section_bytes"] -= 1
+        with self.assertRaisesRegex(ValueError, "baseline section growth"):
+            self.verify()
+
+    def test_underreported_total_rejected(self):
+        self.base["resources"]["allocated_file_backed_section_bytes"] -= 1
+        with self.assertRaisesRegex(ValueError, "baseline file-backed section total mismatch"):
+            self.verify()
+
+    def test_duplicate_section_rejected(self):
+        self.base["resources"]["sections"].append(dict(self.section(".flash.text")))
+        with self.assertRaisesRegex(ValueError, "baseline section inventory drift"):
+            self.verify()
+
+    def test_kind_drift_rejected(self):
+        self.section(".flash.text")["nobits"] = True
+        with self.assertRaisesRegex(ValueError, "baseline section kind or size drift"):
+            self.verify()
+
+    def test_config_drift_rejected(self):
+        self.base["sdkconfig_sha256"] = "wrong"
+        with self.assertRaisesRegex(ValueError, "baseline profile drift"):
+            self.verify()
 
 
 if __name__ == "__main__":

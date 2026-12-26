@@ -957,6 +957,24 @@
         51871614036,
         51871614015
       ]
+    },
+    "shared_baseline_size_guard": {
+      "revision": 190,
+      "input_commit": "95367161a701a2a2892fd19f9a747cce07a1964d",
+      "status": "CANDIDATE_PENDING_CI",
+      "scope": "BOUNDED_MOCK_PROFILE12_SHARED_STATIC_REGRESSION_NOT_PRODUCT_BUDGET",
+      "reference_commit": "95367161a701a2a2892fd19f9a747cce07a1964d",
+      "reference_run_id": 51873113332,
+      "reference_job_id": 160374749646,
+      "baseline_file_backed_cap": 155212,
+      "baseline_section_limits": 12,
+      "full_file_backed_cap": 169178,
+      "packed_cap": 170096,
+      "total_function_limits": 343,
+      "added_test_methods": 8,
+      "total_test_methods": 26,
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0
     }
   },
   "wf06": {
@@ -76890,7 +76908,7 @@
     "sacp_independent_deadline_chain": {
       "revision": 189,
       "input_commit": "1c38691ad3729ba3d4c570b3370ca79de6af291a",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "HOST_AND_TARGET_REGRESSION_VERIFIED",
       "scope": "OFFLINE_SERIALIZED_TEST_ONLY_STREAM_REQUEST_LIFETIME",
       "added_checks_per_profile": 28,
       "scenarios": 3,
@@ -76899,7 +76917,65 @@
       "tested_commit": "9f4a088050cb061a73423e2bb1c53a16d697bbe4",
       "host_run_id": 51872975748,
       "full_run_id": 51872975717,
-      "extension_run_id": 51872975739
+      "extension_run_id": 51872975739,
+      "host": {
+        "run_id": 51872975748,
+        "jobs": [
+          160374295817,
+          160374296087
+        ],
+        "checks_per_profile": 279612,
+        "bed_request_checks_per_profile": 609,
+        "ctest_per_profile": 10,
+        "python_methods": 35,
+        "checkout_verified": true,
+        "warning_and_sanitizer_error_markers": 0
+      },
+      "full": {
+        "run_id": 51872975717,
+        "job_id": 160374295978,
+        "conclusion": "success",
+        "checkout_verified": true,
+        "packed_bytes": 170096,
+        "total_function_limits": 343,
+        "section_limits": 12,
+        "guard_tests": 18,
+        "regressions": 0,
+        "warning_markers": 0
+      },
+      "extension": {
+        "run_id": 51872975739,
+        "job_id": 160374296196,
+        "conclusion": "success",
+        "checkout_verified": true,
+        "file_backed_bytes": 140904,
+        "warning_markers": 0
+      },
+      "consistency_runs": [
+        51872975772,
+        51872975767,
+        51872975735,
+        51872975729
+      ],
+      "count_correction": {
+        "tested_commit": "95367161a701a2a2892fd19f9a747cce07a1964d",
+        "host_run_id": 51873113257,
+        "host_jobs": [
+          160374749360,
+          160374749744
+        ],
+        "full_run_id": 51873113332,
+        "full_job_id": 160374749646,
+        "extension_run_id": 51873113311,
+        "extension_job_id": 160374749397,
+        "consistency_runs": [
+          51873113411,
+          51873113338,
+          51873113328,
+          51873113296
+        ],
+        "all_seven_workflows_success": true
+      }
     }
   }
 }
