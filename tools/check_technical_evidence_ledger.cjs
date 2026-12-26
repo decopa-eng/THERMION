@@ -357,3 +357,23 @@ function selftest279(v,read){
  let n=0;for(const mutate of cases){const x=JSON.parse(JSON.stringify(v));mutate(x);let rejected=false;try{validate279(x,read)}catch{rejected=true}if(!rejected)throw Error("Rev279 accepted invalid case "+n);++n;}return {...counts,negative_cases_rejected:n};
 }
 console.log("THERMION_DEADLINE_LEDGER "+JSON.stringify(selftest279(j("spec/review/TECHNICAL-EVIDENCE-REV279.json"),read)));
+
+function validate281(v,read){
+ const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const pp="spec/review/TECHNICAL-EVIDENCE-REV280-PENDING.json",pending=JSON.parse(read(pp).content),prev=JSON.parse(read("spec/review/TECHNICAL-EVIDENCE-REV279.json").content),formal=JSON.parse(read("spec/review/DECISIONS.json").content),port=JSON.parse(read("spec/MODULE-PORTS.json").content).bindings[52];
+ req(eq(v.source_blobs,{...pending.source_blobs,[pp]:read(pp).sha}),"Rev281 pin inventory");
+ for(const [p,s] of Object.entries(v.source_blobs))req(read(p).sha===s,"Rev281 source pin "+p);
+ req(v.schema_version===1&&v.revision===281&&v.scope==="SAME_AGENT_HOST_ONLY_PASSIVE_RUNTIME_HEALTH_BINDING"&&v.tested_commit==="9547c1aef79005deeb3325ab8bab9c686b8375e7"&&v.tested_commit===pending.candidate_commit&&eq(v.previous_ledger,pending.previous_verified_ledger),"Rev281 identity");
+ req(formal.decisions.length===249&&formal.decisions.every(x=>x.disposition==="PENDING_INDEPENDENT_REVIEW")&&v.product_acceptance===false&&v.physical_operation_authorized===false,"Rev281 acceptance scope");
+ req(port.id==="runtime_health"&&port.provider==="thm_runtime"&&eq(port.consumers,["thm_diagnostics"]),"Rev281 declared binding");
+ req(eq(v.binding,{...pending.binding,disposition:"PARTIAL_HOST_FIXTURE_ASSERTION_ANCHORED"})&&v.binding.id==="BIND-53"&&v.binding.runtime_binding_verified===false&&v.binding.independent_acceptance===false&&v.binding.product_acceptance===false,"Rev281 binding scope");
+ req(prev.port_gap_rows.filter(x=>x.id==="BIND-53").length===1&&eq(v.port_gap_rows,prev.port_gap_rows.filter(x=>x.id!=="BIND-53"))&&v.port_gap_rows.some(x=>x.id==="BIND-54"),"Rev281 gaps");
+ req(v.ci.run_id===52012212070&&eq(v.ci.jobs,[{id:160816984894,profile:"OFF",checks:32,conclusion:"success",checkout_verified:true},{id:160816985215,profile:"ON",checks:32,conclusion:"success",checkout_verified:true}])&&v.ci.compile_time_checks_per_profile===4&&v.ci.warning_and_sanitizer_error_markers===0&&eq(v.ci.previous_docs_regressions,[52012364351,52012364385,52012364377]),"Rev281 CI");
+ const counts={...prev.counts,new_binding_anchors:1,bindings_with_partial_fixture_assertion:prev.counts.bindings_with_partial_fixture_assertion+1,bindings_without_partial_fixture_assertion:v.port_gap_rows.length};
+ req(eq(v.counts,counts),"Rev281 counts");return counts;
+}
+function selftest281(v,read){
+ const counts=validate281(v,read),cases=[x=>x.source_blobs["tools/test_runtime_health_binding.cpp"]="0".repeat(40),x=>x.tested_commit="0".repeat(40),x=>x.binding.id="BIND-54",x=>x.binding.runtime_binding_verified=true,x=>x.binding.product_acceptance=true,x=>x.binding.independent_acceptance=true,x=>x.port_gap_rows.pop(),x=>x.port_gap_rows=x.port_gap_rows.filter(y=>y.id!=="BIND-54"),x=>x.ci.jobs.pop(),x=>x.ci.jobs[0].checks=33,x=>x.ci.jobs[1].conclusion="failure",x=>x.ci.compile_time_checks_per_profile=3,x=>x.ci.previous_docs_regressions.pop(),x=>x.counts.formal_independent_pending=248,x=>x.counts.bindings_without_partial_fixture_assertion=36,x=>x.physical_operation_authorized=true];
+ let n=0;for(const mutate of cases){const x=JSON.parse(JSON.stringify(v));mutate(x);let rejected=false;try{validate281(x,read)}catch{rejected=true}if(!rejected)throw Error("Rev281 accepted invalid case "+n);++n;}return {...counts,negative_cases_rejected:n};
+}
+console.log("THERMION_RUNTIME_HEALTH_LEDGER "+JSON.stringify(selftest281(j("spec/review/TECHNICAL-EVIDENCE-REV281.json"),read)));
