@@ -21,6 +21,10 @@ on:
       - 'DEVELOPMENT-BACKLOG.md'
       - 'spec/MODULE-GRAPH.json'
       - 'tools/check_development_workflow.cjs'
+      - 'tools/check_product_preflight.cjs'
+      - 'tools/check_modular_selection.cjs'
+      - 'spec/MODULE-PORTS.json'
+      - 'firmware/full_mock/dependency-reference-rev231.json'
       - '.github/workflows/development-workflow.yml'
   pull_request:
     paths:
@@ -43,6 +47,10 @@ on:
       - 'DEVELOPMENT-BACKLOG.md'
       - 'spec/MODULE-GRAPH.json'
       - 'tools/check_development_workflow.cjs'
+      - 'tools/check_product_preflight.cjs'
+      - 'tools/check_modular_selection.cjs'
+      - 'spec/MODULE-PORTS.json'
+      - 'firmware/full_mock/dependency-reference-rev231.json'
       - '.github/workflows/development-workflow.yml'
 permissions:
   contents: read
@@ -56,6 +64,8 @@ jobs:
           persist-credentials: false
       - name: Validate workflow coverage and gate order
         run: node tools/check_development_workflow.cjs
+      - name: Inventory product admission gaps (offline only)
+        run: node tools/check_product_preflight.cjs
       - name: Validate evidence policy and issue coverage
         run: node tools/check_workflow_evidence_policy.cjs
       - name: Validate research use and source routing

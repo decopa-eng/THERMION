@@ -9,9 +9,9 @@ class RetainedSavingsTests(unittest.TestCase):
             return {"resources": {"allocated_file_backed_section_bytes": total,
                     "sections": [{"name": ".flash.text", "bytes": text,
                                   "allocated": True, "nobits": False}]}}
-        self.base = link(155010, 90480)
-        self.full = link(168976, 104286)
-        self.pair = {"baseline": {"image_bytes": 156096}, "full": {"image_bytes": 169904}}
+        self.base = link(154988, 90458)
+        self.full = link(168954, 104264)
+        self.pair = {"baseline": {"image_bytes": 156064}, "full": {"image_bytes": 169872}}
 
     def verify(self):
         return compare_rev206_savings(self.base, self.full, self.pair)
@@ -23,7 +23,7 @@ class RetainedSavingsTests(unittest.TestCase):
         self.base["resources"]["allocated_file_backed_section_bytes"] -= 2
         self.full["resources"]["sections"][0]["bytes"] -= 2
         self.pair["full"]["image_bytes"] -= 16
-        self.assertEqual(self.verify()["observed"]["full"]["packed"], 169888)
+        self.assertEqual(self.verify()["observed"]["full"]["packed"], 169856)
 
     def test_each_ceiling_rejects_growth(self):
         for name, link in (("baseline", self.base), ("full", self.full)):
@@ -39,7 +39,7 @@ class RetainedSavingsTests(unittest.TestCase):
                     owner[field] -= 1
 
     def test_previous_accepted_limits_no_longer_admitted(self):
-        # Every Rev226 ceiling is now too high.
+        # Every Rev246 ceiling is now too high.
         for name, link in (("baseline", self.base), ("full", self.full)):
             for key, owner, field in (
                 ("file_backed", link["resources"], "allocated_file_backed_section_bytes"),
@@ -47,7 +47,7 @@ class RetainedSavingsTests(unittest.TestCase):
                 ("packed", self.pair[name], "image_bytes"),
             ):
                 with self.subTest(name=name, key=key):
-                    delta = 16 if key == "packed" else 20
+                    delta = 32 if key == "packed" else 22
                     owner[field] += delta
                     with self.assertRaisesRegex(ValueError, "growth " + name + " " + key):
                         self.verify()
@@ -55,13 +55,13 @@ class RetainedSavingsTests(unittest.TestCase):
 
     def test_latest_reference_identity(self):
         result = self.verify()
-        self.assertEqual(result["reference_commit"], "163d8ed8d6dc87e5e4bccea7e672e9039cfde6df")
-        self.assertEqual(result["reference_run_id"], 51980537888)
-        self.assertEqual(result["reference_job_id"], 160715728325)
-        self.assertEqual(result["prior_reference_commit"], "55d07aed6b3ad55bf546e4440f82744d0541e73f")
+        self.assertEqual(result["reference_commit"], "2766507e308ad1798d9b520b1990e7df622d302c")
+        self.assertEqual(result["reference_run_id"], 51981745893)
+        self.assertEqual(result["reference_job_id"], 160719573133)
+        self.assertEqual(result["prior_reference_commit"], "163d8ed8d6dc87e5e4bccea7e672e9039cfde6df")
 
     def test_full_packed_alignment_does_not_relax_elf(self):
-        self.assertEqual(self.verify()["observed"]["full"]["packed"], 169904)
+        self.assertEqual(self.verify()["observed"]["full"]["packed"], 169872)
         self.full["resources"]["allocated_file_backed_section_bytes"] += 10
         with self.assertRaisesRegex(ValueError, "growth full file_backed"):
             self.verify()
@@ -91,12 +91,12 @@ class RetainedSavingsTests(unittest.TestCase):
         for value in (True, False, 0, -1, 1.0, "invalid", None):
             with self.subTest(value=value):
                 self.base["resources"]["allocated_file_backed_section_bytes"] = value
-                self.full["resources"]["sections"][0]["bytes"] = 104290
+                self.full["resources"]["sections"][0]["bytes"] = 104268
                 with self.assertRaises(ValueError) as err:
                     self.verify()
                 self.assertEqual(str(err.exception),
                     "Rev206 retained saving growth baseline file_backed (invalid positive integer measurement); "
-                    "growth full flash_text (observed=104290 B, limit=104286 B, delta=+4 B)")
+                    "growth full flash_text (observed=104268 B, limit=104264 B, delta=+4 B)")
 
     def test_duplicate_text_section(self):
         self.base["resources"]["sections"].append(dict(self.base["resources"]["sections"][0]))

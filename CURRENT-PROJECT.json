@@ -7437,16 +7437,70 @@
                         "http_session_sequence_candidate": {
                           "revision": 248,
                           "input_commit": "7b32879913e44536b53f325d82966259a9c749ea",
-                          "status": "CANDIDATE_PENDING_CI",
+                          "status": "ALL_TEN_WORKFLOWS_SUCCESS",
                           "scope": "BOUNDED_NONACTUATING_HTTP_SESSION_MOCK_SEQUENCE_ARITHMETIC",
                           "added_phase_sequence_event_cases": 180,
                           "prior_isolated_owner_text_bytes": 1330,
                           "prior_isolated_reference_job_id": 160715728186,
                           "public_uint64_input_preserved": true,
                           "phase_derived_sequence_maximum": 3,
-                          "target_savings_measured": false,
+                          "target_savings_measured": true,
                           "physical_operation_authorized": false,
-                          "product_tasks_closed": 0
+                          "product_tasks_closed": 0,
+                          "tested_commit": "2766507e308ad1798d9b520b1990e7df622d302c",
+                          "host_run_id": 51981746203,
+                          "host_job_ids": [
+                            160719574850,
+                            160719575240
+                          ],
+                          "host_assertions_per_profile": 1276,
+                          "host_ctest_per_profile": 113,
+                          "isolated_run_id": 51981745947,
+                          "isolated_job_id": 160719573711,
+                          "combined_run_id": 51981745950,
+                          "combined_job_id": 160719573555,
+                          "normal_run_id": 51981745893,
+                          "normal_job_id": 160719573133,
+                          "normal_tests_verified": 219,
+                          "fixed_run_id": 51981745828,
+                          "fixed_job_id": 160719573207,
+                          "mapped_run_id": 51981746194,
+                          "mapped_job_id": 160719574462,
+                          "consistency_run_ids": [
+                            51981746044,
+                            51981746058,
+                            51981745920,
+                            51981746041
+                          ],
+                          "matched_build_attempts": 5,
+                          "owner_text_bytes": 1308,
+                          "owner_text_saved_bytes": 22,
+                          "owner_abi_bytes": 120,
+                          "owner_max_frame_bytes": 48,
+                          "baseline_resources": {
+                            "file_backed": 154988,
+                            "flash_text": 90458,
+                            "packed": 156064
+                          },
+                          "full_resources": {
+                            "file_backed": 168954,
+                            "flash_text": 104264,
+                            "packed": 169872
+                          },
+                          "packed_saved_bytes_per_profile": 32,
+                          "observed_resource_regressions": 0,
+                          "runtime_measured": false,
+                          "retained_savings_guard": {
+                            "revision": 249,
+                            "input_commit": "2766507e308ad1798d9b520b1990e7df622d302c",
+                            "status": "CANDIDATE_PENDING_CI",
+                            "aggregate_limits": 6,
+                            "expected_normal_test_methods": 219,
+                            "reference_run_id": 51981745893,
+                            "reference_job_id": 160719573133,
+                            "physical_operation_authorized": false,
+                            "product_tasks_closed": 0
+                          }
                         }
                       }
                     }
@@ -7457,6 +7511,44 @@
           }
         }
       }
+    },
+    "product_preflight": {
+      "revision": 249,
+      "input_commit": "2766507e308ad1798d9b520b1990e7df622d302c",
+      "status": "OFFLINE_INVENTORY_LOCAL_VERIFIED_CI_PENDING_PRODUCT_NOT_ADMITTED",
+      "scope": "OFFLINE_PRODUCT_PREFLIGHT_GAP_INVENTORY_ONLY",
+      "document": "PRODUCT-PREFLIGHT.md",
+      "checker": "tools/check_product_preflight.cjs",
+      "catalogue_modules": 33,
+      "design_only_core_modules": 19,
+      "design_only_core_edges": 43,
+      "design_only_core_ports": 36,
+      "core_evidence": {
+        "direct_mock_units": 12,
+        "direct_mock_header_only": 2,
+        "unavailable_provider_mock": 3,
+        "grouped_fixture_only": 1,
+        "no_linked_evidence": 1
+      },
+      "local_invalid_mutations_rejected": 8,
+      "optimization_completed": 8,
+      "optimization_total": 16,
+      "optimization_open": [
+        "FW-03",
+        "FW-04",
+        "RAM-03",
+        "RAM-04",
+        "CPU-03",
+        "CPU-04",
+        "WIFI-03",
+        "WIFI-04"
+      ],
+      "priority": "PRODUCT_ADMISSION_AND_MATCHED_EVIDENCE_INTAKE",
+      "next": "Offline matched build/measurement receipt ingestion contract; exact feature/profile and qualified inputs for WF-15/16; no new micro-optimization without measured justification.",
+      "product_build_authorized": false,
+      "independent_review": false,
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0
     },
     "first_party_symbol_observation": {
       "revision": 235,
