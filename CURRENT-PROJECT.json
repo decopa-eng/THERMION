@@ -23529,7 +23529,7 @@
     "single_core_cumulative_budget_guard": {
       "revision": 181,
       "input_commit": "683d83aefb8d22d0650661cd58627736710f2691",
-      "status": "HOST_FIXTURE_CORRECTION_PENDING_CI",
+      "status": "HOST_AND_TARGET_OBJECT_VERIFIED",
       "scope": "DIAGNOSTIC_SNAPSHOT_ADMISSION_ONLY",
       "added_checks": {
         "task_enabled": 16,
@@ -23564,8 +23564,54 @@
       "correction": {
         "scope": "TEST_FIXTURE_ONLY",
         "source_guard_unchanged": true,
-        "status": "PENDING_CI"
-      }
+        "status": "VERIFIED",
+        "tested_commit": "969a60daf4356e96c33eeb9feb3278f4da275095",
+        "host_run_id": 51869995549,
+        "jobs": [
+          160364641214,
+          160364641488
+        ],
+        "checkout_verified": true,
+        "ctest_per_profile": 113,
+        "sdk_ctest_per_profile": 81,
+        "task_disabled_checks": 60,
+        "task_enabled_checks": 131,
+        "correlation_checks": 103,
+        "capture_checks": 168,
+        "session_disabled_checks": 1,
+        "session_enabled_checks": 82,
+        "warning_and_sanitizer_error_markers": 0
+      },
+      "target": {
+        "tested_commit": "969a60daf4356e96c33eeb9feb3278f4da275095",
+        "run_id": 51869995496,
+        "job_id": 160364641072,
+        "conclusion": "success",
+        "checkout_verified": true,
+        "prior_source_run_id": 51869723192,
+        "prior_source_job_id": 160363746014,
+        "task_text_bytes": 1276,
+        "task_frame_bytes": 144,
+        "correlation_text_bytes": 946,
+        "correlation_frame_bytes": 48,
+        "prior_receipt_run_id": 51806174928,
+        "prior_task_text_bytes": 1252,
+        "prior_correlation_text_bytes": 910,
+        "isolated_text_delta_bytes": 60,
+        "task_data_bytes": 0,
+        "task_bss_bytes": 0,
+        "correlation_data_bytes": 0,
+        "correlation_bss_bytes": 0,
+        "linked_image": false,
+        "runtime_measured": false,
+        "warning_markers": 0
+      },
+      "correction_consistency_runs": [
+        51869995602,
+        51869995518,
+        51869995513,
+        51869995511
+      ]
     }
   },
   "wf12": {
