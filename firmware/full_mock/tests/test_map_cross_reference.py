@@ -1,6 +1,9 @@
 """Synthetic map-row checks; the target map remains separately observed."""
 import unittest
-from map_cross_reference import FILE_COLUMN, observe
+from copy import deepcopy
+import json
+from pathlib import Path
+from map_cross_reference import FILE_COLUMN, observe, require_reference
 
 
 def input_names(*names):
@@ -94,3 +97,56 @@ unrelated(int)                                    other.o
                              " " * FILE_COLUMN + "\tbad\tpath.o"):
             with self.subTest(continuation=continuation), self.assertRaises(ValueError):
                 observe(input_names("foo"), table(row("foo", "a.o"), continuation), "/work")
+
+    def reference_fixture(self):
+        ref = json.loads((Path(__file__).resolve().parents[1] /
+                          "map-cross-reference-rev240.json").read_text())
+        def receipt(name, units):
+            return {"sdkconfig_sha256": ref["sdkconfig_sha256"], "units": units,
+                    "map_cross_reference": deepcopy(ref[name])}
+        return ref, receipt("baseline", 41), receipt("full", 57)
+
+    def test_reference_match(self):
+        ref, base, full = self.reference_fixture()
+        result = require_reference(base, full, ref)
+        self.assertEqual((result["baseline_names"], result["full_names"]), (9, 17))
+        self.assertFalse(result["provider_identity_verified"])
+
+    def test_reference_first_file_and_same_count_name_drift(self):
+        for field in ("first_listed_file", "symbol"):
+            with self.subTest(field=field):
+                ref, base, full = self.reference_fixture()
+                full["map_cross_reference"]["records"][0][field] += "_changed"
+                with self.assertRaisesRegex(ValueError, "drift full"):
+                    require_reference(base, full, ref)
+
+    def test_reference_following_file_drift(self):
+        ref, base, full = self.reference_fixture()
+        row = next(r for r in base["map_cross_reference"]["records"]
+                   if r["following_listed_files"])
+        row["following_listed_files"][0] += "_changed"
+        with self.assertRaisesRegex(ValueError, "drift baseline"):
+            require_reference(base, full, ref)
+
+    def test_reference_missing_coverage(self):
+        for field, value in (("table_present", False), ("observed_names", 16),
+                             ("selected_names", True)):
+            with self.subTest(field=field):
+                ref, base, full = self.reference_fixture()
+                full["map_cross_reference"][field] = value
+                with self.assertRaisesRegex(ValueError, "coverage full"):
+                    require_reference(base, full, ref)
+
+    def test_reference_identity_context_scope(self):
+        ref, base, full = self.reference_fixture()
+        ref["job_id"] = 0
+        with self.assertRaisesRegex(ValueError, "reference identity"):
+            require_reference(base, full, ref)
+        ref, base, full = self.reference_fixture()
+        base["units"] = 40
+        with self.assertRaisesRegex(ValueError, "reference context baseline"):
+            require_reference(base, full, ref)
+        ref, base, full = self.reference_fixture()
+        full["map_cross_reference"]["provider_identity_verified"] = True
+        with self.assertRaisesRegex(ValueError, "observation scope full"):
+            require_reference(base, full, ref)

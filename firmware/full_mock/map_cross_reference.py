@@ -77,3 +77,40 @@ def observe(linked_names, map_text, work_root):
             "observed_names": len(found), "records": records,
             "provider_identity_verified": False, "final_link_resolution_verified": False,
             "runtime_measured": False, "physical_operation_authorized": False}
+
+
+REFERENCE_SCOPE = "BOUNDED_MOCK_MAP_CROSS_REFERENCE_ROWS_ONLY"
+
+
+def require_reference(base, full, reference):
+    """Guard observed file strings and row identities, not resolved providers."""
+    if (reference["scope"] != REFERENCE_SCOPE or
+            reference["tested_commit"] != "981f6e7904cdd18babade0a48e849b32afb12ac3" or
+            reference["run_id"] != 51977002201 or
+            reference["job_id"] != 160704551255):
+        raise ValueError("map reference identity")
+    for name, receipt, units, count in (("baseline", base, 41, 9),
+                                        ("full", full, 57, 17)):
+        if (receipt["sdkconfig_sha256"] != reference["sdkconfig_sha256"] or
+                receipt["units"] != units):
+            raise ValueError("map reference context " + name)
+        actual = receipt["map_cross_reference"]
+        if (actual["scope"] != SCOPE or
+                actual["provider_identity_verified"] is not False or
+                actual["final_link_resolution_verified"] is not False or
+                actual["runtime_measured"] is not False or
+                actual["physical_operation_authorized"] is not False):
+            raise ValueError("map observation scope " + name)
+        if (actual["table_present"] is not True or
+                any(type(actual[k]) is not int or actual[k] != count
+                    for k in ("eligible_exact_names", "selected_names", "observed_names")) or
+                len(actual["records"]) != count or
+                any(row["status"] != "ROW_OBSERVED" for row in actual["records"])):
+            raise ValueError("map observation coverage " + name)
+        if actual != reference[name]:
+            raise ValueError("unreviewed map cross-reference drift " + name)
+    return {"scope": REFERENCE_SCOPE, "reference_commit": reference["tested_commit"],
+            "reference_run_id": reference["run_id"], "reference_job_id": reference["job_id"],
+            "baseline_names": 9, "full_names": 17, "regressions": 0,
+            "provider_identity_verified": False, "final_link_resolution_verified": False,
+            "runtime_measured": False, "physical_operation_authorized": False}

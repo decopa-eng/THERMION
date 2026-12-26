@@ -7112,7 +7112,7 @@
         "parser_hardening": {
           "revision": 240,
           "input_commit": "87cb6a8be5da6fb8848188c5c77cc258747db133",
-          "status": "CANDIDATE_PENDING_CI",
+          "status": "NORMAL_MAPPED_AND_CONSISTENCY_VERIFIED_FIXED_PENDING",
           "scope": "GNU_LD_50_COLUMN_EXACT_SIMPLE_NAME_ONLY",
           "added_test_methods": 2,
           "expected_normal_test_methods": 195,
@@ -7121,7 +7121,44 @@
           "local_actual_fixture_checks_passed": 2,
           "provider_identity_verified": false,
           "final_link_resolution_verified": false,
-          "physical_operation_authorized": false
+          "physical_operation_authorized": false,
+          "tested_commit": "981f6e7904cdd18babade0a48e849b32afb12ac3",
+          "normal_run_id": 51977002201,
+          "normal_job_id": 160704551255,
+          "normal_tests_verified": 195,
+          "mapped_run_id": 51977002188,
+          "mapped_job_id": 160704550917,
+          "fixed_run_id": 51977002233,
+          "fixed_job_id": 160704551092,
+          "fixed_workflow_success_verified": false,
+          "consistency_run_ids": [
+            51977002159,
+            51977002148,
+            51977002184,
+            51977002107
+          ],
+          "matched_build_attempts": 3,
+          "observed_map_reports_match_rev239": true,
+          "baseline_names": 9,
+          "full_names": 17,
+          "observed_resource_regressions": 0,
+          "reference_guard": {
+            "revision": 241,
+            "input_commit": "981f6e7904cdd18babade0a48e849b32afb12ac3",
+            "status": "CANDIDATE_PENDING_CI",
+            "scope": "BOUNDED_MOCK_MAP_CROSS_REFERENCE_ROWS_ONLY",
+            "reference_path": "firmware/full_mock/map-cross-reference-rev240.json",
+            "reference_commit": "981f6e7904cdd18babade0a48e849b32afb12ac3",
+            "reference_run_id": 51977002201,
+            "reference_job_id": 160704551255,
+            "added_test_methods": 5,
+            "expected_normal_test_methods": 200,
+            "provider_identity_verified": false,
+            "final_link_resolution_verified": false,
+            "physical_operation_authorized": false,
+            "product_tasks_closed": 0,
+            "explicit_review_required_for_reference_update": true
+          }
         }
       }
     },

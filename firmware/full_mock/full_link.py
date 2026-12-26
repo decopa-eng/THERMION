@@ -19,6 +19,7 @@ import extension_link as e
 sys.path.insert(0,str(WORK/"update_mock"))
 import mock_partition_budget as partition_budget
 import object_inventory
+import map_cross_reference
 import symbol_inventory
 import dependency_inventory
 import mock_bootloader_budget as bootloader_budget
@@ -295,6 +296,9 @@ def main(*, alternate_root=False, measure_bootloader=False):
     linked_name_guard=symbol_inventory.require_linked_name_reference(
         base_objects,full_objects,json.loads((ROOT/"linked-name-reference-rev237.json").read_text()))
     print("THERMION_FULL_MOCK_LINKED_NAME_GUARD "+json.dumps(linked_name_guard,sort_keys=True),flush=True)
+    map_guard=map_cross_reference.require_reference(
+        base_objects,full_objects,json.loads((ROOT/"map-cross-reference-rev240.json").read_text()))
+    print("THERMION_FULL_MOCK_MAP_REFERENCE_GUARD "+json.dumps(map_guard,sort_keys=True),flush=True)
     for key in ("sdkconfig_sha256","mmu_page_bytes","modules","wifi_object","network_objects","mbedtls_symbols"):
         require(full[key]==base[key],"shared evidence drift: "+key)
     # Existing entry gains the address-retention call; all other previously
