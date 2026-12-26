@@ -961,7 +961,7 @@
     "shared_baseline_size_guard": {
       "revision": 190,
       "input_commit": "95367161a701a2a2892fd19f9a747cce07a1964d",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "VERIFIED",
       "scope": "BOUNDED_MOCK_PROFILE12_SHARED_STATIC_REGRESSION_NOT_PRODUCT_BUDGET",
       "reference_commit": "95367161a701a2a2892fd19f9a747cce07a1964d",
       "reference_run_id": 51873113332,
@@ -974,7 +974,22 @@
       "added_test_methods": 8,
       "total_test_methods": 26,
       "physical_operation_authorized": false,
-      "product_tasks_closed": 0
+      "product_tasks_closed": 0,
+      "tested_commit": "26b91cafff01241e920ba58e3ff4139b287a9f38",
+      "full_run_id": 51873746124,
+      "full_job_id": 160376768792,
+      "checkout_verified": true,
+      "test_methods_verified": 26,
+      "observed_baseline_bytes": 155212,
+      "observed_packed_bytes": 170096,
+      "regressions": 0,
+      "warning_markers": 0,
+      "consistency_runs": [
+        51873746153,
+        51873746119,
+        51873746113,
+        51873746099
+      ]
     }
   },
   "wf06": {
@@ -23714,6 +23729,21 @@
         51869995513,
         51869995511
       ]
+    },
+    "ingress_result_storage_experiment": {
+      "revision": 191,
+      "input_commit": "26b91cafff01241e920ba58e3ff4139b287a9f38",
+      "status": "CANDIDATE_PENDING_CI",
+      "scope": "PRIVATE_NON_ACTUATING_FIXTURE_INGRESS_RESULT_STORAGE_ONLY",
+      "baseline_frame_bytes": 240,
+      "added_checks_per_profile": 12,
+      "baseline_file_backed_cap": 155212,
+      "full_file_backed_cap": 169178,
+      "packed_cap": 170096,
+      "total_function_limits": 343,
+      "baseline_and_full_section_limits_each": 12,
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0
     }
   },
   "wf12": {

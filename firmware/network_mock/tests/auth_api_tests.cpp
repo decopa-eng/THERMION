@@ -212,6 +212,22 @@ int main(){
     check(invalid.status==malformed&&!invalid.candidate,"matrix malformed withheld");
     check(malformed_probe.ordered&&malformed_probe.observations==1&&
           malformed_probe.authorizations==0,"matrix malformed observation only");
+    // Exact boundary values on the result slot; the synchronous port may
+    // echo the request, but denied results must never publish the slot.
+    for(auto body:{read,std::array<std::uint8_t,3>{1,2,0},{1,2,100}}){
+        for(bool allow:{false,true}){
+            AuthPort echo{&allow,[](void*,TrustTransport,std::optional<AuthObservation>,Tick) noexcept{return true;},
+                [](void* context,AuthRequest const& q,std::optional<AuthObservation>,Tick) noexcept{
+                    return AuthDecision{*static_cast<bool*>(context)?AuthStatus::allowed_fixture:AuthStatus::denied,q};
+                }};
+            auto const principal=std::numeric_limits<std::uint32_t>::max();
+            auto const sequence=std::numeric_limits<std::uint64_t>::max();
+            auto const expected=req(wide_scope,principal,sequence,static_cast<FixtureOperation>(body[1]),body[2]);
+            auto const result=validate_mock_ingress(body,wide_scope,principal,sequence,wide_obs,echo,1);
+            check(result.status==(allow?valid:denied),"result slot boundary verdict");
+            check(allow?result.candidate==expected:!result.candidate,"result slot exact boundary or absent");
+        }
+    }
     std::printf("THERMION_AUTH_API_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
