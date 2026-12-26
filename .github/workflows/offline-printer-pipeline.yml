@@ -1,0 +1,45 @@
+name: Offline printer advisory pipeline witness
+on:
+  push:
+    paths:
+      - 'tools/offline/printer_advisory_model.hpp'
+      - 'tools/offline/printer_advisory_schema.hpp'
+      - 'tools/offline/printer_advisory_pipeline.hpp'
+      - 'tools/offline/bounded_session_payload.hpp'
+      - 'tools/offline/transport_session_model.hpp'
+      - 'tools/offline/bounded_json_syntax.hpp'
+      - 'tools/test_printer_advisory_pipeline.cpp'
+      - '.github/workflows/offline-printer-pipeline.yml'
+  pull_request:
+    paths:
+      - 'tools/offline/printer_advisory_model.hpp'
+      - 'tools/offline/printer_advisory_schema.hpp'
+      - 'tools/offline/printer_advisory_pipeline.hpp'
+      - 'tools/offline/bounded_session_payload.hpp'
+      - 'tools/offline/transport_session_model.hpp'
+      - 'tools/offline/bounded_json_syntax.hpp'
+      - 'tools/test_printer_advisory_pipeline.cpp'
+      - '.github/workflows/offline-printer-pipeline.yml'
+permissions:
+  contents: read
+jobs:
+  offline-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        sanitizer: [OFF, ON]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compile composed offline printer advisory pipeline
+        shell: bash
+        run: |
+          set -euo pipefail
+          opts=()
+          if [[ "${{ matrix.sanitizer }}" == "ON" ]]; then
+            opts=(-fsanitize=address,undefined -fno-omit-frame-pointer -no-pie)
+          fi
+          g++ -std=gnu++23 -O1 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror "${opts[@]}" tools/test_printer_advisory_pipeline.cpp -o /tmp/thm-offline-pipeline
+          ASAN_OPTIONS=halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 /tmp/thm-offline-pipeline
