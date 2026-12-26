@@ -153,6 +153,36 @@ class StaticTests(unittest.TestCase):
             with self.subTest(bad_type=type(bad)), self.assertRaises(ValueError):
                 observe(bad, "app")
 
+    def test_two_ota_slots_require_explicit_label(self):
+        # Independent synthetic geometry: different capacities, not a device map.
+        rows = b"".join(struct.pack("<HBBII16sI", 0x50aa, 0, subtype, offset, size, label, 0)
+                        for subtype, offset, size, label in (
+                            (0x10, 0x10000, 0x10000, b"first"),
+                            (0x11, 0x20000, 0x20000, b"second")))
+        raw = (rows + b"\xeb\xeb" + b"\xff"*14 +
+               hashlib.md5(rows, usedforsecurity=False).digest()).ljust(0xc00, b"\xff")
+        data = pair()
+        for side in data.values():
+            side["partition_table"] = raw
+        for label, capacity in (("first", 0x10000), ("second", 0x20000)):
+            result = observe(data, label)
+            self.assertEqual(result["application_capacity_bytes"], capacity)
+            self.assertIs(result["device_geometry_verified"], False)
+            self.assertIs(result["physical_operation_authorized"], False)
+        with self.assertRaisesRegex(ValueError, "explicit application partition"):
+            observe(data, "factory")
+
+    def test_duplicate_ota_subtype_rejected(self):
+        rows = b"".join(struct.pack("<HBBII16sI", 0x50aa, 0, 0x10, offset, 0x10000, label, 0)
+                        for offset, label in ((0x10000, b"first"), (0x20000, b"second")))
+        raw = (rows + b"\xeb\xeb" + b"\xff"*14 +
+               hashlib.md5(rows, usedforsecurity=False).digest()).ljust(0xc00, b"\xff")
+        data = pair()
+        for side in data.values():
+            side["partition_table"] = raw
+        with self.assertRaises(ValueError):
+            observe(data, "first")
+
 
 if __name__ == "__main__":
     unittest.main()
