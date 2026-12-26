@@ -1,0 +1,840 @@
+{
+  "schema_version": 1,
+  "revision": 266,
+  "source_commit": "e0390728049624304d83b84889b8bf8db2d8ee77",
+  "previous_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV265.json",
+    "blob_sha": "db83c0b23188e092f1b9f5674c638f18b1d167ec"
+  },
+  "scope": "SAME_AGENT_TECHNICAL_REVIEW_ONLY",
+  "rev265_ci_verified": [
+    51997845472,
+    51997845446,
+    51997845465,
+    51997845611
+  ],
+  "corrected_prior_suite_links": [
+    {
+      "id": "THM-NR-12-01",
+      "path": "firmware/printer_mock/tests/observation_tests.cpp",
+      "line": 23,
+      "blob_sha": "5b41f2b6c1006baa66580cbd055b1cafaad426e3",
+      "previous_run_id": 51995024707,
+      "tested_commit": "5cd84c512d36cb19b1caf4f9ae224ecf81611056",
+      "run_id": 51855231954,
+      "job_ids": [
+        160317199594,
+        160317200017
+      ],
+      "scope": "Correct historical suite attribution; identical assertion source blob, not a claim that all current implementation inputs equal historic run."
+    },
+    {
+      "id": "THM-NR-12-02",
+      "path": "firmware/printer_mock/tests/observation_tests.cpp",
+      "line": 34,
+      "blob_sha": "5b41f2b6c1006baa66580cbd055b1cafaad426e3",
+      "previous_run_id": 51995024707,
+      "tested_commit": "5cd84c512d36cb19b1caf4f9ae224ecf81611056",
+      "run_id": 51855231954,
+      "job_ids": [
+        160317199594,
+        160317200017
+      ],
+      "scope": "Correct historical suite attribution; identical assertion source blob, not a claim that all current implementation inputs equal historic run."
+    },
+    {
+      "id": "THM-NR-15-02",
+      "path": "firmware/update_mock/tests/lifecycle_tests.cpp",
+      "line": 72,
+      "blob_sha": "be4ddac299e4b81cffb4845bc1bf331fcf7425f5",
+      "previous_run_id": 51995024707,
+      "tested_commit": "869e85cc7b74f6352cf9c625e1c4ac106981d388",
+      "run_id": 51846793536,
+      "job_ids": [
+        160290091934,
+        160290092181
+      ],
+      "scope": "Correct historical suite attribution; identical assertion source blob, not a claim that all current implementation inputs equal historic run."
+    },
+    {
+      "id": "THM-NR-15-03",
+      "path": "firmware/update_mock/tests/maintenance_tests.cpp",
+      "line": 29,
+      "blob_sha": "67f3f5a850c407bd9317187f60db8c177bece24c",
+      "previous_run_id": 51995024707,
+      "tested_commit": "869e85cc7b74f6352cf9c625e1c4ac106981d388",
+      "run_id": 51846793536,
+      "job_ids": [
+        160290091934,
+        160290092181
+      ],
+      "scope": "Correct historical suite attribution; identical assertion source blob, not a claim that all current implementation inputs equal historic run."
+    },
+    {
+      "id": "THM-NR-18-04",
+      "path": "firmware/update_mock/tests/lifecycle_tests.cpp",
+      "line": 77,
+      "blob_sha": "be4ddac299e4b81cffb4845bc1bf331fcf7425f5",
+      "previous_run_id": 51995024707,
+      "tested_commit": "869e85cc7b74f6352cf9c625e1c4ac106981d388",
+      "run_id": 51846793536,
+      "job_ids": [
+        160290091934,
+        160290092181
+      ],
+      "scope": "Correct historical suite attribution; identical assertion source blob, not a claim that all current implementation inputs equal historic run."
+    }
+  ],
+  "rows": [
+    {
+      "id": "THM-NR-01-02",
+      "subject": "Pin namespace",
+      "required_evidence": [
+        "host",
+        "qualified board"
+      ],
+      "previous_assessment": "Actual namespace, resource ownership and revision conflict evidence absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-01-03",
+      "subject": "Electrical lifecycle",
+      "required_evidence": [
+        "host",
+        "qualified board"
+      ],
+      "previous_assessment": "Actual pre-app/reset/debug lifecycle and electrical observations absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-02-02",
+      "subject": "Physical isolation",
+      "required_evidence": [
+        "qualified protection"
+      ],
+      "previous_assessment": "Independent physical isolation/protection cannot be established by an output mirror.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-02-03",
+      "subject": "Partial power",
+      "required_evidence": [
+        "qualified board"
+      ],
+      "previous_assessment": "Separate brownout, partial-power, ROM and boot observations missing.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-03-04",
+      "subject": "Context safety",
+      "required_evidence": [
+        "build",
+        "target timing"
+      ],
+      "previous_assessment": "Mock link evidence does not establish ISR/cache reachable context or adverse timing.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-04-02",
+      "subject": "Common error",
+      "required_evidence": [
+        "qualified metrology"
+      ],
+      "previous_assessment": "Independent reference and common-error uncertainty absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-05-01",
+      "subject": "Independent conversion",
+      "required_evidence": [
+        "qualified metrology"
+      ],
+      "previous_assessment": "Actual independently qualified conversion, units, range and uncertainty absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-07-04",
+      "subject": "Single fault",
+      "required_evidence": [
+        "qualified protection"
+      ],
+      "previous_assessment": "Qualified stuck-switch and independent protection single-fault evidence absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-07-05",
+      "subject": "Independent temperature limits",
+      "required_evidence": [
+        "host",
+        "qualified protection"
+      ],
+      "previous_assessment": "Actual independent channel limits, rise/contradiction timing and physical evidence absent.",
+      "disposition": "PARTIAL_ASSERTION_ANCHORED",
+      "assertion": {
+        "path": "firmware/host/tests/safety_tests.cpp",
+        "blob_sha": "c8f9713a11ac796a02827bb3129c41565a86db20",
+        "line_start": 63,
+        "line_end": 71,
+        "tested_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
+        "run_id": 51995024707,
+        "job_ids": [
+          160761767431,
+          160761767761
+        ],
+        "source_lines": [
+          "    reject(MockFault::chamber_bound,[](auto& x){x.raw.channels[0].raw->synthetic_value=98;});",
+          "    reject(MockFault::element_bound,[](auto& x){x.raw.channels[1].raw->synthetic_value=197;});",
+          "    reject(MockFault::element_bound,[](auto& x){x.raw.channels[1].raw->synthetic_value=std::numeric_limits<std::int32_t>::max();x.raw.channels[1].raw->synthetic_uncertainty=std::numeric_limits<std::uint32_t>::max();});",
+          "    using Field=MockEvidence MockSafetyInput::*;",
+          "    constexpr Field fields[]{&MockSafetyInput::deadline,&MockSafetyInput::cooling,&MockSafetyInput::protection,&MockSafetyInput::consistency,&MockSafetyInput::fault_restore,&MockSafetyInput::maintenance_clear};",
+          "    constexpr MockFault faults[]{MockFault::deadline,MockFault::cooling,MockFault::protection,MockFault::contradiction,MockFault::restore,MockFault::maintenance};",
+          "    for(std::size_t i=0;i<6;++i)",
+          "        for(auto state:{MockEvidence::unknown,MockEvidence::failed,static_cast<MockEvidence>(99)})",
+          "            reject(faults[i],[=](auto& x){x.*fields[i]=state;});"
+        ],
+        "scope": "Separate synthetic chamber and element bounds and failed/unknown contradiction evidence latch; inadequate-rise and approved physical thresholds not exercised.",
+        "tier": "BOUNDED_PARTIAL_ASSERTION_NOT_WHOLE_OBJECTIVE"
+      },
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-08-03",
+      "subject": "Backend ownership",
+      "required_evidence": [
+        "build",
+        "qualified board"
+      ],
+      "previous_assessment": "Mock backend absence is not product ownership proof; actual product link and board open.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-09-04",
+      "subject": "Derivative and restored state",
+      "required_evidence": [
+        "host"
+      ],
+      "previous_assessment": "No reviewed derivative applicability or restored numeric-state contract.",
+      "disposition": "PARTIAL_ASSERTION_ANCHORED",
+      "assertion": {
+        "path": "firmware/host/tests/regulation_tests.cpp",
+        "blob_sha": "2e91dfb82e78cc84a28ab09a8e32f16a0be68e18",
+        "line_start": 22,
+        "line_end": 45,
+        "tested_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
+        "run_id": 51995024707,
+        "job_ids": [
+          160761767431,
+          160761767761
+        ],
+        "source_lines": [
+          "    expect(r.evaluate(input(0)),S::baseline,0,0,\"initial baseline\");",
+          "    expect(r.evaluate(input(1)),S::calculated_mock,30,10,\"synthetic arithmetic\");",
+          "    expect(r.evaluate(input(2)),S::calculated_mock,40,20,\"integral accumulation\");",
+          "    expect(r.evaluate(input(3,10,-90)),S::calculated_mock,100,20,\"upper saturation no windup\");",
+          "    expect(r.evaluate(input(4,10,-90)),S::calculated_mock,100,20,\"repeat saturation\");",
+          "    expect(r.evaluate(input(5,10,15)),S::calculated_mock,5,15,\"unwind\");",
+          "    expect(r.evaluate(input(6,10,110)),S::calculated_mock,0,0,\"lower saturation drains integral\");",
+          "    auto x=input(7);x.previous_request_denied=true;",
+          "    expect(r.evaluate(x),S::inhibited,0,0,\"denied request clears history\");",
+          "    expect(r.evaluate(input(8)),S::baseline,0,0,\"no hidden restart\");",
+          "    expect(r.evaluate(input(9)),S::calculated_mock,30,10,\"new step\");",
+          "    x=input(10);x.eligible=false;",
+          "    expect(r.evaluate(x),S::inhibited,0,0,\"ineligible clears history\");",
+          "    expect(r.evaluate(input(11)),S::baseline,0,0,\"recovery baseline\");",
+          "    expect(r.evaluate(input(11)),S::invalid_input,0,0,\"zero interval\");",
+          "    expect(r.evaluate(input(12)),S::baseline,0,0,\"new interval baseline\");",
+          "    expect(r.evaluate(input(18)),S::invalid_input,0,0,\"excess interval\");",
+          "    expect(r.evaluate(input(19)),S::baseline,0,0,\"after gap\");",
+          "    expect(r.evaluate(input(24)),S::calculated_mock,70,50,\"inclusive interval limit\");",
+          "    x=input(25);x.generation=2;",
+          "    expect(r.evaluate(x),S::baseline,0,0,\"generation reset\");",
+          "    expect(r.evaluate(input(26)),S::invalid_input,0,0,\"old generation rejected\");",
+          "    x.now=27;",
+          "    expect(r.evaluate(x),S::baseline,0,0,\"new generation rebaseline\");"
+        ],
+        "scope": "Baseline, saturation, denied history reset, invalid cadence and generation transition exercised. Derivative and restored numeric state are deliberately absent in the mock; no product disposition.",
+        "tier": "BOUNDED_PARTIAL_ASSERTION_NOT_WHOLE_OBJECTIVE"
+      },
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-01",
+      "subject": "Original plant model",
+      "required_evidence": [
+        "host model",
+        "qualified plant"
+      ],
+      "previous_assessment": "Independent plant model and actual calibration/gain candidates absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-02",
+      "subject": "Matched comparison",
+      "required_evidence": [
+        "qualified plant"
+      ],
+      "previous_assessment": "Matched actual plant comparison and approved outcome envelope absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-03",
+      "subject": "Timing and actuation limits",
+      "required_evidence": [
+        "target timing",
+        "qualified plant"
+      ],
+      "previous_assessment": "Actual cadence, qualified switching and feedback combined evidence absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-15-01",
+      "subject": "Image admission",
+      "required_evidence": [
+        "host",
+        "build",
+        "qualified recovery"
+      ],
+      "previous_assessment": "Offline integrity/structure checks do not authenticate product or board/boot context.",
+      "disposition": "PARTIAL_ASSERTION_ANCHORED",
+      "assertion": {
+        "path": "firmware/update_mock/tests/maintenance_tests.cpp",
+        "blob_sha": "67f3f5a850c407bd9317187f60db8c177bece24c",
+        "line_start": 36,
+        "line_end": 50,
+        "tested_commit": "869e85cc7b74f6352cf9c625e1c4ac106981d388",
+        "run_id": 51846793536,
+        "job_ids": [
+          160290091934,
+          160290092181
+        ],
+        "source_lines": [
+          "        for(unsigned mutation=0;mutation<10;++mutation){",
+          "            auto in=inputs;auto& s=(in.*member).bound;",
+          "            switch(mutation){",
+          "                case 0:s.request.generation=6;break;",
+          "                case 1:s.request.image.kind=ImageKind::full_image;break;",
+          "                case 2:s.request.image.target.board=21;break;",
+          "                case 3:s.request.image.target.layout=22;break;",
+          "                case 4:s.request.image.target.boot=23;break;",
+          "                case 5:s.request.image.target.security=24;break;",
+          "                case 6:s.request.image.size=63;break;",
+          "                case 7:s.request.image.digest[31]=1;break;",
+          "                case 8:s.boot_epoch=40;break;",
+          "                case 9:s.maintenance_epoch=50;break;",
+          "            }",
+          "            check(assess_maintenance(context,in)==MaintenanceResult::evidence_scope_mismatch,\"exact scope binding\");"
+        ],
+        "scope": "Image kind, board/layout/boot/security identity, size and digest mutation rejected at exact scope boundary. No actual signature trust or qualified recovery.",
+        "tier": "BOUNDED_PARTIAL_ASSERTION_NOT_WHOLE_OBJECTIVE"
+      },
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-15-04",
+      "subject": "Recovery package",
+      "required_evidence": [
+        "build",
+        "qualified recovery"
+      ],
+      "previous_assessment": "Generated image identity is not qualified recovery/readback; installed layout unresolved.",
+      "disposition": "BOUNDED_RECEIPT_ANCHORED_NO_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": {
+        "path": "CURRENT-PROJECT.json",
+        "blob_sha": "2abc72b98a7239725c25da23af49a503b6fb87b1",
+        "json_pointer": "/wf04/mock_partition_budget",
+        "tested_commit": "d2d9951793ae0af9dd23e3ecb7c6815fd1e830a9",
+        "run_id": 51883019179,
+        "scope": "Generated single-app mock table and image fit; installed unit layout, actual backup/readback and recovery remain open."
+      },
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-16-03",
+      "subject": "Credential handling",
+      "required_evidence": [
+        "host",
+        "security"
+      ],
+      "previous_assessment": "Actual credential persistence/lifecycle/confidentiality/redaction evidence absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-17-03",
+      "subject": "Measured service",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "previous_assessment": "No matched actual RF, workload or runtime measurements.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-18-03",
+      "subject": "Allocation failure",
+      "required_evidence": [
+        "host",
+        "target stress"
+      ],
+      "previous_assessment": "Complete selected SDK allocation/failure/cleanup stress inventory absent.",
+      "disposition": "PARTIAL_ASSERTION_ANCHORED",
+      "assertion": {
+        "path": "firmware/network_mock/tests/wifi_tests.cpp",
+        "blob_sha": "54b6fe23c6eebf10eee425b65d347c2e1411729a",
+        "line_start": 42,
+        "line_end": 48,
+        "tested_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
+        "run_id": 51995024707,
+        "job_ids": [
+          160761767431,
+          160761767761
+        ],
+        "source_lines": [
+          "    check(w.view().cleanup_required&&w.view().phase==LinkPhase::retiring,\"wait for cleanup\");",
+          "    check(w.poll(100)==ignored,\"no retry before cleanup\");",
+          "    check(w.cleanup_complete(2,100)==ignored,\"wrong cleanup identity\");",
+          "    check(w.event({1,4,assoc},100)==ignored,\"retired callback\");",
+          "    check(w.cleanup_complete(1,100)==ok,\"exact cleanup\");",
+          "    check(w.view().phase==LinkPhase::backoff&&w.view().deadline==102&&!w.view().cleanup_required,\"bounded retry\");",
+          "    check(w.cleanup_complete(1,101)==ignored,\"duplicate cleanup\");"
+        ],
+        "scope": "Synthetic lifecycle retains ownership until exact cleanup, rejects duplicate cleanup and blocks premature retry. No actual allocation failure injection or exactly-once SDK resource release proof.",
+        "tier": "BOUNDED_PARTIAL_ASSERTION_NOT_WHOLE_OBJECTIVE"
+      },
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-01",
+      "subject": "Budget ledger",
+      "required_evidence": [
+        "build",
+        "target measurement"
+      ],
+      "previous_assessment": "Mock resource ledger is not simultaneous product residency or selected-provider budget.",
+      "disposition": "BOUNDED_RECEIPT_ANCHORED_NO_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": {
+        "path": "CURRENT-PROJECT.json",
+        "blob_sha": "2abc72b98a7239725c25da23af49a503b6fb87b1",
+        "json_pointer": "/wf04/full_mock_link",
+        "tested_commit": "56ae205c81cab6d47532a503d4a335c98e229dbc",
+        "run_id": 51860354986,
+        "scope": "Static mock file-backed delta and frame attribution only; simultaneous runtime budget absent."
+      },
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-02",
+      "subject": "Flash comparison",
+      "required_evidence": [
+        "build"
+      ],
+      "previous_assessment": "Mock comparisons are not feature-equivalent product ELF/MAP/BIN evidence.",
+      "disposition": "BOUNDED_RECEIPT_ANCHORED_NO_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": {
+        "path": "CURRENT-PROJECT.json",
+        "blob_sha": "2abc72b98a7239725c25da23af49a503b6fb87b1",
+        "json_pointer": "/wf04/matched_packed_pair",
+        "tested_commit": "576d45f76b47c1d221434e5881ec490e786b7b87",
+        "run_id": 51882341474,
+        "scope": "Same invocation mock pair 156288/170096 bytes; different fixture composition, not feature-equivalent product optimization."
+      },
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-03",
+      "subject": "RAM comparison",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "previous_assessment": "RAM03 offline synthetic analyzer is not actual matched heap/stack measurement.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-04",
+      "subject": "CPU comparison",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "previous_assessment": "No actual useful-work cycles, distributions, deadlines or overhead measurements.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-21-02",
+      "subject": "Capability and identity",
+      "required_evidence": [
+        "host UI"
+      ],
+      "previous_assessment": "Actual admitted cache/schema/boot/provider identity and controls open.",
+      "disposition": "PARTIAL_ASSERTION_ANCHORED",
+      "assertion": {
+        "path": "firmware/host/tests/local_ui_tests.cpp",
+        "blob_sha": "f5ce10d4d2a3579d6e0598531f4936c2f0ecfae2",
+        "line_start": 137,
+        "line_end": 146,
+        "tested_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
+        "run_id": 51995024707,
+        "job_ids": [
+          160761767431,
+          160761767761
+        ],
+        "source_lines": [
+          "    auto impossible=snapshot;impossible.counters_saturated=true;impossible.evicted=0;",
+          "    check(MockLocalUi::project(impossible).status==D::unavailable,\"saturated counters cannot hide invalid evictions\");",
+          "    impossible=snapshot;impossible.count=7;impossible.retained_count=7;impossible.evicted=4;",
+          "    for(std::size_t i=0;i<7;++i)impossible.entries[i]=snapshot.entries[i+1];",
+          "    check(MockLocalUi::project(impossible).status==D::unavailable,\"full history cannot silently omit retained event\");",
+          "    auto saved=r.diagnostics.snapshot();",
+          "    check(r.clock.advance(5),\"consumer advances\");",
+          "    display=MockLocalUi::project(saved);",
+          "    check(display.status==D::timed_history&&display.snapshot_evaluated_at==saved.evaluated_at&&",
+          "        display.capture_age==saved.entries[saved.count-1].age,\"cached history never claims current consumer time\");"
+        ],
+        "scope": "Invalid retained histories rejected; cached diagnostic projection retains capture time rather than claiming live freshness. No selected UI capability/schema/boot/provider binding.",
+        "tier": "BOUNDED_PARTIAL_ASSERTION_NOT_WHOLE_OBJECTIVE"
+      },
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-01",
+      "subject": "Exact toolchain",
+      "required_evidence": [
+        "build"
+      ],
+      "previous_assessment": "Bounded WF03 SDK and mock link evidence, not exact admitted product toolchain.",
+      "disposition": "BOUNDED_RECEIPT_ANCHORED_NO_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": {
+        "path": "CURRENT-PROJECT.json",
+        "blob_sha": "2abc72b98a7239725c25da23af49a503b6fb87b1",
+        "json_pointer": "/wf03",
+        "tested_commit": "0d060068d70c19f92bbb6fdbca85f1c47b47bc68",
+        "run_id": 51709716298,
+        "scope": "Pinned SDK-only GNU C++23 ELF link; product toolchain lock and product final link absent."
+      },
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-02",
+      "subject": "Provider policy",
+      "required_evidence": [
+        "build",
+        "target measurement"
+      ],
+      "previous_assessment": "Mock Picolibc link is not actual selected-provider ABI/runtime comparison.",
+      "disposition": "BOUNDED_RECEIPT_ANCHORED_NO_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": {
+        "path": "CURRENT-PROJECT.json",
+        "blob_sha": "2abc72b98a7239725c25da23af49a503b6fb87b1",
+        "json_pointer": "/wf03",
+        "tested_commit": "0d060068d70c19f92bbb6fdbca85f1c47b47bc68",
+        "run_id": 51709716298,
+        "scope": "Newlib/Picolibc bounded paired link; actual runtime and product ABI unresolved."
+      },
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-03",
+      "subject": "Modularity",
+      "required_evidence": [
+        "build",
+        "host"
+      ],
+      "previous_assessment": "Acyclic design and mock dependencies not complete product ownership/private-state closure.",
+      "disposition": "BOUNDED_RECEIPT_ANCHORED_NO_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": {
+        "path": "CURRENT-PROJECT.json",
+        "blob_sha": "2abc72b98a7239725c25da23af49a503b6fb87b1",
+        "json_pointer": "/wf04/architecture_profile_closure_guard",
+        "tested_commit": "b11dab275ad00027a91f4069a7d5246d437bf9d2",
+        "run_id": 51961572605,
+        "scope": "52 transitive owner pairs audited in mock, not production dependency enforcement."
+      },
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-04",
+      "subject": "Frozen identity",
+      "required_evidence": [
+        "build",
+        "independent review"
+      ],
+      "previous_assessment": "No admitted frozen product candidate, compatibility, release provenance or approval.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-05",
+      "subject": "Dependency policy",
+      "required_evidence": [
+        "build",
+        "target measurement"
+      ],
+      "previous_assessment": "Mock archive/provider attribution not qualified feature-equivalent product comparison.",
+      "disposition": "BOUNDED_RECEIPT_ANCHORED_NO_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": {
+        "path": "CURRENT-PROJECT.json",
+        "blob_sha": "2abc72b98a7239725c25da23af49a503b6fb87b1",
+        "json_pointer": "/wf04/recorded_dependency_inventory",
+        "tested_commit": "3ecade9bafe1584d09d7a87dc6de8947dc9d6ea2",
+        "run_id": 51957657080,
+        "scope": "Recorded Ninja dependency inputs compared; not executed SDK graph or feature-equivalent product policy."
+      },
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-23-02",
+      "subject": "Production exclusion",
+      "required_evidence": [
+        "build",
+        "host"
+      ],
+      "previous_assessment": "No production composition or production symbol/interface exclusion proof.",
+      "disposition": "BOUNDED_RECEIPT_ANCHORED_NO_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": {
+        "path": "CURRENT-PROJECT.json",
+        "blob_sha": "2abc72b98a7239725c25da23af49a503b6fb87b1",
+        "json_pointer": "/wf04/full_mock_link",
+        "tested_commit": "56ae205c81cab6d47532a503d4a335c98e229dbc",
+        "run_id": 51860354986,
+        "scope": "Bounded mock symbol inventory only, production composition/exclusion not verified."
+      },
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-23-03",
+      "subject": "Evidence tiers",
+      "required_evidence": [
+        "independent review"
+      ],
+      "previous_assessment": "Evidence tiers separated by existing intake CI; actual independent and product evidence absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-01",
+      "subject": "Selected capabilities",
+      "required_evidence": [
+        "host",
+        "independent review"
+      ],
+      "previous_assessment": "Design feature dispositions retained; actual selected manifest and provider trust absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-02",
+      "subject": "Optional integrations",
+      "required_evidence": [
+        "independent review"
+      ],
+      "previous_assessment": "Optional integrations remain unselected; actual scope/cost/authority admission absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-03",
+      "subject": "Applicability",
+      "required_evidence": [
+        "independent review"
+      ],
+      "previous_assessment": "No reviewed nonapplicability disposition; omission is not passing.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-01",
+      "subject": "Role separation",
+      "required_evidence": [
+        "independent review"
+      ],
+      "previous_assessment": "THM-POL-001 supersedes staffing only for bounded development; same-agent review not independent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-02",
+      "subject": "Provenance",
+      "required_evidence": [
+        "independent review"
+      ],
+      "previous_assessment": "No reference adaptation policy retained; final admitted input/license/SBOM and provenance review absent.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-03",
+      "subject": "Traceability",
+      "required_evidence": [
+        "independent review"
+      ],
+      "previous_assessment": "Ledger supplies exact identities and evidence routes, not completed product or independent approval.",
+      "disposition": "RETAINED_GAP_NO_NEW_DIRECT_ASSERTION",
+      "assertion": null,
+      "receipt": null,
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "counts": {
+    "original_inventory": 249,
+    "deepened_requirement_rows": 37,
+    "new_partial_assertion_anchors": 5,
+    "additional_bounded_receipt_anchors": 8,
+    "remaining_without_direct_assertion": 32,
+    "total_partial_assertion_anchored": 57,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0
+  },
+  "product_acceptance": false,
+  "physical_operation_authorized": false,
+  "notes": [
+    "Historical source equality checked for each new and corrected assertion. Exact historical suite logs inspected; bounded evidence is not complete objective execution.",
+    "No new firmware code or test execution; do not equate direct assertion gaps to failed product requirements.",
+    "For receipt-only rows the manifest is a navigation source; historic scope retained, no new artifact execution claimed."
+  ]
+}
