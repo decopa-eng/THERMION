@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "revision": 306,
+  "status": "NATIVE_AND_TARGET_LINK_VERIFICATION_PENDING",
+  "scope": "SAME_AGENT_TARGET_MOCK_UNAVAILABLE_INDICATOR_NEGATIVE_WITNESS",
+  "candidate_commit": "ba46b3e68fb6a1aefe22fd309be92cc4ac792ec1",
+  "previous_verified_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV305.json",
+    "blob_sha": "f8eba659c65126d92f93c775554842dc14e764ef"
+  },
+  "profile_audit": {
+    "path": "spec/review/REMAINING-PORT-PROFILES-REV305.json",
+    "blob_sha": "6af9e69a7fd39da34742d4fb8c2418da8cd1a530"
+  },
+  "witness_boundary_source_blobs": {
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923",
+    "spec/MODULE-PORTS.json": "c2a2dfb84359d285d6e76852226c88c73991fd76",
+    "firmware/host/components/thm_contracts/include/thm/target_indicator_contracts.hpp": "f01dfb85f4e28669085b3ef0bc7f80d79450f888",
+    "firmware/target_mock/components/thm_hal/include/thm/mock_unavailable_indicator.hpp": "5d0286bb05b17aac01d519116527e94eb78e88cc",
+    "firmware/target_mock/main/unavailable_indicator_bridge.hpp": "fbb75a62c624422155657cb8631441b750925f82",
+    "firmware/target_mock/main/unavailable_indicator_witness.hpp": "f55a0766a50076071b613ccdb23e891d586cc67e",
+    "tools/prepare_target_indicator_witness.py": "e8252dcbfd8f437dfc3395e04cf3c6eeaacc7a55",
+    ".github/workflows/target-indicator-unavailable.yml": "e01828a587933f994f3c87bb99771fe29f6343dd",
+    "firmware/target_mock/main/unavailable_composition.cpp": "48058526dadef4c7143109b6c6b63e7d2e6708aa",
+    "firmware/target_mock/native_check.py": "ea422a31c6fa317bad759858689d71b0ab1e4cec",
+    "firmware/target_mock/verify_link.py": "b32cb4816845011f8252a096086ec65c6c21e9b5",
+    "firmware/target_mock/measure_elf.py": "91baf8981e166e9f74815033538a42d480e3cc44",
+    "firmware/target_mock/components/thm_hal/mock_hal.cpp": "b21b195e1ade02b4f3dbe237f1e939705c8aefcd",
+    "firmware/target_mock/components/thm_hal/include/thm/mock_hal.hpp": "1cdf0bdd3799cbfb8a085eab752410a1c49bfb40",
+    "firmware/target_mock/components/thm_board/include/thm/mock_board.hpp": "d44f464c423d7ed83ca4947373dec2cf81b910cb",
+    "firmware/target_mock/components/thm_board/mock_board.cpp": "9cf5ab00edc912f1a84890f086547227caa82200",
+    "firmware/host/components/thm_local_ui/include/thm/mock_local_indicator.hpp": "242c1890d83e5f0ada2bebbb65e69c042f789cb1",
+    "firmware/host/components/thm_local_ui/include/thm/mock_local_ui.hpp": "e87620669ba5f0a8ce553eb4db2bb8f724ac82c7",
+    "firmware/host/components/thm_local_ui/mock_local_ui.cpp": "d7c72b74917d32d8aeb90a84bd9738e10b472c79",
+    "firmware/host/components/thm_diagnostics/include/thm/mock_diagnostics.hpp": "7f1ed05fc4687c8882c659f133976d0d7988b36b",
+    "firmware/host/components/thm_diagnostics/mock_diagnostics.cpp": "a5dd1af2a337ce25a5c4b540b5e47e8bebc88ebe",
+    "firmware/host/components/thm_contracts/include/thm/local_ui_contracts.hpp": "732a942d9d1c81fe9f49f3e23fad162d463859fa",
+    "firmware/host/components/thm_contracts/include/thm/diagnostic_contracts.hpp": "c1499cd45b0a3156303b4b36e694754b9476d552",
+    "firmware/target_mock/main/CMakeLists.txt": "cce444fe800ab0ae7ac5f72b6d214cd8d44e85b2",
+    "firmware/target_mock/sdkconfig.defaults": "ff5526652ec9e051198c1c22ca51f592c9d7619d"
+  },
+  "binding": {
+    "id": "BIND-48",
+    "port": "local_indicator",
+    "provider": "thm_hal",
+    "consumers": [
+      "thm_local_ui"
+    ],
+    "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+    "runtime_binding_verified": false,
+    "product_acceptance": false,
+    "independent_acceptance": false
+  },
+  "technical_change": "Explicit refusal-only neutral contract, borrowed actual unavailable HAL provider and composition bridge to existing MockLocalIndicator. Known historical/unknown values forwarded, malformed values refused, malformed callbacks cannot imply success. No positive delivery representation or GPIO API. Disposable exact-base overlay adds native witness into existing unavailable composition and uses existing target link verifier without changing canonical source files. CI builds ELF only and checks witness marker retained; never runs target code.",
+  "ci": {
+    "run_id": 52022611701,
+    "jobs": [
+      {
+        "id": 160850217541,
+        "name": "native-and-link-only",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "tests_verified": false
+  },
+  "counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 0,
+    "new_partial_assertion_anchors": 0,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 1,
+    "bindings_with_partial_fixture_assertion": 36,
+    "bindings_without_partial_fixture_assertion": 26
+  },
+  "new_binding_anchors": 0,
+  "limitations": [
+    "Pinned paths cover the new witness and boundary, not the complete 18-translation-unit target source set; existing link verifier reports full compile inventory if successful.",
+    "Negative unavailable target mock witness only, not qualified indicator service or actual GPIO. Derived overlay source differs intentionally from canonical composition; exact base identity checked before overlay. Native tests are not execution on ESP32.",
+    "No BIND-48 promotion until native and link evidence inspected; product-candidate admission and physical qualification remain open."
+  ],
+  "next": "Inspect exact CI result, native test counts, derived source identity, existing link verifier output and retained witness marker; correct any failure; keep target-only evidence distinct from product acceptance.",
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
