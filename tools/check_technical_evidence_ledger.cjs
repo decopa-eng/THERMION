@@ -330,3 +330,30 @@ function selftest276(v,read){
  let n=0;for(const mutate of cases){const x=JSON.parse(JSON.stringify(v));mutate(x);let rejected=false;try{validate276(x,read)}catch{rejected=true}if(!rejected)throw Error("Rev276 accepted invalid case "+n);++n;}return {...counts,negative_cases_rejected:n};
 }
 console.log("THERMION_LOCAL_INDICATOR_LEDGER "+JSON.stringify(selftest276(j("spec/review/TECHNICAL-EVIDENCE-REV276.json"),read)));
+
+function validate279(v,read){
+ const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const paths=["spec/review/TECHNICAL-EVIDENCE-REV276.json","spec/review/TECHNICAL-EVIDENCE-REV277-PENDING.json","spec/review/TECHNICAL-EVIDENCE-REV278-LOCAL.json","spec/review/DECISIONS.json","spec/MODULE-PORTS.json","spec/review/P0-ACTIVE-SCOPE-2026-12-27.json",".github/workflows/deadline-binding.yml","tools/test_deadline_stateful.cpp"];
+ const prev=JSON.parse(read(paths[0]).content),local=JSON.parse(read(paths[2]).content),formal=JSON.parse(read(paths[3]).content),port=JSON.parse(read(paths[4]).content).bindings[51],scope=JSON.parse(read(paths[5]).content);
+ req(eq(Object.keys(v.source_blobs),[...paths,...Object.keys(local.compiled_source_blobs)]),"Rev279 pin inventory");
+ for(const [p,s] of Object.entries(v.source_blobs))req(read(p).sha===s,"Rev279 source pin "+p);
+ for(const [p,s] of Object.entries(local.compiled_source_blobs))req(v.source_blobs[p]===s,"Rev279 exact candidate source "+p);
+ req(v.schema_version===1&&v.revision===279&&v.scope==="SAME_AGENT_HOST_ONLY_DEADLINE_BINDING_CI"&&v.tested_commit==="78637dde9ef13201f9e14621ec8e9b9e1332d68e"&&v.previous_ledger.path===paths[0]&&v.previous_ledger.blob_sha===read(paths[0]).sha,"Rev279 identity");
+ req(formal.decisions.length===249&&formal.decisions.every(x=>x.disposition==="PENDING_INDEPENDENT_REVIEW")&&v.product_acceptance===false&&v.physical_operation_authorized===false,"Rev279 scope");
+ req(port.id==="deadline_health"&&port.provider==="thm_platform"&&eq(port.consumers,["thm_safety"]),"Rev279 declared port");
+ const b=v.binding;
+ req(b.id==="BIND-52"&&b.port===port.id&&b.provider===port.provider&&eq(b.consumers,port.consumers)&&b.disposition==="PARTIAL_HOST_FIXTURE_ASSERTION_ANCHORED"&&b.runtime_binding_verified===false&&b.independent_acceptance===false&&b.product_acceptance===false,"Rev279 binding");
+ req(eq(v.port_gap_rows,prev.port_gap_rows.filter(x=>x.id!=="BIND-52"))&&eq(v.port_gap_rows,local.local_or_ci_port_gap_rows),"Rev279 conserved gaps");
+ req(v.ci.run_id===52011864630&&eq(v.ci.jobs,[{id:160815881579,profile:"OFF",binding_checks:40,stateful_checks:11,conclusion:"success",checkout_verified:true},{id:160815881289,profile:"ON",binding_checks:40,stateful_checks:11,conclusion:"success",checkout_verified:true}])&&v.ci.compile_time_checks_per_profile===2&&v.ci.warning_and_sanitizer_error_markers===0,"Rev279 CI identity");
+ req(eq(v.ci.prior_success,{commit:"f4eb2905c4607566bc06818243baa84c434fa938",run_id:52009121435,jobs:[160807079259,160807078912],checks_per_profile:40}),"Rev279 prior CI");
+ const reg=v.ci.intermediate_regressions;
+ req(reg.commit==="0587de6b9f619d70578317999774517427526118"&&eq(reg.runs.map(x=>x.id),[52009117759,52009117763,52009117775,52009117783,52009117790,52009117793,52009117799,52009117803,52009117820,52009117831,52009117849,52009117852,52009117898])&&reg.runs.every(x=>x.status==="completed"&&x.conclusion===(x.id===52009117898?"failure":"success")),"Rev279 intermediate failure retained");
+ req(eq(v.active_scope_counts,scope.counts)&&scope.counts.active_p0_work_items===4&&scope.counts.unverified_physical_acceptance_gates===5,"Rev279 active scope");
+ const counts={...prev.counts,new_binding_anchors:1,bindings_with_partial_fixture_assertion:prev.counts.bindings_with_partial_fixture_assertion+1,bindings_without_partial_fixture_assertion:v.port_gap_rows.length};
+ req(eq(v.counts,counts),"Rev279 counts");return counts;
+}
+function selftest279(v,read){
+ const counts=validate279(v,read),cases=[x=>x.source_blobs["tools/test_deadline_binding.cpp"]="0".repeat(40),x=>x.tested_commit="0".repeat(40),x=>x.binding.id="BIND-53",x=>x.binding.runtime_binding_verified=true,x=>x.binding.independent_acceptance=true,x=>x.binding.product_acceptance=true,x=>x.port_gap_rows.pop(),x=>x.ci.jobs.pop(),x=>x.ci.jobs[0].stateful_checks=12,x=>x.ci.jobs[1].conclusion="failure",x=>x.ci.prior_success.run_id=1,x=>x.ci.intermediate_regressions.runs.pop(),x=>x.ci.intermediate_regressions.runs.find(y=>y.id===52009117898).conclusion="success",x=>x.active_scope_counts.unverified_physical_acceptance_gates=4,x=>x.counts.formal_independent_pending=248,x=>x.physical_operation_authorized=true];
+ let n=0;for(const mutate of cases){const x=JSON.parse(JSON.stringify(v));mutate(x);let rejected=false;try{validate279(x,read)}catch{rejected=true}if(!rejected)throw Error("Rev279 accepted invalid case "+n);++n;}return {...counts,negative_cases_rejected:n};
+}
+console.log("THERMION_DEADLINE_LEDGER "+JSON.stringify(selftest279(j("spec/review/TECHNICAL-EVIDENCE-REV279.json"),read)));
