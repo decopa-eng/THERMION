@@ -20,12 +20,17 @@ struct AdjustableClock {
     ClockPort port() const & noexcept{return {this,read};}
     ClockPort port() const &&=delete;
 };
-void safety_check(MockDeadlineObservation const& o,std::optional<Tick> now,bool fault){
+void safety_port_check(MockDeadlinePort port,std::optional<Tick> now,bool fault){
     MockSafety safety({cfg,7,100,200});
     MockSafetyInput input{};input.now=now;input.config_generation=7;
     input.authority_generation=1;input.deadline=E::satisfied; // must be overwritten
-    auto const result=evaluate_with_mock_deadline(safety,input,o);
+    auto const result=evaluate_with_mock_deadline(safety,input,port);
     check(((result.current&deadline_bit)!=0)==fault&&result.inhibited(),"actual safety deadline mapping and inhibition");
+}
+void safety_check(MockDeadlineObservation const& o,std::optional<Tick> now,bool fault){
+    // Deliberately malformed provider observations exercise consumer validation.
+    auto candidate=o;
+    safety_port_check({&candidate,[](void* p) noexcept{return *static_cast<MockDeadlineObservation*>(p);}},now,fault);
 }
 }
 static_assert(!std::is_copy_constructible_v<MockDeadlineHealth>);
@@ -40,6 +45,7 @@ int main(){
     auto const timely=witness.complete();
     check(timely.status==S::timely&&timely.completed_at==2&&timely.evaluated_at==2,"explicit timely completion");
     safety_check(timely,2,false);
+    safety_port_check(witness.port(),2,false);
     check(clock.advance(2),"advance again");
     auto const repeated=witness.complete();
     check(repeated.status==S::timely&&repeated.completed_at==2&&repeated.evaluated_at==4,"duplicate cannot refresh completion");
@@ -49,6 +55,7 @@ int main(){
     auto const expired=witness.observe();
     check(expired.status==S::expired&&expired.completed_at==2,"timely history expires");
     safety_check(expired,5,true);
+    safety_port_check(witness.port(),5,true);
     MockDeadlineHealth missed(clock.port(),5);
     auto const late=missed.complete();
     check(late.status==S::late&&!late.completed_at,"completion at deadline cannot repair");
@@ -68,6 +75,13 @@ int main(){
     adjustable.value=9;
     check(regressed.complete().status==S::invalid,"regression terminal");
     safety_check(regressed.observe(),9,true);
+    // Revisit the cached completion tick after provider invalidation. A live
+    // evaluation must not revive an otherwise well-formed historical value.
+    adjustable.value=3;
+    safety_port_check(regressed.port(),3,true);
+    safety_port_check({},3,true);
+    safety_port_check({nullptr,[](void*) noexcept{return MockDeadlineObservation{};}},3,true);
+    safety_port_check({&adjustable,nullptr},3,true);
     auto forged=timely;
     forged.completed_at.reset();safety_check(forged,2,true);
     forged=timely;forged.completed_at=3;safety_check(forged,2,true);
