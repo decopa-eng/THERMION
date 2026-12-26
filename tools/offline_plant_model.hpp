@@ -8,6 +8,7 @@
 #include <array>
 #include <cmath>
 #include <optional>
+#include <limits>
 
 namespace thm::offline_plant {
 inline bool unit(double x) noexcept { return std::isfinite(x)&&x>=0.0&&x<=1.0; }
@@ -16,11 +17,13 @@ inline bool nonnegative(double x) noexcept { return std::isfinite(x)&&x>=0.0; }
 inline std::optional<double> evolve(double initial,double equilibrium,double rate,double elapsed) noexcept {
     if(!unit(initial)||!unit(equilibrium)||!nonnegative(rate)||rate==0.0||!nonnegative(elapsed))
         return std::nullopt;
-    // Avoid multiplication overflow; beyond this threshold the double
-    // relaxation fraction rounds to one. Preserve exact zero elapsed.
-    if(elapsed==0.0) return initial;
-    double const fraction=rate>40.0/elapsed?1.0:-std::expm1(-rate*elapsed);
-    return std::lerp(initial,equilibrium,fraction);
+    // Preserve small initial changes and late residuals separately. Using
+    // 1-exp(-z) for a large z loses the residual even when equilibrium is zero.
+    if(elapsed==0.0||initial==equilibrium) return initial;
+    if(elapsed>1.0&&rate>std::numeric_limits<double>::max()/elapsed) return equilibrium;
+    double const z=rate*elapsed;
+    if(z<=0.5) return std::lerp(initial,equilibrium,-std::expm1(-z));
+    return std::lerp(equilibrium,initial,std::exp(-z));
 }
 struct Range { double low,high; };
 inline bool unit_range(Range r) noexcept { return unit(r.low)&&unit(r.high)&&r.low<=r.high; }
