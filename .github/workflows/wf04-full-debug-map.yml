@@ -1,0 +1,41 @@
+name: WF04 bounded mock debug-path mapping experiment
+on:
+  push:
+    paths:
+      - '.github/workflows/wf04-full-debug-map.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.repository == 'decopa-eng/THERMION' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compare original ELF and BIN after compiler debug-path mapping
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91"
+          docker pull "$image"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          (cd firmware/full_mock && python3 -B -m unittest discover -s tests -p test_repro_probe.py -v)
+          for attempt in 1 2; do
+            root="$RUNNER_TEMP/mapped-repro-$attempt"
+            mount=/work
+            if [ "$attempt" = 2 ]; then mount=/work-alt; fi
+            test ! -e "$root"
+            mkdir "$root"
+            cp -a firmware/host firmware/target_mock firmware/web_ui firmware/network_mock firmware/combined_mock firmware/printer_mock firmware/update_mock firmware/extended_mock firmware/full_mock "$root/"
+            docker run --rm --network none -v "$root:$mount" -w "$mount/full_mock" "$image" bash -ec '
+              git config --global --add safe.directory "$IDF_PATH"
+              export SOURCE_DATE_EPOCH=1798156800
+              export TZ=UTC LC_ALL=C.UTF-8
+              export EXTRA_CPPFLAGS="-fdebug-prefix-map=$(dirname "$PWD")=/thm-source"
+              python3 repro_probe.py collect "$1" "$2" --cross-path --map-debug-paths
+            ' bash "$attempt" "$GITHUB_SHA" | tee "$RUNNER_TEMP/mapped-repro-$attempt.log"
+          done
+          python3 firmware/full_mock/repro_probe.py compare "$RUNNER_TEMP/mapped-repro-1.log" "$RUNNER_TEMP/mapped-repro-2.log" --cross-path --map-debug-paths --expect-commit "$GITHUB_SHA"

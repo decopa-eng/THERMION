@@ -994,7 +994,7 @@
     "clean_build_comparison": {
       "revision": 194,
       "input_commit": "c090fa512a9584b6a6d52077d237df75c054a60e",
-      "status": "CROSS_PATH_DIFFERENCES_VERIFIED_PAYLOAD_ATTRIBUTION_PENDING",
+      "status": "CROSS_PATH_PAYLOAD_EQUAL_DEBUG_MAPPING_PENDING",
       "scope": "SAME_PATH_TWO_CLEAN_BOUNDED_MOCK_APP_BUILDS_NOT_PRODUCT",
       "attempts": 2,
       "baseline_sdkconfig_unchanged": true,
@@ -1493,10 +1493,792 @@
       "payload_attribution": {
         "revision": 198,
         "input_commit": "9c9aaa5b551442a48575aefd020fb3fb86ee66af",
-        "status": "CANDIDATE_PENDING_CI",
+        "status": "VERIFIED",
         "scope": "CROSS_PATH_ORIGINAL_ELF_SECTION_AND_LOAD_BYTES_OBSERVATION",
         "comparator_test_methods": 32,
         "normal_full_test_methods": 58,
+        "physical_operation_authorized": false,
+        "product_tasks_closed": 0,
+        "tested_commit": "6cfc233108eff75777685c10f34f16b86bfb3436",
+        "run_id": 51878408260,
+        "job_id": 160391763324,
+        "checkout_verified": true,
+        "comparison": {
+          "artifacts_retained": false,
+          "attempts": [
+            {
+              "appdesc_sha256": "4d689f4d4b38ae16ae462ca1f80f5bbcb938a2613f5b822b70dd031fd3f43cb9",
+              "appended_hash_verified": true,
+              "artifacts_retained": false,
+              "attempt": 1,
+              "compile_commands_sha256": "fe954bb4df58b19f3fd8c3cb2e117d5d294d07e681e089b0208a3d50a3ef51e9",
+              "compile_date": "Dec 25 2026",
+              "compile_time": "00:00:00",
+              "compile_time_enabled": true,
+              "compiler_sha256": "d1674126134e1b391258f12d352a2f28cf9c0010742d8b1107f4a7d1c5a2944a",
+              "config_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+              "elf_bytes": 5314052,
+              "elf_payload": {
+                "load_segments": [
+                  {
+                    "file_bytes": 158252,
+                    "flags": 6,
+                    "memory_bytes": 158252,
+                    "offset": 4128,
+                    "physical_address": "0x3c000020",
+                    "sha256": "0a63cd158fa895fc41f65d8bd410174a9a2f203510c77d5db6beffb8c447447f",
+                    "virtual_address": "0x3c000020"
+                  },
+                  {
+                    "file_bytes": 37696,
+                    "flags": 6,
+                    "memory_bytes": 41728,
+                    "offset": 163840,
+                    "physical_address": "0x3fc80000",
+                    "sha256": "05cd66a9d109dcac20449de18bbaa8077a108f862576c7e8ff5cd45c0a42f9e2",
+                    "virtual_address": "0x3fc80000"
+                  },
+                  {
+                    "file_bytes": 31522,
+                    "flags": 7,
+                    "memory_bytes": 31744,
+                    "offset": 204800,
+                    "physical_address": "0x40380000",
+                    "sha256": "7b99172bbccd487b0aadb425493985fac88fef2a15d38f6852456025a459d403",
+                    "virtual_address": "0x40380000"
+                  },
+                  {
+                    "file_bytes": 104488,
+                    "flags": 5,
+                    "memory_bytes": 104488,
+                    "offset": 237600,
+                    "physical_address": "0x42000020",
+                    "sha256": "9dd0988b674c220e63146ce2014f831b6445f1fb9d844f34ff2f58db09a538f5",
+                    "virtual_address": "0x42000020"
+                  },
+                  {
+                    "file_bytes": 36,
+                    "flags": 6,
+                    "memory_bytes": 36,
+                    "offset": 344064,
+                    "physical_address": "0x50000000",
+                    "sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
+                    "virtual_address": "0x50000000"
+                  },
+                  {
+                    "file_bytes": 0,
+                    "flags": 6,
+                    "memory_bytes": 24,
+                    "offset": 4072,
+                    "physical_address": "0x50001fe8",
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                    "virtual_address": "0x50001fe8"
+                  }
+                ],
+                "sections": {
+                  ".comment": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 47,
+                    "nobits": false,
+                    "sha256": "0619f90428cd5a3791caeb597caa0f5050208e37b134725b366451f6ca255d3b"
+                  },
+                  ".debug_abbrev": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 253291,
+                    "nobits": false,
+                    "sha256": "b41f524e0881ef2e78848440aa0fe0fff11c20f185a1963d0fbac79a86520c72"
+                  },
+                  ".debug_aranges": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 23392,
+                    "nobits": false,
+                    "sha256": "14b9542dea7858ab85ae1776d892713df041aa7af4146dca9127410aea50fb3e"
+                  },
+                  ".debug_frame": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 74352,
+                    "nobits": false,
+                    "sha256": "e1c6b13aa88d62209e350c055d486bf1c4c36d82ede9d52f657528b13ac9cee8"
+                  },
+                  ".debug_info": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 2367989,
+                    "nobits": false,
+                    "sha256": "abae2d0372322551710bf4559f13c387bb77f00e9f0bef398ffab40361b2a109"
+                  },
+                  ".debug_line": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 840122,
+                    "nobits": false,
+                    "sha256": "7cf009cbcb4475966f9c6f7b54ad45d40842b11085507730a28519733eb26b54"
+                  },
+                  ".debug_line_str": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 2170,
+                    "nobits": false,
+                    "sha256": "f6cf3c7513dd595a646761f37d9fa89c52d864ae5c0b5958b0c3e584ec1f40a5"
+                  },
+                  ".debug_loc": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 585023,
+                    "nobits": false,
+                    "sha256": "77a9b8208c6c1a302fd7b6360bd026d9a04c52581e170ec3b9f58218fa545bd6"
+                  },
+                  ".debug_loclists": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 13299,
+                    "nobits": false,
+                    "sha256": "194550ffe6f930f17dd65b522f90b62fd5b1d49272b870c3f5c640dc42c7045c"
+                  },
+                  ".debug_ranges": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 69888,
+                    "nobits": false,
+                    "sha256": "b22d58f3d2e680bb90290ab63626a0a04ed32ed7e17a7e9a8f83a42f53df7f33"
+                  },
+                  ".debug_rnglists": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 1107,
+                    "nobits": false,
+                    "sha256": "8acffecd4b4f6113d44b748868e6268654042f77211b0b71732930341358d78e"
+                  },
+                  ".debug_str": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 568650,
+                    "nobits": false,
+                    "sha256": "e1e6b0acb357e963665d9dc855468deaa9c792d1b67e35062fe96a61f3a5e449"
+                  },
+                  ".dram0.bss": {
+                    "address": "0x3fc89340",
+                    "allocated": true,
+                    "bytes": 4032,
+                    "nobits": true,
+                    "sha256": null
+                  },
+                  ".dram0.data": {
+                    "address": "0x3fc87c00",
+                    "allocated": true,
+                    "bytes": 5952,
+                    "nobits": false,
+                    "sha256": "bc4093aa8855154af23488c640b1f2b90e4eb05f110d2bcb6a5621d8810c4f97"
+                  },
+                  ".dram0.dummy": {
+                    "address": "0x3fc80000",
+                    "allocated": true,
+                    "bytes": 31744,
+                    "nobits": true,
+                    "sha256": null
+                  },
+                  ".dram0.heap_start": {
+                    "address": "0x3fc8a300",
+                    "allocated": false,
+                    "bytes": 0,
+                    "nobits": false,
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  ".flash.appdesc": {
+                    "address": "0x3c020020",
+                    "allocated": true,
+                    "bytes": 256,
+                    "nobits": false,
+                    "sha256": "4d689f4d4b38ae16ae462ca1f80f5bbcb938a2613f5b822b70dd031fd3f43cb9"
+                  },
+                  ".flash.init_array": {
+                    "address": "0x3c026984",
+                    "allocated": true,
+                    "bytes": 184,
+                    "nobits": false,
+                    "sha256": "366710b6eeac3c434626882eb7b20b2467ffe8d766848cf6935e65a25019f9ef"
+                  },
+                  ".flash.rodata": {
+                    "address": "0x3c020120",
+                    "allocated": true,
+                    "bytes": 26724,
+                    "nobits": false,
+                    "sha256": "f5f6e82fc56aef8fbaab248e9a354151762ab181795a07ac58d7d8968b9af767"
+                  },
+                  ".flash.tdata": {
+                    "address": "0x3c026a3c",
+                    "allocated": true,
+                    "bytes": 16,
+                    "nobits": false,
+                    "sha256": "cf0ffc90dcbd6d7091742547c9d046f669215a8bfe7ae225201e542487388b3f"
+                  },
+                  ".flash.text": {
+                    "address": "0x42000020",
+                    "allocated": true,
+                    "bytes": 104488,
+                    "nobits": false,
+                    "sha256": "9dd0988b674c220e63146ce2014f831b6445f1fb9d844f34ff2f58db09a538f5"
+                  },
+                  ".flash_rodata_dummy": {
+                    "address": "0x3c000020",
+                    "allocated": true,
+                    "bytes": 131072,
+                    "nobits": true,
+                    "sha256": null
+                  },
+                  ".iram0.bss": {
+                    "address": "0x40387c00",
+                    "allocated": false,
+                    "bytes": 0,
+                    "nobits": false,
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  ".iram0.data": {
+                    "address": "0x40387c00",
+                    "allocated": false,
+                    "bytes": 0,
+                    "nobits": false,
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  ".iram0.end": {
+                    "address": "0x40387c00",
+                    "allocated": false,
+                    "bytes": 0,
+                    "nobits": false,
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  ".iram0.text": {
+                    "address": "0x40380000",
+                    "allocated": true,
+                    "bytes": 31522,
+                    "nobits": false,
+                    "sha256": "7b99172bbccd487b0aadb425493985fac88fef2a15d38f6852456025a459d403"
+                  },
+                  ".iram0.text_end": {
+                    "address": "0x40387b22",
+                    "allocated": true,
+                    "bytes": 222,
+                    "nobits": true,
+                    "sha256": null
+                  },
+                  ".noinit": {
+                    "address": "0x3fc89340",
+                    "allocated": true,
+                    "bytes": 0,
+                    "nobits": true,
+                    "sha256": null
+                  },
+                  ".noload": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 4,
+                    "nobits": false,
+                    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+                  },
+                  ".riscv.attributes": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 81,
+                    "nobits": false,
+                    "sha256": "f03757f77cf80b46904bbb40e842d49fd302c5c9098d1b04405b74dfd91daa77"
+                  },
+                  ".rtc.force_fast": {
+                    "address": "0x50000000",
+                    "allocated": false,
+                    "bytes": 0,
+                    "nobits": false,
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  ".rtc.force_slow": {
+                    "address": "0x50000000",
+                    "allocated": true,
+                    "bytes": 36,
+                    "nobits": false,
+                    "sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e"
+                  },
+                  ".rtc.text": {
+                    "address": "0x50000000",
+                    "allocated": false,
+                    "bytes": 0,
+                    "nobits": false,
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  ".rtc_noinit": {
+                    "address": "0x50000000",
+                    "allocated": false,
+                    "bytes": 0,
+                    "nobits": false,
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  ".rtc_reserved": {
+                    "address": "0x50001fe8",
+                    "allocated": true,
+                    "bytes": 24,
+                    "nobits": true,
+                    "sha256": null
+                  },
+                  ".shstrtab": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 496,
+                    "nobits": false,
+                    "sha256": "21723e6ace16e9279b3822c168cea75b24f351f5991293e8f23f3d4bd7fe73a3"
+                  },
+                  ".strtab": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 88987,
+                    "nobits": false,
+                    "sha256": "9fd395f2432ed42114b14fa8e001a578f5800f69132071aee1c72332f1eb64ef"
+                  },
+                  ".symtab": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 79488,
+                    "nobits": false,
+                    "sha256": "569f88f09eee021e7a8ee641a73ee2ed3e2df2d236663dadee965c38486a67f9"
+                  }
+                }
+              },
+              "elf_sha256": "384806610ee522fa0a92de143a1d3e580ab4910c35de552f42386cc8642b28a8",
+              "embedded_elf_sha256_verified": true,
+              "file_backed_bytes": 169178,
+              "image_bytes": 170096,
+              "image_sha256": "543339a65090d3d5fa91c4ff9ca8157b2c4905610e6f73e985bd068e60fcfe0c",
+              "initial_sources_sha256": "40bf8af42e43702978e19aaa4f4508647837409209d1a267e459272ecd9ac65a",
+              "locale": "C.UTF-8",
+              "map_sha256": "c670a15acbcf951d9fefee6cd9bad9cccd17a63a8ab607cf373ae5559efa303d",
+              "path_normalized_command_sha256": "60f8f2288f9e4b11cd1cd6a7060dda63f913f865aa2cc097d5346ae3d9918bbe",
+              "physical_operation_authorized": false,
+              "prepared_sources_sha256": "653d42bd334476a900fb4fd29b38c5bd74a0a683784e092b00cd75de0a3b14f6",
+              "reproducible_config_enabled": false,
+              "scope": "DISTINCT_PATH_TWO_CLEAN_BOUNDED_MOCK_APP_BUILDS_NOT_PRODUCT",
+              "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+              "sdk_image": "espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+              "segments": 6,
+              "source_commit": "6cfc233108eff75777685c10f34f16b86bfb3436",
+              "source_date_epoch": "1798156800",
+              "timezone": "UTC",
+              "units": 57,
+              "work_path": "/work"
+            },
+            {
+              "appdesc_sha256": "4d689f4d4b38ae16ae462ca1f80f5bbcb938a2613f5b822b70dd031fd3f43cb9",
+              "appended_hash_verified": true,
+              "artifacts_retained": false,
+              "attempt": 2,
+              "compile_commands_sha256": "3be61d21342dd0629c1a0f19443e389a9dcc48faf111400d2f01ca0e6e80ec9a",
+              "compile_date": "Dec 25 2026",
+              "compile_time": "00:00:00",
+              "compile_time_enabled": true,
+              "compiler_sha256": "d1674126134e1b391258f12d352a2f28cf9c0010742d8b1107f4a7d1c5a2944a",
+              "config_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+              "elf_bytes": 5315008,
+              "elf_payload": {
+                "load_segments": [
+                  {
+                    "file_bytes": 158252,
+                    "flags": 6,
+                    "memory_bytes": 158252,
+                    "offset": 4128,
+                    "physical_address": "0x3c000020",
+                    "sha256": "0a63cd158fa895fc41f65d8bd410174a9a2f203510c77d5db6beffb8c447447f",
+                    "virtual_address": "0x3c000020"
+                  },
+                  {
+                    "file_bytes": 37696,
+                    "flags": 6,
+                    "memory_bytes": 41728,
+                    "offset": 163840,
+                    "physical_address": "0x3fc80000",
+                    "sha256": "05cd66a9d109dcac20449de18bbaa8077a108f862576c7e8ff5cd45c0a42f9e2",
+                    "virtual_address": "0x3fc80000"
+                  },
+                  {
+                    "file_bytes": 31522,
+                    "flags": 7,
+                    "memory_bytes": 31744,
+                    "offset": 204800,
+                    "physical_address": "0x40380000",
+                    "sha256": "7b99172bbccd487b0aadb425493985fac88fef2a15d38f6852456025a459d403",
+                    "virtual_address": "0x40380000"
+                  },
+                  {
+                    "file_bytes": 104488,
+                    "flags": 5,
+                    "memory_bytes": 104488,
+                    "offset": 237600,
+                    "physical_address": "0x42000020",
+                    "sha256": "9dd0988b674c220e63146ce2014f831b6445f1fb9d844f34ff2f58db09a538f5",
+                    "virtual_address": "0x42000020"
+                  },
+                  {
+                    "file_bytes": 36,
+                    "flags": 6,
+                    "memory_bytes": 36,
+                    "offset": 344064,
+                    "physical_address": "0x50000000",
+                    "sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
+                    "virtual_address": "0x50000000"
+                  },
+                  {
+                    "file_bytes": 0,
+                    "flags": 6,
+                    "memory_bytes": 24,
+                    "offset": 4072,
+                    "physical_address": "0x50001fe8",
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                    "virtual_address": "0x50001fe8"
+                  }
+                ],
+                "sections": {
+                  ".comment": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 47,
+                    "nobits": false,
+                    "sha256": "0619f90428cd5a3791caeb597caa0f5050208e37b134725b366451f6ca255d3b"
+                  },
+                  ".debug_abbrev": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 253291,
+                    "nobits": false,
+                    "sha256": "b41f524e0881ef2e78848440aa0fe0fff11c20f185a1963d0fbac79a86520c72"
+                  },
+                  ".debug_aranges": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 23392,
+                    "nobits": false,
+                    "sha256": "14b9542dea7858ab85ae1776d892713df041aa7af4146dca9127410aea50fb3e"
+                  },
+                  ".debug_frame": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 74352,
+                    "nobits": false,
+                    "sha256": "e1c6b13aa88d62209e350c055d486bf1c4c36d82ede9d52f657528b13ac9cee8"
+                  },
+                  ".debug_info": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 2367989,
+                    "nobits": false,
+                    "sha256": "91d2d66c64bce5cf890db1e57522eddc9aea020666581136275ae778e969fe53"
+                  },
+                  ".debug_line": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 840846,
+                    "nobits": false,
+                    "sha256": "904b6fb3871ca411ab82d7e9f48775e8e3b0f9cdbaca361a3a319003cc792138"
+                  },
+                  ".debug_line_str": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 2170,
+                    "nobits": false,
+                    "sha256": "f6cf3c7513dd595a646761f37d9fa89c52d864ae5c0b5958b0c3e584ec1f40a5"
+                  },
+                  ".debug_loc": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 585023,
+                    "nobits": false,
+                    "sha256": "77a9b8208c6c1a302fd7b6360bd026d9a04c52581e170ec3b9f58218fa545bd6"
+                  },
+                  ".debug_loclists": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 13299,
+                    "nobits": false,
+                    "sha256": "194550ffe6f930f17dd65b522f90b62fd5b1d49272b870c3f5c640dc42c7045c"
+                  },
+                  ".debug_ranges": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 69888,
+                    "nobits": false,
+                    "sha256": "b22d58f3d2e680bb90290ab63626a0a04ed32ed7e17a7e9a8f83a42f53df7f33"
+                  },
+                  ".debug_rnglists": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 1107,
+                    "nobits": false,
+                    "sha256": "8acffecd4b4f6113d44b748868e6268654042f77211b0b71732930341358d78e"
+                  },
+                  ".debug_str": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 568882,
+                    "nobits": false,
+                    "sha256": "40507d4f055f86e8249ff792cebc98d3eb7b9c169f5d162a0a4e7edccf993cc8"
+                  },
+                  ".dram0.bss": {
+                    "address": "0x3fc89340",
+                    "allocated": true,
+                    "bytes": 4032,
+                    "nobits": true,
+                    "sha256": null
+                  },
+                  ".dram0.data": {
+                    "address": "0x3fc87c00",
+                    "allocated": true,
+                    "bytes": 5952,
+                    "nobits": false,
+                    "sha256": "bc4093aa8855154af23488c640b1f2b90e4eb05f110d2bcb6a5621d8810c4f97"
+                  },
+                  ".dram0.dummy": {
+                    "address": "0x3fc80000",
+                    "allocated": true,
+                    "bytes": 31744,
+                    "nobits": true,
+                    "sha256": null
+                  },
+                  ".dram0.heap_start": {
+                    "address": "0x3fc8a300",
+                    "allocated": false,
+                    "bytes": 0,
+                    "nobits": false,
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  ".flash.appdesc": {
+                    "address": "0x3c020020",
+                    "allocated": true,
+                    "bytes": 256,
+                    "nobits": false,
+                    "sha256": "4d689f4d4b38ae16ae462ca1f80f5bbcb938a2613f5b822b70dd031fd3f43cb9"
+                  },
+                  ".flash.init_array": {
+                    "address": "0x3c026984",
+                    "allocated": true,
+                    "bytes": 184,
+                    "nobits": false,
+                    "sha256": "366710b6eeac3c434626882eb7b20b2467ffe8d766848cf6935e65a25019f9ef"
+                  },
+                  ".flash.rodata": {
+                    "address": "0x3c020120",
+                    "allocated": true,
+                    "bytes": 26724,
+                    "nobits": false,
+                    "sha256": "f5f6e82fc56aef8fbaab248e9a354151762ab181795a07ac58d7d8968b9af767"
+                  },
+                  ".flash.tdata": {
+                    "address": "0x3c026a3c",
+                    "allocated": true,
+                    "bytes": 16,
+                    "nobits": false,
+                    "sha256": "cf0ffc90dcbd6d7091742547c9d046f669215a8bfe7ae225201e542487388b3f"
+                  },
+                  ".flash.text": {
+                    "address": "0x42000020",
+                    "allocated": true,
+                    "bytes": 104488,
+                    "nobits": false,
+                    "sha256": "9dd0988b674c220e63146ce2014f831b6445f1fb9d844f34ff2f58db09a538f5"
+                  },
+                  ".flash_rodata_dummy": {
+                    "address": "0x3c000020",
+                    "allocated": true,
+                    "bytes": 131072,
+                    "nobits": true,
+                    "sha256": null
+                  },
+                  ".iram0.bss": {
+                    "address": "0x40387c00",
+                    "allocated": false,
+                    "bytes": 0,
+                    "nobits": false,
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  ".iram0.data": {
+                    "address": "0x40387c00",
+                    "allocated": false,
+                    "bytes": 0,
+                    "nobits": false,
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  ".iram0.end": {
+                    "address": "0x40387c00",
+                    "allocated": false,
+                    "bytes": 0,
+                    "nobits": false,
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  ".iram0.text": {
+                    "address": "0x40380000",
+                    "allocated": true,
+                    "bytes": 31522,
+                    "nobits": false,
+                    "sha256": "7b99172bbccd487b0aadb425493985fac88fef2a15d38f6852456025a459d403"
+                  },
+                  ".iram0.text_end": {
+                    "address": "0x40387b22",
+                    "allocated": true,
+                    "bytes": 222,
+                    "nobits": true,
+                    "sha256": null
+                  },
+                  ".noinit": {
+                    "address": "0x3fc89340",
+                    "allocated": true,
+                    "bytes": 0,
+                    "nobits": true,
+                    "sha256": null
+                  },
+                  ".noload": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 4,
+                    "nobits": false,
+                    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+                  },
+                  ".riscv.attributes": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 81,
+                    "nobits": false,
+                    "sha256": "f03757f77cf80b46904bbb40e842d49fd302c5c9098d1b04405b74dfd91daa77"
+                  },
+                  ".rtc.force_fast": {
+                    "address": "0x50000000",
+                    "allocated": false,
+                    "bytes": 0,
+                    "nobits": false,
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  ".rtc.force_slow": {
+                    "address": "0x50000000",
+                    "allocated": true,
+                    "bytes": 36,
+                    "nobits": false,
+                    "sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e"
+                  },
+                  ".rtc.text": {
+                    "address": "0x50000000",
+                    "allocated": false,
+                    "bytes": 0,
+                    "nobits": false,
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  ".rtc_noinit": {
+                    "address": "0x50000000",
+                    "allocated": false,
+                    "bytes": 0,
+                    "nobits": false,
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  ".rtc_reserved": {
+                    "address": "0x50001fe8",
+                    "allocated": true,
+                    "bytes": 24,
+                    "nobits": true,
+                    "sha256": null
+                  },
+                  ".shstrtab": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 496,
+                    "nobits": false,
+                    "sha256": "21723e6ace16e9279b3822c168cea75b24f351f5991293e8f23f3d4bd7fe73a3"
+                  },
+                  ".strtab": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 88987,
+                    "nobits": false,
+                    "sha256": "9fd395f2432ed42114b14fa8e001a578f5800f69132071aee1c72332f1eb64ef"
+                  },
+                  ".symtab": {
+                    "address": "0x00000000",
+                    "allocated": false,
+                    "bytes": 79488,
+                    "nobits": false,
+                    "sha256": "569f88f09eee021e7a8ee641a73ee2ed3e2df2d236663dadee965c38486a67f9"
+                  }
+                }
+              },
+              "elf_sha256": "ebe984999077831c3d0ef46b246b3e6ca459d45903a0b71424da79890024510c",
+              "embedded_elf_sha256_verified": true,
+              "file_backed_bytes": 169178,
+              "image_bytes": 170096,
+              "image_sha256": "cc2ee18f313585503f4dfd45c9a44942ad068eeb67384285fa220c8075b91829",
+              "initial_sources_sha256": "40bf8af42e43702978e19aaa4f4508647837409209d1a267e459272ecd9ac65a",
+              "locale": "C.UTF-8",
+              "map_sha256": "a5357a5acd2e8a6e7754114623495e97ffd6c0804afb8d33317d0798fe68b369",
+              "path_normalized_command_sha256": "60f8f2288f9e4b11cd1cd6a7060dda63f913f865aa2cc097d5346ae3d9918bbe",
+              "physical_operation_authorized": false,
+              "prepared_sources_sha256": "653d42bd334476a900fb4fd29b38c5bd74a0a683784e092b00cd75de0a3b14f6",
+              "reproducible_config_enabled": false,
+              "scope": "DISTINCT_PATH_TWO_CLEAN_BOUNDED_MOCK_APP_BUILDS_NOT_PRODUCT",
+              "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+              "sdk_image": "espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+              "segments": 6,
+              "source_commit": "6cfc233108eff75777685c10f34f16b86bfb3436",
+              "source_date_epoch": "1798156800",
+              "timezone": "UTC",
+              "units": 57,
+              "work_path": "/work-alt"
+            }
+          ],
+          "context_matched": true,
+          "cross_path_experiment": true,
+          "digest_equal": {
+            "appdesc_sha256": true,
+            "elf_sha256": false,
+            "image_sha256": false,
+            "map_sha256": false
+          },
+          "elf_payload_comparison": {
+            "allocated_section_differences": [],
+            "debug_section_differences": [
+              ".debug_info",
+              ".debug_line",
+              ".debug_str"
+            ],
+            "load_geometry_equal": true,
+            "load_payload_hashes_equal": true,
+            "other_section_differences": []
+          },
+          "fixed_epoch_experiment": true,
+          "physical_operation_authorized": false,
+          "product_reproducibility_verified": false,
+          "runtime_measured": false,
+          "scope": "DISTINCT_PATH_TWO_CLEAN_BOUNDED_MOCK_APP_BUILDS_NOT_PRODUCT",
+          "sizes_equal": false,
+          "status": "DIFFERENCES_OBSERVED",
+          "timestamp_equal": true
+        },
+        "comparator_test_methods_verified": 32,
+        "normal_full_test_methods_verified": 58,
+        "full_run_id": 51878408235,
+        "full_job_id": 160391762983,
+        "same_path_run_id": 51878408292,
+        "same_path_job_id": 160391763368,
+        "consistency_runs": [
+          51878408258,
+          51878408239,
+          51878408265,
+          51878408228
+        ],
+        "warning_markers": 0
+      },
+      "debug_path_mapping": {
+        "revision": 199,
+        "input_commit": "6cfc233108eff75777685c10f34f16b86bfb3436",
+        "status": "CANDIDATE_PENDING_CI",
+        "scope": "CROSS_PATH_DEBUG_PREFIX_MAP_COMPILER_EXPERIMENT_ONLY",
+        "compiler_option": "-fdebug-prefix-map=<WORK>=/thm-source",
+        "sdkconfig_unchanged": true,
+        "all_original_resource_checks_preserved": true,
+        "comparator_test_methods": 39,
+        "normal_full_test_methods": 65,
         "physical_operation_authorized": false,
         "product_tasks_closed": 0
       }

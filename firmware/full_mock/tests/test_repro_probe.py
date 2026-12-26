@@ -3,7 +3,7 @@ import copy
 import unittest
 from repro_probe import (compare, validate, require_fixed_match, SCOPE, SDK, IMAGE,
                          CONFIG, FIXED_EPOCH, CROSS_SCOPE, elf_payload_evidence,
-                         validate_payload, compare_payload)
+                         validate_payload, compare_payload, debug_map_flag, audit_debug_mapping)
 
 
 class ReproTests(unittest.TestCase):
@@ -235,6 +235,52 @@ class ReproTests(unittest.TestCase):
         self.cross_pair()
         self.b["elf_payload"]["load_segments"][0]["sha256"] = "invalid"
         with self.assertRaisesRegex(ValueError, "ELF load receipt"):
+            compare(self.a, self.b, cross_path=True)
+
+
+    def mapped_pair(self):
+        self.cross_pair()
+        for row in (self.a, self.b):
+            row.update(debug_mapping_enabled=True, debug_mapping_flag=debug_map_flag(row["work_path"]),
+                       debug_mapping_commands=100)
+
+    def test_debug_mapping_commands(self):
+        flag = debug_map_flag("/work")
+        self.assertEqual(audit_debug_mapping([{"arguments": ["gcc", flag]},
+                                               {"command": "gcc " + flag}], "/work"), 2)
+
+    def test_debug_mapping_missing_flag(self):
+        with self.assertRaisesRegex(ValueError, "debug mapping command mismatch"):
+            audit_debug_mapping([{"arguments": ["gcc", "-g"]}], "/work")
+
+    def test_debug_mapping_duplicate_flag(self):
+        flag = debug_map_flag("/work")
+        with self.assertRaisesRegex(ValueError, "debug mapping command mismatch"):
+            audit_debug_mapping([{"arguments": ["gcc", flag, flag]}], "/work")
+
+    def test_debug_mapping_matched_elf_and_bin(self):
+        self.mapped_pair()
+        self.b["map_sha256"] = "8"*64
+        result = compare(self.a, self.b, cross_path=True, mapped=True)
+        self.assertTrue(result["debug_mapping_experiment"])
+        self.assertEqual(result["status"], "MATCHED_ELF_AND_BIN")
+        self.assertFalse(result["digest_equal"]["map_sha256"])
+
+    def test_debug_mapping_wrong_receipt_flag(self):
+        self.mapped_pair()
+        self.b["debug_mapping_flag"] = debug_map_flag("/work")
+        with self.assertRaisesRegex(ValueError, "debug mapping receipt"):
+            compare(self.a, self.b, cross_path=True, mapped=True)
+
+    def test_debug_mapping_count_mismatch(self):
+        self.mapped_pair()
+        self.b["debug_mapping_commands"] += 1
+        with self.assertRaisesRegex(ValueError, "debug mapping count mismatch"):
+            compare(self.a, self.b, cross_path=True, mapped=True)
+
+    def test_debug_mapping_mode_mismatch(self):
+        self.mapped_pair()
+        with self.assertRaisesRegex(ValueError, "debug mapping mode mismatch"):
             compare(self.a, self.b, cross_path=True)
 
 

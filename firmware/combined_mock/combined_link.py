@@ -608,7 +608,10 @@ def inspect(profile,expected,marked,generated,sdk,gzip):
     page=mmu_page(config)
     return {"profile":profile,"first_party_units":len(expected),"compile_commands":len(cmds),
             "normalized_command_sha256":sha(json.dumps(cmds).encode()),
-            "path_normalized_command_sha256":sha(json.dumps(cmds).replace(str(WORK)+"/","<WORK>/").encode()),
+            "path_normalized_command_sha256":sha(json.dumps(cmds)
+                .replace("-fdebug-prefix-map="+str(WORK)+"=/thm-source",
+                         "-fdebug-prefix-map=<WORK>=/thm-source")
+                .replace(str(WORK)+"/","<WORK>/").encode()),
             "sdkconfig_sha256":sha(config.encode()),"elf_sha256":sha(data),
             "map_sha256":sha(mapfile.read_bytes()),"resources":resources,
             "modules":modules,"wifi_object":wifi,"network_objects":network_objects,"mbedtls_symbols":crypto,"witness_stack":stack_report(objects[0],WORK),

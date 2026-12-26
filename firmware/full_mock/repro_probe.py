@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import struct
+import shlex
 
 PREFIX = "THERMION_FULL_REPRO_ATTEMPT "
 SCOPE = "SAME_PATH_TWO_CLEAN_BOUNDED_MOCK_APP_BUILDS_NOT_PRODUCT"
@@ -96,7 +97,23 @@ def compare_payload(a, b):
                                          [r["sha256"] for r in b["load_segments"]]}
 
 
-def validate(row, *, cross_path=False):
+def debug_map_flag(root):
+    require(root in ("/work", "/work-alt"), "debug mapping root")
+    return "-fdebug-prefix-map=" + root + "=/thm-source"
+
+
+def audit_debug_mapping(rows, root):
+    expected = debug_map_flag(root)
+    require(type(rows) is list and bool(rows), "debug mapping command inventory")
+    for row in rows:
+        args = row.get("arguments") or shlex.split(row["command"])
+        flags = [arg for arg in args if arg.startswith("-fdebug-prefix-map=")]
+        require(flags == [expected], "debug mapping command mismatch")
+    return len(rows)
+
+
+def validate(row, *, cross_path=False, mapped=False):
+    require(not mapped or cross_path, "mapping requires cross-path experiment")
     scope = CROSS_SCOPE if cross_path else SCOPE
     require(row["scope"] == scope and type(row["attempt"]) is int and
             row["attempt"] in (1, 2), "attempt identity")
@@ -112,6 +129,11 @@ def validate(row, *, cross_path=False):
     if cross_path:
         require(row["source_date_epoch"] == FIXED_EPOCH and
                 is_digest(row["path_normalized_command_sha256"]), "cross-path context")
+        require(row.get("debug_mapping_enabled", False) is mapped, "debug mapping mode mismatch")
+        if mapped:
+            require(row["debug_mapping_flag"] == debug_map_flag(row["work_path"]) and
+                    type(row["debug_mapping_commands"]) is int and row["debug_mapping_commands"] >= 57,
+                    "debug mapping receipt")
     for key in ("compile_time_enabled", "reproducible_config_enabled"):
         require(type(row[key]) is bool, "configuration flag")
     require(row["reproducible_config_enabled"] is False, "baseline profile changed")
@@ -141,9 +163,9 @@ def validate(row, *, cross_path=False):
                 row["compile_date"] == date, "fixed epoch not honored")
 
 
-def compare(a, b, *, cross_path=False):
-    validate(a, cross_path=cross_path)
-    validate(b, cross_path=cross_path)
+def compare(a, b, *, cross_path=False, mapped=False):
+    validate(a, cross_path=cross_path, mapped=mapped)
+    validate(b, cross_path=cross_path, mapped=mapped)
     require((a["attempt"], b["attempt"]) == (1, 2), "attempt order")
     context = CONTEXT
     if cross_path:
@@ -152,6 +174,8 @@ def compare(a, b, *, cross_path=False):
                 "compiler-visible path difference missing")
         require(a["path_normalized_command_sha256"] == b["path_normalized_command_sha256"],
                 "path-normalized command mismatch")
+        if mapped:
+            require(a["debug_mapping_commands"] == b["debug_mapping_commands"], "debug mapping count mismatch")
     require(all(a[key] == b[key] for key in context), "build context mismatch")
     equal = {key: a[key] == b[key] for key in DIGESTS}
     sizes_equal = all(a[key] == b[key] for key in
@@ -174,6 +198,7 @@ def compare(a, b, *, cross_path=False):
     # Descriptor inequality localizes one difference; it is not exclusive causality.
     return {"scope": CROSS_SCOPE if cross_path else SCOPE, "context_matched": True, "attempts": [a, b],
             "cross_path_experiment": cross_path,
+            "debug_mapping_experiment": mapped,
             "elf_payload_comparison": payload_comparison,
             "fixed_epoch_experiment": a["source_date_epoch"] == FIXED_EPOCH,
             "digest_equal": equal, "sizes_equal": sizes_equal,
@@ -208,7 +233,7 @@ def read_attempt(path):
     return rows[0]
 
 
-def collect(attempt, commit, *, cross_path=False):
+def collect(attempt, commit, *, cross_path=False, mapped=False):
     import full_link as f
     alternate = cross_path and attempt == 2
     require(f.WORK == Path("/work-alt" if alternate else "/work") and not (f.c.MOCK / "build").exists() and
@@ -222,6 +247,9 @@ def collect(attempt, commit, *, cross_path=False):
     }.items():
         require(f.c.run("git", "-C", str(sdk), "hash-object", str(sdk/path)).strip() == blob,
                 "SDK description source drift")
+    require(not mapped or cross_path, "mapping requires cross-path experiment")
+    require(os.environ.get("EXTRA_CPPFLAGS", "") == (debug_map_flag(str(f.WORK)) if mapped else ""),
+            "unexpected extra compiler flags")
     initial = inventory_digest(f.inventory())
     full, packed = f.main(alternate_root=alternate)
     build = f.c.MOCK / "build"
@@ -259,7 +287,13 @@ def collect(attempt, commit, *, cross_path=False):
         row["path_normalized_command_sha256"] = full["path_normalized_command_sha256"]
         from measure_elf import parse
         row["elf_payload"] = elf_payload_evidence(elf, parse)
-    validate(row, cross_path=cross_path)
+        row["debug_mapping_enabled"] = mapped
+        if mapped:
+            commands = json.loads((build / "compile_commands.json").read_text())
+            row["debug_mapping_flag"] = debug_map_flag(str(f.WORK))
+            row["debug_mapping_commands"] = audit_debug_mapping(commands, str(f.WORK))
+            require(row["debug_mapping_commands"] == full["compile_commands"], "debug mapping inventory drift")
+    validate(row, cross_path=cross_path, mapped=mapped)
     print(PREFIX + json.dumps(row, sort_keys=True), flush=True)
 
 
@@ -270,18 +304,21 @@ if __name__ == "__main__":
     p.add_argument("attempt", type=int, choices=(1, 2))
     p.add_argument("commit")
     p.add_argument("--cross-path", action="store_true")
+    p.add_argument("--map-debug-paths", action="store_true")
     p = sub.add_parser("compare")
     p.add_argument("first")
     p.add_argument("second")
     p.add_argument("--require-fixed-match", metavar="COMMIT")
     p.add_argument("--expect-commit", metavar="COMMIT")
     p.add_argument("--cross-path", action="store_true")
+    p.add_argument("--map-debug-paths", action="store_true")
     args = parser.parse_args()
     if args.mode == "collect":
-        collect(args.attempt, args.commit, cross_path=args.cross_path)
+        collect(args.attempt, args.commit, cross_path=args.cross_path, mapped=args.map_debug_paths)
     else:
         require(Path(args.first).resolve() != Path(args.second).resolve(), "same receipt path")
-        result = compare(read_attempt(args.first), read_attempt(args.second), cross_path=args.cross_path)
+        result = compare(read_attempt(args.first), read_attempt(args.second),
+                         cross_path=args.cross_path, mapped=args.map_debug_paths)
         if args.expect_commit is not None:
             require(all(row["source_commit"] == args.expect_commit for row in result["attempts"]),
                     "checkout receipt mismatch")
