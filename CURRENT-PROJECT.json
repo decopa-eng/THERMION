@@ -7556,7 +7556,7 @@
         "WIFI-04"
       ],
       "priority": "PRODUCT_ADMISSION_AND_MATCHED_EVIDENCE_INTAKE",
-      "next": "Remaining NR-03-04 context evidence needs generated call/link context analysis plus target timing. Prioritize concrete integration tests for 40 remaining unanchored bindings and actual qualified target evidence; 17 requirements lack direct partial anchors, all 249 formal decisions remain pending. No physical authority.",
+      "next": "Prioritize real mock integration for remaining 40 binding gaps where contract endpoints exist, otherwise implement bounded missing interfaces only with admitted scope. Remaining 16 unanchored requirements need qualified target measurement/protection/board/metrology/plant or independent evidence. NR-03-04 partial host generated observation does not establish ESP32-C3 context or timing. All 249 formal decisions remain open.",
       "product_build_authorized": false,
       "independent_review": false,
       "physical_operation_authorized": false,
@@ -8447,7 +8447,46 @@
           "verified_ci_run_id": 52006234167,
           "verified_ci_job_id": 160797753624,
           "ci_negative_cases_rejected": 16,
-          "documentation_ci_run_id": 52006234202
+          "documentation_ci_run_id": 52006234202,
+          "latest_consistency_run_ids": [
+            52006394322,
+            52006394337,
+            52006394308
+          ]
+        },
+        "execution_context_review": {
+          "revision": 275,
+          "ledger": "spec/review/TECHNICAL-EVIDENCE-REV275.json",
+          "ledger_commit": "4fcec13358d40be23be865bbf1513cfa53f093eb",
+          "ledger_blob_sha": "6cf522af2b974d365231b1764964096b4d18912f",
+          "checker_commit": "caa72b8363f62ca5985113dd11280e5e94392ab1",
+          "checker_blob_sha": "535ba5d7bd3a868f58fd312694015cb213e6340b",
+          "context_ci_run_ids": [
+            52006903613,
+            52007103217
+          ],
+          "hal_fix_commit": "2317fb8fa2fedd4057c5ac445db20202b99457d4",
+          "hal_regression_run_ids": [
+            52006814610,
+            52006814620,
+            52006814625,
+            52006814669,
+            52006814684,
+            52006814693,
+            52006814745
+          ],
+          "requirements_with_partial_assertion_anchor": 73,
+          "requirements_without_direct_assertion_anchor": 16,
+          "remaining_with_host_or_host_model_tier": 0,
+          "remaining_with_build_tier": 0,
+          "bindings_with_partial_fixture_assertion": 22,
+          "bindings_without_partial_fixture_assertion": 40,
+          "formal_independent_pending": 249,
+          "product_tasks_closed": 0,
+          "local_logic_selftest_negative_cases": 16,
+          "ci_status": "PENDING_OR_NOT_YET_VERIFIED",
+          "physical_operation_authorized": false,
+          "product_acceptance": false
         }
       }
     },
