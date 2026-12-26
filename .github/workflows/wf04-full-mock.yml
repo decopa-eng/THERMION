@@ -45,5 +45,6 @@ jobs:
           docker pull "$image"
           docker run --rm --network none -v "$RUNNER_TEMP/full:/work" -w /work/full_mock "$image" bash -ec '
             git config --global --add safe.directory "$IDF_PATH"
+            python3 -m unittest discover -s tests -p "test_*.py" -v
             python3 full_link.py
           '

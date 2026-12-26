@@ -47,9 +47,13 @@ def compare_static(full,layout):
             ref["scope"]=="FULL_BOUNDED_MOCK_STATIC_REGRESSION_NOT_PRODUCT_BUDGET","reference identity")
     require(full["sdkconfig_sha256"]==ref["config_sha256"],"static reference config drift")
     resources=full["resources"]
-    actual={r["name"]:r for r in resources["sections"] if r["allocated"]}
+    require(all(type(r["allocated"]) is bool for r in resources["sections"]),
+            "section allocation flag type")
+    allocated=[r for r in resources["sections"] if r["allocated"]]
+    actual={r["name"]:r for r in allocated}
     expected={r["name"]:r for r in ref["sections"]}
-    require(len(expected)==14 and len(actual)==14 and set(actual)==set(expected),"section inventory drift")
+    require(len(ref["sections"])==len(expected)==len(allocated)==len(actual)==14 and
+            set(actual)==set(expected),"section inventory drift")
     limits=0
     for name,old in expected.items():
         row=actual[name]
@@ -60,15 +64,21 @@ def compare_static(full,layout):
         if name in (".flash_rodata_dummy",".iram0.text_end"): continue
         require(row["bytes"]<=old["bytes"],"section growth "+name)
         limits+=1
-    require(resources["allocated_file_backed_section_bytes"]<=ref["file_backed_bytes"],
-            "full ELF file-backed growth")
+    # Reconcile the aggregate against the unique, validated section rows.
+    # A malformed or underreported total cannot bypass the tighter cap.
+    file_backed=resources["allocated_file_backed_section_bytes"]
+    require(type(file_backed) is int and
+            file_backed==sum(r["bytes"] for r in allocated if not r["nobits"]),
+            "file-backed section total mismatch")
+    require(file_backed<=ref["file_backed_bytes"],"full ELF file-backed growth")
     # Rev173 exact target receipt; tighten the aggregate cap without
     # replacing the original independent section or function reference.
     require(resources["allocated_file_backed_section_bytes"]<=169256,
             "Rev173 full ELF file-backed growth")
     # Tail growth may accompany IRAM code savings. Bound the shared region
     # using its alias section; never count the dummy as physical RAM.
-    require(layout["combined"]["shared_dram_alias_bytes"]<=expected[".dram0.dummy"]["bytes"],
+    alias=layout["combined"]["shared_dram_alias_bytes"]
+    require(type(alias) is int and 0<=alias<=expected[".dram0.dummy"]["bytes"],
             "shared alias region growth")
     records=full["all_first_party_frames"]
     extension={k for k in records if k.startswith(("printer_mock/","update_mock/","extended_mock/"))}

@@ -848,6 +848,15 @@
         "combined_status_at_observation": "SUCCESS",
         "receipt": "WF10-HTTP-REUSE-REV115-RECEIPT.json"
       }
+    },
+    "full_mock_guard_hardening": {
+      "revision": 180,
+      "input_commit": "2f46619d2a28bba46b8b49b64d55ddfa1547f2b6",
+      "status": "CANDIDATE_PENDING_CI",
+      "scope": "OFFLINE_STATIC_EVIDENCE_VALIDATION_ONLY",
+      "test_methods": 11,
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0
     }
   },
   "wf06": {
@@ -76497,7 +76506,7 @@
     "u1_begin_preflight_experiment": {
       "revision": 177,
       "input_commit": "4a3f62c832b1f35cbdca34b51ed01cbf3200017d",
-      "status": "REJECTED_FLASH_SECTION_GROWTH_RESTORATION_PENDING_CI",
+      "status": "REJECTED_FLASH_SECTION_GROWTH_RESTORATION_VERIFIED",
       "scope": "PRIVATE_U1_REPEATED_BEGIN_PREFLIGHT_ONLY",
       "baseline_begin_frame_bytes": 160,
       "added_checks": 12,
@@ -76551,13 +76560,44 @@
         "warning_markers": 0
       },
       "restoration": {
-        "status": "SOURCE_RESTORED_REGRESSION_PENDING",
+        "status": "HOST_AND_TARGET_REGRESSION_VERIFIED",
         "baseline_commit": "4a3f62c832b1f35cbdca34b51ed01cbf3200017d",
         "restored_path": "firmware/printer_mock/snapmaker_u1.cpp",
         "restored_blob": "9b2dc6c66d497d84510588ae13a850832a3d3439",
         "added_tests_retained": 12,
         "physical_operation_authorized": false,
-        "product_tasks_closed": 0
+        "product_tasks_closed": 0,
+        "tested_commit": "2f46619d2a28bba46b8b49b64d55ddfa1547f2b6",
+        "host": {
+          "run_id": 51868832918,
+          "jobs": [
+            160360823252,
+            160360823576
+          ],
+          "checkout_verified": true,
+          "checks_per_profile": 279568,
+          "u1_checks_per_profile": 1112,
+          "ctest_per_profile": 10,
+          "python_methods": 35,
+          "warning_and_sanitizer_error_markers": 0
+        },
+        "full": {
+          "run_id": 51868832896,
+          "job_id": 160360823280,
+          "checkout_verified": true,
+          "packed_bytes": 170176,
+          "section_limits": 12,
+          "function_limits": 109,
+          "regressions": 0,
+          "warning_markers": 0
+        },
+        "extension": {
+          "run_id": 51868832904,
+          "job_id": 160360823065,
+          "checkout_verified": true,
+          "file_backed_bytes": 140982,
+          "warning_markers": 0
+        }
       }
     }
   }
