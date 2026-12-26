@@ -143,9 +143,12 @@ MockControlSnapshot MockSensor::control_snapshot(std::optional<Tick> now) noexce
         c.synthetic_mean = newest.synthetic_value;
         // Re-evaluate predecessor freshness at read time; never extend its age.
         if (prior && *now >= prior->time && *now-prior->time <= config_.maximum_age) {
-            auto const sum = static_cast<std::int64_t>(newest.synthetic_value) +
-                             static_cast<std::int64_t>(prior->value);
-            c.synthetic_mean = static_cast<std::int32_t>(sum/2);
+            // In C++23 the signed right shift rounds toward negative infinity.
+            // (a & b) + ((a ^ b) >> 1) is floor((a+b)/2), within int32.
+            // Correct only negative odd sums to preserve truncation toward zero.
+            auto const differing = newest.synthetic_value ^ prior->value;
+            auto const floor_mean = (newest.synthetic_value & prior->value) + (differing >> 1);
+            c.synthetic_mean = floor_mean + (floor_mean < 0 && (differing & 1) != 0);
             c.predecessor_sequence = prior->sequence;
             c.predecessor_time = prior->time;
         }

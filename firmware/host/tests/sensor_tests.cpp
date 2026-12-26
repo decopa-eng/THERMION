@@ -341,6 +341,35 @@ int main() {
     check(strict_skew.submit(obs(a),10)==valid && strict_skew.submit(obs(b,1,1,11),11)==valid,"strict skew inputs");
     check(strict_skew.snapshot(11).status==SnapshotStatus::incoherent &&
           strict_skew.control_snapshot(11).status==SnapshotStatus::incoherent,"zero-skew mismatch");
+    // Cross every sign/parity boundary and both int32 endpoints against
+    // the original wide arithmetic. Reverse sample order on the other
+    // channel and verify that history metadata is unchanged.
+    constexpr std::int32_t mean_values[]{
+        std::numeric_limits<std::int32_t>::min(),
+        std::numeric_limits<std::int32_t>::min()+1,
+        -10001,-3,-2,-1,0,1,2,3,
+        std::numeric_limits<std::int32_t>::max()-1,
+        std::numeric_limits<std::int32_t>::max()};
+    for(auto first:mean_values) for(auto second:mean_values) {
+        MockSensor owner(config);
+        auto x=obs(a),y=obs(b);
+        x.synthetic_value=first; y.synthetic_value=second;
+        check(owner.submit(x,10)==valid && owner.submit(y,10)==valid,"mean reference first pair");
+        x=obs(a,2,2,11); y=obs(b,2,2,11);
+        x.synthetic_value=second; y.synthetic_value=first;
+        check(owner.submit(x,11)==valid && owner.submit(y,11)==valid,"mean reference second pair");
+        auto const out=owner.control_snapshot(11);
+        check(out.status==coherent && out.channels[0] && out.channels[1],"mean reference coherent pair");
+        auto const expected=static_cast<std::int32_t>((static_cast<std::int64_t>(first)+second)/2);
+        check(out.channels[0] && out.channels[1] &&
+              out.channels[0]->synthetic_mean==expected && out.channels[1]->synthetic_mean==expected,
+              "mean reference exact truncation");
+        check(out.channels[0] && out.channels[1] &&
+              out.channels[0]->predecessor_sequence==1 && out.channels[1]->predecessor_sequence==1 &&
+              out.channels[0]->predecessor_time==10 && out.channels[1]->predecessor_time==10 &&
+              out.channels[0]->sequence==2 && out.channels[1]->sequence==2,
+              "mean reference provenance");
+    }
     std::printf("THERMION_SENSOR_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
