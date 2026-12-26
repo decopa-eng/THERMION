@@ -11,6 +11,15 @@ HEADER = re.compile(r"^([0-9a-f]+) <(.+)>:$")
 INSTRUCTION = re.compile(r"^\s*([0-9a-f]+):\s+([a-z][a-z0-9.]*)\s*(.*?)\s*$")
 TARGET = re.compile(r"^([0-9a-f]+)\s+<(.+)>$")
 TRANSFER = {"call", "callq", "jmp", "jmpq"}
+PREFIX = {"notrack", "bnd", "rep", "repz", "repnz", "data16", "addr32"}
+
+def decode_transfer(op, operand):
+    while op in PREFIX:
+        parts = operand.split(None, 1)
+        if not parts:
+            raise ValueError("empty instruction prefix")
+        op, operand = parts[0], parts[1] if len(parts)==2 else ""
+    return op, operand
 
 def require(ok, message):
     if not ok:
@@ -36,7 +45,7 @@ def parse(raw):
             active["instructions"].append((pc, m[2], m[3]))
         else:
             raise ValueError("unrecognized disassembly line: " + line)
-    require(functions and all(f["instructions"] for f in functions.values()), "missing instruction inventory")
+    require(functions and all(f["instructions"] and f["instructions"][0][0]==a for a,f in functions.items()), "missing entry instruction")
     return functions
 
 def observe(functions, root):
@@ -55,7 +64,8 @@ def observe(functions, root):
             continue
         own = {pc for pc, _, _ in f["instructions"]}
         for pc, op, operand in f["instructions"]:
-            if op not in TRANSFER and not op.startswith("j"):
+            op, operand = decode_transfer(op, operand)
+            if op not in TRANSFER and not op.startswith(("j", "loop")):
                 continue
             if operand.startswith("*"):
                 indirect.add((f["name"], pc, op))
@@ -98,14 +108,21 @@ def selftest():
     out = observe(f, "main")
     require(out["reachable_entries"] == ["external@plt","helper","main"],"fixture reachability")
     require(len(out["direct_transfers"])==2 and len(out["indirect_sites"])==1 and len(out["unresolved_sites"])==1 and out["external_plt_boundaries"]==["external@plt"],"fixture boundaries")
+    prefixed = sample.replace("call *%rax","notrack call *%rax").replace("jmp 3000","bnd jmp 3000")
+    require(observe(parse(prefixed),"main")==out,"prefixed transfer equivalence")
+    looped=sample.replace("jne 100a <main+0xa>","loop 2000 <helper>")
+    require(("main","helper","loop") in observe(parse(looped),"main")["direct_transfers"],"loop transfer")
     count=0
-    for bad in ("",sample+"\nunparsed",sample.replace("2000 <helper>:","1000 <helper>:"),sample.replace("2005: ret","1999: ret")):
+    for bad in ("",sample+"\nunparsed",sample.replace("2000 <helper>:","1000 <helper>:"),sample.replace("2005: ret","1999: ret"),sample.replace("2000: call","2001: call")):
         try: parse(bad)
         except ValueError: count+=1
         else: raise AssertionError("invalid disassembly accepted")
     try: observe(f,"missing")
     except ValueError: count+=1
     else: raise AssertionError("missing root accepted")
+    try: observe(parse(sample.replace("call *%rax","notrack")),"main")
+    except ValueError: count+=1
+    else: raise AssertionError("empty prefix accepted")
     return count
 
 def main(binary):
