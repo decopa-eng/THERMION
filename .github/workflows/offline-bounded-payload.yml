@@ -1,0 +1,37 @@
+name: Offline bounded payload design witness
+on:
+  push:
+    paths:
+      - 'tools/offline/transport_session_model.hpp'
+      - 'tools/offline/bounded_session_payload.hpp'
+      - 'tools/test_bounded_session_payload.cpp'
+      - '.github/workflows/offline-bounded-payload.yml'
+  pull_request:
+    paths:
+      - 'tools/offline/transport_session_model.hpp'
+      - 'tools/offline/bounded_session_payload.hpp'
+      - 'tools/test_bounded_session_payload.cpp'
+      - '.github/workflows/offline-bounded-payload.yml'
+permissions:
+  contents: read
+jobs:
+  offline-payload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        sanitizer: [OFF, ON]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compile isolated fixed-capacity byte assembly witness
+        shell: bash
+        run: |
+          set -euo pipefail
+          opts=()
+          if [[ "${{ matrix.sanitizer }}" == "ON" ]]; then
+            opts=(-fsanitize=address,undefined -fno-omit-frame-pointer -no-pie)
+          fi
+          g++ -std=gnu++23 -O1 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror "${opts[@]}" tools/test_bounded_session_payload.cpp -o /tmp/thm-offline-payload
+          ASAN_OPTIONS=halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 /tmp/thm-offline-payload
