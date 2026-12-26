@@ -1008,7 +1008,14 @@
       ],
       "test_methods": 9,
       "physical_operation_authorized": false,
-      "product_tasks_closed": 0
+      "product_tasks_closed": 0,
+      "tested_candidate_commit": "0d3a2e0caff3b3ae6f6f9b8f28bddb4839daa8cb",
+      "initial_comparison_run_id": 51875938337,
+      "initial_full_run_id": 51875938347,
+      "correction": {
+        "scope": "CI_TEST_IMPORT_PATH_AND_CHECKOUT_BINDING_ONLY",
+        "status": "PENDING_CI"
+      }
     }
   },
   "wf06": {
