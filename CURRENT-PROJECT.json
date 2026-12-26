@@ -7556,7 +7556,7 @@
         "WIFI-04"
       ],
       "priority": "PRODUCT_ADMISSION_AND_MATCHED_EVIDENCE_INTAKE",
-      "next": "Rev262 all six workflows verified. Product path blocked pending qualified WF05/D07/D12 evidence, reviewed WF15 feature/provider selection and independent WF02/WF16 scope admission (issue #2). No new synthetic expansion absent a concrete defect.",
+      "next": "Owner assigned all executable technical verification to assistant. Perform requirements-to-evidence review, fix concrete deficiencies, and classify missing qualified evidence explicitly. Do not wait for a separate software agent to conduct same-agent technical work; genuine independent acceptance and physical evidence remain distinct.",
       "product_build_authorized": false,
       "independent_review": false,
       "physical_operation_authorized": false,
@@ -7990,9 +7990,9 @@
         ],
         "product_blocker_issue": 2,
         "product_blocker_issue_open": true,
-        "latest_verified_software_commit": "4cf67323873840fbeb1c2b2815da021b6f790119",
+        "latest_verified_software_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
         "latest_verified_software_workflows": 6,
-        "latest_review_revision": 263,
+        "latest_review_revision": 264,
         "product_blocker_issue_uncompleted_items": 5,
         "product_blocker_issue_comments": 0
       },
@@ -8036,6 +8036,43 @@
         "audit_cases_per_invocation": 39,
         "audit_invocations_verified": 3,
         "warning_error_markers_in_inspected_jobs": 0
+      },
+      "technical_review_assignment": {
+        "revision": 264,
+        "date": "2026-12-26",
+        "owner_statement": "bağımsız doğrulamayı sen yapacaksın",
+        "assignee": "Ajan 00 / assistant, functional technical reviewer",
+        "status": "OWNER_ASSIGNED_TECHNICAL_REVIEW",
+        "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
+        "separate_software_agent_wait_required": false,
+        "formal_independent_acceptance_claimed": false,
+        "product_admission": false,
+        "physical_operation_authorized": false,
+        "reference_implementation_copy_or_adaptation": false,
+        "decision_inventory": "spec/review/DECISIONS.json",
+        "decision_inventory_rows": 249,
+        "decision_types": {
+          "REQUIREMENT": 89,
+          "SAFETY": 14,
+          "FEATURE": 18,
+          "OPEN_DECISION": 17,
+          "RISK": 16,
+          "MODULE": 33,
+          "PORT": 62
+        },
+        "formal_decisions_closed": 0,
+        "verified_baseline": "6d95e43e995407f50fc2faca756fb119d21f2c63",
+        "verified_workflow_run_ids": [
+          51995024704,
+          51995024656,
+          51995024668,
+          51995024802,
+          51995024707,
+          51995024702
+        ],
+        "review_preparation_job_id": 160761767568,
+        "development_job_id": 160761767478,
+        "product_tasks_closed": 0
       }
     },
     "first_party_symbol_observation": {
