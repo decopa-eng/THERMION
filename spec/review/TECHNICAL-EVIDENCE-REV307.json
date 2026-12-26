@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "revision": 307,
+  "status": "TARGET_MOCK_NEGATIVE_WITNESS_VERIFIED",
+  "scope": "SAME_AGENT_TARGET_MOCK_UNAVAILABLE_INDICATOR_NEGATIVE_WITNESS",
+  "tested_commit": "ba46b3e68fb6a1aefe22fd309be92cc4ac792ec1",
+  "source_blobs": {
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923",
+    "spec/MODULE-PORTS.json": "c2a2dfb84359d285d6e76852226c88c73991fd76",
+    "firmware/host/components/thm_contracts/include/thm/target_indicator_contracts.hpp": "f01dfb85f4e28669085b3ef0bc7f80d79450f888",
+    "firmware/target_mock/components/thm_hal/include/thm/mock_unavailable_indicator.hpp": "5d0286bb05b17aac01d519116527e94eb78e88cc",
+    "firmware/target_mock/main/unavailable_indicator_bridge.hpp": "fbb75a62c624422155657cb8631441b750925f82",
+    "firmware/target_mock/main/unavailable_indicator_witness.hpp": "f55a0766a50076071b613ccdb23e891d586cc67e",
+    "tools/prepare_target_indicator_witness.py": "e8252dcbfd8f437dfc3395e04cf3c6eeaacc7a55",
+    ".github/workflows/target-indicator-unavailable.yml": "e01828a587933f994f3c87bb99771fe29f6343dd",
+    "firmware/target_mock/main/unavailable_composition.cpp": "48058526dadef4c7143109b6c6b63e7d2e6708aa",
+    "firmware/target_mock/native_check.py": "ea422a31c6fa317bad759858689d71b0ab1e4cec",
+    "firmware/target_mock/verify_link.py": "b32cb4816845011f8252a096086ec65c6c21e9b5",
+    "firmware/target_mock/measure_elf.py": "91baf8981e166e9f74815033538a42d480e3cc44",
+    "firmware/target_mock/components/thm_hal/mock_hal.cpp": "b21b195e1ade02b4f3dbe237f1e939705c8aefcd",
+    "firmware/target_mock/components/thm_hal/include/thm/mock_hal.hpp": "1cdf0bdd3799cbfb8a085eab752410a1c49bfb40",
+    "firmware/target_mock/components/thm_board/include/thm/mock_board.hpp": "d44f464c423d7ed83ca4947373dec2cf81b910cb",
+    "firmware/target_mock/components/thm_board/mock_board.cpp": "9cf5ab00edc912f1a84890f086547227caa82200",
+    "firmware/host/components/thm_local_ui/include/thm/mock_local_indicator.hpp": "242c1890d83e5f0ada2bebbb65e69c042f789cb1",
+    "firmware/host/components/thm_local_ui/include/thm/mock_local_ui.hpp": "e87620669ba5f0a8ce553eb4db2bb8f724ac82c7",
+    "firmware/host/components/thm_local_ui/mock_local_ui.cpp": "d7c72b74917d32d8aeb90a84bd9738e10b472c79",
+    "firmware/host/components/thm_diagnostics/include/thm/mock_diagnostics.hpp": "7f1ed05fc4687c8882c659f133976d0d7988b36b",
+    "firmware/host/components/thm_diagnostics/mock_diagnostics.cpp": "a5dd1af2a337ce25a5c4b540b5e47e8bebc88ebe",
+    "firmware/host/components/thm_contracts/include/thm/local_ui_contracts.hpp": "732a942d9d1c81fe9f49f3e23fad162d463859fa",
+    "firmware/host/components/thm_contracts/include/thm/diagnostic_contracts.hpp": "c1499cd45b0a3156303b4b36e694754b9476d552",
+    "firmware/target_mock/main/CMakeLists.txt": "cce444fe800ab0ae7ac5f72b6d214cd8d44e85b2",
+    "firmware/target_mock/sdkconfig.defaults": "ff5526652ec9e051198c1c22ca51f592c9d7619d",
+    "spec/review/TECHNICAL-EVIDENCE-REV306-PENDING.json": "83991f48df81184e3a8dbd980fa98cf0c6296b12",
+    "spec/review/TECHNICAL-EVIDENCE-REV305.json": "f8eba659c65126d92f93c775554842dc14e764ef",
+    "spec/review/REMAINING-PORT-PROFILES-REV305.json": "6af9e69a7fd39da34742d4fb8c2418da8cd1a530"
+  },
+  "previous_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV305.json",
+    "blob_sha": "f8eba659c65126d92f93c775554842dc14e764ef"
+  },
+  "profile_audit": {
+    "path": "spec/review/REMAINING-PORT-PROFILES-REV305.json",
+    "blob_sha": "6af9e69a7fd39da34742d4fb8c2418da8cd1a530"
+  },
+  "binding": {
+    "id": "BIND-48",
+    "port": "local_indicator",
+    "provider": "thm_hal",
+    "consumers": [
+      "thm_local_ui"
+    ],
+    "disposition": "PARTIAL_TARGET_MOCK_NEGATIVE_WITNESS_ANCHORED",
+    "runtime_binding_verified": false,
+    "product_acceptance": false,
+    "independent_acceptance": false
+  },
+  "ci": {
+    "run_id": 52022611701,
+    "job_id": 160850217541,
+    "checkout_verified": true,
+    "conclusion": "success",
+    "native_checks_per_profile": 15,
+    "composition_checks_per_profile": 23,
+    "compile_time_checks": 4,
+    "profiles": [
+      "OFF",
+      "ON"
+    ],
+    "parser_negative_cases": 12,
+    "canonical_composition_blob": "48058526dadef4c7143109b6c6b63e7d2e6708aa",
+    "overlay_composition_blob": "8eb3a81a7023af087b624b8d5b9b4e2d0a4a4a3c",
+    "canonical_checkout_unchanged": true,
+    "witness_marker_retained": true,
+    "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "link": {
+      "elf_bytes": 3717764,
+      "elf_sha256": "d7c40087dd2dccdbb07c8cf04fb418ffd7c802d68e16c02204bbe193d0e2e967",
+      "first_party": {
+        "host/components/thm_app/foundation.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "d81deea2bb042cf715eb3683b2bbb2dc02b4ed8db7a4f0842e5743eacb8b2101"
+        },
+        "host/components/thm_config/mock_config.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "dd448cf2c6c5ceace61f1c907a87b506e56099f228c4d42754706d67ecf8871a"
+        },
+        "host/components/thm_config/mock_fault_journal.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "5f3288843d3a4229e3422022b4e070f7bc3bd6d6d3aacf457560db1f2205a8f6"
+        },
+        "host/components/thm_diagnostics/mock_diagnostics.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "e28415f3a23462a06968efc193ce093e6e73030ecc6286d4b4846eb88c3f7dac"
+        },
+        "host/components/thm_fan/mock_fan.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "41180b97f36ae0864057ea5205b29c4c9cfb718c019305b9fa25f9dbc8cc783e"
+        },
+        "host/components/thm_heater/mock_heater.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "080324e3f518af809e45cfde4c32b5ac0fd46db910017d9648f755cecf6c5815"
+        },
+        "host/components/thm_local_ui/mock_local_ui.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "bd0984c3cb9218ec36dc02d59121a0dbfa2039b700b494c9594a9cd0ed9fbbb1"
+        },
+        "host/components/thm_modes/mock_modes.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "a6bd5f31c4fae997cb8064147169f500b5d8db709d41b1ce49bb54fdf45039dc"
+        },
+        "host/components/thm_output_gate/mock_output_gate.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "c5d4eceee74c1aa9eb0709f79795206be2d5a971f7c6fd2309803886b89ef9f9"
+        },
+        "host/components/thm_regulation/mock_regulation.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "c45bdd8c8d4aa3fa2d33356c4aad92f4dea160ccaee800e5df5039acfe2ed293"
+        },
+        "host/components/thm_runtime/runtime.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "4e39819c26243e251fd707cd09eb76b15aeb63c03ae0ebfe84f8a342ffe6c266"
+        },
+        "host/components/thm_safety/mock_safety.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "935e053d264f8f616ea401f87f124c7ab057c010fa17f611a488addb42ecf6e9"
+        },
+        "host/components/thm_sensor/mock_sensor.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "a3c25d0b4176ca0c908f8154136cc0ad327acd731bf5090709c4ff0108e309e9"
+        },
+        "target_mock/components/thm_board/mock_board.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "0ced32b4c7f2e121849d8794387c82072c0e82cfa0d10c94a16ebde6d79d926f"
+        },
+        "target_mock/components/thm_hal/mock_hal.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "c38fdefa7448448f51ccfa174300a7975ea9b92d9d7b1c4eca68ae0e71d8536d"
+        },
+        "target_mock/components/thm_storage/mock_unavailable_storage.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "6762d22a02ce78649c72760d0bbf525b3fc9ddffe962669d79701b18746cb51a"
+        },
+        "target_mock/main/entry.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "3dabb2584215bdc9e1c6fc6d29f3b19db4afe99a431d8019babfbc81cbb1fa7d"
+        },
+        "target_mock/main/unavailable_composition.cpp": {
+          "effective_standard": "-std=gnu++23",
+          "source_sha256": "aae6690505c9c707b69844356e9711777de9c6ecb26f4af03e09dac86c28b535"
+        }
+      },
+      "libc": "Picolibc",
+      "map_bytes": 2302484,
+      "map_sha256": "c2b0607b31219dc5acbebc272dd062e2606daa5a9c6d5221d8a59d3f87aee873",
+      "passed": true,
+      "physical_operation_authorized": false,
+      "product_link_accepted": false,
+      "scope": "UNAVAILABLE_PROVIDER_LINK_ONLY",
+      "sdk_generated": {
+        "target_mock/build/project_elf_src_esp32c3.c": {
+          "classification": "SDK_GENERATED_LINK_STUB",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "target_mock/build/x509_crt_bundle.S": {
+          "classification": "SDK_GENERATED_CERTIFICATE_BUNDLE_ASSEMBLY",
+          "sha256": "a2e0c1be3bd0cba678e015db16a094854d26ce9e6e1fe5603d1eb261bf867f74"
+        }
+      },
+      "sdk_source_inventory": {
+        "relative_path_inventory_sha256": "4fec1347fc54dde5deefbc534faf279c587cda9dc58a5b8ada9c0f62e438e0da",
+        "unique_sources": 456
+      },
+      "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+      "target": "esp32c3"
+    },
+    "previous_final_regressions": [
+      52022829112,
+      52022829127,
+      52022829115
+    ]
+  },
+  "source_recheck": {
+    "matched": 25,
+    "total": 25
+  },
+  "port_gap_rows": [
+    {
+      "id": "BIND-14",
+      "port": "raw_actuator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-20",
+      "port": "network_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-23",
+      "port": "remote_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-24",
+      "port": "application_ingress",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-25",
+      "port": "api_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-26",
+      "port": "api_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-27",
+      "port": "wifi_setup",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-28",
+      "port": "credential_store",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-29",
+      "port": "printer_http",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-30",
+      "port": "printer_mqtt",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-31",
+      "port": "printer_ws",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-32",
+      "port": "printer_observation_bambu",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-33",
+      "port": "printer_observation_klipper",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-34",
+      "port": "printer_observation_snapmaker",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-35",
+      "port": "printer_observation_prusa",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-36",
+      "port": "maintenance_admission",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-37",
+      "port": "maintenance_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-38",
+      "port": "flash_operation_lease",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-39",
+      "port": "update_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-57",
+      "port": "http_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-58",
+      "port": "mqtt_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-59",
+      "port": "websocket_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-60",
+      "port": "boot_evidence",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-61",
+      "port": "maintenance_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-62",
+      "port": "maintenance_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 0,
+    "new_partial_assertion_anchors": 0,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 1,
+    "bindings_with_partial_fixture_assertion": 37,
+    "bindings_without_partial_fixture_assertion": 25
+  },
+  "limitations": [
+    "Negative target mock witness only, native refusal tests and ELF link; no qualified indicator service, physical GPIO, target execution or positive delivery.",
+    "Witness boundary pins and full translation-unit SHA256 inventory are distinct; overlay composition intentionally differs from canonical source.",
+    "No product acceptance or independent review. Remaining 25 unanchored ports are product_candidate only."
+  ],
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
