@@ -1,0 +1,3134 @@
+{
+  "schema_version": 1,
+  "revision": 268,
+  "source_commit": "4923bfc9db960328a5cd40c5c554a43f8142968b",
+  "scope": "RECORDED_MOCK_INPUT_OWNERSHIP_AND_DESIGN_BINDING_REVIEW_NOT_RUNTIME_PROOF",
+  "source_blobs": {
+    "spec/MODULE-GRAPH.json": "73c1686d66c85cb6f1798b738362685abee5ef8b",
+    "spec/MODULE-PORTS.json": "c2a2dfb84359d285d6e76852226c88c73991fd76",
+    "spec/review/TECHNICAL-EVIDENCE-REV265.json": "db83c0b23188e092f1b9f5674c638f18b1d167ec",
+    "spec/review/TECHNICAL-EVIDENCE-REV267.json": "e8824dd3327cd866f9b61aa4a5dfd120dc8da960",
+    "firmware/full_mock/dependency-reference-rev231.json": "88166aa1520a72059b1703ed62e1bba10c338bcb",
+    "firmware/host/tests/config_tests.cpp": "64dc071938ef8352321ab5ddd0870e04adc72056",
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923"
+  },
+  "rev267_ci_verified": [
+    51999368832,
+    51999368817,
+    51999368801,
+    51999368799
+  ],
+  "historical_owner_audit": {
+    "tested_commit": "b11dab275ad00027a91f4069a7d5246d437bf9d2",
+    "run_id": 51961572605,
+    "job_id": 160655800975,
+    "tests": 168,
+    "scope": "Historical bounded transitive mock owner audit; not current runtime wiring."
+  },
+  "modules": [
+    {
+      "id": "thm_contracts",
+      "category": "DIRECT_MOCK_HEADER_ONLY",
+      "declared_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "public_deps": [],
+      "private_deps": [],
+      "recorded_units": [],
+      "recorded_other_inputs": [
+        "host/components/thm_contracts/include/thm/config_contracts.hpp",
+        "host/components/thm_contracts/include/thm/contracts.hpp",
+        "host/components/thm_contracts/include/thm/diagnostic_contracts.hpp",
+        "host/components/thm_contracts/include/thm/fault_record_contracts.hpp",
+        "host/components/thm_contracts/include/thm/gate_contracts.hpp",
+        "host/components/thm_contracts/include/thm/local_ui_contracts.hpp",
+        "host/components/thm_contracts/include/thm/mode_contracts.hpp",
+        "host/components/thm_contracts/include/thm/regulation_contracts.hpp",
+        "host/components/thm_contracts/include/thm/safety_contracts.hpp",
+        "host/components/thm_contracts/include/thm/sensor_contracts.hpp",
+        "host/components/thm_contracts/include/thm/thermal_intent_contracts.hpp",
+        "network_mock/components/thm_contracts/include/thm/auth_mock_contracts.hpp",
+        "network_mock/components/thm_contracts/include/thm/http_request_mock_contracts.hpp",
+        "network_mock/components/thm_contracts/include/thm/http_session_mock_contracts.hpp",
+        "network_mock/components/thm_contracts/include/thm/mqtt_mock_contracts.hpp",
+        "network_mock/components/thm_contracts/include/thm/network_mock_contracts.hpp",
+        "network_mock/components/thm_contracts/include/thm/tls_mock_contracts.hpp",
+        "network_mock/components/thm_contracts/include/thm/websocket_mock_contracts.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [],
+      "assessment": "Freeze reviewed product contracts and versioned feature manifest.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_platform",
+      "category": "DIRECT_MOCK_HEADER_ONLY",
+      "declared_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [],
+      "recorded_units": [],
+      "recorded_other_inputs": [
+        "host/components/thm_platform/include/thm/manual_clock.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [],
+      "assessment": "Admit actual clock/scheduler and bounded platform services; measure timebase and task behavior.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_board",
+      "category": "UNAVAILABLE_PROVIDER_MOCK",
+      "declared_profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ],
+      "recorded_units": [
+        "target_mock/components/thm_board/mock_board.cpp"
+      ],
+      "recorded_other_inputs": [
+        "target_mock/components/thm_board/include/thm/mock_board.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Qualified board identity, resource reservation, active/reset levels and independent protection evidence (WF-05/16).",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_hal",
+      "category": "UNAVAILABLE_PROVIDER_MOCK",
+      "declared_profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform",
+        "thm_board"
+      ],
+      "recorded_units": [
+        "target_mock/components/thm_hal/mock_hal.cpp"
+      ],
+      "recorded_other_inputs": [
+        "target_mock/components/thm_hal/include/thm/mock_hal.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_board",
+        "thm_contracts"
+      ],
+      "assessment": "Qualified acquisition/feedback and non-actuating I/O contracts; no guessed pins or calibration.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_actuator_hal",
+      "category": "NO_LINKED_EVIDENCE",
+      "declared_profiles": [
+        "product_candidate"
+      ],
+      "public_deps": [],
+      "private_deps": [
+        "thm_contracts",
+        "thm_platform",
+        "thm_board"
+      ],
+      "recorded_units": [],
+      "recorded_other_inputs": [],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [],
+      "assessment": "Physical-only backend excluded; requires independent qualification and explicit admission, no implementation here.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_sensor",
+      "category": "DIRECT_MOCK_UNIT",
+      "declared_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [],
+      "recorded_units": [
+        "host/components/thm_sensor/mock_sensor.cpp"
+      ],
+      "recorded_other_inputs": [
+        "host/components/thm_sensor/include/thm/mock_sensor.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Qualified acquisition/calibration and stale/fault handling; mock samples are not live evidence.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_safety",
+      "category": "DIRECT_MOCK_UNIT",
+      "declared_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [],
+      "recorded_units": [
+        "host/components/thm_safety/mock_safety.cpp"
+      ],
+      "recorded_other_inputs": [
+        "host/components/thm_safety/include/thm/mock_safety.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Independent protection, feedback, fault restore and deadline qualification.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_output_gate",
+      "category": "DIRECT_MOCK_UNIT",
+      "declared_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [],
+      "recorded_units": [
+        "host/components/thm_output_gate/mock_output_gate.cpp"
+      ],
+      "recorded_other_inputs": [
+        "host/components/thm_output_gate/include/thm/mock_output_gate.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Reviewed product authority/permit boundary and independently qualified private provider; no positive mock permit.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_regulation",
+      "category": "DIRECT_MOCK_UNIT",
+      "declared_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [],
+      "recorded_units": [
+        "host/components/thm_regulation/mock_regulation.cpp"
+      ],
+      "recorded_other_inputs": [
+        "host/components/thm_regulation/include/thm/mock_regulation.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Admit verified plant/units and control policy, no inferred gains or limits.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_heater",
+      "category": "DIRECT_MOCK_UNIT",
+      "declared_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [],
+      "recorded_units": [
+        "host/components/thm_heater/mock_heater.cpp"
+      ],
+      "recorded_other_inputs": [
+        "host/components/thm_heater/include/thm/mock_heater.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Qualified heater request semantics and protective interlocks; no output testing here.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_fan",
+      "category": "DIRECT_MOCK_UNIT",
+      "declared_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [],
+      "recorded_units": [
+        "host/components/thm_fan/mock_fan.cpp"
+      ],
+      "recorded_other_inputs": [
+        "host/components/thm_fan/include/thm/mock_fan.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Qualified fan/airflow feedback and protective cooling semantics.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_modes",
+      "category": "DIRECT_MOCK_UNIT",
+      "declared_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [],
+      "recorded_units": [
+        "host/components/thm_modes/mock_modes.cpp"
+      ],
+      "recorded_other_inputs": [
+        "host/components/thm_modes/include/thm/mock_modes.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Admitted local intent, STOP and re-arm semantics with live authority.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_runtime",
+      "category": "DIRECT_MOCK_UNIT",
+      "declared_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ],
+      "recorded_units": [
+        "host/components/thm_runtime/runtime.cpp"
+      ],
+      "recorded_other_inputs": [
+        "host/components/thm_runtime/include/thm/runtime.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Selected product task schedule, deadline and bounded ownership evidence.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_config",
+      "category": "DIRECT_MOCK_UNIT",
+      "declared_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [],
+      "recorded_units": [
+        "host/components/thm_config/mock_config.cpp",
+        "host/components/thm_config/mock_fault_journal.cpp"
+      ],
+      "recorded_other_inputs": [
+        "host/components/thm_config/include/thm/mock_config.hpp",
+        "host/components/thm_config/include/thm/mock_fault_journal.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Reviewed product schema and persistence failure/recovery behavior.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_storage",
+      "category": "UNAVAILABLE_PROVIDER_MOCK",
+      "declared_profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ],
+      "recorded_units": [
+        "target_mock/components/thm_storage/mock_unavailable_storage.cpp"
+      ],
+      "recorded_other_inputs": [
+        "target_mock/components/thm_storage/include/thm/mock_unavailable_storage.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Qualified durable storage provider, partitions, failure/cleanup evidence; currently unavailable.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_wifi",
+      "category": "DIRECT_MOCK_UNIT",
+      "declared_profiles": [
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ],
+      "recorded_units": [
+        "network_mock/components/thm_wifi/mock_wifi.cpp"
+      ],
+      "recorded_other_inputs": [
+        "network_mock/components/thm_wifi/include/thm/mock_wifi.hpp",
+        "network_mock/components/thm_wifi/include/thm/mock_wifi_ingress.hpp",
+        "network_mock/components/thm_wifi/include/thm/mock_wifi_supervision.hpp",
+        "network_mock/components/thm_wifi/include/thm/wifi_health.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Actual SDK radio lifecycle and controlled target RF/resource measurements.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_tls",
+      "category": "DIRECT_MOCK_UNIT",
+      "declared_profiles": [
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ],
+      "recorded_units": [
+        "network_mock/components/thm_tls/mock_tls_policy.cpp"
+      ],
+      "recorded_other_inputs": [
+        "network_mock/components/thm_tls/include/thm/mock_tls_policy.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Admitted SDK trust/credential provider and compatibility; no synthetic peer as trust proof.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_http",
+      "category": "DIRECT_MOCK_UNIT",
+      "declared_profiles": [
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ],
+      "recorded_units": [
+        "network_mock/components/thm_http/mock_http_request.cpp",
+        "network_mock/components/thm_http/mock_http_session.cpp"
+      ],
+      "recorded_other_inputs": [
+        "network_mock/components/thm_http/include/thm/mock_http_request.hpp",
+        "network_mock/components/thm_http/include/thm/mock_http_session.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Actual admitted SDK transport and application integration.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_mqtt",
+      "category": "DIRECT_MOCK_UNIT",
+      "declared_profiles": [
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ],
+      "recorded_units": [
+        "network_mock/components/thm_mqtt/mock_mqtt.cpp"
+      ],
+      "recorded_other_inputs": [
+        "network_mock/components/thm_mqtt/include/thm/mock_mqtt.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Actual admitted SDK session/delivery provider and workload evidence.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_websocket",
+      "category": "DIRECT_MOCK_UNIT",
+      "declared_profiles": [
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ],
+      "recorded_units": [
+        "network_mock/components/thm_websocket/mock_websocket.cpp"
+      ],
+      "recorded_other_inputs": [
+        "network_mock/components/thm_websocket/include/thm/mock_websocket.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Actual admitted transport/parser and service compatibility.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_auth",
+      "category": "DIRECT_MOCK_UNIT",
+      "declared_profiles": [
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [],
+      "recorded_units": [
+        "network_mock/components/thm_auth/mock_auth.cpp"
+      ],
+      "recorded_other_inputs": [
+        "network_mock/components/thm_auth/include/thm/mock_auth.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Admitted identity, credential persistence and authorization boundary.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_api",
+      "category": "DIRECT_MOCK_UNIT",
+      "declared_profiles": [
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [],
+      "recorded_units": [
+        "network_mock/components/thm_api/mock_ingress.cpp"
+      ],
+      "recorded_other_inputs": [
+        "network_mock/components/thm_api/include/thm/mock_ingress.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Reviewed product API contract and actual authorized ingress integration.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_provisioning",
+      "category": "NO_LINKED_EVIDENCE",
+      "declared_profiles": [
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ],
+      "recorded_units": [],
+      "recorded_other_inputs": [],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [],
+      "assessment": "Feature decision and actual authorized provisioning provider if selected; no linked fixture.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_printer_common",
+      "category": "GROUPED_FIXTURE_ONLY",
+      "declared_profiles": [
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [],
+      "recorded_units": [],
+      "recorded_other_inputs": [],
+      "grouped_fixture_units_nonexclusive": [
+        "printer_mock/bambu_mapping.cpp",
+        "printer_mock/moonraker_mapping.cpp",
+        "printer_mock/printer_observation.cpp",
+        "printer_mock/prusalink_mapping.cpp",
+        "printer_mock/sacp_bed_request.cpp",
+        "printer_mock/sacp_frame.cpp",
+        "printer_mock/sacp_stream.cpp",
+        "printer_mock/snapmaker_bed.cpp",
+        "printer_mock/snapmaker_sm2_status.cpp",
+        "printer_mock/snapmaker_u1.cpp"
+      ],
+      "recorded_transitive_owner_inputs": [],
+      "assessment": "Provider-neutral observation contracts and selected actual transport.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_printer_bambu",
+      "category": "GROUPED_FIXTURE_ONLY",
+      "declared_profiles": [
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts",
+        "thm_printer_common"
+      ],
+      "private_deps": [],
+      "recorded_units": [],
+      "recorded_other_inputs": [],
+      "grouped_fixture_units_nonexclusive": [
+        "printer_mock/bambu_mapping.cpp",
+        "printer_mock/moonraker_mapping.cpp",
+        "printer_mock/printer_observation.cpp",
+        "printer_mock/prusalink_mapping.cpp",
+        "printer_mock/sacp_bed_request.cpp",
+        "printer_mock/sacp_frame.cpp",
+        "printer_mock/sacp_stream.cpp",
+        "printer_mock/snapmaker_bed.cpp",
+        "printer_mock/snapmaker_sm2_status.cpp",
+        "printer_mock/snapmaker_u1.cpp"
+      ],
+      "recorded_transitive_owner_inputs": [],
+      "assessment": "Explicit feature/dialect and actual compatibility, no fixture-derived provider admission.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_printer_klipper",
+      "category": "GROUPED_FIXTURE_ONLY",
+      "declared_profiles": [
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts",
+        "thm_printer_common"
+      ],
+      "private_deps": [],
+      "recorded_units": [],
+      "recorded_other_inputs": [],
+      "grouped_fixture_units_nonexclusive": [
+        "printer_mock/bambu_mapping.cpp",
+        "printer_mock/moonraker_mapping.cpp",
+        "printer_mock/printer_observation.cpp",
+        "printer_mock/prusalink_mapping.cpp",
+        "printer_mock/sacp_bed_request.cpp",
+        "printer_mock/sacp_frame.cpp",
+        "printer_mock/sacp_stream.cpp",
+        "printer_mock/snapmaker_bed.cpp",
+        "printer_mock/snapmaker_sm2_status.cpp",
+        "printer_mock/snapmaker_u1.cpp"
+      ],
+      "recorded_transitive_owner_inputs": [],
+      "assessment": "Explicit feature/dialect and actual compatibility, no fixture-derived provider admission.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_printer_snapmaker",
+      "category": "GROUPED_FIXTURE_ONLY",
+      "declared_profiles": [
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts",
+        "thm_printer_common"
+      ],
+      "private_deps": [],
+      "recorded_units": [],
+      "recorded_other_inputs": [],
+      "grouped_fixture_units_nonexclusive": [
+        "printer_mock/bambu_mapping.cpp",
+        "printer_mock/moonraker_mapping.cpp",
+        "printer_mock/printer_observation.cpp",
+        "printer_mock/prusalink_mapping.cpp",
+        "printer_mock/sacp_bed_request.cpp",
+        "printer_mock/sacp_frame.cpp",
+        "printer_mock/sacp_stream.cpp",
+        "printer_mock/snapmaker_bed.cpp",
+        "printer_mock/snapmaker_sm2_status.cpp",
+        "printer_mock/snapmaker_u1.cpp"
+      ],
+      "recorded_transitive_owner_inputs": [],
+      "assessment": "Explicit feature/dialect and actual compatibility, no fixture-derived provider admission.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_printer_prusa",
+      "category": "GROUPED_FIXTURE_ONLY",
+      "declared_profiles": [
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts",
+        "thm_printer_common"
+      ],
+      "private_deps": [],
+      "recorded_units": [],
+      "recorded_other_inputs": [],
+      "grouped_fixture_units_nonexclusive": [
+        "printer_mock/bambu_mapping.cpp",
+        "printer_mock/moonraker_mapping.cpp",
+        "printer_mock/printer_observation.cpp",
+        "printer_mock/prusalink_mapping.cpp",
+        "printer_mock/sacp_bed_request.cpp",
+        "printer_mock/sacp_frame.cpp",
+        "printer_mock/sacp_stream.cpp",
+        "printer_mock/snapmaker_bed.cpp",
+        "printer_mock/snapmaker_sm2_status.cpp",
+        "printer_mock/snapmaker_u1.cpp"
+      ],
+      "recorded_transitive_owner_inputs": [],
+      "assessment": "Explicit feature/dialect and actual compatibility, no fixture-derived provider admission.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_local_ui",
+      "category": "DIRECT_MOCK_UNIT",
+      "declared_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [],
+      "recorded_units": [
+        "host/components/thm_local_ui/mock_local_ui.cpp"
+      ],
+      "recorded_other_inputs": [
+        "host/components/thm_local_ui/include/thm/mock_local_ui.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Qualified local STOP/input/indicator binding and usability evidence.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_web_ui",
+      "category": "GROUPED_FIXTURE_ONLY",
+      "declared_profiles": [
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [],
+      "recorded_units": [],
+      "recorded_other_inputs": [],
+      "grouped_fixture_units_nonexclusive": [
+        "web_ui/web_asset.cpp",
+        "web_ui/web_lifecycle.cpp",
+        "web_ui/web_provider.cpp",
+        "web_ui/web_response.cpp",
+        "web_ui/web_transfer.cpp",
+        "web_ui/web_transport.cpp",
+        "web_ui/web_wire.cpp"
+      ],
+      "recorded_transitive_owner_inputs": [],
+      "assessment": "Selected web feature/asset and actual authorized service integration.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_update",
+      "category": "GROUPED_FIXTURE_ONLY",
+      "declared_profiles": [
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [
+        "thm_platform"
+      ],
+      "recorded_units": [],
+      "recorded_other_inputs": [],
+      "grouped_fixture_units_nonexclusive": [
+        "update_mock/update_assessment.cpp",
+        "update_mock/update_checkpoint.cpp",
+        "update_mock/update_lifecycle.cpp",
+        "update_mock/update_maintenance.cpp",
+        "update_mock/update_reconciliation.cpp"
+      ],
+      "recorded_transitive_owner_inputs": [],
+      "assessment": "Qualified boot/partition/recovery, actual trust/storage/update providers and reviewed release identity.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_diagnostics",
+      "category": "DIRECT_MOCK_UNIT",
+      "declared_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "public_deps": [
+        "thm_contracts"
+      ],
+      "private_deps": [],
+      "recorded_units": [
+        "host/components/thm_diagnostics/mock_diagnostics.cpp"
+      ],
+      "recorded_other_inputs": [
+        "host/components/thm_diagnostics/include/thm/mock_diagnostics.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts"
+      ],
+      "assessment": "Admitted bounded telemetry and measurement sink; no control authority.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    },
+    {
+      "id": "thm_app",
+      "category": "DIRECT_MOCK_UNIT",
+      "declared_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "public_deps": [],
+      "private_deps": [
+        "thm_contracts"
+      ],
+      "recorded_units": [
+        "host/components/thm_app/foundation.cpp"
+      ],
+      "recorded_other_inputs": [
+        "host/components/thm_app/include/thm/foundation.hpp"
+      ],
+      "grouped_fixture_units_nonexclusive": [],
+      "recorded_transitive_owner_inputs": [
+        "thm_contracts",
+        "thm_platform",
+        "thm_runtime"
+      ],
+      "assessment": "Exact admitted feature set, generated composition/dependency manifest and complete product link.",
+      "product_provider_identity": null,
+      "product_acceptance": false,
+      "independent_acceptance": false,
+      "runtime_lifetime_verified": false
+    }
+  ],
+  "port_rows": [
+    {
+      "id": "BIND-01",
+      "port": "clock",
+      "provider": "thm_platform",
+      "consumers": [
+        {
+          "consumer": "thm_sensor",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_safety",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_output_gate",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_runtime",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_modes",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_diagnostics",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Monotonic time and explicit timebase; no wall-clock authority",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_HEADER_ONLY",
+      "next_evidence": "Prove provider admission, ownership, resource bounds, teardown and failure handling.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-02",
+      "port": "raw_sample",
+      "provider": "fixture:host_input",
+      "consumers": [
+        {
+          "consumer": "thm_sensor",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock"
+      ],
+      "kind": "observation",
+      "contract": "Test-only synthetic raw samples; no hardware",
+      "category": "SYNTHETIC_FIXTURE_ONLY",
+      "provider_category": "FIXTURE_ONLY",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-03",
+      "port": "raw_sample",
+      "provider": "thm_hal",
+      "consumers": [
+        {
+          "consumer": "thm_sensor",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Qualified sensor input; no general GPIO export",
+      "category": "UNAVAILABLE_PROVIDER_WITNESS",
+      "provider_category": "UNAVAILABLE_PROVIDER_MOCK",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-04",
+      "port": "raw_safety_snapshot",
+      "provider": "thm_sensor",
+      "consumers": [
+        {
+          "consumer": "thm_safety",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Raw validity, age and uncertainty independent of regulation filter Per-channel success, timestamp, mapping/calibration epoch and pair coherence are explicit; missing channel cannot be refreshed by heartbeat.",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-05",
+      "port": "control_snapshot",
+      "provider": "thm_sensor",
+      "consumers": [
+        {
+          "consumer": "thm_regulation",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_runtime",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Validated filtered snapshot with identity, age and epoch",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-06",
+      "port": "regulation_request",
+      "provider": "thm_regulation",
+      "consumers": [
+        {
+          "consumer": "thm_runtime",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "contract": "Bounded request only; never permit",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove request identity, expiry, bounded queue, rejection and exclusive recipient.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-07",
+      "port": "heater_request",
+      "provider": "thm_heater",
+      "consumers": [
+        {
+          "consumer": "thm_runtime",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "contract": "Heater policy request only",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove request identity, expiry, bounded queue, rejection and exclusive recipient.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-08",
+      "port": "fan_request",
+      "provider": "thm_fan",
+      "consumers": [
+        {
+          "consumer": "thm_runtime",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "contract": "Fan policy request only",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove request identity, expiry, bounded queue, rejection and exclusive recipient.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-09",
+      "port": "command_intent",
+      "provider": "thm_modes",
+      "consumers": [
+        {
+          "consumer": "thm_local_ui",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "contract": "Validated local intent; no remote credentials bypass",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove unique authority owner, revocation, generation, negative admission and failure paths; no positive physical permit from mocks.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-10",
+      "port": "local_stop",
+      "provider": "thm_modes",
+      "consumers": [
+        {
+          "consumer": "thm_local_ui",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "contract": "Dedicated non-network STOP ingress; invalidate authority without waiting behind remote work No remote queue, storage completion or diagnostic delivery prerequisite; qualify revocation timing and physical effect independently.",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove unique authority owner, revocation, generation, negative admission and failure paths; no positive physical permit from mocks.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-11",
+      "port": "authority_epoch",
+      "provider": "thm_modes",
+      "consumers": [
+        {
+          "consumer": "thm_safety",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_output_gate",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_runtime",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "contract": "Current authority, STOP/re-arm and generation; revoke obsolete requests",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove unique authority owner, revocation, generation, negative admission and failure paths; no positive physical permit from mocks.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-12",
+      "port": "permit",
+      "provider": "thm_safety",
+      "consumers": [
+        {
+          "consumer": "thm_output_gate",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "contract": "Current supervisor decision and validity, bound to authority and sensor generation; no other minting authority Permission is bound to authority generation, qualified sensor epoch, validated configuration generation and validity window; no cached permission after any invalidation.",
+      "category": "DENIAL_ONLY_NO_POSITIVE_PERMIT",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove unique authority owner, revocation, generation, negative admission and failure paths; no positive physical permit from mocks.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-13",
+      "port": "output_request",
+      "provider": "thm_output_gate",
+      "consumers": [
+        {
+          "consumer": "thm_runtime",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "contract": "Submit request; final gate checks current permission, not an actuator handle Actual commit boundary must reject retired generation and check current permission; requests do not imply applied output or physical effect.",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove request identity, expiry, bounded queue, rejection and exclusive recipient.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-14",
+      "port": "raw_actuator",
+      "provider": "thm_actuator_hal",
+      "consumers": [
+        {
+          "consumer": "thm_output_gate",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "private_capability",
+      "contract": "Exclusive private backend; not a shared contract header, not available to app, runtime, UI or transport",
+      "category": "PHYSICAL_BACKEND_EXCLUDED",
+      "provider_category": "NO_LINKED_EVIDENCE",
+      "next_evidence": "Prove exclusive qualified backend, no alternate route, physical admission and exact final link.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-15",
+      "port": "output_status",
+      "provider": "thm_output_gate",
+      "consumers": [
+        {
+          "consumer": "thm_safety",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_runtime",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_diagnostics",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Applied/requested/feedback distinct; actual effect remains separately qualified",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-16",
+      "port": "validated_config",
+      "provider": "thm_config",
+      "consumers": [
+        {
+          "consumer": "thm_sensor",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_safety",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_regulation",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_heater",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_fan",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_modes",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_runtime",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Immutable validated configuration generation, no private storage handles",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-17",
+      "port": "config_storage",
+      "provider": "fixture:host_storage",
+      "consumers": [
+        {
+          "consumer": "thm_config",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock"
+      ],
+      "kind": "service",
+      "contract": "Test-only storage with deterministic interruption injection Individual key commit does not establish multi-key atomicity; preserve last valid state or explicit safe unavailability.",
+      "category": "SYNTHETIC_FIXTURE_ONLY",
+      "provider_category": "FIXTURE_ONLY",
+      "next_evidence": "Prove provider admission, ownership, resource bounds, teardown and failure handling.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-18",
+      "port": "config_storage",
+      "provider": "thm_storage",
+      "consumers": [
+        {
+          "consumer": "thm_config",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Versioned transaction and durable outcomes Individual key commit does not establish multi-key atomicity; preserve last valid state or explicit safe unavailability.",
+      "category": "UNAVAILABLE_PROVIDER_WITNESS",
+      "provider_category": "UNAVAILABLE_PROVIDER_MOCK",
+      "next_evidence": "Prove provider admission, ownership, resource bounds, teardown and failure handling.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-19",
+      "port": "health_snapshot",
+      "provider": "thm_diagnostics",
+      "consumers": [
+        {
+          "consumer": "thm_local_ui",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Bounded status; explicitly unknown or dropped values",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-20",
+      "port": "network_status",
+      "provider": "thm_wifi",
+      "consumers": [
+        {
+          "consumer": "thm_api",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_provisioning",
+          "category": "NO_LINKED_EVIDENCE",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_diagnostics",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Connection state only, not command or field freshness",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-21",
+      "port": "trust_policy",
+      "provider": "thm_tls",
+      "consumers": [
+        {
+          "consumer": "thm_http",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_mqtt",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_websocket",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "SDK-native TLS policy; actual retained provider and ownership verified",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove provider admission, ownership, resource bounds, teardown and failure handling.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-22",
+      "port": "auth_decision",
+      "provider": "thm_auth",
+      "consumers": [
+        {
+          "consumer": "thm_api",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_provisioning",
+          "category": "NO_LINKED_EVIDENCE",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "contract": "Authentication and scoped authorization; no actuation permission",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove unique authority owner, revocation, generation, negative admission and failure paths; no positive physical permit from mocks.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-23",
+      "port": "remote_intent",
+      "provider": "thm_modes",
+      "consumers": [
+        {
+          "consumer": "thm_api",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "contract": "Authenticated, validated, expiring remote intent; local stop and fault dominate",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove unique authority owner, revocation, generation, negative admission and failure paths; no positive physical permit from mocks.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-24",
+      "port": "application_ingress",
+      "provider": "thm_api",
+      "consumers": [
+        {
+          "consumer": "thm_http",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_mqtt",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_websocket",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_web_ui",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Parse/validate/versioned endpoints, no transport authority",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove provider admission, ownership, resource bounds, teardown and failure handling.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-25",
+      "port": "api_status",
+      "provider": "thm_diagnostics",
+      "consumers": [
+        {
+          "consumer": "thm_api",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Read-only bounded status projections",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-26",
+      "port": "api_config",
+      "provider": "thm_config",
+      "consumers": [
+        {
+          "consumer": "thm_api",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_provisioning",
+          "category": "NO_LINKED_EVIDENCE",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Authorized validated configuration requests, never raw NVS",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove provider admission, ownership, resource bounds, teardown and failure handling.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-27",
+      "port": "wifi_setup",
+      "provider": "thm_wifi",
+      "consumers": [
+        {
+          "consumer": "thm_provisioning",
+          "category": "NO_LINKED_EVIDENCE",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Explicit provisioning lifecycle; no unrelated authority",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove provider admission, ownership, resource bounds, teardown and failure handling.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-28",
+      "port": "credential_store",
+      "provider": "thm_storage",
+      "consumers": [
+        {
+          "consumer": "thm_auth",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Scoped credential records, bounded ownership and confidentiality",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "UNAVAILABLE_PROVIDER_MOCK",
+      "next_evidence": "Prove provider admission, ownership, resource bounds, teardown and failure handling.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-29",
+      "port": "printer_http",
+      "provider": "thm_http",
+      "consumers": [
+        {
+          "consumer": "thm_printer_bambu",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_printer_klipper",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_printer_snapmaker",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_printer_prusa",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Candidate HTTP port; actual provider/dialect capability separately admitted",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove provider admission, ownership, resource bounds, teardown and failure handling.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-30",
+      "port": "printer_mqtt",
+      "provider": "thm_mqtt",
+      "consumers": [
+        {
+          "consumer": "thm_printer_bambu",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Candidate MQTT port, scope subject to provider evidence",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove provider admission, ownership, resource bounds, teardown and failure handling.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-31",
+      "port": "printer_ws",
+      "provider": "thm_websocket",
+      "consumers": [
+        {
+          "consumer": "thm_printer_klipper",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_printer_snapmaker",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Candidate WebSocket port, not a claim of installed provider support",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove provider admission, ownership, resource bounds, teardown and failure handling.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-32",
+      "port": "printer_observation_bambu",
+      "provider": "thm_printer_bambu",
+      "consumers": [
+        {
+          "consumer": "thm_modes",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Per-provider typed advisory observation; no authority or assumed capability Per-field timestamps, unit/source identity, explicit unknown versus zero and session coherence; partial updates never refresh omitted fields.",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "GROUPED_FIXTURE_ONLY",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-33",
+      "port": "printer_observation_klipper",
+      "provider": "thm_printer_klipper",
+      "consumers": [
+        {
+          "consumer": "thm_modes",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Per-provider typed advisory observation; no authority or assumed capability Per-field timestamps, source identity, explicit unknown versus zero and session coherence; partial updates never refresh omitted fields.",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "GROUPED_FIXTURE_ONLY",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-34",
+      "port": "printer_observation_snapmaker",
+      "provider": "thm_printer_snapmaker",
+      "consumers": [
+        {
+          "consumer": "thm_modes",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Per-provider typed advisory observation; no authority or assumed capability Per-field timestamps, source identity, explicit unknown versus zero and session coherence; partial updates never refresh omitted fields.",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "GROUPED_FIXTURE_ONLY",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-35",
+      "port": "printer_observation_prusa",
+      "provider": "thm_printer_prusa",
+      "consumers": [
+        {
+          "consumer": "thm_modes",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Per-provider typed advisory observation; no authority or assumed capability Per-field timestamps, source identity, explicit unknown versus zero and session coherence; partial updates never refresh omitted fields.",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "GROUPED_FIXTURE_ONLY",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-36",
+      "port": "maintenance_admission",
+      "provider": "thm_safety",
+      "consumers": [
+        {
+          "consumer": "thm_update",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "contract": "Separate qualified maintenance admission; safe state not inferred from network request Requires current qualified safe state, revoked heat authority and verified maintenance conditions; no permission from transfer completion.",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove unique authority owner, revocation, generation, negative admission and failure paths; no positive physical permit from mocks.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-37",
+      "port": "maintenance_intent",
+      "provider": "thm_modes",
+      "consumers": [
+        {
+          "consumer": "thm_update",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "contract": "Explicit stop/quiescence generation and authorized maintenance state",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove unique authority owner, revocation, generation, negative admission and failure paths; no positive physical permit from mocks.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-38",
+      "port": "flash_operation_lease",
+      "provider": "thm_storage",
+      "consumers": [
+        {
+          "consumer": "thm_update",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Serialize flash operations, interruption and release; no independent direct config writes A lease is not permission to energize, or proof of flash/interrupt deadline isolation; handle consumption and cleanup remain explicit.",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "UNAVAILABLE_PROVIDER_MOCK",
+      "next_evidence": "Prove provider admission, ownership, resource bounds, teardown and failure handling.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-39",
+      "port": "update_request",
+      "provider": "thm_update",
+      "consumers": [
+        {
+          "consumer": "thm_api",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Authorized maintenance request only; verified image and rollback before admission",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "GROUPED_FIXTURE_ONLY",
+      "next_evidence": "Prove provider admission, ownership, resource bounds, teardown and failure handling.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-40",
+      "port": "mode_context",
+      "provider": "thm_modes",
+      "consumers": [
+        {
+          "consumer": "thm_runtime",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_regulation",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_heater",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_fan",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Versioned admitted mode, setpoint, intent generation and validity; no actuator permit; explicit STOP and unknown state.",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-41",
+      "port": "policy_sample",
+      "provider": "thm_sensor",
+      "consumers": [
+        {
+          "consumer": "thm_heater",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_fan",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Coherent typed local measurements, source and age; requests cannot substitute for safety permission.",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-42",
+      "port": "gate_config",
+      "provider": "thm_config",
+      "consumers": [
+        {
+          "consumer": "thm_output_gate",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Immutable admitted config generation; gate rejects mismatched generation, unavailable or invalid configuration.",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-43",
+      "port": "qualified_feedback",
+      "provider": "fixture:host_input",
+      "consumers": [
+        {
+          "consumer": "thm_safety",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_output_gate",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock"
+      ],
+      "kind": "observation",
+      "contract": "Synthetic feedback only; unknown, contradictory, unavailable and stale cases; no physical assertion.",
+      "category": "SYNTHETIC_FIXTURE_ONLY",
+      "provider_category": "FIXTURE_ONLY",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-44",
+      "port": "qualified_feedback",
+      "provider": "thm_hal",
+      "consumers": [
+        {
+          "consumer": "thm_safety",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_output_gate",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Independently qualified observed feedback with provenance, per-channel age and capability; command mirror, PWM, RPM and airflow are distinct; never infer unsupported physical feedback.",
+      "category": "UNAVAILABLE_PROVIDER_WITNESS",
+      "provider_category": "UNAVAILABLE_PROVIDER_MOCK",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-45",
+      "port": "local_input",
+      "provider": "fixture:host_input",
+      "consumers": [
+        {
+          "consumer": "thm_local_ui",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock"
+      ],
+      "kind": "observation",
+      "contract": "Synthetic input events, sequence and loss for host tests.",
+      "category": "SYNTHETIC_FIXTURE_ONLY",
+      "provider_category": "FIXTURE_ONLY",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-46",
+      "port": "local_input",
+      "provider": "thm_hal",
+      "consumers": [
+        {
+          "consumer": "thm_local_ui",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Qualified input events, timestamp, sequence, overflow and revision; no network dependence.",
+      "category": "UNAVAILABLE_PROVIDER_WITNESS",
+      "provider_category": "UNAVAILABLE_PROVIDER_MOCK",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-47",
+      "port": "local_indicator",
+      "provider": "fixture:host_input",
+      "consumers": [
+        {
+          "consumer": "thm_local_ui",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock"
+      ],
+      "kind": "service",
+      "contract": "Test-only indicator sink; never physical effect.",
+      "category": "SYNTHETIC_FIXTURE_ONLY",
+      "provider_category": "FIXTURE_ONLY",
+      "next_evidence": "Prove provider admission, ownership, resource bounds, teardown and failure handling.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-48",
+      "port": "local_indicator",
+      "provider": "thm_hal",
+      "consumers": [
+        {
+          "consumer": "thm_local_ui",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "service",
+      "contract": "Narrow qualified non-actuating indicator service; no raw GPIO write interface or heater/fan capability.",
+      "category": "UNAVAILABLE_PROVIDER_WITNESS",
+      "provider_category": "UNAVAILABLE_PROVIDER_MOCK",
+      "next_evidence": "Prove provider admission, ownership, resource bounds, teardown and failure handling.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-49",
+      "port": "fault_state",
+      "provider": "thm_safety",
+      "consumers": [
+        {
+          "consumer": "thm_config",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_modes",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_runtime",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_diagnostics",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Fault latch and reason generation, independent of logging and persistence success; no mutable fault handle.",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-50",
+      "port": "fault_restore",
+      "provider": "thm_config",
+      "consumers": [
+        {
+          "consumer": "thm_safety",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Validated durable fault record or explicit unavailable/corrupt status, never restored heat intent; safety decides latch.",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-51",
+      "port": "fault_reset_request",
+      "provider": "thm_safety",
+      "consumers": [
+        {
+          "consumer": "thm_modes",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "contract": "Narrow request to evaluate explicit authorized fault acknowledgement; no direct fault clear or re-arm, safety validates prerequisites.",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove request identity, expiry, bounded queue, rejection and exclusive recipient.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-52",
+      "port": "deadline_health",
+      "provider": "thm_platform",
+      "consumers": [
+        {
+          "consumer": "thm_safety",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Timebase validity, observed deadline/watchdog evidence or unknown; missing/late/invalid events are distinct; runtime heartbeat is not permission or hardware safety proof.",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_HEADER_ONLY",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-53",
+      "port": "runtime_health",
+      "provider": "thm_runtime",
+      "consumers": [
+        {
+          "consumer": "thm_diagnostics",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Bounded task/progress/loss snapshots; no blocking or safety authority.",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-54",
+      "port": "sensor_health",
+      "provider": "thm_sensor",
+      "consumers": [
+        {
+          "consumer": "thm_diagnostics",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Per-channel raw/calibrated/filtered identity, age, quality and loss; no inferred physical measurement.",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-55",
+      "port": "mode_status",
+      "provider": "thm_modes",
+      "consumers": [
+        {
+          "consumer": "thm_diagnostics",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Requested/admitted mode, STOP/re-arm and generation; distinguish application intent from measured state.",
+      "category": "BOUNDED_MOCK_ENDPOINTS",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-56",
+      "port": "link_epoch",
+      "provider": "thm_wifi",
+      "consumers": [
+        {
+          "consumer": "thm_tls",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_http",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_mqtt",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_websocket",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Link/IP generation changes retire sessions; association is not authenticated session, field freshness or authority.",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-57",
+      "port": "http_session",
+      "provider": "thm_http",
+      "consumers": [
+        {
+          "consumer": "thm_api",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_printer_bambu",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_printer_klipper",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_printer_snapmaker",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_printer_prusa",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Session/request identity, completion and retirement; notification error cannot revive retired handle.",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-58",
+      "port": "mqtt_session",
+      "provider": "thm_mqtt",
+      "consumers": [
+        {
+          "consumer": "thm_api",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_printer_bambu",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Session generation, complete validated payload, acknowledgement and retirement distinct; bounded partial ownership.",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-59",
+      "port": "websocket_session",
+      "provider": "thm_websocket",
+      "consumers": [
+        {
+          "consumer": "thm_api",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_printer_klipper",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        },
+        {
+          "consumer": "thm_printer_snapmaker",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Connection generation, complete frame/message, cancellation and retirement; no stale field refresh.",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-60",
+      "port": "boot_evidence",
+      "provider": "thm_platform",
+      "consumers": [
+        {
+          "consumer": "thm_update",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Actual running image/partition/security/boot identity, validation status and rollback eligibility; unavailable evidence blocks confirmation.",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "DIRECT_MOCK_HEADER_ONLY",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-61",
+      "port": "maintenance_config",
+      "provider": "thm_config",
+      "consumers": [
+        {
+          "consumer": "thm_update",
+          "category": "GROUPED_FIXTURE_ONLY",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Versioned schema compatibility and durable migration state; candidate image must not strand previous valid configuration.",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "DIRECT_MOCK_UNIT",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-62",
+      "port": "maintenance_status",
+      "provider": "thm_update",
+      "consumers": [
+        {
+          "consumer": "thm_diagnostics",
+          "category": "DIRECT_MOCK_UNIT",
+          "consumer_units_with_recorded_provider_input": []
+        }
+      ],
+      "profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "contract": "Authorized request, verified transfer, selected boot, running identity, confirmation, rollback and failure reported separately.",
+      "category": "PRODUCT_ONLY_DECLARATION",
+      "provider_category": "GROUPED_FIXTURE_ONLY",
+      "next_evidence": "Prove source/consumer identity, freshness, invalid/unavailable behavior and lifetime.",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "remaining_requirements": [
+    {
+      "id": "THM-NR-01-02",
+      "required_evidence": [
+        "host",
+        "qualified board"
+      ],
+      "host_assertion_applicable": true,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Duplicate resource, wrong namespace, unavailable capability and conflicting ownership are rejected before binding.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-01-03",
+      "required_evidence": [
+        "host",
+        "qualified board"
+      ],
+      "host_assertion_applicable": true,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Conflict fixtures reject concurrent claims; qualified observations cover each relevant lifecycle without inferring polarity.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-02-02",
+      "required_evidence": [
+        "qualified protection"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Independent qualified protection and load-state evidence, not an output mirror; unresolved failure prevents product acceptance.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-02-03",
+      "required_evidence": [
+        "qualified board"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Each applicable condition has an independently reviewed safe-state observation; missing observations remain open.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-03-04",
+      "required_evidence": [
+        "build",
+        "target timing"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Generated call/link evidence plus adverse workload timing; no claim based solely on a function attribute.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-04-02",
+      "required_evidence": [
+        "qualified metrology"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Independent reference observations and uncertainty evaluation distinguish common error from actual agreement.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-05-01",
+      "required_evidence": [
+        "qualified metrology"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Reference-point and boundary evidence with error and uncertainty; no inherited conversion table.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-07-04",
+      "required_evidence": [
+        "qualified protection"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Qualified fault/protection evidence and explicit acceptance of applicable single-fault analysis; no live tests authorized by this draft.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-08-03",
+      "required_evidence": [
+        "build",
+        "qualified board"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Generated dependencies, final symbol/link and negative interface tests establish absence of bypass.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-01",
+      "required_evidence": [
+        "host model",
+        "qualified plant"
+      ],
+      "host_assertion_applicable": true,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Model assumptions and uncertainty documented; simulation is not a substitute for qualified plant evidence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-02",
+      "required_evidence": [
+        "qualified plant"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Report overshoot, settling, steady error, disturbance response, switching and safety outcomes under matched conditions; acceptance envelope approved before comparison.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-03",
+      "required_evidence": [
+        "target timing",
+        "qualified plant"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Measured cadence and actual feedback meet reviewed constraints; missing plant or timing evidence remains open.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-15-04",
+      "required_evidence": [
+        "build",
+        "qualified recovery"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Package and readback evidence in separately authorized context; ambiguous port, board or image prevents operation.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-17-03",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Record useful throughput, delivery/loss, latency, reconnect, CPU/RAM and stability; no claim from configuration alone.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-01",
+      "required_evidence": [
+        "build",
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Ledger covers simultaneous residency and retained providers without double counting; unknown bounds explicitly open.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-02",
+      "required_evidence": [
+        "build"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Repeat matched builds, attribute section/provider changes and verify functional regression; isolated archive size is not final savings.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-03",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Startup, idle, traffic, reconnect, maintenance and fault phases included; report allocation failure, cleanup and measurement overhead.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-04",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Report distributions, deadline misses and resource coupling under adverse load; optimize only with preserved protection.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-01",
+      "required_evidence": [
+        "build"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Generated compile commands, resolved SDK/lock, final link and reproducible artifacts establish actual configuration.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-02",
+      "required_evidence": [
+        "build",
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Feature-equivalent link and applicable runtime comparison including Picolibc; no isolated probe promoted to full-link evidence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-03",
+      "required_evidence": [
+        "build",
+        "host"
+      ],
+      "host_assertion_applicable": true,
+      "disposition": "PARTIAL_HOST_ASSERTION_ANCHORED",
+      "next_evidence": "Generated graph, independent contract tests, whole-image link, dependency and applicable resource/timing regression; no cyclic/private-state bypass.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-04",
+      "required_evidence": [
+        "build",
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Independent review of exact frozen candidate; publish only identical authorized bytes and provenance/SBOM.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-05",
+      "required_evidence": [
+        "build",
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Resolved dependency and symbol/provider attribution, repeatable comparison, semantic regression and independent scope review.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-23-02",
+      "required_evidence": [
+        "build",
+        "host"
+      ],
+      "host_assertion_applicable": true,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Profile-specific final symbols/roots and interface reachability evidence; any separate devboard profile independently reviewed.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-23-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Receipt rejects wrong evidence tier or changed artifact; actual tests report failures and limitations without inferring product acceptance.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-01",
+      "required_evidence": [
+        "host",
+        "independent review"
+      ],
+      "host_assertion_applicable": true,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Unsupported or unselected capability is unavailable; selection cannot weaken local safety or admit unverified provider dialects.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-02",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "No such integration is required by reference presence; remote observations cannot become independent safety evidence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Review each applicable task and acceptance domain; retain unresolved evidence and no silent closure.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-01",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Actual independent review and staffing evidence; agent name, session or owner preference alone cannot establish independence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-02",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Reviewed allowed-input manifest, licenses, original authorship and provenance; unknown items quarantined.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "next_evidence": "Coverage and change-impact review, supersession and exact receipt identity; no unreviewed source links in implementation handoff.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "assertion": {
+    "id": "THM-NR-22-03",
+    "path": "firmware/host/tests/config_tests.cpp",
+    "blob_sha": "64dc071938ef8352321ab5ddd0870e04adc72056",
+    "line_start": 39,
+    "line_end": 51,
+    "source_lines": [
+      "static_assert(!std::is_copy_constructible_v<MockConfig>);",
+      "int main(){",
+      "    Store s;MockConfig c(s.port());",
+      "    expect(c.update({1,{true,2},true}),S::unavailable,false,false,{},\"no update before load\");",
+      "    expect(c.reload(),S::loaded,false,false,initial,\"explicit load\");",
+      "    auto copied=c.view();copied->preferences.detail_level=3;",
+      "    check(c.view()==initial,\"copy cannot mutate owner\");",
+      "    expect(c.update({1,{true,2},false}),S::unauthorized,false,false,initial,\"authorization required\");",
+      "    expect(c.update({2,{true,2},true}),S::stale_generation,false,false,initial,\"expected generation\");",
+      "    expect(c.update({1,{false,1},true}),S::invalid_preferences,false,false,initial,\"cross field invalid\");",
+      "    expect(c.update({1,{true,4},true}),S::invalid_preferences,false,false,initial,\"range invalid\");",
+      "    expect(c.update({1,initial.preferences,true}),S::unchanged,true,false,initial,\"unchanged no write\");",
+      "    check(s.writes==0,\"invalid and no-op requests do not write\");"
+    ],
+    "tested_commit": "6d95e43e995407f50fc2faca756fb119d21f2c63",
+    "run_id": 51995024707,
+    "job_ids": [
+      160761767431,
+      160761767761
+    ],
+    "scope": "Noncopyable mock config owner, returned copy cannot mutate owner, invalid/no-op requests do not write. Partial private-state isolation only, not complete modularity proof.",
+    "tier": "BOUNDED_PARTIAL_ASSERTION_NOT_WHOLE_OBJECTIVE"
+  },
+  "counts": {
+    "original_inventory": 249,
+    "modules_reviewed": 33,
+    "bindings_reviewed": 62,
+    "bindings_with_recorded_direct_consumer_provider_input": 0,
+    "requirements_reclassified": 31,
+    "new_partial_assertion_anchors": 1,
+    "total_partial_assertion_anchored": 59,
+    "remaining_without_direct_assertion": 30,
+    "remaining_with_host_or_host_model_tier": 5,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0
+  },
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
