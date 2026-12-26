@@ -283,18 +283,90 @@ function reader(directory){
    req(st.isFile()&&st.size===bytes&&bytes<=MAX_FILE,"artifact file type/size");
    const raw=Buffer.alloc(bytes);let offset=0;
    while(offset<bytes){const n=fs.readSync(fd,raw,offset,bytes-offset,offset);req(n>0,"artifact truncated");offset+=n;}
-   req(fs.fstatSync(fd).size===bytes,"artifact changed size");
+   const after=fs.fstatSync(fd);
+   req(after.size===st.size&&after.mtimeMs===st.mtimeMs&&after.ctimeMs===st.ctimeMs,"artifact changed during read");
    return raw;
   }finally{fs.closeSync(fd)}
  };
 }
+
+function parseEvidenceText(source){
+ // Native parser owns JSON grammar. Scan the same valid text to reject ambiguity
+ // which JSON.parse would discard, and numeric lexemes outside the intake schema.
+ const parsed=JSON.parse(source);
+ let i=0;
+ const whitespace=()=>{while(i<source.length&&" \t\r\n".includes(source[i]))i++};
+ function string(){
+  const start=i++;
+  while(i<source.length){
+   const ch=source[i++];
+   if(ch==="\\")i++;
+   else if(ch==='"')return JSON.parse(source.slice(start,i));
+  }
+  throw Error("unterminated evidence string");
+ }
+ function scan(depth){
+  if(depth>64)throw Error("evidence JSON nesting limit");
+  whitespace();
+  const ch=source[i];
+  if(ch==="{"){
+   i++;whitespace();
+   const seen=new Set();
+   if(source[i]==="}"){i++;return}
+   for(;;){
+    whitespace();
+    const key=string();
+    if(seen.has(key))throw Error("duplicate evidence JSON key");
+    seen.add(key);
+    whitespace();i++;scan(depth+1);whitespace();
+    if(source[i++]==="}")return;
+   }
+  }
+  if(ch==="["){
+   i++;whitespace();
+   if(source[i]==="]"){i++;return}
+   for(;;){
+    scan(depth+1);whitespace();
+    if(source[i++]==="]")return;
+   }
+  }
+  if(ch==='"'){string();return}
+  const start=i;
+  while(i<source.length&&!",]} \t\r\n".includes(source[i]))i++;
+  const token=source.slice(start,i);
+  if(token==="true"||token==="false"||token==="null")return;
+  if(!/^(0|[1-9][0-9]*)$/.test(token)||!Number.isSafeInteger(Number(token)))
+   throw Error("noncanonical or unsafe evidence integer");
+ }
+ scan(0);whitespace();
+ if(i!==source.length)throw Error("evidence JSON trailing content");
+ return parsed;
+}
+
+function parseEvidenceJson(raw){
+ req(Buffer.isBuffer(raw),"evidence JSON byte input");
+ // Preserve BOM so the native JSON grammar rejects it, and reject invalid UTF-8.
+ return parseEvidenceText(new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(raw));
+}
+
+function readManifest(file){
+ const fd=fs.openSync(file,fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW|fs.constants.O_NONBLOCK);
+ try{
+  const st=fs.fstatSync(fd);
+  req(st.isFile()&&st.size>0&&st.size<=1024*1024,"manifest size/type");
+  const raw=Buffer.alloc(st.size);
+  let off=0;
+  while(off<raw.length){const n=fs.readSync(fd,raw,off,raw.length-off,off);req(n>0,"manifest truncated");off+=n;}
+  const after=fs.fstatSync(fd);
+  req(after.size===st.size&&after.mtimeMs===st.mtimeMs&&after.ctimeMs===st.ctimeMs,"manifest changed");
+  return parseEvidenceJson(raw);
+ }finally{fs.closeSync(fd)}
+}
+
 if(require.main===module){
  const args=process.argv.slice(2);
  req(args.length===2,"usage: node tools/check_optimization_intake.cjs manifest.json artifact-directory");
- const fd=fs.openSync(args[0],fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW|fs.constants.O_NONBLOCK);
- let raw;
- try{const st=fs.fstatSync(fd);req(st.isFile()&&st.size>0&&st.size<=1024*1024,"manifest size/type");raw=Buffer.alloc(st.size);let off=0;while(off<raw.length){const n=fs.readSync(fd,raw,off,raw.length-off,off);req(n>0,"manifest truncated");off+=n;}req(fs.fstatSync(fd).size===raw.length,"manifest changed size");}finally{fs.closeSync(fd)}
- const result=validate(JSON.parse(raw.toString("utf8")),reader(args[1]));
+ const result=validate(readManifest(args[0]),reader(args[1]));
  console.log(JSON.stringify(result,null,2));
 }
-module.exports={RULES,validate,reader,sha};
+module.exports={RULES,validate,reader,sha,parseEvidenceJson,readManifest};

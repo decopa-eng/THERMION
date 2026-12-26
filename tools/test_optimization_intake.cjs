@@ -1,6 +1,6 @@
 "use strict";
 const assert=require("node:assert/strict"),fs=require("node:fs"),os=require("node:os"),path=require("node:path");
-const {RULES,validate,reader,sha}=require("./check_optimization_intake.cjs");
+const {RULES,validate,reader,sha,parseEvidenceJson,readManifest}=require("./check_optimization_intake.cjs");
 const copy=x=>JSON.parse(JSON.stringify(x));
 function fixture(checkpoint){
  const rule=RULES[checkpoint],files=new Map();
@@ -71,6 +71,22 @@ function run(){
   assert.throws(()=>validate(a,reader(dir)),/artifact path escape/);negative++;
   fs.unlinkSync(file);fs.mkdirSync(file);assert.throws(()=>validate(a,reader(dir)));negative++;
  }finally{fs.rmSync(dir,{recursive:true,force:true})}
+ const strictGood=["{\"a\":1,\"b\":[{\"a\":0},true,null,\"a\\\\b\"]}","{\"a\":1,\"nested\":{\"a\":2}}","{\"x\":\"\\\"a\\\":1,\\\"a\\\":2\",\"y\":9007199254740991}"," [ {}, [], 0 ] "];
+ const strictBad=["{\"a\":1,\"a\":2}","{\"a\":1,\"\\u0061\":2}","{\"x\":[{\"a\":1,\"a\":2}]}","{\"a\":1.0000000000000001}","{\"a\":1e0}","{\"a\":9007199254740992}","{\"a\":-0}","{\"a\":-1}","{\"a\":1,}","[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]","﻿{}","{\"a\":1} trailing"];
+ for(const value of strictGood)assert.deepEqual(parseEvidenceJson(Buffer.from(value)),JSON.parse(value));
+ for(const value of strictBad)assert.throws(()=>parseEvidenceJson(Buffer.from(value)));
+ assert.throws(()=>parseEvidenceJson(Buffer.from([0x7b,0x22,0xff,0x22,0x3a,0x31,0x7d])));
+ const strictDir=fs.mkdtempSync(path.join(os.tmpdir(),"thm-strict-"));
+ try{
+  const manifest=path.join(strictDir,"manifest.json");
+  fs.writeFileSync(manifest,JSON.stringify(a));
+  assert.deepEqual(readManifest(manifest),a);
+  fs.writeFileSync(manifest,'{"schema_version":1,"schema_version":1}');
+  assert.throws(()=>readManifest(manifest),/duplicate evidence JSON key/);
+  fs.symlinkSync(manifest,path.join(strictDir,"link"));
+  assert.throws(()=>readManifest(path.join(strictDir,"link")));
+ }finally{fs.rmSync(strictDir,{recursive:true,force:true})}
+ console.log("THERMION_STRICT_EVIDENCE_JSON_SELFTEST "+JSON.stringify({positive:strictGood.length+1,negative:strictBad.length+3}));
  console.log("THERMION_OPTIMIZATION_INTAKE_SELFTEST "+JSON.stringify({positive,negative,checkpoints:Object.keys(RULES).length,product_acceptance:false}));
 }
 if(require.main===module)run();

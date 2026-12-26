@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 // Offline comparison of declared normalized samples; no device operations.
-const fs=require("node:fs");
-const {validate,reader}=require("./check_optimization_intake.cjs");
+const {validate,reader,parseEvidenceJson,readManifest}=require("./check_optimization_intake.cjs");
 function compareRam03(input, scenarioIds) {
  const req=(ok,msg)=>{if(!ok)throw Error(msg)};
  const keys=(v,n,label)=>req(v!==null&&typeof v==="object"&&!Array.isArray(v)&&Object.keys(v).length===n.length&&n.every(k=>Object.hasOwn(v,k)),label+" fields");
@@ -122,20 +121,12 @@ function audit(manifest,read){
   return raw;
  });
  for(const side of ["baseline","candidate"])for(const role of ["heap_samples","task_stack_samples"])
-  data[side][role]=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(snapshots.get(manifest[side].artifacts[role].file)));
+  data[side][role]=parseEvidenceJson(snapshots.get(manifest[side].artifacts[role].file));
  return {envelope,comparison:compareRam03(data,manifest.baseline.scenario_ids)};
 }
 if(require.main===module){
  const args=process.argv.slice(2);
  if(args.length!==2)throw Error("usage: node tools/check_ram03_samples.cjs manifest.json artifact-directory");
- const fd=fs.openSync(args[0],fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW|fs.constants.O_NONBLOCK);
- let raw;
- try{
-  const st=fs.fstatSync(fd);if(!st.isFile()||st.size<1||st.size>1024*1024)throw Error("manifest size/type");
-  raw=Buffer.alloc(st.size);let pos=0;
-  while(pos<raw.length){const n=fs.readSync(fd,raw,pos,raw.length-pos,pos);if(!n)throw Error("manifest truncated");pos+=n;}
-  if(fs.fstatSync(fd).size!==raw.length)throw Error("manifest changed size");
- }finally{fs.closeSync(fd)}
- console.log(JSON.stringify(audit(JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(raw)),reader(args[1])),null,2));
+ console.log(JSON.stringify(audit(readManifest(args[0]),reader(args[1])),null,2));
 }
 module.exports={compareRam03,audit};
