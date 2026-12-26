@@ -9,4 +9,12 @@ struct MockDeadlineObservation {
     Tick exclusive_deadline{};
     std::optional<Tick> completed_at{};
 };
+// Borrowed serialized provider, valid only while its owner lives.
+struct MockDeadlinePort {
+    void* context{};
+    MockDeadlineObservation (*read)(void*) noexcept{};
+    [[nodiscard]] MockDeadlineObservation current() const noexcept {
+        return context&&read?read(context):MockDeadlineObservation{};
+    }
+};
 }
