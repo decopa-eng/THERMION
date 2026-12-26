@@ -1,0 +1,820 @@
+{
+  "schema_version": 1,
+  "revision": 273,
+  "source_commit": "fe62232eaee8a252cc9e3ac7c08301838abbf797",
+  "previous_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV272.json",
+    "blob_sha": "763514c1794a54edd8da690c7139663d76a0e61c"
+  },
+  "scope": "HISTORICAL_SDK_LINK_REPRODUCIBILITY_AND_OFFLINE_SLOT_FIT_ONLY",
+  "source_blobs": {
+    "spec/review/TECHNICAL-EVIDENCE-REV272.json": "763514c1794a54edd8da690c7139663d76a0e61c",
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923",
+    "WF03-LINK-RECEIPT.json": "222c8d5c0b78f0a15e5c501276d5b19fbafb1200",
+    "WF03-REPRO-RECEIPT.json": "4484652ba5c5e43ac86566f2534fa87e1382961c",
+    "firmware/update_mock/tests/test_slot_fit.py": "febbcf5d007bcf557f5832521946156c3f3910bf",
+    "WF04-TARGET-MOCK-STATIC-BASELINE-RECEIPT.json": "79f6cf7e466b8314be5a7d8e55395ab8c7897928"
+  },
+  "prior_consistency_run_ids": [
+    52004150871,
+    52004150769,
+    52004150789
+  ],
+  "records": [
+    {
+      "path": "WF03-LINK-RECEIPT.json",
+      "blob_sha": "222c8d5c0b78f0a15e5c501276d5b19fbafb1200",
+      "tested_commit": "0d060068d70c19f92bbb6fdbca85f1c47b47bc68",
+      "run_id": 51709716298,
+      "job_ids": [
+        159850739374
+      ],
+      "marker": "WF03_LINK_PAIR",
+      "tier": "ACTUAL_HISTORICAL_SDK_LINK"
+    },
+    {
+      "path": "WF03-REPRO-RECEIPT.json",
+      "blob_sha": "4484652ba5c5e43ac86566f2534fa87e1382961c",
+      "tested_commit": "6560565417f5ed129e1b58d0bf04544dd37dc80d",
+      "run_id": 51711319413,
+      "job_ids": [
+        159855932017
+      ],
+      "marker": "WF03_REPRO_RESULT",
+      "tier": "ACTUAL_HISTORICAL_SDK_COPY_REPRO"
+    },
+    {
+      "path": "firmware/update_mock/tests/test_slot_fit.py",
+      "blob_sha": "febbcf5d007bcf557f5832521946156c3f3910bf",
+      "tested_commit": "9283606692e0787091176f07dbccb3e934d9f1c3",
+      "run_id": 51858210703,
+      "job_ids": [
+        160326771625
+      ],
+      "test_methods": 9,
+      "source_lines": [
+        "        expected.update(kwargs)",
+        "        return fit.assess_slot_fit(table, image, **expected)",
+        "",
+        "    def reject(self, status, **kwargs):",
+        "        self.assertEqual(self.assess(**kwargs), fit.SlotFit(status))",
+        "",
+        "    def test_exact_fit_identity_and_no_authority(self):",
+        "        self.assertEqual(self.assess(), fit.SlotFit(\"raw_bytes_fit\", 0x100000, len(self.image)))",
+        "        self.assertEqual(self.assess(label=\"ota_1\", expected_subtype=17),",
+        "                         fit.SlotFit(\"raw_bytes_fit\", 0x100000, len(self.image)))",
+        "        result = self.assess()",
+        "        self.assertFalse(result.authenticated)",
+        "        self.assertFalse(result.active_slot_verified)",
+        "        self.assertFalse(result.write_authorized)",
+        "",
+        "    def test_capacity_exact_and_overflow(self):",
+        "        table = sealed(entry(b\"ota_0\", size=4096))",
+        "        # One segment: 24+8 header bytes, payload, padding/checksum, 32 hash.",
+        "        exact = fixture((b\"a\"*4031,))",
+        "        bigger = fixture((b\"a\"*4032,))",
+        "        self.assertEqual(len(exact), 4096)",
+        "        self.assertEqual(len(bigger), 4112)",
+        "        self.assertEqual(self.assess(table=table, image=exact), fit.SlotFit(\"raw_bytes_fit\", 4096, 4096))",
+        "        self.reject(\"exceeds_capacity\", table=table, image=bigger)",
+        "",
+        "    def test_stale_and_substituted_identities(self):",
+        "        alternate = sealed(entry(b\"ota_0\", size=0x80000))",
+        "        self.reject(\"table_identity_mismatch\", table=alternate, expected_table_sha256=digest(self.table))",
+        "        self.reject(\"image_identity_mismatch\", image=fixture((b\"abce\",)),",
+        "                    expected_image_sha256=digest(self.image))",
+        "        self.reject(\"table_identity_mismatch\", expected_table_sha256=\"0\"*64)",
+        "        self.reject(\"image_identity_mismatch\", expected_image_sha256=\"0\"*64)",
+        "",
+        "    def test_bad_table_even_with_matching_digest(self):",
+        "        raw = bytearray(self.table)",
+        "        raw[80] ^= 1",
+        "        self.reject(\"table_rejected\", table=bytes(raw))",
+        "        self.reject(\"table_rejected\", table_offset=0x10000)",
+        "        self.reject(\"table_rejected\", flash_size=0x100000)",
+        "",
+        "    def test_missing_and_unsupported_slot(self):",
+        "        self.reject(\"slot_missing\", label=\"missing\")",
+        "        self.reject(\"unsupported_slot\", expected_subtype=17)"
+      ],
+      "line_start": 26,
+      "line_end": 68,
+      "tier": "ACTUAL_HISTORICAL_OFFLINE_TEST"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "THM-NR-22-01",
+      "receipt_indexes": [
+        0
+      ],
+      "scope": "Actual paired SDK-only ELF32 RISC-V links with effective GNU C++23, exact SDK commit and ESP-IDF 6.1.1/toolchain 15.2.0 logs. Not final product or complete provider identity.",
+      "tier": "BOUNDED_PARTIAL_BUILD_ASSERTION",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-02",
+      "receipt_indexes": [
+        0
+      ],
+      "scope": "Actual separate Newlib/Picolibc linked SDK fixture sizes and provider examples; no product feature equivalence, ABI/semantic validation or runtime proof.",
+      "tier": "BOUNDED_PARTIAL_BUILD_ASSERTION",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-04",
+      "receipt_indexes": [
+        1
+      ],
+      "scope": "Same-path fixed-epoch SDK-only copied ELF and MAP identity repeated for both profiles. Not raw original ELF identity, frozen product candidate, release admission or SBOM.",
+      "tier": "BOUNDED_PARTIAL_BUILD_ASSERTION",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-15-04",
+      "receipt_indexes": [
+        2
+      ],
+      "scope": "Offline exact image/table identity, explicit slot capacity, invalid and substituted data rejected, no write authority. No actual recovery package, qualified device geometry or readback.",
+      "tier": "BOUNDED_PARTIAL_BUILD_ASSERTION",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "rows": [
+    {
+      "id": "THM-NR-02-02",
+      "required_evidence": [
+        "qualified protection"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Independent qualified protection and load-state evidence, not an output mirror; unresolved failure prevents product acceptance.",
+      "next_evidence": "Independent qualified protection and load-state evidence, not an output mirror; unresolved failure prevents product acceptance.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-02-03",
+      "required_evidence": [
+        "qualified board"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Each applicable condition has an independently reviewed safe-state observation; missing observations remain open.",
+      "next_evidence": "Each applicable condition has an independently reviewed safe-state observation; missing observations remain open.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-03-04",
+      "required_evidence": [
+        "build",
+        "target timing"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Generated call/link evidence plus adverse workload timing; no claim based solely on a function attribute.",
+      "next_evidence": "Generated call/link evidence plus adverse workload timing; no claim based solely on a function attribute.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-04-02",
+      "required_evidence": [
+        "qualified metrology"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Independent reference observations and uncertainty evaluation distinguish common error from actual agreement.",
+      "next_evidence": "Independent reference observations and uncertainty evaluation distinguish common error from actual agreement.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-05-01",
+      "required_evidence": [
+        "qualified metrology"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Reference-point and boundary evidence with error and uncertainty; no inherited conversion table.",
+      "next_evidence": "Reference-point and boundary evidence with error and uncertainty; no inherited conversion table.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-07-04",
+      "required_evidence": [
+        "qualified protection"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Qualified fault/protection evidence and explicit acceptance of applicable single-fault analysis; no live tests authorized by this draft.",
+      "next_evidence": "Qualified fault/protection evidence and explicit acceptance of applicable single-fault analysis; no live tests authorized by this draft.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-08-03",
+      "required_evidence": [
+        "build",
+        "qualified board"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Generated dependencies, final symbol/link and negative interface tests establish absence of bypass.",
+      "next_evidence": "Generated dependencies, final symbol/link and negative interface tests establish absence of bypass.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-02",
+      "required_evidence": [
+        "qualified plant"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Report overshoot, settling, steady error, disturbance response, switching and safety outcomes under matched conditions; acceptance envelope approved before comparison.",
+      "next_evidence": "Report overshoot, settling, steady error, disturbance response, switching and safety outcomes under matched conditions; acceptance envelope approved before comparison.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-03",
+      "required_evidence": [
+        "target timing",
+        "qualified plant"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Measured cadence and actual feedback meet reviewed constraints; missing plant or timing evidence remains open.",
+      "next_evidence": "Measured cadence and actual feedback meet reviewed constraints; missing plant or timing evidence remains open.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-15-04",
+      "required_evidence": [
+        "build",
+        "qualified recovery"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "PARTIAL_BUILD_ASSERTION_ANCHORED",
+      "assessment": "Offline exact image/table identity, explicit slot capacity, invalid and substituted data rejected, no write authority. No actual recovery package, qualified device geometry or readback.",
+      "next_evidence": "Package and readback evidence in separately authorized context; ambiguous port, board or image prevents operation.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-17-03",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Record useful throughput, delivery/loss, latency, reconnect, CPU/RAM and stability; no claim from configuration alone.",
+      "next_evidence": "Record useful throughput, delivery/loss, latency, reconnect, CPU/RAM and stability; no claim from configuration alone.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-03",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Startup, idle, traffic, reconnect, maintenance and fault phases included; report allocation failure, cleanup and measurement overhead.",
+      "next_evidence": "Startup, idle, traffic, reconnect, maintenance and fault phases included; report allocation failure, cleanup and measurement overhead.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-04",
+      "required_evidence": [
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Report distributions, deadline misses and resource coupling under adverse load; optimize only with preserved protection.",
+      "next_evidence": "Report distributions, deadline misses and resource coupling under adverse load; optimize only with preserved protection.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-01",
+      "required_evidence": [
+        "build"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "PARTIAL_BUILD_ASSERTION_ANCHORED",
+      "assessment": "Actual paired SDK-only ELF32 RISC-V links with effective GNU C++23, exact SDK commit and ESP-IDF 6.1.1/toolchain 15.2.0 logs. Not final product or complete provider identity.",
+      "next_evidence": "Generated compile commands, resolved SDK/lock, final link and reproducible artifacts establish actual configuration.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-02",
+      "required_evidence": [
+        "build",
+        "target measurement"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "PARTIAL_BUILD_ASSERTION_ANCHORED",
+      "assessment": "Actual separate Newlib/Picolibc linked SDK fixture sizes and provider examples; no product feature equivalence, ABI/semantic validation or runtime proof.",
+      "next_evidence": "Feature-equivalent link and applicable runtime comparison including Picolibc; no isolated probe promoted to full-link evidence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-22-04",
+      "required_evidence": [
+        "build",
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "PARTIAL_BUILD_ASSERTION_ANCHORED",
+      "assessment": "Same-path fixed-epoch SDK-only copied ELF and MAP identity repeated for both profiles. Not raw original ELF identity, frozen product candidate, release admission or SBOM.",
+      "next_evidence": "Independent review of exact frozen candidate; publish only identical authorized bytes and provenance/SBOM.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-23-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Receipt rejects wrong evidence tier or changed artifact; actual tests report failures and limitations without inferring product acceptance.",
+      "next_evidence": "Receipt rejects wrong evidence tier or changed artifact; actual tests report failures and limitations without inferring product acceptance.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-02",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "No such integration is required by reference presence; remote observations cannot become independent safety evidence.",
+      "next_evidence": "No such integration is required by reference presence; remote observations cannot become independent safety evidence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Review each applicable task and acceptance domain; retain unresolved evidence and no silent closure.",
+      "next_evidence": "Review each applicable task and acceptance domain; retain unresolved evidence and no silent closure.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-01",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Actual independent review and staffing evidence; agent name, session or owner preference alone cannot establish independence.",
+      "next_evidence": "Actual independent review and staffing evidence; agent name, session or owner preference alone cannot establish independence.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-02",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Reviewed allowed-input manifest, licenses, original authorship and provenance; unknown items quarantined.",
+      "next_evidence": "Reviewed allowed-input manifest, licenses, original authorship and provenance; unknown items quarantined.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-03",
+      "required_evidence": [
+        "independent review"
+      ],
+      "host_assertion_applicable": false,
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "assessment": "Coverage and change-impact review, supersession and exact receipt identity; no unreviewed source links in implementation handoff.",
+      "next_evidence": "Coverage and change-impact review, supersession and exact receipt identity; no unreviewed source links in implementation handoff.",
+      "whole_objective_executed": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "port_gap_rows": [
+    {
+      "id": "BIND-03",
+      "port": "raw_sample",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-06",
+      "port": "regulation_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-07",
+      "port": "heater_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-08",
+      "port": "fan_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-13",
+      "port": "output_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-14",
+      "port": "raw_actuator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-15",
+      "port": "output_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-16",
+      "port": "validated_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-18",
+      "port": "config_storage",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-20",
+      "port": "network_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-23",
+      "port": "remote_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-24",
+      "port": "application_ingress",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-25",
+      "port": "api_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-26",
+      "port": "api_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-27",
+      "port": "wifi_setup",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-28",
+      "port": "credential_store",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-29",
+      "port": "printer_http",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-30",
+      "port": "printer_mqtt",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-31",
+      "port": "printer_ws",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-32",
+      "port": "printer_observation_bambu",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-33",
+      "port": "printer_observation_klipper",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-34",
+      "port": "printer_observation_snapmaker",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-35",
+      "port": "printer_observation_prusa",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-36",
+      "port": "maintenance_admission",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-37",
+      "port": "maintenance_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-38",
+      "port": "flash_operation_lease",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-39",
+      "port": "update_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-41",
+      "port": "policy_sample",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-42",
+      "port": "gate_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-44",
+      "port": "qualified_feedback",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-46",
+      "port": "local_input",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-47",
+      "port": "local_indicator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-48",
+      "port": "local_indicator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-51",
+      "port": "fault_reset_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-52",
+      "port": "deadline_health",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-53",
+      "port": "runtime_health",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-54",
+      "port": "sensor_health",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-55",
+      "port": "mode_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-57",
+      "port": "http_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-58",
+      "port": "mqtt_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-59",
+      "port": "websocket_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-60",
+      "port": "boot_evidence",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-61",
+      "port": "maintenance_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-62",
+      "port": "maintenance_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 22,
+    "new_partial_assertion_anchors": 4,
+    "total_partial_assertion_anchored": 71,
+    "remaining_without_direct_assertion": 18,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 2,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 0,
+    "bindings_with_partial_fixture_assertion": 18,
+    "bindings_without_partial_fixture_assertion": 44
+  },
+  "limitations": [
+    "SDK-only links and copied ELF reproduction not product release or raw original identity. No new SDK build or target execution.",
+    "Slot fit is offline fixture only. No actual physical operation, authentication, active slot, recovery package or readback.",
+    "44 binding gaps retained: isolated printer/update tests and mock provider declarations do not establish endpoint interaction. No new binding anchors claimed."
+  ],
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
