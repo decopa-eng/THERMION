@@ -1,0 +1,44 @@
+name: Host policy sample binding
+on:
+  push:
+    paths:
+      - 'tools/test_policy_sample_binding.cpp'
+      - '.github/workflows/policy-sample-binding.yml'
+      - 'firmware/host/components/**'
+  pull_request:
+    paths:
+      - 'tools/test_policy_sample_binding.cpp'
+      - '.github/workflows/policy-sample-binding.yml'
+      - 'firmware/host/components/**'
+permissions:
+  contents: read
+jobs:
+  host-policy-sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        sanitizer: [OFF, ON]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compile sensor and denial-only policy consumers
+        shell: bash
+        run: |
+          set -euo pipefail
+          opts=()
+          if [[ "${{ matrix.sanitizer }}" == "ON" ]]; then
+            opts=(-fsanitize=address,undefined -fno-omit-frame-pointer -no-pie)
+          fi
+          inc=()
+          for path in firmware/host/components/*/include; do
+            inc+=("-I$path")
+          done
+          g++ -std=gnu++23 -O1 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror "${opts[@]}" "${inc[@]}" \
+            tools/test_policy_sample_binding.cpp \
+            firmware/host/components/thm_sensor/mock_sensor.cpp \
+            firmware/host/components/thm_heater/mock_heater.cpp \
+            firmware/host/components/thm_fan/mock_fan.cpp \
+            -o /tmp/thm-policy-sample
+          ASAN_OPTIONS=halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 /tmp/thm-policy-sample
