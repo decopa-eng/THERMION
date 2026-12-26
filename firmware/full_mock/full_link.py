@@ -19,6 +19,7 @@ import extension_link as e
 sys.path.insert(0,str(WORK/"update_mock"))
 import mock_partition_budget as partition_budget
 import object_inventory
+import mock_bootloader_budget as bootloader_budget
 
 def require(ok,message):
     if not ok: raise ValueError(message)
@@ -232,7 +233,7 @@ def compare_static(full,layout):
             "bambu_apply_frame_limit":192,
             "regressions":0,"product_budget":False,"runtime_measured":False}
 
-def main(*, alternate_root=False):
+def main(*, alternate_root=False, measure_bootloader=False):
     root=Path("/work-alt" if alternate_root else "/work")
     require(ROOT==root/"full_mock","not disposable")
     sdk=Path(os.environ["IDF_PATH"]).resolve()
@@ -312,6 +313,10 @@ def main(*, alternate_root=False):
     print("THERMION_FULL_MOCK_RETAINED_SAVINGS "+json.dumps(savings,sort_keys=True),flush=True)
     partition=partition_budget.compare_partition_capacity(baseline_table,full_table,matched_packed)
     print("THERMION_FULL_MOCK_PARTITION_BUDGET "+json.dumps(partition,sort_keys=True),flush=True)
+    if measure_bootloader:
+        boot=bootloader_budget.capture(c.MOCK,sdk,full,full_table,matched_packed,c.run)
+        require(inventory()==prepared_full,"source drift during bootloader measurement")
+        print("THERMION_FULL_MOCK_BOOTLOADER_BUDGET "+json.dumps(boot,sort_keys=True),flush=True)
     print("THERMION_FULL_MOCK_PACKED_IMAGE "+json.dumps({
         "scope":"DISPOSABLE_FULL_BOUNDED_MOCK_APP_BIN_ONLY","packed":packed,
         "matched_profile12_bytes":baseline_image["image_bytes"],
@@ -333,4 +338,4 @@ def main(*, alternate_root=False):
     return full,packed
 
 if __name__=="__main__":
-    main()
+    main(measure_bootloader=True)

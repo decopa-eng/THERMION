@@ -6666,7 +6666,7 @@
     "wifi_retained_savings_guard": {
       "revision": 216,
       "input_commit": "1e2f70c0d5de3b98e9f395246ed5393c07e7df54",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "VERIFIED",
       "scope": "CUMULATIVE_BOUNDED_MOCK_RETAINED_SAVINGS_ONLY",
       "limits": {
         "baseline": {
@@ -6696,6 +6696,66 @@
       "unchanged_metrics": 1,
       "added_test_methods": 1,
       "normal_full_test_methods": 115,
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0,
+      "tested_commit": "1e95544e5a11112ef86676acc35abb9e26fe47a5",
+      "normal_full_test_methods_verified": 115,
+      "strict_reproducibility_verified": true,
+      "all_seven_workflows_success": true,
+      "evidence": [
+        {
+          "run_id": 51899238110,
+          "job_id": 160458549708,
+          "gate": null,
+          "checkout_verified": true,
+          "attempts": 1,
+          "metrics_match": true,
+          "digest_equal": null,
+          "warning_markers": 0
+        },
+        {
+          "run_id": 51899238111,
+          "job_id": 160458549871,
+          "gate": "FIXED",
+          "checkout_verified": true,
+          "attempts": 2,
+          "metrics_match": true,
+          "digest_equal": {
+            "appdesc_sha256": true,
+            "elf_sha256": true,
+            "image_sha256": true,
+            "map_sha256": true
+          },
+          "warning_markers": 0
+        },
+        {
+          "run_id": 51899237976,
+          "job_id": 160458549405,
+          "gate": "MAPPED",
+          "checkout_verified": true,
+          "attempts": 2,
+          "metrics_match": true,
+          "digest_equal": {
+            "appdesc_sha256": true,
+            "elf_sha256": true,
+            "image_sha256": true,
+            "map_sha256": true
+          },
+          "warning_markers": 0
+        }
+      ]
+    },
+    "mock_bootloader_budget": {
+      "revision": 217,
+      "input_commit": "1e95544e5a11112ef86676acc35abb9e26fe47a5",
+      "status": "CANDIDATE_PENDING_CI",
+      "scope": "SDK_GENERATED_BOUNDED_MOCK_BOOTLOADER_AND_APP_FOOTPRINT_ONLY",
+      "normal_profile_only": true,
+      "bootloader_reproducibility_verified": false,
+      "merged_image_measured": false,
+      "added_test_methods": 8,
+      "normal_full_test_methods": 123,
+      "device_geometry_verified": false,
       "physical_operation_authorized": false,
       "product_tasks_closed": 0
     }
