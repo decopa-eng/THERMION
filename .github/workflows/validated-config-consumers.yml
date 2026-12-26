@@ -3,7 +3,7 @@ on:
   push:
     paths:
       - 'tools/test_validated_config_consumers.cpp'
-      - '.github/workflows/validated-config-consumers-binding.yml'
+      - '.github/workflows/validated-config-consumers.yml'
       - 'firmware/host/components/thm_contracts/**'
       - 'firmware/host/components/thm_config/**'
       - 'firmware/host/components/thm_regulation/**'
@@ -15,7 +15,7 @@ on:
   pull_request:
     paths:
       - 'tools/test_validated_config_consumers.cpp'
-      - '.github/workflows/validated-config-consumers-binding.yml'
+      - '.github/workflows/validated-config-consumers.yml'
       - 'firmware/host/components/thm_contracts/**'
       - 'firmware/host/components/thm_config/**'
       - 'firmware/host/components/thm_regulation/**'
