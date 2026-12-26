@@ -51,10 +51,10 @@ def symbols():
 
 def compare_rev206_savings(base, full, pair):
     """Preserve cumulative measured mock savings without relaxing earlier guards."""
-    # Rev226 saves 10 B ELF/text in both links; only the baseline packed
-    # image crosses an alignment boundary (16 B). Keep the full BIN cap.
-    limits = {"baseline": {"file_backed": 155030, "flash_text": 90500, "packed": 156112},
-              "full": {"file_backed": 168996, "flash_text": 104306, "packed": 169920}}
+    # Rev246 saves another 20 B ELF/text and 16 B packed in both links.
+    # The prior Rev226 ceilings remain historical, not alternative allowances.
+    limits = {"baseline": {"file_backed": 155010, "flash_text": 90480, "packed": 156096},
+              "full": {"file_backed": 168976, "flash_text": 104286, "packed": 169904}}
     measured = {}
     violations = []
     for name, link in (("baseline", base), ("full", full)):
@@ -72,11 +72,32 @@ def compare_rev206_savings(base, full, pair):
             elif value > limit:
                 violations.append(f"{label} (observed={value} B, limit={limit} B, delta=+{value-limit} B)")
     require(not violations, "Rev206 retained saving " + "; ".join(violations))
-    return {"reference_commit": "55d07aed6b3ad55bf546e4440f82744d0541e73f",
-            "reference_run_id": 51954214181, "reference_job_id": 160632750719,
-            "prior_reference_commit": "1e2f70c0d5de3b98e9f395246ed5393c07e7df54",
+    return {"reference_commit": "163d8ed8d6dc87e5e4bccea7e672e9039cfde6df",
+            "reference_run_id": 51980537888, "reference_job_id": 160715728325,
+            "prior_reference_commit": "55d07aed6b3ad55bf546e4440f82744d0541e73f",
             "limits": limits, "observed": measured, "metrics_checked": 6,
             "regressions": 0, "product_budget": False, "runtime_measured": False}
+
+
+def compare_websocket_object_savings(base_objects, full_objects):
+    """Retain measured owner metrics separately from aggregate mock savings."""
+    path = "network_mock/components/thm_websocket/mock_websocket.cpp"
+    limits = {"text": 1978, "data": 0, "bss": 0, "maximum_frame_bytes": 96}
+    observed = {}
+    for name, receipt in (("baseline", base_objects), ("full", full_objects)):
+        require(path in receipt["objects"], "Rev246 WebSocket owner missing " + name)
+        owner = receipt["objects"][path]
+        observed[name] = {}
+        for key, limit in limits.items():
+            value = owner[key]
+            require(type(value) is int and 0 <= value <= limit and
+                    (key != "text" or value > 0), "Rev246 WebSocket owner growth " + name + " " + key)
+            observed[name][key] = value
+    return {"reference_commit": "163d8ed8d6dc87e5e4bccea7e672e9039cfde6df",
+            "reference_run_id": 51980537888, "reference_job_id": 160715728325,
+            "scope": "BOUNDED_MOCK_OBJECT_RESOURCE_LIMITS_ONLY", "limits": limits,
+            "observed": observed, "regressions": 0, "runtime_measured": False,
+            "physical_operation_authorized": False}
 
 
 def compare_matched_packed(base, full, baseline_image, full_image):
@@ -291,6 +312,8 @@ def main(*, alternate_root=False, measure_bootloader=False):
     print("THERMION_FULL_MOCK_DEPENDENCY_GUARD "+json.dumps(dependency_guard,sort_keys=True),flush=True)
     object_report=object_inventory.compare(base_objects,full_objects,extension)
     print("THERMION_FULL_MOCK_OBJECT_INVENTORY "+json.dumps(object_report,sort_keys=True),flush=True)
+    websocket_guard=compare_websocket_object_savings(base_objects,full_objects)
+    print("THERMION_FULL_MOCK_WEBSOCKET_OBJECT_GUARD "+json.dumps(websocket_guard,sort_keys=True),flush=True)
     symbol_guard=symbol_inventory.require_reference(
         base_objects,full_objects,json.loads((ROOT/"symbol-reference-rev235.json").read_text()))
     print("THERMION_FULL_MOCK_SYMBOL_GUARD "+json.dumps(symbol_guard,sort_keys=True),flush=True)

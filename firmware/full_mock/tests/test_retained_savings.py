@@ -1,6 +1,6 @@
 """Synthetic retained-resource savings tests, not runtime measurements."""
 import unittest
-from full_link import compare_rev206_savings
+from full_link import compare_rev206_savings, compare_websocket_object_savings
 
 
 class RetainedSavingsTests(unittest.TestCase):
@@ -9,9 +9,9 @@ class RetainedSavingsTests(unittest.TestCase):
             return {"resources": {"allocated_file_backed_section_bytes": total,
                     "sections": [{"name": ".flash.text", "bytes": text,
                                   "allocated": True, "nobits": False}]}}
-        self.base = link(155030, 90500)
-        self.full = link(168996, 104306)
-        self.pair = {"baseline": {"image_bytes": 156112}, "full": {"image_bytes": 169920}}
+        self.base = link(155010, 90480)
+        self.full = link(168976, 104286)
+        self.pair = {"baseline": {"image_bytes": 156096}, "full": {"image_bytes": 169904}}
 
     def verify(self):
         return compare_rev206_savings(self.base, self.full, self.pair)
@@ -23,7 +23,7 @@ class RetainedSavingsTests(unittest.TestCase):
         self.base["resources"]["allocated_file_backed_section_bytes"] -= 2
         self.full["resources"]["sections"][0]["bytes"] -= 2
         self.pair["full"]["image_bytes"] -= 16
-        self.assertEqual(self.verify()["observed"]["full"]["packed"], 169904)
+        self.assertEqual(self.verify()["observed"]["full"]["packed"], 169888)
 
     def test_each_ceiling_rejects_growth(self):
         for name, link in (("baseline", self.base), ("full", self.full)):
@@ -39,7 +39,7 @@ class RetainedSavingsTests(unittest.TestCase):
                     owner[field] -= 1
 
     def test_previous_accepted_limits_no_longer_admitted(self):
-        # Five Rev215 ceilings are now too high; full BIN is unchanged.
+        # Every Rev226 ceiling is now too high.
         for name, link in (("baseline", self.base), ("full", self.full)):
             for key, owner, field in (
                 ("file_backed", link["resources"], "allocated_file_backed_section_bytes"),
@@ -47,11 +47,7 @@ class RetainedSavingsTests(unittest.TestCase):
                 ("packed", self.pair[name], "image_bytes"),
             ):
                 with self.subTest(name=name, key=key):
-                    if name == "full" and key == "packed":
-                        self.assertEqual(owner[field], 169920)
-                        self.verify()
-                        continue
-                    delta = 16 if key == "packed" else 10
+                    delta = 16 if key == "packed" else 20
                     owner[field] += delta
                     with self.assertRaisesRegex(ValueError, "growth " + name + " " + key):
                         self.verify()
@@ -59,13 +55,13 @@ class RetainedSavingsTests(unittest.TestCase):
 
     def test_latest_reference_identity(self):
         result = self.verify()
-        self.assertEqual(result["reference_commit"], "55d07aed6b3ad55bf546e4440f82744d0541e73f")
-        self.assertEqual(result["reference_run_id"], 51954214181)
-        self.assertEqual(result["reference_job_id"], 160632750719)
-        self.assertEqual(result["prior_reference_commit"], "1e2f70c0d5de3b98e9f395246ed5393c07e7df54")
+        self.assertEqual(result["reference_commit"], "163d8ed8d6dc87e5e4bccea7e672e9039cfde6df")
+        self.assertEqual(result["reference_run_id"], 51980537888)
+        self.assertEqual(result["reference_job_id"], 160715728325)
+        self.assertEqual(result["prior_reference_commit"], "55d07aed6b3ad55bf546e4440f82744d0541e73f")
 
     def test_full_packed_alignment_does_not_relax_elf(self):
-        self.assertEqual(self.verify()["observed"]["full"]["packed"], 169920)
+        self.assertEqual(self.verify()["observed"]["full"]["packed"], 169904)
         self.full["resources"]["allocated_file_backed_section_bytes"] += 10
         with self.assertRaisesRegex(ValueError, "growth full file_backed"):
             self.verify()
@@ -95,12 +91,12 @@ class RetainedSavingsTests(unittest.TestCase):
         for value in (True, False, 0, -1, 1.0, "invalid", None):
             with self.subTest(value=value):
                 self.base["resources"]["allocated_file_backed_section_bytes"] = value
-                self.full["resources"]["sections"][0]["bytes"] = 104310
+                self.full["resources"]["sections"][0]["bytes"] = 104290
                 with self.assertRaises(ValueError) as err:
                     self.verify()
                 self.assertEqual(str(err.exception),
                     "Rev206 retained saving growth baseline file_backed (invalid positive integer measurement); "
-                    "growth full flash_text (observed=104310 B, limit=104306 B, delta=+4 B)")
+                    "growth full flash_text (observed=104290 B, limit=104286 B, delta=+4 B)")
 
     def test_duplicate_text_section(self):
         self.base["resources"]["sections"].append(dict(self.base["resources"]["sections"][0]))
@@ -111,6 +107,39 @@ class RetainedSavingsTests(unittest.TestCase):
         self.pair["baseline"]["image_bytes"] = True
         with self.assertRaisesRegex(ValueError, "growth baseline packed"):
             self.verify()
+
+
+class WebSocketObjectSavingsTests(unittest.TestCase):
+    def setUp(self):
+        self.path = "network_mock/components/thm_websocket/mock_websocket.cpp"
+        def receipt():
+            return {"objects": {self.path: {"text": 1978, "data": 0,
+                    "bss": 0, "maximum_frame_bytes": 96}}}
+        self.base, self.full = receipt(), receipt()
+
+    def test_exact_and_lower_owner_limits(self):
+        self.assertEqual(compare_websocket_object_savings(self.base, self.full)["regressions"], 0)
+        self.full["objects"][self.path]["text"] -= 2
+        self.assertEqual(compare_websocket_object_savings(self.base, self.full)["observed"]["full"]["text"], 1976)
+
+    def test_each_owner_growth_rejected(self):
+        for name, receipt in (("baseline", self.base), ("full", self.full)):
+            for key, value in tuple(receipt["objects"][self.path].items()):
+                with self.subTest(name=name, key=key):
+                    receipt["objects"][self.path][key] = value + 1
+                    with self.assertRaisesRegex(ValueError, "owner growth " + name + " " + key):
+                        compare_websocket_object_savings(self.base, self.full)
+                    receipt["objects"][self.path][key] = value
+
+    def test_missing_or_invalid_owner_measurement(self):
+        for value in (False, -1, 0, 1.0, None):
+            with self.subTest(value=value):
+                self.base["objects"][self.path]["text"] = value
+                with self.assertRaisesRegex(ValueError, "owner growth baseline text"):
+                    compare_websocket_object_savings(self.base, self.full)
+        self.base["objects"].clear()
+        with self.assertRaisesRegex(ValueError, "owner missing baseline"):
+            compare_websocket_object_savings(self.base, self.full)
 
 
 if __name__ == "__main__":

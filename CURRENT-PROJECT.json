@@ -7312,7 +7312,7 @@
                   "snapshot_candidate": {
                     "revision": 245,
                     "input_commit": "ffb5519b72d237588503cbfbc875e39577c69bce",
-                    "status": "NORMAL_AND_CONSISTENCY_VERIFIED_COMPARISONS_PENDING",
+                    "status": "ALL_SEVEN_WORKFLOWS_SUCCESS",
                     "scope": "EVIDENCE_TOOL_IO_ONLY",
                     "added_test_methods": 3,
                     "expected_normal_test_methods": 216,
@@ -7341,22 +7341,83 @@
                     ],
                     "verified_build_run_ids": [
                       51980056720,
-                      51980056600
+                      51980056600,
+                      51980056578
                     ],
-                    "matched_build_attempts": 3,
+                    "matched_build_attempts": 5,
                     "observed_resource_regressions": 0,
                     "websocket_sequence_candidate": {
                       "revision": 246,
                       "input_commit": "071920ae43ecb1be003fa4ddaa01e569beac7c6b",
-                      "status": "CANDIDATE_PENDING_CI",
+                      "status": "ALL_TEN_WORKFLOWS_SUCCESS",
                       "scope": "BOUNDED_NONACTUATING_WEBSOCKET_MOCK_SEQUENCE_ARITHMETIC",
                       "added_sequence_cases": 104,
                       "prior_full_object_text_bytes": 1998,
                       "public_uint64_input_preserved": true,
                       "policy_uint32_bound_before_increment": true,
-                      "target_savings_measured": false,
+                      "target_savings_measured": true,
                       "physical_operation_authorized": false,
-                      "product_tasks_closed": 0
+                      "product_tasks_closed": 0,
+                      "tested_commit": "163d8ed8d6dc87e5e4bccea7e672e9039cfde6df",
+                      "host_run_id": 51980537879,
+                      "host_job_ids": [
+                        160715728512,
+                        160715728873
+                      ],
+                      "host_assertions_per_profile": 5256,
+                      "host_ctest_per_profile": 113,
+                      "isolated_run_id": 51980537873,
+                      "isolated_job_id": 160715728186,
+                      "isolated_reference_job_id": 160632750671,
+                      "combined_run_id": 51980537851,
+                      "combined_job_id": 160715728295,
+                      "normal_run_id": 51980537888,
+                      "normal_job_id": 160715728325,
+                      "normal_tests_verified": 216,
+                      "fixed_run_id": 51980537850,
+                      "fixed_job_id": 160715728310,
+                      "mapped_run_id": 51980537923,
+                      "mapped_job_id": 160715728248,
+                      "consistency_run_ids": [
+                        51980537952,
+                        51980537979,
+                        51980537916,
+                        51980537898
+                      ],
+                      "matched_build_attempts": 5,
+                      "matched_isolated_command_config": true,
+                      "owner_text_bytes": 1978,
+                      "owner_text_saved_bytes": 20,
+                      "owner_abi_bytes": 176,
+                      "owner_max_frame_bytes": 96,
+                      "baseline_resources": {
+                        "file_backed": 155010,
+                        "flash_text": 90480,
+                        "packed": 156096
+                      },
+                      "full_resources": {
+                        "file_backed": 168976,
+                        "flash_text": 104286,
+                        "packed": 169904
+                      },
+                      "packed_saved_bytes_per_profile": 16,
+                      "observed_resource_regressions": 0,
+                      "runtime_measured": false,
+                      "retained_savings_guard": {
+                        "revision": 247,
+                        "input_commit": "163d8ed8d6dc87e5e4bccea7e672e9039cfde6df",
+                        "status": "CANDIDATE_PENDING_CI",
+                        "aggregate_limits": 6,
+                        "owner_limits_per_profile": 4,
+                        "added_test_methods": 3,
+                        "expected_normal_test_methods": 219,
+                        "reference_run_id": 51980537888,
+                        "reference_job_id": 160715728325,
+                        "product_budget": false,
+                        "runtime_measured": false,
+                        "physical_operation_authorized": false,
+                        "product_tasks_closed": 0
+                      }
                     }
                   }
                 }
