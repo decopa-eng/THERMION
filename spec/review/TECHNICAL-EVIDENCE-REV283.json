@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "revision": 283,
+  "scope": "SAME_AGENT_HOST_ONLY_PASSIVE_SENSOR_HEALTH_BINDING",
+  "tested_commit": "5cc7f806ffb6113917e91acbf497d34261e89692",
+  "source_blobs": {
+    "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923",
+    "spec/MODULE-PORTS.json": "c2a2dfb84359d285d6e76852226c88c73991fd76",
+    "firmware/host/components/thm_contracts/include/thm/sensor_health_contracts.hpp": "1f8e8d589bcd62033f778254250137aeef4863dd",
+    "firmware/host/components/thm_sensor/include/thm/mock_sensor_health.hpp": "9d41ede51533bec61d221cd99a297c5912471694",
+    "firmware/host/components/thm_diagnostics/include/thm/mock_sensor_health_reader.hpp": "b54d8ff62e96ac55dae57a257c7f3c1b8f2906f5",
+    "tools/test_sensor_health_binding.cpp": "0bc4f7087caa6ffbdd3055d32f4b4b774e6a03c1",
+    ".github/workflows/sensor-health-binding.yml": "0c02858f2b6ecf16b1e92cef18c6747464a38295",
+    "firmware/host/components/thm_sensor/mock_sensor.cpp": "f6f883aa3ad515ee333eda216db81c2e4d265f39",
+    "firmware/host/components/thm_sensor/include/thm/mock_sensor.hpp": "007eabcad38aaa1c88c8113e275569258bcce90c",
+    "firmware/host/components/thm_contracts/include/thm/sensor_contracts.hpp": "7f49f9bda32dcbdc0e39583732139f0b0a73445a",
+    "firmware/host/components/thm_contracts/include/thm/contracts.hpp": "972686f49df569b29861546d998072719f739b7c",
+    "spec/review/TECHNICAL-EVIDENCE-REV282-PENDING.json": "579b4820ec5b0318eff49e531f6c7c48484084e8",
+    "spec/review/TECHNICAL-EVIDENCE-REV281.json": "a704cfff8babcbd6d0e6a1234e3551d0b8c7cf9a"
+  },
+  "previous_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV281.json",
+    "blob_sha": "a704cfff8babcbd6d0e6a1234e3551d0b8c7cf9a"
+  },
+  "binding": {
+    "id": "BIND-54",
+    "port": "sensor_health",
+    "provider": "thm_sensor",
+    "consumers": [
+      "thm_diagnostics"
+    ],
+    "disposition": "PARTIAL_HOST_FIXTURE_ASSERTION_ANCHORED",
+    "runtime_binding_verified": false,
+    "product_acceptance": false,
+    "independent_acceptance": false
+  },
+  "ci": {
+    "run_id": 52012620510,
+    "jobs": [
+      {
+        "id": 160818306165,
+        "profile": "OFF",
+        "checks": 27,
+        "conclusion": "success",
+        "checkout_verified": true
+      },
+      {
+        "id": 160818305811,
+        "profile": "ON",
+        "checks": 27,
+        "conclusion": "success",
+        "checkout_verified": true
+      }
+    ],
+    "warning_and_sanitizer_error_markers": 0,
+    "previous_guard": {
+      "run_id": 52012728208,
+      "job_id": 160818640905,
+      "negative_cases_rejected": 16,
+      "conclusion": "success"
+    },
+    "previous_docs_run": 52012728186
+  },
+  "port_gap_rows": [
+    {
+      "id": "BIND-06",
+      "port": "regulation_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-07",
+      "port": "heater_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-08",
+      "port": "fan_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-13",
+      "port": "output_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-14",
+      "port": "raw_actuator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-15",
+      "port": "output_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-16",
+      "port": "validated_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-20",
+      "port": "network_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-23",
+      "port": "remote_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-24",
+      "port": "application_ingress",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-25",
+      "port": "api_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-26",
+      "port": "api_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-27",
+      "port": "wifi_setup",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-28",
+      "port": "credential_store",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-29",
+      "port": "printer_http",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-30",
+      "port": "printer_mqtt",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-31",
+      "port": "printer_ws",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-32",
+      "port": "printer_observation_bambu",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-33",
+      "port": "printer_observation_klipper",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-34",
+      "port": "printer_observation_snapmaker",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-35",
+      "port": "printer_observation_prusa",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-36",
+      "port": "maintenance_admission",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-37",
+      "port": "maintenance_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-38",
+      "port": "flash_operation_lease",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-39",
+      "port": "update_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-41",
+      "port": "policy_sample",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-42",
+      "port": "gate_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-48",
+      "port": "local_indicator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-51",
+      "port": "fault_reset_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-55",
+      "port": "mode_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-57",
+      "port": "http_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-58",
+      "port": "mqtt_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-59",
+      "port": "websocket_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-60",
+      "port": "boot_evidence",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-61",
+      "port": "maintenance_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-62",
+      "port": "maintenance_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 0,
+    "new_partial_assertion_anchors": 0,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 1,
+    "bindings_with_partial_fixture_assertion": 26,
+    "bindings_without_partial_fixture_assertion": 36
+  },
+  "limitations": [
+    "No actual calibrated temperature or loss measurement; no independent freshness/maximum skew validation, no physical operation or safety authority.",
+    "Historical capture only; not a live or authenticated telemetry guarantee."
+  ],
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
