@@ -7556,7 +7556,7 @@
         "WIFI-04"
       ],
       "priority": "PRODUCT_ADMISSION_AND_MATCHED_EVIDENCE_INTAKE",
-      "next": "Prioritize the five remaining host or host-model requirement gaps where applicable, expand actual mock binding interaction evidence from four anchored bindings only where concrete benefit exists; obtain qualified board, product and independent evidence separately. Recorded include ownership is not runtime binding proof.",
+      "next": "Remaining host/model requirements: NR-10-01 original plant model and independently qualified calibration, NR-23-02 production exclusion and final link, NR-24-01 actual feature capability admission. Seek concrete bounded software improvements without substituting symbolic or design-only evidence for product/physical proof. Expand 58 remaining mock binding assertions where useful; all formal dispositions pending.",
       "product_build_authorized": false,
       "independent_review": false,
       "physical_operation_authorized": false,
@@ -8187,7 +8187,46 @@
           "verified_ci_run_id": 52000015135,
           "verified_ci_job_id": 160777794248,
           "ci_negative_cases_rejected": 16,
-          "documentation_ci_run_id": 52000015078
+          "documentation_ci_run_id": 52000015078,
+          "latest_consistency_run_ids": [
+            52000133110,
+            52000133086,
+            52000133097,
+            52000133089
+          ]
+        },
+        "board_model_review": {
+          "revision": 269,
+          "ledger": "spec/review/TECHNICAL-EVIDENCE-REV269.json",
+          "ledger_commit": "8b6d034e031d4173c3e93198b0ade900740992b1",
+          "ledger_blob_sha": "cbb1ab3e2309eb58cc1f3e046088c3c68e4fcfde",
+          "checker_commit": "b8b38f1e9dfd0ef10835d8828c8af97596790b22",
+          "checker_blob_sha": "7ae365f4b7e08f94458e47b57167b8aa4333a2dc",
+          "model_ci": [
+            {
+              "tested_commit": "a28f6a1d30b4910955e813904e04dcea6bf7020e",
+              "run_id": 52000583405,
+              "job_id": 160779654808,
+              "checks": 715,
+              "passed": 715
+            },
+            {
+              "tested_commit": "87c8404cbce537197036afa05b238443a0397d8d",
+              "run_id": 52000706186,
+              "job_id": 160780064521,
+              "checks": 1394,
+              "passed": 1394
+            }
+          ],
+          "requirements_with_partial_assertion_anchor": 61,
+          "requirements_without_direct_assertion_anchor": 28,
+          "remaining_with_host_or_host_model_tier": 3,
+          "formal_independent_pending": 249,
+          "product_tasks_closed": 0,
+          "local_logic_selftest_negative_cases": 12,
+          "ci_status": "PENDING_OR_NOT_YET_VERIFIED",
+          "physical_operation_authorized": false,
+          "product_acceptance": false
         }
       }
     },
