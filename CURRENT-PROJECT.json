@@ -6247,7 +6247,7 @@
     "first_party_object_inventory": {
       "revision": 212,
       "input_commit": "f33559ed6eecc4a7b3157bc1414b20254efbd649",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "VERIFIED",
       "scope": "FIRST_PARTY_RELOCATABLE_OBJECTS_NOT_LINKED_CONTRIBUTION",
       "baseline_units": 41,
       "full_units": 57,
@@ -6255,6 +6255,61 @@
       "shared_nonentry_units": 40,
       "added_test_methods": 8,
       "normal_full_test_methods": 114,
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0,
+      "tested_commit": "2c7275967ec3e036c35a0a6bc7d23d2d8af8e6ad",
+      "normal_full_test_methods_verified": 114,
+      "all_seven_workflows_success": true,
+      "evidence": [
+        {
+          "run_id": 51889428617,
+          "job_id": 160427119172,
+          "attempts": 1
+        },
+        {
+          "run_id": 51889428636,
+          "job_id": 160427119381,
+          "attempts": 2,
+          "gate": "FIXED"
+        },
+        {
+          "run_id": 51889428601,
+          "job_id": 160427119421,
+          "attempts": 2,
+          "gate": "MAPPED"
+        }
+      ],
+      "observed_totals": {
+        "baseline": {
+          "text": 46888,
+          "data": 0,
+          "bss": 32
+        },
+        "full": {
+          "text": 61733,
+          "data": 0,
+          "bss": 32
+        },
+        "extension": {
+          "text": 14837,
+          "data": 0,
+          "bss": 0
+        }
+      },
+      "shared_nonentry_metrics_verified": 40,
+      "warning_markers": 0
+    },
+    "mqtt_link_candidate": {
+      "revision": 213,
+      "input_commit": "2c7275967ec3e036c35a0a6bc7d23d2d8af8e6ad",
+      "status": "CANDIDATE_PENDING_CI",
+      "scope": "PRIVATE_SYNTHETIC_MQTT_LINK_STATE_ONLY",
+      "baseline_header_blob": "a21d77a222c36a75352fde97cd7d678d061b9a3a",
+      "baseline_source_blob": "6d1f3041b7ae943e336a4bb9f2b3e5176e6d7001",
+      "baseline_object_text_bytes": 3200,
+      "historical_target_abi_bytes": 272,
+      "historical_host_abi_bytes": 288,
+      "added_checks_per_profile": 60,
       "physical_operation_authorized": false,
       "product_tasks_closed": 0
     }

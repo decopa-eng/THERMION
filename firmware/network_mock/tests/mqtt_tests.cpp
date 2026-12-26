@@ -255,6 +255,37 @@ int main(){
             check(!x.take_inbound(session,link,0)&&!x.dispatch(session,link,0),"reuse no stale data");
         }
     }
+    // Full-width identity invalidation, renewal and cleanup.
+    constexpr std::uint64_t link_ids[]{1,0xffffffffULL,0x100000000ULL,
+        std::numeric_limits<std::uint64_t>::max()-1};
+    for(auto first:link_ids){
+        auto const next=first+1;
+        MqttSessionId const id{first,1}, newer{next,1}, restarted{next,2};
+        MockMqtt idle(policy);
+        check(idle.observe(first,0).phase==MqttPhase::idle,"link high water without owner");
+        check(idle.begin(std::nullopt,0)==MqttResult::unavailable,"idle link lost");
+        check(idle.begin(first,0)==MqttResult::unavailable,"idle lost link never revives");
+        check(ready(idle,newer,0),"idle higher link accepted");
+        idle.cancel();
+        check(idle.cleanup_complete(newer,next,0)==ok&&ready(idle,restarted,0),
+              "cancel and exact cleanup preserve valid link");
+        MockMqtt owned(policy);
+        check(ready(owned,id,0)&&owned.enqueue(id,a,first,0)==ok,"owned high water setup");
+        check(owned.observe(0,0).phase==MqttPhase::retiring,"zero token retires owner");
+        check(owned.cleanup_complete(id,first,0)==ok,"cleanup despite invalid link");
+        check(owned.begin(first,0)==MqttResult::unavailable,"retired token cannot revive");
+        check(ready(owned,restarted,0),"higher token and session accepted");
+        check(owned.acknowledge({id,1},next,0)==ignored,"old composite identity ignored");
+        check(owned.observe(first,0).phase==MqttPhase::retiring,"lower token revokes current");
+        check(owned.cleanup_complete(restarted,next,0)==ok,"cleanup after lower token");
+        check(owned.begin(next,0)==MqttResult::unavailable,"revoked high water cannot revive");
+    }
+    MockMqtt final_link(policy);
+    constexpr auto max_link=std::numeric_limits<std::uint64_t>::max();
+    check(ready(final_link,{max_link,1},1),"maximum link accepted");
+    check(final_link.observe(max_link,0).phase==MqttPhase::retiring,"clock regression retires max link");
+    check(final_link.cleanup_complete({max_link,1},max_link,1)==ok,"terminal cleanup exact");
+    check(final_link.begin(max_link,1)==MqttResult::unavailable,"terminal link cannot revive");
     std::printf("THERMION_MQTT_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

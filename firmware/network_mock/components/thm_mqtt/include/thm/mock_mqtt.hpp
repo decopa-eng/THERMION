@@ -8,7 +8,7 @@ class MockMqtt final {
     MqttPolicy policy_;
     MqttPhase phase_{MqttPhase::idle};
     std::optional<Tick> now_{},deadline_{};
-    std::optional<std::uint64_t> link_{};
+    // Valid current identity is always the high-water identity.
     std::uint64_t highest_link_{};
     std::uint32_t sessions_{},messages_{};
     std::optional<MqttSessionId> owned_{};
@@ -22,7 +22,7 @@ class MockMqtt final {
     };
     std::array<Slot,mqtt_mock_slots> queue_{};
     std::size_t head_{},count_{};
-    bool inflight_{},acked_{},terminal_{};
+    bool inflight_{},acked_{},terminal_{},link_valid_{};
     Slot incoming_{};
     std::size_t received_{};
     std::uint64_t inbound_high_{};
