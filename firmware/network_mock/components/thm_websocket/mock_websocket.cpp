@@ -58,10 +58,12 @@ WsResult MockWebSocket::frame(WsSessionId id,std::uint64_t sequence,WsKind kind,
     if(phase_!=WsPhase::ready)return WsResult::rejected;
     // Decoded frame sequence is a fixture correlation identity, not a wire field.
     // Ordered input is mandatory; duplicates cannot silently hide contradictions.
-    if(!sequence||sequence<=frames_||sequence-frames_!=1||sequence>policy_.maximum_frames){
+    // Check the finite uint32 budget before incrementing: no wrap at UINT32_MAX.
+    // Compare the original uint64 identity, never its truncated low word.
+    if(frames_>=policy_.maximum_frames||sequence!=static_cast<std::uint64_t>(frames_+1U)){
         retire();return WsResult::retired;
     }
-    frames_=static_cast<std::uint32_t>(sequence);
+    ++frames_;
     if(kind==WsKind::ping||kind==WsKind::pong||kind==WsKind::close){
         if(!final||bytes.size()>ws_mock_control_capacity||kind==WsKind::close){
             retire();return WsResult::retired;

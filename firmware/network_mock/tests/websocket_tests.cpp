@@ -213,6 +213,35 @@ int main(){
             if(mode==0)check(old&&old->bytes==pattern,"reuse historical copy independent");
         }
     }
+    // Cross product of finite budget, accepted prefix and next raw identity.
+    // Reference predicate is the pre-change full-width ordering rule.
+    constexpr auto max_frame=std::numeric_limits<std::uint32_t>::max();
+    constexpr std::array<std::uint32_t,4> frame_budgets{1,2,64,max_frame};
+    unsigned sequence_cases{};
+    for(auto limit:frame_budgets){
+        for(std::uint32_t prefix=0;prefix<=std::min(limit,3U);++prefix){
+            std::array<std::uint64_t,8> candidates{
+                0,prefix,static_cast<std::uint64_t>(prefix)+1,
+                static_cast<std::uint64_t>(prefix)+2,max_frame,
+                std::uint64_t{1}<<32,(std::uint64_t{1}<<32)+prefix+1,
+                std::numeric_limits<std::uint64_t>::max()};
+            for(auto sequence:candidates){
+                MockWebSocket x({20,5,1,limit,42});
+                check(ready(x,s1,0),"sequence matrix ready");
+                for(std::uint32_t i=1;i<=prefix;++i)
+                    check(x.frame(s1,i,WsKind::ping,true,{},1,0)==control,"sequence matrix prefix");
+                auto const accepted=sequence!=0&&sequence>prefix&&sequence-prefix==1&&sequence<=limit;
+                check(x.frame(s1,sequence,WsKind::ping,true,{},1,0)==(accepted?control:retired),
+                      "sequence matrix exact reference");
+                auto const view=x.observe(1,0);
+                check(view.frames_received==prefix+(accepted?1U:0U),"sequence matrix count");
+                check(view.phase==(accepted?WsPhase::ready:WsPhase::retiring),"sequence matrix phase");
+                if(!accepted)empty_retired(view);
+                ++sequence_cases;
+            }
+        }
+    }
+    check(sequence_cases==104,"sequence matrix inventory");
     std::printf("THERMION_WEBSOCKET_MOCK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }
