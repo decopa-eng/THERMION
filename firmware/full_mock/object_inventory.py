@@ -4,6 +4,7 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 import shlex
+import symbol_inventory
 
 METRICS = ("text", "data", "bss")
 ENTRY = "target_mock/main/entry.cpp"
@@ -72,7 +73,7 @@ def capture(work, build, expected, link, run):
     names = {str(source.relative_to(work)) for source in expected}
     frames = link["all_first_party_frames"]
     require(set(frames) == names and len(names) == link["first_party_units"], "frame/source inventory")
-    records, seen = {}, set()
+    records, seen, symbol_rows = {}, set(), {}
     for row in rows:
         cwd = Path(row["directory"])
         source = (cwd/row["file"]).resolve()
@@ -89,11 +90,14 @@ def capture(work, build, expected, link, run):
         seen.add(obj)
         before = digest(obj.read_bytes())
         sizes = parse_size(run("riscv32-esp-elf-size", "-B", str(obj)))
+        symbols = symbol_inventory.parse_nm(run("riscv32-esp-elf-nm", "-P", "-g", str(obj)))
+        symbol_rows[name] = {"symbols": symbols, "object_sha256": before}
         require(digest(obj.read_bytes()) == before, "object changed during measurement")
         records[name] = {**sizes, "object_sha256": before,
                          "maximum_frame_bytes": frames[name]["maximum_frame_bytes"]}
     linked_identity()
-    return {**summarize(records, names), "elf_sha256": link["elf_sha256"],
+    return {**summarize(records, names), "symbol_observation": symbol_inventory.observe(symbol_rows, names),
+            "elf_sha256": link["elf_sha256"],
             "map_sha256": link["map_sha256"], "sdkconfig_sha256": link["sdkconfig_sha256"]}
 
 
