@@ -1,0 +1,52 @@
+name: Host heater request binding
+on:
+  push:
+    paths:
+      - 'tools/test_heater_request_binding.cpp'
+      - '.github/workflows/heater-request-binding.yml'
+      - 'firmware/host/components/thm_contracts/**'
+      - 'firmware/host/components/thm_heater/**'
+      - 'firmware/host/components/thm_runtime/**'
+      - 'firmware/host/components/thm_sensor/**'
+      - 'firmware/host/components/thm_platform/**'
+  pull_request:
+    paths:
+      - 'tools/test_heater_request_binding.cpp'
+      - '.github/workflows/heater-request-binding.yml'
+      - 'firmware/host/components/thm_contracts/**'
+      - 'firmware/host/components/thm_heater/**'
+      - 'firmware/host/components/thm_runtime/**'
+      - 'firmware/host/components/thm_sensor/**'
+      - 'firmware/host/components/thm_platform/**'
+permissions:
+  contents: read
+jobs:
+  host-heater-request:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        sanitizer: [OFF, ON]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compile actual heater policy, sensor and runtime consumer
+        shell: bash
+        run: |
+          set -euo pipefail
+          opts=()
+          if [[ "${{ matrix.sanitizer }}" == "ON" ]]; then
+            opts=(-fsanitize=address,undefined -fno-omit-frame-pointer -no-pie)
+          fi
+          inc=()
+          for path in firmware/host/components/*/include; do
+            inc+=("-I$path")
+          done
+          g++ -std=gnu++23 -O1 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror "${opts[@]}" "${inc[@]}" \
+            tools/test_heater_request_binding.cpp \
+            firmware/host/components/thm_heater/mock_heater.cpp \
+            firmware/host/components/thm_sensor/mock_sensor.cpp \
+            firmware/host/components/thm_runtime/runtime.cpp \
+            -o /tmp/thm-heater-request
+          ASAN_OPTIONS=halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 /tmp/thm-heater-request
