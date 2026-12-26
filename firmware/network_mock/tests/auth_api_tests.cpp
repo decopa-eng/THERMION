@@ -228,6 +228,46 @@ int main(){
             check(allow?result.candidate==expected:!result.candidate,"result slot exact boundary or absent");
         }
     }
+    // Fixed two-rule lookup must remain independent of policy slot order,
+    // role, transport lane, full-width principal and denied replay.
+    for(bool reversed:{false,true}){
+        constexpr auto high=std::numeric_limits<std::uint32_t>::max();
+        AuthPolicy ordered{{AuthRule{1,FixtureRole::viewer},AuthRule{high,FixtureRole::editor}},5};
+        if(reversed){
+            auto const first=ordered.rules[0];
+            ordered.rules[0]=ordered.rules[1];
+            ordered.rules[1]=first;
+        }
+        for(auto transport:{TrustTransport::http,TrustTransport::mqtt,TrustTransport::websocket}){
+            TrustScope const scope{transport,1,1};
+            AuthObservation const obs{scope,20,true};
+            for(auto principal:{std::uint32_t{1},high,std::uint32_t{2},std::uint32_t{0}}){
+                MockAuth owner(ordered);
+                auto const binding=owner.bind(obs,principal,true,0);
+                bool const admitted=principal==1||principal==high;
+                check(binding.has_value()==admitted,"rule lookup identity");
+                if(binding)check(binding->principal==principal&&binding->scope==scope&&binding->deadline==5,
+                    "rule lookup exact binding");
+                auto const read_result=owner.authorize(req(scope,principal,1),obs,0);
+                check(read_result.status==(admitted?AuthStatus::allowed_fixture:AuthStatus::unavailable),
+                    "rule lookup read verdict");
+                check(admitted?read_result.request==req(scope,principal,1):!read_result.request,
+                    "rule lookup read correlation");
+                for(auto value:{std::uint8_t{0},std::uint8_t{100},std::uint8_t{101}}){
+                    auto const sequence=std::uint64_t{2}+value;
+                    auto const request=req(scope,principal,sequence,FixtureOperation::display_preference,value);
+                    auto const result=owner.authorize(request,obs,0);
+                    bool const allowed=principal==high&&value<=100;
+                    auto const expected=!admitted?AuthStatus::unavailable:
+                        allowed?AuthStatus::allowed_fixture:AuthStatus::denied;
+                    check(result.status==expected,"rule lookup edit verdict");
+                    check(allowed?result.request==request:!result.request,"rule lookup edit correlation");
+                    check(owner.authorize(request,obs,0).status==(admitted?AuthStatus::stale:AuthStatus::unavailable),
+                        "rule lookup replay");
+                }
+            }
+        }
+    }
     std::printf("THERMION_AUTH_API_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

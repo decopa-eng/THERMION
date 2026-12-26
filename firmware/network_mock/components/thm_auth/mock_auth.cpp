@@ -42,8 +42,8 @@ std::optional<AuthBinding> MockAuth::bind(AuthObservation obs,std::uint32_t prin
     if(obs.scope.session<=lane.highest_session||obs.scope.link<lane.highest_link)return std::nullopt;
     // New generation retires older binding, even if identity verification fails.
     clear(lane);lane.highest_session=obs.scope.session;lane.highest_link=obs.scope.link;lane.sequence=0;
-    auto const rule=std::find_if(policy_.rules.begin(),policy_.rules.end(),[principal](auto const& r){return r.principal==principal;});
-    if(!verified||!obs.application_ready||t>=obs.deadline||rule==policy_.rules.end())return std::nullopt;
+    if(!verified||!obs.application_ready||t>=obs.deadline||
+       (principal!=policy_.rules[0].principal&&principal!=policy_.rules[1].principal))return std::nullopt;
     auto const deadline=t+std::min(policy_.lifetime,obs.deadline-t);
     lane.observed_deadline=obs.deadline;lane.deadline=deadline;lane.principal=principal;
     return AuthBinding{obs.scope,principal,deadline};
@@ -59,8 +59,9 @@ AuthDecision MockAuth::authorize(AuthRequest const& r,std::optional<AuthObservat
     if(!r.sequence||r.sequence<=lane.sequence)return {AuthStatus::stale};
     // Consume correlated attempt even on denial; it cannot be replayed later.
     lane.sequence=r.sequence;
-    auto const rule=std::find_if(policy_.rules.begin(),policy_.rules.end(),[&r](auto const& x){return x.principal==r.principal;});
-    if(rule==policy_.rules.end())return {AuthStatus::denied};
+    auto const* rule=r.principal==policy_.rules[0].principal?&policy_.rules[0]:
+        r.principal==policy_.rules[1].principal?&policy_.rules[1]:nullptr;
+    if(!rule)return {AuthStatus::denied};
     if(r.operation==FixtureOperation::read_status&&r.value==0)return {AuthStatus::allowed_fixture,r};
     if(r.operation==FixtureOperation::display_preference&&r.value<=100&&rule->role==FixtureRole::editor)
         return {AuthStatus::allowed_fixture,r};
