@@ -1,0 +1,47 @@
+name: Offline advisory consumer freshness witness
+on:
+  push:
+    paths:
+      - 'tools/offline/printer_advisory_model.hpp'
+      - 'tools/offline/printer_advisory_schema.hpp'
+      - 'tools/offline/printer_advisory_pipeline.hpp'
+      - 'tools/offline/printer_advisory_consumer.hpp'
+      - 'tools/offline/bounded_session_payload.hpp'
+      - 'tools/offline/transport_session_model.hpp'
+      - 'tools/offline/bounded_json_syntax.hpp'
+      - 'tools/test_printer_advisory_consumer.cpp'
+      - '.github/workflows/offline-advisory-consumer.yml'
+  pull_request:
+    paths:
+      - 'tools/offline/printer_advisory_model.hpp'
+      - 'tools/offline/printer_advisory_schema.hpp'
+      - 'tools/offline/printer_advisory_pipeline.hpp'
+      - 'tools/offline/printer_advisory_consumer.hpp'
+      - 'tools/offline/bounded_session_payload.hpp'
+      - 'tools/offline/transport_session_model.hpp'
+      - 'tools/offline/bounded_json_syntax.hpp'
+      - 'tools/test_printer_advisory_consumer.cpp'
+      - '.github/workflows/offline-advisory-consumer.yml'
+permissions:
+  contents: read
+jobs:
+  offline-consumer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        sanitizer: [OFF, ON]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compile offline advisory consumer freshness witness
+        shell: bash
+        run: |
+          set -euo pipefail
+          opts=()
+          if [[ "${{ matrix.sanitizer }}" == "ON" ]]; then
+            opts=(-fsanitize=address,undefined -fno-omit-frame-pointer -no-pie)
+          fi
+          g++ -std=gnu++23 -O1 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror "${opts[@]}" tools/test_printer_advisory_consumer.cpp -o /tmp/thm-offline-consumer
+          ASAN_OPTIONS=halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 /tmp/thm-offline-consumer
