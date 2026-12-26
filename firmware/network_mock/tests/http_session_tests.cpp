@@ -1,5 +1,6 @@
 #include "thm/mock_http_session.hpp"
 #include "thm/mock_wifi.hpp"
+#include <array>
 #include <cstdio>
 #include <limits>
 #include <type_traits>
@@ -141,6 +142,54 @@ int main(){
     check(compact.event(event(wide_next,3,app),wide,0)==ignored,"exact ready replay");
     check(compact.event(event(wide_id,3,app),wide,0)==ignored,"old generation ignored");
     check(compact.event(event(wide_next,wide,app),wide,0)==retired,"wide sequence cannot alias");
+    // Check the complete phase/sequence/event matrix against the prior
+    // full-width subtraction predicate, including replay semantics.
+    constexpr std::array<std::uint64_t,9> sequences{
+        0,1,2,3,4,5,std::uint64_t{1}<<32,wide,max};
+    constexpr std::array<HttpEvent,5> kinds{
+        event(first,0,connected),event(first,0,trust,PeerVerdict::verified,42),
+        event(first,0,app),event(first,0,trust,PeerVerdict::verified,43),
+        event(first,0,HttpEventKind::failed)};
+    constexpr std::array<HttpPhase,4> phases{HttpPhase::connecting,HttpPhase::connected,
+        HttpPhase::peer_verified,HttpPhase::application_ready};
+    unsigned cases{};
+    for(std::uint32_t phase=0;phase<phases.size();++phase){
+        for(auto sequence:sequences){
+            for(std::size_t kind=0;kind<kinds.size();++kind){
+                MockHttpSession x(policy);
+                check(x.begin(1,0)==ok,"phase matrix start");
+                for(std::uint32_t i=0;i<phase;++i){
+                    auto prefix=kinds[i];prefix.sequence=i+1U;
+                    check(x.event(prefix,1,0)==ok,"phase matrix prefix");
+                }
+                auto candidate=kinds[kind];candidate.sequence=sequence;
+                auto expected=retired;
+                auto next=phases[phase];
+                if(sequence&&sequence<phase)expected=ignored;
+                else if(phase&&sequence==phase){
+                    if(kind==phase-1U)expected=ignored;
+                }else if(sequence&&sequence-static_cast<std::uint64_t>(phase)==1&&
+                         phase<3U&&kind==phase){
+                    expected=ok;next=phases[phase+1U];
+                }
+                if(expected==retired)next=HttpPhase::retiring;
+                check(x.event(candidate,1,0)==expected,"phase matrix exact result");
+                auto const state=x.observe(1,0);
+                check(state.phase==next&&state.identity==first&&state.cleanup_required,
+                      "phase matrix ownership and phase");
+                check(expected==retired?!state.deadline:state.deadline==10,
+                      "phase matrix deadline");
+                check(state.transport_connected==(next==HttpPhase::connected||
+                      next==HttpPhase::peer_verified||next==HttpPhase::application_ready)&&
+                      state.peer_verified==(next==HttpPhase::peer_verified||
+                      next==HttpPhase::application_ready)&&
+                      state.application_ready==(next==HttpPhase::application_ready),
+                      "phase matrix readiness");
+                ++cases;
+            }
+        }
+    }
+    check(cases==180,"phase matrix inventory");
     std::printf("THERMION_HTTP_SESSION_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;
 }

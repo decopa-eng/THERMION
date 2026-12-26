@@ -7406,7 +7406,7 @@
                       "retained_savings_guard": {
                         "revision": 247,
                         "input_commit": "163d8ed8d6dc87e5e4bccea7e672e9039cfde6df",
-                        "status": "CANDIDATE_PENDING_CI",
+                        "status": "ALL_SEVEN_WORKFLOWS_SUCCESS",
                         "aggregate_limits": 6,
                         "owner_limits_per_profile": 4,
                         "added_test_methods": 3,
@@ -7416,7 +7416,38 @@
                         "product_budget": false,
                         "runtime_measured": false,
                         "physical_operation_authorized": false,
-                        "product_tasks_closed": 0
+                        "product_tasks_closed": 0,
+                        "tested_commit": "7b32879913e44536b53f325d82966259a9c749ea",
+                        "normal_run_id": 51981151787,
+                        "normal_job_id": 160717669931,
+                        "normal_tests_verified": 219,
+                        "fixed_run_id": 51981151733,
+                        "fixed_job_id": 160717669754,
+                        "mapped_run_id": 51981151799,
+                        "mapped_job_id": 160717669911,
+                        "consistency_run_ids": [
+                          51981151702,
+                          51981151689,
+                          51981151770,
+                          51981151761
+                        ],
+                        "matched_build_attempts": 5,
+                        "observed_resource_regressions": 0,
+                        "warning_error_markers": 0,
+                        "http_session_sequence_candidate": {
+                          "revision": 248,
+                          "input_commit": "7b32879913e44536b53f325d82966259a9c749ea",
+                          "status": "CANDIDATE_PENDING_CI",
+                          "scope": "BOUNDED_NONACTUATING_HTTP_SESSION_MOCK_SEQUENCE_ARITHMETIC",
+                          "added_phase_sequence_event_cases": 180,
+                          "prior_isolated_owner_text_bytes": 1330,
+                          "prior_isolated_reference_job_id": 160715728186,
+                          "public_uint64_input_preserved": true,
+                          "phase_derived_sequence_maximum": 3,
+                          "target_savings_measured": false,
+                          "physical_operation_authorized": false,
+                          "product_tasks_closed": 0
+                        }
                       }
                     }
                   }

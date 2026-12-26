@@ -52,7 +52,7 @@ HttpResult MockHttpSession::event(HttpEvent e,std::optional<std::uint64_t> link,
     if(!owned_||phase_==HttpPhase::retiring||e.identity!=*owned_) return HttpResult::ignored;
     // Only these three transitions can be accepted. The last accepted
     // event is reconstructible exactly from phase and the fixed peer policy.
-    std::uint64_t sequence=0;
+    std::uint32_t sequence=0;
     switch(phase_) {
     case HttpPhase::connected: sequence=1; break;
     case HttpPhase::peer_verified: sequence=2; break;
@@ -69,7 +69,9 @@ HttpResult MockHttpSession::event(HttpEvent e,std::optional<std::uint64_t> link,
         if(exact)return HttpResult::ignored;
         retire();return HttpResult::retired;
     }
-    if(!e.sequence||e.sequence-sequence!=1) {retire();return HttpResult::retired;}
+    // Phase-derived sequence is in [0,3]; increment cannot overflow.
+    // Compare the complete external uint64 identity without narrowing.
+    if(e.sequence!=static_cast<std::uint64_t>(sequence+1U)) {retire();return HttpResult::retired;}
     switch(e.kind) {
     case HttpEventKind::connected:
         if(phase_==HttpPhase::connecting&&plain) {
