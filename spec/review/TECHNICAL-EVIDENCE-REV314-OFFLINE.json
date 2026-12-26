@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "revision": 314,
+  "status": "OFFLINE_ADVISORY_CONSUMER_RECHECK_VERIFIED_NOT_PORT_BINDING",
+  "scope": "SAME_AGENT_OFFLINE_LIVE_IDENTITY_AND_INDEPENDENT_CONSUMER_FRESHNESS",
+  "tested_commit": "ce9cb4f3896c684387f3701ea6ce12cd88908582",
+  "previous_verified_ledger": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV307.json",
+    "blob_sha": "fcc06af5f3d1ef18b200b8820ceffa9f1d4ea334"
+  },
+  "previous_offline_evidence": {
+    "path": "spec/review/TECHNICAL-EVIDENCE-REV313-OFFLINE.json",
+    "blob_sha": "a64ba4418a48621e26ca21ed1eb1ce4a3eea5b58"
+  },
+  "source_blobs": {
+    "tools/offline/printer_advisory_consumer.hpp": "3c50d3de27f681910811b043a089966aa66c07d9",
+    "tools/test_printer_advisory_consumer.cpp": "a29b1e6651ecb35d68ff4427cb221fd93cf4d20f",
+    ".github/workflows/offline-advisory-consumer.yml": "caa141005ce16e28b6dc6e7988c5f4a3b1f8b67e",
+    "tools/offline/printer_advisory_pipeline.hpp": "da2b175813c3d6120ff03b52de65147eec397003",
+    "tools/offline/printer_advisory_schema.hpp": "4db7564c4427cc8d380fda9501e4892840019ad7",
+    "tools/offline/printer_advisory_model.hpp": "4332b307dc1e115cb55b8fc73471e21a65533267",
+    "tools/offline/bounded_json_syntax.hpp": "38ffb490c659233238fc95228809f9fa52ebe586",
+    "tools/offline/bounded_session_payload.hpp": "cf31d6523ee9f2974928241e8a6fb24e90322f08",
+    "tools/offline/transport_session_model.hpp": "79ff7c8a784ff9ece8053608fdc84d3dbf4f32da",
+    "spec/MODULE-PORTS.json": "c2a2dfb84359d285d6e76852226c88c73991fd76",
+    "spec/review/TECHNICAL-EVIDENCE-REV313-OFFLINE.json": "a64ba4418a48621e26ca21ed1eb1ce4a3eea5b58",
+    "spec/review/TECHNICAL-EVIDENCE-REV307.json": "fcc06af5f3d1ef18b200b8820ceffa9f1d4ea334"
+  },
+  "source_recheck": {
+    "matched": 12,
+    "total": 12
+  },
+  "related_open_bindings": [
+    "BIND-32",
+    "BIND-33",
+    "BIND-34",
+    "BIND-35",
+    "BIND-57",
+    "BIND-58",
+    "BIND-59"
+  ],
+  "technical_change": "Tools-only read-only projection rechecks cached advisory fields against one live composed-owner view at current tick; exact expected source/session, captured evaluation tick, field timestamp and value match, consumer age limit and owner freshness all required. Changed, omitted, expired or contradictory fields are not substituted. Owner is observed even on invalid cache to preserve clock and lease retirement. No command or safety authority.",
+  "ci": {
+    "run_id": 52027812686,
+    "jobs": [
+      {
+        "id": 160866802611,
+        "profile": "OFF",
+        "checks": 543,
+        "conclusion": "success",
+        "checkout_verified": true
+      },
+      {
+        "id": 160866802178,
+        "profile": "ON",
+        "checks": 543,
+        "conclusion": "success",
+        "checkout_verified": true
+      }
+    ],
+    "compile_time_checks_per_profile": 1,
+    "warning_and_sanitizer_error_markers": 0,
+    "previous_guard": {
+      "run_id": 52027447339,
+      "job_id": 160865639691,
+      "negative_cases_rejected": 15,
+      "conclusion": "success"
+    },
+    "previous_docs_run": 52027447285,
+    "previous_final_regressions": [
+      52027502880,
+      52027502971,
+      52027502871
+    ]
+  },
+  "port_gap_rows": [
+    {
+      "id": "BIND-14",
+      "port": "raw_actuator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-20",
+      "port": "network_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-23",
+      "port": "remote_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-24",
+      "port": "application_ingress",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-25",
+      "port": "api_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-26",
+      "port": "api_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-27",
+      "port": "wifi_setup",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-28",
+      "port": "credential_store",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-29",
+      "port": "printer_http",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-30",
+      "port": "printer_mqtt",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-31",
+      "port": "printer_ws",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-32",
+      "port": "printer_observation_bambu",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-33",
+      "port": "printer_observation_klipper",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-34",
+      "port": "printer_observation_snapmaker",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-35",
+      "port": "printer_observation_prusa",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-36",
+      "port": "maintenance_admission",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-37",
+      "port": "maintenance_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-38",
+      "port": "flash_operation_lease",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-39",
+      "port": "update_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-57",
+      "port": "http_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-58",
+      "port": "mqtt_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-59",
+      "port": "websocket_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-60",
+      "port": "boot_evidence",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-61",
+      "port": "maintenance_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-62",
+      "port": "maintenance_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 0,
+    "new_partial_assertion_anchors": 0,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 1,
+    "bindings_with_partial_fixture_assertion": 37,
+    "bindings_without_partial_fixture_assertion": 25
+  },
+  "new_binding_anchors": 0,
+  "limitations": [
+    "Synthetic serialized consumer projection, not actual thm_modes binding or independent provider authentication. Expected identity, owner and clock supplied by trusted composition. Equality establishes current observable value/tick agreement, not uninterrupted field provenance or proof of no intervening same-tick change.",
+    "Returned projection is a historical copy valid at evaluation, not a future lease. No measured resource limits, actual network, concurrency or target integration. No product admission or physical operation; seven related ports remain open."
+  ],
+  "full_product_admission": false,
+  "runtime_binding_verified": false,
+  "independent_acceptance": false,
+  "product_acceptance": false,
+  "physical_operation_authorized": false
+}
