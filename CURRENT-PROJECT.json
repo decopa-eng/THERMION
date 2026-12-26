@@ -7555,7 +7555,7 @@
         "WIFI-04"
       ],
       "priority": "PRODUCT_ADMISSION_AND_MATCHED_EVIDENCE_INTAKE",
-      "next": "Verify Rev256 exact CI and new entry/range observations. Qualified WF05/D07/D12 and independent admission remain external blockers; avoid further narrow static work without concrete defect or product benefit.",
+      "next": "Verify Rev257 exact CI; then prioritize actual qualified WF05/D07/D12 evidence and independent exact-scope product admission. No further mock integrity expansion absent concrete defects.",
       "product_build_authorized": false,
       "independent_review": false,
       "physical_operation_authorized": false,
@@ -7718,16 +7718,61 @@
               "entry_range_guard": {
                 "revision": 256,
                 "input_commit": "4bca37795474b5a5b9ad09bd9ccdcd01d7d65a8c",
-                "status": "CANDIDATE_PENDING_CI",
+                "status": "TARGET_VERIFIED_SYNTHETIC_TEST_FIXTURE_FAILURE",
                 "scope": "ALLOCATED_EXECUTABLE_SECTION_VMA_BYTES_ONLY",
                 "existing_complete_correspondence_required_in_mock": true,
                 "added_static_test_methods": 2,
                 "expected_static_test_methods": 18,
-                "actual_stronger_entry_range_observation_verified": false,
+                "actual_stronger_entry_range_observation_verified": true,
                 "elf_payload_equivalence_verified": false,
                 "bootability_verified": false,
                 "physical_operation_authorized": false,
-                "product_tasks_closed": 0
+                "product_tasks_closed": 0,
+                "tested_commit": "7b5c999594a61cb50b18bf5bc775ed40f39379af",
+                "successful_workflows": 8,
+                "total_workflows": 9,
+                "development_run_id": 51988202389,
+                "development_job_id": 160740092645,
+                "static_methods_passed": 16,
+                "static_methods_failed": 2,
+                "normal_run_id": 51988202339,
+                "normal_job_id": 160740092172,
+                "normal_tests_verified": 219,
+                "fixed_run_id": 51988202402,
+                "fixed_job_id": 160740092462,
+                "mapped_run_id": 51988202360,
+                "mapped_job_id": 160740092188,
+                "other_run_ids": [
+                  51988202411,
+                  51988202375,
+                  51988202419,
+                  51988202373,
+                  51988202348
+                ],
+                "matched_build_attempts": 5,
+                "baseline_exact_matched_bytes": 121980,
+                "full_exact_matched_bytes": 135786,
+                "unambiguous_entry_range_match": true,
+                "baseline_image_bytes": 156064,
+                "full_image_bytes": 169872,
+                "target_warning_error_markers": 0,
+                "fixture_correction": {
+                  "revision": 257,
+                  "input_commit": "7b5c999594a61cb50b18bf5bc775ed40f39379af",
+                  "status": "CANDIDATE_PENDING_CI",
+                  "scope": "MOCK_TEST_FIXTURE_CORRECTION_AND_OBSERVED_GUARD",
+                  "root_causes": [
+                    "zero_payload_instead_of_fixture_bytes",
+                    "constant_checksum_instead_of_payload_xor"
+                  ],
+                  "local_targeted_reproduction_cases": 6,
+                  "local_targeted_reproduction_passed": 6,
+                  "full_local_suite_executed": false,
+                  "expected_static_test_methods": 18,
+                  "stronger_fields_required_in_mock": true,
+                  "physical_operation_authorized": false,
+                  "product_tasks_closed": 0
+                }
               }
             }
           }

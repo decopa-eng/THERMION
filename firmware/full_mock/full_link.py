@@ -298,6 +298,9 @@ def verify_static_observation(base, full, partition, matched_packed, base_bytes,
         require(code["scope"] == "ALLOCATED_EXECUTABLE_SECTION_VMA_BYTES_ONLY" and
                 code["complete_executable_section_match"] is True and
                 code["entry_value_matches"] is True and
+                code["entry_in_unique_matched_executable_section"] is True and
+                code["executable_section_ranges_nonoverlapping"] is True and
+                code["unambiguous_executable_section_and_entry_match"] is True and
                 code["eligible_sections"] > 0 and
                 code["eligible_sections"] == code["exact_matched_sections"] and
                 code["eligible_bytes"] > 0 and
