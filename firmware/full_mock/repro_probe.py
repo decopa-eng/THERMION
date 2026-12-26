@@ -102,6 +102,26 @@ def debug_map_flag(root):
     return "-fdebug-prefix-map=" + root + "=/thm-source"
 
 
+def mapped_executable_cmake(original):
+    # IDF creates its dummy executable source outside the component option
+    # propagation path. Apply the same existing flag to this target only,
+    # in the disposable experiment copy, after project() creates the target.
+    anchor = "project(thm_target_mock)\n"
+    require(original.count(anchor) == 1 and
+            "target_compile_options(thm_target_mock.elf" not in original,
+            "dummy executable CMake anchor")
+    return original.replace(anchor, anchor +
+        'target_compile_options(thm_target_mock.elf PRIVATE "$ENV{EXTRA_CPPFLAGS}")\n', 1)
+
+
+def audit_dummy_source(build, rows):
+    source = build / "project_elf_src_esp32c3.c"
+    require(source.is_file() and not source.is_symlink() and source.stat().st_size == 0,
+            "generated dummy source is not empty")
+    matches = [r for r in rows if (Path(r["directory"]) / r["file"]).resolve() == source.resolve()]
+    require(len(matches) == 1, "generated dummy compile inventory")
+
+
 def debug_mapping_report(rows, root):
     """Diagnose every command without accepting missing or additional maps."""
     expected = debug_map_flag(root)
@@ -159,6 +179,7 @@ def validate(row, *, cross_path=False, mapped=False):
             require(row["debug_mapping_flag"] == debug_map_flag(row["work_path"]) and
                     type(row["debug_mapping_commands"]) is int and row["debug_mapping_commands"] >= 57,
                     "debug mapping receipt")
+            require(row["dummy_source_empty_verified"] is True, "dummy source evidence")
     for key in ("compile_time_enabled", "reproducible_config_enabled"):
         require(type(row[key]) is bool, "configuration flag")
     require(row["reproducible_config_enabled"] is False, "baseline profile changed")
@@ -276,6 +297,17 @@ def collect(attempt, commit, *, cross_path=False, mapped=False):
     require(os.environ.get("EXTRA_CPPFLAGS", "") == (debug_map_flag(str(f.WORK)) if mapped else ""),
             "unexpected extra compiler flags")
     initial = inventory_digest(f.inventory())
+    if mapped:
+        require(f.c.run("git", "-C", str(sdk), "hash-object",
+                        str(sdk / "tools/cmake/project.cmake")).strip() ==
+                "3be09b24d6edafa5d17808430a34f08037dfe591", "SDK dummy target source drift")
+        cmake = f.c.MOCK / "CMakeLists.txt"
+        before = f.inventory()
+        cmake.write_text(mapped_executable_cmake(cmake.read_text()))
+        after = f.inventory()
+        require(set(before) == set(after) and
+                {k for k in before if before[k] != after[k]} == {"target_mock/CMakeLists.txt"},
+                "unexpected dummy target preparation changes")
     full, packed = f.main(alternate_root=alternate)
     build = f.c.MOCK / "build"
     elf = (build / "thm_target_mock.elf").read_bytes()
@@ -315,7 +347,9 @@ def collect(attempt, commit, *, cross_path=False, mapped=False):
         row["debug_mapping_enabled"] = mapped
         if mapped:
             commands = json.loads((build / "compile_commands.json").read_text())
+            audit_dummy_source(build, commands)
             row["debug_mapping_flag"] = debug_map_flag(str(f.WORK))
+            row["dummy_source_empty_verified"] = True
             row["debug_mapping_commands"] = audit_debug_mapping(commands, str(f.WORK))
             require(row["debug_mapping_commands"] == full["compile_commands"], "debug mapping inventory drift")
     validate(row, cross_path=cross_path, mapped=mapped)

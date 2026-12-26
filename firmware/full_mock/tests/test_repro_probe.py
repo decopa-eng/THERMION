@@ -4,7 +4,7 @@ import unittest
 from repro_probe import (compare, validate, require_fixed_match, SCOPE, SDK, IMAGE,
                          CONFIG, FIXED_EPOCH, CROSS_SCOPE, elf_payload_evidence,
                          validate_payload, compare_payload, debug_map_flag, audit_debug_mapping,
-                         debug_mapping_report)
+                         debug_mapping_report, mapped_executable_cmake, audit_dummy_source)
 
 
 class ReproTests(unittest.TestCase):
@@ -243,7 +243,7 @@ class ReproTests(unittest.TestCase):
         self.cross_pair()
         for row in (self.a, self.b):
             row.update(debug_mapping_enabled=True, debug_mapping_flag=debug_map_flag(row["work_path"]),
-                       debug_mapping_commands=100)
+                       debug_mapping_commands=100, dummy_source_empty_verified=True)
 
     def test_debug_mapping_commands(self):
         flag = debug_map_flag("/work")
@@ -346,6 +346,37 @@ class ReproTests(unittest.TestCase):
                          ["-ffile-prefix-map=/work=/other"])
         with self.assertRaisesRegex(ValueError, "debug mapping command mismatch"):
             audit_debug_mapping(rows, "/work")
+
+
+    def test_dummy_target_mapping_only(self):
+        original = "project(thm_target_mock)\nif(TRUE)\nendif()\n"
+        self.assertEqual(mapped_executable_cmake(original),
+            'project(thm_target_mock)\ntarget_compile_options(thm_target_mock.elf PRIVATE "$ENV{EXTRA_CPPFLAGS}")\nif(TRUE)\nendif()\n')
+
+    def test_dummy_target_mapping_not_repeated(self):
+        with self.assertRaisesRegex(ValueError, "dummy executable CMake anchor"):
+            mapped_executable_cmake(mapped_executable_cmake("project(thm_target_mock)\n"))
+
+    def test_dummy_source_inventory_and_empty(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as directory:
+            build = Path(directory)
+            source = build / "project_elf_src_esp32c3.c"
+            source.touch()
+            rows = [{"directory": directory, "file": source.name}]
+            audit_dummy_source(build, rows)
+            with self.assertRaisesRegex(ValueError, "dummy compile inventory"):
+                audit_dummy_source(build, rows + rows)
+            source.write_text("int unexpected;")
+            with self.assertRaisesRegex(ValueError, "dummy source is not empty"):
+                audit_dummy_source(build, rows)
+
+    def test_dummy_source_receipt_required(self):
+        self.mapped_pair()
+        self.b["dummy_source_empty_verified"] = False
+        with self.assertRaisesRegex(ValueError, "dummy source evidence"):
+            compare(self.a, self.b, cross_path=True, mapped=True)
 
 
 if __name__ == "__main__":
