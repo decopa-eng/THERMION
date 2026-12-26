@@ -5264,7 +5264,7 @@
     "sensor_retained_savings_guard": {
       "revision": 209,
       "input_commit": "34527e3bb092d4123b027cc2af41f3c863833df8",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "VERIFIED",
       "scope": "CUMULATIVE_BOUNDED_MOCK_RETAINED_SAVINGS_ONLY",
       "limits": {
         "baseline": {
@@ -5292,6 +5292,282 @@
       },
       "added_test_methods": 1,
       "normal_full_test_methods": 105,
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0,
+      "tested_commit": "4061b2720ff4afb71044a038dcef1c24b3fc6647",
+      "normal_full_test_methods_verified": 105,
+      "strict_reproducibility_verified": true,
+      "all_seven_workflows_success": true,
+      "evidence": [
+        {
+          "run_id": 51886842012,
+          "job_id": 160418894465,
+          "gate": null,
+          "checkout_verified": true,
+          "resource_receipts": [
+            {
+              "limits": {
+                "baseline": {
+                  "file_backed": 155062,
+                  "flash_text": 90532,
+                  "packed": 156144
+                },
+                "full": {
+                  "file_backed": 169028,
+                  "flash_text": 104338,
+                  "packed": 169952
+                }
+              },
+              "metrics_checked": 6,
+              "observed": {
+                "baseline": {
+                  "file_backed": 155062,
+                  "flash_text": 90532,
+                  "packed": 156144
+                },
+                "full": {
+                  "file_backed": 169028,
+                  "flash_text": 104338,
+                  "packed": 169952
+                }
+              },
+              "prior_reference_commit": "5122c2f99326f24735b558c791956fc27aec2b85",
+              "product_budget": false,
+              "reference_commit": "34527e3bb092d4123b027cc2af41f3c863833df8",
+              "reference_job_id": 160414958864,
+              "reference_run_id": 51885608779,
+              "regressions": 0,
+              "runtime_measured": false
+            }
+          ],
+          "comparison": null,
+          "warning_markers": 0
+        },
+        {
+          "run_id": 51886842051,
+          "job_id": 160418894492,
+          "gate": "MAPPED",
+          "checkout_verified": true,
+          "resource_receipts": [
+            {
+              "limits": {
+                "baseline": {
+                  "file_backed": 155062,
+                  "flash_text": 90532,
+                  "packed": 156144
+                },
+                "full": {
+                  "file_backed": 169028,
+                  "flash_text": 104338,
+                  "packed": 169952
+                }
+              },
+              "metrics_checked": 6,
+              "observed": {
+                "baseline": {
+                  "file_backed": 155062,
+                  "flash_text": 90532,
+                  "packed": 156144
+                },
+                "full": {
+                  "file_backed": 169028,
+                  "flash_text": 104338,
+                  "packed": 169952
+                }
+              },
+              "prior_reference_commit": "5122c2f99326f24735b558c791956fc27aec2b85",
+              "product_budget": false,
+              "reference_commit": "34527e3bb092d4123b027cc2af41f3c863833df8",
+              "reference_job_id": 160414958864,
+              "reference_run_id": 51885608779,
+              "regressions": 0,
+              "runtime_measured": false
+            },
+            {
+              "limits": {
+                "baseline": {
+                  "file_backed": 155062,
+                  "flash_text": 90532,
+                  "packed": 156144
+                },
+                "full": {
+                  "file_backed": 169028,
+                  "flash_text": 104338,
+                  "packed": 169952
+                }
+              },
+              "metrics_checked": 6,
+              "observed": {
+                "baseline": {
+                  "file_backed": 155062,
+                  "flash_text": 90532,
+                  "packed": 156144
+                },
+                "full": {
+                  "file_backed": 169028,
+                  "flash_text": 104338,
+                  "packed": 169952
+                }
+              },
+              "prior_reference_commit": "5122c2f99326f24735b558c791956fc27aec2b85",
+              "product_budget": false,
+              "reference_commit": "34527e3bb092d4123b027cc2af41f3c863833df8",
+              "reference_job_id": 160414958864,
+              "reference_run_id": 51885608779,
+              "regressions": 0,
+              "runtime_measured": false
+            }
+          ],
+          "comparison": {
+            "scope": "DISTINCT_PATH_TWO_CLEAN_BOUNDED_MOCK_APP_BUILDS_NOT_PRODUCT",
+            "digest_equal": {
+              "appdesc_sha256": true,
+              "elf_sha256": true,
+              "image_sha256": true,
+              "map_sha256": true
+            },
+            "attempts": [
+              {
+                "work_path": "/work",
+                "elf_sha256": "e0992a3908e9b5798d3a17fcd11ad07ae32ee8a93e31c9eac083c3d6e235511a",
+                "image_sha256": "ab647d951d67499c26e4295ee2b1be08deee526c7929e62bd7794bc6e03a3467",
+                "map_sha256": "2604b96482ca56be22f2ec03b07f5a30affa6644f5afd26ed010e5d4b7a4311f",
+                "appdesc_sha256": "4d689f4d4b38ae16ae462ca1f80f5bbcb938a2613f5b822b70dd031fd3f43cb9",
+                "image_bytes": 169952
+              },
+              {
+                "work_path": "/work-alt",
+                "elf_sha256": "e0992a3908e9b5798d3a17fcd11ad07ae32ee8a93e31c9eac083c3d6e235511a",
+                "image_sha256": "ab647d951d67499c26e4295ee2b1be08deee526c7929e62bd7794bc6e03a3467",
+                "map_sha256": "2604b96482ca56be22f2ec03b07f5a30affa6644f5afd26ed010e5d4b7a4311f",
+                "appdesc_sha256": "4d689f4d4b38ae16ae462ca1f80f5bbcb938a2613f5b822b70dd031fd3f43cb9",
+                "image_bytes": 169952
+              }
+            ]
+          },
+          "warning_markers": 0
+        },
+        {
+          "run_id": 51886842045,
+          "job_id": 160418894513,
+          "gate": "FIXED",
+          "checkout_verified": true,
+          "resource_receipts": [
+            {
+              "limits": {
+                "baseline": {
+                  "file_backed": 155062,
+                  "flash_text": 90532,
+                  "packed": 156144
+                },
+                "full": {
+                  "file_backed": 169028,
+                  "flash_text": 104338,
+                  "packed": 169952
+                }
+              },
+              "metrics_checked": 6,
+              "observed": {
+                "baseline": {
+                  "file_backed": 155062,
+                  "flash_text": 90532,
+                  "packed": 156144
+                },
+                "full": {
+                  "file_backed": 169028,
+                  "flash_text": 104338,
+                  "packed": 169952
+                }
+              },
+              "prior_reference_commit": "5122c2f99326f24735b558c791956fc27aec2b85",
+              "product_budget": false,
+              "reference_commit": "34527e3bb092d4123b027cc2af41f3c863833df8",
+              "reference_job_id": 160414958864,
+              "reference_run_id": 51885608779,
+              "regressions": 0,
+              "runtime_measured": false
+            },
+            {
+              "limits": {
+                "baseline": {
+                  "file_backed": 155062,
+                  "flash_text": 90532,
+                  "packed": 156144
+                },
+                "full": {
+                  "file_backed": 169028,
+                  "flash_text": 104338,
+                  "packed": 169952
+                }
+              },
+              "metrics_checked": 6,
+              "observed": {
+                "baseline": {
+                  "file_backed": 155062,
+                  "flash_text": 90532,
+                  "packed": 156144
+                },
+                "full": {
+                  "file_backed": 169028,
+                  "flash_text": 104338,
+                  "packed": 169952
+                }
+              },
+              "prior_reference_commit": "5122c2f99326f24735b558c791956fc27aec2b85",
+              "product_budget": false,
+              "reference_commit": "34527e3bb092d4123b027cc2af41f3c863833df8",
+              "reference_job_id": 160414958864,
+              "reference_run_id": 51885608779,
+              "regressions": 0,
+              "runtime_measured": false
+            }
+          ],
+          "comparison": {
+            "scope": "SAME_PATH_TWO_CLEAN_BOUNDED_MOCK_APP_BUILDS_NOT_PRODUCT",
+            "digest_equal": {
+              "appdesc_sha256": true,
+              "elf_sha256": true,
+              "image_sha256": true,
+              "map_sha256": true
+            },
+            "attempts": [
+              {
+                "work_path": "/work",
+                "elf_sha256": "a099300d79fffc286b7d7c27fb5c84463ff1a53662bb9eef3aedc2124d0acd99",
+                "image_sha256": "9c72061ca7a3a8fb70235d52655aa08c6b358c721c6946689fd0dd016f6fefa7",
+                "map_sha256": "86aa26ca5c414b006dc9060e7f5f74a5467ce72d879431df8b23b7591ab06a13",
+                "appdesc_sha256": "4d689f4d4b38ae16ae462ca1f80f5bbcb938a2613f5b822b70dd031fd3f43cb9",
+                "image_bytes": 169952
+              },
+              {
+                "work_path": "/work",
+                "elf_sha256": "a099300d79fffc286b7d7c27fb5c84463ff1a53662bb9eef3aedc2124d0acd99",
+                "image_sha256": "9c72061ca7a3a8fb70235d52655aa08c6b358c721c6946689fd0dd016f6fefa7",
+                "map_sha256": "86aa26ca5c414b006dc9060e7f5f74a5467ce72d879431df8b23b7591ab06a13",
+                "appdesc_sha256": "4d689f4d4b38ae16ae462ca1f80f5bbcb938a2613f5b822b70dd031fd3f43cb9",
+                "image_bytes": 169952
+              }
+            ]
+          },
+          "warning_markers": 0
+        }
+      ],
+      "consistency_runs": [
+        51886842108,
+        51886842057,
+        51886842037,
+        51886842020
+      ]
+    },
+    "local_ui_sequence_candidate": {
+      "revision": 210,
+      "input_commit": "4061b2720ff4afb71044a038dcef1c24b3fc6647",
+      "status": "CANDIDATE_PENDING_CI",
+      "scope": "NON_ACTUATING_HISTORICAL_DISPLAY_SEQUENCE_VALIDATION_ONLY",
+      "baseline_source_blob": "c7b3dbcb616426374403c329c8c7446c3b27e03e",
+      "baseline_project_static_frame_bytes": 32,
+      "added_checks_per_profile": 188,
+      "boundary_sequences": 20,
       "physical_operation_authorized": false,
       "product_tasks_closed": 0
     }

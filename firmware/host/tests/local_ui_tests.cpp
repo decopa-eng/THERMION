@@ -3,6 +3,7 @@
 #include "thm/mock_diagnostics.hpp"
 #include "thm/manual_clock.hpp"
 #include <cstdio>
+#include <limits>
 #include <type_traits>
 using namespace thm;
 namespace {
@@ -200,6 +201,37 @@ int main() {
                 (!result.latest&&!result.capture_age),"aggregate conditional fields");
             check(!result.heater_applied()&&!result.fan_rotation(),"aggregate no physical inference");
         }
+    }
+    // Independent closed-form suffix construction at 32/64-bit carry and
+    // exhaustion boundaries. Every retained position must match exactly.
+    constexpr auto max_sequence=std::numeric_limits<std::uint64_t>::max();
+    constexpr std::uint64_t latest_values[]{0,1,7,8,9,0xffffffffULL,
+        0x100000000ULL,0x100000007ULL,max_sequence-1,max_sequence};
+    for(bool timed:{false,true}) for(auto latest:latest_values) {
+        DiagnosticSnapshot candidate{};
+        candidate.session=91;candidate.latest_sequence=latest;
+        candidate.count=latest<diagnostic_capacity?static_cast<std::size_t>(latest):diagnostic_capacity;
+        candidate.retained_count=candidate.count;
+        candidate.evicted=latest-candidate.count;
+        if(timed)candidate.evaluated_at=100;
+        for(std::size_t i=0;i<candidate.count;++i){
+            candidate.entries[i].event={91,latest-candidate.count+1+i,static_cast<Tick>(i),E::startup,0};
+            if(timed)candidate.entries[i].age=100-i;
+        }
+        auto const result=MockLocalUi::project(candidate);
+        check(result.status==(timed?D::timed_history:D::historical)&&result.retained==candidate.count&&
+            result.evicted==candidate.evicted&&result.session==91&&result.loss_known,"sequence boundary metadata");
+        check(candidate.count?(result.latest==candidate.entries[candidate.count-1].event&&
+            result.capture_age==candidate.entries[candidate.count-1].age):(!result.latest&&!result.capture_age),
+            "sequence boundary latest");
+        for(std::size_t i=0;i<candidate.count;++i){
+            auto bad=candidate;
+            bad.entries[i].event.sequence^=1;
+            check(empty_display(MockLocalUi::project(bad)),"every sequence position validated");
+        }
+        auto bad=candidate;
+        bad.evicted^=1;
+        check(empty_display(MockLocalUi::project(bad)),"eviction predecessor must be exact");
     }
     std::printf("THERMION_LOCAL_UI_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;

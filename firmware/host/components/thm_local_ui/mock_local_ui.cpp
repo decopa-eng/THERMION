@@ -42,10 +42,14 @@ namespace {
     // A saturated rejected counter does not excuse impossible ring inventory.
     auto const expected=s.latest_sequence<diagnostic_capacity?s.latest_sequence:diagnostic_capacity;
     if(s.count!=expected || s.evicted!=s.latest_sequence-s.count) return false;
+    // The validated eviction count is the predecessor of the retained suffix.
+    // Increment before each comparison; the final value is latest_sequence,
+    // including UINT64_MAX, with no increment after the final record.
+    auto sequence=s.evicted;
     for(std::size_t i=0;i<s.count;++i) {
         auto const& entry=s.entries[i];
         auto const& e=entry.event;
-        if(e.session!=s.session || e.sequence!=s.latest_sequence-s.count+1+i) return false;
+        if(e.session!=s.session || e.sequence!=++sequence) return false;
         if(i!=0 && e.captured_at<s.entries[i-1].event.captured_at) return false;
         if(s.evaluated_at) {
             if(e.captured_at>*s.evaluated_at || entry.age!=*s.evaluated_at-e.captured_at) return false;
