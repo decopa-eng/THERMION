@@ -25,7 +25,7 @@ void exercise(Lane lane){
     check(model.fragment(a,2,2,true,true,1)==R::complete,"validated completion");
     check(model.consume(a,1)==R::consumed,"single consumption");
     check(model.consume(a,1)==R::refused,"duplicate consumption");
-    check(model.notify(a,false,1)==R::retired&&model.phase()==Phase::idle,"error after consumption retires");
+    check(model.notify(a,false,1)==R::notification_failed&&model.phase()==Phase::idle,"error after consumption retires");
     check(model.notify(a,true,1)==R::refused,"late success cannot revive");
     check(model.start(a,4,5,1)==R::refused,"retired id not reused");
     check(model.start(b,4,5,1)==R::accepted,"new operation");
@@ -53,6 +53,15 @@ void exercise(Lane lane){
     c.operation=5;
     check(model.start(c,2,9,5)==R::accepted,"fifth id");
     check(model.cancel(c,5)==R::retired&&model.cancel(c,5)==R::refused,"cancel exactly once");
+    c.operation=6;
+    check(model.start(c,2,9,5)==R::accepted,"sixth id");
+    check(model.fragment(c,0,2,false,false,5)==R::retired,"missing final flag");
+    c.operation=7;
+    check(model.start(c,2,9,5)==R::accepted,"seventh id");
+    check(model.fragment(c,0,0,false,false,5)==R::retired,"zero fragment");
+    c.operation=8;
+    check(model.start(c,2,9,5)==R::accepted,"eighth id");
+    check(model.fragment(c,0,1,false,true,5)==R::retired,"partial validation not completion");
     check(model.end(1,1,5)==R::refused,"late end");
     check(model.end(2,2,5)==R::retired,"end");
     check(model.begin(2,2,10,5)==R::refused,"end no reuse");
@@ -71,7 +80,7 @@ constexpr bool boundary(){
     Token t{Lane::http,top,top,top};
     return s.link(top,true,top-1)==R::accepted&&s.begin(top,top,top,top-1)==R::accepted&&
         s.start(t,1,top,top-1)==R::accepted&&s.fragment(t,0,1,true,true,top-1)==R::complete&&
-        s.consume(t,top-1)==R::consumed&&s.notify(t,true,top-1)==R::retired&&
+        s.consume(t,top-1)==R::consumed&&s.notify(t,true,top-1)==R::notified&&
         s.start(t,1,top,top-1)==R::refused&&s.link(1,true,top)==R::refused;
 }
 static_assert(boundary());
