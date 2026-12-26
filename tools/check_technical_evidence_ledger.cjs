@@ -96,3 +96,28 @@ function selftest268(v,read){
  return {...out,negative_cases_rejected:negative};
 }
 console.log("THERMION_OWNERSHIP_LEDGER "+JSON.stringify(selftest268(j("spec/review/TECHNICAL-EVIDENCE-REV268.json"),read)));
+
+function validate269(v,read){
+ const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const paths=["spec/review/TECHNICAL-EVIDENCE-REV268.json","tools/board_resource_model.hpp","tools/test_board_resource_model.cpp",".github/workflows/development-workflow.yml","spec/review/DECISIONS.json"];
+ req(eq(Object.keys(v.source_blobs),paths),"Rev269 source inventory");for(const p of paths)req(read(p).sha===v.source_blobs[p],"Rev269 pin drift "+p);
+ req(v.previous_ledger.path===paths[0]&&v.previous_ledger.blob_sha===read(paths[0]).sha,"Rev269 predecessor");
+ const prior=JSON.parse(read(paths[0]).content),formal=JSON.parse(read(paths[4]).content),old=prior.remaining_requirements.filter(x=>x.id!==prior.assertion.id);
+ const ids=["THM-NR-01-02","THM-NR-01-03"],ranges=[[[31,37],[45,50],[53,78]],[[38,50],[53,54],[59,60]]],commit="87c8404cbce537197036afa05b238443a0397d8d";
+ req(formal.decisions.length===249&&formal.decisions.every(x=>x.disposition==="PENDING_INDEPENDENT_REVIEW")&&v.product_acceptance===false&&v.physical_operation_authorized===false,"Rev269 scope");
+ req(eq(v.rows.map(x=>x.id),old.map(x=>x.id))&&eq(v.anchors.map(x=>x.id),ids),"Rev269 identity");
+ req(eq(v.model_ci,[{tested_commit:"a28f6a1d30b4910955e813904e04dcea6bf7020e",run_id:52000583405,job_id:160779654808,checks:715,passed:715},{tested_commit:commit,run_id:52000706186,job_id:160780064521,checks:1394,passed:1394}]),"Rev269 historical CI identity");
+ const bounded=x=>x.whole_objective_executed===false&&x.product_acceptance===false&&x.independent_acceptance===false;
+ for(const [i,x] of v.rows.entries()){const q=old[i];req(bounded(x)&&eq(x.required_evidence,q.required_evidence)&&x.host_assertion_applicable===q.host_assertion_applicable&&x.next_evidence===q.next_evidence&&x.disposition===(ids.includes(x.id)?"PARTIAL_HOST_SYMBOLIC_MODEL_ASSERTION_ANCHORED":"RETAINED_REQUIRED_EVIDENCE_OPEN"),"Rev269 requirement scope");}
+ for(const [i,x] of v.anchors.entries()){
+  req(bounded(x)&&x.tier==="BOUNDED_PARTIAL_HOST_SYMBOLIC_MODEL_ASSERTION"&&x.path===paths[2]&&x.blob_sha===read(paths[2]).sha&&x.tested_commit===commit&&x.run_id===52000706186&&x.job_id===160780064521&&eq(x.ranges,ranges[i])&&eq(x.source_ranges.map(r=>[r.line_start,r.line_end]),ranges[i]),"Rev269 anchor identity");
+  for(const r of x.source_ranges)req(eq(r.source_lines,read(x.path).content.split("\n").slice(r.line_start-1,r.line_end)),"Rev269 source range");
+ }
+ const counts={original_inventory:249,requirements_reclassified:old.length,new_partial_symbolic_host_assertion_anchors:ids.length,total_partial_assertion_anchored:prior.counts.total_partial_assertion_anchored+ids.length,remaining_without_direct_assertion:old.length-ids.length,remaining_with_host_or_host_model_tier:v.rows.filter(x=>x.host_assertion_applicable&&!ids.includes(x.id)).length,formal_independent_pending:249,product_tasks_closed:0,bindings_without_partial_fixture_assertion:prior.counts.bindings_without_partial_fixture_assertion};
+ req(eq(counts,v.counts),"Rev269 derived counts");return counts;
+}
+function selftest269(v,read){
+ const counts=validate269(v,read),cases=[x=>x.rows.pop(),x=>x.rows.reverse(),x=>x.anchors.pop(),x=>x.anchors[0].tier="PRODUCT",x=>x.anchors[1].whole_objective_executed=true,x=>x.anchors[0].source_ranges[0].source_lines[0]="forged",x=>x.model_ci[1].passed=1393,x=>x.model_ci[1].job_id=0,x=>x.counts.remaining_without_direct_assertion=0,x=>x.source_blobs["tools/board_resource_model.hpp"]="bad",x=>x.rows[0].independent_acceptance=true,x=>x.physical_operation_authorized=true];
+ let rejected=0;for(const mutate of cases){const x=JSON.parse(JSON.stringify(v));mutate(x);let fail=false;try{validate269(x,read)}catch{fail=true}if(!fail)throw Error("Rev269 negative accepted "+rejected);++rejected;}return {...counts,negative_cases_rejected:rejected};
+}
+console.log("THERMION_BOARD_EVIDENCE_LEDGER "+JSON.stringify(selftest269(j("spec/review/TECHNICAL-EVIDENCE-REV269.json"),read)));
