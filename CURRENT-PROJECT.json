@@ -7556,7 +7556,7 @@
         "WIFI-04"
       ],
       "priority": "PRODUCT_ADMISSION_AND_MATCHED_EVIDENCE_INTAKE",
-      "next": "Product path blocked pending qualified actual-unit evidence (WF05), reviewed feature/provider selection (WF15), D07/D12 product applicability and actual independent scope admission (WF02/WF16). Inspect new qualified evidence when available; no redundant synthetic extension or device operation.",
+      "next": "Verify Rev262 exact CI; product path blocked pending actual qualified WF05/D07/D12 evidence and reviewed WF15 feature/provider selection and independent WF02/WF16 scope admission, tracked in issue #2.",
       "product_build_authorized": false,
       "independent_review": false,
       "physical_operation_authorized": false,
@@ -7980,7 +7980,34 @@
         "optimization_completed": 8,
         "optimization_total": 16,
         "physical_gates_closed": 0,
-        "physical_gates_total": 5
+        "physical_gates_total": 5,
+        "tested_commit": "eb7e323332dc4656dfd3394b53b89f10e4cb439f",
+        "verified_workflow_run_ids": [
+          51991618285,
+          51991618362,
+          51991618351,
+          51991618300
+        ],
+        "product_blocker_issue": 2,
+        "product_blocker_issue_open": true
+      },
+      "wifi_event_file_intake": {
+        "revision": 262,
+        "input_commit": "eb7e323332dc4656dfd3394b53b89f10e4cb439f",
+        "status": "LOCAL_HELPER_VERIFIED_CI_PENDING",
+        "scope": "OFFLINE_WIFI_EVENT_EVIDENCE_FILE_INTAKE_ONLY",
+        "checker": "firmware/sdk_wifi_probe/event_loss_audit.py",
+        "writerless_fifo_block_reproduced": true,
+        "local_helper_cases_passed": 6,
+        "local_full_committed_selftest_executed": false,
+        "expected_linux_file_positive_cases": 1,
+        "expected_linux_file_negative_cases": 5,
+        "actual_runtime_measurement_verified": false,
+        "upstream_loss_qualified": false,
+        "runtime_admission": false,
+        "product_acceptance": false,
+        "physical_operation_authorized": false,
+        "product_tasks_closed": 0
       }
     },
     "first_party_symbol_observation": {

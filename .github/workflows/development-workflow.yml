@@ -32,6 +32,7 @@ on:
       - 'tools/test_optimization_intake.cjs'
       - 'tools/check_ram03_samples.cjs'
       - 'tools/test_ram03_samples.cjs'
+      - 'firmware/sdk_wifi_probe/event_loss_audit.py'
       - 'tools/check_fw03_static.py'
       - 'firmware/update_mock/static_artifact_observation.py'
       - 'tools/test_fw03_static.py'
@@ -74,6 +75,7 @@ on:
       - 'tools/test_optimization_intake.cjs'
       - 'tools/check_ram03_samples.cjs'
       - 'tools/test_ram03_samples.cjs'
+      - 'firmware/sdk_wifi_probe/event_loss_audit.py'
       - 'tools/check_fw03_static.py'
       - 'firmware/update_mock/static_artifact_observation.py'
       - 'tools/test_fw03_static.py'
@@ -106,6 +108,8 @@ jobs:
         run: python3 -B tools/test_fw03_static.py -v
       - name: Test RAM-03 declared sample comparison (synthetic only)
         run: node tools/test_ram03_samples.cjs
+      - name: Test offline Wi-Fi event evidence file intake
+        run: python3 -B firmware/sdk_wifi_probe/event_loss_audit.py --selftest
       - name: Validate evidence policy and issue coverage
         run: node tools/check_workflow_evidence_policy.cjs
       - name: Validate research use and source routing

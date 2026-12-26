@@ -7,7 +7,10 @@ are emitted in the report. The input is local, untrusted historical evidence.
 import argparse
 import copy
 import json
+import os
 import re
+import stat
+import tempfile
 from pathlib import Path
 
 SDK = "051e4c4eb20346e043cdd47bc388fde75ff8af63"
@@ -116,6 +119,48 @@ def reject_duplicates(pairs):
         result[key] = value
     return result
 
+def read_evidence(path):
+    """Bounded regular-file input; do not wait on a FIFO or follow a final link."""
+    initial = path.lstat()
+    require(stat.S_ISREG(initial.st_mode) and not getattr(initial, 'st_file_attributes', 0) & getattr(stat, 'FILE_ATTRIBUTE_REPARSE_POINT', 0), 'manifest file type')
+    flags = os.O_RDONLY | getattr(os, 'O_NONBLOCK', 0) | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_BINARY', 0)
+    fd = os.open(path, flags)
+    with os.fdopen(fd, 'rb') as file:
+        before = os.fstat(file.fileno())
+        require(stat.S_ISREG(before.st_mode) and (before.st_dev, before.st_ino) == (initial.st_dev, initial.st_ino) and 0 < before.st_size <= MAX_INPUT, 'manifest file identity/size')
+        raw = file.read(before.st_size + 1)
+        after = os.fstat(file.fileno())
+        require(len(raw) == before.st_size and (before.st_size, before.st_mtime_ns, before.st_ctime_ns) == (after.st_size, after.st_mtime_ns, after.st_ctime_ns), 'manifest changed during read')
+    return raw
+
+def file_selftest():
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        good = root / "good.json"
+        good.write_bytes(b"{}")
+        require(read_evidence(good) == b"{}", "regular file read")
+        (root / "empty").touch()
+        (root / "oversize").write_bytes(b"x" * (MAX_INPUT + 1))
+        invalid = [root / "empty", root / "oversize", root]
+        try:
+            (root / "link").symlink_to(good)
+        except (OSError, NotImplementedError):
+            if os.name == "posix":
+                raise
+        else:
+            invalid.append(root / "link")
+        if hasattr(os, "mkfifo"):
+            os.mkfifo(root / "fifo")
+            invalid.append(root / "fifo")
+        for candidate in invalid:
+            try:
+                read_evidence(candidate)
+            except (OSError, ValueError):
+                pass
+            else:
+                raise ValueError("nonregular or invalid file accepted")
+        return {"file_positive_cases": 1, "file_negative_cases_rejected": len(invalid)}
+
 def selftest():
     def dump(rx, dr=0, address="0x1234"):
         return (f"LOOP @{address},sys_evt rx:{rx} dr:{dr}\n"
@@ -187,7 +232,7 @@ def selftest():
         rejected += 1
     else:
         raise ValueError("duplicate JSON accepted")
-    return {"positive_cases":positives,"negative_cases_rejected":rejected,
+    return {**file_selftest(),"positive_cases":positives,"negative_cases_rejected":rejected,
             "runtime_admission":False,"upstream_loss_qualified":False}
 
 def main():
@@ -200,9 +245,7 @@ def main():
         print("THERMION_EVENT_LOSS_AUDIT_SELFTEST "+json.dumps(selftest(), sort_keys=True))
         return 0
     try:
-        with args.audit.open("rb") as file:
-            raw = file.read(MAX_INPUT+1)
-        require(len(raw) <= MAX_INPUT, "manifest too large")
+        raw = read_evidence(args.audit)
         result = audit(json.loads(raw, object_pairs_hook=reject_duplicates))
     except (OSError, ValueError, RecursionError) as exc:
         # Do not echo untrusted content, local paths or pointer values.

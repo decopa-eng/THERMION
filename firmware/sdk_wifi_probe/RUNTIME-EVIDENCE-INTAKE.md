@@ -75,3 +75,7 @@ Normal and bounded SDK configurations remain unchanged; do not enable
 event-loop profiling merely to satisfy an incomplete proof.
 
 Same-agent original development/review, not independent acceptance.
+
+## Rev262 — bounded local evidence file intake
+
+The offline audit previously opened the supplied path without a file-type check, so a writerless FIFO could block before the byte limit was applied. The reader now checks that the path denotes a regular file, rejects final links/reparse points, verifies opened identity, enforces the nonempty size bound and checks size/modification/change timestamps before and after reading. Nonblocking and no-follow open flags are used where available. Run only in a trusted local directory; timestamp and file identity checks do not prove immutable provenance or eliminate every filesystem race, and platforms without those flags have weaker race protection. The Linux helper reproduction passed one valid and five invalid file cases; the committed full selftest including these cases is connected to development consistency CI, pending. No device access, measurement, product admission or upstream-loss qualification follows from this change.
