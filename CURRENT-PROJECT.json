@@ -4872,7 +4872,7 @@
     "sensor_mean_arithmetic_candidate": {
       "revision": 208,
       "input_commit": "bb1993b221a49c169c8ad3264508d3cc38037eae",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "BOUNDED_FLASH_SAVING_VERIFIED_RETAINED",
       "scope": "NON_ACTUATING_SYNTHETIC_SENSOR_MEAN_ONLY",
       "baseline_source_blob": "e6c85dd5247f22545a4a15e2da5e2e276df677de",
       "baseline_static_frame_bytes": 80,
@@ -4882,6 +4882,416 @@
       "boundary_sequences": 144,
       "local_arithmetic_model_pairs": 165680,
       "local_arithmetic_model_language": "JavaScript signed int32 bitwise and BigInt reference; not compiled C++ evidence",
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0,
+      "tested_commit": "34527e3bb092d4123b027cc2af41f3c863833df8",
+      "host": {
+        "run_id": 51885608643,
+        "jobs": [
+          160414958262,
+          160414958497
+        ],
+        "ctest_per_profile": 113,
+        "sensor_checks_per_profile": 994,
+        "added_checks_per_profile": 720,
+        "warning_and_sanitizer_error_markers": 0
+      },
+      "full": {
+        "run_id": 51885608779,
+        "job_id": 160414958864,
+        "checkout_verified": true,
+        "test_methods": 104,
+        "previous_metrics": {
+          "baseline": {
+            "file_backed": 155078,
+            "flash_text": 90548,
+            "packed": 156160
+          },
+          "full": {
+            "file_backed": 169044,
+            "flash_text": 104354,
+            "packed": 169968
+          }
+        },
+        "measured": {
+          "baseline": {
+            "file_backed": 155062,
+            "flash_text": 90532,
+            "packed": 156144
+          },
+          "full": {
+            "file_backed": 169028,
+            "flash_text": 104338,
+            "packed": 169952
+          }
+        },
+        "matched_reference_commit": "bb1993b221a49c169c8ad3264508d3cc38037eae",
+        "matched_reference_job_id": 160411663596,
+        "flash_text_saving_bytes": 16,
+        "file_backed_saving_bytes": 16,
+        "packed_saving_bytes": 16,
+        "other_allocated_section_sizes_unchanged": true,
+        "control_snapshot_frame_bytes": 80,
+        "partition": {
+          "app_capacity_bytes": 1048576,
+          "artifacts_retained": false,
+          "authenticated": false,
+          "baseline_image_bytes": 156144,
+          "baseline_remaining_bytes": 892432,
+          "bootloader_image_measured": false,
+          "device_geometry_verified": false,
+          "full_image_bytes": 169952,
+          "full_remaining_bytes": 878624,
+          "mock_partition_capacity_verified": true,
+          "physical_operation_authorized": false,
+          "product_image_measured": false,
+          "runtime_measured": false,
+          "scope": "SDK_GENERATED_MOCK_SINGLE_APP_PARTITION_ONLY",
+          "table": {
+            "authenticated": false,
+            "filename": "partitions_singleapp.csv",
+            "flash_size_bytes": 2097152,
+            "partitions": [
+              {
+                "flags": 0,
+                "kind": 1,
+                "label": "nvs",
+                "offset": 36864,
+                "size": 24576,
+                "subtype": 2
+              },
+              {
+                "flags": 0,
+                "kind": 1,
+                "label": "phy_init",
+                "offset": 61440,
+                "size": 4096,
+                "subtype": 1
+              },
+              {
+                "flags": 0,
+                "kind": 0,
+                "label": "factory",
+                "offset": 65536,
+                "size": 1048576,
+                "subtype": 0
+              }
+            ],
+            "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+            "table_bytes": 3072,
+            "table_offset": 32768,
+            "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+            "write_authorized": false
+          },
+          "write_authorized": false
+        },
+        "regressions": 0,
+        "warning_markers": 0
+      },
+      "strict_reproducibility": [
+        {
+          "run_id": 51885608595,
+          "job_id": 160414958698,
+          "gate": "FIXED",
+          "checkout_verified": true,
+          "comparator_tests": 56,
+          "digest_equal": {
+            "appdesc_sha256": true,
+            "elf_sha256": true,
+            "image_sha256": true,
+            "map_sha256": true
+          },
+          "attempts": [
+            {
+              "work_path": "/work",
+              "elf_sha256": "a099300d79fffc286b7d7c27fb5c84463ff1a53662bb9eef3aedc2124d0acd99",
+              "image_sha256": "9c72061ca7a3a8fb70235d52655aa08c6b358c721c6946689fd0dd016f6fefa7",
+              "map_sha256": "86aa26ca5c414b006dc9060e7f5f74a5467ce72d879431df8b23b7591ab06a13",
+              "appdesc_sha256": "4d689f4d4b38ae16ae462ca1f80f5bbcb938a2613f5b822b70dd031fd3f43cb9",
+              "image_bytes": 169952
+            },
+            {
+              "work_path": "/work",
+              "elf_sha256": "a099300d79fffc286b7d7c27fb5c84463ff1a53662bb9eef3aedc2124d0acd99",
+              "image_sha256": "9c72061ca7a3a8fb70235d52655aa08c6b358c721c6946689fd0dd016f6fefa7",
+              "map_sha256": "86aa26ca5c414b006dc9060e7f5f74a5467ce72d879431df8b23b7591ab06a13",
+              "appdesc_sha256": "4d689f4d4b38ae16ae462ca1f80f5bbcb938a2613f5b822b70dd031fd3f43cb9",
+              "image_bytes": 169952
+            }
+          ],
+          "resource_receipts": [
+            {
+              "limits": {
+                "baseline": {
+                  "file_backed": 155078,
+                  "flash_text": 90548,
+                  "packed": 156160
+                },
+                "full": {
+                  "file_backed": 169044,
+                  "flash_text": 104354,
+                  "packed": 169968
+                }
+              },
+              "metrics_checked": 6,
+              "observed": {
+                "baseline": {
+                  "file_backed": 155062,
+                  "flash_text": 90532,
+                  "packed": 156144
+                },
+                "full": {
+                  "file_backed": 169028,
+                  "flash_text": 104338,
+                  "packed": 169952
+                }
+              },
+              "product_budget": false,
+              "reference_commit": "5122c2f99326f24735b558c791956fc27aec2b85",
+              "reference_job_id": 160409320598,
+              "reference_run_id": 51883852067,
+              "regressions": 0,
+              "runtime_measured": false
+            },
+            {
+              "limits": {
+                "baseline": {
+                  "file_backed": 155078,
+                  "flash_text": 90548,
+                  "packed": 156160
+                },
+                "full": {
+                  "file_backed": 169044,
+                  "flash_text": 104354,
+                  "packed": 169968
+                }
+              },
+              "metrics_checked": 6,
+              "observed": {
+                "baseline": {
+                  "file_backed": 155062,
+                  "flash_text": 90532,
+                  "packed": 156144
+                },
+                "full": {
+                  "file_backed": 169028,
+                  "flash_text": 104338,
+                  "packed": 169952
+                }
+              },
+              "product_budget": false,
+              "reference_commit": "5122c2f99326f24735b558c791956fc27aec2b85",
+              "reference_job_id": 160409320598,
+              "reference_run_id": 51883852067,
+              "regressions": 0,
+              "runtime_measured": false
+            }
+          ],
+          "warning_markers": 0
+        },
+        {
+          "run_id": 51885608571,
+          "job_id": 160414958592,
+          "gate": "MAPPED",
+          "checkout_verified": true,
+          "comparator_tests": 56,
+          "digest_equal": {
+            "appdesc_sha256": true,
+            "elf_sha256": true,
+            "image_sha256": true,
+            "map_sha256": true
+          },
+          "attempts": [
+            {
+              "work_path": "/work",
+              "elf_sha256": "e0992a3908e9b5798d3a17fcd11ad07ae32ee8a93e31c9eac083c3d6e235511a",
+              "image_sha256": "ab647d951d67499c26e4295ee2b1be08deee526c7929e62bd7794bc6e03a3467",
+              "map_sha256": "2604b96482ca56be22f2ec03b07f5a30affa6644f5afd26ed010e5d4b7a4311f",
+              "appdesc_sha256": "4d689f4d4b38ae16ae462ca1f80f5bbcb938a2613f5b822b70dd031fd3f43cb9",
+              "image_bytes": 169952
+            },
+            {
+              "work_path": "/work-alt",
+              "elf_sha256": "e0992a3908e9b5798d3a17fcd11ad07ae32ee8a93e31c9eac083c3d6e235511a",
+              "image_sha256": "ab647d951d67499c26e4295ee2b1be08deee526c7929e62bd7794bc6e03a3467",
+              "map_sha256": "2604b96482ca56be22f2ec03b07f5a30affa6644f5afd26ed010e5d4b7a4311f",
+              "appdesc_sha256": "4d689f4d4b38ae16ae462ca1f80f5bbcb938a2613f5b822b70dd031fd3f43cb9",
+              "image_bytes": 169952
+            }
+          ],
+          "resource_receipts": [
+            {
+              "limits": {
+                "baseline": {
+                  "file_backed": 155078,
+                  "flash_text": 90548,
+                  "packed": 156160
+                },
+                "full": {
+                  "file_backed": 169044,
+                  "flash_text": 104354,
+                  "packed": 169968
+                }
+              },
+              "metrics_checked": 6,
+              "observed": {
+                "baseline": {
+                  "file_backed": 155062,
+                  "flash_text": 90532,
+                  "packed": 156144
+                },
+                "full": {
+                  "file_backed": 169028,
+                  "flash_text": 104338,
+                  "packed": 169952
+                }
+              },
+              "product_budget": false,
+              "reference_commit": "5122c2f99326f24735b558c791956fc27aec2b85",
+              "reference_job_id": 160409320598,
+              "reference_run_id": 51883852067,
+              "regressions": 0,
+              "runtime_measured": false
+            },
+            {
+              "limits": {
+                "baseline": {
+                  "file_backed": 155078,
+                  "flash_text": 90548,
+                  "packed": 156160
+                },
+                "full": {
+                  "file_backed": 169044,
+                  "flash_text": 104354,
+                  "packed": 169968
+                }
+              },
+              "metrics_checked": 6,
+              "observed": {
+                "baseline": {
+                  "file_backed": 155062,
+                  "flash_text": 90532,
+                  "packed": 156144
+                },
+                "full": {
+                  "file_backed": 169028,
+                  "flash_text": 104338,
+                  "packed": 169952
+                }
+              },
+              "product_budget": false,
+              "reference_commit": "5122c2f99326f24735b558c791956fc27aec2b85",
+              "reference_job_id": 160409320598,
+              "reference_run_id": 51883852067,
+              "regressions": 0,
+              "runtime_measured": false
+            }
+          ],
+          "warning_markers": 0
+        }
+      ],
+      "workflow_runs": [
+        {
+          "id": 51885608602,
+          "name": "Neutral specification consistency",
+          "conclusion": "success"
+        },
+        {
+          "id": 51885608629,
+          "name": "Independent review preparation",
+          "conclusion": "success"
+        },
+        {
+          "id": 51885608608,
+          "name": "Documentation consistency",
+          "conclusion": "success"
+        },
+        {
+          "id": 51885608643,
+          "name": "WF04 original host foundation",
+          "conclusion": "success"
+        },
+        {
+          "id": 51885608572,
+          "name": "Development workflow consistency",
+          "conclusion": "success"
+        },
+        {
+          "id": 51885608571,
+          "name": "WF04 bounded mock debug-path mapping experiment",
+          "conclusion": "success"
+        },
+        {
+          "id": 51885608739,
+          "name": "WF14 generated SDK image crosscheck",
+          "conclusion": "success"
+        },
+        {
+          "id": 51885608642,
+          "name": "WF04 target mock first-party compiler experiment",
+          "conclusion": "success"
+        },
+        {
+          "id": 51885608627,
+          "name": "WF04 WF11 WF14 extended mock link",
+          "conclusion": "success"
+        },
+        {
+          "id": 51885608779,
+          "name": "WF04 full bounded mock integration link",
+          "conclusion": "success"
+        },
+        {
+          "id": 51885608563,
+          "name": "WF04 target mock unavailable-provider link",
+          "conclusion": "success"
+        },
+        {
+          "id": 51885608564,
+          "name": "WF04 WF12 matched combined mock link",
+          "conclusion": "success"
+        },
+        {
+          "id": 51885608595,
+          "name": "WF04 bounded mock clean-build comparison",
+          "conclusion": "success"
+        }
+      ],
+      "all_thirteen_workflows_success": true,
+      "cpu_cycles_measured": false,
+      "runtime_ram_saving_measured": false
+    },
+    "sensor_retained_savings_guard": {
+      "revision": 209,
+      "input_commit": "34527e3bb092d4123b027cc2af41f3c863833df8",
+      "status": "CANDIDATE_PENDING_CI",
+      "scope": "CUMULATIVE_BOUNDED_MOCK_RETAINED_SAVINGS_ONLY",
+      "limits": {
+        "baseline": {
+          "file_backed": 155062,
+          "flash_text": 90532,
+          "packed": 156144
+        },
+        "full": {
+          "file_backed": 169028,
+          "flash_text": 104338,
+          "packed": 169952
+        }
+      },
+      "prior_limits": {
+        "baseline": {
+          "file_backed": 155078,
+          "flash_text": 90548,
+          "packed": 156160
+        },
+        "full": {
+          "file_backed": 169044,
+          "flash_text": 104354,
+          "packed": 169968
+        }
+      },
+      "added_test_methods": 1,
+      "normal_full_test_methods": 105,
       "physical_operation_authorized": false,
       "product_tasks_closed": 0
     }

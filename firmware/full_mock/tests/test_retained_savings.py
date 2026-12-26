@@ -9,9 +9,9 @@ class RetainedSavingsTests(unittest.TestCase):
             return {"resources": {"allocated_file_backed_section_bytes": total,
                     "sections": [{"name": ".flash.text", "bytes": text,
                                   "allocated": True, "nobits": False}]}}
-        self.base = link(155078, 90548)
-        self.full = link(169044, 104354)
-        self.pair = {"baseline": {"image_bytes": 156160}, "full": {"image_bytes": 169968}}
+        self.base = link(155062, 90532)
+        self.full = link(169028, 104338)
+        self.pair = {"baseline": {"image_bytes": 156144}, "full": {"image_bytes": 169952}}
 
     def verify(self):
         return compare_rev206_savings(self.base, self.full, self.pair)
@@ -23,7 +23,7 @@ class RetainedSavingsTests(unittest.TestCase):
         self.base["resources"]["allocated_file_backed_section_bytes"] -= 2
         self.full["resources"]["sections"][0]["bytes"] -= 2
         self.pair["full"]["image_bytes"] -= 16
-        self.assertEqual(self.verify()["observed"]["full"]["packed"], 169952)
+        self.assertEqual(self.verify()["observed"]["full"]["packed"], 169936)
 
     def test_each_ceiling_rejects_growth(self):
         for name, link in (("baseline", self.base), ("full", self.full)):
@@ -37,6 +37,20 @@ class RetainedSavingsTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "growth " + name + " " + key):
                         self.verify()
                     owner[field] -= 1
+
+    def test_previous_accepted_limits_no_longer_admitted(self):
+        # Each formerly accepted Rev206 ceiling is now 16 bytes too high.
+        for name, link in (("baseline", self.base), ("full", self.full)):
+            for key, owner, field in (
+                ("file_backed", link["resources"], "allocated_file_backed_section_bytes"),
+                ("flash_text", link["resources"]["sections"][0], "bytes"),
+                ("packed", self.pair[name], "image_bytes"),
+            ):
+                with self.subTest(name=name, key=key):
+                    owner[field] += 16
+                    with self.assertRaisesRegex(ValueError, "growth " + name + " " + key):
+                        self.verify()
+                    owner[field] -= 16
 
     def test_growth_not_hidden_by_aggregate_saving(self):
         self.full["resources"]["allocated_file_backed_section_bytes"] -= 16

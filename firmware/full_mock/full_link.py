@@ -44,9 +44,10 @@ def symbols():
     return c.run("riscv32-esp-elf-nm","-C","-P","-S","--defined-only",str(elf)).splitlines()
 
 def compare_rev206_savings(base, full, pair):
-    """Preserve measured mock savings without replacing earlier guards."""
-    limits = {"baseline": {"file_backed": 155078, "flash_text": 90548, "packed": 156160},
-              "full": {"file_backed": 169044, "flash_text": 104354, "packed": 169968}}
+    """Preserve cumulative measured mock savings without relaxing earlier guards."""
+    # Rev208 tightens each of the six Rev206 ceilings by 16 bytes.
+    limits = {"baseline": {"file_backed": 155062, "flash_text": 90532, "packed": 156144},
+              "full": {"file_backed": 169028, "flash_text": 104338, "packed": 169952}}
     measured = {}
     for name, link in (("baseline", base), ("full", full)):
         resources = link["resources"]
@@ -59,8 +60,9 @@ def compare_rev206_savings(base, full, pair):
             value = measured[name][key]
             require(type(value) is int and 0 < value <= limit,
                     "Rev206 retained saving growth " + name + " " + key)
-    return {"reference_commit": "5122c2f99326f24735b558c791956fc27aec2b85",
-            "reference_run_id": 51883852067, "reference_job_id": 160409320598,
+    return {"reference_commit": "34527e3bb092d4123b027cc2af41f3c863833df8",
+            "reference_run_id": 51885608779, "reference_job_id": 160414958864,
+            "prior_reference_commit": "5122c2f99326f24735b558c791956fc27aec2b85",
             "limits": limits, "observed": measured, "metrics_checked": 6,
             "regressions": 0, "product_budget": False, "runtime_measured": False}
 
