@@ -76,6 +76,24 @@ int main(){
         check(receiver.intents==0,"no phantom UI command");
         check(clock.advance(1),"logical tick");
     }
+    // A previously populated synthetic sensor must not acquire fresh data from
+    // the unavailable HAL. Old observations age out, not instantaneously erase.
+    MockSensor prior(sc);
+    auto const start=clock.port().now();
+    if(!start)return 1;
+    check(prior.submit({SensorRole::chamber,11,sc.epoch,1,1,*start,Acquisition::valid,17,2},start)==SampleStatus::valid,"historical chamber setup");
+    check(prior.submit({SensorRole::element,22,sc.epoch,1,1,*start,Acquisition::valid,17,2},start)==SampleStatus::valid,"historical element setup");
+    check(prior.snapshot(start).status==SnapshotStatus::coherent_mock,"historical pair only");
+    check(clock.advance(11),"advance beyond synthetic maximum age");
+    for(auto role:{SensorRole::chamber,SensorRole::element}){
+        auto const value=hal.raw(role);
+        check(!value,"no refresh of historical sample");
+        if(value)(void)prior.submit(*value,clock.port().now());
+    }
+    auto const stale=prior.snapshot(clock.port().now());
+    check(stale.status!=SnapshotStatus::coherent_mock&&stale.channels[0].status==SampleStatus::stale&&stale.channels[1].status==SampleStatus::stale,"both channels expire");
+    auto const filtered=prior.control_snapshot(clock.port().now());
+    check(!filtered.channels[0]&&!filtered.channels[1],"expired pair cannot supply control sample");
     // Loss is an explicit composition action, not inferred from missing event alone.
     auto const loss=ui.notify_loss();
     check(loss.status==LocalInputStatus::stream_lost&&loss.loss_stop==LocalStopStatus::delivered_mock&&receiver.stops==1,"explicit local loss stops");
