@@ -28,9 +28,11 @@ class PrinterAdvisoryPipeline final {
     constexpr bool observe(std::optional<Tick> now) noexcept {
         if(terminal_)return false;
         if(!now||(last_time_&&*now<*last_time_)){
-            // Both underlying owners observe the same invalid time.
-            (void)transport_.link(link_,false,now);
-            (void)advisory_.view(now);
+            // The wrapper may have observed a newer tick than either owner.
+            // Explicitly poison both clocks, rather than assuming that the
+            // regressed tick is also a regression for each child.
+            (void)transport_.link(link_,false,std::nullopt);
+            (void)advisory_.view(std::nullopt);
             current_.reset();expiry_=0;terminal_=true;return false;
         }
         last_time_=now;
