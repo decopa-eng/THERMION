@@ -76413,7 +76413,7 @@
     "bambu_preflight_experiment": {
       "revision": 173,
       "input_commit": "5e7b50833fad6890e275f0b27e2a39c3a96479a4",
-      "status": "HOST_PASS_TARGET_PENDING",
+      "status": "RETAINED_MEASURED_FRAME_AND_ELF_SAVING",
       "scope": "PRIVATE_BAMBU_ADVISORY_PREFLIGHT_ONLY",
       "baseline_apply_frame_bytes": 256,
       "added_checks": 25,
@@ -76446,7 +76446,44 @@
         51867774270,
         51867774245,
         51867774225
-      ]
+      ],
+      "full": {
+        "run_id": 51867774347,
+        "job_id": 160357414106,
+        "conclusion": "success",
+        "checkout_verified": true,
+        "apply_frame_bytes": 192,
+        "baseline_apply_frame_bytes": 256,
+        "file_backed_bytes": 169256,
+        "baseline_file_backed_bytes": 169260,
+        "packed_bytes": 170176,
+        "section_limits": 12,
+        "function_limits": 109,
+        "regressions": 0,
+        "warning_markers": 0,
+        "nobits_delta": 0,
+        "packed_sha256": "89a718b5328ce3d16612a772b1d3145d69ec502644ba374a8fbe2399b55c2adc",
+        "elf_sha256": "d4f36847ce9edc451d23dfb7bd156c3d18ca9983b4a4dcbdfbfcebd095dc9601",
+        "embedded_and_appended_hash_verified": true,
+        "artifacts_retained": false
+      },
+      "extension": {
+        "run_id": 51867774324,
+        "job_id": 160357414518,
+        "conclusion": "success",
+        "checkout_verified": true,
+        "file_backed_bytes": 140982,
+        "baseline_file_backed_bytes": 140986,
+        "warning_markers": 0
+      },
+      "tightened_guard": {
+        "status": "CANDIDATE_PENDING_CI",
+        "file_backed_limit": 169256,
+        "bambu_apply_frame_limit": 192,
+        "packed_limit": 170176,
+        "reference_commit": "068c930cbc4579893afe2b722be92e185974ff5d",
+        "original_function_and_section_reference_preserved": true
+      }
     }
   }
 }

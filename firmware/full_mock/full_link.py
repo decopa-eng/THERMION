@@ -62,10 +62,10 @@ def compare_static(full,layout):
         limits+=1
     require(resources["allocated_file_backed_section_bytes"]<=ref["file_backed_bytes"],
             "full ELF file-backed growth")
-    # Rev170 exact target receipt; tighten the aggregate cap without
+    # Rev173 exact target receipt; tighten the aggregate cap without
     # replacing the original independent section or function reference.
-    require(resources["allocated_file_backed_section_bytes"]<=169260,
-            "Rev170 full ELF file-backed growth")
+    require(resources["allocated_file_backed_section_bytes"]<=169256,
+            "Rev173 full ELF file-backed growth")
     # Tail growth may accompany IRAM code savings. Bound the shared region
     # using its alias section; never count the dummy as physical RAM.
     require(layout["combined"]["shared_dram_alias_bytes"]<=expected[".dram0.dummy"]["bytes"],
@@ -84,11 +84,17 @@ def compare_static(full,layout):
             require(row["kind"]==x["kind"] and type(row["bytes"]) is int and 0<=row["bytes"]<=x["bytes"],
                     "function frame growth "+name+" "+x["function"])
             rows+=1
+    # Rev173 measured private preflight improvement; keep all original limits.
+    bambu_apply=[x for x in records["printer_mock/bambu_mapping.cpp"]["rows"]
+                 if "::BambuObserver::apply(" in x["function"]]
+    require(len(bambu_apply)==1 and bambu_apply[0]["kind"]=="static" and
+            bambu_apply[0]["bytes"]<=192,"Rev173 Bambu apply frame growth")
     require(rows==109 and limits==12,"reference metric inventory")
     return {"reference_commit":ref["tested_commit"],"section_limits":limits,
             "extension_function_limits":rows,"file_backed_limit":ref["file_backed_bytes"],
-            "tightened_file_backed_limit":169260,
-            "tightened_reference_commit":"36ac2301fbea204ea4eb50111db476e4ba647f4b",
+            "tightened_file_backed_limit":169256,
+            "tightened_reference_commit":"068c930cbc4579893afe2b722be92e185974ff5d",
+            "bambu_apply_frame_limit":192,
             "regressions":0,"product_budget":False,"runtime_measured":False}
 
 def main():
