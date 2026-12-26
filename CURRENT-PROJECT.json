@@ -852,11 +852,27 @@
     "full_mock_guard_hardening": {
       "revision": 180,
       "input_commit": "2f46619d2a28bba46b8b49b64d55ddfa1547f2b6",
-      "status": "CANDIDATE_PENDING_CI",
+      "status": "VERIFIED",
       "scope": "OFFLINE_STATIC_EVIDENCE_VALIDATION_ONLY",
       "test_methods": 11,
       "physical_operation_authorized": false,
-      "product_tasks_closed": 0
+      "product_tasks_closed": 0,
+      "tested_commit": "683d83aefb8d22d0650661cd58627736710f2691",
+      "full_run_id": 51869223444,
+      "full_job_id": 160362109479,
+      "checkout_verified": true,
+      "test_methods_verified": 11,
+      "section_limits": 12,
+      "function_limits": 109,
+      "packed_bytes": 170176,
+      "regressions": 0,
+      "warning_markers": 0,
+      "consistency_runs": [
+        51869223469,
+        51869223396,
+        51869223317,
+        51869223315
+      ]
     }
   },
   "wf06": {
@@ -23509,6 +23525,20 @@
       "websocket_frame_bytes": 80,
       "wifi_ring_receipt": "WF10-WIFI-RING-REV110-RECEIPT.json",
       "mqtt_reuse_receipt": "WF10-MQTT-REUSE-REV111-RECEIPT.json"
+    },
+    "single_core_cumulative_budget_guard": {
+      "revision": 181,
+      "input_commit": "683d83aefb8d22d0650661cd58627736710f2691",
+      "status": "CANDIDATE_PENDING_CI",
+      "scope": "DIAGNOSTIC_SNAPSHOT_ADMISSION_ONLY",
+      "added_checks": {
+        "task_enabled": 16,
+        "task_disabled": 8,
+        "correlation": 2,
+        "capture": 5
+      },
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0
     }
   },
   "wf12": {

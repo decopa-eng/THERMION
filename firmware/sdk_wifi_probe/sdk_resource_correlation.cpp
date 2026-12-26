@@ -1,4 +1,5 @@
 #include "sdk_resource_correlation.hpp"
+#include "sdk_task_roster.hpp"
 namespace thm {
 namespace {
 bool valid_phase(ResourcePhaseStamp const& s) noexcept {
@@ -13,12 +14,7 @@ bool valid_heap(ResourceSample const& s) noexcept {
         s.minimum_free_bytes<=s.free_bytes&&s.largest_free_block<=s.free_bytes;
 }
 bool valid_task(TaskSnapshot const& s) noexcept {
-    if(s.status!=TaskSampleStatus::sampled||!s.count||s.count>s.tasks.size())return false;
-    for(std::size_t i=0;i<s.count;++i){
-        if(!s.tasks[i].id||s.tasks[i].run_us>s.total_us)return false;
-        for(std::size_t j=0;j<i;++j)if(s.tasks[i].id==s.tasks[j].id)return false;
-    }
-    return true;
+    return s.status==TaskSampleStatus::sampled&&detail::valid_single_core_roster(s);
 }
 }
 CaptureStatus validate_resource_capture(ResourceCapture const& c,ResourceCapturePolicy p) noexcept {

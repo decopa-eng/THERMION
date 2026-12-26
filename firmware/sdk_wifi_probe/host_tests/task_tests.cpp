@@ -38,7 +38,7 @@ int main(){
     SdkTaskSampler sampler;
     TaskSnapshot sample{};
 #ifdef THM_TEST_TASK_STATS
-    for(unsigned mode=0;mode<16;++mode){
+    for(unsigned mode=0;mode<18;++mode){
         calls=0;first=100;last=110;count=2;total=100;
         rows[0]={1,eReady,30};rows[1]={2,eBlocked,40};
         auto expected=S::sampled;
@@ -59,6 +59,8 @@ int main(){
         case 12:total=99;expected=S::invalid_clock;break;
         case 13:total=111;expected=S::invalid_clock;break;
         case 14:total=110;break;
+        case 16:rows[0].ulRunTimeCounter=60;rows[1].ulRunTimeCounter=60;expected=S::invalid_roster;break;
+        case 17:rows[0].ulRunTimeCounter=60;rows[1].ulRunTimeCounter=40;break;
         default:break;
         }
         sample.count=16;sample.tasks[0]={99,99};
@@ -71,7 +73,7 @@ int main(){
     sample.count=1;sample.tasks[0]={50,1};
     check(sampler.sample(sample,7,10)==S::unavailable&&sample.count==0&&sample.tasks[0].id==0,"disabled configuration inert");
 #endif
-    for(unsigned mode=0;mode<17;++mode){
+    for(unsigned mode=0;mode<19;++mode){
         TaskSnapshot a{},b{};
         a.status=b.status=S::sampled;a.boot_tag=b.boot_tag=7;
         a.began_us=100;a.ended_us=110;b.began_us=200;b.ended_us=210;
@@ -96,6 +98,8 @@ int main(){
         case 13:a.boot_tag=b.boot_tag=0;expected=D::invalid;break;
         case 14:a.total_us=99;expected=D::invalid;break;
         case 15:b.total_us=211;expected=D::invalid;break;
+        case 17:a.tasks[0].run_us=60;a.tasks[1].run_us=60;expected=D::invalid;break;
+        case 18:b.tasks[0].run_us=150;b.tasks[1].run_us=100;expected=D::invalid;break;
         default:break;
         }
         TaskDelta delta{};delta.count=16;delta.tasks[0]={9,9};
@@ -104,6 +108,22 @@ int main(){
         check(delta.count==(good?2U:0U)&&delta.interval_us==(good?100U:0U)&&
             delta.accounted_us==(good?70U:0U)&&delta.unattributed_us==(good?30U:0U),"delta totals");
         check(delta.tasks[0].id==(good?2U:0U)&&delta.tasks[0].run_us==(good?40U:0U),"reordered identity and no partial result");
+    }
+    {
+        constexpr auto max=std::numeric_limits<std::uint64_t>::max();
+        TaskSnapshot a{},b{};
+        a.status=b.status=S::sampled;a.boot_tag=b.boot_tag=7;
+        a.began_us=a.total_us=max-20;a.ended_us=max-19;
+        b.began_us=b.total_us=max-10;b.ended_us=max-9;
+        a.count=b.count=2;
+        a.tasks[0]={max-25,1};a.tasks[1]={5,2};
+        b.tasks[0]={max-15,1};b.tasks[1]={5,2};
+        TaskDelta d{};
+        check(compare_task_counters(a,b,d)==D::measured&&d.accounted_us==10,
+              "exact cumulative budget at maximum");
+        b.tasks[1].run_us=16;
+        check(compare_task_counters(a,b,d)==D::invalid&&d.count==0&&d.tasks[0].id==0,
+              "overflowing cumulative budget rejected");
     }
     std::printf("THERMION_SDK_TASK_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;

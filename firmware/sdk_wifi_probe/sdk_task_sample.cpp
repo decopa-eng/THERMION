@@ -1,18 +1,9 @@
 #include "sdk_task_sampler.hpp"
+#include "sdk_task_roster.hpp"
 #if defined(THM_TASK_STATS)
 #include "esp_timer.h"
 #endif
 namespace thm {
-namespace {
-bool valid_roster(TaskSnapshot const& s) noexcept {
-    if(!s.count||s.count>s.tasks.size())return false;
-    for(std::size_t i=0;i<s.count;++i){
-        if(!s.tasks[i].id||s.tasks[i].run_us>s.total_us)return false;
-        for(std::size_t j=0;j<i;++j)if(s.tasks[i].id==s.tasks[j].id)return false;
-    }
-    return true;
-}
-}
 TaskSampleStatus SdkTaskSampler::sample(TaskSnapshot& out,
     std::uint64_t boot_tag,std::uint64_t max_elapsed_us) noexcept {
     return sample_impl(out,boot_tag,max_elapsed_us,false,0);
@@ -61,7 +52,7 @@ TaskSampleStatus SdkTaskSampler::sample_impl(TaskSnapshot& out,
         }
         out.tasks[i]={raw_[i].ulRunTimeCounter,static_cast<std::uint32_t>(raw_[i].xTaskNumber)};
     }
-    if(!valid_roster(out)){out={};return out.status=TaskSampleStatus::invalid_roster;}
+    if(!detail::valid_single_core_roster(out)){out={};return out.status=TaskSampleStatus::invalid_roster;}
     out.boot_tag=boot_tag;out.began_us=first;out.ended_us=last;
     return out.status=TaskSampleStatus::sampled;
 #else
@@ -75,7 +66,7 @@ TaskDeltaStatus compare_task_counters(TaskSnapshot const& before,
     if(before.status!=TaskSampleStatus::sampled||after.status!=TaskSampleStatus::sampled||
        !before.boot_tag||before.boot_tag!=after.boot_tag||
        before.began_us>before.ended_us||after.began_us>after.ended_us||
-       before.ended_us>after.began_us||!valid_roster(before)||!valid_roster(after))return out.status;
+       before.ended_us>after.began_us||!detail::valid_single_core_roster(before)||!detail::valid_single_core_roster(after))return out.status;
     if(after.total_us<=before.total_us)return out.status=TaskDeltaStatus::counter_regressed;
     if(before.total_us<before.began_us||before.total_us>before.ended_us||
        after.total_us<after.began_us||after.total_us>after.ended_us)return out.status;

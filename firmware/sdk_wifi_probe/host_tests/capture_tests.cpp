@@ -52,6 +52,7 @@ struct Fixture {
         if(f.mode==14)out.began_us=time+9;
         if(f.mode==15)out.tasks[1].id=1;
         if(f.mode==20)out.boot_tag=8;
+        if(f.mode==21){out.tasks[0].run_us=60;out.tasks[1].run_us=60;}
         return TaskSampleStatus::sampled;
     }
     ResourceCapturePort port() noexcept {return {this,phase,heap,task};}
@@ -96,7 +97,7 @@ int main(){
     ResourcePhaseTracker abort(7);
     check(abort.observe(P::pre_init,1,0)&&abort.observe(P::stopped,2,1)&&abort.stamp(1).epoch==2,"explicit early stop");
     constexpr ResourceCapturePolicy policy{20,120};
-    for(unsigned mode=0;mode<21;++mode){
+    for(unsigned mode=0;mode<22;++mode){
         Fixture f;f.mode=mode;
         ResourceCaptureCoordinator owner(7);
         ResourceCapture out{};out.sequence=99;out.heap.internal.free_bytes=99;out.task.count=16;
@@ -111,7 +112,7 @@ int main(){
         }
         if(mode==12||mode==13){expected=S::task_failed;ph=2;}
         if(mode==14){expected=S::clock_invalid;ph=2;}
-        if(mode==15)expected=S::invalid_record;
+        if(mode==15||mode==21)expected=S::invalid_record;
         if(mode==16)expected=S::clock_invalid;
         if(mode==17||mode==20)expected=S::phase_changed;
         if(mode==18)expected=S::too_slow;

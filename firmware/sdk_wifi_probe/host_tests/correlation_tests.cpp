@@ -24,7 +24,7 @@ ResourceCapture fixture(std::uint64_t time,std::uint64_t seq){
 int main(){
     using C=CaptureStatus;using I=ResourceIntervalStatus;using D=TaskDeltaStatus;
     ResourceCapturePolicy const p{20,120};
-    for(unsigned mode=0;mode<28;++mode){
+    for(unsigned mode=0;mode<30;++mode){
         auto c=fixture(100,1);auto policy=p;C expected=C::invalid;
         switch(mode){
         case 0:c.before.valid=false;break;
@@ -54,6 +54,8 @@ int main(){
         case 24:c.after.observed_us=121;expected=C::too_slow;break;
         case 25:c.heap.internal.ended_us=100;expected=C::clock_invalid;break;
         case 26:c.heap.dma.ended_us=105;expected=C::clock_invalid;break;
+        case 28:c.task.tasks[0].run_us=60;c.task.tasks[1].run_us=60;break;
+        case 29:c.task.tasks[0].run_us=60;c.task.tasks[1].run_us=52;expected=C::valid;break;
         default:expected=C::valid;break;
         }
         check(validate_resource_capture(c,policy)==expected,"capture disposition");
@@ -75,7 +77,7 @@ int main(){
         case 10:b.task.count=1;expected=I::task_rejected;detail=D::roster_changed;break;
         case 11:b.task.tasks[0].id=3;expected=I::task_rejected;detail=D::roster_changed;break;
         case 12:b.task.tasks[0].run_us=24;expected=I::task_rejected;detail=D::counter_regressed;break;
-        case 13:b.task.tasks[0].run_us=200;b.task.tasks[1].run_us=200;
+        case 13:b.task.tasks[0].run_us=100;b.task.tasks[1].run_us=100;
             expected=I::task_rejected;detail=D::accounting_gap;break;
         case 14:std::swap(b.task.tasks[0],b.task.tasks[1]);expected=I::measured;detail=D::measured;break;
         case 15:a.sequence=std::numeric_limits<std::uint64_t>::max()-1;b.sequence=a.sequence+1;
