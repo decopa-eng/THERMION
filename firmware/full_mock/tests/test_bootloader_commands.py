@@ -30,6 +30,8 @@ class BootloaderCommandTests(unittest.TestCase):
             q=inspect_commands([r],"/work")
             self.assertEqual(q[key],1)
             self.assertFalse(q["all_commands_mapped"])
+            self.assertEqual(q["exceptions"], [{"category": key, "source": "/opt/idf/a.c",
+                                                "object": "a.obj"}])
 
     def test_inventory(self):
         r=row("/work")
@@ -42,6 +44,26 @@ class BootloaderCommandTests(unittest.TestCase):
         r["arguments"][3]="../../escape.obj"
         with self.assertRaisesRegex(ValueError,"object identity"):
             inspect_commands([r],"/work")
+
+    def test_directory_boundary(self):
+        for suffix in ("-sibling", "/../other"):
+            r = row("/work")
+            r["directory"] += suffix
+            r["arguments"][3] = "/work/target_mock/build/bootloader/a.obj"
+            with self.assertRaisesRegex(ValueError, "command location"):
+                inspect_commands([r], "/work")
+
+    def test_localized_exception_identity(self):
+        results = []
+        for root in ("/work", "/work-alt"):
+            r = row(root)
+            r["file"] = root + "/target_mock/generated.S"
+            r["arguments"][1:2] = []
+            q = inspect_commands([r], root)
+            results.append(q["exceptions"])
+            self.assertEqual(q["exceptions"], [{"category": "missing",
+                "source": "/thm-work/target_mock/generated.S", "object": "a.obj"}])
+        self.assertEqual(*results)
 
     def test_semantic_drift(self):
         a,b=row("/work"),row("/work-alt")

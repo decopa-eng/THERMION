@@ -7013,6 +7013,17 @@
       "scope": "BOOTLOADER_COMPILE_DATABASE_OBSERVATION",
       "added_test_methods": 6,
       "normal_full_test_methods": 142,
+      "exception_localization": {
+        "revision": 222,
+        "input_commit": "46972d7117cfa2568eea887e759f32cd5320f7c5",
+        "status": "CANDIDATE_PENDING_CI",
+        "scope": "COMPILE_DATABASE_EXCEPTION_IDENTITIES_ONLY",
+        "expected_normal_full_test_methods": 145,
+        "added_test_methods": 3,
+        "actual_execution_attested": false,
+        "physical_operation_authorized": false,
+        "product_tasks_closed": 0
+      },
       "observation_result": {
         "tested_commit": "0163661f56ecdf4fd29a40f6260037c28935caf4",
         "workflows_success": 8,

@@ -106,6 +106,31 @@ class BootloaderReproTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "observation inventory"):
             compare_boot(self.a, self.b, self.app, self.app2, "a"*40, mapped=True)
 
+    def test_mapped_exception_details(self):
+        self.mapped_pair()
+        for boot, app in ((self.a, self.app), (self.b, self.app2)):
+            boot["command_observation"] = {
+                "scope": "BOOTLOADER_COMPILE_DATABASE_OBSERVATION", "root": app["work_path"],
+                "actual_execution_attested": False, "matched": 1, "missing": 1,
+                "duplicate": 0, "conflicting": 0, "total": 2, "all_commands_mapped": False,
+                "raw_sha256": "a"*64, "normalized_sha256": "c"*64,
+                "exceptions": [{"category": "missing", "source": "/opt/idf/a.S", "object": "a.obj"}]}
+        def result():
+            return compare_boot(self.a, self.b, self.app, self.app2, "a"*40, mapped=True)
+        self.assertTrue(result()["command_observation"]["exceptions_equal"])
+        self.assertFalse(result()["bootloader_reproducibility_verified"])
+        self.b["command_observation"]["exceptions"][0]["source"] = "/opt/idf/b.S"
+        self.assertFalse(result()["command_observation"]["exceptions_equal"])
+        self.b["command_observation"]["exceptions"][0]["object"] = "../a.obj"
+        with self.assertRaisesRegex(ValueError, "exception object"):
+            result()
+        self.b["command_observation"]["exceptions"] = []
+        with self.assertRaisesRegex(ValueError, "exception counts"):
+            result()
+        del self.b["command_observation"]["exceptions"]
+        with self.assertRaisesRegex(ValueError, "exception evidence missing"):
+            result()
+
     def test_binding(self):
         self.b["application_elf_sha256"] = "9"*64
         with self.assertRaisesRegex(ValueError, "application binding"):
