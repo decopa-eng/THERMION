@@ -1,8 +1,9 @@
 """Synthetic symbol observation tests; no target measurements fabricated."""
 import unittest
+from copy import deepcopy
 import json
 from pathlib import Path
-from symbol_inventory import parse_nm, observe, require_reference, observe_linked_names
+from symbol_inventory import parse_nm, observe, require_reference, observe_linked_names, require_linked_name_reference
 
 
 def unit(symbols):
@@ -135,3 +136,50 @@ class SymbolInventoryTests(unittest.TestCase):
         obs["remaining_references"].append(dict(obs["remaining_references"][0]))
         with self.assertRaisesRegex(ValueError, "linked name reference accounting"):
             observe_linked_names(obs, "")
+
+    def linked_name_reference_fixture(self):
+        ref = json.loads((Path(__file__).resolve().parents[1] /
+                          "linked-name-reference-rev237.json").read_text())
+        def receipt(name, units):
+            return {"units": units, "sdkconfig_sha256": ref["sdkconfig_sha256"],
+                    "linked_symbol_names": deepcopy(ref[name])}
+        return ref, receipt("baseline", 41), receipt("full", 57)
+
+    def test_linked_name_reference_match(self):
+        ref, base, full = self.linked_name_reference_fixture()
+        result = require_linked_name_reference(base, full, ref)
+        self.assertEqual(result["baseline_reference_occurrences"], 197)
+        self.assertEqual(result["full_reference_occurrences"], 293)
+        self.assertFalse(result["final_link_resolution_verified"])
+
+    def test_linked_name_reference_same_count_identity_drift(self):
+        ref, base, full = self.linked_name_reference_fixture()
+        row = next(r for r in full["linked_symbol_names"]["references"]
+                   if r["category"] == "no_first_party_candidate")
+        row["symbol"] += "_unreviewed"
+        with self.assertRaisesRegex(ValueError, "inventory drift full"):
+            require_linked_name_reference(base, full, ref)
+
+    def test_linked_name_reference_definition_drift(self):
+        for kinds in ([], ["W"], ["T", "W"]):
+            with self.subTest(kinds=kinds):
+                ref, base, full = self.linked_name_reference_fixture()
+                row = next(r for r in base["linked_symbol_names"]["references"]
+                           if r["linked_definition_kinds"] == ["T"])
+                row["linked_definition_kinds"] = kinds
+                with self.assertRaisesRegex(ValueError, "inventory drift baseline"):
+                    require_linked_name_reference(base, full, ref)
+
+    def test_linked_name_reference_identity_context_scope(self):
+        ref, base, full = self.linked_name_reference_fixture()
+        full["linked_symbol_names"]["sdk_provider_identity_verified"] = True
+        with self.assertRaisesRegex(ValueError, "observation scope full"):
+            require_linked_name_reference(base, full, ref)
+        ref, base, full = self.linked_name_reference_fixture()
+        full["sdkconfig_sha256"] = "bad"
+        with self.assertRaisesRegex(ValueError, "reference context full"):
+            require_linked_name_reference(base, full, ref)
+        ref, base, full = self.linked_name_reference_fixture()
+        ref["job_id"] = 0
+        with self.assertRaisesRegex(ValueError, "reference identity"):
+            require_linked_name_reference(base, full, ref)

@@ -176,3 +176,28 @@ def require_reference(base, full, reference):
             "full_candidate_edges": len(reference["full"]["candidate_edges"]),
             "regressions": 0, "final_link_resolution_verified": False,
             "product_isolation_verified": False}
+
+
+def require_linked_name_reference(base, full, reference):
+    """Guard exact observed names, not linker/provider resolution."""
+    require(reference["scope"] == "BOUNDED_MOCK_LINKED_SYMBOL_NAME_REFERENCE_ONLY" and
+            reference["tested_commit"] == "af6d31d3c0d8a4cc92b5835ee126794004295b45" and
+            reference["run_id"] == 51963677668 and reference["job_id"] == 160662462611,
+            "linked name reference identity")
+    for name, receipt, units in (("baseline", base, 41), ("full", full, 57)):
+        require(receipt["sdkconfig_sha256"] == reference["sdkconfig_sha256"] and
+                receipt["units"] == units, "linked name reference context " + name)
+        actual = receipt["linked_symbol_names"]
+        require(actual["scope"] == "FINAL_ELF_GLOBAL_DEFINED_NAME_PRESENCE_ONLY" and
+                actual["final_link_resolution_verified"] is False and
+                actual["sdk_provider_identity_verified"] is False and
+                actual["call_graph_verified"] is False and
+                actual["physical_operation_authorized"] is False,
+                "linked name observation scope " + name)
+        require(actual == reference[name], "unreviewed linked name inventory drift " + name)
+    return {"scope": reference["scope"], "reference_commit": reference["tested_commit"],
+            "reference_run_id": reference["run_id"], "reference_job_id": reference["job_id"],
+            "baseline_reference_occurrences": base["linked_symbol_names"]["reference_occurrences"],
+            "full_reference_occurrences": full["linked_symbol_names"]["reference_occurrences"],
+            "regressions": 0, "final_link_resolution_verified": False,
+            "sdk_provider_identity_verified": False, "product_isolation_verified": False}

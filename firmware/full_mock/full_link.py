@@ -292,6 +292,9 @@ def main(*, alternate_root=False, measure_bootloader=False):
     symbol_guard=symbol_inventory.require_reference(
         base_objects,full_objects,json.loads((ROOT/"symbol-reference-rev235.json").read_text()))
     print("THERMION_FULL_MOCK_SYMBOL_GUARD "+json.dumps(symbol_guard,sort_keys=True),flush=True)
+    linked_name_guard=symbol_inventory.require_linked_name_reference(
+        base_objects,full_objects,json.loads((ROOT/"linked-name-reference-rev237.json").read_text()))
+    print("THERMION_FULL_MOCK_LINKED_NAME_GUARD "+json.dumps(linked_name_guard,sort_keys=True),flush=True)
     for key in ("sdkconfig_sha256","mmu_page_bytes","modules","wifi_object","network_objects","mbedtls_symbols"):
         require(full[key]==base[key],"shared evidence drift: "+key)
     # Existing entry gains the address-retention call; all other previously
