@@ -11,6 +11,7 @@ import subprocess
 import tempfile
 
 import symbol_inventory
+import archive_section_inventory
 
 
 SCOPE = "MOCK_MAP_FIRST_LISTED_ARCHIVE_MEMBER_DEFINITION_OBSERVATION"
@@ -78,6 +79,7 @@ def observe(map_report, build, toolchain, inspect_member):
         records.append({"symbol": name, "archive": identity, "member": member,
                         "archive_sha256": observation["archive_sha256"],
                         "member_sha256": observation["member_sha256"],
+                        "section_observation": observation["section_observation"],
                         "definition_kind": kind,
                         "status": "EXACT_GLOBAL_DEFINITION_OBSERVED" if kind
                                   else "EXACT_GLOBAL_DEFINITION_NOT_OBSERVED"})
@@ -118,6 +120,6 @@ def capture(map_report, build):
                 run(nm, "-P", "-g", "--defined-only", obj).decode("utf-8"))
         require(digest(archive.read_bytes()) == before, "archive changed during observation")
         return {"archive_sha256": before, "member_sha256": digest(raw),
-                "definitions": definitions}
+                "definitions": definitions, "section_observation": archive_section_inventory.observe(raw)}
 
     return observe(map_report, build, toolchain, inspect)

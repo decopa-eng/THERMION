@@ -54,7 +54,7 @@ class ArchiveMemberTests(unittest.TestCase):
         def inspect(archive, member):
             calls.append((archive, member))
             return {"archive_sha256": "a"*64, "member_sha256": "b"*64,
-                    "definitions": {"foo": "T", "foobar": "D"}}
+                    "section_observation": {}, "definitions": {"foo": "T", "foobar": "D"}}
         data = report(("foo", "esp-idf/lib.a(x.o)"), ("bar", "esp-idf/lib.a(x.o)"))
         result = observe(data, self.build, self.tool, inspect)
         self.assertEqual(len(calls), 1)
@@ -75,4 +75,4 @@ class ArchiveMemberTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "input row"):
             observe(data, self.build, self.tool, lambda *_: {
                 "archive_sha256": "a"*64, "member_sha256": "b"*64,
-                "definitions": {"foo": "T"}})
+                "section_observation": {}, "definitions": {"foo": "T"}})
