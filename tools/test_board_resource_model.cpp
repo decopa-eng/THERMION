@@ -45,6 +45,9 @@ int main(){
             check(run(std::array{claim(silicon_a,1,Capability::input,mask),claim(contact_a,2,Capability::input,other)})==expected,"alias lifecycle overlap");
             check(run(std::array{claim(silicon_a,1,Capability::input,mask),claim(silicon_b,2,Capability::console,other)})==expected,"exclusive lifecycle overlap");
             check(run(std::array{claim(net_c,1,Capability::input,mask),claim(silicon_a,1,Capability::input,other)})==good,"distinct resource lifecycle");
+            check(run(std::array{claim(contact_a,2,Capability::input,other),claim(silicon_a,1,Capability::input,mask)})==expected,"alias order independence");
+            check(run(std::array{claim(silicon_b,2,Capability::console,other),claim(silicon_a,1,Capability::input,mask)})==expected,"exclusive order independence");
+            check(run(std::array{claim(net_a,3,Capability::indicator,other),claim(silicon_a,1,Capability::input,mask)})==expected,"net role alias across capability");
         }
     }
     for(auto c:{claim(silicon_a,0),claim({static_cast<Space>(255),101}),claim({Space::silicon,0}),claim(silicon_a,1,static_cast<Capability>(3)),claim(silicon_a,1,static_cast<Capability>(0)),claim(silicon_a,1,Capability::input,0),claim(silicon_a,1,Capability::input,16)})
@@ -65,6 +68,14 @@ int main(){
     check(validate(resources,aa,{})==Result::invalid_descriptor,"unknown alias namespace");
     check(validate({},aliases,{})==Result::invalid_descriptor,"empty resources");
     check(validate(resources,{},{} )==Result::invalid_descriptor,"empty aliases");
+    rr=resources;rr[0].capabilities=8;
+    check(validate(rr,aliases,{})==Result::invalid_descriptor,"unknown capability bit");
+    rr=resources;rr[0].canonical=0;
+    check(validate(rr,aliases,{})==Result::invalid_descriptor,"zero canonical identity");
+    aa=aliases;aa[0].identity.token=0;
+    check(validate(resources,aa,{})==Result::invalid_descriptor,"zero alias identity");
+    aa=aliases;aa[0].canonical=0;
+    check(validate(resources,aa,{})==Result::invalid_descriptor,"zero alias target");
     auto const before=resources;
     (void)run(std::array{claim(silicon_a),claim(contact_a,2)});
     check(resources[0].canonical==before[0].canonical&&resources[0].reserved==before[0].reserved,"validation has no resource mutation");
