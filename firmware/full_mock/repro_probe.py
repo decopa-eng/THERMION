@@ -1,0 +1,163 @@
+"""Two clean bounded mock builds: evidence only, never deployment."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+
+PREFIX = "THERMION_FULL_REPRO_ATTEMPT "
+SCOPE = "SAME_PATH_TWO_CLEAN_BOUNDED_MOCK_APP_BUILDS_NOT_PRODUCT"
+SDK = "051e4c4eb20346e043cdd47bc388fde75ff8af63"
+IMAGE = "espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91"
+CONFIG = "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5"
+CONTEXT = ("source_commit", "initial_sources_sha256", "prepared_sources_sha256",
+           "sdk_commit", "sdk_image", "config_sha256", "compile_commands_sha256",
+           "compiler_sha256", "work_path", "timezone", "locale", "source_date_epoch",
+           "compile_time_enabled", "reproducible_config_enabled")
+DIGESTS = ("elf_sha256", "map_sha256", "image_sha256", "appdesc_sha256")
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def inventory_digest(rows):
+    return digest(json.dumps(rows, sort_keys=True, separators=(",", ":")).encode())
+
+
+def is_digest(value):
+    return type(value) is str and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
+def validate(row):
+    require(row["scope"] == SCOPE and type(row["attempt"]) is int and
+            row["attempt"] in (1, 2), "attempt identity")
+    require(re.fullmatch(r"[0-9a-f]{40}", row["source_commit"]) is not None and
+            row["sdk_commit"] == SDK and row["sdk_image"] == IMAGE and
+            row["config_sha256"] == CONFIG and row["work_path"] == "/work" and
+            row["timezone"] == "UTC" and row["locale"] == "C.UTF-8" and
+            row["source_date_epoch"] is None, "pinned context")
+    for key in (*DIGESTS, "initial_sources_sha256", "prepared_sources_sha256",
+                "compile_commands_sha256", "compiler_sha256"):
+        require(is_digest(row[key]), "digest " + key)
+    for key in ("compile_time_enabled", "reproducible_config_enabled"):
+        require(type(row[key]) is bool, "configuration flag")
+    require(row["reproducible_config_enabled"] is False, "baseline profile changed")
+    require(type(row["elf_bytes"]) is int and row["elf_bytes"] > 0 and
+            type(row["image_bytes"]) is int and 0 < row["image_bytes"] <= 170096 and
+            type(row["file_backed_bytes"]) is int and 0 < row["file_backed_bytes"] <= 169178,
+            "resource ceiling")
+    require(type(row["units"]) is int and row["units"] == 57 and
+            type(row["segments"]) is int and 1 <= row["segments"] <= 16,
+            "inventory")
+    require(row["embedded_elf_sha256_verified"] is True and
+            row["appended_hash_verified"] is True and row["artifacts_retained"] is False and
+            row["physical_operation_authorized"] is False, "evidence scope")
+    require(type(row["compile_time"]) is str and type(row["compile_date"]) is str,
+            "timestamp type")
+    if row["compile_time_enabled"]:
+        require(re.fullmatch(r"[0-9]{2}:[0-9]{2}:[0-9]{2}", row["compile_time"]) is not None and
+                bool(row["compile_date"]), "timestamp absent")
+    else:
+        require(not row["compile_time"] and not row["compile_date"], "unexpected timestamp")
+
+
+def compare(a, b):
+    validate(a)
+    validate(b)
+    require((a["attempt"], b["attempt"]) == (1, 2), "attempt order")
+    require(all(a[key] == b[key] for key in CONTEXT), "build context mismatch")
+    equal = {key: a[key] == b[key] for key in DIGESTS}
+    sizes_equal = all(a[key] == b[key] for key in
+                      ("elf_bytes", "image_bytes", "file_backed_bytes", "units", "segments"))
+    # A difference is an observed experiment result, not a reproducibility pass.
+    # Descriptor inequality localizes one difference; it is not exclusive causality.
+    return {"scope": SCOPE, "context_matched": True, "attempts": [a, b],
+            "digest_equal": equal, "sizes_equal": sizes_equal,
+            "timestamp_equal": (a["compile_date"], a["compile_time"]) ==
+                               (b["compile_date"], b["compile_time"]),
+            "status": "MATCHED_ELF_AND_BIN" if equal["elf_sha256"] and
+                      equal["image_sha256"] and sizes_equal else "DIFFERENCES_OBSERVED",
+            "product_reproducibility_verified": False, "runtime_measured": False,
+            "physical_operation_authorized": False, "artifacts_retained": False}
+
+
+def read_attempt(path):
+    rows = [json.loads(line[len(PREFIX):]) for line in Path(path).read_text().splitlines()
+            if line.startswith(PREFIX)]
+    require(len(rows) == 1, "attempt receipt inventory")
+    return rows[0]
+
+
+def collect(attempt, commit):
+    import full_link as f
+    require(f.WORK == Path("/work") and not (f.c.MOCK / "build").exists() and
+            not (f.c.MOCK / "sdkconfig").exists(), "not a clean disposable input")
+    sdk = Path(os.environ["IDF_PATH"]).resolve()
+    for path, blob in {
+        "Kconfig": "0ccdeb5cc6ef0aa9b844268467acb4d2de4a9cd3",
+        "components/esp_app_format/Kconfig.projbuild": "635a49784ef05ebcaf5989d5df85346980ca813b",
+        "components/esp_app_format/esp_app_desc.c": "4b53fdc702aeca279e3b5a905db636bc163309eb",
+        "components/esp_app_format/include/esp_app_desc.h": "675ab781169241b4408e004cf139dbd7bd969744",
+    }.items():
+        require(f.c.run("git", "-C", str(sdk), "hash-object", str(sdk/path)).strip() == blob,
+                "SDK description source drift")
+    initial = inventory_digest(f.inventory())
+    full, packed = f.main()
+    build = f.c.MOCK / "build"
+    elf = (build / "thm_target_mock.elf").read_bytes()
+    config = (f.c.MOCK / "sdkconfig").read_text().splitlines()
+    sections = [x for x in full["resources"]["sections"] if x["name"] == ".flash.appdesc"]
+    require(len(sections) == 1 and sections[0]["bytes"] == 256, "app descriptor inventory")
+    desc = f.c.retained_bytes(elf, full["resources"]["load_segments"],
+                              int(sections[0]["address"], 16), 256)
+    require(len(desc) == 256 and desc[:4] == bytes.fromhex("3254cdab"), "app descriptor magic")
+    def field(offset):
+        return desc[offset:offset+16].split(b"\0", 1)[0].decode("ascii")
+    require(digest(elf) == full["elf_sha256"] == packed["elf_sha256"] and
+            not (build/"thm_target_mock.bin").exists() and not (build/".bin_timestamp").exists(),
+            "packing identity or cleanup")
+    row = {"scope": SCOPE, "attempt": attempt, "source_commit": commit,
+           "initial_sources_sha256": initial, "prepared_sources_sha256": inventory_digest(f.inventory()),
+           "sdk_commit": SDK, "sdk_image": IMAGE, "config_sha256": full["sdkconfig_sha256"],
+           "compile_commands_sha256": full["normalized_command_sha256"],
+           "compiler_sha256": digest(f.c.run("riscv32-esp-elf-g++", "--version").encode()),
+           "work_path": str(f.WORK), "timezone": os.environ.get("TZ"), "locale": os.environ.get("LC_ALL"),
+           "source_date_epoch": os.environ.get("SOURCE_DATE_EPOCH"),
+           "compile_time_enabled": "CONFIG_APP_COMPILE_TIME_DATE=y" in config,
+           "reproducible_config_enabled": "CONFIG_APP_REPRODUCIBLE_BUILD=y" in config,
+           "compile_time": field(80), "compile_date": field(96), "appdesc_sha256": digest(desc),
+           "elf_sha256": full["elf_sha256"], "map_sha256": full["map_sha256"],
+           "image_sha256": packed["image_sha256"], "elf_bytes": len(elf),
+           "image_bytes": packed["image_bytes"],
+           "file_backed_bytes": full["resources"]["allocated_file_backed_section_bytes"],
+           "units": full["first_party_units"], "segments": packed["segments"],
+           "embedded_elf_sha256_verified": packed["embedded_elf_sha256_verified"],
+           "appended_hash_verified": packed["appended_hash_verified"],
+           "artifacts_retained": False, "physical_operation_authorized": False}
+    validate(row)
+    print(PREFIX + json.dumps(row, sort_keys=True), flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    sub = parser.add_subparsers(dest="mode", required=True)
+    p = sub.add_parser("collect")
+    p.add_argument("attempt", type=int, choices=(1, 2))
+    p.add_argument("commit")
+    p = sub.add_parser("compare")
+    p.add_argument("first")
+    p.add_argument("second")
+    args = parser.parse_args()
+    if args.mode == "collect":
+        collect(args.attempt, args.commit)
+    else:
+        require(Path(args.first).resolve() != Path(args.second).resolve(), "same receipt path")
+        print("THERMION_FULL_REPRO_COMPARISON " +
+              json.dumps(compare(read_attempt(args.first), read_attempt(args.second)), sort_keys=True))

@@ -990,6 +990,25 @@
         51873746113,
         51873746099
       ]
+    },
+    "clean_build_comparison": {
+      "revision": 194,
+      "input_commit": "c090fa512a9584b6a6d52077d237df75c054a60e",
+      "status": "CANDIDATE_PENDING_CI",
+      "scope": "SAME_PATH_TWO_CLEAN_BOUNDED_MOCK_APP_BUILDS_NOT_PRODUCT",
+      "attempts": 2,
+      "baseline_sdkconfig_unchanged": true,
+      "source_date_epoch": null,
+      "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+      "sdk_appdesc_source_blobs": [
+        "0ccdeb5cc6ef0aa9b844268467acb4d2de4a9cd3",
+        "635a49784ef05ebcaf5989d5df85346980ca813b",
+        "4b53fdc702aeca279e3b5a905db636bc163309eb",
+        "675ab781169241b4408e004cf139dbd7bd969744"
+      ],
+      "test_methods": 9,
+      "physical_operation_authorized": false,
+      "product_tasks_closed": 0
     }
   },
   "wf06": {

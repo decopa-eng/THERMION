@@ -1,0 +1,76 @@
+"""Synthetic receipt comparison tests; no measured image in fixtures."""
+import copy
+import unittest
+from repro_probe import compare, validate, SCOPE, SDK, IMAGE, CONFIG
+
+
+class ReproTests(unittest.TestCase):
+    def setUp(self):
+        self.a = {"scope": SCOPE, "attempt": 1, "source_commit": "a"*40,
+                  "initial_sources_sha256": "b"*64, "prepared_sources_sha256": "c"*64,
+                  "sdk_commit": SDK, "sdk_image": IMAGE, "config_sha256": CONFIG,
+                  "compile_commands_sha256": "d"*64, "compiler_sha256": "e"*64,
+                  "work_path": "/work", "timezone": "UTC", "locale": "C.UTF-8",
+                  "source_date_epoch": None, "compile_time_enabled": True,
+                  "reproducible_config_enabled": False, "compile_time": "00:01:02",
+                  "compile_date": "Dec 26 2026", "elf_sha256": "1"*64, "map_sha256": "2"*64,
+                  "image_sha256": "3"*64, "appdesc_sha256": "4"*64, "elf_bytes": 1000000,
+                  "image_bytes": 170096, "file_backed_bytes": 169178, "units": 57,
+                  "segments": 6, "embedded_elf_sha256_verified": True,
+                  "appended_hash_verified": True, "artifacts_retained": False,
+                  "physical_operation_authorized": False}
+        self.b = copy.deepcopy(self.a)
+        self.b["attempt"] = 2
+
+    def test_equal(self):
+        result = compare(self.a, self.b)
+        self.assertEqual(result["status"], "MATCHED_ELF_AND_BIN")
+        self.assertFalse(result["product_reproducibility_verified"])
+
+    def test_timestamp_and_digest_difference(self):
+        self.b.update(compile_time="00:02:02", appdesc_sha256="5"*64, elf_sha256="6"*64,
+                      image_sha256="7"*64)
+        result = compare(self.a, self.b)
+        self.assertEqual(result["status"], "DIFFERENCES_OBSERVED")
+        self.assertTrue(result["sizes_equal"])
+        self.assertFalse(result["timestamp_equal"])
+
+    def test_map_difference_separate(self):
+        self.b["map_sha256"] = "5"*64
+        result = compare(self.a, self.b)
+        self.assertFalse(result["digest_equal"]["map_sha256"])
+        self.assertEqual(result["status"], "MATCHED_ELF_AND_BIN")
+
+    def test_context_mismatch(self):
+        self.b["prepared_sources_sha256"] = "f"*64
+        with self.assertRaisesRegex(ValueError, "context mismatch"):
+            compare(self.a, self.b)
+
+    def test_same_attempt(self):
+        self.b["attempt"] = 1
+        with self.assertRaisesRegex(ValueError, "attempt order"):
+            compare(self.a, self.b)
+
+    def test_digest_invalid(self):
+        self.b["elf_sha256"] = "z"*64
+        with self.assertRaisesRegex(ValueError, "digest"):
+            validate(self.b)
+
+    def test_growth(self):
+        self.b["image_bytes"] += 1
+        with self.assertRaisesRegex(ValueError, "resource ceiling"):
+            validate(self.b)
+
+    def test_unverified_image(self):
+        self.b["embedded_elf_sha256_verified"] = False
+        with self.assertRaisesRegex(ValueError, "evidence scope"):
+            validate(self.b)
+
+    def test_configuration_changed(self):
+        self.b["reproducible_config_enabled"] = True
+        with self.assertRaisesRegex(ValueError, "baseline profile changed"):
+            validate(self.b)
+
+
+if __name__ == "__main__":
+    unittest.main()

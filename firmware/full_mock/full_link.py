@@ -253,5 +253,7 @@ def main():
         "product_image_measured":False,"runtime_measured":False,
         "physical_operation_authorized":False},sort_keys=True),flush=True)
 
+    return full,packed
+
 if __name__=="__main__":
     main()
