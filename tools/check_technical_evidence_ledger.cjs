@@ -534,3 +534,18 @@ function validate301(v,read){
  const counts={...prev.counts,new_binding_anchors:1,bindings_with_partial_fixture_assertion:prev.counts.bindings_with_partial_fixture_assertion+1,bindings_without_partial_fixture_assertion:v.port_gap_rows.length};req(eq(v.counts,counts),"Rev301 counts");return counts;
 }
 console.log("THERMION_FAN_REQUEST_LEDGER "+JSON.stringify(selftest285286(j("spec/review/TECHNICAL-EVIDENCE-REV301.json"),read,validate301,"tools/test_fan_request_binding.cpp","BIND-20")));
+
+function validate303(v,read){
+ const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const pp="spec/review/TECHNICAL-EVIDENCE-REV302-PENDING.json",lp="spec/review/TECHNICAL-EVIDENCE-REV301.json",pending=JSON.parse(read(pp).content),prev=JSON.parse(read(lp).content),formal=JSON.parse(read("spec/review/DECISIONS.json").content),port=JSON.parse(read("spec/MODULE-PORTS.json").content).bindings[15];
+ req(eq(v.source_blobs,{...pending.source_blobs,[pp]:read(pp).sha,[lp]:read(lp).sha}),"Rev303 pins");
+ for(const [p,s] of Object.entries(v.source_blobs))req(read(p).sha===s,"Rev303 source "+p);
+ req(v.schema_version===1&&v.revision===303&&v.scope==="SAME_AGENT_HOST_ONLY_PARTIAL_VALIDATED_CONFIG_SAFETY_AND_MODES"&&v.tested_commit==="e3b98ae54610ea11144d0c05473171843dda3f0f"&&v.tested_commit===pending.candidate_commit&&eq(v.previous_ledger,pending.previous_verified_ledger)&&v.previous_ledger.blob_sha===read(lp).sha,"Rev303 identity");
+ req(formal.decisions.length===249&&formal.decisions.every(x=>x.disposition==="PENDING_INDEPENDENT_REVIEW")&&v.product_acceptance===false&&v.physical_operation_authorized===false,"Rev303 scope");
+ req(port.id==="validated_config"&&port.provider==="thm_config"&&eq(port.consumers,["thm_sensor","thm_safety","thm_regulation","thm_heater","thm_fan","thm_modes","thm_runtime"]),"Rev303 port");
+ req(eq(v.binding,{...pending.binding,disposition:"PARTIAL_HOST_FIXTURE_ASSERTION_ANCHORED"})&&v.binding.id==="BIND-16"&&eq(v.binding.host_consumers_in_candidate,["thm_safety","thm_modes"])&&v.binding.runtime_binding_verified===false&&v.binding.independent_acceptance===false&&v.binding.product_acceptance===false,"Rev303 binding");
+ req(prev.port_gap_rows.filter(x=>x.id==="BIND-16").length===1&&eq(v.port_gap_rows,prev.port_gap_rows.filter(x=>x.id!=="BIND-16"))&&v.port_gap_rows.some(x=>x.id==="BIND-20"),"Rev303 gaps");
+ req(v.ci.run_id===52019981825&&eq(v.ci.jobs,[{id:160841845452,profile:"OFF",checks:35,conclusion:"success",checkout_verified:true},{id:160841845603,profile:"ON",checks:35,conclusion:"success",checkout_verified:true}])&&v.ci.compile_time_checks_per_profile===4&&v.ci.warning_and_sanitizer_error_markers===0&&eq(v.ci.superseded_candidate,{...pending.ci.superseded_candidate,checks_per_profile:34,conclusion:"success",jobs:[160841772224,160841771876]})&&eq(v.ci.previous_final_regressions,[52020175173,52020175195,52020175114]),"Rev303 CI");
+ const counts={...prev.counts,new_binding_anchors:1,bindings_with_partial_fixture_assertion:prev.counts.bindings_with_partial_fixture_assertion+1,bindings_without_partial_fixture_assertion:v.port_gap_rows.length};req(eq(v.counts,counts),"Rev303 counts");return counts;
+}
+console.log("THERMION_VALIDATED_CONFIG_LEDGER "+JSON.stringify(selftest285286(j("spec/review/TECHNICAL-EVIDENCE-REV303.json"),read,validate303,"tools/test_validated_config_binding.cpp","BIND-20")));
