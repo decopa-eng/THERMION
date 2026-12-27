@@ -18,9 +18,10 @@ bool MaintenanceConfigOwner::reload(std::optional<Tick> now) noexcept {
     watermark_=current_=r;return true;
 }
 MigrationCommit MaintenanceConfigOwner::migrate(std::uint64_t expected,bool authorized,std::optional<Tick> now) noexcept {
-    if(!reload(now)||!authorized||!storage_.replace||current_->generation!=expected||
+    if(!clock(now)||!current_||!authorized||!storage_.replace||!storage_.read||current_->generation!=expected||
        expected==std::numeric_limits<std::uint64_t>::max())return MigrationCommit::refused;
     auto old=*current_;
+    if(storage_.read(storage_.context)!=current_){current_.reset();return MigrationCommit::refused;}
     if(old.schema==plan_.target_schema)return MigrationCommit::refused;
     auto next=old;++next.generation;next.schema=plan_.target_schema;
     if(!readable(next))return MigrationCommit::refused;
