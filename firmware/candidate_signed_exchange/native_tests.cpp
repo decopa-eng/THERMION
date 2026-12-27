@@ -550,6 +550,11 @@ void signed_server_tests(){
               EVP_DigestVerify(ctx.get(),response->signature.data(),response->signature.size(),transcript->bytes.data(),transcript->size)==1,"independent OpenSSL verifies server signature");
     }
     check(!server.handle(proof,nonce,0),"same operation cannot sign twice");
+    ++t.operation;proof=sign({t,ApiOperation::stop,modes.view().generation,5});
+    auto malformed_proof=proof;malformed_proof.generation=0;
+    check(!server.handle(malformed_proof,nonce,0)&&!modes.view().stop_asserted()&&server.public_key()==server_pin,
+          "invalid staged proof never dispatched");
+    check(!server.handle(proof,nonce,0),"invalid staged operation remains consumed");
     ++t.operation;proof=sign({t,ApiOperation::stop,modes.view().generation,5});auto bad=proof;bad.signature[0]^=1;
     check(!server.handle(bad,nonce,0)&&!modes.view().stop_asserted(),"bad request cannot sign or STOP");
     check(!server.handle(proof,nonce,0),"failed operation consumed");

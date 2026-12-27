@@ -73,14 +73,18 @@ std::optional<ChallengeRequestBytes> ChallengeClient::begin(ApiRequest request,N
     // within the bounded recent window. Across lifetimes trust the source.
     for(unsigned i=0;i<8;++i)challenge[random.size()+i]=static_cast<std::uint8_t>(token.operation>>(56U-8U*i));
     ChallengeRequest wire{{bound_->generation,bound_->epoch,request,{}},challenge,{}};
-    auto const auth=encode_auth(wire.proof);
-    unsigned long long length{};
-    if(crypto_sign_detached(wire.proof.signature.data(),&length,auth.data(),
-       static_cast<unsigned long long>(auth.size()),secret_.data())!=0||length!=wire.proof.signature.size()){retire();return {};}
-    auto const message=challenge_auth(pin_,wire.proof,challenge);
-    length=0;
-    if(crypto_sign_detached(wire.binding.data(),&length,message.data(),
-       static_cast<unsigned long long>(message.size()),secret_.data())!=0||length!=wire.binding.size()){retire();return {};}
+    {
+        auto const auth=encode_auth(wire.proof);
+        unsigned long long length{};
+        if(crypto_sign_detached(wire.proof.signature.data(),&length,auth.data(),
+           static_cast<unsigned long long>(auth.size()),secret_.data())!=0||length!=wire.proof.signature.size()){retire();return {};}
+    }
+    {
+        auto const message=challenge_auth(pin_,wire.proof,challenge);
+        unsigned long long length{};
+        if(crypto_sign_detached(wire.binding.data(),&length,message.data(),
+           static_cast<unsigned long long>(message.size()),secret_.data())!=0||length!=wire.binding.size()){retire();return {};}
+    }
     auto encoded=encode_challenge_request(wire);
     if(!encoded){retire();return {};}
     deadline_=deadline;pending_.emplace(pin_,wire.proof,challenge,deadline,now);

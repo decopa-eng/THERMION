@@ -73,11 +73,13 @@ std::optional<ChallengeReplyBytes> SignedReplyServer::handle_wire(SessionToken t
     auto request=decode_challenge_request(token,bytes,eof);
     if(!tick(now)||!request)return {};
     // Actual handle() rechecks live authority before dispatch.
-    auto auth=challenge_auth(public_,request->proof,request->challenge);
-    if(crypto_core_ed25519_is_valid_point(bound_->key.data())!=1||
-       crypto_core_ed25519_is_valid_point(request->binding.data())!=1||
-       crypto_sign_verify_detached(request->binding.data(),auth.data(),
-           static_cast<unsigned long long>(auth.size()),bound_->key.data())!=0)return {};
+    {
+        auto auth=challenge_auth(public_,request->proof,request->challenge);
+        if(crypto_core_ed25519_is_valid_point(bound_->key.data())!=1||
+           crypto_core_ed25519_is_valid_point(request->binding.data())!=1||
+           crypto_sign_verify_detached(request->binding.data(),auth.data(),
+               static_cast<unsigned long long>(auth.size()),bound_->key.data())!=0)return {};
+    }
     auto reply=handle(request->proof,request->challenge,now);
     if(!reply)return {};
     return encode_challenge_reply(std::span(reply->response.bytes).first(reply->response.size),reply->signature);
@@ -92,8 +94,14 @@ std::optional<DetachedServerReply> SignedReplyServer::handle(SignedApiProof proo
        !token.operation||token.operation<=operation_)return {};
     operation_=token.operation;
     if(!nonzero_auth_bytes(nonce))return {};
-    staged_=encode_web_ui_proof(proof);
-    if(!staged_)return {};
+    // Construct the sole staged payload directly in owner storage. No
+    // temporary full SessionPayload; invalid input never reaches ingress.
+    staged_.emplace();
+    staged_->token=token;
+    staged_->size=api_wire_body_size;
+    if(!write_web_ui_proof(std::span(staged_->bytes).first(api_wire_body_size),proof)){
+        staged_.reset();return {};
+    }
     auto reply=ingress_.handle(token,now);
     staged_.reset();
     if(addressed_identity(network_.current(now),now)!=bound_->network||credentials_.current()!=bound_){retire();return {};}
