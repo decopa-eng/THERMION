@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "revision": 347,
+  "status": "EXTERNAL_CRYPTO_DEPENDENCY_CANDIDATE_PENDING_QUALIFICATION",
+  "policy": "THM-POL-002",
+  "input_commit": "803d0477543918bc00cb2580989a251125a89f8b",
+  "candidate_commit": "2ef9bd159ea52336f77a1d4330b798497f8cb606",
+  "previous_receipt": {
+    "path": "spec/review/PSA-ED25519-PROBE-REV346-VERIFIED.json",
+    "blob_sha": "adad32e3d0c64a25d2e9a3a203e2f42832cd6aef"
+  },
+  "previous_continuity_workflows": {
+    "successful": 3,
+    "total": 3,
+    "runs": [
+      52058841944,
+      52058841940,
+      52058841963
+    ]
+  },
+  "new_source_blobs": {
+    ".github/workflows/software-sodium-qualification.yml": "04f7d91f9a868f5afc1dd611ab6eb8cca23abcfe",
+    "firmware/candidate_sodium/CMakeLists.txt": "6d93b0a3ae536b4fb8c3f0b6feb991277332d99e",
+    "firmware/candidate_sodium/README.md": "86b97c0be4170a401236fb2ba4e72f36129ed464",
+    "firmware/candidate_sodium/audit_link.py": "e672eb7fe93535d164b7a5a7e702bec463613864",
+    "firmware/candidate_sodium/main/CMakeLists.txt": "c08caa70c046caf4cb17b1ee704f512ebcb0eb6e",
+    "firmware/candidate_sodium/main/entry.cpp": "5c0eb0730b459442ec3c3404aadc8a80ae00c4a7",
+    "firmware/candidate_sodium/main/idf_component.yml": "046bc22bc26c043b4fb26e2aeb21c6ca3edf1e88",
+    "firmware/candidate_sodium/main/sodium_verifier.cpp": "547b2217eeec45e9e969114620bf765ee3cf9d96",
+    "firmware/candidate_sodium/main/sodium_verifier.hpp": "e3ee3581df7b1c19859e6d910721223947325e21",
+    "firmware/candidate_sodium/main/vectors.cpp": "49f0fc2a028753219896c10cf442078dd70fffd0",
+    "firmware/candidate_sodium/native_main.cpp": "a258b44fc0bd64b4d4e6328a87507bdbbd9dc8a2",
+    "firmware/candidate_sodium/sdkconfig.defaults": "ff5526652ec9e051198c1c22ca51f592c9d7619d"
+  },
+  "source_comparison": "12 added files only. Existing closure pins and signed HTTP owner unchanged.",
+  "dependency": {
+    "registry": "espressif/libsodium",
+    "exact_version": "1.0.22~1",
+    "license_reported": "ISC",
+    "host_upstream_version": "1.0.22",
+    "host_archive": "https://download.libsodium.org/libsodium/releases/libsodium-1.0.22.tar.bz2",
+    "host_archive_sha256": "51b93737bf62e8549b0e94dce0fba92169e31c8ecc160883460a9bdaa6d2c298",
+    "scope": "Isolated qualification, no vendoring or copying reference firmware. Host upstream archive and ESP port are distinct. Registry component hash, license and actual resolved lock to be captured in CI; no prior content pin claimed.",
+    "newer_upstream": "1.0.23 released 2026-12-21; security and port-version review required before product dependency admission."
+  },
+  "sources": [
+    {
+      "url": "https://components.espressif.com/components/espressif/libsodium",
+      "scope": "Official port version, ISC license, supported targets"
+    },
+    {
+      "url": "https://components.espressif.com/components/esphome/libsodium/versions/1.10021.12/readme",
+      "scope": "Smaller alternate verification subset, upstream 1.0.21; not selected due older upstream and independent port"
+    },
+    {
+      "url": "https://download.libsodium.org/libsodium/releases/",
+      "scope": "Official upstream release artifacts and dates"
+    },
+    {
+      "url": "https://fossies.org/linux/misc/legacy/libsodium-1.0.22.tar.bz2/",
+      "scope": "Independent exact bzip2 archive SHA-256"
+    },
+    {
+      "url": "https://doc.libsodium.org/usage",
+      "scope": "Public sodium_init API contract"
+    }
+  ],
+  "technical_change": "Original isolated SodiumVerifier wrapper, no caller-supplied readiness, pure Ed25519 detached public API, no fallback. Tests include public RFC8032 empty-message vector, independent fixed signature over existing 106-byte encode_auth, each signature/message/public-key byte mutation, zero/small-order key, noncanonical scalar, operation/lane/epoch/generation binding. Native upstream build with checksum; sanitizer applies to first-party wrapper/test, not upstream library. Target exact version manifest resolves in isolated container then link in network-disabled container; records content and license hashes, section sizes and link symbols. No production application grant.",
+  "ci": {
+    "run_id": 52059173335,
+    "jobs": [
+      {
+        "id": 160967944544,
+        "name": "native (OFF)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160967944777,
+        "name": "native (ON)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160967944887,
+        "name": "isolated-link",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "verified": false
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24",
+      "BIND-14"
+    ],
+    "closed": 25,
+    "remaining": 0
+  },
+  "next_actions": [
+    {
+      "id": "INT-344-B",
+      "status": "IN_PROGRESS",
+      "action": "Inspect exact native and target qualification jobs; correct defects; record resolved component hash and dependency lock and version/security review before any actual SDK signed API integration."
+    }
+  ],
+  "limitations": [
+    "First registry resolution is not a prior content pin; no dependency admission or target runtime evidence. Host library version matches upstream point release, not the identical ESP port. Sanitizers do not instrument upstream C build in this candidate. No actual device execution, real credentials, physical actuation or independent/product acceptance."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
