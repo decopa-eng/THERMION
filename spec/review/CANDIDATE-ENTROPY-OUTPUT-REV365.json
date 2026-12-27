@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "revision": 365,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "b8fb90b0b067a189f9cfc803e97bb6ea5808638d",
+  "task": "INT-344-B",
+  "finding": "PlatformEntropy cleared caller output only before authority callbacks. A callback aliasing caller output could leave nonzero data on failure.",
+  "change": "Scope guard wipes output on every failed return after callbacks, including busy/retired paths. Existing actual TCP signed listener native test now consumes platform OS entropy. No changes to wire or authorization.",
+  "regression": "Aliased pre/post authority revocation clears output and retires; nested fill denied; native signed TCP request uses Linux entropy.",
+  "previous_ci": {
+    "rev363": {
+      "run_id": 52092623441,
+      "jobs_successful": 3,
+      "native_checks": 4642,
+      "target_units": 28,
+      "policy_identical": true,
+      "dependency_pin_verified": true
+    },
+    "rev364": {
+      "run_id": 52092795858,
+      "native_checks": 4656,
+      "native_jobs_successful": 2,
+      "target": "pending at intake"
+    }
+  },
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev365 CI pending.",
+    "Actual trusted ESP entropy lease producer, continuous hardware quality, trusted key provisioning, persistent replay and TLS remain unestablished.",
+    "No physical/product/independent acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

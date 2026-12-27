@@ -13,6 +13,13 @@ ChallengeEntropyPort PlatformEntropy::port() noexcept {
 }
 bool PlatformEntropy::fill(ChallengeEntropy& out) noexcept {
     out.fill(0);
+    // An authority callback may have access to caller-owned output storage.
+    // Clear it again on every unsuccessful exit, after all callbacks.
+    struct OutputGuard {
+        ChallengeEntropy& output;
+        bool success{};
+        ~OutputGuard(){if(!success)sodium_memzero(output.data(),output.size());}
+    } result{out};
     if(busy_||retired_)return false;
     busy_=true;
     struct Reset{bool& busy;~Reset(){busy=false;}} reset{busy_};
@@ -39,6 +46,6 @@ bool PlatformEntropy::fill(ChallengeEntropy& out) noexcept {
     if(!complete||!unchanged||!nonzero){
         sodium_memzero(sample.data(),sample.size());retired_=true;return false;
     }
-    out=sample;sodium_memzero(sample.data(),sample.size());return true;
+    out=sample;sodium_memzero(sample.data(),sample.size());result.success=true;return true;
 }
 }

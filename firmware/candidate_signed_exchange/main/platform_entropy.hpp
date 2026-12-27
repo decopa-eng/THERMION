@@ -18,6 +18,7 @@ public:
     explicit PlatformEntropy(EntropyAuthorityPort authority={}) noexcept:authority_(authority){}
     PlatformEntropy(PlatformEntropy const&)=delete;
     PlatformEntropy& operator=(PlatformEntropy const&)=delete;
+    // Output is all-zero on failure, including callback mutation of caller storage.
     [[nodiscard]] ChallengeEntropyPort port() noexcept;
 };
 }

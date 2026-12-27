@@ -865,8 +865,9 @@ void challenge_listener_tests(){
     NetworkStatusOwner wifi(20);ApiCredentialOwner store;thm::MockModes modes(7);ApiModeStatusOwner status(modes,3);
     check(wifi.submit({id,1,0,LinkPhase::addressed},0)&&store.install({1,key,epoch,id,L::http,1,10,true,true},0,true),"challenge listener setup");
     thm::ModeEvidence ev{0,7,true,true};(void)modes.observe(ev);check(status.capture(ev),"challenge listener capture");
-    unsigned counter{};ChallengeEntropyPort source{&counter,[](void* p,ChallengeEntropy& out) noexcept{out.fill(static_cast<std::uint8_t>(++*static_cast<unsigned*>(p)));return true;}};
-    ChallengeClient client(store.port(),pin,seed,source);ChallengeTcp tcp(client);
+    // Actual native OS entropy, not the deterministic lifecycle fixture.
+    PlatformEntropy entropy;
+    ChallengeClient client(store.port(),pin,seed,entropy.port());ChallengeTcp tcp(client);
     auto supplied=server_seed;
     struct MutatingSeed {CredentialPort source;AuthKey* input;AuthKey replacement;};
     MutatingSeed context{store.port(),&supplied,{}};
@@ -949,5 +950,32 @@ void platform_entropy_tests(){
     check(!p.fill(p.context,sample)&&sample==zero&&absent.calls==1,"no lease refuses before read");
     PlatformEntropy malformed({&lease,nullptr});p=malformed.port();sample.fill(9);
     check(!p.fill(p.context,sample)&&sample==zero,"malformed authority fails closed");
+    struct AliasedLease {
+        ChallengeEntropy* output;
+        unsigned calls{};
+        unsigned revoke_at{};
+        ChallengeEntropyPort nested{};
+        bool nested_denied{};
+    };
+    auto aliased=[](void const* p) noexcept -> std::uint64_t{
+        auto& x=*const_cast<AliasedLease*>(static_cast<AliasedLease const*>(p));
+        ++x.calls;x.output->fill(0xA5);
+        if(x.nested.fill){
+            ChallengeEntropy nested;nested.fill(0xCC);
+            x.nested_denied=!x.nested.fill(x.nested.context,nested)&&nested==ChallengeEntropy{};
+        }
+        return x.calls==x.revoke_at?0U:1U;
+    };
+    for(unsigned revoke_at:{1U,2U}){
+        AliasedLease alias{&sample,0,revoke_at};
+        PlatformEntropy source({&alias,aliased});p=source.port();
+        sample.fill(9);
+        check(!p.fill(p.context,sample)&&sample==zero&&alias.calls==revoke_at,"failure clears output after authority callback mutation");
+        alias.revoke_at=0;
+        check(!p.fill(p.context,sample)&&sample==zero&&alias.calls==revoke_at,"mutating authority failure permanently retires");
+    }
+    AliasedLease alias{&sample};
+    PlatformEntropy reentrant({&alias,aliased});p=reentrant.port();alias.nested=p;
+    check(p.fill(p.context,sample)&&sample!=zero&&alias.calls==2&&alias.nested_denied,"nested entropy call denied without corrupting outer result");
 }
 int main(){platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
