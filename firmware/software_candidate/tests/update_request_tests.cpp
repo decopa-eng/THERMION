@@ -41,7 +41,7 @@ static_assert(!std::is_copy_constructible_v<c::UpdateRequestOwner>);
 }
 int main(){
     c::BootEvidenceOwner absent;check(!absent.current(0),"unavailable platform");
-    c::UpdateRequestClient missing({});check(!missing.submit({},0),"absent service");
+    c::UpdateRequestClient missing(c::UpdateRequestPort{});check(!missing.submit({},0),"absent service");
     Fixture f;
     check(f.platform.current(0)==f.boot,"current platform");
     f.boot_available=false;check(!f.api.submit(f.req,0),"missing boot");
