@@ -39,7 +39,7 @@ bool ChallengeTcp::clock(std::optional<NetworkTick> now) noexcept {
     if(retired_)return false;
     if(!now||(last_&&*now<*last_)){
         retired_=true;close_stream(now);
-        if(server_)(void)server_->handle_wire({}, {},false,now);
+        if(server_)(void)server_->tick(now);
         return false;
     }
     last_=now;return true;
@@ -66,18 +66,14 @@ bool ChallengeTcp::begin_server(OwnedStream&& incoming,SessionToken token,Networ
     Busy busy(busy_);
     if(!clock(now)||deadline<=*now||token.lane!=TransportLane::http||
        !token.network.link||!token.network.address||!token.session||!token.operation)return false;
-    (void)server_->handle_wire({}, {},false,now);
-    if(!server_->public_key()||!take(static_cast<OwnedStream&&>(incoming)))return false;
+    if(!server_->tick(now)||!take(static_cast<OwnedStream&&>(incoming)))return false;
     token_=token;deadline_=deadline;return true;
 }
 ChallengeTcpResult ChallengeTcp::step(std::optional<NetworkTick> now) noexcept {
     if(busy_)return {};
     Busy busy(busy_);
     if(!clock(now)||!stream_.valid())return {};
-    if(server_){
-        (void)server_->handle_wire({}, {},false,now);
-        if(!server_->public_key()){close_stream(now);return {};}
-    }
+    if(server_&&!server_->tick(now)){close_stream(now);return {};}
     if(*now>=deadline_||(client_&&!client_->awaiting(now))){close_stream(now);return {};}
     const auto capacity=client_?input_.size():challenged_request_size+1;
     auto n=recv(stream_.fd_,input_.data()+used_,capacity-used_,MSG_DONTWAIT);

@@ -642,6 +642,7 @@ void challenge_wire_tests(){
     check(!server.handle_wire(t,request,false,0),"request EOF mandatory");
     auto wrong=t;++wrong.operation;check(!server.handle_wire(wrong,request,true,0),"external token bound");
     check(!server.handle_wire(t,make(proof,key),true,0),"wrong server pin binding");
+    check(server.tick(0)&&server.tick(0)&&server.public_key()==pin,"idle ticks leave operation available");
     auto reply=server.handle_wire(t,request,true,0);check(reply.has_value(),"wire status");
     if(reply){
         auto bytes=std::span(reply->bytes).first(reply->size);
@@ -1342,6 +1343,9 @@ void peer_provision_tests(){
         check(counted_wifi.submit({id,1,0,LinkPhase::addressed},0),"counted network fixture");
         SignedReplyServer counted(counted_wifi.port(),first,status.port(),modes,5,server_seed);
         auto reads=journal.reads;
+        check(counted.tick(0)&&counted.public_key()==pin&&journal.reads-reads==1,
+              "idle preflight exactly one journal read");
+        reads=journal.reads;
         check(!counted.handle_wire({}, {},false,0)&&counted.public_key()==pin&&journal.reads-reads==1,
               "wire preflight exactly one journal read");
         reads=journal.reads;
@@ -1352,6 +1356,7 @@ void peer_provision_tests(){
         check(counted_listener.open(9,0)&&journal.reads-reads==2,"listener open two independent one-read checks");
         counted_listener.stop();
         check(first.revoke(1,1,true)&&journal.saved->generation==2&&!first.current(),"revocation checkpoint");
+        check(!counted.tick(1)&&!counted.public_key(),"idle preflight observes durable revoke");
         journal.owner=nullptr;
     }
     {
@@ -1394,19 +1399,22 @@ void peer_provision_tests(){
         journal.saved=ProvisionCheckpoint{root,scope,0,{}};
         PeerProvisionOwner live(root,scope,port);
         check(live.install(record,sig,0,0,true),"network callback deletion fixture");
-        struct Callback {Journal* journal;bool erase;};
+        struct Callback {Journal* journal;bool erase;SignedReplyServer* server{};bool nested_denied{};};
         Callback cb{&journal,false};
         NetworkStatusPort network{&cb,[](void* p,std::optional<NetworkTick> now) noexcept -> std::optional<NetworkStatus>{
             auto& x=*static_cast<Callback*>(p);
+            if(x.server)x.nested_denied=!x.server->tick(now)&&!x.server->handle_wire({}, {},false,now);
             if(x.erase)x.journal->saved.reset();
             if(!now)return {};
             return NetworkStatus{LinkPhase::addressed,{1,1},*now,0};
         }};
         SignedReplyServer guarded(network,live,status.port(),modes,5,server_seed);
         check(guarded.public_key()==pin,"callback fixture signer");
+        cb.server=&guarded;
+        check(guarded.tick(0)&&cb.nested_denied,"idle preflight denies nested tick and wire dispatch");
         cb.erase=true;
-        check(!guarded.handle_wire({}, {},false,0)&&!guarded.public_key()&&!live.current(),
-              "network callback deletion detected by final combined read");
+        check(!guarded.tick(0)&&!guarded.public_key()&&!live.current(),
+              "idle preflight detects network callback deletion by final combined read");
     }
 }
 int main(){peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

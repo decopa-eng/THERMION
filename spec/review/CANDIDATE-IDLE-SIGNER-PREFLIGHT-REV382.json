@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "revision": 382,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "c71d89ab37ebe741f93bb23624d5485d37bbc8ed",
+  "task": "INT-344-B",
+  "change": "Separate guarded authority-only signer tick from full wire decode; TCP polling and acceptance use tick instead of dummy malformed wire calls. Keep snapshot-before-callback on real frames, same preflight and post-dispatch checks; no operation reservation by tick.",
+  "tests": "Counted journal read, repeated tick does not consume request, durable revocation, network callback deletion, nested tick/wire denied; existing transport and malformed-frame regressions.",
+  "previous_ci": {
+    "rev379": {
+      "workflows_total": 35,
+      "successful": 34,
+      "failed": 1,
+      "failed_run": 52096525554,
+      "failure": "obsolete encode_reply_transcript symbol",
+      "pending": 0
+    },
+    "rev380": {
+      "run_id": 52096612585,
+      "native_checks": 5880,
+      "native_jobs_successful": 2,
+      "target": "pending at intake"
+    },
+    "rev381": {
+      "run_id": 52096898926,
+      "native_jobs_successful": 2,
+      "target": "pending at intake"
+    }
+  },
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev382 CI pending; earlier target audit result pending.",
+    "No measured stack or CPU gain yet, no runtime or cumulative call-chain evidence.",
+    "No physical/product/independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

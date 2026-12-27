@@ -41,6 +41,8 @@ public:
     SignedReplyServer(SignedReplyServer const&)=delete;
     SignedReplyServer& operator=(SignedReplyServer const&)=delete;
     [[nodiscard]] std::optional<candidate::AuthKey> public_key() const noexcept;
+    // Live preflight only: no request decoding, signing or operation reservation.
+    [[nodiscard]] bool tick(std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] std::optional<ChallengeReplyBytes> handle_wire(candidate::SessionToken,
         std::span<std::uint8_t const>,bool eof,std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] std::optional<DetachedServerReply> handle(candidate::SignedApiProof,

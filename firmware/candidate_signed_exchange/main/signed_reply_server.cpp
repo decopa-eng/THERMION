@@ -60,17 +60,18 @@ bool SignedReplyServer::observe_authority(std::optional<NetworkTick> now) noexce
     if(!network_ok||!bound_||current!=bound_){retire();return false;}
     last_now_=now;return true;
 }
+bool SignedReplyServer::tick(std::optional<NetworkTick> now) noexcept {
+    if(busy_||!ready_||retired_)return false;
+    Busy busy(busy_);
+    return observe_authority(now);
+}
 std::optional<ChallengeReplyBytes> SignedReplyServer::handle_wire(SessionToken token,
     std::span<std::uint8_t const> bytes,bool eof,std::optional<NetworkTick> now) noexcept {
     if(busy_||!ready_||retired_)return {};
     // Snapshot before invoking any provider. Observe clock and authority even
     // for malformed frames; reentrant callbacks cannot dispatch another request.
     auto request=decode_challenge_request(token,bytes,eof);
-    {
-        Busy busy(busy_);
-        if(!observe_authority(now))return {};
-    }
-    if(!request)return {};
+    if(!tick(now)||!request)return {};
     // Actual handle() rechecks live authority before dispatch.
     auto auth=challenge_auth(public_,request->proof,request->challenge);
     if(crypto_core_ed25519_is_valid_point(bound_->key.data())!=1||
