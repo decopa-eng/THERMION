@@ -22,6 +22,8 @@ ChallengeClient::~ChallengeClient(){retire();}
 void ChallengeClient::retire() noexcept {
     ready_=false;retired_=true;pending_.reset();bound_.reset();
     sodium_memzero(secret_.data(),secret_.size());
+    if(previous_entropy_)sodium_memzero(previous_entropy_->data(),previous_entropy_->size());
+    previous_entropy_.reset();
 }
 bool ChallengeClient::observe(std::optional<NetworkTick> now) noexcept {
     if(!ready_||retired_)return false;
@@ -46,11 +48,12 @@ std::optional<ChallengeRequestBytes> ChallengeClient::begin(ApiRequest request,N
     ChallengeEntropy random{};
     if(!entropy_.fill(entropy_.context,random)){retire();return {};}
     bool nonzero=false;for(auto byte:random)if(byte)nonzero=true;
-    if(!nonzero||credentials_.current()!=bound_){retire();return {};}
+    if(!nonzero||previous_entropy_==random||credentials_.current()!=bound_){retire();return {};}
+    previous_entropy_=random;
     ReplyChallenge challenge{};
     for(std::size_t i=0;i<random.size();++i)challenge[i]=random[i];
-    // Distinct within this owner even if the entropy provider repeats.
-    // Across owner lifetimes unpredictability relies on fresh entropy.
+    // Distinct within this owner by operation; reject consecutive repeated
+    // entropy as a fault. Across lifetimes trust the provisioned source.
     for(unsigned i=0;i<8;++i)challenge[random.size()+i]=static_cast<std::uint8_t>(token.operation>>(56U-8U*i));
     ChallengeRequest wire{{bound_->generation,bound_->epoch,request,{}},challenge,{}};
     auto const auth=encode_auth(wire.proof);

@@ -623,13 +623,13 @@ void client_lifecycle(){
     check(wifi.submit({id,1,0,LinkPhase::addressed},0)&&store.install({1,key,epoch,id,L::http,1,10,true,true},0,true),"client setup");
     thm::ModeEvidence ev{0,7,true,true};auto ready=modes.observe(ev);
     check(modes.submit({thm::MockIntent::user_fan,thm::MockSource::local,ready.generation,1,9},ev)==thm::ModeResult::admitted_mock&&status.capture(ev),"client mode");
-    struct Entropy {unsigned calls{};bool fail{},zero{};ChallengeClient* client{};bool nested_denied{};};
+    struct Entropy {unsigned calls{};bool fail{},zero{},repeat{};ChallengeClient* client{};bool nested_denied{};};
     Entropy entropy;
     ChallengeEntropyPort source{&entropy,[](void* p,ChallengeEntropy& out) noexcept{
         auto& e=*static_cast<Entropy*>(p);++e.calls;
         if(e.client)e.nested_denied=!e.client->cancel(100)&&!e.client->begin({},110,100)&&!e.client->finish({},true,100);
         if(e.fail)return false;
-        if(!e.zero)out.fill(0x42); // deliberately repeated test entropy
+        if(!e.zero)out.fill(e.repeat?std::uint8_t{0x42}:static_cast<std::uint8_t>(e.calls)); // deterministic fixture, not real entropy
         return true;
     }};
     SignedReplyServer server(wifi.port(),store.port(),status.port(),modes,5,server_seed);
@@ -652,7 +652,7 @@ void client_lifecycle(){
     auto second=client.begin(req(),110,101);
     if(!second)std::abort();
     auto second_decoded=decode_challenge_request(t,*second,true);
-    check(first_decoded&&second_decoded&&first_decoded->challenge!=second_decoded->challenge&&second_decoded->challenge.back()==2,"operation separates repeated entropy");
+    check(first_decoded&&second_decoded&&first_decoded->challenge!=second_decoded->challenge&&second_decoded->challenge.back()==2,"operation counter and entropy bound");
     check(!client.finish(bytes,true,102)&&!client.begin(req(),110,102),"previous signed reply denied and reservation burned");
     ++t.operation;
     check(client.begin(req(),110,102).has_value()&&client.cancel(102)&&!client.begin(req(),110,102),"cancel burns operation");
@@ -679,6 +679,10 @@ void client_lifecycle(){
     {ChallengeClient zero(store.port(),pin,seed,source);entropy.zero=true;
      check(!zero.begin(req(),110,104),"zero entropy");entropy.zero=false;
      ++t.operation;check(!zero.begin(req(),110,104),"zero entropy permanent");}
+    {ChallengeClient repeated(store.port(),pin,seed,source);entropy.repeat=true;
+     check(repeated.begin(req(),110,104).has_value()&&repeated.cancel(104),"first entropy sample");
+     ++t.operation;check(!repeated.begin(req(),110,104),"consecutive repeated entropy retires");
+     entropy.repeat=false;++t.operation;check(!repeated.begin(req(),110,104),"repeated entropy permanent");}
     {ChallengeClient clock(store.port(),pin,seed,source);
      check(clock.begin(req(),110,104).has_value()&&!clock.cancel(103),"clock regression");
      ++t.operation;check(!clock.begin(req(),110,105),"clock regression permanent");}

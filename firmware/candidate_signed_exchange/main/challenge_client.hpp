@@ -17,6 +17,7 @@ class ChallengeClient final {
     candidate::AuthKey pin_{};
     std::array<std::uint8_t,64> secret_{};
     std::optional<SignedReplyVerifier> pending_{};
+    std::optional<ChallengeEntropy> previous_entropy_{};
     std::optional<candidate::NetworkTick> last_now_{};
     candidate::NetworkTick deadline_{};
     std::uint64_t watermark_{};
