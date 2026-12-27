@@ -132,3 +132,33 @@ def parse_layout_evidence(raw):
                                "saved_bytes": previous-current}
                         for name, (current, previous, _) in rows.items()},
             "runtime_executed": False, "additive": False}
+
+
+def resource_regression_report(baseline, sections, units, component_tree_sha256, environment):
+    """Report growth from the measured recent baseline; reject unbounded frames.
+
+    Growth is evidence for review, not an arbitrary release budget. New
+    units remain visible and are subject to the same bounded-frame rule.
+    """
+    verify_resource_environment(baseline, environment)
+    comparison = compare_resources(baseline, sections, units, component_tree_sha256)
+    unbounded = {name: nonnegative_int(unit["dynamic_unbounded"])
+                 for name, unit in units.items() if unit["dynamic_unbounded"] != 0}
+    if unbounded:
+        raise ValueError(f"unbounded first-party dynamic stack frames: {unbounded}")
+    comparison["growth"] = {
+        "sections": {name: value for name, value in comparison["section_delta_bytes"].items()
+                     if value > 0},
+        "unit_max_frames": {name: row["delta_max_frame_bytes"]
+                            for name, row in comparison["common_units"].items()
+                            if row["delta_max_frame_bytes"] > 0},
+        "bounded_dynamic_frame_count": {
+            name: row["delta_dynamic_bounded"]
+            for name, row in comparison["common_units"].items()
+            if row["delta_dynamic_bounded"] > 0},
+    }
+    comparison["first_party_dynamic_unbounded"] = 0
+    comparison["growth_requires_review"] = bool(
+        any(comparison["growth"].values()) or comparison["added_units"] or
+        comparison["removed_units"])
+    return comparison

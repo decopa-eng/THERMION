@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "scope": "ISOLATED_FIRST_PARTY_COMPILER_EVIDENCE",
+  "revision": 398,
+  "commit": "4e8aaa3845c34b7b45a0e7ea595f080f9ea05126",
+  "job_id": 161105230199,
+  "component_tree_sha256": "4fd7b3e98dfb72d4c91dd1e4fdc3bcce698176a1e7392ba6f0862ac4e6cf94c2",
+  "compiler_version": "15.2.0",
+  "libc": "picolibc",
+  "optimization": "size",
+  "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+  "target": "esp32c3",
+  "toolchain_release": "esp-15.2.0_20251204",
+  "section_bytes": {
+    ".flash.text": 262880,
+    ".flash.rodata": 74252,
+    ".dram0.data": 7508,
+    ".dram0.bss": 6080,
+    ".iram0.text": 34302
+  },
+  "units": {
+    "candidate_signed_exchange/main/blob_checkpoint.cpp": {
+      "max_frame_bytes": 272,
+      "largest_function": "/work/firmware/candidate_signed_exchange/main/blob_checkpoint.cpp:20:6:bool thm::qualification::BlobCheckpoint::replace(thm::qualification::ProvisionCheckpoint, thm::qualification::ProvisionCheckpoint)",
+      "functions": 21,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "candidate_signed_exchange/main/challenge_client.cpp": {
+      "max_frame_bytes": 704,
+      "largest_function": "/work/firmware/candidate_signed_exchange/main/challenge_client.cpp:46:38:std::optional<std::array<unsigned char, 219> > thm::qualification::ChallengeClient::begin(thm::candidate::ApiRequest, thm::candidate::NetworkTick, std::optional<long long unsigned int>)",
+      "functions": 15,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "candidate_signed_exchange/main/challenge_listener.cpp": {
+      "max_frame_bytes": 224,
+      "largest_function": "/work/firmware/candidate_signed_exchange/main/challenge_listener.cpp:44:6:bool thm::qualification::ChallengeListener::live(std::optional<long long unsigned int>)",
+      "functions": 14,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "candidate_signed_exchange/main/challenge_tcp.cpp": {
+      "max_frame_bytes": 368,
+      "largest_function": "/work/firmware/candidate_signed_exchange/main/challenge_tcp.cpp:72:20:thm::qualification::ChallengeTcpResult thm::qualification::ChallengeTcp::step(std::optional<long long unsigned int>)",
+      "functions": 8,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "candidate_signed_exchange/main/challenge_wire.cpp": {
+      "max_frame_bytes": 528,
+      "largest_function": "/work/firmware/candidate_signed_exchange/main/challenge_wire.cpp:27:33:std::optional<thm::qualification::ChallengeRequest> thm::qualification::decode_challenge_request(thm::candidate::SessionToken, std::span<const unsigned char>, bool)",
+      "functions": 7,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "candidate_signed_exchange/main/entry.cpp": {
+      "max_frame_bytes": 3120,
+      "largest_function": "/work/firmware/candidate_signed_exchange/main/entry.cpp:45:23:int {anonymous}::raw_challenge_cases(thm::candidate::NetworkStatusOwner&, thm::candidate::ApiCredentialOwner&, thm::MockModes&)",
+      "functions": 6,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "candidate_signed_exchange/main/loopback_listener.cpp": {
+      "max_frame_bytes": 256,
+      "largest_function": "/work/firmware/candidate_signed_exchange/main/loopback_listener.cpp:30:6:bool thm::qualification::LoopbackListener::live(std::optional<long long unsigned int>)",
+      "functions": 15,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "candidate_signed_exchange/main/owned_loopback_exchange.cpp": {
+      "max_frame_bytes": 160,
+      "largest_function": "/work/firmware/candidate_signed_exchange/main/owned_loopback_exchange.cpp:37:6:bool thm::qualification::OwnedLoopbackExchange::begin(thm::qualification::OwnedStream&&, thm::candidate::SessionToken, thm::candidate::NetworkTick, std::optional<long long unsigned int>)",
+      "functions": 6,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "candidate_signed_exchange/main/peer_provision.cpp": {
+      "max_frame_bytes": 368,
+      "largest_function": "/work/firmware/candidate_signed_exchange/main/peer_provision.cpp:110:6:bool thm::qualification::PeerProvisionOwner::install(thm::qualification::PeerProvision, thm::candidate::AuthSignature, uint64_t, std::optional<long long unsigned int>, bool)",
+      "functions": 27,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "candidate_signed_exchange/main/platform_entropy.cpp": {
+      "max_frame_bytes": 64,
+      "largest_function": "/work/firmware/candidate_signed_exchange/main/platform_entropy.cpp:14:6:bool thm::qualification::PlatformEntropy::fill(thm::qualification::ChallengeEntropy&)",
+      "functions": 3,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "candidate_signed_exchange/main/signed_http_exchange.cpp": {
+      "max_frame_bytes": 624,
+      "largest_function": "/work/firmware/candidate_signed_exchange/main/signed_http_exchange.cpp:79:18:thm::qualification::ExchangeProgress thm::qualification::SignedHttpExchange::step(std::optional<long long unsigned int>)",
+      "functions": 15,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "candidate_signed_exchange/main/signed_reply_server.cpp": {
+      "max_frame_bytes": 1008,
+      "largest_function": "/work/firmware/candidate_signed_exchange/main/signed_reply_server.cpp:98:36:std::optional<thm::qualification::DetachedServerReply> thm::qualification::SignedReplyServer::handle_snapshot(const thm::candidate::SignedApiProof&, const thm::qualification::ReplyChallenge&, std::optional<long long unsigned int>)",
+      "functions": 21,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "candidate_signed_exchange/main/signed_reply_verifier.cpp": {
+      "max_frame_bytes": 592,
+      "largest_function": "/work/firmware/candidate_signed_exchange/main/signed_reply_verifier.cpp:38:35:std::optional<thm::qualification::VerifiedReplyClaim> thm::qualification::SignedReplyVerifier::finish(std::span<const unsigned char>, const thm::candidate::AuthSignature&, bool, std::optional<long long unsigned int>)",
+      "functions": 7,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "candidate_signed_exchange/main/unverified_http_reply.cpp": {
+      "max_frame_bytes": 64,
+      "largest_function": "/work/firmware/candidate_signed_exchange/main/unverified_http_reply.cpp:5:36:std::optional<thm::qualification::UnverifiedHttpReply> thm::qualification::decode_unverified_http_reply(std::span<const unsigned char>, thm::candidate::ApiOperation, bool)",
+      "functions": 2,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "candidate_signed_target/main/fixture.cpp": {
+      "max_frame_bytes": 3776,
+      "largest_function": "/work/firmware/candidate_signed_target/main/fixture.cpp:25:5:int candidate_signed_fixture()",
+      "functions": 8,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "candidate_signed_target/main/sodium_signature_grant.cpp": {
+      "max_frame_bytes": 560,
+      "largest_function": "/work/firmware/candidate_signed_target/main/sodium_signature_grant.cpp:15:6:bool thm::candidate::ApiSignatureGrant::authorize(const thm::candidate::ApiRequest&, thm::candidate::NetworkTick)",
+      "functions": 6,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "candidate_sodium/main/sodium_verifier.cpp": {
+      "max_frame_bytes": 192,
+      "largest_function": "/work/firmware/candidate_sodium/main/sodium_verifier.cpp:14:6:bool thm::qualification::SodiumVerifier::verify_proof(const thm::candidate::ApiCredential&, const thm::candidate::SignedApiProof&) const",
+      "functions": 4,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "host/components/thm_modes/mock_modes.cpp": {
+      "max_frame_bytes": 96,
+      "largest_function": "/work/firmware/host/components/thm_modes/mock_modes.cpp:45:12:thm::ModeResult thm::MockModes::submit(const thm::ModeRequest&, const thm::ModeEvidence&)",
+      "functions": 6,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "software_candidate/components/thm_api/api_wire_input.cpp": {
+      "max_frame_bytes": 848,
+      "largest_function": "/work/firmware/software_candidate/components/thm_api/api_wire_input.cpp:3:31:std::optional<thm::candidate::SessionPayload> thm::candidate::ApiWireInput::read(thm::candidate::SessionToken, std::optional<long long unsigned int>)",
+      "functions": 3,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "software_candidate/components/thm_api/native_api_ingress.cpp": {
+      "max_frame_bytes": 912,
+      "largest_function": "/work/firmware/software_candidate/components/thm_api/native_api_ingress.cpp:14:10:thm::candidate::ApiReply thm::candidate::NativeApiIngress::handle(thm::candidate::SessionToken, std::optional<long long unsigned int>) const",
+      "functions": 7,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "software_candidate/components/thm_api/signed_api_ingress.cpp": {
+      "max_frame_bytes": 976,
+      "largest_function": "/work/firmware/software_candidate/components/thm_api/signed_api_ingress.cpp:39:10:thm::candidate::ApiReply thm::candidate::SignedApiIngress::handle(thm::candidate::SessionToken, std::optional<long long unsigned int>)",
+      "functions": 12,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "software_candidate/components/thm_api/signed_http_socket_owner.cpp": {
+      "max_frame_bytes": 208,
+      "largest_function": "/work/firmware/software_candidate/components/thm_api/signed_http_socket_owner.cpp:21:6:bool thm::candidate::SignedHttpSocketOwner::begin(int, thm::candidate::SessionToken, thm::candidate::NetworkTick, std::optional<long long unsigned int>)",
+      "functions": 8,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "software_candidate/components/thm_diagnostics/api_mode_status_owner.cpp": {
+      "max_frame_bytes": 80,
+      "largest_function": "/work/firmware/software_candidate/components/thm_diagnostics/api_mode_status_owner.cpp:12:6:bool thm::candidate::ApiModeStatusOwner::capture(const thm::ModeEvidence&)",
+      "functions": 5,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "software_candidate/components/thm_http/api_eof_socket_ingress.cpp": {
+      "max_frame_bytes": 512,
+      "largest_function": "/work/firmware/software_candidate/components/thm_http/api_eof_socket_ingress.cpp:46:31:std::optional<thm::candidate::SessionPayload> thm::candidate::ApiEofSocketIngress::take_unverified(std::optional<long long unsigned int>)",
+      "functions": 13,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "software_candidate/components/thm_http/http_api_wire.cpp": {
+      "max_frame_bytes": 624,
+      "largest_function": "/work/firmware/software_candidate/components/thm_http/http_api_wire.cpp:4:31:std::optional<thm::candidate::SessionPayload> thm::candidate::decode_http_api(const SessionPayload&)",
+      "functions": 1,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "software_candidate/components/thm_modes/remote_stop_owner.cpp": {
+      "max_frame_bytes": 96,
+      "largest_function": "/work/firmware/software_candidate/components/thm_modes/remote_stop_owner.cpp:3:6:bool thm::candidate::RemoteStopOwner::submit(const thm::candidate::ApiRequest&, std::optional<long long unsigned int>)",
+      "functions": 4,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "software_candidate/components/thm_mqtt/mqtt_api_wire.cpp": {
+      "max_frame_bytes": 640,
+      "largest_function": "/work/firmware/software_candidate/components/thm_mqtt/mqtt_api_wire.cpp:4:31:std::optional<thm::candidate::SessionPayload> thm::candidate::decode_mqtt_api(const SessionPayload&)",
+      "functions": 1,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "software_candidate/components/thm_mqtt/mqtt_message_reader.cpp": {
+      "max_frame_bytes": 848,
+      "largest_function": "/work/firmware/software_candidate/components/thm_mqtt/mqtt_message_reader.cpp:19:32:std::optional<thm::candidate::ProtocolMessage> thm::candidate::MqttMessageReader::read(thm::candidate::SessionToken, std::string_view, std::optional<long long unsigned int>) const",
+      "functions": 2,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "software_candidate/components/thm_web_ui/web_ui_proof.cpp": {
+      "max_frame_bytes": 640,
+      "largest_function": "/work/firmware/software_candidate/components/thm_web_ui/web_ui_proof.cpp:13:31:std::optional<thm::candidate::SessionPayload> thm::candidate::encode_web_ui_proof(const SignedApiProof&)",
+      "functions": 2,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "software_candidate/components/thm_websocket/websocket_api_wire.cpp": {
+      "max_frame_bytes": 320,
+      "largest_function": "/work/firmware/software_candidate/components/thm_websocket/websocket_api_wire.cpp:4:31:std::optional<thm::candidate::SessionPayload> thm::candidate::decode_websocket_api(const SessionPayload&)",
+      "functions": 1,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    },
+    "software_candidate/components/thm_wifi/network_status_owner.cpp": {
+      "max_frame_bytes": 96,
+      "largest_function": "/work/firmware/software_candidate/components/thm_wifi/network_status_owner.cpp:28:30:std::optional<thm::candidate::NetworkStatus> thm::candidate::NetworkStatusOwner::current(std::optional<long long unsigned int>)",
+      "functions": 6,
+      "dynamic_unbounded": 0,
+      "dynamic_bounded": 0
+    }
+  }
+}

@@ -1,7 +1,7 @@
 """Audit isolated component resolution and link; not target runtime."""
 import hashlib,json,os,pathlib,re,shlex,shutil,subprocess,sys,tempfile
 import yaml
-from stack_evidence import stack_for_command, compare_resources, verify_resource_environment, object_path, parse_layout_evidence
+from stack_evidence import stack_for_command, compare_resources, verify_resource_environment, object_path, parse_layout_evidence, resource_regression_report
 root=pathlib.Path(sys.argv[1]).resolve()
 sdk=pathlib.Path(os.environ["IDF_PATH"]).resolve()
 def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -85,3 +85,10 @@ comparison["verified_environment"]=verified
 comparison["current_sdkconfig_sha256"]=digest(root/"sdkconfig")
 comparison["current_compile_commands_sha256"]=digest(root/"build/compile_commands.json")
 print("THERMION_SIGNED_EXCHANGE_RESOURCE_DELTA "+json.dumps(comparison,sort_keys=True))
+
+# Recent measured anchor complements the long-term Rev377 comparison.
+# Do not silently accept first-party unbounded dynamic frames; growth in
+# otherwise bounded resources is review evidence, not a hard product budget.
+recent=json.loads((root/"resource_baseline_rev398.json").read_text())
+regression=resource_regression_report(recent,sections,stack,tree_hash,environment)
+print("THERMION_SIGNED_EXCHANGE_RESOURCE_REGRESSION "+json.dumps(regression,sort_keys=True))

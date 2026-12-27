@@ -2,7 +2,7 @@ import struct
 import tempfile
 import unittest
 from pathlib import Path
-from stack_evidence import parse_stack_usage, stack_for_command, compare_resources, RESOURCE_SECTIONS, verify_resource_environment, parse_layout_evidence
+from stack_evidence import parse_stack_usage, stack_for_command, compare_resources, RESOURCE_SECTIONS, verify_resource_environment, parse_layout_evidence, resource_regression_report
 
 
 class StackEvidenceTests(unittest.TestCase):
@@ -92,6 +92,42 @@ class StackEvidenceTests(unittest.TestCase):
             bad[index] = value
             with self.subTest(index=index), self.assertRaises(ValueError):
                 parse_layout_evidence(struct.pack("<11I", *bad))
+
+    def test_resource_regression_report(self):
+        environment = dict(sdk_commit="sdk", compiler_version="15.2.0",
+                           toolchain_release="release", target="esp32c3",
+                           libc="picolibc", optimization="size")
+        sections = dict.fromkeys(RESOURCE_SECTIONS, 100)
+        before = dict(max_frame_bytes=32, largest_function="f",
+                      functions=1, dynamic_unbounded=0, dynamic_bounded=0)
+        baseline = dict(environment, schema_version=1,
+                        scope="ISOLATED_FIRST_PARTY_COMPILER_EVIDENCE",
+                        revision=398, commit="baseline", job_id=1,
+                        component_tree_sha256="tree", section_bytes=sections,
+                        units={"a.cpp": before})
+        same = parse_stack_usage("f()\t32\tstatic\n")
+        report = resource_regression_report(baseline, sections, {"a.cpp": same}, "tree", environment)
+        self.assertFalse(report["growth_requires_review"])
+        self.assertEqual(report["first_party_dynamic_unbounded"], 0)
+        current = dict(sections)
+        current[".flash.text"] += 4
+        grown = parse_stack_usage("f()\t48\tdynamic,bounded\n")
+        report = resource_regression_report(baseline, current, {"a.cpp": grown}, "tree", environment)
+        self.assertTrue(report["growth_requires_review"])
+        self.assertEqual(report["growth"]["sections"], {".flash.text": 4})
+        self.assertEqual(report["growth"]["unit_max_frames"], {"a.cpp": 16})
+        self.assertEqual(report["growth"]["bounded_dynamic_frame_count"], {"a.cpp": 1})
+        report = resource_regression_report(baseline, sections, {"b.cpp": same}, "tree", environment)
+        self.assertTrue(report["growth_requires_review"])
+        self.assertEqual(report["added_units"], ["b.cpp"])
+        self.assertEqual(report["removed_units"], ["a.cpp"])
+        unbounded = parse_stack_usage("g()\t16\tdynamic\n")
+        for units in ({"a.cpp": unbounded}, {"a.cpp": same, "b.cpp": unbounded}):
+            with self.assertRaises(ValueError):
+                resource_regression_report(baseline, sections, units, "tree", environment)
+        with self.assertRaises(ValueError):
+            resource_regression_report(baseline, sections, {"a.cpp": same}, "tree",
+                                       dict(environment, compiler_version="different"))
 
 
 if __name__ == "__main__":
