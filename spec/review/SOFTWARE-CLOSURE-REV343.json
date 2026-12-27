@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "revision": 343,
+  "status": "SOFTWARE_WORK_PACKAGES_CLOSED_NON_ACTUATING",
+  "policy": "THM-POL-002",
+  "tested_commit": "7a9e4476f74ab305c466a9e188655c691d407366",
+  "previous_closure": {
+    "path": "spec/review/SOFTWARE-CLOSURE-REV342.json",
+    "blob_sha": "2a5d8950a2392ac81a2ee427f3b7a8e5fd5f017d"
+  },
+  "source_blobs": {
+    "firmware/software_candidate/components/thm_contracts/include/thm/network_status.hpp": "b5eff133934f0ee24365ab7eb2ac68a8cb18e42b",
+    "firmware/software_candidate/components/thm_wifi/include/thm/network_status_owner.hpp": "45d7d00209c1ee638c13c9d5eadba3bd701c6da7",
+    "firmware/software_candidate/components/thm_wifi/network_status_owner.cpp": "0c1351670545a7cbd300d3a671c075816731b661",
+    "firmware/software_candidate/components/thm_contracts/include/thm/network_status_consumers.hpp": "154315831e6d46c38b4454c3025f315754d763f7",
+    "firmware/software_candidate/components/thm_api/api_network_view.cpp": "97bf91bed29152137ee8a6c6bf5ed440cd0b3b5c",
+    "firmware/software_candidate/components/thm_provisioning/provisioning_network_view.cpp": "42a0453e9f73ec18b2da1c9d94077d3d31daa412",
+    "firmware/software_candidate/components/thm_diagnostics/diagnostics_network_view.cpp": "41f887b52b907d31aabc3f89f268474ef410a8c5",
+    "firmware/software_candidate/tests/network_status_tests.cpp": "ac952ba55eed4f752e3ed5f3eddfc4ab8a8e76b1",
+    "firmware/software_candidate/network/CMakeLists.txt": "1a568dca69ed9c6cc7280084de4e65cba852e61f",
+    "firmware/software_candidate/components/thm_contracts/include/thm/network_session.hpp": "eb2c9d0e550743b96f842c25aeb318894eec102c",
+    "firmware/software_candidate/components/thm_contracts/include/thm/network_session_owner.hpp": "211f94c58651ae9bc7a419dc720af4b6a7f40573",
+    "firmware/software_candidate/tests/network_session_tests.cpp": "17821deac61f8005e4565d50c1b3a67832b670fa",
+    "firmware/software_candidate/transport/CMakeLists.txt": "abfe002123a52594ce1e11f69824e27107dd13ce",
+    "firmware/software_candidate/components/thm_http/include/thm/http_response_reader.hpp": "bc36d6f981ed9685a474bc33f1834b6bfbcc57c1",
+    "firmware/software_candidate/components/thm_http/http_response_reader.cpp": "66891411f1736705920a8d869cc6919fc564f98f",
+    "firmware/software_candidate/tests/http_response_tests.cpp": "916f0fd0db217adf37b1d2bad0d6ff0aefeedce9",
+    "firmware/software_candidate/http_response/CMakeLists.txt": "e49ef0a1ce5a77bd52b10d682abc3a42e5fbbde5",
+    "firmware/software_candidate/components/thm_contracts/include/thm/protocol_messages.hpp": "43a0ccd36623e0a064ba995aa0a9670c2aad8238",
+    "firmware/software_candidate/components/thm_mqtt/mqtt_message_reader.cpp": "05ff1ca367536000f16a0b105cf20e4470ed32b7",
+    "firmware/software_candidate/components/thm_websocket/websocket_message_reader.cpp": "b4a1a1fae53e32610c8354194ff20704d473d377",
+    "firmware/software_candidate/tests/protocol_message_tests.cpp": "26ee759f71dbfe8b7b5d751233a6b9c824e9ef92",
+    "firmware/software_candidate/protocol_messages/CMakeLists.txt": "11155691c23d931e79eb1a2ad048593381657c0d",
+    "firmware/software_candidate/components/thm_contracts/include/thm/native_advisory_contract.hpp": "a9029d77766d5186d7b3a818d399267f12d576ab",
+    "firmware/software_candidate/components/thm_printer_advisory/include/thm/native_printer_advisory.hpp": "a51542529e0468f5ba3d0bbb3b4ae2a9847084ce",
+    "firmware/software_candidate/components/thm_modes/modes_advisory_reader.cpp": "d8001f21cdba68cef0cd4d24157f85eaede6a9ca",
+    "firmware/software_candidate/components/thm_printer_bambu/native_advisory.cpp": "605128b0a940a652e13006ceb8628a2be8e26889",
+    "firmware/software_candidate/components/thm_printer_klipper/native_advisory.cpp": "3d326a24c406b9baf04476688be344bb2bf934af",
+    "firmware/software_candidate/components/thm_printer_snapmaker/native_advisory.cpp": "8cad149ac8212fc918e8be45fffe0fc3bfce6c19",
+    "firmware/software_candidate/components/thm_printer_prusa/native_advisory.cpp": "7f881f722d10de7a5ae14c71ed975eff4cdd2db9",
+    "firmware/software_candidate/tests/native_printer_advisory_tests.cpp": "ba94e4ace8e9180b977fcca082ac37143b972b41",
+    "firmware/software_candidate/printer_advisory/CMakeLists.txt": "85c71d8f68e206f956dc6cbc77f4bddace2bdeac",
+    "tools/offline/bounded_json_syntax.hpp": "38ffb490c659233238fc95228809f9fa52ebe586",
+    "tools/offline/printer_advisory_model.hpp": "4332b307dc1e115cb55b8fc73471e21a65533267",
+    "tools/offline/printer_advisory_schema.hpp": "4db7564c4427cc8d380fda9501e4892840019ad7",
+    "firmware/software_candidate/components/thm_contracts/include/thm/native_api_contract.hpp": "cec49bbdb097a7a3787afa35650a7806cada0133",
+    "firmware/software_candidate/components/thm_modes/include/thm/remote_stop_owner.hpp": "886b55997065c0c0dc535736500df8d6f1930889",
+    "firmware/software_candidate/components/thm_modes/remote_stop_owner.cpp": "1f072e9639594b8b1fb726c0b7bbd819fcdff092",
+    "firmware/software_candidate/components/thm_diagnostics/include/thm/api_mode_status_owner.hpp": "6b655a90fb70a516453bf1f9d884e4b1a91e9890",
+    "firmware/software_candidate/components/thm_diagnostics/api_mode_status_owner.cpp": "abb7c6ec4ce30062007125f0cef2a889ee2a99ab",
+    "firmware/software_candidate/components/thm_api/include/thm/native_api_ingress.hpp": "677c361ed602db422db6874c98d09af82c4369e7",
+    "firmware/software_candidate/components/thm_api/native_api_ingress.cpp": "7e2cb0f2b15bfae5ad2cd7f753bd81dedcdffb0a",
+    "firmware/software_candidate/tests/native_api_tests.cpp": "dd260c69f9dee84712256986817b53a43780642a",
+    "firmware/software_candidate/api_ingress/CMakeLists.txt": "11aae220e3db9a7f5af493dbf42b76dd7b38bdd1",
+    "firmware/host/components/thm_contracts/include/thm/contracts.hpp": "972686f49df569b29861546d998072719f739b7c",
+    "firmware/host/components/thm_contracts/include/thm/mode_contracts.hpp": "c236767bc3a10bc9fec3081927b6cb9ff41e2954",
+    "firmware/host/components/thm_modes/include/thm/mock_modes.hpp": "05332b1d6a848a32957ede722fbf70cac6e91e33",
+    "firmware/host/components/thm_modes/mock_modes.cpp": "0e7cb6b33b5e4c2da2f3f9ee5b74d94828d7f4f4",
+    "firmware/software_candidate/components/thm_contracts/include/thm/api_credentials.hpp": "06fc08fd5fd2509c2795e16c3c3b7ab209c62b90",
+    "firmware/software_candidate/components/thm_storage/include/thm/api_credential_owner.hpp": "60a33a1fd7a676767213f20f832feb96e9a74b28",
+    "firmware/software_candidate/components/thm_auth/include/thm/api_signature_grant.hpp": "de541ac1246002ff9fce4e29860e417838529666",
+    "firmware/software_candidate/components/thm_auth/api_signature_grant.cpp": "36f96b696692c770c976f7c19b4b12349d700732",
+    "firmware/software_candidate/tests/api_auth_tests.cpp": "b30498dbd2600e8e6a011e137d701272aaec97d2",
+    "firmware/software_candidate/authentication/CMakeLists.txt": "736119bc92ce3dcab67953cc3c1ba42d1682b669",
+    "firmware/software_candidate/components/thm_api/include/thm/signed_api_ingress.hpp": "33c653a090e04d9163805a4de49a56241978abd4",
+    "firmware/software_candidate/components/thm_api/signed_api_ingress.cpp": "73bf8ace50c6871e689f6ec453b3248e25706e52",
+    "firmware/software_candidate/tests/signed_api_tests.cpp": "860931865327ce9247b8323ef26a1d711bc4995e",
+    "firmware/software_candidate/signed_api/CMakeLists.txt": "68ac7f26db252315a0cbdfdd2b12f843936e0eb0",
+    "firmware/software_candidate/components/thm_contracts/include/thm/wifi_setup.hpp": "5aab1d656eafff269b7cc1388e93fcc9269db8af",
+    "firmware/software_candidate/components/thm_wifi/include/thm/wifi_setup_owner.hpp": "8a687cd58d05af631f8f8946b8da2a7053f36f68",
+    "firmware/software_candidate/components/thm_wifi/wifi_setup_owner.cpp": "b8ab99610f6cc1e81fc2d06e05627220a451b9d6",
+    "firmware/software_candidate/components/thm_provisioning/include/thm/wifi_setup_client.hpp": "13455427375086d7577147496e31458ad079da89",
+    "firmware/software_candidate/components/thm_provisioning/wifi_setup_client.cpp": "5d52d8aec2ecacdc718da60c1afef5b65576b8d8",
+    "firmware/software_candidate/provisioning/CMakeLists.txt": "a2756fb557135ec209a323c3f1a83bf518c7b67e",
+    "firmware/software_candidate/tests/wifi_setup_tests.cpp": "e124e8d40627a4a60bb22dd6e00287ef3c52e31b",
+    "firmware/software_candidate/components/thm_contracts/include/thm/preference_api.hpp": "9f8321a7411c1b83a7f9ec5ca436149e322c0f7e",
+    "firmware/software_candidate/components/thm_config/include/thm/preference_api_owner.hpp": "1d7ff4c0e5a1a0e782a0f6d559c15bd9b86e73e3",
+    "firmware/software_candidate/components/thm_config/preference_api_owner.cpp": "35ce4f2a4e09fefeb1995ec0f5cbe6df92995966",
+    "firmware/software_candidate/components/thm_api/api_preference_client.cpp": "8db7b1923df059c368a6ab007f4743286236010d",
+    "firmware/software_candidate/components/thm_provisioning/provisioning_preference_client.cpp": "f2434b1427b7f9306ce47520e87f2dbec8620074",
+    "firmware/software_candidate/config_api/CMakeLists.txt": "9d8cfb335908cb402140582b15b5c5d2d3df856a",
+    "firmware/software_candidate/tests/preference_api_tests.cpp": "973b629816dada1b581aa8e922bc9e5f6c4583a6",
+    "firmware/host/components/thm_config/include/thm/mock_config.hpp": "0d88a4953ee3eeb90f3260a3a17c540eb1e3b954",
+    "firmware/host/components/thm_config/mock_config.cpp": "50860fabcd3a83db512a572462d82f875e5eb04c",
+    "firmware/host/components/thm_contracts/include/thm/config_contracts.hpp": "97797ede750f1109bbbe131fda05a6c8d9c42cfb",
+    "firmware/software_candidate/components/thm_contracts/include/thm/api_wire.hpp": "273db49c177ec3ab2101a2a9ec0d7156e4e74bc0",
+    "firmware/software_candidate/components/thm_http/http_api_wire.cpp": "a16a9d3af7061e6c229e846392902191ecf90ab6",
+    "firmware/software_candidate/components/thm_mqtt/mqtt_api_wire.cpp": "20c3a7f63002f477c1facbaf3a6c1bf4a28d8227",
+    "firmware/software_candidate/components/thm_websocket/websocket_api_wire.cpp": "d91c7117294f4399afdf06c93245f899dd1badf0",
+    "firmware/software_candidate/components/thm_web_ui/web_ui_proof.cpp": "a1bfd78f7419b17383101d0284409541d71f5dbe",
+    "firmware/software_candidate/components/thm_api/api_wire_input.cpp": "c788a84d807e281b7ce41b097fe3348fcf26a056",
+    "firmware/software_candidate/api_wire/CMakeLists.txt": "300875ade8370c9b6103714f3726b517341d576c",
+    "firmware/software_candidate/tests/api_wire_tests.cpp": "ceed0262a96d003163a930b89b55e0a6087930bd",
+    "firmware/software_candidate/components/thm_http/include/thm/loopback_http.hpp": "9dfc630e56b612cf987e4b1465916ed1099a8212",
+    "firmware/software_candidate/components/thm_http/loopback_http.cpp": "52d02521bde613faf3105f4f93fd88942303c82b",
+    "firmware/software_candidate/tests/loopback_http_tests.cpp": "569ed2efe92b2120c45971f28b6d5c483118a274",
+    "firmware/software_candidate/loopback_http/CMakeLists.txt": "93cf18cdb642b12fa6d834c406d6fc4e264772c1",
+    "firmware/software_candidate/components/thm_printer_klipper/include/thm/moonraker_observation.hpp": "a83f2913af9cc40c79b62f6c861719f5aa9d4a92",
+    "firmware/software_candidate/components/thm_printer_klipper/moonraker_observation.cpp": "d08f0979f3bb200f225df88e7488a71d8924ae43",
+    "firmware/software_candidate/tests/moonraker_tests.cpp": "056fe9a338fc83fad43fe4fc99a84fe36138442c",
+    "firmware/software_candidate/moonraker/CMakeLists.txt": "cd22e7a973c33cf0c190542b65e24dc9908c8973",
+    "firmware/software_candidate/components/thm_printer_prusa/include/thm/prusalink_observation.hpp": "6761ae46a982b34a31304cdb5faae71d237eb7ca",
+    "firmware/software_candidate/components/thm_printer_prusa/prusalink_observation.cpp": "1751d3849d5f27b7d011a5b5b5569ec193fbd4e8",
+    "firmware/software_candidate/tests/prusalink_tests.cpp": "043728ef1e1ff5468cf3151c84d52a7e6d7b1b4f",
+    "firmware/software_candidate/prusalink/CMakeLists.txt": "a17006f9c60e31f8d45da10959246fc88d5fee44",
+    "firmware/software_candidate/components/thm_printer_bambu/include/thm/bambu_report_observation.hpp": "219041624ffaadc863f224d7b8a35040a724aa71",
+    "firmware/software_candidate/components/thm_printer_bambu/bambu_report_observation.cpp": "6e2ba1fc689c95a9f97f64dc2a67d6f3bb8d66d5",
+    "firmware/software_candidate/tests/bambu_report_tests.cpp": "6538885058a8b985b529fbc1327ae393513969d2",
+    "firmware/software_candidate/bambu_report/CMakeLists.txt": "404cdbd574fe3986529701a4efcd0cec5ea0d723",
+    ".github/workflows/software-bambu-report.yml": "e9133c5324ad84b64136d42f283934ae1b349f40",
+    ".github/workflows/software-loopback-http-get.yml": "701d13a5943eec3e5465d29c437cd628409f77f7",
+    "firmware/software_candidate/components/thm_http/include/thm/loopback_http_get.hpp": "bfddea8502c832484ed657f825c946eae79986dd",
+    "firmware/software_candidate/components/thm_http/loopback_http_get.cpp": "6e1bda2611f1dc9ce73ca906f6302355a85a31bc",
+    "firmware/software_candidate/loopback_http_get/CMakeLists.txt": "61cd1bc5fe91a51213f1c8b32d5b9c9534251073",
+    "firmware/software_candidate/tests/loopback_http_get_tests.cpp": "c78eef9f70a7bf0cc30904c8949e070121451a71",
+    ".github/workflows/software-snapmaker-status.yml": "2a698abaf53bcdfa8b7eb973fb433dbf13e62b73",
+    "firmware/software_candidate/components/thm_printer_snapmaker/include/thm/snapmaker_status_observation.hpp": "57c4e0c81ca21d6f4ba508ea79d3db19c035967e",
+    "firmware/software_candidate/components/thm_printer_snapmaker/snapmaker_status_observation.cpp": "e64ef0b033e6248c6694b4a730bde40eb7618384",
+    "firmware/software_candidate/snapmaker_status/CMakeLists.txt": "0f4ca9f9c42c0e312ec782ae55efd347e29f8a6d",
+    "firmware/software_candidate/tests/snapmaker_status_tests.cpp": "b2535ee0f99c34dd27de2e6b826b2e7528d89fe3",
+    ".github/workflows/software-loopback-mqtt.yml": "8194e477f09f77816867e3cbad68021f74468ca7",
+    "firmware/software_candidate/components/thm_mqtt/include/thm/loopback_mqtt.hpp": "91a0354f95e3530941b1c9d62ae252069510f247",
+    "firmware/software_candidate/components/thm_mqtt/loopback_mqtt.cpp": "45aae8d433ee7170dcfb125cfcf71c75e2e62fd1",
+    "firmware/software_candidate/loopback_mqtt/CMakeLists.txt": "387f3784e05fd14b72d0d81941a1bfff3feea2bd",
+    "firmware/software_candidate/tests/loopback_mqtt_tests.cpp": "de0b243a46f2120bad23949369179cf3e6fcd6d2",
+    ".github/workflows/software-loopback-websocket.yml": "7ee637ef53478da66c788823d4607c4b32a1c412",
+    "firmware/software_candidate/components/thm_websocket/include/thm/loopback_websocket.hpp": "95dbf2df7516c523a955014cdea5224b2fb6716e",
+    "firmware/software_candidate/components/thm_websocket/loopback_websocket.cpp": "64fd5dffb1314ff974a5549ffd5e4567ac92e908",
+    "firmware/software_candidate/loopback_websocket/CMakeLists.txt": "48464c56c935af3a42a8ba4735cc506b88a89db4",
+    "firmware/software_candidate/tests/loopback_websocket_tests.cpp": "b43330d1777b9a57c8eb78fd91da76932fbd91dd",
+    ".github/workflows/software-exclusive-actuator.yml": "3e38774c39efafec99fd6022ac9b838e9171b8ff",
+    "firmware/software_candidate/components/thm_actuator_hal/include/thm/mock_actuator_backend.hpp": "a8a5094302d44846e240715b09d02d98c8d390e3",
+    "firmware/software_candidate/components/thm_actuator_hal/mock_actuator_backend.cpp": "dc5b14867097714d4cc8ddad868ff1b218603363",
+    "firmware/software_candidate/components/thm_output_gate/include/thm/exclusive_mock_output_gate.hpp": "73190af19cb9f57dff1c3e208831e3ad451df108",
+    "firmware/software_candidate/components/thm_output_gate/exclusive_mock_output_gate.cpp": "5a4ad2a05117a15f885926fca29c8e6323ce2367",
+    "firmware/software_candidate/exclusive_actuator/CMakeLists.txt": "8a3c82b28299b712c02509c63622456979460d5c",
+    "firmware/software_candidate/tests/exclusive_actuator_tests.cpp": "23c3d8213898721eb992c4a452baa5d9da4367f6",
+    "firmware/host/components/thm_output_gate/include/thm/mock_output_gate.hpp": "1b5631f7469cda3bf5983b1ee9f833903547bac6",
+    "firmware/host/components/thm_output_gate/mock_output_gate.cpp": "c0cc08fdaae19c5dd3d70ea95201e5bee53c035f",
+    "firmware/host/components/thm_contracts/include/thm/gate_contracts.hpp": "18de7577502922c4049e6b5ef30c6025564e7bbe",
+    "firmware/host/components/thm_contracts/include/thm/safety_contracts.hpp": "6165db58f339e2162b2bd1dd05ba56f448a98276",
+    "firmware/host/components/thm_contracts/include/thm/sensor_contracts.hpp": "7f49f9bda32dcbdc0e39583732139f0b0a73445a",
+    "firmware/host/components/thm_platform/include/thm/manual_clock.hpp": "af9002215a3b92df28643bf5871c542130fd39da",
+    "firmware/host/tests/gate_tests.cpp": "d1ffecbe69e142b1b63717854850ac5086d6069a"
+  },
+  "software_tasks": [
+    {
+      "id": "BIND-14",
+      "port": "raw_actuator",
+      "provider": "thm_actuator_hal",
+      "consumers": [
+        "thm_output_gate"
+      ],
+      "disposition": "SOFTWARE_DONE",
+      "scope": "Exclusive denial-only native actuator backend privately owned by output gate adapter, actual unchanged host output gate linked; no output or permit API. Compile-time access/ownership restrictions and deterministic reentry, isolation, failure, replay, expiry, STOP and previous gate regression. No board or physical qualification.",
+      "closure": [
+        {
+          "criterion": "Original reusable module implementation and declared typed contract",
+          "result": "PASS"
+        },
+        {
+          "criterion": "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+          "result": "PASS"
+        },
+        {
+          "criterion": "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+          "result": "PASS"
+        },
+        {
+          "criterion": "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions",
+          "result": "PASS"
+        }
+      ],
+      "final_field_status": "DEFERRED",
+      "product_acceptance": false
+    }
+  ],
+  "ci": {
+    "run_id": 52056569295,
+    "jobs": [
+      {
+        "id": 160959650934,
+        "profile": "OFF",
+        "conclusion": "success",
+        "checkout_verified": true
+      },
+      {
+        "id": 160959650557,
+        "profile": "ON",
+        "conclusion": "success",
+        "checkout_verified": true
+      }
+    ],
+    "checks_per_profile": {
+      "exclusive_actuator": 56,
+      "existing_gate": 123,
+      "loopback_websocket": 50,
+      "loopback_mqtt": 39,
+      "snapmaker_status": 187,
+      "loopback_http_get": 35,
+      "bambu_report": 194,
+      "prusalink": 211,
+      "moonraker": 234,
+      "loopback_http": 29,
+      "api_wire": 1739,
+      "config_api": 47,
+      "wifi_setup": 70,
+      "signed_api": 1354,
+      "authentication": 139,
+      "api": 771,
+      "advisory": 679,
+      "protocol": 586,
+      "http": 113,
+      "transport": 165,
+      "network": 30,
+      "total": 6851
+    },
+    "ctest_passed_per_profile": 21,
+    "warning_and_sanitizer_error_markers": 0,
+    "previous_guard": {
+      "run_id": 52056461742,
+      "job_id": 160959318810,
+      "negative_cases_rejected": 16,
+      "conclusion": "success"
+    },
+    "previous_docs_run": 52056461781
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24",
+      "BIND-14"
+    ],
+    "closed": 25,
+    "remaining": 0
+  },
+  "historical_counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 0,
+    "new_partial_assertion_anchors": 0,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 1,
+    "bindings_with_partial_fixture_assertion": 37,
+    "bindings_without_partial_fixture_assertion": 25
+  },
+  "historical_port_gap_rows": [
+    {
+      "id": "BIND-14",
+      "port": "raw_actuator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-20",
+      "port": "network_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-23",
+      "port": "remote_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-24",
+      "port": "application_ingress",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-25",
+      "port": "api_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-26",
+      "port": "api_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-27",
+      "port": "wifi_setup",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-28",
+      "port": "credential_store",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-29",
+      "port": "printer_http",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-30",
+      "port": "printer_mqtt",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-31",
+      "port": "printer_ws",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-32",
+      "port": "printer_observation_bambu",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-33",
+      "port": "printer_observation_klipper",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-34",
+      "port": "printer_observation_snapmaker",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-35",
+      "port": "printer_observation_prusa",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-36",
+      "port": "maintenance_admission",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-37",
+      "port": "maintenance_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-38",
+      "port": "flash_operation_lease",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-39",
+      "port": "update_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-57",
+      "port": "http_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-58",
+      "port": "mqtt_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-59",
+      "port": "websocket_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-60",
+      "port": "boot_evidence",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-61",
+      "port": "maintenance_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-62",
+      "port": "maintenance_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "new_historical_binding_anchors": 0,
+  "limitations": [
+    "All 25 THM-POL-002 scoped offline software work packages are closed, not all product development or formal independent acceptance. The 249 historical verification inventory, physical qualification and final product release status remain distinct.",
+    "New backend is denial-only, no target actuation, GPIO, board binding, production permit, reset/electrical proof or qualified independent protection. All previous transport/vendor/browser/target limitations remain. No physical operation authorized. Next reconcile active software and field backlog without claiming unsupported production functionality."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "candidate_receipt": {
+    "path": "spec/review/SOFTWARE-EXCLUSIVE-ACTUATOR-REV343.json",
+    "blob_sha": "87702034be13744524bf11d09adc3517fb8b86d4"
+  }
+}
