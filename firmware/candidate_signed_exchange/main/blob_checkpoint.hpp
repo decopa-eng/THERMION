@@ -2,6 +2,7 @@
 #include "peer_provision.hpp"
 #ifdef ESP_PLATFORM
 #include "nvs.h"
+#include <string_view>
 #endif
 namespace thm::qualification {
 // Serialized qualification backend. read must return the actual byte count;
@@ -72,6 +73,31 @@ public:
     NvsCheckpoint& operator=(NvsCheckpoint const&)=delete;
     [[nodiscard]] ProvisionCheckpointPort test_port() & noexcept{return blob_.test_port();}
     ProvisionCheckpointPort test_port() &&=delete;
+};
+// One-shot SDK journal owner. Caller supplies an existing initialized,
+// exclusively owned NVS partition/namespace and independent trusted anchor.
+// No initialization, repair, erase, default-partition fallback or implicit
+// creation. Read-only admission precedes read/write open; the caller must
+// prevent concurrent namespace/partition mutation throughout this lifetime.
+// Anchor and this owner must outlive all borrowed provisioning ports.
+class NvsProvisionJournal final {
+    nvs_handle_t handle_{};
+    std::optional<NvsCheckpoint> data_{};
+    std::optional<AnchoredCheckpoint> joint_{};
+    bool attempted_{},busy_{};
+    void close_raw() noexcept;
+    [[nodiscard]] std::optional<ProvisionCheckpoint> load() noexcept;
+    [[nodiscard]] bool replace(ProvisionCheckpoint,ProvisionCheckpoint) noexcept;
+public:
+    NvsProvisionJournal() noexcept=default;
+    ~NvsProvisionJournal();
+    NvsProvisionJournal(NvsProvisionJournal const&)=delete;
+    NvsProvisionJournal& operator=(NvsProvisionJournal const&)=delete;
+    [[nodiscard]] bool open_existing(std::string_view partition,std::string_view name_space,
+        candidate::AuthKey root,candidate::AuthKey scope,CheckpointAnchorPort) noexcept;
+    [[nodiscard]] ProvisionCheckpointPort port() & noexcept;
+    ProvisionCheckpointPort port() &&=delete;
+    void close() noexcept;
 };
 #endif
 }

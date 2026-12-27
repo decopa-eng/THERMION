@@ -162,6 +162,19 @@ using namespace thm::qualification;
         NvsCheckpoint nvs(0);
         auto checkpoint=nvs.test_port();
         if(checkpoint.load(checkpoint.context))return 14;
+        // Actual SDK journal admission is linked, not executed by CI.
+        // Empty labels and absent anchor must refuse before any NVS open.
+        NvsProvisionJournal journal;
+        auto durable=journal.port();
+        if(durable.load(durable.context)||
+           journal.open_existing({}, {}, {}, {}, {})||
+           durable.replace(durable.context,{},{})||
+           durable.load(durable.context))return 23;
+        journal.close();
+        if(journal.open_existing("thm_trust","peer",{}, {}, {})||
+           durable.load(durable.context))return 23;
+        PeerProvisionOwner unavailable({}, {}, durable);
+        if(unavailable.current())return 23;
     }
 #endif
     {

@@ -1,5 +1,6 @@
 #include "blob_checkpoint.hpp"
 #include <limits>
+#include <algorithm>
 namespace thm::qualification {
 namespace {
 struct Busy{bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy(){flag=false;}};
@@ -100,5 +101,75 @@ NvsCheckpoint::NvsCheckpoint(nvs_handle_t handle) noexcept:
         auto& self=*static_cast<NvsCheckpoint*>(p);
         return self.handle_&&nvs_commit(self.handle_)==ESP_OK;
     }}){}
+NvsProvisionJournal::~NvsProvisionJournal(){close();}
+void NvsProvisionJournal::close_raw() noexcept {
+    joint_.reset();data_.reset();
+    if(handle_){nvs_close(handle_);handle_=0;}
+}
+void NvsProvisionJournal::close() noexcept {
+    if(busy_)return;
+    Busy busy(busy_);
+    attempted_=true;close_raw();
+}
+bool NvsProvisionJournal::open_existing(std::string_view partition,std::string_view name_space,
+    candidate::AuthKey root,candidate::AuthKey scope,CheckpointAnchorPort anchor) noexcept {
+    if(busy_||attempted_)return false;
+    Busy busy(busy_);attempted_=true;
+    // Copy caller input before invoking any provider. ESP partition labels
+    // and NVS namespace names are limited to 15 characters here.
+    const auto valid_name=[](std::string_view name){
+        return !name.empty()&&name.size()<=15&&name.find('\0')==std::string_view::npos;
+    };
+    if(!valid_name(partition)||!valid_name(name_space)||
+       !anchor.context||!anchor.load||!anchor.advance||anchor.context==this||
+       !valid_checkpoint(ProvisionCheckpoint{root,scope,0,{}}))return false;
+    std::array<char,16> part{},space{};
+    std::copy(partition.begin(),partition.end(),part.begin());
+    std::copy(name_space.begin(),name_space.end(),space.begin());
+    nvs_handle_t read_only{};
+    if(nvs_open_from_partition(part.data(),space.data(),NVS_READONLY,&read_only)!=ESP_OK||!read_only)return false;
+    std::optional<ProvisionCheckpoint> expected;
+    {
+        NvsCheckpoint data(read_only);
+        AnchoredCheckpoint check(data.test_port(),anchor);
+        auto port=check.port();
+        expected=port.load(port.context);
+    }
+    nvs_close(read_only);
+    if(!expected||expected->root!=root||expected->scope!=scope)return false;
+    // Read/write open cannot create a namespace under the exclusive
+    // existing-namespace contract. Revalidate the exact admitted record
+    // against the independent anchor before exposing the writable port.
+    nvs_handle_t writable{};
+    if(nvs_open_from_partition(part.data(),space.data(),NVS_READWRITE,&writable)!=ESP_OK||!writable)return false;
+    handle_=writable;
+    data_.emplace(handle_);
+    joint_.emplace(data_->test_port(),anchor);
+    auto port=joint_->port();
+    if(port.load(port.context)!=expected){close_raw();return false;}
+    return true;
+}
+std::optional<ProvisionCheckpoint> NvsProvisionJournal::load() noexcept {
+    if(busy_||!joint_)return {};
+    Busy busy(busy_);
+    auto port=joint_->port();auto value=port.load(port.context);
+    if(!value)close_raw();
+    return value;
+}
+bool NvsProvisionJournal::replace(ProvisionCheckpoint old,ProvisionCheckpoint next) noexcept {
+    if(busy_||!joint_)return false;
+    Busy busy(busy_);
+    auto port=joint_->port();
+    if(!port.replace(port.context,old,next)){close_raw();return false;}
+    return true;
+}
+ProvisionCheckpointPort NvsProvisionJournal::port() & noexcept {
+    // Stable outer context: already-issued ports deny after close even
+    // though the inner adapters have been destroyed.
+    return {this,[](void* p) noexcept{return static_cast<NvsProvisionJournal*>(p)->load();},
+        [](void* p,ProvisionCheckpoint const& old,ProvisionCheckpoint const& next) noexcept{
+            return static_cast<NvsProvisionJournal*>(p)->replace(old,next);
+        }};
+}
 #endif
 }
