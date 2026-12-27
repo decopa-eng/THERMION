@@ -48,7 +48,11 @@ using namespace thm::qualification;
        service.local_stop()!=thm::LocalStopStatus::delivered_mock)return 25;
     const auto display=service.local_display();
     if(display.heater_applied()||display.fan_rotation())return 25;
-    if(service.select_printer({}, {})||
+    if(service.begin_wifi_setup(1,1,2,5,true)!=WifiSetupResult::refused||
+       service.confirm_wifi_setup(1,true)!=WifiSetupResult::refused||
+       service.poll_wifi_setup()!=WifiSetupResult::refused||
+       service.cancel_wifi_setup(1)!=WifiSetupResult::refused||
+       service.select_printer({}, {})||
        service.begin_printer({1,1},1,5)||
        service.submit_printer({TransportLane::http,{1,1},1,1},{},5)||
        service.printer_view().network||service.inspect_update({},true))return 25;

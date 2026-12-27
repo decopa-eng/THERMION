@@ -12,6 +12,7 @@
 #include "thm/mock_fault_journal.hpp"
 #include "candidate_printer.hpp"
 #include "thm/signed_image_verifier.hpp"
+#include "thm/wifi_setup_owner.hpp"
 #include "thm/api_mode_status_owner.hpp"
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 namespace thm::qualification {
@@ -32,6 +33,14 @@ struct CandidateLocalStorage {
     thm::ConfigStoragePort preferences{};
     thm::FaultStoragePort faults{};
     std::uint64_t fault_domain{};
+};
+// Borrowed synthetic profile transaction providers; no SSID/password,
+// implicit SDK setup or production credential store. Same monotonic epoch.
+struct CandidateWifiSetup {
+    candidate::WifiSetupBackend backend{};
+    candidate::WifiSetupApproval approval{};
+    candidate::NetworkStatusPort network{};
+    candidate::NetworkTick maximum_duration{};
 };
 class CandidateApplication final {
     thm::MockSensor sensor_;
@@ -56,6 +65,12 @@ class CandidateApplication final {
     CandidatePrinter printer_;
     std::optional<candidate::SignedImageView> image_view_{};
     candidate::SignedImageVerifier image_verifier_;
+    candidate::WifiSetupOwner wifi_setup_;
+    candidate::WifiSetupResult wifi_state_{candidate::WifiSetupResult::refused};
+    std::uint64_t wifi_sequence_{};
+    bool network_used_{};
+    [[nodiscard]] bool network_allowed() const noexcept;
+    void capture_wifi(candidate::WifiSetupResult) noexcept;
     void record_diagnostic(thm::DiagnosticSignal signal) noexcept;
     [[nodiscard]] thm::MockGateIdentity identity() const noexcept;
     bool busy_{},closed_{};
@@ -64,7 +79,8 @@ class CandidateApplication final {
 public:
     CandidateApplication(thm::MockSafetyConfig config,thm::NumericMockConfig numeric,
         candidate::NetworkTick status_age,std::uint64_t diagnostic_session,
-        CandidateLocalStorage storage={},candidate::ImageTrustPolicy image_policy={}) noexcept;
+        CandidateLocalStorage storage={},candidate::ImageTrustPolicy image_policy={},
+        CandidateWifiSetup wifi={}) noexcept;
     ~CandidateApplication();
     CandidateApplication(CandidateApplication const&)=delete;
     CandidateApplication& operator=(CandidateApplication const&)=delete;
@@ -106,6 +122,15 @@ public:
     // confirms only the signed bytes against the construction-time policy;
     // it is not maintenance authority, a lease, or an update command.
     [[nodiscard]] bool inspect_update(candidate::SignedImageView image,bool local_approval) noexcept;
+    // Setup is a pre-network-use transaction. Once a printer or service
+    // has been admitted, require a new application lifetime for profile
+    // changes. A testing or uncertain state blocks both network lanes.
+    [[nodiscard]] candidate::WifiSetupResult begin_wifi_setup(std::uint64_t sequence,
+        std::uint64_t expected_generation,std::uint64_t profile,candidate::NetworkTick duration,bool local_approval) noexcept;
+    [[nodiscard]] candidate::WifiSetupResult confirm_wifi_setup(std::uint64_t sequence,bool local_approval) noexcept;
+    [[nodiscard]] candidate::WifiSetupResult poll_wifi_setup() noexcept;
+    [[nodiscard]] candidate::WifiSetupResult cancel_wifi_setup(std::uint64_t sequence) noexcept;
+    [[nodiscard]] candidate::WifiSetupResult wifi_setup_state() const noexcept{return wifi_state_;}
     void stop() noexcept;
     void close() noexcept;
 };

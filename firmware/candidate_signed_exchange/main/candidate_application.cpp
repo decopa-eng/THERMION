@@ -10,7 +10,7 @@ struct WipeSeeds{AuthKey& a;AuthKey& b;~WipeSeeds(){sodium_memzero(a.data(),a.si
 }
 CandidateApplication::CandidateApplication(thm::MockSafetyConfig config,
     thm::NumericMockConfig numeric,NetworkTick status_age,std::uint64_t diagnostic_session,
-    CandidateLocalStorage storage,ImageTrustPolicy image_policy) noexcept:
+    CandidateLocalStorage storage,ImageTrustPolicy image_policy,CandidateWifiSetup wifi) noexcept:
     sensor_(config.sensor),safety_(config),modes_(config.generation),
     status_(modes_,status_age),config_(config.generation),epoch_(config.sensor.epoch),
     // Both reads are within one serialized synchronous evaluation. The
@@ -31,7 +31,7 @@ CandidateApplication::CandidateApplication(thm::MockSafetyConfig config,
     }}),preferences_(storage.preferences),faults_(storage.faults,storage.fault_domain),
     image_verifier_(image_policy,{this,[](void* p) noexcept {
         return static_cast<CandidateApplication*>(p)->image_view_;
-    }}){}
+    }}),wifi_setup_(wifi.backend,wifi.approval,wifi.network,wifi.maximum_duration){}
 CandidateApplication::~CandidateApplication(){close();}
 thm::MockGateIdentity CandidateApplication::identity() const noexcept {
     const auto generation=modes_.view().generation;
@@ -156,10 +156,11 @@ bool CandidateApplication::start(NetworkStatusPort network,NetworkTick ttl,Netwo
     WipeSeeds wipe{client_seed,server_seed};
     if(busy_||closed_)return false;
     Busy busy(busy_);
-    if(service_.running()||!refresh())return false;
+    if(!network_allowed()||service_.running()||!refresh())return false;
     if(!service_.start(network,status_.port(),modes_,ttl,expiry,client_seed,server_seed,entropy))return false;
     // Record only a successful service start and its already checked denial.
     // Do not flood the bounded ring on every poll.
+    network_used_=true;
     record_diagnostic(thm::DiagnosticSignal::startup);
     record_diagnostic(thm::DiagnosticSignal::gate_denied);
     return true;
@@ -184,19 +185,21 @@ bool CandidateApplication::poll_idle() noexcept {
 bool CandidateApplication::select_printer(NetworkStatusPort network,pa::AdvisoryConfig config,
     std::string_view serial,SnapmakerProfile profile) noexcept {
     if(busy_||closed_)return false;
-    Busy busy(busy_);return printer_.select(network,config,serial,profile);
+    Busy busy(busy_);
+    if(!network_allowed()||!printer_.select(network,config,serial,profile))return false;
+    network_used_=true;return true;
 }
 bool CandidateApplication::begin_printer(NetworkIdentity id,std::uint64_t session,NetworkTick duration) noexcept {
     if(busy_||closed_)return false;
-    Busy busy(busy_);return printer_.begin(id,session,duration);
+    Busy busy(busy_);return network_allowed()&&printer_.begin(id,session,duration);
 }
 bool CandidateApplication::submit_printer(SessionToken token,std::span<std::uint8_t const> frame,NetworkTick duration) noexcept {
     if(busy_||closed_)return false;
-    Busy busy(busy_);return printer_.submit(token,frame,duration);
+    Busy busy(busy_);return network_allowed()&&printer_.submit(token,frame,duration);
 }
 NativeAdvisory CandidateApplication::printer_view() noexcept {
     if(busy_||closed_)return {};
-    Busy busy(busy_);return printer_.view();
+    Busy busy(busy_);return network_allowed()?printer_.view():NativeAdvisory{};
 }
 bool CandidateApplication::inspect_update(SignedImageView image,bool local_approval) noexcept {
     if(busy_||closed_||!local_approval)return false;
@@ -209,6 +212,49 @@ bool CandidateApplication::inspect_update(SignedImageView image,bool local_appro
     image_view_.reset();
     return verified;
 }
+bool CandidateApplication::network_allowed() const noexcept {
+    return wifi_state_!=WifiSetupResult::testing&&wifi_state_!=WifiSetupResult::unknown;
+}
+void CandidateApplication::capture_wifi(WifiSetupResult result) noexcept {
+    // A refused mismatched/unauthorized operation must not erase an active
+    // transaction or a prior uncertain disposition.
+    if(result==WifiSetupResult::refused)return;
+    wifi_state_=result;
+    if(result!=WifiSetupResult::testing)wifi_sequence_=0;
+}
+WifiSetupResult CandidateApplication::begin_wifi_setup(std::uint64_t sequence,
+    std::uint64_t expected_generation,std::uint64_t profile,NetworkTick duration,bool approval) noexcept {
+    using R=WifiSetupResult;
+    if(busy_||closed_||!approval||network_used_||!network_allowed()||service_.running()||
+       !modes_.view().stop_asserted())return R::refused;
+    Busy busy(busy_);
+    const auto now=platform_monotonic_tick(),expiry=platform_deadline(now,duration);
+    if(!expiry)return R::refused;
+    const auto result=wifi_setup_.start({sequence,expected_generation,profile,*expiry},now);
+    if(result==R::testing)wifi_sequence_=sequence;
+    capture_wifi(result);return result;
+}
+WifiSetupResult CandidateApplication::confirm_wifi_setup(std::uint64_t sequence,bool approval) noexcept {
+    using R=WifiSetupResult;
+    if(busy_||closed_||!approval||wifi_state_!=R::testing||sequence!=wifi_sequence_)return R::refused;
+    Busy busy(busy_);
+    const auto result=wifi_setup_.confirm(sequence,platform_monotonic_tick());
+    capture_wifi(result);return result;
+}
+WifiSetupResult CandidateApplication::poll_wifi_setup() noexcept {
+    if(busy_||closed_)return WifiSetupResult::refused;
+    Busy busy(busy_);
+    if(wifi_state_!=WifiSetupResult::testing)return wifi_state_;
+    const auto result=wifi_setup_.poll(platform_monotonic_tick());
+    capture_wifi(result);return result;
+}
+WifiSetupResult CandidateApplication::cancel_wifi_setup(std::uint64_t sequence) noexcept {
+    using R=WifiSetupResult;
+    if(busy_||closed_||wifi_state_!=R::testing||sequence!=wifi_sequence_)return R::refused;
+    Busy busy(busy_);
+    const auto result=wifi_setup_.cancel(sequence,platform_monotonic_tick());
+    capture_wifi(result);return result;
+}
 void CandidateApplication::stop() noexcept {
     if(busy_||closed_)return;
     Busy busy(busy_);stop_raw();
@@ -216,6 +262,12 @@ void CandidateApplication::stop() noexcept {
 void CandidateApplication::close() noexcept {
     if(busy_||closed_)return;
     Busy busy(busy_);closed_=true;stop_raw();printer_.close();service_.close();
+    // STOP and service retirement precede any optional profile cleanup.
+    // Never leave a staged transaction silently abandoned on close.
+    if(wifi_state_==WifiSetupResult::testing){
+        const auto result=wifi_setup_.cancel(wifi_sequence_,platform_monotonic_tick());
+        capture_wifi(result==WifiSetupResult::canceled?result:WifiSetupResult::unknown);
+    }
 }
 }
 #endif

@@ -3139,6 +3139,96 @@ void application_image_inspection_tests(){
     CandidateApplication missing({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
     check(!missing.inspect_update(image,true),"no default trusted key or image policy");
 }
+void application_wifi_setup_tests(){
+    using namespace thm::qualification;
+    using R=WifiSetupResult;
+    struct Fixture {
+        WifiProfileRecord record{1,10};
+        std::optional<WifiSetupRequest> staged{};
+        std::optional<WifiTrialEvidence> evidence{};
+        NetworkIdentity id{1,1};
+        unsigned starts{},commits{},aborts{};
+        bool allow{true},abort_ok{true},trial_ready{};
+        CandidateWifiSetup ports() noexcept {
+            return {{this,
+                [](void* p) noexcept -> std::optional<WifiProfileRecord>{return static_cast<Fixture*>(p)->record;},
+                [](void* p,WifiSetupRequest const& r) noexcept {
+                    auto& f=*static_cast<Fixture*>(p);++f.starts;f.staged=r;return true;
+                },
+                [](void* p) noexcept {return static_cast<Fixture*>(p)->evidence;},
+                [](void* p,WifiSetupRequest const& r,WifiProfileRecord old,WifiProfileRecord next) noexcept {
+                    auto& f=*static_cast<Fixture*>(p);
+                    if(f.staged!=r||f.record!=old)return false;
+                    ++f.commits;f.record=next;f.staged.reset();return true;
+                },
+                [](void* p,WifiSetupRequest const&) noexcept {
+                    auto& f=*static_cast<Fixture*>(p);++f.aborts;
+                    if(f.abort_ok)f.staged.reset();
+                    return f.abort_ok;
+                }},
+                {this,[](void* p,WifiSetupAction action,WifiSetupRequest const& r,NetworkTick now) noexcept {
+                    auto& f=*static_cast<Fixture*>(p);
+                    // Explicit synthetic exact-tick evidence, not a claim
+                    // that an asynchronous SDK event has this timestamp.
+                    if(action==WifiSetupAction::commit&&f.trial_ready){
+                        f.id={2,1};f.evidence=WifiTrialEvidence{r,f.id,now};
+                    }
+                    return f.allow;
+                }},
+                {this,[](void* p,std::optional<NetworkTick> now) noexcept -> std::optional<NetworkStatus>{
+                    auto& f=*static_cast<Fixture*>(p);if(!now)return {};
+                    return NetworkStatus{LinkPhase::addressed,f.id,*now,*now};
+                }},10000000};
+        }
+    };
+    const pa::AdvisoryConfig config{{pa::PrinterProvider::prusa,11,22},true,true,false,10000000,0,0};
+    {
+        Fixture f;auto ports=f.ports();
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
+        check(app.begin_wifi_setup(1,1,20,5000000,false)==R::refused&&f.starts==0&&
+              app.begin_wifi_setup(1,1,20,5000000,true)==R::testing&&f.starts==1&&
+              f.record==WifiProfileRecord{1,10},"explicit local setup retains old profile");
+        check(!app.select_printer(ports.network,config)&&
+              app.confirm_wifi_setup(2,true)==R::refused&&app.cancel_wifi_setup(2)==R::refused&&
+              app.poll_wifi_setup()==R::testing&&f.aborts==0,"trial excludes network use; foreign calls do not clear transaction");
+        check(app.confirm_wifi_setup(1,true)==R::refused&&f.commits==0&&
+              app.local_stop()==thm::LocalStopStatus::delivered_mock&&f.aborts==0&&
+              app.wifi_setup_state()==R::testing,"no fresh trial, STOP independent of setup provider");
+        f.trial_ready=true;f.allow=false;
+        check(app.confirm_wifi_setup(1,false)==R::refused&&app.confirm_wifi_setup(1,true)==R::refused&&
+              f.commits==0&&app.wifi_setup_state()==R::testing,"commit requires both local and borrowed approval");
+        f.allow=true;
+        check(app.confirm_wifi_setup(1,true)==R::committed&&f.record==WifiProfileRecord{2,20}&&
+              f.commits==1&&app.select_printer(ports.network,config)&&
+              app.begin_wifi_setup(2,2,30,5000000,true)==R::refused&&f.starts==1&&
+              !app.thermal().heater.applied()&&!app.thermal().fan.applied(),
+              "confirmed setup opens network boundary only; no reconfiguration after admission");
+    }
+    for(bool cleanup:{true,false}){
+        Fixture f;auto ports=f.ports();
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
+        check(app.begin_wifi_setup(1,1,20,5000000,true)==R::testing,"cleanup fixture");
+        f.abort_ok=cleanup;
+        const auto result=app.cancel_wifi_setup(1);
+        check(result==(cleanup?R::canceled:R::unknown)&&f.aborts==1&&
+              app.select_printer(ports.network,config)==cleanup&&
+              app.begin_wifi_setup(2,1,30,5000000,true)==R::refused&&f.starts==1,
+              "only known cancellation permits network admission; uncertainty denies");
+    }
+    {
+        Fixture f;auto ports=f.ports();
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
+        check(app.begin_wifi_setup(1,1,20,5000000,true)==R::testing,"close fixture");
+        app.close();app.close();
+        check(f.aborts==1&&!f.staged&&app.wifi_setup_state()==R::canceled&&
+              !app.select_printer(ports.network,config)&&app.poll_wifi_setup()==R::refused,
+              "close drains stage exactly once and retires root");
+    }
+    {
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
+        check(app.begin_wifi_setup(1,1,20,5000000,true)==R::refused,"absent setup providers refuse");
+    }
+}
 void application_printer_tests(){
     using namespace thm::qualification;
     using P=pa::PrinterProvider;using A=pa::PrinterActivity;
@@ -3244,6 +3334,6 @@ void application_printer_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_image_inspection_tests();application_nvs_local_tests();
+application_printer_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "revision": 447,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "9c939e85e6590c9884d2cd5ae77647397a4e07ae",
+  "task": "INT-344-B",
+  "change": "Bind existing WifiSetupOwner to serialized CandidateApplication with construction-time borrowed synthetic profile, approval and network ports. Explicit local start/confirm, platform duration, no profile credentials in root, no network admission while trial/unknown, pre-network-use restriction prevents stale sessions, cancellation/close cleanup, STOP independent. No SDK Wi-Fi mutation or production credential provider.",
+  "previous_ci": {
+    "revision": 446,
+    "commit": "9c939e85e6590c9884d2cd5ae77647397a4e07ae",
+    "run_id": 52170588961,
+    "jobs_successful": 3,
+    "native_checks": 7090,
+    "simulated_update_checks": 136,
+    "parser_tests": 14,
+    "target_job": 161324576355,
+    "first_party_units": 62,
+    "elf_sha256": "2028af7699b00cd4bd5ea79c0fa3246b0791a847a7db14ff28b088c022fc7cdc"
+  },
+  "tests": "Existing native profiles: explicit stage, old profile retained, foreign identity/approval refusal, no trial/late approval, passive STOP, known commit, setup blocked after network use, known/unknown cancellation, close cleanup, absent provider. ESP32-C3 link checks actual owner functions and empty provider denial.",
+  "limitations": [
+    "Exact Rev447 CI pending. Wi-Fi trial evidence is synthetic and uses exact same-tick contract; actual asynchronous SDK trial/credential backend not qualified. Pre-network-use profile setup only; explicit new app lifetime required after network admission. No automatic reconnect, no stored real credentials, no physical actuation or product acceptance.",
+    "Full maintenance authority, operational OTA, actual external printer transport and physical admission remain open."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
