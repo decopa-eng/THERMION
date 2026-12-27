@@ -1165,18 +1165,26 @@ void challenge_listener_tests(){
         // and duplicate begins cannot change its operation or intent.
         LocalClientExchange exchange(client);
         auto request=ApiRequest{t,ApiOperation::status,0,5};
+        auto wrong_token=t;++wrong_token.session;
+        check(!listener.reserve(wrong_token,5,0)&&listener.reserve(t,5,0),
+              "server reserves only matching trusted token");
+        check(listener.poll_reserved(0).progress==T::pending&&
+              !listener.reserve(wrong_token,5,0),"pending server reservation immutable");
         check(exchange.begin(port,request,110,100)&&!client.awaiting(100),
               "owned exchange connects without reserving");
         ++request.token.operation;request.operation=ApiOperation::stop;
         check(!exchange.begin(port,request,120,100),"owned exchange refuses replacement request");
-        check(listener.accept_once(t,5,0)==A::accepted,"owned exchange accepted original token");
+        check(listener.accept_once(t,5,0)==A::rejected&&listener.step(0).progress==T::refused,
+              "raw accept and step cannot bypass reserved path");
         ChallengeTcpResult result{T::pending,{}};
         for(unsigned i=0;i<200&&result.progress==T::pending;++i){
             result=exchange.step(100);
-            if(result.progress==T::pending){(void)listener.step(0);usleep(1000);}
+            if(result.progress==T::pending){(void)listener.poll_reserved(0);usleep(1000);}
         }
         check(result.progress==T::verified&&result.claim&&result.claim->claim().claim==ClaimedReply::status,
               "owned exchange verifies immutable original status request");
+        check(!listener.reserve(t,5,0)&&listener.poll_reserved(0).progress==T::refused,
+              "completed server reservation burned and terminal result consumed");
         check(exchange.step(100).progress==T::refused&&!client.awaiting(100)&&
               !exchange.begin(port,request,120,100),"owned exchange terminal no retry");
     }
@@ -1252,6 +1260,16 @@ void challenge_listener_tests(){
      check(store.install({2,key,next,id,L::http,1,10,true,true},1,true),"listener rotation");
      check(listener.step(2).progress==T::refused&&peer.closed_without_data()&&queued.closed_without_data(),"rotation closes active and queue");
      check(!listener.port()&&!listener.open(9,2)&&listener.accept_once(t,5,2)==A::retired,"permanent retirement");}
+    {
+        ChallengeListener expiring(wifi.port(),store.port(),status.port(),modes,5,server_seed);
+        ++t.operation;
+        check(expiring.open(9,2)&&expiring.reserve(t,4,2)&&
+              expiring.poll_reserved(2).progress==T::pending,"pending server deadline fixture");
+        LocalClient queued(expiring.port());
+        check(expiring.poll_reserved(4).progress==T::refused&&!expiring.port()&&
+              queued.closed_without_data()&&!expiring.reserve(t,5,4),
+              "expired pending reservation drains queue and retires");
+    }
     {ChallengeListener missing(wifi.port(),store.port(),status.port(),modes,5,{});
      check(!missing.open(9,2)&&!missing.port(),"invalid signer no socket");}
     {ChallengeListener exp(wifi.port(),store.port(),status.port(),modes,5,server_seed);

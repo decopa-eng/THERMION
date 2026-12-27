@@ -38,7 +38,7 @@ ChallengeListener::ChallengeListener(NetworkStatusPort n,PeerProvisionOwner& own
 }
 ChallengeListener::~ChallengeListener(){retire();}
 void ChallengeListener::retire() noexcept {
-    retired_=true;active_=false;port_=0;
+    retired_=true;active_=false;port_=0;reserved_.reset();reserved_deadline_=0;
     listener_.reset();transport_.cancel(last_);server_.retire();bound_.reset();
 }
 bool ChallengeListener::live(std::optional<NetworkTick> now) noexcept {
@@ -75,13 +75,19 @@ bool ChallengeListener::open(NetworkTick expiry,std::optional<NetworkTick> now) 
        !live(now)){retire();return false;}
     port_=ntohs(addr.sin_port);return true;
 }
+bool ChallengeListener::eligible(SessionToken t,NetworkTick deadline,NetworkTick now) const noexcept {
+    return bound_&&!active_&&t.lane==TransportLane::http&&t.network==bound_->network&&
+        t.session==bound_->session&&t.operation&&t.operation>watermark_&&
+        deadline>now&&deadline<=expiry_;
+}
 ChallengeAccept ChallengeListener::accept_once(SessionToken t,NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
-    if(busy_)return ChallengeAccept::rejected;
+    if(busy_||reserved_)return ChallengeAccept::rejected;
     Busy busy(busy_);
+    return accept_snapshot(t,deadline,now);
+}
+ChallengeAccept ChallengeListener::accept_snapshot(SessionToken t,NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
     if(!opened_||!live(now))return ChallengeAccept::retired;
-    if(active_||t.lane!=TransportLane::http||t.network!=bound_->network||
-       t.session!=bound_->session||!t.operation||t.operation<=watermark_||
-       deadline<=*now||deadline>expiry_)return ChallengeAccept::rejected;
+    if(!eligible(t,deadline,*now))return ChallengeAccept::rejected;
     auto fd=accept(listener_.fd_,nullptr,nullptr);
     if(fd<0){
         if(errno==EAGAIN||errno==EWOULDBLOCK||errno==EINTR)return ChallengeAccept::pending;
@@ -99,12 +105,38 @@ ChallengeAccept ChallengeListener::accept_once(SessionToken t,NetworkTick deadli
     active_=true;return ChallengeAccept::accepted;
 }
 ChallengeTcpResult ChallengeListener::step(std::optional<NetworkTick> now) noexcept {
-    if(busy_)return {};
+    if(busy_||reserved_)return {};
     Busy busy(busy_);
+    return step_active(now);
+}
+ChallengeTcpResult ChallengeListener::step_active(std::optional<NetworkTick> now) noexcept {
     if(!opened_||!live(now)||!active_)return {};
     auto result=transport_.step(now);
     if(result.progress!=ChallengeTcpProgress::pending)active_=false;
     if(!server_.public_key())retire();
+    return result;
+}
+bool ChallengeListener::reserve(SessionToken token,NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
+    if(busy_||reserved_||active_)return false;
+    Busy busy(busy_);
+    if(!opened_||!live(now)||!eligible(token,deadline,*now))return false;
+    reserved_=token;reserved_deadline_=deadline;return true;
+}
+ChallengeTcpResult ChallengeListener::poll_reserved(std::optional<NetworkTick> now) noexcept {
+    if(busy_||!reserved_)return {};
+    Busy busy(busy_);
+    if(!active_){
+        // Values passed by copy before callbacks. A refused pending
+        // reservation retires the listener to drain its untrusted queue.
+        const auto accepted=accept_snapshot(*reserved_,reserved_deadline_,now);
+        if(accepted==ChallengeAccept::pending||accepted==ChallengeAccept::accepted)
+            return {ChallengeTcpProgress::pending,{}};
+        retire();return {};
+    }
+    auto result=step_active(now);
+    if(result.progress!=ChallengeTcpProgress::pending){
+        reserved_.reset();reserved_deadline_=0;
+    }
     return result;
 }
 void ChallengeListener::stop() noexcept {

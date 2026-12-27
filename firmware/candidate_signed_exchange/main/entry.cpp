@@ -76,7 +76,7 @@ using namespace thm::qualification;
         ChallengeListener listener(wifi.port(),store.port(),{},modes,5,{});
         if(listener.open(5,0)||listener.port()||
            listener.accept_once({},5,0)!=ChallengeAccept::retired||
-           listener.step(0).claim)return 10;
+           listener.step(0).claim||listener.reserve({},5,0)||listener.poll_reserved(0).claim)return 10;
         listener.stop();
     }
     return 0;

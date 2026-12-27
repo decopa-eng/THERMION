@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "revision": 406,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "dc3d952608c363abd8d17101480a3d1b25a42383",
+  "task": "INT-344-B",
+  "change": "Immutable trusted-caller-supplied server token/deadline reservation; exclusive reserved poll path, no accept or watermark consumption at reserve, refuse raw-path bypass, drain queue on pending terminal refusal.",
+  "tests": "Actual signed owned client/server exchange; wrong token, immutable pending reservation, raw-path refusal, replay and terminal result, exclusive pending expiry with queued connection closure; isolated target refusal fixture and link audit.",
+  "previous_ci": {
+    "rev405": {
+      "run_id": 52104638627,
+      "native_jobs_successful": 2,
+      "sanitizer_checks": 3246,
+      "target": "pending at intake"
+    }
+  },
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev406 CI and target resource evidence pending. Pending refusal deliberately retires listener rather than risk reassigning a queued connection. Trusted caller still supplies token; no negotiation or durable operation ledger.",
+    "No external networking, TLS, hardware runtime or physical/product/independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

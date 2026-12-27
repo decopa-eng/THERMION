@@ -18,9 +18,15 @@ class ChallengeListener final {
     candidate::NetworkTick expiry_{};
     std::uint64_t watermark_{};
     std::uint16_t port_{};
+    std::optional<candidate::SessionToken> reserved_{};
+    candidate::NetworkTick reserved_deadline_{};
     [[nodiscard]] candidate::CredentialPort scoped_credentials() const noexcept;
     [[nodiscard]] bool live(std::optional<candidate::NetworkTick>) noexcept;
     void retire() noexcept;
+    [[nodiscard]] bool eligible(candidate::SessionToken,candidate::NetworkTick,candidate::NetworkTick) const noexcept;
+    [[nodiscard]] ChallengeAccept accept_snapshot(candidate::SessionToken,candidate::NetworkTick,
+        std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] ChallengeTcpResult step_active(std::optional<candidate::NetworkTick>) noexcept;
 public:
     // Explicit raw qualification fixture; not trusted provisioning.
     ChallengeListener(candidate::NetworkStatusPort,candidate::CredentialPort,candidate::ApiStatusPort,
@@ -35,6 +41,12 @@ public:
     [[nodiscard]] ChallengeAccept accept_once(candidate::SessionToken,candidate::NetworkTick deadline,
         std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] ChallengeTcpResult step(std::optional<candidate::NetworkTick>) noexcept;
+    // Trusted caller supplies the independently assigned token once.
+    // No accept or watermark consumption during reservation. While reserved,
+    // only poll_reserved may drive accept/dispatch; stop abandons the queue.
+    [[nodiscard]] bool reserve(candidate::SessionToken,candidate::NetworkTick deadline,
+        std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] ChallengeTcpResult poll_reserved(std::optional<candidate::NetworkTick>) noexcept;
     void stop() noexcept;
 };
 }
