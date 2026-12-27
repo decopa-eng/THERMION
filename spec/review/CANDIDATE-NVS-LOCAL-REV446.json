@@ -25,5 +25,17 @@
   ],
   "physical_operation_authorized": false,
   "product_acceptance": false,
-  "independent_acceptance": false
+  "independent_acceptance": false,
+  "review": {
+    "input_commit": "f50f434192cfc3b0ba9e85c41d3d27eed18c5c5a",
+    "run_id": 52170116594,
+    "native_checks": 7090,
+    "simulated_update_checks": 136,
+    "parser_tests": 14,
+    "target_job": 161323025089,
+    "target_conclusion": "failure",
+    "failure": "ESP32-C3 GCC 15.2 size-optimized compilation reports array-bounds errors in generic offset-based serialization helpers, referencing 18-byte type for 28-byte fault field. No target artifact accepted.",
+    "correction": "Compile-time field offsets and array extents; fixed std::get indices and compile-time high-bit canonical byte/roundtrip checks. Preserve exact record layouts and strict warnings; no suppression.",
+    "status": "CORRECTED_EXACT_CI_PENDING"
+  }
 }

@@ -2,6 +2,8 @@
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 #include <array>
 #include <limits>
+#include <type_traits>
+#include <utility>
 namespace thm::qualification {
 namespace {
 struct Busy {bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy(){flag=false;}};
@@ -10,26 +12,45 @@ struct Busy {bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy
 constexpr char partition[]="thm_local",space[]="records",pref_key[]="preferences",fault_key[]="fault_history";
 using PrefBytes=std::array<std::uint8_t,18>;
 using FaultBytes=std::array<std::uint8_t,28>;
-template<class B,class U> void put(B& b,std::size_t pos,U value) noexcept {
-    for(std::size_t i=sizeof(U);i;--i){b[pos+i-1]=static_cast<std::uint8_t>(value&0xffU);value>>=8;}
+// Field offsets and extents are compile-time invariants. Expand fixed
+// byte indices rather than passing a runtime offset to a generic loop:
+// the size-optimized RISC-V compiler diagnosed mismatched array extents.
+template<std::size_t Pos,std::size_t N,class U>
+constexpr void put(std::array<std::uint8_t,N>& b,U value) noexcept {
+    static_assert(std::is_unsigned_v<U> && Pos<=N && sizeof(U)<=N-Pos);
+    [&]<std::size_t... I>(std::index_sequence<I...>) noexcept {
+        ((std::get<Pos+I>(b)=static_cast<std::uint8_t>(value>>((sizeof(U)-1-I)*8))),...);
+    }(std::make_index_sequence<sizeof(U)>{});
 }
-template<class U,class B> U get(B const& b,std::size_t pos) noexcept {
-    U value{};
-    for(std::size_t i=0;i<sizeof(U);++i)value=static_cast<U>((value<<8)|b[pos+i]);
-    return value;
+template<class U,std::size_t Pos,std::size_t N>
+constexpr U get(std::array<std::uint8_t,N> const& b) noexcept {
+    static_assert(std::is_unsigned_v<U> && Pos<=N && sizeof(U)<=N-Pos);
+    return [&]<std::size_t... I>(std::index_sequence<I...>) noexcept {
+        return static_cast<U>((U{} | ... | (static_cast<U>(std::get<Pos+I>(b))<<((sizeof(U)-1-I)*8))));
+    }(std::make_index_sequence<sizeof(U)>{});
 }
 constexpr bool valid(MockConfigRecord const& r) noexcept {
     return r.schema==mock_config_schema&&r.generation&&r.preferences.detail_level<=3&&
         (r.preferences.display_enabled||r.preferences.detail_level==0);
 }
-PrefBytes encode(MockConfigRecord const& r) noexcept {
-    PrefBytes b{'T','H','P','1'};put(b,4,r.schema);put(b,8,r.generation);
+constexpr PrefBytes encode(MockConfigRecord const& r) noexcept {
+    PrefBytes b{'T','H','P','1'};put<4>(b,r.schema);put<8>(b,r.generation);
     b[16]=r.preferences.display_enabled?1U:0U;b[17]=r.preferences.detail_level;return b;
 }
-FaultBytes encode(FaultRecord const& r) noexcept {
-    FaultBytes b{'T','H','F','1'};put(b,4,r.schema);put(b,8,r.domain);
-    put(b,16,r.revision);put(b,24,r.reasons);return b;
+constexpr FaultBytes encode(FaultRecord const& r) noexcept {
+    FaultBytes b{'T','H','F','1'};put<4>(b,r.schema);put<8>(b,r.domain);
+    put<16>(b,r.revision);put<24>(b,r.reasons);return b;
 }
+// Canonical byte layout is unchanged, including high-bit fields and the
+// final fault-mask byte. Both host and target compile these assertions.
+static_assert(encode(MockConfigRecord{1,0x8123456789abcdefULL,{true,3}})==
+    PrefBytes{'T','H','P','1',0,0,0,1,0x81,0x23,0x45,0x67,0x89,0xab,0xcd,0xef,1,3});
+constexpr auto fault_vector=encode(FaultRecord{1,0x8123456789abcdefULL,0xfedcba9876543210ULL,0x001abcdeU});
+static_assert(fault_vector==FaultBytes{'T','H','F','1',0,0,0,1,0x81,0x23,0x45,0x67,0x89,0xab,0xcd,0xef,
+    0xfe,0xdc,0xba,0x98,0x76,0x54,0x32,0x10,0,0x1a,0xbc,0xde});
+static_assert(get<std::uint64_t,8>(fault_vector)==0x8123456789abcdefULL&&
+    get<std::uint64_t,16>(fault_vector)==0xfedcba9876543210ULL&&
+    get<MockFaultMask,24>(fault_vector)==0x001abcdeU);
 template<class B> bool read_blob(nvs_handle_t h,char const* key,B& b,std::size_t& size) noexcept {
     size=b.size();return h&&nvs_get_blob(h,key,b.data(),&size)==ESP_OK;
 }
@@ -42,7 +63,7 @@ ConfigRead NvsLocalStorage::read_config_raw(nvs_handle_t h) const noexcept {
     if(!read_blob(h,pref_key,b,size))return {};
     if(size!=b.size()||b[0]!='T'||b[1]!='H'||b[2]!='P'||b[3]!='1'||b[16]>1)
         return {ConfigReadStatus::corrupt,{}};
-    MockConfigRecord r{get<std::uint32_t>(b,4),get<std::uint64_t>(b,8),{b[16]==1,b[17]}};
+    MockConfigRecord r{get<std::uint32_t,4>(b),get<std::uint64_t,8>(b),{b[16]==1,b[17]}};
     return valid(r)?ConfigRead{ConfigReadStatus::record,r}:ConfigRead{ConfigReadStatus::corrupt,{}};
 }
 FaultRead NvsLocalStorage::read_fault_raw(nvs_handle_t h) const noexcept {
@@ -50,7 +71,7 @@ FaultRead NvsLocalStorage::read_fault_raw(nvs_handle_t h) const noexcept {
     if(!read_blob(h,fault_key,b,size))return {};
     if(size!=b.size()||b[0]!='T'||b[1]!='H'||b[2]!='F'||b[3]!='1')
         return {ConfigReadStatus::corrupt,{}};
-    FaultRecord r{get<std::uint32_t>(b,4),get<std::uint64_t>(b,8),get<std::uint64_t>(b,16),get<MockFaultMask>(b,24)};
+    FaultRecord r{get<std::uint32_t,4>(b),get<std::uint64_t,8>(b),get<std::uint64_t,16>(b),get<MockFaultMask,24>(b)};
     return valid_fault_record(r,domain_)?FaultRead{ConfigReadStatus::record,r}:FaultRead{ConfigReadStatus::corrupt,{}};
 }
 NvsLocalStorage::~NvsLocalStorage(){close();}
