@@ -101,6 +101,15 @@ using namespace thm::qualification;
         {
             ChallengeClient client(provisioning,{},{});
             if(client.begin({},5,0))return 13;
+            LocalClientExchange exchange(client);
+            if(auto issued=provisioning.issue_bound_request(ApiOperation::status,0,5,0,true)){
+                // Invalid provisioning must never issue a request. Retain
+                // these entry points in the target link qualification.
+                if(exchange.begin_issued(1,*issued,5,0))return 18;
+                ChallengeListener listener(wifi.port(),provisioning,{},modes,5,{});
+                if(listener.reserve_issued(*issued,5,0))return 18;
+                return 18;
+            }
         }
         {
             ChallengeListener listener(wifi.port(),provisioning,{},modes,5,{});

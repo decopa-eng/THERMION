@@ -35,6 +35,24 @@ struct ProvisionCheckpointPort {
     std::optional<ProvisionCheckpoint> (*load)(void*) noexcept{};
     bool (*replace)(void*,ProvisionCheckpoint const&,ProvisionCheckpoint const&) noexcept{};
 };
+class PeerProvisionOwner;
+// Immutable local issuance record, not a wire credential or signature.
+// The issuing owner must outlive all copies. Only that live owner's
+// current signed generation and epoch can admit it into the bound path.
+class IssuedLocalRequest final {
+    friend class PeerProvisionOwner;
+    friend class LocalClientExchange;
+    friend class ChallengeListener;
+    PeerProvisionOwner const* owner_;
+    std::uint64_t generation_;
+    candidate::AuthEpoch epoch_;
+    candidate::ApiRequest request_;
+    IssuedLocalRequest(PeerProvisionOwner const* owner,std::uint64_t generation,
+        candidate::AuthEpoch const& epoch,candidate::ApiRequest request) noexcept:
+        owner_(owner),generation_(generation),epoch_(epoch),request_(request){}
+public:
+    [[nodiscard]] candidate::SessionToken token() const noexcept{return request_.token;}
+};
 // Serialized trust boundary. Root and scope are out-of-band inputs.
 // The journal-backed overload requires an existing trusted checkpoint,
 // including explicit generation-zero initialization by a separate authority.
@@ -42,6 +60,7 @@ class PeerProvisionOwner final {
     friend class ChallengeClient;
     friend class SignedReplyServer;
     friend class ChallengeListener;
+    friend class LocalClientExchange;
     // Single copy of immutable root/scope, retained across transitions.
     ProvisionCheckpoint checkpoint_{};
     // Keep the 64-bit counter next to the aligned checkpoint, before
@@ -56,6 +75,7 @@ class PeerProvisionOwner final {
     [[nodiscard]] bool advance(ProvisionCheckpoint const&) noexcept;
     [[nodiscard]] bool consistent() noexcept;
     void retire() noexcept;
+    [[nodiscard]] bool matches_issued(IssuedLocalRequest const&) const noexcept;
     // Serialized peers call only after their final live checked credential
     // read, with no intervening provider callback. Not a network grant.
     [[nodiscard]] bool operation_available(candidate::ApiCredential const&,std::uint64_t,bool client) const noexcept;
@@ -87,7 +107,11 @@ public:
     // is consumed at issuance, strictly above every role's watermark;
     // never retry or infer authority from a token.
     // Unique within this owner/generation, not a durable operation ledger.
+    // Raw qualification helper: use issue_bound_request for immutable provenance.
     [[nodiscard]] std::optional<candidate::ApiRequest> issue_local_request(
+        candidate::ApiOperation,std::uint64_t mode_generation,candidate::NetworkTick expiry,
+        std::optional<candidate::NetworkTick> now,bool local_approval) noexcept;
+    [[nodiscard]] std::optional<IssuedLocalRequest> issue_bound_request(
         candidate::ApiOperation,std::uint64_t mode_generation,candidate::NetworkTick expiry,
         std::optional<candidate::NetworkTick> now,bool local_approval) noexcept;
     [[nodiscard]] std::optional<PeerProvision> current() const noexcept{return busy_?std::nullopt:active_;}

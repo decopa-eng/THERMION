@@ -1399,10 +1399,10 @@ void peer_provision_tests(){
               !issuer.issue_local_request(ApiOperation::status,0,0,0,true)&&
               !issuer.issue_local_request(ApiOperation::status,0,11,0,true),
               "issuer denies approval shape and expiry violations");
-        auto first=issuer.issue_local_request(ApiOperation::status,0,5,0,true);
-        auto second=issuer.issue_local_request(ApiOperation::status,0,5,0,true);
-        check(first&&second&&first->token==SessionToken{L::http,id,1,1}&&
-              second->token==SessionToken{L::http,id,1,2},"issuer derives matching session and monotonic operations");
+        auto first=issuer.issue_bound_request(ApiOperation::status,0,5,0,true);
+        auto second=issuer.issue_bound_request(ApiOperation::status,0,5,0,true);
+        check(first&&second&&first->token()==SessionToken{L::http,id,1,1}&&
+              second->token()==SessionToken{L::http,id,1,2},"issuer derives matching session and monotonic operations");
         if(!first||!second)std::abort();
         NetworkStatusOwner local_wifi(20);thm::MockModes local_modes(7);
         ApiModeStatusOwner local_status(local_modes,3);PlatformEntropy local_entropy;
@@ -1412,9 +1412,23 @@ void peer_provision_tests(){
         ChallengeClient local_client(issuer,seed,local_entropy.port());
         ChallengeListener local_listener(local_wifi.port(),issuer,local_status.port(),local_modes,5,server_seed);
         check(local_listener.open(9,0),"issued exchange listener");
+        // A distinct live owner with identical credentials cannot accept
+        // another owner's unsigned issued record.
+        PeerProvisionOwner foreign(root,scope);
+        check(foreign.install(record,sig,0,0,true),"foreign issuance owner fixture");
+        auto foreign_request=foreign.issue_bound_request(ApiOperation::status,0,5,0,true);
+        if(!foreign_request)std::abort();
+        {
+            LocalClientExchange rejected(local_client);
+            check(!local_listener.reserve_issued(*foreign_request,5,0)&&
+                  !rejected.begin_issued(local_listener.port(),*foreign_request,110,100)&&
+                  local_listener.accept_once(first->token(),5,0)==ChallengeAccept::pending,
+                  "foreign issuer record opens no connection and reserves no token");
+        }
         for(auto const& req:std::array{*first,*second}){
             LocalClientExchange exchange(local_client);
-            check(local_listener.reserve(req.token,5,0)&&exchange.begin(local_listener.port(),req,110,100),
+            check(!local_listener.reserve_issued(req,6,0)&&
+                  local_listener.reserve_issued(req,5,0)&&exchange.begin_issued(local_listener.port(),req,110,100),
                   "issued request reserves matching server and client");
             ChallengeTcpResult result{ChallengeTcpProgress::pending,{}};
             for(unsigned i=0;i<200&&result.progress==ChallengeTcpProgress::pending;++i){
@@ -1425,7 +1439,7 @@ void peer_provision_tests(){
             }
             check(result.progress==ChallengeTcpProgress::verified&&result.claim.has_value(),
                   "issued request verified over actual TCP");
-            check(!local_listener.reserve(req.token,5,0),"issued server operation cannot replay");
+            check(!local_listener.reserve_issued(req,5,0),"issued server operation cannot replay");
         }
         local_listener.stop();
         auto third=issuer.issue_local_request(ApiOperation::stop,1,5,0,true);
@@ -1434,9 +1448,33 @@ void peer_provision_tests(){
         replacement.credential.epoch[0]^=0x55;replacement.credential.stop=false;
         check(issuer.install(replacement,sign_record(scope,replacement),1,0,true),"issuer rotation");
         check(!issuer.issue_local_request(ApiOperation::stop,1,5,0,true),"issuer respects rotated permission");
-        auto fresh=issuer.issue_local_request(ApiOperation::status,0,5,0,true);
-        check(fresh&&fresh->token.operation==1,"new signed generation starts new issuance domain");
-        check(issuer.revoke(2,0,true)&&!issuer.issue_local_request(ApiOperation::status,0,5,0,true),
+        auto fresh=issuer.issue_bound_request(ApiOperation::status,0,5,0,true);
+        check(fresh&&fresh->token()==first->token(),"new signed generation starts new issuance domain");
+        if(!fresh)std::abort();
+        {
+            ChallengeClient rotated_client(issuer,seed,local_entropy.port());
+            ChallengeListener rotated_listener(local_wifi.port(),issuer,local_status.port(),local_modes,5,server_seed);
+            check(rotated_listener.open(9,0),"rotated issued listener");
+            LocalClientExchange rejected(rotated_client);
+            check(!rotated_listener.reserve_issued(*first,5,0)&&
+                  !rejected.begin_issued(rotated_listener.port(),*first,110,100)&&
+                  rotated_listener.accept_once(fresh->token(),5,0)==ChallengeAccept::pending,
+                  "old unsigned issuance cannot consume fresh numeric token");
+            LocalClientExchange exchange(rotated_client);
+            check(rotated_listener.reserve_issued(*fresh,5,0)&&
+                  exchange.begin_issued(rotated_listener.port(),*fresh,110,100),
+                  "fresh bound issuance admitted");
+            ChallengeTcpResult result{ChallengeTcpProgress::pending,{}};
+            for(unsigned i=0;i<200&&result.progress==ChallengeTcpProgress::pending;++i){
+                result=exchange.step(100);
+                if(result.progress==ChallengeTcpProgress::pending){
+                    (void)rotated_listener.poll_reserved(0);usleep(1000);
+                }
+            }
+            check(result.progress==ChallengeTcpProgress::verified&&result.claim,
+                  "fresh generation bound issuance verified");
+        }
+        check(issuer.revoke(2,0,true)&&!issuer.issue_bound_request(ApiOperation::status,0,5,0,true),
               "revoked issuer refuses");
     }
     {

@@ -81,7 +81,10 @@ public:
     explicit LocalClientExchange(ChallengeClient& client) noexcept:tcp_(client){}
     LocalClientExchange(LocalClientExchange const&)=delete;
     LocalClientExchange& operator=(LocalClientExchange const&)=delete;
+    // Raw qualification entry. Prefer the immutable issuer-bound path.
     [[nodiscard]] bool begin(std::uint16_t port,candidate::ApiRequest,candidate::NetworkTick deadline,
+        std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] bool begin_issued(std::uint16_t port,IssuedLocalRequest const&,candidate::NetworkTick deadline,
         std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] ChallengeTcpResult step(std::optional<candidate::NetworkTick>) noexcept;
     void cancel(std::optional<candidate::NetworkTick>) noexcept;

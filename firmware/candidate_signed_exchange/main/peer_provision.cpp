@@ -154,6 +154,18 @@ std::optional<ApiRequest> PeerProvisionOwner::issue_local_request(ApiOperation o
     // client/server cryptographic, TTL, live authority and mode checks.
     return ApiRequest{{c.lane,c.network,c.session,issued_operation_},operation,mode_generation,expiry};
 }
+std::optional<IssuedLocalRequest> PeerProvisionOwner::issue_bound_request(ApiOperation operation,
+    std::uint64_t mode_generation,NetworkTick expiry,std::optional<NetworkTick> now,bool local_approval) noexcept {
+    auto request=issue_local_request(operation,mode_generation,expiry,now,local_approval);
+    // No callback or mutation between issuance and snapshot.
+    if(!request||!active_)return {};
+    return IssuedLocalRequest(this,active_->credential.generation,active_->credential.epoch,*request);
+}
+bool PeerProvisionOwner::matches_issued(IssuedLocalRequest const& request) const noexcept {
+    return !busy_&&!retired_&&active_&&request.owner_==this&&
+        request.generation_==active_->credential.generation&&request.epoch_==active_->credential.epoch&&
+        request.request_.token.operation&&request.request_.token.operation<=issued_operation_;
+}
 bool PeerProvisionOwner::operation_available(ApiCredential const& credential,std::uint64_t operation,bool client) const noexcept {
     return !busy_&&!retired_&&active_&&active_->credential==credential&&
         operation>(client?client_operation_:server_operation_);

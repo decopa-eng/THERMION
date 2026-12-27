@@ -127,6 +127,14 @@ ChallengeTcpResult ChallengeListener::step_active(std::optional<NetworkTick> now
     if(!server_.public_key())retire();
     return result;
 }
+bool ChallengeListener::reserve_issued(IssuedLocalRequest const& issued,NetworkTick deadline,
+    std::optional<NetworkTick> now) noexcept {
+    if(busy_||reserved_||active_||!provision_||!provision_->matches_issued(issued)||
+       deadline>issued.request_.expiry)return false;
+    // reserve copies the token before its live credential callback and
+    // repeats current authority/clock/watermark checks.
+    return reserve(issued.request_.token,deadline,now);
+}
 bool ChallengeListener::reserve(SessionToken token,NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
     if(busy_||reserved_||active_)return false;
     Busy busy(busy_);

@@ -46,6 +46,9 @@ public:
     // only poll_reserved may drive accept/dispatch; stop abandons the queue.
     [[nodiscard]] bool reserve(candidate::SessionToken,candidate::NetworkTick deadline,
         std::optional<candidate::NetworkTick>) noexcept;
+    // Immutable issuer-bound admission; raw reserve remains a fixture path.
+    [[nodiscard]] bool reserve_issued(IssuedLocalRequest const&,candidate::NetworkTick deadline,
+        std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] ChallengeTcpResult poll_reserved(std::optional<candidate::NetworkTick>) noexcept;
     void stop() noexcept;
 };

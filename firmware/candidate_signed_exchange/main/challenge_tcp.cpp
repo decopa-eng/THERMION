@@ -180,6 +180,15 @@ void ChallengeTcp::cancel(std::optional<NetworkTick> now) noexcept {
     if(!clock(now))return;
     close_stream(now);
 }
+bool LocalClientExchange::begin_issued(std::uint16_t port,IssuedLocalRequest const& issued,
+    NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
+    if(busy_||phase_!=Phase::idle)return false;
+    const auto* owner=tcp_.client_->provision_owner();
+    if(!owner||!owner->matches_issued(issued)){phase_=Phase::terminal;return false;}
+    // The raw begin snapshots by value before its live credential callback.
+    // The fixed client credential is checked again there and at signing.
+    return begin(port,issued.request_,deadline,now);
+}
 bool LocalClientExchange::begin(std::uint16_t port,ApiRequest request,NetworkTick deadline,
     std::optional<NetworkTick> now) noexcept {
     if(busy_||phase_!=Phase::idle)return false;
