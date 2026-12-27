@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "revision": 341,
+  "status": "NATIVE_MQTT_LOOPBACK_CLIENT_IMPLEMENTED_VERIFICATION_PENDING",
+  "policy": "THM-POL-002",
+  "candidate_commit": "a72956bd396f9365ae65923d8ba48fbfed7fb29a",
+  "input_commit": "800db8f76f7d998163be821df8001a6ea354a1d5",
+  "new_source_blobs": {
+    ".github/workflows/software-loopback-mqtt.yml": "8194e477f09f77816867e3cbad68021f74468ca7",
+    "firmware/software_candidate/components/thm_mqtt/include/thm/loopback_mqtt.hpp": "91a0354f95e3530941b1c9d62ae252069510f247",
+    "firmware/software_candidate/components/thm_mqtt/loopback_mqtt.cpp": "45aae8d433ee7170dcfb125cfcf71c75e2e62fd1",
+    "firmware/software_candidate/loopback_mqtt/CMakeLists.txt": "387f3784e05fd14b72d0d81941a1bfff3feea2bd",
+    "firmware/software_candidate/tests/loopback_mqtt_tests.cpp": "de0b243a46f2120bad23949369179cf3e6fcd6d2"
+  },
+  "source_comparison": "Five new files, no prior pins changed.",
+  "technical_change": "MQTT 3.1.1 clean session CONNECT and strict CONNACK, exact Bambu device report SUBSCRIBE QoS0 and packet ID matched SUBACK, bounded canonical remaining length, exact topic QoS0 non-retained report, DISCONNECT, one monotonic deadline, nonblocking partial I/O and loopback-only peer check. Actual Bambu owner linked in TCP fixture tests, malformed handshakes, truncation, wrong topic, retained and oversized frames, invalid identity, no-send checks.",
+  "ci": {
+    "run_id": 52055546742,
+    "jobs": [
+      {
+        "id": 160956389082,
+        "name": "native (OFF)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 160956389443,
+        "name": "native (ON)",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "verified": false
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34"
+    ],
+    "closed": 17,
+    "remaining": 8
+  },
+  "new_software_closures": 0,
+  "related_open_packages": [
+    "BIND-30",
+    "BIND-58"
+  ],
+  "historical_counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 0,
+    "new_partial_assertion_anchors": 0,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 1,
+    "bindings_with_partial_fixture_assertion": 37,
+    "bindings_without_partial_fixture_assertion": 25
+  },
+  "limitations": [
+    "New tests awaiting exact hosted CI. Local TCP fixture broker only; no TLS, credentials, actual printer broker, reconnect, keepalive, persistent session, broader message capacity, target SDK provider or runtime admission. Fixed test-only client ID. Caller owns fresh socket and must close after every result. No command publication, no physical or product admission."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
