@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "revision": 361,
+  "status": "REVIEWED_CANDIDATE_CI_PENDING",
+  "policy": "THM-POL-002",
+  "input_commit": "7a2c53f388030cef1b3952bd555ec33f4083718f",
+  "task": "INT-344-B",
+  "finding": "ChallengeClient credential provider callback preceded capture of caller pin and derivation from seed, so aliased caller inputs could be substituted before validation.",
+  "change": "Snapshot pin and derive key before credential callback; validate derived public key against returned credential; no additional retained seed copy.",
+  "regression": "Native fixture mutates supplied pin and zeroes supplied seed during credential callback; requires original pinned server to accept request and client to verify signed status.",
+  "previous_verified_receipt": "spec/review/CANDIDATE-CHALLENGE-LISTENER-REV360-VERIFIED.json",
+  "verification": "Source review only; exact hosted native OFF/ON and isolated target link required.",
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Server and listener provisioning callback boundary still requires separate review.",
+    "No hardware RNG, trusted provisioning, persistent replay, TLS, target runtime, physical, product or independent acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

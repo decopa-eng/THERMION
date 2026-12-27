@@ -637,6 +637,33 @@ void client_lifecycle(){
     SignedReplyServer server(wifi.port(),store.port(),status.port(),modes,5,server_seed);
     ChallengeClient client(store.port(),pin,seed,source);entropy.client=&client;
     auto req=[&](ApiOperation op=ApiOperation::status){return ApiRequest{t,op,op==ApiOperation::stop?modes.view().generation:0,5};};
+    // A credential callback can alias and change the caller's provisioning
+    // arguments. The construction-time pin and seed must remain authoritative.
+    {
+        auto supplied_pin=pin;auto supplied_seed=seed;
+        struct MutatingCredential {
+            CredentialPort source;AuthKey* pin;AuthKey* seed;unsigned calls{};
+        } mutation{store.port(),&supplied_pin,&supplied_seed};
+        CredentialPort port{&mutation,[](void const* p) noexcept -> std::optional<ApiCredential>{
+            auto& x=*static_cast<MutatingCredential const*>(p);
+            *x.pin=key;x.seed->fill(0);
+            return x.source.current();
+        }};
+        Entropy probe_entropy;auto probe_source=source;probe_source.context=&probe_entropy;
+        SignedReplyServer probe_server(wifi.port(),store.port(),status.port(),modes,5,server_seed);
+        ChallengeClient probe(port,supplied_pin,supplied_seed,probe_source);
+        check(supplied_pin==key&&!nonzero_auth_bytes(supplied_seed),"provider changed caller provisioning inputs");
+        auto wire=probe.begin(req(),110,100);
+        check(wire.has_value(),"client uses original provisioning input snapshot");
+        if(wire){
+            auto reply=probe_server.handle_wire(t,*wire,true,0);
+            check(reply.has_value(),"original pin binding accepted by original server");
+            if(reply){
+                auto claim=probe.finish(std::span(reply->bytes).first(reply->size),true,101);
+                check(claim&&claim->claim().claim==ClaimedReply::status,"original pin verifies signed response");
+            }
+        }
+    }
     auto first=client.begin(req(),110,100);
     check(first&&entropy.calls==1&&entropy.nested_denied,"first reservation and reentry");
     check(!client.begin(req(),110,100)&&entropy.calls==1,"one outstanding");

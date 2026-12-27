@@ -6,16 +6,21 @@ namespace {
 struct Busy{bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy(){flag=false;}};
 }
 ChallengeClient::ChallengeClient(CredentialPort c,AuthKey const& pin,AuthKey const& seed,ChallengeEntropyPort e) noexcept:
-    credentials_(c),entropy_(e),bound_(c.current()),pin_(pin){
+    credentials_(c),entropy_(e),pin_(pin){
     AuthKey derived{};
     static_assert(crypto_sign_SECRETKEYBYTES==64&&crypto_sign_SEEDBYTES==32&&crypto_sign_PUBLICKEYBYTES==32);
+    // Consume caller-owned seed and snapshot the pin before invoking the
+    // credential provider. A callback may mutate the caller's input storage.
+    // Do not retain a second copy of the seed.
+    if(!nonzero_auth_bytes(seed)||!entropy_.context||!entropy_.fill||sodium_init()<0||
+       crypto_core_ed25519_is_valid_point(pin_.data())!=1||
+       crypto_sign_seed_keypair(derived.data(),secret_.data(),seed.data())!=0||
+       derived==pin_){retire();return;}
+    bound_=credentials_.current();
     if(!bound_||!bound_->generation||!bound_->network.link||!bound_->network.address||
        !bound_->session||!bound_->expiry||bound_->lane!=TransportLane::http||
        (!bound_->status&&!bound_->stop)||!nonzero_auth_bytes(bound_->epoch)||
-       !nonzero_auth_bytes(seed)||!entropy_.context||!entropy_.fill||sodium_init()<0||
-       crypto_core_ed25519_is_valid_point(pin_.data())!=1||
-       crypto_sign_seed_keypair(derived.data(),secret_.data(),seed.data())!=0||
-       derived!=bound_->key||derived==pin_){retire();return;}
+       derived!=bound_->key){retire();return;}
     ready_=true;
 }
 ChallengeClient::~ChallengeClient(){retire();}
