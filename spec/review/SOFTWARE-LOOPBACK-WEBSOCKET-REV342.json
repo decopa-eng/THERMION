@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "revision": 342,
+  "status": "NATIVE_WEBSOCKET_LOOPBACK_CLIENT_IMPLEMENTED_VERIFICATION_PENDING",
+  "policy": "THM-POL-002",
+  "candidate_commit": "78a2872397c1b03b0416c485b2104c29bb42b7c8",
+  "input_commit": "3dbd8b9e7abb216d0516fd519ff5c18a660a35c4",
+  "previous_closure": {
+    "path": "spec/review/SOFTWARE-CLOSURE-REV341.json",
+    "blob_sha": "be9dea8ae61782f2044ca9519dbf4ea0c149a4ce"
+  },
+  "new_source_blobs": {
+    ".github/workflows/software-loopback-websocket.yml": "7ee637ef53478da66c788823d4607c4b32a1c412",
+    "firmware/software_candidate/components/thm_websocket/include/thm/loopback_websocket.hpp": "95dbf2df7516c523a955014cdea5224b2fb6716e",
+    "firmware/software_candidate/components/thm_websocket/loopback_websocket.cpp": "64fd5dffb1314ff974a5549ffd5e4567ac92e908",
+    "firmware/software_candidate/loopback_websocket/CMakeLists.txt": "48464c56c935af3a42a8ba4735cc506b88a89db4",
+    "firmware/software_candidate/tests/loopback_websocket_tests.cpp": "b43330d1777b9a57c8eb78fd91da76932fbd91dd"
+  },
+  "source_comparison": "Five added files only; no prior source/workflow pins changed.",
+  "technical_change": "Original restricted one-shot IPv4 loopback RFC 6455 receive-only client for normalized advisory fixture path. Fresh OpenSSL random key and masked close, exact handshake acceptance transform, bounded headers and strict no-extension upgrade profile, bounded final unmasked UTF-8 text frame, close acknowledgement, absolute monotonic deadline, partial nonblocking I/O. Tests written for actual normalized Klipper and Snapmaker session/advisory owners, handshake failure, extension/duplicate/oversized headers, frame errors, replay, receipt expiry and no-send validation.",
+  "ci": {
+    "run_id": 52056142186,
+    "jobs": [
+      {
+        "id": 160958296723,
+        "name": "native (OFF)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 160958296879,
+        "name": "native (ON)",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "verified": false
+  },
+  "previous_guard": {
+    "run_id": 52055953951,
+    "job_id": 160957707589,
+    "negative_cases_rejected": 16,
+    "conclusion": "success"
+  },
+  "previous_docs_run": 52055953983,
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58"
+    ],
+    "closed": 19,
+    "remaining": 6
+  },
+  "related_open_packages": [
+    "BIND-31",
+    "BIND-59"
+  ],
+  "new_software_closures": 0,
+  "historical_counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 0,
+    "new_partial_assertion_anchors": 0,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 1,
+    "bindings_with_partial_fixture_assertion": 37,
+    "bindings_without_partial_fixture_assertion": 25
+  },
+  "limitations": [
+    "CI not yet verified. Local normalized fixture only; no real printer endpoint, vendor JSON-RPC, TLS, credentials, fragmentation, ping/pong, reconnect, general HTTP upgrade headers, target SDK provider, field or product admission. The RFC 6455 SHA-1 transform is not authentication. Caller owns fresh connected socket and closes on every outcome."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
