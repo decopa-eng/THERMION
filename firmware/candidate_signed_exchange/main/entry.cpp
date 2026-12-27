@@ -1,6 +1,7 @@
 #include "signed_http_exchange.hpp"
 #include "owned_loopback_exchange.hpp"
 #include "loopback_listener.hpp"
+#include "unverified_http_reply.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
@@ -19,6 +20,7 @@ int exchange_fixture() noexcept {
     if(listener.open(5,0)||listener.port()||
        listener.accept_once({TransportLane::http,{1,1},1,1},5,0)!=thm::qualification::LocalAccept::retired)return 3;
     listener.stop();
+    if(thm::qualification::decode_unverified_http_reply({},ApiOperation::status,true))return 4;
     return candidate_signed_fixture();
 }
 #ifdef ESP_PLATFORM

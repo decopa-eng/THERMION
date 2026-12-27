@@ -1,6 +1,7 @@
 #include "signed_http_exchange.hpp"
 #include "owned_loopback_exchange.hpp"
 #include "loopback_listener.hpp"
+#include "unverified_http_reply.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <type_traits>
@@ -89,10 +90,19 @@ void exercise(){
     std::string expected(header);expected+="28\r\n\r\n";
     std::array<char,28> body{};body[0]=2;body[1]=1;body[2]=3;body[3]=5;body[11]=static_cast<char>(modes.view().generation);body[27]=9;
     expected.append(body.data(),body.size());
-    check(deliver(ApiOperation::status,false,X::replied)==expected,"exact binary status response");
+    auto status_wire=deliver(ApiOperation::status,false,X::replied);
+    check(status_wire==expected,"exact binary status response");
+    auto decode=thm::qualification::decode_unverified_http_reply(
+        {reinterpret_cast<std::uint8_t const*>(status_wire.data()),status_wire.size()},ApiOperation::status,true);
+    check(decode&&decode->claim==thm::qualification::ClaimedReply::status&&decode->intent==3&&decode->flags==5&&
+          decode->generation==modes.view().generation&&decode->captured_at==0&&decode->expiry==9,"actual unverified status decode");
     check(deliver(ApiOperation::stop,true,X::closed_without_reply).empty()&&!modes.view().stop_asserted(),"bad signature no reply or STOP");
     expected=std::string(header)+"2\r\n\r\n";expected.push_back(2);expected.push_back(2);
-    check(deliver(ApiOperation::stop,false,X::replied)==expected&&modes.view().stop_asserted(),"mock STOP receipt");
+    auto stop_wire=deliver(ApiOperation::stop,false,X::replied);
+    check(stop_wire==expected&&modes.view().stop_asserted(),"mock STOP receipt");
+    decode=thm::qualification::decode_unverified_http_reply(
+        {reinterpret_cast<std::uint8_t const*>(stop_wire.data()),stop_wire.size()},ApiOperation::stop,true);
+    check(decode&&decode->claim==thm::qualification::ClaimedReply::mock_stop,"actual unverified STOP decode");
     check(status.capture(ev),"capture stopped");
     {Pair p;check(owner.begin(p.fd[0],t,5,0)&&owner.cancel()&&!owner.begin(p.fd[0],t,5,0),"cancel consumes operation");++t.operation;}
     {Pair p;int capacity=2048;
@@ -347,6 +357,42 @@ void listener_credential_lifetime(){
      check(listener.accept_once({L::http,id,2,1},4,0)==A::rejected,"wrong credential session");
      check(listener.step(5)==X::closed_without_reply&&!listener.port(),"credential boundary closes");}
 }
+void response_parser(){
+    using thm::qualification::decode_unverified_http_reply;
+    using thm::qualification::ClaimedReply;
+    constexpr std::string_view header="HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nCache-Control: no-store\r\nConnection: close\r\nContent-Length: ";
+    std::string wire(header);wire+="28\r\n\r\n";
+    const auto offset=wire.size();
+    std::array<char,28> body{};body[0]=2;body[1]=1;body[2]=3;body[3]=5;
+    body[4]=1;body[19]=4;body[27]=9;
+    wire.append(body.data(),body.size());
+    auto parse=[](std::string_view s,ApiOperation op=ApiOperation::status,bool eof=true){
+        return decode_unverified_http_reply({reinterpret_cast<std::uint8_t const*>(s.data()),s.size()},op,eof);
+    };
+    auto out=parse(wire);
+    check(out&&out->claim==ClaimedReply::status&&out->generation==(std::uint64_t{1}<<56)&&out->captured_at==4&&out->expiry==9,"big-endian fields");
+    check(!parse(wire,ApiOperation::status,false)&&!parse(wire,ApiOperation::stop),"EOF and operation required");
+    for(std::size_t i=0;i<wire.size();++i)check(!parse(std::string_view(wire).substr(0,i)),"truncated response");
+    for(std::size_t i=0;i<offset;++i){auto bad=wire;bad[i]^=1;check(!parse(bad),"header mutation");}
+    check(!parse(wire+"x")&&!parse(std::string(193,'x')),"trailing and oversized");
+    for(unsigned i=0;i<256;++i){
+        auto bad=wire;bad[offset+3]=static_cast<char>(i);
+        check(parse(bad).has_value()==(i==5),"active flags");
+        bad=wire;bad[offset+2]=static_cast<char>(i);
+        check(parse(bad).has_value()==(i>=1&&i<=4),"intent range");
+    }
+    auto bad=wire;bad[offset]=3;check(!parse(bad),"version");
+    bad=wire;bad[offset+1]=2;check(!parse(bad),"outcome");
+    bad=wire;bad[offset+4]=0;check(!parse(bad),"zero generation");
+    bad=wire;bad[offset+27]=4;check(!parse(bad),"expiry equals capture");
+    bad=wire;bad[offset+27]=3;check(!parse(bad),"expiry before capture");
+    bad=wire;bad[offset+2]=0;bad[offset+3]=0;bad[offset+27]=0;check(parse(bad).has_value(),"stopped");
+    bad[offset+3]=3;check(!parse(bad),"contradictory stopped");
+    bad[offset+3]=4;check(!parse(bad),"stopped expiry flag");
+    std::string stop(header);stop+="2\r\n\r\n";stop.push_back(2);stop.push_back(2);
+    check(parse(stop,ApiOperation::stop).has_value()&&!parse(stop)&&!parse(stop,ApiOperation::stop,false),"STOP syntax only");
+    check(!parse(stop+"x",ApiOperation::stop),"STOP trailing");
+}
 }
 int exchange_fixture() noexcept;
-int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
