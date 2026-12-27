@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "revision": 418,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "059408e4c16e2872a7e0524f4d859394b8fd28f3",
+  "task": "INT-344-B",
+  "change": "Bind TCP client cleanup and reply processing to exact pending session token; use existing storage and passive identity check; stale adapter cannot cancel a newer pending request.",
+  "tests": "Two focused actual TCP cases: stale step and stale destructor preserve new reservation and verified response; existing native/target CI only, no unrelated manual reruns.",
+  "previous_ci": {
+    "rev417": {
+      "run_id": 52126457680,
+      "native_checks": 6820,
+      "native_jobs_successful": 2,
+      "parser_tests": 14,
+      "target": "pending at intake"
+    },
+    "rev416": {
+      "workflows_successful": 34,
+      "total_workflows": 34
+    }
+  },
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev418 CI and resource evidence pending. Serialized exclusive driver remains required; no general concurrency guarantee.",
+    "No physical rollback-resistant anchor, external networking, TLS, target runtime or physical/product/independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

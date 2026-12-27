@@ -94,7 +94,7 @@ std::optional<OwnedStream> LoopbackConnector::take(std::optional<NetworkTick> no
 }
 ChallengeTcp::~ChallengeTcp(){close_stream(last_);}
 void ChallengeTcp::close_stream(std::optional<NetworkTick> now) noexcept {
-    if(stream_.valid()&&client_)(void)client_->cancel(now);
+    if(stream_.valid()&&client_&&client_->owns_pending(token_))(void)client_->cancel(now);
     stream_.reset();used_=0;token_={};deadline_=0;
 }
 bool ChallengeTcp::clock(std::optional<NetworkTick> now) noexcept {
@@ -119,6 +119,7 @@ bool ChallengeTcp::begin_client(OwnedStream&& incoming,ApiRequest req,NetworkTic
     if(!clock(now)||deadline<=*now||!take(static_cast<OwnedStream&&>(incoming)))return false;
     auto request=client_->begin(req,deadline,now);
     if(!request){stream_.reset();return false;}
+    token_=req.token; // Bind cancellation and reply processing to this socket's operation.
     if(!send_once(stream_.fd_,*request)||shutdown(stream_.fd_,SHUT_WR)!=0){close_stream(now);return false;}
     deadline_=deadline;return true;
 }
@@ -151,7 +152,7 @@ ChallengeTcpResult ChallengeTcp::step(std::optional<NetworkTick> now) noexcept {
     Busy busy(busy_);
     if(!clock(now)||!stream_.valid())return {};
     if(server_&&!server_->tick(now)){close_stream(now);return {};}
-    if(*now>=deadline_||(client_&&!client_->awaiting(now))){close_stream(now);return {};}
+    if(*now>=deadline_||(client_&&(!client_->owns_pending(token_)||!client_->awaiting(now)))){close_stream(now);return {};}
     const auto capacity=client_?input_.size():challenged_request_size+1;
     auto n=recv(stream_.fd_,input_.data()+used_,capacity-used_,MSG_DONTWAIT);
     if(n<0){

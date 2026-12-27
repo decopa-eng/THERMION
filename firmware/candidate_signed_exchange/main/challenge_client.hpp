@@ -13,6 +13,7 @@ struct ChallengeEntropyPort {
 // peer's request expiry are separate domains. No key export or raw signing.
 class ChallengeClient final {
     friend class LocalClientExchange;
+    friend class ChallengeTcp;
     candidate::CredentialPort credentials_;
     ChallengeEntropyPort entropy_;
     std::optional<candidate::ApiCredential> bound_;
@@ -27,6 +28,9 @@ class ChallengeClient final {
     bool busy_{},ready_{},retired_{},provisioned_{};
     [[nodiscard]] PeerProvisionOwner* provision_owner() const noexcept;
     [[nodiscard]] bool signing_current() const noexcept;
+    // Passive identity check: a stale transport must never cancel or read
+    // a different pending operation, even when callers violate exclusivity.
+    [[nodiscard]] bool owns_pending(candidate::SessionToken) const noexcept;
     void retire() noexcept;
     [[nodiscard]] bool observe(std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] bool request_allowed(candidate::ApiRequest const&) const noexcept;

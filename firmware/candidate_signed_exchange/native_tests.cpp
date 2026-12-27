@@ -1074,6 +1074,30 @@ void challenge_tcp_tests(){
      auto claim=client.finish(std::span(received).first(used),eof,101);
      check(claim&&claim->claim().claim==ClaimedReply::status&&claim->claim().intent==0,"fragmented response verifies refreshed stopped snapshot");}
     ++t.operation;
+    // Deliberately violate the exclusive-driver contract to verify stale
+    // adapter cleanup cannot consume a different valid pending operation.
+    for(unsigned scenario=0;scenario<2;++scenario){
+        TcpPair abandoned;TcpPair fresh;
+        int old_fd=abandoned.client;
+        ChallengeTcp current(client);
+        {
+            ChallengeTcp old(client);
+            check(old.begin_client(take_client(abandoned),req(),110,101)&&client.cancel(101),
+                  "old TCP operation explicitly abandoned");
+            ++t.operation;
+            check(s.begin_server(fresh.release(),t,5,0)&&
+                  current.begin_client(take_client(fresh),req(),110,101),
+                  "new TCP operation starts on same client");
+            if(scenario==0)check(old.step(101).progress==T::refused&&closed_fd(old_fd),
+                                 "stale TCP step closes only its own socket");
+            // Scenario 1 exercises stale destructor without a prior step.
+        }
+        check(closed_fd(old_fd)&&client.awaiting(101),
+              "stale TCP cleanup preserves new pending operation");
+        check(pump(s,0).progress==T::sent&&pump(current,101).progress==T::verified,
+              "new TCP response verifies after stale cleanup");
+        ++t.operation;
+    }
     {TcpPair p;int cf=p.client,sf=p.server;check(s.begin_server(p.release(),t,5,0)&&c.begin_client(take_client(p),req(),110,101),"rotation both waiting");
      auto next=epoch;next[0]=8;check(store.install({2,key,next,id,L::http,1,10,true,true},1,true),"TCP rotate");
      check(c.step(101).progress==T::refused&&closed_fd(cf),"rotation retires waiting client");

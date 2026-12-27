@@ -53,6 +53,10 @@ bool ChallengeClient::signing_current() const noexcept {
     auto const* owner=provision_owner();
     return !owner||(bound_&&owner->signed_operation_current(*bound_,watermark_));
 }
+bool ChallengeClient::owns_pending(SessionToken token) const noexcept {
+    return pending_&&bound_&&token.lane==bound_->lane&&token.network==bound_->network&&
+        token.session==bound_->session&&token.operation&&token.operation==watermark_;
+}
 bool ChallengeClient::request_allowed(ApiRequest const& request) const noexcept {
     auto const token=request.token;
     return bound_&&token.lane==TransportLane::http&&token.network==bound_->network&&token.session==bound_->session&&
