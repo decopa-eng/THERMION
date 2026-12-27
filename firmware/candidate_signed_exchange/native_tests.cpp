@@ -742,6 +742,11 @@ void challenge_tcp_tests(){
      check(pump(s,0).progress==T::sent&&modes.view().stop_asserted(),"mock STOP only");
      auto result=pump(c,101);check(result.claim&&result.claim->claim().claim==ClaimedReply::mock_stop,"verified TCP mock claim");}
     ++t.operation;
+    {TcpPair p;check(s.begin_server(p.release(),t,5,0)&&c.begin_client(take_client(p),req(),110,101),"stale status begin");
+     check(pump(s,0).progress==T::refused,"post STOP stale snapshot rejected");
+     check(pump(c,101).progress==T::refused,"stale status produces no verified reply");}
+    check(status.capture(ev)&&modes.view().stop_asserted(),"refresh stopped snapshot");
+    ++t.operation;
     {TcpPair p;auto frame=client.begin(req(),110,101);
      if(!frame)std::abort();
      check(s.begin_server(p.release(),t,5,0),"fragmented begin");
@@ -751,7 +756,13 @@ void challenge_tcp_tests(){
      check(p.send_request(data.substr(17)),"remaining request");
      check(s.step(0).progress==T::pending&&s.step(0).progress==T::pending,"complete without EOF no dispatch");
      check(shutdown(p.client,SHUT_WR)==0&&pump(s,0).progress==T::sent,"EOF permits dispatch");
-     check(client.cancel(101),"test reservation cleared");}
+     std::array<std::uint8_t,260> received{};std::size_t used{};bool eof=false;
+     for(unsigned i=0;i<8&&used<received.size()&&p.readable(p.client);++i){
+         auto n=recv(p.client,received.data()+used,received.size()-used,MSG_DONTWAIT);
+         if(n==0){eof=true;break;}if(n<0)break;used+=static_cast<std::size_t>(n);
+     }
+     auto claim=client.finish(std::span(received).first(used),eof,101);
+     check(claim&&claim->claim().claim==ClaimedReply::status&&claim->claim().intent==0,"fragmented response verifies refreshed stopped snapshot");}
     ++t.operation;
     {TcpPair p;int cf=p.client,sf=p.server;check(s.begin_server(p.release(),t,5,0)&&c.begin_client(take_client(p),req(),110,101),"rotation both waiting");
      auto next=epoch;next[0]=8;check(store.install({2,key,next,id,L::http,1,10,true,true},1,true),"TCP rotate");
