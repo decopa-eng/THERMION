@@ -20,20 +20,32 @@ ProvisionBytes encode_peer_provision(AuthKey const& scope,PeerProvision const& p
 namespace {
 constexpr std::array<std::uint8_t,8> checkpoint_magic{'T','H','M','C','P','0','0','1'};
 constexpr std::size_t checkpoint_payload=112;
+void write_checkpoint_payload(std::span<std::uint8_t,checkpoint_payload> out,ProvisionCheckpoint const& p) noexcept {
+    std::size_t i{};
+    auto append=[&](auto const& v){for(auto b:v)out[i++]=b;};
+    append(checkpoint_magic);append(p.root);append(p.scope);
+    for(unsigned shift=64;shift;){shift-=8;out[i++]=static_cast<std::uint8_t>(p.generation>>shift);}
+    append(p.last_epoch);
+}
 }
 bool valid_checkpoint(ProvisionCheckpoint const& p) noexcept {
     return nonzero_auth_bytes(p.scope)&&crypto_core_ed25519_is_valid_point(p.root.data())==1&&
         (p.generation||!nonzero_auth_bytes(p.last_epoch));
 }
 CheckpointBytes encode_checkpoint(ProvisionCheckpoint const& p) noexcept {
-    CheckpointBytes out{};std::size_t i{};
-    auto append=[&](auto const& v){for(auto b:v)out[i++]=b;};
-    append(checkpoint_magic);append(p.root);append(p.scope);
-    for(unsigned shift=64;shift;){shift-=8;out[i++]=static_cast<std::uint8_t>(p.generation>>shift);}
-    append(p.last_epoch);
+    CheckpointBytes out{};
+    write_checkpoint_payload(std::span(out).first<checkpoint_payload>(),p);
     static_assert(checkpoint_payload+crypto_hash_sha256_BYTES==CheckpointBytes{}.size());
     crypto_hash_sha256(out.data()+checkpoint_payload,out.data(),checkpoint_payload);
     return out;
+}
+AuthKey checkpoint_digest(ProvisionCheckpoint const& p) noexcept {
+    std::array<std::uint8_t,checkpoint_payload> payload{};
+    write_checkpoint_payload(payload,p);
+    AuthKey digest{};
+    static_assert(crypto_hash_sha256_BYTES==AuthKey{}.size());
+    crypto_hash_sha256(digest.data(),payload.data(),payload.size());
+    return digest;
 }
 std::optional<ProvisionCheckpoint> decode_checkpoint(std::span<std::uint8_t const> data) noexcept {
     if(data.size()!=CheckpointBytes{}.size())return {};

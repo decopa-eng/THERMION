@@ -37,12 +37,8 @@ ProvisionCheckpointPort BlobCheckpoint::test_port() & noexcept {
         }};
 }
 CheckpointAnchor checkpoint_anchor(ProvisionCheckpoint const& p) noexcept {
-    auto bytes=encode_checkpoint(p);
-    CheckpointAnchor result{p.generation,{}};
     // Canonical SHA-256 commits root, scope, generation and epoch.
-    for(std::size_t i=0;i<result.digest.size();++i)
-        result.digest[i]=bytes[bytes.size()-result.digest.size()+i];
-    return result;
+    return {p.generation,checkpoint_digest(p)};
 }
 bool AnchoredCheckpoint::providers_valid() const noexcept {
     return data_.context&&data_.load&&data_.replace&&anchor_.context&&anchor_.load&&anchor_.advance&&

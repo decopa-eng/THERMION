@@ -26,6 +26,8 @@ using CheckpointBytes=std::array<std::uint8_t,144>;
 // Typed validation is independent of serialization and checksum verification.
 [[nodiscard]] bool valid_checkpoint(ProvisionCheckpoint const&) noexcept;
 [[nodiscard]] CheckpointBytes encode_checkpoint(ProvisionCheckpoint const&) noexcept;
+// SHA-256 of the same 112 canonical payload bytes, without the full wire record.
+[[nodiscard]] candidate::AuthKey checkpoint_digest(ProvisionCheckpoint const&) noexcept;
 [[nodiscard]] std::optional<ProvisionCheckpoint> decode_checkpoint(std::span<std::uint8_t const>) noexcept;
 struct ProvisionCheckpointPort {
     void* context{};

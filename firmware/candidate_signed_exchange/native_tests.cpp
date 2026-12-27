@@ -1250,6 +1250,28 @@ void peer_provision_tests(){
         check(EVP_Digest(bytes.data(),112,independent_digest.data(),&digest_size,EVP_sha256(),nullptr)==1&&
               digest_size==independent_digest.size()&&checkpoint_anchor(initial).digest==independent_digest,
               "independent checkpoint digest");
+        // Independently construct canonical bytes, including high-bit generation
+        // values and nonzero epochs; both public paths must agree exactly.
+        for(auto generation:std::array<std::uint64_t,5>{0,1,0x0102030405060708ULL,0x8000000000000000ULL,0xffffffffffffffffULL}){
+            auto value=initial;value.generation=generation;
+            if(generation)for(std::size_t i=0;i<value.last_epoch.size();++i)
+                value.last_epoch[i]=static_cast<std::uint8_t>(i+1);
+            CheckpointBytes expected{};
+            constexpr std::string_view magic="THMCP001";
+            std::size_t pos{};
+            for(char ch:magic)expected[pos++]=static_cast<std::uint8_t>(ch);
+            for(auto byte:root)expected[pos++]=byte;
+            for(auto byte:scope)expected[pos++]=byte;
+            for(unsigned i=0;i<8;++i)expected[pos++]=static_cast<std::uint8_t>(generation>>(56U-8U*i));
+            for(auto byte:value.last_epoch)expected[pos++]=byte;
+            AuthKey hash{};unsigned size{};
+            check(pos==112&&EVP_Digest(expected.data(),pos,hash.data(),&size,EVP_sha256(),nullptr)==1&&
+                  size==hash.size(),"independent checkpoint payload digest");
+            std::copy(hash.begin(),hash.end(),expected.begin()+112);
+            check(encode_checkpoint(value)==expected&&checkpoint_digest(value)==hash&&
+                  checkpoint_anchor(value)==CheckpointAnchor{generation,hash}&&decode_checkpoint(expected)==value,
+                  "checkpoint wire and direct anchor digest parity");
+        }
         auto invalid=initial;invalid.root={};
         check(!valid_checkpoint(invalid)&&!decode_checkpoint(encode_checkpoint(invalid)),"invalid root rejected by typed and wire validators");
         invalid=initial;invalid.scope={};
