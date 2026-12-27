@@ -1,7 +1,7 @@
 """Audit isolated component resolution and link; not target runtime."""
 import hashlib,json,os,pathlib,re,shlex,subprocess,sys
 import yaml
-from stack_evidence import stack_for_command
+from stack_evidence import stack_for_command, compare_resources
 root=pathlib.Path(sys.argv[1]).resolve()
 sdk=pathlib.Path(os.environ["IDF_PATH"]).resolve()
 def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -52,3 +52,6 @@ assert sections
 print("THERMION_SIGNED_EXCHANGE_TARGET_LINK "+json.dumps({"scope":"ISOLATED_SIGNED_EXCHANGE_LINK_ONLY","component_version":dep["version"],"component_hash":dep["component_hash"],"dependency_lock_sha256":digest(root/"dependencies.lock"),"component_tree_sha256":tree_hash,"component_files":len(inventory),"license_hashes":license_files,"first_party":found,"dependency_units":external,"sdk_units":sdk_count,"elf_sha256":digest(elf),"elf_bytes":elf.stat().st_size,"section_bytes":sections,"runtime_executed":False,"authentication_admitted":False,"physical_operation_authorized":False},sort_keys=True))
 
 print("THERMION_SIGNED_EXCHANGE_STACK "+json.dumps({"scope":"FIRST_PARTY_GCC_FUNCTION_FRAMES_ONLY","units":stack,"call_chain_bound":False,"runtime_executed":False},sort_keys=True))
+
+baseline=json.loads((root/"resource_baseline_rev377.json").read_text())
+print("THERMION_SIGNED_EXCHANGE_RESOURCE_DELTA "+json.dumps(compare_resources(baseline,sections,stack,tree_hash),sort_keys=True))

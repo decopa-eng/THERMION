@@ -45,3 +45,55 @@ def stack_for_command(command, args, build):
     if not report.is_file():
         raise ValueError(f"missing stack evidence: {report}")
     return parse_stack_usage(report.read_text(encoding="utf-8"))
+
+
+RESOURCE_SECTIONS = (".flash.text", ".flash.rodata", ".dram0.data", ".dram0.bss", ".iram0.text")
+
+
+def nonnegative_int(value):
+    if type(value) is not int or value < 0:
+        raise ValueError("invalid resource count")
+    return value
+
+
+def compare_resources(baseline, sections, units, component_tree_sha256):
+    """Compare exact compiler evidence; added/removed units are not zero-byte units."""
+    if (baseline["schema_version"] != 1
+            or baseline["scope"] != "ISOLATED_FIRST_PARTY_COMPILER_EVIDENCE"
+            or baseline["component_tree_sha256"] != component_tree_sha256):
+        raise ValueError("incompatible resource baseline")
+    previous = baseline["units"]
+    if not previous or not units:
+        raise ValueError("empty resource inventory")
+    section_delta = {k: nonnegative_int(sections[k]) -
+                     nonnegative_int(baseline["section_bytes"][k])
+                     for k in RESOURCE_SECTIONS}
+    common = {}
+    for name in sorted(previous.keys() & units.keys()):
+        before, after = previous[name], units[name]
+        old_max = nonnegative_int(before["max_frame_bytes"])
+        new_max = nonnegative_int(after["largest_frames"][0]["bytes"])
+        common[name] = {
+            "before_max_frame_bytes": old_max,
+            "after_max_frame_bytes": new_max,
+            "delta_max_frame_bytes": new_max-old_max,
+            "before_largest_function": before["largest_function"],
+            "after_largest_function": after["largest_frames"][0]["function"],
+            "delta_dynamic_unbounded": nonnegative_int(after["dynamic_unbounded"]) -
+                                       nonnegative_int(before["dynamic_unbounded"]),
+            "delta_dynamic_bounded": nonnegative_int(after["dynamic_bounded"]) -
+                                     nonnegative_int(before["dynamic_bounded"]),
+            "delta_functions": nonnegative_int(after["functions"]) -
+                               nonnegative_int(before["functions"]),
+        }
+    return {"scope": "ISOLATED_ELF_AND_PER_UNIT_GCC_FRAME_COMPARISON",
+            "baseline_revision": baseline["revision"],
+            "baseline_commit": baseline["commit"],
+            "baseline_job_id": baseline["job_id"],
+            "section_delta_bytes": section_delta,
+            "static_dram_delta_bytes": section_delta[".dram0.data"] + section_delta[".dram0.bss"],
+            "flash_text_rodata_delta_bytes": section_delta[".flash.text"] + section_delta[".flash.rodata"],
+            "common_units": common,
+            "added_units": sorted(units.keys() - previous.keys()),
+            "removed_units": sorted(previous.keys() - units.keys()),
+            "runtime_executed": False, "call_chain_bound": False}

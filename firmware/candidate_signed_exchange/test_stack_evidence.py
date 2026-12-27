@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from stack_evidence import parse_stack_usage, stack_for_command
+from stack_evidence import parse_stack_usage, stack_for_command, compare_resources, RESOURCE_SECTIONS
 
 
 class StackEvidenceTests(unittest.TestCase):
@@ -34,6 +34,32 @@ class StackEvidenceTests(unittest.TestCase):
                 stack_for_command(command, ["g++", "-o", "a.cpp.obj"], build)
             with self.assertRaises(ValueError):
                 stack_for_command(command, args + ["-o", "a.cpp.obj"], build)
+
+    def test_resource_comparison(self):
+        before = dict(max_frame_bytes=64, largest_function="old.cpp:1:1:old()",
+                      functions=2, dynamic_unbounded=1, dynamic_bounded=0)
+        sections = dict.fromkeys(RESOURCE_SECTIONS, 100)
+        baseline = dict(schema_version=1, scope="ISOLATED_FIRST_PARTY_COMPILER_EVIDENCE",
+                        revision=377, commit="baseline", job_id=1,
+                        component_tree_sha256="pinned", section_bytes=sections,
+                        units={"a.cpp": before, "removed.cpp": before})
+        after = parse_stack_usage("new.cpp:2:1:new()\t32\tstatic\n")
+        current = dict(sections)
+        current[".dram0.bss"] = 90
+        current[".flash.text"] = 104
+        delta = compare_resources(baseline, current, {"a.cpp": after, "added.cpp": after}, "pinned")
+        self.assertEqual(delta["static_dram_delta_bytes"], -10)
+        self.assertEqual(delta["flash_text_rodata_delta_bytes"], 4)
+        self.assertEqual(delta["common_units"]["a.cpp"]["delta_max_frame_bytes"], -32)
+        self.assertEqual(delta["common_units"]["a.cpp"]["delta_dynamic_unbounded"], -1)
+        self.assertEqual(delta["added_units"], ["added.cpp"])
+        self.assertEqual(delta["removed_units"], ["removed.cpp"])
+        self.assertFalse(delta["runtime_executed"])
+        with self.assertRaises(ValueError):
+            compare_resources(baseline, current, {"a.cpp": after}, "changed")
+        current[".dram0.bss"] = -1
+        with self.assertRaises(ValueError):
+            compare_resources(baseline, current, {"a.cpp": after}, "pinned")
 
 
 if __name__ == "__main__":
