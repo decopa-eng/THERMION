@@ -59,6 +59,8 @@ public:
     candidate::CredentialPort port() const &&=delete;
     // Live checked read for bound peers; no cross-domain clock comparison.
     [[nodiscard]] candidate::CredentialPort checked_port() & noexcept;
+    // Server-domain clock and durable consistency in one guarded read.
+    [[nodiscard]] std::optional<candidate::ApiCredential> checked_at(std::optional<candidate::NetworkTick>) noexcept;
     candidate::CredentialPort checked_port() &&=delete;
 };
 }

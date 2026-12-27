@@ -28,6 +28,7 @@ class SignedReplyServer final {
     bool busy_{},ready_{},retired_{};
     [[nodiscard]] candidate::SessionReadPort input() noexcept;
     [[nodiscard]] candidate::CredentialPort scoped_credentials() const noexcept;
+    [[nodiscard]] bool observe_authority(std::optional<candidate::NetworkTick>) noexcept;
     void retire() noexcept;
     candidate::SignedApiIngress ingress_;
 public:

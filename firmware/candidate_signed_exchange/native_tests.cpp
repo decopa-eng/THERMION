@@ -1130,9 +1130,11 @@ void peer_provision_tests(){
             check(!restarted.current()&&!restarted.install(record,sig,0,0,true),"actual file reopen denies old generation");
             auto fresh=record;fresh.credential.generation=3;fresh.credential.epoch[0]=9;
             check(restarted.install(fresh,sign_record(scope,fresh),2,0,true),"actual file fresh generation");
+            NetworkStatusOwner file_wifi(20);
+            check(file_wifi.submit({id,1,0,LinkPhase::addressed},0),"isolated file fixture network");
             ChallengeClient stored_client(restarted,seed,entropy.port());
-            SignedReplyServer stored_server(wifi.port(),restarted,status.port(),modes,5,server_seed);
-            ChallengeListener stored_listener(wifi.port(),restarted,status.port(),modes,5,server_seed);
+            SignedReplyServer stored_server(file_wifi.port(),restarted,status.port(),modes,5,server_seed);
+            ChallengeListener stored_listener(file_wifi.port(),restarted,status.port(),modes,5,server_seed);
             check(stored_server.public_key()==pin&&stored_listener.open(9,0),"file backed peers active");
             check(unlinkat(fd,"checkpoint.bin",0)==0,"delete live checkpoint");
             check(!stored_client.begin({{L::http,id,1,1},ApiOperation::status,0,5},110,100)&&!restarted.current(),"client checked read detects deletion without external tick");
@@ -1148,10 +1150,11 @@ void peer_provision_tests(){
         bool fail{},lie{};
         PeerProvisionOwner* owner{};
         bool hidden{};
+        unsigned reads{};
     };
     Journal journal{ProvisionCheckpoint{root,scope,0,{}}};
     ProvisionCheckpointPort port{&journal,[](void* p) noexcept{
-        return static_cast<Journal*>(p)->saved;
+        auto& x=*static_cast<Journal*>(p);++x.reads;return x.saved;
     },[](void* p,ProvisionCheckpoint const& before,ProvisionCheckpoint const& after) noexcept{
         auto& x=*static_cast<Journal*>(p);
         if(x.owner)x.hidden=!x.owner->current()&&!x.owner->port().current()&&!x.owner->tick(0);
@@ -1162,6 +1165,19 @@ void peer_provision_tests(){
     {
         PeerProvisionOwner first(root,scope,port);journal.owner=&first;
         check(first.install(record,sig,0,0,true)&&journal.hidden&&journal.saved->generation==1,"checkpoint written before publication");
+        NetworkStatusOwner counted_wifi(20);
+        check(counted_wifi.submit({id,1,0,LinkPhase::addressed},0),"counted network fixture");
+        SignedReplyServer counted(counted_wifi.port(),first,status.port(),modes,5,server_seed);
+        auto reads=journal.reads;
+        check(!counted.handle_wire({}, {},false,0)&&counted.public_key()==pin&&journal.reads-reads==1,
+              "wire preflight exactly one journal read");
+        reads=journal.reads;
+        check(!counted.handle({}, {},0)&&counted.public_key()==pin&&journal.reads-reads==1,
+              "typed preflight exactly one journal read");
+        ChallengeListener counted_listener(counted_wifi.port(),first,status.port(),modes,5,server_seed);
+        reads=journal.reads;
+        check(counted_listener.open(9,0)&&journal.reads-reads==2,"listener open two independent one-read checks");
+        counted_listener.stop();
         check(first.revoke(1,1,true)&&journal.saved->generation==2&&!first.current(),"revocation checkpoint");
         journal.owner=nullptr;
     }
@@ -1193,6 +1209,24 @@ void peer_provision_tests(){
         journal.saved.reset();
         PeerProvisionOwner missing(root,scope,port);
         check(!missing.tick(0)&&!missing.current(),"no implicit journal initialization");
+    }
+    {
+        journal.saved=ProvisionCheckpoint{root,scope,0,{}};
+        PeerProvisionOwner live(root,scope,port);
+        check(live.install(record,sig,0,0,true),"network callback deletion fixture");
+        struct Callback {Journal* journal;bool erase;};
+        Callback cb{&journal,false};
+        NetworkStatusPort network{&cb,[](void* p,std::optional<NetworkTick> now) noexcept -> std::optional<NetworkStatus>{
+            auto& x=*static_cast<Callback*>(p);
+            if(x.erase)x.journal->saved.reset();
+            if(!now)return {};
+            return NetworkStatus{LinkPhase::addressed,{1,1},*now,0};
+        }};
+        SignedReplyServer guarded(network,live,status.port(),modes,5,server_seed);
+        check(guarded.public_key()==pin,"callback fixture signer");
+        cb.erase=true;
+        check(!guarded.handle_wire({}, {},false,0)&&!guarded.public_key()&&!live.current(),
+              "network callback deletion detected by final combined read");
     }
 }
 int main(){peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

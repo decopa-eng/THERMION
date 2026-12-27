@@ -43,9 +43,11 @@ void ChallengeListener::retire() noexcept {
 }
 bool ChallengeListener::live(std::optional<NetworkTick> now) noexcept {
     if(retired_)return false;
-    if((provision_&&!provision_->tick(now))||!now||(last_&&*now<*last_)||!bound_||*now>=expiry_||*now>=bound_->expiry||
-       addressed_identity(network_.current(now),now)!=bound_->network||
-       credentials_.current()!=bound_||!server_.public_key()){
+    const bool clock_ok=now&&(!last_||*now>=*last_);
+    const bool network_ok=clock_ok&&bound_&&*now<expiry_&&*now<bound_->expiry&&
+        addressed_identity(network_.current(now),now)==bound_->network;
+    auto current=provision_?provision_->checked_at(now):credentials_.current();
+    if(!network_ok||!bound_||current!=bound_||!server_.public_key()){
         retire();return false;
     }
     last_=now;return true;

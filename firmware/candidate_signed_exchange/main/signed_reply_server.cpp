@@ -50,6 +50,16 @@ SignedReplyServer::~SignedReplyServer(){retire();}
 std::optional<AuthKey> SignedReplyServer::public_key() const noexcept {
     return ready_&&!retired_?std::optional<AuthKey>{public_}:std::nullopt;
 }
+bool SignedReplyServer::observe_authority(std::optional<NetworkTick> now) noexcept {
+    // Observe network callbacks before the final checked credential read.
+    // Never cache authority across provider callbacks or public operations.
+    const bool clock_ok=now&&(!last_now_||*now>=*last_now_);
+    const bool network_ok=clock_ok&&bound_&&*now<bound_->expiry&&
+        addressed_identity(network_.current(now),now)==bound_->network;
+    auto current=provision_?provision_->checked_at(now):credentials_.current();
+    if(!network_ok||!bound_||current!=bound_){retire();return false;}
+    last_now_=now;return true;
+}
 std::optional<ChallengeReplyBytes> SignedReplyServer::handle_wire(SessionToken token,
     std::span<std::uint8_t const> bytes,bool eof,std::optional<NetworkTick> now) noexcept {
     if(busy_||!ready_||retired_)return {};
@@ -58,10 +68,7 @@ std::optional<ChallengeReplyBytes> SignedReplyServer::handle_wire(SessionToken t
     auto request=decode_challenge_request(token,bytes,eof);
     {
         Busy busy(busy_);
-        if((provision_&&!provision_->tick(now))||!now||(last_now_&&*now<*last_now_)||!bound_||*now>=bound_->expiry||
-           addressed_identity(network_.current(now),now)!=bound_->network||
-           credentials_.current()!=bound_){retire();return {};}
-        last_now_=now;
+        if(!observe_authority(now))return {};
     }
     if(!request)return {};
     // Actual handle() rechecks live authority before dispatch.
@@ -78,9 +85,7 @@ std::optional<DetachedServerReply> SignedReplyServer::handle(SignedApiProof proo
     ReplyChallenge nonce,std::optional<NetworkTick> now) noexcept {
     if(busy_||!ready_||retired_)return {};
     Busy busy(busy_);
-    if((provision_&&!provision_->tick(now))||!now||(last_now_&&*now<*last_now_)||!bound_||credentials_.current()!=bound_||
-       *now>=bound_->expiry||addressed_identity(network_.current(now),now)!=bound_->network){retire();return {};}
-    last_now_=now;
+    if(!observe_authority(now))return {};
     auto const token=proof.request.token;
     if(token.network!=bound_->network||token.lane!=TransportLane::http||token.session!=bound_->session||
        !token.operation||token.operation<=operation_)return {};

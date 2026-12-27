@@ -115,6 +115,12 @@ bool PeerProvisionOwner::revoke(std::uint64_t expected,std::optional<NetworkTick
     auto next=checkpoint_;++next.generation;
     return advance(next);
 }
+std::optional<ApiCredential> PeerProvisionOwner::checked_at(std::optional<NetworkTick> now) noexcept {
+    if(busy_)return {};
+    Busy busy(busy_);
+    if(!observe(now)||!active_)return {};
+    return active_->credential;
+}
 CredentialPort PeerProvisionOwner::checked_port() & noexcept {
     return {this,[](void const* p) noexcept -> std::optional<ApiCredential>{
         auto& self=*const_cast<PeerProvisionOwner*>(static_cast<PeerProvisionOwner const*>(p));
