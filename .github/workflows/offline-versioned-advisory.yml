@@ -1,0 +1,49 @@
+name: Offline versioned advisory witness
+on:
+  push:
+    paths:
+      - 'tools/offline/printer_advisory_model.hpp'
+      - 'tools/offline/printer_advisory_schema.hpp'
+      - 'tools/offline/printer_advisory_pipeline.hpp'
+      - 'tools/offline/printer_advisory_consumer.hpp'
+      - 'tools/offline/versioned_printer_advisory.hpp'
+      - 'tools/offline/bounded_session_payload.hpp'
+      - 'tools/offline/transport_session_model.hpp'
+      - 'tools/offline/bounded_json_syntax.hpp'
+      - 'tools/test_versioned_printer_advisory.cpp'
+      - '.github/workflows/offline-versioned-advisory.yml'
+  pull_request:
+    paths:
+      - 'tools/offline/printer_advisory_model.hpp'
+      - 'tools/offline/printer_advisory_schema.hpp'
+      - 'tools/offline/printer_advisory_pipeline.hpp'
+      - 'tools/offline/printer_advisory_consumer.hpp'
+      - 'tools/offline/versioned_printer_advisory.hpp'
+      - 'tools/offline/bounded_session_payload.hpp'
+      - 'tools/offline/transport_session_model.hpp'
+      - 'tools/offline/bounded_json_syntax.hpp'
+      - 'tools/test_versioned_printer_advisory.cpp'
+      - '.github/workflows/offline-versioned-advisory.yml'
+permissions:
+  contents: read
+jobs:
+  offline-versioned:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        sanitizer: [OFF, ON]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compile versioned advisory and ABA regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          opts=()
+          if [[ "${{ matrix.sanitizer }}" == "ON" ]]; then
+            opts=(-fsanitize=address,undefined -fno-omit-frame-pointer -no-pie)
+          fi
+          g++ -std=gnu++23 -O1 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror "${opts[@]}" tools/test_versioned_printer_advisory.cpp -o /tmp/thm-offline-versioned
+          ASAN_OPTIONS=halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 /tmp/thm-offline-versioned
