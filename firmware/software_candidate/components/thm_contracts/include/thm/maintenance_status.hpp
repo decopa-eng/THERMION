@@ -3,7 +3,7 @@
 namespace thm::candidate {
 // Status is a copied observation, never an execution authorization.
 enum class MaintenancePhase : std::uint8_t {
-    idle, refused, admitted_verified_transfer, draining, lease_released,
+    idle, refused, admitted_verified_transfer, draining, lease_released, drained_released,
     selected, running_pending, running_rejected, confirmed, rolled_back, unknown
 };
 struct MaintenanceStatus {
