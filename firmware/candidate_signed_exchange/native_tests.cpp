@@ -854,21 +854,24 @@ void client_lifecycle(){
     check(client.begin(req(),103,102).has_value()&&client.awaiting(102)&&!client.awaiting(103)&&
           !client.finish(bytes,true,103)&&!client.begin(req(),110,103),"exclusive deadline burns operation");
     ++t.operation;
-    check(client.begin(req(),104,103).has_value()&&!client.cancel(104)&&!client.awaiting(104),
+    constexpr NetworkTick expiry_tick=104;
+    check(client.begin(req(),expiry_tick,103).has_value()&&!client.cancel(expiry_tick)&&!client.awaiting(expiry_tick),
           "expired reservation cannot be canceled");
-    check(!client.begin(req(),110,104),"expiry preserves operation watermark");
+    check(!client.begin(req(),110,expiry_tick),"expiry preserves operation watermark");
     ++t.operation;
-    auto stop=client.begin(req(ApiOperation::stop),110,103);check(stop.has_value(),"client STOP reservation");
+    // The expiry fixture has already observed expiry_tick. Never move the
+    // healthy client's local clock backwards to the preceding reservation.
+    auto stop=client.begin(req(ApiOperation::stop),110,expiry_tick);check(stop.has_value(),"client STOP reservation");
     if(stop){
         auto response=server.handle_wire(t,*stop,true,0);check(response&&modes.view().stop_asserted(),"actual mock STOP");
-        if(response){auto result=client.finish(std::span(response->bytes).first(response->size),true,104);
+        if(response){auto result=client.finish(std::span(response->bytes).first(response->size),true,expiry_tick);
             check(result&&result->claim().claim==ClaimedReply::mock_stop,"client verifies mock claim");}
     }
     ++t.operation;
-    check(client.begin(req(),110,104).has_value(),"before rotation");
+    check(client.begin(req(),110,expiry_tick).has_value(),"before rotation");
     auto next_epoch=epoch;next_epoch[0]=4;
     check(store.install({2,key,next_epoch,id,L::http,1,10,true,true},1,true),"client rotate");
-    check(!client.finish(bytes,true,104)&&!client.begin(req(),110,104),"rotation retires client");
+    check(!client.finish(bytes,true,expiry_tick)&&!client.begin(req(),110,expiry_tick),"rotation retires client");
     entropy.client=nullptr;
     {ChallengeClient wrong(store.port(),pin,server_seed,source);check(!wrong.begin(req(),110,104),"wrong private seed");}
     {ChallengeClient same(store.port(),key,seed,source);check(!same.begin(req(),110,104),"server pin separation");}
