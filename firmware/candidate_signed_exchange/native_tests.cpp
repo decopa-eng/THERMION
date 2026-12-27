@@ -14,6 +14,7 @@
 #include "peer_provision.hpp"
 #include "host_checkpoint_file.hpp"
 #include "blob_checkpoint.hpp"
+#include "durable_local_service.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <algorithm>
@@ -2483,42 +2484,50 @@ void peer_provision_tests(){
             nvs_test_store=&disk;
             anchor.saved=checkpoint_anchor(initial);
             {
-                NvsProvisionAuthority authority;
-                check(!authority.authority()&&authority.open_existing("thm_trust","peer",root,scope,trusted,0)&&
-                      disk.ro==1&&disk.rw==1&&disk.closes==1&&disk.live==2&&disk.stages==0,
-                      "NVS authority read-only then writable admission");
-                auto* live=authority.authority();
-                if(!live)std::abort();
-                check(authority.checkpoint_generation(0)==0&&!live->current()&&
-                      live->install(record,sig,0,0,true)&&authority.checkpoint_generation(0)==1&&
-                      disk.saved==encode_checkpoint(next)&&
-                      disk.stages==1&&disk.commits==1&&anchor.saved==checkpoint_anchor(next),
-                      "NVS authority signed install advances anchored record");
-                // Exercise the existing bound runtime with this durable
-                // owner, rather than creating a second volatile owner.
-                NetworkStatusOwner wifi(20);thm::MockModes modes(7);
-                ApiModeStatusOwner status(modes,3);
-                check(wifi.submit({id,1,0,LinkPhase::addressed},0),"NVS authority runtime network");
-                thm::ModeEvidence ev{0,7,true,true};(void)modes.observe(ev);
-                check(status.capture(ev),"NVS authority runtime status");
-                LocalIssuedRuntime runtime(*live,wifi.port(),status.port(),modes,5,seed,server_seed);
-                check(runtime.open(9,0,100)&&runtime.begin(ApiOperation::status,0,5,0,110,100,true),
-                      "NVS authority runtime starts signed exchange");
+                DurableLocalService service;
+                check(service.open_existing("thm_trust","peer",root,scope,trusted)&&
+                      service.generation()==0&&disk.ro==1&&disk.rw==1&&disk.closes==1&&
+                      disk.live==2&&disk.stages==0,"application durable admission");
+                const auto now=platform_monotonic_tick();
+                const auto expiry=platform_deadline(now,10000000);
+                if(!now||!expiry)std::abort();
+                auto clocked=record;clocked.credential.expiry=*expiry;
+                const auto transcript=encode_peer_provision(scope,clocked);
+                const auto signature=sign_record(scope,clocked);
+                ProvisionPackageBytes package{};
+                std::copy(transcript.begin(),transcript.end(),package.begin());
+                std::copy(signature.begin(),signature.end(),package.begin()+transcript.size());
+                NetworkStatusOwner wifi(10000000);thm::MockModes modes(7);
+                ApiModeStatusOwner status(modes,10000000);
+                check(wifi.submit({id,1,*now,LinkPhase::addressed},now),"durable service network");
+                thm::ModeEvidence ev{*now,7,true,true};(void)modes.observe(ev);
+                check(status.capture(ev),"durable service status");
+                check(!service.start(wifi.port(),status.port(),modes,1000000,*expiry,seed,server_seed)&&
+                      !service.install_package(package,0,false)&&disk.stages==0,
+                      "application cannot start or install without admitted grant and approval");
+                check(service.install_package(package,0,true)&&service.generation()==1&&
+                      disk.saved==encode_checkpoint(next)&&disk.stages==1&&disk.commits==1&&
+                      anchor.saved==checkpoint_anchor(next),"application admits signed package durably");
+                check(service.start(wifi.port(),status.port(),modes,1000000,*expiry,seed,server_seed)&&
+                      service.poll_idle()&&!service.revoke(1,true)&&
+                      !service.install_package(package,1,true)&&disk.stages==1&&
+                      service.begin_for(ApiOperation::status,0,1000000,true),
+                      "durable runtime starts and excludes trust mutation during service");
                 ChallengeTcpResult result{ChallengeTcpProgress::pending,{}};
                 for(unsigned i=0;i<200&&result.progress==ChallengeTcpProgress::pending;++i){
-                    result=runtime.step(0,100);
+                    result=service.step();
                     if(result.progress==ChallengeTcpProgress::pending)usleep(1000);
                 }
                 check(result.progress==ChallengeTcpProgress::verified&&result.claim,
-                      "NVS authority runtime verifies signed response");
-                authority.close();
-                check(disk.live==0&&disk.closes==2&&!authority.authority()&&
-                      !live->current()&&!live->checked_port().current()&&!runtime.poll_idle(0,100)&&
-                      !runtime.running()&&!authority.open_existing("thm_trust","peer",root,scope,trusted,0),
-                      "NVS authority close retires borrowed owner and runtime");
-                check(disk.saved==encode_checkpoint(next)&&anchor.saved==checkpoint_anchor(next)&&
-                      !authority.checkpoint_generation(0),
-                      "local authority close does not persist revocation");
+                      "durable application verifies actual signed response");
+                check(service.begin_for(ApiOperation::status,0,1000000,true)&&service.active(),
+                      "durable application pending exchange before shutdown");
+                service.close();
+                check(disk.live==0&&disk.closes==2&&!service.running()&&!service.active()&&
+                      !service.step().claim&&!service.generation()&&
+                      !service.open_existing("thm_trust","peer",root,scope,trusted)&&
+                      disk.saved==encode_checkpoint(next)&&anchor.saved==checkpoint_anchor(next),
+                      "application terminal close cancels service before journal and preserves checkpoint");
             }
             {
                 NvsProvisionAuthority restarted;
@@ -2583,6 +2592,20 @@ void peer_provision_tests(){
                 check(!restarted.checkpoint_generation(0)&&!restarted.authority()&&
                       !live->current()&&disk.live==0,
                       "NVS generation observation denies lost anchor and closes journal");
+            }
+            // Explicit application-level durable revoke of an admitted
+            // checkpoint, without starting a runtime or restoring an active grant.
+            disk=NvsTestStore{encode_checkpoint(next)};
+            anchor.saved=checkpoint_anchor(next);
+            {
+                DurableLocalService service;
+                auto revoked=next;++revoked.generation;
+                check(service.open_existing("thm_trust","peer",root,scope,trusted)&&
+                      !service.revoke(1,false)&&disk.stages==0&&service.revoke(1,true)&&
+                      service.generation()==2&&disk.stages==1&&
+                      disk.saved==encode_checkpoint(revoked)&&anchor.saved==checkpoint_anchor(revoked),
+                      "application explicit durable revocation advances checkpoint");
+                service.stop();service.close();
             }
             // Deny missing namespace and mismatched anchor before opening
             // a writable handle. Neither can create or change a record.
