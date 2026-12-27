@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "revision": 344,
+  "status": "NATIVE_COMPOSITION_VERIFIED_TARGET_LINK_PENDING",
+  "policy": "THM-POL-002",
+  "input_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
+  "candidate_commit": "1cd9cfccc536479ba5bd59137c09bf465702a27b",
+  "previous_closure": {
+    "path": "spec/review/SOFTWARE-CLOSURE-REV343.json",
+    "blob_sha": "2b826fc7993a2f05b38a082941dab4ff219df70a"
+  },
+  "previous_guard": {
+    "run_id": 52056836826,
+    "job_id": 160960513485,
+    "conclusion": "success",
+    "negative_cases_rejected": 16,
+    "checkout_verified": true
+  },
+  "previous_workflows": {
+    "development": 52056836826,
+    "documentation": 52056836902,
+    "neutral": 52056836854,
+    "review_preparation": 52056836849,
+    "successful": 4,
+    "total": 4
+  },
+  "new_source_blobs": {
+    "firmware/candidate_target_link/CMakeLists.txt": "d06459aa5f89e942d00d539a57defebd87297a0a",
+    "firmware/candidate_target_link/sdkconfig.defaults": "ff5526652ec9e051198c1c22ca51f592c9d7619d",
+    "firmware/candidate_target_link/main/CMakeLists.txt": "90e574a78e92bd9949308a5a2b314226d99eb9c0",
+    "firmware/candidate_target_link/main/entry.cpp": "459210dc305375d024ffc40263650fb3a5c79cac",
+    "firmware/candidate_target_link/main/advisory_fixture.cpp": "e45a39d93739cc93ec1b922029aca363550d0734",
+    "firmware/candidate_target_link/native_main.cpp": "fd08b8200f6f7e975da8ecc67698a3fc35584276",
+    "firmware/candidate_target_link/verify_link.py": "6084979148e32befa7adb4ba34cbdd041c8c56fa",
+    "firmware/candidate_target_link/README.md": "19966b36f882792e68708af47f0485c834b7f117",
+    ".github/workflows/software-candidate-target-link.yml": "af069c80f60fc3f7da9d34d3bb3c0b729f131b90"
+  },
+  "technical_change": "Isolated ESP-IDF link-only project: nine existing portable source units and two fixture/entry units; native same fixture OFF/ON, actual four advisory owners, fragment/consume/replay/expiry and modes recheck, strict WebSocket frame parser. Exact inventory and ELF symbol checks. Previous pins unchanged.",
+  "ci": {
+    "run_id": 52057123605,
+    "jobs": [
+      {
+        "id": 160961410287,
+        "name": "native (OFF)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160961410454,
+        "name": "isolated-link",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 160961410457,
+        "name": "native (ON)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "native_verified": [
+      {
+        "id": 160961410287,
+        "profile": "OFF",
+        "checkout_verified": true,
+        "result": 0,
+        "conclusion": "success"
+      },
+      {
+        "id": 160961410457,
+        "profile": "ON",
+        "checkout_verified": true,
+        "result": 0,
+        "conclusion": "success"
+      }
+    ],
+    "native_warning_and_sanitizer_error_markers": 0,
+    "target_verified": false
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24",
+      "BIND-14"
+    ],
+    "closed": 25,
+    "remaining": 0
+  },
+  "inventory_reconciliation": {
+    "historical_original_inventory": 249,
+    "formal_independent_pending": 249,
+    "historical_partial_evidence_gaps": 41,
+    "stable_product_backlog": 342,
+    "product_tasks_closed": 0,
+    "active_p0_work_items": 4,
+    "manifest_original_p0_rows": 5,
+    "scope": "Separate metrics; historical records preserved, no product or independent closure."
+  },
+  "next_actions": [
+    {
+      "id": "INT-344-A",
+      "status": "IN_PROGRESS",
+      "action": "Inspect exact isolated-link job logs; fix target compile/link defects."
+    },
+    {
+      "id": "INT-344-B",
+      "status": "OPEN",
+      "action": "Continue non-actuating SDK/API/transport integration before device qualification."
+    },
+    {
+      "id": "INT-344-C",
+      "status": "OPEN",
+      "action": "Before Snapmaker outbound HTTP, correct unused inherited snapmaker_status_query constant against admitted legacy protocol; preserve historical receipts and reverify changed source."
+    }
+  ],
+  "limitations": [
+    "Native pass is not target runtime evidence. No live Wi-Fi, vendor network, credentials, TLS, physical actuation, binary generation/upload, device execution or accepted product link."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

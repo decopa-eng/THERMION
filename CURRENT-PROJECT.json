@@ -107,8 +107,8 @@
       "WF-14 bounded offline chain verified; real providers/physical gates open",
       "WF-11 isolated provider-neutral advisory observation fixture; no actual provider or output authority"
     ],
-    "priority": "Resolve actual qualified evidence and product admission prerequisites; bounded original non-actuating work only for concrete defects or substantiated requirements.",
-    "blocked": "Product implementation and link not admitted; WF05 qualified actual-unit evidence, WF15 feature/provider selection, D07/D12 applicability and WF02/WF16 independent scope admission remain open. Physical operation not authorized."
+    "priority": "See active_software_first: complete isolated target link and original non-actuating integration before feasible device/field qualification.",
+    "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker."
   },
   "authority": {
     "independent_review": false,
@@ -162,7 +162,7 @@
   "historical_receipts": [
     "DEVELOPMENT-WORKFLOW-RECEIPT.json"
   ],
-  "note": "Live HEAD and actual receipts take precedence; this is an index, not an authorization or new product evidence.",
+  "note": "Live HEAD and actual receipts take precedence. active_software_first is the current THM-POL-002 execution overlay; prior WF snapshots are historical. This is an index, not an authorization or new product evidence.",
   "documentation_verification": {
     "receipt": "DOCUMENTATION-RECEIPT.json",
     "status": "SUCCESS",
@@ -85335,5 +85335,66 @@
         "all_seven_workflows_success": true
       }
     }
+  },
+  "active_software_first": {
+    "policy": "THM-POL-002",
+    "revision": 344,
+    "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
+    "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
+    "closure_guard": {
+      "run_id": 52056836826,
+      "job_id": 160960513485,
+      "negative_cases_rejected": 16,
+      "conclusion": "success"
+    },
+    "scoped_offline_software": {
+      "total": 25,
+      "closed_ids": [
+        "BIND-38",
+        "BIND-36",
+        "BIND-37",
+        "BIND-39",
+        "BIND-60",
+        "BIND-61",
+        "BIND-62",
+        "BIND-20",
+        "BIND-28",
+        "BIND-23",
+        "BIND-25",
+        "BIND-27",
+        "BIND-26",
+        "BIND-33",
+        "BIND-35",
+        "BIND-32",
+        "BIND-34",
+        "BIND-30",
+        "BIND-58",
+        "BIND-31",
+        "BIND-59",
+        "BIND-29",
+        "BIND-57",
+        "BIND-24",
+        "BIND-14"
+      ],
+      "closed": 25,
+      "remaining": 0
+    },
+    "assertions_per_profile": 6851,
+    "ctest_per_profile": 21,
+    "source_pins": 133,
+    "historical_formal_independent_pending": 249,
+    "historical_partial_evidence_gaps": 41,
+    "active_p0_work_items": 4,
+    "original_product_tasks": 342,
+    "product_tasks_closed": 0,
+    "candidate_target_integration": {
+      "receipt": "spec/review/CANDIDATE-TARGET-LINK-REV344.json",
+      "commit": "1cd9cfccc536479ba5bd59137c09bf465702a27b",
+      "run_id": 52057123605,
+      "native_verified": true,
+      "target_verified": false
+    },
+    "next": "Verify exact isolated target link; correct portability defects; continue non-actuating SDK/API/transport integration before device/field qualification.",
+    "scope": "Current execution overlay; legacy WF snapshots retained as historical. No deployment, physical operation or full product admission."
   }
 }
