@@ -401,6 +401,28 @@ void response_parser(){
     std::string stop(header);stop+="2\r\n\r\n";stop.push_back(2);stop.push_back(2);
     check(parse(stop,ApiOperation::stop).has_value()&&!parse(stop)&&!parse(stop,ApiOperation::stop,false),"STOP syntax only");
     check(!parse(stop+"x",ApiOperation::stop),"STOP trailing");
+    thm::qualification::CandidateHttpResponse direct{};
+    ApiReply stopped{ApiOutcome::stop_applied_mock,{}};
+    auto wrapped=thm::qualification::encode_candidate_http_reply(stopped,0);
+    check(thm::qualification::write_candidate_http_reply(direct,stopped,0)&&wrapped&&
+          direct.bytes==wrapped->bytes&&direct.size==wrapped->size&&
+          std::string_view(reinterpret_cast<char const*>(direct.bytes.data()),direct.size)==stop,
+          "direct STOP response equals independent wire and wrapper");
+    check(!thm::qualification::write_candidate_http_reply(direct,{},0)&&direct.size==0&&
+          direct.bytes==thm::qualification::CandidateHttpResponse{}.bytes,
+          "refused direct response clears output");
+    thm::MockModes modes(7);thm::ModeEvidence evidence{0,7,true,true};
+    auto ready=modes.observe(evidence);
+    check(modes.submit({thm::MockIntent::user_fan,thm::MockSource::local,ready.generation,1,9},evidence)==thm::ModeResult::admitted_mock,
+          "direct status fixture");
+    ApiReply status{ApiOutcome::status_available,ModeStatusSnapshot{modes.view(),0}};
+    wrapped=thm::qualification::encode_candidate_http_reply(status,0);
+    check(thm::qualification::write_candidate_http_reply(direct,status,0)&&wrapped&&
+          direct.bytes==wrapped->bytes&&direct.size==wrapped->size&&
+          decode_unverified_http_reply(std::span(direct.bytes).first(direct.size),ApiOperation::status,true).has_value(),
+          "direct status response parity");
+    check(!thm::qualification::write_candidate_http_reply(direct,status,9)&&direct.size==0&&
+          direct.bytes==thm::qualification::CandidateHttpResponse{}.bytes,"expired response clears output");
 }
 void signed_reply_tests(){
     using namespace thm::qualification;

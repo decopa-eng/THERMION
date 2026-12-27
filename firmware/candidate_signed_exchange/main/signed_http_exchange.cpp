@@ -14,7 +14,8 @@ struct Busy {bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy
 // Candidate V2 binary response. Explicit values, not native enum ABI.
 // STATUS: version, outcome=1, intent, flags, generation, capture, expiry.
 // STOP: version, outcome=2. Integers are unsigned big-endian. No credentials.
-std::optional<CandidateHttpResponse> encode_candidate_http_reply(ApiReply const& r,NetworkTick now) noexcept {
+bool write_candidate_http_reply(CandidateHttpResponse& out,ApiReply const& r,NetworkTick now) noexcept {
+    out.bytes.fill(0);out.size=0;
     std::array<std::uint8_t,28> body{};std::size_t n=0;
     auto byte=[&](std::uint8_t v){body[n++]=v;};
     auto u64=[&](std::uint64_t v){for(unsigned shift=64;shift;){shift-=8;byte(static_cast<std::uint8_t>(v>>shift));}};
@@ -22,27 +23,31 @@ std::optional<CandidateHttpResponse> encode_candidate_http_reply(ApiReply const&
     if(r.outcome==ApiOutcome::stop_applied_mock&&!r.status){byte(2);}
     else if(r.outcome==ApiOutcome::status_available&&r.status){
         auto const& s=*r.status;auto const& m=s.mode;
-        if(!m.generation||s.captured_at>now|| (m.expires_at&&*m.expires_at<=now))return {};
+        if(!m.generation||s.captured_at>now|| (m.expires_at&&*m.expires_at<=now))return false;
         byte(1);
         switch(m.intent){
-        case thm::MockIntent::stopped:if(m.expires_at||(m.terminal&&m.ready))return {};byte(0);break;
+        case thm::MockIntent::stopped:if(m.expires_at||(m.terminal&&m.ready))return false;byte(0);break;
         case thm::MockIntent::manual_heat:byte(1);break;
         case thm::MockIntent::local_auto:byte(2);break;
         case thm::MockIntent::user_fan:byte(3);break;
         case thm::MockIntent::drying:byte(4);break;
-        default:return {};
+        default:return false;
         }
-        if(!m.stop_asserted()&&(!m.ready||m.terminal||!m.expires_at))return {};
+        if(!m.stop_asserted()&&(!m.ready||m.terminal||!m.expires_at))return false;
         byte(static_cast<std::uint8_t>((m.ready?1U:0U)|(m.terminal?2U:0U)|(m.expires_at?4U:0U)));
         u64(m.generation);u64(s.captured_at);u64(m.expires_at.value_or(0));
-    }else return {};
+    }else return false;
     constexpr std::string_view header="HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nCache-Control: no-store\r\nConnection: close\r\nContent-Length: ";
     constexpr std::string_view suffix="\r\n\r\n";
     static_assert(header.size()+2+suffix.size()+28<=192);
-    CandidateHttpResponse out{};
     auto append=[&](std::string_view s){for(char c:s)out.bytes[out.size++]=static_cast<std::uint8_t>(c);};
     append(header);append(n==2?"2":"28");append(suffix);
     for(std::size_t i=0;i<n;++i)out.bytes[out.size++]=body[i];
+    return true;
+}
+std::optional<CandidateHttpResponse> encode_candidate_http_reply(ApiReply const& r,NetworkTick now) noexcept {
+    std::optional<CandidateHttpResponse> out(std::in_place);
+    if(!write_candidate_http_reply(*out,r,now))return {};
     return out;
 }
 CredentialPort SignedHttpExchange::scoped_credentials() const noexcept {

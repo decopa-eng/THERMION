@@ -106,11 +106,7 @@ std::optional<DetachedServerReply> SignedReplyServer::handle(SignedApiProof proo
     staged_.reset();
     if(addressed_identity(network_.current(now),now)!=bound_->network||credentials_.current()!=bound_){retire();return {};}
     std::optional<DetachedServerReply> out(std::in_place);
-    {
-        auto response=encode_candidate_http_reply(reply,*now);
-        if(!response)return {};
-        out->response=*response;
-    }
+    if(!write_candidate_http_reply(out->response,reply,*now))return {};
     auto bytes=std::span(out->response.bytes).first(out->response.size);
     if(!decode_unverified_http_reply(bytes,proof.request.operation,true))return {};
     ReplyTranscript transcript;
