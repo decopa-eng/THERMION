@@ -65,6 +65,9 @@ int exchange_fixture() noexcept {
     auto checkpoint=nvs.test_port();
     if(checkpoint.load(checkpoint.context))return 14;
 #endif
+    thm::qualification::AnchoredCheckpoint anchored({},{});
+    auto anchor_port=anchored.port();
+    if(anchor_port.load(anchor_port.context)||anchor_port.replace(anchor_port.context,{},{}))return 15;
     return candidate_signed_fixture();
 }
 #ifdef ESP_PLATFORM

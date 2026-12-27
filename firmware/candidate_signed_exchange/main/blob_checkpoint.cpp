@@ -36,6 +36,48 @@ ProvisionCheckpointPort BlobCheckpoint::test_port() & noexcept {
             return static_cast<BlobCheckpoint*>(p)->replace(old,next);
         }};
 }
+CheckpointAnchor checkpoint_anchor(ProvisionCheckpoint const& p) noexcept {
+    auto bytes=encode_checkpoint(p);
+    CheckpointAnchor result{p.generation,{}};
+    // Canonical SHA-256 commits root, scope, generation and epoch.
+    for(std::size_t i=0;i<result.digest.size();++i)
+        result.digest[i]=bytes[bytes.size()-result.digest.size()+i];
+    return result;
+}
+std::optional<ProvisionCheckpoint> AnchoredCheckpoint::load_raw() noexcept {
+    if(!data_.context||!data_.load||!data_.replace||!anchor_.context||!anchor_.load||!anchor_.advance||
+       data_.context==anchor_.context)return {};
+    auto saved=data_.load(data_.context);
+    if(!saved||decode_checkpoint(encode_checkpoint(*saved))!=saved)return {};
+    if(anchor_.load(anchor_.context)!=checkpoint_anchor(*saved))return {};
+    return saved;
+}
+std::optional<ProvisionCheckpoint> AnchoredCheckpoint::load() noexcept {
+    if(busy_||retired_)return {};
+    Busy busy(busy_);
+    auto saved=load_raw();if(!saved)retired_=true;
+    return saved;
+}
+bool AnchoredCheckpoint::replace(ProvisionCheckpoint old,ProvisionCheckpoint next) noexcept {
+    if(busy_||retired_)return false;
+    Busy busy(busy_);
+    if(old.root!=next.root||old.scope!=next.scope||
+       old.generation==std::numeric_limits<std::uint64_t>::max()||next.generation!=old.generation+1||
+       decode_checkpoint(encode_checkpoint(next))!=next)return false;
+    if(load_raw()!=old){retired_=true;return false;}
+    const auto before=checkpoint_anchor(old),after=checkpoint_anchor(next);
+    // Anchor FIRST. Never acknowledge a blob transition until both providers
+    // confirm the exact same new record. No compensating decrement.
+    if(!anchor_.advance(anchor_.context,before,after)||anchor_.load(anchor_.context)!=after||
+       !data_.replace(data_.context,old,next)||load_raw()!=next){retired_=true;return false;}
+    return true;
+}
+ProvisionCheckpointPort AnchoredCheckpoint::port() & noexcept {
+    return {this,[](void* p) noexcept{return static_cast<AnchoredCheckpoint*>(p)->load();},
+        [](void* p,ProvisionCheckpoint const& old,ProvisionCheckpoint const& next) noexcept{
+            return static_cast<AnchoredCheckpoint*>(p)->replace(old,next);
+        }};
+}
 #ifdef ESP_PLATFORM
 NvsCheckpoint::NvsCheckpoint(nvs_handle_t handle) noexcept:
     handle_(handle),blob_({this,

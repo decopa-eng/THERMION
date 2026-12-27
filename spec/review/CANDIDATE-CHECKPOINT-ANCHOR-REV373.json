@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "revision": 373,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "8af124a34ed4b0ecb4437d98fab2a066bfc52051",
+  "task": "INT-344-B",
+  "change": "Independent monotonic anchor port commits exact checkpoint digest and generation; anchor-first compare/advance/readback, then blob update and final joint read; fail-closed without compensating rollback.",
+  "tests": "Synthetic independent anchor rejects older and same-generation changed data, anchor write/ack faults, interrupted blob update and live loss.",
+  "previous_ci": {
+    "rev371": {
+      "run_id": 52094561982,
+      "native_checks": 5534,
+      "jobs_successful": 3,
+      "target_units": 30
+    },
+    "rev372": {
+      "run_id": 52094825805,
+      "native_jobs_successful": 2,
+      "target": "pending at intake"
+    }
+  },
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev373 CI pending.",
+    "No actual independently rollback-resistant anchor provider. Ordinary NVS or two flash keys do not satisfy this contract.",
+    "Interrupted update can permanently strand authority until separately authorized recovery; no recovery implementation, hardware action or product/independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

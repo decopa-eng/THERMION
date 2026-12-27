@@ -1196,6 +1196,67 @@ void peer_provision_tests(){
         auto stages=disk.stages;
         check(!absent.install(record,sig,0,0,true)&&disk.stages==stages,"missing blob no implicit initialization");
     }
+    {
+        const ProvisionCheckpoint initial{root,scope,0,{}};
+        struct Data {std::optional<ProvisionCheckpoint> saved;bool fail{};unsigned writes{};};
+        struct Anchor {std::optional<CheckpointAnchor> saved;bool fail{},lie{};unsigned writes{};};
+        Data data{initial};Anchor anchor{checkpoint_anchor(initial)};
+        ProvisionCheckpointPort storage{&data,[](void* p) noexcept{return static_cast<Data*>(p)->saved;},
+            [](void* p,ProvisionCheckpoint const& old,ProvisionCheckpoint const& next) noexcept{
+                auto& x=*static_cast<Data*>(p);++x.writes;
+                if(x.fail||x.saved!=old)return false;
+                x.saved=next;return true;
+            }};
+        CheckpointAnchorPort trusted{&anchor,[](void* p) noexcept{return static_cast<Anchor*>(p)->saved;},
+            [](void* p,CheckpointAnchor const& old,CheckpointAnchor const& next) noexcept{
+                auto& x=*static_cast<Anchor*>(p);++x.writes;
+                if(x.fail||x.saved!=old||next.generation!=old.generation+1)return false;
+                if(!x.lie)x.saved=next;
+                return true;
+            }};
+        {
+            AnchoredCheckpoint joint(storage,trusted);PeerProvisionOwner first(root,scope,joint.port());
+            check(first.install(record,sig,0,0,true)&&anchor.writes==1&&data.writes==1&&
+                  anchor.saved==checkpoint_anchor(*data.saved),"anchor and blob committed before activation");
+            check(first.revoke(1,1,true)&&anchor.saved==checkpoint_anchor(*data.saved)&&!first.current(),
+                  "anchor and blob advance on revoke");
+        }
+        const auto saved=data.saved;const auto anchored=anchor.saved;
+        {
+            data.saved=initial;
+            AnchoredCheckpoint joint(storage,trusted);PeerProvisionOwner rollback(root,scope,joint.port());
+            check(!rollback.tick(0)&&!rollback.current(),"older blob denied by independent anchor");
+        }
+        {
+            data.saved=saved;data.saved->last_epoch[0]^=1;
+            AnchoredCheckpoint joint(storage,trusted);PeerProvisionOwner substituted(root,scope,joint.port());
+            check(!substituted.tick(0),"same generation different epoch denied by anchor digest");
+        }
+        auto fresh=record;fresh.credential.generation=3;fresh.credential.epoch[0]=11;
+        const auto fresh_sig=sign_record(scope,fresh);
+        for(unsigned fault=0;fault<3;++fault){
+            data.saved=saved;anchor.saved=anchored;
+            data.fail=fault==2;anchor.fail=fault==0;anchor.lie=fault==1;
+            const auto writes=data.writes;
+            {
+                AnchoredCheckpoint joint(storage,trusted);PeerProvisionOwner restarted(root,scope,joint.port());
+                check(!restarted.current()&&!restarted.install(record,sig,0,0,true),"anchored restart no old authority");
+                check(!restarted.install(fresh,fresh_sig,2,0,true)&&!restarted.current(),"anchor or blob failure prevents activation");
+                check(data.writes-writes==(fault==2?1U:0U),"blob write only after confirmed anchor advance");
+                check(!restarted.install(fresh,fresh_sig,2,0,true),"anchored failure permanently retires");
+            }
+            data.fail=anchor.fail=anchor.lie=false;
+            if(fault==2){
+                AnchoredCheckpoint joint(storage,trusted);PeerProvisionOwner stranded(root,scope,joint.port());
+                check(!stranded.tick(0)&&!stranded.current(),"interrupted anchor-first commit denies restart");
+            }
+        }
+        data.saved=saved;anchor.saved=anchored;
+        AnchoredCheckpoint joint(storage,trusted);PeerProvisionOwner recovered(root,scope,joint.port());
+        check(recovered.install(fresh,fresh_sig,2,0,true),"separate consistent synthetic fixture accepts fresh generation");
+        anchor.saved.reset();
+        check(!recovered.checked_port().current()&&!recovered.current(),"live loss of anchor retires authority");
+    }
     struct Journal {
         std::optional<ProvisionCheckpoint> saved;
         bool fail{},lie{};
