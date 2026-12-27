@@ -8,6 +8,7 @@
 #include "challenge_tcp.hpp"
 #include "challenge_listener.hpp"
 #include "platform_entropy.hpp"
+#include "peer_provision.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
@@ -50,6 +51,8 @@ int exchange_fixture() noexcept {
     auto entropy_port=entropy.port();thm::qualification::ChallengeEntropy sample{};
     if(entropy_port.fill(entropy_port.context,sample))return 11;
 #endif
+    thm::qualification::PeerProvisionOwner provisioning({},{});
+    if(provisioning.install({}, {},0,0,true)||provisioning.revoke(0,0,true)||provisioning.port().current())return 12;
     return candidate_signed_fixture();
 }
 #ifdef ESP_PLATFORM

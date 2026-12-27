@@ -8,6 +8,7 @@
 #include "challenge_tcp.hpp"
 #include "challenge_listener.hpp"
 #include "platform_entropy.hpp"
+#include "peer_provision.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <type_traits>
@@ -978,4 +979,78 @@ void platform_entropy_tests(){
     PlatformEntropy reentrant({&alias,aliased});p=reentrant.port();alias.nested=p;
     check(p.fill(p.context,sample)&&sample!=zero&&alias.calls==2&&alias.nested_denied,"nested entropy call denied without corrupting outer result");
 }
-int main(){platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+void peer_provision_tests(){
+    using namespace thm::qualification;
+    // Public RFC test seeds only; independently generate the authority key.
+    constexpr AuthKey server_seed{0x4c,0xcd,0x08,0x9b,0x28,0xff,0x96,0xda,0x9d,0xb6,0xc3,0x46,0xec,0x11,0x4e,0x0f,0x5b,0x8a,0x31,0x9f,0x35,0xab,0xa6,0x24,0xda,0x8c,0xf6,0xed,0x4f,0xb8,0xa6,0xfb};
+    constexpr AuthKey pin{0x3d,0x40,0x17,0xc3,0xe8,0x43,0x89,0x5a,0x92,0xb7,0x0a,0xa7,0x4d,0x1b,0x7e,0xbc,0x9c,0x98,0x2c,0xcf,0x2e,0xc4,0x96,0x8c,0xc0,0xcd,0x55,0xf1,0x2a,0xf4,0x66,0x0c};
+    AuthKey authority_seed{};authority_seed.fill(0x71);AuthKey root{};
+    std::unique_ptr<EVP_PKEY,decltype(&EVP_PKEY_free)> k(EVP_PKEY_new_raw_private_key(EVP_PKEY_ED25519,nullptr,authority_seed.data(),authority_seed.size()),EVP_PKEY_free);
+    std::size_t size=root.size();
+    if(!k||EVP_PKEY_get_raw_public_key(k.get(),root.data(),&size)!=1||size!=root.size())std::abort();
+    AuthKey scope{1,2,3};constexpr NetworkIdentity id{1,1};
+    PeerProvision record{{1,key,epoch,id,L::http,1,10,true,true},pin};
+    auto sign_record=[&](AuthKey const& scope_id,PeerProvision const& p){
+        std::string bytes="THM-PROVISION-V1";
+        auto add=[&](auto const& v){bytes.append(reinterpret_cast<char const*>(v.data()),v.size());};
+        auto u64=[&](std::uint64_t v){for(unsigned i=64;i;){i-=8;bytes.push_back(static_cast<char>((v>>i)&255U));}};
+        auto const& c=p.credential;
+        add(scope_id);u64(c.generation);add(c.key);add(c.epoch);add(p.server_pin);
+        u64(c.network.link);u64(c.network.address);u64(c.session);u64(c.expiry);
+        bytes.push_back(static_cast<char>(c.lane));bytes.push_back(static_cast<char>(c.status));bytes.push_back(static_cast<char>(c.stop));
+        auto actual=encode_peer_provision(scope_id,p);
+        check(std::string_view(reinterpret_cast<char const*>(actual.data()),actual.size())==bytes,"independent provisioning transcript");
+        AuthSignature signature{};std::size_t n=signature.size();
+        std::unique_ptr<EVP_MD_CTX,decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(),EVP_MD_CTX_free);
+        if(!ctx||EVP_DigestSignInit(ctx.get(),nullptr,nullptr,nullptr,k.get())!=1||
+           EVP_DigestSign(ctx.get(),signature.data(),&n,reinterpret_cast<unsigned char const*>(bytes.data()),bytes.size())!=1||n!=signature.size())std::abort();
+        return signature;
+    };
+    auto sig=sign_record(scope,record);PeerProvisionOwner owner(root,scope);
+    check(!owner.install(record,sig,0,0,false)&&!owner.current(),"local approval required");
+    auto other_scope=scope;other_scope[0]^=1;
+    PeerProvisionOwner wrong_scope(root,other_scope);
+    check(!wrong_scope.install(record,sig,0,0,true),"deployment scope bound");
+    auto changed=record;changed.credential.stop=false;
+    check(!owner.install(changed,sig,0,0,true),"permission mutation denied");
+    changed=record;changed.credential.session=2;
+    check(!owner.install(changed,sig,0,0,true),"session mutation denied");
+    changed=record;changed.server_pin=root;
+    check(!owner.install(changed,sign_record(scope,changed),0,0,true),"root reuse denied even if signed");
+    changed=record;changed.server_pin=key;
+    check(!owner.install(changed,sign_record(scope,changed),0,0,true),"peer key separation");
+    changed=record;changed.server_pin={};
+    check(!owner.install(changed,sign_record(scope,changed),0,0,true),"invalid pin denied");
+    for(std::size_t i=0;i<sig.size();++i){
+        auto bad=sig;bad[i]^=1;
+        check(!owner.install(record,bad,0,0,true),"provision signature mutation");
+    }
+    check(!owner.install(record,sig,1,0,true)&&owner.install(record,sig,0,0,true),"exact generation install");
+    check(owner.current()==record&&owner.port().current()==record.credential,"atomic public pair and credential view");
+    check(!owner.install(record,sig,0,0,true),"same generation replay denied");
+    NetworkStatusOwner wifi(20);thm::MockModes modes(7);ApiModeStatusOwner status(modes,3);
+    check(wifi.submit({id,1,0,LinkPhase::addressed},0),"provision integration network");
+    thm::ModeEvidence ev{0,7,true,true};(void)modes.observe(ev);check(status.capture(ev),"provision integration status");
+    PlatformEntropy entropy;
+    auto current=owner.current();if(!current)std::abort();
+    SignedReplyServer server(wifi.port(),owner.port(),status.port(),modes,5,server_seed);
+    ChallengeClient client(owner.port(),current->server_pin,seed,entropy.port());
+    SessionToken token{L::http,id,1,1};
+    auto wire=client.begin({token,ApiOperation::status,0,5},110,100);
+    check(wire.has_value()&&server.public_key()==pin,"provisioned peers construct");
+    if(wire){
+        auto reply=server.handle_wire(token,*wire,true,0);
+        check(reply.has_value(),"provisioned signed request accepted");
+        if(reply)check(client.finish(std::span(reply->bytes).first(reply->size),true,101).has_value(),"provisioned reply verified");
+    }
+    check(!owner.revoke(1,1,false)&&owner.revoke(1,1,true)&&!owner.current(),"approved revoke");
+    ++token.operation;
+    check(!client.begin({token,ApiOperation::status,0,5},110,101)&&!server.handle_wire(token,{},false,1)&&!server.public_key(),"revocation retires both peers");
+    changed=record;changed.credential.generation=3;changed.credential.epoch[0]=4;
+    auto next=sign_record(scope,changed);
+    check(owner.install(changed,next,2,2,true)&&owner.current()==changed,"fresh signed generation");
+    check(!owner.revoke(3,1,true)&&!owner.current()&&!owner.install(changed,next,2,3,true),"clock rollback retires provisioning");
+    PeerProvisionOwner expired(root,scope);
+    check(!expired.install(record,sig,0,10,true),"exclusive installation expiry");
+}
+int main(){peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
