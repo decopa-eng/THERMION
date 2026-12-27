@@ -24,7 +24,8 @@ class ChallengeClient final {
     std::size_t entropy_slot_{};
     std::optional<candidate::NetworkTick> last_now_{};
     std::uint64_t watermark_{};
-    bool busy_{},ready_{},retired_{};
+    bool busy_{},ready_{},retired_{},provisioned_{};
+    [[nodiscard]] PeerProvisionOwner* provision_owner() const noexcept;
     void retire() noexcept;
     [[nodiscard]] bool observe(std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] bool request_allowed(candidate::ApiRequest const&) const noexcept;

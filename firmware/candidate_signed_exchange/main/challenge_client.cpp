@@ -26,6 +26,7 @@ ChallengeClient::ChallengeClient(CredentialPort c,AuthKey const& pin,AuthKey con
 ChallengeClient::ChallengeClient(PeerProvisionOwner& owner,AuthKey const& seed,ChallengeEntropyPort entropy) noexcept:
     ChallengeClient(owner.checked_port(),owner.pin_snapshot(),seed,entropy){
     if(!bound_||!owner.matches_pair(*bound_,pin_))retire();
+    else provisioned_=true;
 }
 ChallengeClient::~ChallengeClient(){retire();}
 void ChallengeClient::retire() noexcept {
@@ -43,10 +44,17 @@ bool ChallengeClient::observe(std::optional<NetworkTick> now) noexcept {
     if(pending_&&pending_->expired(*now))pending_.reset();
     return true;
 }
+PeerProvisionOwner* ChallengeClient::provision_owner() const noexcept {
+    // Only the explicit bound constructor sets this flag, and its immutable
+    // checked credential port context is the original provisioning owner.
+    return provisioned_?const_cast<PeerProvisionOwner*>(static_cast<PeerProvisionOwner const*>(credentials_.context)):nullptr;
+}
 bool ChallengeClient::request_allowed(ApiRequest const& request) const noexcept {
     auto const token=request.token;
     return bound_&&token.lane==TransportLane::http&&token.network==bound_->network&&token.session==bound_->session&&
-        token.operation&&token.operation>watermark_&&request.expiry&&request.expiry<=bound_->expiry&&
+        token.operation&&token.operation>watermark_&&
+        (!provision_owner()||provision_owner()->operation_available(*bound_,token.operation,true))&&
+        request.expiry&&request.expiry<=bound_->expiry&&
         ((request.operation==ApiOperation::status&&bound_->status&&!request.mode_generation)||
          (request.operation==ApiOperation::stop&&bound_->stop&&request.mode_generation));
 }
@@ -62,6 +70,7 @@ std::optional<ChallengeRequestBytes> ChallengeClient::begin(ApiRequest request,N
     Busy busy(busy_);
     if(!observe(now)||pending_||deadline<=*now||!request_allowed(request))return {};
     auto const token=request.token;
+    if(auto* owner=provision_owner();owner&&!owner->consume_operation(*bound_,token.operation,true))return {};
     watermark_=token.operation; // Never retry an operation reserved for entropy/signing.
     ChallengeEntropy supplied{};
     if(!entropy_.fill(entropy_.context,supplied)){retire();return {};}

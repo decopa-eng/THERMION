@@ -1499,13 +1499,34 @@ void peer_provision_tests(){
         check(pump(listener,0).progress==ChallengeTcpProgress::sent,"provisioned TCP reply sent");
         check(pump(tcp,100).claim.has_value(),"provisioned TCP reply verified");
         listener.stop();
+        ChallengeListener recreated(wifi.port(),owner,status.port(),modes,5,server_seed);
+        check(recreated.open(9,0)&&!recreated.reserve(token,5,0),"recreated bound listener denies dispatched operation");
+        recreated.stop();
     }
+    check(!client.begin({token,ApiOperation::status,0,5},110,100),
+          "another bound client cannot sign consumed operation");
+    ++token.operation;
     auto wire=client.begin({token,ApiOperation::status,0,5},110,100);
     check(wire.has_value()&&server.public_key()==pin,"provisioned peers construct");
     if(wire){
         auto reply=server.handle_wire(token,*wire,true,0);
         check(reply.has_value(),"provisioned signed request accepted");
         if(reply)check(client.finish(std::span(reply->bytes).first(reply->size),true,101).has_value(),"provisioned reply verified");
+        SignedReplyServer recreated(wifi.port(),owner,status.port(),modes,5,server_seed);
+        ChallengeClient recreated_client(owner,seed,entropy.port());
+        check(!recreated.handle_wire(token,*wire,true,0)&&recreated.public_key()==pin,
+              "recreated signer rejects captured same-generation wire");
+        check(!recreated_client.begin({token,ApiOperation::status,0,5},110,100),
+              "recreated client cannot sign same-generation replay");
+        ++token.operation;
+        auto next=recreated_client.begin({token,ApiOperation::status,0,5},110,100);
+        check(next.has_value(),"recreated client signs fresh operation");
+        if(next){
+            auto response=recreated.handle_wire(token,*next,true,0);
+            check(response&&recreated_client.finish(std::span(response->bytes).first(response->size),true,101),
+                  "recreated peers verify fresh operation");
+            check(!server.handle_wire(token,*next,true,0),"older signer shares dispatch watermark");
+        }
     }
     {
         // A signed pair replacement changes both epoch and server pin.
@@ -1855,7 +1876,7 @@ void peer_provision_tests(){
         std::optional<NetworkTick> last;
         bool retired;
     };
-    static_assert(sizeof(PeerProvisionOwner)+2*sizeof(AuthKey)-sizeof(std::uint64_t)<=sizeof(PreviousOwnerLayout));
+    static_assert(sizeof(PeerProvisionOwner)+2*sizeof(AuthKey)-3*sizeof(std::uint64_t)<=sizeof(PreviousOwnerLayout));
     std::printf("THERMION_PROVISION_OWNER_BYTES %zu previous_layout %zu\\n",
         sizeof(PeerProvisionOwner),sizeof(PreviousOwnerLayout));
     struct Journal {

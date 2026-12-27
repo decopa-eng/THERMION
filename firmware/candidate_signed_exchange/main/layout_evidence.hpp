@@ -77,8 +77,8 @@ struct PreviousProvisionOwnerLayout {
     std::optional<NetworkTick> last;
     bool retired;
 };
-// The issuer adds an eight-byte counter; retain at least 56 bytes of the prior savings.
-static_assert(sizeof(PeerProvisionOwner)+56<=sizeof(PreviousProvisionOwnerLayout));
+// Three 64-bit issuance/signing/dispatch counters: retain 40 bytes of prior savings.
+static_assert(sizeof(PeerProvisionOwner)+40<=sizeof(PreviousProvisionOwnerLayout));
 static_assert(sizeof(SignedReplyServer)+128<=sizeof(PreviousCompactServerLayout));
 static_assert(sizeof(SignedReplyServer)+256<=sizeof(PreviousSignedServerLayout));
 static_assert(sizeof(ChallengeClient)+sizeof(NetworkTick)<=sizeof(PreviousChallengeClientLayout));

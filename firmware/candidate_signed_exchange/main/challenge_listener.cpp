@@ -35,6 +35,7 @@ ChallengeListener::ChallengeListener(NetworkStatusPort n,PeerProvisionOwner& own
     sodium_memzero(seed.data(),seed.size());
     const auto pin=server_.public_key();
     if(!pin||!bound_||!owner.matches_pair(*bound_,*pin))retire();
+    else server_.provision_=&owner;
 }
 ChallengeListener::~ChallengeListener(){retire();}
 void ChallengeListener::retire() noexcept {
@@ -78,7 +79,8 @@ bool ChallengeListener::open(NetworkTick expiry,std::optional<NetworkTick> now) 
 bool ChallengeListener::eligible(SessionToken t,NetworkTick deadline,NetworkTick now) const noexcept {
     return bound_&&!active_&&t.lane==TransportLane::http&&t.network==bound_->network&&
         t.session==bound_->session&&t.operation&&t.operation>watermark_&&
-        deadline>now&&deadline<=expiry_;
+        deadline>now&&deadline<=expiry_&&
+        (!provision_||provision_->operation_available(*bound_,t.operation,false));
 }
 ChallengeAccept ChallengeListener::accept_once(SessionToken t,NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
     if(busy_||reserved_)return ChallengeAccept::rejected;

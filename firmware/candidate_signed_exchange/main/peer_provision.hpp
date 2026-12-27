@@ -46,7 +46,7 @@ class PeerProvisionOwner final {
     ProvisionCheckpoint checkpoint_{};
     // Keep the 64-bit counter next to the aligned checkpoint, before
     // the pointer-width journal. Avoid extra padding on ESP32-C3.
-    std::uint64_t issued_operation_{};
+    std::uint64_t issued_operation_{},client_operation_{},server_operation_{};
     ProvisionCheckpointPort journal_{};
     bool journaled_{},busy_{};
     std::optional<PeerProvision> active_{};
@@ -56,6 +56,10 @@ class PeerProvisionOwner final {
     [[nodiscard]] bool advance(ProvisionCheckpoint const&) noexcept;
     [[nodiscard]] bool consistent() noexcept;
     void retire() noexcept;
+    // Serialized peers call only after their final live checked credential
+    // read, with no intervening provider callback. Not a network grant.
+    [[nodiscard]] bool operation_available(candidate::ApiCredential const&,std::uint64_t,bool client) const noexcept;
+    [[nodiscard]] bool consume_operation(candidate::ApiCredential const&,std::uint64_t,bool client) noexcept;
     // Passive construction snapshots only, not live authority. The peers
     // independently use checked_port() and confirm the complete bound pair
     // after construction-time provider callbacks.

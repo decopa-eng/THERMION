@@ -107,6 +107,10 @@ std::optional<DetachedServerReply> SignedReplyServer::handle_snapshot(SignedApiP
     auto const token=proof.request.token;
     if(token.network!=bound_->network||token.lane!=TransportLane::http||token.session!=bound_->session||
        !token.operation||token.operation<=operation_)return {};
+    if(provision_){
+        if(proof.generation!=bound_->generation||proof.epoch!=bound_->epoch||
+           !provision_->consume_operation(*bound_,token.operation,false))return {};
+    }
     operation_=token.operation;
     if(!nonzero_auth_bytes(nonce))return {};
     // The proof references our caller-owned local snapshot, never external storage.

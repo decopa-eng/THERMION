@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "revision": 410,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "54232687480672fc0ed9c12f4914d7304179bc07",
+  "task": "INT-344-B",
+  "change": "Share distinct client signing/server dispatch watermarks across provision-bound peers of one live owner generation; retain raw fixture semantics; listener refuses previously dispatched tokens.",
+  "tests": "Recreated and original peer replay refusal, fresh signed operation, listener reservation refusal, existing generation restart and mutation regressions.",
+  "previous_ci": {
+    "rev409": {
+      "run_id": 52106514307,
+      "jobs_successful": 3,
+      "native_checks": 6574,
+      "parser_tests": 14,
+      "target_job": 161119429307,
+      "target_provision_owner_bytes": 312,
+      "previous_layout_bytes": 368,
+      "resource_growth_vs_rev398": {
+        "flash_text": 6870,
+        "flash_rodata": 296
+      }
+    }
+  },
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev410 CI pending. Two additional eight-byte fields; revised layout gate explicitly accounts for required state.",
+    "Live-owner watermarks only; accepted but undispatched listener operations retain per-listener watermark. No durable per-operation ledger or trusted rollback-resistant storage.",
+    "No external networking, TLS, hardware runtime or physical/product/independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
