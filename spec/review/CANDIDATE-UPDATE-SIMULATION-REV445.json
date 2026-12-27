@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "revision": 445,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "f5c44a17100c20f40b02432b0951c9274d1fd387",
+  "task": "INT-344-B",
+  "change": "Use the existing RAM-only update executor lifecycle on the target libsodium backend, retaining the native OpenSSL alternative. Reuse the existing simulator regression suite in both isolated native profiles; link the actual maintenance/configuration/lease/boot/rollback modules into a separate small-frame fixture in the candidate image. The public fixture exercises actual signed transfer, write/readback, release, selection, pending boot and failed verdict rollback using RAM only. Record the shared executor header digest.",
+  "previous_ci": {
+    "revision": 444,
+    "commit": "f5c44a17100c20f40b02432b0951c9274d1fd387",
+    "run_id": 52168221174,
+    "native_checks": 7058,
+    "parser_tests": 14,
+    "target_job": 161316901595,
+    "target_status": "completed",
+    "target_conclusion": "success",
+    "jobs_successful": 3,
+    "first_party_units": 52,
+    "elf_sha256": "278ba2f8f0d489b7b44be6ae5ceae3c3d0bf502aa28735982bf6264c40fb1816"
+  },
+  "tests": "Existing full simulator suite on libsodium in normal and sanitizer profiles; same small rollback fixture called by existing signed exchange native tests and retained in ESP32-C3 link. Existing OpenSSL workflows may also trigger from the shared header change; no manual duplicate launches.",
+  "limitations": [
+    "Exact Rev445 CI pending. This is a separate synthetic update qualification fixture in the same candidate link, not an operational update API on CandidateApplication. The fixture intentionally supplies synthetic local authority and simulated boot evidence, never used by the application root.",
+    "No hardware flash, OTA transfer, actual boot-slot changes, production trust or physical maintenance admission; these remain open. Software root signed-image inspection stays non-actuating."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

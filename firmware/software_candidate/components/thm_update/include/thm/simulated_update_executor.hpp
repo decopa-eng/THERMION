@@ -3,7 +3,13 @@
 #include "thm/configured_update_owner.hpp"
 #include "thm/flash_completion_witness.hpp"
 #include "thm/boot_evidence_owner.hpp"
+// The same RAM-only lifecycle is qualified with either crypto backend.
+// ESP32-C3 and the isolated native target-equivalent profiles use sodium.
+#if defined(ESP_PLATFORM) || defined(THERMION_SIM_UPDATE_SODIUM)
+#include <sodium.h>
+#else
 #include <openssl/evp.h>
+#endif
 #include <limits>
 #include <algorithm>
 namespace thm::candidate {
@@ -34,9 +40,17 @@ class SimulatedUpdateExecutor final {
     UpdateRequestOwner update_;
     ConfiguredUpdateOwner configured_;
     [[nodiscard]] static bool digest_matches(Slot const& slot,ImageDigest const& expected) noexcept {
-        ImageDigest actual{};unsigned size{};
+        ImageDigest actual{};
+#if defined(ESP_PLATFORM) || defined(THERMION_SIM_UPDATE_SODIUM)
+        static_assert(crypto_hash_sha256_BYTES==ImageDigest{}.size());
+        return slot.size&&sodium_init()>=0&&
+            crypto_hash_sha256(actual.data(),slot.bytes.data(),static_cast<unsigned long long>(slot.size))==0&&
+            sodium_memcmp(actual.data(),expected.data(),actual.size())==0;
+#else
+        unsigned size{};
         return slot.size&&EVP_Digest(slot.bytes.data(),slot.size,actual.data(),&size,EVP_sha256(),nullptr)==1&&
             size==actual.size()&&actual==expected;
+#endif
     }
     constexpr void discard() noexcept {candidate_={};staging_={};}
     [[nodiscard]] bool clock(std::optional<Tick> now) noexcept {

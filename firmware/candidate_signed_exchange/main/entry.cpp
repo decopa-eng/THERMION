@@ -19,6 +19,7 @@
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
 int candidate_signed_fixture() noexcept;
+int candidate_update_fixture() noexcept;
 namespace {
 using namespace thm::candidate;
 using namespace thm::qualification;
@@ -227,6 +228,7 @@ int exchange_fixture() noexcept {
     if(auto result=raw_exchange_cases(wifi,store,modes);result!=0)return result;
     if(auto result=raw_challenge_cases(wifi,store,modes);result!=0)return result;
     if(auto result=provision_cases(wifi,modes);result!=0)return result;
+    if(auto result=candidate_update_fixture();result!=0)return result;
     return candidate_signed_fixture();
 }
 #ifdef ESP_PLATFORM
