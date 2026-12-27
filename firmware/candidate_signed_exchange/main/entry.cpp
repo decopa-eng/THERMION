@@ -9,6 +9,7 @@
 #include "challenge_listener.hpp"
 #include "platform_entropy.hpp"
 #include "peer_provision.hpp"
+#include "blob_checkpoint.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
@@ -58,6 +59,12 @@ int exchange_fixture() noexcept {
     thm::qualification::ChallengeListener provisioned_listener(wifi.port(),provisioning,{},modes,5,{});
     if(provisioned_server.public_key()||provisioned_client.begin({},5,0)||
        provisioned_listener.open(5,0)||provisioned_listener.port())return 13;
+#ifdef ESP_PLATFORM
+    // Invalid handle only: no flash reads, writes, initialization or erasure.
+    thm::qualification::NvsCheckpoint nvs(0);
+    auto checkpoint=nvs.test_port();
+    if(checkpoint.load(checkpoint.context))return 14;
+#endif
     return candidate_signed_fixture();
 }
 #ifdef ESP_PLATFORM

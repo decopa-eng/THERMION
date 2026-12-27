@@ -10,6 +10,7 @@
 #include "platform_entropy.hpp"
 #include "peer_provision.hpp"
 #include "host_checkpoint_file.hpp"
+#include "blob_checkpoint.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <type_traits>
@@ -1144,6 +1145,56 @@ void peer_provision_tests(){
             check(unlinkat(fd,"checkpoint.bin",0)==0,"fixture symlink cleanup");
         }
         check(close(fd)==0&&rmdir(dir)==0,"native checkpoint fixture cleanup");
+    }
+    {
+        struct Blob {
+            std::optional<CheckpointBytes> saved{},pending{};
+            bool fail_stage{},fail_commit{},false_commit{},short_read{};
+            unsigned reads{},stages{},commits{};
+        };
+        Blob disk{encode_checkpoint({root,scope,0,{}})};
+        CheckpointBlobPort backend{&disk,
+            [](void* p,CheckpointBytes& out,std::size_t& size) noexcept{
+                auto& x=*static_cast<Blob*>(p);++x.reads;
+                if(!x.saved)return false;
+                out=*x.saved;size=x.short_read?out.size()-1:out.size();return true;
+            },
+            [](void* p,CheckpointBytes const& data) noexcept{
+                auto& x=*static_cast<Blob*>(p);++x.stages;
+                if(x.fail_stage)return false;
+                x.pending=data;return true;
+            },
+            [](void* p) noexcept{
+                auto& x=*static_cast<Blob*>(p);++x.commits;
+                if(x.fail_commit||!x.pending)return false;
+                if(!x.false_commit)x.saved=x.pending;
+                x.pending.reset();return true;
+            }};
+        {
+            BlobCheckpoint file(backend);PeerProvisionOwner first(root,scope,file.test_port());
+            check(first.install(record,sig,0,0,true)&&disk.stages==1&&disk.commits==1,
+                  "blob stage commit and readback before activation");
+            check(first.revoke(1,1,true)&&disk.stages==2&&disk.commits==2,"blob durable revoke");
+        }
+        auto fresh=record;fresh.credential.generation=3;fresh.credential.epoch[0]=10;
+        auto fresh_signature=sign_record(scope,fresh);
+        auto stable=disk.saved;
+        for(unsigned fault=0;fault<3;++fault){
+            disk.saved=stable;disk.pending.reset();
+            disk.fail_stage=fault==0;disk.fail_commit=fault==1;disk.false_commit=fault==2;
+            BlobCheckpoint file(backend);PeerProvisionOwner restarted(root,scope,file.test_port());
+            check(!restarted.current()&&!restarted.install(record,sig,0,0,true),"blob restart refuses old generation");
+            check(!restarted.install(fresh,fresh_signature,2,0,true)&&!restarted.current(),"blob persistence failure denies publication");
+            disk.fail_stage=disk.fail_commit=disk.false_commit=false;
+            check(!restarted.install(fresh,fresh_signature,2,0,true),"blob failure permanent");
+        }
+        disk.saved=stable;disk.pending.reset();disk.short_read=true;
+        BlobCheckpoint truncated(backend);PeerProvisionOwner invalid(root,scope,truncated.test_port());
+        check(!invalid.tick(0),"short blob denied");
+        disk.short_read=false;disk.saved.reset();
+        BlobCheckpoint missing(backend);PeerProvisionOwner absent(root,scope,missing.test_port());
+        auto stages=disk.stages;
+        check(!absent.install(record,sig,0,0,true)&&disk.stages==stages,"missing blob no implicit initialization");
     }
     struct Journal {
         std::optional<ProvisionCheckpoint> saved;
