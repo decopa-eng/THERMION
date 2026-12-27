@@ -97,7 +97,7 @@ public:
     [[nodiscard]] NativeAdvisory view(std::optional<NetworkTick> now) noexcept {
         if(!sync(now)||!session_)return {};
         auto v=model_.view(now);
-        return {network_id_,v,{v.activity?revisions_.activity:0,v.progress_permille?revisions_.progress:0,v.chamber_milli_c?revisions_.chamber:0}};
+        return {network_id_,Lane,v,{v.activity?revisions_.activity:0,v.progress_permille?revisions_.progress:0,v.chamber_milli_c?revisions_.chamber:0}};
     }
     [[nodiscard]] AdvisoryPort port() & noexcept {
         return {this,[](void* p,std::optional<NetworkTick> now) noexcept{return static_cast<NativePrinterAdvisory*>(p)->view(now);}};
