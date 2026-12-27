@@ -8,6 +8,7 @@ enum class ChallengeAccept : std::uint8_t { pending, accepted, rejected, retired
 class ChallengeListener final {
     candidate::NetworkStatusPort network_;
     candidate::CredentialPort credentials_;
+    PeerProvisionOwner* provision_{};
     std::optional<candidate::ApiCredential> bound_;
     bool opened_{},active_{},retired_{},busy_{};
     SignedReplyServer server_;

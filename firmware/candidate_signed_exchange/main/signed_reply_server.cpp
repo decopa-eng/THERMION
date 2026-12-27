@@ -36,7 +36,8 @@ SignedReplyServer::SignedReplyServer(NetworkStatusPort n,CredentialPort c,ApiSta
 }
 SignedReplyServer::SignedReplyServer(NetworkStatusPort n,PeerProvisionOwner& owner,ApiStatusPort s,
     thm::MockModes& m,NetworkTick ttl,AuthKey seed) noexcept:
-    SignedReplyServer(n,owner.port(),s,m,ttl,seed){
+    SignedReplyServer(n,owner.checked_port(),s,m,ttl,seed){
+    provision_=&owner;
     sodium_memzero(seed.data(),seed.size());
     auto provision=owner.current();
     if(!provision||!bound_||provision->credential!=*bound_||provision->server_pin!=public_)retire();
@@ -57,7 +58,7 @@ std::optional<ChallengeReplyBytes> SignedReplyServer::handle_wire(SessionToken t
     auto request=decode_challenge_request(token,bytes,eof);
     {
         Busy busy(busy_);
-        if(!now||(last_now_&&*now<*last_now_)||!bound_||*now>=bound_->expiry||
+        if((provision_&&!provision_->tick(now))||!now||(last_now_&&*now<*last_now_)||!bound_||*now>=bound_->expiry||
            addressed_identity(network_.current(now),now)!=bound_->network||
            credentials_.current()!=bound_){retire();return {};}
         last_now_=now;
@@ -77,7 +78,7 @@ std::optional<DetachedServerReply> SignedReplyServer::handle(SignedApiProof proo
     ReplyChallenge nonce,std::optional<NetworkTick> now) noexcept {
     if(busy_||!ready_||retired_)return {};
     Busy busy(busy_);
-    if(!now||(last_now_&&*now<*last_now_)||!bound_||credentials_.current()!=bound_||
+    if((provision_&&!provision_->tick(now))||!now||(last_now_&&*now<*last_now_)||!bound_||credentials_.current()!=bound_||
        *now>=bound_->expiry||addressed_identity(network_.current(now),now)!=bound_->network){retire();return {};}
     last_now_=now;
     auto const token=proof.request.token;

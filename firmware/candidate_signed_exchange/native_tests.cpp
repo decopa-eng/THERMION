@@ -1092,7 +1092,12 @@ void peer_provision_tests(){
     check(!expired.install(record,sig,0,10,true),"exclusive installation expiry");
     {
         PeerProvisionOwner lease(root,scope);
-        check(lease.install(record,sig,0,0,true)&&lease.tick(10)&&!lease.current()&&!lease.port().current(),"explicit expiry clears views");
+        check(lease.install(record,sig,0,0,true),"expiry fixture installed");
+        SignedReplyServer expiring(wifi.port(),lease,status.port(),modes,5,server_seed);
+        ChallengeClient expiry_client(lease,seed,entropy.port());
+        check(expiring.public_key()==pin&&expiry_client.begin({{L::http,id,1,1},ApiOperation::status,0,5},110,100).has_value(),"separate clock domains");
+        check(!expiring.handle_wire({}, {},false,10)&&!expiring.public_key()&&!lease.current()&&!lease.port().current(),"server tick clears expired views");
+        check(!expiry_client.awaiting(101),"client observes server expiry without comparing clocks");
         auto reuse=record;reuse.credential.generation=2;reuse.credential.expiry=20;
         check(!lease.install(reuse,sign_record(scope,reuse),1,10,true),"expired epoch cannot immediately return");
         reuse.credential.epoch[0]=9;
@@ -1125,7 +1130,14 @@ void peer_provision_tests(){
             check(!restarted.current()&&!restarted.install(record,sig,0,0,true),"actual file reopen denies old generation");
             auto fresh=record;fresh.credential.generation=3;fresh.credential.epoch[0]=9;
             check(restarted.install(fresh,sign_record(scope,fresh),2,0,true),"actual file fresh generation");
-            check(unlinkat(fd,"checkpoint.bin",0)==0&&!restarted.tick(1)&&!restarted.current(),"deleted live checkpoint retires");
+            ChallengeClient stored_client(restarted,seed,entropy.port());
+            SignedReplyServer stored_server(wifi.port(),restarted,status.port(),modes,5,server_seed);
+            ChallengeListener stored_listener(wifi.port(),restarted,status.port(),modes,5,server_seed);
+            check(stored_server.public_key()==pin&&stored_listener.open(9,0),"file backed peers active");
+            check(unlinkat(fd,"checkpoint.bin",0)==0,"delete live checkpoint");
+            check(!stored_client.begin({{L::http,id,1,1},ApiOperation::status,0,5},110,100)&&!restarted.current(),"client checked read detects deletion without external tick");
+            check(!stored_server.handle_wire({}, {},false,0)&&!stored_server.public_key(),"deleted checkpoint retires signer");
+            check(stored_listener.step(0).progress==ChallengeTcpProgress::refused&&!stored_listener.port(),"deleted checkpoint closes listener");
             check(symlinkat("/dev/null",fd,"checkpoint.bin")==0&&!file.load(),"symlink checkpoint denied");
             check(unlinkat(fd,"checkpoint.bin",0)==0,"fixture symlink cleanup");
         }

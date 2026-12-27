@@ -30,7 +30,8 @@ ChallengeListener::ChallengeListener(NetworkStatusPort n,CredentialPort c,ApiSta
 }
 ChallengeListener::ChallengeListener(NetworkStatusPort n,PeerProvisionOwner& owner,ApiStatusPort s,
     thm::MockModes& m,NetworkTick ttl,AuthKey seed) noexcept:
-    ChallengeListener(n,owner.port(),s,m,ttl,seed){
+    ChallengeListener(n,owner.checked_port(),s,m,ttl,seed){
+    provision_=&owner;
     sodium_memzero(seed.data(),seed.size());
     auto provision=owner.current();
     if(!provision||!bound_||provision->credential!=*bound_||server_.public_key()!=provision->server_pin)retire();
@@ -42,7 +43,7 @@ void ChallengeListener::retire() noexcept {
 }
 bool ChallengeListener::live(std::optional<NetworkTick> now) noexcept {
     if(retired_)return false;
-    if(!now||(last_&&*now<*last_)||!bound_||*now>=expiry_||*now>=bound_->expiry||
+    if((provision_&&!provision_->tick(now))||!now||(last_&&*now<*last_)||!bound_||*now>=expiry_||*now>=bound_->expiry||
        addressed_identity(network_.current(now),now)!=bound_->network||
        credentials_.current()!=bound_||!server_.public_key()){
         retire();return false;

@@ -43,6 +43,7 @@ class PeerProvisionOwner final {
     bool retired_{};
     [[nodiscard]] bool observe(std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] bool advance(ProvisionCheckpoint const&) noexcept;
+    [[nodiscard]] bool consistent() noexcept;
     void retire() noexcept;
 public:
     PeerProvisionOwner(candidate::AuthKey root,candidate::AuthKey scope) noexcept;
@@ -56,5 +57,8 @@ public:
     [[nodiscard]] std::optional<PeerProvision> current() const noexcept{return busy_?std::nullopt:active_;}
     [[nodiscard]] candidate::CredentialPort port() const & noexcept;
     candidate::CredentialPort port() const &&=delete;
+    // Live checked read for bound peers; no cross-domain clock comparison.
+    [[nodiscard]] candidate::CredentialPort checked_port() & noexcept;
+    candidate::CredentialPort checked_port() &&=delete;
 };
 }

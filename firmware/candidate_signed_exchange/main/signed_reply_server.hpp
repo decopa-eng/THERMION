@@ -18,6 +18,7 @@ class SignedReplyServer final {
     friend class ChallengeListener;
     candidate::NetworkStatusPort network_;
     candidate::CredentialPort credentials_;
+    PeerProvisionOwner* provision_{};
     std::optional<candidate::ApiCredential> bound_;
     candidate::AuthKey public_{};
     std::array<std::uint8_t,64> secret_{};

@@ -74,13 +74,16 @@ bool PeerProvisionOwner::tick(std::optional<NetworkTick> now) noexcept {
     if(busy_)return false;
     Busy busy(busy_);return observe(now);
 }
+bool PeerProvisionOwner::consistent() noexcept {
+    if(retired_)return false;
+    if(journaled_&&journal_.load(journal_.context)!=checkpoint_){retire();return false;}
+    return true;
+}
 bool PeerProvisionOwner::observe(std::optional<NetworkTick> now) noexcept {
     if(retired_)return false;
     if(!now||(last_&&*now<*last_)){retire();return false;}
     last_=now;
-    // Detect deletion or replacement by another storage user before any
-    // authorized transition. Caller must tick in its serialized dispatch loop.
-    if(journaled_&&journal_.load(journal_.context)!=checkpoint_){retire();return false;}
+    if(!consistent())return false;
     if(active_&&*now>=active_->credential.expiry)active_.reset();
     return true;
 }
@@ -111,6 +114,15 @@ bool PeerProvisionOwner::revoke(std::uint64_t expected,std::optional<NetworkTick
     if(checkpoint_.generation==std::numeric_limits<std::uint64_t>::max()){retire();return true;}
     auto next=checkpoint_;++next.generation;
     return advance(next);
+}
+CredentialPort PeerProvisionOwner::checked_port() & noexcept {
+    return {this,[](void const* p) noexcept -> std::optional<ApiCredential>{
+        auto& self=*const_cast<PeerProvisionOwner*>(static_cast<PeerProvisionOwner const*>(p));
+        if(self.busy_||self.retired_||!self.active_)return {};
+        Busy busy(self.busy_);
+        if(!self.consistent())return {};
+        return self.active_->credential;
+    }};
 }
 CredentialPort PeerProvisionOwner::port() const & noexcept {
     return {this,[](void const* p) noexcept -> std::optional<ApiCredential>{

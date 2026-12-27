@@ -24,7 +24,7 @@ ChallengeClient::ChallengeClient(CredentialPort c,AuthKey const& pin,AuthKey con
     ready_=true;
 }
 ChallengeClient::ChallengeClient(PeerProvisionOwner& owner,AuthKey const& seed,ChallengeEntropyPort entropy) noexcept:
-    ChallengeClient(owner.port(),owner.current().value_or(PeerProvision{}).server_pin,seed,entropy){
+    ChallengeClient(owner.checked_port(),owner.current().value_or(PeerProvision{}).server_pin,seed,entropy){
     auto provision=owner.current();
     if(!provision||!bound_||provision->credential!=*bound_||provision->server_pin!=pin_)retire();
 }
