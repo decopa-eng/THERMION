@@ -103,18 +103,20 @@ std::optional<DetachedServerReply> SignedReplyServer::handle(SignedApiProof proo
     // The proof is our by-value snapshot, not the caller's mutable memory.
     // The ingress calls its private synchronous input adapter once; the
     // view is cleared on consumption and again on every scope exit.
-    ApiReply reply;
+    std::optional<DetachedServerReply> out;
     {
-        struct ClearStage {
-            SignedApiProof const*& slot;
-            ~ClearStage(){slot=nullptr;}
-        } clear{staged_};
-        staged_=&proof;
-        reply=ingress_.handle(token,now);
-    }
-    if(addressed_identity(network_.current(now),now)!=bound_->network||credentials_.current()!=bound_){retire();return {};}
-    std::optional<DetachedServerReply> out(std::in_place);
-    if(!write_candidate_http_reply(out->response,reply,*now))return {};
+        const auto reply=[&]() noexcept {
+            struct ClearStage {
+                SignedApiProof const*& slot;
+                ~ClearStage(){slot=nullptr;}
+            } clear{staged_};
+            staged_=&proof;
+            return ingress_.handle(token,now);
+        }();
+        if(addressed_identity(network_.current(now),now)!=bound_->network||credentials_.current()!=bound_){retire();return {};}
+        out.emplace();
+        if(!write_candidate_http_reply(out->response,reply,*now))return {};
+    } // ApiReply no longer live when constructing the signing transcript.
     auto bytes=std::span(out->response.bytes).first(out->response.size);
     if(!decode_unverified_http_reply(bytes,proof.request.operation,true))return {};
     ReplyTranscript transcript;

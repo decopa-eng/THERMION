@@ -625,19 +625,41 @@ void signed_server_tests(){
      (void)m.observe(ev);check(s.capture(ev),"snapshot status");
      auto original=sign({{L::http,id,1,1},ApiOperation::status,0,5});
      auto mutable_proof=original;auto mutable_nonce=nonce;
-     struct Context {ApiModeStatusOwner& status;SignedApiProof& proof;ReplyChallenge& nonce;};
-     Context ctx{s,mutable_proof,mutable_nonce};
+     auto nested=sign({{L::http,id,1,2},ApiOperation::status,0,5});
+     struct Context {
+         ApiModeStatusOwner& status;
+         SignedApiProof& proof;
+         ReplyChallenge& nonce;
+         SignedApiProof nested;
+         ReplyChallenge nested_nonce;
+         SignedReplyServer* server{};
+         bool attempted{},denied{};
+     };
+     Context ctx{s,mutable_proof,mutable_nonce,nested,nonce};
      ApiStatusPort port{&ctx,[](void* p,std::optional<NetworkTick> now) noexcept{
          auto& x=*static_cast<Context*>(p);++x.proof.request.token.operation;x.nonce[0]^=1;
+         if(x.server&&!x.attempted){
+             x.attempted=true;
+             x.denied=!x.server->handle(x.nested,x.nested_nonce,now)&&!x.server->tick(now);
+         }
          return x.status.port().current(now);
      }};
      SignedReplyServer isolated(n.port(),c.port(),port,m,5,server_seed);
+     ctx.server=&isolated;
      auto reply=isolated.handle(mutable_proof,mutable_nonce,0);
      check(reply&&mutable_proof.request!=original.request&&mutable_nonce!=nonce,"callback mutation observed");
+     check(ctx.attempted&&ctx.denied,"status provider cannot reenter signer or consume nested operation");
      if(reply){
          auto data=std::span(reply->response.bytes).first(reply->response.size);
          SignedReplyVerifier good(server_pin,original,nonce,20,10),wrong(server_pin,mutable_proof,mutable_nonce,20,10);
          check(good.finish(data,reply->signature,true,11).has_value()&&!wrong.finish(data,reply->signature,true,11),"signed snapshot not mutable caller storage");
+     }
+     auto subsequent=isolated.handle(nested,nonce,0);
+     check(subsequent.has_value(),"reentrant refusal preserves next operation");
+     if(subsequent){
+         SignedReplyVerifier verify(server_pin,nested,nonce,20,10);
+         check(verify.finish(std::span(subsequent->response.bytes).first(subsequent->response.size),
+               subsequent->signature,true,11).has_value(),"next operation verified after callback reentry");
      }}
 }
 void challenge_wire_tests(){
