@@ -2,7 +2,7 @@
 namespace thm::candidate {
 bool ConfiguredUpdateOwner::clock(std::optional<Tick> now) noexcept {
     if(terminal_||!now||(last_now_&&*now<*last_now_)){
-        terminal_=true;status_.phase=MaintenancePhase::unknown;status_.running.reset();
+        terminal_=true;status_.phase=MaintenancePhase::unknown;status_.running.reset();status_.evaluated_at.reset();
         if(active_)(void)update_.cancel(std::nullopt);
         return false;
     }
@@ -68,7 +68,8 @@ MaintenanceStatus ConfiguredUpdateOwner::observe(std::optional<Tick> now) noexce
         default:status_.phase=MaintenancePhase::unknown;break;
         }
     }else if(candidate_seen_&&b->running.slot==r.rollback.slot&&b->running.digest==r.rollback.digest&&
-             b->validation==BootValidation::confirmed)status_.phase=MaintenancePhase::rolled_back;
+             b->validation==BootValidation::confirmed)
+        status_.phase=config_.compatible(r,now)?MaintenancePhase::rolled_back:MaintenancePhase::unknown;
     else status_.phase=MaintenancePhase::unknown;
     return status_;
 }
@@ -79,7 +80,9 @@ UpdateRequestPort ConfiguredUpdateOwner::request_port() & noexcept {
 }
 MaintenanceStatusPort ConfiguredUpdateOwner::status_port() & noexcept {
     return {this,[](void* p,std::optional<Tick> now) noexcept{
-        return static_cast<ConfiguredUpdateOwner*>(p)->observe(now);
+        auto const& status=static_cast<ConfiguredUpdateOwner*>(p)->status_;
+        if(!now||status.evaluated_at!=now)return MaintenanceStatus{MaintenancePhase::unknown,{},{},now,{}};
+        return status;
     }};
 }
 }
