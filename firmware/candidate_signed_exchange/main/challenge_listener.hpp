@@ -6,6 +6,7 @@ namespace thm::qualification {
 // one credential lifetime, without exposing a typed or legacy fallback.
 enum class ChallengeAccept : std::uint8_t { pending, accepted, rejected, retired };
 class ChallengeListener final {
+    friend class LocalIssuedExchange;
     candidate::NetworkStatusPort network_;
     candidate::CredentialPort credentials_;
     PeerProvisionOwner* provision_{};
@@ -27,6 +28,8 @@ class ChallengeListener final {
     [[nodiscard]] ChallengeAccept accept_snapshot(candidate::SessionToken,candidate::NetworkTick,
         std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] ChallengeTcpResult step_active(std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] bool sent_current(std::uint64_t,candidate::NetworkTick,
+        std::optional<candidate::NetworkTick>) noexcept;
 public:
     // Explicit raw qualification fixture; not trusted provisioning.
     ChallengeListener(candidate::NetworkStatusPort,candidate::CredentialPort,candidate::ApiStatusPort,
@@ -60,6 +63,8 @@ class LocalIssuedExchange final {
     enum class Phase : std::uint8_t { idle, active, awaiting_reply, terminal };
     ChallengeListener& listener_;
     LocalClientExchange client_;
+    std::uint64_t operation_{};
+    candidate::NetworkTick server_deadline_{};
     Phase phase_{Phase::idle};
     bool busy_{};
     void fail(std::optional<candidate::NetworkTick> client_now) noexcept;

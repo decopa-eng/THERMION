@@ -162,6 +162,17 @@ ChallengeTcpResult ChallengeListener::poll_reserved(std::optional<NetworkTick> n
     }
     return result;
 }
+bool ChallengeListener::sent_current(std::uint64_t operation,NetworkTick deadline,
+    std::optional<NetworkTick> now) noexcept {
+    if(busy_)return false;
+    Busy busy(busy_);
+    if(!opened_||!now||*now>=deadline||active_||reserved_||watermark_!=operation||
+       !live(now)||!bound_||!provision_)return false;
+    // The last live provider callback may have driven a different peer.
+    // Check both shared watermarks AFTER it, without another callback.
+    return provision_->accepted_operation_current(*bound_,operation)&&
+           provision_->signed_operation_current(*bound_,operation);
+}
 void ChallengeListener::stop() noexcept {
     if(busy_)return;
     Busy busy(busy_);retire();
@@ -188,6 +199,8 @@ bool LocalIssuedExchange::begin(IssuedLocalRequest const& issued,NetworkTick ser
        !listener_.reserve_issued(request,server_deadline,server_now)){
         phase_=Phase::terminal;return false;
     }
+    operation_=request.token().operation;
+    server_deadline_=server_deadline;
     phase_=Phase::active;
     if(!client_.begin_issued(listener_.port(),request,client_deadline,client_now)){
         fail(client_now);return false;
@@ -199,12 +212,18 @@ ChallengeTcpResult LocalIssuedExchange::step(std::optional<NetworkTick> server_n
     if(busy_||(phase_!=Phase::active&&phase_!=Phase::awaiting_reply))return {};
     Busy busy(busy_);
     auto result=client_.step(client_now);
-    if(result.progress!=ChallengeTcpProgress::pending){
-        if(phase_==Phase::awaiting_reply&&result.progress==ChallengeTcpProgress::verified&&result.claim){
+    if(phase_==Phase::awaiting_reply){
+        if((result.progress!=ChallengeTcpProgress::pending&&
+            (result.progress!=ChallengeTcpProgress::verified||!result.claim))||
+           !listener_.sent_current(operation_,server_deadline_,server_now)){
+            fail(client_now);return {};
+        }
+        if(result.progress==ChallengeTcpProgress::verified){
             phase_=Phase::terminal;return result;
         }
-        fail(client_now);return {};
+        return {ChallengeTcpProgress::pending,{}};
     }
+    if(result.progress!=ChallengeTcpProgress::pending){fail(client_now);return {};}
     if(phase_==Phase::active){
         const auto server=listener_.poll_reserved(server_now);
         if(server.progress==ChallengeTcpProgress::sent)phase_=Phase::awaiting_reply;

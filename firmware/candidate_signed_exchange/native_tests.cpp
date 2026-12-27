@@ -1475,7 +1475,12 @@ void peer_provision_tests(){
         if(!fresh)std::abort();
         {
             ChallengeClient rotated_client(issuer,seed,local_entropy.port());
-            ChallengeListener rotated_listener(local_wifi.port(),issuer,local_status.port(),local_modes,5,server_seed);
+            struct CountStatus { ApiModeStatusOwner& source; unsigned reads{}; };
+            CountStatus counted{local_status};
+            ApiStatusPort status_port{&counted,[](void* p,std::optional<NetworkTick> now) noexcept{
+                auto& x=*static_cast<CountStatus*>(p);++x.reads;return x.source.port().current(now);
+            }};
+            ChallengeListener rotated_listener(local_wifi.port(),issuer,status_port,local_modes,5,server_seed);
             check(rotated_listener.open(9,0),"rotated issued listener");
             LocalClientExchange rejected(rotated_client);
             check(!rotated_listener.reserve_issued(*first,5,0)&&
@@ -1495,15 +1500,25 @@ void peer_provision_tests(){
             }
             check(result.progress==ChallengeTcpProgress::verified&&result.claim,
                   "fresh generation bound issuance verified");
-            // Same live rotated owners, but a new operation. Its server
-            // deadline expires while the client clock remains valid.
+            // The server has already produced a genuine signed STATUS,
+            // but its exclusive operation deadline must still hold until
+            // the paired owner publishes the verified client claim.
             auto timeout=issuer.issue_bound_request(ApiOperation::status,0,5,0,true);
             if(!timeout)std::abort();
             LocalIssuedExchange paired(rotated_client,rotated_listener);
             check(paired.begin(*timeout,4,0,110,100),"paired deadline fixture");
+            const auto before=counted.reads;
+            auto progress=ChallengeTcpProgress::pending;
+            for(unsigned i=0;i<200&&progress==ChallengeTcpProgress::pending&&counted.reads==before;++i){
+                progress=paired.step(0,100).progress;
+                if(counted.reads==before)usleep(1000);
+            }
+            check(progress==ChallengeTcpProgress::pending&&counted.reads>before&&
+                  rotated_client.awaiting(100)&&rotated_listener.port(),
+                  "paired signed response dispatched before client verification");
             check(paired.step(4,100).progress==ChallengeTcpProgress::refused&&
                   !rotated_listener.port()&&!rotated_client.awaiting(100)&&
-                  !paired.step(4,100).claim,"paired server expiry closes both endpoints");
+                  !paired.step(4,100).claim,"paired post-send server expiry suppresses claim and closes both endpoints");
         }
         check(issuer.revoke(2,4,true)&&!issuer.issue_bound_request(ApiOperation::status,0,5,4,true),
               "revoked issuer refuses");
