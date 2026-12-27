@@ -396,6 +396,9 @@ void response_parser(){
 }
 void signed_reply_tests(){
     using namespace thm::qualification;
+    static_assert(!std::is_default_constructible_v<VerifiedReplyClaim>);
+    static_assert(!std::is_constructible_v<VerifiedReplyClaim,UnverifiedHttpReply>);
+    static_assert(!std::is_copy_constructible_v<SignedReplyVerifier>);
     // Distinct public RFC8032 test vector 2 key; no real server secret.
     constexpr AuthKey server_seed{0x4c,0xcd,0x08,0x9b,0x28,0xff,0x96,0xda,0x9d,0xb6,0xc3,0x46,0xec,0x11,0x4e,0x0f,0x5b,0x8a,0x31,0x9f,0x35,0xab,0xa6,0x24,0xda,0x8c,0xf6,0xed,0x4f,0xb8,0xa6,0xfb};
     constexpr AuthKey server_key{0x3d,0x40,0x17,0xc3,0xe8,0x43,0x89,0x5a,0x92,0xb7,0x0a,0xa7,0x4d,0x1b,0x7e,0xbc,0x9c,0x98,0x2c,0xcf,0x2e,0xc4,0x96,0x8c,0xc0,0xcd,0x55,0xf1,0x2a,0xf4,0x66,0x0c};
@@ -425,7 +428,7 @@ void signed_reply_tests(){
     auto sig=signer(bytes(expected));
     {SignedReplyVerifier verifier(server_key,request,nonce,20,10);
      auto out=verifier.finish(bytes(wire),sig,true,11);
-     check(out&&out->claim.claim==ClaimedReply::status&&out->claim.generation==3,"pinned server valid response");
+     check(out&&out->claim().claim==ClaimedReply::status&&out->claim().generation==3,"pinned server valid response");
      check(!verifier.finish(bytes(wire),sig,true,11),"response consumed");}
     auto reject=[&](AuthKey const& pin,SignedApiProof const& req,ReplyChallenge const& challenge,
         std::string_view response,AuthSignature const& signature,bool eof=true,std::optional<NetworkTick> now=11){
@@ -454,6 +457,20 @@ void signed_reply_tests(){
     if(!bad_transcript)std::abort();
     auto bad_sig=signer(std::span(bad_transcript->bytes).first(bad_transcript->size));
     check(reject(server_key,request,nonce,malformed,bad_sig),"signed malformed response denied");
+    auto stop_request=sign({{L::http,{1,1},1,2},ApiOperation::stop,3,5});
+    std::string stop(header);stop+="2\r\n\r\n";stop.push_back(2);stop.push_back(2);
+    auto stop_message=encode_reply_transcript(server_key,stop_request,nonce,bytes(stop));
+    if(!stop_message)std::abort();
+    auto stop_signature=signer(std::span(stop_message->bytes).first(stop_message->size));
+    {SignedReplyVerifier verifier(server_key,stop_request,nonce,20,10);
+     auto reply=verifier.finish(bytes(stop),stop_signature,true,11);
+     check(reply&&reply->claim().claim==ClaimedReply::mock_stop,"signed mock STOP claim only");}
+    check(reject(server_key,request,nonce,stop,stop_signature),"STOP cannot satisfy status");
+    {SignedReplyVerifier verifier(server_key,request,nonce,10,10);
+     check(!verifier.finish(bytes(wire),sig,true,10),"invalid initial deadline");}
+    {SignedReplyVerifier verifier(server_key,request,nonce,20,std::nullopt);
+     check(!verifier.finish(bytes(wire),sig,true,11),"missing initial clock");}
+    for(std::size_t i=0;i<server_key.size();++i){auto bad=server_key;bad[i]^=1;check(reject(bad,request,nonce,wire,sig),"pinned server key mutation");}
 }
 }
 int exchange_fixture() noexcept;

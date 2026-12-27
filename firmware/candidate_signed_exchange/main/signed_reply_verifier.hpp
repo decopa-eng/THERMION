@@ -12,7 +12,13 @@ struct ReplyTranscript {
     ReplyChallenge const&,std::span<std::uint8_t const> response) noexcept;
 // Cryptographic provenance of the claimed response ONLY. No authorization,
 // trusted clock, physical status, or actual actuation acknowledgement.
-struct VerifiedReplyClaim { UnverifiedHttpReply claim; };
+class VerifiedReplyClaim final {
+    friend class SignedReplyVerifier;
+    UnverifiedHttpReply claim_;
+    explicit VerifiedReplyClaim(UnverifiedHttpReply claim) noexcept:claim_(claim){}
+public:
+    [[nodiscard]] UnverifiedHttpReply claim() const noexcept{return claim_;}
+};
 // One-shot verifier. Caller provisions a trusted server pin, exact locally
 // issued proof and unique unpredictable challenge. No server signing, RNG,
 // persistent replay ledger, TLS or challenge exchange in this specimen.
