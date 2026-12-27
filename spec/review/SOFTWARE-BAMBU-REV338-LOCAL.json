@@ -1,0 +1,464 @@
+{
+  "schema_version": 1,
+  "revision": 338,
+  "status": "COMMUNITY_DOCUMENTED_BAMBU_MQTT_SUBSET_LOCALLY_VERIFIED_HOSTED_CI_PENDING",
+  "policy": "THM-POL-002",
+  "candidate_commit": "c189dd3c09a08d74358d708efa0354bb37049bbb",
+  "current_software_closure": {
+    "path": "spec/review/SOFTWARE-CLOSURE-REV337.json",
+    "blob_sha": "52797a97df4a279099140803cf14b3fc887026ad"
+  },
+  "related_open_packages": [
+    "BIND-30",
+    "BIND-32",
+    "BIND-58"
+  ],
+  "documentation_sources": [
+    {
+      "url": "https://github.com/coelacant1/Bambu-Lab-Cloud-API/blob/main/API_MQTT.md",
+      "scope": "Community status report envelope, report topic and push_status discriminator"
+    },
+    {
+      "url": "https://github.com/guyaga/bambu-x1c-autoprint/blob/main/references/bambu-mqtt-protocol.md",
+      "scope": "Community gcode_state and integer mc_percent meanings"
+    },
+    {
+      "url": "https://github.com/voska/bambu/blob/main/docs/protocol.md",
+      "scope": "Community LAN topic and partial status report behavior"
+    }
+  ],
+  "technical_change": "Original Bambu MQTT read-only report adapter reuses prior original bounded JSON extraction and typed advisory owner. Exact copied device/<serial>/report topic, uppercase alphanumeric serial length 1–32, restricted inbound QoS0 PUBLISH. print.command must equal push_status; recognized gcode_state and integer mc_percent 0–100 mapped to same-message permille, preparation states unknown, absent state/progress explicitly unknown, no cross-report merge or chamber inference. Duplicate/escaped inspected keys, invalid integer, contradictory error envelope, wrong topic or invalid complete frame rejected; malformed consumed input retires session. Actual session owner and passive modes consumer, local receipt age, network/session retirement. Counter-review added contradictory error envelope and maximum serial topic integration. Community protocol evidence only, no vendor implementation copied.",
+  "local_verification": {
+    "scope": "EXACT_SOURCE_RECONSTRUCTION_CMAKE_CTEST_BAMBU_REPORT_AND_FOURTEEN_EXISTING_NATIVE_APPLICATIONS",
+    "source_blobs": {
+      "firmware/software_candidate/components/thm_contracts/include/thm/network_status.hpp": "b5eff133934f0ee24365ab7eb2ac68a8cb18e42b",
+      "firmware/software_candidate/components/thm_wifi/include/thm/network_status_owner.hpp": "45d7d00209c1ee638c13c9d5eadba3bd701c6da7",
+      "firmware/software_candidate/components/thm_wifi/network_status_owner.cpp": "0c1351670545a7cbd300d3a671c075816731b661",
+      "firmware/software_candidate/components/thm_contracts/include/thm/network_status_consumers.hpp": "154315831e6d46c38b4454c3025f315754d763f7",
+      "firmware/software_candidate/components/thm_api/api_network_view.cpp": "97bf91bed29152137ee8a6c6bf5ed440cd0b3b5c",
+      "firmware/software_candidate/components/thm_provisioning/provisioning_network_view.cpp": "42a0453e9f73ec18b2da1c9d94077d3d31daa412",
+      "firmware/software_candidate/components/thm_diagnostics/diagnostics_network_view.cpp": "41f887b52b907d31aabc3f89f268474ef410a8c5",
+      "firmware/software_candidate/tests/network_status_tests.cpp": "ac952ba55eed4f752e3ed5f3eddfc4ab8a8e76b1",
+      "firmware/software_candidate/network/CMakeLists.txt": "1a568dca69ed9c6cc7280084de4e65cba852e61f",
+      "firmware/software_candidate/components/thm_contracts/include/thm/network_session.hpp": "eb2c9d0e550743b96f842c25aeb318894eec102c",
+      "firmware/software_candidate/components/thm_contracts/include/thm/network_session_owner.hpp": "211f94c58651ae9bc7a419dc720af4b6a7f40573",
+      "firmware/software_candidate/tests/network_session_tests.cpp": "17821deac61f8005e4565d50c1b3a67832b670fa",
+      "firmware/software_candidate/transport/CMakeLists.txt": "abfe002123a52594ce1e11f69824e27107dd13ce",
+      "firmware/software_candidate/components/thm_http/include/thm/http_response_reader.hpp": "bc36d6f981ed9685a474bc33f1834b6bfbcc57c1",
+      "firmware/software_candidate/components/thm_http/http_response_reader.cpp": "66891411f1736705920a8d869cc6919fc564f98f",
+      "firmware/software_candidate/tests/http_response_tests.cpp": "916f0fd0db217adf37b1d2bad0d6ff0aefeedce9",
+      "firmware/software_candidate/http_response/CMakeLists.txt": "e49ef0a1ce5a77bd52b10d682abc3a42e5fbbde5",
+      "firmware/software_candidate/components/thm_contracts/include/thm/protocol_messages.hpp": "43a0ccd36623e0a064ba995aa0a9670c2aad8238",
+      "firmware/software_candidate/components/thm_mqtt/mqtt_message_reader.cpp": "05ff1ca367536000f16a0b105cf20e4470ed32b7",
+      "firmware/software_candidate/components/thm_websocket/websocket_message_reader.cpp": "b4a1a1fae53e32610c8354194ff20704d473d377",
+      "firmware/software_candidate/tests/protocol_message_tests.cpp": "26ee759f71dbfe8b7b5d751233a6b9c824e9ef92",
+      "firmware/software_candidate/protocol_messages/CMakeLists.txt": "11155691c23d931e79eb1a2ad048593381657c0d",
+      "firmware/software_candidate/components/thm_contracts/include/thm/native_advisory_contract.hpp": "a9029d77766d5186d7b3a818d399267f12d576ab",
+      "firmware/software_candidate/components/thm_printer_advisory/include/thm/native_printer_advisory.hpp": "a51542529e0468f5ba3d0bbb3b4ae2a9847084ce",
+      "firmware/software_candidate/components/thm_modes/modes_advisory_reader.cpp": "d8001f21cdba68cef0cd4d24157f85eaede6a9ca",
+      "firmware/software_candidate/components/thm_printer_bambu/native_advisory.cpp": "605128b0a940a652e13006ceb8628a2be8e26889",
+      "firmware/software_candidate/components/thm_printer_klipper/native_advisory.cpp": "3d326a24c406b9baf04476688be344bb2bf934af",
+      "firmware/software_candidate/components/thm_printer_snapmaker/native_advisory.cpp": "8cad149ac8212fc918e8be45fffe0fc3bfce6c19",
+      "firmware/software_candidate/components/thm_printer_prusa/native_advisory.cpp": "7f881f722d10de7a5ae14c71ed975eff4cdd2db9",
+      "firmware/software_candidate/tests/native_printer_advisory_tests.cpp": "ba94e4ace8e9180b977fcca082ac37143b972b41",
+      "firmware/software_candidate/printer_advisory/CMakeLists.txt": "85c71d8f68e206f956dc6cbc77f4bddace2bdeac",
+      "tools/offline/bounded_json_syntax.hpp": "38ffb490c659233238fc95228809f9fa52ebe586",
+      "tools/offline/printer_advisory_model.hpp": "4332b307dc1e115cb55b8fc73471e21a65533267",
+      "tools/offline/printer_advisory_schema.hpp": "4db7564c4427cc8d380fda9501e4892840019ad7",
+      "firmware/software_candidate/components/thm_contracts/include/thm/native_api_contract.hpp": "cec49bbdb097a7a3787afa35650a7806cada0133",
+      "firmware/software_candidate/components/thm_modes/include/thm/remote_stop_owner.hpp": "886b55997065c0c0dc535736500df8d6f1930889",
+      "firmware/software_candidate/components/thm_modes/remote_stop_owner.cpp": "1f072e9639594b8b1fb726c0b7bbd819fcdff092",
+      "firmware/software_candidate/components/thm_diagnostics/include/thm/api_mode_status_owner.hpp": "6b655a90fb70a516453bf1f9d884e4b1a91e9890",
+      "firmware/software_candidate/components/thm_diagnostics/api_mode_status_owner.cpp": "abb7c6ec4ce30062007125f0cef2a889ee2a99ab",
+      "firmware/software_candidate/components/thm_api/include/thm/native_api_ingress.hpp": "677c361ed602db422db6874c98d09af82c4369e7",
+      "firmware/software_candidate/components/thm_api/native_api_ingress.cpp": "7e2cb0f2b15bfae5ad2cd7f753bd81dedcdffb0a",
+      "firmware/software_candidate/tests/native_api_tests.cpp": "dd260c69f9dee84712256986817b53a43780642a",
+      "firmware/software_candidate/api_ingress/CMakeLists.txt": "11aae220e3db9a7f5af493dbf42b76dd7b38bdd1",
+      "firmware/host/components/thm_contracts/include/thm/contracts.hpp": "972686f49df569b29861546d998072719f739b7c",
+      "firmware/host/components/thm_contracts/include/thm/mode_contracts.hpp": "c236767bc3a10bc9fec3081927b6cb9ff41e2954",
+      "firmware/host/components/thm_modes/include/thm/mock_modes.hpp": "05332b1d6a848a32957ede722fbf70cac6e91e33",
+      "firmware/host/components/thm_modes/mock_modes.cpp": "0e7cb6b33b5e4c2da2f3f9ee5b74d94828d7f4f4",
+      "firmware/software_candidate/components/thm_contracts/include/thm/api_credentials.hpp": "06fc08fd5fd2509c2795e16c3c3b7ab209c62b90",
+      "firmware/software_candidate/components/thm_storage/include/thm/api_credential_owner.hpp": "60a33a1fd7a676767213f20f832feb96e9a74b28",
+      "firmware/software_candidate/components/thm_auth/include/thm/api_signature_grant.hpp": "de541ac1246002ff9fce4e29860e417838529666",
+      "firmware/software_candidate/components/thm_auth/api_signature_grant.cpp": "36f96b696692c770c976f7c19b4b12349d700732",
+      "firmware/software_candidate/tests/api_auth_tests.cpp": "b30498dbd2600e8e6a011e137d701272aaec97d2",
+      "firmware/software_candidate/authentication/CMakeLists.txt": "736119bc92ce3dcab67953cc3c1ba42d1682b669",
+      "firmware/software_candidate/components/thm_api/include/thm/signed_api_ingress.hpp": "33c653a090e04d9163805a4de49a56241978abd4",
+      "firmware/software_candidate/components/thm_api/signed_api_ingress.cpp": "73bf8ace50c6871e689f6ec453b3248e25706e52",
+      "firmware/software_candidate/tests/signed_api_tests.cpp": "860931865327ce9247b8323ef26a1d711bc4995e",
+      "firmware/software_candidate/signed_api/CMakeLists.txt": "68ac7f26db252315a0cbdfdd2b12f843936e0eb0",
+      "firmware/software_candidate/components/thm_contracts/include/thm/wifi_setup.hpp": "5aab1d656eafff269b7cc1388e93fcc9269db8af",
+      "firmware/software_candidate/components/thm_wifi/include/thm/wifi_setup_owner.hpp": "8a687cd58d05af631f8f8946b8da2a7053f36f68",
+      "firmware/software_candidate/components/thm_wifi/wifi_setup_owner.cpp": "b8ab99610f6cc1e81fc2d06e05627220a451b9d6",
+      "firmware/software_candidate/components/thm_provisioning/include/thm/wifi_setup_client.hpp": "13455427375086d7577147496e31458ad079da89",
+      "firmware/software_candidate/components/thm_provisioning/wifi_setup_client.cpp": "5d52d8aec2ecacdc718da60c1afef5b65576b8d8",
+      "firmware/software_candidate/provisioning/CMakeLists.txt": "a2756fb557135ec209a323c3f1a83bf518c7b67e",
+      "firmware/software_candidate/tests/wifi_setup_tests.cpp": "e124e8d40627a4a60bb22dd6e00287ef3c52e31b",
+      "firmware/software_candidate/components/thm_contracts/include/thm/preference_api.hpp": "9f8321a7411c1b83a7f9ec5ca436149e322c0f7e",
+      "firmware/software_candidate/components/thm_config/include/thm/preference_api_owner.hpp": "1d7ff4c0e5a1a0e782a0f6d559c15bd9b86e73e3",
+      "firmware/software_candidate/components/thm_config/preference_api_owner.cpp": "35ce4f2a4e09fefeb1995ec0f5cbe6df92995966",
+      "firmware/software_candidate/components/thm_api/api_preference_client.cpp": "8db7b1923df059c368a6ab007f4743286236010d",
+      "firmware/software_candidate/components/thm_provisioning/provisioning_preference_client.cpp": "f2434b1427b7f9306ce47520e87f2dbec8620074",
+      "firmware/software_candidate/config_api/CMakeLists.txt": "9d8cfb335908cb402140582b15b5c5d2d3df856a",
+      "firmware/software_candidate/tests/preference_api_tests.cpp": "973b629816dada1b581aa8e922bc9e5f6c4583a6",
+      "firmware/host/components/thm_config/include/thm/mock_config.hpp": "0d88a4953ee3eeb90f3260a3a17c540eb1e3b954",
+      "firmware/host/components/thm_config/mock_config.cpp": "50860fabcd3a83db512a572462d82f875e5eb04c",
+      "firmware/host/components/thm_contracts/include/thm/config_contracts.hpp": "97797ede750f1109bbbe131fda05a6c8d9c42cfb",
+      "firmware/software_candidate/components/thm_contracts/include/thm/api_wire.hpp": "273db49c177ec3ab2101a2a9ec0d7156e4e74bc0",
+      "firmware/software_candidate/components/thm_http/http_api_wire.cpp": "a16a9d3af7061e6c229e846392902191ecf90ab6",
+      "firmware/software_candidate/components/thm_mqtt/mqtt_api_wire.cpp": "20c3a7f63002f477c1facbaf3a6c1bf4a28d8227",
+      "firmware/software_candidate/components/thm_websocket/websocket_api_wire.cpp": "d91c7117294f4399afdf06c93245f899dd1badf0",
+      "firmware/software_candidate/components/thm_web_ui/web_ui_proof.cpp": "a1bfd78f7419b17383101d0284409541d71f5dbe",
+      "firmware/software_candidate/components/thm_api/api_wire_input.cpp": "c788a84d807e281b7ce41b097fe3348fcf26a056",
+      "firmware/software_candidate/api_wire/CMakeLists.txt": "300875ade8370c9b6103714f3726b517341d576c",
+      "firmware/software_candidate/tests/api_wire_tests.cpp": "ceed0262a96d003163a930b89b55e0a6087930bd",
+      "firmware/software_candidate/components/thm_http/include/thm/loopback_http.hpp": "9dfc630e56b612cf987e4b1465916ed1099a8212",
+      "firmware/software_candidate/components/thm_http/loopback_http.cpp": "52d02521bde613faf3105f4f93fd88942303c82b",
+      "firmware/software_candidate/tests/loopback_http_tests.cpp": "569ed2efe92b2120c45971f28b6d5c483118a274",
+      "firmware/software_candidate/loopback_http/CMakeLists.txt": "93cf18cdb642b12fa6d834c406d6fc4e264772c1",
+      "firmware/software_candidate/components/thm_printer_klipper/include/thm/moonraker_observation.hpp": "a83f2913af9cc40c79b62f6c861719f5aa9d4a92",
+      "firmware/software_candidate/components/thm_printer_klipper/moonraker_observation.cpp": "d08f0979f3bb200f225df88e7488a71d8924ae43",
+      "firmware/software_candidate/tests/moonraker_tests.cpp": "056fe9a338fc83fad43fe4fc99a84fe36138442c",
+      "firmware/software_candidate/moonraker/CMakeLists.txt": "cd22e7a973c33cf0c190542b65e24dc9908c8973",
+      "firmware/software_candidate/components/thm_printer_prusa/include/thm/prusalink_observation.hpp": "6761ae46a982b34a31304cdb5faae71d237eb7ca",
+      "firmware/software_candidate/components/thm_printer_prusa/prusalink_observation.cpp": "1751d3849d5f27b7d011a5b5b5569ec193fbd4e8",
+      "firmware/software_candidate/tests/prusalink_tests.cpp": "043728ef1e1ff5468cf3151c84d52a7e6d7b1b4f",
+      "firmware/software_candidate/prusalink/CMakeLists.txt": "a17006f9c60e31f8d45da10959246fc88d5fee44",
+      "firmware/software_candidate/components/thm_printer_bambu/include/thm/bambu_report_observation.hpp": "219041624ffaadc863f224d7b8a35040a724aa71",
+      "firmware/software_candidate/components/thm_printer_bambu/bambu_report_observation.cpp": "6e2ba1fc689c95a9f97f64dc2a67d6f3bb8d66d5",
+      "firmware/software_candidate/tests/bambu_report_tests.cpp": "6538885058a8b985b529fbc1327ae393513969d2",
+      "firmware/software_candidate/bambu_report/CMakeLists.txt": "404cdbd574fe3986529701a4efcd0cec5ea0d723"
+    },
+    "source_and_build_blob_matches": 98,
+    "source_comparison": "Local diff from verified Rev337 tree shows only four new source/test/build files. Four local Git hashes individually matched exact fetched candidate. Remote compare from Rev337 tested commit shows zero previous pinned file changes.",
+    "compiler": "GCC 14.2.0",
+    "cmake": "3.31.6",
+    "standard": "gnu++23",
+    "profiles": [
+      {
+        "profile": "OFF",
+        "checks": {
+          "bambu_report": 194,
+          "prusalink": 211,
+          "moonraker": 234,
+          "loopback_http": 29,
+          "api_wire": 1739,
+          "config_api": 47,
+          "wifi_setup": 70,
+          "signed_api": 1354,
+          "authentication": 139,
+          "api": 771,
+          "advisory": 679,
+          "protocol": 586,
+          "http": 113,
+          "transport": 165,
+          "network": 30,
+          "total": 6361
+        },
+        "ctest_passed": 15,
+        "exit_code": 0
+      },
+      {
+        "profile": "ON",
+        "checks": {
+          "bambu_report": 194,
+          "prusalink": 211,
+          "moonraker": 234,
+          "loopback_http": 29,
+          "api_wire": 1739,
+          "config_api": 47,
+          "wifi_setup": 70,
+          "signed_api": 1354,
+          "authentication": 139,
+          "api": 771,
+          "advisory": 679,
+          "protocol": 586,
+          "http": 113,
+          "transport": 165,
+          "network": 30,
+          "total": 6361
+        },
+        "ctest_passed": 15,
+        "exit_code": 0
+      }
+    ],
+    "runtime_checks_total": 12722,
+    "initial_bambu_checks": 192,
+    "intermediate_issue": "Initial normal build and sanitizer build interrupted by execution time limits; resumed successfully. Final normal and sanitizer CTest 15/15.",
+    "warning_and_sanitizer_error_markers": 0
+  },
+  "ci": {
+    "run_id": 52053695296,
+    "jobs": [
+      {
+        "id": 160950444593,
+        "name": "native (OFF)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160950444906,
+        "name": "native (ON)",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "verified": false,
+    "workflow_blob": "e9133c5324ad84b64136d42f283934ae1b349f40",
+    "previous_guard": {
+      "run_id": 52052674735,
+      "job_id": 160947175508,
+      "negative_cases_rejected": 15,
+      "conclusion": "success"
+    },
+    "previous_docs_run": 52052674759
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35"
+    ],
+    "closed": 15,
+    "remaining": 10
+  },
+  "new_software_closures": 0,
+  "historical_counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 0,
+    "new_partial_assertion_anchors": 0,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 1,
+    "bindings_with_partial_fixture_assertion": 37,
+    "bindings_without_partial_fixture_assertion": 25
+  },
+  "historical_port_gap_rows": [
+    {
+      "id": "BIND-14",
+      "port": "raw_actuator",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-20",
+      "port": "network_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-23",
+      "port": "remote_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-24",
+      "port": "application_ingress",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-25",
+      "port": "api_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-26",
+      "port": "api_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-27",
+      "port": "wifi_setup",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-28",
+      "port": "credential_store",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-29",
+      "port": "printer_http",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-30",
+      "port": "printer_mqtt",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-31",
+      "port": "printer_ws",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-32",
+      "port": "printer_observation_bambu",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-33",
+      "port": "printer_observation_klipper",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-34",
+      "port": "printer_observation_snapmaker",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-35",
+      "port": "printer_observation_prusa",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-36",
+      "port": "maintenance_admission",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-37",
+      "port": "maintenance_intent",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-38",
+      "port": "flash_operation_lease",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-39",
+      "port": "update_request",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-57",
+      "port": "http_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-58",
+      "port": "mqtt_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-59",
+      "port": "websocket_session",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-60",
+      "port": "boot_evidence",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-61",
+      "port": "maintenance_config",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    },
+    {
+      "id": "BIND-62",
+      "port": "maintenance_status",
+      "disposition": "RETAINED_REQUIRED_EVIDENCE_OPEN",
+      "runtime_binding_verified": false,
+      "product_acceptance": false,
+      "independent_acceptance": false
+    }
+  ],
+  "new_historical_binding_anchors": 0,
+  "limitations": [
+    "Community-described protocol subset, not official supported LAN API or verified actual Bambu device. Existing 256-byte MQTT envelope excludes large reports; no broker, subscribe, TLS, authentication, polling, target integration or actual printer tests. Strict command discriminator and exact topic; unrelated or unsupported messages retire session, and partial reports deliberately clear missing values instead of reconstructing complete status. This is a conservative advisory projection, not general Bambu delta merging. Topic is routing, not authenticated identity. Local receipt age and operation sequence do not prove remote measurement age or job identity. No actuation or safety authority. BIND-30/32/58 remain open pending applicable evidence."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
