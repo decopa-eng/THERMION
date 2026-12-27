@@ -1,0 +1,477 @@
+{
+  "schema_version": 1,
+  "revision": 315,
+  "status": "DESK_PREPARATION_ONLY_NOT_PRODUCT_ADMISSION",
+  "sources": {
+    "spec/MODULE-PORTS.json": "c2a2dfb84359d285d6e76852226c88c73991fd76",
+    "spec/review/TECHNICAL-EVIDENCE-REV307.json": "fcc06af5f3d1ef18b200b8820ceffa9f1d4ea334",
+    "spec/review/TECHNICAL-EVIDENCE-REV315-OFFLINE.json": "1c5159751b3d2e2222404f8ef9d50c946eaede5c",
+    "DEVELOPMENT-ROLE-POLICY.json": "893c986efcd2541ee25c9d53e5cc3a729f572296",
+    "spec/review/P0-ACTIVE-SCOPE-2026-12-27.json": "9f2d36a7bbf01396ba30fe3b1fc435113c1ccf26",
+    "DEVELOPMENT-WORKFLOW.md": "f5b73646dfc923f78e39252e8993a99e75943f87"
+  },
+  "scope": "25 remaining product-candidate ports; original non-actuating offline software work only",
+  "common_gates": [
+    "Existing THM-POL-001 full_product_admission=false; preserve historical independent/physical acceptance requirements.",
+    "WF-16 exact candidate build conditional on admitted development and verified hardware/profile inputs. No full product link or installation inferred from offline tests.",
+    "Owner-reported THM-OPEN-001 work closure is not qualified physical evidence. Removed physical tasks stay outside active work; no repeated requests.",
+    "Actual implementation and applicable verified provider/consumer, target/resource, security/provenance and acceptance evidence required for closure."
+  ],
+  "rows": [
+    {
+      "id": "BIND-14",
+      "port": "raw_actuator",
+      "provider": "thm_actuator_hal",
+      "consumers": [
+        "thm_output_gate"
+      ],
+      "kind": "private_capability",
+      "profile": "product_candidate",
+      "offline_preparation": "Exclusive backend interface and mock denial/ownership regression",
+      "remaining_product_evidence": "Verified board/profile/reset/electrical evidence; exclusive output-gate binding and qualified independent protection before any physical admission",
+      "rev315_related_offline_evidence": false,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-20",
+      "port": "network_status",
+      "provider": "thm_wifi",
+      "consumers": [
+        "thm_api",
+        "thm_provisioning",
+        "thm_diagnostics"
+      ],
+      "kind": "observation",
+      "profile": "product_candidate",
+      "offline_preparation": "Synthetic link-state identity and disconnect retirement",
+      "remaining_product_evidence": "Actual SDK event mapping, link/IP generation and recovery tests on admitted target",
+      "rev315_related_offline_evidence": false,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-23",
+      "port": "remote_intent",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_api"
+      ],
+      "kind": "authority",
+      "profile": "product_candidate",
+      "offline_preparation": "Expiring intent authorization and replay/STOP precedence model",
+      "remaining_product_evidence": "Real authentication, locally admitted policy, actual mode owner and negative privilege tests",
+      "rev315_related_offline_evidence": false,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-24",
+      "port": "application_ingress",
+      "provider": "thm_api",
+      "consumers": [
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket",
+        "thm_web_ui"
+      ],
+      "kind": "service",
+      "profile": "product_candidate",
+      "offline_preparation": "Closed typed request schema and ingress size/version rejection",
+      "remaining_product_evidence": "Actual transport-to-API binding, authenticated endpoint policy and malformed input/resource tests",
+      "rev315_related_offline_evidence": false,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-25",
+      "port": "api_status",
+      "provider": "thm_diagnostics",
+      "consumers": [
+        "thm_api"
+      ],
+      "kind": "observation",
+      "profile": "product_candidate",
+      "offline_preparation": "Bounded read-only status and unknown/history separation",
+      "remaining_product_evidence": "Actual diagnostics/API projection, version and target resource tests",
+      "rev315_related_offline_evidence": false,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-26",
+      "port": "api_config",
+      "provider": "thm_config",
+      "consumers": [
+        "thm_api",
+        "thm_provisioning"
+      ],
+      "kind": "service",
+      "profile": "product_candidate",
+      "offline_preparation": "Validated config transaction and stale generation rejection",
+      "remaining_product_evidence": "Actual authorized API/provisioning consumer, durable schema/commit evidence and no raw storage access",
+      "rev315_related_offline_evidence": false,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-27",
+      "port": "wifi_setup",
+      "provider": "thm_wifi",
+      "consumers": [
+        "thm_provisioning"
+      ],
+      "kind": "service",
+      "profile": "product_candidate",
+      "offline_preparation": "Explicit provisioning state machine and cancellation",
+      "remaining_product_evidence": "Actual admitted Wi-Fi provider, scoped setup authentication and network lifecycle tests",
+      "rev315_related_offline_evidence": false,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-28",
+      "port": "credential_store",
+      "provider": "thm_storage",
+      "consumers": [
+        "thm_auth"
+      ],
+      "kind": "service",
+      "profile": "product_candidate",
+      "offline_preparation": "Scoped synthetic credential ownership and redacted failure model",
+      "remaining_product_evidence": "Actual storage/auth binding and reviewed confidentiality, key lifecycle and target persistence evidence",
+      "rev315_related_offline_evidence": false,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-29",
+      "port": "printer_http",
+      "provider": "thm_http",
+      "consumers": [
+        "thm_printer_bambu",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker",
+        "thm_printer_prusa"
+      ],
+      "kind": "service",
+      "profile": "product_candidate",
+      "offline_preparation": "Offline bounded HTTP session and response ownership",
+      "remaining_product_evidence": "Admitted model/firmware HTTP dialect, real provider/consumer integration and transport failure tests",
+      "rev315_related_offline_evidence": false,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-30",
+      "port": "printer_mqtt",
+      "provider": "thm_mqtt",
+      "consumers": [
+        "thm_printer_bambu"
+      ],
+      "kind": "service",
+      "profile": "product_candidate",
+      "offline_preparation": "Offline bounded MQTT session and message ownership",
+      "remaining_product_evidence": "Admitted model/firmware MQTT support, actual provider/consumer integration and acknowledgement/retirement tests",
+      "rev315_related_offline_evidence": false,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-31",
+      "port": "printer_ws",
+      "provider": "thm_websocket",
+      "consumers": [
+        "thm_printer_klipper",
+        "thm_printer_snapmaker"
+      ],
+      "kind": "service",
+      "profile": "product_candidate",
+      "offline_preparation": "Offline bounded WebSocket session and message ownership",
+      "remaining_product_evidence": "Admitted model/firmware WebSocket support, actual provider/consumer integration and frame/retirement tests",
+      "rev315_related_offline_evidence": false,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-32",
+      "port": "printer_observation_bambu",
+      "provider": "thm_printer_bambu",
+      "consumers": [
+        "thm_modes"
+      ],
+      "kind": "observation",
+      "profile": "product_candidate",
+      "offline_preparation": "Typed advisory and per-field accepted sequence witness",
+      "remaining_product_evidence": "Verified Bambu model/firmware/dialect/capability, actual provider and thm_modes advisory binding",
+      "rev315_related_offline_evidence": true,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-33",
+      "port": "printer_observation_klipper",
+      "provider": "thm_printer_klipper",
+      "consumers": [
+        "thm_modes"
+      ],
+      "kind": "observation",
+      "profile": "product_candidate",
+      "offline_preparation": "Typed advisory and per-field accepted sequence witness",
+      "remaining_product_evidence": "Verified Klipper model/firmware/dialect/capability, actual provider and thm_modes advisory binding",
+      "rev315_related_offline_evidence": true,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-34",
+      "port": "printer_observation_snapmaker",
+      "provider": "thm_printer_snapmaker",
+      "consumers": [
+        "thm_modes"
+      ],
+      "kind": "observation",
+      "profile": "product_candidate",
+      "offline_preparation": "Typed advisory and per-field accepted sequence witness",
+      "remaining_product_evidence": "Verified Snapmaker model/firmware/dialect/capability, actual provider and thm_modes advisory binding",
+      "rev315_related_offline_evidence": true,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-35",
+      "port": "printer_observation_prusa",
+      "provider": "thm_printer_prusa",
+      "consumers": [
+        "thm_modes"
+      ],
+      "kind": "observation",
+      "profile": "product_candidate",
+      "offline_preparation": "Typed advisory and per-field accepted sequence witness",
+      "remaining_product_evidence": "Verified Prusa model/firmware/dialect/capability, actual provider and thm_modes advisory binding",
+      "rev315_related_offline_evidence": true,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-36",
+      "port": "maintenance_admission",
+      "provider": "thm_safety",
+      "consumers": [
+        "thm_update"
+      ],
+      "kind": "authority",
+      "profile": "product_candidate",
+      "offline_preparation": "Synthetic refusal-only maintenance admission and revocation model",
+      "remaining_product_evidence": "Qualified current safe-state evidence, actual safety owner, verified revoked heat authority and maintenance conditions",
+      "rev315_related_offline_evidence": false,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-37",
+      "port": "maintenance_intent",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_update"
+      ],
+      "kind": "authority",
+      "profile": "product_candidate",
+      "offline_preparation": "Synthetic STOP/quiescence generation and explicit intent model",
+      "remaining_product_evidence": "Actual modes/update binding, local authorization and validated quiescence",
+      "rev315_related_offline_evidence": false,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-38",
+      "port": "flash_operation_lease",
+      "provider": "thm_storage",
+      "consumers": [
+        "thm_update"
+      ],
+      "kind": "service",
+      "profile": "product_candidate",
+      "offline_preparation": "Offline flash lease serialization, interruption and release model",
+      "remaining_product_evidence": "Actual storage/update binding and verified flash/interrupt deadline isolation; no physical write without separate authorization",
+      "rev315_related_offline_evidence": false,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-39",
+      "port": "update_request",
+      "provider": "thm_update",
+      "consumers": [
+        "thm_api"
+      ],
+      "kind": "service",
+      "profile": "product_candidate",
+      "offline_preparation": "Offline image/manifest and rollback transaction model",
+      "remaining_product_evidence": "Authorized maintenance workflow, verified image/rollback and actual API/update binding",
+      "rev315_related_offline_evidence": false,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-57",
+      "port": "http_session",
+      "provider": "thm_http",
+      "consumers": [
+        "thm_api",
+        "thm_printer_bambu",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker",
+        "thm_printer_prusa"
+      ],
+      "kind": "observation",
+      "profile": "product_candidate",
+      "offline_preparation": "Offline HTTP session lifecycle, completion, consumption and notification",
+      "remaining_product_evidence": "Actual HTTP provider/consumer binding and admitted protocol, cancellation, resource and target tests",
+      "rev315_related_offline_evidence": true,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-58",
+      "port": "mqtt_session",
+      "provider": "thm_mqtt",
+      "consumers": [
+        "thm_api",
+        "thm_printer_bambu"
+      ],
+      "kind": "observation",
+      "profile": "product_candidate",
+      "offline_preparation": "Offline MQTT session lifecycle, bounded payload and acknowledgement separation",
+      "remaining_product_evidence": "Actual MQTT provider/consumer binding and admitted protocol, complete payload and retirement tests",
+      "rev315_related_offline_evidence": true,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-59",
+      "port": "websocket_session",
+      "provider": "thm_websocket",
+      "consumers": [
+        "thm_api",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker"
+      ],
+      "kind": "observation",
+      "profile": "product_candidate",
+      "offline_preparation": "Offline WebSocket lifecycle, bounded assembly and cancellation",
+      "remaining_product_evidence": "Actual WebSocket provider/consumer binding and admitted protocol/frame and generation tests",
+      "rev315_related_offline_evidence": true,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-60",
+      "port": "boot_evidence",
+      "provider": "thm_platform",
+      "consumers": [
+        "thm_update"
+      ],
+      "kind": "observation",
+      "profile": "product_candidate",
+      "offline_preparation": "Offline boot evidence parser and unavailable-evidence refusal model",
+      "remaining_product_evidence": "Actual platform running image, partition, security, validation and rollback evidence from qualified target",
+      "rev315_related_offline_evidence": false,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-61",
+      "port": "maintenance_config",
+      "provider": "thm_config",
+      "consumers": [
+        "thm_update"
+      ],
+      "kind": "observation",
+      "profile": "product_candidate",
+      "offline_preparation": "Offline versioned migration, interruption and compatibility model",
+      "remaining_product_evidence": "Actual config/update binding and durable compatibility/rollback evidence",
+      "rev315_related_offline_evidence": false,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-62",
+      "port": "maintenance_status",
+      "provider": "thm_update",
+      "consumers": [
+        "thm_diagnostics"
+      ],
+      "kind": "observation",
+      "profile": "product_candidate",
+      "offline_preparation": "Offline maintenance status phases with unknown/failure separation",
+      "remaining_product_evidence": "Actual update/diagnostics binding and qualified boot/rollback state evidence",
+      "rev315_related_offline_evidence": false,
+      "admission": "NOT_ADMITTED",
+      "runtime_binding_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false
+    }
+  ],
+  "counts": {
+    "remaining_product_candidate_ports": 25,
+    "rev315_related_offline_ports": 7,
+    "admitted_ports": 0,
+    "new_binding_anchors": 0,
+    "technical_gaps": 41,
+    "formal_pending": 249,
+    "active_p0": 4
+  },
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
