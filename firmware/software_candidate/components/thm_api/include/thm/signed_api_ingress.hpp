@@ -7,6 +7,7 @@ namespace thm::candidate {
 // 32-byte epoch, 64-byte Ed25519 signature. The transport token is included
 // in the canonical signed data and must match the live session.
 inline constexpr std::size_t signed_api_request_size=122;
+[[nodiscard]] std::optional<SignedApiProof> decode_signed_api(SessionToken,std::span<std::uint8_t const>) noexcept;
 [[nodiscard]] std::optional<SignedApiProof> decode_signed_api(SessionPayload const&) noexcept;
 // One serialized composition per credential store. No external proof callback,
 // no unsigned fallback, no public grant port. Borrowed providers must outlive

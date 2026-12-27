@@ -1,18 +1,19 @@
 #include "thm/signed_api_ingress.hpp"
 #include <utility>
 namespace thm::candidate {
-std::optional<SignedApiProof> decode_signed_api(SessionPayload const& p) noexcept {
-    if(p.size!=signed_api_request_size||p.bytes[0]!=2)return {};
-    SessionPayload base{p.token,api_request_size,{}};
-    for(std::size_t i=0;i<api_request_size;++i)base.bytes[i]=p.bytes[i];
-    base.bytes[0]=1;
-    auto r=decode_api_request(base);if(!r)return {};
-    SignedApiProof proof{};proof.request=*r;
-    for(std::size_t i=18;i<26;++i)proof.generation=(proof.generation<<8U)|p.bytes[i];
-    for(std::size_t i=0;i<proof.epoch.size();++i)proof.epoch[i]=p.bytes[26+i];
-    for(std::size_t i=0;i<proof.signature.size();++i)proof.signature[i]=p.bytes[58+i];
-    if(!proof.generation||!nonzero_auth_bytes(proof.epoch))return {};
+std::optional<SignedApiProof> decode_signed_api(SessionToken token,std::span<std::uint8_t const> bytes) noexcept {
+    if(bytes.size()!=signed_api_request_size||bytes[0]!=2)return {};
+    auto r=decode_api_request_fields(token,bytes.subspan(1,api_request_size-1));if(!r)return {};
+    std::optional<SignedApiProof> proof(std::in_place);proof->request=*r;
+    for(std::size_t i=18;i<26;++i)proof->generation=(proof->generation<<8U)|bytes[i];
+    for(std::size_t i=0;i<proof->epoch.size();++i)proof->epoch[i]=bytes[26+i];
+    for(std::size_t i=0;i<proof->signature.size();++i)proof->signature[i]=bytes[58+i];
+    if(!proof->generation||!nonzero_auth_bytes(proof->epoch))return {};
     return proof;
+}
+std::optional<SignedApiProof> decode_signed_api(SessionPayload const& p) noexcept {
+    if(p.size!=signed_api_request_size)return {};
+    return decode_signed_api(p.token,std::span(p.bytes).first(signed_api_request_size));
 }
 NetworkStatusPort SignedApiIngress::scoped_network() noexcept {
     return {this,[](void* p,std::optional<NetworkTick> now) noexcept -> std::optional<NetworkStatus>{

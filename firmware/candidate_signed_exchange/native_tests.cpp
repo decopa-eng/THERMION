@@ -617,6 +617,23 @@ void challenge_wire_tests(){
         auto wire=encode_challenge_request(r);if(!wire)std::abort();return *wire;
     };
     auto proof=sign({t,ApiOperation::status,0,5});auto request=make(proof,pin);
+    {
+        auto body=encode_web_ui_proof(proof);if(!body)std::abort();
+        std::array<std::uint8_t,api_wire_body_size> direct{};
+        check(write_web_ui_proof(direct,proof)&&std::equal(direct.begin(),direct.end(),body->bytes.begin())&&
+              std::equal(direct.begin(),direct.end(),request.begin()+1),"direct signed body byte parity");
+        auto decoded=decode_signed_api(t,direct);
+        check(decoded&&encode_auth(*decoded)==encode_auth(proof)&&decoded->signature==proof.signature,"direct signed body decode parity");
+        for(std::size_t i=0;i<direct.size();++i)
+            check(!decode_signed_api(t,std::span(direct).first(i)),"direct signed body truncation");
+        auto original=direct;
+        check(!write_web_ui_proof(std::span(direct).first(direct.size()-1),proof)&&direct==original,
+              "wrong output extent leaves body unchanged");
+        auto invalid=proof;invalid.generation=0;
+        check(!write_web_ui_proof(direct,invalid)&&direct==original,"invalid proof leaves body unchanged");
+        std::array<std::uint8_t,api_wire_body_size+1> oversized{};
+        check(!decode_signed_api(t,oversized)&&!write_web_ui_proof(oversized,proof),"oversized signed body denied");
+    }
     for(std::size_t i=0;i<request.size();++i){
         check(!server.handle_wire(t,std::span(request).first(i),true,0),"request truncation");
         auto bad=request;bad[i]^=1;

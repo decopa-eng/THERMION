@@ -15,23 +15,24 @@ ChallengeAuthBytes challenge_auth(AuthKey const& pin,SignedApiProof const& proof
 }
 std::optional<ChallengeRequestBytes> encode_challenge_request(ChallengeRequest const& r) noexcept {
     if(r.proof.request.token.lane!=TransportLane::http||!nonzero_auth_bytes(r.challenge))return {};
-    auto body=encode_web_ui_proof(r.proof);if(!body)return {};
-    ChallengeRequestBytes out{};std::size_t i{};out[i++]=1;
-    for(std::size_t j=0;j<body->size;++j)out[i++]=body->bytes[j];
-    for(auto v:r.challenge)out[i++]=v;
-    for(auto v:r.binding)out[i++]=v;
+    static_assert(1+api_wire_body_size+32+64==challenged_request_size);
+    std::optional<ChallengeRequestBytes> out(std::in_place);
+    (*out)[0]=1;
+    if(!write_web_ui_proof(std::span(*out).subspan(1,api_wire_body_size),r.proof))return {};
+    std::size_t i=1+api_wire_body_size;
+    for(auto v:r.challenge)(*out)[i++]=v;
+    for(auto v:r.binding)(*out)[i++]=v;
     return out;
 }
 std::optional<ChallengeRequest> decode_challenge_request(SessionToken t,std::span<std::uint8_t const> bytes,bool eof) noexcept {
     if(!eof||bytes.size()!=challenged_request_size||bytes[0]!=1||t.lane!=TransportLane::http)return {};
-    SessionPayload p{t,signed_api_request_size,{}};
-    std::size_t i=1;
-    for(std::size_t j=0;j<p.size;++j)p.bytes[j]=bytes[i++];
-    auto proof=decode_signed_api(p);if(!proof)return {};
-    ChallengeRequest out{*proof,{},{}};
-    for(auto& v:out.challenge)v=bytes[i++];
-    for(auto& v:out.binding)v=bytes[i++];
-    if(!nonzero_auth_bytes(out.challenge))return {};
+    auto proof=decode_signed_api(t,bytes.subspan(1,signed_api_request_size));if(!proof)return {};
+    std::optional<ChallengeRequest> out(std::in_place);
+    out->proof=*proof;
+    std::size_t i=1+signed_api_request_size;
+    for(auto& v:out->challenge)v=bytes[i++];
+    for(auto& v:out->binding)v=bytes[i++];
+    if(!nonzero_auth_bytes(out->challenge))return {};
     return out;
 }
 std::optional<ChallengeReplyBytes> encode_challenge_reply(std::span<std::uint8_t const> response,AuthSignature const& sig) noexcept {
