@@ -253,6 +253,11 @@ struct LocalClient {
         while(!bytes.empty()){auto k=send(fd,bytes.data(),bytes.size(),MSG_NOSIGNAL);if(k<=0)return false;bytes.remove_prefix(static_cast<std::size_t>(k));}
         return shutdown(fd,SHUT_WR)==0;
     }
+    bool closed_without_data(){
+        char byte{};
+        auto k=recv(fd,&byte,1,0);
+        return k==0||(k<0&&errno==ECONNRESET);
+    }
     std::string read(){
         std::string result;std::array<char,256> buf{};
         for(unsigned i=0;i<4;++i){auto k=recv(fd,buf.data(),buf.size(),0);if(k==0)return result;if(k<0)break;result.append(buf.data(),static_cast<std::size_t>(k));}
@@ -320,10 +325,10 @@ void listener_credential_lifetime(){
         else check(c.install({2,key,fresh_epoch,id,L::http,1,10,true,true},1,true),"replace listener credential");
         if(scenario==1){
             check(client.write(frame(sign({t,ApiOperation::stop,m.view().generation,5},2,fresh_epoch))),"replacement request");
-            check(listener.step(0)==X::closed_without_reply&&client.read().empty(),"active retirement");
+            check(listener.step(0)==X::closed_without_reply&&client.closed_without_data(),"active retirement");
         }else{
             // The queued connection must not enter the replacement authority.
-            check(listener.accept_once(t,5,0)==A::retired,"queued retirement");
+            check(listener.accept_once(t,5,0)==A::retired&&client.closed_without_data(),"queued retirement");
         }
         check(!listener.port()&&!listener.open(9,0)&&!m.view().stop_asserted(),"permanent closure without STOP");
     }
