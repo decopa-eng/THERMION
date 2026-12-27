@@ -6,7 +6,7 @@ namespace thm::qualification {
 using namespace candidate;
 ChallengeAuthBytes challenge_auth(AuthKey const& pin,SignedApiProof const& proof,ReplyChallenge const& nonce) noexcept {
     constexpr std::string_view domain="THERMION-CHALLENGE-V1";
-    static_assert(domain.size()+32+106+64+32==254);
+    static_assert(domain.size()+32+106+64+32==ChallengeAuthBytes{}.size());
     ChallengeAuthBytes out{};std::size_t i{};
     for(char c:domain)out[i++]=static_cast<std::uint8_t>(c);
     auto append=[&](auto const& arr){for(auto v:arr)out[i++]=v;};

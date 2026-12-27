@@ -41,12 +41,18 @@ std::optional<AuthKey> SignedReplyServer::public_key() const noexcept {
 std::optional<ChallengeReplyBytes> SignedReplyServer::handle_wire(SessionToken token,
     std::span<std::uint8_t const> bytes,bool eof,std::optional<NetworkTick> now) noexcept {
     if(busy_||!ready_||retired_)return {};
-    // Retire even if the next wire frame is malformed.
-    if(!now||(last_now_&&*now<*last_now_)||!bound_||*now>=bound_->expiry){retire();return {};}
+    // Snapshot before invoking any provider. Observe clock and authority even
+    // for malformed frames; reentrant callbacks cannot dispatch another request.
     auto request=decode_challenge_request(token,bytes,eof);
+    {
+        Busy busy(busy_);
+        if(!now||(last_now_&&*now<*last_now_)||!bound_||*now>=bound_->expiry||
+           addressed_identity(network_.current(now),now)!=bound_->network||
+           credentials_.current()!=bound_){retire();return {};}
+        last_now_=now;
+    }
     if(!request)return {};
-    // No provider callback between snapshot and verification. Actual handle()
-    // rechecks live authority before dispatching the authenticated proof.
+    // Actual handle() rechecks live authority before dispatch.
     auto auth=challenge_auth(public_,request->proof,request->challenge);
     if(crypto_core_ed25519_is_valid_point(bound_->key.data())!=1||
        crypto_core_ed25519_is_valid_point(request->binding.data())!=1||

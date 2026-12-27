@@ -4,7 +4,7 @@ namespace thm::qualification {
 // Separate binary qualification profile, not an extension of the existing HTTP V2 wire.
 inline constexpr std::size_t challenged_request_size=219;
 using ChallengeRequestBytes=std::array<std::uint8_t,challenged_request_size>;
-using ChallengeAuthBytes=std::array<std::uint8_t,254>;
+using ChallengeAuthBytes=std::array<std::uint8_t,255>;
 struct ChallengeRequest {
     candidate::SignedApiProof proof;
     ReplyChallenge challenge;

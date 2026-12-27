@@ -606,6 +606,11 @@ void challenge_wire_tests(){
     if(reply){SignedReplyVerifier v(pin,proof,nonce,20,10);
         auto claim=finish_challenge_reply(v,std::span(reply->bytes).first(reply->size),true,11);
         check(claim&&claim->claim().claim==ClaimedReply::mock_stop,"wire verified mock STOP");}
+    check(!server.handle_wire(t,{},true,2)&&server.public_key()==pin,"malformed frame observes time");
+    check(!server.handle_wire(t,{},true,1)&&!server.public_key(),"malformed clock regression retires");
+    {SignedReplyServer other(wifi.port(),store.port(),status.port(),modes,5,server_seed);
+     check(other.public_key()==pin&&store.revoke(1,true),"wire revoke setup");
+     check(!other.handle_wire(t,{},true,0)&&!other.public_key(),"malformed frame observes revocation");}
 }
 }
 int exchange_fixture() noexcept;
