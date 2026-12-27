@@ -22,7 +22,6 @@ class ChallengeClient final {
     std::array<ChallengeEntropy,4> recent_entropy_{};
     std::size_t entropy_slot_{};
     std::optional<candidate::NetworkTick> last_now_{};
-    candidate::NetworkTick deadline_{};
     std::uint64_t watermark_{};
     bool busy_{},ready_{},retired_{};
     void retire() noexcept;

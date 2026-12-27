@@ -28,11 +28,13 @@ public:
 // issued proof and unique unpredictable challenge. No server signing, RNG,
 // persistent replay ledger, TLS or challenge exchange in this specimen.
 class SignedReplyVerifier final {
+    friend class ChallengeClient;
     candidate::AuthKey server_;
     candidate::SignedApiProof request_;
     ReplyChallenge challenge_;
     candidate::NetworkTick start_{},deadline_{};
     bool pending_{};
+    [[nodiscard]] bool expired(candidate::NetworkTick now) const noexcept{return now>=deadline_;}
 public:
     SignedReplyVerifier(candidate::AuthKey const&,candidate::SignedApiProof const&,ReplyChallenge const&,
         candidate::NetworkTick local_deadline,std::optional<candidate::NetworkTick> local_now) noexcept;

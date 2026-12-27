@@ -5,6 +5,7 @@
 #include "signed_reply_verifier.hpp"
 #include "signed_reply_server.hpp"
 #include "challenge_client.hpp"
+#include "layout_evidence.hpp"
 #include "challenge_tcp.hpp"
 #include "challenge_listener.hpp"
 #include "platform_entropy.hpp"
@@ -708,6 +709,10 @@ void challenge_wire_tests(){
 }
 void client_lifecycle(){
     using namespace thm::qualification;
+    std::printf("THERMION_CLIENT_OWNER_BYTES %zu previous_layout %zu\n",
+        sizeof(ChallengeClient),sizeof(layout_evidence::PreviousChallengeClientLayout));
+    std::printf("THERMION_SIGNED_INGRESS_BYTES %zu previous_layout %zu\n",
+        sizeof(SignedApiIngress),sizeof(layout_evidence::PreviousSignedIngressLayout));
     constexpr AuthKey server_seed{0x4c,0xcd,0x08,0x9b,0x28,0xff,0x96,0xda,0x9d,0xb6,0xc3,0x46,0xec,0x11,0x4e,0x0f,0x5b,0x8a,0x31,0x9f,0x35,0xab,0xa6,0x24,0xda,0x8c,0xf6,0xed,0x4f,0xb8,0xa6,0xfb};
     constexpr AuthKey pin{0x3d,0x40,0x17,0xc3,0xe8,0x43,0x89,0x5a,0x92,0xb7,0x0a,0xa7,0x4d,0x1b,0x7e,0xbc,0x9c,0x98,0x2c,0xcf,0x2e,0xc4,0x96,0x8c,0xc0,0xcd,0x55,0xf1,0x2a,0xf4,0x66,0x0c};
     constexpr NetworkIdentity id{1,1};
@@ -846,7 +851,12 @@ void client_lifecycle(){
     ++t.operation;
     check(client.begin(req(),110,102).has_value()&&client.cancel(102)&&!client.begin(req(),110,102),"cancel burns operation");
     ++t.operation;
-    check(client.begin(req(),103,102).has_value()&&!client.finish(bytes,true,103)&&!client.begin(req(),110,103),"exclusive deadline burns operation");
+    check(client.begin(req(),103,102).has_value()&&client.awaiting(102)&&!client.awaiting(103)&&
+          !client.finish(bytes,true,103)&&!client.begin(req(),110,103),"exclusive deadline burns operation");
+    ++t.operation;
+    check(client.begin(req(),104,103).has_value()&&!client.cancel(104)&&!client.awaiting(104),
+          "expired reservation cannot be canceled");
+    check(!client.begin(req(),110,104),"expiry preserves operation watermark");
     ++t.operation;
     auto stop=client.begin(req(ApiOperation::stop),110,103);check(stop.has_value(),"client STOP reservation");
     if(stop){

@@ -5,6 +5,7 @@
 #include "signed_reply_verifier.hpp"
 #include "signed_reply_server.hpp"
 #include "challenge_client.hpp"
+#include "layout_evidence.hpp"
 #include "challenge_tcp.hpp"
 #include "challenge_listener.hpp"
 #include "platform_entropy.hpp"

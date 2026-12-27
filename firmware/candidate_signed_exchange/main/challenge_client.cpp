@@ -40,7 +40,7 @@ bool ChallengeClient::observe(std::optional<NetworkTick> now) noexcept {
         retire();return false;
     }
     last_now_=now;
-    if(pending_&&*now>=deadline_)pending_.reset();
+    if(pending_&&pending_->expired(*now))pending_.reset();
     return true;
 }
 std::optional<ChallengeRequestBytes> ChallengeClient::begin(ApiRequest request,NetworkTick deadline,
@@ -66,12 +66,11 @@ std::optional<ChallengeRequestBytes> ChallengeClient::begin(ApiRequest request,N
     if(credentials_.current()!=bound_){retire();return {};}
     recent_entropy_[entropy_slot_]=random;
     entropy_slot_=(entropy_slot_+1)%recent_entropy_.size();
-    ReplyChallenge challenge{};
-    for(std::size_t i=0;i<random.size();++i)challenge[i]=random[i];
+    ChallengeRequest wire{{bound_->generation,bound_->epoch,request,{}},{},{}};
+    for(std::size_t i=0;i<random.size();++i)wire.challenge[i]=random[i];
     // Distinct within this owner by operation; detect repeated samples
     // within the bounded recent window. Across lifetimes trust the source.
-    for(unsigned i=0;i<8;++i)challenge[random.size()+i]=static_cast<std::uint8_t>(token.operation>>(56U-8U*i));
-    ChallengeRequest wire{{bound_->generation,bound_->epoch,request,{}},challenge,{}};
+    for(unsigned i=0;i<8;++i)wire.challenge[random.size()+i]=static_cast<std::uint8_t>(token.operation>>(56U-8U*i));
     {
         auto const auth=encode_auth(wire.proof);
         unsigned long long length{};
@@ -79,14 +78,14 @@ std::optional<ChallengeRequestBytes> ChallengeClient::begin(ApiRequest request,N
            static_cast<unsigned long long>(auth.size()),secret_.data())!=0||length!=wire.proof.signature.size()){retire();return {};}
     }
     {
-        auto const message=challenge_auth(pin_,wire.proof,challenge);
+        auto const message=challenge_auth(pin_,wire.proof,wire.challenge);
         unsigned long long length{};
         if(crypto_sign_detached(wire.binding.data(),&length,message.data(),
            static_cast<unsigned long long>(message.size()),secret_.data())!=0||length!=wire.binding.size()){retire();return {};}
     }
     auto encoded=encode_challenge_request(wire);
     if(!encoded){retire();return {};}
-    deadline_=deadline;pending_.emplace(pin_,wire.proof,challenge,deadline,now);
+    pending_.emplace(pin_,wire.proof,wire.challenge,deadline,now);
     return encoded;
 }
 std::optional<VerifiedReplyClaim> ChallengeClient::finish(std::span<std::uint8_t const> bytes,bool eof,
