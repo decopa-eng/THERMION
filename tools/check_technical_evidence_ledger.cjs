@@ -824,3 +824,20 @@ function validate327Closure(v,read){
 console.log("THERMION_SOFTWARE_NETWORK_CLOSURE "+JSON.stringify(negative305(j("spec/review/SOFTWARE-CLOSURE-REV327.json"),validate327Closure,[
  x=>x.source_blobs["firmware/software_candidate/components/thm_wifi/network_status_owner.cpp"]="0".repeat(40),x=>x.tested_commit="0".repeat(40),x=>x.local_receipt.blob_sha="0".repeat(40),x=>x.software_tasks.pop(),x=>x.software_tasks[0].closure[0].result="FAIL",x=>x.software_tasks[0].final_field_status="PASS",x=>x.software_inventory.closed_ids.push("BIND-57"),x=>x.software_inventory.remaining--,x=>x.historical_port_gap_rows.pop(),x=>x.new_historical_binding_anchors=1,x=>x.ci.jobs[0].checks++,x=>x.ci.jobs.pop(),x=>x.full_product_admission=true,x=>x.physical_operation_authorized=true,x=>x.independent_acceptance=true
 ])));
+
+function validate330Closure(v,read){
+ const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const pp="spec/review/SOFTWARE-CLOSURE-REV327.json",lp="spec/review/SOFTWARE-AUTH-REV330-LOCAL.json",prev=JSON.parse(read(pp).content),local=JSON.parse(read(lp).content),policy=JSON.parse(read("spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json").content);
+ const pins={...local.local_verification.source_blobs,".github/workflows/software-authentication.yml":local.ci.workflow_blob};
+ req(eq(v.source_blobs,pins)&&Object.keys(pins).length===54,"Rev330 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev330 source "+p);
+ req(v.schema_version===1&&v.revision===330&&v.status==="SOFTWARE_WORK_PACKAGES_CLOSED_NON_ACTUATING"&&v.policy==="THM-POL-002"&&v.tested_commit==="efd39b2bc748c8aa9ee90da9756e5893c96398b4"&&eq(v.previous_closure,{path:pp,blob_sha:read(pp).sha})&&eq(v.local_receipt,{path:lp,blob_sha:read(lp).sha}),"Rev330 identity");
+ req(eq(v.software_tasks.map(x=>x.id),["BIND-28"]),"Rev330 task");
+ const t=v.software_tasks[0],b=policy.software_rows.find(x=>x.id===t.id);
+ req(b&&t.port===b.port&&t.provider===b.provider&&eq(t.consumers,b.consumers)&&t.disposition==="SOFTWARE_DONE"&&eq(t.closure.map(x=>x.criterion),b.software_closure)&&t.closure.every(x=>x.result==="PASS")&&t.final_field_status==="DEFERRED"&&t.product_acceptance===false,"Rev330 task scope");
+ const ids=[...prev.software_inventory.closed_ids,t.id];req(new Set(ids).size===ids.length&&eq(v.software_inventory,{total:25,closed_ids:ids,closed:9,remaining:16})&&eq(v.historical_counts,prev.historical_counts)&&eq(v.historical_port_gap_rows,prev.historical_port_gap_rows)&&v.new_historical_binding_anchors===0,"Rev330 counts");
+ req(v.full_product_admission===false&&v.physical_operation_authorized===false&&v.product_acceptance===false&&v.independent_acceptance===false,"Rev330 scope");
+ const c=v.ci;req(c.run_id===52043556711&&eq(c.jobs,[{id:160917721318,profile:"OFF",conclusion:"success",checkout_verified:true},{id:160917720873,profile:"ON",conclusion:"success",checkout_verified:true}])&&eq(c.checks_per_profile,{authentication:139,api:771,advisory:679,protocol:586,http:113,transport:165,network:30,total:2483})&&c.ctest_passed_per_profile===7&&c.warning_and_sanitizer_error_markers===0,"Rev330 CI");return v.software_inventory;
+}
+console.log("THERMION_SOFTWARE_CREDENTIAL_CLOSURE "+JSON.stringify(negative305(j("spec/review/SOFTWARE-CLOSURE-REV330.json"),validate330Closure,[
+ x=>x.source_blobs["firmware/software_candidate/components/thm_auth/api_signature_grant.cpp"]="0".repeat(40),x=>x.tested_commit="0".repeat(40),x=>x.local_receipt.blob_sha="0".repeat(40),x=>x.software_tasks.pop(),x=>x.software_tasks[0].closure[0].result="FAIL",x=>x.software_tasks[0].final_field_status="PASS",x=>x.software_inventory.closed_ids.push("BIND-23"),x=>x.software_inventory.remaining--,x=>x.historical_port_gap_rows.pop(),x=>x.new_historical_binding_anchors=1,x=>x.ci.checks_per_profile.total++,x=>x.ci.jobs.pop(),x=>x.full_product_admission=true,x=>x.physical_operation_authorized=true,x=>x.independent_acceptance=true
+])));
