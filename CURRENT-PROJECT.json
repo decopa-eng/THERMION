@@ -85398,7 +85398,7 @@
       "libc": "Picolibc",
       "scope": "ADVISORY_PARSER_AND_SESSION_LINK_ONLY"
     },
-    "next": "Verify reviewed Rev355 signed reply candidate; real signer, pin provisioning and fresh challenge transport remain unimplemented. No authority/physical acceptance.",
+    "next": "Implement and qualify isolated server-side signature production and challenge transport with trusted pin provisioning and nonce generation boundaries; preserve existing protocol and no physical/product admission.",
     "scope": "Current execution overlay; legacy WF snapshots retained as historical. No deployment, physical operation or full product admission.",
     "api_target_integration": {
       "receipt": "spec/review/CANDIDATE-API-TARGET-REV345-VERIFIED.json",
@@ -85499,11 +85499,15 @@
       "first_party_units": 22
     },
     "signed_reply_verifier": {
-      "receipt": "spec/review/CANDIDATE-SIGNED-REPLY-REV355.json",
+      "receipt": "spec/review/CANDIDATE-SIGNED-REPLY-REV355-VERIFIED.json",
       "commit": "c35f27d3d44a58224c69a11a87ab219bd959a847",
       "run_id": 52067159478,
-      "verified": false,
-      "authentication_admitted": false
+      "verified": true,
+      "authentication_admitted": false,
+      "native_verified": true,
+      "native_checks": 2590,
+      "target_verified": true,
+      "first_party_units": 23
     }
   }
 }
