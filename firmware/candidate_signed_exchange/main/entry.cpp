@@ -35,7 +35,11 @@ using namespace thm::qualification;
        service.start(wifi.port(),5,5,{},{})||
        service.begin_for(ApiOperation::status,0,5,true)||service.step().claim||
        service.poll_idle())return 25;
-    if(service.local_stop()!=thm::LocalStopStatus::delivered_mock)return 25;
+    if(service.reload_preferences().confirmed||
+       service.update_preferences({1,{true,1},true}).accepted||
+       !service.restore_fault_history().unresolved||
+       service.record_fault_history(true).persistence_requested||
+       service.local_stop()!=thm::LocalStopStatus::delivered_mock)return 25;
     const auto display=service.local_display();
     if(display.heater_applied()||display.fan_rotation())return 25;
     service.stop();service.close();

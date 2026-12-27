@@ -9,7 +9,8 @@ struct Busy{bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy(
 struct WipeSeeds{AuthKey& a;AuthKey& b;~WipeSeeds(){sodium_memzero(a.data(),a.size());sodium_memzero(b.data(),b.size());}};
 }
 CandidateApplication::CandidateApplication(thm::MockSafetyConfig config,
-    thm::NumericMockConfig numeric,NetworkTick status_age,std::uint64_t diagnostic_session) noexcept:
+    thm::NumericMockConfig numeric,NetworkTick status_age,std::uint64_t diagnostic_session,
+    CandidateLocalStorage storage) noexcept:
     sensor_(config.sensor),safety_(config),modes_(config.generation),
     status_(modes_,status_age),config_(config.generation),epoch_(config.sensor.epoch),
     // Both reads are within one serialized synchronous evaluation. The
@@ -27,7 +28,7 @@ CandidateApplication::CandidateApplication(thm::MockSafetyConfig config,
         return *static_cast<CandidateApplication const*>(p)->diagnostic_tick_;
     }},diagnostic_session),local_ui_(diagnostic_session,{}, {this,[](void* p) noexcept {
         static_cast<CandidateApplication*>(p)->stop_raw();
-    }}){}
+    }}),preferences_(storage.preferences),faults_(storage.faults,storage.fault_domain){}
 CandidateApplication::~CandidateApplication(){close();}
 thm::MockGateIdentity CandidateApplication::identity() const noexcept {
     const auto generation=modes_.view().generation;
@@ -72,10 +73,49 @@ void CandidateApplication::record_diagnostic(thm::DiagnosticSignal signal) noexc
 thm::LocalDisplay CandidateApplication::local_display() noexcept {
     if(busy_||closed_)return {};
     Busy busy(busy_);
+    // A fresh confirmed preference is needed to present passive history.
+    // Unavailable, invalid or disabled preferences never affect STOP.
+    const auto pref=preferences_.reload();
+    if(pref.status!=thm::ConfigStatus::loaded||!pref.confirmed||
+       !pref.confirmed->preferences.display_enabled)return {};
     diagnostic_tick_=platform_monotonic_tick();
     if(!diagnostic_tick_)return {};
     const auto result=thm::MockLocalUi::project(diagnostics_.snapshot());
     diagnostic_tick_.reset();
+    return result;
+}
+thm::ConfigOutcome CandidateApplication::reload_preferences() noexcept {
+    if(busy_||closed_)return {};
+    Busy busy(busy_);return preferences_.reload();
+}
+thm::ConfigOutcome CandidateApplication::update_preferences(thm::ConfigUpdate request) noexcept {
+    if(busy_||closed_)return {};
+    Busy busy(busy_);
+    if(service_.running()||!request.authorized)return {thm::ConfigStatus::unauthorized};
+    const auto prior=preferences_.reload();
+    if(prior.status!=thm::ConfigStatus::loaded)return prior;
+    const auto result=preferences_.update(request);
+    if(result.status==thm::ConfigStatus::uncertain)
+        record_diagnostic(thm::DiagnosticSignal::storage_uncertain);
+    return result;
+}
+thm::FaultRestoreView CandidateApplication::restore_fault_history() noexcept {
+    if(busy_||closed_)return {};
+    Busy busy(busy_);
+    if(service_.running())return {};
+    // Historical data does not satisfy the live safety restore input.
+    return faults_.restore_for_boot();
+}
+thm::FaultJournalOutcome CandidateApplication::record_fault_history(bool local_approval) noexcept {
+    if(busy_||closed_||!local_approval)return {};
+    Busy busy(busy_);
+    if(service_.running())return {};
+    // Persist only this core's observed synthetic latched reasons, not
+    // arbitrary caller bits. No write on STOP, poll, startup or close.
+    (void)faults_.reload();
+    const auto result=faults_.record(decision_.latched);
+    if(result.status==thm::FaultJournalStatus::uncertain)
+        record_diagnostic(thm::DiagnosticSignal::storage_uncertain);
     return result;
 }
 thm::LocalStopStatus CandidateApplication::local_stop() noexcept {

@@ -2485,7 +2485,45 @@ void peer_provision_tests(){
             nvs_test_store=&disk;
             anchor.saved=checkpoint_anchor(initial);
             {
-                CandidateApplication service({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
+                struct PreferenceStore {
+                    thm::MockConfigRecord saved{thm::mock_config_schema,1,{true,1}};
+                    unsigned reads{},writes{};
+                    bool missing{};
+                } prefs;
+                struct FaultStore {
+                    thm::FaultRecord saved{thm::fault_record_schema,17,1,0};
+                    unsigned reads{},writes{};
+                    bool uncertain{};
+                } faults;
+                const CandidateLocalStorage local{
+                    {&prefs,[](void* p) noexcept -> thm::ConfigRead {
+                        auto& x=*static_cast<PreferenceStore*>(p);++x.reads;
+                        if(x.missing)return {thm::ConfigReadStatus::absent,{}};
+                        return {thm::ConfigReadStatus::record,x.saved};
+                    },[](void* p,thm::MockConfigRecord const& before,thm::MockConfigRecord const& after) noexcept {
+                        auto& x=*static_cast<PreferenceStore*>(p);++x.writes;
+                        if(x.saved!=before)return thm::ConfigCommit::not_committed;
+                        x.saved=after;return thm::ConfigCommit::committed;
+                    }},
+                    {&faults,[](void* p) noexcept -> thm::FaultRead {
+                        auto& x=*static_cast<FaultStore*>(p);++x.reads;
+                        return {thm::ConfigReadStatus::record,x.saved};
+                    },[](void* p,thm::FaultRecord const& before,thm::FaultRecord const& after) noexcept {
+                        auto& x=*static_cast<FaultStore*>(p);++x.writes;
+                        if(x.uncertain)return thm::ConfigCommit::unknown;
+                        if(x.saved!=before)return thm::ConfigCommit::not_committed;
+                        x.saved=after;return thm::ConfigCommit::committed;
+                    }},17};
+                CandidateApplication service({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,local);
+                check(service.reload_preferences().status==thm::ConfigStatus::loaded&&
+                      !service.restore_fault_history().unresolved&&prefs.writes==0&&faults.writes==0,
+                      "local preference and historical fault admission are read only");
+                check(service.update_preferences({1,{false,0},true}).status==thm::ConfigStatus::committed&&
+                      service.local_display().status==thm::LocalDisplayStatus::unavailable&&
+                      service.update_preferences({2,{true,2},false}).status==thm::ConfigStatus::unauthorized&&
+                      service.update_preferences({2,{true,2},true}).status==thm::ConfigStatus::committed&&
+                      prefs.writes==2&&service.mode().stop_asserted(),
+                      "only explicit stopped preference update controls passive display");
                 check(service.open_existing("thm_trust","peer",root,scope,trusted)&&
                       service.generation()==0&&disk.ro==1&&disk.rw==1&&disk.closes==1&&
                       disk.live==2&&disk.stages==0,"application durable admission");
@@ -2529,6 +2567,14 @@ void peer_provision_tests(){
                       thermal.fan.observed_need==thm::CoolingNeed::unknown&&!thermal.fan.observed_rotation()&&
                       !thermal.fan.observed_airflow(),
                       "application core preserves STOP through actual thermal denial chain");
+                check(service.update_preferences({3,{false,0},true}).status==thm::ConfigStatus::unauthorized&&
+                      service.restore_fault_history().unresolved&&
+                      !service.record_fault_history(true).persistence_requested&&prefs.writes==2&&faults.writes==0,
+                      "running service cannot mutate local storage or restore historical faults");
+                prefs.missing=true;
+                check(service.local_display().status==thm::LocalDisplayStatus::unavailable&&service.running(),
+                      "missing preference hides history without changing service");
+                prefs.missing=false;
                 const auto display=service.local_display();
                 check(display.status==thm::LocalDisplayStatus::timed_history&&display.retained==2&&
                       display.latest&&display.latest->signal==thm::DiagnosticSignal::gate_denied&&
@@ -2546,6 +2592,23 @@ void peer_provision_tests(){
                       !stopped_display.heater_applied()&&!stopped_display.fan_rotation()&&
                       !service.begin_for(ApiOperation::status,0,1000000,true),
                       "STOP history is passive and cannot restart service");
+                const auto observed=service.safety().latched;
+                check(observed!=0&&faults.writes==0&&
+                      !service.record_fault_history(false).persistence_requested&&faults.writes==0,
+                      "STOP never persists faults and absent approval does not write");
+                faults.uncertain=true;
+                const auto uncertain=service.record_fault_history(true);
+                check(uncertain.status==thm::FaultJournalStatus::uncertain&&uncertain.pending==observed&&
+                      faults.writes==1&&service.restore_fault_history().unresolved&&faults.writes==1,
+                      "uncertain fault write retains pending reasons without implicit retry");
+                faults.uncertain=false;
+                const auto persisted=service.record_fault_history(true);
+                const auto history=service.restore_fault_history();
+                check(persisted.status==thm::FaultJournalStatus::committed&&persisted.pending==0&&
+                      !history.unresolved&&history.retained_reasons==observed&&faults.saved.reasons==observed&&
+                      service.record_fault_history(true).status==thm::FaultJournalStatus::unchanged&&
+                      faults.writes==2&&service.mode().stop_asserted()&&!service.mode().ready,
+                      "explicit retry confirms append-only history without rearm or duplicate write");
                 service.close();
                 check(disk.live==0&&disk.closes==2&&!service.running()&&!service.active()&&
                       !service.thermal().heater.applied()&&!service.thermal().fan.applied()&&
@@ -2553,6 +2616,8 @@ void peer_provision_tests(){
                       !service.step().claim&&!service.generation()&&
                       service.local_stop()==thm::LocalStopStatus::unavailable&&
                       service.local_display().status==thm::LocalDisplayStatus::unavailable&&
+                      !service.reload_preferences().confirmed&&service.restore_fault_history().unresolved&&
+                      !service.record_fault_history(true).persistence_requested&&faults.writes==2&&
                       !service.open_existing("thm_trust","peer",root,scope,trusted)&&
                       disk.saved==encode_checkpoint(next)&&anchor.saved==checkpoint_anchor(next),
                       "application terminal close cancels service before journal and preserves checkpoint");

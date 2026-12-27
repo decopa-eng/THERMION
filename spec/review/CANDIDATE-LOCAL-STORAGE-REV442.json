@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "revision": 442,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "9a280d0c477e6a962e99295bc2541778d7968367",
+  "task": "INT-344-B",
+  "change": "Connect separate borrowed synthetic preference and append-only fault journal transaction ports to common CandidateApplication. Passive display requires fresh confirmed enabled preference. Preference and fault-history mutations require explicit local approval and stopped service; no storage callback on STOP. Fault history stores observed synthetic latched reasons only, preserves pending reasons on uncertainty, never grants live restore or rearm. No automatic persistence or retry.",
+  "previous_ci": {
+    "revision": 441,
+    "commit": "9a280d0c477e6a962e99295bc2541778d7968367",
+    "run_id": 52166075736,
+    "jobs_successful": 3,
+    "native_checks": 6966,
+    "parser_tests": 14,
+    "target_job": 161309968432,
+    "first_party_units": 43,
+    "elf_sha256": "efe625d1757e69d107550aee947c372a618e212c7a4cf8805dbce94184827bbe"
+  },
+  "tests": "Extend existing durable signed TCP scenario with read-only admission, display disable/enable, missing preference, running and unapproved mutation refusal, STOP without persistence, uncertain fault transaction and explicit retry/no duplicate write, terminal denial. Retain native and sanitizer profiles, target link audit.",
+  "limitations": [
+    "Exact Rev442 CI pending. Borrowed synthetic transaction providers only; no physical NVS mapping or validated thermal calibration. Fault history is not proof of live fault restore, independent protection or any hardware state.",
+    "Remaining protocol/update integration and actual device qualification open. Large manifest transfer remains deferred."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

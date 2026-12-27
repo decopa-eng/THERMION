@@ -23,6 +23,8 @@ idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopba
     "${FW}/host/components/thm_output_gate/mock_output_gate.cpp"
     "${FW}/host/components/thm_diagnostics/mock_diagnostics.cpp"
     "${FW}/host/components/thm_local_ui/mock_local_ui.cpp"
+    "${FW}/host/components/thm_config/mock_config.cpp"
+    "${FW}/host/components/thm_config/mock_fault_journal.cpp"
     "${FW}/candidate_sodium/main/sodium_verifier.cpp"
     PRIV_INCLUDE_DIRS
     "${FW}/software_candidate/components/thm_contracts/include"
@@ -43,6 +45,7 @@ idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopba
     "${FW}/host/components/thm_output_gate/include"
     "${FW}/host/components/thm_diagnostics/include"
     "${FW}/host/components/thm_local_ui/include"
+    "${FW}/host/components/thm_config/include"
     "${FW}/candidate_sodium/main"
     PRIV_REQUIRES lwip freertos esp_hw_support esp_timer esp_event esp_netif esp_wifi nvs_flash espressif__libsodium)
 target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror -fstack-usage)

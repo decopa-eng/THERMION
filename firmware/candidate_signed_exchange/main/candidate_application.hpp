@@ -8,6 +8,8 @@
 #include "thm/mock_fan.hpp"
 #include "thm/mock_diagnostics.hpp"
 #include "thm/mock_local_ui.hpp"
+#include "thm/mock_config.hpp"
+#include "thm/mock_fault_journal.hpp"
 #include "thm/api_mode_status_owner.hpp"
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 namespace thm::qualification {
@@ -20,6 +22,14 @@ struct CandidateThermalView {
     thm::NumericBoundaryResult regulation{};
     thm::HeaterIntentView heater{};
     thm::FanIntentView fan{};
+};
+// Separate synthetic preference and fault-history transactions; neither is
+// the thermal configuration or a qualified physical NVS provider. Borrowed
+// ports must outlive this serialized application.
+struct CandidateLocalStorage {
+    thm::ConfigStoragePort preferences{};
+    thm::FaultStoragePort faults{};
+    std::uint64_t fault_domain{};
 };
 class CandidateApplication final {
     thm::MockSensor sensor_;
@@ -39,6 +49,8 @@ class CandidateApplication final {
     std::optional<thm::Tick> diagnostic_tick_{};
     thm::MockDiagnostics diagnostics_;
     thm::MockLocalUi local_ui_;
+    thm::MockConfig preferences_;
+    thm::MockFaultJournal faults_;
     void record_diagnostic(thm::DiagnosticSignal signal) noexcept;
     [[nodiscard]] thm::MockGateIdentity identity() const noexcept;
     bool busy_{},closed_{};
@@ -46,7 +58,8 @@ class CandidateApplication final {
     void stop_raw() noexcept;
 public:
     CandidateApplication(thm::MockSafetyConfig config,thm::NumericMockConfig numeric,
-        candidate::NetworkTick status_age,std::uint64_t diagnostic_session) noexcept;
+        candidate::NetworkTick status_age,std::uint64_t diagnostic_session,
+        CandidateLocalStorage storage={}) noexcept;
     ~CandidateApplication();
     CandidateApplication(CandidateApplication const&)=delete;
     CandidateApplication& operator=(CandidateApplication const&)=delete;
@@ -71,6 +84,12 @@ public:
     // Explicit synthetic local STOP; no heat/fan intent port is admitted.
     [[nodiscard]] thm::LocalStopStatus local_stop() noexcept;
     [[nodiscard]] thm::LocalDisplay local_display() noexcept;
+    // Explicit preference transaction and historical fault observation. No
+    // automatic persistence, clearing, boot rearm or thermal reconfiguration.
+    [[nodiscard]] thm::ConfigOutcome reload_preferences() noexcept;
+    [[nodiscard]] thm::ConfigOutcome update_preferences(thm::ConfigUpdate request) noexcept;
+    [[nodiscard]] thm::FaultRestoreView restore_fault_history() noexcept;
+    [[nodiscard]] thm::FaultJournalOutcome record_fault_history(bool local_approval) noexcept;
     void stop() noexcept;
     void close() noexcept;
 };
