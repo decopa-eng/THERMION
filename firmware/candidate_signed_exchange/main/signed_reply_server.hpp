@@ -30,6 +30,14 @@ class SignedReplyServer final {
     // Private one-shot grant from this signer's owning listener. Shared
     // consumption occurs at actual accept, not at reserve or empty poll.
     std::uint64_t accepted_operation_{};
+    // Token identity is already bound by the transport and accepted grant.
+    // Store the remaining immutable request fields; zero operation means
+    // no issued intent (explicit raw qualification path).
+    struct ReservedIntent {
+        std::uint64_t mode_generation{};
+        candidate::NetworkTick expiry{};
+        candidate::ApiOperation operation{};
+    } reserved_intent_{};
     bool busy_{},ready_{},retired_{};
     [[nodiscard]] candidate::SessionReadPort input() noexcept;
     [[nodiscard]] candidate::CredentialPort scoped_credentials() const noexcept;

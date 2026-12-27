@@ -49,7 +49,7 @@ SignedReplyServer::SignedReplyServer(NetworkStatusPort n,PeerProvisionOwner& own
     if(!bound_||!owner.matches_pair(*bound_,public_))retire();
 }
 void SignedReplyServer::retire() noexcept {
-    ready_=false;retired_=true;staged_=nullptr;accepted_operation_=0;bound_.reset();
+    ready_=false;retired_=true;staged_=nullptr;accepted_operation_=0;reserved_intent_={};bound_.reset();
     sodium_memzero(secret_.data(),secret_.size());
 }
 SignedReplyServer::~SignedReplyServer(){retire();}
@@ -115,6 +115,14 @@ std::optional<DetachedServerReply> SignedReplyServer::handle_snapshot(SignedApiP
         }else if(!provision_->consume_operation(*bound_,token.operation,false))return {};
     }
     operation_=token.operation;
+    // The accepted token has already consumed its shared watermark. A
+    // validly signed but differently authorized request must not reach
+    // ingress, status callbacks, mock STOP or response signing.
+    const auto intent=std::exchange(reserved_intent_,ReservedIntent{});
+    if(intent.operation!=ApiOperation{}&&
+       (proof.request.operation!=intent.operation||
+        proof.request.mode_generation!=intent.mode_generation||
+        proof.request.expiry!=intent.expiry))return {};
     if(!nonzero_auth_bytes(nonce))return {};
     // The proof references our caller-owned local snapshot, never external storage.
     // The ingress calls its private synchronous input adapter once; the

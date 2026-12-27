@@ -1478,6 +1478,77 @@ void peer_provision_tests(){
               "revoked issuer refuses");
     }
     {
+        // A trusted issuance fixes intent, not just the operation number.
+        // Sign deliberately different but structurally valid requests using
+        // the raw qualification client to exercise server-side enforcement.
+        PeerProvisionOwner authority(root,scope);
+        NetworkStatusOwner local_wifi(20);thm::MockModes local_modes(7);
+        ApiModeStatusOwner local_status(local_modes,3);PlatformEntropy local_entropy;
+        check(authority.install(record,sig,0,0,true)&&
+              local_wifi.submit({id,1,0,LinkPhase::addressed},0),"issued intent fixture");
+        thm::ModeEvidence ev{0,7,true,true};
+        auto ready=local_modes.observe(ev);
+        check(local_modes.submit({thm::MockIntent::user_fan,thm::MockSource::local,ready.generation,1,9},ev)==
+              thm::ModeResult::admitted_mock&&local_status.capture(ev),"issued intent mock mode ready");
+        const auto generation=local_modes.view().generation;
+        struct CountStatus {ApiModeStatusOwner& source;unsigned reads{};};
+        CountStatus counted{local_status};
+        ApiStatusPort status_port{&counted,[](void* p,std::optional<NetworkTick> now) noexcept{
+            auto& x=*static_cast<CountStatus*>(p);++x.reads;return x.source.port().current(now);
+        }};
+        ChallengeClient client(authority,seed,local_entropy.port());
+        ChallengeListener listener(local_wifi.port(),authority,status_port,local_modes,5,server_seed);
+        check(listener.open(9,0),"issued intent listener");
+        if(!listener.port())std::abort();
+        const auto pump=[&](){
+            auto result=ChallengeTcpProgress::pending;
+            for(unsigned i=0;i<200&&result==ChallengeTcpProgress::pending;++i){
+                result=listener.poll_reserved(0).progress;
+                if(result==ChallengeTcpProgress::pending)usleep(1000);
+            }
+            return result;
+        };
+        for(unsigned scenario=0;scenario<4;++scenario){
+            const auto op=(scenario==1||scenario==2)?ApiOperation::stop:ApiOperation::status;
+            const auto mode=op==ApiOperation::stop?generation:0;
+            auto issued=authority.issue_bound_request(op,mode,5,0,true);
+            check(issued.has_value(),"intent issued");
+            if(!issued)std::abort();
+            ApiRequest altered{issued->token(),op,mode,5};
+            if(scenario==0){altered.operation=ApiOperation::stop;altered.mode_generation=generation;}
+            if(scenario==1){altered.operation=ApiOperation::status;altered.mode_generation=0;}
+            if(scenario==2)++altered.mode_generation;
+            if(scenario==3)altered.expiry=4;
+            check(listener.reserve_issued(*issued,5,0),"original intent reserved");
+            auto wire=client.begin(altered,110,100);
+            check(wire.has_value(),"altered intent validly signed by raw fixture");
+            if(!wire)std::abort();
+            LocalClient peer(listener.port());
+            check(peer.write(std::string_view(reinterpret_cast<char const*>(wire->data()),wire->size())),
+                  "altered intent sent over TCP");
+            const auto reads=counted.reads;
+            check(pump()==ChallengeTcpProgress::refused&&peer.closed_without_data()&&
+                  counted.reads==reads&&local_modes.view().generation==generation,
+                  "signed intent mismatch refused before ingress or mock mode change");
+            check(client.cancel(100)&&!listener.reserve_issued(*issued,5,0),
+                  "mismatched accepted operation stays consumed");
+        }
+        auto fresh=authority.issue_bound_request(ApiOperation::status,0,5,0,true);
+        if(!fresh)std::abort();
+        LocalClientExchange exchange(client);
+        check(listener.reserve_issued(*fresh,5,0)&&exchange.begin_issued(listener.port(),*fresh,110,100),
+              "fresh exact intent after mismatches");
+        ChallengeTcpResult result{ChallengeTcpProgress::pending,{}};
+        for(unsigned i=0;i<200&&result.progress==ChallengeTcpProgress::pending;++i){
+            result=exchange.step(100);
+            if(result.progress==ChallengeTcpProgress::pending){
+                (void)listener.poll_reserved(0);usleep(1000);
+            }
+        }
+        check(result.progress==ChallengeTcpProgress::verified&&result.claim&&
+              result.claim->claim().claim==ClaimedReply::status,"exact issued intent verified");
+    }
+    {
         // Independent authority and clocks: abandon one accepted operation
         // and supersede another while two listeners have active sockets.
         PeerProvisionOwner authority(root,scope);

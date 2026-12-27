@@ -107,7 +107,7 @@ ChallengeAccept ChallengeListener::accept_snapshot(SessionToken t,NetworkTick de
     }
     if(!live(now))return ChallengeAccept::retired;
     if(!transport_.begin_server(static_cast<OwnedStream&&>(incoming),t,deadline,now)){
-        server_.accepted_operation_=0;
+        server_.accepted_operation_=0;server_.reserved_intent_={};
         if(!server_.public_key()){retire();return ChallengeAccept::retired;}
         return ChallengeAccept::rejected;
     }
@@ -122,7 +122,7 @@ ChallengeTcpResult ChallengeListener::step_active(std::optional<NetworkTick> now
     if(!opened_||!live(now)||!active_)return {};
     auto result=transport_.step(now);
     if(result.progress!=ChallengeTcpProgress::pending){
-        active_=false;server_.accepted_operation_=0;
+        active_=false;server_.accepted_operation_=0;server_.reserved_intent_={};
     }
     if(!server_.public_key())retire();
     return result;
@@ -131,14 +131,18 @@ bool ChallengeListener::reserve_issued(IssuedLocalRequest const& issued,NetworkT
     std::optional<NetworkTick> now) noexcept {
     if(busy_||reserved_||active_||!provision_||!provision_->matches_issued(issued)||
        deadline>issued.request_.expiry)return false;
-    // reserve copies the token before its live credential callback and
-    // repeats current authority/clock/watermark checks.
-    return reserve(issued.request_.token,deadline,now);
+    // Copy ALL intent fields before the live credential callback; the
+    // caller may replace its IssuedLocalRequest object in that callback.
+    const auto request=issued.request_;
+    if(!reserve(request.token,deadline,now))return false;
+    server_.reserved_intent_={request.mode_generation,request.expiry,request.operation};
+    return true;
 }
 bool ChallengeListener::reserve(SessionToken token,NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
     if(busy_||reserved_||active_)return false;
     Busy busy(busy_);
     if(!opened_||!live(now)||!eligible(token,deadline,*now))return false;
+    server_.reserved_intent_={};
     reserved_=token;reserved_deadline_=deadline;return true;
 }
 ChallengeTcpResult ChallengeListener::poll_reserved(std::optional<NetworkTick> now) noexcept {
