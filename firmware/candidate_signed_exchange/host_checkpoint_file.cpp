@@ -41,7 +41,8 @@ std::optional<ProvisionCheckpoint> HostCheckpointFile::load() noexcept {
     return load_unlocked();
 }
 bool HostCheckpointFile::write_unlocked(ProvisionCheckpoint const& p,bool initial) noexcept {
-    auto data=encode_checkpoint(p);if(decode_checkpoint(data)!=p)return false;
+    if(!valid_checkpoint(p))return false;
+    auto data=encode_checkpoint(p);
     int fd=openat(dir_,temp,O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC|O_NOFOLLOW,0600);
     if(fd<0)return false;
     bool ok=write(fd,data.data(),data.size())==static_cast<ssize_t>(data.size())&&fsync(fd)==0;

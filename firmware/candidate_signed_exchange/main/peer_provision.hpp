@@ -23,6 +23,8 @@ struct ProvisionCheckpoint {
 // Canonical public checkpoint: 112 data bytes and SHA-256 corruption
 // checksum. The checksum is not authentication or rollback resistance.
 using CheckpointBytes=std::array<std::uint8_t,144>;
+// Typed validation is independent of serialization and checksum verification.
+[[nodiscard]] bool valid_checkpoint(ProvisionCheckpoint const&) noexcept;
 [[nodiscard]] CheckpointBytes encode_checkpoint(ProvisionCheckpoint const&) noexcept;
 [[nodiscard]] std::optional<ProvisionCheckpoint> decode_checkpoint(std::span<std::uint8_t const>) noexcept;
 struct ProvisionCheckpointPort {

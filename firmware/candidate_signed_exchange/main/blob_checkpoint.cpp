@@ -24,8 +24,8 @@ bool BlobCheckpoint::replace(ProvisionCheckpoint old,ProvisionCheckpoint next) n
        old.generation==std::numeric_limits<std::uint64_t>::max()||
        next.generation!=old.generation+1)return false;
     if(load_raw()!=old){retired_=true;return false;}
+    if(!valid_checkpoint(next))return false;
     auto bytes=encode_checkpoint(next);
-    if(decode_checkpoint(bytes)!=next)return false;
     if(!backend_.stage(backend_.context,bytes)||!backend_.commit(backend_.context)||
        load_raw()!=next){retired_=true;return false;}
     return true;
@@ -48,7 +48,7 @@ std::optional<ProvisionCheckpoint> AnchoredCheckpoint::load_raw() noexcept {
     if(!data_.context||!data_.load||!data_.replace||!anchor_.context||!anchor_.load||!anchor_.advance||
        data_.context==anchor_.context)return {};
     auto saved=data_.load(data_.context);
-    if(!saved||decode_checkpoint(encode_checkpoint(*saved))!=saved)return {};
+    if(!saved||!valid_checkpoint(*saved))return {};
     if(anchor_.load(anchor_.context)!=checkpoint_anchor(*saved))return {};
     return saved;
 }
@@ -63,7 +63,7 @@ bool AnchoredCheckpoint::replace(ProvisionCheckpoint old,ProvisionCheckpoint nex
     Busy busy(busy_);
     if(old.root!=next.root||old.scope!=next.scope||
        old.generation==std::numeric_limits<std::uint64_t>::max()||next.generation!=old.generation+1||
-       decode_checkpoint(encode_checkpoint(next))!=next)return false;
+       !valid_checkpoint(next))return false;
     if(load_raw()!=old){retired_=true;return false;}
     const auto before=checkpoint_anchor(old),after=checkpoint_anchor(next);
     // Anchor FIRST. Never acknowledge a blob transition until both providers

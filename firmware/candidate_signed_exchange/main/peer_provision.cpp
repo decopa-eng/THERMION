@@ -21,6 +21,10 @@ namespace {
 constexpr std::array<std::uint8_t,8> checkpoint_magic{'T','H','M','C','P','0','0','1'};
 constexpr std::size_t checkpoint_payload=112;
 }
+bool valid_checkpoint(ProvisionCheckpoint const& p) noexcept {
+    return nonzero_auth_bytes(p.scope)&&crypto_core_ed25519_is_valid_point(p.root.data())==1&&
+        (p.generation||!nonzero_auth_bytes(p.last_epoch));
+}
 CheckpointBytes encode_checkpoint(ProvisionCheckpoint const& p) noexcept {
     CheckpointBytes out{};std::size_t i{};
     auto append=[&](auto const& v){for(auto b:v)out[i++]=b;};
@@ -42,8 +46,7 @@ std::optional<ProvisionCheckpoint> decode_checkpoint(std::span<std::uint8_t cons
     read(out.root);read(out.scope);
     for(unsigned j=0;j<8;++j)out.generation=(out.generation<<8U)|data[i++];
     read(out.last_epoch);
-    if(!nonzero_auth_bytes(out.scope)||crypto_core_ed25519_is_valid_point(out.root.data())!=1||
-       (!out.generation&&nonzero_auth_bytes(out.last_epoch)))return {};
+    if(!valid_checkpoint(out))return {};
     return out;
 }
 PeerProvisionOwner::PeerProvisionOwner(AuthKey root,AuthKey scope) noexcept:root_(root),scope_(scope),checkpoint_{root,scope,0,{}}{

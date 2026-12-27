@@ -1109,7 +1109,22 @@ void peer_provision_tests(){
     {
         ProvisionCheckpoint initial{root,scope,0,{}};
         auto bytes=encode_checkpoint(initial);
-        check(decode_checkpoint(bytes)==initial,"canonical checkpoint round trip");
+        check(valid_checkpoint(initial)&&decode_checkpoint(bytes)==initial,"canonical checkpoint round trip");
+        // Compare the unchanged digest with independent OpenSSL SHA-256.
+        AuthKey independent_digest{};unsigned digest_size{};
+        check(EVP_Digest(bytes.data(),112,independent_digest.data(),&digest_size,EVP_sha256(),nullptr)==1&&
+              digest_size==independent_digest.size()&&checkpoint_anchor(initial).digest==independent_digest,
+              "independent checkpoint digest");
+        auto invalid=initial;invalid.root={};
+        check(!valid_checkpoint(invalid)&&!decode_checkpoint(encode_checkpoint(invalid)),"invalid root rejected by typed and wire validators");
+        invalid=initial;invalid.scope={};
+        check(!valid_checkpoint(invalid)&&!decode_checkpoint(encode_checkpoint(invalid)),"empty scope rejected by both validators");
+        invalid=initial;invalid.last_epoch[0]=1;
+        check(!valid_checkpoint(invalid)&&!decode_checkpoint(encode_checkpoint(invalid)),"generation zero epoch rejected by both validators");
+        invalid.generation=1;
+        check(valid_checkpoint(invalid)&&decode_checkpoint(encode_checkpoint(invalid))==invalid,"nonzero generation and epoch retained");
+        invalid.last_epoch={};
+        check(valid_checkpoint(invalid)&&decode_checkpoint(encode_checkpoint(invalid))==invalid,"revocation-only generation retained");
         for(std::size_t i=0;i<bytes.size();++i){
             auto corrupt=bytes;corrupt[i]^=1;
             check(!decode_checkpoint(corrupt),"single byte checkpoint corruption");
