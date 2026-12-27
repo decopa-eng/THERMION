@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "revision": 349,
+  "status": "CORRECTED_NATIVE_EXCHANGE_VERIFIED_TARGET_PENDING",
+  "policy": "THM-POL-002",
+  "candidate_receipt": {
+    "path": "spec/review/CANDIDATE-SIGNED-EXCHANGE-REV349.json",
+    "blob_sha": "b6a947eb890aa8beccc78bd0b738498ef743c653"
+  },
+  "tested_commit": "d1c766cda6d9565cbdc816f9738f3c7575fd0950",
+  "ci": {
+    "run_id": 52060550535,
+    "jobs": [
+      {
+        "id": 160972329297,
+        "profile": "OFF",
+        "conclusion": "success",
+        "checkout_verified": true,
+        "checks": 50
+      },
+      {
+        "id": 160972329506,
+        "profile": "ON",
+        "conclusion": "success",
+        "checkout_verified": true,
+        "checks": 50
+      }
+    ],
+    "total_checks": 100,
+    "total_passed": 100,
+    "policy_identical": true,
+    "first_party_warning_and_sanitizer_error_markers": 0,
+    "target_job": {
+      "id": 160972329478,
+      "status": "in_progress",
+      "verified": false
+    }
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24",
+      "BIND-14"
+    ],
+    "closed": 25,
+    "remaining": 0
+  },
+  "limitations": [
+    "Candidate response wire is newly defined, not production protocol; EOF/half-close request fixture remains. No live listener, TLS, response authenticity, actual credential, target execution, physical actuation, product or independent acceptance. One-shot partial response is discarded by caller closing socket; mock STOP may already be logically applied even if reply write fails. Caller owns fresh stable connected descriptor; no multithread use. External C library not sanitizer-instrumented."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

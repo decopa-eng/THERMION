@@ -85457,7 +85457,11 @@
       "commit": "d1c766cda6d9565cbdc816f9738f3c7575fd0950",
       "run_id": 52060550535,
       "verified": false,
-      "authentication_admitted": false
+      "authentication_admitted": false,
+      "native_receipt": "spec/review/CANDIDATE-SIGNED-EXCHANGE-REV349-NATIVE-VERIFIED.json",
+      "native_verified": true,
+      "native_checks": 100,
+      "target_verified": false
     }
   }
 }
