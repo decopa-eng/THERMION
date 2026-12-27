@@ -1261,14 +1261,22 @@ void challenge_listener_tests(){
      check(listener.step(2).progress==T::refused&&peer.closed_without_data()&&queued.closed_without_data(),"rotation closes active and queue");
      check(!listener.port()&&!listener.open(9,2)&&listener.accept_once(t,5,2)==A::retired,"permanent retirement");}
     {
-        ChallengeListener expiring(wifi.port(),store.port(),status.port(),modes,5,server_seed);
-        ++t.operation;
-        check(expiring.open(9,2)&&expiring.reserve(t,4,2)&&
+        // This case advances to tick 4; subsequent independent cases start
+        // at tick 2. Never roll back the shared NetworkStatusOwner clock.
+        NetworkStatusOwner expiry_wifi(20);
+        check(expiry_wifi.submit({id,1,0,LinkPhase::addressed},0),
+              "isolated server reservation expiry network");
+        ChallengeListener expiring(expiry_wifi.port(),store.port(),status.port(),modes,5,server_seed);
+        auto expiry_token=t;++expiry_token.operation;
+        check(expiring.open(9,2)&&expiring.reserve(expiry_token,4,2)&&
               expiring.poll_reserved(2).progress==T::pending,"pending server deadline fixture");
+        if(!expiring.port())std::abort();
         LocalClient queued(expiring.port());
         check(expiring.poll_reserved(4).progress==T::refused&&!expiring.port()&&
-              queued.closed_without_data()&&!expiring.reserve(t,5,4),
+              queued.closed_without_data()&&!expiring.reserve(expiry_token,5,4),
               "expired pending reservation drains queue and retires");
+        check(expiry_wifi.current(4).has_value()&&wifi.current(2).has_value(),
+              "reservation expiry preserves independent network clocks");
     }
     {ChallengeListener missing(wifi.port(),store.port(),status.port(),modes,5,{});
      check(!missing.open(9,2)&&!missing.port(),"invalid signer no socket");}
