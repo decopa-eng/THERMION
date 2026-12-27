@@ -85398,7 +85398,7 @@
       "libc": "Picolibc",
       "scope": "ADVISORY_PARSER_AND_SESSION_LINK_ONLY"
     },
-    "next": "Verify reviewed Rev356 server signer; actual challenge transport and key/nonce lifecycle remain open, no physical/product admission.",
+    "next": "Qualify challenge transport and client nonce lifecycle, preserving server signer and verifier bindings; actual key provisioning, hardware RNG, TLS and target execution remain separate. No physical/product admission.",
     "scope": "Current execution overlay; legacy WF snapshots retained as historical. No deployment, physical operation or full product admission.",
     "api_target_integration": {
       "receipt": "spec/review/CANDIDATE-API-TARGET-REV345-VERIFIED.json",
@@ -85510,11 +85510,15 @@
       "first_party_units": 23
     },
     "signed_reply_server": {
-      "receipt": "spec/review/CANDIDATE-SIGNED-REPLY-SERVER-REV356.json",
+      "receipt": "spec/review/CANDIDATE-SIGNED-REPLY-SERVER-REV356-VERIFIED.json",
       "commit": "f64d8def3bf55c7a25da558a92e03884f65a75c3",
       "run_id": 52068618482,
-      "verified": false,
-      "authentication_admitted": false
+      "verified": true,
+      "authentication_admitted": false,
+      "native_verified": true,
+      "native_checks": 2632,
+      "target_verified": true,
+      "first_party_units": 24
     }
   }
 }
