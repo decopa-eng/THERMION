@@ -1553,13 +1553,13 @@ void peer_provision_tests(){
             if(!now||!expiry)std::abort();
             auto clocked=record;clocked.credential.expiry=*expiry;
             PeerProvisionOwner clocked_issuer(root,scope);
-            StationNetworkEvents clocked_wifi(10000000);thm::MockModes clocked_modes(7);
+            StationEventQueue clocked_wifi(10000000);thm::MockModes clocked_modes(7);
             ApiModeStatusOwner clocked_status(clocked_modes,10000000);
-            check(!clocked_wifi.consume(StationEvent::ipv4_ready,now)&&
+            check(clocked_wifi.enqueue(StationEvent::ipv4_ready,now)&&
                   !addressed_identity(clocked_wifi.port().current(now),now)&&
-                  clocked_wifi.consume(StationEvent::associated,now)&&
+                  clocked_wifi.enqueue(StationEvent::associated,now)&&
                   !addressed_identity(clocked_wifi.port().current(now),now)&&
-                  clocked_wifi.consume(StationEvent::ipv4_ready,now)&&
+                  clocked_wifi.enqueue(StationEvent::ipv4_ready,now)&&
                   addressed_identity(clocked_wifi.port().current(now),now)==id&&
                   clocked_issuer.install(clocked,sign_record(scope,clocked),0,now,true),
                   "ordered station events establish platform-clock identity");
@@ -1640,18 +1640,28 @@ void peer_provision_tests(){
                 clocked_modes,10000000,seed,server_seed,lease_port);
             check(network_loss.open_until(*expiry),"station loss runtime open");
             tick=platform_monotonic_tick();
-            check(clocked_wifi.consume(StationEvent::disconnected,tick)&&
-                  !network_loss.poll_idle()&&!network_loss.running()&&
-                  !clocked_wifi.consume(StationEvent::ipv4_ready,platform_monotonic_tick()),
-                  "station disconnect retires runtime and refuses late IP");
+            check(clocked_wifi.enqueue(StationEvent::disconnected,tick)&&
+                  !network_loss.poll_idle()&&!network_loss.running(),
+                  "queued station disconnect retires runtime");
             tick=platform_monotonic_tick();
-            check(clocked_wifi.consume(StationEvent::associated,tick)&&
-                  clocked_wifi.consume(StationEvent::ipv4_ready,tick)&&
+            check(clocked_wifi.enqueue(StationEvent::ipv4_ready,tick)&&
+                  !clocked_wifi.port().current(tick),"queued late IP cannot restore lost link");
+            tick=platform_monotonic_tick();
+            check(clocked_wifi.enqueue(StationEvent::associated,tick)&&
+                  clocked_wifi.enqueue(StationEvent::ipv4_ready,tick)&&
                   addressed_identity(clocked_wifi.port().current(tick),tick)==NetworkIdentity{2,1},
-                  "reassociation creates a new logical identity");
-            check(!clocked_wifi.consume(StationEvent::stream_lost,tick)&&
-                  !clocked_wifi.port().current(tick)&&!clocked_wifi.consume(StationEvent::associated,tick),
+                  "queued reassociation creates a new logical identity");
+            check(!clocked_wifi.enqueue(StationEvent::stream_lost,tick)&&
+                  !clocked_wifi.port().current(tick)&&!clocked_wifi.enqueue(StationEvent::associated,tick),
                   "lost event stream terminally denies network authority");
+            StationEventQueue overflow(20);
+            check(overflow.enqueue(StationEvent::associated,0)&&overflow.enqueue(StationEvent::ipv4_ready,0)&&
+                  addressed_identity(overflow.port().current(0),0)==id,"queue overflow fixture addressed");
+            bool filled=true;
+            for(unsigned i=0;i<8;++i)filled=overflow.enqueue(StationEvent::associated,1)&&filled;
+            check(filled&&!overflow.enqueue(StationEvent::disconnected,1)&&
+                  !overflow.port().current(1)&&!overflow.enqueue(StationEvent::associated,2),
+                  "full queue lost disconnect permanently suppresses previous authority");
         }
     }
     {

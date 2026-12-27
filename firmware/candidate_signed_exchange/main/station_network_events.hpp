@@ -1,5 +1,7 @@
 #pragma once
 #include "thm/network_status_owner.hpp"
+#include <array>
+#include <atomic>
 #ifdef ESP_PLATFORM
 #include "esp_event.h"
 #include "esp_netif.h"
@@ -27,13 +29,35 @@ public:
     [[nodiscard]] candidate::NetworkStatusPort port() & noexcept;
     candidate::NetworkStatusPort port() &&=delete;
 };
-#ifdef ESP_PLATFORM
-// Caller owns the station netif and dispatches actual SDK events in order
-// on the SAME serialized owner context as all status readers. No event
-// registration, Wi-Fi start, reconnect or credential/physical authority.
-// A lost/overflowed dispatch queue must explicitly deliver stream_lost.
-class SdkStationEvents final {
+// Bounded single-producer/single-consumer handoff. Only the consumer
+// touches the state machine; the event producer copies timestamped values.
+// No allocation, blocking, or SDK payload retained. Overflow is sticky.
+// Both contexts must be quiescent before destruction. One producer and
+// one serialized consumer are required; not an ISR or MPSC interface.
+class StationEventQueue final {
+    struct Entry {StationEvent event{};candidate::NetworkTick tick{};};
+    static constexpr unsigned slots=9;
+    static_assert(std::atomic<unsigned>::is_always_lock_free);
     StationNetworkEvents events_;
+    std::array<Entry,slots> queue_{};
+    std::atomic<unsigned> head_{},tail_{},lost_{};
+    [[nodiscard]] std::optional<candidate::NetworkStatus> current(std::optional<candidate::NetworkTick>) noexcept;
+public:
+    explicit StationEventQueue(candidate::NetworkTick maximum_age) noexcept:events_(maximum_age){}
+    StationEventQueue(StationEventQueue const&)=delete;
+    StationEventQueue& operator=(StationEventQueue const&)=delete;
+    // True means queued, not that the event established network authority.
+    [[nodiscard]] bool enqueue(StationEvent,std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] candidate::NetworkStatusPort port() & noexcept;
+    candidate::NetworkStatusPort port() &&=delete;
+};
+#ifdef ESP_PLATFORM
+// Caller owns the station netif and handler registration/unregistration.
+// Use one SDK event-loop producer and one serialized reader; the callback
+// copies only normalized event/tick, never a borrowed payload. Upstream
+// event loss must explicitly deliver stream_lost. No Wi-Fi start/reconnect.
+class SdkStationEvents final {
+    StationEventQueue events_;
     esp_netif_t* const station_;
 public:
     SdkStationEvents(esp_netif_t* station,candidate::NetworkTick maximum_age) noexcept:
@@ -41,8 +65,9 @@ public:
     [[nodiscard]] bool consume(esp_event_base_t,std::int32_t,void const*,
         std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] bool stream_lost(std::optional<candidate::NetworkTick> now) noexcept {
-        return events_.consume(StationEvent::stream_lost,now);
+        return events_.enqueue(StationEvent::stream_lost,now);
     }
+    static void dispatch(void*,esp_event_base_t,std::int32_t,void*) noexcept;
     [[nodiscard]] candidate::NetworkStatusPort port() & noexcept{return events_.port();}
     candidate::NetworkStatusPort port() &&=delete;
 };
