@@ -81,16 +81,28 @@ public:
     candidate::NetworkStatusPort port() &&=delete;
 };
 #ifdef ESP_PLATFORM
-// Caller owns the station netif and handler registration/unregistration.
-// Use one SDK event-loop producer and one serialized reader; the callback
-// copies only normalized event/tick, never a borrowed payload. Upstream
-// event loss must explicitly deliver stream_lost. No Wi-Fi start/reconnect.
+// Caller owns an existing default event loop and station netif. Register
+// before station activity, from the serialized owner task (not a callback).
+// Keep both alive until successful detach and confirmed callback quiescence.
+// No automatic loop creation, Wi-Fi start or reconnect. Upstream event
+// loss must still be explicitly reported. The single wildcard subscription
+// avoids partial registration; unrelated events are filtered immediately.
 class SdkStationEvents final {
     StationEventQueue events_;
     esp_netif_t* const station_;
+    esp_event_handler_instance_t instance_{};
+    bool attempted_{};
 public:
     SdkStationEvents(esp_netif_t* station,candidate::NetworkTick maximum_age) noexcept:
         events_(maximum_age),station_(station){}
+    // One-shot subscription. Detach invalidates status even if SDK removal
+    // fails; retain this object and retry removal in that case. No implicit
+    // destructor unregister or reboot: caller must not destroy while the
+    // handler is registered or a callback/consumer can still access it.
+    [[nodiscard]] bool attach_default() noexcept;
+    [[nodiscard]] bool detach_default() noexcept;
+    [[nodiscard]] bool registered() const noexcept{return instance_!=nullptr;}
+    // Explicit raw qualification path; production event source is dispatch.
     [[nodiscard]] bool consume(esp_event_base_t,std::int32_t,void const*,
         std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] bool stream_lost(std::optional<candidate::NetworkTick> now) noexcept {

@@ -91,6 +91,9 @@ using namespace thm::qualification;
         auto tick=platform_monotonic_tick();
         if(!platform_deadline(tick,1000000))return 21;
         SdkStationEvents station(nullptr,1000000);
+        // Missing station: no SDK registration or physical operation.
+        if(station.attach_default()||station.registered()||!station.detach_default()||
+           station.attach_default()||station.port().current(tick))return 22;
         SdkStationEvents::dispatch(&station,IP_EVENT,IP_EVENT_STA_GOT_IP,nullptr);
         if(station.consume(IP_EVENT,IP_EVENT_STA_GOT_IP,nullptr,tick)||station.port().current(tick))return 22;
         // Link fixture intentionally never grants a physical entropy lease.

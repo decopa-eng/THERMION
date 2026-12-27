@@ -97,8 +97,39 @@ NetworkStatusPort StationEventQueue::port() & noexcept {
     }};
 }
 #ifdef ESP_PLATFORM
+bool SdkStationEvents::attach_default() noexcept {
+    if(attempted_)return false;
+    attempted_=true;
+    if(!station_){(void)stream_lost({});return false;}
+    // One subscription avoids partial Wi-Fi/IP registration and its
+    // rollback window. The SDK retains the caller-owned context pointer.
+    const auto result=esp_event_handler_instance_register(
+        ESP_EVENT_ANY_BASE,ESP_EVENT_ANY_ID,&SdkStationEvents::dispatch,this,&instance_);
+    if(result!=ESP_OK||!instance_){(void)stream_lost({});return false;}
+    return true;
+}
+bool SdkStationEvents::detach_default() noexcept {
+    // Deny current and subsequently arriving events before touching the
+    // SDK registry. Do not hold the queue guard across the SDK call.
+    attempted_=true;
+    (void)stream_lost({});
+    if(!instance_)return true;
+    if(esp_event_handler_instance_unregister(ESP_EVENT_ANY_BASE,ESP_EVENT_ANY_ID,instance_)!=ESP_OK)
+        return false;
+    instance_=nullptr;
+    return true;
+}
 void SdkStationEvents::dispatch(void* context,esp_event_base_t base,std::int32_t event,void* payload) noexcept {
-    if(context)(void)static_cast<SdkStationEvents*>(context)->consume(base,event,payload,platform_monotonic_tick());
+    if(!context)return;
+    // A wildcard subscription receives unrelated events too. Avoid clock
+    // reads and queue locks except for station connectivity transitions.
+    if(base==WIFI_EVENT){
+        if(event!=WIFI_EVENT_STA_CONNECTED&&event!=WIFI_EVENT_STA_START&&
+           event!=WIFI_EVENT_STA_DISCONNECTED&&event!=WIFI_EVENT_STA_STOP)return;
+    }else if(base==IP_EVENT){
+        if(event!=IP_EVENT_STA_GOT_IP&&event!=IP_EVENT_STA_LOST_IP)return;
+    }else return;
+    (void)static_cast<SdkStationEvents*>(context)->consume(base,event,payload,platform_monotonic_tick());
 }
 bool SdkStationEvents::consume(esp_event_base_t base,std::int32_t event,void const* payload,
     std::optional<NetworkTick> now) noexcept {

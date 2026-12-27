@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "revision": 430,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "baead9e3079fdb6f90c4c0395502adcbb13a72f5",
+  "task": "INT-344-B",
+  "change": "Explicit one-shot default SDK event subscription and terminal detach, sticky loss before unregister, retain instance on failure, early unrelated-event filter.",
+  "tests": "ESP-only null-station/no-reattach fixture and actual SDK symbols in isolated target link; no separate equivalent native test; existing relevant native profiles and target CI.",
+  "previous_ci": {
+    "rev429": {
+      "run_id": 52134740471,
+      "jobs_successful": 3,
+      "native_checks": 6908,
+      "parser_tests": 14,
+      "target_job": 161209557821,
+      "resource_delta_vs_last_verified_rev427": {
+        "flash_text": 696,
+        "flash_rodata": 0,
+        "static_dram": 0,
+        "iram_text": 0
+      }
+    }
+  },
+  "reference": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/esp_event.html",
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev430 CI pending. SDK fixture is link-only. Caller owns existing default event loop, netif, serialized lifecycle and context lifetime until successful detach and verified quiescence; no automatic destructor cleanup, reboot or retry.",
+    "Actual SDK registration/removal, callback timing, upstream event loss detection and physical Wi-Fi remain unqualified. No hardware entropy/rollback anchor, external networking/TLS, target execution or product/physical/independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
