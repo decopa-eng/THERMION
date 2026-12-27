@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "revision": 351,
+  "status": "OWNED_LOOPBACK_EXCHANGE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "0ebaf03623c609a6c2ff8b0b9420e4bc0d3df3c1",
+  "initial_candidate": "4e9a2ec5accaf0255c64a13ef9648fbdb7f22a14",
+  "candidate_commit": "f6230b2115ec1e8b133059107b96aaf88a7d85c3",
+  "previous_verified_receipt": "spec/review/CANDIDATE-SIGNED-EXCHANGE-REV350-VERIFIED.json",
+  "changed_source_blobs": {
+    ".github/workflows/software-signed-exchange.yml": "28b5349a2354a4c620f72626c0288271775e6f29",
+    "firmware/candidate_signed_exchange/README.md": "f1020a1623c82f81662f5ab793bd8d0721f70c9d",
+    "firmware/candidate_signed_exchange/audit_link.py": "ba55a741bcdef5ddfdf301c99bdf9b2704692cdc",
+    "firmware/candidate_signed_exchange/main/CMakeLists.txt": "3f4320e6efb31228acb07a7ad7a41d81e62032fb",
+    "firmware/candidate_signed_exchange/main/entry.cpp": "2c072d7bc5a5ddbbd4ce93f375fd4ae37fcf56a2",
+    "firmware/candidate_signed_exchange/main/owned_loopback_exchange.cpp": "c85dcb1afad6e7b13cf7b256407650061cfe7408",
+    "firmware/candidate_signed_exchange/main/owned_loopback_exchange.hpp": "ed34246b1a082fcdd44528b25142d3f052d51fd0",
+    "firmware/candidate_signed_exchange/native_tests.cpp": "4a182b95576962bb22109fee2965acc4e26d6ec8"
+  },
+  "technical_change": "Move-only OwnedStream and serialized OwnedLoopbackExchange; admits only connected IPv4 loopback stream with local/peer port, transfers ownership explicitly, closes on completion, failure, cancellation, expiry, identity retirement or destruction. Busy rejection preserves incoming ownership. No retry of close; no raw descriptor export. Actual native loopback TCP tests and original credential-bound exchange; review bounded poll and EOF waits in final test revision.",
+  "ci": {
+    "initial_run": 52062361994,
+    "run_id": 52062428753,
+    "jobs": [
+      {
+        "id": 160978311587,
+        "name": "native (ON)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160978311886,
+        "name": "isolated-link",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 160978311986,
+        "name": "native (OFF)",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "verified": false
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24",
+      "BIND-14"
+    ],
+    "closed": 25,
+    "remaining": 0
+  },
+  "limitations": [
+    "Isolated qualification only; no live listener, external peer, TLS, response authentication, real credentials or hardware execution. Caller must relinquish all descriptor aliases; serialized use and exclusive ownership are contracts, not proof against external close/reuse. IPv4 loopback check is not network authority. Host library is not sanitizer-instrumented. No production protocol or product/physical acceptance."
+  ],
+  "next_actions": [
+    {
+      "id": "INT-344-B",
+      "status": "IN_PROGRESS",
+      "action": "Verify exact corrected native and SDK link results; continue bounded SDK network lifecycle. No raw callback authority."
+    }
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
