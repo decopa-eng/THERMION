@@ -1,5 +1,5 @@
 set(FW "${CMAKE_CURRENT_LIST_DIR}/../..")
-idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopback_exchange.cpp" "loopback_listener.cpp" "unverified_http_reply.cpp" "signed_reply_verifier.cpp" "signed_reply_server.cpp" "challenge_wire.cpp" "challenge_client.cpp" "challenge_tcp.cpp" "challenge_listener.cpp" "platform_entropy.cpp" "platform_clock.cpp" "station_network_events.cpp" "peer_provision.cpp" "blob_checkpoint.cpp" "durable_local_service.cpp"
+idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopback_exchange.cpp" "loopback_listener.cpp" "unverified_http_reply.cpp" "signed_reply_verifier.cpp" "signed_reply_server.cpp" "challenge_wire.cpp" "challenge_client.cpp" "challenge_tcp.cpp" "challenge_listener.cpp" "platform_entropy.cpp" "platform_clock.cpp" "station_network_events.cpp" "peer_provision.cpp" "blob_checkpoint.cpp" "durable_local_service.cpp" "candidate_application.cpp"
     "${FW}/candidate_signed_target/main/fixture.cpp" "${FW}/candidate_signed_target/main/sodium_signature_grant.cpp"
     "${FW}/software_candidate/components/thm_wifi/network_status_owner.cpp"
     "${FW}/software_candidate/components/thm_mqtt/mqtt_message_reader.cpp"
@@ -15,6 +15,8 @@ idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopba
     "${FW}/software_candidate/components/thm_modes/remote_stop_owner.cpp"
     "${FW}/software_candidate/components/thm_diagnostics/api_mode_status_owner.cpp"
     "${FW}/host/components/thm_modes/mock_modes.cpp"
+    "${FW}/host/components/thm_sensor/mock_sensor.cpp"
+    "${FW}/host/components/thm_safety/mock_safety.cpp"
     "${FW}/candidate_sodium/main/sodium_verifier.cpp"
     PRIV_INCLUDE_DIRS
     "${FW}/software_candidate/components/thm_contracts/include"
@@ -27,6 +29,8 @@ idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopba
     "${FW}/software_candidate/components/thm_diagnostics/include"
     "${FW}/host/components/thm_contracts/include"
     "${FW}/host/components/thm_modes/include"
+    "${FW}/host/components/thm_sensor/include"
+    "${FW}/host/components/thm_safety/include"
     "${FW}/candidate_sodium/main"
     PRIV_REQUIRES lwip freertos esp_hw_support esp_timer esp_event esp_netif esp_wifi nvs_flash espressif__libsodium)
 target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror -fstack-usage)

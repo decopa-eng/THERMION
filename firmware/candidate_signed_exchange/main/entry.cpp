@@ -14,6 +14,7 @@
 #include "peer_provision.hpp"
 #include "blob_checkpoint.hpp"
 #include "durable_local_service.hpp"
+#include "candidate_application.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
@@ -25,13 +26,13 @@ using namespace thm::qualification;
 // storage concurrently. Explicit non-inlining keeps per-case compiler
 // frames independently observable even in the size-optimized target.
 #ifdef ESP_PLATFORM
-[[gnu::noinline]] int durable_service_case(NetworkStatusOwner& wifi,thm::MockModes& modes) noexcept {
-    DurableLocalService service;
+[[gnu::noinline]] int durable_service_case(NetworkStatusOwner& wifi) noexcept {
+    CandidateApplication service({{11,22,{1,2,3},10,2},7,100,200},1000000);
     // No actual NVS namespace, anchor, network or physical operation in
     // the link qualification. Retain the application boundary entry points.
     if(service.open_existing({}, {}, {}, {}, {})||service.generation()||
        service.install_package({},0,true)||service.revoke(0,true)||
-       service.start(wifi.port(),{},modes,5,5,{},{})||
+       service.start(wifi.port(),5,5,{},{})||
        service.begin_for(ApiOperation::status,0,5,true)||service.step().claim||
        service.poll_idle())return 25;
     service.stop();service.close();
@@ -210,7 +211,7 @@ int exchange_fixture() noexcept {
     using namespace thm::candidate;
     NetworkStatusOwner wifi(20);ApiCredentialOwner store;thm::MockModes modes(7);
 #ifdef ESP_PLATFORM
-    if(auto result=durable_service_case(wifi,modes);result!=0)return result;
+    if(auto result=durable_service_case(wifi);result!=0)return result;
 #endif
     if(auto result=raw_exchange_cases(wifi,store,modes);result!=0)return result;
     if(auto result=raw_challenge_cases(wifi,store,modes);result!=0)return result;

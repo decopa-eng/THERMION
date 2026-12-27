@@ -15,6 +15,7 @@
 #include "host_checkpoint_file.hpp"
 #include "blob_checkpoint.hpp"
 #include "durable_local_service.hpp"
+#include "candidate_application.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <algorithm>
@@ -2484,7 +2485,7 @@ void peer_provision_tests(){
             nvs_test_store=&disk;
             anchor.saved=checkpoint_anchor(initial);
             {
-                DurableLocalService service;
+                CandidateApplication service({{11,22,{1,2,3},10,2},7,100,200},10000000);
                 check(service.open_existing("thm_trust","peer",root,scope,trusted)&&
                       service.generation()==0&&disk.ro==1&&disk.rw==1&&disk.closes==1&&
                       disk.live==2&&disk.stages==0,"application durable admission");
@@ -2497,18 +2498,16 @@ void peer_provision_tests(){
                 ProvisionPackageBytes package{};
                 std::copy(transcript.begin(),transcript.end(),package.begin());
                 std::copy(signature.begin(),signature.end(),package.begin()+transcript.size());
-                NetworkStatusOwner wifi(10000000);thm::MockModes modes(7);
-                ApiModeStatusOwner status(modes,10000000);
+                NetworkStatusOwner wifi(10000000);
                 check(wifi.submit({id,1,*now,LinkPhase::addressed},now),"durable service network");
-                thm::ModeEvidence ev{*now,7,true,true};(void)modes.observe(ev);
-                check(status.capture(ev),"durable service status");
-                check(!service.start(wifi.port(),status.port(),modes,1000000,*expiry,seed,server_seed)&&
+                check(!service.start(wifi.port(),1000000,*expiry,seed,server_seed)&&
                       !service.install_package(package,0,false)&&disk.stages==0,
                       "application cannot start or install without admitted grant and approval");
                 check(service.install_package(package,0,true)&&service.generation()==1&&
                       disk.saved==encode_checkpoint(next)&&disk.stages==1&&disk.commits==1&&
                       anchor.saved==checkpoint_anchor(next),"application admits signed package durably");
-                check(service.start(wifi.port(),status.port(),modes,1000000,*expiry,seed,server_seed)&&
+                check(service.start(wifi.port(),1000000,*expiry,seed,server_seed)&&
+                      service.mode().stop_asserted()&&!service.mode().ready&&service.safety().inhibited()&&service.safety().latched&&
                       service.poll_idle()&&!service.revoke(1,true)&&
                       !service.install_package(package,1,true)&&disk.stages==1&&
                       service.begin_for(ApiOperation::status,0,1000000,true),
@@ -2518,8 +2517,9 @@ void peer_provision_tests(){
                     result=service.step();
                     if(result.progress==ChallengeTcpProgress::pending)usleep(1000);
                 }
-                check(result.progress==ChallengeTcpProgress::verified&&result.claim,
-                      "durable application verifies actual signed response");
+                check(result.progress==ChallengeTcpProgress::verified&&result.claim&&
+                      service.mode().stop_asserted()&&!service.mode().ready,
+                      "durable application verifies signed response from inhibited core");
                 check(service.begin_for(ApiOperation::status,0,1000000,true)&&service.active(),
                       "durable application pending exchange before shutdown");
                 service.close();
