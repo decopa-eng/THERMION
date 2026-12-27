@@ -1,0 +1,734 @@
+{
+  "schema_version": 1,
+  "revision": 316,
+  "id": "THM-POL-002",
+  "date": "2026-12-27",
+  "status": "ACTIVE_SOFTWARE_FIRST_OWNER_DIRECTIVE",
+  "owner_statement": "gerçek cihaz ve saha testlerini sona bırak, senin kodlama ve test ile bitirebileceğin işleri öne al. imkansız kabul kriterleri koyma.",
+  "sources": {
+    "DEVELOPMENT-ROLE-POLICY.json": "893c986efcd2541ee25c9d53e5cc3a729f572296",
+    "DEVELOPMENT-WORKFLOW.json": "7de78628280e58dcc38680e67f281afc73864721",
+    "spec/review/P0-ACTIVE-SCOPE-2026-12-27.json": "9f2d36a7bbf01396ba30fe3b1fc435113c1ccf26",
+    "spec/review/TECHNICAL-EVIDENCE-REV307.json": "fcc06af5f3d1ef18b200b8820ceffa9f1d4ea334",
+    "spec/review/TECHNICAL-EVIDENCE-REV275.json": "6cf522af2b974d365231b1764964096b4d18912f",
+    "spec/review/PRODUCT-CANDIDATE-PREPARATION-REV315.json": "2dac7a0fbe5654987843b36191dc0c538a3540fa"
+  },
+  "scope": "Active original software implementation, automated verification and non-actuating target build preparation. Does not alter historical formal evidence or authorize a physical action.",
+  "supersedes_active_execution_only": [
+    "Host foundation only as a restriction on original non-actuating software implementation",
+    "Physical or external independent acceptance as a prerequisite to closing a software-only task",
+    "Requiring final product evidence for progressing the next software task"
+  ],
+  "rules": [
+    "Prioritize executable implementation and tests over further repetitive desk-only witnesses. Reuse verified components, implement declared modules and integrate them against non-actuating backends; no reference implementation copying/adaptation.",
+    "A software task may close on relevant automated evidence, without a real device, field trial or external reviewer. No new acceptance criterion unless feasible, relevant, measurable and within scope.",
+    "Separate actual device/field acceptance into the final phase. A missing or excluded measurement is neither a failed software test nor a passed physical test. Do not repeatedly request owner-excluded tasks.",
+    "Use exact source/CI evidence, free hosted runners, synthetic failure tests, static checks and non-actuating target compilation. Record limitations; never infer physical safety or flash authorization from software success.",
+    "Where a hardware-dependent provider cannot be implemented honestly, supply explicit unavailable behavior and verify the software contract. Do not mark the unavailable provider physically functional.",
+    "Do not invent product parameters or numeric acceptance limits. Use documented contracts or explicitly labeled fixtures. No automatic full product admission, release, physical modification, flash or heating."
+  ],
+  "waves": [
+    {
+      "id": 1,
+      "name": "Maintenance, recovery, boot and config software",
+      "ports": 7
+    },
+    {
+      "id": 2,
+      "name": "Network and printer provider software",
+      "ports": 13
+    },
+    {
+      "id": 3,
+      "name": "API, local authorization and ingress",
+      "ports": 4
+    },
+    {
+      "id": 4,
+      "name": "Exclusive actuator backend software boundary (non-actuating)",
+      "ports": 1
+    },
+    {
+      "id": 5,
+      "name": "Final real device and field tests, only feasible and applicable",
+      "ports": 0
+    }
+  ],
+  "software_rows": [
+    {
+      "id": "BIND-14",
+      "port": "raw_actuator",
+      "provider": "thm_actuator_hal",
+      "consumers": [
+        "thm_output_gate"
+      ],
+      "wave": 4,
+      "software_task": "Exclusive backend interface and mock denial/ownership regression",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Verified board/profile/reset/electrical evidence; exclusive output-gate binding and qualified independent protection before any physical admission",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-20",
+      "port": "network_status",
+      "provider": "thm_wifi",
+      "consumers": [
+        "thm_api",
+        "thm_provisioning",
+        "thm_diagnostics"
+      ],
+      "wave": 2,
+      "software_task": "Synthetic link-state identity and disconnect retirement",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Actual SDK event mapping, link/IP generation and recovery tests on admitted target",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-23",
+      "port": "remote_intent",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_api"
+      ],
+      "wave": 3,
+      "software_task": "Expiring intent authorization and replay/STOP precedence model",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Real authentication, locally admitted policy, actual mode owner and negative privilege tests",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-24",
+      "port": "application_ingress",
+      "provider": "thm_api",
+      "consumers": [
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket",
+        "thm_web_ui"
+      ],
+      "wave": 3,
+      "software_task": "Closed typed request schema and ingress size/version rejection",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Actual transport-to-API binding, authenticated endpoint policy and malformed input/resource tests",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-25",
+      "port": "api_status",
+      "provider": "thm_diagnostics",
+      "consumers": [
+        "thm_api"
+      ],
+      "wave": 3,
+      "software_task": "Bounded read-only status and unknown/history separation",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Actual diagnostics/API projection, version and target resource tests",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-26",
+      "port": "api_config",
+      "provider": "thm_config",
+      "consumers": [
+        "thm_api",
+        "thm_provisioning"
+      ],
+      "wave": 3,
+      "software_task": "Validated config transaction and stale generation rejection",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Actual authorized API/provisioning consumer, durable schema/commit evidence and no raw storage access",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-27",
+      "port": "wifi_setup",
+      "provider": "thm_wifi",
+      "consumers": [
+        "thm_provisioning"
+      ],
+      "wave": 2,
+      "software_task": "Explicit provisioning state machine and cancellation",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Actual admitted Wi-Fi provider, scoped setup authentication and network lifecycle tests",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-28",
+      "port": "credential_store",
+      "provider": "thm_storage",
+      "consumers": [
+        "thm_auth"
+      ],
+      "wave": 2,
+      "software_task": "Scoped synthetic credential ownership and redacted failure model",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Actual storage/auth binding and reviewed confidentiality, key lifecycle and target persistence evidence",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-29",
+      "port": "printer_http",
+      "provider": "thm_http",
+      "consumers": [
+        "thm_printer_bambu",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker",
+        "thm_printer_prusa"
+      ],
+      "wave": 2,
+      "software_task": "Offline bounded HTTP session and response ownership",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Admitted model/firmware HTTP dialect, real provider/consumer integration and transport failure tests",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-30",
+      "port": "printer_mqtt",
+      "provider": "thm_mqtt",
+      "consumers": [
+        "thm_printer_bambu"
+      ],
+      "wave": 2,
+      "software_task": "Offline bounded MQTT session and message ownership",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Admitted model/firmware MQTT support, actual provider/consumer integration and acknowledgement/retirement tests",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-31",
+      "port": "printer_ws",
+      "provider": "thm_websocket",
+      "consumers": [
+        "thm_printer_klipper",
+        "thm_printer_snapmaker"
+      ],
+      "wave": 2,
+      "software_task": "Offline bounded WebSocket session and message ownership",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Admitted model/firmware WebSocket support, actual provider/consumer integration and frame/retirement tests",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-32",
+      "port": "printer_observation_bambu",
+      "provider": "thm_printer_bambu",
+      "consumers": [
+        "thm_modes"
+      ],
+      "wave": 2,
+      "software_task": "Typed advisory and per-field accepted sequence witness",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Verified Bambu model/firmware/dialect/capability, actual provider and thm_modes advisory binding",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-33",
+      "port": "printer_observation_klipper",
+      "provider": "thm_printer_klipper",
+      "consumers": [
+        "thm_modes"
+      ],
+      "wave": 2,
+      "software_task": "Typed advisory and per-field accepted sequence witness",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Verified Klipper model/firmware/dialect/capability, actual provider and thm_modes advisory binding",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-34",
+      "port": "printer_observation_snapmaker",
+      "provider": "thm_printer_snapmaker",
+      "consumers": [
+        "thm_modes"
+      ],
+      "wave": 2,
+      "software_task": "Typed advisory and per-field accepted sequence witness",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Verified Snapmaker model/firmware/dialect/capability, actual provider and thm_modes advisory binding",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-35",
+      "port": "printer_observation_prusa",
+      "provider": "thm_printer_prusa",
+      "consumers": [
+        "thm_modes"
+      ],
+      "wave": 2,
+      "software_task": "Typed advisory and per-field accepted sequence witness",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Verified Prusa model/firmware/dialect/capability, actual provider and thm_modes advisory binding",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-36",
+      "port": "maintenance_admission",
+      "provider": "thm_safety",
+      "consumers": [
+        "thm_update"
+      ],
+      "wave": 1,
+      "software_task": "Synthetic refusal-only maintenance admission and revocation model",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Qualified current safe-state evidence, actual safety owner, verified revoked heat authority and maintenance conditions",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-37",
+      "port": "maintenance_intent",
+      "provider": "thm_modes",
+      "consumers": [
+        "thm_update"
+      ],
+      "wave": 1,
+      "software_task": "Synthetic STOP/quiescence generation and explicit intent model",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Actual modes/update binding, local authorization and validated quiescence",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-38",
+      "port": "flash_operation_lease",
+      "provider": "thm_storage",
+      "consumers": [
+        "thm_update"
+      ],
+      "wave": 1,
+      "software_task": "Offline flash lease serialization, interruption and release model",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Actual storage/update binding and verified flash/interrupt deadline isolation; no physical write without separate authorization",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-39",
+      "port": "update_request",
+      "provider": "thm_update",
+      "consumers": [
+        "thm_api"
+      ],
+      "wave": 1,
+      "software_task": "Offline image/manifest and rollback transaction model",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Authorized maintenance workflow, verified image/rollback and actual API/update binding",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-57",
+      "port": "http_session",
+      "provider": "thm_http",
+      "consumers": [
+        "thm_api",
+        "thm_printer_bambu",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker",
+        "thm_printer_prusa"
+      ],
+      "wave": 2,
+      "software_task": "Offline HTTP session lifecycle, completion, consumption and notification",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Actual HTTP provider/consumer binding and admitted protocol, cancellation, resource and target tests",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-58",
+      "port": "mqtt_session",
+      "provider": "thm_mqtt",
+      "consumers": [
+        "thm_api",
+        "thm_printer_bambu"
+      ],
+      "wave": 2,
+      "software_task": "Offline MQTT session lifecycle, bounded payload and acknowledgement separation",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Actual MQTT provider/consumer binding and admitted protocol, complete payload and retirement tests",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-59",
+      "port": "websocket_session",
+      "provider": "thm_websocket",
+      "consumers": [
+        "thm_api",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker"
+      ],
+      "wave": 2,
+      "software_task": "Offline WebSocket lifecycle, bounded assembly and cancellation",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Actual WebSocket provider/consumer binding and admitted protocol/frame and generation tests",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-60",
+      "port": "boot_evidence",
+      "provider": "thm_platform",
+      "consumers": [
+        "thm_update"
+      ],
+      "wave": 1,
+      "software_task": "Offline boot evidence parser and unavailable-evidence refusal model",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Actual platform running image, partition, security, validation and rollback evidence from qualified target",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-61",
+      "port": "maintenance_config",
+      "provider": "thm_config",
+      "consumers": [
+        "thm_update"
+      ],
+      "wave": 1,
+      "software_task": "Offline versioned migration, interruption and compatibility model",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Actual config/update binding and durable compatibility/rollback evidence",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    },
+    {
+      "id": "BIND-62",
+      "port": "maintenance_status",
+      "provider": "thm_update",
+      "consumers": [
+        "thm_diagnostics"
+      ],
+      "wave": 1,
+      "software_task": "Offline maintenance status phases with unknown/failure separation",
+      "software_status": "OPEN",
+      "software_closure": [
+        "Original reusable module implementation and declared typed contract",
+        "Actual provider/consumer composition against non-actuating or simulated backend; no unsupported provider claimed",
+        "Applicable deterministic positive/negative, boundary and failure tests pass; exact source and CI receipt",
+        "Compile and link relevant non-actuating configuration; strict warnings and applicable sanitizer regressions"
+      ],
+      "final_field_evidence": "Actual update/diagnostics binding and qualified boot/rollback state evidence",
+      "final_field_status": "DEFERRED_OR_SCOPE_EXCLUDED",
+      "product_acceptance": false
+    }
+  ],
+  "historical_requirement_rows": [
+    {
+      "id": "THM-NR-02-02",
+      "historical_evidence": [
+        "qualified protection"
+      ],
+      "active_software_status": "REASSESS_SOFTWARE_SUBTASKS_ONLY",
+      "final_evidence_disposition": "DEFERRED_FINAL_QUALIFICATION_OR_EXCLUDED_BY_PRIOR_SCOPE",
+      "historical_acceptance": false
+    },
+    {
+      "id": "THM-NR-02-03",
+      "historical_evidence": [
+        "qualified board"
+      ],
+      "active_software_status": "REASSESS_SOFTWARE_SUBTASKS_ONLY",
+      "final_evidence_disposition": "DEFERRED_FINAL_QUALIFICATION_OR_EXCLUDED_BY_PRIOR_SCOPE",
+      "historical_acceptance": false
+    },
+    {
+      "id": "THM-NR-04-02",
+      "historical_evidence": [
+        "qualified metrology"
+      ],
+      "active_software_status": "REASSESS_SOFTWARE_SUBTASKS_ONLY",
+      "final_evidence_disposition": "REFERENCE_MEASUREMENT_EXCLUDED_BY_OWNER",
+      "historical_acceptance": false
+    },
+    {
+      "id": "THM-NR-05-01",
+      "historical_evidence": [
+        "qualified metrology"
+      ],
+      "active_software_status": "REASSESS_SOFTWARE_SUBTASKS_ONLY",
+      "final_evidence_disposition": "REFERENCE_MEASUREMENT_EXCLUDED_BY_OWNER",
+      "historical_acceptance": false
+    },
+    {
+      "id": "THM-NR-07-04",
+      "historical_evidence": [
+        "qualified protection"
+      ],
+      "active_software_status": "REASSESS_SOFTWARE_SUBTASKS_ONLY",
+      "final_evidence_disposition": "DEFERRED_FINAL_QUALIFICATION_OR_EXCLUDED_BY_PRIOR_SCOPE",
+      "historical_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-02",
+      "historical_evidence": [
+        "qualified plant"
+      ],
+      "active_software_status": "REASSESS_SOFTWARE_SUBTASKS_ONLY",
+      "final_evidence_disposition": "DEFERRED_FINAL_QUALIFICATION_OR_EXCLUDED_BY_PRIOR_SCOPE",
+      "historical_acceptance": false
+    },
+    {
+      "id": "THM-NR-10-03",
+      "historical_evidence": [
+        "target timing",
+        "qualified plant"
+      ],
+      "active_software_status": "REASSESS_SOFTWARE_SUBTASKS_ONLY",
+      "final_evidence_disposition": "DEFERRED_FINAL_QUALIFICATION_OR_EXCLUDED_BY_PRIOR_SCOPE",
+      "historical_acceptance": false
+    },
+    {
+      "id": "THM-NR-17-03",
+      "historical_evidence": [
+        "target measurement"
+      ],
+      "active_software_status": "REASSESS_SOFTWARE_SUBTASKS_ONLY",
+      "final_evidence_disposition": "DEFERRED_FINAL_QUALIFICATION_OR_EXCLUDED_BY_PRIOR_SCOPE",
+      "historical_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-03",
+      "historical_evidence": [
+        "target measurement"
+      ],
+      "active_software_status": "REASSESS_SOFTWARE_SUBTASKS_ONLY",
+      "final_evidence_disposition": "DEFERRED_FINAL_QUALIFICATION_OR_EXCLUDED_BY_PRIOR_SCOPE",
+      "historical_acceptance": false
+    },
+    {
+      "id": "THM-NR-19-04",
+      "historical_evidence": [
+        "target measurement"
+      ],
+      "active_software_status": "REASSESS_SOFTWARE_SUBTASKS_ONLY",
+      "final_evidence_disposition": "DEFERRED_FINAL_QUALIFICATION_OR_EXCLUDED_BY_PRIOR_SCOPE",
+      "historical_acceptance": false
+    },
+    {
+      "id": "THM-NR-23-03",
+      "historical_evidence": [
+        "independent review"
+      ],
+      "active_software_status": "REASSESS_SOFTWARE_SUBTASKS_ONLY",
+      "final_evidence_disposition": "SEPARATE_HISTORICAL_REVIEW_NOT_SOFTWARE_BLOCKER",
+      "historical_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-02",
+      "historical_evidence": [
+        "independent review"
+      ],
+      "active_software_status": "REASSESS_SOFTWARE_SUBTASKS_ONLY",
+      "final_evidence_disposition": "SEPARATE_HISTORICAL_REVIEW_NOT_SOFTWARE_BLOCKER",
+      "historical_acceptance": false
+    },
+    {
+      "id": "THM-NR-24-03",
+      "historical_evidence": [
+        "independent review"
+      ],
+      "active_software_status": "REASSESS_SOFTWARE_SUBTASKS_ONLY",
+      "final_evidence_disposition": "SEPARATE_HISTORICAL_REVIEW_NOT_SOFTWARE_BLOCKER",
+      "historical_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-01",
+      "historical_evidence": [
+        "independent review"
+      ],
+      "active_software_status": "REASSESS_SOFTWARE_SUBTASKS_ONLY",
+      "final_evidence_disposition": "SEPARATE_HISTORICAL_REVIEW_NOT_SOFTWARE_BLOCKER",
+      "historical_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-02",
+      "historical_evidence": [
+        "independent review"
+      ],
+      "active_software_status": "REASSESS_SOFTWARE_SUBTASKS_ONLY",
+      "final_evidence_disposition": "SEPARATE_HISTORICAL_REVIEW_NOT_SOFTWARE_BLOCKER",
+      "historical_acceptance": false
+    },
+    {
+      "id": "THM-NR-25-03",
+      "historical_evidence": [
+        "independent review"
+      ],
+      "active_software_status": "REASSESS_SOFTWARE_SUBTASKS_ONLY",
+      "final_evidence_disposition": "SEPARATE_HISTORICAL_REVIEW_NOT_SOFTWARE_BLOCKER",
+      "historical_acceptance": false
+    }
+  ],
+  "counts": {
+    "software_work_packages": 25,
+    "software_work_packages_closed": 0,
+    "historical_partial_evidence_gaps": 41,
+    "historical_formal_pending": 249,
+    "active_p0_work_items": 4
+  },
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
