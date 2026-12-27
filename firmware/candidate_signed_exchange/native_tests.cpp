@@ -1,4 +1,8 @@
 #include "signed_http_exchange.hpp"
+#include "owned_loopback_exchange.hpp"
+#include <arpa/inet.h>
+#include <fcntl.h>
+#include <type_traits>
 #include <cerrno>
 #include <string_view>
 #include "thm/api_wire.hpp"
@@ -156,6 +160,76 @@ void credential_binding(){
     ++t.operation;
     {Pair p;check(!owner.begin(p.fd[0],t,15,11),"terminal clock cannot reopen");}
 }
+using thm::qualification::OwnedStream;
+using thm::qualification::OwnedLoopbackExchange;
+static_assert(!std::is_copy_constructible_v<OwnedStream>);
+static_assert(!std::is_copy_constructible_v<OwnedLoopbackExchange>);
+struct TcpPair {
+    int client{-1},server{-1};
+    TcpPair(){
+        int listener=socket(AF_INET,SOCK_STREAM,0);client=socket(AF_INET,SOCK_STREAM,0);
+        sockaddr_in addr{};addr.sin_family=AF_INET;addr.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
+        socklen_t len=sizeof(addr);
+        if(listener<0||client<0||bind(listener,reinterpret_cast<sockaddr*>(&addr),len)||
+           listen(listener,1)||getsockname(listener,reinterpret_cast<sockaddr*>(&addr),&len)||
+           connect(client,reinterpret_cast<sockaddr*>(&addr),len))std::abort();
+        server=accept(listener,nullptr,nullptr);close(listener);if(server<0)std::abort();
+    }
+    ~TcpPair(){if(client>=0)close(client);if(server>=0)close(server);}
+    OwnedStream release(){int fd=server;server=-1;return OwnedStream(fd);}
+    bool send_request(std::string_view bytes){
+        while(!bytes.empty()){
+            auto n=send(client,bytes.data(),bytes.size(),MSG_NOSIGNAL);
+            if(n<=0)return false;
+            bytes.remove_prefix(static_cast<std::size_t>(n));
+        }return true;
+    }
+    bool eof(){
+        char c{};return recv(client,&c,1,MSG_DONTWAIT)==0;
+    }
+};
+bool closed_fd(int fd){return fcntl(fd,F_GETFD)==-1&&errno==EBADF;}
+void owned_lifetime(){
+    NetworkStatusOwner wifi(20);ApiCredentialOwner store;thm::MockModes modes(7);ApiModeStatusOwner status(modes,3);
+    constexpr NetworkIdentity id{1,1};SessionToken t{L::http,id,1,1};
+    check(wifi.submit({id,1,0,LinkPhase::addressed},0)&&store.install({1,key,epoch,id,L::http,1,10,true,true},0,true),"owned setup");
+    thm::ModeEvidence ev{0,7,true,true};(void)modes.observe(ev);check(status.capture(ev),"owned status");
+    OwnedLoopbackExchange owner(wifi.port(),store.port(),status.port(),modes,5);
+    {Pair p;int fd=p.fd[0];p.fd[0]=-1;OwnedStream incoming(fd);
+     check(!owner.begin(std::move(incoming),t,5,0)&&!incoming.valid()&&closed_fd(fd),"non IPv4 rejected and closed");}
+    {int fd=socket(AF_INET,SOCK_DGRAM,0);if(fd<0)std::abort();OwnedStream incoming(fd);
+     check(!owner.begin(std::move(incoming),t,5,0)&&closed_fd(fd),"datagram closed");}
+    {TcpPair p;auto fd=p.server;auto incoming=p.release();
+     check(owner.begin(std::move(incoming),t,5,0)&&!incoming.valid(),"transfer");
+     TcpPair other;auto second=other.release();
+     check(!owner.begin(std::move(second),t,5,0)&&second.valid(),"busy preserves caller ownership");
+     check(owner.cancel()&&closed_fd(fd)&&p.eof()&&!owner.cancel(),"cancel closes once");}
+    ++t.operation;
+    {TcpPair p;auto fd=p.server;auto incoming=p.release();
+     check(owner.begin(std::move(incoming),t,5,0)&&owner.step(0)==X::pending,"fresh TCP");
+     auto req=frame(sign({t,ApiOperation::status,0,5}));
+     check(p.send_request(req)&&shutdown(p.client,SHUT_WR)==0,"TCP request");
+     X result=X::pending;for(unsigned i=0;i<64&&result==X::pending;++i)result=owner.step(0);
+     check(result==X::replied&&closed_fd(fd),"reply closes");
+     std::string data;std::array<char,256> buf{};
+     for(;;){auto n=recv(p.client,buf.data(),buf.size(),0);if(n<=0)break;data.append(buf.data(),static_cast<std::size_t>(n));}
+     check(data.starts_with("HTTP/1.1 200 OK")&&data.size()>28,"reply delivered then EOF");
+     check(owner.step(0)==X::closed_without_reply,"terminal no retry");}
+    ++t.operation;
+    {TcpPair p;auto fd=p.server;auto incoming=p.release();
+     check(owner.begin(std::move(incoming),t,5,0)&&owner.step(5)==X::closed_without_reply&&closed_fd(fd)&&p.eof(),"expiry closes");}
+    ++t.operation;
+    {TcpPair p;auto fd=p.server;auto incoming=p.release();
+     check(owner.begin(std::move(incoming),t,9,5),"begin before retirement");
+     check(wifi.submit({{1,2},2,6,LinkPhase::addressed},6)&&owner.step(6)==X::closed_without_reply&&closed_fd(fd)&&p.eof(),"network retirement closes");}
+    // A separate isolated owner/store for destructor closure.
+    {NetworkStatusOwner n(20);ApiCredentialOwner c;thm::MockModes m(7);
+     check(n.submit({id,1,0,LinkPhase::addressed},0)&&c.install({1,key,epoch,id,L::http,1,10,true,true},0,true),"destructor setup");
+     TcpPair p;auto fd=p.server;
+     {OwnedLoopbackExchange inner(n.port(),c.port(),{},m,5);auto incoming=p.release();
+      check(inner.begin(std::move(incoming),{L::http,id,1,1},5,0),"destructor active");}
+     check(closed_fd(fd)&&p.eof(),"destructor closes");}
+}
 }
 int exchange_fixture() noexcept;
-int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

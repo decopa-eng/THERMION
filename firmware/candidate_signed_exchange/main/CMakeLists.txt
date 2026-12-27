@@ -1,5 +1,5 @@
 set(FW "${CMAKE_CURRENT_LIST_DIR}/../..")
-idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp"
+idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopback_exchange.cpp"
     "${FW}/candidate_signed_target/main/fixture.cpp" "${FW}/candidate_signed_target/main/sodium_signature_grant.cpp"
     "${FW}/software_candidate/components/thm_wifi/network_status_owner.cpp"
     "${FW}/software_candidate/components/thm_mqtt/mqtt_message_reader.cpp"

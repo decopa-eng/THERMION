@@ -1,4 +1,5 @@
 #include "signed_http_exchange.hpp"
+#include "owned_loopback_exchange.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
@@ -9,6 +10,9 @@ int exchange_fixture() noexcept {
     thm::qualification::SignedHttpExchange exchange(wifi.port(),store.port(),{},modes,5);
     if(exchange.begin(-1,{TransportLane::http,{1,1},1,1},5,0)||
        exchange.step(0)!=thm::qualification::ExchangeProgress::closed_without_reply||exchange.cancel())return 1;
+    thm::qualification::OwnedLoopbackExchange owned(wifi.port(),store.port(),{},modes,5);
+    if(owned.begin(thm::qualification::OwnedStream{}, {TransportLane::http,{1,1},1,1},5,0)||
+       owned.step(0)!=thm::qualification::ExchangeProgress::closed_without_reply||owned.cancel())return 2;
     return candidate_signed_fixture();
 }
 #ifdef ESP_PLATFORM
