@@ -16,6 +16,7 @@
 #include "blob_checkpoint.hpp"
 #include "durable_local_service.hpp"
 #include "candidate_application.hpp"
+#include "nvs_local_storage.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <algorithm>
@@ -57,8 +58,27 @@ struct NvsTestStore {
     void (*before_writable)(void*) noexcept{};
 };
 NvsTestStore* nvs_test_store{};
+struct LocalNvsTestStore {
+    // Independently written canonical initial records, not adapter encoder output.
+    std::array<std::uint8_t,18> pref{'T','H','P','1',0,0,0,1,0,0,0,0,0,0,0,1,1,1};
+    std::array<std::uint8_t,28> fault{'T','H','F','1',0,0,0,1,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,1,0,0,0,0};
+    std::array<std::uint8_t,28> pending{};
+    std::size_t pending_size{};
+    unsigned ro{},rw{},closes{},stages{},commits{};
+    nvs_handle_t live{};
+    bool missing_pref{},fail_commit{},change_on_rw{},false_ack{};
+};
+LocalNvsTestStore* local_nvs_test_store{};
 }
 esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_open_mode_t mode,nvs_handle_t* out){
+    if(local_nvs_test_store){
+        auto& x=*local_nvs_test_store;
+        if(std::string_view(partition)!="thm_local"||std::string_view(name)!="records"||x.live||!out)return 1;
+        if(mode==NVS_READONLY){++x.ro;x.live=3;}
+        else if(mode==NVS_READWRITE){++x.rw;x.live=4;if(x.change_on_rw)x.pref[15]=2;}
+        else return 1;
+        *out=x.live;return ESP_OK;
+    }
     auto& x=*nvs_test_store;
     if(std::string_view(partition)!="thm_trust"||std::string_view(name)!="peer"||x.live||!out)return 1;
     if(mode==NVS_READONLY){++x.ro;if(x.missing)return 1;x.live=1;}
@@ -70,11 +90,28 @@ esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_ope
     *out=x.live;return ESP_OK;
 }
 void nvs_close(nvs_handle_t handle){
+    if(local_nvs_test_store){
+        auto& x=*local_nvs_test_store;
+        if(!handle||handle!=x.live)std::abort();
+        ++x.closes;x.live=0;x.pending_size=0;return;
+    }
     auto& x=*nvs_test_store;
     if(!handle||handle!=x.live)std::abort();
     ++x.closes;x.live=0;x.pending.reset();
 }
 esp_err_t nvs_get_blob(nvs_handle_t handle,char const* key_name,void* out,std::size_t* size){
+    if(local_nvs_test_store){
+        auto& x=*local_nvs_test_store;
+        if(!handle||handle!=x.live||!out||!size)return 1;
+        const auto key=std::string_view(key_name);
+        std::span<std::uint8_t const> source;
+        if(key=="preferences"&&!x.missing_pref)source=x.pref;
+        else if(key=="fault_history")source=x.fault;
+        else return 1;
+        if(*size<source.size())return 1;
+        std::copy(source.begin(),source.end(),static_cast<std::uint8_t*>(out));
+        *size=source.size();return ESP_OK;
+    }
     auto& x=*nvs_test_store;
     if(!handle||handle!=x.live||std::string_view(key_name)!="peer_cp"||!x.saved||
        !out||!size||*size<x.saved->size())return 1;
@@ -82,6 +119,13 @@ esp_err_t nvs_get_blob(nvs_handle_t handle,char const* key_name,void* out,std::s
     *size=x.saved->size();return ESP_OK;
 }
 esp_err_t nvs_set_blob(nvs_handle_t handle,char const* key_name,void const* input,std::size_t size){
+    if(local_nvs_test_store){
+        auto& x=*local_nvs_test_store;const auto key=std::string_view(key_name);
+        if(handle!=4||handle!=x.live||!input||
+           !((key=="preferences"&&size==x.pref.size())||(key=="fault_history"&&size==x.fault.size())))return 1;
+        ++x.stages;x.pending_size=size;
+        std::copy_n(static_cast<std::uint8_t const*>(input),size,x.pending.begin());return ESP_OK;
+    }
     auto& x=*nvs_test_store;
     if(handle!=2||handle!=x.live||std::string_view(key_name)!="peer_cp"||
        !input||size!=thm::qualification::CheckpointBytes{}.size())return 1;
@@ -89,6 +133,17 @@ esp_err_t nvs_set_blob(nvs_handle_t handle,char const* key_name,void const* inpu
     std::copy_n(static_cast<std::uint8_t const*>(input),size,x.pending->begin());return ESP_OK;
 }
 esp_err_t nvs_commit(nvs_handle_t handle){
+    if(local_nvs_test_store){
+        auto& x=*local_nvs_test_store;
+        if(handle!=4||handle!=x.live||!x.pending_size)return 1;
+        ++x.commits;if(x.fail_commit)return 1;
+        if(!x.false_ack){
+            if(x.pending_size==x.pref.size())std::copy_n(x.pending.begin(),x.pref.size(),x.pref.begin());
+            else if(x.pending_size==x.fault.size())std::copy_n(x.pending.begin(),x.fault.size(),x.fault.begin());
+            else return 1;
+        }
+        x.pending_size=0;return ESP_OK;
+    }
     auto& x=*nvs_test_store;
     if(handle!=2||handle!=x.live||!x.pending)return 1;
     ++x.commits;if(x.fail_commit)return 1;
@@ -2992,6 +3047,65 @@ void peer_provision_tests(){
     }
 }
 #ifdef THERMION_TEST_NVS
+void application_nvs_local_tests(){
+    using namespace thm::qualification;
+    struct Scope {
+        LocalNvsTestStore store;
+        Scope(){local_nvs_test_store=&store;}
+        ~Scope(){local_nvs_test_store=nullptr;}
+    };
+    {
+        Scope s;NvsLocalStorage local(17);
+        check(!local.open_existing(false)&&s.store.ro==0&&local.open_existing(true)&&
+              s.store.ro==1&&s.store.rw==1&&s.store.closes==1&&s.store.stages==0,
+              "local NVS existing-record admission no automatic write");
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,
+            {local.preferences(),local.faults(),17});
+        check(app.reload_preferences().confirmed==thm::MockConfigRecord{1,1,{true,1}}&&
+              !app.restore_fault_history().unresolved,"actual app reads canonical NVS records");
+        check(!app.update_preferences({1,{true,2},false}).accepted&&
+              app.update_preferences({1,{true,2},true}).status==thm::ConfigStatus::committed&&
+              s.store.pref[15]==2&&s.store.pref[17]==2&&s.store.commits==1&&
+              app.update_preferences({2,{true,2},true}).status==thm::ConfigStatus::unchanged&&s.store.stages==1,
+              "authorized preference compare replace; no unchanged write");
+        thm::MockFaultJournal journal(local.faults(),17);
+        check(journal.reload().status==thm::FaultJournalStatus::loaded&&
+              journal.record(1).status==thm::FaultJournalStatus::committed&&s.store.fault[23]==2&&
+              s.store.fault[27]==1&&app.restore_fault_history().retained_reasons==1,
+              "append-only historical reason persisted separately");
+        const auto fp=local.faults();const thm::FaultRecord old{1,17,2,1};
+        check(fp.commit(fp.context,old,{1,17,3,0})==thm::ConfigCommit::not_committed&&
+              s.store.stages==2&&app.local_stop()==thm::LocalStopStatus::delivered_mock&&
+              s.store.stages==2,"cannot clear fault history; STOP no NVS writes");
+        app.close();local.close();
+        check(!fp.read(fp.context).value&&!local.open_existing(true)&&s.store.closes==2,
+              "borrowed ports deny after terminal close");
+        NvsLocalStorage reopened(17);
+        check(reopened.open_existing(true)&&reopened.preferences().read(reopened.preferences().context).value==
+              thm::MockConfigRecord{1,2,{true,2}}&&reopened.faults().read(reopened.faults().context).value==old,
+              "explicit reopen reads committed records");
+    }
+    for(unsigned fault=0;fault<3;++fault){
+        Scope s;NvsLocalStorage local(17);
+        if(fault==0)s.store.missing_pref=true;
+        if(fault==1)s.store.fault[27]=0xff,s.store.fault[24]=0xff;
+        if(fault==2)s.store.change_on_rw=true;
+        check(!local.open_existing(true)&&s.store.stages==0&&!local.preferences().read(local.preferences().context).value&&
+              s.store.rw==(fault==2?1U:0U)&&s.store.live==0,"missing/corrupt/changed admission refuses without write");
+    }
+    for(bool false_ack:{false,true}){
+        Scope s;NvsLocalStorage local(17);
+        check(local.open_existing(true),"ambiguous commit fixture");
+        thm::MockFaultJournal journal(local.faults(),17);
+        check(journal.reload().status==thm::FaultJournalStatus::loaded,"fault journal admitted");
+        s.store.fail_commit=!false_ack;s.store.false_ack=false_ack;
+        const auto result=journal.record(2);
+        check(result.status==thm::FaultJournalStatus::uncertain&&result.pending==2&&
+              s.store.live==0&&s.store.stages==1&&journal.restore_for_boot().unresolved&&
+              journal.restore_for_boot().retained_reasons==2&&!local.open_existing(true)&&s.store.stages==1,
+              "ambiguous or contradictory commit closes provider and retains pending reasons");
+    }
+}
 void application_image_inspection_tests(){
     using namespace thm::qualification;
     // Same independently produced public fixture as the OpenSSL verifier.
@@ -3130,6 +3244,6 @@ void application_printer_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_image_inspection_tests();
+application_printer_tests();application_image_inspection_tests();application_nvs_local_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
