@@ -9,7 +9,7 @@ struct Busy{bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy(
 struct WipeSeeds{AuthKey& a;AuthKey& b;~WipeSeeds(){sodium_memzero(a.data(),a.size());sodium_memzero(b.data(),b.size());}};
 }
 CandidateApplication::CandidateApplication(thm::MockSafetyConfig config,
-    thm::NumericMockConfig numeric,NetworkTick status_age) noexcept:
+    thm::NumericMockConfig numeric,NetworkTick status_age,std::uint64_t diagnostic_session) noexcept:
     sensor_(config.sensor),safety_(config),modes_(config.generation),
     status_(modes_,status_age),config_(config.generation),epoch_(config.sensor.epoch),
     // Both reads are within one serialized synchronous evaluation. The
@@ -21,7 +21,13 @@ CandidateApplication::CandidateApplication(thm::MockSafetyConfig config,
         if(!self.cycle_tick_)return {};
         return thm::MockGateContext{self.identity(),self.cycle_tick_,self.decision_,thm::MockEvidence::unknown};
     }}),regulation_({numeric,config.sensor,config.generation}),
-    heater_({config.generation,config.sensor.epoch}),fan_({config.generation,config.sensor.epoch}){}
+    heater_({config.generation,config.sensor.epoch}),fan_({config.generation,config.sensor.epoch}),
+    diagnostics_({this,[](void const* p) noexcept {
+        // The private diagnostic clock is called only while a valid tick is captured.
+        return *static_cast<CandidateApplication const*>(p)->diagnostic_tick_;
+    }},diagnostic_session),local_ui_(diagnostic_session,{}, {this,[](void* p) noexcept {
+        static_cast<CandidateApplication*>(p)->stop_raw();
+    }}){}
 CandidateApplication::~CandidateApplication(){close();}
 thm::MockGateIdentity CandidateApplication::identity() const noexcept {
     const auto generation=modes_.view().generation;
@@ -58,11 +64,31 @@ bool CandidateApplication::refresh() noexcept {
     }
     return true;
 }
+void CandidateApplication::record_diagnostic(thm::DiagnosticSignal signal) noexcept {
+    diagnostic_tick_=platform_monotonic_tick();
+    if(diagnostic_tick_)(void)diagnostics_.record(signal);
+    diagnostic_tick_.reset();
+}
+thm::LocalDisplay CandidateApplication::local_display() noexcept {
+    if(busy_||closed_)return {};
+    Busy busy(busy_);
+    diagnostic_tick_=platform_monotonic_tick();
+    if(!diagnostic_tick_)return {};
+    const auto result=thm::MockLocalUi::project(diagnostics_.snapshot());
+    diagnostic_tick_.reset();
+    return result;
+}
+thm::LocalStopStatus CandidateApplication::local_stop() noexcept {
+    if(busy_||closed_)return thm::LocalStopStatus::unavailable;
+    Busy busy(busy_);return local_ui_.stop();
+}
 void CandidateApplication::stop_raw() noexcept {
     modes_.stop();
     service_.stop();
     cycle_tick_.reset();
     thermal_={};
+    // STOP precedes logging; absent time or diagnostic failure cannot block it.
+    record_diagnostic(thm::DiagnosticSignal::stop_observed);
 }
 bool CandidateApplication::open_existing(std::string_view partition,std::string_view name_space,
     AuthKey root,AuthKey scope,CheckpointAnchorPort anchor) noexcept {
@@ -88,7 +114,12 @@ bool CandidateApplication::start(NetworkStatusPort network,NetworkTick ttl,Netwo
     if(busy_||closed_)return false;
     Busy busy(busy_);
     if(service_.running()||!refresh())return false;
-    return service_.start(network,status_.port(),modes_,ttl,expiry,client_seed,server_seed,entropy);
+    if(!service_.start(network,status_.port(),modes_,ttl,expiry,client_seed,server_seed,entropy))return false;
+    // Record only a successful service start and its already checked denial.
+    // Do not flood the bounded ring on every poll.
+    record_diagnostic(thm::DiagnosticSignal::startup);
+    record_diagnostic(thm::DiagnosticSignal::gate_denied);
+    return true;
 }
 bool CandidateApplication::begin_for(ApiOperation operation,std::uint64_t generation,NetworkTick duration,bool approval) noexcept {
     if(busy_||closed_)return false;

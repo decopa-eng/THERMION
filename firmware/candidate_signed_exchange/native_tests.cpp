@@ -2485,7 +2485,7 @@ void peer_provision_tests(){
             nvs_test_store=&disk;
             anchor.saved=checkpoint_anchor(initial);
             {
-                CandidateApplication service({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000);
+                CandidateApplication service({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
                 check(service.open_existing("thm_trust","peer",root,scope,trusted)&&
                       service.generation()==0&&disk.ro==1&&disk.rw==1&&disk.closes==1&&
                       disk.live==2&&disk.stages==0,"application durable admission");
@@ -2529,13 +2529,30 @@ void peer_provision_tests(){
                       thermal.fan.observed_need==thm::CoolingNeed::unknown&&!thermal.fan.observed_rotation()&&
                       !thermal.fan.observed_airflow(),
                       "application core preserves STOP through actual thermal denial chain");
+                const auto display=service.local_display();
+                check(display.status==thm::LocalDisplayStatus::timed_history&&display.retained==2&&
+                      display.latest&&display.latest->signal==thm::DiagnosticSignal::gate_denied&&
+                      !display.heater_applied()&&!display.fan_rotation(),
+                      "local display projects bounded denial history only");
                 check(service.begin_for(ApiOperation::status,0,1000000,true)&&service.active(),
-                      "durable application pending exchange before shutdown");
+                      "durable application pending exchange before local STOP");
+                check(service.local_stop()==thm::LocalStopStatus::delivered_mock&&!service.running()&&
+                      !service.active()&&!service.step().claim&&service.mode().stop_asserted()&&
+                      !service.thermal().heater.applied()&&!service.thermal().fan.applied(),
+                      "local STOP cancels actual pending exchange before passive logging");
+                const auto stopped_display=service.local_display();
+                check(stopped_display.status==thm::LocalDisplayStatus::timed_history&&stopped_display.retained==3&&
+                      stopped_display.latest&&stopped_display.latest->signal==thm::DiagnosticSignal::stop_observed&&
+                      !stopped_display.heater_applied()&&!stopped_display.fan_rotation()&&
+                      !service.begin_for(ApiOperation::status,0,1000000,true),
+                      "STOP history is passive and cannot restart service");
                 service.close();
                 check(disk.live==0&&disk.closes==2&&!service.running()&&!service.active()&&
                       !service.thermal().heater.applied()&&!service.thermal().fan.applied()&&
                       service.thermal().regulation.numeric.bounded_coordinate==0&&
                       !service.step().claim&&!service.generation()&&
+                      service.local_stop()==thm::LocalStopStatus::unavailable&&
+                      service.local_display().status==thm::LocalDisplayStatus::unavailable&&
                       !service.open_existing("thm_trust","peer",root,scope,trusted)&&
                       disk.saved==encode_checkpoint(next)&&anchor.saved==checkpoint_anchor(next),
                       "application terminal close cancels service before journal and preserves checkpoint");

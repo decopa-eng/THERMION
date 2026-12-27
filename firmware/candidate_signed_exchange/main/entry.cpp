@@ -27,7 +27,7 @@ using namespace thm::qualification;
 // frames independently observable even in the size-optimized target.
 #ifdef ESP_PLATFORM
 [[gnu::noinline]] int durable_service_case(NetworkStatusOwner& wifi) noexcept {
-    CandidateApplication service({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},1000000);
+    CandidateApplication service({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},1000000,1);
     // No actual NVS namespace, anchor, network or physical operation in
     // the link qualification. Retain the application boundary entry points.
     if(service.open_existing({}, {}, {}, {}, {})||service.generation()||
@@ -35,6 +35,9 @@ using namespace thm::qualification;
        service.start(wifi.port(),5,5,{},{})||
        service.begin_for(ApiOperation::status,0,5,true)||service.step().claim||
        service.poll_idle())return 25;
+    if(service.local_stop()!=thm::LocalStopStatus::delivered_mock)return 25;
+    const auto display=service.local_display();
+    if(display.heater_applied()||display.fan_rotation())return 25;
     service.stop();service.close();
     return service.running()?25:0;
 }

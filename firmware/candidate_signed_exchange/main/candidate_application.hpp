@@ -6,6 +6,8 @@
 #include "thm/mock_regulation.hpp"
 #include "thm/mock_heater.hpp"
 #include "thm/mock_fan.hpp"
+#include "thm/mock_diagnostics.hpp"
+#include "thm/mock_local_ui.hpp"
 #include "thm/api_mode_status_owner.hpp"
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 namespace thm::qualification {
@@ -34,13 +36,17 @@ class CandidateApplication final {
     thm::MockHeater heater_;
     thm::MockFan fan_;
     CandidateThermalView thermal_{};
+    std::optional<thm::Tick> diagnostic_tick_{};
+    thm::MockDiagnostics diagnostics_;
+    thm::MockLocalUi local_ui_;
+    void record_diagnostic(thm::DiagnosticSignal signal) noexcept;
     [[nodiscard]] thm::MockGateIdentity identity() const noexcept;
     bool busy_{},closed_{};
     [[nodiscard]] bool refresh() noexcept;
     void stop_raw() noexcept;
 public:
     CandidateApplication(thm::MockSafetyConfig config,thm::NumericMockConfig numeric,
-        candidate::NetworkTick status_age) noexcept;
+        candidate::NetworkTick status_age,std::uint64_t diagnostic_session) noexcept;
     ~CandidateApplication();
     CandidateApplication(CandidateApplication const&)=delete;
     CandidateApplication& operator=(CandidateApplication const&)=delete;
@@ -62,6 +68,9 @@ public:
     [[nodiscard]] CandidateThermalView thermal() const noexcept{return thermal_;}
     [[nodiscard]] bool running() const noexcept{return !busy_&&!closed_&&service_.running();}
     [[nodiscard]] bool active() const noexcept{return !busy_&&!closed_&&service_.active();}
+    // Explicit synthetic local STOP; no heat/fan intent port is admitted.
+    [[nodiscard]] thm::LocalStopStatus local_stop() noexcept;
+    [[nodiscard]] thm::LocalDisplay local_display() noexcept;
     void stop() noexcept;
     void close() noexcept;
 };
