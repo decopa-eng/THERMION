@@ -1,0 +1,38 @@
+#pragma once
+#include "challenge_wire.hpp"
+namespace thm::qualification {
+// Provider must supply fresh unpredictable entropy on every call.
+// A successful return is a contract, not proof of hardware RNG quality.
+using ChallengeEntropy=std::array<std::uint8_t,24>;
+struct ChallengeEntropyPort {
+    void* context{};
+    bool (*fill)(void*,ChallengeEntropy&) noexcept{};
+};
+// One serialized client lifetime per credential. Local time and the
+// peer's request expiry are separate domains. No key export or raw signing.
+class ChallengeClient final {
+    candidate::CredentialPort credentials_;
+    ChallengeEntropyPort entropy_;
+    std::optional<candidate::ApiCredential> bound_;
+    candidate::AuthKey pin_{};
+    std::array<std::uint8_t,64> secret_{};
+    std::optional<SignedReplyVerifier> pending_{};
+    std::optional<candidate::NetworkTick> last_now_{};
+    candidate::NetworkTick deadline_{};
+    std::uint64_t watermark_{};
+    bool busy_{},ready_{},retired_{};
+    void retire() noexcept;
+    [[nodiscard]] bool observe(std::optional<candidate::NetworkTick>) noexcept;
+public:
+    ChallengeClient(candidate::CredentialPort,candidate::AuthKey const& pin,
+        candidate::AuthKey const& seed,ChallengeEntropyPort) noexcept;
+    ~ChallengeClient();
+    ChallengeClient(ChallengeClient const&)=delete;
+    ChallengeClient& operator=(ChallengeClient const&)=delete;
+    [[nodiscard]] std::optional<ChallengeRequestBytes> begin(candidate::ApiRequest,
+        candidate::NetworkTick local_deadline,std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] std::optional<VerifiedReplyClaim> finish(std::span<std::uint8_t const>,
+        bool eof,std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] bool cancel(std::optional<candidate::NetworkTick>) noexcept;
+};
+}

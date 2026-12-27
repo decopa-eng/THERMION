@@ -4,6 +4,7 @@
 #include "unverified_http_reply.hpp"
 #include "signed_reply_verifier.hpp"
 #include "signed_reply_server.hpp"
+#include "challenge_client.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <type_traits>
@@ -612,6 +613,76 @@ void challenge_wire_tests(){
      check(other.public_key()==pin&&store.revoke(1,true),"wire revoke setup");
      check(!other.handle_wire(t,{},true,0)&&!other.public_key(),"malformed frame observes revocation");}
 }
+void client_lifecycle(){
+    using namespace thm::qualification;
+    constexpr AuthKey server_seed{0x4c,0xcd,0x08,0x9b,0x28,0xff,0x96,0xda,0x9d,0xb6,0xc3,0x46,0xec,0x11,0x4e,0x0f,0x5b,0x8a,0x31,0x9f,0x35,0xab,0xa6,0x24,0xda,0x8c,0xf6,0xed,0x4f,0xb8,0xa6,0xfb};
+    constexpr AuthKey pin{0x3d,0x40,0x17,0xc3,0xe8,0x43,0x89,0x5a,0x92,0xb7,0x0a,0xa7,0x4d,0x1b,0x7e,0xbc,0x9c,0x98,0x2c,0xcf,0x2e,0xc4,0x96,0x8c,0xc0,0xcd,0x55,0xf1,0x2a,0xf4,0x66,0x0c};
+    constexpr NetworkIdentity id{1,1};
+    SessionToken t{L::http,id,1,1};
+    NetworkStatusOwner wifi(20);ApiCredentialOwner store;thm::MockModes modes(7);ApiModeStatusOwner status(modes,3);
+    check(wifi.submit({id,1,0,LinkPhase::addressed},0)&&store.install({1,key,epoch,id,L::http,1,10,true,true},0,true),"client setup");
+    thm::ModeEvidence ev{0,7,true,true};auto ready=modes.observe(ev);
+    check(modes.submit({thm::MockIntent::user_fan,thm::MockSource::local,ready.generation,1,9},ev)==thm::ModeResult::admitted_mock&&status.capture(ev),"client mode");
+    struct Entropy {unsigned calls{};bool fail{},zero{};ChallengeClient* client{};bool nested_denied{};};
+    Entropy entropy;
+    ChallengeEntropyPort source{&entropy,[](void* p,ChallengeEntropy& out) noexcept{
+        auto& e=*static_cast<Entropy*>(p);++e.calls;
+        if(e.client)e.nested_denied=!e.client->cancel(100)&&!e.client->begin({},110,100)&&!e.client->finish({},true,100);
+        if(e.fail)return false;
+        if(!e.zero)out.fill(0x42); // deliberately repeated test entropy
+        return true;
+    }};
+    SignedReplyServer server(wifi.port(),store.port(),status.port(),modes,5,server_seed);
+    ChallengeClient client(store.port(),pin,seed,source);entropy.client=&client;
+    auto req=[&](ApiOperation op=ApiOperation::status){return ApiRequest{t,op,op==ApiOperation::stop?modes.view().generation:0,5};};
+    auto first=client.begin(req(),110,100);
+    check(first&&entropy.calls==1&&entropy.nested_denied,"first reservation and reentry");
+    check(!client.begin(req(),110,100)&&entropy.calls==1,"one outstanding");
+    if(!first)std::abort();
+    auto first_decoded=decode_challenge_request(t,*first,true);
+    check(first_decoded&&first_decoded->proof.signature==sign(req()).signature,"request independent OpenSSL signature");
+    auto reply=server.handle_wire(t,*first,true,0);
+    check(reply.has_value(),"actual server accepts client envelope");
+    if(!reply)std::abort();
+    auto bytes=std::span(reply->bytes).first(reply->size);
+    auto claim=client.finish(bytes,true,101);
+    check(claim&&claim->claim().claim==ClaimedReply::status,"actual end-to-end signed status");
+    check(!client.finish(bytes,true,101)&&!client.begin(req(),110,101),"consumed operation");
+    ++t.operation;
+    auto second=client.begin(req(),110,101);
+    if(!second)std::abort();
+    auto second_decoded=decode_challenge_request(t,*second,true);
+    check(first_decoded&&second_decoded&&first_decoded->challenge!=second_decoded->challenge&&second_decoded->challenge.back()==2,"operation separates repeated entropy");
+    check(!client.finish(bytes,true,102)&&!client.begin(req(),110,102),"previous signed reply denied and reservation burned");
+    ++t.operation;
+    check(client.begin(req(),110,102).has_value()&&client.cancel(102)&&!client.begin(req(),110,102),"cancel burns operation");
+    ++t.operation;
+    check(client.begin(req(),103,102).has_value()&&!client.finish(bytes,true,103)&&!client.begin(req(),110,103),"exclusive deadline burns operation");
+    ++t.operation;
+    auto stop=client.begin(req(ApiOperation::stop),110,103);check(stop.has_value(),"client STOP reservation");
+    if(stop){
+        auto response=server.handle_wire(t,*stop,true,0);check(response&&modes.view().stop_asserted(),"actual mock STOP");
+        if(response){auto result=client.finish(std::span(response->bytes).first(response->size),true,104);
+            check(result&&result->claim().claim==ClaimedReply::mock_stop,"client verifies mock claim");}
+    }
+    ++t.operation;
+    check(client.begin(req(),110,104).has_value(),"before rotation");
+    auto next_epoch=epoch;next_epoch[0]=4;
+    check(store.install({2,key,next_epoch,id,L::http,1,10,true,true},1,true),"client rotate");
+    check(!client.finish(bytes,true,104)&&!client.begin(req(),110,104),"rotation retires client");
+    entropy.client=nullptr;
+    {ChallengeClient wrong(store.port(),pin,server_seed,source);check(!wrong.begin(req(),110,104),"wrong private seed");}
+    {ChallengeClient same(store.port(),key,seed,source);check(!same.begin(req(),110,104),"server pin separation");}
+    {ChallengeClient fail(store.port(),pin,seed,source);entropy.fail=true;
+     check(!fail.begin(req(),110,104),"entropy failure");entropy.fail=false;
+     ++t.operation;check(!fail.begin(req(),110,104),"entropy failure permanent");}
+    {ChallengeClient zero(store.port(),pin,seed,source);entropy.zero=true;
+     check(!zero.begin(req(),110,104),"zero entropy");entropy.zero=false;
+     ++t.operation;check(!zero.begin(req(),110,104),"zero entropy permanent");}
+    {ChallengeClient clock(store.port(),pin,seed,source);
+     check(clock.begin(req(),110,104).has_value()&&!clock.cancel(103),"clock regression");
+     ++t.operation;check(!clock.begin(req(),110,105),"clock regression permanent");}
+}
 }
 int exchange_fixture() noexcept;
-int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
