@@ -1,5 +1,6 @@
 #pragma once
 #include "thm/api_credentials.hpp"
+#include "thm/native_api_contract.hpp"
 #include <span>
 namespace thm::qualification {
 // Public-only signed configuration. Scope is a separately provisioned,
@@ -44,6 +45,7 @@ class PeerProvisionOwner final {
     // Single copy of immutable root/scope, retained across transitions.
     ProvisionCheckpoint checkpoint_{};
     ProvisionCheckpointPort journal_{};
+    std::uint64_t issued_operation_{};
     bool journaled_{},busy_{};
     std::optional<PeerProvision> active_{};
     std::optional<candidate::NetworkTick> last_{};
@@ -71,6 +73,13 @@ public:
         std::optional<candidate::NetworkTick> now,bool local_approval) noexcept;
     [[nodiscard]] bool revoke(std::uint64_t expected,std::optional<candidate::NetworkTick> now,bool local_approval) noexcept;
     [[nodiscard]] bool tick(std::optional<candidate::NetworkTick>) noexcept;
+    // Trusted local caller, not a network API. Assign only from the live
+    // signed credential, in its server clock domain. The operation number
+    // is consumed at issuance; never retry or infer authority from a token.
+    // Unique within this owner/generation, not a durable operation ledger.
+    [[nodiscard]] std::optional<candidate::ApiRequest> issue_local_request(
+        candidate::ApiOperation,std::uint64_t mode_generation,candidate::NetworkTick expiry,
+        std::optional<candidate::NetworkTick> now,bool local_approval) noexcept;
     [[nodiscard]] std::optional<PeerProvision> current() const noexcept{return busy_?std::nullopt:active_;}
     [[nodiscard]] candidate::CredentialPort port() const & noexcept;
     candidate::CredentialPort port() const &&=delete;

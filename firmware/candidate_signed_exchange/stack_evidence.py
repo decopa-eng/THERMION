@@ -122,7 +122,7 @@ def parse_layout_evidence(raw):
         "signed_ingress": (ingress, old_ingress, 256),
         "signed_server": (server, old_server, 256),
         "signed_server_vs_compact": (server, compact, 128),
-        "provision_owner": (provision, old_provision, 64),
+        "provision_owner": (provision, old_provision, 56),
     }
     for name, (current, previous, minimum) in rows.items():
         if not 0 < current < previous <= 65536 or previous-current < minimum:

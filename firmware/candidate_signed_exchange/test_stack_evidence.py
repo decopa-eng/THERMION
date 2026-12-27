@@ -87,7 +87,7 @@ class StackEvidenceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 parse_layout_evidence(malformed)
         for index, value in ((0, 0), (1, 2), (2, 0), (3, 607), (5, 755),
-                             (7, 927), (8, 1055), (10, 343)):
+                             (7, 927), (8, 1055), (10, 335)):
             bad = words.copy()
             bad[index] = value
             with self.subTest(index=index), self.assertRaises(ValueError):

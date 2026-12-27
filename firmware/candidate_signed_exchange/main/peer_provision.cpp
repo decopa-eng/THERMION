@@ -124,7 +124,7 @@ bool PeerProvisionOwner::install(PeerProvision p,AuthSignature signature,std::ui
        crypto_sign_verify_detached(signature.data(),bytes.data(),static_cast<unsigned long long>(bytes.size()),checkpoint_.root.data())!=0)return false;
     auto next=checkpoint_;next.generation=c.generation;next.last_epoch=c.epoch;
     if(!advance(next))return false;
-    active_=p;return true;
+    issued_operation_=0;active_=p;return true;
 }
 bool PeerProvisionOwner::revoke(std::uint64_t expected,std::optional<NetworkTick> now,bool local) noexcept {
     if(busy_)return false;
@@ -134,6 +134,20 @@ bool PeerProvisionOwner::revoke(std::uint64_t expected,std::optional<NetworkTick
     if(checkpoint_.generation==std::numeric_limits<std::uint64_t>::max()){retire();return true;}
     auto next=checkpoint_;++next.generation;
     return advance(next);
+}
+std::optional<ApiRequest> PeerProvisionOwner::issue_local_request(ApiOperation operation,std::uint64_t mode_generation,
+    NetworkTick expiry,std::optional<NetworkTick> now,bool local_approval) noexcept {
+    if(busy_)return {};
+    Busy busy(busy_);
+    if(!observe(now)||!active_||!local_approval)return {};
+    auto const& c=active_->credential;
+    if(expiry<=*now||expiry>c.expiry||
+       !((operation==ApiOperation::status&&c.status&&!mode_generation)||
+         (operation==ApiOperation::stop&&c.stop&&mode_generation))||
+       issued_operation_==std::numeric_limits<std::uint64_t>::max())return {};
+    // The caller must still reserve the matching server token and satisfy
+    // client/server cryptographic, TTL, live authority and mode checks.
+    return ApiRequest{{c.lane,c.network,c.session,++issued_operation_},operation,mode_generation,expiry};
 }
 std::optional<ApiCredential> PeerProvisionOwner::checked_at(std::optional<NetworkTick> now) noexcept {
     if(busy_)return {};

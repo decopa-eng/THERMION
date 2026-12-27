@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "revision": 408,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "6eadab516e4e099c451b47f04c0ccad16a8815f0",
+  "task": "INT-344-B",
+  "change": "Trusted local per-provision-owner monotonic operation issuance, live signed authority, explicit approval, permission, server expiry, counter exhaustion; derive token from credential.",
+  "tests": "Two actual issued signed TCP operations, denied invalid requests and replay, new signed generation and revocation; target link fixture; reconstructed layout checks account for added counter.",
+  "previous_ci": {
+    "rev407": {
+      "run_id": 52105402422,
+      "jobs_successful": 3,
+      "native_checks": 6506,
+      "parser_tests": 14,
+      "target_job": 161115848730
+    }
+  },
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev408 CI and resource evidence pending. Eight-byte counter added; minimum prior layout savings reduced to 56 bytes.",
+    "Volatile per provisioning owner/generation; no durable operation ledger, automatic remote negotiation, external networking, TLS, hardware runtime or physical/product/independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

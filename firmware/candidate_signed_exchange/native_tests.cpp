@@ -1387,7 +1387,58 @@ void peer_provision_tests(){
            EVP_DigestSign(ctx.get(),signature.data(),&n,reinterpret_cast<unsigned char const*>(bytes.data()),bytes.size())!=1||n!=signature.size())std::abort();
         return signature;
     };
-    auto sig=sign_record(scope,record);PeerProvisionOwner owner(root,scope);
+    auto sig=sign_record(scope,record);
+    {
+        PeerProvisionOwner issuer(root,scope);
+        check(!issuer.issue_local_request(ApiOperation::status,0,5,0,true),"issuer without authority refused");
+        check(issuer.install(record,sig,0,0,true),"issuer signed provision installed");
+        check(!issuer.issue_local_request(ApiOperation::status,0,5,0,false)&&
+              !issuer.issue_local_request(ApiOperation::status,1,5,0,true)&&
+              !issuer.issue_local_request(ApiOperation::stop,0,5,0,true)&&
+              !issuer.issue_local_request(ApiOperation::status,0,0,0,true)&&
+              !issuer.issue_local_request(ApiOperation::status,0,11,0,true),
+              "issuer denies approval shape and expiry violations");
+        auto first=issuer.issue_local_request(ApiOperation::status,0,5,0,true);
+        auto second=issuer.issue_local_request(ApiOperation::status,0,5,0,true);
+        check(first&&second&&first->token==SessionToken{L::http,id,1,1}&&
+              second->token==SessionToken{L::http,id,1,2},"issuer derives matching session and monotonic operations");
+        if(!first||!second)std::abort();
+        NetworkStatusOwner local_wifi(20);thm::MockModes local_modes(7);
+        ApiModeStatusOwner local_status(local_modes,3);PlatformEntropy local_entropy;
+        check(local_wifi.submit({id,1,0,LinkPhase::addressed},0),"issued exchange network");
+        thm::ModeEvidence local_ev{0,7,true,true};(void)local_modes.observe(local_ev);
+        check(local_status.capture(local_ev),"issued exchange status");
+        ChallengeClient local_client(issuer,seed,local_entropy.port());
+        ChallengeListener local_listener(local_wifi.port(),issuer,local_status.port(),local_modes,5,server_seed);
+        check(local_listener.open(9,0),"issued exchange listener");
+        for(auto const& req:std::array{*first,*second}){
+            LocalClientExchange exchange(local_client);
+            check(local_listener.reserve(req.token,5,0)&&exchange.begin(local_listener.port(),req,110,100),
+                  "issued request reserves matching server and client");
+            ChallengeTcpResult result{ChallengeTcpProgress::pending,{}};
+            for(unsigned i=0;i<200&&result.progress==ChallengeTcpProgress::pending;++i){
+                result=exchange.step(100);
+                if(result.progress==ChallengeTcpProgress::pending){
+                    (void)local_listener.poll_reserved(0);usleep(1000);
+                }
+            }
+            check(result.progress==ChallengeTcpProgress::verified&&result.claim.has_value(),
+                  "issued request verified over actual TCP");
+            check(!local_listener.reserve(req.token,5,0),"issued server operation cannot replay");
+        }
+        local_listener.stop();
+        auto third=issuer.issue_local_request(ApiOperation::stop,1,5,0,true);
+        check(third&&third->token.operation==3,"locally approved mock stop issuance");
+        auto replacement=record;replacement.credential.generation=2;
+        replacement.credential.epoch[0]^=0x55;replacement.credential.stop=false;
+        check(issuer.install(replacement,sign_record(scope,replacement),1,0,true),"issuer rotation");
+        check(!issuer.issue_local_request(ApiOperation::stop,1,5,0,true),"issuer respects rotated permission");
+        auto fresh=issuer.issue_local_request(ApiOperation::status,0,5,0,true);
+        check(fresh&&fresh->token.operation==1,"new signed generation starts new issuance domain");
+        check(issuer.revoke(2,0,true)&&!issuer.issue_local_request(ApiOperation::status,0,5,0,true),
+              "revoked issuer refuses");
+    }
+    PeerProvisionOwner owner(root,scope);
     check(!owner.install(record,sig,0,0,false)&&!owner.current(),"local approval required");
     auto other_scope=scope;other_scope[0]^=1;
     PeerProvisionOwner wrong_scope(root,other_scope);
@@ -1756,7 +1807,7 @@ void peer_provision_tests(){
         std::optional<NetworkTick> last;
         bool retired;
     };
-    static_assert(sizeof(PeerProvisionOwner)+2*sizeof(AuthKey)<=sizeof(PreviousOwnerLayout));
+    static_assert(sizeof(PeerProvisionOwner)+2*sizeof(AuthKey)-sizeof(std::uint64_t)<=sizeof(PreviousOwnerLayout));
     std::printf("THERMION_PROVISION_OWNER_BYTES %zu previous_layout %zu\\n",
         sizeof(PeerProvisionOwner),sizeof(PreviousOwnerLayout));
     struct Journal {
