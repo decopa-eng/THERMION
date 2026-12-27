@@ -723,3 +723,19 @@ console.log("THERMION_OFFLINE_VERSIONED_ADVISORY_EVIDENCE "+JSON.stringify(negat
 console.log("THERMION_PRODUCT_PREPARATION_EVIDENCE "+JSON.stringify(negative305(j("spec/review/PRODUCT-CANDIDATE-PREPARATION-REV315.json"),validate315Preparation,[
  x=>x.sources["spec/MODULE-PORTS.json"]="0".repeat(40),x=>x.rows.pop(),x=>x.rows[0].provider="thm_api",x=>x.rows[0].admission="ADMITTED",x=>x.rows[0].profile="host_mock",x=>x.rows[0].runtime_binding_verified=true,x=>x.rows[0].remaining_product_evidence="",x=>x.rows[0].rev315_related_offline_evidence=true,x=>x.counts.admitted_ports=1,x=>x.full_product_admission=true,x=>x.physical_operation_authorized=true,x=>x.independent_acceptance=true
 ])));
+
+function validate316Policy(v,read){
+ const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const paths=["DEVELOPMENT-ROLE-POLICY.json","DEVELOPMENT-WORKFLOW.json","spec/review/P0-ACTIVE-SCOPE-2026-12-27.json","spec/review/TECHNICAL-EVIDENCE-REV307.json","spec/review/TECHNICAL-EVIDENCE-REV275.json","spec/review/PRODUCT-CANDIDATE-PREPARATION-REV315.json"];
+ req(eq(v.sources,Object.fromEntries(paths.map(p=>[p,read(p).sha]))),"Rev316 source pins");
+ const prev=JSON.parse(read(paths[3]).content),prep=JSON.parse(read(paths[5]).content),rows=JSON.parse(read(paths[4]).content).rows.filter(x=>x.disposition==="RETAINED_REQUIRED_EVIDENCE_OPEN");
+ req(v.schema_version===1&&v.revision===316&&v.id==="THM-POL-002"&&v.status==="ACTIVE_SOFTWARE_FIRST_OWNER_DIRECTIVE"&&v.full_product_admission===false&&v.physical_operation_authorized===false&&v.product_acceptance===false&&v.independent_acceptance===false,"Rev316 scope");
+ req(v.software_rows.length===25&&eq(v.software_rows.map(x=>x.id),prev.port_gap_rows.map(x=>x.id)),"Rev316 software inventory");
+ for(const x of v.software_rows){const p=prep.rows.find(y=>y.id===x.id);req(p&&x.port===p.port&&x.provider===p.provider&&eq(x.consumers,p.consumers)&&x.software_task===p.offline_preparation&&x.software_status==="OPEN"&&x.software_closure.length===4&&x.final_field_evidence===p.remaining_product_evidence&&x.final_field_status==="DEFERRED_OR_SCOPE_EXCLUDED"&&x.product_acceptance===false,"Rev316 software row "+x.id);}
+ req(eq(v.waves.map(x=>x.id),[1,2,3,4,5])&&eq(v.waves.map(x=>x.ports),[7,13,4,1,0])&&v.software_rows.every(x=>[1,2,3,4].includes(x.wave))&&v.waves.slice(0,4).every(x=>x.ports===v.software_rows.filter(y=>y.wave===x.id).length),"Rev316 waves");
+ req(v.historical_requirement_rows.length===16&&eq(v.historical_requirement_rows.map(x=>x.id),rows.map(x=>x.id))&&v.historical_requirement_rows.every(x=>x.historical_acceptance===false&&x.active_software_status==="REASSESS_SOFTWARE_SUBTASKS_ONLY"),"Rev316 historical requirements");
+ req(eq(v.counts,{software_work_packages:25,software_work_packages_closed:0,historical_partial_evidence_gaps:41,historical_formal_pending:249,active_p0_work_items:4}),"Rev316 counts");return v.counts;
+}
+console.log("THERMION_SOFTWARE_FIRST_POLICY "+JSON.stringify(negative305(j("spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json"),validate316Policy,[
+ x=>x.sources["DEVELOPMENT-ROLE-POLICY.json"]="0".repeat(40),x=>x.software_rows.pop(),x=>x.software_rows[0].software_status="DONE",x=>x.software_rows[0].final_field_status="PASS",x=>x.software_rows[0].wave=5,x=>x.waves[4].ports=1,x=>x.historical_requirement_rows.pop(),x=>x.historical_requirement_rows[0].historical_acceptance=true,x=>x.counts.software_work_packages_closed=1,x=>x.full_product_admission=true,x=>x.physical_operation_authorized=true,x=>x.independent_acceptance=true
+])));
