@@ -1,5 +1,6 @@
 #pragma once
 #include "thm/maintenance_status.hpp"
+#include "thm/lease_completion_evidence.hpp"
 #include "thm/update_request_owner.hpp"
 namespace thm::candidate {
 // Native composition; selection and boot are observations, not commands.
@@ -9,13 +10,14 @@ class ConfiguredUpdateOwner final {
     MaintenanceConfigPort config_;
     BootEvidencePort boot_;
     SelectionEvidencePort selection_;
+    LeaseCompletionEvidencePort completion_;
     MaintenanceStatus status_{};
     std::optional<Tick> last_now_{};
     bool terminal_{},active_{},released_{},selected_{},candidate_seen_{};
     [[nodiscard]] bool clock(std::optional<Tick>) noexcept;
 public:
-    ConfiguredUpdateOwner(UpdateRequestOwner& u,MaintenanceConfigPort c,BootEvidencePort b,SelectionEvidencePort s) noexcept:
-        update_(u),config_(c),boot_(b),selection_(s){}
+    ConfiguredUpdateOwner(UpdateRequestOwner& u,MaintenanceConfigPort c,BootEvidencePort b,SelectionEvidencePort s,LeaseCompletionEvidencePort completion={}) noexcept:
+        update_(u),config_(c),boot_(b),selection_(s),completion_(completion){}
     ConfiguredUpdateOwner(ConfiguredUpdateOwner const&)=delete;
     ConfiguredUpdateOwner& operator=(ConfiguredUpdateOwner const&)=delete;
     [[nodiscard]] std::optional<FlashTicket> request(UpdateRequest const&,std::optional<Tick>) noexcept;
