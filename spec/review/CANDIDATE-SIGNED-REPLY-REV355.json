@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "revision": 355,
+  "status": "SIGNED_REPLY_VERIFIER_REVIEWED_CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "208c0f600e019bb4d326efe44d0892c109809f73",
+  "initial_candidate": "d3e202ae507d8dcca4c40947ee0c0514dbb1881e",
+  "candidate_commit": "c35f27d3d44a58224c69a11a87ab219bd959a847",
+  "previous_verified_receipt": {
+    "path": "spec/review/CANDIDATE-UNVERIFIED-REPLY-REV354-VERIFIED.json",
+    "blob_sha": "97cfde20d46db0a24a440f5e8d24a891762d1452"
+  },
+  "previous_continuity_workflows": {
+    "successful": 3,
+    "total": 3,
+    "runs": [
+      52066265053,
+      52066265036,
+      52066265012
+    ]
+  },
+  "changed_source_blobs": {
+    ".github/workflows/software-signed-exchange.yml": "3f9ec1bd1b8144bdf8e2d6ba68fd7946109e817a",
+    "firmware/candidate_signed_exchange/README.md": "f7b24188d26758ef30d33d7d054e0c323cdceac9",
+    "firmware/candidate_signed_exchange/audit_link.py": "12b548448da4c44106ee4a47f3a96b937b53e830",
+    "firmware/candidate_signed_exchange/main/CMakeLists.txt": "95690f961f487776caed8f272169b8833a045598",
+    "firmware/candidate_signed_exchange/main/entry.cpp": "899f8b049996313a2a07777454dd0d817070b900",
+    "firmware/candidate_signed_exchange/main/signed_reply_verifier.cpp": "d30ace33256a398c9c25fc3608656c7dff8f0d34",
+    "firmware/candidate_signed_exchange/main/signed_reply_verifier.hpp": "41e2c1fccb8ffcdbf5b207b3d6d8db1938efcd11",
+    "firmware/candidate_signed_exchange/native_tests.cpp": "87be18549958e7deffb7c9a31438b8bfd04b5025"
+  },
+  "technical_change": "Original separate pinned-server Ed25519 detached verifier for candidate HTTP reply. Domain-separated bounded 445-byte maximum transcript binds server public key, existing canonical 106-byte request, exact request signature, caller-provided challenge, response length and complete bytes. One-shot local deadline/clock checks, strict libsodium point checks, existing strict response grammar; returns verified claim only, no physical fact or application permission. Independent OpenSSL test signer with distinct public RFC8032 test key. Review restricted result construction to verifier, added STOP/status mismatch, initial clock and all server-pin byte mutations. Existing server protocol and authorization policy unchanged.",
+  "ci": {
+    "initial_run": 52067048375,
+    "initial_native_observed": "Both profiles successful, superseded; not final evidence.",
+    "run_id": 52067159478,
+    "jobs": [
+      {
+        "id": 160993331004,
+        "name": "isolated-link",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 160993331259,
+        "name": "native (OFF)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 160993331281,
+        "name": "native (ON)",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "verified": false
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24",
+      "BIND-14"
+    ],
+    "closed": 25,
+    "remaining": 0
+  },
+  "next_actions": [
+    {
+      "id": "INT-344-B",
+      "status": "IN_PROGRESS",
+      "action": "Inspect exact corrected native and SDK link results. Later establish actual server signing, trusted key provisioning and fresh challenge transport; do not infer authority from parser or synthetic signatures."
+    }
+  ],
+  "limitations": [
+    "New detached response transcript is isolated candidate, not an admitted production wire protocol. Caller must supply authentic pin, exact locally issued request and unique unpredictable challenge; no actual provisioning, randomness, persistent replay protection, challenge exchange, real signer, TLS or server integration. Local deadline independent of peer timestamps. Signature proves provenance only given trusted pin and challenge assumptions. No real device execution, physical actuation or product/independent acceptance. Host external C library not sanitizer-instrumented."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
