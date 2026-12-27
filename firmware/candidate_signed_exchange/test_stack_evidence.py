@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from stack_evidence import parse_stack_usage, stack_for_command, compare_resources, RESOURCE_SECTIONS
+from stack_evidence import parse_stack_usage, stack_for_command, compare_resources, RESOURCE_SECTIONS, verify_resource_environment
 
 
 class StackEvidenceTests(unittest.TestCase):
@@ -60,6 +60,20 @@ class StackEvidenceTests(unittest.TestCase):
         current[".dram0.bss"] = -1
         with self.assertRaises(ValueError):
             compare_resources(baseline, current, {"a.cpp": after}, "pinned")
+
+    def test_resource_environment(self):
+        baseline = dict(sdk_commit="sdk", compiler_version="15.2.0",
+                        toolchain_release="esp-15.2.0_20251204",
+                        target="esp32c3", libc="picolibc", optimization="size")
+        self.assertEqual(verify_resource_environment(baseline, dict(baseline)), baseline)
+        for key in baseline:
+            changed = dict(baseline)
+            changed[key] = "different"
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_resource_environment(baseline, changed)
+            del changed[key]
+            with self.subTest(missing=key), self.assertRaises(ValueError):
+                verify_resource_environment(baseline, changed)
 
 
 if __name__ == "__main__":

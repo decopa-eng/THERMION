@@ -97,3 +97,13 @@ def compare_resources(baseline, sections, units, component_tree_sha256):
             "added_units": sorted(units.keys() - previous.keys()),
             "removed_units": sorted(previous.keys() - units.keys()),
             "runtime_executed": False, "call_chain_bound": False}
+
+
+def verify_resource_environment(baseline, actual):
+    """Require the known historical environment fields, not assumed equality."""
+    keys = ("sdk_commit", "compiler_version", "toolchain_release",
+            "target", "libc", "optimization")
+    for key in keys:
+        if not baseline.get(key) or baseline[key] != actual.get(key):
+            raise ValueError(f"incompatible resource environment: {key}")
+    return {key: actual[key] for key in keys}

@@ -1,7 +1,7 @@
 """Audit isolated component resolution and link; not target runtime."""
-import hashlib,json,os,pathlib,re,shlex,subprocess,sys
+import hashlib,json,os,pathlib,re,shlex,shutil,subprocess,sys
 import yaml
-from stack_evidence import stack_for_command, compare_resources
+from stack_evidence import stack_for_command, compare_resources, verify_resource_environment
 root=pathlib.Path(sys.argv[1]).resolve()
 sdk=pathlib.Path(os.environ["IDF_PATH"]).resolve()
 def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -19,7 +19,7 @@ for p in component.rglob("*"):
     if p.is_file(): inventory[p.relative_to(component).as_posix()]=digest(p)
 tree_hash=hashlib.sha256(json.dumps(inventory,sort_keys=True,separators=(",",":")).encode()).hexdigest()
 expected={"candidate_signed_exchange/main/entry.cpp","candidate_signed_exchange/main/signed_http_exchange.cpp","candidate_signed_exchange/main/owned_loopback_exchange.cpp","candidate_signed_exchange/main/loopback_listener.cpp","candidate_signed_exchange/main/unverified_http_reply.cpp","candidate_signed_exchange/main/signed_reply_verifier.cpp","candidate_signed_exchange/main/signed_reply_server.cpp","candidate_signed_exchange/main/challenge_wire.cpp","candidate_signed_exchange/main/challenge_client.cpp","candidate_signed_exchange/main/challenge_tcp.cpp","candidate_signed_exchange/main/challenge_listener.cpp","candidate_signed_exchange/main/platform_entropy.cpp","candidate_signed_exchange/main/peer_provision.cpp","candidate_signed_exchange/main/blob_checkpoint.cpp","candidate_signed_target/main/fixture.cpp","candidate_signed_target/main/sodium_signature_grant.cpp","software_candidate/components/thm_wifi/network_status_owner.cpp","software_candidate/components/thm_mqtt/mqtt_message_reader.cpp","software_candidate/components/thm_http/http_api_wire.cpp","software_candidate/components/thm_mqtt/mqtt_api_wire.cpp","software_candidate/components/thm_websocket/websocket_api_wire.cpp","software_candidate/components/thm_api/api_wire_input.cpp","software_candidate/components/thm_web_ui/web_ui_proof.cpp","software_candidate/components/thm_http/api_eof_socket_ingress.cpp","software_candidate/components/thm_api/signed_http_socket_owner.cpp","software_candidate/components/thm_api/native_api_ingress.cpp","software_candidate/components/thm_api/signed_api_ingress.cpp","software_candidate/components/thm_modes/remote_stop_owner.cpp","software_candidate/components/thm_diagnostics/api_mode_status_owner.cpp","host/components/thm_modes/mock_modes.cpp","candidate_sodium/main/sodium_verifier.cpp"}
-found={};stack={};external=0;sdk_count=0
+found={};stack={};external=0;sdk_count=0;compilers=set()
 for c in json.loads((root/"build/compile_commands.json").read_text()):
     p=pathlib.Path(c["file"])
     if not p.is_absolute():p=pathlib.Path(c["directory"])/p
@@ -32,7 +32,9 @@ for c in json.loads((root/"build/compile_commands.json").read_text()):
     assert rel in expected and rel not in found,rel
     args=c.get("arguments") or shlex.split(c["command"])
     assert [x for x in args if x.startswith("-std=")][-1]=="-std=gnu++23"
-    assert any(pathlib.Path(x).name=="riscv32-esp-elf-g++" for x in args[:3])
+    compiler=[x for x in args[:3] if pathlib.Path(x).name=="riscv32-esp-elf-g++"]
+    assert len(compiler)==1
+    compilers.add(str(pathlib.Path(shutil.which(compiler[0]) or compiler[0]).resolve()))
     found[rel]=digest(p)
     stack[rel]=stack_for_command(c,args,(root/"build").resolve())
 assert set(found)==expected and set(stack)==expected and external and sdk_count
@@ -53,5 +55,22 @@ print("THERMION_SIGNED_EXCHANGE_TARGET_LINK "+json.dumps({"scope":"ISOLATED_SIGN
 
 print("THERMION_SIGNED_EXCHANGE_STACK "+json.dumps({"scope":"FIRST_PARTY_GCC_FUNCTION_FRAMES_ONLY","units":stack,"call_chain_bound":False,"runtime_executed":False},sort_keys=True))
 
+
 baseline=json.loads((root/"resource_baseline_rev377.json").read_text())
-print("THERMION_SIGNED_EXCHANGE_RESOURCE_DELTA "+json.dumps(compare_resources(baseline,sections,stack,tree_hash),sort_keys=True))
+assert len(compilers)==1,compilers
+compiler=next(iter(compilers))
+release=[part for part in pathlib.Path(compiler).parts if re.fullmatch(r"esp-[0-9.]+_[0-9]{8}",part)]
+assert len(release)==1,compiler
+assert re.search(r"^CONFIG_COMPILER_OPTIMIZATION_SIZE=y$",config,re.M)
+environment={
+    "sdk_commit":subprocess.check_output(["git","-C",str(sdk),"rev-parse","HEAD"],text=True).strip(),
+    "compiler_version":subprocess.check_output([compiler,"-dumpfullversion"],text=True).strip(),
+    "toolchain_release":release[0],
+    "target":"esp32c3","libc":"picolibc","optimization":"size",
+}
+verified=verify_resource_environment(baseline,environment)
+comparison=compare_resources(baseline,sections,stack,tree_hash)
+comparison["verified_environment"]=verified
+comparison["current_sdkconfig_sha256"]=digest(root/"sdkconfig")
+comparison["current_compile_commands_sha256"]=digest(root/"build/compile_commands.json")
+print("THERMION_SIGNED_EXCHANGE_RESOURCE_DELTA "+json.dumps(comparison,sort_keys=True))

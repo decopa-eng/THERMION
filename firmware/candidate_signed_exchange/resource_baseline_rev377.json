@@ -232,5 +232,11 @@
       "dynamic_bounded": 0,
       "functions": 6
     }
-  }
+  },
+  "compiler_version": "15.2.0",
+  "toolchain_release": "esp-15.2.0_20251204",
+  "target": "esp32c3",
+  "libc": "picolibc",
+  "optimization": "size",
+  "environment_evidence": "Rev377 exact job CMake CXX identification and compiler path; pinned SDK, target and size defaults in workflow/source."
 }
