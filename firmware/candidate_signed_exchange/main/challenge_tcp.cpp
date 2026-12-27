@@ -72,8 +72,13 @@ LoopbackConnectProgress LoopbackConnector::step(std::optional<NetworkTick> now) 
     auto result=poll(&descriptor,1,0);
 #endif
     if(result==0||(result<0&&errno==EINTR))return Progress::pending;
-    if(result<0||(descriptor.revents&(POLLERR|POLLHUP|POLLNVAL))||
-       !(descriptor.revents&POLLOUT)){cancel();return Progress::refused;}
+    // POSIX and lwIP use different signedness for poll event masks.
+    // Interpret revents as the unsigned bit field, not a signed count.
+    const auto events=static_cast<unsigned>(static_cast<std::uint16_t>(descriptor.revents));
+    constexpr auto errors=static_cast<unsigned>(POLLERR)|static_cast<unsigned>(POLLHUP)|
+                          static_cast<unsigned>(POLLNVAL);
+    constexpr auto writable=static_cast<unsigned>(POLLOUT);
+    if(result<0||(events&errors)||!(events&writable)){cancel();return Progress::refused;}
     int error{};socklen_t length=sizeof(error);
     sockaddr_in peer{};socklen_t peer_length=sizeof(peer);
     if(getsockopt(stream_.fd_,SOL_SOCKET,SO_ERROR,&error,&length)!=0||

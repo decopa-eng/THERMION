@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "revision": 403,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "371da7f4918d2a2d5332e0d89a998c72d9502b70",
+  "task": "INT-344-B",
+  "change": "Normalize POSIX/lwIP poll event masks to unsigned before bitwise checks. Keep all refusal logic and -Werror flags.",
+  "failure_evidence": {
+    "revision": 401,
+    "run_id": 52103250827,
+    "target_job": 161108890237,
+    "phase": "target compilation",
+    "diagnostics": [
+      "challenge_tcp.cpp:75:30: conversion to 'unsigned int' from 'int' may change the sign of the result [-Werror=sign-conversion]",
+      "challenge_tcp.cpp:76:21: conversion to 'unsigned int' from 'int' may change the sign of the result [-Werror=sign-conversion]"
+    ],
+    "native_checks": 6412
+  },
+  "previous_ci": {
+    "rev402": {
+      "run_id": 52103739395,
+      "status": "pending at intake"
+    }
+  },
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev403 native and target CI pending; resource costs unknown.",
+    "No external network, TLS, target runtime, physical/product/independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
