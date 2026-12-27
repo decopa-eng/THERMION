@@ -40,6 +40,7 @@
 #include <cstdlib>
 #include <barrier>
 #include <thread>
+#include <fstream>
 using namespace thm::candidate;
 #ifdef THERMION_TEST_NVS
 // Minimal fault-injection double for the SDK calls, not an NVS emulator.
@@ -2540,7 +2541,22 @@ void peer_provision_tests(){
                       "NVS restart refuses old signed package without writing");
                 auto rotated=record;
                 rotated.credential.generation=2;rotated.credential.epoch[0]^=0x55;
-                const auto package=package_for(scope,rotated);
+                auto package=package_for(scope,rotated);
+                // Consume the actual public-only offline tool output. The
+                // independent native transcript/signer must match bytewise.
+                if(auto path=std::getenv("THERMION_PROVISION_PACKAGE")){
+                    ProvisionPackageBytes external{};
+                    std::ifstream input(path,std::ios::binary);
+                    input.read(reinterpret_cast<char*>(external.data()),
+                               static_cast<std::streamsize>(external.size()));
+                    const bool exact=input.gcount()==static_cast<std::streamsize>(external.size())&&
+                        input.peek()==std::char_traits<char>::eof()&&!input.bad();
+                    check(exact&&external==package,"offline tool package matches independent native signer");
+                    if(!exact)std::abort();
+                    package=external;
+                }else{
+                    check(false,"offline package interoperability fixture missing");
+                }
                 auto wrong_scope=scope;wrong_scope[0]^=1;
                 const auto foreign=package_for(wrong_scope,rotated);
                 auto bad_domain=package;bad_domain[0]^=1;
