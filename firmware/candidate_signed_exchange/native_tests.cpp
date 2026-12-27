@@ -3057,6 +3057,42 @@ void application_printer_tests(){
         check(!app.printer_view().network&&!app.select_printer(wifi.port(),config,serial,profile)&&
               !app.begin_printer(id,3,1000000)&&!send(token,test.body),"closed application denies printer input");
     }
+    // Fail only the fourth borrowed-network observation (the nested
+    // fragment check, after start and the outer fragment check succeeded).
+    // The selected provider must retire without invalidating the shared
+    // network owner with a synthetic missing clock.
+    {
+        NetworkStatusOwner wifi(10000000);
+        struct Probe {NetworkStatusOwner* network;unsigned reads{},fail_at{},missing_ticks{};};
+        Probe probe{&wifi};
+        NetworkStatusPort borrowed{&probe,[](void* p,std::optional<NetworkTick> tick) noexcept {
+            auto& x=*static_cast<Probe*>(p);
+            if(!tick)++x.missing_ticks;
+            if(++x.reads==x.fail_at)return std::optional<NetworkStatus>{};
+            return x.network->current(tick);
+        }};
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
+        const pa::AdvisoryConfig config{{P::prusa,11,22},true,true,false,10000000,0,0};
+        const auto now=platform_monotonic_tick();
+        if(!now)std::abort();
+        constexpr NetworkIdentity id{1,1};
+        check(wifi.submit({id,1,*now,LinkPhase::addressed},now)&&
+              app.select_printer(borrowed,config)&&app.begin_printer(id,1,5000000),
+              "shared network isolation setup");
+        constexpr std::string_view body=R"({"printer":{"state":"PRINTING"},"job":{"progress":50}})";
+        const auto frame=std::string("HTTP/1.1 200 OK\r\nContent-Length: ")+std::to_string(body.size())+
+            "\r\nContent-Type: application/json\r\n\r\n"+std::string(body);
+        probe.reads=0;probe.fail_at=4;
+        check(!app.submit_printer({TransportLane::http,id,1,1},
+              {reinterpret_cast<std::uint8_t const*>(frame.data()),frame.size()},1000000)&&
+              probe.reads==4&&probe.missing_ticks==0,
+              "unconfirmed provider frame retires only its own session");
+        // Use one exact tick for the positive shared-network observation.
+        const auto after=platform_monotonic_tick();
+        check(after&&addressed_identity(wifi.current(after),after)==id&&
+              !app.printer_view().network&&!app.begin_printer(id,2,1000000),
+              "shared network remains usable after terminal printer retirement");
+    }
 }
 #endif
 int main(){
