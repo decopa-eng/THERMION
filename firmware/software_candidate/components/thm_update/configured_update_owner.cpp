@@ -37,10 +37,12 @@ LeaseResult ConfiguredUpdateOwner::complete(FlashTicket t,bool cleanup,std::opti
         active_=false;
         // A drained transaction cannot establish a valid selected image.
         auto receipt=completion_.current();
-        released_=now&&receipt&&receipt->ticket==t&&receipt->observed_at==*now&&
-            receipt->disposition==CompletionDisposition::held_release&&status_.request&&
+        bool exact=now&&receipt&&receipt->ticket==t&&receipt->observed_at==*now;
+        released_=exact&&receipt->disposition==CompletionDisposition::held_release&&status_.request&&
             config_.compatible(*status_.request,now);
-        status_.phase=released_?MaintenancePhase::lease_released:MaintenancePhase::drained_released;
+        status_.phase=released_?MaintenancePhase::lease_released:
+            exact&&receipt->disposition==CompletionDisposition::drained_release?
+                MaintenancePhase::drained_released:MaintenancePhase::unknown;
     }else if(result==LeaseResult::draining)status_.phase=MaintenancePhase::draining;
     return result;
 }
