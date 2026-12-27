@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "revision": 359,
+  "status": "CORRECTED_CHALLENGE_TCP_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "d09b52bf3cb15b5fc508f840efaff8a410862cc6",
+  "initial_candidate": "cb5be842ea19ca7644f5417d93284ccb8f705fdf",
+  "candidate_commit": "faa6705514828bcc0f3657c5b2244c8507146f46",
+  "previous_verified_receipt": {
+    "path": "spec/review/CANDIDATE-CHALLENGE-CLIENT-REV358-VERIFIED.json",
+    "blob_sha": "5c1d880cf701cc114004db469e0288922aa5c3dc"
+  },
+  "previous_continuity_workflows": {
+    "successful": 3,
+    "total": 3,
+    "runs": [
+      52072546796,
+      52072546810,
+      52072546760
+    ]
+  },
+  "changed_source_blobs": {
+    ".github/workflows/software-signed-exchange.yml": "1b5ac43801600a023240d811b7ebc7b1aaebd0f7",
+    "firmware/candidate_signed_exchange/README.md": "7402576021c32eef9eccfc91fae14946733a33fb",
+    "firmware/candidate_signed_exchange/audit_link.py": "6f028f62850016b269bb945d26d69463c792d997",
+    "firmware/candidate_signed_exchange/main/CMakeLists.txt": "6f1984313a618997851e68ea92eeb280f2eda67e",
+    "firmware/candidate_signed_exchange/main/challenge_client.cpp": "4104cceadb8374e1bb1ef65cf55ff206649f0312",
+    "firmware/candidate_signed_exchange/main/challenge_client.hpp": "abdd743f76941f55c718d1eedb084776966b70b2",
+    "firmware/candidate_signed_exchange/main/challenge_tcp.cpp": "2c3af48e2d91006ac732f84544646cf91bfd51c9",
+    "firmware/candidate_signed_exchange/main/challenge_tcp.hpp": "7f0873f3590ac85cb9f826d0f3edb4b9d8a72070",
+    "firmware/candidate_signed_exchange/main/entry.cpp": "eef2132c5ce3e5514a84d17afb8c1baf43bc47fd",
+    "firmware/candidate_signed_exchange/main/owned_loopback_exchange.hpp": "ce3e0c8f4ae5f4de6e4fad26d00ae56dac33d282",
+    "firmware/candidate_signed_exchange/native_tests.cpp": "b8ece3643942fd62940b3b85efdda8b12c508df8"
+  },
+  "technical_change": "Original bounded connected IPv4 loopback TCP adapter. Exclusive descriptor transfer, 219-byte request and up to 259-byte response plus overflow byte, nonblocking receive, EOF-only dispatch, single nonblocking send and client half-close; no fallback. Both ends observe credential lifetime, local deadline and clock. Actual TCP tests, independent server token reservation.",
+  "review_corrections": [
+    {
+      "run": 52073440532,
+      "observed": "Both native builds failed on explicit OwnedStream constructor fixture.",
+      "fix": "Explicit construction; pending client authority polling, fragmented message, EOF and rotation tests."
+    },
+    {
+      "commit": "9728c263e666485d1825338683172963ece407c7",
+      "run": 52073757349,
+      "observed": "Both native profiles 2270/2271; EOF permits dispatch assertion failed. ESP32-C3 link succeeded for this historical commit.",
+      "diagnosis": "After mock STOP, prior mode status snapshot no longer matches current mode generation; ApiModeStatusOwner correctly refuses it. Test incorrectly expected a status reply without recapture.",
+      "fix": "Assert stale snapshot refusal separately, recapture stopped snapshot and verify actual signed fragmented response at client. No implementation or authorization change."
+    }
+  ],
+  "ci": {
+    "run_id": 52074902079,
+    "jobs": [
+      {
+        "id": 161017915404,
+        "name": "isolated-link",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 161017915631,
+        "name": "native (OFF)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 161017915667,
+        "name": "native (ON)",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "verified": false
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24",
+      "BIND-14"
+    ],
+    "closed": 25,
+    "remaining": 0
+  },
+  "next_actions": [
+    {
+      "id": "INT-344-B",
+      "status": "IN_PROGRESS",
+      "action": "Verify exact final native and SDK results, then progress bounded integration. No physical operation."
+    }
+  ],
+  "limitations": [
+    "Loopback connected streams only; no external listener, TLS, actual target execution, trusted provisioning, hardware RNG or persistent replay. Caller supplies independently reserved server token and monotonic time; exclusive serialized owner contract. Partial send terminal; mock action may have applied before reply failure. External C library not sanitizer instrumented. No product/physical/independent acceptance."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
