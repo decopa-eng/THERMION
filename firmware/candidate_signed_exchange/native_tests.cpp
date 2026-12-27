@@ -38,6 +38,8 @@
 #include <memory>
 #include <cstdio>
 #include <cstdlib>
+#include <barrier>
+#include <thread>
 using namespace thm::candidate;
 namespace {
 unsigned n{},failed{};
@@ -1666,6 +1668,30 @@ void peer_provision_tests(){
             check(future.enqueue(StationEvent::associated,1)&&future.enqueue(StationEvent::ipv4_ready,2)&&
                   !future.port().current(1)&&addressed_identity(future.port().current(2),2)==id,
                   "future queue entry remains pending until its timestamp");
+            // Exercise the actual native producer/consumer task handoff.
+            // Barriers fix observation boundaries without timing sleeps or
+            // relying on a particular scheduler interleaving.
+            StationEventQueue handoff(20);
+            std::barrier sync(2);
+            bool delivered=false;
+            std::thread producer([&]{
+                delivered=handoff.enqueue(StationEvent::associated,0)&&
+                          handoff.enqueue(StationEvent::ipv4_ready,0);
+                sync.arrive_and_wait();
+                sync.arrive_and_wait();
+                delivered=handoff.enqueue(StationEvent::disconnected,1)&&delivered;
+                sync.arrive_and_wait();
+            });
+            sync.arrive_and_wait();
+            const auto initial=addressed_identity(handoff.port().current(0),0);
+            sync.arrive_and_wait();
+            // The enqueue and this read may overlap. A snapshot preceding
+            // the disconnect is legitimate; only the final read is binding.
+            (void)handoff.port().current(1);
+            sync.arrive_and_wait();
+            producer.join();
+            check(delivered&&initial==id&&!handoff.port().current(1),
+                  "separate producer task delivers disconnect to serialized reader");
         }
     }
     {

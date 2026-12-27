@@ -91,7 +91,13 @@ class SdkStationEvents final {
     StationEventQueue events_;
     esp_netif_t* const station_;
     esp_event_handler_instance_t instance_{};
-    bool attempted_{};
+    // Lifecycle and port reads share the serialized owner context.
+    // The SDK event task only touches the guarded queue.
+    bool attempted_{},attached_{};
+    [[nodiscard]] std::optional<candidate::NetworkStatus> current(std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] bool consume(esp_event_base_t,std::int32_t,void const*,
+        std::optional<candidate::NetworkTick>) noexcept;
+    static void dispatch(void*,esp_event_base_t,std::int32_t,void*) noexcept;
 public:
     SdkStationEvents(esp_netif_t* station,candidate::NetworkTick maximum_age) noexcept:
         events_(maximum_age),station_(station){}
@@ -102,14 +108,12 @@ public:
     [[nodiscard]] bool attach_default() noexcept;
     [[nodiscard]] bool detach_default() noexcept;
     [[nodiscard]] bool registered() const noexcept{return instance_!=nullptr;}
-    // Explicit raw qualification path; production event source is dispatch.
-    [[nodiscard]] bool consume(esp_event_base_t,std::int32_t,void const*,
-        std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] bool stream_lost(std::optional<candidate::NetworkTick> now) noexcept {
         return events_.enqueue(StationEvent::stream_lost,now);
     }
-    static void dispatch(void*,esp_event_base_t,std::int32_t,void*) noexcept;
-    [[nodiscard]] candidate::NetworkStatusPort port() & noexcept{return events_.port();}
+    // The SDK port cannot expose queued authority before successful
+    // registration or after detach starts, including failed unregister.
+    [[nodiscard]] candidate::NetworkStatusPort port() & noexcept;
     candidate::NetworkStatusPort port() &&=delete;
 };
 #endif

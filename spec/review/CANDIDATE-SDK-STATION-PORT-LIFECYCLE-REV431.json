@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "revision": 431,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "7d67143ab00c1c083e5299886e83da4fe9427e75",
+  "task": "INT-344-B",
+  "change": "Gate SDK status port on successful subscription and invalidate before detach; restrict raw event mapping to SDK callback; wire existing SDK runtime fixture to actual station port. Targeted two-thread native handoff check.",
+  "tests": "Native deterministic producer/consumer thread handoff with disconnect, existing signed TCP suite; ESP-only before/after failed subscription and runtime refusal fixture linked but not executed.",
+  "previous_ci": {
+    "revision": 430,
+    "run_id": 52135359833,
+    "jobs_successful": 3,
+    "native_checks": 6908,
+    "parser_tests": 14,
+    "target_job": 161211564929,
+    "resource_growth_vs_rev398": {
+      ".dram0.bss": 64,
+      ".dram0.data": 64,
+      ".flash.rodata": 5528,
+      ".flash.text": 23120,
+      ".iram0.text": 876
+    }
+  },
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev431 CI pending. Native thread handoff does not establish ESP callback scheduling or timing; target fixture is not executed. Lifecycle/readers serialized; context retained until successful detach and confirmed quiescence.",
+    "No actual upstream loss detector, hardware entropy lease, trusted physical rollback anchor, external networking/TLS, target runtime or product/physical/independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

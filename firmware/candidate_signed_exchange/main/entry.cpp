@@ -92,10 +92,10 @@ using namespace thm::qualification;
         if(!platform_deadline(tick,1000000))return 21;
         SdkStationEvents station(nullptr,1000000);
         // Missing station: no SDK registration or physical operation.
-        if(station.attach_default()||station.registered()||!station.detach_default()||
-           station.attach_default()||station.port().current(tick))return 22;
-        SdkStationEvents::dispatch(&station,IP_EVENT,IP_EVENT_STA_GOT_IP,nullptr);
-        if(station.consume(IP_EVENT,IP_EVENT_STA_GOT_IP,nullptr,tick)||station.port().current(tick))return 22;
+        auto station_port=station.port();
+        if(station_port.current(tick)||station.attach_default()||station.registered()||
+           station_port.current(tick)||!station.detach_default()||
+           station.attach_default()||station_port.current(tick))return 22;
         // Link fixture intentionally never grants a physical entropy lease.
         PlatformEntropy entropy;
         auto entropy_port=entropy.port();ChallengeEntropy sample{};
@@ -131,10 +131,21 @@ using namespace thm::qualification;
             if(listener.open(5,0)||listener.port())return 13;
         }
         {
+#ifdef ESP_PLATFORM
+            // Actual SDK service composition: no raw fixture port fallback.
+            // Null station intentionally refuses attachment and authority.
+            SdkStationEvents station(nullptr,1000000);
+            if(station.attach_default())return 22;
+            PlatformIssuedRuntime runtime(provisioning,station.port(),{},modes,5,{},{});
+#else
             PlatformIssuedRuntime runtime(provisioning,wifi.port(),{},modes,5,{},{});
+#endif
             if(runtime.open_until(5)||runtime.begin_for(ApiOperation::status,0,5,true)||
                runtime.step().claim||runtime.poll_idle())return 20;
             runtime.stop();
+#ifdef ESP_PLATFORM
+            if(!station.detach_default())return 22;
+#endif
         }
         {
             // Existing standalone service cancel stays linked for the

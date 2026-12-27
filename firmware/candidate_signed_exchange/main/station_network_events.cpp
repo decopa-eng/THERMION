@@ -106,12 +106,23 @@ bool SdkStationEvents::attach_default() noexcept {
     const auto result=esp_event_handler_instance_register(
         ESP_EVENT_ANY_BASE,ESP_EVENT_ANY_ID,&SdkStationEvents::dispatch,this,&instance_);
     if(result!=ESP_OK||!instance_){(void)stream_lost({});return false;}
+    attached_=true;
     return true;
+}
+std::optional<NetworkStatus> SdkStationEvents::current(std::optional<NetworkTick> now) noexcept {
+    if(!attached_||!instance_)return {};
+    return events_.port().current(now);
+}
+NetworkStatusPort SdkStationEvents::port() & noexcept {
+    return {this,[](void* p,std::optional<NetworkTick> now) noexcept{
+        return static_cast<SdkStationEvents*>(p)->current(now);
+    }};
 }
 bool SdkStationEvents::detach_default() noexcept {
     // Deny current and subsequently arriving events before touching the
     // SDK registry. Do not hold the queue guard across the SDK call.
     attempted_=true;
+    attached_=false;
     (void)stream_lost({});
     if(!instance_)return true;
     if(esp_event_handler_instance_unregister(ESP_EVENT_ANY_BASE,ESP_EVENT_ANY_ID,instance_)!=ESP_OK)
