@@ -1,0 +1,29 @@
+name: Software candidate native verification
+on:
+  push:
+    paths:
+      - 'firmware/software_candidate/**'
+      - '.github/workflows/software-candidate.yml'
+  pull_request:
+    paths:
+      - 'firmware/software_candidate/**'
+      - '.github/workflows/software-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        sanitizer: [OFF, ON]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compile, link and run non-actuating software modules
+        run: |
+          set -euo pipefail
+          cmake -S firmware/software_candidate -B /tmp/thm-candidate -DTHM_SANITIZERS=${{ matrix.sanitizer }}
+          cmake --build /tmp/thm-candidate --parallel 2
+          ASAN_OPTIONS=halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir /tmp/thm-candidate -V
