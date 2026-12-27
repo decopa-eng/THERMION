@@ -85405,7 +85405,11 @@
       "commit": "ef6364c7e4f654a30ffe0734af1678eaf067ff3d",
       "run_id": 52057899086,
       "verified": false,
-      "scope": "API_PREAUTH_SOCKET_AND_SNAPMAKER_QUERY_LINK_ONLY"
+      "scope": "API_PREAUTH_SOCKET_AND_SNAPMAKER_QUERY_LINK_ONLY",
+      "native_receipt": "spec/review/CANDIDATE-API-TARGET-REV345-NATIVE-VERIFIED.json",
+      "native_verified": true,
+      "native_checks": 344,
+      "target_verified": false
     }
   }
 }
