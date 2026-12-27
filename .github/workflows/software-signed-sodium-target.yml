@@ -1,0 +1,86 @@
+name: Software isolated libsodium signed API target
+on:
+  push:
+    paths:
+      - 'firmware/candidate_signed_target/**'
+      - 'firmware/candidate_sodium/**'
+      - 'firmware/software_candidate/**'
+      - 'firmware/host/components/thm_modes/**'
+      - 'firmware/software_candidate/components/thm_contracts/include/**'
+      - 'firmware/host/components/thm_contracts/include/**'
+      - '.github/workflows/software-signed-sodium-target.yml'
+  pull_request:
+    paths:
+      - 'firmware/candidate_signed_target/**'
+      - 'firmware/candidate_sodium/**'
+      - 'firmware/software_candidate/**'
+      - 'firmware/host/components/thm_modes/**'
+      - 'firmware/software_candidate/components/thm_contracts/include/**'
+      - 'firmware/host/components/thm_contracts/include/**'
+      - '.github/workflows/software-signed-sodium-target.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        sanitizer: [OFF, ON]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build pinned upstream release and test actual signed API with independent signer
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sodium"
+          mkdir -p "$d"
+          curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 https://download.libsodium.org/libsodium/releases/libsodium-1.0.22.tar.bz2 -o "$d/libsodium.tar.bz2"
+          echo "51b93737bf62e8549b0e94dce0fba92169e31c8ecc160883460a9bdaa6d2c298  $d/libsodium.tar.bz2" | sha256sum -c -
+          tar -xjf "$d/libsodium.tar.bz2" -C "$d"
+          flags=(-std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror)
+          if [ "${{ matrix.sanitizer }}" = ON ]; then flags+=(-fsanitize=address,undefined -fno-omit-frame-pointer -no-pie); fi
+          (cd "$d/libsodium-1.0.22" && ./configure --disable-shared --enable-static --prefix="$d/install" && make -j2 && make install)
+          python3 firmware/candidate_signed_target/check_policy.py firmware/candidate_signed_target
+          includes=(-I"$d/install/include" -I"firmware/software_candidate/components/thm_contracts/include" -I"firmware/software_candidate/components/thm_wifi/include" -I"firmware/software_candidate/components/thm_http/include" -I"firmware/software_candidate/components/thm_api/include" -I"firmware/software_candidate/components/thm_auth/include" -I"firmware/software_candidate/components/thm_storage/include" -I"firmware/software_candidate/components/thm_modes/include" -I"firmware/software_candidate/components/thm_diagnostics/include" -I"firmware/host/components/thm_contracts/include" -I"firmware/host/components/thm_modes/include" -I"firmware/candidate_sodium/main")
+          sources=("firmware/software_candidate/components/thm_wifi/network_status_owner.cpp" "firmware/software_candidate/components/thm_mqtt/mqtt_message_reader.cpp" "firmware/software_candidate/components/thm_http/http_api_wire.cpp" "firmware/software_candidate/components/thm_mqtt/mqtt_api_wire.cpp" "firmware/software_candidate/components/thm_websocket/websocket_api_wire.cpp" "firmware/software_candidate/components/thm_api/api_wire_input.cpp" "firmware/software_candidate/components/thm_web_ui/web_ui_proof.cpp" "firmware/software_candidate/components/thm_http/api_eof_socket_ingress.cpp" "firmware/software_candidate/components/thm_api/signed_http_socket_owner.cpp" "firmware/software_candidate/components/thm_api/native_api_ingress.cpp" "firmware/software_candidate/components/thm_api/signed_api_ingress.cpp" "firmware/software_candidate/components/thm_modes/remote_stop_owner.cpp" "firmware/software_candidate/components/thm_diagnostics/api_mode_status_owner.cpp" "firmware/host/components/thm_modes/mock_modes.cpp" "firmware/candidate_sodium/main/sodium_verifier.cpp" firmware/candidate_signed_target/main/sodium_signature_grant.cpp firmware/candidate_signed_target/main/fixture.cpp)
+          objects=()
+          for s in "${sources[@]}"; do
+            obj="$d/obj-${#objects[@]}.o"
+            g++ "${flags[@]}" "${includes[@]}" -c "$s" -o "$obj"
+            objects+=("$obj")
+          done
+          for t in firmware/candidate_signed_target/native_main.cpp firmware/software_candidate/tests/api_auth_tests.cpp firmware/software_candidate/tests/signed_api_tests.cpp firmware/software_candidate/tests/api_wire_tests.cpp firmware/software_candidate/tests/signed_http_socket_tests.cpp; do
+            g++ "${flags[@]}" "${includes[@]}" "$t" "${objects[@]}" "$d/install/lib/libsodium.a" -pthread -lcrypto -o "$d/test"
+            ASAN_OPTIONS=halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 "$d/test"
+          done
+  isolated-link:
+    if: github.repository == 'decopa-eng/THERMION' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Resolve exact external registry dependency then link offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/sodium-target/firmware"
+          cp -a firmware/candidate_signed_target firmware/candidate_sodium firmware/software_candidate firmware/host "$RUNNER_TEMP/sodium-target/firmware/"
+          image="espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91"
+          docker pull "$image"
+          docker run --rm -v "$RUNNER_TEMP/sodium-target:/work" -w /work/firmware/candidate_signed_target "$image" bash -ec '
+            git config --global --add safe.directory "$IDF_PATH"
+            test "$(git -C "$IDF_PATH" rev-parse HEAD)" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
+            idf.py -B build -DIDF_TARGET=esp32c3 reconfigure
+          '
+          docker run --rm --network none -v "$RUNNER_TEMP/sodium-target:/work" -w /work/firmware/candidate_signed_target "$image" bash -ec '
+            git config --global --add safe.directory "$IDF_PATH"
+            test "$(git -C "$IDF_PATH" rev-parse HEAD)" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
+            python3 check_policy.py /work/firmware/candidate_signed_target dependency
+            ninja -C build thm_candidate_signed_target.elf
+            python3 audit_link.py /work/firmware/candidate_signed_target
+          '
