@@ -1,6 +1,7 @@
 """Audit isolated component resolution and link; not target runtime."""
 import hashlib,json,os,pathlib,re,shlex,subprocess,sys
 import yaml
+from stack_evidence import stack_for_command
 root=pathlib.Path(sys.argv[1]).resolve()
 sdk=pathlib.Path(os.environ["IDF_PATH"]).resolve()
 def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -18,7 +19,7 @@ for p in component.rglob("*"):
     if p.is_file(): inventory[p.relative_to(component).as_posix()]=digest(p)
 tree_hash=hashlib.sha256(json.dumps(inventory,sort_keys=True,separators=(",",":")).encode()).hexdigest()
 expected={"candidate_signed_exchange/main/entry.cpp","candidate_signed_exchange/main/signed_http_exchange.cpp","candidate_signed_exchange/main/owned_loopback_exchange.cpp","candidate_signed_exchange/main/loopback_listener.cpp","candidate_signed_exchange/main/unverified_http_reply.cpp","candidate_signed_exchange/main/signed_reply_verifier.cpp","candidate_signed_exchange/main/signed_reply_server.cpp","candidate_signed_exchange/main/challenge_wire.cpp","candidate_signed_exchange/main/challenge_client.cpp","candidate_signed_exchange/main/challenge_tcp.cpp","candidate_signed_exchange/main/challenge_listener.cpp","candidate_signed_exchange/main/platform_entropy.cpp","candidate_signed_exchange/main/peer_provision.cpp","candidate_signed_exchange/main/blob_checkpoint.cpp","candidate_signed_target/main/fixture.cpp","candidate_signed_target/main/sodium_signature_grant.cpp","software_candidate/components/thm_wifi/network_status_owner.cpp","software_candidate/components/thm_mqtt/mqtt_message_reader.cpp","software_candidate/components/thm_http/http_api_wire.cpp","software_candidate/components/thm_mqtt/mqtt_api_wire.cpp","software_candidate/components/thm_websocket/websocket_api_wire.cpp","software_candidate/components/thm_api/api_wire_input.cpp","software_candidate/components/thm_web_ui/web_ui_proof.cpp","software_candidate/components/thm_http/api_eof_socket_ingress.cpp","software_candidate/components/thm_api/signed_http_socket_owner.cpp","software_candidate/components/thm_api/native_api_ingress.cpp","software_candidate/components/thm_api/signed_api_ingress.cpp","software_candidate/components/thm_modes/remote_stop_owner.cpp","software_candidate/components/thm_diagnostics/api_mode_status_owner.cpp","host/components/thm_modes/mock_modes.cpp","candidate_sodium/main/sodium_verifier.cpp"}
-found={};external=0;sdk_count=0
+found={};stack={};external=0;sdk_count=0
 for c in json.loads((root/"build/compile_commands.json").read_text()):
     p=pathlib.Path(c["file"])
     if not p.is_absolute():p=pathlib.Path(c["directory"])/p
@@ -33,7 +34,8 @@ for c in json.loads((root/"build/compile_commands.json").read_text()):
     assert [x for x in args if x.startswith("-std=")][-1]=="-std=gnu++23"
     assert any(pathlib.Path(x).name=="riscv32-esp-elf-g++" for x in args[:3])
     found[rel]=digest(p)
-assert set(found)==expected and external and sdk_count
+    stack[rel]=stack_for_command(c,args,(root/"build").resolve())
+assert set(found)==expected and set(stack)==expected and external and sdk_count
 elf=root/"build/thm_candidate_signed_exchange.elf"
 symbols=subprocess.check_output(["riscv32-esp-elf-nm","-C","--defined-only",str(elf)],text=True)
 for name in ("candidate_signed_fixture()","ApiSignatureGrant::authorize(","SignedApiIngress::handle(","SignedHttpSocketOwner::step(","ApiEofSocketIngress::step(","crypto_sign_verify_detached","crypto_core_ed25519_is_valid_point","lwip_recv","lwip_send","SignedHttpExchange::step(","OwnedLoopbackExchange::step(","lwip_close","lwip_socket","lwip_bind","lwip_listen","lwip_accept","LoopbackListener::open(","LoopbackListener::accept_once(","decode_unverified_http_reply(","SignedReplyVerifier::finish(","encode_reply_transcript(","SignedReplyServer::handle(","SignedReplyServer::handle_wire(","decode_challenge_request(","finish_challenge_reply(","ChallengeClient::begin(","ChallengeClient::finish(","ChallengeTcp::begin_client(","ChallengeTcp::begin_server(","ChallengeTcp::step(","ChallengeListener::open(","ChallengeListener::accept_once(","ChallengeListener::step(","lwip_shutdown","PlatformEntropy::fill(","PeerProvisionOwner::install(","encode_peer_provision(","NvsCheckpoint::NvsCheckpoint(","BlobCheckpoint::replace(","AnchoredCheckpoint::replace(","checkpoint_anchor(","nvs_get_blob","nvs_set_blob","nvs_commit","esp_fill_random","crypto_sign_detached","sodium_memzero","app_main"):
@@ -48,3 +50,5 @@ for line in size.splitlines():
     if m:sections[m[1]]=int(m[2])
 assert sections
 print("THERMION_SIGNED_EXCHANGE_TARGET_LINK "+json.dumps({"scope":"ISOLATED_SIGNED_EXCHANGE_LINK_ONLY","component_version":dep["version"],"component_hash":dep["component_hash"],"dependency_lock_sha256":digest(root/"dependencies.lock"),"component_tree_sha256":tree_hash,"component_files":len(inventory),"license_hashes":license_files,"first_party":found,"dependency_units":external,"sdk_units":sdk_count,"elf_sha256":digest(elf),"elf_bytes":elf.stat().st_size,"section_bytes":sections,"runtime_executed":False,"authentication_admitted":False,"physical_operation_authorized":False},sort_keys=True))
+
+print("THERMION_SIGNED_EXCHANGE_STACK "+json.dumps({"scope":"FIRST_PARTY_GCC_FUNCTION_FRAMES_ONLY","units":stack,"call_chain_bound":False,"runtime_executed":False},sort_keys=True))

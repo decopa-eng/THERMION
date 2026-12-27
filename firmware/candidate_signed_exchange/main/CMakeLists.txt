@@ -29,4 +29,4 @@ idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopba
     "${FW}/host/components/thm_modes/include"
     "${FW}/candidate_sodium/main"
     PRIV_REQUIRES lwip esp_hw_support nvs_flash espressif__libsodium)
-target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror)
+target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror -fstack-usage)
