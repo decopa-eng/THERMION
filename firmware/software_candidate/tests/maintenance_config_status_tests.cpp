@@ -5,6 +5,7 @@
 #include "thm/update_request_owner.hpp"
 #include "thm/update_request_client.hpp"
 #include "thm/flash_lease_owner.hpp"
+#include "thm/flash_completion_witness.hpp"
 #include <cstdio>
 #include <type_traits>
 #include <limits>
@@ -21,6 +22,8 @@ struct Fixture {
     bool boot_available{true},transfer_available{true},mode_available{true},safe{true};
     unsigned boot_reads{},transfer_reads{},mode_reads{},safety_reads{};
     c::FlashLeaseOwner storage;
+    c::FlashCompletionWitness witness{storage};
+    unsigned revoke_at_transfer_read{};
     c::BootEvidenceOwner platform{{this,[](void* p) noexcept -> std::optional<c::BootEvidence>{
         auto& f=*static_cast<Fixture*>(p);++f.boot_reads;
         return f.boot_available?std::optional{f.boot}:std::nullopt;
@@ -30,10 +33,10 @@ struct Fixture {
         return f.mode_available?std::optional{f.req.intent}:std::nullopt;
     }},{this,[](void* p,c::MaintenanceIntent,std::optional<c::Tick>) noexcept{
         auto& f=*static_cast<Fixture*>(p);++f.safety_reads;return f.safe;
-    }},storage.port()};
+    }},witness.port()};
     c::UpdateRequestOwner update{maintenance,platform.port(),{this,[](void* p,std::optional<c::Tick>) noexcept -> std::optional<c::VerifiedTransfer>{
         auto& f=*static_cast<Fixture*>(p);++f.transfer_reads;
-        return f.transfer_available?std::optional{f.transfer}:std::nullopt;
+        return f.transfer_available&&(!f.revoke_at_transfer_read||f.transfer_reads<f.revoke_at_transfer_read)?std::optional{f.transfer}:std::nullopt;
     }}};
     c::MaintenanceConfigRecord record{3,1,42};
     bool config_available{true},write_applied{true};
@@ -52,7 +55,7 @@ struct Fixture {
     unsigned selection_reads{};
     c::ConfiguredUpdateOwner configured{update,config.port(),platform.port(),{this,[](void* p) noexcept{
         auto& f=*static_cast<Fixture*>(p);++f.selection_reads;return f.selection;
-    }}};
+    }},witness.evidence()};
     c::UpdateRequestClient client{configured.request_port()};
     c::MaintenanceStatusReader diagnostics{configured.status_port()};
     void tick(c::Tick t){boot.observed_at=transfer.observed_at=t;}
@@ -146,6 +149,27 @@ int main(){
     boundary.record.generation=std::numeric_limits<std::uint64_t>::max();
     c::MaintenanceConfigOwner exhausted(store,{boundary.req.image,boundary.req.rollback,{1,2},{1,2},2});
     check(exhausted.reload(0)&&exhausted.migrate(boundary.record.generation,true,0)==M::refused&&boundary.writes==0,"generation exhaustion");
+    Fixture late;late.record.schema=2;
+    check(late.config.reload(0),"late revocation fixture");
+    auto late_ticket=late.client.submit(late.req,0);
+    check(late_ticket.has_value(),"late revocation admitted");
+    if(!late_ticket)return 1;
+    late.revoke_at_transfer_read=late.transfer_reads+2;
+    check(late.configured.complete(*late_ticket,true,0)==R::released,"late revocation cleanup");
+    auto receipt=late.witness.evidence().current();
+    check(receipt&&receipt->ticket==late_ticket&&receipt->disposition==c::CompletionDisposition::drained_release,
+        "exact storage receipt captures nested revocation");
+    late.selection=c::SelectionEvidence{*late_ticket,late.req.image,0};
+    check(late.configured.observe(0).phase==P::drained_released,"late revocation cannot imply selection");
+    c::FlashLeaseOwner bare;
+    c::FlashCompletionWitness proof(bare);auto port=proof.port();
+    auto exp=port.acquire(1,0);
+    check(exp.has_value(),"expiry witness acquire");
+    if(!exp)return 1;
+    check(port.complete(*exp,true,1)==R::released,"expiry cleanup");
+    receipt=proof.evidence().current();
+    check(receipt&&receipt->disposition==c::CompletionDisposition::drained_release,"expiry at completion");
+    check(port.complete(*exp,true,1)==R::refused&&!proof.evidence().current(),"old receipt cleared on rejected completion");
     std::printf("THERMION_SOFTWARE_CONFIG_STATUS %u/%u\n",n-failed,n);
     return failed?1:0;
 }
