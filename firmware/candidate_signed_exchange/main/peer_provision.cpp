@@ -153,9 +153,8 @@ CredentialPort PeerProvisionOwner::checked_port() & noexcept {
 CredentialPort PeerProvisionOwner::port() const & noexcept {
     return {this,[](void const* p) noexcept -> std::optional<ApiCredential>{
         auto const& self=*static_cast<PeerProvisionOwner const*>(p);
-        auto active=self.current();
-        if(!active)return {};
-        return active->credential;
+        if(self.busy_||self.retired_||!self.active_)return {};
+        return self.active_->credential;
     }};
 }
 }

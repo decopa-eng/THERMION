@@ -1212,6 +1212,43 @@ void peer_provision_tests(){
         check(reply.has_value(),"provisioned signed request accepted");
         if(reply)check(client.finish(std::span(reply->bytes).first(reply->size),true,101).has_value(),"provisioned reply verified");
     }
+    {
+        // A signed pair replacement changes both epoch and server pin.
+        // Reusing the old server seed must fail even with the same client key.
+        AuthKey replacement_seed{};replacement_seed.fill(0x53);
+        AuthKey replacement_pin{};std::size_t pin_size=replacement_pin.size();
+        std::unique_ptr<EVP_PKEY,decltype(&EVP_PKEY_free)> replacement_key(
+            EVP_PKEY_new_raw_private_key(EVP_PKEY_ED25519,nullptr,replacement_seed.data(),replacement_seed.size()),EVP_PKEY_free);
+        if(!replacement_key||EVP_PKEY_get_raw_public_key(replacement_key.get(),replacement_pin.data(),&pin_size)!=1||
+           pin_size!=replacement_pin.size())std::abort();
+        PeerProvisionOwner rotating(root,scope);
+        NetworkStatusOwner rotation_wifi(20);
+        check(rotation_wifi.submit({id,1,0,LinkPhase::addressed},0)&&rotating.install(record,sig,0,0,true),"pair rotation setup");
+        SignedReplyServer old_server(rotation_wifi.port(),rotating,status.port(),modes,5,server_seed);
+        ChallengeClient old_client(rotating,seed,entropy.port());
+        ChallengeListener old_listener(rotation_wifi.port(),rotating,status.port(),modes,5,server_seed);
+        check(old_server.public_key()==pin&&old_listener.open(9,0),"old pair active");
+        auto replacement=record;replacement.credential.generation=2;replacement.credential.epoch[0]=5;
+        replacement.server_pin=replacement_pin;
+        check(rotating.install(replacement,sign_record(scope,replacement),1,0,true)&&
+              rotating.current()==replacement&&rotating.port().current()==replacement.credential,"signed replacement pair published atomically");
+        check(!old_server.tick(0)&&!old_server.public_key()&&
+              !old_client.begin({token,ApiOperation::status,0,5},110,100)&&
+              old_listener.step(0).progress==ChallengeTcpProgress::refused&&!old_listener.port(),"replacement retires old peers");
+        SignedReplyServer wrong(rotation_wifi.port(),rotating,status.port(),modes,5,server_seed);
+        ChallengeListener wrong_listener(rotation_wifi.port(),rotating,status.port(),modes,5,server_seed);
+        check(!wrong.public_key()&&!wrong_listener.open(9,0),"old server seed rejected under replacement pin");
+        SignedReplyServer replacement_server(rotation_wifi.port(),rotating,status.port(),modes,5,replacement_seed);
+        ChallengeClient replacement_client(rotating,seed,entropy.port());
+        auto request=replacement_client.begin({token,ApiOperation::status,0,5},110,100);
+        check(replacement_server.public_key()==replacement_pin&&request.has_value(),"replacement peers bound");
+        if(request){
+            auto response=replacement_server.handle_wire(token,*request,true,0);
+            check(response.has_value(),"replacement pair signed reply");
+            if(response)check(replacement_client.finish(std::span(response->bytes).first(response->size),true,101).has_value(),
+                              "replacement pair reply verified");
+        }
+    }
     ChallengeListener revoked_listener(wifi.port(),owner,status.port(),modes,5,server_seed);
     check(revoked_listener.open(9,0)&&revoked_listener.port(),"listener before provision revoke");
     check(!owner.revoke(1,1,false)&&owner.revoke(1,1,true)&&!owner.current(),"approved revoke");

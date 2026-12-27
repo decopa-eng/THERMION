@@ -33,8 +33,8 @@ ChallengeListener::ChallengeListener(NetworkStatusPort n,PeerProvisionOwner& own
     ChallengeListener(n,owner.checked_port(),s,m,ttl,seed){
     provision_=&owner;
     sodium_memzero(seed.data(),seed.size());
-    auto provision=owner.current();
-    if(!provision||!bound_||provision->credential!=*bound_||server_.public_key()!=provision->server_pin)retire();
+    const auto pin=server_.public_key();
+    if(!pin||!bound_||!owner.matches_pair(*bound_,*pin))retire();
 }
 ChallengeListener::~ChallengeListener(){retire();}
 void ChallengeListener::retire() noexcept {

@@ -38,6 +38,9 @@ struct ProvisionCheckpointPort {
 // The journal-backed overload requires an existing trusted checkpoint,
 // including explicit generation-zero initialization by a separate authority.
 class PeerProvisionOwner final {
+    friend class ChallengeClient;
+    friend class SignedReplyServer;
+    friend class ChallengeListener;
     // Single copy of immutable root/scope, retained across transitions.
     ProvisionCheckpoint checkpoint_{};
     ProvisionCheckpointPort journal_{};
@@ -49,6 +52,16 @@ class PeerProvisionOwner final {
     [[nodiscard]] bool advance(ProvisionCheckpoint const&) noexcept;
     [[nodiscard]] bool consistent() noexcept;
     void retire() noexcept;
+    // Passive construction snapshots only, not live authority. The peers
+    // independently use checked_port() and confirm the complete bound pair
+    // after construction-time provider callbacks.
+    [[nodiscard]] candidate::AuthKey pin_snapshot() const noexcept {
+        return !busy_&&!retired_&&active_?active_->server_pin:candidate::AuthKey{};
+    }
+    [[nodiscard]] bool matches_pair(candidate::ApiCredential const& credential,
+        candidate::AuthKey const& pin) const noexcept {
+        return !busy_&&!retired_&&active_&&active_->credential==credential&&active_->server_pin==pin;
+    }
 public:
     PeerProvisionOwner(candidate::AuthKey root,candidate::AuthKey scope) noexcept;
     PeerProvisionOwner(candidate::AuthKey root,candidate::AuthKey scope,ProvisionCheckpointPort) noexcept;

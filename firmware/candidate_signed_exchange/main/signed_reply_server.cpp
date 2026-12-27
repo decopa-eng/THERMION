@@ -39,8 +39,7 @@ SignedReplyServer::SignedReplyServer(NetworkStatusPort n,PeerProvisionOwner& own
     SignedReplyServer(n,owner.checked_port(),s,m,ttl,seed){
     provision_=&owner;
     sodium_memzero(seed.data(),seed.size());
-    auto provision=owner.current();
-    if(!provision||!bound_||provision->credential!=*bound_||provision->server_pin!=public_)retire();
+    if(!bound_||!owner.matches_pair(*bound_,public_))retire();
 }
 void SignedReplyServer::retire() noexcept {
     ready_=false;retired_=true;staged_.reset();bound_.reset();
