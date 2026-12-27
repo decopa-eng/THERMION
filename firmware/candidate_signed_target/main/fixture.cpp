@@ -3,6 +3,7 @@
 #include "thm/api_credential_owner.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_wire.hpp"
+#include <string_view>
 using namespace thm::candidate;
 namespace {
 using L=TransportLane;using R=SessionResult;using O=ApiOutcome;
