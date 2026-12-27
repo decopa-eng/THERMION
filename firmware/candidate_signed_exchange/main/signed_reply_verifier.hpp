@@ -7,6 +7,11 @@ struct ReplyTranscript {
     std::array<std::uint8_t,445> bytes{};
     std::size_t size{};
 };
+// Caller-owned output, with no overlap between output and any input.
+// On failure the output is cleared; no partial transcript is usable.
+[[nodiscard]] bool write_reply_transcript(ReplyTranscript& out,
+    candidate::AuthKey const& server,candidate::SignedApiProof const& request,
+    ReplyChallenge const&,std::span<std::uint8_t const> response) noexcept;
 [[nodiscard]] std::optional<ReplyTranscript> encode_reply_transcript(
     candidate::AuthKey const& server,candidate::SignedApiProof const& request,
     ReplyChallenge const&,std::span<std::uint8_t const> response) noexcept;

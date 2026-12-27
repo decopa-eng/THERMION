@@ -433,6 +433,22 @@ void signed_reply_tests(){
     auto transcript=encode_reply_transcript(server_key,request,nonce,bytes(wire));
     check(transcript&&transcript->size==expected.size()&&
           std::string_view(reinterpret_cast<char const*>(transcript->bytes.data()),transcript->size)==expected,"canonical signed response transcript");
+    ReplyTranscript direct{};
+    direct.bytes.fill(0xa5);direct.size=direct.bytes.size();
+    check(write_reply_transcript(direct,server_key,request,nonce,bytes(wire))&&
+          transcript&&direct.size==transcript->size&&direct.bytes==transcript->bytes,
+          "caller-owned transcript matches independent canonical wrapper");
+    check(!write_reply_transcript(direct,server_key,request,{},bytes(wire))&&
+          direct.size==0&&direct.bytes==ReplyTranscript{}.bytes,
+          "invalid transcript clears previous output");
+    std::array<std::uint8_t,192> maximum{};maximum.fill(0x5a);
+    check(write_reply_transcript(direct,server_key,request,nonce,maximum)&&
+          direct.size==direct.bytes.size()&&direct.bytes.back()==0x5a,
+          "maximum transcript uses exact capacity");
+    std::array<std::uint8_t,193> oversized{};
+    check(!write_reply_transcript(direct,server_key,request,nonce,oversized)&&
+          direct.size==0&&direct.bytes==ReplyTranscript{}.bytes,
+          "oversized transcript rejected and cleared");
     auto sig=signer(bytes(expected));
     {SignedReplyVerifier verifier(server_key,request,nonce,20,10);
      auto out=verifier.finish(bytes(wire),sig,true,11);

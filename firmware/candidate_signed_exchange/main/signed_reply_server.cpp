@@ -96,16 +96,19 @@ std::optional<DetachedServerReply> SignedReplyServer::handle(SignedApiProof proo
     auto reply=ingress_.handle(token,now);
     staged_.reset();
     if(addressed_identity(network_.current(now),now)!=bound_->network||credentials_.current()!=bound_){retire();return {};}
-    auto response=encode_candidate_http_reply(reply,*now);
-    if(!response)return {};
-    auto bytes=std::span(response->bytes).first(response->size);
+    std::optional<DetachedServerReply> out(std::in_place);
+    {
+        auto response=encode_candidate_http_reply(reply,*now);
+        if(!response)return {};
+        out->response=*response;
+    }
+    auto bytes=std::span(out->response.bytes).first(out->response.size);
     if(!decode_unverified_http_reply(bytes,proof.request.operation,true))return {};
-    auto transcript=encode_reply_transcript(public_,proof,nonce,bytes);
-    if(!transcript)return {};
-    DetachedServerReply out{*response,{}};
+    ReplyTranscript transcript;
+    if(!write_reply_transcript(transcript,public_,proof,nonce,bytes))return {};
     unsigned long long length{};
-    if(crypto_sign_detached(out.signature.data(),&length,transcript->bytes.data(),
-       static_cast<unsigned long long>(transcript->size),secret_.data())!=0||length!=out.signature.size()){
+    if(crypto_sign_detached(out->signature.data(),&length,transcript.bytes.data(),
+       static_cast<unsigned long long>(transcript.size),secret_.data())!=0||length!=out->signature.size()){
         retire();return {};
     }
     return out;
