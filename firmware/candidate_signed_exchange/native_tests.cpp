@@ -733,6 +733,43 @@ void client_lifecycle(){
      check(repeated.begin(req(),110,104).has_value()&&repeated.cancel(104),"first entropy sample");
      ++t.operation;check(!repeated.begin(req(),110,104),"consecutive repeated entropy retires");
      entropy.repeat=false;++t.operation;check(!repeated.begin(req(),110,104),"repeated entropy permanent");}
+    {
+        struct Cyclic {unsigned index{};};
+        Cyclic cycle;
+        ChallengeEntropyPort cycling{&cycle,[](void* p,ChallengeEntropy& out) noexcept{
+            auto& x=*static_cast<Cyclic*>(p);
+            out.fill(static_cast<std::uint8_t>(1U+(x.index++%4U)));return true;
+        }};
+        ChallengeClient probe(store.port(),pin,seed,cycling);
+        for(unsigned i=0;i<4;++i){
+            ++t.operation;check(probe.begin(req(),110,104).has_value()&&probe.cancel(104),"four distinct entropy samples");
+        }
+        ++t.operation;check(!probe.begin(req(),110,104),"nonconsecutive four-sample cycle retires");
+        cycle.index=1;++t.operation;check(!probe.begin(req(),110,104),"cycle detection permanent");
+    }
+    {
+        struct Alias {CredentialPort source;ChallengeEntropy* exposed{};bool mutated{};};
+        Alias alias{store.port()};
+        CredentialPort port{&alias,[](void const* p) noexcept -> std::optional<ApiCredential>{
+            auto& x=*const_cast<Alias*>(static_cast<Alias const*>(p));
+            if(x.exposed){x.exposed->fill(0);x.exposed=nullptr;x.mutated=true;}
+            return x.source.current();
+        }};
+        ChallengeEntropyPort provider{&alias,[](void* p,ChallengeEntropy& out) noexcept{
+            auto& x=*static_cast<Alias*>(p);out.fill(0x35);x.exposed=&out;return true;
+        }};
+        ChallengeClient probe(port,pin,seed,provider);
+        ++t.operation;auto wire=probe.begin(req(),110,104);
+        check(wire.has_value()&&alias.mutated&&!alias.exposed,"credential callback mutated provider buffer");
+        if(wire){
+            auto decoded=decode_challenge_request(t,*wire,true);
+            ChallengeEntropy expected{};expected.fill(0x35);
+            bool same=decoded.has_value();
+            if(decoded)for(std::size_t i=0;i<expected.size();++i)if(decoded->challenge[i]!=expected[i])same=false;
+            check(same,"challenge uses validated entropy snapshot");
+        }
+        check(probe.cancel(104),"snapshot reservation consumed");
+    }
     {ChallengeClient clock(store.port(),pin,seed,source);
      check(clock.begin(req(),110,104).has_value()&&!clock.cancel(103),"clock regression");
      ++t.operation;check(!clock.begin(req(),110,105),"clock regression permanent");}
