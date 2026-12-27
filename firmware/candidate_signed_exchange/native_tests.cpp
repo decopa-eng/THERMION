@@ -1572,6 +1572,8 @@ void peer_provision_tests(){
                 lease.generation=1;
                 check(!denied.open_until(*expiry),"absent lease runtime cannot reopen");
             }
+            check(clocked_issuer.current()==clocked&&clocked_issuer.tick(platform_monotonic_tick()),
+                  "unopened runtime cleanup preserves shared signed provision");
             PlatformIssuedRuntime idle(clocked_issuer,clocked_wifi.port(),clocked_status.port(),clocked_modes,
                                        10000000,seed,server_seed,lease_port);
             auto tick=platform_monotonic_tick();

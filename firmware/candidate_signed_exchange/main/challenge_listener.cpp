@@ -41,7 +41,11 @@ ChallengeListener::ChallengeListener(NetworkStatusPort n,PeerProvisionOwner& own
 ChallengeListener::~ChallengeListener(){retire();}
 void ChallengeListener::retire() noexcept {
     retired_=true;active_=false;port_=0;reserved_.reset();reserved_deadline_=0;
-    listener_.reset();transport_.cancel(last_);server_.retire();bound_.reset();
+    // Retire the private signer before canceling the transport. A missing
+    // or stale last_ during local cleanup must not cause the transport's
+    // clock-failure path to tick the shared provisioning authority.
+    server_.retire();
+    listener_.reset();transport_.cancel(last_);bound_.reset();
 }
 bool ChallengeListener::live(std::optional<NetworkTick> now) noexcept {
     if(retired_)return false;
