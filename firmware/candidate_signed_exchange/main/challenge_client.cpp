@@ -43,16 +43,25 @@ bool ChallengeClient::observe(std::optional<NetworkTick> now) noexcept {
     if(pending_&&pending_->expired(*now))pending_.reset();
     return true;
 }
+bool ChallengeClient::request_allowed(ApiRequest const& request) const noexcept {
+    auto const token=request.token;
+    return bound_&&token.lane==TransportLane::http&&token.network==bound_->network&&token.session==bound_->session&&
+        token.operation&&token.operation>watermark_&&request.expiry&&request.expiry<=bound_->expiry&&
+        ((request.operation==ApiOperation::status&&bound_->status&&!request.mode_generation)||
+         (request.operation==ApiOperation::stop&&bound_->stop&&request.mode_generation));
+}
+bool ChallengeClient::preflight(ApiRequest const& request,NetworkTick deadline,
+    std::optional<NetworkTick> now) noexcept {
+    if(busy_)return false;
+    Busy busy(busy_);
+    return observe(now)&&!pending_&&deadline>*now&&request_allowed(request);
+}
 std::optional<ChallengeRequestBytes> ChallengeClient::begin(ApiRequest request,NetworkTick deadline,
     std::optional<NetworkTick> now) noexcept {
     if(busy_)return {};
     Busy busy(busy_);
-    if(!observe(now)||pending_||deadline<=*now)return {};
+    if(!observe(now)||pending_||deadline<=*now||!request_allowed(request))return {};
     auto const token=request.token;
-    if(token.lane!=TransportLane::http||token.network!=bound_->network||token.session!=bound_->session||
-       !token.operation||token.operation<=watermark_||!request.expiry||request.expiry>bound_->expiry||
-       !((request.operation==ApiOperation::status&&bound_->status&&!request.mode_generation)||
-         (request.operation==ApiOperation::stop&&bound_->stop&&request.mode_generation)))return {};
     watermark_=token.operation; // Never retry an operation reserved for entropy/signing.
     ChallengeEntropy supplied{};
     if(!entropy_.fill(entropy_.context,supplied)){retire();return {};}

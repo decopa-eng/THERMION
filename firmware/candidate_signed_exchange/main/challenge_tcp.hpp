@@ -35,6 +35,7 @@ struct ChallengeTcpResult {
 // Caller supplies the independently reserved server token and monotonic
 // local ticks. No discovery, TLS, legacy protocol fallback or physical I/O.
 class ChallengeTcp final {
+    friend class LocalClientExchange;
     ChallengeClient* client_{};
     SignedReplyServer* server_{};
     OwnedStream stream_{};

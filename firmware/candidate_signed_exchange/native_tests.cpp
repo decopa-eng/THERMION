@@ -1186,6 +1186,19 @@ void challenge_listener_tests(){
         // leave a queued connection on the primary test listener.
         ChallengeListener isolated(wifi.port(),store.port(),status.port(),modes,5,server_seed);
         check(isolated.open(9,0),"owned cancel fixture");
+        auto valid=ApiRequest{t,ApiOperation::status,0,5};
+        auto wrong_session=valid;++wrong_session.token.session;
+        auto replay=valid;--replay.token.operation;
+        auto invalid_status=valid;invalid_status.mode_generation=1;
+        auto invalid_expiry=valid;invalid_expiry.expiry=11;
+        auto invalid_lane=valid;invalid_lane.token.lane=L::mqtt;
+        for(auto invalid:std::array{wrong_session,replay,invalid_status,invalid_expiry,invalid_lane}){
+            LocalClientExchange rejected(client);
+            check(!rejected.begin(isolated.port(),invalid,110,100)&&
+                  rejected.step(100).progress==T::refused&&!client.awaiting(100),
+                  "preflight refuses invalid request without reservation");
+            check(isolated.accept_once(t,5,0)==A::pending,"preflight refusal opens no socket");
+        }
         LocalClientExchange canceled(client);
         check(canceled.begin(isolated.port(),{t,ApiOperation::status,0,5},110,100),
               "owned cancel connects");
@@ -1193,6 +1206,37 @@ void challenge_listener_tests(){
         check(canceled.step(100).progress==T::refused&&!client.awaiting(100)&&
               !canceled.begin(isolated.port(),{t,ApiOperation::status,0,5},110,100),
               "cancel before handoff leaves no reservation and no retry");
+    }
+    // Cancellation, deadline and destruction after the actual reservation
+    // must clear pending state without releasing the operation watermark.
+    for(unsigned scenario=0;scenario<3;++scenario){
+        ChallengeListener isolated(wifi.port(),store.port(),status.port(),modes,5,server_seed);
+        check(isolated.open(9,0),"post-handoff fixture");
+        auto request=ApiRequest{t,ApiOperation::status,0,5};
+        const NetworkTick now=100+scenario*10U;
+        {
+            LocalClientExchange exchange(client);
+            check(exchange.begin(isolated.port(),request,now+10,now),"post-handoff connects");
+            bool reserved=false;
+            for(unsigned i=0;i<200&&!reserved;++i){
+                auto progress=exchange.step(now).progress;
+                if(progress!=T::pending)break;
+                reserved=client.awaiting(now);
+                if(!reserved)usleep(1000);
+            }
+            check(reserved,"actual operation reserved");
+            if(scenario==0){
+                exchange.cancel(now);
+                check(exchange.step(now).progress==T::refused,"active cancellation terminal");
+            }else if(scenario==1){
+                check(exchange.step(now+10).progress==T::refused,"active deadline terminal");
+            }
+            // Scenario 2 exercises implicit cleanup at scope exit.
+        }
+        const auto final_now=now+(scenario==1?10U:0U);
+        check(!client.awaiting(final_now)&&!client.begin(request,final_now+10,final_now),
+              "terminal active exchange clears pending but burns operation");
+        ++t.operation;
     }
     {LocalClient peer(port);check(listener.accept_once(t,5,0)==A::accepted,"legacy peer accepted");
      check(peer.write("HTTP/1.1 200 OK\r\n\r\n"),"legacy frame");

@@ -184,10 +184,11 @@ bool LocalClientExchange::begin(std::uint16_t port,ApiRequest request,NetworkTic
     std::optional<NetworkTick> now) noexcept {
     if(busy_||phase_!=Phase::idle)return false;
     Busy busy(busy_);
-    // Capture the entire request and exclusive deadline once. No external
-    // callbacks are involved in opening the local nonblocking connector.
+    // Capture the entire request and deadline before the live credential
+    // callback. A refusal opens no socket and consumes no new operation.
     request_=request;deadline_=deadline;
-    if(!connector_.begin(port,deadline,now)){phase_=Phase::terminal;return false;}
+    if(!port||!tcp_.client_->preflight(request_,deadline_,now)||
+       !connector_.begin(port,deadline_,now)){phase_=Phase::terminal;return false;}
     phase_=Phase::connecting;return true;
 }
 ChallengeTcpResult LocalClientExchange::step(std::optional<NetworkTick> now) noexcept {
