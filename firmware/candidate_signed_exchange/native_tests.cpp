@@ -3,6 +3,8 @@
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <type_traits>
+#include <utility>
+#include <poll.h>
 #include <cerrno>
 #include <string_view>
 #include "thm/api_wire.hpp"
@@ -174,6 +176,7 @@ struct TcpPair {
            listen(listener,1)||getsockname(listener,reinterpret_cast<sockaddr*>(&addr),&len)||
            connect(client,reinterpret_cast<sockaddr*>(&addr),len))std::abort();
         server=accept(listener,nullptr,nullptr);close(listener);if(server<0)std::abort();
+        timeval timeout{1,0};if(setsockopt(client,SOL_SOCKET,SO_RCVTIMEO,&timeout,sizeof(timeout)))std::abort();
     }
     ~TcpPair(){if(client>=0)close(client);if(server>=0)close(server);}
     OwnedStream release(){int fd=server;server=-1;return OwnedStream(fd);}
@@ -184,8 +187,9 @@ struct TcpPair {
             bytes.remove_prefix(static_cast<std::size_t>(n));
         }return true;
     }
+    bool readable(int fd){pollfd p{fd,POLLIN,0};return poll(&p,1,500)>0&&(p.revents&(POLLIN|POLLHUP))!=0;}
     bool eof(){
-        char c{};return recv(client,&c,1,MSG_DONTWAIT)==0;
+        char c{};return readable(client)&&recv(client,&c,1,MSG_DONTWAIT)==0;
     }
 };
 bool closed_fd(int fd){return fcntl(fd,F_GETFD)==-1&&errno==EBADF;}
@@ -209,11 +213,12 @@ void owned_lifetime(){
      check(owner.begin(std::move(incoming),t,5,0)&&owner.step(0)==X::pending,"fresh TCP");
      auto req=frame(sign({t,ApiOperation::status,0,5}));
      check(p.send_request(req)&&shutdown(p.client,SHUT_WR)==0,"TCP request");
-     X result=X::pending;for(unsigned i=0;i<64&&result==X::pending;++i)result=owner.step(0);
+     X result=X::pending;for(unsigned i=0;i<8&&result==X::pending;++i){if(!p.readable(fd))break;result=owner.step(0);}
      check(result==X::replied&&closed_fd(fd),"reply closes");
      std::string data;std::array<char,256> buf{};
-     for(;;){auto n=recv(p.client,buf.data(),buf.size(),0);if(n<=0)break;data.append(buf.data(),static_cast<std::size_t>(n));}
-     check(data.starts_with("HTTP/1.1 200 OK")&&data.size()>28,"reply delivered then EOF");
+     bool ended=false;
+     for(unsigned i=0;i<4;++i){auto n=recv(p.client,buf.data(),buf.size(),0);if(n<=0){ended=n==0;break;}data.append(buf.data(),static_cast<std::size_t>(n));}
+     check(ended&&data.starts_with("HTTP/1.1 200 OK")&&data.size()>28,"reply delivered then EOF");
      check(owner.step(0)==X::closed_without_reply,"terminal no retry");}
     ++t.operation;
     {TcpPair p;auto fd=p.server;auto incoming=p.release();
