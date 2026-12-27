@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "revision": 356,
+  "status": "SIGNED_REPLY_SERVER_REVIEWED_CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "806138c8273d6f8b6c2ff7485c6f085473242a8d",
+  "initial_candidate": "0abbe1e55ddcd8be43305a97df22f316b02a1084",
+  "candidate_commit": "f64d8def3bf55c7a25da558a92e03884f65a75c3",
+  "previous_verified_receipt": {
+    "path": "spec/review/CANDIDATE-SIGNED-REPLY-REV355-VERIFIED.json",
+    "blob_sha": "2fb3723ba02c11689c12e057e65bc07ca6e7b411"
+  },
+  "previous_continuity_workflows": {
+    "successful": 3,
+    "total": 3,
+    "runs": [
+      52067547572,
+      52067547535,
+      52067547495
+    ]
+  },
+  "changed_source_blobs": {
+    ".github/workflows/software-signed-exchange.yml": "16eafe88856e8215ddc9cd273cf11ac40a40cb11",
+    "firmware/candidate_signed_exchange/README.md": "e4e3bb22311540af31e943c51872825bc9e81bb7",
+    "firmware/candidate_signed_exchange/audit_link.py": "e573e1dfffeef17d21fcc05524cc44f6f1398c7b",
+    "firmware/candidate_signed_exchange/main/CMakeLists.txt": "3b654a0febb319f84d6f64858f48d5302ba48c65",
+    "firmware/candidate_signed_exchange/main/candidate_http_response.hpp": "5ddc9c7e13acaf088e4e985d7caf736628e3f8b5",
+    "firmware/candidate_signed_exchange/main/entry.cpp": "0e4971c55991e641ee97314f2da81c09389bf331",
+    "firmware/candidate_signed_exchange/main/signed_http_exchange.cpp": "0943e2d3f7b68216aec5d4f84a480f9834d7a0fd",
+    "firmware/candidate_signed_exchange/main/signed_reply_server.cpp": "052bf3ce8cddee7df5eefb703beea5dede1de0d9",
+    "firmware/candidate_signed_exchange/main/signed_reply_server.hpp": "cf47ee4c3b28f12b73da5253d06581c219d29aca",
+    "firmware/candidate_signed_exchange/native_tests.cpp": "3c2808f41090d9a6992f4e6f2ac88b3c8d648933"
+  },
+  "technical_change": "Isolated server signer composes actual existing SignedApiIngress and shared HTTP response encoder; only signs successful actual mock API outcome bound to exact request proof and supplied challenge. Separate provisioned seed, public key export only, secret buffer erased on retirement/destruction; fixed credential snapshot, monotonic operation reservation, missing nonce denial, clock/credential/network retirement. No arbitrary signing method. Review changed proof/challenge to value snapshots before provider callbacks and added callback mutation regression. Independent OpenSSL test verification.",
+  "ci": {
+    "initial_run": 52068438314,
+    "initial_native_observed": "Both profiles successful, superseded.",
+    "run_id": 52068618482,
+    "jobs": [
+      {
+        "id": 160998010188,
+        "name": "isolated-link",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 160998010551,
+        "name": "native (ON)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 160998010597,
+        "name": "native (OFF)",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "verified": false
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24",
+      "BIND-14"
+    ],
+    "closed": 25,
+    "remaining": 0
+  },
+  "next_actions": [
+    {
+      "id": "INT-344-B",
+      "status": "IN_PROGRESS",
+      "action": "Verify exact reviewed native/SDK candidate; establish challenge transport and trustworthy key and randomness lifecycle before real integration."
+    }
+  ],
+  "limitations": [
+    "Isolated typed composition, not actual wire challenge transport or live server. Caller owns supplied seed and unique unpredictable challenge; no key provisioning or persistence, hardware RNG verification, TLS or cross-restart replay protection. One serialized owner per credential, mock outcomes only. Host external C library not sanitizer-instrumented. No real device execution or product/physical/independent admission."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
